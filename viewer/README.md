@@ -57,3 +57,20 @@ After LAN + cellular/Tailscale testing:
 - add installable manifest/service worker;
 - test iPhone Safari keyboard, clipboard, reconnection, app-switch/background behavior;
 - build a native iOS viewer only if browser limitations materially harm real use.
+
+
+## Transport and credential rules
+
+The viewer must refuse an unencrypted remote-control transport.
+
+Do not put session credentials in localStorage.
+
+Validate session expiration and surface reconnect as a new authorization decision when the existing session is no longer valid.
+
+## Input cleanup
+
+The viewer tracks pressed keys/buttons and sends releases during normal disconnect. The agent/helper must also enforce cleanup because browser unload events are not reliable.
+
+## Display mapping
+
+The viewer sends normalized coordinates relative to the rendered selected display. Letterboxing/cropping must be accounted for before normalization so clicks do not drift when the browser is resized.
