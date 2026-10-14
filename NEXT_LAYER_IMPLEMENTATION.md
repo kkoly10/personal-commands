@@ -103,3 +103,16 @@ Do not couple the product to a particular AI provider or to MCP.
 - No screen frames are written to disk by default.
 - Kill switch immediately stops remote input and capture.
 - Post-implementation adversarial review is completed and regression tests cover reproduced failures.
+
+
+## v0.5 security/reliability corrections from architecture adversarial pass
+
+- No plaintext remote desktop session is acceptable, even on LAN. Use HTTPS/WSS with a development certificate or another encrypted private-network path. If secure transport is not established, remote view does not start.
+- Pairing tokens must be high entropy, short lived, single use, rate limited, and never stored in browser localStorage.
+- Viewer session credentials remain in memory and are revoked on disconnect/expiry.
+- A visible Mac-side indicator must show when screen sharing is active.
+- Every input event carries the current control-lease epoch. Events from an older lease are discarded immediately.
+- On disconnect/revoke/takeover, synthesize key-up/mouse-up for held inputs so Command/Option/Shift or mouse buttons cannot remain stuck.
+- Private Human transition is a barrier: revoke AI capabilities, invalidate queued AI input, close AI screen/AX streams, and prevent in-flight responses from exposing new private-session data.
+- Input/frame queues must be bounded with rate limits/backpressure.
+- ScreenCaptureKit display metadata must include macOS global origin, point size, pixel size, scale factor, and rotation so Retina/multi-monitor/negative-origin layouts map correctly.
