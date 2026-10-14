@@ -19,8 +19,8 @@ Install this repository on the user's Mac as a local-first MCP computer agent, v
 ## First install sequence
 1. Inspect the repository and README/SECURITY/docs before changing code.
 2. Confirm macOS, architecture, shell, Node >=20, npm, git, Homebrew presence, and current user/home directory.
-3. Run `./release/reconstruct-v0.4.sh` if the source tree is not already expanded at repo root. Then move/merge the reconstructed source into the repository root without discarding history.
-4. Run `npm install` and commit the resulting `package-lock.json` if it is absent.
+3. The implementation is already checked into `agent/`. Change into `agent/`; do not reconstruct or replace it from an archive.
+4. Run `npm install` inside `agent/` and commit the resulting `agent/package-lock.json` if it is absent.
 5. Run:
    - `npm test`
    - `npm run check`
@@ -112,7 +112,7 @@ Use a draft-only test first:
 Send only with explicit user authorization during validation.
 
 ### 10. FaceTime
-Validate open/status and UI detection first. Prepare a call to a test contact but do not place it until the user explicitly authorizes. Then validate answer/decline/end labels if a controlled incoming call is available.
+The GitHub copy uses a Mac-local FaceTime handoff adapter. Complete it on the target Mac using the existing registry contract and `agent/docs/FACETIME-HANDOFF.md`, then validate the real Accessibility labels and permission behavior. Do not claim this capability works before on-device verification.
 
 ### 11. External volumes/Finder/system
 Test reveal, archive/unarchive, mount listing, safe eject on a disposable/removable volume if available, storage/battery/audio queries, notifications, and macOS update check.
