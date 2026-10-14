@@ -1,0 +1,35 @@
+# Live Mac validation checklist
+
+- [ ] npm install creates lockfile
+- [ ] npm test passes
+- [ ] npm run check passes
+- [ ] npm run self-test passes
+- [ ] MCP binds only to loopback
+- [ ] ACCESS_SCOPE=home reaches a newly created project
+- [ ] protected ~/.komlan-agent is denied to ordinary file tools
+- [ ] filesystem read/write/search/move/copy/Trash work
+- [ ] one-shot terminal works
+- [ ] persistent terminal session works
+- [ ] visible Terminal.app works
+- [ ] process output/cancel works
+- [ ] Git disposable-repo flow works
+- [ ] Safari automation works
+- [ ] Chrome automation works
+- [ ] Screen Recording screenshot works
+- [ ] Accessibility semantic inspect/click/type works
+- [ ] wrong app/window blocks sensitive typing
+- [ ] Keychain test secret never returns through MCP/logs
+- [ ] wrong browser origin blocks credential fill
+- [ ] direct download/progress/cancel/SHA/quarantine works
+- [ ] app inventory/update discovery works
+- [ ] one authorized low-risk update + rollback path tested
+- [ ] System Settings pane navigation works
+- [ ] Mail draft + attachment works
+- [ ] Mail send tested only with explicit authorization
+- [ ] FaceTime status/prepare works
+- [ ] FaceTime live call tested only with explicit authorization
+- [ ] Finder/archive/volume tools work
+- [ ] hCaptcha/CAPTCHA pauses for human handoff and resumes afterward
+- [ ] kill switch stops privileged operations
+- [ ] live adversarial pass completed
+- [ ] regression tests added for every reproduced issue
