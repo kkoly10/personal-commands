@@ -12,12 +12,11 @@ Before commercialization:
 
 Search-engine absence is not proof a domain is available.
 
-## Domain hierarchy recommendation
+## Domain decision — locked for current product development
 
-### First choice if available
-**personalcommands.com**
+**Canonical domain: personalcommands.com**
 
-Use the .com as the company/product canonical domain.
+The user confirmed on 2026-10-14 that `personalcommands.com` is available at the registrar. Use the .com as the canonical company/product domain for all current architecture, docs, and future cloud naming unless trademark clearance later forces a brand change.
 
 Suggested structure:
 - `personalcommands.com` — marketing
@@ -31,7 +30,7 @@ Suggested structure:
 ### Defensive / product domain
 **personalcommands.app**
 
-If affordable and available, register it too.
+If affordable and available, register it too. The current registrar screenshot also showed it as available; use it as a defensive/redirect or product-entry domain rather than the canonical brand.
 
 Possible uses:
 - redirect to the main .com;
