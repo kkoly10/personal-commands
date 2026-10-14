@@ -1,0 +1,56 @@
+import { McpServer } from '@modelcontextprotocol/server';
+import * as z from 'zod/v4';
+
+function resultContent(toolName, result) {
+  let textResult = result;
+  if (toolName === 'screen.capture' && result?.data) {
+    const { data, ...rest } = result;
+    textResult = { ...rest, imageDataReturnedSeparately: true };
+  }
+  const content = [{ type: 'text', text: JSON.stringify(textResult, null, 2) }];
+  if (toolName === 'screen.capture' && result?.data && result?.mimeType?.startsWith('image/')) {
+    content.push({ type: 'image', data: result.data, mimeType: result.mimeType });
+  }
+  return content;
+}
+
+export function buildMcpServer(runtime) {
+  const server = new McpServer(
+    { name: 'komlan-computer-agent-personal', version: runtime.config.version },
+    { capabilities: { tools: { listChanged: false } }, maxToolInputElements: 10_000 }
+  );
+
+  for (const descriptor of runtime.registry.values()) {
+    const inputSchema = z.fromJSONSchema(descriptor.inputSchema);
+    server.registerTool(
+      descriptor.name,
+      {
+        title: descriptor.name,
+        description: descriptor.description,
+        inputSchema,
+        annotations: descriptor.meta.annotations
+      },
+      async (args) => {
+        try {
+          const result = await runtime.call(descriptor.name, args ?? {});
+          return { content: resultContent(descriptor.name, result) };
+        } catch (error) {
+          const body = { error: { name: error.name ?? 'Error', code: error.code ?? 'EXECUTION_ERROR', message: error.message ?? String(error), ...(error.details ? { details: error.details } : {}) } };
+          return { isError: true, content: [{ type: 'text', text: JSON.stringify(body, null, 2) }] };
+        }
+      }
+    );
+  }
+
+  server.registerTool(
+    'agent.capabilities',
+    {
+      title: 'agent.capabilities',
+      description: 'List the tools exposed by this personal computer agent and their MCP risk annotations.',
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+    },
+    async () => ({ content: [{ type: 'text', text: JSON.stringify({ tools: runtime.listTools() }, null, 2) }] })
+  );
+
+  return server;
+}
