@@ -1,0 +1,47 @@
+Komlan Computer Agent — Personal v0.4.0
+
+Purpose: local-first whole-laptop personal MCP agent for one trusted owner.
+
+Major capabilities:
+- ACCESS_SCOPE home/custom/full_disk
+- 98 MCP tools
+- filesystem/git/process/raw-terminal/interactive-terminal control
+- screen + Accessibility UI automation
+- Safari/Chromium-family browser metadata/control fallback
+- human-verification detection + manual handoff (no CAPTCHA solving)
+- persistent background HTTPS download manager with SHA-256, cancel, state recovery, quarantine
+- application inventory, update checks, single/all updates, built-in updater UI
+- signed .app/.zip/.dmg install/update with rollback; visible .pkg Installer handoff
+- local Keychain credential fill with app/window + browser-origin verification
+- Apple Mail draft/send controls
+- System Settings, storage, battery, volume, notifications, mounted volumes/eject
+- Finder reveal, Downloads folder, ZIP archive create/extract
+- macOS Software Update check
+- FaceTime status/prepare/confirm/answer/decline/end
+- optional generic AppleScript fallback
+- kill switch, idempotency, redacted audit, protected agent state
+
+Serial adversarial fixes in v0.4 include:
+- download quarantine preservation
+- signed URL audit redaction
+- persistent/interrupted download state
+- atomic destination replacement
+- Homebrew read-only update checks
+- app-install rollback
+- codesign + Gatekeeper enforcement
+- browser-origin-required Keychain paste
+- recheck target before secret paste
+- Mail content/recipient audit redaction
+- /Applications semantic inspection without full-disk file access
+- canonical external-volume eject validation
+- built-in app updater UI fallback
+
+Verification at package time:
+- npm test: 36/36 pass
+- npm run check: pass across 42 JS modules
+- npm run self-test: pass
+- registered tools: 98
+- top-level dependency versions exactly pinned
+
+Package-lock generation remains a first-install Mac step because this build environment has no npm registry/cache access.
+Real-Mac validation is still required for macOS-specific UI/permission/app behavior.
