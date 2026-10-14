@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personalcommands.local/schema/input-event-v1.json",
+  "title": "Personal Commands Remote Input Event",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["type", "display_id", "x", "y"],
+      "properties": {
+        "type": { "const": "pointer.move" },
+        "display_id": { "type": "string" },
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["type", "display_id", "button", "state", "x", "y"],
+      "properties": {
+        "type": { "const": "pointer.button" },
+        "display_id": { "type": "string" },
+        "button": { "enum": ["left", "right", "middle"] },
+        "state": { "enum": ["down", "up"] },
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["type", "dx", "dy"],
+      "properties": {
+        "type": { "const": "scroll" },
+        "dx": { "type": "number" },
+        "dy": { "type": "number" },
+        "unit": { "enum": ["pixel", "line"], "default": "pixel" }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["type", "code", "state"],
+      "properties": {
+        "type": { "const": "key" },
+        "code": { "type": "string" },
+        "state": { "enum": ["down", "up"] },
+        "modifiers": {
+          "type": "array",
+          "items": { "enum": ["shift", "control", "alt", "meta", "fn"] },
+          "uniqueItems": true
+        },
+        "repeat": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["type", "text"],
+      "properties": {
+        "type": { "const": "text.insert" },
+        "text": { "type": "string", "maxLength": 10000 }
+      },
+      "additionalProperties": false
+    }
+  ]
+}
