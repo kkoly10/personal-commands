@@ -3,6 +3,7 @@ import path from 'node:path';
 import fs from 'node:fs/promises';
 import { boolValue, clampInt, expandHome } from './utils.mjs';
 import { AgentError } from './errors.mjs';
+import { keychainToken } from './mcp-auth.mjs';
 
 async function resolveRoot(raw, { create = false } = {}) {
   const resolved = path.resolve(expandHome(raw));
@@ -44,8 +45,11 @@ export async function loadConfig() {
   const mode = (process.env.AGENT_MODE ?? 'developer').toLowerCase();
   if (!['observe', 'developer', 'full'].includes(mode)) throw new AgentError(`Invalid AGENT_MODE: ${mode}`, 'CONFIG_INVALID');
 
-  const stateDir = path.resolve(expandHome(process.env.AGENT_STATE_DIR ?? '~/.komlan-agent'));
+  let stateDir = path.resolve(expandHome(process.env.AGENT_STATE_DIR ?? '~/.komlan-agent'));
   await fs.mkdir(stateDir, { recursive: true, mode: 0o700 });
+  if((await fs.lstat(stateDir)).isSymbolicLink())throw new AgentError('Agent state directory must not be a symlink.','CONFIG_INVALID');
+  stateDir=await fs.realpath(stateDir);
+  await fs.chmod(stateDir, 0o700);
 
   return {
     name: 'Komlan Computer Agent — Personal',
@@ -73,8 +77,8 @@ export async function loadConfig() {
     allowNetworkCommands: boolValue(process.env.ALLOW_NETWORK_COMMANDS, false),
     allowCoordinateClicks: boolValue(process.env.ALLOW_COORDINATE_CLICKS, false),
     allowFaceTimeCalls: boolValue(process.env.ALLOW_FACETIME_CALLS, false),
-    allowAppUpdates: boolValue(process.env.ALLOW_APP_UPDATES, true),
-    allowAppInstalls: boolValue(process.env.ALLOW_APP_INSTALLS, true),
+    allowAppUpdates: boolValue(process.env.ALLOW_APP_UPDATES, false),
+    allowAppInstalls: boolValue(process.env.ALLOW_APP_INSTALLS, false),
     allowUnsignedApps: boolValue(process.env.ALLOW_UNSIGNED_APPS, false),
     allowMailSend: boolValue(process.env.ALLOW_MAIL_SEND, false),
     allowInsecureHttpDownloads: boolValue(process.env.ALLOW_INSECURE_HTTP_DOWNLOADS, false),
@@ -98,6 +102,6 @@ export async function loadConfig() {
     idempotencyTtlHours: clampInt(process.env.IDEMPOTENCY_TTL_HOURS, 1, 168, 24),
     mcpHost: process.env.MCP_HOST ?? '127.0.0.1',
     mcpPort: clampInt(process.env.MCP_PORT, 1, 65535, 8790),
-    localMcpToken: process.env.LOCAL_MCP_TOKEN ?? ''
+    localMcpToken: process.env.LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE ? keychainToken(process.env.LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE,process.env.LOCAL_MCP_TOKEN_KEYCHAIN_ACCOUNT ?? os.userInfo().username) : (process.env.LOCAL_MCP_TOKEN ?? '')
   };
 }

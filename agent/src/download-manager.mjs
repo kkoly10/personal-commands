@@ -6,6 +6,8 @@ import { randomUUID } from 'node:crypto';
 import { assertAllowedPath } from './path-policy.mjs';
 import { AgentError } from './errors.mjs';
 
+export function safePublicUrl(raw) { const u=new URL(raw);return u.origin+u.pathname; }
+function validateId(id) {if(!/^[a-f0-9-]{36}$/.test(id))throw new AgentError('Invalid download id.','DOWNLOAD_ID_INVALID');return id;}
 function safeFilename(url) {
   const parsed = new URL(url);
   let name = decodeURIComponent(path.basename(parsed.pathname || 'download')) || 'download';
@@ -31,11 +33,11 @@ async function sha256File(p) {
 }
 
 export class DownloadManager {
-  constructor(config) { this.config = config; this.jobs = new Map(); this.sessionId = randomUUID(); this.downloadStateDir = path.join(config.stateDir, 'downloads'); }
+  constructor(config, {fetchImpl=fetch}={}) { this.fetch=fetchImpl; this.config = config; this.jobs = new Map(); this.sessionId = randomUUID(); this.downloadStateDir = path.join(config.stateDir, 'downloads'); }
 
   #public(job) {
     return {
-      id: job.id, status: job.status, url: job.url, destination: job.destination,
+      id: job.id, status: job.status, url: safePublicUrl(job.url), destination: job.destination,
       bytesReceived: job.bytesReceived, totalBytes: job.totalBytes,
       startedAt: job.startedAt, completedAt: job.completedAt ?? null,
       sha256: job.sha256 ?? null, contentType: job.contentType ?? null,
@@ -50,12 +52,13 @@ export class DownloadManager {
   }
 
   async #loadPersisted(id) {
-    try { return JSON.parse(await fs.readFile(path.join(this.downloadStateDir, `${id}.json`), 'utf8')); } catch { return null; }
+    try { return JSON.parse(await fs.readFile(path.join(this.downloadStateDir, `${validateId(id)}.json`), 'utf8')); } catch { return null; }
   }
 
   async start(args) {
     const parsed = new URL(String(args.url));
     const allowed = parsed.protocol === 'https:' || (parsed.protocol === 'http:' && this.config.allowInsecureHttpDownloads);
+    if(parsed.username||parsed.password)throw new AgentError('URL credentials are not accepted.','DOWNLOAD_CREDENTIAL_URL_DENIED');
     if (!allowed) throw new AgentError('Downloads require HTTPS unless ALLOW_INSECURE_HTTP_DOWNLOADS=true.', 'DOWNLOAD_SCHEME_DENIED');
 
     const requested = args.destination
@@ -74,7 +77,7 @@ export class DownloadManager {
     const tempPath = `${destination}.part-${id}`;
     const controller = new AbortController();
     const job = {
-      id, url: parsed.toString(), destination, tempPath, maxBytes,
+      id, url: parsed.toString(), destination, tempPath, maxBytes, overwrite:args.overwrite===true,
       expectedSha256: args.expectedSha256 ? String(args.expectedSha256).toLowerCase() : null,
       status: 'running', bytesReceived: 0, totalBytes: null,
       startedAt: new Date().toISOString(), controller, sessionId: this.sessionId
@@ -89,9 +92,17 @@ export class DownloadManager {
     let handle;
     const hash = crypto.createHash('sha256');
     try {
-      const response = await fetch(job.url, { redirect: 'follow', signal: job.controller.signal });
-      if (!response.ok) throw new AgentError(`HTTP ${response.status} downloading ${job.url}`, 'DOWNLOAD_HTTP_ERROR');
-      const len = Number(response.headers.get('content-length'));
+      let current=job.url,response;
+      for(let redirects=0;redirects<=5;redirects++) {
+        const url=new URL(current);
+        if(url.protocol!=='https:' && !(url.protocol==='http:'&&this.config.allowInsecureHttpDownloads))throw new AgentError('Redirect changed to a disallowed scheme.','DOWNLOAD_REDIRECT_DENIED');
+        if(url.username||url.password)throw new AgentError('Redirect has URL credentials.','DOWNLOAD_REDIRECT_DENIED');
+        response=await this.fetch(current,{redirect:'manual',signal:job.controller.signal});
+        if([301,302,303,307,308].includes(response.status)) {const location=response.headers.get('location');await response.body?.cancel();if(!location||redirects===5)throw new AgentError('Invalid or excessive redirects.','DOWNLOAD_REDIRECT_DENIED');current=new URL(location,current).href;continue;}break;
+      }
+      if (!response.ok) throw new AgentError(`HTTP ${response.status} downloading requested resource`, 'DOWNLOAD_HTTP_ERROR');
+      const rawLength=response.headers.get('content-length');
+      const len = rawLength===null ? NaN : Number(rawLength);
       if (Number.isFinite(len) && len > job.maxBytes) throw new AgentError(`Download is ${len} bytes; limit is ${job.maxBytes}.`, 'DOWNLOAD_TOO_LARGE');
       job.totalBytes = Number.isFinite(len) ? len : null;
       job.contentType = response.headers.get('content-type') || null;
@@ -118,19 +129,22 @@ export class DownloadManager {
       if (job.expectedSha256 && digest !== job.expectedSha256) {
         throw new AgentError(`SHA-256 mismatch. Expected ${job.expectedSha256}, got ${digest}.`, 'DOWNLOAD_HASH_MISMATCH');
       }
-      await fs.rename(job.tempPath, job.destination);
-      await fs.chmod(job.destination, 0o644).catch(() => {});
+      await assertAllowedPath(job.destination,this.config,{mustExist:false});
       if (this.config.quarantineDownloads && process.platform === 'darwin') {
         const stamp = Math.floor(Date.now() / 1000).toString(16);
         const quarantineOrigin = new URL(job.url).origin;
         const quarantine = `0081;${stamp};KomlanComputerAgent;${quarantineOrigin}`;
         const { spawn } = await import('node:child_process');
-        await new Promise((resolve) => {
-          const child = spawn('/usr/bin/xattr', ['-w', 'com.apple.quarantine', quarantine, job.destination], { shell: false, stdio: 'ignore' });
-          child.on('error', () => resolve()); child.on('close', () => resolve());
+        const applied = await new Promise((resolve) => {
+          const child = spawn('/usr/bin/xattr', ['-w', 'com.apple.quarantine', quarantine, job.tempPath], { shell: false, stdio: 'ignore' });
+          child.on('error', () => resolve(false)); child.on('close', code => resolve(code===0));
         });
-        job.quarantineApplied = true;
+        job.quarantineApplied = applied;
+        if(!applied)throw new AgentError('Quarantine tagging failed; download is not trusted as quarantined.','DOWNLOAD_QUARANTINE_FAILED');
       }
+      if(job.overwrite) await fs.rename(job.tempPath,job.destination);
+      else {await fs.link(job.tempPath,job.destination);await fs.unlink(job.tempPath);}
+      await fs.chmod(job.destination, 0o644).catch(() => {});
       job.status = 'completed';
       job.completedAt = new Date().toISOString();
       await this.#persist(job);
@@ -138,27 +152,22 @@ export class DownloadManager {
       if (handle) await handle.close().catch(() => {});
       await fs.rm(job.tempPath, { force: true }).catch(() => {});
       job.status = job.controller.signal.aborted ? 'cancelled' : 'failed';
-      job.error = { code: error.code ?? 'DOWNLOAD_FAILED', message: error.message ?? String(error) };
+      job.error = { code: error.code ?? 'DOWNLOAD_FAILED', message: 'Download failed or was cancelled; no signed URL is included.' };
       job.completedAt = new Date().toISOString();
       await this.#persist(job).catch(() => {});
     }
   }
 
   async status(args) {
-    const id = String(args.id);
+    const id = validateId(String(args.id));
     const live = this.jobs.get(id);
     if (live) return this.#public(live);
     const persisted = await this.#loadPersisted(id);
     if (!persisted) throw new AgentError(`Unknown download id: ${args.id}`, 'DOWNLOAD_NOT_FOUND');
     if (persisted.status === 'running' && persisted.sessionId !== this.sessionId) {
-      if (persisted.destination && await fileExists(persisted.destination)) {
-        const digest = await sha256File(persisted.destination);
-        const expectedOk = !persisted.expectedSha256 || digest === persisted.expectedSha256;
-        if (expectedOk) return { ...persisted, status: 'completed_recovered', sha256: digest, error: null };
-      }
-      return { ...persisted, status: 'interrupted', error: { code: 'DOWNLOAD_INTERRUPTED', message: 'Agent restarted while this download was running.' } };
+      return { ...this.#public(persisted), status: 'interrupted', error: { code: 'DOWNLOAD_INTERRUPTED', message: 'Agent restarted while this download was running.' } };
     }
-    return persisted;
+    return this.#public(persisted);
   }
 
   async list(args = {}) {
@@ -167,7 +176,7 @@ export class DownloadManager {
     let names = []; try { names = await fs.readdir(this.downloadStateDir); } catch {}
     const rows = [];
     for (const name of names.filter((n) => n.endsWith('.json')).slice(-limit * 2)) {
-      try { rows.push(JSON.parse(await fs.readFile(path.join(this.downloadStateDir, name), 'utf8'))); } catch {}
+      try { rows.push(await this.status({id:name.slice(0,-5)})); } catch {}
     }
     for (const job of this.jobs.values()) { const pub = this.#public(job); const i = rows.findIndex((r) => r.id === pub.id); if (i >= 0) rows[i] = pub; else rows.push(pub); }
     rows.sort((a,b) => String(b.startedAt).localeCompare(String(a.startedAt)));
@@ -175,8 +184,20 @@ export class DownloadManager {
   }
 
   async cancel(args) {
-    const job = this.jobs.get(String(args.id));
-    if (!job) throw new AgentError(`Unknown download id: ${args.id}`, 'DOWNLOAD_NOT_FOUND');
+    const id=validateId(String(args.id));
+    const job = this.jobs.get(id);
+    if (!job) {
+      const persisted=await this.#loadPersisted(id);
+      if(!persisted)throw new AgentError('Unknown download id.','DOWNLOAD_NOT_FOUND');
+      if(persisted.status==='running'&&persisted.sessionId!==this.sessionId){
+        const expected=`${persisted.destination}.part-${id}`;
+        if(persisted.tempPath!==expected)throw new AgentError('Unexpected persisted partial path.','DOWNLOAD_STATE_INVALID');
+        await assertAllowedPath(expected,this.config,{mustExist:false});
+        await fs.rm(expected,{force:true});persisted.status='cancelled';persisted.completedAt=new Date().toISOString();
+        await this.#persist(persisted);return this.#public(persisted);
+      }
+      return this.#public(persisted);
+    }
     if (job.status !== 'running') return this.#public(job);
     job.controller.abort();
     await this.#persist(job).catch(() => {});

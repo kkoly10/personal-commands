@@ -38,11 +38,11 @@ async function verificationGuard(config) {
   try {
     const raw = await fs.readFile(config.humanVerificationGuardFile, 'utf8');
     return JSON.parse(raw);
-  } catch { return null; }
+  } catch(e) { if(e.code==='ENOENT')return null;return {reason:'Human-verification state could not be read; resolve it locally before browser automation.'}; }
 }
 
 export async function authorize(config, meta, args = {}) {
-  if (meta.sideEffect && await killSwitchActive(config)) throw new PolicyError(`Kill switch active at ${config.killSwitchFile}. Remove it locally to resume side effects.`, 'KILL_SWITCH_ACTIVE');
+  if (meta.sideEffect && !meta.emergencyControl && await killSwitchActive(config)) throw new PolicyError(`Kill switch active at ${config.killSwitchFile}. Remove it locally to resume side effects.`, 'KILL_SWITCH_ACTIVE');
   if (config.mode === 'observe' && meta.sideEffect) throw new PolicyError('AGENT_MODE=observe permits read-only tools only.', 'MODE_READ_ONLY');
 
   if (meta.capability === 'process' && !config.enableProcessExecution) throw new PolicyError('Process execution is disabled locally.', 'CAPABILITY_DISABLED');
@@ -69,7 +69,7 @@ export async function authorize(config, meta, args = {}) {
   if (meta.sideEffect && !meta.bypassVerificationGuard) {
     const guard = await verificationGuard(config);
     const targetApp = String(args.expectedApp ?? args.app ?? '');
-    if (guard && ((meta.capability === 'browser') || (meta.capability === 'ui' && BROWSER_APPS.has(targetApp)))) {
+    if (guard && ((meta.capability === 'browser') || (['ui','credential'].includes(meta.capability) && BROWSER_APPS.has(targetApp)))) {
       throw new PolicyError('Browser automation is paused because a human-verification challenge was detected. Complete it manually, then call browser.verification_status again.', 'HUMAN_VERIFICATION_REQUIRES_HUMAN', guard);
     }
   }
@@ -116,8 +116,9 @@ export async function authorize(config, meta, args = {}) {
   }
 
   if (meta.capability === 'ui' && meta.sideEffect) {
-    const label = `${args.name ?? ''} ${args.title ?? ''} ${args.label ?? ''}`;
+    const label = `${args.name ?? ''} ${args.title ?? ''} ${args.label ?? ''} ${args.item ?? ''} ${args.subitem ?? ''}`;
     if (HUMAN_VERIFICATION_UI.test(label)) throw new PolicyError('CAPTCHA/human-verification interaction must be completed manually.', 'HUMAN_VERIFICATION_REQUIRES_HUMAN');
+    if (meta.coordinate && !config.allowCoordinateClicks) throw new PolicyError('Coordinate clicking is disabled locally.', 'COORDINATE_CLICK_DISABLED');
     if (config.mode === 'developer') {
       if (!meta.allowWithoutTarget && !args.expectedApp) throw new PolicyError('Developer mode requires expectedApp for UI side effects.', 'TARGET_REQUIRED');
       if (meta.coordinate && !config.allowCoordinateClicks) throw new PolicyError('Coordinate clicking is disabled; use semantic UI tools or enable ALLOW_COORDINATE_CLICKS.', 'COORDINATE_CLICK_DISABLED');

@@ -11,7 +11,7 @@
 
 ## Why call initiation is split
 
-macOS presents a confirmation step for FaceTime URL calls. The agent first opens the requested FaceTime target, then the confirm tool checks that the requested target is visible in the FaceTime accessibility tree before pressing a call control.
+The Mac-local adapter uses the native New sheet instead of a URL handoff. It verifies the sole complete recipient after committing the field. Confirm requires a fresh matching preparation, rechecks target/context, and presses the unique enabled FaceTime button. Changed targets and contact-name substitutions fail closed.
 
 This reduces the chance of calling the wrong person due to stale UI state.
 
@@ -26,3 +26,7 @@ This reduces the chance of calling the wrong person due to stale UI state.
 ## Live-test requirement
 
 The exact Accessibility labels for Accept/Decline/End/Call can vary by macOS version, language, and FaceTime state. These tools are implemented but remain unverified until run against the owner's actual Mac.
+
+## Installed validation status — October 14, 2026
+
+Prepare-only and wrong-target refusal passed on the Mac. The authorized outgoing test was blocked before dialing because foreground activation failed. Outgoing/end and incoming answer/decline remain unverified; consult `FACETIME-HANDOFF.md` and `ADVERSARIAL-REVIEW-v0.4.md`.

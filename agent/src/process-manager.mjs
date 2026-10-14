@@ -15,6 +15,8 @@ export class ProcessManager {
 
   _trim(session) {
     const max = this.config.processSessionMaxLines;
+    let bytes=session.lines.reduce((n,l)=>n+Buffer.byteLength(l.text),0);
+    while(bytes>this.config.maxToolOutputBytes && session.lines.length){const removed=session.lines.shift();bytes-=Buffer.byteLength(removed.text);session.baseLine++;}
     if (session.lines.length > max) {
       const removed = session.lines.length - max;
       session.lines.splice(0, removed);
@@ -29,7 +31,8 @@ export class ProcessManager {
         const text = remainder + chunk.toString('utf8');
         const parts = splitLines(text);
         remainder = parts.pop() ?? '';
-        for (const line of parts) session.lines.push({ n: session.nextLine++, kind, text: line });
+        if(Buffer.byteLength(remainder)>16384){session.lines.push({n:session.nextLine++,kind,text:truncateUtf8(remainder,16384).text,lineTruncated:true});remainder='';}
+        for (const line of parts) session.lines.push({ n: session.nextLine++, kind, text: truncateUtf8(line,16384).text });
         this._trim(session);
       });
       stream?.on('end', () => {
@@ -72,6 +75,7 @@ export class ProcessManager {
       cwd,
       shell: false,
       windowsHide: true,
+      detached: process.platform !== 'win32',
       env: { ...process.env, ...env },
       stdio: [interactive ? 'pipe' : 'ignore', 'pipe', 'pipe']
     });
@@ -161,8 +165,13 @@ export class ProcessManager {
   terminate(sessionId, signal = 'SIGTERM') {
     const session = this.get(sessionId);
     if (session.status !== 'running') return { ...this.describe(session), alreadyStopped: true };
-    const accepted = session.child.kill(signal);
+    let accepted;
+    try { if(process.platform!=='win32'&&session.pid) {process.kill(-session.pid,signal);accepted=true;} else accepted=session.child.kill(signal); } catch { accepted=false; }
     return { ...this.describe(session), signalRequested: signal, accepted };
+  }
+
+  stopAll(signal='SIGTERM') {
+    for(const s of this.sessions.values()) if(s.status==='running') this.terminate(s.sessionId,signal);
   }
 
   list() {
@@ -180,9 +189,9 @@ export class ProcessManager {
     let timedOut = false;
     if (live.status === 'running') {
       timedOut = true;
-      live.child.kill('SIGTERM');
+      this.terminate(session.sessionId,'SIGTERM');
       await new Promise((r) => setTimeout(r, 50));
-      if (live.status === 'running') live.child.kill('SIGKILL');
+      if (live.status === 'running') this.terminate(session.sessionId,'SIGKILL');
     }
     const output = this.read(session.sessionId, { offset: live.baseLine, limit: this.config.processSessionMaxLines });
     return { ...output, timedOut, durationMs: Date.now() - started };

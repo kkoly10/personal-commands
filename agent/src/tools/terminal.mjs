@@ -72,7 +72,8 @@ export function createTerminalTools(config, processManager) {
       if (!command) throw new AgentError('command is required.', 'INVALID_ARGUMENT');
       const visibleCommand = `cd ${shellQuote(cwd)} && ${command}`;
       const script = `tell application "Terminal"\nactivate\ndo script "${appleQuote(visibleCommand)}"\nend tell`;
-      await execFile('/usr/bin/osascript', ['-e', script]);
+      await execFile('/usr/bin/open',['-a','Terminal']);
+      await execFile('/usr/bin/osascript', ['-e', script], {timeoutMs:45000});
       return { opened: true, app: 'Terminal', cwd, commandChars: command.length };
     }
   };

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError, PolicyError } from '../errors.mjs';
+import { nativeUI } from '../native-ui.mjs';
 
 async function execFile(executable, args, { input = null, timeoutMs = 15000 } = {}) {
   return await new Promise((resolve, reject) => {
@@ -31,12 +32,7 @@ async function osascript(script) {
   return result.stdout.trim();
 }
 
-async function frontmost() {
-  const script = `tell application "System Events"\nset p to first application process whose frontmost is true\nset appName to name of p\nset winName to ""\ntry\nset winName to name of front window of p\nend try\nreturn appName & "|||" & winName\nend tell`;
-  const out = await osascript(script);
-  const [app, window = ''] = out.split('|||');
-  return { app, window };
-}
+async function frontmost() { return nativeUI({action:'frontmost'}); }
 
 async function assertTarget(args) {
   const current = await frontmost();
@@ -66,88 +62,38 @@ export function createMacTools(config) {
 
   async function snapshot(args) {
     requireMac();
-    const current = await assertTarget(args);
-    const maxElements = Math.max(1, Math.min(Number(args.maxElements) || 250, 1000));
-    const includeValues = Boolean(args.includeValues);
-    const app = appleQuote(current.app);
-    const script = `tell application "System Events"\n` +
-      `tell application process "${app}"\n` +
-      `set output to ""\nset n to 0\n` +
-      `try\nset elems to entire contents of front window\n` +
-      `repeat with e in elems\nset n to n + 1\nif n > ${maxElements} then exit repeat\n` +
-      `set r to ""\nset nm to ""\nset d to ""\nset v to ""\n` +
-      `try\nset r to role of e\nend try\ntry\nset nm to name of e\nend try\ntry\nset d to description of e\nend try\n` +
-      (includeValues ? `try\nset v to value of e as text\nend try\n` : '') +
-      `set output to output & n & tab & r & tab & nm & tab & d & tab & v & linefeed\nend repeat\nend try\nreturn output\nend tell\nend tell`;
-    const output = await osascript(script);
-    const elements = output.split(/\r?\n/).filter(Boolean).map((line) => {
-      const [index, role, name, description, value] = line.split('\t');
-      return { index: Number(index), role: role ?? '', name: name ?? '', description: description ?? '', ...(includeValues ? { value: value ?? '' } : {}) };
-    });
-    return { ...current, count: elements.length, maxElements, elements };
+    return nativeUI({ ...args, action:'snapshot', app:args.expectedApp });
   }
 
   async function focusApp(args) {
     requireMac();
     const app = appleQuote(args.app);
     await osascript(`tell application "${app}" to activate`);
-    return await frontmost();
+    await nativeUI({action:'focus_app',app:args.app,killSwitchFile:config.killSwitchFile});
+    return frontmost();
   }
 
   async function clickElement(args) {
     requireMac();
-    await assertTarget(args);
-    const app = appleQuote(args.expectedApp);
-    const role = appleQuote(args.role ?? 'AXButton');
-    const name = appleQuote(args.name ?? '');
-    if (!name) throw new AgentError('name is required.', 'INVALID_ARGUMENT');
-    const script = `tell application "System Events"\ntell application process "${app}"\n` +
-      `set elems to entire contents of front window\nrepeat with e in elems\ntry\n` +
-      `set er to role of e\nset en to name of e\nset ed to description of e\n` +
-      `if er is "${role}" and (en is "${name}" or ed is "${name}") then\nperform action "AXPress" of e\nreturn "clicked"\nend if\nend try\nend repeat\n` +
-      `error "UI element not found"\nend tell\nend tell`;
-    await osascript(script);
-    return { clicked: true, role: args.role ?? 'AXButton', name: args.name, target: await frontmost() };
+    return nativeUI({...args, action:'press', app:args.expectedApp, killSwitchFile:config.killSwitchFile});
   }
 
   async function setText(args) {
     requireMac();
-    await assertTarget(args);
-    const app = appleQuote(args.expectedApp);
-    const role = appleQuote(args.role ?? 'AXTextField');
-    const name = appleQuote(args.name ?? '');
-    const text = appleQuote(args.text ?? '');
-    const script = `tell application "System Events"\ntell application process "${app}"\n` +
-      `set elems to entire contents of front window\nrepeat with e in elems\ntry\n` +
-      `if role of e is "${role}" and (name of e is "${name}" or description of e is "${name}") then\nset value of e to "${text}"\nreturn "set"\nend if\nend try\nend repeat\nerror "UI element not found"\nend tell\nend tell`;
-    await osascript(script);
-    return { set: true, chars: String(args.text ?? '').length, role: args.role ?? 'AXTextField', name: args.name };
+    return nativeUI({...args, action:'set_text', app:args.expectedApp, role:args.role ?? 'AXTextField', killSwitchFile:config.killSwitchFile});
   }
 
+  async function focusElement(args) {
+    requireMac();
+    return nativeUI({...args,action:'focus',app:args.expectedApp,role:args.role??'AXTextField',killSwitchFile:config.killSwitchFile});
+  }
   async function typeText(args) {
     requireMac();
-    await assertTarget(args);
-    const text = appleQuote(args.text ?? '');
-    await osascript(`tell application "System Events" to keystroke "${text}"`);
-    return { typed: true, chars: String(args.text ?? '').length, target: await frontmost() };
+    return nativeUI({...args,action:'type',app:args.expectedApp,killSwitchFile:config.killSwitchFile});
   }
-
   async function key(args) {
     requireMac();
-    await assertTarget(args);
-    const keyName = String(args.key ?? '').toLowerCase();
-    const codes = { return: 36, enter: 36, tab: 48, escape: 53, esc: 53, space: 49, delete: 51, backspace: 51, left: 123, right: 124, down: 125, up: 126 };
-    const code = codes[keyName];
-    const allowedModifiers = new Set(['command', 'option', 'control', 'shift']);
-    const rawModifiers = Array.isArray(args.modifiers) ? args.modifiers : [];
-    if (rawModifiers.some((m) => !allowedModifiers.has(m))) throw new AgentError('Unsupported keyboard modifier.', 'INVALID_ARGUMENT');
-    const modifiers = rawModifiers.map((m) => `${m} down`).join(', ');
-    if (code != null) await osascript(`tell application "System Events" to key code ${code}${modifiers ? ` using {${modifiers}}` : ''}`);
-    else {
-      const q = appleQuote(args.key);
-      await osascript(`tell application "System Events" to keystroke "${q}"${modifiers ? ` using {${modifiers}}` : ''}`);
-    }
-    return { pressed: true, key: args.key, modifiers: args.modifiers ?? [] };
+    return nativeUI({...args,action:'key',app:args.expectedApp,killSwitchFile:config.killSwitchFile});
   }
 
   async function clickCoordinates(args) {
@@ -221,9 +167,9 @@ export function createMacTools(config) {
     const codes = { down: 125, up: 126, page_down: 121, page_up: 116 };
     const code = codes[direction];
     if (code == null) throw new AgentError('direction must be down, up, page_down, or page_up.', 'INVALID_ARGUMENT');
-    for (let i = 0; i < amount; i++) await osascript(`tell application "System Events" to key code ${code}`);
+    for (let i = 0; i < amount; i++) await key({...args,key:direction});
     return { scrolled: true, direction, amount, target: await frontmost() };
   }
 
-  return { frontmost, screenCapture, snapshot, focusApp, clickElement, setText, typeText, key, clickCoordinates, menuClick, scroll, clipboardRead, clipboardWrite, appList, appOpen, appOpenPath, appQuit };
+  return { frontmost, screenCapture, snapshot, focusApp, focusElement, clickElement, setText, typeText, key, clickCoordinates, menuClick, scroll, clipboardRead, clipboardWrite, appList, appOpen, appOpenPath, appQuit };
 }

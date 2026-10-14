@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 export async function tempConfig(overrides = {}) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'komlan-agent-test-'));
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'komlan-agent-test-')));
   const stateDir = path.join(root, '.state');
   await fs.mkdir(stateDir, { recursive: true });
   return {

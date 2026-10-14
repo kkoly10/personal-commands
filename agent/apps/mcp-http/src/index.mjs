@@ -11,32 +11,23 @@ if (!['127.0.0.1', 'localhost', '::1'].includes(config.mcpHost)) {
   process.exit(1);
 }
 
+if(!config.localMcpToken){console.error('MCP HTTP authentication is required. Run scripts/provision-mcp-auth.mjs and configure LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE.');process.exit(1);}
+
 const handler = createMcpHandler(() => buildMcpServer(runtime));
 const nodeHandler = toNodeHandler(handler);
 const validateHost = localhostHostValidation();
 const validateOrigin = localhostOriginValidation();
 
 const server = http.createServer(async (req, res) => {
-  if (!req.url?.startsWith('/mcp')) {
-    if (req.url === '/health') {
-      res.writeHead(200, { 'content-type': 'application/json' });
-      res.end(JSON.stringify(await runtime.call('system.health', {})));
-      return;
-    }
-    res.writeHead(404, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ error: 'not_found' }));
-    return;
-  }
-
   if (!validateHost(req, res) || !validateOrigin(req, res)) return;
-  if (config.localMcpToken) {
-    const auth = req.headers.authorization ?? '';
-    if (auth !== `Bearer ${config.localMcpToken}`) {
-      res.writeHead(401, { 'content-type': 'application/json' });
-      res.end(JSON.stringify({ error: 'unauthorized' }));
-      return;
-    }
+  if (config.localMcpToken && req.headers.authorization !== `Bearer ${config.localMcpToken}`) {
+    res.writeHead(401, {'content-type':'application/json'});res.end(JSON.stringify({error:'unauthorized'}));return;
   }
+  const pathname=new URL(req.url,'http://localhost').pathname;
+  if(pathname==='/health' && req.method==='GET') {
+    res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(await runtime.call('system.health',{})));return;
+  }
+  if(pathname!=='/mcp') {res.writeHead(404);res.end();return;}
 
   try { await nodeHandler(req, res); }
   catch (error) {
@@ -51,5 +42,5 @@ server.listen(config.mcpPort, config.mcpHost, () => {
 });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
-  process.on(signal, () => server.close(() => process.exit(0)));
+  process.on(signal, () => { runtime.close(); server.close(() => process.exit(0)); setTimeout(()=>process.exit(0),2000).unref(); });
 }

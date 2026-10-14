@@ -46,7 +46,8 @@ export class IdempotencyStore {
   async reserve(tool, args) {
     const operationId = args?.operationId;
     if (!operationId) return { reserved: false, replay: null };
-    const existing = this.entries.get(operationId);
+    let existing = this.entries.get(operationId);
+    if(existing && Date.now()-new Date(existing.ts).getTime()>this.ttlMs) {this.entries.delete(operationId);existing=null;}
     if (existing) {
       this._validateExisting(existing, tool, args);
       if (existing.status === 'completed') {

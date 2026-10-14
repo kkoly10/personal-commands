@@ -19,9 +19,12 @@ if [[ ! -f .env ]]; then
   cp .env.example .env
   echo "Created .env. Review ACCESS_SCOPE and capability flags before starting the server."
 fi
-npm install --ignore-scripts
+if [[ -f package-lock.json ]]; then npm ci --ignore-scripts; else npm install --ignore-scripts; fi
+node scripts/provision-mcp-auth.mjs
+npm run build:native
 npm test
 npm run check
+npm run self-test
 mkdir -p "$HOME/.komlan-agent"
 chmod 700 "$HOME/.komlan-agent"
 echo

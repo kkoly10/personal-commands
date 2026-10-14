@@ -27,8 +27,8 @@ function redactObject(value, key = '') {
 
 export function sanitizeAuditArgs(tool, args) {
   const cloned = { ...(args ?? {}) };
-  const sensitiveFields = new Set(['text', 'content', 'data', 'stdin', 'body', 'subject']);
-  if (['ui.type', 'ui.set_text', 'clipboard.write', 'filesystem.write', 'filesystem.append', 'process.input', 'terminal.input', 'mail.compose_draft', 'mail.send'].includes(tool)) {
+  const sensitiveFields = new Set(['text', 'content', 'data', 'stdin', 'body', 'subject', 'oldText','newText']);
+  if (['ui.type', 'ui.set_text', 'clipboard.write', 'filesystem.write', 'filesystem.append', 'filesystem.replace_exact', 'process.input', 'terminal.input', 'mail.compose_draft', 'mail.send'].includes(tool)) {
     for (const field of sensitiveFields) {
       if (typeof cloned[field] === 'string') {
         cloned[field] = { redacted: true, chars: cloned[field].length, sha256: sha256(cloned[field]) };
@@ -64,9 +64,11 @@ export function sanitizeAuditArgs(tool, args) {
   if ((tool === 'process.exec' || tool === 'process.start') && Array.isArray(cloned.args)) {
     const secretFlag = /^(?:--?|\/)(?:password|passwd|token|secret|api[-_]?key|authorization|cookie|credential)(?:=|$)/i;
     const out = [];
+    const codeFlags=new Set(['-e','--eval','-c','--execute']);
     for (let i = 0; i < cloned.args.length; i++) {
       const value = String(cloned.args[i]);
-      if (secretFlag.test(value)) {
+      if(codeFlags.has(value) && i+1<cloned.args.length) {out.push(value);const code=String(cloned.args[++i]);out.push({redacted:true,chars:code.length,sha256:sha256(code)});}
+      else if (secretFlag.test(value)) {
         const eq = value.indexOf('=');
         if (eq >= 0) out.push(`${value.slice(0, eq + 1)}[REDACTED]`);
         else {
