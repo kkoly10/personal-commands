@@ -1,0 +1,189 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { PolicyError } from './errors.mjs';
+
+const DANGEROUS_UI = /\b(send|submit|purchase|buy|pay|checkout|delete|remove|erase|deploy|publish|merge|approve|confirm|transfer|wire|withdraw|close account)\b/i;
+const HUMAN_VERIFICATION_UI = /\b(captcha|hcaptcha|recaptcha|turnstile|i\s*['’]?m\s+not\s+a\s+robot|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|human\s+verification)\b/i;
+const HUMAN_VERIFICATION_AUTOMATION = /(?:osascript|cliclick|playwright|selenium|puppeteer|pyautogui|xdotool)[\s\S]{0,300}?(?:captcha|hcaptcha|recaptcha|turnstile|verify[^\n]{0,40}human)|(?:captcha|hcaptcha|recaptcha|turnstile|verify[^\n]{0,40}human)[\s\S]{0,300}?(?:osascript|cliclick|playwright|selenium|puppeteer|pyautogui|xdotool)/i;
+const NETWORK_EXECUTABLES = new Set(['curl', 'wget', 'ssh', 'scp', 'sftp', 'ftp', 'nc', 'netcat', 'rsync']);
+const SHELL_EXECUTABLES = new Set(['bash', 'zsh', 'sh', 'fish', 'cmd', 'cmd.exe', 'powershell', 'pwsh']);
+const BROWSER_APPS = new Set(['Safari', 'Google Chrome', 'Chromium', 'Brave Browser', 'Microsoft Edge', 'Firefox']);
+const CATASTROPHIC = [
+  /\brm\s+-(?=[^\s]*r)(?=[^\s]*f)[^\s]+\s+(?:--\s+)?(?:\/(?:\*|\s|['\"]|$)|~(?:\/|\s|['\"]|$))/i,
+  /\bdiskutil\s+(?:erase|partition|apfs\s+delete)/i,
+  /\bdd\s+if=/i,
+  /\bmkfs\b/i,
+  /\bshutdown\b/i,
+  /\breboot\b/i,
+  /\blaunchctl\s+(?:unload|bootout).*system/i,
+  /:\(\)\s*\{\s*:\|:\s*&\s*\};\s*:/
+];
+const PRIVILEGED = /(^|\s)sudo(\s|$)/i;
+
+export function classifyCommand(command) {
+  const text = String(command ?? '');
+  if (HUMAN_VERIFICATION_AUTOMATION.test(text)) return { level: 'human_verification', reason: 'human-verification automation is not permitted' };
+  if (CATASTROPHIC.some((r) => r.test(text))) return { level: 'catastrophic', reason: 'catastrophic system command pattern' };
+  if (PRIVILEGED.test(text)) return { level: 'privileged', reason: 'privilege escalation' };
+  if (/\bgit\s+push\b/i.test(text)) return { level: 'external', reason: 'git push changes a remote repository' };
+  if (/\b(curl|wget|ssh|scp|sftp|ftp|nc|netcat|rsync)\b/i.test(text)) return { level: 'network', reason: 'network-capable command' };
+  return { level: 'normal', reason: 'no elevated risk pattern detected' };
+}
+
+export async function killSwitchActive(config) {
+  try { await fs.access(config.killSwitchFile); return true; } catch { return false; }
+}
+
+async function verificationGuard(config) {
+  try {
+    const raw = await fs.readFile(config.humanVerificationGuardFile, 'utf8');
+    return JSON.parse(raw);
+  } catch { return null; }
+}
+
+export async function authorize(config, meta, args = {}) {
+  if (meta.sideEffect && await killSwitchActive(config)) throw new PolicyError(`Kill switch active at ${config.killSwitchFile}. Remove it locally to resume side effects.`, 'KILL_SWITCH_ACTIVE');
+  if (config.mode === 'observe' && meta.sideEffect) throw new PolicyError('AGENT_MODE=observe permits read-only tools only.', 'MODE_READ_ONLY');
+
+  if (meta.capability === 'process' && !config.enableProcessExecution) throw new PolicyError('Process execution is disabled locally.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'shell' && !config.enableHostShell) throw new PolicyError('Raw host shell is disabled. Set ENABLE_HOST_SHELL=true and AGENT_MODE=full to enable it.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'terminal_app' && !config.enableTerminalApp) throw new PolicyError('Visible Terminal.app automation is disabled locally.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'terminal_app' && !config.enableHostShell) throw new PolicyError('Visible Terminal.app command execution also requires ENABLE_HOST_SHELL=true.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'screen' && !config.enableScreenCapture) throw new PolicyError('Screen capture is disabled locally.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'ui' && !config.enableUiAutomation) throw new PolicyError('UI automation is disabled locally.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'clipboard' && !config.enableClipboard) throw new PolicyError('Clipboard access is disabled locally.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'browser' && !config.enableBrowserControl) throw new PolicyError('Browser control is disabled locally.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'facetime' && !config.enableFaceTime) throw new PolicyError('FaceTime automation is disabled locally.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'download' && !config.enableDownloads) throw new PolicyError('Direct downloads are disabled locally.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'app_manage' && !config.enableAppManagement) throw new PolicyError('Application management is disabled locally.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'credential' && !config.enableCredentialBroker) throw new PolicyError('Local Keychain credential broker is disabled.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'mail' && !config.enableMailAutomation) throw new PolicyError('Mail.app automation is disabled locally.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'applescript' && !config.enableAppleScript) throw new PolicyError('Generic AppleScript automation is disabled locally.', 'CAPABILITY_DISABLED');
+
+  if (meta.risk === 'full' && config.mode !== 'full') throw new PolicyError('This operation requires AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
+  if (meta.risk === 'catastrophic' && !(config.mode === 'full' && config.allowCatastrophic)) throw new PolicyError('Catastrophic operations are disabled.', 'CATASTROPHIC_DISABLED');
+  if (meta.risk === 'external' && !config.allowGitPush) throw new PolicyError('Remote write is disabled unless ALLOW_GIT_PUSH=true.', 'REMOTE_WRITE_DISABLED');
+
+  // A detected CAPTCHA/human-verification step becomes a hard browser-automation pause.
+  // The user completes it manually, then browser.verification_status can clear the guard.
+  if (meta.sideEffect && !meta.bypassVerificationGuard) {
+    const guard = await verificationGuard(config);
+    const targetApp = String(args.expectedApp ?? args.app ?? '');
+    if (guard && ((meta.capability === 'browser') || (meta.capability === 'ui' && BROWSER_APPS.has(targetApp)))) {
+      throw new PolicyError('Browser automation is paused because a human-verification challenge was detected. Complete it manually, then call browser.verification_status again.', 'HUMAN_VERIFICATION_REQUIRES_HUMAN', guard);
+    }
+  }
+
+  if (meta.capability === 'terminal_app') {
+    if (config.mode !== 'full') throw new PolicyError('Visible Terminal.app execution requires AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
+    const classification = classifyCommand(args.command ?? '');
+    if (classification.level === 'human_verification') throw new PolicyError(`Blocked: ${classification.reason}.`, 'HUMAN_VERIFICATION_REQUIRES_HUMAN');
+    if (classification.level === 'catastrophic' && !config.allowCatastrophic) throw new PolicyError(`Blocked: ${classification.reason}.`, 'CATASTROPHIC_DISABLED');
+    if (classification.level === 'network' && !config.allowNetworkCommands) throw new PolicyError(`Blocked: ${classification.reason}.`, 'NETWORK_COMMAND_DISABLED');
+    if (classification.level === 'external' && !config.allowGitPush) throw new PolicyError(`Blocked: ${classification.reason}.`, 'REMOTE_WRITE_DISABLED');
+    if (classification.level === 'privileged' && !config.allowCatastrophic) throw new PolicyError('sudo/privileged Terminal.app commands require ALLOW_CATASTROPHIC=true.', 'PRIVILEGED_DISABLED');
+  }
+
+  if (meta.capability === 'shell') {
+    if (config.mode !== 'full') throw new PolicyError('Raw host shell is available only in AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
+    const classification = classifyCommand(args.command ?? args.text ?? '');
+    if (classification.level === 'human_verification') throw new PolicyError(`Blocked: ${classification.reason}.`, 'HUMAN_VERIFICATION_REQUIRES_HUMAN');
+    if (classification.level === 'catastrophic' && !config.allowCatastrophic) throw new PolicyError(`Blocked: ${classification.reason}.`, 'CATASTROPHIC_DISABLED');
+    if (classification.level === 'network' && !config.allowNetworkCommands) throw new PolicyError(`Blocked: ${classification.reason}.`, 'NETWORK_COMMAND_DISABLED');
+    if (classification.level === 'external' && !config.allowGitPush) throw new PolicyError(`Blocked: ${classification.reason}.`, 'REMOTE_WRITE_DISABLED');
+    if (classification.level === 'privileged' && !config.allowCatastrophic) throw new PolicyError('sudo/privileged shell commands require ALLOW_CATASTROPHIC=true.', 'PRIVILEGED_DISABLED');
+  }
+
+  if (meta.capability === 'applescript') {
+    if (config.mode !== 'full') throw new PolicyError('Generic AppleScript requires AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
+    const script = String(args.script ?? '');
+    if (HUMAN_VERIFICATION_UI.test(script)) throw new PolicyError('AppleScript cannot be used to solve or bypass CAPTCHA/human-verification challenges.', 'HUMAN_VERIFICATION_REQUIRES_HUMAN');
+    if (/\bdo\s+shell\s+script\b/i.test(script)) {
+      if (!config.enableHostShell) throw new PolicyError('AppleScript do shell script requires ENABLE_HOST_SHELL=true.', 'CAPABILITY_DISABLED');
+      const classification = classifyCommand(script);
+      if (classification.level === 'catastrophic' && !config.allowCatastrophic) throw new PolicyError(`Blocked AppleScript shell action: ${classification.reason}.`, 'CATASTROPHIC_DISABLED');
+      if (classification.level === 'network' && !config.allowNetworkCommands) throw new PolicyError(`Blocked AppleScript shell action: ${classification.reason}.`, 'NETWORK_COMMAND_DISABLED');
+      if (classification.level === 'privileged' && !config.allowCatastrophic) throw new PolicyError('Privileged AppleScript shell commands require ALLOW_CATASTROPHIC=true.', 'PRIVILEGED_DISABLED');
+    }
+  }
+
+  if (meta.capability === 'process' && meta.rawProcess) {
+    const executable = path.basename(String(args.executable ?? '')).toLowerCase();
+    if (!config.allowedExecutables.has(executable)) throw new PolicyError(`Executable not in ALLOWED_EXECUTABLES: ${executable}`, 'EXECUTABLE_DENIED');
+    if (SHELL_EXECUTABLES.has(executable)) throw new PolicyError(`General-purpose shell denied from process tools: ${executable}`, 'EXECUTABLE_DENIED');
+    if (NETWORK_EXECUTABLES.has(executable) && !config.allowNetworkCommands) throw new PolicyError(`Network executable disabled: ${executable}`, 'NETWORK_COMMAND_DISABLED');
+    if (executable === 'git' && Array.isArray(args.args) && args.args[0] === 'push' && !config.allowGitPush) throw new PolicyError('git push is disabled unless ALLOW_GIT_PUSH=true.', 'REMOTE_WRITE_DISABLED');
+  }
+
+  if (meta.capability === 'ui' && meta.sideEffect) {
+    const label = `${args.name ?? ''} ${args.title ?? ''} ${args.label ?? ''}`;
+    if (HUMAN_VERIFICATION_UI.test(label)) throw new PolicyError('CAPTCHA/human-verification interaction must be completed manually.', 'HUMAN_VERIFICATION_REQUIRES_HUMAN');
+    if (config.mode === 'developer') {
+      if (!meta.allowWithoutTarget && !args.expectedApp) throw new PolicyError('Developer mode requires expectedApp for UI side effects.', 'TARGET_REQUIRED');
+      if (meta.coordinate && !config.allowCoordinateClicks) throw new PolicyError('Coordinate clicking is disabled; use semantic UI tools or enable ALLOW_COORDINATE_CLICKS.', 'COORDINATE_CLICK_DISABLED');
+      if (DANGEROUS_UI.test(label)) throw new PolicyError(`Potentially consequential UI action requires AGENT_MODE=full: ${label.trim()}`, 'FULL_MODE_REQUIRED');
+    }
+  }
+
+  if (meta.capability === 'app_manage' && meta.sideEffect) {
+    if (meta.appAction === 'update') {
+      if (config.mode !== 'full') throw new PolicyError('Application updates require AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
+      if (!config.allowAppUpdates) throw new PolicyError('Application updates are disabled unless ALLOW_APP_UPDATES=true.', 'APP_UPDATES_DISABLED');
+    }
+    if (meta.appAction === 'install') {
+      if (config.mode !== 'full') throw new PolicyError('Application installs require AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
+      if (!config.allowAppInstalls) throw new PolicyError('Application installs are disabled unless ALLOW_APP_INSTALLS=true.', 'APP_INSTALLS_DISABLED');
+      if (args.scope === 'system' && !config.allowAppInstalls) throw new PolicyError('System application installs are disabled.', 'APP_INSTALLS_DISABLED');
+    }
+  }
+
+  if (meta.capability === 'credential' && meta.sideEffect) {
+    if (config.mode !== 'full') throw new PolicyError('Credential filling requires AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
+    if (!args.expectedApp) throw new PolicyError('Credential filling requires expectedApp.', 'TARGET_REQUIRED');
+    if (BROWSER_APPS.has(String(args.expectedApp)) && !args.expectedOrigin) throw new PolicyError('Browser credential filling requires expectedOrigin so the secret cannot be pasted into a lookalike site.', 'ORIGIN_REQUIRED');
+  }
+
+  if (meta.capability === 'mail' && meta.mailAction === 'send') {
+    if (config.mode !== 'full') throw new PolicyError('Sending email requires AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
+    if (!config.allowMailSend) throw new PolicyError('Mail sending is disabled unless ALLOW_MAIL_SEND=true.', 'EXTERNAL_COMMUNICATION_DISABLED');
+  }
+
+  if (meta.capability === 'facetime' && meta.sideEffect) {
+    if (config.mode !== 'full') throw new PolicyError('FaceTime call actions require AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
+    if (!config.allowFaceTimeCalls) throw new PolicyError('FaceTime call actions are disabled unless ALLOW_FACETIME_CALLS=true.', 'EXTERNAL_COMMUNICATION_DISABLED');
+  }
+}
+
+export function policySummary(config) {
+  return {
+    mode: config.mode,
+    accessScope: config.accessScope,
+    allowedRoots: config.allowedRoots,
+    enableProcessExecution: config.enableProcessExecution,
+    enableHostShell: config.enableHostShell,
+    enableTerminalApp: config.enableTerminalApp,
+    enableScreenCapture: config.enableScreenCapture,
+    enableUiAutomation: config.enableUiAutomation,
+    enableClipboard: config.enableClipboard,
+    enableBrowserControl: config.enableBrowserControl,
+    enableFaceTime: config.enableFaceTime,
+    enableDownloads: config.enableDownloads,
+    enableAppManagement: config.enableAppManagement,
+    enableCredentialBroker: config.enableCredentialBroker,
+    enableMailAutomation: config.enableMailAutomation,
+    enableAppleScript: config.enableAppleScript,
+    allowGitPush: config.allowGitPush,
+    allowNetworkCommands: config.allowNetworkCommands,
+    allowCoordinateClicks: config.allowCoordinateClicks,
+    allowFaceTimeCalls: config.allowFaceTimeCalls,
+    allowAppUpdates: config.allowAppUpdates,
+    allowAppInstalls: config.allowAppInstalls,
+    allowUnsignedApps: config.allowUnsignedApps,
+    allowMailSend: config.allowMailSend,
+    allowInsecureHttpDownloads: config.allowInsecureHttpDownloads,
+    quarantineDownloads: config.quarantineDownloads,
+    allowCatastrophic: config.allowCatastrophic,
+    humanVerificationPolicy: 'detect-and-handoff-only; no automated CAPTCHA solving',
+    killSwitchFile: config.killSwitchFile
+  };
+}
