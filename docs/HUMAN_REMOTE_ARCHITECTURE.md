@@ -158,3 +158,73 @@ TURN is fallback transport, not video storage.
 - unattended OS-login/FileVault bypass
 - commercial TURN deployment
 - native iOS client
+
+
+## Transport security requirements
+
+v0.5 is local-first, not plaintext-first.
+
+The viewer/control connection must use an encrypted channel. Acceptable development paths include HTTPS/WSS with a locally trusted development certificate or an encrypted private network. Never send screen frames, pairing tokens, session credentials, keyboard events, or clipboard data over plain HTTP/WebSocket.
+
+Validate:
+- Host
+- Origin
+- session credential
+- session expiry
+- control-lease epoch
+
+Reject cross-origin WebSocket upgrades by default.
+
+The viewer must not persist the session credential in localStorage. Prefer an in-memory credential or a Secure/HttpOnly/SameSite session cookie where the deployment shape supports it.
+
+## Lease epoch
+
+Each control lease has a monotonically increasing `lease_epoch`.
+
+Every input event includes the epoch that authorized it.
+
+When ownership changes or a session is revoked:
+1. increment the epoch;
+2. discard all queued events from the previous epoch;
+3. send synthetic releases for held keys/buttons;
+4. only then allow the new owner to inject input.
+
+This prevents delayed AI or stale viewer input from executing after a human takeover.
+
+## Private Human transition barrier
+
+Switching to PRIVATE_HUMAN must do more than block future MCP calls.
+
+The agent must:
+- revoke AI/automation control leases;
+- invalidate queued AI input;
+- terminate AI screen/Accessibility observation streams;
+- stop delivery of new filesystem/terminal/browser/app results to AI for the private session;
+- reject new AI tool executions until the mode changes again.
+
+Long-running local processes do not need to be killed automatically, but their output must not continue streaming to AI while Private Human mode is active.
+
+## Display coordinate model
+
+For each display, report:
+- stable display identifier for the session;
+- global macOS origin in points;
+- width/height in points;
+- width/height in capture pixels;
+- backing scale factor;
+- rotation.
+
+Viewer pointer coordinates remain normalized 0..1. The native helper resolves them against the selected display metadata immediately before injection.
+
+## Disconnect hygiene
+
+On viewer disconnect, expiry, kill switch, or takeover:
+- release every held modifier key;
+- release every held mouse button;
+- clear pending text composition;
+- discard queued input;
+- end capture unless another authorized viewer still needs it.
+
+## Local visibility
+
+While a remote viewer is connected, the Mac should display an obvious local status indicator. A later native menu-bar item is preferred; the first prototype may use a persistent agent status surface, but silent capture is not an acceptable default.
