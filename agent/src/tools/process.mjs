@@ -1,0 +1,35 @@
+import path from 'node:path';
+import { assertAllowedPath } from '../path-policy.mjs';
+import { AgentError } from '../errors.mjs';
+
+export function createProcessTools(config, processManager) {
+  function validateArgs(args) {
+    if (!Array.isArray(args) || !args.every((v) => typeof v === 'string')) throw new AgentError('args must be an array of strings.', 'INVALID_ARGUMENT');
+    if (args.length > 256) throw new AgentError('Too many process arguments.', 'INVALID_ARGUMENT');
+    for (const arg of args) if (arg.includes('\u0000') || arg.length > 32_768) throw new AgentError('Invalid process argument.', 'INVALID_ARGUMENT');
+  }
+
+  async function normalize(args) {
+    validateArgs(args.args ?? []);
+    const cwd = await assertAllowedPath(args.cwd, config, { mustExist: true });
+    const executable = path.basename(String(args.executable ?? ''));
+    if (!executable) throw new AgentError('executable is required.', 'INVALID_ARGUMENT');
+    const env = args.env && typeof args.env === 'object' ? Object.fromEntries(Object.entries(args.env).filter(([k, v]) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(k) && typeof v === 'string').slice(0, 100)) : {};
+    return { executable, args: args.args ?? [], cwd, env };
+  }
+
+  return {
+    async exec(args) {
+      const normalized = await normalize(args);
+      return await processManager.exec({ ...normalized, timeoutMs: args.timeoutMs });
+    },
+    async start(args) {
+      const normalized = await normalize(args);
+      return processManager.start({ ...normalized, interactive: Boolean(args.interactive) });
+    },
+    async read(args) { return processManager.read(String(args.sessionId), { offset: Number(args.offset ?? -100), limit: Number(args.limit ?? 200) }); },
+    async input(args) { return processManager.input(String(args.sessionId), String(args.text ?? ''), { appendNewline: args.appendNewline !== false }); },
+    async terminate(args) { return processManager.terminate(String(args.sessionId), String(args.signal ?? 'SIGTERM')); },
+    async list() { return { sessions: processManager.list() }; }
+  };
+}
