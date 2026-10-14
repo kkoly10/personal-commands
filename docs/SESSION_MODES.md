@@ -85,3 +85,26 @@ Viewer must always show one of:
 - HUMAN CONTROLLING
 
 Do not rely on subtle color alone; include explicit text.
+
+
+## In-flight actions and privacy barriers
+
+A mode change creates a new policy/session epoch.
+
+Tools and input events authorized under an older epoch cannot become newly effective after the transition.
+
+For PRIVATE_HUMAN:
+- queued AI input is dropped;
+- AI screen/AX subscriptions are closed;
+- pending AI responses that would reveal newly accessed private-session data are suppressed;
+- new AI filesystem/terminal/browser/app operations are denied.
+
+This prevents the race where AI begins an operation immediately before the human turns AI access off.
+
+## Held-input cleanup
+
+The control arbiter tracks keys/buttons currently held by each controller.
+
+On lease revocation or disconnect, it must issue releases before another controller receives the lease.
+
+This is required for modifier keys such as Command/Control/Option/Shift and for drag operations.
