@@ -1,18 +1,20 @@
 import {validationExitCode} from './validation-result.mjs';
+import {validationKeychainItem} from './validation-keychain.mjs';
 import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';import {call} from './mcp-client.mjs';
 const envPath=process.env.KOMLAN_AGENT_ENV_PATH??'.env';const original=await fs.readFile(envPath,'utf8');const rows=[];const root=path.join(os.homedir(),'Documents','KomlanAgentValidation','privileged-'+Date.now());await fs.mkdir(root,{recursive:true,mode:0o700});
 async function restart(){execFileSync('/bin/launchctl',['kickstart','-k',`gui/${process.getuid()}/com.komlan.computer-agent`]);for(let i=0;i<40;i++){try{await call('system.health',{});return;}catch{await new Promise(r=>setTimeout(r,100));}}throw Error('Service failed to restart');}
 async function step(name,fn){if(process.env.KOMLAN_VALIDATION_SECTIONS && !process.env.KOMLAN_VALIDATION_SECTIONS.split(',').some(prefix=>name.startsWith(prefix)))return;try{await fn();rows.push({name,status:'pass'});console.log('PASS',name);}catch(e){rows.push({name,status:'fail',code:e.code,message:e.message});console.log('FAIL',name,e.code,e.message);}}
 const secret=crypto.randomBytes(24).toString('hex');const service='komlan-agent-validation-'+Date.now(),account=os.userInfo().username;
+const keychainItem=validationKeychainItem(service,account);
 try{
  await fs.writeFile(envPath,original.replace(/^AGENT_MODE=.*$/m,'AGENT_MODE=full').replace(/^ALLOW_FACETIME_CALLS=.*$/m,'ALLOW_FACETIME_CALLS=true'),{mode:0o600});await restart();
  await step('persistent zsh + one-shot',async()=>{
  const r=await call('terminal.exec',{cwd:root,command:'printf terminal-ok'});if(!r.rendered.includes('terminal-ok'))throw Error('No terminal output');const s=await call('terminal.start',{cwd:root});await call('terminal.input',{sessionId:s.sessionId,text:'export KOMLAN_VALIDATION=kept'});await call('terminal.input',{sessionId:s.sessionId,text:'printf "%s\\n" "$KOMLAN_VALIDATION"'});await new Promise(r=>setTimeout(r,300));if(!(await call('terminal.read',{sessionId:s.sessionId})).rendered.includes('kept'))throw Error('Session lost state');await call('terminal.terminate',{sessionId:s.sessionId});
  });
- await step('visible Terminal.app',async()=>{await call('terminal.app_run',{cwd:root,command:'printf visible-terminal-ok'});
+ await step('visible Terminal.app',async()=>{const marker=path.join(root,'visible-terminal.txt');await call('terminal.app_run',{cwd:root,command:'printf visible-terminal-ok > visible-terminal.txt'});let verified=false;for(let i=0;i<50;i++){if(await fs.readFile(marker,'utf8').catch(()=>null)==='visible-terminal-ok'){verified=true;break;}await new Promise(r=>setTimeout(r,100));}if(!verified)throw Error('Visible Terminal did not execute the marker command');
  });
  await step('Keychain secure fill/origin/clipboard/response/audit redaction',async()=>{
- execFileSync('/usr/bin/security',['add-generic-password','-a',account,'-s',service,'-w',secret,'-T','/usr/bin/security'],{stdio:['ignore','ignore','pipe']});
+ keychainItem.create(secret);
  for(const browser of (process.env.KOMLAN_VALIDATION_BROWSERS?.split(',')??['Safari','Google Chrome'])){
   await call('browser.open_url',{app:browser,url:'http://127.0.0.1:49170/form?id='+encodeURIComponent(browser)});await call('ui.focus_app',{app:browser});for(let i=0;i<30;i++){const s=await call('ui.snapshot',{expectedApp:browser,maxElements:500});if(s.elements.some(e=>(e.name||e.description)==='Focus password'))break;await new Promise(r=>setTimeout(r,100));}
   await call('ui.focus_element',{expectedApp:browser,expectedWindow:'Komlan Agent Local Validation',name:'Validation name'});
@@ -37,7 +39,7 @@ try{
   await call('ui.click_element',{expectedApp:'FaceTime',name:'Cancel'});
  });
 }finally{
- await fs.writeFile(envPath,original,{mode:0o600});await restart();execFileSync('/usr/bin/security',['delete-generic-password','-a',account,'-s',service],{stdio:'ignore'});
+ await fs.writeFile(envPath,original,{mode:0o600});await restart();keychainItem.dispose();
  await fs.writeFile('validation-artifacts/live-privileged-'+Date.now()+'.json',JSON.stringify({root,rows},null,2),{mode:0o600});console.log('Normal Developer mode restored.');
 }
 

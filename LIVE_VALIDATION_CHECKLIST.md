@@ -3,8 +3,8 @@
 The existing implementation was continued in place. This is a validation record, not a declaration that all integration work is complete. Details and remaining blockers: `agent/docs/ADVERSARIAL-REVIEW-v0.4.md` and `agent/docs/OPERATIONS-v0.4.md`.
 
 - [x] npm install creates lockfile; lockfile committed locally; fresh npm ci/bootstrap passes
-- [x] npm test passes: 62/62 on this Mac
-- [x] npm run check passes: 60 JS modules, exact dependency pins
+- [x] npm test passes: 67/67 on this Mac
+- [x] npm run check passes: 63 JS modules, exact dependency pins
 - [x] npm run self-test passes: 101 computer tools plus MCP capabilities tool
 - [x] MCP binds only to loopback; authenticated HTTP/MCP and host/origin/route defenses tested
 - [x] ACCESS_SCOPE=home reaches a newly created project
@@ -12,11 +12,11 @@ The existing implementation was continued in place. This is a validation record,
 - [x] filesystem read/write/search/move/copy/Trash work
 - [x] one-shot terminal works in temporary Full mode
 - [x] persistent zsh session works in temporary Full mode
-- [ ] visible Terminal.app: Apple Event do-script timed out; user-assisted investigation pending
+- [ ] visible Terminal.app: requested switch change awaits owner completion of macOS authentication; computer-control tool blocks that dialog
 - [x] process output/stdin/cancel works; output bounded; tracked groups terminated
 - [x] Git disposable-repo flow works; push remains disabled
 - [x] Safari original open/title/tabs/snapshot/form and secure broker tests passed
-- [ ] Safari final indexed tab switching/native keyboard/cookie download: foreground activation blocked
+- [ ] Safari final native keyboard/cookie download: current document/tab Apple Events time out; indexed tab navigation worked before that state
 - [x] Chrome open/title/tabs/snapshot/form/indexed tab switching/native keyboard/cookie download passed
 - [x] Screen Recording screenshot works from installed service
 - [x] Accessibility semantic inspect/focus/set field works; native keyboard tested in Chrome
@@ -27,11 +27,11 @@ The existing implementation was continued in place. This is a validation record,
 - [x] app inventory/update discovery works
 - [x] authorized Homebrew gh update 2.98.0 → 2.102.0; disposable direct-bundle rollback tested
 - [x] system FaceTime signature/Gatekeeper assessment passes
-- [ ] System Settings several panes + semantic clicks: foreground activation pending
+- [ ] System Settings final agent semantic selections: Appearance open/inspect and CUA Privacy/Automation navigation pass; leave permission pane open for owner
 - [x] Mail visible draft + attachment works
 - [x] authorized self-test mail + attachment sent; targeted Sent and Inbox checks confirmed receipt (including final send-result check)
-- [x] FaceTime status/prepare-only + wrong-target refusal passed before foreground issue; native adapter implemented
-- [ ] authorized FaceTime outgoing/end: no call placed because expected foreground context could not be acquired
+- [x] FaceTime status/prepare-only + wrong-target refusal pass; activation and native phone-chip parsing fixed
+- [x] authorized FaceTime outgoing/end: exact recipient verified; live End pressed; subsequent status has only New
 - [ ] FaceTime incoming answer/decline: requires owner's call from another device
 - [x] Finder reveal/archive/volumes work; disposable mounted DMG safely ejected
 - [x] storage/battery/audio queries and macOS update discovery pass

@@ -152,8 +152,8 @@ HTTP is loopback-only (`127.0.0.1:8790`) and requires the Keychain-backed Bearer
 
 On macOS 26.3.1 / Apple Silicon, October 14, 2026:
 
-- **62/62 automated tests pass**, including native wrong-app refusal on this Mac.
-- Syntax/dependency check passes across **60 JavaScript modules**; npm audit reports zero findings.
+- **67/67 automated tests pass**, including native wrong-app refusal on this Mac.
+- Syntax/dependency check passes across **63 JavaScript modules**; npm audit reports zero findings.
 - Self-test passes; **101 computer tools plus capabilities** are registered.
 - Installed authenticated MCP integration: core live checklist **13/13** passes.
 - Safari and Chrome secure Keychain fill, origin refusal, clipboard preservation, and response/audit redaction passed. Independent DOM hashes confirmed exact insertion.
@@ -161,6 +161,8 @@ On macOS 26.3.1 / Apple Silicon, October 14, 2026:
 - Real direct-download cancellation and restart recovery, disposable DMG eject, Gatekeeper inspection, Mail draft/attachment, authorized self-email delivery, and authorized Homebrew GitHub CLI update passed.
 - Synthetic verification pause/resume passed. No real CAPTCHA was solved or exercised.
 
-Installation validation is **not complete**: visible Terminal.app timed out, app activation is currently refusing to move focus away from Chrome, the authorized live FaceTime call has therefore not been placed, Settings semantic navigation and the final Safari flow remain pending. Codex's MCP configuration is enabled, but this conversation has not loaded the custom tools. Actual reboot/login persistence and incoming FaceTime answer/decline need a human-assisted session.
+The authorized outgoing FaceTime test passed: exact recipient verified, live End control used, then status returned to New with no active call. Launch Services opening fixed foreground activation, and native phone-chip parsing handles identical formatted/raw addresses while rejecting mixed addresses. Native builds now carry source/binary hashes; checks, installation, and runtime refuse stale helpers.
+
+Installation validation is **not complete**: node → Terminal was off. Its requested switch change opened macOS authentication, which the computer-control tool refuses to access; the owner must complete that dialog before visible Terminal can be verified. Safari's document/tab Apple Events currently time out despite its Automation permission being on; normal quit/reopen was attempted. Appearance opening/inspection and CUA Privacy/Automation navigation passed, but the final agent Settings selection checks are pending while the required permission pane is left open. Codex's MCP configuration is enabled, but this conversation has not loaded the custom tools. Actual reboot/login persistence and incoming FaceTime answer/decline need a human-assisted session.
 
 See `docs/ADVERSARIAL-REVIEW-v0.4.md` and `docs/OPERATIONS-v0.4.md`.

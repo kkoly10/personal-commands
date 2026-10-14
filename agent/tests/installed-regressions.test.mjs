@@ -1,6 +1,8 @@
 import {validationExitCode} from '../scripts/validation-result.mjs';
+import {validationKeychainItem} from '../scripts/validation-keychain.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';
-import {tempConfig} from './helpers.mjs';import {DownloadManager} from '../src/download-manager.mjs';import {authorize} from '../src/policy.mjs';import {IdempotencyStore} from '../src/idempotency.mjs';import {loadConfig} from '../src/config.mjs';
+import {tempConfig} from './helpers.mjs';import {DownloadManager} from '../src/download-manager.mjs';import {authorize} from '../src/policy.mjs';import {IdempotencyStore} from '../src/idempotency.mjs';import {assertNativeBuild,recordNativeBuild} from '../src/native-build-state.mjs';
+import {loadConfig} from '../src/config.mjs';
 import {createFilesystemTools} from '../src/tools/filesystem.mjs';
 import {parseTabs} from '../src/tools/browser.mjs';
 import {nativeUI} from '../src/native-ui.mjs';import {recipientMatches,createFaceTimeTools} from '../src/tools/facetime.mjs';import {sanitizeAuditArgs} from '../src/audit.mjs';
@@ -27,3 +29,9 @@ test('concurrent filesystem writes without overwrite publish exactly one complet
 test('config rejects a symlinked state directory and canonicalizes its parent',async()=>{const c=await tempConfig(),link=path.join(c.__root,'state-link'),parentLink=path.join(c.__root,'parent-link');await fs.symlink(c.stateDir,link);await fs.symlink(c.__root,parentLink);const saved={AGENT_STATE_DIR:process.env.AGENT_STATE_DIR,LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE:process.env.LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE};try{process.env.LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE='';process.env.AGENT_STATE_DIR=link;await assert.rejects(loadConfig(),e=>e.code==='CONFIG_INVALID');process.env.AGENT_STATE_DIR=path.join(parentLink,'.state');const config=await loadConfig();assert.equal(config.stateDir,c.stateDir);assert.deepEqual(config.protectedRoots,[c.stateDir]);}finally{for(const [k,v] of Object.entries(saved)){if(v===undefined)delete process.env[k];else process.env[k]=v;}}});
 
 test('live validation reports failures through a nonzero command exit code',()=>{assert.equal(validationExitCode([{status:'pass'}]),0);assert.equal(validationExitCode([{status:'pass'},{status:'fail'}]),1);assert.equal(validationExitCode([]),0);});
+
+test('filtered live validators remove only the Keychain item they created',()=>{const calls=[],item=validationKeychainItem('disposable','owner',(...args)=>calls.push(args));item.dispose();assert.equal(calls.length,0);item.create('test-only');item.dispose();item.dispose();assert.equal(calls.length,2);assert.equal(calls[0][1][0],'add-generic-password');assert.equal(calls[1][1][0],'delete-generic-password');});
+
+test('a failed validation Keychain creation does not authorize deletion',()=>{const calls=[],item=validationKeychainItem('disposable','owner',(...args)=>{calls.push(args);throw Error('creation failed');});assert.throws(()=>item.create('test-only'));item.dispose();assert.equal(calls.length,1);});
+
+test('native source and binary drift are rejected instead of testing a stale helper',async()=>{const c=await tempConfig(),root=c.__root;await fs.mkdir(path.join(root,'native'));await fs.mkdir(path.join(root,'bin'));await fs.writeFile(path.join(root,'native/Accessibility.swift'),'mock source');await fs.writeFile(path.join(root,'bin/komlan-ax'),'mock binary');await assert.rejects(assertNativeBuild(root),e=>e.code==='NATIVE_BUILD_STALE');await recordNativeBuild(root);await assertNativeBuild(root);await fs.appendFile(path.join(root,'native/Accessibility.swift'),' changed');await assert.rejects(assertNativeBuild(root),e=>e.code==='NATIVE_BUILD_STALE');await recordNativeBuild(root);await fs.appendFile(path.join(root,'bin/komlan-ax'),' changed');await assert.rejects(assertNativeBuild(root),e=>e.code==='NATIVE_BUILD_STALE');});

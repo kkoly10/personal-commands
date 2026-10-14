@@ -8,9 +8,9 @@ export function normalizeTarget(raw) {
  throw new AgentError('Target must be a complete phone number or email address.','FACETIME_TARGET_INVALID');
 }
 export function recipientMatches(snapshot,target) {
- const recipients=snapshot.elements.filter(e=>e.role==='AXPopUpButton').map(e=>e.description||e.name).filter(Boolean);
+ const recipients=snapshot.elements.filter(e=>e.role==='AXPopUpButton'&&(e.description||e.name)!=='call-options-dropdown').map(e=>e.description||e.name).filter(Boolean);
  if(recipients.length!==1)return false;
- try{return normalizeTarget(recipients[0].replace(/, Not registered$/,''))===normalizeTarget(target);}catch{return false;}
+ try{const parts=recipients[0].replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/, Not registered$/,'').split(',').map(s=>s.trim());return parts.length>0&&parts.every(part=>normalizeTarget(part)===normalizeTarget(target));}catch{return false;}
 }
 export function createFaceTimeTools(config, injected={}) {
  const mac=createMacTools(config);
@@ -27,8 +27,8 @@ export function createFaceTimeTools(config, injected={}) {
  async function status(){try{const s=await inspect();return{available:true,window:s.window,controls:s.elements.filter(e=>e.role==='AXButton'&&['New','FaceTime','Accept','Answer','Decline','End','End Call','Leave','Cancel'].includes(e.name||e.description)).map(e=>({name:e.name||e.description,enabled:e.enabled})),prepared:Boolean(pending&&Date.now()-pending.at<120000)};}catch(e){if(e.code==='APP_NOT_RUNNING')return{available:false,reason:e.code};throw e;}}
  async function prepareCall({target}) {
   const normalized=normalizeTarget(target);pending=null;
-  await adapter.focus();let s=await inspect();
-  if(s.elements.some(e=>e.role==='AXPopUpButton'))throw new PolicyError('Existing recipient must be cleared manually before preparing another call.','FACETIME_STALE_UI');
+  await adapter.focus();let s=await settle(s=>s.elements.some(e=>e.role==='AXTextField'||e.role==='AXPopUpButton'||(e.role==='AXButton'&&(e.name||e.description)==='New')));
+  if(s.elements.some(e=>e.role==='AXPopUpButton'&&(e.description||e.name)!=='call-options-dropdown'))throw new PolicyError('Existing recipient must be cleared manually before preparing another call.','FACETIME_STALE_UI');
   if(!s.elements.some(e=>e.role==='AXTextField')) {await adapter.press('New');s=await settle(s=>s.elements.filter(e=>e.role==='AXTextField').length===1);}
   if(s.elements.filter(e=>e.role==='AXTextField').length!==1)throw new AgentError('A unique FaceTime recipient field was not found.','CONTROL_AMBIGUOUS');
   await adapter.set(String(target).trim());await adapter.commit();s=await settle(s=>recipientMatches(s,normalized));
@@ -38,6 +38,7 @@ export function createFaceTimeTools(config, injected={}) {
  async function confirmCall({target}) {
   const normalized=normalizeTarget(target);
   if(!pending||pending.target!==normalized||Date.now()-pending.at>120000)throw new PolicyError('No current preparation for this exact target.','FACETIME_NOT_PREPARED');
+  pending=null; // Consume before asynchronous inspection; concurrent confirm must not dial twice.
   const s=await inspect();
   if(!recipientMatches(s,normalized))throw new PolicyError('FaceTime recipient changed.','FACETIME_TARGET_MISMATCH');
   const call=s.elements.filter(e=>e.role==='AXButton'&&(e.name==='FaceTime'||e.description==='FaceTime')&&e.enabled!==false);

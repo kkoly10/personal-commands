@@ -29,4 +29,4 @@ The exact Accessibility labels for Accept/Decline/End/Call can vary by macOS ver
 
 ## Installed validation status — October 14, 2026
 
-Prepare-only and wrong-target refusal passed on the Mac. The authorized outgoing test was blocked before dialing because foreground activation failed. Outgoing/end and incoming answer/decline remain unverified; consult `FACETIME-HANDOFF.md` and `ADVERSARIAL-REVIEW-v0.4.md`.
+Prepare-only and wrong-target refusal passed on the Mac. The authorized outgoing/end test passed after fixing activation and phone-chip parsing. Status confirmed the call ended. Incoming answer/decline remain unverified; consult `FACETIME-HANDOFF.md` and `ADVERSARIAL-REVIEW-v0.4.md`.

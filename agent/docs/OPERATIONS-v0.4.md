@@ -7,7 +7,7 @@
 - Service: `~/Library/LaunchAgents/com.komlan.computer-agent.plist`, label `com.komlan.computer-agent`.
 - State: private `~/.komlan-agent` directory (mode 700); audit/idempotency/validation state are local.
 - Installed `.env`: mode 600, preserved when reinstalling from the checkout.
-- Native helper: compiled Swift `bin/komlan-ax`, ignored in Git, built using Xcode command-line tools.
+- Native helper: source/binary-hash-verified compiled Swift `bin/komlan-ax`, ignored in Git, built using Xcode command-line tools.
 - HTTP endpoint: `http://127.0.0.1:8790/mcp`. Authenticated health endpoint: `/health`.
 - Auth: generic Keychain item service `komlan-computer-agent-mcp`, account equal to the local macOS username. Neither `.env` nor Codex config contains the token.
 
@@ -20,7 +20,7 @@ zsh scripts/bootstrap-macos.sh
 zsh scripts/install-launchagent.sh
 ```
 
-Bootstrap performs `npm ci --ignore-scripts` when the lockfile exists, provisions/preserves the local MCP token, builds the helper, and runs all automated checks. Install updates the stable copy and restarts the user service. Dependencies and compiled helper need to be available before installation.
+Native builds are atomic and produce an ignored manifest. Check/install/runtime reject a missing or stale source/binary manifest. Bootstrap performs `npm ci --ignore-scripts` when the lockfile exists, provisions/preserves the local MCP token, builds the helper, and runs all automated checks. Install updates the stable copy and restarts the user service. Dependencies and compiled helper need to be available before installation.
 
 Do not run a second HTTP instance on port 8790 while the LaunchAgent is active. `npm run mcp:stdio` is available for clients using direct subprocess transport.
 
@@ -68,7 +68,7 @@ If a tool reports `ACCESSIBILITY_REQUIRED`, `NATIVE_HELPER_TIMEOUT`, an Automati
 
 The broker checks actual foreground context. `TARGET_MISMATCH` means no sensitive input/call was performed. Have the owner foreground the expected app and retry after inspecting state. A context failure does not establish that the Mac is locked.
 
-`terminal.app_run` timed out on this Mac; the visible Terminal integration remains pending user-assisted investigation. CUA's Terminal restriction was not bypassed.
+`terminal.app_run` timed out on this Mac. Direct inspection found node → Terminal off. The owner explicitly authorized enabling it; clicking the switch opened macOS authentication. CUA refused access to the authentication service, so the password was not entered. The owner must finish the displayed dialog; the permission is not yet confirmed. Safari is on but its document Apple Events currently time out, even after a normal quit/reopen attempt. CUA's Terminal restriction was not bypassed.
 
 ## Connect Codex
 

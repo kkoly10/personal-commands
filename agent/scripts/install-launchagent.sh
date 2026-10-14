@@ -4,6 +4,7 @@ ROOT="${0:A:h:h}"
 cd "$ROOT"
 [[ -f .env ]] || { echo "Missing .env. Run bootstrap-macos.sh first." >&2; exit 1; }
 NODE=$(command -v node)
+"$NODE" scripts/check-native-build.mjs
 INSTALL_ROOT="${KOMLAN_AGENT_INSTALL_DIR:-$HOME/Library/Application Support/KomlanComputerAgent}"
 LABEL="com.komlan.computer-agent"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"

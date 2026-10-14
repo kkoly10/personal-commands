@@ -67,6 +67,7 @@ export function createMacTools(config) {
 
   async function focusApp(args) {
     requireMac();
+    await execFile('/usr/bin/open',['-a',String(args.app)]);
     const app = appleQuote(args.app);
     await osascript(`tell application "${app}" to activate`);
     await nativeUI({action:'focus_app',app:args.app,killSwitchFile:config.killSwitchFile});

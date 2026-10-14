@@ -67,7 +67,8 @@ func browserOrigin(_ app: String) throws -> String {
 }
 
 func normalizedRecipient(_ raw: String) -> String {
-    let s=raw.replacingOccurrences(of: ", Not registered", with: "").trimmingCharacters(in:.whitespacesAndNewlines)
+    let clean=raw.unicodeScalars.filter { ![0x200e,0x200f,0x202a,0x202b,0x202c,0x202d,0x202e,0x2066,0x2067,0x2068,0x2069].contains(Int($0.value)) }.map(String.init).joined()
+    let s=clean.replacingOccurrences(of: ", Not registered", with: "").trimmingCharacters(in:.whitespacesAndNewlines)
     if s.contains("@") {return s.lowercased()}
     if s.range(of:"^[+0-9 ()-]+$",options:.regularExpression) != nil {return s.filter {$0.isNumber}}
     return s.lowercased()
@@ -168,21 +169,35 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
         return ["filled":true,"valueVerified":text(reFocus,kAXValueAttribute)==secret,"clipboardRestored":true,"clipboardTouched":false]
     }
     let name = req["name"] as? String ?? "", role = req["role"] as? String ?? "AXButton"
-    let matches = elems.filter { text($0,kAXRoleAttribute) == role && (text($0,kAXTitleAttribute) == name || text($0,kAXDescriptionAttribute) == name || text($0,kAXIdentifierAttribute) == name) }
+    let matches = elems.filter { text($0,kAXRoleAttribute) == role && (text($0,kAXTitleAttribute) == name || text($0,kAXDescriptionAttribute) == name || text($0,kAXIdentifierAttribute) == name || (role=="AXStaticText" && text($0,kAXValueAttribute)==name)) }
     guard matches.count == 1 else { try fail(matches.isEmpty ? "CONTROL_MISSING" : "CONTROL_AMBIGUOUS", "Expected exactly one matching control.") }
     let control = matches[0]
     guard attr(control,kAXEnabledAttribute) as? Bool ?? true else { try fail("CONTROL_DISABLED", "Control is disabled.") }
     let (_,_,reWindow) = try context(req)
     guard CFEqual(reWindow,window) else { try fail("TARGET_CHANGED", "Window changed before action.") }
     if let target = req["visibleTarget"] as? String {
-        let recipients = elems.filter { text($0,kAXRoleAttribute) == "AXPopUpButton" }.map { text($0,kAXDescriptionAttribute) }
-        guard recipients.count == 1, normalizedRecipient(recipients[0]) == normalizedRecipient(target) else { try fail("FACETIME_TARGET_MISMATCH", "Prepared recipient is not the exact requested target.") }
+        let recipients = elems.filter { text($0,kAXRoleAttribute) == "AXPopUpButton" && text($0,kAXDescriptionAttribute) != "call-options-dropdown" }.map { text($0,kAXDescriptionAttribute) }
+        guard recipients.count == 1, recipients[0].replacingOccurrences(of: ", Not registered", with: "").components(separatedBy:",").allSatisfy({ normalizedRecipient($0) == normalizedRecipient(target) }) else { try fail("FACETIME_TARGET_MISMATCH", "Prepared recipient is not the exact requested target.") }
     }
     try checkKill(req)
-    let result: AXError
+    var result: AXError
     if action == "focus" {result=AXUIElementSetAttributeValue(control,kAXFocusedAttribute as CFString,kCFBooleanTrue)}
     else if action == "set_text" { result = AXUIElementSetAttributeValue(control,kAXValueAttribute as CFString,(req["text"] as? String ?? "") as CFString) }
     else { result = AXUIElementPerformAction(control,kAXPressAction as CFString) }
+    if action=="press",result == .actionUnsupported,role=="AXStaticText" {
+        var parent=element(control,kAXParentAttribute)
+        for _ in 0..<6 {
+            guard let row=parent else {break}
+            if text(row,kAXRoleAttribute)=="AXRow" {
+                let (_,_,currentWindow)=try context(req)
+                guard CFEqual(currentWindow,window) else {try fail("TARGET_CHANGED","Window changed before row selection.")}
+                try checkKill(req)
+                result=AXUIElementSetAttributeValue(row,kAXSelectedAttribute as CFString,kCFBooleanTrue)
+                break
+            }
+            parent=element(row,kAXParentAttribute)
+        }
+    }
     guard result == .success else { try fail("AX_ACTION_FAILED", "Accessibility action failed (\(result.rawValue)).") }
     RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.2))
     return ["acted":true,"app":app.localizedName ?? ""]
