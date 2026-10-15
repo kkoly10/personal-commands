@@ -3,7 +3,7 @@
   "$id": "https://personalcommands.local/schema/session-v1.json",
   "title": "Personal Commands Remote Session",
   "type": "object",
-  "required": ["protocol_version", "session_id", "mode", "control_owner", "created_at", "expires_at"],
+  "required": ["protocol_version", "session_id", "mode", "control_owner", "lease_epoch", "created_at", "expires_at"],
   "properties": {
     "protocol_version": { "const": 1 },
     "session_id": { "type": "string", "minLength": 16 },
@@ -14,6 +14,8 @@
     "control_owner": {
       "enum": ["none", "human", "ai", "automation"]
     },
+    "lease_epoch": { "type": "integer", "minimum": 1 },
+    "privacy_epoch": { "type": "integer", "minimum": 0 },
     "display_id": { "type": ["string", "null"] },
     "human_scopes": {
       "type": "array",
