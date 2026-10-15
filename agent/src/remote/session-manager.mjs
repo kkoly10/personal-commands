@@ -24,6 +24,7 @@ export class RemoteSessionManager {
     this.onPrivateBarrier = onPrivateBarrier;
     this.pairings = new Map();
     this.sessions = new Map();
+    this.privacyEpoch = 0;
   }
 
   _mode(value) {
@@ -79,7 +80,8 @@ export class RemoteSessionManager {
     this.sessions.set(sessionId, session);
 
     if (mode === 'PRIVATE_HUMAN') {
-      try { await this.onPrivateBarrier({ sessionId, leaseEpoch: session.leaseEpoch, reason: 'pairing' }); }
+      this.privacyEpoch += 1;
+      try { await this.onPrivateBarrier({ sessionId, leaseEpoch: session.leaseEpoch, privacyEpoch: this.privacyEpoch, reason: 'pairing' }); }
       catch (error) {
         // Fail closed: the private session remains active even if cleanup of older AI work reports an error.
         session.barrierWarning = error?.code ?? 'PRIVATE_BARRIER_ERROR';
@@ -127,7 +129,8 @@ export class RemoteSessionManager {
     if (nextMode === 'PRIVATE_HUMAN') {
       session.aiScopes = new Set();
       session.controlOwner = 'human';
-      try { await this.onPrivateBarrier({ sessionId, leaseEpoch: session.leaseEpoch, reason: 'mode-change' }); }
+      this.privacyEpoch += 1;
+      try { await this.onPrivateBarrier({ sessionId, leaseEpoch: session.leaseEpoch, privacyEpoch: this.privacyEpoch, reason: 'mode-change' }); }
       catch (error) { session.barrierWarning = error?.code ?? 'PRIVATE_BARRIER_ERROR'; }
     } else {
       session.aiScopes = new Set(aiScopes.map(String));
@@ -172,6 +175,12 @@ export class RemoteSessionManager {
     return [...this.sessions.values()].some((session) => session.mode === 'PRIVATE_HUMAN');
   }
 
+  _blockedAiSurface(meta = {}) {
+    if (meta.sideEffect) return true;
+    const capability = String(meta.capability ?? '');
+    return PRIVATE_BLOCKED_CAPABILITIES.has(capability);
+  }
+
   assertAiToolAllowed(meta = {}) {
     if (!this.privateHumanActive()) return;
     if (meta.sideEffect) throw new PolicyError('Private Human mode is active. AI side effects are disabled.', 'PRIVATE_HUMAN_ACTIVE');
@@ -179,5 +188,21 @@ export class RemoteSessionManager {
     if (PRIVATE_BLOCKED_CAPABILITIES.has(capability)) {
       throw new PolicyError('Private Human mode blocks AI access to this computer surface.', 'PRIVATE_HUMAN_ACTIVE');
     }
+  }
+
+  beginAiOperation(meta = {}) {
+    this.assertAiToolAllowed(meta);
+    return { privacyEpoch: this.privacyEpoch, blockedSurface: this._blockedAiSurface(meta) };
+  }
+
+  assertAiCompletionAllowed(operation) {
+    if (!operation?.blockedSurface) return;
+    if (operation.privacyEpoch !== this.privacyEpoch || this.privateHumanActive()) {
+      throw new PolicyError('AI operation crossed a Private Human privacy barrier; its result is suppressed.', 'PRIVATE_HUMAN_TRANSITION');
+    }
+  }
+
+  endAiOperation() {
+    // Reserved for future per-operation cancellation accounting. Result barriers are epoch based.
   }
 }
