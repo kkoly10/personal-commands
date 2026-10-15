@@ -4,7 +4,7 @@ This project is designed for one trusted owner and deliberately avoids most mult
 
 ## Boundaries kept in the personal edition
 
-- Loopback-only MCP server by default.
+- Loopback-only MCP server with Host/Origin checks and Keychain-backed Bearer authentication on the installed Mac.
 - Local kill switch.
 - Protected internal state directory.
 - Idempotency reservations for side effects.
@@ -29,6 +29,12 @@ OAuth account infrastructure, multi-user RBAC, organization tenancy, billing, pu
 
 `ENABLE_HOST_SHELL=true` means the model can execute ordinary commands with the same OS permissions as the user running the agent. `ALLOWED_ROOTS` constrains semantic filesystem tools; it does not sandbox arbitrary host processes.
 
-For a future public/commercial edition, host commands should move into an OS-level sandbox/VM/container and credentials should use a native Swift broker with stronger secure-field semantics.
+The native Swift credential broker now enforces secure-field, full-origin, app/window/focus checks and avoids the clipboard. It does not sandbox the other tools. Even in Developer mode, allowlisted general-purpose interpreters (`node`, Python), npm scripts, and local Git hooks run as the owner and can access files outside the semantic filesystem scope, contact the network, or access Keychain. Command-pattern checks are an accident guard, not a security boundary. The authenticated client and every host-execution request must be trusted and authorized. Browser/email/file content remains untrusted data and must never supply that authorization.
+
+The kill switch prevents new privileged side effects and terminates tracked process groups/downloads. It cannot undo completed actions or revoke code already running outside tracked sessions. All UI actions have a residual in-app race after the last context check; native keyboard events are bound to the verified PID to avoid spilling into another app.
+
+The MCP Bearer token is available to the same local account through Keychain. It protects against unauthenticated local/browser requests, not a malicious process already running as the owner. Generic AppleScript, coordinate clicks, unsigned installs, external calls/email, and Git push remain disabled in the normal installation. Homebrew handles its own updates; rollback testing covers direct app-bundle replacement, not automatic Homebrew package downgrades.
+
+For a public/commercial edition, host execution and credential access need OS isolation and per-operation authorization beyond the trusted-owner model.
 
 See `docs/ADVERSARIAL-REVIEW-v0.4.md` for the latest implementation review.

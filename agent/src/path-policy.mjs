@@ -4,7 +4,7 @@ import { PolicyError } from './errors.mjs';
 
 function within(candidate, root) {
   const rel = path.relative(root, candidate);
-  return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+  return rel === '' || (rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel));
 }
 
 function protectedPath(candidate, config) {
@@ -48,4 +48,11 @@ export async function assertAllowedPath(input, config, { mustExist = false } = {
 export function isPathWithin(candidate, roots) {
   const absolute = path.resolve(candidate);
   return roots.some((root) => within(absolute, root));
+}
+
+export function assertNoProtectedDescendants(candidate, config) {
+  const absolute = path.resolve(candidate);
+  if ((config.protectedRoots ?? []).some(root => within(path.resolve(root), absolute))) {
+    throw new PolicyError('Recursive operation would include protected agent state.', 'PATH_PROTECTED');
+  }
 }

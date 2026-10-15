@@ -2,8 +2,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
-import { assertAllowedPath } from '../path-policy.mjs';
+import { assertAllowedPath, assertNoProtectedDescendants } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
+import {validateZip} from '../zip-validation.mjs';
 
 async function execFile(executable,args,{timeoutMs=30000,allowFailure=false}={}){return await new Promise((resolve,reject)=>{const c=spawn(executable,args,{shell:false,stdio:['ignore','pipe','pipe']});let o='',e='';const t=setTimeout(()=>c.kill('SIGTERM'),timeoutMs);c.stdout.on('data',d=>o+=d.toString());c.stderr.on('data',d=>e+=d.toString());c.on('error',reject);c.on('close',code=>{clearTimeout(t);(code===0||allowFailure)?resolve({stdout:o,stderr:e,code}):reject(new AgentError(e.trim()||`${executable} exited ${code}`,'SYSTEM_COMMAND_FAILED'));});});}
 
@@ -24,20 +25,20 @@ const PANES={
   updates:'x-apple.systempreferences:com.apple.Software-Update-Settings.extension'
 };
 
-export function createExtendedSystemTools(config){
+export function createExtendedSystemTools(config, {notificationRunner=execFile}={}){
   function requireMac(){if(process.platform!=='darwin')throw new AgentError('This tool currently requires macOS.','MACOS_REQUIRED');}
   async function settingsOpen(args={}){requireMac();const pane=String(args.pane??'').toLowerCase();if(pane&&PANES[pane]){const r=await execFile('/usr/bin/open',[PANES[pane]],{allowFailure:true});if(r.code!==0)await execFile('/usr/bin/open',['-a','System Settings']);}else await execFile('/usr/bin/open',['-a','System Settings']);return{opened:true,pane:pane||null,knownPane:Boolean(PANES[pane])};}
   async function storage(){requireMac();const r=await execFile('/bin/df',['-k','/']);const lines=r.stdout.trim().split(/\r?\n/);const p=lines.at(-1)?.trim().split(/\s+/)??[];return{filesystem:p[0]??null,totalBytes:Number(p[1]??0)*1024,usedBytes:Number(p[2]??0)*1024,availableBytes:Number(p[3]??0)*1024,capacity:p[4]??null,mount:p[8]??p.at(-1)??'/'};}
   async function battery(){requireMac();const r=await execFile('/usr/bin/pmset',['-g','batt'],{allowFailure:true});return{raw:r.stdout.trim()||r.stderr.trim()};}
   async function volume(){requireMac();const r=await execFile('/usr/bin/osascript',['-e','get volume settings']);return{raw:r.stdout.trim()};}
   async function setVolume(args){requireMac();const n=Math.max(0,Math.min(Number(args.percent),100));await execFile('/usr/bin/osascript',['-e',`set volume output volume ${Math.round(n)}`]);return{percent:Math.round(n)};}
-  async function notify(args){requireMac();const title=String(args.title??'Komlan Agent').replace(/"/g,'\\"');const message=String(args.message??'').replace(/"/g,'\\"');await execFile('/usr/bin/osascript',['-e',`display notification "${message}" with title "${title}"`]);return{shown:true};}
+  async function notify(args){requireMac();const quote=v=>String(v).replace(/\\/g,'\\\\').replace(/"/g,'\\"');const title=quote(args.title??'Komlan Agent');const message=quote(args.message??'');await notificationRunner('/usr/bin/osascript',['-e',`display notification "${message}" with title "${title}"`]);return{requested:true,deliveryVerified:false};}
   async function updateCheck(){requireMac();const r=await execFile('/usr/sbin/softwareupdate',['-l'],{timeoutMs:180000,allowFailure:true});return{code:r.code,output:(r.stdout+r.stderr).trim().slice(-20000)};}
   async function volumes(){requireMac();let entries=[];try{entries=await fs.readdir('/Volumes',{withFileTypes:true});}catch{}return{volumes:entries.filter(e=>e.isDirectory()).map(e=>({name:e.name,path:path.join('/Volumes',e.name)}))};}
   async function ejectVolume(args){requireMac();const requested=path.resolve(String(args.path));let target;try{target=await fs.realpath(requested);}catch{throw new AgentError('Mounted volume path not found.','PATH_NOT_FOUND');}const volumesRoot=await fs.realpath('/Volumes').catch(()=>'/Volumes');const rel=path.relative(volumesRoot,target);if(!rel||rel.startsWith('..')||path.isAbsolute(rel))throw new AgentError('Only direct mounted volumes under /Volumes can be ejected.','INVALID_ARGUMENT');if(rel.includes(path.sep))throw new AgentError('Eject target must be a volume root, not a path inside a volume.','INVALID_ARGUMENT');const r=await execFile('/usr/sbin/diskutil',['eject',target],{timeoutMs:60000});return{ejected:true,path:target,output:r.stdout.trim()};}
   async function reveal(args){requireMac();const target=await assertAllowedPath(args.path,config,{mustExist:true});await execFile('/usr/bin/open',['-R',target]);return{revealed:true,path:target};}
-  async function compress(args){requireMac();const source=await assertAllowedPath(args.source,config,{mustExist:true});const destination=await assertAllowedPath(args.destination,config,{mustExist:false});if(!destination.toLowerCase().endsWith('.zip'))throw new AgentError('Archive destination must end in .zip.','INVALID_ARGUMENT');await fs.mkdir(path.dirname(destination),{recursive:true});await execFile('/usr/bin/ditto',['-c','-k','--sequesterRsrc','--keepParent',source,destination],{timeoutMs:10*60_000});return{compressed:true,source,destination};}
-  async function extract(args){requireMac();const source=await assertAllowedPath(args.source,config,{mustExist:true});const destination=await assertAllowedPath(args.destination,config,{mustExist:false});await fs.mkdir(destination,{recursive:true});await execFile('/usr/bin/ditto',['-x','-k',source,destination],{timeoutMs:10*60_000});return{extracted:true,source,destination};}
+  async function compress(args){requireMac();const source=await assertAllowedPath(args.source,config,{mustExist:true});const destination=await assertAllowedPath(args.destination,config,{mustExist:false});if(!destination.toLowerCase().endsWith('.zip'))throw new AgentError('Archive destination must end in .zip.','INVALID_ARGUMENT');await fs.mkdir(path.dirname(destination),{recursive:true});assertNoProtectedDescendants(source,config);await execFile('/usr/bin/ditto',['-c','-k','--sequesterRsrc',...((await fs.stat(source)).isDirectory()?['--keepParent']:[]),source,destination],{timeoutMs:10*60_000});return{compressed:true,source,destination};}
+  async function extract(args){requireMac();const source=await assertAllowedPath(args.source,config,{mustExist:true});const destination=await assertAllowedPath(args.destination,config,{mustExist:false});await validateZip(source,destination,config);await fs.mkdir(destination,{recursive:true});await execFile('/usr/bin/ditto',['-x','-k',source,destination],{timeoutMs:10*60_000});return{extracted:true,source,destination};}
   async function openDownloads(){requireMac();const p=path.join(os.homedir(),'Downloads');await execFile('/usr/bin/open',[p]);return{opened:true,path:p};}
   return{settingsOpen,storage,battery,volume,setVolume,notify,updateCheck,volumes,ejectVolume,reveal,compress,extract,openDownloads};
 }

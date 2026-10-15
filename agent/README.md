@@ -18,7 +18,7 @@ The local agent state directory (`~/.komlan-agent`) remains protected from norma
 
 ## Capability map
 
-v0.4 registers **98 MCP computer tools**. Major families include:
+v0.4 registers **101 computer tools** (plus `agent.capabilities`). Major families include:
 
 - Filesystem: list, info, read, multi-read, search, write, append, mkdir, move, copy, Trash, exact replacement.
 - Git: status, diff, log, branch, add, commit, branch switch, optional push.
@@ -46,11 +46,11 @@ Key behavior:
 - HTTPS-only by default.
 - Optional expected SHA-256.
 - Per-download and global size bounds.
-- Writes to a temporary partial file and atomically replaces the destination only after completion.
+- Writes to a temporary partial file and publishes the destination only after completion and quarantine tagging. Without `overwrite`, atomic exclusive publication preserves any file created concurrently.
 - Persistent download state under the protected agent state directory.
 - Interrupted downloads are reported as interrupted after an agent restart rather than falsely reported as active.
 - macOS quarantine metadata is applied by default so Gatekeeper still participates in downloaded software checks.
-- Signed URLs are stripped of query/fragment data before audit logging.
+- Signed URLs are stripped of query/fragment data in replies, persisted job state, and audit logging. Interrupted partial files can be cancelled after a restart.
 
 Browser-authenticated downloads remain possible through Safari/Chrome UI control when a direct URL cannot be used.
 
@@ -68,11 +68,11 @@ Unsigned or Gatekeeper-rejected apps are denied unless `ALLOW_UNSIGNED_APPS=true
 
 ## Credentials
 
-`credential.fill_keychain` retrieves a macOS Keychain secret locally and pastes it into the currently focused field without returning the secret through MCP.
+`credential.fill_keychain` uses the compiled Mac-local Swift broker to obtain a secret through the local Keychain CLI and set the focused **secure password field** through Accessibility. It returns no password and never touches the clipboard.
 
-For browsers, `expectedOrigin` is mandatory. The agent verifies the browser origin before retrieving the secret and verifies it again immediately before paste. It also verifies the frontmost application/window. Clipboard contents are restored after the local paste.
+For browsers, `expectedOrigin` is mandatory. The native helper derives the origin from Accessibility, checks it before obtaining the secret and again before insertion, and rechecks app, window, and focused-field identity. Use `ui.focus_element` first when browser focus is ambiguous. Secure values are always redacted in snapshots, including when `includeValues=true`.
 
-The model can therefore request “log in to this site using my saved account” without receiving the password itself.
+Some browser password fields hide their AX value, so `valueVerified=false` does not mean insertion failed. The Mac validation used a private local form to independently compare the inserted test password's SHA-256. Real login completion must still be observed separately. Keychain may require human approval; no permission prompt is circumvented.
 
 ## Apple Mail
 
@@ -110,81 +110,59 @@ FaceTime remains available through explicit semantic controls. Call side effects
 
 ## CAPTCHA / hCaptcha / reCAPTCHA
 
-The agent does not solve or bypass human-verification challenges. It detects common CAPTCHA/hCaptcha/reCAPTCHA/Turnstile states, pauses browser automation, foregrounds the workflow for the user, and resumes after the challenge is completed manually.
+The agent does not solve or bypass human-verification challenges. It detects common CAPTCHA/hCaptcha/reCAPTCHA/Turnstile states, pauses browser automation, requires the user to foreground and complete the workflow, and resumes after the challenge is completed manually.
 
 ## Recommended personal configuration
 
-The provided `.env.example` is tuned for the requested private whole-laptop use case. It enables broad functionality while keeping known catastrophic shell patterns and unsigned app installation disabled.
-
-Important defaults:
+The provided `.env.example` starts in Developer mode. Full mode and the relevant local flag are both required for raw terminal commands, credentials, calls, email sending, app updates, and app installation. These flags do not substitute for the owner's authorization.
 
 ```env
 ACCESS_SCOPE=home
-AGENT_MODE=full
-ENABLE_HOST_SHELL=true
-ENABLE_UI_AUTOMATION=true
-ENABLE_BROWSER_CONTROL=true
-ENABLE_DOWNLOADS=true
-ENABLE_APP_MANAGEMENT=true
-ENABLE_CREDENTIAL_BROKER=true
-ENABLE_MAIL_AUTOMATION=true
-ALLOW_APP_UPDATES=true
-ALLOW_APP_INSTALLS=true
-ALLOW_MAIL_SEND=true
+AGENT_MODE=developer
+ALLOW_COORDINATE_CLICKS=false
+ENABLE_APPLESCRIPT=false
+ALLOW_GIT_PUSH=false
+ALLOW_FACETIME_CALLS=false
+ALLOW_APP_UPDATES=false
+ALLOW_APP_INSTALLS=false
+ALLOW_MAIL_SEND=false
 ALLOW_UNSIGNED_APPS=false
 QUARANTINE_DOWNLOADS=true
 ALLOW_CATASTROPHIC=false
+LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE=komlan-computer-agent-mcp
 ```
 
 ## Install on the Mac
 
-When Remote Desktop Commander access returns:
+Continue this checkout in `agent/`:
 
 ```bash
-unzip komlan-computer-agent-personal-v0.4.zip
-cd komlan-computer-agent-personal-v0.4
-cp .env.example .env
-npm install
-npm test
-npm run check
-npm run self-test
-```
-
-Then grant macOS permissions and run:
-
-```bash
+zsh scripts/bootstrap-macos.sh
+# Review the local .env, then validate interactive startup:
 npm run mcp:http
+# Stop interactive startup before installing the persistent service:
+zsh scripts/install-launchagent.sh
 ```
 
-or:
+Bootstrap uses the lockfile, provisions a local Keychain token, compiles the native Accessibility helper with Xcode command-line tools, and runs tests/check/self-test. It does not grant macOS permissions. Install copies the agent into `~/Library/Application Support/KomlanComputerAgent` and installs `com.komlan.computer-agent` in the user's LaunchAgents. The installed `.env` is preserved on subsequent installs.
 
-```bash
-npm run mcp:stdio
-```
-
-The HTTP server remains loopback-only by default (`127.0.0.1:8790`).
+HTTP is loopback-only (`127.0.0.1:8790`) and requires the Keychain-backed Bearer token for health and MCP requests. Host and Origin validation are also enforced. Never print the token or run `scripts/mcp-auth-header.mjs` into chat/terminal output: that helper is solely for the authenticated MCP client's private pipe.
 
 ## Current verification
 
-Verified in the development container:
+On macOS 26.3.1 / Apple Silicon, October 14, 2026:
 
-- **36/36 automated tests pass**
-- static/syntax check passes across **42 JavaScript modules**
-- self-test passes
-- **98 registered computer tools**
-- top-level dependencies remain exactly pinned
+- **69/69 automated tests pass**, including native wrong-app refusal on this Mac.
+- Syntax/dependency check passes across **65 JavaScript modules**; npm audit reports zero findings.
+- Self-test passes; **101 computer tools plus capabilities** are registered.
+- Installed authenticated MCP integration: core live checklist **13/13** passes.
+- Safari and Chrome secure Keychain fill, origin refusal, clipboard preservation, and response/audit redaction passed. Independent DOM hashes confirmed exact insertion.
+- Chrome tab switching, navigation, native keyboard input, and browser-cookie download passed.
+- Real direct-download cancellation and restart recovery, disposable DMG eject, Gatekeeper inspection, Mail draft/attachment, authorized self-email delivery, and authorized Homebrew GitHub CLI update passed.
+- Synthetic verification pause/resume passed. No real CAPTCHA was solved or exercised.
 
-Still requires real-Mac validation:
+The authorized outgoing FaceTime test passed: exact recipient verified, live End control used, then status returned to New with no active call. Launch Services opening fixed foreground activation, and native phone-chip parsing handles identical formatted/raw addresses while rejecting mixed addresses. Native builds now carry source/binary hashes; checks, installation, and runtime refuse stale helpers.
 
-- Accessibility hierarchy and UI element names
-- Screen Recording permissions
-- Safari/Chrome Apple Events and origin detection
-- Keychain paste behavior against real login forms
-- Apple Mail recipient/attachment automation
-- FaceTime labels and call controls
-- DMG/PKG installation against actual apps
-- Homebrew/App Store update behavior on the target Mac
-- System Settings pane URLs across the installed macOS version
-- secure MCP connection from the chosen OpenAI client
+Installation validation is **not complete**. Terminal permission is now on and a visible Terminal command was verified by its output file. Safari and Chrome final input/download checks and actual Settings sidebar navigation pass; the owner confirmed notification visibility. Codex's MCP configuration is enabled, but this conversation has not loaded the custom tools. Actual reboot/login persistence and incoming FaceTime answer/decline need a human-assisted session.
 
 See `docs/ADVERSARIAL-REVIEW-v0.4.md` and `docs/OPERATIONS-v0.4.md`.

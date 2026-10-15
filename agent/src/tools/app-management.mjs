@@ -4,6 +4,7 @@ import os from 'node:os';
 import { spawn } from 'node:child_process';
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
+import { validateZip } from '../zip-validation.mjs';
 
 async function execFile(executable, args, { timeoutMs = 120000, allowFailure = false, noBrewAutoUpdate = false } = {}) {
   return await new Promise((resolve, reject) => {
@@ -88,7 +89,7 @@ async function assessApp(appPath) {
   };
 }
 
-async function copyAppWithRollback(source, destination, config) {
+export async function copyAppWithRollback(source, destination, config) {
   const backup = `${destination}.komlan-backup-${Date.now()}`;
   const hadExisting = await exists(destination);
   if (hadExisting) await fs.rename(destination, backup);
@@ -102,7 +103,10 @@ async function copyAppWithRollback(source, destination, config) {
     return { destination, updatedExisting: hadExisting, assessment };
   } catch (e) {
     await fs.rm(destination, { recursive: true, force: true }).catch(() => {});
-    if (hadExisting) await fs.rename(backup, destination).catch(() => {});
+    if (hadExisting) {
+      try { await fs.rename(backup,destination); }
+      catch { throw new AgentError('App rollback failed. Existing app backup is preserved for recovery.', 'APP_ROLLBACK_FAILED', {backup,destination}); }
+    }
     throw e;
   }
 }
@@ -214,6 +218,7 @@ export function createAppManagementTools(config) {
       else if (ext === '.zip') {
         const extract = path.join(temp, 'extract');
         await fs.mkdir(extract, { recursive: true });
+        await validateZip(source,extract,{...config,allowedRoots:[await fs.realpath(temp)],protectedRoots:[]});
         await execFile('/usr/bin/ditto', ['-x', '-k', source, extract], { timeoutMs: 10 * 60_000 });
         const apps = await findAppsRecursive(extract);
         if (apps.length !== 1 && !args.appName) throw new AgentError(`Expected exactly one app in ZIP, found ${apps.length}; provide appName to disambiguate.`, 'APP_AMBIGUOUS');

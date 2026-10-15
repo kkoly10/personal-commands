@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {assertNativeBuild} from '../src/native-build-state.mjs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -28,4 +29,5 @@ if (!/^ACCESS_SCOPE=(home|custom|full_disk)$/m.test(envExample)) throw new Error
 if (!/^ALLOWED_ROOTS=/m.test(envExample)) throw new Error('.env.example must document optional ALLOWED_ROOTS.');
 if (!/^ALLOW_CATASTROPHIC=false$/m.test(envExample)) throw new Error('.env.example must keep catastrophic commands disabled by default.');
 
+if(process.platform==='darwin')await assertNativeBuild(root);
 console.log(`check ok: ${files.length} JavaScript modules; dependencies exactly pinned`);

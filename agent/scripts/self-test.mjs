@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { AgentRuntime } from '../src/runtime.mjs';
 
-const root = await fs.mkdtemp(path.join(os.tmpdir(), 'komlan-agent-self-test-'));
+const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'komlan-agent-self-test-')));
 const stateDir = path.join(root, '.state');
 await fs.mkdir(stateDir, { recursive: true });
 const config = {

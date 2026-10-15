@@ -1,7 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { assertAllowedPath } from '../path-policy.mjs';
+import {randomUUID} from 'node:crypto';
+import { assertAllowedPath, assertNoProtectedDescendants } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
+import {nativeUI} from '../native-ui.mjs';
 import { truncateUtf8 } from '../utils.mjs';
 
 function lineSlice(text, offset = 0, length = 1000) {
@@ -23,6 +25,7 @@ export function createFilesystemTools(config) {
       for (const entry of entries) {
         if (results.length >= limit) break;
         const full = path.join(current, entry.name);
+        try { await assertAllowedPath(full, config, {mustExist:true}); } catch { continue; }
         const st = await fs.lstat(full).catch(() => null);
         results.push({ path: full, relativePath: path.relative(dir, full) || '.', type: entry.isDirectory() ? 'directory' : entry.isSymbolicLink() ? 'symlink' : 'file', size: st?.size ?? null, modifiedAt: st?.mtime?.toISOString?.() ?? null });
         if (entry.isDirectory()) await walk(full, level + 1);
@@ -68,11 +71,15 @@ export function createFilesystemTools(config) {
     const exists = await fs.access(target).then(() => true).catch(() => false);
     if (exists && !args.overwrite) throw new AgentError('Target exists. Set overwrite=true explicitly.', 'TARGET_EXISTS');
     await fs.mkdir(path.dirname(target), { recursive: true });
-    const temp = path.join(path.dirname(target), `.${path.basename(target)}.${process.pid}.${Date.now()}.tmp`);
+    const temp = path.join(path.dirname(target), `.${path.basename(target)}.${randomUUID()}.tmp`);
     const priorMode = exists ? ((await fs.stat(target)).mode & 0o777) : 0o600;
-    await fs.writeFile(temp, content, { encoding: 'utf8', mode: priorMode });
-    await fs.chmod(temp, priorMode).catch(() => {});
-    await fs.rename(temp, target);
+    try {
+      await fs.writeFile(temp, content, { encoding: 'utf8', mode: priorMode,flag:'wx' });
+      await fs.chmod(temp, priorMode).catch(() => {});
+      await assertAllowedPath(target,config,{mustExist:false});
+      if(args.overwrite)await fs.rename(temp,target);
+      else {await fs.link(temp,target);await fs.unlink(temp);}
+    } finally {await fs.rm(temp,{force:true}).catch(()=>{});}
     return { path: target, bytes: Buffer.byteLength(content), overwritten: exists, atomic: true };
   }
 
@@ -93,11 +100,12 @@ export function createFilesystemTools(config) {
 
   async function move(args) {
     const source = await assertAllowedPath(args.source, config, { mustExist: true });
+    assertNoProtectedDescendants(source, config);
     const destination = await assertAllowedPath(args.destination, config, { mustExist: false });
     const exists = await fs.access(destination).then(() => true).catch(() => false);
     if (exists && !args.overwrite) throw new AgentError('Destination exists. Set overwrite=true explicitly.', 'TARGET_EXISTS');
     if (exists && config.mode !== 'full') throw new AgentError('Overwriting an existing move destination requires AGENT_MODE=full. Use a new destination in developer mode.', 'FULL_MODE_REQUIRED');
-    if (exists) await fs.rm(destination, { recursive: true, force: true });
+    if (exists) { assertNoProtectedDescendants(destination, config); await fs.rm(destination, { recursive: true, force: true }); }
     await fs.mkdir(path.dirname(destination), { recursive: true });
     await fs.rename(source, destination);
     return { source, destination, moved: true };
@@ -105,10 +113,12 @@ export function createFilesystemTools(config) {
 
   async function copy(args) {
     const source = await assertAllowedPath(args.source, config, { mustExist: true });
+    assertNoProtectedDescendants(source, config);
     const destination = await assertAllowedPath(args.destination, config, { mustExist: false });
     const exists = await fs.access(destination).then(() => true).catch(() => false);
     if (exists && !args.overwrite) throw new AgentError('Destination exists. Set overwrite=true explicitly.', 'TARGET_EXISTS');
     await fs.mkdir(path.dirname(destination), { recursive: true });
+    assertNoProtectedDescendants(destination, config);
     await fs.cp(source, destination, { recursive: true, force: Boolean(args.overwrite), errorOnExist: !args.overwrite });
     return { source, destination, copied: true };
   }
@@ -150,6 +160,7 @@ export function createFilesystemTools(config) {
         if (results.length >= maxResults || filesScanned >= config.searchMaxFiles) break;
         if ((entry.name.startsWith('.') || ['node_modules', '.git', '.next', 'dist', 'build'].includes(entry.name)) && args.includeGenerated !== true) continue;
         const full = path.join(current, entry.name);
+        try { await assertAllowedPath(full, config, {mustExist:true}); } catch { continue; }
         if (entry.isDirectory()) { queue.push(full); continue; }
         if (!entry.isFile()) continue;
         filesScanned++;
@@ -176,16 +187,9 @@ export function createFilesystemTools(config) {
 
   async function trash(args) {
     const target = await assertAllowedPath(args.path, config, { mustExist: true });
+    assertNoProtectedDescendants(target, config);
     if (process.platform !== 'darwin') throw new AgentError('filesystem.trash currently requires macOS.', 'MACOS_REQUIRED');
-    const { spawn } = await import('node:child_process');
-    const quoted = target.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-    await new Promise((resolve, reject) => {
-      const child = spawn('/usr/bin/osascript', ['-e', `tell application "Finder" to delete POSIX file "${quoted}"`], { shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
-      let err = '';
-      child.stderr.on('data', (d) => { err += d.toString(); });
-      child.on('error', reject);
-      child.on('close', (code) => code === 0 ? resolve() : reject(new AgentError(err.trim() || `Finder delete exited ${code}`, 'TRASH_FAILED')));
-    });
+    await nativeUI({action:'trash',path:target,killSwitchFile:config.killSwitchFile});
     return { path: target, movedToTrash: true };
   }
 

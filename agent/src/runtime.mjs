@@ -1,7 +1,7 @@
 import { performance } from 'node:perf_hooks';
 import { ProcessManager } from './process-manager.mjs';
 import { buildRegistry } from './registry.mjs';
-import { authorize } from './policy.mjs';
+import { authorize, killSwitchActive } from './policy.mjs';
 import { writeAudit, sanitizeAuditArgs } from './audit.mjs';
 import { IdempotencyStore } from './idempotency.mjs';
 import { AgentError } from './errors.mjs';
@@ -18,7 +18,18 @@ export class AgentRuntime {
     this.idempotency = new IdempotencyStore(config);
   }
 
-  async init() { await this.idempotency.init(); return this; }
+  async init() {
+    await this.idempotency.init();
+    this.killWatcher=setInterval(async()=>{
+      if(this.checkingKill)return;this.checkingKill=true;
+      try { if(await killSwitchActive(this.config)) {
+        this.processManager.stopAll('SIGKILL');
+        const jobs=await this.registry.get('download.list').handler({});
+        for(const job of jobs.downloads??[])if(job.status==='running')await this.registry.get('download.cancel').handler({id:job.id});
+      }} catch { /* Retry the emergency monitor on its next bounded tick. */ } finally {this.checkingKill=false;}
+    },100);this.killWatcher.unref();return this;
+  }
+  close(){clearInterval(this.killWatcher);this.processManager.stopAll();}
 
   listTools() {
     return [...this.registry.values()].map(({ name, description, meta, inputSchema }) => ({ name, description, annotations: meta.annotations, inputSchema }));
@@ -31,10 +42,12 @@ export class AgentRuntime {
     let ok = false;
     let result;
     let error;
+    let reserved = false;
     try {
       await authorize(this.config, tool.meta, args);
       if (tool.meta.sideEffect) {
         const reservation = await this.idempotency.reserve(toolName, args);
+        reserved = reservation.reserved;
         if (reservation.replay != null) {
           ok = true;
           result = typeof reservation.replay === 'object' && reservation.replay !== null
@@ -49,11 +62,11 @@ export class AgentRuntime {
       return result;
     } catch (e) {
       error = publicError(e);
-      if (tool.meta.sideEffect) await this.idempotency.fail(toolName, args, e).catch(() => {});
+      if (reserved) await this.idempotency.fail(toolName, args, e).catch(() => {});
       throw e;
     } finally {
       const durationMs = Math.round(performance.now() - started);
-      await writeAudit(this.config, { tool: toolName, args: sanitizeAuditArgs(toolName, args), ok, ...(error ? { error } : {}), durationMs }).catch(() => {});
+      await writeAudit(this.config, { tool: toolName, args: sanitizeAuditArgs(toolName, args), ok, ...(error ? { error: {code:error.code, name:error.name} } : {}), durationMs }).catch(() => {});
     }
   }
 }
