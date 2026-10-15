@@ -243,32 +243,36 @@ ChatGPT attempted multiple Personal Commands calls. The connector returned:
 
 This blocks live full-stack testing until the Mac is reachable again.
 
-Interpretation:
-- the Secure MCP Tunnel worked earlier, so this is an availability/recovery problem rather than initial setup;
-- LaunchAgent KeepAlive alone is insufficient as proof of unattended availability;
-- likely classes include Mac sleep/network suspension, stuck tunnel process, or login/session lifecycle;
-- Personal Assistant 1.0 cannot claim reliable remote operation until this is reproduced and classified.
+Interpretation after Codex local investigation:
+- the Mac was awake and plugged in;
+- the local Personal Commands agent was healthy;
+- the most recent sleep event did not line up with the outage;
+- the remote failure therefore should **not** be attributed to Mac sleep;
+- Codex observed repeated OpenAI tunnel-service 503/504 responses and timeouts after restarting the tunnel;
+- the failure class is currently **remote tunnel/control-plane availability**, not local-agent availability;
+- Personal Assistant 1.0 cannot claim reliable remote operation while ChatGPT has only one remote transport path.
 
-Required follow-up when Mac reconnects:
-1. record whether Mac was asleep, lid-closed, logged out, rebooted, or simply idle;
-2. inspect LaunchAgent state and tunnel logs;
-3. verify local MCP health;
-4. verify tunnel-client process;
-5. run doctor/readyz;
-6. test controlled tunnel kill/restart;
-7. test Wi-Fi disconnect/reconnect;
-8. test sleep/wake;
-9. test lid-close behavior where physically appropriate;
-10. test logout/login and reboot.
+Required follow-up:
+1. preserve the local evidence proving Mac/agent health during remote failure;
+2. distinguish OpenAI control-plane 503/504 from local MCP 5xx using tunnel-client diagnostics;
+3. record Retry-After, error code/source, tunnel-client version, request IDs and timestamps without logging secrets;
+4. run doctor/readyz while the outage is occurring;
+5. verify whether tunnel-client continues polling/backoff correctly;
+6. test recovery when the OpenAI tunnel service returns;
+7. separately test Wi-Fi reconnect, sleep/wake, logout/login and reboot so those failure classes are not conflated;
+8. design a second remote-control path so a third-party tunnel outage does not make the personal assistant unreachable.
 
-### New P0 feature — Always Available
+### New P0 feature — Transport resilience
 
-Add a personal setting for users who require remote availability:
-- **Normal power behavior**: agent follows macOS sleep policy;
-- **Always Available while plugged in**: keep system/network agent available while allowing display sleep;
-- optional battery threshold / auto-disable;
-- visible status showing whether the Mac is currently expected to remain reachable;
-- watchdog restarts a hung tunnel/local MCP process;
-- clear explanation that a fully sleeping/offline Mac cannot accept cloud commands until macOS/network connectivity resumes.
+A watchdog is useful for local process failures, but it cannot repair an upstream tunnel-service outage.
 
-Do not silently disable normal sleep or drain a laptop battery.
+Personal Assistant 1.0 should therefore have:
+- **primary path:** OpenAI Secure MCP Tunnel for ChatGPT integration;
+- **secondary path:** an independent Personal Commands relay/remote channel that the Mac connects to outbound;
+- automatic health classification: Mac offline vs local MCP down vs tunnel-client down vs upstream control plane unavailable;
+- exponential backoff with jitter and Retry-After support where the transport exposes it;
+- visible connection state and last successful command time;
+- automatic failover where the client supports both paths;
+- no public inbound Mac port.
+
+Power-management tests remain necessary, but "Always Available while plugged in" is a separate feature, not the root cause of this incident.
