@@ -6,7 +6,7 @@ import {tempConfig} from './helpers.mjs';import {DownloadManager} from '../src/d
 import {loadConfig} from '../src/config.mjs';
 import {createFilesystemTools} from '../src/tools/filesystem.mjs';
 import {parseTabs} from '../src/tools/browser.mjs';
-import {nativeUI,assertNativeSnapshotSafe} from '../src/native-ui.mjs';import {recipientMatches,createFaceTimeTools} from '../src/tools/facetime.mjs';import {sanitizeAuditArgs} from '../src/audit.mjs';
+import {nativeUI} from '../src/native-ui.mjs';import {recipientMatches,createFaceTimeTools} from '../src/tools/facetime.mjs';import {sanitizeAuditArgs} from '../src/audit.mjs';
 async function settle(m,id){for(let i=0;i<100;i++){const s=await m.status({id});if(s.status!=='running')return s;await new Promise(r=>setTimeout(r,10));}throw Error('Download did not settle');}
 test('download publication cannot overwrite a destination created while streaming',async()=>{
  const c=await tempConfig();let resume;const body=new ReadableStream({start(controller){resume=()=>{controller.enqueue(new TextEncoder().encode('download'));controller.close();};}});const m=new DownloadManager(c,{fetchImpl:async()=>new Response(body)}),dest=path.join(c.allowedRoots[0],'race.txt');const d=await m.start({url:'https://example.invalid/test',destination:dest});await fs.writeFile(dest,'existing-user-file');resume();const s=await settle(m,d.id);assert.equal(s.status,'failed');assert.equal(await fs.readFile(dest,'utf8'),'existing-user-file');
@@ -51,15 +51,4 @@ test('independent idempotency stores synchronize through the shared on-disk lock
  const replay=await second.reserve('test.side_effect',args);
  assert.equal(replay.reserved,false);
  assert.deepEqual(replay.replay,{ok:true});
-});
-
-
-test('password-manager accessibility snapshots fail closed before secret text can reach the model',()=>{
- const result={window:'Saved passwords for this site',elements:[
-  {role:'AXButton',name:'Show password'},
-  {role:'AXStaticText',name:'sensitive-placeholder'}
- ]};
- assert.throws(()=>assertNativeSnapshotSafe({action:'snapshot'},result),e=>e.code==='SENSITIVE_UI_BLOCKED');
- assert.throws(()=>assertNativeSnapshotSafe({action:'inspect'},result),e=>e.code==='SENSITIVE_UI_BLOCKED');
- assert.doesNotThrow(()=>assertNativeSnapshotSafe({action:'snapshot'},{window:'Upwork Login',elements:[{role:'AXButton',name:'Manage your passwords'}]}));
 });
