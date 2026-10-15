@@ -177,22 +177,34 @@ Prefer native browser/platform flow. Detect passkey prompt and hand off. If cros
 ### macOS administrator / LocalAuthentication prompts
 Use native LocalAuthentication/Apple Watch where supported for Personal Commands' own approvals. Never fake or inject Touch ID.
 
-## Temporary Full mode
+## Persistent Full mode
 
-Full mode should become authenticated, time-bounded, and reversible.
+Full mode is a normal owner-selected operating profile for trusted development machines. It is **not time-limited by default**.
 
-Proposed command:
-- authorization.request_elevation
+The owner authenticates when enabling Full mode and may choose to keep it enabled until explicitly changed. This avoids interrupting long full-stack, infrastructure, debugging, terminal, Git, browser, and application-management workflows.
+
+Proposed commands:
+- authorization.enable_full
+- authorization.disable_full
+- authorization.full_status
 
 Properties:
-- default 5 minutes, maximum 15 minutes for personal use
-- authenticated locally or through strong Personal Commands remote approval
-- optional capability subset
-- automatically reverts to Developer
-- catastrophic actions remain disabled unless separately and locally authorized
-- all outstanding elevation tokens invalidated by kill switch, Private Human, logout/reboot, or manual revoke
+- owner-authenticated transition into Full;
+- persists until the owner disables it, unless a configured safety event revokes it;
+- survives ordinary agent/tunnel restarts when the owner selected "remember on this device";
+- may optionally be session-only for users who prefer that;
+- Private Human immediately blocks AI regardless of Full-mode state;
+- kill switch immediately blocks side effects regardless of Full-mode state;
+- catastrophic/system-root actions remain separately disabled unless explicitly enabled;
+- sensitive categories can remain individually gated even while Full is active.
 
-The agent must never permanently self-edit AGENT_MODE to Full simply because the AI asks.
+Recommended commercial default for developer customers:
+- Full allows normal development work: filesystem, terminal/shell, package managers, local processes, browser/app automation, local Git, and optionally Git push.
+- One-time scoped approval remains for actions whose consequence is external or identity-bearing: sending communications, placing calls, payments/purchases, credential disclosure/export, account/security changes, destructive production operations, and other policy-selected categories.
+
+Full mode is therefore a persistent **trust profile**, not a blanket removal of all safety boundaries.
+
+The agent must never silently self-enable Full mode. The transition must originate from an owner-authenticated control, local or remote.
 
 ## First validation
 
@@ -207,4 +219,4 @@ The agent must never permanently self-edit AGENT_MODE to Full simply because the
 9. Confirm unrelated dangerous actions remain blocked.
 10. Repeat adversarial pass.
 
-Only after scoped approvals pass should temporary Full-mode elevation be implemented and tested.
+After scoped approvals pass, implement and test persistent owner-authenticated Full mode with an optional session-only preference.
