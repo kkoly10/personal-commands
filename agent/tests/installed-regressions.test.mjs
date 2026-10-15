@@ -1,5 +1,6 @@
 import {validationExitCode} from '../scripts/validation-result.mjs';
 import {validationKeychainItem} from '../scripts/validation-keychain.mjs';
+import {createExtendedSystemTools} from '../src/tools/system-extended.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';
 import {tempConfig} from './helpers.mjs';import {DownloadManager} from '../src/download-manager.mjs';import {authorize} from '../src/policy.mjs';import {IdempotencyStore} from '../src/idempotency.mjs';import {assertNativeBuild,recordNativeBuild} from '../src/native-build-state.mjs';
 import {loadConfig} from '../src/config.mjs';
@@ -33,5 +34,7 @@ test('live validation reports failures through a nonzero command exit code',()=>
 test('filtered live validators remove only the Keychain item they created',()=>{const calls=[],item=validationKeychainItem('disposable','owner',(...args)=>calls.push(args));item.dispose();assert.equal(calls.length,0);item.create('test-only');item.dispose();item.dispose();assert.equal(calls.length,2);assert.equal(calls[0][1][0],'add-generic-password');assert.equal(calls[1][1][0],'delete-generic-password');});
 
 test('a failed validation Keychain creation does not authorize deletion',()=>{const calls=[],item=validationKeychainItem('disposable','owner',(...args)=>{calls.push(args);throw Error('creation failed');});assert.throws(()=>item.create('test-only'));item.dispose();assert.equal(calls.length,1);});
+
+test('notification acceptance does not claim visible delivery',{skip:process.platform!=='darwin'},async()=>{const calls=[],tools=createExtendedSystemTools({}, {notificationRunner:async(...args)=>calls.push(args)});const result=await tools.notify({title:'Local validation',message:'A test message'});assert.deepEqual(result,{requested:true,deliveryVerified:false});assert.equal(calls[0][0],'/usr/bin/osascript');assert.match(calls[0][1][1],/^display notification/);});
 
 test('native source and binary drift are rejected instead of testing a stale helper',async()=>{const c=await tempConfig(),root=c.__root;await fs.mkdir(path.join(root,'native'));await fs.mkdir(path.join(root,'bin'));await fs.writeFile(path.join(root,'native/Accessibility.swift'),'mock source');await fs.writeFile(path.join(root,'bin/komlan-ax'),'mock binary');await assert.rejects(assertNativeBuild(root),e=>e.code==='NATIVE_BUILD_STALE');await recordNativeBuild(root);await assertNativeBuild(root);await fs.appendFile(path.join(root,'native/Accessibility.swift'),' changed');await assert.rejects(assertNativeBuild(root),e=>e.code==='NATIVE_BUILD_STALE');await recordNativeBuild(root);await fs.appendFile(path.join(root,'bin/komlan-ax'),' changed');await assert.rejects(assertNativeBuild(root),e=>e.code==='NATIVE_BUILD_STALE');});

@@ -183,20 +183,34 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
     var result: AXError
     if action == "focus" {result=AXUIElementSetAttributeValue(control,kAXFocusedAttribute as CFString,kCFBooleanTrue)}
     else if action == "set_text" { result = AXUIElementSetAttributeValue(control,kAXValueAttribute as CFString,(req["text"] as? String ?? "") as CFString) }
+    else if action=="press",role=="AXStaticText" {result = .actionUnsupported}
     else { result = AXUIElementPerformAction(control,kAXPressAction as CFString) }
-    if action=="press",result == .actionUnsupported,role=="AXStaticText" {
+    // Some SwiftUI static labels report AXPress success without doing anything.
+    // Route row labels to their enclosing row's exposed default action instead.
+    if action=="press",role=="AXStaticText" {
         var parent=element(control,kAXParentAttribute)
+        var rowFound=false
         for _ in 0..<6 {
             guard let row=parent else {break}
             if text(row,kAXRoleAttribute)=="AXRow" {
+                rowFound=true
                 let (_,_,currentWindow)=try context(req)
                 guard CFEqual(currentWindow,window) else {try fail("TARGET_CHANGED","Window changed before row selection.")}
                 try checkKill(req)
-                result=AXUIElementSetAttributeValue(row,kAXSelectedAttribute as CFString,kCFBooleanTrue)
+                var actions:CFArray?
+                AXUIElementCopyActionNames(row,&actions)
+                if let outline=element(row,kAXParentAttribute),text(outline,kAXRoleAttribute)=="AXOutline" {
+                    result=AXUIElementSetAttributeValue(outline,kAXSelectedRowsAttribute as CFString,[row] as CFArray)
+                } else if (actions as? [String] ?? []).contains("AXShowDefaultUI") {
+                    result=AXUIElementPerformAction(row,"AXShowDefaultUI" as CFString)
+                } else {
+                    result=AXUIElementSetAttributeValue(row,kAXSelectedAttribute as CFString,kCFBooleanTrue)
+                }
                 break
             }
             parent=element(row,kAXParentAttribute)
         }
+        if !rowFound {result=AXUIElementPerformAction(control,kAXPressAction as CFString)}
     }
     guard result == .success else { try fail("AX_ACTION_FAILED", "Accessibility action failed (\(result.rawValue)).") }
     RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.2))

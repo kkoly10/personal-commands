@@ -68,7 +68,7 @@ If a tool reports `ACCESSIBILITY_REQUIRED`, `NATIVE_HELPER_TIMEOUT`, an Automati
 
 The broker checks actual foreground context. `TARGET_MISMATCH` means no sensitive input/call was performed. Have the owner foreground the expected app and retry after inspecting state. A context failure does not establish that the Mac is locked.
 
-`terminal.app_run` timed out on this Mac. Direct inspection found node → Terminal off. The owner explicitly authorized enabling it; clicking the switch opened macOS authentication. CUA refused access to the authentication service, so the password was not entered. The owner must finish the displayed dialog; the permission is not yet confirmed. Safari is on but its document Apple Events currently time out, even after a normal quit/reopen attempt. CUA's Terminal restriction was not bypassed.
+`terminal.app_run` now passes on this Mac. node → Terminal is on; the live validator verified an actual command's output file and restored Developer mode. A leftover macOS authentication dialog was dismissed; no password entry was needed. CUA's Terminal UI restriction was not bypassed. Safari and Chrome metadata/navigation, native input, session-cookie downloads, and actual Settings sidebar selections now pass. The owner confirmed the local notification appeared. `system.notify` reports request acceptance and does not automatically assert visible delivery.
 
 ## Connect Codex
 
