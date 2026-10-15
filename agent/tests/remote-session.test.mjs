@@ -36,9 +36,9 @@ test('Private Human is an AI access barrier and invokes cleanup',async()=>{
  assert.equal(privateState.controlOwner,'human');
  assert.deepEqual(privateState.aiScopes,[]);
  assert.equal(barriers.length,1);
- assert.throws(()=>sessions.assertAiToolAllowed({capability:'filesystem',sideEffect:false}),e=>e.code==='PRIVATE_HUMAN_ACTIVE');
- assert.throws(()=>sessions.assertAiToolAllowed({capability:'system',sideEffect:true}),e=>e.code==='PRIVATE_HUMAN_ACTIVE');
- assert.doesNotThrow(()=>sessions.assertAiToolAllowed({capability:'system',sideEffect:false}));
+ assert.throws(()=>sessions.assertAiToolAllowed('filesystem.read'),e=>e.code==='PRIVATE_HUMAN_ACTIVE');
+ assert.throws(()=>sessions.assertAiToolAllowed('system.volumes'),e=>e.code==='PRIVATE_HUMAN_ACTIVE');
+ assert.doesNotThrow(()=>sessions.assertAiToolAllowed('system.health'));
 });
 
 test('expired pairing tokens fail closed',async()=>{
@@ -55,7 +55,7 @@ test('AI results that cross into Private Human mode are suppressed',async()=>{
  const sessions=new RemoteSessionManager({onPrivateBarrier:async(event)=>barriers.push(event)});
  const pairing=sessions.createPairing({mode:'HUMAN_WITH_AI'});
  const created=await sessions.redeemPairing({pairingToken:pairing.pairingToken});
- const operation=sessions.beginAiOperation({capability:'filesystem',sideEffect:false});
+ const operation=sessions.beginAiOperation('filesystem.read',{capability:'filesystem',sideEffect:false});
  await sessions.setMode({sessionId:created.sessionId,sessionCredential:created.sessionCredential,mode:'PRIVATE_HUMAN'});
  assert.equal(barriers.length,1);
  assert.throws(()=>sessions.assertAiCompletionAllowed(operation),e=>e.code==='PRIVATE_HUMAN_TRANSITION');
@@ -65,7 +65,15 @@ test('non-sensitive system status may finish across a privacy transition',async(
  const sessions=new RemoteSessionManager();
  const pairing=sessions.createPairing({mode:'HUMAN_WITH_AI'});
  const created=await sessions.redeemPairing({pairingToken:pairing.pairingToken});
- const operation=sessions.beginAiOperation({capability:'system',sideEffect:false});
+ const operation=sessions.beginAiOperation('system.health',{capability:'system',sideEffect:false});
  await sessions.setMode({sessionId:created.sessionId,sessionCredential:created.sessionCredential,mode:'PRIVATE_HUMAN'});
  assert.doesNotThrow(()=>sessions.assertAiCompletionAllowed(operation));
+});
+
+
+test('unknown AI scopes are rejected before they can become future permissions',async()=>{
+ const sessions=new RemoteSessionManager();
+ const pairing=sessions.createPairing({mode:'HUMAN_WITH_AI'});
+ const created=await sessions.redeemPairing({pairingToken:pairing.pairingToken});
+ await assert.rejects(sessions.setMode({sessionId:created.sessionId,sessionCredential:created.sessionCredential,mode:'HUMAN_WITH_AI',aiScopes:['input','future-superuser']}),e=>e.code==='REMOTE_SCOPE_INVALID');
 });
