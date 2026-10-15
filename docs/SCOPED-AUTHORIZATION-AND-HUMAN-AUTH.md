@@ -114,17 +114,27 @@ The action must fail if:
 - the kill switch became active;
 - the device/session changed when session binding is required.
 
-## Local authentication
+## Authentication priority: remote-first
 
-Use Apple's LocalAuthentication framework in a native signed helper.
+Personal Commands is a remote-computing product. The primary commercial approval path must work when the owner is **not near the computer**.
 
-Preferred policy for normal scoped approval:
-- deviceOwnerAuthenticationWithBiometricsOrCompanion
+Priority order:
 
-Possible local fallback, only if explicitly enabled:
-- deviceOwnerAuthentication
+1. **Remote phone approval** — primary path.
+   - Push/deep link arrives on the owner's phone from anywhere.
+   - Phone shows the exact requested action.
+   - Owner approves with Face ID / Touch ID / device credential.
+   - Phone/WebAuthn credential signs the exact-action challenge.
+   - Mac verifies and consumes the signed approval once.
 
-This means the model may trigger a prompt but cannot fabricate the result.
+2. **Local Mac authentication** — convenience fallback when the owner happens to be at the Mac.
+   - Touch ID or macOS password via LocalAuthentication.
+   - Useful for setup, recovery, and local use.
+
+3. **Nearby companion authentication such as Apple Watch** — optional convenience only.
+   - Never a core remote-access dependency because Apple requires a nearby paired companion for this policy.
+
+Use Apple's LocalAuthentication framework in a native signed helper for local approval. Prefer the strongest available owner-verification policy, but do not make nearby-device authentication a requirement.
 
 Commercial hardening:
 - signed/notarized helper
@@ -133,6 +143,8 @@ Commercial hardening:
 - no general-purpose interpreter allowed to mint approval receipts
 
 ## Remote phone approval
+
+This is the **default remote authorization path** for Personal Commands.
 
 Personal Commands should have its own approval credential registered to the owner's phone.
 
