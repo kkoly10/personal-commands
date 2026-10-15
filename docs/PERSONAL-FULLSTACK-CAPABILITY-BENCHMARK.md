@@ -276,3 +276,51 @@ Personal Assistant 1.0 should therefore have:
 - no public inbound Mac port.
 
 Power-management tests remain necessary, but "Always Available while plugged in" is a separate feature, not the root cause of this incident.
+
+
+## Live progress update — 2026-10-15 19:58Z
+
+### FS-1 Coding loop — PASS
+- created disposable frontend + backend API + local JSON persistence + validation + tests;
+- first test intentionally failed because health returned `okay` instead of `ok`;
+- diagnosed the exact assertion mismatch;
+- repaired one occurrence surgically;
+- reran: **2/2 tests passed**;
+- initialized Git and committed the benchmark app;
+- local server start/stop exercised;
+- disposable benchmark directory was later intentionally moved to Trash.
+
+### Real-project engineering check — PASS
+Against the local Korent checkout:
+- TypeScript `tsc --noEmit`: exit 0;
+- full Node test suite: exit 0;
+- Next.js production build: exit 0;
+- Git remote read/fetch checks: exit 0.
+
+This is strong evidence that Personal Commands can execute a substantial real full-stack verification workflow, not only a toy fixture.
+
+### FS-4 Vercel — PASS for authenticated CLI + environment mutation
+- `vercel whoami` returned the expected account;
+- deployments listed successfully;
+- existing preview deployment inspected successfully;
+- benchmark folder linked to a known project;
+- created Development-only `PERSONAL_COMMANDS_CAPABILITY_TEST`;
+- verified it appeared;
+- removed it;
+- verified removal;
+- repeated with a Vercel sensitive-type test variable and removed it;
+- no production deploy was intentionally triggered as part of this mutation test.
+
+### FS-5 Supabase — PARTIAL / authentication-authorization defect
+- `supabase projects list`: succeeded and enumerated projects;
+- local `supabase init`: succeeded;
+- direct project link attempt failed with: account/token lacks required privileges for that endpoint;
+- `supabase functions list` against the test project also failed authorization;
+- interactive `supabase login` was started but not completed; it was terminated cleanly.
+
+Conclusion: basic Supabase CLI authentication exists, but current credentials/role are insufficient for some project-level operations. This is now a concrete P1 authentication/authorization weakness to solve without exposing tokens to the model.
+
+### Cleanup
+- disposable Vercel variables removed;
+- disposable local benchmark directory moved to Trash intentionally;
+- local benchmark servers terminated.
