@@ -229,3 +229,46 @@ Start with:
 7. multi-service workflow.
 
 Record every failure as a concrete product defect with reproduction steps.
+
+
+## Live run — 2026-10-15
+
+### FS-0 Connection gate
+
+**Result: FAIL / P0 availability defect**
+
+ChatGPT attempted multiple Personal Commands calls. The connector returned:
+
+`Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected.`
+
+This blocks live full-stack testing until the Mac is reachable again.
+
+Interpretation:
+- the Secure MCP Tunnel worked earlier, so this is an availability/recovery problem rather than initial setup;
+- LaunchAgent KeepAlive alone is insufficient as proof of unattended availability;
+- likely classes include Mac sleep/network suspension, stuck tunnel process, or login/session lifecycle;
+- Personal Assistant 1.0 cannot claim reliable remote operation until this is reproduced and classified.
+
+Required follow-up when Mac reconnects:
+1. record whether Mac was asleep, lid-closed, logged out, rebooted, or simply idle;
+2. inspect LaunchAgent state and tunnel logs;
+3. verify local MCP health;
+4. verify tunnel-client process;
+5. run doctor/readyz;
+6. test controlled tunnel kill/restart;
+7. test Wi-Fi disconnect/reconnect;
+8. test sleep/wake;
+9. test lid-close behavior where physically appropriate;
+10. test logout/login and reboot.
+
+### New P0 feature — Always Available
+
+Add a personal setting for users who require remote availability:
+- **Normal power behavior**: agent follows macOS sleep policy;
+- **Always Available while plugged in**: keep system/network agent available while allowing display sleep;
+- optional battery threshold / auto-disable;
+- visible status showing whether the Mac is currently expected to remain reachable;
+- watchdog restarts a hung tunnel/local MCP process;
+- clear explanation that a fully sleeping/offline Mac cannot accept cloud commands until macOS/network connectivity resumes.
+
+Do not silently disable normal sleep or drain a laptop battery.
