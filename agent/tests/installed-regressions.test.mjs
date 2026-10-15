@@ -38,3 +38,17 @@ test('a failed validation Keychain creation does not authorize deletion',()=>{co
 test('notification acceptance does not claim visible delivery',{skip:process.platform!=='darwin'},async()=>{const calls=[],tools=createExtendedSystemTools({}, {notificationRunner:async(...args)=>calls.push(args)});const result=await tools.notify({title:'Local validation',message:'A test message'});assert.deepEqual(result,{requested:true,deliveryVerified:false});assert.equal(calls[0][0],'/usr/bin/osascript');assert.match(calls[0][1][1],/^display notification/);});
 
 test('native source and binary drift are rejected instead of testing a stale helper',async()=>{const c=await tempConfig(),root=c.__root;await fs.mkdir(path.join(root,'native'));await fs.mkdir(path.join(root,'bin'));await fs.writeFile(path.join(root,'native/Accessibility.swift'),'mock source');await fs.writeFile(path.join(root,'bin/komlan-ax'),'mock binary');await assert.rejects(assertNativeBuild(root),e=>e.code==='NATIVE_BUILD_STALE');await recordNativeBuild(root);await assertNativeBuild(root);await fs.appendFile(path.join(root,'native/Accessibility.swift'),' changed');await assert.rejects(assertNativeBuild(root),e=>e.code==='NATIVE_BUILD_STALE');await recordNativeBuild(root);await fs.appendFile(path.join(root,'bin/komlan-ax'),' changed');await assert.rejects(assertNativeBuild(root),e=>e.code==='NATIVE_BUILD_STALE');});
+
+
+test('independent idempotency stores synchronize through the shared on-disk lock',async()=>{
+ const c=await tempConfig();
+ const first=new IdempotencyStore(c),second=new IdempotencyStore(c);
+ await first.init();await second.init();
+ const args={operationId:'cross-process-reservation'};
+ assert.equal((await first.reserve('test.side_effect',args)).reserved,true);
+ await assert.rejects(second.reserve('test.side_effect',args),e=>e.code==='IDEMPOTENCY_UNCERTAIN');
+ await first.complete('test.side_effect',args,{ok:true},{storeResult:true});
+ const replay=await second.reserve('test.side_effect',args);
+ assert.equal(replay.reserved,false);
+ assert.deepEqual(replay.replay,{ok:true});
+});
