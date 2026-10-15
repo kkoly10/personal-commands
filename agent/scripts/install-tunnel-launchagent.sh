@@ -28,11 +28,11 @@ import os, plistlib, sys
 plist, runner, state = sys.argv[1:]
 data = {
     "Label": "com.personalcommands.openai-tunnel",
-    "ProgramArguments": [runner],
+    "ProgramArguments": ["/bin/zsh", runner],
     "RunAtLoad": True,
     "KeepAlive": True,
     "ThrottleInterval": 10,
-    "ProcessType": "Background",
+    "ProcessType": "Interactive",
     "StandardOutPath": state + "/tunnel.stdout.log",
     "StandardErrorPath": state + "/tunnel.stderr.log",
     "EnvironmentVariables": {
@@ -45,8 +45,30 @@ os.chmod(plist, 0o600)
 PY
 
 launchctl bootout "gui/$UID/$LABEL" >/dev/null 2>&1 || true
-launchctl bootstrap "gui/$UID" "$PLIST"
-launchctl kickstart -k "gui/$UID/$LABEL"
+sleep 0.5
+for attempt in 1 2 3 4 5; do
+  if launchctl bootstrap "gui/$UID" "$PLIST"; then break; fi
+  if (( attempt == 5 )); then exit 1; fi
+  sleep 0.5
+done
+# RunAtLoad already starts it. Killing it immediately introduces a restart delay.
+/usr/bin/python3 - "$STATE/openai-tunnel-health.url" <<'PY'
+import pathlib, sys, time, urllib.request
+p = pathlib.Path(sys.argv[1])
+for _ in range(120):
+    try:
+        base = p.read_text().strip()
+        if not base.startswith("http://127.0.0.1:"):
+            raise ValueError("Unexpected health address")
+        with urllib.request.urlopen(base + "/readyz", timeout=1) as r:
+            if r.status == 200:
+                break
+    except (OSError, ValueError):
+        pass
+    time.sleep(0.25)
+else:
+    sys.exit("Tunnel did not become ready; inspect protected logs locally.")
+PY
 
 print "Started $LABEL."
 print "Health URL file will appear at: $STATE/openai-tunnel-health.url"

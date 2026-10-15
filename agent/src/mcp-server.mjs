@@ -1,5 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
+import { assertAiAccess } from './policy.mjs';
 
 function resultContent(toolName, result) {
   let textResult = result;
@@ -49,7 +50,14 @@ export function buildMcpServer(runtime) {
       description: 'List the tools exposed by this personal computer agent and their MCP risk annotations.',
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
     },
-    async () => ({ content: [{ type: 'text', text: JSON.stringify({ tools: runtime.listTools() }, null, 2) }] })
+    async () => {
+      try {
+        await assertAiAccess(runtime.config);
+        return { content: [{ type: 'text', text: JSON.stringify({ tools: runtime.listTools() }, null, 2) }] };
+      } catch (error) {
+        return { isError: true, content: [{type:'text',text:JSON.stringify({error:{code:error.code,message:error.message}})}] };
+      }
+    }
   );
 
   return server;

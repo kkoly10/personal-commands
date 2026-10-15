@@ -1,0 +1,101 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {spawn,spawnSync} from 'node:child_process';
+const root=path.resolve(new URL('..',import.meta.url).pathname);
+
+test('retired experimental stdio wrapper cannot start a parallel runtime or proxy',()=>{
+ const r=spawnSync('/bin/zsh',[path.join(root,'scripts/tunnel-mcp-stdio.sh')],{encoding:'utf8'});
+ assert.equal(r.status,64);assert.match(r.stderr,/retired/);assert.equal(r.stdout,'');
+});
+
+test('single-instance tunnel lock rejects duplicate without deleting live health and releases after exit',async()=>{
+ const temp=await fs.mkdtemp(path.join(os.tmpdir(),'tunnel-lock-'));
+ const state=path.join(temp,'.komlan-agent');await fs.mkdir(state);
+ const fake=path.join(temp,'fake-client');
+ await fs.writeFile(fake,'#!/usr/bin/python3\nimport pathlib,os,time\n(pathlib.Path.home()/"ready").touch()\ntime.sleep(30)\n',{mode:0o700});
+ const args=[path.join(root,'scripts/tunnel-single-instance.py'),'tunnel_'+'a'.repeat(32),fake,'run'];
+ const env={...process.env,HOME:temp};
+ const child=spawn('/usr/bin/python3',args,{env,stdio:'ignore'});
+ try{
+  let ready=false;for(let i=0;i<100;i++){try{await fs.access(path.join(temp,'ready'));ready=true;break;}catch{} await new Promise(r=>setTimeout(r,20));}assert.ok(ready);
+  await fs.writeFile(path.join(state,'openai-tunnel-health.url'),'active');
+  const duplicate=spawnSync('/usr/bin/python3',args,{env,encoding:'utf8'});
+  assert.notEqual(duplicate.status,0);assert.match(duplicate.stderr,/already owns/);
+  assert.equal(await fs.readFile(path.join(state,'openai-tunnel-health.url'),'utf8'),'active');
+  const doctor=spawnSync('/usr/bin/python3',[...args.slice(0,2),'/usr/bin/true','doctor'],{env,encoding:'utf8'});
+  assert.equal(doctor.status,0,doctor.stderr);
+  assert.equal(await fs.readFile(path.join(state,'openai-tunnel-health.url'),'utf8'),'active');
+  const exit=new Promise(r=>child.once('exit',r));child.kill('SIGTERM');await exit;
+  const released=spawnSync('/usr/bin/python3',[...args.slice(0,2),'/usr/bin/true','doctor'],{env,encoding:'utf8'});
+  assert.equal(released.status,0,released.stderr);
+ }finally{child.kill('SIGKILL');await fs.rm(temp,{recursive:true,force:true});}
+});
+
+test('tunnel LaunchAgent uses explicit zsh and secret store never passes key in argv',async()=>{
+ const install=await fs.readFile(path.join(root,'scripts/install-tunnel-launchagent.sh'),'utf8');
+ assert.match(install,/\["\/bin\/zsh", runner\]/);
+ assert.match(install,/\/readyz/);
+ assert.doesNotMatch(install,/launchctl kickstart -k/);
+ const store=await fs.readFile(path.join(root,'scripts/store-tunnel-key.sh'),'utf8');
+ assert.doesNotMatch(store,/-w "\$KEY"/);
+ assert.match(store,/store-tunnel-key\.swift/);
+ const runner=await fs.readFile(path.join(root,'scripts/run-openai-tunnel.sh'),'utf8');
+ assert.match(runner,/TUNNEL_CLIENT_CODEX_APP_SERVER_CMD=\/usr\/bin\/false/);
+ assert.match(runner,/LOG_HTTP_RAW_UNSAFE=false ALLOW_REMOTE_UI=false/);
+ assert.match(runner,/LOG_LEVEL=warn LOG_FORMAT=json/);
+});
+
+test('standalone stdio API (not production tunnel) initializes, lists 102 tools, and rejects tool calls in Private Human mode',async()=>{
+ const temp=await fs.mkdtemp(path.join(os.tmpdir(),'tunnel-stdio-'));
+ const child=spawn(process.execPath,[path.join(root,'apps/mcp-stdio/src/index.mjs')],{cwd:root,env:{...process.env,AGENT_STATE_DIR:temp},stdio:['pipe','pipe','pipe']});
+ let buffer='',next=0;const pending=new Map();
+ child.stdout.setEncoding('utf8');
+ child.stdout.on('data',part=>{buffer+=part;while(buffer.includes('\n')){const i=buffer.indexOf('\n'),line=buffer.slice(0,i);buffer=buffer.slice(i+1);let obj;try{obj=JSON.parse(line);}catch{continue;}if(pending.has(obj.id)){pending.get(obj.id)(obj);pending.delete(obj.id);}}});
+ function rpc(method,params={}){const id=++next;return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{pending.delete(id);reject(Error('stdio response timeout'));},15000);pending.set(id,value=>{clearTimeout(timer);resolve(value);});child.stdin.write(JSON.stringify({jsonrpc:'2.0',id,method,params})+'\n');});}
+ try{
+  const init=await rpc('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'local-tunnel-validation',version:'1'}});assert.ok(init.result?.serverInfo);
+  child.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
+  const listed=await rpc('tools/list');assert.equal(listed.result?.tools.length,102);
+  const health=await rpc('tools/call',{name:'system.health',arguments:{}});assert.ok(!health.result?.isError);
+  await fs.writeFile(path.join(temp,'PRIVATE_HUMAN'),'private');
+  for(const name of ['system.health','policy.status','agent.capabilities']){
+   const denied=await rpc('tools/call',{name,arguments:{}});
+   assert.equal(denied.result?.isError,true);assert.match(JSON.stringify(denied),/PRIVATE_HUMAN_ACTIVE/);
+  }
+  await fs.unlink(path.join(temp,'PRIVATE_HUMAN'));
+  const restored=await rpc('tools/call',{name:'system.health',arguments:{}});assert.ok(!restored.result?.isError);
+ }finally{const exit=new Promise(r=>child.once('exit',r));child.kill('SIGTERM');await exit;await fs.rm(temp,{recursive:true,force:true});}
+});
+
+test('native HTTP runner keeps local authentication on MCP-only header references',async()=>{
+ const temp=await fs.mkdtemp(path.join(os.tmpdir(),'tunnel HTTP fixture '));
+ try{
+  const scripts=path.join(temp,'scripts');await fs.mkdir(scripts);
+  const state=path.join(temp,'.komlan-agent');await fs.mkdir(state);
+  await fs.writeFile(path.join(state,'openai-tunnel-id'),'tunnel_'+'b'.repeat(32));
+  const security=path.join(temp,'fake-security');
+  await fs.writeFile(security,'#!/usr/bin/python3\nimport sys\nprint("fixture-runtime-key" if "personal-commands-openai-tunnel" in sys.argv else "fixture-local-token")\n',{mode:0o700});
+  let runner=await fs.readFile(path.join(root,'scripts/run-openai-tunnel.sh'),'utf8');
+  runner=runner.replaceAll('/usr/bin/security',"'"+security.replaceAll("'","'\\''")+"'");
+  await fs.writeFile(path.join(scripts,'run-openai-tunnel.sh'),runner);
+  await fs.copyFile(path.join(root,'scripts/tunnel-single-instance.py'),path.join(scripts,'tunnel-single-instance.py'));
+  const client=path.join(temp,'tunnel-client');
+  await fs.writeFile(client,'#!/usr/bin/python3\nimport os,json,sys\nprint(json.dumps({"argv":sys.argv[1:],"env":dict(os.environ)}))\n',{mode:0o700});
+  const r=spawnSync('/bin/zsh',[path.join(scripts,'run-openai-tunnel.sh'),'doctor'],{env:{HOME:temp,USER:'fixture',PATH:temp+':/usr/bin:/bin',MCP_COMMAND:'malicious-command',MCP_SERVER_URL:'https://wrong.example/mcp',CONTROL_PLANE_EXTRA_HEADERS:'Authorization: malicious',CONTROL_PLANE_BASE_URL:'https://wrong.example',OPENAI_ADMIN_KEY:'fixture-admin-key',LOG_HTTP_RAW_UNSAFE:'true',ALLOW_REMOTE_UI:'true',TUNNEL_CLIENT_CONFIG:'/wrong/config',LOCAL_MCP_TOKEN:'wrong'},encoding:'utf8'});
+  assert.equal(r.status,0,r.stderr);
+  const {env,argv}=JSON.parse(r.stdout);
+  assert.deepEqual(argv,['doctor','--explain','--json']);
+  assert.equal(env.MCP_SERVER_URL,'http://127.0.0.1:8790/mcp');
+  assert.equal(env.CONTROL_PLANE_BASE_URL,'https://api.openai.com');
+  assert.equal(env.CONTROL_PLANE_API_KEY,'fixture-runtime-key');
+  assert.equal(env.PERSONAL_COMMANDS_MCP_AUTH,'Bearer fixture-local-token');
+  assert.equal(env.MCP_EXTRA_HEADERS,'Authorization: env:PERSONAL_COMMANDS_MCP_AUTH');
+  assert.equal(env.MCP_DISCOVERY_EXTRA_HEADERS,env.MCP_EXTRA_HEADERS);
+  for(const name of ['MCP_COMMAND','CONTROL_PLANE_EXTRA_HEADERS','OPENAI_ADMIN_KEY','OPENAI_API_KEY','LOCAL_MCP_TOKEN','TUNNEL_CLIENT_CONFIG'])assert.equal(env[name],undefined,name);
+  assert.equal(env.LOG_HTTP_RAW_UNSAFE,'false');assert.equal(env.ALLOW_REMOTE_UI,'false');
+  assert.equal(env.TUNNEL_CLIENT_CODEX_APP_SERVER_CMD,'/usr/bin/false');
+ }finally{await fs.rm(temp,{recursive:true,force:true});}
+});

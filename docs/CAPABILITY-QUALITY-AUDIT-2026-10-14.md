@@ -147,3 +147,62 @@ After switching the tunnel to native HTTP binding:
 6. Private Human policy block
 7. restart/reconnect
 8. reboot persistence
+
+## Native HTTP restoration and adversarial follow-up
+
+The production runner was restored to native `MCP_SERVER_URL` against the
+permissioned loopback HTTP LaunchAgent. The existing Keychain bearer token is
+referenced only by MCP static/discovery headers. `MCP_COMMAND` is removed from the
+runtime environment; the experimental stdio wrapper now fails closed.
+
+Direct ChatGPT tool calls passed:
+
+- `system.health`.
+- `ui.snapshot`, returning the expected Chrome fixture window.
+- `screen.capture`, producing valid 2880 × 1800 PNG evidence kept privately.
+- Semantic app/field focus and typing, with the exact field value observed.
+- Semantic page-button click, with its resulting secure-field focus observed.
+- `facetime.status`, returning the available FaceTime window and New control.
+- The same read/capture/status checks after tunnel crash/restart.
+
+Additional defects found and corrected:
+
+1. Chrome page buttons could acknowledge AXPress without activating. They now
+   choose a single focused-Space activation, boundedly wait for exact button
+   focus, recheck app/window and kill switch, and never retry an ambiguous press.
+2. Nonexistent OAuth discovery endpoints returned authenticated-server JSON that
+   doctor parsed as malformed PRMD. Those exact metadata GET/HEAD paths now
+   return 404 after Host/Origin validation. MCP and health authentication remain
+   mandatory. Doctor passes without pretending this bearer-token server is OAuth.
+3. A Private Human denial at authenticated `/health` could reject the HTTP
+   callback. It now returns a controlled 503 without crashing the agent.
+4. Prior local hardening was preserved: Keychain writes without secret argv,
+   single-instance OS locking, guarded privacy mode, launchd readiness/retries,
+   explicit JSON logs, and disabling the optional credential-inheriting Codex
+   assistant bridge.
+
+Adversarial results:
+
+- Missing/wrong/query-only credentials: 401; untrusted Host/Origin: 403.
+- Protected state access and wrong-app typing refused through ChatGPT.
+- Private Human blocked health, UI snapshot, and capture through the tunnel;
+  the denied screenshot was not created. Local authenticated health returned
+  503. Normal access resumed after local restoration.
+- Exactly one tunnel instance, no stdio/proxy process, and no tunnel child.
+- Neither tunnel key nor local bearer token was inherited by the HTTP agent.
+  No control-plane header override was present; both MCP auth references stayed
+  on the native MCP transport. No secret matches were found in protected logs.
+- Force-stopping only the tunnel recovered automatically while preserving the
+  exact HTTP agent PID/TCC process context. Subsequent ChatGPT calls passed.
+- MCP and admin listeners remained loopback-only; duplicate startup was refused.
+- `restart-tunnel-once.mjs` and `~/Documents/proxy-screen-test.png` were removed.
+  The owned browser fixture tab/listener were cleaned up.
+- 79 automated tests passed, native build/syntax/self-test passed, npm audit found
+  zero vulnerabilities. CI is also configured to install zsh for Unix runner tests.
+
+Remaining limits: an actual Mac reboot/login was not performed. The official
+client reports detailed same-child MCP telemetry as unsupported for its HTTP
+transport; this is separate from successful startup/polling and actual tool calls.
+General interpreter execution in Developer mode remains host execution, not a
+sandbox. No consequential calls, mail, installs, or credential-fill actions were
+part of this transport revalidation.

@@ -14,6 +14,16 @@ func element(_ e: AXUIElement, _ name: String) -> AXUIElement? {
 }
 func children(_ e: AXUIElement) -> [AXUIElement] { attr(e, kAXChildrenAttribute) as? [AXUIElement] ?? [] }
 func secure(_ e: AXUIElement) -> Bool { text(e, kAXSubroleAttribute) == kAXSecureTextFieldSubrole }
+func isChromeWebButton(_ app: NSRunningApplication, _ control: AXUIElement) -> Bool {
+    guard app.bundleIdentifier == "com.google.Chrome", text(control,kAXRoleAttribute) == "AXButton" else { return false }
+    var ancestor = element(control,kAXParentAttribute)
+    for _ in 0..<30 {
+        guard let current = ancestor else { return false }
+        if text(current,kAXRoleAttribute) == "AXWebArea" { return true }
+        ancestor = element(current,kAXParentAttribute)
+    }
+    return false
+}
 func walk(_ e: AXUIElement, _ limit: Int) -> [AXUIElement] {
     var out = [AXUIElement](), queue = [e]; var seen = Set<CFHashCode>()
     while !queue.isEmpty && out.count < limit {
@@ -180,6 +190,26 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
         guard recipients.count == 1, recipients[0].replacingOccurrences(of: ", Not registered", with: "").components(separatedBy:",").allSatisfy({ normalizedRecipient($0) == normalizedRecipient(target) }) else { try fail("FACETIME_TARGET_MISMATCH", "Prepared recipient is not the exact requested target.") }
     }
     try checkKill(req)
+    if action == "press", isChromeWebButton(app,control) {
+        // Chrome can acknowledge AXPress without activating a page button.
+        // Choose one keyboard activation up front, never retry an ambiguous press.
+        guard AXUIElementSetAttributeValue(control,kAXFocusedAttribute as CFString,kCFBooleanTrue) == .success else {try fail("AX_ACTION_FAILED","Cannot focus the page button.")}
+        var focusedButton = false
+        for _ in 0..<20 {
+            RunLoop.current.run(until:Date(timeIntervalSinceNow:0.05))
+            let (currentApp,currentAX,currentWindow) = try context(req)
+            guard currentApp.processIdentifier == app.processIdentifier, CFEqual(currentWindow,window) else {try fail("TARGET_CHANGED","Page window changed before activation.")}
+            try checkKill(req)
+            if let focused = element(currentAX,kAXFocusedUIElementAttribute), CFEqual(focused,control) { focusedButton=true;break }
+        }
+        guard focusedButton else {try fail("TARGET_CHANGED","Page button focus changed before activation.")}
+        try checkKill(req)
+        guard let down = CGEvent(keyboardEventSource:nil,virtualKey:49,keyDown:true),
+              let up = CGEvent(keyboardEventSource:nil,virtualKey:49,keyDown:false) else {try fail("INPUT_FAILED","Cannot construct button activation.")}
+        down.postToPid(app.processIdentifier); up.postToPid(app.processIdentifier)
+        RunLoop.current.run(until:Date(timeIntervalSinceNow:0.2))
+        return ["acted":true,"app":app.localizedName ?? "","activationMethod":"focused-space"]
+    }
     var result: AXError
     if action == "focus" {result=AXUIElementSetAttributeValue(control,kAXFocusedAttribute as CFString,kCFBooleanTrue)}
     else if action == "set_text" { result = AXUIElementSetAttributeValue(control,kAXValueAttribute as CFString,(req["text"] as? String ?? "") as CFString) }

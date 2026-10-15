@@ -14,18 +14,18 @@ A project API key was accidentally pasted into chat earlier. Treat it as comprom
 
 ## Connection architecture
 
-Use the official OpenAI `tunnel-client` and the Personal Commands **stdio MCP** entry point:
+Use the official OpenAI `tunnel-client` and the Personal Commands **native loopback HTTP MCP** binding:
 
 ```
 OpenAI product
   -> OpenAI Secure MCP Tunnel
   -> outbound HTTPS tunnel-client on Mac
-  -> agent/scripts/tunnel-mcp-stdio.sh
-  -> node apps/mcp-stdio/src/index.mjs
+  -> MCP_SERVER_URL=http://127.0.0.1:8790/mcp
+  -> installed com.komlan.computer-agent LaunchAgent
   -> Personal Commands tools
 ```
 
-Do not expose port 8790 publicly. Keep the existing HTTP MCP loopback-only.
+Do not expose port 8790 publicly. Keep the existing HTTP MCP loopback-only. Preserve its Keychain bearer token through MCP_EXTRA_HEADERS and MCP_DISCOVERY_EXTRA_HEADERS using an environment reference. Do not use MCP_COMMAND or the experimental stdio proxy. Read docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md for the TCC finding.
 
 ## Execute
 
@@ -43,9 +43,9 @@ Do not expose port 8790 publicly. Keep the existing HTTP MCP loopback-only.
 9. Use the official `tunnel-client` doctor/help commands from the installed version and inspect the loopback health/admin UI URL written under `~/.komlan-agent/openai-tunnel-health.url`.
 10. Verify:
     - control-plane connection is healthy;
-    - the tunnel can initialize the stdio MCP child;
+    - the tunnel can initialize and discover the installed HTTP MCP server;
     - `tools/list` succeeds;
-    - no OpenAI control-plane key is visible in the MCP child environment;
+    - no duplicate MCP child is started and no tunnel key is injected into the permissioned HTTP agent;
     - no public listening port was added.
 11. After interactive validation, run `zsh agent/scripts/install-tunnel-launchagent.sh`.
 12. Verify launchctl health and one active tunnel-client instance only.
@@ -56,7 +56,7 @@ When the tunnel is healthy:
 
 - In ChatGPT custom MCP/app setup, choose **Tunnel** as connection type and select/paste the tunnel ID.
 - Reload/open a client session that exposes the new custom tools.
-- Start with read-only smoke tests: `system.health`, then `policy.status`.
+- Start with read-only smoke tests: `system.health`, then `policy.status`; verify `ui.snapshot`, `screen.capture`, owned-fixture semantic browser focus/type/click, and `facetime.status`.
 - Then test a disposable file create/read/Trash only if that OpenAI surface permits write tools.
 - Do not test consequential Mail, FaceTime, installs, updates, or credentials during initial connection validation.
 
@@ -74,9 +74,9 @@ Return:
 - adversarial findings and fixes.
 
 Run an adversarial pass after connection:
-- ensure tunnel runtime key is not inherited by the MCP child;
+- ensure tunnel credentials are absent from the installed HTTP agent environment and no stdio/proxy child runs;
 - ensure no secret lands in logs;
-- ensure only one stdio tunnel-client owns a tunnel ID;
+- ensure only one tunnel-client owns a tunnel ID;
 - kill tunnel-client and verify the Mac becomes unreachable through the tunnel;
 - verify the local HTTP MCP remains loopback-only;
 - verify Private Human mode still blocks AI tool access over the tunnel.

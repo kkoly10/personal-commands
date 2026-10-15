@@ -34,6 +34,14 @@ export async function killSwitchActive(config) {
   try { await fs.access(config.killSwitchFile); return true; } catch { return false; }
 }
 
+// A local-only privacy stop blocks reads as well as writes, on every transport.
+export async function assertAiAccess(config) {
+  const marker = path.join(config.stateDir, 'PRIVATE_HUMAN');
+  try { await fs.lstat(marker); }
+  catch (error) { if (error.code === 'ENOENT') return; }
+  throw new PolicyError('Private Human mode blocks AI tool access. Resume locally on the Mac.', 'PRIVATE_HUMAN_ACTIVE');
+}
+
 async function verificationGuard(config) {
   try {
     const raw = await fs.readFile(config.humanVerificationGuardFile, 'utf8');
@@ -42,6 +50,7 @@ async function verificationGuard(config) {
 }
 
 export async function authorize(config, meta, args = {}) {
+  await assertAiAccess(config);
   if (meta.sideEffect && !meta.emergencyControl && await killSwitchActive(config)) throw new PolicyError(`Kill switch active at ${config.killSwitchFile}. Remove it locally to resume side effects.`, 'KILL_SWITCH_ACTIVE');
   if (config.mode === 'observe' && meta.sideEffect) throw new PolicyError('AGENT_MODE=observe permits read-only tools only.', 'MODE_READ_ONLY');
 

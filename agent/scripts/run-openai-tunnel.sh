@@ -2,6 +2,17 @@
 set -euo pipefail
 
 ROOT="${0:A:h:h}"
+# Do not inherit admin credentials or alternate configuration into the daemon.
+unset OPENAI_ADMIN_KEY OPENAI_API_KEY TUNNEL_CLIENT_CONFIG TUNNEL_CLIENT_PROFILE TUNNEL_CLIENT_PROFILE_FILE TUNNEL_CLIENT_PROFILE_DIR
+unset CONTROL_PLANE_EXTRA_HEADERS CONTROL_PLANE_URL_PATH CONTROL_PLANE_HTTP_PROXY HTTP_PROXY HTTPS_PROXY ALL_PROXY
+unset MCP_SERVER_URL MCP_EXTRA_HEADERS MCP_DISCOVERY_EXTRA_HEADERS CLOUDFLARED_TUNNEL_TOKEN CLOUDFLARED_MANAGED
+export CONTROL_PLANE_BASE_URL="https://api.openai.com"
+export LOG_HTTP_RAW_UNSAFE=false ALLOW_REMOTE_UI=false
+# This headless transport does not need the optional Codex assistant bridge.
+# v0.0.16 otherwise auto-starts it with the complete runtime environment.
+unset TUNNEL_CLIENT_CODEX_APP_SERVER_COMMAND TUNNEL_CLIENT_CODEX_APP_SERVER_ARGS
+export TUNNEL_CLIENT_CODEX_APP_SERVER_CMD=/usr/bin/false
+export LOG_LEVEL=warn LOG_FORMAT=json
 STATE="$HOME/.komlan-agent"
 TUNNEL_KEY_SERVICE="personal-commands-openai-tunnel"
 MCP_KEY_SERVICE="komlan-computer-agent-mcp"
@@ -42,15 +53,14 @@ MCP_EXTRA_HEADERS="Authorization: env:PERSONAL_COMMANDS_MCP_AUTH"
 MCP_DISCOVERY_EXTRA_HEADERS="Authorization: env:PERSONAL_COMMANDS_MCP_AUTH"
 HEALTH_LISTEN_ADDR="127.0.0.1:0"
 
-unset MCP_COMMAND OPENAI_API_KEY OPENAI_ADMIN_KEY
+unset MCP_COMMAND OPENAI_API_KEY OPENAI_ADMIN_KEY LOCAL_MCP_TOKEN
 export CONTROL_PLANE_API_KEY CONTROL_PLANE_TUNNEL_ID MCP_SERVER_URL
 export PERSONAL_COMMANDS_MCP_AUTH MCP_EXTRA_HEADERS MCP_DISCOVERY_EXTRA_HEADERS
 export HEALTH_LISTEN_ADDR HEALTH_URL_FILE
 export LOG_HTTP_RAW_UNSAFE=false
 
 umask 077
-rm -f "$HEALTH_URL_FILE"
 
 # tunnel-client makes the only Internet-facing connection. The MCP server
 # remains bound to 127.0.0.1 and is never exposed as an inbound listener.
-exec tunnel-client run
+exec /usr/bin/python3 "$ROOT/scripts/tunnel-single-instance.py" "$CONTROL_PLANE_TUNNEL_ID" "$(command -v tunnel-client)" "${1:-run}"

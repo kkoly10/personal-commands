@@ -21,6 +21,8 @@ jobs:
         working-directory: agent
     steps:
       - uses: actions/checkout@v4
+      - name: Install zsh for Unix runner regression tests
+        run: sudo apt-get update && sudo apt-get install -y zsh
       - uses: actions/setup-node@v4
         with:
           node-version: '26'

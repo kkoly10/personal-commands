@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import path from 'node:path';
 import { authorize, classifyCommand } from '../src/policy.mjs';
 import { tempConfig } from './helpers.mjs';
 
@@ -36,4 +37,15 @@ test('kill switch blocks side effects but not reads', async () => {
   await fs.writeFile(config.killSwitchFile, 'stop');
   await assert.rejects(() => authorize(config, { sideEffect: true, capability: 'filesystem' }, {}), /Kill switch active/);
   await authorize(config, { sideEffect: false, capability: 'filesystem' }, {});
+});
+
+test('Private Human blocks reads and writes until the marker is removed locally', async () => {
+  const config = await tempConfig();
+  const marker = path.join(config.stateDir, 'PRIVATE_HUMAN');
+  await fs.writeFile(marker, 'private');
+  for (const sideEffect of [false, true]) {
+    await assert.rejects(() => authorize(config, {sideEffect, capability:'filesystem'}, {}), {code:'PRIVATE_HUMAN_ACTIVE'});
+  }
+  await fs.unlink(marker);
+  await authorize(config, {sideEffect:false,capability:'filesystem'}, {});
 });

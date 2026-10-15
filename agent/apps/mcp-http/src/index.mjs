@@ -3,6 +3,8 @@ import { createMcpHandler } from '@modelcontextprotocol/server';
 import { toNodeHandler, localhostHostValidation, localhostOriginValidation } from '@modelcontextprotocol/node';
 import { getRuntime } from '../../../src/factory.mjs';
 import { buildMcpServer } from '../../../src/mcp-server.mjs';
+import { rejectUnavailableOAuthMetadata } from '../../../src/http-oauth-discovery.mjs';
+import { sendAgentHealth } from '../../../src/http-health.mjs';
 
 const runtime = await getRuntime();
 const config = runtime.config;
@@ -20,12 +22,13 @@ const validateOrigin = localhostOriginValidation();
 
 const server = http.createServer(async (req, res) => {
   if (!validateHost(req, res) || !validateOrigin(req, res)) return;
+  if (rejectUnavailableOAuthMetadata(req,res)) return;
   if (config.localMcpToken && req.headers.authorization !== `Bearer ${config.localMcpToken}`) {
     res.writeHead(401, {'content-type':'application/json'});res.end(JSON.stringify({error:'unauthorized'}));return;
   }
   const pathname=new URL(req.url,'http://localhost').pathname;
   if(pathname==='/health' && req.method==='GET') {
-    res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(await runtime.call('system.health',{})));return;
+    await sendAgentHealth(runtime,res);return;
   }
   if(pathname!=='/mcp') {res.writeHead(404);res.end();return;}
 

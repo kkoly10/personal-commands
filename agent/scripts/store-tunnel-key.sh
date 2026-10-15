@@ -10,7 +10,7 @@ read -r -s "KEY?Paste new key (input hidden): "
 print
 [[ -n "$KEY" ]] || { print -u2 "No key provided."; exit 1; }
 
-/usr/bin/security add-generic-password -U -a "$ACCOUNT" -s "$SERVICE" -w "$KEY" >/dev/null
+print -rn -- "$KEY" | /usr/bin/swift "${0:A:h}/store-tunnel-key.swift" >/dev/null
 KEY=""
 unset KEY
 
