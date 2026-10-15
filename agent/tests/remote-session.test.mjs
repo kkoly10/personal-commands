@@ -55,6 +55,7 @@ test('AI results that cross into Private Human mode are suppressed',async()=>{
  const sessions=new RemoteSessionManager({onPrivateBarrier:async(event)=>barriers.push(event)});
  const pairing=sessions.createPairing({mode:'HUMAN_WITH_AI'});
  const created=await sessions.redeemPairing({pairingToken:pairing.pairingToken});
+ await sessions.setMode({sessionId:created.sessionId,sessionCredential:created.sessionCredential,mode:'HUMAN_WITH_AI',aiScopes:['files']});
  const operation=sessions.beginAiOperation('filesystem.read',{capability:'filesystem',sideEffect:false});
  await sessions.setMode({sessionId:created.sessionId,sessionCredential:created.sessionCredential,mode:'PRIVATE_HUMAN'});
  assert.equal(barriers.length,1);

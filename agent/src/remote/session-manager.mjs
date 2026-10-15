@@ -1,10 +1,25 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { AgentError, PolicyError } from '../errors.mjs';
+import { resourcesForAction } from '../coordination/resource-arbiter.mjs';
 
 export const SESSION_MODES = new Set(['PRIVATE_HUMAN','HUMAN_WITH_AI','AI_AGENT','SHARED_CONTROL']);
 const CONTROLLERS = new Set(['none','human','ai','automation']);
 const PRIVATE_SAFE_TOOLS = new Set(['system.health']);
 const ALLOWED_AI_SCOPES = new Set(['screen','accessibility','files','terminal','browser','apps','clipboard','input']);
+function scopeForTool(name) {
+  if (name.startsWith('screen.')) return 'screen';
+  if (name.startsWith('ui.')) return 'accessibility';
+  if (name.startsWith('browser.')) return 'browser';
+  if (name.startsWith('clipboard.')) return 'clipboard';
+  if (/^(?:filesystem|archive|download)./.test(name)) return 'files';
+  if (/^(?:git|process|terminal|shell)./.test(name)) return 'terminal';
+  if (/^(?:app|mail|facetime|credential|settings|finder)./.test(name)) return 'apps';
+  return null;
+}
+function requiresForegroundControl(name, meta) {
+  if (!meta.sideEffect) return false;
+  return resourcesForAction(name, meta).some(r => r.kind === 'named' && r.key === 'mac:foreground');
+}
 
 function digest(value) {
   return createHash('sha256').update(String(value)).digest();
@@ -17,12 +32,14 @@ function sameDigest(a, b) {
 function iso(ms) { return new Date(ms).toISOString(); }
 
 export class RemoteSessionManager {
-  constructor({ clock = () => Date.now(), onPrivateBarrier = async () => {} } = {}) {
+  constructor({ clock = () => Date.now(), onPrivateBarrier = async () => {}, onHumanTakeover = () => {} } = {}) {
     this.clock = clock;
     this.onPrivateBarrier = onPrivateBarrier;
+    this.onHumanTakeover = onHumanTakeover;
     this.pairings = new Map();
     this.sessions = new Map();
     this.privacyEpoch = 0;
+    this.controlEpoch = 0;
   }
 
   _mode(value) {
@@ -34,7 +51,10 @@ export class RemoteSessionManager {
   _cleanup() {
     const now = this.clock();
     for (const [key, pairing] of this.pairings) if (pairing.expiresAt <= now) this.pairings.delete(key);
-    for (const [id, session] of this.sessions) if (session.expiresAt <= now || session.revokedAt) this.sessions.delete(id);
+    for (const [id, session] of this.sessions) if (session.expiresAt <= now || session.revokedAt) {
+      this.sessions.delete(id);
+      this.controlEpoch += 1;
+    }
   }
 
   createPairing({ mode = 'PRIVATE_HUMAN', ttlMs = 120_000, sessionTtlMs = 30 * 60_000 } = {}) {
@@ -76,6 +96,8 @@ export class RemoteSessionManager {
       revokedAt: null
     };
     this.sessions.set(sessionId, session);
+    this.controlEpoch += 1; // New human viewer may preempt an in-flight AI foreground action.
+    try { this.onHumanTakeover({sessionId, reason:'human-pairing'}); } catch { /* The foreground gate also denies stale AI leases. */ }
 
     if (mode === 'PRIVATE_HUMAN') {
       this.privacyEpoch += 1;
@@ -120,9 +142,16 @@ export class RemoteSessionManager {
   async setMode({ sessionId, sessionCredential, mode, aiScopes = [] }) {
     const session = this._authenticate(sessionId, sessionCredential);
     const nextMode = this._mode(mode);
+    // Validate the entire requested scope change before mutating lease state.
+    if (!Array.isArray(aiScopes)) throw new AgentError('AI scopes must be an array.', 'REMOTE_SCOPE_INVALID');
+    const requestedScopes = aiScopes.map(String);
+    if (nextMode !== 'PRIVATE_HUMAN') for (const scope of requestedScopes) {
+      if (!ALLOWED_AI_SCOPES.has(scope)) throw new AgentError('Unknown AI scope.', 'REMOTE_SCOPE_INVALID');
+    }
     const previousOwner = session.controlOwner;
     session.mode = nextMode;
     session.leaseEpoch += 1;
+    this.controlEpoch += 1;
 
     if (nextMode === 'PRIVATE_HUMAN') {
       session.aiScopes = new Set();
@@ -131,10 +160,6 @@ export class RemoteSessionManager {
       try { await this.onPrivateBarrier({ sessionId, leaseEpoch: session.leaseEpoch, privacyEpoch: this.privacyEpoch, reason: 'mode-change' }); }
       catch (error) { session.barrierWarning = error?.code ?? 'PRIVATE_BARRIER_ERROR'; }
     } else {
-      const requestedScopes = aiScopes.map(String);
-      for (const scope of requestedScopes) {
-        if (!ALLOWED_AI_SCOPES.has(scope)) throw new AgentError(`Unknown AI scope: ${scope}`, 'REMOTE_SCOPE_INVALID');
-      }
       session.aiScopes = new Set(requestedScopes);
       if (!CONTROLLERS.has(session.controlOwner)) session.controlOwner = 'human';
     }
@@ -153,6 +178,11 @@ export class RemoteSessionManager {
     const previousOwner = session.controlOwner;
     session.controlOwner = next;
     session.leaseEpoch += 1;
+    this.controlEpoch += 1;
+    if (next === 'human' && previousOwner !== 'human') {
+      try { this.onHumanTakeover({sessionId:session.sessionId, reason:'human-control'}); }
+      catch { /* The foreground gate also denies stale AI leases. */ }
+    }
     return { ...this._public(session), previousOwner, inputReleaseRequired: previousOwner !== next };
   }
 
@@ -168,6 +198,7 @@ export class RemoteSessionManager {
     const session = this._authenticate(sessionId, sessionCredential);
     session.revokedAt = this.clock();
     session.leaseEpoch += 1;
+    this.controlEpoch += 1;
     this.sessions.delete(session.sessionId);
     return { revoked: true, sessionId: session.sessionId, leaseEpoch: session.leaseEpoch, inputReleaseRequired: true };
   }
@@ -181,22 +212,44 @@ export class RemoteSessionManager {
     return !PRIVATE_SAFE_TOOLS.has(String(toolName ?? ''));
   }
 
-  assertAiToolAllowed(toolName) {
-    if (!this.privateHumanActive()) return;
-    if (!PRIVATE_SAFE_TOOLS.has(String(toolName ?? ''))) {
+  assertAiToolAllowed(toolName, meta = {}) {
+    const name = String(toolName ?? '');
+    const privateActive = this.privateHumanActive();
+    if (privateActive && !PRIVATE_SAFE_TOOLS.has(name)) {
       throw new PolicyError('Private Human mode blocks AI access to the computer. Only connection health remains available.', 'PRIVATE_HUMAN_ACTIVE');
+    }
+    if (PRIVATE_SAFE_TOOLS.has(name)) return;
+    const scope = scopeForTool(name);
+    const foreground = requiresForegroundControl(name, meta);
+    for (const session of this.sessions.values()) {
+      if (session.mode === 'PRIVATE_HUMAN') continue;
+      if (scope && !session.aiScopes.has(scope)) {
+        throw new PolicyError('Active human remote session did not grant the requested AI capability.', 'REMOTE_SCOPE_DENIED');
+      }
+      if (foreground && (session.controlOwner !== 'ai' || !session.aiScopes.has('input'))) {
+        throw new PolicyError('Human/automation controller holds the foreground input lease.', 'REMOTE_CONTROL_LEASE_DENIED');
+      }
     }
   }
 
   beginAiOperation(toolName, meta = {}) {
-    this.assertAiToolAllowed(toolName);
-    return { privacyEpoch: this.privacyEpoch, blockedSurface: this._blockedAiSurface(toolName), sideEffect: Boolean(meta.sideEffect) };
+    this.assertAiToolAllowed(toolName, meta);
+    return {
+      privacyEpoch: this.privacyEpoch,
+      controlEpoch: this.controlEpoch,
+      foregroundWrite: requiresForegroundControl(String(toolName), meta),
+      blockedSurface: this._blockedAiSurface(toolName),
+      sideEffect: Boolean(meta.sideEffect)
+    };
   }
 
   assertAiCompletionAllowed(operation) {
     if (!operation?.blockedSurface) return;
     if (operation.privacyEpoch !== this.privacyEpoch || this.privateHumanActive()) {
       throw new PolicyError('AI operation crossed a Private Human privacy barrier; its result is suppressed.', 'PRIVATE_HUMAN_TRANSITION');
+    }
+    if (operation.foregroundWrite && operation.controlEpoch !== this.controlEpoch) {
+      throw new PolicyError('AI foreground operation crossed a human-control lease change; its result is uncertain.', 'REMOTE_CONTROL_LEASE_STALE');
     }
   }
 
