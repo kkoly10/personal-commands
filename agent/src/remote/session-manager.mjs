@@ -3,10 +3,8 @@ import { AgentError, PolicyError } from '../errors.mjs';
 
 export const SESSION_MODES = new Set(['PRIVATE_HUMAN','HUMAN_WITH_AI','AI_AGENT','SHARED_CONTROL']);
 const CONTROLLERS = new Set(['none','human','ai','automation']);
-const PRIVATE_BLOCKED_CAPABILITIES = new Set([
-  'filesystem','process','shell','terminal_app','screen','ui','clipboard','browser',
-  'facetime','download','app_manage','credential','mail','applescript'
-]);
+const PRIVATE_SAFE_TOOLS = new Set(['system.health']);
+const ALLOWED_AI_SCOPES = new Set(['screen','accessibility','files','terminal','browser','apps','clipboard','input']);
 
 function digest(value) {
   return createHash('sha256').update(String(value)).digest();
@@ -133,7 +131,11 @@ export class RemoteSessionManager {
       try { await this.onPrivateBarrier({ sessionId, leaseEpoch: session.leaseEpoch, privacyEpoch: this.privacyEpoch, reason: 'mode-change' }); }
       catch (error) { session.barrierWarning = error?.code ?? 'PRIVATE_BARRIER_ERROR'; }
     } else {
-      session.aiScopes = new Set(aiScopes.map(String));
+      const requestedScopes = aiScopes.map(String);
+      for (const scope of requestedScopes) {
+        if (!ALLOWED_AI_SCOPES.has(scope)) throw new AgentError(`Unknown AI scope: ${scope}`, 'REMOTE_SCOPE_INVALID');
+      }
+      session.aiScopes = new Set(requestedScopes);
       if (!CONTROLLERS.has(session.controlOwner)) session.controlOwner = 'human';
     }
 
@@ -175,24 +177,20 @@ export class RemoteSessionManager {
     return [...this.sessions.values()].some((session) => session.mode === 'PRIVATE_HUMAN');
   }
 
-  _blockedAiSurface(meta = {}) {
-    if (meta.sideEffect) return true;
-    const capability = String(meta.capability ?? '');
-    return PRIVATE_BLOCKED_CAPABILITIES.has(capability);
+  _blockedAiSurface(toolName) {
+    return !PRIVATE_SAFE_TOOLS.has(String(toolName ?? ''));
   }
 
-  assertAiToolAllowed(meta = {}) {
+  assertAiToolAllowed(toolName) {
     if (!this.privateHumanActive()) return;
-    if (meta.sideEffect) throw new PolicyError('Private Human mode is active. AI side effects are disabled.', 'PRIVATE_HUMAN_ACTIVE');
-    const capability = String(meta.capability ?? '');
-    if (PRIVATE_BLOCKED_CAPABILITIES.has(capability)) {
-      throw new PolicyError('Private Human mode blocks AI access to this computer surface.', 'PRIVATE_HUMAN_ACTIVE');
+    if (!PRIVATE_SAFE_TOOLS.has(String(toolName ?? ''))) {
+      throw new PolicyError('Private Human mode blocks AI access to the computer. Only connection health remains available.', 'PRIVATE_HUMAN_ACTIVE');
     }
   }
 
-  beginAiOperation(meta = {}) {
-    this.assertAiToolAllowed(meta);
-    return { privacyEpoch: this.privacyEpoch, blockedSurface: this._blockedAiSurface(meta) };
+  beginAiOperation(toolName, meta = {}) {
+    this.assertAiToolAllowed(toolName);
+    return { privacyEpoch: this.privacyEpoch, blockedSurface: this._blockedAiSurface(toolName), sideEffect: Boolean(meta.sideEffect) };
   }
 
   assertAiCompletionAllowed(operation) {
