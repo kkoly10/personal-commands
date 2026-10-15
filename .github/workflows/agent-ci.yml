@@ -46,6 +46,12 @@ jobs:
           cache: npm
           cache-dependency-path: agent/package-lock.json
       - run: npm ci --ignore-scripts
+      - name: Build v0.5 ScreenCaptureKit helper
+        working-directory: .
+        run: swift build --package-path mac-helper -c release
+      - name: Smoke v0.5 native helper
+        working-directory: .
+        run: mac-helper/.build/release/personal-commands-mac-helper version
       - run: npm run build:native
       - run: npm test
       - run: npm run check
