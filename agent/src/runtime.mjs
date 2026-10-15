@@ -5,6 +5,7 @@ import { authorize, killSwitchActive } from './policy.mjs';
 import { writeAudit, sanitizeAuditArgs } from './audit.mjs';
 import { IdempotencyStore } from './idempotency.mjs';
 import { AgentError } from './errors.mjs';
+import { RemoteSessionManager } from './remote/session-manager.mjs';
 
 function publicError(error) {
   return { name: error.name ?? 'Error', code: error.code ?? 'EXECUTION_ERROR', message: error.message ?? String(error), ...(error.details ? { details: error.details } : {}) };
@@ -15,6 +16,15 @@ export class AgentRuntime {
     this.config = config;
     this.processManager = new ProcessManager(config);
     this.registry = buildRegistry(config, this.processManager);
+    this.remoteSessions = new RemoteSessionManager({
+      onPrivateBarrier: async () => {
+        this.processManager.stopAll('SIGKILL');
+        const downloads = await this.registry.get('download.list')?.handler({}).catch?.(() => null);
+        for (const job of downloads?.downloads ?? []) {
+          if (job.status === 'running') await this.registry.get('download.cancel')?.handler({ id: job.id }).catch?.(() => {});
+        }
+      }
+    });
     this.idempotency = new IdempotencyStore(config);
   }
 
@@ -38,6 +48,7 @@ export class AgentRuntime {
   async call(toolName, args = {}) {
     const tool = this.registry.get(toolName);
     if (!tool) throw new AgentError(`Unknown tool: ${toolName}`, 'TOOL_NOT_FOUND');
+    this.remoteSessions.assertAiToolAllowed(tool.meta);
     const started = performance.now();
     let ok = false;
     let result;
