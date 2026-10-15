@@ -10,6 +10,19 @@ Read first:
 - agent/native/Accessibility.swift
 - existing adversarial tests
 
+## Personal-owner policy
+
+For Komlan's own installation, do **not** implement the commercial approval matrix as repeated friction.
+
+Standing requirement:
+- persistent Full / Trusted Owner is the normal high-autonomy profile;
+- normal development, browser, filesystem, Git, terminal, app-management and ordinary communication workflows should run without repeated prompts;
+- ASK is reserved for exceptional/high-impact cases;
+- BLOCK/HUMAN_HANDOFF remains for hard-danger or provider-owned authentication boundaries;
+- commercial/enterprise approval tiers are configurable product capabilities for other users, not mandatory defaults for Komlan.
+
+The implementation must make this difference explicit in policy configuration rather than relying on hidden special cases.
+
 ## Objective
 
 Keep normal operation in Developer mode while allowing the owner to approve one exact consequential action without enabling broad Full mode.
