@@ -48,34 +48,38 @@ export class AgentRuntime {
   async call(toolName, args = {}) {
     const tool = this.registry.get(toolName);
     if (!tool) throw new AgentError(`Unknown tool: ${toolName}`, 'TOOL_NOT_FOUND');
-    this.remoteSessions.assertAiToolAllowed(tool.meta);
     const started = performance.now();
     let ok = false;
     let result;
     let error;
     let reserved = false;
+    let aiOperation;
     try {
+      aiOperation = this.remoteSessions.beginAiOperation(tool.meta);
       await authorize(this.config, tool.meta, args);
       if (tool.meta.sideEffect) {
         const reservation = await this.idempotency.reserve(toolName, args);
         reserved = reservation.reserved;
         if (reservation.replay != null) {
-          ok = true;
           result = typeof reservation.replay === 'object' && reservation.replay !== null
             ? { ...reservation.replay, idempotentReplay: true }
             : { value: reservation.replay, idempotentReplay: true };
+          this.remoteSessions.assertAiCompletionAllowed(aiOperation);
+          ok = true;
           return result;
         }
       }
       result = await tool.handler(args);
-      ok = true;
       if (tool.meta.sideEffect) await this.idempotency.complete(toolName, args, result, { storeResult: tool.meta.idempotencyStoreResult === true });
+      this.remoteSessions.assertAiCompletionAllowed(aiOperation);
+      ok = true;
       return result;
     } catch (e) {
       error = publicError(e);
       if (reserved) await this.idempotency.fail(toolName, args, e).catch(() => {});
       throw e;
     } finally {
+      if (aiOperation) this.remoteSessions.endAiOperation(aiOperation);
       const durationMs = Math.round(performance.now() - started);
       await writeAudit(this.config, { tool: toolName, args: sanitizeAuditArgs(toolName, args), ok, ...(error ? { error: {code:error.code, name:error.name} } : {}), durationMs }).catch(() => {});
     }
