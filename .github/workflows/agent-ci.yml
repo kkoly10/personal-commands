@@ -2,7 +2,7 @@ name: agent-ci
 
 on:
   push:
-    branches: [main, human-remote-v0.5-foundation]
+    branches: [main]
   pull_request:
 
 permissions:
