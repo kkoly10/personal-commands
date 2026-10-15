@@ -6,7 +6,7 @@ Status: design locked before implementation.
 
 Do not solve routine consequential actions by leaving Personal Commands in Full mode.
 
-Normal mode remains Developer. A user-approved action should receive a short-lived, one-time grant bound to the exact action. Full mode becomes a separate temporary elevation mechanism rather than the default way to send email, place a call, push code, install software, or fill credentials.
+Normal mode remains Developer. Full is a persistent owner-selected developer trust profile. One-time authorization is reserved for actions that the owner's standing policy says should ask, rather than being the default for every consequential action.
 
 ## Goals
 
@@ -217,6 +217,69 @@ Recommended commercial default for developer customers:
 Full mode is therefore a persistent **trust profile**, not a blanket removal of all safety boundaries.
 
 The agent must never silently self-enable Full mode. The transition must originate from an owner-authenticated control, local or remote.
+
+## Risk decisions and standing permissions
+
+Every side effect should resolve to one of four policy outcomes:
+
+- ALLOW
+- ASK
+- BLOCK
+- HUMAN_HANDOFF
+
+The decision must consider more than the tool name: trust mode, account, app/origin, project/environment, target/destination, data leaving the device, reversibility, batch size/velocity, and any task-specific delegation.
+
+User-facing standing choices should stay simple:
+
+- Allow once
+- Allow for this task
+- Always allow in Full mode
+- Ask every time
+- Always block
+
+Examples: normal developer Git pushes may be allowed in Full mode while force-pushing a protected branch asks; routine email may be allowed while a large recipient batch or sensitive attachment asks.
+
+Changing a standing permission is itself an authenticated owner action.
+
+### Task delegation
+
+For batch/autonomous work, approve a bounded task once instead of prompting per item. A task grant can bind a recipient list, sender/account, project, allowed actions, maximum count/cost, attachments, environment, and expiry/end condition.
+
+### Policy precedence
+
+Safety precedence is:
+
+1. Private Human / kill switch / hard deny
+2. organization hard policy when applicable
+3. owner hard policy
+4. critical-risk rule
+5. standing permission
+6. task delegation/budget
+7. one-time approval
+8. mode default
+9. fail closed when required context is unknown
+
+### Important host-execution limitation
+
+Semantic approval rules cannot be treated as a hard containment boundary if the same AI has unrestricted owner-level shell/interpreter execution that can perform equivalent effects outside the semantic tools.
+
+Commercially, distinguish:
+- **Guarded Full**: developer workflow with enforceable brokers/sandbox/egress controls for protected external effects.
+- **Trusted Host Full**: unrestricted host authority for expert owners; policy still prevents accidents but cannot guarantee containment against arbitrary owner-authorized code.
+
+Keep this distinction under Advanced settings so the everyday product remains simple.
+
+## Sensitive surfaces
+
+Block or strongly redact model-visible inspection of password managers, Keychain/authentication dialogs, recovery codes, API-key screens, payment credentials and other secret-bearing UI. Do not rely only on secure-text-field detection.
+
+## Recovery and device trust
+
+Remote phone approval requires multiple authenticators, lost-device revocation, recovery credentials, trusted-device management, and a recovery path that is not weaker than normal authentication.
+
+## Uncertain outcomes
+
+Approved external actions need a conservative state machine such as approved -> committing -> completed / failed-before-effect / uncertain. Never automatically repeat an uncertain email, payment, deployment, or other external action without checking whether it already happened.
 
 ## First validation
 
