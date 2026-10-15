@@ -55,7 +55,7 @@ export class AgentRuntime {
     let reserved = false;
     let aiOperation;
     try {
-      aiOperation = this.remoteSessions.beginAiOperation(tool.meta);
+      aiOperation = this.remoteSessions.beginAiOperation(toolName, tool.meta);
       await authorize(this.config, tool.meta, args);
       if (tool.meta.sideEffect) {
         const reservation = await this.idempotency.reserve(toolName, args);
