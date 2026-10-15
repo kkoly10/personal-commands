@@ -52,15 +52,18 @@ After tests pass locally:
 
 ## Full mode
 
-Do not enable permanent Full mode as part of this change.
+Do not enable Full mode merely because the AI requests it.
 
-After scoped authorization is proven, implement a separate time-bounded elevation design:
-- authenticated
-- default 5 minutes, max 15
-- optional capability subset
-- automatic return to Developer
-- catastrophic operations remain separately disabled
-- invalidated by Private Human, kill switch, logout/reboot, or manual revoke
+After scoped authorization is proven, implement a persistent owner-authenticated Full-mode profile:
+- no mandatory timer;
+- owner can choose "remember Full mode on this device" or session-only;
+- normal full-stack/developer work remains uninterrupted while Full is active;
+- optional capability switches remain available;
+- catastrophic/system-root operations remain separately disabled unless explicitly enabled;
+- Private Human and kill switch override Full immediately;
+- manual revoke always returns to Developer;
+- ordinary agent/tunnel restart may preserve Full only when the owner explicitly selected the persistent trusted-device option;
+- logout/reboot behavior should be configurable, with secure persistence rather than a plaintext environment edit.
 
 ## Authentication roadmap
 
