@@ -76,21 +76,31 @@ Third-party passkey/QR challenges remain human/platform handoffs.
 ## Required adversarial pass
 
 Attack:
-- approval replay
-- action mutation
-- TTL boundary
-- concurrent consumption
-- forged request file
-- prompt summary mismatch
-- operationId substitution
-- UI target changes after approval
-- browser origin changes
-- Private Human transition
-- kill switch transition
-- agent restart
-- sensitive data in audit logs
-- general-purpose Node/Python attempts to mint/modify approvals
+- approval replay and concurrent consumption;
+- action mutation after approval;
+- forged or directly edited approval state;
+- misleading/truncated approval summaries;
+- operationId substitution;
+- UI target, window, origin, account, or environment changes after approval;
+- new recipient/domain vs known recipient;
+- one email vs large recipient batch;
+- attachment/data-exfiltration changes;
+- force-push/protected-branch changes;
+- production vs local/staging environment confusion;
+- standing permission abused by prompt injection in web/email/file content;
+- policy changes attempted from untrusted content;
+- Private Human transition;
+- kill switch transition;
+- agent restart or crash while an external action is committing;
+- lost acknowledgment after the external side effect;
+- sensitive data in audit logs;
+- password-manager/recovery-code/API-key UI snapshots;
+- remote approval replay on a different device/session;
+- expired policy schema/version reinterpretation;
+- general-purpose Node/Python or raw shell attempts to bypass semantic policy.
 
-Document what is not yet resistant to the trusted-host execution model; do not overclaim sandboxing.
+Also validate scale/velocity boundaries and task-level delegation so a batch can be approved once without granting unlimited authority.
+
+Document what is not resistant to unrestricted trusted-host execution; do not overclaim sandboxing. A commercial hard boundary requires integrity-protected policy/approval state and enforceable mediation for protected external effects.
 
 Finish with tests, live results, and a go/no-go recommendation.
