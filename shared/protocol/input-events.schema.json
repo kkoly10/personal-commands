@@ -2,11 +2,19 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://personalcommands.local/schema/input-event-v1.json",
   "title": "Personal Commands Remote Input Event",
+  "$defs": {
+    "session_id": { "type": "string", "minLength": 16 },
+    "actor": { "enum": ["human", "ai", "automation"] },
+    "lease_epoch": { "type": "integer", "minimum": 1 }
+  },
   "oneOf": [
     {
       "type": "object",
-      "required": ["type", "display_id", "x", "y"],
+      "required": ["session_id", "actor", "lease_epoch", "type", "display_id", "x", "y"],
       "properties": {
+        "session_id": { "$ref": "#/$defs/session_id" },
+        "actor": { "$ref": "#/$defs/actor" },
+        "lease_epoch": { "$ref": "#/$defs/lease_epoch" },
         "type": { "const": "pointer.move" },
         "display_id": { "type": "string" },
         "x": { "type": "number", "minimum": 0, "maximum": 1 },
@@ -16,8 +24,11 @@
     },
     {
       "type": "object",
-      "required": ["type", "display_id", "button", "state", "x", "y"],
+      "required": ["session_id", "actor", "lease_epoch", "type", "display_id", "button", "state", "x", "y"],
       "properties": {
+        "session_id": { "$ref": "#/$defs/session_id" },
+        "actor": { "$ref": "#/$defs/actor" },
+        "lease_epoch": { "$ref": "#/$defs/lease_epoch" },
         "type": { "const": "pointer.button" },
         "display_id": { "type": "string" },
         "button": { "enum": ["left", "right", "middle"] },
@@ -29,8 +40,11 @@
     },
     {
       "type": "object",
-      "required": ["type", "dx", "dy"],
+      "required": ["session_id", "actor", "lease_epoch", "type", "dx", "dy"],
       "properties": {
+        "session_id": { "$ref": "#/$defs/session_id" },
+        "actor": { "$ref": "#/$defs/actor" },
+        "lease_epoch": { "$ref": "#/$defs/lease_epoch" },
         "type": { "const": "scroll" },
         "dx": { "type": "number" },
         "dy": { "type": "number" },
@@ -40,8 +54,11 @@
     },
     {
       "type": "object",
-      "required": ["type", "code", "state"],
+      "required": ["session_id", "actor", "lease_epoch", "type", "code", "state"],
       "properties": {
+        "session_id": { "$ref": "#/$defs/session_id" },
+        "actor": { "$ref": "#/$defs/actor" },
+        "lease_epoch": { "$ref": "#/$defs/lease_epoch" },
         "type": { "const": "key" },
         "code": { "type": "string" },
         "state": { "enum": ["down", "up"] },
@@ -56,8 +73,11 @@
     },
     {
       "type": "object",
-      "required": ["type", "text"],
+      "required": ["session_id", "actor", "lease_epoch", "type", "text"],
       "properties": {
+        "session_id": { "$ref": "#/$defs/session_id" },
+        "actor": { "$ref": "#/$defs/actor" },
+        "lease_epoch": { "$ref": "#/$defs/lease_epoch" },
         "type": { "const": "text.insert" },
         "text": { "type": "string", "maxLength": 10000 }
       },
