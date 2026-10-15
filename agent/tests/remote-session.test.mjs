@@ -48,3 +48,24 @@ test('expired pairing tokens fail closed',async()=>{
  now+=16_000;
  await assert.rejects(sessions.redeemPairing({pairingToken:pairing.pairingToken}),e=>e.code==='REMOTE_PAIRING_INVALID');
 });
+
+
+test('AI results that cross into Private Human mode are suppressed',async()=>{
+ const barriers=[];
+ const sessions=new RemoteSessionManager({onPrivateBarrier:async(event)=>barriers.push(event)});
+ const pairing=sessions.createPairing({mode:'HUMAN_WITH_AI'});
+ const created=await sessions.redeemPairing({pairingToken:pairing.pairingToken});
+ const operation=sessions.beginAiOperation({capability:'filesystem',sideEffect:false});
+ await sessions.setMode({sessionId:created.sessionId,sessionCredential:created.sessionCredential,mode:'PRIVATE_HUMAN'});
+ assert.equal(barriers.length,1);
+ assert.throws(()=>sessions.assertAiCompletionAllowed(operation),e=>e.code==='PRIVATE_HUMAN_TRANSITION');
+});
+
+test('non-sensitive system status may finish across a privacy transition',async()=>{
+ const sessions=new RemoteSessionManager();
+ const pairing=sessions.createPairing({mode:'HUMAN_WITH_AI'});
+ const created=await sessions.redeemPairing({pairingToken:pairing.pairingToken});
+ const operation=sessions.beginAiOperation({capability:'system',sideEffect:false});
+ await sessions.setMode({sessionId:created.sessionId,sessionCredential:created.sessionCredential,mode:'PRIVATE_HUMAN'});
+ assert.doesNotThrow(()=>sessions.assertAiCompletionAllowed(operation));
+});
