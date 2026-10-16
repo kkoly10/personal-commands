@@ -1,0 +1,1146 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-10-16",
+  "sourceCommit": "fd76e9da99d2917824cbacb90773b9110c2b7471",
+  "scope": "safe current-session probes via installed Mac connector, with a source-only candidate dev.http_probe",
+  "counts": {
+    "registryTotal": 106,
+    "probeAttempts": 70,
+    "probePasses": 69,
+    "distinctLivePass": 58,
+    "conditionsNotMet": 1,
+    "statusCounts": {
+      "APP_NOT_RUNNING": 1,
+      "CLIENT_DISCOVERY_GAP": 3,
+      "LIVE_PASS": 58,
+      "NOT_LIVE_TESTED": 41,
+      "RETEST_AFTER_CHROME_CRASH": 1,
+      "RETEST_AFTER_ORCHESTRATION_ERROR": 1,
+      "SOURCE_TEST_PASS_NOT_INSTALLED": 1
+    }
+  },
+  "notes": [
+    "Registered tool count includes agent.capabilities; the active Mac client currently exposes only 101 ordinary callable tools plus agent.capabilities.",
+    "A safe happy-path response does not prove complete behavior, error recovery, or iPhone cellular acceptance.",
+    "UI/browser switch failure tracked separately during an observed Chrome crash.",
+    "Approval/production/purchase/send commands intentionally not exercised against real targets."
+  ],
+  "tools": [
+    {
+      "tool": "agent.capabilities",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "DIAG-01"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "app.check_for_updates_ui",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "app.diagnose",
+      "status": "CLIENT_DISCOVERY_GAP",
+      "evidence": [],
+      "workstreams": [
+        "DIAG-01",
+        "PERSONAL-04",
+        "FS-8"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "app.inspect_signature",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "app.install_file",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "app.inventory",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "app.list",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "app.open",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "app.open_path",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "app.quit",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "app.recover",
+      "status": "CLIENT_DISCOVERY_GAP",
+      "evidence": [],
+      "workstreams": [
+        "DIAG-01",
+        "PERSONAL-04",
+        "FS-8"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "app.reveal",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "app.update",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "app.update_all",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "app.update_check",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "archive.compress_zip",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "archive.extract_zip",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "audit.tail",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "DIAG-01"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "automation.applescript",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "browser.front_title",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "browser.front_url",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "browser.list_tabs",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "browser.navigate",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "browser.open_url",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "browser.switch_tab",
+      "status": "RETEST_AFTER_CHROME_CRASH",
+      "evidence": [
+        "docs/evidence/2026-10-16/browser-crash-qa.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "browser.verification_status",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "clipboard.read",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "clipboard.write",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "credential.fill_keychain",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-01"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "dev.http_probe",
+      "status": "SOURCE_TEST_PASS_NOT_INSTALLED",
+      "evidence": [
+        "agent/tests/local-http-reliability.test.mjs"
+      ],
+      "workstreams": [
+        "FS-2",
+        "FS-8",
+        "QA-02"
+      ],
+      "nextAcceptance": "Staged release, discover in ChatGPT, live concurrent server"
+    },
+    {
+      "tool": "download.cancel",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "download.list",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "download.start",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-download.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "download.status",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-download.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "download.verify",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "facetime.answer",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-06"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "facetime.confirm_call",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-06"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "facetime.decline",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-06"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "facetime.end",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-06"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "facetime.prepare_call",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-06"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "facetime.status",
+      "status": "APP_NOT_RUNNING",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-06"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "filesystem.append",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json",
+        "docs/evidence/2026-10-16/qa-tool-disposable-shell.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "filesystem.copy",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "filesystem.info",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "filesystem.list",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "filesystem.mkdir",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "filesystem.move",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "filesystem.read",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "filesystem.read_multiple",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json",
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-b.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "filesystem.replace_exact",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "filesystem.search",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "filesystem.trash",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "filesystem.write",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "finder.open_downloads",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "finder.reveal",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "git.add",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "git.branch",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "git.commit",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "git.diff",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-shell.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "git.log",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "git.push",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "git.status",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json",
+        "docs/evidence/2026-10-16/qa-tool-disposable-shell.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "git.switch_branch",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "mail.compose_draft",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-03"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "mail.open",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-03"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "mail.send",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-03"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "policy.status",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "DIAG-01"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "process.exec",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "process.input",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-process.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "process.list",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "process.read",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-process.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "process.start",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-process.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "process.terminate",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-process.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "screen.capture",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "settings.open",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "shell.exec",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-shell.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "system.battery",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "system.eject_volume",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "system.health",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "system.info",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "system.notify",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "system.processes",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "system.resources",
+      "status": "CLIENT_DISCOVERY_GAP",
+      "evidence": [],
+      "workstreams": [
+        "DIAG-01",
+        "FS-8",
+        "CONN-01"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "system.set_volume",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "system.storage",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "system.update_check",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "system.volume",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "system.volumes",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "terminal.app_run",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "terminal.exec",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-shell.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "terminal.input",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-terminal.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "terminal.list",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "terminal.read",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-terminal.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "terminal.start",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-terminal.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "terminal.terminate",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-terminal.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "ui.click_coordinates",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "ui.click_element",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "ui.focus_app",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "ui.focus_element",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "ui.frontmost",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "ui.key",
+      "status": "RETEST_AFTER_ORCHESTRATION_ERROR",
+      "evidence": [
+        "docs/evidence/2026-10-16/browser-crash-qa.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "ui.menu_click",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "ui.scroll",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "ui.set_text",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    },
+    {
+      "tool": "ui.snapshot",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+    },
+    {
+      "tool": "ui.type",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+    }
+  ]
+}

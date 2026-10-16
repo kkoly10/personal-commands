@@ -1,0 +1,30 @@
+{
+  "scope": "disposable host shell and Git diff",
+  "results": [
+    {
+      "name": "shell.exec",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "terminal.exec",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "filesystem.append",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "name": "git.diff",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "git.status",
+      "status": "PASS",
+      "evidence": null
+    }
+  ]
+}

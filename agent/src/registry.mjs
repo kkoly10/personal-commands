@@ -14,6 +14,7 @@ import { createAppManagementTools } from './tools/app-management.mjs';
 import { createCredentialTools } from './tools/credentials.mjs';
 import { createMailTools } from './tools/mail.mjs';
 import { createExtendedSystemTools } from './tools/system-extended.mjs';
+import {createLocalHttpTools} from './tools/local-http.mjs';
 
 const op = { type: 'string', minLength: 8, maxLength: 128, description: 'Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected.' };
 
@@ -36,6 +37,7 @@ export function buildRegistry(config, processManager) {
   const credentials = createCredentialTools(config);
   const mail = createMailTools(config);
   const extendedSystem = createExtendedSystemTools(config);
+  const localHttp=createLocalHttpTools();
 
   return new Map([
     def('system.info', 'Get basic information about this computer and agent runtime.', { sideEffect: false, capability: 'system', annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }, { type: 'object', properties: {}, additionalProperties: false }, system.info),
@@ -47,6 +49,7 @@ export function buildRegistry(config, processManager) {
     def('settings.open', 'Open System Settings, optionally to a known pane such as privacy, wifi, bluetooth, display, sound, battery, accessibility, or updates.', { sideEffect: true, capability: 'system', annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false } }, { type: 'object', properties: { pane: { type: 'string', enum: ['general','appearance','accessibility','privacy','network','wifi','bluetooth','display','sound','battery','keyboard','trackpad','users','updates'] }, operationId: op }, additionalProperties: false }, extendedSystem.settingsOpen),
     def('system.storage', 'Read main-volume disk usage.', { sideEffect: false, capability: 'system', annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }, { type: 'object', properties: {}, additionalProperties: false }, extendedSystem.storage),
     def('system.resources', 'Read macOS RAM, swap, data-volume capacity and bounded process-memory diagnostics; never terminate external processes.', { sideEffect: false, capability: 'system', annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }, { type: 'object', properties: {}, additionalProperties: false }, extendedSystem.resourceHealth),
+    def('dev.http_probe', 'Read-only, bounded HTTP GET of a credential-free 127.0.0.1 development endpoint without acquiring the host shell lock.', {sideEffect:false,capability:'system',annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}}, {type:'object',required:['url'],properties:{url:{type:'string',minLength:1,maxLength:1024}},additionalProperties:false},localHttp.get),
     def('system.battery', 'Read macOS battery/power-source status.', { sideEffect: false, capability: 'system', annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }, { type: 'object', properties: {}, additionalProperties: false }, extendedSystem.battery),
     def('system.volume', 'Read current macOS audio volume settings.', { sideEffect: false, capability: 'system', annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }, { type: 'object', properties: {}, additionalProperties: false }, extendedSystem.volume),
     def('system.set_volume', 'Set macOS output volume from 0 to 100.', { sideEffect: true, idempotencyStoreResult: true, capability: 'system', annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false } }, { type: 'object', required: ['percent'], properties: { percent: { type: 'number', minimum: 0, maximum: 100 }, operationId: op }, additionalProperties: false }, extendedSystem.setVolume),

@@ -1,0 +1,33 @@
+{
+  "scope": "read-only authenticated developer CLI",
+  "results": [
+    {
+      "name": "process.exec/gh",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "reason": null
+    },
+    {
+      "name": "process.exec/vercel",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "reason": null
+    },
+    {
+      "name": "process.exec/supabase",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "reason": null
+    },
+    {
+      "name": "process.exec/stripe",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "reason": null
+    }
+  ]
+}

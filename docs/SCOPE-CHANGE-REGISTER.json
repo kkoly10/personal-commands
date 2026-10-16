@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-15",
+  "asOf": "2026-10-16",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -133,6 +133,42 @@
       "installedSourceCommit": "ef0dd3dc7d813a257c3edab2be5eaab1a12ea798",
       "latestEvidence": "docs/evidence/2026-10-16/branding-live-verification.json",
       "publicationState": "ZIP_READY_DIRECTORY_NOT_PUBLISHED"
+    },
+    {
+      "id": "SCOPE-010",
+      "title": "Owner command functionality first, defer new approval feature work",
+      "origin": "Owner explicit prioritization after phone-first recovery and command testing",
+      "reason": "Registered tools and authorization infrastructure are not evidence of usable commands. Make functionality, observable recovery, and real task qualification the priority.",
+      "workstreams": [
+        "QA-02",
+        "QA-03",
+        "FS-0",
+        "FS-2",
+        "FS-7",
+        "FS-8",
+        "QA-01"
+      ],
+      "displaces": [],
+      "status": "ACTIVE_QA_ONLY_NOT_FULL_ACCEPTANCE",
+      "acceptance": "Use real connected tools and independent postconditions; 100 distinct supported real tasks at >=95%, no unverified completion or user-facing Mac approval dependencies for routine work.",
+      "report": "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+      "latestEvidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json"
+    },
+    {
+      "id": "SCOPE-011",
+      "title": "Read-only localhost HTTP probe to remove concurrent-server inspection failure",
+      "origin": "Connected Mac QA observed ACTION_RESOURCE_BUSY during API checks while a long-running process held its lease",
+      "reason": "Read-only loopback probes should not contend with a global host shell lock.",
+      "workstreams": [
+        "FS-2",
+        "FS-8",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_TESTED_NOT_YET_INSTALLED",
+      "acceptance": "Live server remains running while dev.http_probe GET returns exact response without credential or remote redirects; test through callable ChatGPT integration, verify process cleanup.",
+      "report": "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+      "latestEvidence": "agent/tests/local-http-reliability.test.mjs"
     }
   ]
 }

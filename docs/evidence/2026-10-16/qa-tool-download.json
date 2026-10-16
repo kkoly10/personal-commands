@@ -1,0 +1,15 @@
+{
+  "scope": "disposable public HTTPS download",
+  "results": [
+    {
+      "name": "download.start",
+      "status": "PASS",
+      "state": "running"
+    },
+    {
+      "name": "download.status",
+      "status": "PASS",
+      "state": "completed"
+    }
+  ]
+}

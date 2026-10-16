@@ -83,6 +83,43 @@ func normalizedRecipient(_ raw: String) -> String {
     if s.range(of:"^[+0-9 ()-]+$",options:.regularExpression) != nil {return s.filter {$0.isNumber}}
     return s.lowercased()
 }
+// Recover only two macOS Chrome-crash dialogs with exact system process identity
+// and expected text. Never press an unknown modal, authentication or TCC prompt.
+func dismissStaleChromeSystemDialogs() throws -> [String: Any] {
+    let targets: [(name:String,executable:String,marker:String)] = [
+      ("CoreServicesUIAgent",
+       "/System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent",
+       "You can’t open the application “Google Chrome” because it is not responding."),
+      ("Problem Reporter",
+       "/System/Library/CoreServices/Problem Reporter.app/Contents/MacOS/Problem Reporter",
+       "Google Chrome quit unexpectedly.")
+    ]
+    var attempts=[[String:Any]]()
+    for target in targets {
+        guard let app=NSWorkspace.shared.runningApplications.first(where:{
+            $0.localizedName==target.name &&
+            $0.executableURL?.resolvingSymlinksInPath().path==target.executable
+        }) else { continue }
+        let root=AXUIElementCreateApplication(app.processIdentifier)
+        AXUIElementSetMessagingTimeout(root,2)
+        guard let window=element(root,kAXFocusedWindowAttribute) ??
+            (attr(root,kAXWindowsAttribute) as? [AXUIElement])?.first else {continue}
+        let cells=walk(window,180)
+        let verified=cells.contains { row in
+            let body=text(row,kAXValueAttribute).isEmpty ? text(row,kAXTitleAttribute) : text(row,kAXValueAttribute)
+            return text(row,kAXRoleAttribute) == "AXStaticText" && body.contains(target.marker)
+        }
+        if !verified { continue }
+        guard let button=cells.first(where:{ text($0,kAXRoleAttribute)=="AXButton" &&
+                text($0,kAXTitleAttribute)=="OK" }) else {
+            attempts.append(["app":target.name,"matched":true,"buttonMissing":true]);continue
+        }
+        let result=AXUIElementPerformAction(button,kAXPressAction as CFString)
+        attempts.append(["app":target.name,"matched":true,"okPressed":result == .success])
+    }
+    return ["recovery":"verified_chrome_crash_dialogs_only","attempts":attempts]
+}
+
 func main(_ req: [String: Any]) throws -> [String: Any] {
     let action = req["action"] as? String ?? "snapshot"
     if action == "trash" {
@@ -99,6 +136,13 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
             .filter { !$0.isTerminated && $0.activationPolicy == .regular }
             .compactMap { $0.localizedName }
         return ["apps":Array(Set(apps)).sorted(),"provider":"NSWorkspace"]
+    }
+    if action == "dismiss_stale_chrome_dialogs" {
+        try checkKill(req)
+        guard AXIsProcessTrusted() else {
+            try fail("ACCESSIBILITY_REQUIRED","Accessibility permission is required.")
+        }
+        return try dismissStaleChromeSystemDialogs()
     }
     if action == "frontmost" { let a = try front(); let ax = AXUIElementCreateApplication(a.processIdentifier); return ["app": a.localizedName ?? "", "pid": a.processIdentifier, "window": element(ax, kAXFocusedWindowAttribute).map { text($0,kAXTitleAttribute) } ?? ""] }
     if action == "focus_app" {

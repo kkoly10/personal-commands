@@ -1,0 +1,28 @@
+{
+  "scope": "disposable archive",
+  "results": [
+    {
+      "name": "archive.compress_zip",
+      "status": "PASS"
+    },
+    {
+      "name": "download.verify",
+      "status": "PASS",
+      "confirmation": {
+        "sha256Valid": true
+      }
+    },
+    {
+      "name": "archive.extract_zip",
+      "status": "PASS"
+    },
+    {
+      "name": "filesystem.read_multiple",
+      "status": "PASS",
+      "confirmation": [
+        true,
+        true
+      ]
+    }
+  ]
+}

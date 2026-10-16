@@ -2,6 +2,8 @@
 
 Scope: live ChatGPT → Secure MCP Tunnel → Personal Commands → Mac testing against the owner's Mac.
 
+**Historical results, not current acceptance.** The native HTTP/Full installed path was restored after this older transport problem. The [October 16 command-quality master](COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md) and [live matrix](TOOL-QUALIFICATION-MATRIX-2026-10-16.json) now control priorities. Earlier decimal quality ratings are qualitative opinions, not statistical task-success rates. Current defects include a real Chrome crash/window state loss, three advertised but uncallable tool bindings and a concurrent development-host resource contention. New approvals/signing work is deferred.
+
 ## Overall result
 
 Underlying installed Mac agent: **strong**.

@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-16",
+  "results": [
+    {
+      "name": "system.info",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "system.health",
+      "result": "PASS",
+      "detail": {
+        "ok": true,
+        "mode": "full",
+        "sha": "fd76e9da99d2917824cbacb90773b9110c2b7471"
+      }
+    },
+    {
+      "name": "policy.status",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "system.processes",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "audit.tail",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "system.storage",
+      "result": "PASS",
+      "detail": {
+        "volume": "/System/Volumes/Data",
+        "capacity": "87%"
+      }
+    },
+    {
+      "name": "system.battery",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "system.volume",
+      "result": "PASS",
+      "detail": null
+    }
+  ]
+}

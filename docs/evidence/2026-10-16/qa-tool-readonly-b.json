@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-16",
+  "results": [
+    {
+      "name": "system.volumes",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "app.inventory",
+      "result": "PASS",
+      "detail": {
+        "count": 45
+      }
+    },
+    {
+      "name": "app.list",
+      "result": "PASS",
+      "detail": {
+        "provider": "NSWorkspace",
+        "count": 8
+      }
+    },
+    {
+      "name": "download.list",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "process.list",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "terminal.list",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "facetime.status",
+      "result": "APP_NOT_RUNNING",
+      "detail": {
+        "reason": "APP_NOT_RUNNING"
+      }
+    },
+    {
+      "name": "ui.frontmost",
+      "result": "PASS",
+      "detail": null
+    }
+  ]
+}

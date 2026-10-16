@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-15",
+  "asOf": "2026-10-16",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
-  "liveModeObserved": "developer",
+  "liveModeObserved": "full",
   "ownerSourceEvidence": "docs/evidence/2026-10-15/owner-source-snapshot.json",
   "gates": [
     {
@@ -16,25 +16,29 @@
       "id": "G1",
       "title": "Personal privacy, owner control and safe Full activation",
       "order": 1,
-      "exit": "Fix privacy failures and release-critical authorization/output defects; prove owner activation, revoke, persistent trust and narrow recovery controls without routine approval friction."
+      "exit": "Fix privacy failures and release-critical authorization/output defects; prove owner activation, revoke, persistent trust and narrow recovery controls without routine approval friction.",
+      "currentExecutionPriority": "MAINTAIN_PROVEN_BASELINE_DEFER_APPROVAL_FEATURE_EXPANSION"
     },
     {
       "id": "G2",
       "title": "Original full-stack benchmark FS-0 through FS-9",
       "order": 2,
-      "exit": "Revalidate local code/terminal/Git and disposable Vercel/Supabase/environment workflows under the intended owner profile; prove cleanup, correct targets and a complete flagship workflow."
+      "exit": "Revalidate local code/terminal/Git and disposable Vercel/Supabase/environment workflows under the intended owner profile; prove cleanup, correct targets and a complete flagship workflow.",
+      "currentExecutionPriority": "P0_VALIDATE_REAL_COMMANDS_AND_REPAIR_FAILURES_NOW"
     },
     {
       "id": "G3",
       "title": "Safe concurrency and AI-independent personal workflows",
       "order": 3,
-      "exit": "Authenticated actual clients, task/process-lifetime leases, durable jobs, human-vs-AI routing and no-AI workflow execution pass real integration tests. Minimum collision guards precede any concurrent live use."
+      "exit": "Authenticated actual clients, task/process-lifetime leases, durable jobs, human-vs-AI routing and no-AI workflow execution pass real integration tests. Minimum collision guards precede any concurrent live use.",
+      "currentExecutionPriority": "AFTER_G2_RELIABILITY_WITH_ONLY_MINIMUM_CONCURRENT_SAFETY"
     },
     {
       "id": "G4",
       "title": "Original personal remote experience and remaining integrations",
       "order": 4,
-      "exit": "Encrypted viewer, continuous capture, native input, PWA usability, human handback, recovery and remaining personal features are validated without an AI dependency."
+      "exit": "Encrypted viewer, continuous capture, native input, PWA usability, human handback, recovery and remaining personal features are validated without an AI dependency.",
+      "currentExecutionPriority": "DEFER_PHONE_APPROVAL_FEATURE_BUILD_UNTIL_COMMAND_QUALITY"
     },
     {
       "id": "G5",
@@ -46,13 +50,15 @@
       "id": "G6",
       "title": "Conditional commercialization",
       "order": 6,
-      "exit": "Only after personal utility: enforceable Guarded execution, secure enrollment/update/recovery, external security review and limited pilot. No billing or enterprise administration before personal value."
+      "exit": "Only after personal utility: enforceable Guarded execution, secure enrollment/update/recovery, external security review and limited pilot. No billing or enterprise administration before personal value.",
+      "currentExecutionPriority": "DEFERRED"
     },
     {
       "id": "G7",
       "title": "Deferred platform expansion",
       "order": 7,
-      "exit": "Windows, optional local AI and native mobile only after measured need; retain the backlog rather than silently dropping it."
+      "exit": "Windows, optional local AI and native mobile only after measured need; retain the backlog rather than silently dropping it.",
+      "currentExecutionPriority": "DEFERRED"
     }
   ],
   "features": [
@@ -134,7 +140,7 @@
       "title": "Connection diagnosis and automatic recovery",
       "gate": "G2",
       "implementation": "PARTIAL",
-      "verification": "HISTORICAL_LIVE",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [],
       "code": [
@@ -143,19 +149,23 @@
       ],
       "acceptance": "Distinguish Mac offline, local agent failure, tunnel-client failure and upstream control-plane failure; prove controlled recovery without leaking transport credentials.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
         "C2",
         "C4",
         "C6",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ]
     },
     {
       "id": "CONN-02",
@@ -363,7 +373,8 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
-      }
+      },
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
     },
     {
       "id": "AUTH-05",
@@ -433,7 +444,8 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
-      }
+      },
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
     },
     {
       "id": "AUTH-07",
@@ -648,7 +660,7 @@
       "title": "Connection gate",
       "gate": "G2",
       "implementation": "PARTIAL",
-      "verification": "HISTORICAL_LIVE",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [],
       "code": [
@@ -656,25 +668,29 @@
       ],
       "acceptance": "Run the original FS-0 checklist; local tunnel tests passing is not a live transport/reboot certification.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
         "C2",
         "C6",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ]
     },
     {
       "id": "FS-1",
       "title": "Coding loop and real-project engineering",
       "gate": "G2",
       "implementation": "IMPLEMENTED",
-      "verification": "HISTORICAL_LIVE",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [],
       "code": [
@@ -683,26 +699,30 @@
       ],
       "acceptance": "Preserve prior local passes; re-run feature/test/failure/repair/frontend/API/persistence checks on the combined release candidate.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
         "C1",
         "C3",
         "C4",
         "C5"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/PERSONAL-RELIABILITY-ENGINEERING-2026-10-16.md",
+      "liveAcceptanceEvidence": [
+        "docs/PERSONAL-RELIABILITY-ENGINEERING-2026-10-16.md"
+      ]
     },
     {
       "id": "FS-2",
       "title": "Terminal/process development capability",
       "gate": "G2",
       "implementation": "PARTIAL",
-      "verification": "HISTORICAL_LIVE",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [],
       "code": [
@@ -711,26 +731,30 @@
       ],
       "acceptance": "Prove raw terminal and approved CLIs under legitimate owner trust, stdin/output, child cleanup, occupied ports and long-running process recovery.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
         "C1",
         "C3",
         "C4",
         "C5"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-disposable-process.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-process.json"
+      ]
     },
     {
       "id": "FS-3",
       "title": "Git/GitHub including disposable remote push",
       "gate": "G2",
       "implementation": "PARTIAL",
-      "verification": "HISTORICAL_LIVE",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [
         "F03"
@@ -740,20 +764,24 @@
       ],
       "acceptance": "Preserve local commits/merge conflict tests; complete authorized disposable remote push, expected SHA verification and cleanup with verified repository identity.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
         "C1",
         "C3",
         "C4",
         "C5"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/PHONE-FIRST-OPERATING-CONTRACT-2026-10-16.md",
+      "liveAcceptanceEvidence": [
+        "docs/PHONE-FIRST-OPERATING-CONTRACT-2026-10-16.md"
+      ]
     },
     {
       "id": "FS-4",
@@ -846,7 +874,7 @@
       "title": "Semantic SaaS navigation and target verification",
       "gate": "G2",
       "implementation": "PARTIAL",
-      "verification": "HISTORICAL_LIVE",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [
         "F20"
@@ -857,7 +885,7 @@
       ],
       "acceptance": "Verify selected popup values and actual resulting project/origin, not acted:true alone; include Stripe read-only when relevant and auth handoff/resume.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
@@ -865,7 +893,7 @@
         "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
         "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
         "C1",
         "C3",
@@ -873,14 +901,18 @@
         "C5",
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-browser-ui.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json"
+      ]
     },
     {
       "id": "FS-8",
       "title": "Failure diagnosis and recovery",
       "gate": "G2",
       "implementation": "PARTIAL",
-      "verification": "HISTORICAL_LIVE",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [],
       "code": [
@@ -888,19 +920,23 @@
       ],
       "acceptance": "Cover missing env/deps, stale browser auth, ports, malformed config, Git conflicts and network failure without destructive retries.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
         "C1",
         "C3",
         "C4",
         "C5"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/browser-crash-qa.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/browser-crash-qa.json"
+      ]
     },
     {
       "id": "FS-9",
@@ -1495,7 +1531,8 @@
         "C6",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
     },
     {
       "id": "PERSONAL-03",
@@ -1534,7 +1571,7 @@
       "title": "File/archive/download/app/Finder/settings utilities",
       "gate": "G4",
       "implementation": "IMPLEMENTED",
-      "verification": "HISTORICAL_LIVE",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [
         "F20"
@@ -1546,7 +1583,7 @@
       ],
       "acceptance": "Retain and regression-test existing tools, signed install/update rollback, notification visibility, storage/battery, volumes and clipboard; terminal/OS required prompts handled legitimately.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
@@ -1556,7 +1593,7 @@
         "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
         "docs/evidence/2026-10-16/branding-live-verification.json"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
         "C1",
         "C3",
@@ -1564,7 +1601,11 @@
         "C7"
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
-      "brandFoundation": "brand/tokens/brand.tokens.json"
+      "brandFoundation": "brand/tokens/brand.tokens.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-readonly-b.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ]
     },
     {
       "id": "PERSONAL-05",
@@ -1646,7 +1687,7 @@
       "title": "Permission, helper, mode, account and updater diagnostics",
       "gate": "G2",
       "implementation": "PARTIAL",
-      "verification": "BASELINE_TESTED",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [],
       "code": [
@@ -1655,18 +1696,22 @@
       ],
       "acceptance": "Explain TCC/Screen Recording/stale helper/Keychain/CLI scope/mode mismatch/provider state with stable reason codes; repair non-security runtime issues only.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json"
       ],
-      "existingLiveEvidence": "No live completion claim.",
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
         "C2",
         "C3",
         "C4",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ]
     },
     {
       "id": "QA-01",
@@ -1682,12 +1727,15 @@
       "acceptance": "Version benchmark cases and actual attempts; report autonomous passes, legitimate handoffs, retries, false approvals/denials, wrong targets, secrets and restart recovery separately; no count inflation from unit tests.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "currentExecutionPriority": "NEXT_AFTER_COMMAND_MATRIX; 70 tool calls are not 100 distinct user tasks"
     },
     {
       "id": "COMM-01",
@@ -1716,7 +1764,8 @@
         "C5",
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
     },
     {
       "id": "COMM-02",
@@ -1750,7 +1799,8 @@
         "status": "VERSIONED_LOCAL_INSTALLATION_VERIFIED_NOT_FULL_ACCEPTANCE",
         "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
       },
-      "brandFoundation": "brand/tokens/brand.tokens.json"
+      "brandFoundation": "brand/tokens/brand.tokens.json",
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
     },
     {
       "id": "COMM-03",
@@ -1774,7 +1824,8 @@
         "C6",
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
     },
     {
       "id": "COMM-04",
@@ -1802,7 +1853,8 @@
         "C8"
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
-      "brandFoundation": "brand/tokens/brand.tokens.json"
+      "brandFoundation": "brand/tokens/brand.tokens.json",
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
     },
     {
       "id": "EXP-01",
@@ -1857,6 +1909,69 @@
         "C1",
         "C5",
         "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "QA-02",
+      "title": "Full inventory live command acceptance and independent postconditions",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "owner_priority_addition_2026-10-16",
+      "findings": [],
+      "code": [
+        "multi:agent/src/registry.mjs",
+        "multi:agent/tests/local-http-reliability.test.mjs"
+      ],
+      "acceptance": "Account for every registered command and callable ChatGPT tool; test real safe disposable commands, verify independent results and record failures, retry and resources. Do not claim perfect behavior or 95% from isolated probes.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "evidence": [
+        "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+        "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
+        "docs/evidence/2026-10-16/branch-reconciliation.json"
+      ],
+      "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "liveAcceptanceEvidence": [
+        "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json"
+      ]
+    },
+    {
+      "id": "QA-03",
+      "title": "Chrome crash/window/tab-session recovery and no silent data loss",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "PROBE_FAILED",
+      "origin": "owner_priority_addition_2026-10-16",
+      "findings": [],
+      "code": [
+        "multi:agent/src/tools/browser.mjs",
+        "multi:agent/src/tools/mac.mjs"
+      ],
+      "acceptance": "Detect actual browser crash and process PID change; recover usable window and tabs when possible, and independently verify or accurately report unrecoverable tab/session state. Cover post-recovery command consistency.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+        "docs/evidence/2026-10-16/browser-crash-qa.json"
+      ],
+      "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
+      "architectureContracts": [
+        "C2",
+        "C3",
+        "C4",
+        "C5",
         "C7"
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
@@ -1959,11 +2074,24 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "ef0dd3dc7d813a257c3edab2be5eaab1a12ea798",
+    "sourceCommit": "fd76e9da99d2917824cbacb90773b9110c2b7471",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "BRANDED_RELEASE_LIVE_VERIFIED",
-    "evidence": "docs/evidence/2026-10-16/branding-live-verification.json"
+    "installation": "LIVE_INSTALLED_PARTIAL_COMMAND_QUALIFICATION",
+    "evidence": "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+  },
+  "currentQaWorktree": {
+    "branch": "qa/command-capability-reconciliation-20261016",
+    "status": "LOCAL_SOURCE_CHANGES_NOT_YET_INSTALLED",
+    "evidence": "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md"
+  },
+  "currentQualificationSnapshot": {
+    "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
+    "distinctToolsLivePassed": 58,
+    "toolProbeAttempts": 70,
+    "toolProbePasses": 69,
+    "unmetFaceTimePrerequisites": 1,
+    "note": "Do not infer percent success of complete real-world tasks from tool probes."
   }
 }

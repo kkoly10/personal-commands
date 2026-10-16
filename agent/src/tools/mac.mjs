@@ -148,8 +148,26 @@ export function createMacTools(config) {
       await execFile('/usr/bin/open',['-a',bundle],{timeoutMs:15000});
       return { opened:true, app:CONTROL_APP_NAME, permissionChanged:false };
     }
-    await execFile('/usr/bin/open', ['-a', String(args.app)], { timeoutMs: 15000 });
-    return { opened: true, app: String(args.app) };
+    const requested=String(args.app);
+    const chrome=requested==='Google Chrome';
+    const recoveries=[];
+    // A stale CoreServicesUIAgent warning may block browser UI even after
+    // the Chrome process is restarted. Clear only precisely verified Chrome
+    // crash/nonresponding alerts with their harmless OK action.
+    if(chrome) {
+      try {recoveries.push(await nativeUI({action:'dismiss_stale_chrome_dialogs',killSwitchFile:config.killSwitchFile}));}
+      catch(error){recoveries.push({unavailable:error.code??'RECOVERY_UNAVAILABLE'});}
+    }
+    await execFile('/usr/bin/open', ['-a', requested], { timeoutMs: 15000 });
+    if(chrome) {
+      try {recoveries.push(await nativeUI({action:'dismiss_stale_chrome_dialogs',killSwitchFile:config.killSwitchFile}));}
+      catch(error){recoveries.push({unavailable:error.code??'RECOVERY_UNAVAILABLE'});}
+      const front=await frontmost().catch(()=>({}));
+      return {opened:true,app:requested,
+        windowVerified:front.app===requested&&Boolean(front.window),
+        staleChromeDialogs:recoveries};
+    }
+    return { opened: true, app: requested };
   }
 
   async function appDiagnose(args) {

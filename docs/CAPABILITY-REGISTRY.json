@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-10-16",
-  "source": "Legacy runtime registry extended with locally staged app recovery tools; presence does not establish an installed release or live qualification.",
+  "source": "Current staged runtime registry, reconciled with latest command-quality matrix; a listed tool is not a live pass.",
   "mcpTools": [
     {
       "name": "agent.capabilities",
@@ -186,6 +186,14 @@
       "name": "credential.fill_keychain",
       "workstreams": [
         "PERSONAL-01"
+      ]
+    },
+    {
+      "name": "dev.http_probe",
+      "workstreams": [
+        "FS-2",
+        "FS-8",
+        "QA-02"
       ]
     },
     {
@@ -677,5 +685,6 @@
       "deployment": "NOT_EXPOSED_THROUGH_PWA"
     }
   ],
-  "limits": "Registry/template additions are checked automatically. Internal semantic changes still require serial human/agent review and a scope/status update."
+  "limits": "Registry/template additions are checked automatically. Internal semantic changes still require serial human/agent review and a scope/status update.",
+  "currentLiveQualification": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json"
 }

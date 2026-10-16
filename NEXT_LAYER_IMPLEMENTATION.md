@@ -1,19 +1,17 @@
 # Personal Commands — Next Implementation Layer
 
-The next layer is **foundation repair, legitimate low-friction owner activation and the original full-stack cloud gate**, not a new commercial product build or a full remote-desktop UI rewrite.
+The next layer is **command-by-command runtime qualification and self-recovery**, not further approval engineering, signing enrollment or commercialization. Full Control is already activated and verified on the installed personal Mac release; normal phone-originated tasks should not require another Mac-local interaction.
 
 Read [roadmap realignment](docs/ROADMAP-REALIGNMENT-2026-10-15.md), [quality findings](docs/FOUNDATIONAL-QUALITY-REVIEW-2026-10-15.md) and [status](docs/ROADMAP-STATUS.json) first. The old v0.5-only order is preserved [here](docs/roadmap-history/2026-10-15/NEXT_LAYER_IMPLEMENTATION.md).
 
-## Immediate sequence
+## Immediate sequence — command-first override (October 16)
 
-1. Preserve and checkpoint the owner WIP and multi-client branch separately; integrate into a declared candidate without overwriting files.
-2. Repair F08/F09 privacy lifecycle failures; test local/remote transitions, pending results, expiry, reconnect and explicit handback.
-3. Repair owner classification, standing rules, recipient accounting, secret-output and retry/history defects. Keep routine personal operations low-friction.
-4. Wire legitimate owner authentication, verified targets and exceptional approval routes; prove enable/revoke/persistence on the Mac only after candidate tests pass and activation is authorized.
-5. Resume original FS-0 through FS-9: local code/terminal/Git, Vercel Development, Supabase test project, secrets, browser administration, failures and flagship cleanup.
-6. Complete minimum task-lifetime concurrency before real simultaneous clients; then durable no-AI jobs and original remote/PWA experience.
-
-Do not mark unknown targets allowed simply to turn the benchmark green. Resolve the target/account and apply standing owner authorization. Do not impose a full enterprise policy build as a prerequisite to personal use.
+1. Inventory all Git branches and dirty worktrees without resetting or re-merging ancestor code. See [branch audit](docs/evidence/2026-10-16/branch-reconciliation.json). Preserve three unique owner signing/research branches but defer them.
+2. Validate the [real tool inventory](docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json): reproduce each tool result with an independent postcondition; distinguish ChatGPT discovery, system conditions and real handler failures.
+3. Fix observable failures: Chrome segmentation-fault recovery and session tabs, missing callable tool bindings, resource-lock contention during read-only local API inspection.
+4. Complete FS-0..FS-9 with disposable full-stack projects, read-only external project identity checks, reversible development-only writes when suitable, and no unnecessary preview builds.
+5. Run at least 100 distinct real tasks, record retries, false blocks, wrong targets, latency and actual recovery; target >=95% success on supported tasks.
+6. Defer new remote-owner approval, signing and commercial extensions until tool qualification demonstrates need. Preserve existing Full, Private Human, kill switch and actual OS/provider boundaries.
 
 ## Deferred but retained v0.5 definition of done
 

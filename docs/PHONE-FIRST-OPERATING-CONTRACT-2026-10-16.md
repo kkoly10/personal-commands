@@ -29,13 +29,15 @@ The owner GitHub feature-branch path was installed and verified live through the
 
 After closing the prior Control GUI, app.list exposed another Apple Events (-600) failure. The phone-first branch now uses macOS NSWorkspace native application enumeration instead of depending on AppleScript for this read-only inventory; a fresh installed live check is still required for that additional fix.
 
-## Next: remote owner approval for exceptional ASK
+## Deferred: remote owner approval for exceptional ASK
 
 Existing reusable components: ApprovalStore has exact action fingerprints, expiry, one-time consumption and cancellation; RemoteSessionManager has pairing tokens, session credentials and control lease epochs. These are not yet a functioning iPhone WebAuthn authorization channel.
 
 The intended phone path is: one-time owner phone enrollment; Mac generates a short-lived exact-action challenge; phone receives a secure link/notification displaying target and impact; owner approves with a user-verified phone passkey; Mac verifies credential signature, challenge digest, origin, device, nonce, expiry and one-use state; task continues and reports independently confirmed results. Reject and timeout paths are first-class.
 
 AI tool calls and ordinary text messages cannot self-certify remote human approval. The local MCP listener/tunnel, approval keys, passkey material and private session credentials must never be exposed publicly. Private Human and kill switch remain authoritative.
+
+**Current owner direction:** No new approval workflow feature-building while ordinary commands are not fully qualified. The exceptional approval design below remains a preserved future specification. Prioritize connected ChatGPT-to-Mac tool discovery, crash recovery, local full-stack and Git workflows, and the 100-distinct-task benchmark. Preserve existing Full Control, Private Human, kill switch and real OS/provider authentication rather than creating fresh blockers. See [active command roadmap](COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md).
 
 ## Phone acceptance criteria
 

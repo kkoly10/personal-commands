@@ -8,7 +8,7 @@ const exists=async p=>Boolean(await fs.stat(p).catch(()=>null));
 const relativeSafe=p=>typeof p==='string' && p!=='' && !path.isAbsolute(p) && !p.split(/[\\/]/).includes('..');
 const requiredIds=['BASE-01','GOV-01','PRIV-01','PRIV-02','AUTH-01','AUTH-03','AUTH-04','SEC-01','MULTI-01','MULTI-03','MULTI-04','AUTO-01','AUTO-02','AUTO-03','AUTO-04','JOBS-01','JOBS-02','REMOTE-01','REMOTE-02','REMOTE-03','REMOTE-05','PERSONAL-02','PERSONAL-06','QA-01','COMM-01','COMM-03','COMM-04','EXP-01','EXP-02',...Array.from({length:10},(_,i)=>'FS-'+i)];
 const implementationStates=new Set(['IMPLEMENTED','PARTIAL','UNBUILT','SCAFFOLD']);
-const verificationStates=new Set(['AUDIT_PENDING','BASELINE_TESTED','HISTORICAL_LIVE','NOT_LIVE_REVERIFIED','NOT_VERIFIED','PROBE_FAILED','INTEGRATION_GAP','GUARANTEE_LIMITATION']);
+const verificationStates=new Set(['AUDIT_PENDING','BASELINE_TESTED','HISTORICAL_LIVE','NOT_LIVE_REVERIFIED','NOT_VERIFIED','LIVE_PARTIAL','PROBE_FAILED','INTEGRATION_GAP','GUARANTEE_LIMITATION']);
 function sourceFragments(text){let section='(preamble)',fenced=false;const out=[];
  for(const [index,line]of text.split('\n').entries()){
   if(/^\s*```/.test(line)){fenced=!fenced;continue;}if(fenced)continue;

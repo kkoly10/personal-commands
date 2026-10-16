@@ -2,8 +2,10 @@
 
 > **Roadmap authority — 2026-10-15:** Owner authentication is a prerequisite to trusted activation, not a later security retrofit. Current priority is G1 safety/owner then original full-stack G2. Historical phase estimates below are retained only for context. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
 
-Date: 2026-10-15
-Status: product decision
+Date: 2026-10-16 (execution priority refreshed; existing policy retained)
+Status: **command reliability first; expansion of approval/security features deferred**
+
+The owner explicitly wants existing tools verified before further permission-control work. Persistent Full is already active. Maintain current protection for genuinely exceptional or provider-owned actions, but do not build further approval/signing infrastructure or impose local-Mac involvement as a prerequisite to test normal commands. All earlier commercial policy requirements stay recorded and deferred. [Command-quality master](COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md) is the current execution priority.
 
 ## Owner profile — Komlan's personal installation
 

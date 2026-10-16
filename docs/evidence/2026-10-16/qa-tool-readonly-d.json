@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-16",
+  "results": [
+    {
+      "name": "filesystem.info",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "filesystem.list",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "filesystem.read",
+      "result": "PASS",
+      "detail": {
+        "textReturned": true
+      }
+    },
+    {
+      "name": "filesystem.read_multiple",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "filesystem.search",
+      "result": "PASS",
+      "detail": {
+        "resultCount": 3
+      }
+    },
+    {
+      "name": "app.inspect_signature",
+      "result": "PASS",
+      "detail": {
+        "signatureKeys": [
+          "path",
+          "codesignValid",
+          "codesignMessage",
+          "gatekeeperAccepted",
+          "gatekeeperMessage"
+        ]
+      }
+    },
+    {
+      "name": "ui.snapshot",
+      "result": "PASS",
+      "detail": {
+        "app": "Google Chrome",
+        "elements": 65
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "interactive disposable terminal",
+  "results": [
+    {
+      "name": "terminal.start",
+      "status": "PASS"
+    },
+    {
+      "name": "terminal.input",
+      "status": "PASS"
+    },
+    {
+      "name": "terminal.read",
+      "status": "PASS"
+    },
+    {
+      "name": "terminal.terminate",
+      "status": "PASS"
+    }
+  ]
+}

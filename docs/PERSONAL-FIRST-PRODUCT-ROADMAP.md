@@ -2,8 +2,10 @@
 
 > **Roadmap authority — 2026-10-15:** The ten original pillars below remain committed. New coordination/workflow slices do not complete or replace them. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
 
-Date: 2026-10-15
-Status: product priority decision
+Date: 2026-10-16 (priority refreshed; all original ten capability pillars retained)
+Status: **real command functionality first; new approval feature work deferred**
+
+**Active command-quality plan:** [Master command roadmap](COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md), [per-tool live matrix](TOOL-QUALIFICATION-MATRIX-2026-10-16.json), [Git branch reconciliation](evidence/2026-10-16/branch-reconciliation.json), and [structured status](ROADMAP-STATUS.json). The installed Full mode already works. Do not create new local attendance requirements or a new permission control plane before verifying that routine tools operate correctly end to end. Keep already-installed safety boundaries.
 
 ## Decision
 

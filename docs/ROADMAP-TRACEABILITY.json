@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-15",
+  "asOf": "2026-10-16",
   "sources": [
     {
       "source": "MASTER_PRODUCT_PLAN.md",
@@ -16410,6 +16410,22 @@
       ],
       "disposition": "PRESERVED",
       "granularity": "workstream-level; original exact fragment retained; not a completion claim"
+    }
+  ],
+  "additions": [
+    {
+      "workstream": "QA-02",
+      "origin": "owner_addition_2026-10-16",
+      "source": "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+      "status": "ADDITIVE",
+      "displaces": []
+    },
+    {
+      "workstream": "QA-03",
+      "origin": "owner_addition_2026-10-16",
+      "source": "docs/evidence/2026-10-16/browser-crash-qa.json",
+      "status": "ADDITIVE",
+      "displaces": []
     }
   ]
 }

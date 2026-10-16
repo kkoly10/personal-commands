@@ -1,0 +1,50 @@
+{
+  "asOf": "2026-10-16",
+  "observedLocalTime": "18:13 EDT",
+  "app": "Google Chrome",
+  "report": {
+    "timestamp": "2026-10-16 17:59:09 -0400",
+    "type": "EXC_BAD_ACCESS",
+    "subtype": "KERN_INVALID_ADDRESS",
+    "signal": "SIGSEGV",
+    "termination": "Segmentation fault: 11",
+    "source": "local macOS DiagnosticReports, not copied to Git"
+  },
+  "laterState": {
+    "chromePid": 46905,
+    "started": "2026-10-16 18:06 EDT",
+    "frontmostWindowInitially": "",
+    "browserTabsObservedInitially": 0,
+    "appOpenRestoredWindow": "New Tab - Google Chrome",
+    "tabsObservedAfterRestore": 1
+  },
+  "execution": {
+    "browserSwitchTab": "ERROR while Chrome window state unavailable",
+    "uiKeyCloseBrowserTest": "orchestration safety check blocked call; no verified action",
+    "hasUserTabsRestored": false
+  },
+  "diagnosis": "Crash report is authentic; no proof of unique causal memory defect. Browser restart and original tab restoration are not yet reliable.",
+  "next": "Test reproducible crash detection, app/window recovery, browser session continuity without user tab loss, and retries only after new window verified.",
+  "laterDiagnostics": {
+    "coreServicesUIAgent": {
+      "verifiedWarning": "Cannot open Google Chrome because not responding",
+      "verifiedControl": "OK"
+    },
+    "problemReporter": {
+      "verifiedWarning": "Google Chrome quit unexpectedly",
+      "verifiedControls": [
+        "OK",
+        "Reopen"
+      ]
+    },
+    "systemEvents": {
+      "processId": 44933,
+      "observedState": "T (suspended)",
+      "recovery": "SIGCONT after exact executable/path verification",
+      "postState": "S"
+    },
+    "webPage": "localhost form visibly rendered behind system alert; AX web controls omitted during modal",
+    "uiToolFailure": "ui.focus_element returned CONTROL_MISSING while stale system modal blocked Chrome",
+    "fixCandidate": "Native helper targets only exact system alert process paths and Chrome-specific messages before pressing OK; source compiled; installed confirmation pending"
+  }
+}

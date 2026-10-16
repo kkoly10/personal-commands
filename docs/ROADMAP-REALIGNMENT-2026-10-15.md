@@ -12,6 +12,12 @@ One Mac execution service supports independent human, AI and deterministic clien
 
 Normal Trusted Owner operations execute from ChatGPT on the phone. Do not make the Mac's native Control window a mandatory workflow for routine Git or full-stack work. G1/G2 must prioritize phone-command availability, automatic owner-account development-target verification, and nonblocking recovery. Authenticated owner phone approval of exceptional ASK actions moves forward as a prerequisite for any such mobile workflow; the complete remote viewer/PWA experience remains in G4. Distinguish live iPhone acceptance from source/test success; preserve Private Human, system authentication and the emergency stop. See PHONE-FIRST-OPERATING-CONTRACT-2026-10-16.md.
 
+## October 16 command-first override
+
+The owner explicitly prioritizes real tool execution **over new approval/enrollment/security feature development**. Existing Full Control, Private Human and kill switch remain operational and unchanged. No new Mac-local approval prompts should be prerequisites to ordinary tests. FS-0..FS-9 and actual connected-tool acceptance are the present P0. AUTH expansion and PERSONAL-02 remote approval stay recorded but deferred, not erased. This does not permit bypassing genuine macOS or provider-owned authentication.
+
+Current installed Full release: fd76e9d. Tool evidence: **70 connected probes, 69 successful, 58 distinct passing tools, one FaceTime app-not-running precondition**. Chrome crashed; its tab-session recovery is unqualified; three agent-advertised tools are absent from the callable ChatGPT tool catalog. Candidate dev.http_probe is source-tested but awaits actual release/client verification. The new QA-02/QA-03 workstreams preserve the 1,169 original source fragments and eight gates. [Command-quality master](COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md) and [tool matrix](TOOL-QUALIFICATION-MATRIX-2026-10-16.json).
+
 ## Evidence before claims
 
 The committed multi-client baseline is bfc12845bcb153559d453494b73cce5b22548e18. Owner-authentication code is uncommitted WIP above a84f0ad9e70873919e21c5408e9422739127bb08 and is frozen by per-file hashes in the evidence register. These are NOT one combined installed release. Live service was observed in Developer mode.

@@ -12,9 +12,17 @@ One local computer service supports human remote control, optional AI clients an
 
 Persistent owner-authenticated Full / Trusted Owner, no mandatory timeout, low approval friction. Routine work follows standing owner permission. Exceptional/high-impact changes may ask; catastrophic operations, secret disclosure and provider-owned human verification remain block/handoff cases. Private Human and stop override the profile. Broad host execution is not a security sandbox.
 
-## Current release reality
+## Current release reality — corrected October 16
 
-Stable Mac service remains Developer mode. Native owner work is a separate WIP; multi-client coordination is a committed prototype. Independent suites are green, but privacy/security probes identify release blockers. No installed combined release, PWA, real two-provider coordination or cloud-wide completion is claimed.
+The installed healthy personal Mac service is source fd76e9d, running persistent Full with the owner's local consent and a private loopback MCP service and tunnel. The agent lists 104 operational tools, but ChatGPT currently exposes only 101 normal callable tools plus agent.capabilities. The gap, Chrome crash and incomplete real tool qualification are the current engineering priorities, not additional approval machinery.
+
+**70 connected-tool probes: 69 successful, one FaceTime-not-running test precondition, 58 distinct tools with successful live happy paths.** This is not a 100-distinct-task or 95% success qualification. An additional read-only localhost HTTP tool is locally tested source, not yet installed. All approval/signing research branches are preserved but deferred.
+
+See the [active command roadmap](docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md), [live matrix](docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json) and [branch audit](docs/evidence/2026-10-16/branch-reconciliation.json).
+
+## Current execution priority
+
+**NOW:** verify every command using real disposable work and independent postconditions; repair browser crash/reconnection and missing client bindings; qualify FS-0..FS-9. **NEXT:** at least 100 distinct real tasks, with supported-task success >=95% and accurate failure recovery. **DEFER:** new approval UX, signing experiments, native remote viewing, commercial controls. Keep already-installed safety intact without introducing fresh approval requirements for normal testing.
 
 ## Delivery order
 

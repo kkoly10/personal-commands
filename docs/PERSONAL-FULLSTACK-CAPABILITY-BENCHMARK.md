@@ -2,8 +2,10 @@
 
 > **Roadmap authority — 2026-10-15:** FS-0 through FS-9 remain the original required sequence. Historical live entries below are not a current all-cloud or installed-release certification. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
 
-Date: 2026-10-15
-Priority: P0 before consumer-style computer commands
+Date: 2026-10-16 (baseline refreshed; original FS-0..FS-9 retained)
+Priority: **P0 real tool functionality before further approval feature work**
+
+The [current command-quality plan](COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md) and [tool matrix](TOOL-QUALIFICATION-MATRIX-2026-10-16.json) update execution order without removing FS-0..FS-9. Installed Mac source fd76e9d had 58 distinct live happy-path tools across 70 probe attempts (69 succeeded, one FaceTime precondition). This is **not** the 95% supported-task benchmark. Chrome crashed, browser recovery did not prove old tabs restored, three advertised tools are unavailable in the ChatGPT client, and reading a localhost API while a server holds its process lease was blocked by resource arbitration. A separately staged read-only localhost GET tool passed four fixture tests but not yet its live ChatGPT acceptance.
 
 ## Goal
 

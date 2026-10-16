@@ -1,5 +1,9 @@
 # Architecture-to-roadmap fit — October 15, 2026
 
+## October 16 functional-priority reconciliation
+
+This original architecture review remains historical. The [command-quality roadmap](COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md) audits every branch, adds QA-02 live command coverage and QA-03 Chrome crash/tab recovery, and **defers new approval/owner-signing expansion**. The dependency register now maps 61 workstreams. Existing architecture contracts, older source findings and user features are preserved. Fix real command failures and client tool-discovery gaps before adding another control-plane layer.
+
 ## Scope correction
 
 The prior audit at a9c597c did inspect actual runtime code, reconcile requirements and reproduce selected failures. It was **not** a complete sign-off that every foundation necessary for every future roadmap feature was already present. This supplement addresses the separate question: can the existing codebase support the roadmap, what should be reused, what needs structural work, and what is genuinely new functionality?
