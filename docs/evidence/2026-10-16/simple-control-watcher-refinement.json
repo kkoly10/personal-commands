@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-16",
+  "sourceBranch": "personal-full-control-simple-20261016",
+  "round": "watcher state-based generation refinement",
+  "priorInstalledRelease": "98f9215e2334d9c6fc8fe7f567aec25d93ee406f",
+  "reason": "Duplicate named marker notifications could falsely advance privacy generation",
+  "codeChanges": [
+    "agent/src/privacy-state.mjs",
+    "agent/tests/privacy-watch-regression.test.mjs"
+  ],
+  "tests": {
+    "full": 274,
+    "pass": 274,
+    "fail": 0,
+    "skipped": 0,
+    "includingTunnel": true,
+    "focused": 15,
+    "focusedPass": 15,
+    "focusedFail": 0
+  },
+  "realPrivacyOverrideRetained": true,
+  "realPrivateHumanActivationPerformed": false,
+  "stagedOrInstalledYet": false
+}

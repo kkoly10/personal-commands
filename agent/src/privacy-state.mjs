@@ -27,16 +27,12 @@ export class PrivacyState {
     if(name!=null&&!sensitive.has(String(name)))return;
     const before=this.signature;
     const state=this.refresh();
-    // macOS may report a null filename for changes to unrelated audit, job
-    // or idempotency files. Do not invent a privacy transition if the real
-    // privacy state stayed unchanged.
-    if(name!=null&&before===this.signature&&
-       String(name)!==path.basename(this.file)) {
-      // Named marker/kill events may represent a rapid on/off transition,
-      // even when the final file state is unchanged. Preserve the barrier.
-      this.generation++;
-    }
-    this.onChange(this.snapshot());
+    // Filesystem notifications are hints, not privacy transitions.
+    // macOS may repeat a named marker event after the real change or emit
+    // a missing filename for unrelated audit/queue activity.
+    // Change the generation ONLY when the observed privacy state differs;
+    // true enable/disable operations also advance their explicit epoch.
+    if(before!==this.signature)this.onChange(this.snapshot());
     return state;
   }
   refresh(){

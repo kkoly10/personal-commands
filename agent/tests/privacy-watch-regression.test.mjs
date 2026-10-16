@@ -31,12 +31,24 @@ test('real privacy activation fences an in-flight result even when filename is m
  }finally{state.close();await fs.rm(c.__root,{recursive:true,force:true});}
 });
 
-test('named quick privacy-marker events conserve the barrier even when final state is unchanged',async()=>{
+test('duplicate named marker notifications without a real state change do not block work',async()=>{
  const c=await tempConfig();const state=new PrivacyState(c).init();
  try {
   const token=state.begin('filesystem.read');
   state.onWatchEvent('PRIVATE_HUMAN');
+  state.onWatchEvent('KILL_SWITCH');
   assert.equal(state.snapshot().privateHuman,false);
+  assert.doesNotThrow(()=>state.assertCurrent(token));
+ }finally{state.close();await fs.rm(c.__root,{recursive:true,force:true});}
+});
+
+test('a real named marker change still blocks an in-flight result',async()=>{
+ const c=await tempConfig();const state=new PrivacyState(c).init();
+ try {
+  const token=state.begin('filesystem.read');
+  await fs.writeFile(path.join(c.stateDir,'PRIVATE_HUMAN'),'private');
+  state.onWatchEvent('PRIVATE_HUMAN');
+  assert.equal(state.snapshot().privateHuman,true);
   assert.throws(()=>state.assertCurrent(token),e=>e.code==='PRIVATE_HUMAN_TRANSITION');
  }finally{state.close();await fs.rm(c.__root,{recursive:true,force:true});}
 });

@@ -54,3 +54,9 @@ After local user selection of Full, prove effective mode, ordinary Node/Git and 
 ## Commercial applicability
 
 Reuse the same local UI and policy engine for ordinary end-user computer-control permissions, with sequential reasoning as standard and extra parallel AI workers optionally premium. Strong enterprise containment and managed policy are separate optional backend profiles, not activation prerequisites for personal use. Market claims must distinguish high-trust host control from hard isolation.
+
+## Post-install watcher refinement
+
+Initial installed Restricted release `98f9215` passed health and a 1.5-second process test, but one longer regression still received an unwarranted `PRIVATE_HUMAN_TRANSITION`. Additional review found that duplicate *named* privacy-marker notifications could advance the generation without a real state change. The refinement now compares actual privacy state for both named and unknown events. Real marker changes and remote privacy epochs still fence AI operations; no privacy preference was reset.
+
+Expanded focused tests pass **15/15**; the full source suite passes **274/274**, including tunnel tests. This correction must be installed and live-verified before closing F19. The local Full Control app and Desktop shortcut are unchanged.
