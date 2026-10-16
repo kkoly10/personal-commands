@@ -36,7 +36,8 @@ try {
     await atomicPrivateWrite(path.join(records,id+'.previous.plist'),original);
     const {config,url,token}=await readPrivateConfig(release);
     if(config.mode!=='developer'||config.authorizationPolicyEnforced)fail('INITIAL_ROLLOUT_MUST_NOT_ELEVATE');
-    const record=state=>atomicPrivateWrite(journal,JSON.stringify({sourceCommit:id,at:new Date().toISOString(),...state})+'\n');
+    const history=[];
+    const record=state=>{history.push({at:new Date().toISOString(),...state});return atomicPrivateWrite(journal,JSON.stringify({sourceCommit:id,...history.at(-1),history})+'\n');};
     await switchWithRollback({record,
       apply:async()=>{
         await stopService();

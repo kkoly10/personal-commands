@@ -78,3 +78,16 @@ test('AI interaction cannot press native owner-control buttons',async()=>{
  const {authorize}=await import('../src/policy.mjs');
  await assert.rejects(authorize({}, {capability:'ui',sideEffect:true},{expectedApp:'Personal Commands Owner',name:'Enable Trusted Owner'}),e=>e.code==='LOCAL_OWNER_UI_REQUIRED');
 });
+
+test('transient bootstrap I/O failure gets only bounded same-operation retries',async()=>{
+ const {bootstrapWithRetry}=await import('../src/installation/service-ops.mjs');
+ let attempts=0,pauses=0;
+ const result=await bootstrapWithRetry(async()=>{if(++attempts<3)throw Object.assign(Error('fixture'),{code:5});return 'started';},async()=>{pauses++;});
+ assert.equal(result,'started');assert.equal(attempts,3);assert.equal(pauses,2);
+});
+
+test('bootstrap permission failure is not retried or converted to an elevation',async()=>{
+ const {bootstrapWithRetry}=await import('../src/installation/service-ops.mjs');let attempts=0;
+ await assert.rejects(bootstrapWithRetry(async()=>{attempts++;throw Object.assign(Error('fixture'),{code:1});},async()=>{}),e=>e.code==='SERVICE_START_EXIT_1');
+ assert.equal(attempts,1);
+});

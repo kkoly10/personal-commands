@@ -23,9 +23,21 @@ export async function stopService() {
   try {await run('/bin/launchctl',['bootout',serviceTarget()],{timeout:10000,maxBuffer:65536});}
   catch(e){if(![3,5,36,113].includes(Number(e.code)))fail('SERVICE_STOP_FAILED');}
 }
+export async function bootstrapWithRetry(invoke,pause=ms=>new Promise(r=>setTimeout(r,ms))) {
+  for(let attempt=0;attempt<3;attempt++){
+    try{return await invoke();}
+    catch(error){
+      const code=Number(error.code);
+      if(code!==5||attempt===2)fail('SERVICE_START_EXIT_'+(Number.isInteger(code)?code:'UNKNOWN'));
+      await pause(500);
+    }
+  }
+}
 export async function startService() {
-  try {await run('/bin/launchctl',['bootstrap',`gui/${process.getuid()}`,servicePlist()],{timeout:10000,maxBuffer:65536});}
-  catch {fail('SERVICE_START_FAILED');}
+  // launchd can report transient EIO immediately after unloading the old job.
+  // Repeat the same authorized bootstrap only; never change privileges.
+  await new Promise(resolve=>setTimeout(resolve,500));
+  await bootstrapWithRetry(()=>run('/bin/launchctl',['bootstrap',`gui/${process.getuid()}`,servicePlist()],{timeout:10000,maxBuffer:65536}));
 }
 export async function restartService() {
   try{await run('/bin/launchctl',['kickstart','-k',serviceTarget()],{timeout:10000,maxBuffer:65536});}

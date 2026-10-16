@@ -162,6 +162,9 @@ export class AgentRuntime {
     }catch(e){
       error={code:e.code??'EXECUTION_ERROR',name:e.name??'Error'};
       if(reserved)await this.idempotency.fail(toolName,args,e).catch(()=>{});
+      // Keep emergency-stop precedence stable even when its filesystem event
+      // also advances the privacy generation. Both paths suppress the result.
+      if(toolName!=='system.health'&&await killSwitchActive(this.config))throw new PolicyError('Kill switch active.','KILL_SWITCH_ACTIVE');
       // A thrown handler error can itself contain private output.
       if(isAi&&toolName!=='system.health'){this.privacy.assertCurrent(local);this.remoteSessions.assertAiCompletionAllowed(remote);}
       e.message=redactText(e.message??'Operation failed.');if(e.details)e.details=publicOutput(e.details);throw e;

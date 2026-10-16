@@ -34,7 +34,8 @@ try {
     await fs.writeFile(lock,JSON.stringify({pid:process.pid}),{flag:'wx',mode:0o600});
     const envPath=path.join(root,'.env'),original=await fs.readFile(envPath,'utf8');
     const enabled=command==='activate';
-    const record=state=>atomicPrivateWrite(path.join(records,metadata.sourceCommit+'.owner-activation.json'),JSON.stringify({at:new Date().toISOString(),sourceCommit:metadata.sourceCommit,command,...state})+'\n');
+    const history=[];
+    const record=state=>{history.push({at:new Date().toISOString(),...state});return atomicPrivateWrite(path.join(records,metadata.sourceCommit+'.owner-activation.json'),JSON.stringify({sourceCommit:metadata.sourceCommit,command,...history.at(-1),history})+'\n');};
     await switchWithRollback({record,
       apply:async()=>{await atomicPrivateWrite(envPath,ownerProfileEnvironment(original,enabled));await restartService();},
       verify:()=>healthMatches({url,token,sourceCommit:metadata.sourceCommit,mode:enabled?'full':'developer'}),
