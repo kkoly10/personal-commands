@@ -64,3 +64,9 @@ Expanded focused tests pass **15/15**; the full source suite passes **274/274**,
 ## Installer-owned Desktop shortcut across updates
 
 The versioned rollout now updates only the known `Desktop/Personal Commands.app` symlink after starting a new release and restores the previous target during rollback. It will also retire the exact obsolete `Desktop/Personal Commands Owner.app` symlink after verified health, without deleting the older installed release or touching unrelated Desktop items. A nonmanaged file/shortcut is always preserved. Six disposable shortcut/rollback tests pass. Full integrated source suite: **280/280 passed**, including tunnel tests. No new owner Full selection was made during these installer changes.
+
+## Verified installed release — 2026-10-16
+
+The final repaired version **`971b034`** is installed and healthy. The signed Mac local control panel and launchd service are ready, and the installed agent reports Restricted/Developer mode until the owner clicks **Enable Full Control** locally. The versioned updater atomically updated `Desktop/Personal Commands.app` and retired the obsolete `Desktop/Personal Commands Owner.app` symlink. Rollback candidates remain intact.
+
+After the update, three repeated focused privacy/control suites (15 tests each) and three additional 1.2-second process calls all completed without the false `PRIVATE_HUMAN_TRANSITION` denial. The complete source suite is 280/280. Native local owner selection and its real restart verification are the only remaining activation acceptance; **Full has not been enabled by the assistant**. No production cloud action was taken. See [installed evidence](evidence/2026-10-16/simple-control-installed-verified.json).

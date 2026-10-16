@@ -94,9 +94,10 @@
         "COMM-02"
       ],
       "displaces": [],
-      "status": "LOCAL_CODE_AND_NATIVE_UI_TESTED_INSTALLATION_PENDING",
+      "status": "INSTALLED_RESTRICTED_USER_OPT_IN_PENDING",
       "acceptance": "Verified local control panel, one-click Full/Restricted, persistence across restart, privacy/stop override, no password/paid team/provisioning, audited live mode and user understanding of broad host permissions.",
-      "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
+      "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
+      "liveEvidence": "docs/evidence/2026-10-16/simple-control-installed-verified.json"
     }
   ]
 }

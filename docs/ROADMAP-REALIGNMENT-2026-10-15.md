@@ -135,3 +135,7 @@ The repaired runtime is now installed at commit `5c00aab` in Developer mode. [Na
 ## October 16 simplified personal owner selection
 
 The earlier hardware-backed owner enrollment is no longer on the standard setup critical path. [Simple Full Control](SIMPLE-FULL-CONTROL-2026-10-16.md) uses a local user-selected Trusted Host profile and protects the original privacy/stop semantics, with no Apple Team or provisioning. This is an explicit weaker threat model than a protected cryptographic owner broker, acceptable as a personal choice with disclosure. Commercial Guarded Full is later and not claimed by personal local consent. F19 tracks spurious Private Human transition notifications from unknown filesystem watcher filenames. Installed and live acceptance remain open until verified.
+
+## Personal Full Control installed (October 16, 2026)
+
+The simple control release is installed as 971b034 and has passed Restricted-mode health, stage/rollback checks, 280 source regressions, and six post-install process/privacy watcher checks. The Desktop shortcut is Personal Commands.app; the legacy Owner shortcut is retired. Hardware enrollment/Xcode is not the standard setup gate. AUTH-01 remains OPEN until the user deliberately selects Full and the live engine verifies it. Privileged cloud tests remain deferred until that selection.

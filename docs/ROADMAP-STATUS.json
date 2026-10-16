@@ -74,7 +74,8 @@
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json",
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
-        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
+        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -97,7 +98,8 @@
         "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
       },
       "liveAcceptanceEvidence": [
-        "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
+        "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json",
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
       ],
       "closureEvidence": []
     },
@@ -171,7 +173,8 @@
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
         "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
-        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
+        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -231,7 +234,8 @@
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json",
         "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
-        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
+        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -241,9 +245,9 @@
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "nextMilestone": {
-        "status": "LOCAL_CONSENT_TESTED_INSTALLATION_AND_USER_SELECTION_PENDING",
+        "status": "INSTALLED_RESTRICTED_USER_SELECTS_FULL_LOCALLY",
         "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
-        "riskModel": "TRUSTED_HOST_WITH_EXPLICIT_ON_DEVICE_CONSENT_NOT_HARD_SANDBOX"
+        "evidence": "docs/evidence/2026-10-16/simple-control-installed-verified.json"
       }
     },
     {
@@ -507,7 +511,8 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json",
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
-        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
+        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1706,7 +1711,9 @@
       "acceptance": "Personal rollback/restart safety first; later signed/notarized installer, native helper identity, safe auto-update, enrollment, revocation and nondeveloper recovery.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -1924,11 +1931,12 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "5c00aabc585b96927f924aeadc93cf3a2fc7b270",
+    "sourceCommit": "971b03489a1fcbff1382652fcf7646e715fd5d8b",
     "mode": "developer",
+    "authorizationBasis": "restricted",
     "ownerTrustActive": false,
     "installation": "LIVE_VERIFIED",
-    "nativeEnrollment": "HUMAN_HANDOFF_PENDING",
-    "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
+    "ownerConsent": "USER_OPT_IN_PENDING",
+    "evidence": "docs/evidence/2026-10-16/simple-control-installed-verified.json"
   }
 }
