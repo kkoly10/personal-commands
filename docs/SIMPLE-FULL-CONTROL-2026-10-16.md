@@ -60,3 +60,7 @@ Reuse the same local UI and policy engine for ordinary end-user computer-control
 Initial installed Restricted release `98f9215` passed health and a 1.5-second process test, but one longer regression still received an unwarranted `PRIVATE_HUMAN_TRANSITION`. Additional review found that duplicate *named* privacy-marker notifications could advance the generation without a real state change. The refinement now compares actual privacy state for both named and unknown events. Real marker changes and remote privacy epochs still fence AI operations; no privacy preference was reset.
 
 Expanded focused tests pass **15/15**; the full source suite passes **274/274**, including tunnel tests. This correction must be installed and live-verified before closing F19. The local Full Control app and Desktop shortcut are unchanged.
+
+## Installer-owned Desktop shortcut across updates
+
+The versioned rollout now updates only the known `Desktop/Personal Commands.app` symlink after starting a new release and restores the previous target during rollback. It will also retire the exact obsolete `Desktop/Personal Commands Owner.app` symlink after verified health, without deleting the older installed release or touching unrelated Desktop items. A nonmanaged file/shortcut is always preserved. Six disposable shortcut/rollback tests pass. Full integrated source suite: **280/280 passed**, including tunnel tests. No new owner Full selection was made during these installer changes.

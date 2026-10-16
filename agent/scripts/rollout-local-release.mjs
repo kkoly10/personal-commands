@@ -5,6 +5,7 @@ import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {verifyRelease,sha256,atomicPrivateWrite,launchAgentPlist,healthMatches,switchWithRollback,fail} from '../src/installation/release-kit.mjs';
 import {releaseBase,servicePlist,readPrivateConfig,stopService,startService,preservePrivacyForLegacyRollback} from '../src/installation/service-ops.mjs';
+import {replaceOwnedDesktopShortcut,restoreOwnedDesktopShortcut,retireObsoleteOwnerShortcut} from '../src/installation/desktop-control-shortcut.mjs';
 
 const script=fileURLToPath(import.meta.url),command=process.argv[2],release=process.argv[3];
 let lock;
@@ -38,14 +39,30 @@ try {
     if(config.mode!=='developer'||config.authorizationPolicyEnforced)fail('INITIAL_ROLLOUT_MUST_NOT_ELEVATE');
     const history=[];
     const record=state=>{history.push({at:new Date().toISOString(),...state});return atomicPrivateWrite(journal,JSON.stringify({sourceCommit:id,...history.at(-1),history})+'\n');};
+    let desktopStatus={status:'not_changed'};
     await switchWithRollback({record,
       apply:async()=>{
         await stopService();
         await atomicPrivateWrite(servicePlist(),launchAgentPlist({node:process.execPath,releaseRoot:release,home:os.homedir()}));
         await startService();
+        desktopStatus=await replaceOwnedDesktopShortcut({
+          previousRoot:plan.originalInstallRoot,releaseRoot:release
+        });
       },
-      verify:()=>healthMatches({url,token,sourceCommit:id,mode:'developer'}),
-      rollback:async()=>{await stopService();await preservePrivacyForLegacyRollback();await atomicPrivateWrite(servicePlist(),original);await startService();},
+      verify:async()=>{
+        const result=await healthMatches({url,token,sourceCommit:id,mode:'developer'});
+        const retired=await retireObsoleteOwnerShortcut().catch(()=>({status:'preserved_unmanaged'}));
+        return {...result,desktopShortcut:desktopStatus.status,legacyShortcut:retired.status};
+      },
+      rollback:async()=>{
+        await stopService();
+        await preservePrivacyForLegacyRollback();
+        await atomicPrivateWrite(servicePlist(),original);
+        await startService();
+        await restoreOwnedDesktopShortcut({
+          previousRoot:plan.originalInstallRoot,releaseRoot:release
+        });
+      },
       verifyRollback:async()=>{
         const priorRoot=plan.originalInstallRoot;
         const managed=path.dirname(priorRoot)===path.join(releaseBase(),'releases');
