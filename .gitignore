@@ -3,3 +3,6 @@
 
 # Account-bound plugin ZIPs and original private app bindings; never publish.
 plugins/personal-commands/registered/
+
+# Local dependencies for isolated agent worktrees and release staging.
+agent/node_modules/

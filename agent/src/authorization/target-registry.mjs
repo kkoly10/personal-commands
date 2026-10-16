@@ -1,4 +1,5 @@
 import {executableIdentity} from '../platform/contracts.mjs';
+import {verifyOwnedGithubDevelopmentPush} from './owned-github-verification.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {execFile} from 'node:child_process';
@@ -32,7 +33,8 @@ function vercelEnvironment(argv,defaultEnv) {
 }
 
 export class VerifiedTargetRegistry {
-  constructor(entries = []) {
+  constructor(entries = [], {ownerGithubVerifier=verifyOwnedGithubDevelopmentPush} = {}) {
+    this.ownerGithubVerifier=ownerGithubVerifier;
     // A target is deliberately exact: provider, identity, optional workspace,
     // and registered environment must agree before side effects are allowed.
     this.entries = entries.map(e=>Object.freeze({
@@ -62,7 +64,18 @@ export class VerifiedTargetRegistry {
         return {verifiedEnvironment:e.environment,targetVerified:true,verifiedExternalTarget:true,protectedTarget:e.protectedTarget||e.protectedBranches.includes(branch),provider:'git'};
       }catch{return {};}
     }
-    return {};
+    // An explicit owner-managed workspace rule always wins. Do not broaden
+    // its allowed-branch scope using the automatic owner-repository path.
+    for(const entry of this.entries) {
+      if(entry.provider!=='git')continue;
+      const granted=await fs.realpath(entry.workspaceRoot).catch(()=>null);
+      if(granted&&within(granted,cwd))return {};
+    }
+    // Routine pushes to the owner's *independently authenticated* GitHub
+    // repositories may use a standing Full-Control grant from their phone.
+    // The resolver is read-only; the authorization policy still requires
+    // verified owner Full Control and rejects protected or force pushes.
+    return this.ownerGithubVerifier({cwd,remote,branch});
   }
   async resolve({tool,meta,args={}}) {
     if(tool==='git.push')return this._git(args);

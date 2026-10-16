@@ -220,7 +220,7 @@ test('AI cannot click the owner-only Git trust button inside Personal Commands C
   try {
     await assert.rejects(r.call('ui.click_element',{
       expectedApp:'Personal Commands Control',
-      name:'Approve a Git repository branch…',
+      name:'Optional: approve external Git branch…',
       operationId:'owner-git-button-must-not-be-ai-driven'
     }),e=>e.code==='LOCAL_OWNER_CONSENT_REQUIRED');
   } finally {await r.close();}

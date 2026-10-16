@@ -13,6 +13,10 @@ The immediate objective is not to build every enterprise policy, commercial admi
 
 Commercialization remains a later layer built on top of proven personal capability.
 
+## Phone-first owner experience (October 16 correction)
+
+The owner's **iPhone and ChatGPT are the normal control surface; the Mac is the unattended executor**. Existing Full Control is persistent. Normal source editing, tests, browser, Git and verified development-target operations must not generate new physical-Mac approval prerequisites. Reserve Mac-local interaction for initial operating-system permissions and true device/connection emergencies. Exceptional owner approvals must be implemented through independently authenticated phone credentials, not a model-asserted chat approval. See PHONE-FIRST-OPERATING-CONTRACT-2026-10-16.md.
+
 ## Product thesis
 
 If the personal agent can reliably operate a real owner's computer across development, browser, communication, files, applications, authentication handoffs, remote access, and long-running workflows, then it becomes the tool that helps build, test, operate, and improve the rest of the portfolio.

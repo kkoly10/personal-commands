@@ -77,10 +77,10 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         let buttons=NSStackView(views:[enableButton,restrictButton])
         buttons.orientation = .horizontal
         buttons.spacing=12
-        trustGitButton=NSButton(title:"Approve a Git repository branch…",target:self,action:#selector(approveGitClicked))
+        trustGitButton=NSButton(title:"Optional: approve external Git branch…",target:self,action:#selector(approveGitClicked))
         trustGitButton.bezelStyle = .rounded
         let gitNote=NSTextField(wrappingLabelWithString:
-            "Git permissions require local verification of the repository, push URL and current branch. Force pushes and protected branches remain guarded.")
+            "Your verified GitHub development branches work from your phone. This optional Mac action is a fallback for other remote targets; protected actions remain guarded.")
         gitNote.font = .systemFont(ofSize:12)
         let disclosure=NSTextField(wrappingLabelWithString:
             "Full Control lets connected AI tools read and change files, run commands, use approved apps, send email and modify cloud resources with your macOS account permissions. It is not a sandbox. Only enable it if you trust the connected AI and the instructions it receives.")

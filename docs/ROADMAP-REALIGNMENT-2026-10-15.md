@@ -8,6 +8,10 @@ Build a genuinely useful personal assistant first. Persistent owner-authenticate
 
 One Mac execution service supports independent human, AI and deterministic clients. Authorization profile, authenticated caller identity, session privacy, task ownership and resource leases are separate concerns. Commercial Guarded Full is a later execution boundary, not extra repeated prompts forced onto the founder.
 
+## Phone-first correction (October 16, 2026)
+
+Normal Trusted Owner operations execute from ChatGPT on the phone. Do not make the Mac's native Control window a mandatory workflow for routine Git or full-stack work. G1/G2 must prioritize phone-command availability, automatic owner-account development-target verification, and nonblocking recovery. Authenticated owner phone approval of exceptional ASK actions moves forward as a prerequisite for any such mobile workflow; the complete remote viewer/PWA experience remains in G4. Distinguish live iPhone acceptance from source/test success; preserve Private Human, system authentication and the emergency stop. See PHONE-FIRST-OPERATING-CONTRACT-2026-10-16.md.
+
 ## Evidence before claims
 
 The committed multi-client baseline is bfc12845bcb153559d453494b73cce5b22548e18. Owner-authentication code is uncommitted WIP above a84f0ad9e70873919e21c5408e9422739127bb08 and is frozen by per-file hashes in the evidence register. These are NOT one combined installed release. Live service was observed in Developer mode.
