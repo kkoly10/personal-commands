@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-16",
+  "tz": "America/New_York",
+  "repo": "kkoly10/personal-commands",
+  "localBranch": "brand/personal-commands-identity-20261016",
+  "installedRelease": "ef0dd3dc7d813a257c3edab2be5eaab1a12ea798",
+  "checks": {
+    "unitSuite": {
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0
+    },
+    "syntaxModules": 148,
+    "selfTestTools": 101,
+    "roadmap": {
+      "workstreams": 59,
+      "gates": 8,
+      "sourceDocs": 16,
+      "preservedFragments": 1169,
+      "findings": 19,
+      "implementation": {
+        "implemented": 3,
+        "partial": 39,
+        "scaffold": 5,
+        "unbuilt": 12
+      },
+      "allStillOpen": true
+    },
+    "browser": {
+      "tabs": 5,
+      "accessibility": true,
+      "capture": true,
+      "restored": true
+    },
+    "appNormalQuitTest": "Calculator PASS",
+    "filesystem": {
+      "singleUtf8Read": "EMPTY_RESULT_DEFECT",
+      "readMultiple": "PASS",
+      "base64": "PASS",
+      "writeEditSearchMove": "PASS",
+      "archiveChecksumTrash": "PASS"
+    },
+    "processLifecycle": "PASS",
+    "gitDisposable": "PASS",
+    "externalReadOnly": {
+      "github": "PASS",
+      "vercel": "PASS",
+      "supabase": "PASS",
+      "stripeProcessExec": "EXECUTABLE_DENIED",
+      "stripeTerminalVersion": "PASS"
+    },
+    "facetime": "APP_NOT_RUNNING"
+  },
+  "remediation": {
+    "oldUnbrandedBundleRemoved": true,
+    "activeBrandedBundlePreserved": true,
+    "fullControlPreserved": true,
+    "legacyRollbackNeedsReconstruction": true
+  },
+  "risks": [
+    "macOS APFS root-vs-Data usage bug",
+    "runaway Next.js development process",
+    "paused app recovery absent",
+    "GitHub target verification unresolved",
+    "private plugin upload pending",
+    "no full 100-task benchmark"
+  ]
+}
