@@ -3,7 +3,7 @@
   "asOf": "2026-10-15",
   "scope": "isolated source snapshots; mocks and disposable temp state only",
   "codeDefects": 10,
-  "integrationGaps": 4,
+  "integrationGaps": 5,
   "guaranteeLimitations": 2,
   "source": {
     "multiclient": "bfc12845bcb153559d453494b73cce5b22548e18",
@@ -531,6 +531,42 @@
         "test": "agent/tests/cross-platform-foundation.test.mjs",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
+    },
+    {
+      "id": "F17",
+      "pass": "owner_activation",
+      "severity": "P0",
+      "type": "INTEGRATION_GAP",
+      "title": "Native password accepted but Trusted Owner did not become active",
+      "expected": "An authenticated local owner signs a verifiable persistent trust record; the installed agent starts Full and reports native owner active.",
+      "source": [
+        "owner:agent/native/OwnerTrust.swift",
+        "owner:agent/native/OwnerControl.swift",
+        "owner:agent/src/authorization/native-owner-authority.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "ownerReportedPasswordPromptCompleted": true,
+        "liveAgentMode": "developer",
+        "ownerTrustActive": false,
+        "failureStageUnavailableFromOriginalUI": true,
+        "causalityNotProven": true
+      },
+      "status": "REPORTED_LIVE_FAILURE_LOCAL_REPAIR_PENDING_RETEST",
+      "at": "2026-10-16T03:52:05.255Z",
+      "workstreams": [
+        "AUTH-01",
+        "CONN-02"
+      ],
+      "closure": "OPEN",
+      "remediation": "Verify the signed record with a public key without protected-private-key lookup; remove unsupported key-generation context, resolve Desktop symlinks, expose safe failure-stage codes, preserve managed release configuration.",
+      "acceptance": "Owner authenticates locally, sees Verified Full; health and policy both report mode=full and ownerTrustActive=true, persistent across restart without repeated prompts; revocation and privacy still work.",
+      "latestRepair": {
+        "status": "LOCAL_CODE_AND_SYNTHETIC_NATIVE_TESTS_PASS_LIVE_ENROLLMENT_PENDING",
+        "report": "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
+        "test": "agent/tests/owner-activation-regression.test.mjs",
+        "evidence": "docs/evidence/2026-10-16/owner-nontunnel-suite.json"
       }
     }
   ]

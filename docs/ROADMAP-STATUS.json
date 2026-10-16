@@ -158,14 +158,18 @@
       "implementation": "PARTIAL",
       "verification": "NOT_LIVE_REVERIFIED",
       "origin": "original",
-      "findings": [],
+      "findings": [
+        "F17"
+      ],
       "code": [
         "multi:agent/scripts/install-launchagent.sh"
       ],
       "acceptance": "Exercise actual restart/reboot/login and documented availability limits; persistent owner preference must not be confused with a live session or unlocked FileVault.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C2",
@@ -209,9 +213,11 @@
       "title": "Persistent low-friction Trusted Owner",
       "gate": "G1",
       "implementation": "PARTIAL",
-      "verification": "BASELINE_TESTED",
+      "verification": "INTEGRATION_GAP",
       "origin": "original",
-      "findings": [],
+      "findings": [
+        "F17"
+      ],
       "code": [
         "owner:agent/native/OwnerTrust.swift",
         "owner:agent/src/authorization/effective-config.mjs"
@@ -220,7 +226,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/baseline-summary.json"
+        "docs/evidence/2026-10-15/baseline-summary.json",
+        "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -230,9 +237,9 @@
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "nextMilestone": {
-        "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
-        "status": "NATIVE_CONTROLS_READY_HUMAN_AUTHENTICATION_PENDING",
-        "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
+        "report": "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
+        "status": "LOCAL_CODE_TESTED_WAITING_REAL_OWNER_AUTHENTICATION",
+        "evidence": "docs/evidence/2026-10-16/owner-nontunnel-suite.json"
       }
     },
     {

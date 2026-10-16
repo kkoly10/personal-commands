@@ -30,7 +30,7 @@ The public-key fix does not itself prove signed Keychain state survives an ad-ho
 - Native owner binary and GUI compile successfully.
 - 28 focused owner/installation regressions pass.
 - 253 of 253 non-tunnel tests pass; this excludes only `tests/tunnel.test.mjs`.
-- The first full run observed 256 passes and one cancelled tunnel test file after a roughly two-minute timeout. This was traced to a test harness waiting indefinitely after a correctly rejected parallel stdio agent encountered `DEVICE_AUTHORITY_BUSY`. The harness now handles early process exit and still checks the legitimate single-device boundary. A subsequent full unfiltered run passed **258/258 tests** with no failures, skips, or cancellations. This fixes the test harness; it does not prove live tunnel outage recovery.
+- The first full run observed 256 passes and one cancelled tunnel test file after a roughly two-minute timeout. This was traced to a test harness waiting indefinitely after a correctly rejected parallel stdio agent encountered `DEVICE_AUTHORITY_BUSY`. The harness now handles early process exit and still checks the legitimate single-device boundary. Subsequent full unfiltered runs passed **258/258**, then **259/259 tests** after the additional AfterFirstUnlock guard, with no failures, skips, or cancellations. This fixes the test harness; it does not prove live tunnel outage recovery.
 - Installed agent stayed at `5c00aab` in Developer mode during development and tests, with the kill switch inactive.
 
 ## Acceptance after staged deployment
@@ -40,3 +40,7 @@ The public-key fix does not itself prove signed Keychain state survives an ad-ho
 - `system.health` and `policy.status` agree on `mode=full`, `ownerTrustActive=true`, and expected approved CLI capabilities.
 - Private Human and kill switch tests remain effective; a user-selected revocation returns to Developer.
 - After legitimate activation, continue Vercel Development, Supabase test scope and Git disposable remote tests, not production mutation.
+
+## Defect tracking
+
+F17 is recorded in FOUNDATION-FINDINGS.json and linked to AUTH-01 and CONN-02. Its root cause is not retrospectively proven; completion requires an actual local owner enrollment with evidence. The older findings F01–F16 remain tracked independently.
