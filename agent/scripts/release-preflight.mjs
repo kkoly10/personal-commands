@@ -43,11 +43,16 @@ try {
   let denied=false;
   try{await runtime.call('shell.exec',{command:'pwd',cwd:work});}catch(e){denied=['FULL_MODE_REQUIRED','CAPABILITY_DISABLED'].includes(e.code);}
   if(!denied)fail('PRE_ENROLLMENT_BOUNDARY_FAILED');
-  const {NativeOwnerTrustAuthority}=await import(pathToFileURL(path.join(release,'src/authorization/native-owner-authority.mjs')));
-  const ownerStatus=await new NativeOwnerTrustAuthority({rootDir:release}).status();
+  const {localControlBuildVerified}=await import(pathToFileURL(path.join(release,'src/authorization/local-control-build.mjs')));
+  if(!await localControlBuildVerified(release))fail('LOCAL_CONTROL_BUILD_UNVERIFIED');
+  const {readLocalControl}=await import(pathToFileURL(path.join(release,'src/authorization/local-consent.mjs')));
+  const controlStatus=await readLocalControl(temporary);
+  if(controlStatus.enabled)fail('PREFLIGHT_MUST_START_RESTRICTED');
   const result={schemaVersion:1,at:new Date().toISOString(),ok:true,sourceCommit:verified.sourceCommit,
-    checks:{releaseIntegrity:true,existingJournalCompatible:true,isolatedRuntimeHealthy:true,disposableFilesystem:true,nodeExecution:true,unenrolledShellDenied:true},
-    nativeOwnerStatus:ownerStatus,liveServiceChanged:false,realCloudOperations:0};
+    checks:{releaseIntegrity:true,existingJournalCompatible:true,isolatedRuntimeHealthy:true,
+      disposableFilesystem:true,nodeExecution:true,unenrolledShellDenied:true,
+      localControlBuilt:true,restrictedByDefault:true},
+    localControlStatus:controlStatus,liveServiceChanged:false,realCloudOperations:0};
   await atomicPrivateWrite(path.join(base,'rollouts',verified.sourceCommit+'.preflight.json'),JSON.stringify(result,null,2)+'\n');
   console.log(JSON.stringify(result));
 }catch(e){console.log(JSON.stringify({ok:false,code:e.code??'CANDIDATE_PREFLIGHT_FAILED',liveServiceChanged:false}));process.exitCode=1;}

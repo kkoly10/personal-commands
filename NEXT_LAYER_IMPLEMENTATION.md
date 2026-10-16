@@ -42,3 +42,7 @@ Do not mark unknown targets allowed simply to turn the benchmark green. Resolve 
 - ScreenCaptureKit display metadata must include macOS global origin, point size, pixel size, scale factor, and rotation so Retina/multi-monitor/negative-origin layouts map correctly.
 
 The full preserved capture/transport/input design remains in [Human Remote Architecture](docs/HUMAN_REMOTE_ARCHITECTURE.md). Capture source and transport stay independent. The new multi-client and deterministic slices are partial, not replacements for these commitments.
+
+## Superseding the obsolete native Trusted Owner enrollment gate
+
+Owner explicitly chose a simple local Trusted Host control panel. Build/test/install its **Restricted-default** release, have owner click Enable Full Control directly, verify live mode/rollback/revocation and resume original FS-0..FS-9. The Secure Enclave/Xcode/protected-broker roadmap is optional later hardening, not a prerequisite. See [implementation checkpoint](docs/SIMPLE-FULL-CONTROL-2026-10-16.md).

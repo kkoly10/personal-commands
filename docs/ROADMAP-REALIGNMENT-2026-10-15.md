@@ -131,3 +131,7 @@ The [architecture-to-roadmap assessment](ARCHITECTURE-ROADMAP-FIT-2026-10-15.md)
 ## Installed milestone update
 
 The repaired runtime is now installed at commit `5c00aab` in Developer mode. [Native owner rollout](TRUSTED-OWNER-ROLLOUT-2026-10-15.md) is at the local human-authentication step. This supersedes earlier not-installed statements for the integrated components, not the completion status of each roadmap feature. Original cloud and reboot qualification gates remain open.
+
+## October 16 simplified personal owner selection
+
+The earlier hardware-backed owner enrollment is no longer on the standard setup critical path. [Simple Full Control](SIMPLE-FULL-CONTROL-2026-10-16.md) uses a local user-selected Trusted Host profile and protects the original privacy/stop semantics, with no Apple Team or provisioning. This is an explicit weaker threat model than a protected cryptographic owner broker, acceptable as a personal choice with disclosure. Commercial Guarded Full is later and not claimed by personal local consent. F19 tracks spurious Private Human transition notifications from unknown filesystem watcher filenames. Installed and live acceptance remain open until verified.

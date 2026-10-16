@@ -13,3 +13,7 @@ Do not rebuild the project, discard WIP, install a prototype or resume an obsole
 9. Commit local checkpoints. Current review does not authorize push, installation, Full activation, SaaS production changes, real emails or deployments.
 
 Original installation steps remain in CODEX_IMPLEMENTATION_PROMPT.md as a reference, not authority to overwrite the running service. The [archived prior handoff](docs/roadmap-history/2026-10-15/START_HERE_FOR_CODEX.md) is retained for traceability.
+
+## Updated activation requirement
+
+Do not resume the complex Secure Enclave enrollment, Xcode certificates or privileged owner broker as a blocker. User chose a local Full Control/Restricted interface with explicit risk acknowledgement, persistent preference, and separate optional commercial containment. See [simple control](docs/SIMPLE-FULL-CONTROL-2026-10-16.md). Use current installed release and latest worktree evidence rather than historical planning pages.

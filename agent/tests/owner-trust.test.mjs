@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { NativeOwnerTrustAuthority } from '../src/authorization/native-owner-authority.mjs';
+import {localControlBuildVerified} from '../src/authorization/local-control-build.mjs';
 import { effectiveAuthorizationConfig } from '../src/authorization/effective-config.mjs';
 import { tempConfig } from './helpers.mjs';
 import { AgentRuntime } from '../src/runtime.mjs';
@@ -27,9 +28,9 @@ async function testHelperFixture(t, probe) {
   };
 }
 
-test('a locally compiled native owner helper matches its build manifest',async()=>{
+test('the simple local control panel matches its locally built manifest',async()=>{
   if(process.platform!=='darwin')return;
-  assert.equal(await new NativeOwnerTrustAuthority().helperBuildVerified(),true);
+  assert.equal(await localControlBuildVerified(),true);
 });
 
 test('helper drift fails closed before its status result is trusted',async(t)=>{

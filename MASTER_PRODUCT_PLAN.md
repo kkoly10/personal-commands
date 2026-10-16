@@ -45,3 +45,7 @@ Stable Mac service remains Developer mode. Native owner work is a separate WIP; 
 AI-independent schedules/event triggers remain a real backlog item; two dispatcher templates do not complete the automation engine. No frame recording by default. No public remote-control rollout before local safety, no paid pilot before useful personal operation and external review, and no FileVault/OS-login bypass.
 
 Run the [serial adversarial protocol](docs/SERIAL-ADVERSARIAL-REVIEW-PROTOCOL.md) after every meaningful change and update evidence and scope records before marking it done.
+
+## Personal activation correction — October 16, 2026
+
+The current personal Trusted Host profile is selected in a first-party **Personal Commands Control** window, not by Secure Enclave/Xcode enrollment. One local Full Control risk acknowledgement is enough until explicitly turned off, without weekly provisioning or repeated password prompts. Private Human, macOS TCC, emergency stop and action risk rules remain. Strong managed guarded containment is a separate later edition. Older owner-authenticated signing research is historical, not a user installation prerequisite. See [simple control](docs/SIMPLE-FULL-CONTROL-2026-10-16.md).

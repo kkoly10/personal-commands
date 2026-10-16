@@ -80,6 +80,23 @@
       "status": "INSTALLED_DEVELOPER_NATIVE_OWNER_HANDOFF_PENDING",
       "acceptance": "Candidate survives staged preflight and verified installation; local human enrollment produces actual persistent Full; rollback and revocation remain functional.",
       "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md"
+    },
+    {
+      "id": "SCOPE-007",
+      "title": "Replace personal owner enrollment with simple local Full Control preference",
+      "origin": "Owner explicitly rejected complex Trusted Owner Secure Enclave/Xcode provisioning as a standard use prerequisite",
+      "reason": "Personal agent must be usable immediately by its own Mac user; accept disclosed Trusted Host risks rather than multi-hour onboarding.",
+      "workstreams": [
+        "AUTH-01",
+        "PRIV-02",
+        "CONN-02",
+        "BASE-01",
+        "COMM-02"
+      ],
+      "displaces": [],
+      "status": "LOCAL_CODE_AND_NATIVE_UI_TESTED_INSTALLATION_PENDING",
+      "acceptance": "Verified local control panel, one-click Full/Restricted, persistence across restart, privacy/stop override, no password/paid team/provisioning, audited live mode and user understanding of broad host permissions.",
+      "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
     }
   ]
 }

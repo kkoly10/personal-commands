@@ -14,7 +14,7 @@ import {DeviceAuthority} from './device-authority.mjs';
 import {PrivacyState} from './privacy-state.mjs';
 import {publicOutput,redactText} from './output-boundary.mjs';
 import {capabilityAvailability,assertPlatformCapability} from './platform/contracts.mjs';
-import {NativeOwnerTrustAuthority} from './authorization/native-owner-authority.mjs';
+import {LocalConsentAuthority} from './authorization/local-consent.mjs';
 import {effectiveAuthorizationConfig} from './authorization/effective-config.mjs';
 import {ProfilePolicyGate} from './authorization/policy-gate.mjs';
 import {VerifiedTargetRegistry} from './authorization/target-registry.mjs';
@@ -24,7 +24,7 @@ export class AgentRuntime {
   constructor(config,{ownerAuthority=null,targetResolver=null,authenticateClient=null,registryFactory=buildRegistry,capabilityProviders=[]}={}){
     this.config=config;this.authenticateClient=authenticateClient;
     this.authority=new DeviceAuthority(config);
-    this.ownerAuthority=ownerAuthority??new NativeOwnerTrustAuthority({platform:config.platform??process.platform});
+    this.ownerAuthority=ownerAuthority??new LocalConsentAuthority({stateDir:config.stateDir});
     this.profilePolicy=new ProfilePolicyGate(config,{ownerAuthority:this.ownerAuthority,targetResolver:targetResolver??new VerifiedTargetRegistry(config.trustedTargets??[])});
     this.coordinator=new ResourceArbiter();this.processManager=new ProcessManager(config);
     this.registry=registryFactory(config,this.processManager);
@@ -156,7 +156,7 @@ export class AgentRuntime {
       await fence();ok=true;
       if(['system.health','policy.status'].includes(toolName)){
         const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowUnsignedApps','allowCatastrophic'].map(key=>[key,effective[key]])):{};
-        return {...result,...flags,mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',release:this.config.release??null,processId:process.pid};
+        return {...result,...flags,mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',authorizationBasis:this.config.controlBasis??'legacy_configuration',release:this.config.release??null,processId:process.pid};
       }
       return result;
     }catch(e){

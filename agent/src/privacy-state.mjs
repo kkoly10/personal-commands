@@ -14,15 +14,30 @@ export class PrivacyState {
   init(){
     this.refresh();
     try{this.watcher=fs.watch(this.config.stateDir,{persistent:false},(_event,name)=>{
-      if(name===null||[path.basename(this.marker),path.basename(this.file),path.basename(this.config.killSwitchFile)].includes(String(name))){
-        // Remote writes already advance the persistent epoch synchronously.
-        // A delayed duplicate filesystem event must not invalidate newer work.
-        if(name===null||String(name)!==path.basename(this.file))this.generation++;
-        this.refresh();this.onChange(this.snapshot());
-      }
+      this.onWatchEvent(name);
     });this.watcher.on('error',()=>{this.faulted=true;this.generation++;this.onChange(this.snapshot());});}
     catch{this.faulted=true;}
     return this;
+  }
+  onWatchEvent(name) {
+    const sensitive=new Set([
+      path.basename(this.marker),path.basename(this.file),
+      path.basename(this.config.killSwitchFile)
+    ]);
+    if(name!=null&&!sensitive.has(String(name)))return;
+    const before=this.signature;
+    const state=this.refresh();
+    // macOS may report a null filename for changes to unrelated audit, job
+    // or idempotency files. Do not invent a privacy transition if the real
+    // privacy state stayed unchanged.
+    if(name!=null&&before===this.signature&&
+       String(name)!==path.basename(this.file)) {
+      // Named marker/kill events may represent a rapid on/off transition,
+      // even when the final file state is unchanged. Preserve the barrier.
+      this.generation++;
+    }
+    this.onChange(this.snapshot());
+    return state;
   }
   refresh(){
     let local='absent',remote={version:1,active:false,epoch:0};

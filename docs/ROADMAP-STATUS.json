@@ -73,7 +73,8 @@
       "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json",
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -159,7 +160,8 @@
       "verification": "NOT_LIVE_REVERIFIED",
       "origin": "original",
       "findings": [
-        "F17"
+        "F17",
+        "F19"
       ],
       "code": [
         "multi:agent/scripts/install-launchagent.sh"
@@ -168,7 +170,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md"
+        "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
+        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -227,7 +230,8 @@
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json",
-        "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md"
+        "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
+        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -237,9 +241,9 @@
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "nextMilestone": {
-        "report": "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
-        "status": "LOCAL_CODE_TESTED_WAITING_REAL_OWNER_AUTHENTICATION",
-        "evidence": "docs/evidence/2026-10-16/owner-nontunnel-suite.json"
+        "status": "LOCAL_CONSENT_TESTED_INSTALLATION_AND_USER_SELECTION_PENDING",
+        "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
+        "riskModel": "TRUSTED_HOST_WITH_EXPLICIT_ON_DEVICE_CONSENT_NOT_HARD_SANDBOX"
       }
     },
     {
@@ -490,7 +494,8 @@
       "verification": "PROBE_FAILED",
       "origin": "original",
       "findings": [
-        "F09"
+        "F09",
+        "F19"
       ],
       "code": [
         "multi:agent/src/runtime.mjs",
@@ -501,7 +506,8 @@
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json",
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [

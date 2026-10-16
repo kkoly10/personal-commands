@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "asOf": "2026-10-15",
   "scope": "isolated source snapshots; mocks and disposable temp state only",
-  "codeDefects": 10,
+  "codeDefects": 11,
   "integrationGaps": 5,
   "guaranteeLimitations": 2,
   "source": {
@@ -563,10 +563,40 @@
       "remediation": "Verify the signed record with a public key without protected-private-key lookup; remove unsupported key-generation context, resolve Desktop symlinks, expose safe failure-stage codes, preserve managed release configuration.",
       "acceptance": "Owner authenticates locally, sees Verified Full; health and policy both report mode=full and ownerTrustActive=true, persistent across restart without repeated prompts; revocation and privacy still work.",
       "latestRepair": {
-        "status": "LOCAL_CODE_AND_SYNTHETIC_NATIVE_TESTS_PASS_LIVE_ENROLLMENT_PENDING",
-        "report": "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
-        "test": "agent/tests/owner-activation-regression.test.mjs",
-        "evidence": "docs/evidence/2026-10-16/owner-nontunnel-suite.json"
+        "status": "OLD_SECURE_ENCLAVE_ENROLLMENT_REMOVED_FROM_STANDARD_PRODUCT;SIMPLE_LOCAL_CONTROL_TESTED_INSTALL_PENDING",
+        "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
+      }
+    },
+    {
+      "id": "F19",
+      "pass": "privacy_lifecycle",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Unknown macOS filesystem watcher filename produced false Private Human transitions",
+      "expected": "Unrelated file changes and null-name watcher callbacks do not cause a privacy generation change unless actual privacy state changes.",
+      "source": [
+        "multi:agent/src/privacy-state.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "userDidNotEnablePrivateHuman": true,
+        "toolCallReported": "PRIVATE_HUMAN_TRANSITION",
+        "watcherNullFilenameIncrementedGenerationWithoutStateCheck": true,
+        "causalityNotEstablishedForEachReportedEvent": true
+      },
+      "status": "REPRODUCED_IN_ISOLATED_WATCHER_TEST_REPAIR_PENDING_INSTALLED_ACCEPTANCE",
+      "at": "2026-10-16T14:19:44.320Z",
+      "workstreams": [
+        "PRIV-02",
+        "CONN-02"
+      ],
+      "closure": "OPEN",
+      "remediation": "Change watcher to compare actual privacy state before advancing generation on null filenames; preserve named-marker and real privacy barriers.",
+      "acceptance": "Normal read and multi-second process operations no longer spuriously report Private Human transitions while legitimate privacy on/off suppresses in-flight results.",
+      "latestRepair": {
+        "status": "LOCAL_TESTS_PASS_NOT_YET_INSTALLED",
+        "test": "agent/tests/privacy-watch-regression.test.mjs",
+        "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
       }
     }
   ]

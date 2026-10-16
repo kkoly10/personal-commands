@@ -5,6 +5,7 @@ import { boolValue, clampInt, expandHome } from './utils.mjs';
 import { AgentError } from './errors.mjs';
 import { keychainToken } from './mcp-auth.mjs';
 import {loadOwnerSettings} from './authorization/owner-settings.mjs';
+import {readLocalControl,controlFile} from './authorization/local-consent.mjs';
 import {fileURLToPath} from 'node:url';
 import {readReleaseInfo} from './installation/release-info.mjs';
 
@@ -57,19 +58,30 @@ export async function loadConfig() {
   await fs.chmod(stateDir, 0o700);
 
   const ownerSettings=await loadOwnerSettings(stateDir);
+  const localConsent=await readLocalControl(stateDir);
   const agentRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
   const release=await readReleaseInfo(agentRoot);
+  // An installed release starts Restricted until the person uses the local
+  // control window. Legacy env flags or malformed preferences are not enough.
+  const explicitlyRestricted=localConsent.reasonCode==='LOCAL_USER_RESTRICTED' ||
+    (Boolean(release) && !localConsent.enabled);
+  const selectedFull=localConsent.enabled && mode!=='observe';
+  const activePolicyProfile=selectedFull?'personal_trusted_owner':explicitlyRestricted?'developer':policyProfile;
+  const selectedMode=explicitlyRestricted&&mode!=='observe'?'developer':mode;
   return {
     trustedTargets:ownerSettings.trustedTargets,standingPermissions:ownerSettings.standingPermissions,release,
+    fullControlFile:controlFile(stateDir),
+    controlBasis:selectedFull?'local_user_consent':'restricted',
+    localConsentStatus:localConsent.reasonCode,
     name: 'Komlan Computer Agent — Personal',
     version: '0.4.0',
     hostname: os.hostname(),
     platform: process.platform,
     arch: process.arch,
     accessScope,
-    mode,
-    policyProfile,
-    authorizationPolicyEnforced: boolValue(process.env.ENFORCE_AUTHORIZATION_PROFILE,false),
+    mode:selectedMode,
+    policyProfile:activePolicyProfile,
+    authorizationPolicyEnforced:selectedFull || (!explicitlyRestricted && boolValue(process.env.ENFORCE_AUTHORIZATION_PROFILE,false)),
     deviceAuthorityKey: 'personal-commands:'+process.platform+':'+os.homedir(),
     allowedRoots,
     enableProcessExecution: boolValue(process.env.ENABLE_PROCESS_EXECUTION, true),

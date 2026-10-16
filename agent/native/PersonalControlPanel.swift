@@ -1,0 +1,284 @@
+import AppKit
+import Foundation
+import Darwin
+
+// Local human-facing Trusted Host permission selector.
+// No LocalAuthentication, Secure Enclave, Keychain item, paid team,
+// provisioning profile, cloud enrollment or mandatory timeout.
+@MainActor
+final class PersonalControlPanel: NSObject, NSApplicationDelegate {
+    private var window: NSWindow!
+    private var statusLabel: NSTextField!
+    private var enableButton: NSButton!
+    private var restrictButton: NSButton!
+    private var busy = true
+
+    private var releaseRoot: URL {
+        Bundle.main.bundleURL.resolvingSymlinksInPath()
+            .deletingLastPathComponent().deletingLastPathComponent()
+    }
+    private var stateDir: URL {
+        FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent(".komlan-agent", isDirectory: true)
+    }
+    private var preference: URL {
+        stateDir.appendingPathComponent("full-control.json")
+    }
+    private var isVerifiedRelease: Bool {
+        let name=releaseRoot.lastPathComponent
+        return name.count == 40 &&
+            name.allSatisfy { "0123456789abcdef".contains($0) } &&
+            releaseRoot.deletingLastPathComponent().lastPathComponent == "releases" &&
+            releaseRoot.deletingLastPathComponent()
+              .deletingLastPathComponent().lastPathComponent == "PersonalCommandsReleases" &&
+            FileManager.default.fileExists(atPath:releaseRoot.appendingPathComponent("RELEASE.json").path)
+    }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        // Do not expose an unattended CLI/URL scheme to set the permission.
+        if CommandLine.arguments.count > 1 { NSApp.terminate(nil); return }
+        NSApp.setActivationPolicy(.regular)
+        window=NSWindow(contentRect:NSRect(x:0,y:0,width:570,height:390),
+            styleMask:[.titled,.closable,.miniaturizable],backing:.buffered,defer:false)
+        window.title="Personal Commands — Control"
+        window.center()
+        let header=NSTextField(labelWithString:"Personal Commands")
+        header.font = .boldSystemFont(ofSize:25)
+        let subtitle=NSTextField(wrappingLabelWithString:
+            "Choose what Personal Commands may do on this Mac. You can change your selection at any time.")
+        subtitle.font = .systemFont(ofSize:14)
+        statusLabel=NSTextField(wrappingLabelWithString:"Reading local settings…")
+        statusLabel.font = .boldSystemFont(ofSize:14)
+        enableButton=NSButton(title:"Enable Full Control",target:self,action:#selector(enableClicked))
+        enableButton.bezelStyle = .rounded
+        restrictButton=NSButton(title:"Restricted",target:self,action:#selector(restrictClicked))
+        restrictButton.bezelStyle = .rounded
+        let buttons=NSStackView(views:[enableButton,restrictButton])
+        buttons.orientation = .horizontal
+        buttons.spacing=12
+        let disclosure=NSTextField(wrappingLabelWithString:
+            "Full Control lets connected AI tools read and change files, run commands, use approved apps, send email and modify cloud resources with your macOS account permissions. It is not a sandbox. Only enable it if you trust the connected AI and the instructions it receives.")
+        disclosure.font = .systemFont(ofSize:13)
+        let privacy=NSTextField(wrappingLabelWithString:
+            "Private Human, the emergency stop and macOS privacy permissions continue to apply. High-risk actions and provider-owned verification may still require your involvement.")
+        privacy.font = .systemFont(ofSize:13)
+        let note=NSTextField(wrappingLabelWithString:
+            "No certificate, developer account, weekly renewal or repeated password is required. This setting stays until you change it.")
+        note.font = .systemFont(ofSize:12)
+        let stack=NSStackView(views:[header,subtitle,statusLabel,buttons,disclosure,privacy,note])
+        stack.translatesAutoresizingMaskIntoConstraints=false
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing=17
+        window.contentView?.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.topAnchor.constraint(equalTo:window.contentView!.topAnchor,constant:25),
+            stack.leadingAnchor.constraint(equalTo:window.contentView!.leadingAnchor,constant:26),
+            stack.trailingAnchor.constraint(equalTo:window.contentView!.trailingAnchor,constant:-26)
+        ])
+        let menu=NSMenu()
+        let appItem=NSMenuItem()
+        let appMenu=NSMenu()
+        appMenu.addItem(withTitle:"Quit",action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q")
+        appItem.submenu=appMenu
+        menu.addItem(appItem)
+        NSApp.mainMenu=menu
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps:true)
+        refresh()
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication)->Bool { true }
+
+    private func setBusy(_ value:Bool){
+        busy=value
+        enableButton.isEnabled = !value && isVerifiedRelease
+        restrictButton.isEnabled = !value && isVerifiedRelease
+    }
+
+    private func checkedFileData() throws -> Data? {
+        let fm=FileManager.default
+        if !fm.fileExists(atPath:preference.path) {return nil}
+        let attributes=try fm.attributesOfItem(atPath:preference.path)
+        guard attributes[.type] as? FileAttributeType == .typeRegular else {
+            throw NSError(domain:"PersonalControl",code:5)
+        }
+        return try Data(contentsOf:preference)
+    }
+
+    private func currentSelection() throws -> String {
+        guard let data=try checkedFileData() else {return "restricted"}
+        guard let object=try JSONSerialization.jsonObject(with:data) as? [String:Any],
+              object.count == 5,
+              object["version"] as? Int == 1,
+              object["noticeVersion"] as? Int == 1,
+              object["confirmedOnDevice"] as? Bool == true,
+              let mode=object["mode"] as? String,
+              ["restricted","full"].contains(mode),
+              object["updatedAt"] as? String != nil else {
+            throw NSError(domain:"PersonalControl",code:6)
+        }
+        return mode
+    }
+
+    private func refresh() {
+        setBusy(true)
+        guard isVerifiedRelease else {
+            statusLabel.stringValue="This is a development build, not the installed control panel. Install the verified release first."
+            return
+        }
+        do {
+            let mode=try currentSelection()
+            statusLabel.stringValue = mode == "full"
+                ? "Full Control selected — checking the running agent…"
+                : "Restricted mode selected — checking the running agent…"
+            Task {
+                let actual = await queryHealth()
+                if actual == mode {
+                    statusLabel.stringValue=mode=="full" ? "Full Control is enabled." : "Restricted mode is active."
+                } else {
+                    statusLabel.stringValue="Settings and the running service do not match. Use the buttons to restart and verify."
+                }
+                setBusy(false)
+            }
+        } catch {
+            statusLabel.stringValue="Local control settings could not be verified. No change was made."
+            setBusy(false)
+        }
+    }
+
+    @objc private func enableClicked(){
+        guard !busy && isVerifiedRelease else {return}
+        let alert=NSAlert()
+        alert.messageText="Enable Full Control?"
+        alert.informativeText="Personal Commands will be able to run commands, modify files, send authorized communications and use connected accounts with your Mac permissions. You accept the risks of running trusted computer automation. Private Human and emergency stop remain available."
+        alert.alertStyle = .warning
+        alert.addButton(withTitle:"Enable Full Control")
+        alert.addButton(withTitle:"Cancel")
+        if alert.runModal() == .alertFirstButtonReturn {
+            Task{await applySelection("full")}
+        }
+    }
+
+    @objc private func restrictClicked(){
+        guard !busy && isVerifiedRelease else {return}
+        Task{await applySelection("restricted")}
+    }
+
+    private func saveSelection(_ mode:String) throws {
+        let fm=FileManager.default
+        if fm.fileExists(atPath:stateDir.path) {
+            let attr=try fm.attributesOfItem(atPath:stateDir.path)
+            guard attr[.type] as? FileAttributeType == .typeDirectory else {
+                throw NSError(domain:"PersonalControl",code:2)
+            }
+        } else {
+            try fm.createDirectory(at:stateDir,withIntermediateDirectories:false,
+                attributes:[.posixPermissions:0o700])
+        }
+        if fm.fileExists(atPath:preference.path) {
+            let attr=try fm.attributesOfItem(atPath:preference.path)
+            guard attr[.type] as? FileAttributeType == .typeRegular else {
+                throw NSError(domain:"PersonalControl",code:3)
+            }
+        }
+        let record:[String:Any]=[
+            "version":1,"mode":mode,"noticeVersion":1,
+            "confirmedOnDevice":true,
+            "updatedAt":ISO8601DateFormatter().string(from:Date())
+        ]
+        let bytes=try JSONSerialization.data(withJSONObject:record,options:[.sortedKeys])
+        try bytes.write(to:preference,options:.atomic)
+        try fm.setAttributes([.posixPermissions:0o600],ofItemAtPath:preference.path)
+    }
+
+    private func applySelection(_ mode:String) async {
+        setBusy(true)
+        statusLabel.stringValue="Applying your choice and restarting Personal Commands…"
+        let previous:Data?
+        do {previous=try checkedFileData()} catch {
+            statusLabel.stringValue="Local settings are invalid; the previous selection was not changed."
+            setBusy(false)
+            return
+        }
+        do {
+            try saveSelection(mode)
+            guard await restartAndVerify(expected:mode) else {
+                throw NSError(domain:"PersonalControl",code:7)
+            }
+            statusLabel.stringValue=mode=="full"
+                ? "Full Control enabled. You can return to ChatGPT."
+                : "Restricted mode enabled."
+        } catch {
+            do {
+                if let previous=previous {
+                    try previous.write(to:preference,options:.atomic)
+                    try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:preference.path)
+                } else {
+                    try? FileManager.default.removeItem(at:preference)
+                }
+                _ = await restartAndVerify(expected:previous == nil ? "restricted" : (try? currentSelection()) ?? "restricted")
+                statusLabel.stringValue="The change could not be verified; the previous setting was restored."
+            } catch {
+                statusLabel.stringValue="The change could not be verified. Review the service before using Full Control."
+            }
+        }
+        setBusy(false)
+    }
+
+    private func queryHealth() async -> String? {
+        let root=releaseRoot.path
+        let info=Bundle.main.url(forResource:"runtime",withExtension:"json")
+        guard let resource=info,let data=try? Data(contentsOf:resource),
+              let settings=try? JSONSerialization.jsonObject(with:data) as? [String:Any],
+              let node=settings["nodePath"] as? String,node.hasPrefix("/") else{return nil}
+        return await Task.detached {
+            let task=Process()
+            task.executableURL=URL(fileURLWithPath:node)
+            task.arguments=[root+"/scripts/local-control-status.mjs"]
+            task.currentDirectoryURL=URL(fileURLWithPath:root)
+            task.standardError=FileHandle.nullDevice
+            task.standardInput=FileHandle.nullDevice
+            let pipe=Pipe();task.standardOutput=pipe
+            do{
+                try task.run()
+                let data=pipe.fileHandleForReading.readDataToEndOfFile()
+                task.waitUntilExit()
+                guard task.terminationStatus == 0 && data.count < 4096,
+                      let object=try JSONSerialization.jsonObject(with:data) as? [String:Any],
+                      object["ok"] as? Bool == true,
+                      object["releaseVerified"] as? Bool == true else {return nil}
+                return object["mode"] as? String
+            }catch{return nil}
+        }.value
+    }
+
+    private func restartAndVerify(expected:String) async -> Bool {
+        let success=await Task.detached {
+            let task=Process()
+            task.executableURL=URL(fileURLWithPath:"/bin/launchctl")
+            task.arguments=["kickstart","-k","gui/\(getuid())/com.komlan.computer-agent"]
+            task.standardOutput=FileHandle.nullDevice
+            task.standardError=FileHandle.nullDevice
+            task.standardInput=FileHandle.nullDevice
+            do {try task.run();task.waitUntilExit();return task.terminationStatus == 0}
+            catch {return false}
+        }.value
+        guard success else{return false}
+        for _ in 0..<25 {
+            if await queryHealth()==expected {return true}
+            try? await Task.sleep(nanoseconds:400_000_000)
+        }
+        return false
+    }
+}
+
+@main
+struct PersonalControlApplication {
+    @MainActor static func main(){
+        let app=NSApplication.shared
+        let delegate=PersonalControlPanel()
+        app.delegate=delegate
+        withExtendedLifetime(delegate){app.run()}
+    }
+}
