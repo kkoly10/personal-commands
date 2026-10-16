@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-16",
+  "installedSourceCommit": "344d07872e3b20d772124397015bf6b086b68416",
+  "scope": "live ChatGPT -> Personal Commands Mac, targeted known Chrome crash dialogue recovery",
+  "results": [
+    {
+      "name": "app.open",
+      "status": "PASS",
+      "fixture": "Google Chrome",
+      "confirmation": "Native recovery matched CoreServicesUIAgent and Problem Reporter Chrome crash warnings; AXPress OK returned success for both; second pass returned zero matching dialogs; frontmost Chrome window independently verified"
+    },
+    {
+      "name": "ui.snapshot",
+      "status": "PASS",
+      "confirmation": "Chrome AXWebArea and Task input/Add task button visible after recovery"
+    },
+    {
+      "name": "ui.focus_element",
+      "status": "PASS",
+      "confirmation": "Task field focus request acted true after previous CONTROL_MISSING under blocking modal"
+    },
+    {
+      "name": "process.start",
+      "status": "PASS",
+      "confirmation": "Disposable localhost Node server restarted at 127.0.0.1:58346 with 1024 MB heap cap"
+    },
+    {
+      "name": "ui.set_text",
+      "status": "PASS",
+      "confirmation": "Entered a disposable post-crash QA task in browser form"
+    },
+    {
+      "name": "ui.click_element",
+      "status": "PASS",
+      "confirmation": "Semantic Add task button activation returned focused-space"
+    },
+    {
+      "name": "ui.snapshot",
+      "status": "PASS",
+      "confirmation": "Independent snapshot included newly created Post-crash modal recovery verified task"
+    },
+    {
+      "name": "process.terminate",
+      "status": "PASS",
+      "confirmation": "Terminated disposable Node server by session ID and SIGTERM"
+    },
+    {
+      "name": "dev.http_probe",
+      "status": "CLIENT_DISCOVERY_GAP",
+      "confirmation": "Source and local tests pass; registered in installed Mac agent but not exposed by current ChatGPT Mac connector"
+    },
+    {
+      "name": "system.resources",
+      "status": "CLIENT_DISCOVERY_GAP"
+    },
+    {
+      "name": "app.diagnose",
+      "status": "CLIENT_DISCOVERY_GAP"
+    },
+    {
+      "name": "app.recover",
+      "status": "CLIENT_DISCOVERY_GAP"
+    }
+  ],
+  "limitations": [
+    "No proof that a later Chrome SIGSEGV will not recur",
+    "No validated restoration of old tabs after process crash",
+    "The current static ChatGPT tool catalog omits four installed runtime tools; actual callability remains missing",
+    "No owner approval/authentication changes were made"
+  ]
+}

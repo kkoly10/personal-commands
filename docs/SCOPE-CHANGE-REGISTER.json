@@ -127,12 +127,13 @@
         "COMM-04"
       ],
       "displaces": [],
-      "status": "MAC_BRANDED_INSTALLED_GITHUB_PUSH_DENIED_OPENAI_IDENTITY_PENDING",
+      "status": "BRANDED_MAC_LIVE_EXISTING_PRIVATE_PLUGIN_1_0_1_VISIBLE_BRANCH_PUSHED",
       "acceptance": "Stable Dock-pinnable branded app + unchanged Full preference; 300 tests; shared light/dark tokens in GitHub; valid icon metadata; OpenAI plugin listing changed only after verified publisher action.",
       "report": "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
       "installedSourceCommit": "ef0dd3dc7d813a257c3edab2be5eaab1a12ea798",
       "latestEvidence": "docs/evidence/2026-10-16/branding-live-verification.json",
-      "publicationState": "ZIP_READY_DIRECTORY_NOT_PUBLISHED"
+      "publicationState": "EXISTING_PRIVATE_CHATGPT_PLUGIN_VERSION_1_0_1_VISIBLE_TO_CONNECTED_OWNER",
+      "remainingGap": "Plugin tool refresh/callability verification; no duplicate created."
     },
     {
       "id": "SCOPE-010",
@@ -165,10 +166,10 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SOURCE_TESTED_NOT_YET_INSTALLED",
+      "status": "INSTALLED_SOURCE_LIVE_TESTED_BUT_PLUGIN_TOOL_DISCOVERY_GAP",
       "acceptance": "Live server remains running while dev.http_probe GET returns exact response without credential or remote redirects; test through callable ChatGPT integration, verify process cleanup.",
       "report": "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
-      "latestEvidence": "agent/tests/local-http-reliability.test.mjs"
+      "latestEvidence": "docs/evidence/2026-10-16/qa-tool-post-release.json"
     }
   ]
 }

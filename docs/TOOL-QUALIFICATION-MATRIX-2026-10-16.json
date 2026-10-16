@@ -1,39 +1,51 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-10-16",
-  "sourceCommit": "fd76e9da99d2917824cbacb90773b9110c2b7471",
-  "scope": "safe current-session probes via installed Mac connector, with a source-only candidate dev.http_probe",
+  "sourceCommit": "344d07872e3b20d772124397015bf6b086b68416",
+  "scope": "Live Mac-connected tool outcomes collected for release 344d078; acknowledged tool responses not equal fully verified tasks.",
   "counts": {
-    "registryTotal": 106,
-    "probeAttempts": 70,
-    "probePasses": 69,
-    "distinctLivePass": 58,
-    "conditionsNotMet": 1,
+    "registryEndpointsIncludingMetadata": 106,
+    "installedOperationalTools": 105,
+    "clientCallableOperationalTools": 101,
+    "capturedCalls": 104,
+    "callsReturningPass": 98,
+    "callsReturningError": 1,
+    "callsWithUnmetAppPrerequisite": 1,
+    "clientDiscoveryErrors": 4,
+    "distinctSuccessfulOperationalTools": 71,
+    "distinctSuccessfulMetadataTools": 1,
     "statusCounts": {
       "APP_NOT_RUNNING": 1,
-      "CLIENT_DISCOVERY_GAP": 3,
-      "LIVE_PASS": 58,
-      "NOT_LIVE_TESTED": 41,
-      "RETEST_AFTER_CHROME_CRASH": 1,
-      "RETEST_AFTER_ORCHESTRATION_ERROR": 1,
-      "SOURCE_TEST_PASS_NOT_INSTALLED": 1
+      "CLIENT_DISCOVERY_GAP": 4,
+      "LIVE_PASS": 72,
+      "NOT_LIVE_TESTED": 29
     }
   },
   "notes": [
-    "Registered tool count includes agent.capabilities; the active Mac client currently exposes only 101 ordinary callable tools plus agent.capabilities.",
-    "A safe happy-path response does not prove complete behavior, error recovery, or iPhone cellular acceptance.",
-    "UI/browser switch failure tracked separately during an observed Chrome crash.",
-    "Approval/production/purchase/send commands intentionally not exercised against real targets."
+    "All twenty QA evidence files are counted once, including four post-release evidence files. Duplicate tool calls remain separate attempts.",
+    "agent.capabilities is a metadata tool, not an operational command.",
+    "LIVE_PASS means at least one positive response, not completed end-to-end functionality. evidenceStrength records which responses had an independently observed postcondition.",
+    "One earlier ui.focus_element failure under a stale Chrome modal is preserved, despite later recovery.",
+    "Four operational tool bindings are missing from this ChatGPT tool catalog. Reconnection/Refresh tools has not yet verified their availability.",
+    "Chrome crash recurrence, prior tab restoration, live cellular iPhone operation and the 100-distinct-task >=95% benchmark remain unqualified."
   ],
   "tools": [
     {
       "tool": "agent.capabilities",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-agent-discovery.json"
+      ],
       "workstreams": [
         "DIAG-01"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "app.check_for_updates_ui",
@@ -42,18 +54,30 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "app.diagnose",
       "status": "CLIENT_DISCOVERY_GAP",
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      ],
       "workstreams": [
         "DIAG-01",
         "PERSONAL-04",
         "FS-8"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [
+        "CLIENT_DISCOVERY_GAP"
+      ],
+      "adversarialNote": "Installed runtime exposes this, but the current ChatGPT connector does not advertise a callable action."
     },
     {
       "tool": "app.inspect_signature",
@@ -64,7 +88,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "app.install_file",
@@ -73,7 +102,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "app.inventory",
@@ -84,27 +117,47 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "app.list",
       "status": "LIVE_PASS",
       "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-app-lifecycle.json",
         "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
       ],
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
     },
     {
       "tool": "app.open",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-app-lifecycle.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Frontmost usable Chrome window independently checked",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
     },
     {
       "tool": "app.open_path",
@@ -113,36 +166,62 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "app.quit",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-app-lifecycle.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Exited Calculator verified"
     },
     {
       "tool": "app.recover",
       "status": "CLIENT_DISCOVERY_GAP",
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      ],
       "workstreams": [
         "DIAG-01",
         "PERSONAL-04",
         "FS-8"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [
+        "CLIENT_DISCOVERY_GAP"
+      ],
+      "adversarialNote": "Installed runtime exposes this, but the current ChatGPT connector does not advertise a callable action."
     },
     {
       "tool": "app.reveal",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-finder-ui.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open."
     },
     {
       "tool": "app.update",
@@ -151,7 +230,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "app.update_all",
@@ -160,7 +243,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "app.update_check",
@@ -169,7 +256,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "archive.compress_zip",
@@ -180,7 +271,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "archive.extract_zip",
@@ -191,7 +287,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Round trip contents compared",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "audit.tail",
@@ -202,7 +303,12 @@
       "workstreams": [
         "DIAG-01"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "automation.applescript",
@@ -211,7 +317,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "browser.front_title",
@@ -224,7 +334,12 @@
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
     },
     {
       "tool": "browser.front_url",
@@ -237,7 +352,12 @@
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
     },
     {
       "tool": "browser.list_tabs",
@@ -249,7 +369,12 @@
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "browser.navigate",
@@ -261,31 +386,49 @@
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "browser.open_url",
       "status": "LIVE_PASS",
       "evidence": [
-        "docs/evidence/2026-10-16/qa-tool-browser-ui.json"
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json",
+        "docs/evidence/2026-10-16/qa-tool-local-ui.json"
       ],
       "workstreams": [
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
     },
     {
       "tool": "browser.switch_tab",
-      "status": "RETEST_AFTER_CHROME_CRASH",
+      "status": "LIVE_PASS",
       "evidence": [
-        "docs/evidence/2026-10-16/browser-crash-qa.json"
+        "docs/evidence/2026-10-16/browser-crash-qa.json",
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-navigation.json"
       ],
       "workstreams": [
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "browser.verification_status",
@@ -297,7 +440,12 @@
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "clipboard.read",
@@ -306,7 +454,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "clipboard.write",
@@ -315,7 +467,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "credential.fill_keychain",
@@ -324,20 +480,32 @@
       "workstreams": [
         "PERSONAL-01"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "dev.http_probe",
-      "status": "SOURCE_TEST_PASS_NOT_INSTALLED",
+      "status": "CLIENT_DISCOVERY_GAP",
       "evidence": [
-        "agent/tests/local-http-reliability.test.mjs"
+        "agent/tests/local-http-reliability.test.mjs",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
       ],
       "workstreams": [
         "FS-2",
         "FS-8",
         "QA-02"
       ],
-      "nextAcceptance": "Staged release, discover in ChatGPT, live concurrent server"
+      "nextAcceptance": "Staged release, discover in ChatGPT, live concurrent server",
+      "latestObservation": "Registered in installed agent 344d078 but missing in current ChatGPT tool catalog.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [
+        "CLIENT_DISCOVERY_GAP"
+      ],
+      "adversarialNote": "Installed runtime exposes this, but the current ChatGPT connector does not advertise a callable action."
     },
     {
       "tool": "download.cancel",
@@ -346,7 +514,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "download.list",
@@ -357,7 +529,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "download.start",
@@ -368,7 +545,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "download.status",
@@ -379,7 +561,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "download.verify",
@@ -390,7 +577,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "SHA-256 verified",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "facetime.answer",
@@ -399,7 +591,11 @@
       "workstreams": [
         "PERSONAL-06"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "facetime.confirm_call",
@@ -408,7 +604,11 @@
       "workstreams": [
         "PERSONAL-06"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "facetime.decline",
@@ -417,7 +617,11 @@
       "workstreams": [
         "PERSONAL-06"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "facetime.end",
@@ -426,7 +630,11 @@
       "workstreams": [
         "PERSONAL-06"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "facetime.prepare_call",
@@ -435,7 +643,11 @@
       "workstreams": [
         "PERSONAL-06"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "facetime.status",
@@ -446,7 +658,13 @@
       "workstreams": [
         "PERSONAL-06"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [
+        "APP_NOT_RUNNING"
+      ],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "filesystem.append",
@@ -458,7 +676,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
     },
     {
       "tool": "filesystem.copy",
@@ -469,7 +692,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Content comparison after operation",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "filesystem.info",
@@ -480,7 +708,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "filesystem.list",
@@ -491,7 +724,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "filesystem.mkdir",
@@ -502,7 +740,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "filesystem.move",
@@ -513,7 +756,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Content read from moved path",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "filesystem.read",
@@ -524,7 +772,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "UTF-8 body observed",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "filesystem.read_multiple",
@@ -537,7 +790,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Readback content matched fixture",
+      "recordedCalls": 3,
+      "recordedSuccessfulResponses": 3,
+      "recordedFailureCodes": []
     },
     {
       "tool": "filesystem.replace_exact",
@@ -548,7 +806,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Readback fixture matched",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "filesystem.search",
@@ -559,7 +822,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "filesystem.trash",
@@ -568,7 +836,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "filesystem.write",
@@ -579,25 +851,44 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "finder.open_downloads",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-finder-ui.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open."
     },
     {
       "tool": "finder.reveal",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-finder-ui.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open."
     },
     {
       "tool": "git.add",
@@ -608,7 +899,12 @@
       "workstreams": [
         "FS-3"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "git.branch",
@@ -620,7 +916,12 @@
       "workstreams": [
         "FS-3"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
     },
     {
       "tool": "git.commit",
@@ -631,7 +932,12 @@
       "workstreams": [
         "FS-3"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Git log and clean status checked",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "git.diff",
@@ -643,7 +949,12 @@
       "workstreams": [
         "FS-3"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
     },
     {
       "tool": "git.log",
@@ -655,7 +966,12 @@
       "workstreams": [
         "FS-3"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
     },
     {
       "tool": "git.push",
@@ -664,7 +980,11 @@
       "workstreams": [
         "FS-3"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "git.status",
@@ -677,7 +997,12 @@
       "workstreams": [
         "FS-3"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 3,
+      "recordedSuccessfulResponses": 3,
+      "recordedFailureCodes": []
     },
     {
       "tool": "git.switch_branch",
@@ -688,7 +1013,12 @@
       "workstreams": [
         "FS-3"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "mail.compose_draft",
@@ -697,7 +1027,11 @@
       "workstreams": [
         "PERSONAL-03"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "mail.open",
@@ -706,7 +1040,11 @@
       "workstreams": [
         "PERSONAL-03"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "mail.send",
@@ -715,7 +1053,11 @@
       "workstreams": [
         "PERSONAL-03"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "policy.status",
@@ -726,18 +1068,29 @@
       "workstreams": [
         "DIAG-01"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "process.exec",
       "status": "LIVE_PASS",
       "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-dev-cli.json",
         "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json"
       ],
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 5,
+      "recordedSuccessfulResponses": 5,
+      "recordedFailureCodes": []
     },
     {
       "tool": "process.input",
@@ -748,7 +1101,12 @@
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "process.list",
@@ -759,7 +1117,12 @@
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "process.read",
@@ -770,29 +1133,48 @@
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Process READY/echo observed",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "process.start",
       "status": "LIVE_PASS",
       "evidence": [
-        "docs/evidence/2026-10-16/qa-tool-disposable-process.json"
+        "docs/evidence/2026-10-16/qa-tool-disposable-process.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
       ],
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Session and READY output read",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
     },
     {
       "tool": "process.terminate",
       "status": "LIVE_PASS",
       "evidence": [
-        "docs/evidence/2026-10-16/qa-tool-disposable-process.json"
+        "docs/evidence/2026-10-16/qa-tool-disposable-process.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
       ],
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
     },
     {
       "tool": "screen.capture",
@@ -804,7 +1186,12 @@
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "settings.open",
@@ -813,7 +1200,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "shell.exec",
@@ -824,7 +1215,12 @@
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "system.battery",
@@ -835,7 +1231,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "system.eject_volume",
@@ -844,7 +1245,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "system.health",
@@ -855,7 +1260,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "system.info",
@@ -866,7 +1276,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "system.notify",
@@ -875,7 +1290,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "system.processes",
@@ -886,18 +1305,31 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "system.resources",
       "status": "CLIENT_DISCOVERY_GAP",
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      ],
       "workstreams": [
         "DIAG-01",
         "FS-8",
         "CONN-01"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [
+        "CLIENT_DISCOVERY_GAP"
+      ],
+      "adversarialNote": "Installed runtime exposes this, but the current ChatGPT connector does not advertise a callable action."
     },
     {
       "tool": "system.set_volume",
@@ -906,7 +1338,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "system.storage",
@@ -917,7 +1353,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "system.update_check",
@@ -926,7 +1367,11 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "system.volume",
@@ -937,7 +1382,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "system.volumes",
@@ -948,7 +1398,12 @@
       "workstreams": [
         "PERSONAL-04"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "terminal.app_run",
@@ -957,7 +1412,11 @@
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "terminal.exec",
@@ -968,7 +1427,12 @@
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "terminal.input",
@@ -979,7 +1443,12 @@
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "terminal.list",
@@ -990,7 +1459,12 @@
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "terminal.read",
@@ -1001,7 +1475,12 @@
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "terminal.start",
@@ -1012,7 +1491,12 @@
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "terminal.terminate",
@@ -1023,7 +1507,12 @@
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "ui.click_coordinates",
@@ -1033,37 +1522,68 @@
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "ui.click_element",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      ],
       "workstreams": [
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Resulting created task in subsequent AX snapshot",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "ui.focus_app",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-finder-ui.json"
+      ],
       "workstreams": [
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open."
     },
     {
       "tool": "ui.focus_element",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-local-ui.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-input.json"
+      ],
       "workstreams": [
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 3,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": [
+        "ERROR"
+      ]
     },
     {
       "tool": "ui.frontmost",
@@ -1075,19 +1595,31 @@
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "ui.key",
-      "status": "RETEST_AFTER_ORCHESTRATION_ERROR",
+      "status": "LIVE_PASS",
       "evidence": [
-        "docs/evidence/2026-10-16/browser-crash-qa.json"
+        "docs/evidence/2026-10-16/browser-crash-qa.json",
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-navigation.json"
       ],
       "workstreams": [
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "ui.menu_click",
@@ -1097,50 +1629,88 @@
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
       "tool": "ui.scroll",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-navigation.json"
+      ],
       "workstreams": [
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     },
     {
       "tool": "ui.set_text",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-input.json"
+      ],
       "workstreams": [
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Task input and post-submit page inspected",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
     },
     {
       "tool": "ui.snapshot",
       "status": "LIVE_PASS",
       "evidence": [
         "docs/evidence/2026-10-16/qa-tool-browser-ui.json",
-        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+        "docs/evidence/2026-10-16/qa-tool-local-ui.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json",
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-input.json"
       ],
       "workstreams": [
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Additional variants, stress/restart/multi-client retries"
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Actual page content observed",
+      "recordedCalls": 6,
+      "recordedSuccessfulResponses": 6,
+      "recordedFailureCodes": []
     },
     {
       "tool": "ui.type",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-input.json"
+      ],
       "workstreams": [
         "FS-7",
         "SEC-02"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition"
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Typed text observed in next page snapshot",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
     }
   ]
 }

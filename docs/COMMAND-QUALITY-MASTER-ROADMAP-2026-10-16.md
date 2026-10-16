@@ -18,15 +18,17 @@ Audited every local and remote Git ref visible on October 16; machine inventory:
 - Remote `human-remote-v0.5-foundation` remains open as GitHub PR #1 but is already an ancestor of the installed source baseline; no duplicate merge or fresh remote-desktop build.
 - The local `main` worktree is behind remote `main`; there is no reason to change it during command qualification. The current feature branch must not silently be merged into `main` or trigger preview/deploy builds.
 
-## Current measured baseline
+## Current measured baseline — complete saved-evidence reconciliation
 
-Installed service source at start of this audit: `fd76e9da99d2917824cbacb90773b9110c2b7471`, healthy persistent Full, private native HTTP/tunnel. The connected agent enumerated **104 operational tools**; the current ChatGPT tool surface exposed **101 operational tools plus `agent.capabilities`**. `system.resources`, `app.diagnose` and `app.recover` were registered but not callable from this chat — a P1 discovery/integration defect.
+Installed Mac source: 344d078 before the bounded-command timeout enhancement. The Mac agent advertises 105 operational tools, but the current ChatGPT connector exposes 101 plus metadata. Four are missing in this client: system.resources, app.diagnose, app.recover and dev.http_probe.
 
-Evidence: [full matrix](TOOL-QUALIFICATION-MATRIX-2026-10-16.json) and [read-only and disposable probes](evidence/2026-10-16/). **70 completed individual tool probes: 69 passes, 1 FaceTime app-not-running precondition; 58 distinct passing tools**. This is NOT a 69/70 overall task success rate and not full coverage of the 104 tool inventory. Repeated probes on the same tool count only once for tool breadth. The previously running release's 321/321 automated tests are regression evidence only.
+All 20 saved QA tool evidence files were checked: 104 recorded calls, 98 positive responses, one Chrome-modal UI focus failure, one unmet FaceTime running precondition, and four discovery failures. There are 71 distinct operational tools with at least one positive response, plus the metadata capability-listing endpoint. Tool return acknowledgements are not equivalent to independently confirmed task outcomes.
 
-Browser failure: macOS recorded a **Google Chrome segmentation fault** (`EXC_BAD_ACCESS`, `SIGSEGV`, 17:59 local). Later, Chrome had no window and the browser adapter returned zero tabs; opening Chrome restored a New Tab window but not the previous tab set. [Crash observations](evidence/2026-10-16/browser-crash-qa.json). Root cause of Chrome's crash remains undetermined. Browser recovery and preservation/restoration of the user's previous tabs are **not qualified**.
+Chrome had a genuine macOS segmentation fault and later stale system warnings. Verified Chrome-specific dialog recovery restored a usable browser window and form interaction, but not proven old tab-session continuity. An independently suspended System Events process was restored during troubleshooting. The origin of the Chrome segmentation fault is not proven.
 
-The existing long-running ProcessManager resource lease blocks generic host commands during a server run, causing `ACTION_RESOURCE_BUSY` on a separate localhost API probe. The copied `dev.http_probe` candidate provides a read-only, credential-free localhost GET that does not take the global shell lease. Four tests passed including a live-process/GET concurrency test, but it is **source-only until a versioned release and real ChatGPT tool discovery both succeed**.
+A read-only loopback HTTP tool passed its concurrency/negative cases and is in the installed runtime, but the connector catalog remains stale, so direct ChatGPT callability is unqualified. Native macOS command timeouts are now bounded with a separate SIGKILL escalation and clear error codes, verified by five regression tests.
+
+The complete benchmark still requires 100 distinct supported real tasks, no silent wrong-target actions and actual recovery checks. Current source regression suite: 330 passes; do not convert unit-test counts to the real-task success rate.
 
 ## Execution priority, without new approval gates
 

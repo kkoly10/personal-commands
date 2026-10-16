@@ -12,13 +12,15 @@ One local computer service supports human remote control, optional AI clients an
 
 Persistent owner-authenticated Full / Trusted Owner, no mandatory timeout, low approval friction. Routine work follows standing owner permission. Exceptional/high-impact changes may ask; catastrophic operations, secret disclosure and provider-owned human verification remain block/handoff cases. Private Human and stop override the profile. Broad host execution is not a security sandbox.
 
-## Current release reality — corrected October 16
+## Current release reality — refreshed October 16
 
-The installed healthy personal Mac service is source fd76e9d, running persistent Full with the owner's local consent and a private loopback MCP service and tunnel. The agent lists 104 operational tools, but ChatGPT currently exposes only 101 normal callable tools plus agent.capabilities. The gap, Chrome crash and incomplete real tool qualification are the current engineering priorities, not additional approval machinery.
+The personal Mac agent is healthy under persistent Full Control. Last installed service source verified before the bounded native command fix: 344d078. The existing ChatGPT plugin is version 1.0.1. The agent exposes 105 operational tools, but this ChatGPT tool catalog currently exposes 101 plus agent.capabilities.
 
-**70 connected-tool probes: 69 successful, one FaceTime-not-running test precondition, 58 distinct tools with successful live happy paths.** This is not a 100-distinct-task or 95% success qualification. An additional read-only localhost HTTP tool is locally tested source, not yet installed. All approval/signing research branches are preserved but deferred.
+Current evidence contains 104 tool calls: 98 positive responses, one Chrome-modal focus failure, one FaceTime-not-running precondition, and four client tool-discovery gaps. There are 71 distinct operational tools with at least one positive response. These metrics are preliminary and do not prove 95% real-world task success.
 
-See the [active command roadmap](docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md), [live matrix](docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json) and [branch audit](docs/evidence/2026-10-16/branch-reconciliation.json).
+All owner-signing research branches are preserved but deferred. The read-only localhost HTTP tool is installed in the agent and passes local concurrency tests, but is still missing from ChatGPT callable discovery. Chrome crash-modal recovery worked in post-install testing; previous tab restoration and recurrence recovery remain unqualified.
+
+See the command-quality master roadmap, live qualification matrix, and preserved branch inventory.
 
 ## Current execution priority
 

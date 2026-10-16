@@ -2,10 +2,10 @@
 
 > **Roadmap authority — 2026-10-15:** FS-0 through FS-9 remain the original required sequence. Historical live entries below are not a current all-cloud or installed-release certification. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
 
-Date: 2026-10-16 (baseline refreshed; original FS-0..FS-9 retained)
-Priority: **P0 real tool functionality before further approval feature work**
+Date: 2026-10-16 (command-quality baseline refreshed; original FS-0..FS-9 preserved)
+Priority: P0 verified tool functionality, not approval-feature expansion
 
-The [current command-quality plan](COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md) and [tool matrix](TOOL-QUALIFICATION-MATRIX-2026-10-16.json) update execution order without removing FS-0..FS-9. Installed Mac source fd76e9d had 58 distinct live happy-path tools across 70 probe attempts (69 succeeded, one FaceTime precondition). This is **not** the 95% supported-task benchmark. Chrome crashed, browser recovery did not prove old tabs restored, three advertised tools are unavailable in the ChatGPT client, and reading a localhost API while a server holds its process lease was blocked by resource arbitration. A separately staged read-only localhost GET tool passed four fixture tests but not yet its live ChatGPT acceptance.
+104 saved connected-tool calls: 98 positive responses, one Chrome-modal UI failure, one FaceTime-running precondition, four client tool-discovery gaps, and 71 distinct operational tools with at least one positive response. Installed Mac source was 344d078 before the bounded native-command fix. This is NOT 95% full-task reliability. Four tools remain absent from ChatGPT callable discovery. The installed read-only localhost GET tool passed direct source/integration tests but is not callable from this client. A real Chrome crash was recovered to a usable UI but original tabs were not verified restored. The 100-task FS qualification remains open.
 
 ## Goal
 

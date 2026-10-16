@@ -14,9 +14,11 @@ Normal Trusted Owner operations execute from ChatGPT on the phone. Do not make t
 
 ## October 16 command-first override
 
-The owner explicitly prioritizes real tool execution **over new approval/enrollment/security feature development**. Existing Full Control, Private Human and kill switch remain operational and unchanged. No new Mac-local approval prompts should be prerequisites to ordinary tests. FS-0..FS-9 and actual connected-tool acceptance are the present P0. AUTH expansion and PERSONAL-02 remote approval stay recorded but deferred, not erased. This does not permit bypassing genuine macOS or provider-owned authentication.
+The owner prioritizes actual command functionality over further approvals, signing or enrollment features. Existing Full, Private Human, kill switch and actual provider requirements remain intact. Do not add new Mac-local approval prerequisites to ordinary tests. Run FS-0 through FS-9 and tool-by-tool connected acceptance now; defer authorization feature expansion without removing the original specifications.
 
-Current installed Full release: fd76e9d. Tool evidence: **70 connected probes, 69 successful, 58 distinct passing tools, one FaceTime app-not-running precondition**. Chrome crashed; its tab-session recovery is unqualified; three agent-advertised tools are absent from the callable ChatGPT tool catalog. Candidate dev.http_probe is source-tested but awaits actual release/client verification. The new QA-02/QA-03 workstreams preserve the 1,169 original source fragments and eight gates. [Command-quality master](COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md) and [tool matrix](TOOL-QUALIFICATION-MATRIX-2026-10-16.json).
+Latest connected Mac service source: 344d078 before the latest timeout enhancement. Recorded evidence: 104 tool calls, 98 positive responses, 71 distinct operational tools with positive calls, one FaceTime-not-running condition, one Chrome-modal UI failure and four client discovery gaps. 105 operational commands exist in the runtime while only 101 are callable from this ChatGPT session.
+
+Chrome crashed and was recovered from known stale macOS crash dialogs, but prior browser tab restoration remains unverified. The localhost GET probe is installed and source-tested but is missing in the callable catalog. Two added workstreams QA-02 and QA-03 preserve the original eight gates and 1,169 fragments. Read the command-quality master and matrix for current details.
 
 ## Evidence before claims
 

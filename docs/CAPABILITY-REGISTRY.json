@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-10-16",
-  "source": "Current staged runtime registry, reconciled with latest command-quality matrix; a listed tool is not a live pass.",
+  "source": "Runtime registry in installed 344d078 release; 105 operational tools plus agent.capabilities. Discovery in ChatGPT is currently stale by four.",
   "mcpTools": [
     {
       "name": "agent.capabilities",

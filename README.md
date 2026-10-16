@@ -15,11 +15,13 @@ A personal-first computer service for **human control, optional AI clients and d
 - [Scope-change records](docs/SCOPE-CHANGE-REGISTER.json)
 - [Serial adversarial review](docs/SERIAL-ADVERSARIAL-REVIEW-PROTOCOL.md)
 
-## Current reality
+## Current reality — October 16
 
-**Installed reality as of October 16:** Personal Commands Mac is healthy under persistent owner-selected **Full** on versioned source fd76e9d. The private native HTTP/tunnel is working and the branded control release is installed. It is **not yet qualified as perfectly reliable**. The agent reports 104 normal operational tools, but ChatGPT currently exposes only 101 of them plus agent.capabilities. Three tool bindings remain missing in the client.
+Personal Commands Mac is installed, reachable from ChatGPT, and runs persistent Full Control under the owner's selected consent. The latest installed source before the bounded-command improvement is 344d078. The existing private ChatGPT plugin displays version 1.0.1.
 
-Measured command baseline: 70 connected-tool probes, 69 successful and one unmet FaceTime-running precondition, across 58 distinct passing tools. macOS reported a genuine Chrome SIGSEGV and earlier tab state was not verified restored. New source-only localhost HTTP probing addresses a reproducible concurrent development-server read failure. Older 126- and 159-test baselines remain historical; the newer 321-test release baseline is still not 95% real-task acceptance. See the active command matrix and FS-0 through FS-9 qualification.
+104 recorded connected-tool calls produced 98 positive responses, one Chrome-modal focus failure, one FaceTime-not-running precondition, and four missing client tool bindings. 71 distinct operational tools have at least one positive response; 105 operational tools are registered in the Mac agent, only 101 callable in this ChatGPT session.
+
+The localhost HTTP probe is installed but not callable through this client until tool discovery is refreshed. Historical 126/159/321-test baselines are not a substitute for the updated 330-test source suite or for genuine 100-task end-to-end acceptance. Browser tab restoration after crash remains unproven. Approval-feature expansion is deferred.
 
 ## Operating principles
 
