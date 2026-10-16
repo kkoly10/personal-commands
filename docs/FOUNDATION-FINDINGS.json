@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "asOf": "2026-10-15",
   "scope": "isolated source snapshots; mocks and disposable temp state only",
-  "codeDefects": 11,
+  "codeDefects": 12,
   "integrationGaps": 5,
   "guaranteeLimitations": 2,
   "source": {
@@ -598,6 +598,43 @@
         "status": "DEPLOYED_REPEATED_POST_INSTALL_TESTS_PASS",
         "evidence": "docs/evidence/2026-10-16/simple-control-installed-verified.json",
         "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md"
+      }
+    },
+    {
+      "id": "F20",
+      "pass": "user_experience",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "AI forbidden from launching local Personal Commands permission window",
+      "expected": "A chat request to open/focus Personal Commands displays the local window; only choosing Full Control or authenticating requires a person.",
+      "source": [
+        "multi:agent/src/policy.mjs",
+        "multi:agent/src/tools/mac.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "liveTool": "app.open",
+        "previousCode": "LOCAL_OWNER_UI_REQUIRED",
+        "shortcutTool": "app.open_path",
+        "previousPathCode": "PATH_PROTECTED",
+        "userPreviouslyUnableToFindApp": true,
+        "consentGrantedByAI": false
+      },
+      "status": "REPRODUCED_SOURCE_PATCH_LOCALLY_TESTED_INSTALL_BLOCKED",
+      "at": "2026-10-16T15:50:18.001Z",
+      "workstreams": [
+        "AUTH-01",
+        "PERSONAL-04",
+        "FS-7"
+      ],
+      "closure": "OPEN",
+      "remediation": "Allow AI to launch/focus/read-only inspect exact installed control app, but reject AI UI mutation and retain protected filesystem roots.",
+      "acceptance": "From ChatGPT connected Personal Commands, app.open displays the control window; clicking Enable Full Control via AI remains denied; normal app launch and privacy/stop policy unaffected.",
+      "latestRepair": {
+        "status": "LOCAL_SOURCE_TESTS_PASS_7_OF_7_INSTALL_NOT_PERFORMED",
+        "report": "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
+        "evidence": "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
+        "hostSafetyBlock": "Owner control build and follow-up test retake blocked, not bypassed."
       }
     }
   ]

@@ -98,6 +98,21 @@
       "acceptance": "Verified local control panel, one-click Full/Restricted, persistence across restart, privacy/stop override, no password/paid team/provisioning, audited live mode and user understanding of broad host permissions.",
       "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
       "liveEvidence": "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+    },
+    {
+      "id": "SCOPE-008",
+      "title": "AI launch of Personal Commands control app without AI consent",
+      "origin": "Owner requested removing restriction preventing app open from chat",
+      "reason": "The user should be able to ask an agent to open any app; only human authentication or permission confirmation must remain human.",
+      "workstreams": [
+        "AUTH-01",
+        "PERSONAL-04",
+        "FS-7"
+      ],
+      "displaces": [],
+      "status": "LOCALLY_TESTED_NOT_INSTALLED_HOST_SAFETY_BLOCK",
+      "acceptance": "app.open and app.open_path launch verified installed control app through connected agent; human-only consent, privacy/kill, protected roots pass regression.",
+      "report": "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md"
     }
   ]
 }

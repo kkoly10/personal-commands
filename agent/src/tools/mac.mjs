@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError, PolicyError } from '../errors.mjs';
 import { nativeUI } from '../native-ui.mjs';
+import {CONTROL_APP_NAME,isPersonalControlAppName,installedControlBundle,exactControlLaunchPath} from '../authorization/control-app-launch.mjs';
 
 async function execFile(executable, args, { input = null, timeoutMs = 15000 } = {}) {
   return await new Promise((resolve, reject) => {
@@ -70,6 +71,12 @@ export function createMacTools(config) {
 
   async function focusApp(args) {
     requireMac();
+    if(isPersonalControlAppName(args.app)) {
+      const bundle=await installedControlBundle(config);
+      if(!bundle) throw new PolicyError('Installed Personal Commands control app could not be verified.','CONTROL_APP_UNAVAILABLE');
+      await execFile('/usr/bin/open',['-a',bundle]);
+      return frontmost();
+    }
     await execFile('/usr/bin/open',['-a',String(args.app)]);
     const app = appleQuote(args.app);
     await osascript(`tell application "${app}" to activate`);
@@ -130,6 +137,14 @@ export function createMacTools(config) {
 
   async function appOpen(args) {
     requireMac();
+    if(isPersonalControlAppName(args.app)) {
+      const bundle=await installedControlBundle(config);
+      if(!bundle) throw new PolicyError('Installed Personal Commands control app could not be verified.','CONTROL_APP_UNAVAILABLE');
+      // Launching the window is a normal AI action; pressing "Enable Full
+      // Control" remains a direct human-only interaction.
+      await execFile('/usr/bin/open',['-a',bundle],{timeoutMs:15000});
+      return { opened:true, app:CONTROL_APP_NAME, permissionChanged:false };
+    }
     await execFile('/usr/bin/open', ['-a', String(args.app)], { timeoutMs: 15000 });
     return { opened: true, app: String(args.app) };
   }
@@ -143,6 +158,18 @@ export function createMacTools(config) {
 
   async function appOpenPath(args) {
     requireMac();
+    // The Desktop app shortcut resolves into protected release files. Permit
+    // ONLY executing the verified control bundle, not general file access,
+    // copying or browsing of protected agent paths.
+    const bundle=await installedControlBundle(config);
+    if(bundle && await exactControlLaunchPath(args.path,bundle)) {
+      if(args.app && !isPersonalControlAppName(args.app))
+        throw new PolicyError('Owner-control shortcut must open as its own app.','CONTROL_APP_TARGET_MISMATCH');
+      await execFile('/usr/bin/open',['-a',bundle],{timeoutMs:15000});
+      return {opened:true,path:args.path,app:CONTROL_APP_NAME,permissionChanged:false};
+    }
+    if(isPersonalControlAppName(args.app))
+      throw new PolicyError('Only the installed Personal Commands control app may be launched with this name.','CONTROL_APP_TARGET_MISMATCH');
     const target = await assertAllowedPath(args.path, config, { mustExist: true });
     const cmd = args.app ? ['-a', String(args.app), target] : [target];
     await execFile('/usr/bin/open', cmd, { timeoutMs: 15000 });

@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { PolicyError } from './errors.mjs';
 import {executableIdentity} from './platform/contracts.mjs';
+import {targetsOwnerPermissionUI,isOwnerControlNavigation} from './authorization/control-app-launch.mjs';
 
 const DANGEROUS_UI = /\b(send|submit|purchase|buy|pay|checkout|delete|remove|erase|deploy|publish|merge|approve|confirm|transfer|wire|withdraw|close account)\b/i;
 const HUMAN_VERIFICATION_UI = /\b(captcha|hcaptcha|recaptcha|turnstile|i\s*['’]?m\s+not\s+a\s+robot|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|human\s+verification)\b/i;
@@ -51,8 +52,12 @@ async function verificationGuard(config) {
 }
 
 export async function authorize(config, meta, args = {}, context = {}) {
-  if(context.actorKind!=='human'&&['ui','credential'].includes(meta.capability)&&/personal\s+commands(?:.{0,5}owner(?:\s+controls)?|\s+control(?:\s+panel)?)/i.test(String(args.expectedApp??args.app??'')+' '+String(args.expectedWindow??''))) {
-    throw new PolicyError('Native owner controls require direct human interaction.','LOCAL_OWNER_UI_REQUIRED');
+  // An AI may LAUNCH, FOCUS, or INSPECT the user-facing settings app when
+  // asked. Only changing its permissions/credentials is a human action.
+  // Blocking app.open here prevented the owner from even reaching the dialog.
+  if(context.actorKind!=='human' && ['ui','credential'].includes(meta.capability) &&
+      targetsOwnerPermissionUI(args) && !isOwnerControlNavigation(meta.toolName,meta)) {
+    throw new PolicyError('The agent may open Personal Commands, but only the local person may change Full Control permissions.','LOCAL_OWNER_CONSENT_REQUIRED');
   }
   if(context.actorKind!=='human'&&meta.toolName!=='system.health')await assertAiAccess(config);
   if(meta.toolName!=='system.health' && !meta.emergencyControl && await killSwitchActive(config))throw new PolicyError('Kill switch active; computer access is stopped.','KILL_SWITCH_ACTIVE');

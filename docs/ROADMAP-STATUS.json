@@ -222,7 +222,8 @@
       "verification": "INTEGRATION_GAP",
       "origin": "original",
       "findings": [
-        "F17"
+        "F17",
+        "F20"
       ],
       "code": [
         "owner:agent/native/OwnerTrust.swift",
@@ -235,7 +236,9 @@
         "docs/evidence/2026-10-15/baseline-summary.json",
         "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
         "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
-        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json",
+        "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
+        "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -245,9 +248,10 @@
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "nextMilestone": {
-        "status": "INSTALLED_RESTRICTED_USER_SELECTS_FULL_LOCALLY",
-        "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
-        "evidence": "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+        "status": "AI_LAUNCH_SOURCE_FIXED_BUT_INSTALLED_ACCEPTANCE_OPEN",
+        "report": "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
+        "evidence": "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
+        "ownerTrustActive": false
       }
     },
     {
@@ -840,7 +844,9 @@
       "implementation": "PARTIAL",
       "verification": "HISTORICAL_LIVE",
       "origin": "original",
-      "findings": [],
+      "findings": [
+        "F20"
+      ],
       "code": [
         "multi:agent/src/tools/browser.mjs",
         "multi:agent/native/Accessibility.swift"
@@ -850,7 +856,9 @@
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
-        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
+        "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json"
       ],
       "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
       "architectureContracts": [
@@ -1523,7 +1531,9 @@
       "implementation": "IMPLEMENTED",
       "verification": "HISTORICAL_LIVE",
       "origin": "original",
-      "findings": [],
+      "findings": [
+        "F20"
+      ],
       "code": [
         "multi:agent/src/tools/filesystem.mjs",
         "multi:agent/src/tools/app-management.mjs",
@@ -1534,7 +1544,9 @@
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
-        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
+        "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json"
       ],
       "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
       "architectureContracts": [
