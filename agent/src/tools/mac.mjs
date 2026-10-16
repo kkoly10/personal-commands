@@ -1,29 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError, PolicyError } from '../errors.mjs';
 import { nativeUI } from '../native-ui.mjs';
+import {macExecFile as execFile} from './mac-exec.mjs';
 import {CONTROL_APP_NAME,isPersonalControlAppName,installedControlBundle,exactControlLaunchPath} from '../authorization/control-app-launch.mjs';
 import {diagnoseApplication,assertRecoverableApplication} from '../app-process-diagnostics.mjs';
-
-async function execFile(executable, args, { input = null, timeoutMs = 15000 } = {}) {
-  return await new Promise((resolve, reject) => {
-    const child = spawn(executable, args, { shell: false, stdio: [input == null ? 'ignore' : 'pipe', 'pipe', 'pipe'] });
-    let stdout = '';
-    let stderr = '';
-    const timer = setTimeout(() => child.kill('SIGTERM'), timeoutMs);
-    if (input != null) { child.stdin.end(String(input)); }
-    child.stdout.on('data', (d) => { stdout += d.toString(); });
-    child.stderr.on('data', (d) => { stderr += d.toString(); });
-    child.on('error', reject);
-    child.on('close', (code, signal) => {
-      clearTimeout(timer);
-      if (code === 0) resolve({ stdout, stderr, code, signal });
-      else reject(new AgentError(stderr.trim() || `${executable} exited with ${code}`, 'MAC_COMMAND_FAILED', { executable, code, signal }));
-    });
-  });
-}
 
 function appleQuote(value) {
   return String(value ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
