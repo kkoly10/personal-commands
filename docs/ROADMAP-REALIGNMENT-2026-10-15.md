@@ -127,3 +127,7 @@ The [architecture-to-roadmap assessment](ARCHITECTURE-ROADMAP-FIT-2026-10-15.md)
 ## Latest foundation repair checkpoint
 
 [The repair checkpoint](FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md) records the integrated local batch: 240/240 tests plus eight repeated privacy/coordination runs, with Windows platform logic tested on Mac only. Earlier findings remain preserved; targeted local repair progress does not assert installed completion. Windows native automation, owner activation, real multi-client cloud workflows and commercial containment remain outstanding.
+
+## Installed milestone update
+
+The repaired runtime is now installed at commit `5c00aab` in Developer mode. [Native owner rollout](TRUSTED-OWNER-ROLLOUT-2026-10-15.md) is at the local human-authentication step. This supersedes earlier not-installed statements for the integrated components, not the completion status of each roadmap feature. Original cloud and reboot qualification gates remain open.

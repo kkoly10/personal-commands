@@ -49,3 +49,17 @@ This one local authentication is not a repeated approval requirement for normal 
 5. Disposable Git remote push/SHA verification and the original flagship workflow after those gates.
 
 Native authentication design references: Apple LocalAuthentication LAContext, `interactionNotAllowed`, and Secure Enclave key access-control documentation. These establish implementation APIs, not empirical acceptance of this installation.
+
+## Live outcome
+
+The repaired runtime was installed from commit `5c00aabc585b96927f924aeadc93cf3a2fc7b270`. Three consecutive authenticated readiness checks and a fresh Personal Commands health call identified that exact release in Developer mode. Two disposable live file/Node tests passed and their folder was moved to Trash.
+
+The first candidate (332d89f) rolled back to the original service. Its last-phase-only journal lost the initial cause; do not infer a definitive root cause. Startup handling was given bounded same-operation retries and durable phase history; the next candidate completed the verified switch. The original installation remains available for recovery.
+
+The source suite passed 254/254 tests three consecutive times, with no skipped/excluded files. This is not 254 real-world capability cases.
+
+Native enrollment remains **HUMAN_HANDOFF_PENDING**. A Desktop shortcut named **Personal Commands Owner.app** points to the installed native controls. The owner must open it, click Enable Trusted Owner, and complete macOS authentication directly. An attempted automated app launch was denied by the local owner-control policy; no alternate automated launch or consent interaction was used. The installed control status reports ready in Developer mode, not owner-enabled.
+
+A direct Vercel version call remains EXECUTABLE_DENIED until legitimate owner activation. No production changes, real emails, cloud env changes, deployments or Git pushes were performed. Windows execution and Mac reboot remain unverified.
+
+Evidence: [live result](evidence/2026-10-15/owner-rollout/live-rollout-result.json), [repeated source qualification](evidence/2026-10-15/owner-rollout/retry-qualified-tests.json).

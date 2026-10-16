@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-16T02:23:19.731Z",
+  "sourceCommit": "5c00aabc585b96927f924aeadc93cf3a2fc7b270",
+  "preflight": {
+    "schemaVersion": 1,
+    "at": "2026-10-16T02:20:18.922Z",
+    "ok": true,
+    "sourceCommit": "5c00aabc585b96927f924aeadc93cf3a2fc7b270",
+    "checks": {
+      "releaseIntegrity": true,
+      "existingJournalCompatible": true,
+      "isolatedRuntimeHealthy": true,
+      "disposableFilesystem": true,
+      "nodeExecution": true,
+      "unenrolledShellDenied": true
+    },
+    "nativeOwnerStatus": {
+      "active": false,
+      "reasonCode": "OWNER_NOT_ENABLED"
+    },
+    "liveServiceChanged": false,
+    "realCloudOperations": 0
+  },
+  "rollout": {
+    "sourceCommit": "5c00aabc585b96927f924aeadc93cf3a2fc7b270",
+    "at": "2026-10-16T02:20:38.647Z",
+    "phase": "verified",
+    "result": {
+      "ok": true,
+      "mode": "developer",
+      "sourceCommit": "5c00aabc585b96927f924aeadc93cf3a2fc7b270",
+      "ownerTrustActive": false
+    },
+    "history": [
+      {
+        "at": "2026-10-16T02:20:36.156Z",
+        "phase": "applying"
+      },
+      {
+        "at": "2026-10-16T02:20:38.647Z",
+        "phase": "verified",
+        "result": {
+          "ok": true,
+          "mode": "developer",
+          "sourceCommit": "5c00aabc585b96927f924aeadc93cf3a2fc7b270",
+          "ownerTrustActive": false
+        }
+      }
+    ]
+  },
+  "firstAttempt": {
+    "sourceCommit": "332d89fbd113922ddd23041caf3c1ab8bf42b7e8",
+    "phase": "rolled_back",
+    "cause": "Original implementation retained final phase only; initial cause not recoverable from its journal.",
+    "originalPlistRestoredVerified": true
+  },
+  "liveChecks": {
+    "installedHealthCommitVerified": true,
+    "installedMode": "developer",
+    "installedProcessId": 72506,
+    "liveCanaryTests": {
+      "passed": 2,
+      "failed": 0
+    },
+    "nativeOwnerControlStatus": "ready-for-local-owner",
+    "ownerTrustActive": false,
+    "vercelVersionAttempt": "EXECUTABLE_DENIED before owner enrollment",
+    "automaticOwnerUiLaunch": "LOCAL_OWNER_UI_REQUIRED",
+    "desktopShortcut": "Personal Commands Owner.app",
+    "ownerEnrolled": false,
+    "cloudWrites": 0
+  },
+  "qualification": {
+    "fullSuitePass": 254,
+    "fullSuiteRuns": 3,
+    "skipped": 0,
+    "excludedFiles": []
+  },
+  "limits": [
+    "No actual owner authentication or Full verification yet",
+    "No Mac reboot qualification",
+    "No native Windows execution",
+    "Cloud benchmark awaiting legitimate owner activation"
+  ]
+}

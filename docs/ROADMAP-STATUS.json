@@ -70,7 +70,7 @@
       ],
       "acceptance": "Integrate owner WIP and committed multi-client work without replacing either; run one combined candidate suite and record its SHA before installation.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json",
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
@@ -92,8 +92,13 @@
       },
       "nextMilestone": {
         "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
-        "status": "NATIVE_CONTROLS_AND_REVERSIBLE_ROLLOUT_READY_FOR_PREFLIGHT"
-      }
+        "status": "VERSIONED_LOCAL_INSTALLATION_VERIFIED_NOT_FULL_ACCEPTANCE",
+        "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
+      ],
+      "closureEvidence": []
     },
     {
       "id": "GOV-01",
@@ -171,7 +176,8 @@
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "nextMilestone": {
         "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
-        "status": "NATIVE_CONTROLS_AND_REVERSIBLE_ROLLOUT_READY_FOR_PREFLIGHT"
+        "status": "VERSIONED_LOCAL_INSTALLATION_VERIFIED_NOT_FULL_ACCEPTANCE",
+        "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
       }
     },
     {
@@ -225,7 +231,8 @@
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "nextMilestone": {
         "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
-        "status": "NATIVE_CONTROLS_AND_REVERSIBLE_ROLLOUT_READY_FOR_PREFLIGHT"
+        "status": "NATIVE_CONTROLS_READY_HUMAN_AUTHENTICATION_PENDING",
+        "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
       }
     },
     {
@@ -1697,7 +1704,8 @@
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "nextMilestone": {
         "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
-        "status": "NATIVE_CONTROLS_AND_REVERSIBLE_ROLLOUT_READY_FOR_PREFLIGHT"
+        "status": "VERSIONED_LOCAL_INSTALLATION_VERIFIED_NOT_FULL_ACCEPTANCE",
+        "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
       }
     },
     {
@@ -1901,5 +1909,13 @@
       }
     ],
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
+  },
+  "currentInstalledRelease": {
+    "sourceCommit": "5c00aabc585b96927f924aeadc93cf3a2fc7b270",
+    "mode": "developer",
+    "ownerTrustActive": false,
+    "installation": "LIVE_VERIFIED",
+    "nativeEnrollment": "HUMAN_HANDOFF_PENDING",
+    "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
   }
 }

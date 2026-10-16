@@ -77,7 +77,7 @@
         "BASE-01"
       ],
       "displaces": [],
-      "status": "LOCAL_IMPLEMENTATION_TESTED_LIVE_PENDING",
+      "status": "INSTALLED_DEVELOPER_NATIVE_OWNER_HANDOFF_PENDING",
       "acceptance": "Candidate survives staged preflight and verified installation; local human enrollment produces actual persistent Full; rollback and revocation remain functional.",
       "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md"
     }
