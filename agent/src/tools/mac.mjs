@@ -132,8 +132,10 @@ export function createMacTools(config) {
 
   async function appList() {
     requireMac();
-    const output = await osascript('tell application "System Events" to return name of every application process whose background only is false');
-    return { apps: output.split(', ').filter(Boolean) };
+    // Native AppKit enumeration survives transient Apple Events (-600) errors
+    // when a GUI process disappears during app inventory.
+    const result=await nativeUI({action:'app_list'});
+    return {apps:result.apps,provider:result.provider};
   }
 
   async function appOpen(args) {

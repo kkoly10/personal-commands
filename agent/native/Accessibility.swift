@@ -92,6 +92,14 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
         try FileManager.default.trashItem(at: URL(fileURLWithPath:path), resultingItemURL:&resulting)
         return ["movedToTrash":true,"path":path]
     }
+    if action == "app_list" {
+        // NSWorkspace does not depend on an Apple Events request to every
+        // application. Closing a stale GUI cannot break remote app discovery.
+        let apps=NSWorkspace.shared.runningApplications
+            .filter { !$0.isTerminated && $0.activationPolicy == .regular }
+            .compactMap { $0.localizedName }
+        return ["apps":Array(Set(apps)).sorted(),"provider":"NSWorkspace"]
+    }
     if action == "frontmost" { let a = try front(); let ax = AXUIElementCreateApplication(a.processIdentifier); return ["app": a.localizedName ?? "", "pid": a.processIdentifier, "window": element(ax, kAXFocusedWindowAttribute).map { text($0,kAXTitleAttribute) } ?? ""] }
     if action == "focus_app" {
         try checkKill(req)

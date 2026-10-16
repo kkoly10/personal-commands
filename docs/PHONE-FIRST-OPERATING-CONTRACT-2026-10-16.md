@@ -25,7 +25,9 @@ Source code now supports automatic verification in the already persistent Full C
 
 Existing explicitly owner-restricted workspaces always take precedence: this path cannot widen their branch permissions. Only repos owned by the authenticated GitHub account qualify; org/third-party repos, forced/protected pushes and account changes still require stronger authorization. Local trust approval UI is relabeled as an optional fallback.
 
-This source-level improvement does not mint a trust record, issue a push, bypass the native Full enrollment requirement, or expose credentials to ChatGPT. It is not considered installed until rollout and live verification pass.
+The owner GitHub feature-branch path was installed and verified live through the Personal Commands Mac git.push capability: a nonprotected development branch was pushed without any local approval window, with matching remote SHA. It did not change Full Control, publish a new plugin, or trigger a production deployment.
+
+After closing the prior Control GUI, app.list exposed another Apple Events (-600) failure. The phone-first branch now uses macOS NSWorkspace native application enumeration instead of depending on AppleScript for this read-only inventory; a fresh installed live check is still required for that additional fix.
 
 ## Next: remote owner approval for exceptional ASK
 
