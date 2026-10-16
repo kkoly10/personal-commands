@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-10-16",
-  "source": "Runtime registry in installed 344d078 release; 105 operational tools plus agent.capabilities. Discovery in ChatGPT is currently stale by four.",
+  "source": "Installed macOS 8327d31: 105 operational tools and agent.capabilities (106 total). ChatGPT static client still omits four operational actions in this chat.",
   "mcpTools": [
     {
       "name": "agent.capabilities",
@@ -686,5 +686,6 @@
     }
   ],
   "limits": "Registry/template additions are checked automatically. Internal semantic changes still require serial human/agent review and a scope/status update.",
-  "currentLiveQualification": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json"
+  "currentLiveQualification": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
+  "latestReleaseEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json"
 }

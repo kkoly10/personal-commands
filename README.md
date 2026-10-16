@@ -17,7 +17,7 @@ A personal-first computer service for **human control, optional AI clients and d
 
 ## Current reality — October 16
 
-Personal Commands Mac is installed, reachable from ChatGPT, and runs persistent Full Control under the owner's selected consent. The latest installed source before the bounded-command improvement is 344d078. The existing private ChatGPT plugin displays version 1.0.1.
+Personal Commands Mac is installed, reachable from ChatGPT, and runs persistent Full Control under the owner's selected consent. The latest verified installed release is 8327d31, with bounded native command recovery; rollback 344d078 verified. The existing private ChatGPT plugin displays version 1.0.1.
 
 104 recorded connected-tool calls produced 98 positive responses, one Chrome-modal focus failure, one FaceTime-not-running precondition, and four missing client tool bindings. 71 distinct operational tools have at least one positive response; 105 operational tools are registered in the Mac agent, only 101 callable in this ChatGPT session.
 

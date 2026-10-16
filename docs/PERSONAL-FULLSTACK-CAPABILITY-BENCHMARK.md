@@ -5,7 +5,7 @@
 Date: 2026-10-16 (command-quality baseline refreshed; original FS-0..FS-9 preserved)
 Priority: P0 verified tool functionality, not approval-feature expansion
 
-104 saved connected-tool calls: 98 positive responses, one Chrome-modal UI failure, one FaceTime-running precondition, four client tool-discovery gaps, and 71 distinct operational tools with at least one positive response. Installed Mac source was 344d078 before the bounded native-command fix. This is NOT 95% full-task reliability. Four tools remain absent from ChatGPT callable discovery. The installed read-only localhost GET tool passed direct source/integration tests but is not callable from this client. A real Chrome crash was recovered to a usable UI but original tabs were not verified restored. The 100-task FS qualification remains open.
+104 saved connected-tool calls: 98 positive responses, one Chrome-modal UI failure, one FaceTime-running precondition, four client tool-discovery gaps, and 71 distinct operational tools with at least one positive response. Current installed Mac source is 8327d31; its previous baseline was 344d078. This is NOT 95% full-task reliability. Four tools remain absent from ChatGPT callable discovery. The installed read-only localhost GET tool passed direct source/integration tests but is not callable from this client. A real Chrome crash was recovered to a usable UI but original tabs were not verified restored. The 100-task FS qualification remains open.
 
 ## Goal
 

@@ -27,7 +27,8 @@
     "LIVE_PASS means at least one positive response, not completed end-to-end functionality. evidenceStrength records which responses had an independently observed postcondition.",
     "One earlier ui.focus_element failure under a stale Chrome modal is preserved, despite later recovery.",
     "Four operational tool bindings are missing from this ChatGPT tool catalog. Reconnection/Refresh tools has not yet verified their availability.",
-    "Chrome crash recurrence, prior tab restoration, live cellular iPhone operation and the 100-distinct-task >=95% benchmark remain unqualified."
+    "Chrome crash recurrence, prior tab restoration, live cellular iPhone operation and the 100-distinct-task >=95% benchmark remain unqualified.",
+    "The live timeout smoke and Calculator open/quit after install 8327d31 are additional release acceptance, not retroactively included in the 104 prefinal QA call denominator."
   ],
   "tools": [
     {
@@ -1712,5 +1713,7 @@
       "recordedSuccessfulResponses": 1,
       "recordedFailureCodes": []
     }
-  ]
+  ],
+  "latestInstalledRelease": "8327d314314b0531f8b57febb7c0666b0d097cb2",
+  "latestReleaseEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json"
 }

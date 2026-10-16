@@ -16,7 +16,7 @@ Normal Trusted Owner operations execute from ChatGPT on the phone. Do not make t
 
 The owner prioritizes actual command functionality over further approvals, signing or enrollment features. Existing Full, Private Human, kill switch and actual provider requirements remain intact. Do not add new Mac-local approval prerequisites to ordinary tests. Run FS-0 through FS-9 and tool-by-tool connected acceptance now; defer authorization feature expansion without removing the original specifications.
 
-Latest connected Mac service source: 344d078 before the latest timeout enhancement. Recorded evidence: 104 tool calls, 98 positive responses, 71 distinct operational tools with positive calls, one FaceTime-not-running condition, one Chrome-modal UI failure and four client discovery gaps. 105 operational commands exist in the runtime while only 101 are callable from this ChatGPT session.
+Latest connected Mac service source: 8327d31, with bounded timeout enhancement installed and Full Control retained. Recorded evidence: 104 tool calls, 98 positive responses, 71 distinct operational tools with positive calls, one FaceTime-not-running condition, one Chrome-modal UI failure and four client discovery gaps. 105 operational commands exist in the runtime while only 101 are callable from this ChatGPT session.
 
 Chrome crashed and was recovered from known stale macOS crash dialogs, but prior browser tab restoration remains unverified. The localhost GET probe is installed and source-tested but is missing in the callable catalog. Two added workstreams QA-02 and QA-03 preserve the original eight gates and 1,169 fragments. Read the command-quality master and matrix for current details.
 

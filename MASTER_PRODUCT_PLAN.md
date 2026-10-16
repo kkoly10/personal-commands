@@ -14,7 +14,7 @@ Persistent owner-authenticated Full / Trusted Owner, no mandatory timeout, low a
 
 ## Current release reality — refreshed October 16
 
-The personal Mac agent is healthy under persistent Full Control. Last installed service source verified before the bounded native command fix: 344d078. The existing ChatGPT plugin is version 1.0.1. The agent exposes 105 operational tools, but this ChatGPT tool catalog currently exposes 101 plus agent.capabilities.
+The personal Mac agent is healthy under persistent Full Control. Latest installed source: 8327d31. Prior rollback source: 344d078. The existing ChatGPT plugin is version 1.0.1. The agent exposes 105 operational tools, but this ChatGPT tool catalog currently exposes 101 plus agent.capabilities.
 
 Current evidence contains 104 tool calls: 98 positive responses, one Chrome-modal focus failure, one FaceTime-not-running precondition, and four client tool-discovery gaps. There are 71 distinct operational tools with at least one positive response. These metrics are preliminary and do not prove 95% real-world task success.
 

@@ -20,7 +20,7 @@ Audited every local and remote Git ref visible on October 16; machine inventory:
 
 ## Current measured baseline — complete saved-evidence reconciliation
 
-Installed Mac source: 344d078 before the bounded-command timeout enhancement. The Mac agent advertises 105 operational tools, but the current ChatGPT connector exposes 101 plus metadata. Four are missing in this client: system.resources, app.diagnose, app.recover and dev.http_probe.
+Installed Mac source: 8327d31 after the bounded-command timeout enhancement (earlier tool-call probes ran primarily under 344d078). The Mac agent advertises 105 operational tools, but the current ChatGPT connector exposes 101 plus metadata. Four are missing in this client: system.resources, app.diagnose, app.recover and dev.http_probe.
 
 All 20 saved QA tool evidence files were checked: 104 recorded calls, 98 positive responses, one Chrome-modal UI focus failure, one unmet FaceTime running precondition, and four discovery failures. There are 71 distinct operational tools with at least one positive response, plus the metadata capability-listing endpoint. Tool return acknowledgements are not equivalent to independently confirmed task outcomes.
 

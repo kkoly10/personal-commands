@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-16",
+  "localVerifiedAt": "19:00 EDT",
+  "installedAgent": {
+    "sourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2",
+    "health": true,
+    "mode": "full",
+    "authorizationBasis": "local_user_consent",
+    "killSwitchActive": false,
+    "rolloutJournal": "verified",
+    "previousReleaseRollbackVerified": "344d07872e3b20d772124397015bf6b086b68416"
+  },
+  "git": {
+    "branch": "qa/command-capability-reconciliation-20261016",
+    "remote": "origin",
+    "remoteHeadMatchesInstalledSource": true,
+    "remoteHead": "8327d314314b0531f8b57febb7c0666b0d097cb2",
+    "pushedWith": "Personal Commands Mac git.push",
+    "productionTouched": false,
+    "mainTouched": false
+  },
+  "liveAcceptance": [
+    {
+      "name": "app.list",
+      "result": "PASS",
+      "detail": "Native NSWorkspace application enumeration returned running apps"
+    },
+    {
+      "name": "browser.list_tabs",
+      "result": "PASS",
+      "detail": "Existing Chrome tabs enumerated after installed rollout"
+    },
+    {
+      "name": "filesystem.read",
+      "result": "PASS",
+      "detail": "UTF-8 data returned"
+    },
+    {
+      "name": "git.status",
+      "result": "PASS",
+      "detail": "Clean current branch"
+    },
+    {
+      "name": "app.open",
+      "result": "PASS",
+      "fixture": "Calculator",
+      "detail": "macOS app opened without changing existing Control selection"
+    },
+    {
+      "name": "app.quit",
+      "result": "PASS",
+      "fixture": "Calculator",
+      "detail": "Exact PID exited, confirmedExit true"
+    },
+    {
+      "name": "macExecFile normal",
+      "result": "PASS",
+      "detail": "Live installed module returned normal output"
+    },
+    {
+      "name": "macExecFile timeout",
+      "result": "PASS",
+      "detail": "Live installed module returned MAC_COMMAND_TIMEOUT against disposable Node process ignoring TERM"
+    }
+  ],
+  "serialAdversarial": {
+    "pass1": "Fixed indefinite wait/output memory in native Mac command runner; five regression tests passed",
+    "pass2": "Corrected evidence denominator/metadata double counting and response-vs-postcondition classifications",
+    "pass3": "330/330 regression tests; candidate preflight; rollback verification; actual install; Full continuity, live command smoke; remote exact SHA verified"
+  },
+  "currentRemaining": [
+    "Four operational tools remain uncallable in current ChatGPT chat catalog: system.resources, app.diagnose, app.recover and dev.http_probe",
+    "Clicked Refresh tools within existing connected Personal Commands Mac plugin settings; tool call reported acted but no newly callable action appeared in this already-open chat",
+    "Chrome segmentation fault recurrence and old browser tab-session restoration unqualified",
+    "Real iPhone cellular, sleep/reboot, 100+ distinct task and cloud disposable write qualification remain open"
+  ],
+  "privacy": {
+    "tunnelPublicExposure": false,
+    "additionalApprovalFeatureWork": false,
+    "oldWipWorktreesModified": false,
+    "productionSaasMutations": false
+  }
+}

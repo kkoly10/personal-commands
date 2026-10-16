@@ -150,10 +150,10 @@
         "QA-01"
       ],
       "displaces": [],
-      "status": "ACTIVE_QA_ONLY_NOT_FULL_ACCEPTANCE",
+      "status": "COMMAND_QUALITY_BRANCH_PUSHED_330_TESTS_GREEN_FOUR_CLIENT_DISCOVERY_GAPS",
       "acceptance": "Use real connected tools and independent postconditions; 100 distinct supported real tasks at >=95%, no unverified completion or user-facing Mac approval dependencies for routine work.",
       "report": "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
-      "latestEvidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json"
+      "latestEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json"
     },
     {
       "id": "SCOPE-011",
@@ -169,7 +169,7 @@
       "status": "INSTALLED_SOURCE_LIVE_TESTED_BUT_PLUGIN_TOOL_DISCOVERY_GAP",
       "acceptance": "Live server remains running while dev.http_probe GET returns exact response without credential or remote redirects; test through callable ChatGPT integration, verify process cleanup.",
       "report": "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
-      "latestEvidence": "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      "latestEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json"
     }
   ]
 }

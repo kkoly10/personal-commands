@@ -924,7 +924,8 @@
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
-        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/serial-final-live-verification.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -938,7 +939,7 @@
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/browser-crash-qa.json"
       ],
-      "latestInstalledSourceCommit": "344d07872e3b20d772124397015bf6b086b68416"
+      "latestInstalledSourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2"
     },
     {
       "id": "FS-9",
@@ -1594,7 +1595,8 @@
         "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json",
         "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
         "docs/evidence/2026-10-16/branding-live-verification.json",
-        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/serial-final-live-verification.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1609,7 +1611,7 @@
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
       ],
-      "latestInstalledSourceCommit": "344d07872e3b20d772124397015bf6b086b68416"
+      "latestInstalledSourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2"
     },
     {
       "id": "PERSONAL-05",
@@ -1936,7 +1938,8 @@
         "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
         "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
         "docs/evidence/2026-10-16/branch-reconciliation.json",
-        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/serial-final-live-verification.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -1951,7 +1954,7 @@
       "liveAcceptanceEvidence": [
         "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json"
       ],
-      "latestInstalledSourceCommit": "344d07872e3b20d772124397015bf6b086b68416",
+      "latestInstalledSourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2",
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-post-release.json",
       "qualificationNote": "104 recorded calls, 98 positive responses, 71 distinct operational tools with at least one positive call, 4 static client binding gaps; all 61 workstreams remain open."
     },
@@ -2086,12 +2089,12 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "344d07872e3b20d772124397015bf6b086b68416",
+    "sourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "LIVE_INSTALLED_PARTIAL_COMMAND_QUALIFICATION",
-    "evidence": "docs/evidence/2026-10-16/qa-tool-post-release.json"
+    "installation": "LIVE_INSTALLED_VERIFIED_WITH_PARTIAL_TOOL_QUALIFICATION",
+    "evidence": "docs/evidence/2026-10-16/serial-final-live-verification.json"
   },
   "currentQaWorktree": {
     "branch": "qa/command-capability-reconciliation-20261016",
@@ -2108,5 +2111,6 @@
     "appPreconditionNotMet": 1,
     "clientDiscoveryGaps": 4,
     "note": "Per-call successes, independent postconditions, and complete user-workflow success rates are distinct metrics."
-  }
+  },
+  "latestSerialAdversarialReview": "docs/evidence/2026-10-16/serial-adversarial-review.json"
 }
