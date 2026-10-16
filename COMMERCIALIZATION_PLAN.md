@@ -1,5 +1,7 @@
 # Personal Commands — Commercialization Plan
 
+> **Roadmap authority — 2026-10-15:** Commercial hypotheses remain deferred until G5 personal utility and G6 review gates. No feature in this document is a current billing/admin build instruction. See [current gates](docs/ROADMAP-REALIGNMENT-2026-10-15.md) and [status](docs/ROADMAP-STATUS.json).
+
 ## Thesis
 
 The commercial opportunity is not "another remote desktop" and not "another MCP server."

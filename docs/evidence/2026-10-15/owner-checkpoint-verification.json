@@ -1,0 +1,9 @@
+{
+  "base": "a84f0ad9e70873919e21c5408e9422739127bb08",
+  "patch": "docs/evidence/2026-10-15/owner-work-in-progress.patch",
+  "patchSha256": "81ec170fd69423eeeeb8d6ddc86248e0d70fd13ab9f6a4a38e9dc3eb4f7486b9",
+  "sourceFilesVerified": 107,
+  "verifiedAt": "2026-10-16T00:22:03.360Z",
+  "scope": "Code/text source only; no .env, credentials, generated native binaries or installed settings.",
+  "note": "Portable preservation of frozen WIP; not a merge or deployment approval."
+}

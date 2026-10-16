@@ -1,12 +1,12 @@
 # Scoped Authorizations and Human Authentication Architecture
 
-Status: design locked before implementation.
+> **Roadmap authority — 2026-10-15:** Personal Full is persistent; one-time receipts, transport sessions and resource leases have separate expiry rules. Privacy survives session expiry until explicit handback. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
+
+Status: architecture requirements with partial, separately tested implementation. See source/evidence ledger; not a completed owner or approval service.
 
 ## Decision
 
-Do not solve routine consequential actions by leaving Personal Commands in Full mode.
-
-Normal mode remains Developer. Full is a persistent owner-selected developer trust profile. One-time authorization is reserved for actions that the owner's standing policy says should ask, rather than being the default for every consequential action.
+Komlan's intended normal operating profile is persistent, owner-authenticated Full / Trusted Owner, without a mandatory timeout. Developer remains the current installed mode until safe activation is proven. One-time authorization applies only when the owner's policy says ASK; it is not a per-action commercial approval default.
 
 ## Goals
 
@@ -175,7 +175,7 @@ When a third-party/macOS authentication prompt requires local user presence and 
 ## Authentication broker roadmap
 
 ### Password
-Keychain broker fills directly into a verified secure field. Secret is never returned to AI. Requires exact origin and scoped approval when remote.
+Keychain broker fills directly into a verified secure field. Secret is never returned to AI. Requires exact origin; a scoped approval is required only when the applicable standing/task policy says ASK, not merely because the request is remote.
 
 ### TOTP
 Optional local TOTP broker can read a protected seed and fill the current verified origin without returning the seed/code to AI logs.
@@ -281,7 +281,7 @@ Remote phone approval requires multiple authenticators, lost-device revocation, 
 
 Approved external actions need a conservative state machine such as approved -> committing -> completed / failed-before-effect / uncertain. Never automatically repeat an uncertain email, payment, deployment, or other external action without checking whether it already happened.
 
-## First validation
+## Restricted-profile regression (not the personal operating default)
 
 1. Keep Developer mode.
 2. Compose a test iCloud email to the owner's Gmail.
@@ -294,4 +294,4 @@ Approved external actions need a conservative state machine such as approved -> 
 9. Confirm unrelated dangerous actions remain blocked.
 10. Repeat adversarial pass.
 
-After scoped approvals pass, implement and test persistent owner-authenticated Full mode with an optional session-only preference.
+Retain this restricted-profile regression alongside owner activation tests. Personal rollout follows the current G1/G2 gates; ordinary authorized email and developer work must not inherit mandatory one-time prompts.

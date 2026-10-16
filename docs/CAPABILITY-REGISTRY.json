@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-10-15",
+  "source": "Current bfc1284-derived runtime registry; presence does not prove complete function or live deployment.",
+  "mcpTools": [
+    {
+      "name": "agent.capabilities",
+      "workstreams": [
+        "DIAG-01"
+      ]
+    },
+    {
+      "name": "app.check_for_updates_ui",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.inspect_signature",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.install_file",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.inventory",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.list",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.open",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.open_path",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.quit",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.reveal",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.update",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.update_all",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.update_check",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "archive.compress_zip",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "archive.extract_zip",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "audit.tail",
+      "workstreams": [
+        "DIAG-01"
+      ]
+    },
+    {
+      "name": "automation.applescript",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "browser.front_title",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "browser.front_url",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "browser.list_tabs",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "browser.navigate",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "browser.open_url",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "browser.switch_tab",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "browser.verification_status",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "clipboard.read",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "clipboard.write",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "credential.fill_keychain",
+      "workstreams": [
+        "PERSONAL-01"
+      ]
+    },
+    {
+      "name": "download.cancel",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "download.list",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "download.start",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "download.status",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "download.verify",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "facetime.answer",
+      "workstreams": [
+        "PERSONAL-06"
+      ]
+    },
+    {
+      "name": "facetime.confirm_call",
+      "workstreams": [
+        "PERSONAL-06"
+      ]
+    },
+    {
+      "name": "facetime.decline",
+      "workstreams": [
+        "PERSONAL-06"
+      ]
+    },
+    {
+      "name": "facetime.end",
+      "workstreams": [
+        "PERSONAL-06"
+      ]
+    },
+    {
+      "name": "facetime.prepare_call",
+      "workstreams": [
+        "PERSONAL-06"
+      ]
+    },
+    {
+      "name": "facetime.status",
+      "workstreams": [
+        "PERSONAL-06"
+      ]
+    },
+    {
+      "name": "filesystem.append",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.copy",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.info",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.list",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.mkdir",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.move",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.read",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.read_multiple",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.replace_exact",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.search",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.trash",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.write",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "finder.open_downloads",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "finder.reveal",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "git.add",
+      "workstreams": [
+        "FS-3"
+      ]
+    },
+    {
+      "name": "git.branch",
+      "workstreams": [
+        "FS-3"
+      ]
+    },
+    {
+      "name": "git.commit",
+      "workstreams": [
+        "FS-3"
+      ]
+    },
+    {
+      "name": "git.diff",
+      "workstreams": [
+        "FS-3"
+      ]
+    },
+    {
+      "name": "git.log",
+      "workstreams": [
+        "FS-3"
+      ]
+    },
+    {
+      "name": "git.push",
+      "workstreams": [
+        "FS-3"
+      ]
+    },
+    {
+      "name": "git.status",
+      "workstreams": [
+        "FS-3"
+      ]
+    },
+    {
+      "name": "git.switch_branch",
+      "workstreams": [
+        "FS-3"
+      ]
+    },
+    {
+      "name": "mail.compose_draft",
+      "workstreams": [
+        "PERSONAL-03"
+      ]
+    },
+    {
+      "name": "mail.open",
+      "workstreams": [
+        "PERSONAL-03"
+      ]
+    },
+    {
+      "name": "mail.send",
+      "workstreams": [
+        "PERSONAL-03"
+      ]
+    },
+    {
+      "name": "policy.status",
+      "workstreams": [
+        "DIAG-01"
+      ]
+    },
+    {
+      "name": "process.exec",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "process.input",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "process.list",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "process.read",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "process.start",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "process.terminate",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "screen.capture",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "settings.open",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "shell.exec",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "system.battery",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "system.eject_volume",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "system.health",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "system.info",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "system.notify",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "system.processes",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "system.set_volume",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "system.storage",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "system.update_check",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "system.volume",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "system.volumes",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "terminal.app_run",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "terminal.exec",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "terminal.input",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "terminal.list",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "terminal.read",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "terminal.start",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "terminal.terminate",
+      "workstreams": [
+        "FS-2"
+      ]
+    },
+    {
+      "name": "ui.click_coordinates",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "ui.click_element",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "ui.focus_app",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "ui.focus_element",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "ui.frontmost",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "ui.key",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "ui.menu_click",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "ui.scroll",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "ui.set_text",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "ui.snapshot",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    },
+    {
+      "name": "ui.type",
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ]
+    }
+  ],
+  "deterministicWorkflows": [
+    {
+      "name": "download.https",
+      "workstreams": [
+        "AUTO-01",
+        "AUTO-02"
+      ],
+      "deployment": "NOT_EXPOSED_THROUGH_PWA"
+    },
+    {
+      "name": "email.send",
+      "workstreams": [
+        "AUTO-01",
+        "AUTO-02"
+      ],
+      "deployment": "NOT_EXPOSED_THROUGH_PWA"
+    }
+  ],
+  "limits": "Registry/template additions are checked automatically. Internal semantic changes still require serial human/agent review and a scope/status update."
+}

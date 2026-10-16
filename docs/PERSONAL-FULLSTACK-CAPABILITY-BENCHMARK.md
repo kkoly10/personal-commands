@@ -1,5 +1,7 @@
 # Personal Assistant Full-Stack Capability Benchmark
 
+> **Roadmap authority — 2026-10-15:** FS-0 through FS-9 remain the original required sequence. Historical live entries below are not a current all-cloud or installed-release certification. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
+
 Date: 2026-10-15
 Priority: P0 before consumer-style computer commands
 
@@ -324,3 +326,13 @@ Conclusion: basic Supabase CLI authentication exists, but current credentials/ro
 - disposable Vercel variables removed;
 - disposable local benchmark directory moved to Trash intentionally;
 - local benchmark servers terminated.
+
+## Realignment status and extensions — 2026-10-15
+
+FS-0 through FS-9 are retained without renumbering. See their individual ROADMAP-STATUS entries; FS-3 remote push, FS-5 Supabase privileges, FS-6 secrets and FS-9 flagship remain incomplete under the intended owner profile. No production mutation or preview is newly authorized by this document.
+
+Additive extension MC-1: real independent ChatGPT/Claude principals, resource/task/process lifetime ownership, safe parallel unrelated work and human takeover. Maps to MULTI-01..05; simulations are not two-client proof.
+
+Additive extension DA-1: authenticated human no-AI email/download controls, durable execution, idempotent reconciliation and operation while inference endpoints are disabled. Maps to AUTO-01..04 and JOBS-01/02; this is not a shipped PWA.
+
+Track autonomous PASS, legitimate PASS-WITH-HANDOFF, PARTIAL and FAIL separately, including skipped/unexecuted cases. Neither blocked cloud tests nor omitted recovery cases disappear from the denominator. The 100-task qualification is a distinct real-world gate, not a sum of unit tests.

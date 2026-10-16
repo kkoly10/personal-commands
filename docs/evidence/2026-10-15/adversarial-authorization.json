@@ -1,0 +1,106 @@
+{
+  "pass": "authorization",
+  "capturedAt": "2026-10-16T00:15:58.934Z",
+  "results": [
+    {
+      "id": "F01",
+      "pass": "authorization",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Qualified executable misclassification",
+      "expected": "Named and absolute-path forms of the same destructive CLI action receive the same denial.",
+      "source": [
+        "owner:src/authorization/action-manifest.mjs",
+        "owner:src/runtime.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "named": "AUTHORIZATION_REQUIRED",
+        "namedReason": "CLOUD_DESTRUCTIVE_ACTION",
+        "qualifiedAllowed": true,
+        "mockedHandlers": 1
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.842Z"
+    },
+    {
+      "id": "F02",
+      "pass": "authorization",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "CC/BCC excluded from outbound batch policy",
+      "expected": "Total outbound recipients, including CC/BCC, determine batch escalation.",
+      "source": [
+        "owner:src/authorization/action-manifest.mjs",
+        "owner:src/authorization/decision-engine.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "actualRecipients": 41,
+        "countedRecipients": 1,
+        "decision": "ALLOW"
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.843Z"
+    },
+    {
+      "id": "F03",
+      "pass": "authorization",
+      "severity": "P1",
+      "type": "INTEGRATION_GAP",
+      "title": "Default owner runtime has no Git target resolver or usable approval route",
+      "expected": "An owner-known repository needs a wired trusted target resolver; unknown-target denial is correct, but routine use and exceptional approval need functional paths.",
+      "source": [
+        "owner:src/authorization/target-registry.mjs",
+        "owner:src/authorization/policy-gate.mjs",
+        "owner:src/registry.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "code": "AUTHORIZATION_REQUIRED",
+        "reason": "EXTERNAL_TARGET_UNVERIFIED",
+        "approvalRequestTool": false,
+        "mockedHandlers": 0
+      },
+      "status": "OBSERVED_INTEGRATION_GAP",
+      "at": "2026-10-16T00:15:58.846Z"
+    },
+    {
+      "id": "F04",
+      "pass": "authorization",
+      "severity": "P2",
+      "type": "GUARANTEE_LIMITATION",
+      "title": "Build hash consistency is not publisher/signing identity verification",
+      "expected": "Replacing helper bytes and a writable hash record must not establish native signer authenticity.",
+      "source": [
+        "owner:src/authorization/native-owner-authority.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "consistencyAcceptedAsBuildVerification": true,
+        "binaryExecuted": false
+      },
+      "scope": "Hard-containment/commercial claim gap; not a claim that Secure Enclave was bypassed.",
+      "status": "OBSERVED_GUARANTEE_LIMITATION",
+      "at": "2026-10-16T00:15:58.849Z"
+    },
+    {
+      "id": "F05",
+      "pass": "authorization",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Standing block is skipped for read-only actions",
+      "expected": "Explicit standing block precedes ordinary read-only ALLOW.",
+      "source": [
+        "owner:src/authorization/decision-engine.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "decision": "ALLOW",
+        "reason": "READ_ONLY"
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.849Z"
+    }
+  ]
+}

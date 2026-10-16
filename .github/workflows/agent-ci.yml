@@ -29,6 +29,7 @@ jobs:
           cache: npm
           cache-dependency-path: agent/package-lock.json
       - run: npm ci --ignore-scripts
+      - run: npm run roadmap:check
       - run: npm test
       - run: npm run check
       - run: npm run self-test
@@ -48,6 +49,7 @@ jobs:
           cache: npm
           cache-dependency-path: agent/package-lock.json
       - run: npm ci --ignore-scripts
+      - run: npm run roadmap:check
       - name: Build v0.5 ScreenCaptureKit helper
         working-directory: .
         run: swift build --package-path mac-helper -c release

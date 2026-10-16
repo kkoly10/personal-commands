@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-16T00:31:41.879Z",
+  "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
+  "scope": "bfc1284-derived runtime plus roadmap/evidence tooling; owner WIP remains separately tested, not integrated or installed.",
+  "coreRuntimeChangedByThisReview": false,
+  "liveServiceChanged": false,
+  "nodeVersion": "v26.7.0",
+  "runs": [
+    {
+      "name": "complete-review-suite",
+      "exe": "/opt/homebrew/Cellar/node/26.7.0/bin/node",
+      "args": [
+        "--test",
+        "tests/adversarial-local.test.mjs",
+        "tests/agent-client-audit.test.mjs",
+        "tests/audit.test.mjs",
+        "tests/browser-fixture.test.mjs",
+        "tests/coordination-runtime.test.mjs",
+        "tests/deterministic-workflows.test.mjs",
+        "tests/facetime.test.mjs",
+        "tests/full-laptop.test.mjs",
+        "tests/git.test.mjs",
+        "tests/http-oauth-discovery.test.mjs",
+        "tests/idempotency.test.mjs",
+        "tests/installed-regressions.test.mjs",
+        "tests/operations-v04.test.mjs",
+        "tests/path-policy.test.mjs",
+        "tests/policy.test.mjs",
+        "tests/remote-session-arbiter.test.mjs",
+        "tests/remote-session.test.mjs",
+        "tests/resource-arbiter.test.mjs",
+        "tests/roadmap-integrity.test.mjs",
+        "tests/runtime.test.mjs",
+        "tests/tunnel.test.mjs"
+      ],
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsRoadmapAudit-20261015/agent",
+      "startedAt": "2026-10-16T00:31:35.089Z",
+      "endedAt": "2026-10-16T00:31:37.957Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stdout": "✔ recursive search/list cannot expose protected descendants; copy/move/trash parent denied (59.368292ms)\n✔ dangerous menu items and full-mode coordinate override fail policy (3.814542ms)\n✔ ZIP traversal and symlinks denied before extraction (503.709791ms)\n✔ failed duplicate reservation does not poison completed replay (387.846625ms)\n✔ kill switch terminates already running processes (361.686583ms)\n✔ download replies omit signed query; redirects cannot downgrade HTTPS (115.660333ms)\n✔ old destination cannot be misreported as recovered interrupted download (1.269667ms)\n✔ unterminated process output stays bounded (55.707458ms)\n✔ failed assessment restores disposable existing bundle on Mac filesystem (60.572625ms)\n✔ single-file archive preserves basename (85.132792ms)\n✔ tool invocation audit records transport-derived client identity without logging URL secrets (31.602625ms)\n✔ untrusted tool args do not impersonate another actor in top-level audit identity (13.017209ms)\n✔ queue timeout is visible in audit with no accidental second send (35.087ms)\n✔ malformed client identity cannot be embedded in the audit log (17.159125ms)\n✔ typed text is hashed and never recorded verbatim (5.947208ms)\n✔ common token patterns and secret keys are redacted (1.004334ms)\n✔ raw shell command body is hashed instead of logged (0.609916ms)\n✔ process token flag values are redacted (0.403667ms)\n✔ browser fixture uses unique page titles and filenames and requires a session cookie (160.556875ms)\n✔ real runtime coordinates mocked mail and download tool handlers independently (30.01ms)\n✔ two concurrent browser-controller calls never run their mocked handlers together (16.218042ms)\n✔ switching to PRIVATE_HUMAN cancels queued AI work and suppresses in-flight result (19.501167ms)\n✔ client-selected identity in tool args does not bypass common UI resource lock (38.155958ms)\n✔ PWA can invoke a deterministic email action with no AI model involved (3.148333ms)\n✔ routine credentials must be verified independently of form input (0.872792ms)\n✔ only locally registered deterministic workflows are executable (0.531708ms)\n✔ unknown form fields cannot bypass the deterministic routine template (0.366166ms)\n✔ email recipient count, malformed recipients, and attachments are bounded (0.348125ms)\n✔ deterministic downloads reject HTTP, relative paths, and bad digests (0.297792ms)\n✔ download workflow calls the same download.start tool with a fixed idempotency key (0.469708ms)\n✔ external side effects require a stable operation identifier (0.671958ms)\n✔ real agent idempotency prevents repeating a deterministic send after completion (30.331166ms)\n✔ an unauthorized PWA cannot send via the same engine in Developer mode (11.778875ms)\n✔ FaceTime requires exact sole recipient, not substring or four digits (2.901042ms)\n✔ FaceTime confirm without prepare cannot call (2.005125ms)\n✔ FaceTime missing live controls fail closed (1.050917ms)\n✔ FaceTime changed recipient blocks confirm after preparation (1.03175ms)\n✔ FaceTime phone chip duplicate representations and call-options menu preserve exact identity (0.46ms)\n✔ concurrent FaceTime confirmations consume preparation once (63.676708ms)\n✔ agent state directory stays protected even when parent home/root is allowed (5.692542ms)\n✔ human-verification UI clicks are blocked, but merely searching code for captcha is not (5.500834ms)\n✔ FaceTime side effects require both full mode and explicit local enablement (10.822917ms)\n✔ new full-laptop tool families are registered (4.461375ms)\n✔ new sensitive arguments are redacted from audit records (2.056833ms)\n✔ visible Terminal.app cannot bypass the host-shell kill switch (3.906833ms)\n✔ generic AppleScript cannot use do shell script to bypass shell restrictions (21.1595ms)\n✔ semantic git status/diff/commit work locally while push remains denied (1060.168958ms)\n✔ semantic git refuses a repository whose top-level escapes ALLOWED_ROOTS (39.258917ms)\n✔ authenticated health handles Private Human denial without rejecting or exposing internal errors (7.685917ms)\n✔ absent OAuth metadata returns 404 without affecting MCP or health authentication (19.927167ms)\n✔ Chrome page buttons choose one guarded semantic keyboard activation before generic AXPress (7.970958ms)\n✔ same operation id and arguments replays stored safe result (147.775ms)\n✔ completed marker prevents replay without persisting potentially sensitive result (39.742916ms)\n✔ operation id cannot be reused for different arguments (14.625041ms)\n✔ reserved/uncertain operation refuses automatic re-execution after interruption (6.780667ms)\n✔ download publication cannot overwrite a destination created while streaming (133.8555ms)\n✔ interrupted download cancellation removes only its validated partial file (18.021125ms)\n✔ credential insertion is paused by the browser human-verification guard (3.380375ms)\n✔ expired idempotency entries do not replay stale actions (16.714041ms)\n✔ interpreter payload and replacement content stay out of audit (2.3685ms)\n✔ formatted full phone recipient can be confirmed; suffix alone cannot (3.981041ms)\n✔ installed native keyboard and credential actions refuse the wrong foreground app (450.898875ms)\n✔ malformed human verification state fails closed for browser side effects (2.680875ms)\n✔ browser tab metadata uses structured JSON and preserves tabs/newlines in titles (0.310625ms)\n✔ concurrent filesystem writes without overwrite publish exactly one complete file (35.926791ms)\n✔ config rejects a symlinked state directory and canonicalizes its parent (5.497417ms)\n✔ live validation reports failures through a nonzero command exit code (0.152583ms)\n✔ filtered live validators remove only the Keychain item they created (0.108708ms)\n✔ a failed validation Keychain creation does not authorize deletion (0.083333ms)\n✔ notification acceptance does not claim visible delivery (0.247375ms)\n✔ native source and binary drift are rejected instead of testing a stale helper (13.200917ms)\n✔ independent idempotency stores synchronize through the shared on-disk lock (41.95075ms)\n✔ v0.4 operations tool families are registered (21.715083ms)\n✔ app updates and installs are policy-gated (22.610541ms)\n✔ mail send and Keychain filling are policy-gated (12.482417ms)\n✔ sensitive v0.4 audit fields are redacted (1.766709ms)\n✔ download verify computes SHA-256 inside allowed scope (9.974458ms)\n✔ direct download refuses insecure HTTP by default before network access (4.821625ms)\n✔ allowed path stays in configured root (14.936167ms)\n✔ parent traversal is rejected (5.369875ms)\n✔ symlink escape is rejected (6.7815ms)\n✔ command classifier catches catastrophic, privileged, network and remote write patterns (2.598709ms)\n✔ developer mode denies raw host shell (16.538334ms)\n✔ full shell still blocks network commands and catastrophic commands by default (16.150458ms)\n✔ developer UI requires expected app and rejects dangerous semantic labels (14.52275ms)\n✔ kill switch blocks side effects but not reads (4.830625ms)\n✔ Private Human blocks reads and writes until the marker is removed locally (5.904709ms)\n✔ human remote session without AI scope does not silently grant filesystem access (11.905667ms)\n✔ human has foreground control by default; AI needs both scope and explicit input lease (9.582083ms)\n✔ human takeover invalidates a previously authorized AI foreground result (0.343667ms)\n✔ invalid scope update does not mutate session state or input-lease epoch (3.807375ms)\n✔ human retains foreground while an authorized background download can proceed (0.676ms)\n✔ pairing a new human viewer invalidates an already running AI foreground lease (0.206833ms)\n✔ human remote session cannot change client privilege through a malicious future scope (0.20625ms)\n✔ human takeover hook runs on pairing and on explicit AI-to-human handback (0.248584ms)\n✔ pairing token is single-use and credentials are required (6.202292ms)\n✔ human takeover invalidates stale AI input leases (2.249542ms)\n✔ Private Human is an AI access barrier and invokes cleanup (0.380292ms)\n✔ expired pairing tokens fail closed (0.1595ms)\n✔ AI results that cross into Private Human mode are suppressed (3.231834ms)\n✔ non-sensitive system status may finish across a privacy transition (0.611458ms)\n✔ unknown AI scopes are rejected before they can become future permissions (0.603708ms)\n✔ ChatGPT email and Claude headless download can run concurrently (4.919208ms)\n✔ two clients cannot simultaneously click the global foreground UI (0.926209ms)\n✔ independent repositories operate concurrently, same repository serializes (2.01475ms)\n✔ Git repository subtree lock conflicts with edit inside that repository (2.379125ms)\n✔ resource queue times out with no unintended second action (16.150833ms)\n✔ Private Human cancels queued AI operations, leaving active ownership for runtime cancellation (0.445959ms)\n✔ opaque terminal operation cannot race a semantic side-effect (0.315875ms)\n✔ a failing operation releases its resource lock for the next client (0.24325ms)\n✔ AI identity in tool arguments has no effect on resource selection (0.132208ms)\n✔ many unrelated downloads may progress in parallel (0.395833ms)\n✔ git actions from nested folders and symlink aliases share one real repository lock (244.20475ms)\n✔ browser tab metadata waits for a competing agent foreground UI change (1.572208ms)\n✔ stress: many competing UI operations execute exactly once without overlapping (194.673834ms)\n✔ aborted queued request never invokes its target handler (1.106917ms)\n✔ human takeover cancels queued foreground work without cancelling headless downloads (0.402208ms)\n✔ realigned roadmap preserves all archived requirements, workstreams and evidence (87.092625ms)\n✔ deleting an original full-stack phase fails the roadmap gate (47.498541ms)\n✔ dropping a retained source requirement fails traceability (47.065833ms)\n✔ unsupported installed or completed claims are rejected (17.394459ms)\n✔ new functionality cannot bypass the scope-change register (35.945167ms)\n✔ a finding cannot be closed merely because a report exists (18.378584ms)\n✔ personal low-friction and no-timeout decisions cannot silently change (14.656834ms)\n✔ displacing older work requires explicit decision evidence (14.025791ms)\n✔ missing evidence cannot substantiate a completed feature (16.313ms)\n✔ a tool missing from the documented inventory fails capability tracking (14.518334ms)\n✔ a deterministic workflow must have a roadmap owner (14.259417ms)\n✔ filesystem write/read/edit/search work end-to-end (42.857125ms)\n✔ idempotent replay does not execute a write twice (30.155167ms)\n✔ process exec runs allowed executable and blocks non-allowlisted executable (93.903834ms)\n✔ kill switch stops runtime writes (11.1015ms)\n✔ registry carries MCP risk annotations (4.066041ms)\n✔ retired experimental stdio wrapper cannot start a parallel runtime or proxy (20.592208ms)\n✔ single-instance tunnel lock rejects duplicate without deleting live health and releases after exit (554.269167ms)\n✔ tunnel LaunchAgent uses explicit zsh and secret store never passes key in argv (1.495416ms)\n✔ standalone stdio API (not production tunnel) initializes, lists 102 tools, and rejects tool calls in Private Human mode (170.225375ms)\n✔ native HTTP runner keeps local authentication on MCP-only header references (576.16925ms)\nℹ tests 138\nℹ suites 0\nℹ pass 138\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2662.078875\n",
+      "stderr": "",
+      "counters": {
+        "tests": 138,
+        "pass": 138,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "excludedTestFiles": []
+    },
+    {
+      "name": "syntax-pins-and-native-build-consistency",
+      "exe": "/opt/homebrew/Cellar/node/26.7.0/bin/node",
+      "args": [
+        "scripts/check.mjs"
+      ],
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsRoadmapAudit-20261015/agent",
+      "startedAt": "2026-10-16T00:31:37.957Z",
+      "endedAt": "2026-10-16T00:31:41.543Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stdout": "check ok: 89 JavaScript modules; dependencies exactly pinned\n",
+      "stderr": "",
+      "excludedTestFiles": []
+    },
+    {
+      "name": "filesystem-process-self-test",
+      "exe": "/opt/homebrew/Cellar/node/26.7.0/bin/node",
+      "args": [
+        "scripts/self-test.mjs"
+      ],
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsRoadmapAudit-20261015/agent",
+      "startedAt": "2026-10-16T00:31:41.543Z",
+      "endedAt": "2026-10-16T00:31:41.709Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stdout": "{\n  \"ok\": true,\n  \"root\": \"/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-self-test-qexuyM\",\n  \"tools\": 101,\n  \"filesystem\": true,\n  \"process\": true\n}\n",
+      "stderr": "",
+      "excludedTestFiles": []
+    },
+    {
+      "name": "roadmap-integrity",
+      "exe": "/opt/homebrew/Cellar/node/26.7.0/bin/node",
+      "args": [
+        "scripts/check-roadmap.mjs"
+      ],
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsRoadmapAudit-20261015/agent",
+      "startedAt": "2026-10-16T00:31:41.711Z",
+      "endedAt": "2026-10-16T00:31:41.806Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stdout": "{\n  \"ok\": true,\n  \"errors\": [],\n  \"counts\": {\n    \"workstreams\": 59,\n    \"gates\": 8,\n    \"sourceDocuments\": 16,\n    \"preservedFragments\": 1169,\n    \"findings\": 16,\n    \"linksChecked\": 58,\n    \"ownerSourceFiles\": 107,\n    \"mcpTools\": 102,\n    \"workflowTemplates\": 2\n  },\n  \"notes\": [\n    \"Documentary integrity only; does not mark open product defects fixed or validate installed capability.\",\n    \"Traceability is source-fragment-to-workstream grouping; it preserves intent but is not an implementation proof.\"\n  ]\n}\n",
+      "stderr": "",
+      "excludedTestFiles": []
+    },
+    {
+      "name": "git-diff-whitespace",
+      "exe": "git",
+      "args": [
+        "diff",
+        "--check"
+      ],
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsRoadmapAudit-20261015",
+      "startedAt": "2026-10-16T00:31:41.806Z",
+      "endedAt": "2026-10-16T00:31:41.844Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stdout": "",
+      "stderr": "",
+      "excludedTestFiles": []
+    }
+  ],
+  "docValidation": {
+    "ok": true,
+    "errors": [],
+    "counts": {
+      "workstreams": 59,
+      "gates": 8,
+      "sourceDocuments": 16,
+      "preservedFragments": 1169,
+      "findings": 16,
+      "linksChecked": 58,
+      "ownerSourceFiles": 107,
+      "mcpTools": 102,
+      "workflowTemplates": 2
+    },
+    "notes": [
+      "Documentary integrity only; does not mark open product defects fixed or validate installed capability.",
+      "Traceability is source-fragment-to-workstream grouping; it preserves intent but is not an implementation proof."
+    ]
+  },
+  "important": "Existing product test suites can pass while new adversarial probes fail; product findings remain OPEN."
+}

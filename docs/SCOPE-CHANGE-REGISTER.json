@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-10-15",
+  "changes": [
+    {
+      "id": "SCOPE-001",
+      "title": "Multi-client coordination brought forward",
+      "origin": "Expansion of existing human/AI/automation-client vision",
+      "reason": "User wants ChatGPT and Claude to perform independent tasks without collisions.",
+      "workstreams": [
+        "MULTI-01",
+        "MULTI-02",
+        "MULTI-03",
+        "MULTI-04",
+        "MULTI-05"
+      ],
+      "displaces": [],
+      "status": "PARTIAL_NOT_INSTALLED",
+      "acceptance": "Real separate principals, task-safe concurrency, resource conflict tests, takeover and failure recovery."
+    },
+    {
+      "id": "SCOPE-002",
+      "title": "Deterministic no-AI templates brought forward",
+      "origin": "Original MASTER_PRODUCT_PLAN AI-optional and automation vision; implementation advanced from later phase",
+      "reason": "User wants direct email/download actions even when an AI provider is down.",
+      "workstreams": [
+        "AUTO-01",
+        "AUTO-02",
+        "AUTO-03",
+        "AUTO-04",
+        "JOBS-01"
+      ],
+      "displaces": [],
+      "status": "PARTIAL_NOT_INSTALLED",
+      "acceptance": "Authenticated human controls, real no-AI completion, reliable retries and clear offline/provider limitations."
+    },
+    {
+      "id": "SCOPE-003",
+      "title": "Evidence-first release and serial review ledger",
+      "origin": "User-requested roadmap realignment and review",
+      "reason": "Separate branches and stale handoffs caused readiness ambiguity and hidden incomplete work.",
+      "workstreams": [
+        "GOV-01",
+        "BASE-01",
+        "QA-01"
+      ],
+      "displaces": [],
+      "status": "DOCUMENTARY_VERIFIED",
+      "acceptance": "Original fragments preserved, links validated, findings tracked, public status tied to exact source/evidence."
+    }
+  ]
+}

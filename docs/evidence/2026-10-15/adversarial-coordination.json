@@ -1,0 +1,66 @@
+{
+  "pass": "coordination",
+  "capturedAt": "2026-10-16T00:15:58.934Z",
+  "results": [
+    {
+      "id": "F06",
+      "pass": "coordination",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "App activation and foreground typing use different resource locks",
+      "expected": "Opening/focusing an app cannot overlap a foreground UI transaction.",
+      "source": [
+        "multi:src/coordination/resource-arbiter.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "bothHandlersStartedBeforeRelease": true
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.850Z"
+    },
+    {
+      "id": "F07",
+      "pass": "coordination",
+      "severity": "P1",
+      "type": "INTEGRATION_GAP",
+      "title": "Foreground action sequences have no task-wide lease",
+      "expected": "Another client cannot interleave between field selection/fill and final submission without revalidation.",
+      "source": [
+        "multi:src/coordination/resource-arbiter.mjs",
+        "multi:src/runtime.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "trace": [
+          "A-fill",
+          "B-change-target",
+          "A-submit"
+        ]
+      },
+      "scope": "Per-call ordering works; whole-task isolation is not implemented.",
+      "status": "OBSERVED_INTEGRATION_GAP",
+      "at": "2026-10-16T00:15:58.850Z"
+    },
+    {
+      "id": "F11",
+      "pass": "coordination",
+      "severity": "P1",
+      "type": "INTEGRATION_GAP",
+      "title": "Background process lifetime outlives its resource lock",
+      "expected": "A task-owned process retains the required project/target lease for its entire relevant lifetime.",
+      "source": [
+        "multi:src/coordination/resource-arbiter.mjs",
+        "multi:src/runtime.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "backgroundStillRunning": true,
+        "secondActionStarted": true,
+        "actualProcessesStarted": 0
+      },
+      "status": "OBSERVED_INTEGRATION_GAP",
+      "at": "2026-10-16T00:15:58.860Z"
+    }
+  ]
+}

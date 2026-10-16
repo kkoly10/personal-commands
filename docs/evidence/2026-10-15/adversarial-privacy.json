@@ -1,0 +1,43 @@
+{
+  "pass": "privacy",
+  "capturedAt": "2026-10-16T00:15:58.934Z",
+  "results": [
+    {
+      "id": "F08",
+      "pass": "privacy",
+      "severity": "P0",
+      "type": "CODE_DEFECT",
+      "title": "Private Human expiry automatically reopens AI access",
+      "expected": "Private state remains latched through viewer expiry/disconnect until explicit owner handback.",
+      "source": [
+        "multi:src/remote/session-manager.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "before": "PRIVATE_HUMAN_ACTIVE",
+        "afterExpiryAllowed": true,
+        "explicitHandback": false
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.850Z"
+    },
+    {
+      "id": "F09",
+      "pass": "privacy",
+      "severity": "P0",
+      "type": "CODE_DEFECT",
+      "title": "Local Private Human marker does not suppress in-flight result",
+      "expected": "A result started before local Private Human activation is suppressed before delivery.",
+      "source": [
+        "multi:src/runtime.mjs",
+        "multi:src/policy.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "resultDeliveredAfterLocalPrivacyActivation": true
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.855Z"
+    }
+  ]
+}

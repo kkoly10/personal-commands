@@ -1,5 +1,7 @@
 # Security / Safety Model — Personal v0.4
 
+> **2026-10-15 evidence update:** See [foundation review](../docs/FOUNDATIONAL-QUALITY-REVIEW-2026-10-15.md) and [roadmap status](../docs/ROADMAP-STATUS.json). Current source has unresolved privacy lifecycle, output, classification and recovery defects. Build hashes establish consistency, not publisher identity. No new installed or commercial security guarantee is made.
+
 This project is designed for one trusted owner and deliberately avoids most multi-tenant/SaaS security infrastructure. It still keeps a compact safety kernel because bugs, prompt injection, stale operations, untrusted downloads, and accidental destructive commands can affect a single-user computer too.
 
 ## Boundaries kept in the personal edition

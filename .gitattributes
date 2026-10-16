@@ -1,0 +1,4 @@
+
+# Preserve exact unified-diff context lines in this source-evidence patch.
+# Its SHA-256 and successful apply are independently checked by roadmap:check.
+docs/evidence/2026-10-15/owner-work-in-progress.patch whitespace=-blank-at-eol

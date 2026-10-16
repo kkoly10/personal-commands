@@ -1,5 +1,7 @@
 # Personal vs Commercial Authorization Policy and Delivery Roadmap
 
+> **Roadmap authority — 2026-10-15:** Owner authentication is a prerequisite to trusted activation, not a later security retrofit. Current priority is G1 safety/owner then original full-stack G2. Historical phase estimates below are retained only for context. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
+
 Date: 2026-10-15
 Status: product decision
 
@@ -71,7 +73,7 @@ The commercial product may expose:
 
 These features are configurable controls, not mandatory friction for every user.
 
-## Delivery estimate
+## Historical estimates (not the current execution order or a delivery promise)
 
 Assumption: one primary developer using Codex/ChatGPT heavily, existing v0.4 Mac agent remains the base, and the current Secure MCP Tunnel continues working.
 
@@ -180,7 +182,7 @@ Includes installer/updater maturity, multi-device polish, commercial policy admi
 
 This estimate assumes sustained focused work. It is not a promise of elapsed calendar time; Apple signing/App Attest/push provisioning, App Store/TestFlight requirements, and external security-review findings can extend the calendar.
 
-## Priority
+## Historical sequence superseded by current G0–G7 gates
 
 Do not attempt the entire commercial stack before validating the personal-owner workflow.
 

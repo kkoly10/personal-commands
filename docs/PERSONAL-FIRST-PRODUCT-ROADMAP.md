@@ -1,5 +1,7 @@
 # Personal Commands — Personal-First Product Roadmap
 
+> **Roadmap authority — 2026-10-15:** The ten original pillars below remain committed. New coordination/workflow slices do not complete or replace them. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
+
 Date: 2026-10-15
 Status: product priority decision
 
@@ -186,56 +188,9 @@ Target:
 - low human-intervention rate outside legitimate human-auth boundaries;
 - restart/reboot recovery proven.
 
-## Work order
+## Current work order
 
-### P0 — Personal trust + reliability
-1. fix/verify password-manager sensitive-surface patch;
-2. persistent Full / Trusted Owner profile;
-3. owner personal standing policy;
-4. complete iCloud -> Gmail send validation;
-5. actual reboot/login tunnel + agent persistence;
-6. connection self-diagnostics and recovery.
-
-### P1 — Authentication quality
-1. improve password credential brokerage;
-2. detect provider-owned passkey/QR prompts cleanly;
-3. explicit human-handoff state and automatic resume;
-4. push-MFA resume;
-5. reduce repeated/duplicate authentication attempts;
-6. later remote phone approval for Personal Commands' own authorization.
-
-### P2 — Development leader
-1. repo inspection/edit/test/build loops;
-2. long-running process/session management;
-3. Git workflows;
-4. local/dev/staging/production awareness;
-5. checkpoints and rollback;
-6. project/tool integrations.
-
-### P3 — Personal remote desktop
-Continue v0.5 human-remote work after the personal command/auth foundation is stable:
-1. ScreenCaptureKit helper;
-2. continuous frame source;
-3. encrypted viewer;
-4. native input;
-5. takeover/handoff;
-6. Private Human enforcement;
-7. remote reliability.
-
-### P4 — Personal assistant benchmark
-Build and run the 100+ task benchmark. Fix failures until Personal Assistant 1.0 exit criteria are met.
-
-### P5 — Commercialization
-Only after Personal Assistant 1.0:
-- Guarded Full hard boundary;
-- commercial onboarding profiles;
-- organization policy;
-- account/billing;
-- enterprise recovery/admin;
-- installer/updater productization;
-- external security review;
-- paid pilot;
-- public marketing/site.
+Follow G0–G7 in ROADMAP-REALIGNMENT-2026-10-15.md. First repair privacy and personal-owner prerequisites; then complete original FS-0 through FS-9 before consumer automation. Minimum task safety precedes simultaneous live agents; durable workflows and the full remote/PWA experience remain open. All old P0–P5 items are retained in ROADMAP-TRACEABILITY.json and the complete archive. No mandatory timer or enterprise approval matrix is introduced for Komlan.
 
 ## Commercial work explicitly deferred
 

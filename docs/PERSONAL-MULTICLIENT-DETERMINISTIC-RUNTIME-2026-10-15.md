@@ -1,5 +1,7 @@
 # Personal Commands — Multi-Client & AI-Independent Runtime
 
+> **Roadmap authority — 2026-10-15:** Follow-up audit reproduced 126 passes plus one native-helper skip with all tunnel tests included; known integration gaps and new bugs remain in the quality register. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
+
 Date: 2026-10-15
 Status: **working integration prototype; NOT installed or commercially secure**
 
@@ -144,8 +146,7 @@ not automated bypasses. Private Human and local stop take precedence over Full.
 8. Restore/authorize Vercel, Supabase and GitHub CLI access through legitimate
    owner activation; use only disposable cloud resources for create/delete tests.
    Supabase PAT scope and account/organization reconciliation remain blockers.
-9. Investigate the legacy `tests/tunnel.test.mjs` hang before claiming a
-   completely green full-suite run.
+9. The 2026-10-15 follow-up reproduced all tunnel tests with pinned dependencies and isolated state. Preserve that evidence; no live outage/reboot recovery is implied. Close the current foundational findings before release.
 
 ## Acceptance gates
 

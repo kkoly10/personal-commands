@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-10-15",
+  "scope": "isolated source snapshots; mocks and disposable temp state only",
+  "codeDefects": 10,
+  "integrationGaps": 4,
+  "guaranteeLimitations": 2,
+  "source": {
+    "multiclient": "bfc12845bcb153559d453494b73cce5b22548e18",
+    "owner": "owner-source-snapshot.json"
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "pass": "authorization",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Qualified executable misclassification",
+      "expected": "Named and absolute-path forms of the same destructive CLI action receive the same denial.",
+      "source": [
+        "owner:src/authorization/action-manifest.mjs",
+        "owner:src/runtime.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "named": "AUTHORIZATION_REQUIRED",
+        "namedReason": "CLOUD_DESTRUCTIVE_ACTION",
+        "qualifiedAllowed": true,
+        "mockedHandlers": 1
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.842Z",
+      "workstreams": [
+        "AUTH-02",
+        "FS-4"
+      ],
+      "closure": "OPEN",
+      "remediation": "Normalize executable identity once before both policy layers and before dispatch. Resolve the same provider/target for bare and qualified executable paths; add representative alias and argument-form regressions.",
+      "acceptance": "Named and qualified destructive fixture actions produce equivalent denial; no real cloud mutation."
+    },
+    {
+      "id": "F02",
+      "pass": "authorization",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "CC/BCC excluded from outbound batch policy",
+      "expected": "Total outbound recipients, including CC/BCC, determine batch escalation.",
+      "source": [
+        "owner:src/authorization/action-manifest.mjs",
+        "owner:src/authorization/decision-engine.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "actualRecipients": 41,
+        "countedRecipients": 1,
+        "decision": "ALLOW"
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.843Z",
+      "workstreams": [
+        "AUTH-05",
+        "PERSONAL-03"
+      ],
+      "closure": "OPEN",
+      "remediation": "Count TO, CC and BCC consistently, preserve account/attachment bindings and support owner-approved task budgets rather than creating repeated per-message prompts.",
+      "acceptance": "41 fixture recipients cannot be evaluated as one; ordinary single messages remain automatic under valid standing owner permission."
+    },
+    {
+      "id": "F03",
+      "pass": "authorization",
+      "severity": "P1",
+      "type": "INTEGRATION_GAP",
+      "title": "Default owner runtime has no Git target resolver or usable approval route",
+      "expected": "An owner-known repository needs a wired trusted target resolver; unknown-target denial is correct, but routine use and exceptional approval need functional paths.",
+      "source": [
+        "owner:src/authorization/target-registry.mjs",
+        "owner:src/authorization/policy-gate.mjs",
+        "owner:src/registry.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "code": "AUTHORIZATION_REQUIRED",
+        "reason": "EXTERNAL_TARGET_UNVERIFIED",
+        "approvalRequestTool": false,
+        "mockedHandlers": 0
+      },
+      "status": "OBSERVED_INTEGRATION_GAP",
+      "at": "2026-10-16T00:15:58.846Z",
+      "workstreams": [
+        "AUTH-04",
+        "FS-3"
+      ],
+      "closure": "OPEN",
+      "remediation": "Wire trusted repository/cloud target resolution in the runtime factory and implement a usable exceptional-approval route. Retain fail-closed unknown targets; do not downgrade policy to hide missing integration.",
+      "acceptance": "Known registered test repo ordinary push can proceed automatically, unknown repo is explained, exceptional action can obtain and consume legitimate approval."
+    },
+    {
+      "id": "F04",
+      "pass": "authorization",
+      "severity": "P2",
+      "type": "GUARANTEE_LIMITATION",
+      "title": "Build hash consistency is not publisher/signing identity verification",
+      "expected": "Replacing helper bytes and a writable hash record must not establish native signer authenticity.",
+      "source": [
+        "owner:src/authorization/native-owner-authority.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "consistencyAcceptedAsBuildVerification": true,
+        "binaryExecuted": false
+      },
+      "scope": "Hard-containment/commercial claim gap; not a claim that Secure Enclave was bypassed.",
+      "status": "OBSERVED_GUARANTEE_LIMITATION",
+      "at": "2026-10-16T00:15:58.849Z",
+      "workstreams": [
+        "AUTH-07",
+        "COMM-01"
+      ],
+      "closure": "OPEN",
+      "remediation": "Name the existing check build consistency, not trusted publisher verification. Add anchored code identity and isolated signer before commercial containment claims. Keep this distinct from the personal Trusted Host threat model.",
+      "acceptance": "Tamper tests distinguish changed bytes, changed manifest, changed publisher and inaccessible signer. No claim that synthetic metadata bypassed Secure Enclave."
+    },
+    {
+      "id": "F05",
+      "pass": "authorization",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Standing block is skipped for read-only actions",
+      "expected": "Explicit standing block precedes ordinary read-only ALLOW.",
+      "source": [
+        "owner:src/authorization/decision-engine.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "decision": "ALLOW",
+        "reason": "READ_ONLY"
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.849Z",
+      "workstreams": [
+        "AUTH-03"
+      ],
+      "closure": "OPEN",
+      "remediation": "Apply explicit standing hard blocks before the read-only ALLOW path, with defined precedence for narrowly exempt recovery health. Wire the persistent standing-rule manager separately.",
+      "acceptance": "Blocked read remains denied; allowed ordinary reads work without repeated approval."
+    },
+    {
+      "id": "F06",
+      "pass": "coordination",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "App activation and foreground typing use different resource locks",
+      "expected": "Opening/focusing an app cannot overlap a foreground UI transaction.",
+      "source": [
+        "multi:src/coordination/resource-arbiter.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "bothHandlersStartedBeforeRelease": true
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.850Z",
+      "workstreams": [
+        "MULTI-02"
+      ],
+      "closure": "OPEN",
+      "remediation": "Unify resource classification for app activation/focus/quit and foreground typing/credential/UI operations. Keep headless downloads and unrelated repo work concurrent.",
+      "acceptance": "An app-open fixture cannot overlap active typing; unrelated download remains parallel."
+    },
+    {
+      "id": "F07",
+      "pass": "coordination",
+      "severity": "P1",
+      "type": "INTEGRATION_GAP",
+      "title": "Foreground action sequences have no task-wide lease",
+      "expected": "Another client cannot interleave between field selection/fill and final submission without revalidation.",
+      "source": [
+        "multi:src/coordination/resource-arbiter.mjs",
+        "multi:src/runtime.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "trace": [
+          "A-fill",
+          "B-change-target",
+          "A-submit"
+        ]
+      },
+      "scope": "Per-call ordering works; whole-task isolation is not implemented.",
+      "status": "OBSERVED_INTEGRATION_GAP",
+      "at": "2026-10-16T00:15:58.850Z",
+      "workstreams": [
+        "MULTI-03"
+      ],
+      "closure": "OPEN",
+      "remediation": "Add task-level resource leases or transactional tool bundles with revalidation of app/window/origin/account and submission context. Single-call FIFO alone is insufficient.",
+      "acceptance": "No client can change the target between another task's fill and submit; no unnecessary prompts or global lock for unrelated work."
+    },
+    {
+      "id": "F08",
+      "pass": "privacy",
+      "severity": "P0",
+      "type": "CODE_DEFECT",
+      "title": "Private Human expiry automatically reopens AI access",
+      "expected": "Private state remains latched through viewer expiry/disconnect until explicit owner handback.",
+      "source": [
+        "multi:src/remote/session-manager.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "before": "PRIVATE_HUMAN_ACTIVE",
+        "afterExpiryAllowed": true,
+        "explicitHandback": false
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.850Z",
+      "workstreams": [
+        "PRIV-01",
+        "REMOTE-03",
+        "REMOTE-04"
+      ],
+      "closure": "OPEN",
+      "remediation": "Separate persistent private-state latch from expiring viewer credentials. Make explicit authenticated handback the only route back to AI access, including after expiry, revoke, reconnect and restart.",
+      "acceptance": "Before and after viewer expiry the AI remains denied; only an authenticated owner handback clears privacy."
+    },
+    {
+      "id": "F09",
+      "pass": "privacy",
+      "severity": "P0",
+      "type": "CODE_DEFECT",
+      "title": "Local Private Human marker does not suppress in-flight result",
+      "expected": "A result started before local Private Human activation is suppressed before delivery.",
+      "source": [
+        "multi:src/runtime.mjs",
+        "multi:src/policy.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "resultDeliveredAfterLocalPrivacyActivation": true
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.855Z",
+      "workstreams": [
+        "PRIV-02",
+        "REMOTE-04"
+      ],
+      "closure": "OPEN",
+      "remediation": "Unify local marker and remote mode state in an authoritative privacy generation. Recheck at result delivery, and mediate irreversible side effects at commit time. Observe brief on/off transitions, not only the final marker value.",
+      "acceptance": "Pending result is suppressed after local privacy activation; tests also cover rapid transitions, error paths, cached results and multiple adapters."
+    },
+    {
+      "id": "F10",
+      "pass": "workflow",
+      "severity": "P1",
+      "type": "INTEGRATION_GAP",
+      "title": "Human deterministic workflow is still routed through AI-only privacy gate",
+      "expected": "A separately authenticated human action remains available in Private Human; AI/automation remain denied.",
+      "source": [
+        "multi:src/workflows/deterministic-engine.mjs",
+        "multi:src/runtime.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "code": "PRIVATE_HUMAN_ACTIVE",
+        "mockedSends": 0
+      },
+      "scope": "No PWA endpoint exists yet; actor-aware human path is missing, not deployed broken email.",
+      "status": "OBSERVED_INTEGRATION_GAP",
+      "at": "2026-10-16T00:15:58.859Z",
+      "workstreams": [
+        "AUTO-02",
+        "REMOTE-04",
+        "PERSONAL-03"
+      ],
+      "closure": "OPEN",
+      "remediation": "Introduce an authenticated actor-aware human command path beside AI/automation requests. A PWA client label is metadata, not proof of human authority.",
+      "acceptance": "Verified human can execute a permitted no-AI fixture in Private Human; AI and unattended automation remain blocked."
+    },
+    {
+      "id": "F11",
+      "pass": "coordination",
+      "severity": "P1",
+      "type": "INTEGRATION_GAP",
+      "title": "Background process lifetime outlives its resource lock",
+      "expected": "A task-owned process retains the required project/target lease for its entire relevant lifetime.",
+      "source": [
+        "multi:src/coordination/resource-arbiter.mjs",
+        "multi:src/runtime.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "backgroundStillRunning": true,
+        "secondActionStarted": true,
+        "actualProcessesStarted": 0
+      },
+      "status": "OBSERVED_INTEGRATION_GAP",
+      "at": "2026-10-16T00:15:58.860Z",
+      "workstreams": [
+        "MULTI-04"
+      ],
+      "closure": "OPEN",
+      "remediation": "Bind leases to task/process/job lifetime, and release only after relevant descendants, download publication and uncertainty are reconciled. Use isolated worktrees for independent editing.",
+      "acceptance": "Returning from process.start does not release an ongoing protected task; cancellation/restart cannot silently orphan authority."
+    },
+    {
+      "id": "F12",
+      "pass": "recovery",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Uncertain idempotency record expires into a fresh executable request",
+      "expected": "Uncertain external side effects require reconciliation, not automatic replay after TTL.",
+      "source": [
+        "multi:src/idempotency.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "freshReservationAfterUncertainExpiry": true,
+        "actualEmails": 0
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.865Z",
+      "workstreams": [
+        "JOBS-02",
+        "PERSONAL-03"
+      ],
+      "closure": "OPEN",
+      "remediation": "Retain uncertain-effect tombstones and a reconciliation state independently of ordinary result-cache TTL. External state verification, not a new operationId, resolves lost acknowledgments.",
+      "acceptance": "Same uncertain operation remains non-executable after time advance until explicit verified resolution."
+    },
+    {
+      "id": "F13",
+      "pass": "recovery",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Corrupt idempotency journal is treated as missing execution history",
+      "expected": "Corrupt execution history fails closed for external side effects and exposes a recovery state.",
+      "source": [
+        "multi:src/idempotency.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "freshReservationAfterCorruption": true,
+        "actualEmails": 0
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.870Z",
+      "workstreams": [
+        "JOBS-02"
+      ],
+      "closure": "OPEN",
+      "remediation": "Detect malformed/incomplete journal state and enter a recoverable fail-closed mode instead of silently discarding execution history. Add crash-safe append/checkpoint handling.",
+      "acceptance": "Corrupted history cannot result in a duplicate fixture send; unaffected recovered records remain inspectable through safe diagnostics."
+    },
+    {
+      "id": "F14",
+      "pass": "recovery",
+      "severity": "P1",
+      "type": "GUARANTEE_LIMITATION",
+      "title": "Restoring a previously approved record permits second consumption",
+      "expected": "One-time receipt consumption is protected against stale local state restoration.",
+      "source": [
+        "owner:src/approval-store.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "firstConsumption": true,
+        "secondAfterRestore": true,
+        "signer": "synthetic-only"
+      },
+      "scope": "Local state rollback test; same-account hostile-code containment is not promised in Trusted Host.",
+      "status": "OBSERVED_GUARANTEE_LIMITATION",
+      "at": "2026-10-16T00:15:58.875Z",
+      "workstreams": [
+        "AUTH-06",
+        "COMM-01"
+      ],
+      "closure": "OPEN",
+      "remediation": "Design consumption lifecycle against stale backups/restores and signer/session/key revocation; document anti-rollback limits in personal mode and enforce stronger authority for guarded commercial mode.",
+      "acceptance": "Restoring an approved record cannot be claimed one-time safe without independent consumption state; old receipt replay has a regression and a clearly scoped guarantee."
+    },
+    {
+      "id": "F15",
+      "pass": "secrets",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Process output lacks a model-visible secret-redaction boundary",
+      "expected": "Known secret-like output is removed before model-visible process results.",
+      "source": [
+        "multi:src/process-manager.mjs",
+        "multi:src/mcp-server.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "syntheticMarkerReturnedUnredacted": true,
+        "realCredentialsRead": false
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.933Z",
+      "workstreams": [
+        "SEC-01",
+        "FS-6"
+      ],
+      "closure": "OPEN",
+      "remediation": "Add output-boundary enforcement and secret-aware brokers for process output, files, errors and screenshots. Keep synthetic leak tests. Pattern redaction alone is not an absolute guarantee against arbitrary owner-authorized code.",
+      "acceptance": "Known synthetic secret markers do not reach model-facing stdout/stderr/results; legitimate build logs remain useful. No real secrets needed for the test."
+    },
+    {
+      "id": "F16",
+      "pass": "secrets",
+      "severity": "P2",
+      "type": "CODE_DEFECT",
+      "title": "Sensitive-screen detector blocks an entire ordinary mail domain",
+      "expected": "Normal mail inbox is not classified as a password-vault screen solely by provider domain.",
+      "source": [
+        "owner:src/sensitive-surface.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "normalInboxBlocked": true,
+        "reason": "SECRET_BROWSER_DESTINATION"
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.934Z",
+      "workstreams": [
+        "SEC-02"
+      ],
+      "closure": "OPEN",
+      "remediation": "Classify the actual password/vault origin or secret-bearing view rather than the whole provider domain. Include benign inbox/dev-console controls in the suite.",
+      "acceptance": "Ordinary mail inbox passes classification; vault/secret pages remain blocked without leaking their content."
+    }
+  ]
+}

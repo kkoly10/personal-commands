@@ -1,32 +1,25 @@
 # Personal Commands
 
-Private repository for **Komlan Computer Agent — Personal Edition**.
+A personal-first computer service for **human control, optional AI clients and deterministic automation**. Core Mac implementation is in agent/.
 
-The implementation is checked into **`agent/`** so Codex can clone this repository, install it directly on the Mac, validate the real macOS integrations, and continue improving it.
+## Continue here
 
-## Current handoff
+- [Start here](START_HERE_FOR_CODEX.md)
+- [Authoritative execution roadmap](docs/ROADMAP-REALIGNMENT-2026-10-15.md)
+- [Feature status / missing work](docs/ROADMAP-STATUS.json)
+- [Original requirements retained](docs/ROADMAP-TRACEABILITY.json)
+- [Foundational quality and open defects](docs/FOUNDATIONAL-QUALITY-REVIEW-2026-10-15.md)
+- [Scope-change records](docs/SCOPE-CHANGE-REGISTER.json)
+- [Serial adversarial review](docs/SERIAL-ADVERSARIAL-REVIEW-PROTOCOL.md)
 
-- Version: **Personal v0.4**
-- Source: `agent/`
-- Codex execution brief: `CODEX_IMPLEMENTATION_PROMPT.md`
-- Live Mac QA: `LIVE_VALIDATION_CHECKLIST.md`
-- Whole-home design: current and future projects are covered through `ACCESS_SCOPE=home`; the agent is not limited to today's repositories.
-- hCaptcha/CAPTCHA: human handoff only.
-- Serial quality rule: implement → test → adversarial pass → fix → test again.
+## Current reality
 
-### Important FaceTime note
+The Mac service is still Developer mode. The low-friction owner-authenticated Full profile is the intended personal default, but its WIP and the committed multi-client prototype have not been released as one verified installed build. Read the source-specific evidence before claiming readiness.
 
-All v0.4 runtime source is present in `agent/` except that `agent/src/tools/facetime.mjs` is a safe handoff adapter. Codex should implement and validate the live FaceTime Accessibility adapter **on the target Mac**, where actual FaceTime labels, permissions, and confirmation behavior can be tested. See `agent/docs/FACETIME-HANDOFF.md`.
+Independent local test baselines: owner WIP 159 passes; multi-client 126 passes and one native-helper skip, with tunnel files included. New adversarial probes expose unresolved defects. Unit counts do not establish cloud completion, persistent owner activation, PWA delivery or 95% real-task success.
 
-## Start
+## Operating principles
 
-```bash
-git clone git@github.com:kkoly10/personal-commands.git
-cd personal-commands/agent
-npm install
-npm test
-npm run check
-npm run self-test
-```
+Whole-home access covers future projects. Prefer verified semantic/API actions. Routine personal work should not require repeated commercial approvals. Private Human, emergency stop and legitimate third-party authentication remain authoritative. No secret disclosure, no silent recording, no security-sandbox claims for unrestricted host execution.
 
-Then follow the Codex implementation prompt from the repository root.
+From agent/, use npm ci --ignore-scripts, npm test, npm run roadmap:check and the documented platform checks. Native checks require a correctly built helper. Installation is a separate authorized rollout with rollback and recovery tests—not an automatic consequence of tests passing.

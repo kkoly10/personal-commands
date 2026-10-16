@@ -1,16 +1,15 @@
-# Start here — Codex
+# Start here — Personal Commands continuation
 
-Continue the existing Komlan Computer Agent Personal Edition. Do not rebuild it from scratch.
+Do not rebuild the project, discard WIP, install a prototype or resume an obsolete FaceTime-first task list.
 
-1. Read `CODEX_IMPLEMENTATION_PROMPT.md`.
-2. Read `agent/README.md`, `agent/SECURITY.md`, and `LIVE_VALIDATION_CHECKLIST.md`.
-3. Work from `agent/`.
-4. Install dependencies and generate the lockfile.
-5. Run all tests/checks before changing behavior.
-6. Install and validate the agent on this Mac, including the macOS permissions required for the features being tested.
-7. Complete the Mac-local FaceTime handoff in `agent/src/tools/facetime.mjs` using `agent/docs/FACETIME-HANDOFF.md`.
-8. Connect the local MCP server to the intended AI client.
-9. Run harmless connection smoke tests first.
-10. Then run the live adversarial pass, fix reproducible findings, add regression tests, and rerun verification.
+1. Read [current roadmap](docs/ROADMAP-REALIGNMENT-2026-10-15.md), [ledger](docs/ROADMAP-STATUS.json), [quality review](docs/FOUNDATIONAL-QUALITY-REVIEW-2026-10-15.md) and [serial review protocol](docs/SERIAL-ADVERSARIAL-REVIEW-PROTOCOL.md).
+2. Inspect Git worktrees/status and the current installed health/policy. The owner WIP and multi-client source are separate; preserve both. Never infer installed behavior from uncommitted source.
+3. Read agent/SECURITY.md and original full-stack benchmark FS-0 through FS-9.
+4. Use pinned dependencies and reproducible tests. Do not regenerate a lockfile that already exists or exclude troublesome tests silently.
+5. Work on the earliest open prerequisite. Immediate blockers: F08/F09 privacy lifecycle, then owner/target/secret/retry integration. No consumer controls or billing expansion ahead of full-stack usefulness.
+6. For any new scope, append a scope record and map retained requirements to the ledger. No displaced work without an explicit decision.
+7. Implement -> test -> serial adversarial review -> fix -> re-test. Every new finding has source, reproduction, severity, owner workstream and closure evidence.
+8. Run node agent/scripts/check-roadmap.mjs (or npm run roadmap:check from agent) before commit.
+9. Commit local checkpoints. Current review does not authorize push, installation, Full activation, SaaS production changes, real emails or deployments.
 
-Do not claim a capability is working merely because the code exists. Verify it on the actual Mac.
+Original installation steps remain in CODEX_IMPLEMENTATION_PROMPT.md as a reference, not authority to overwrite the running service. The [archived prior handoff](docs/roadmap-history/2026-10-15/START_HERE_FOR_CODEX.md) is retained for traceability.

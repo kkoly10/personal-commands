@@ -1,6 +1,8 @@
 # Codex implementation brief — Scoped Authorizations
 
-Work on branch `scoped-authorizations-v0.4`. Do not merge directly to main until the scoped-authorization tests and live email test pass.
+> **Roadmap authority — 2026-10-15:** Follow current foundation/full-stack priorities; these retained exact-approval cases do not impose repeated personal approvals. See [current gates](docs/ROADMAP-REALIGNMENT-2026-10-15.md) and [status](docs/ROADMAP-STATUS.json).
+
+The historical work branch was scoped-authorizations-v0.4. Inspect current worktrees and the source/evidence ledger before continuing; preserve owner WIP and multi-client changes. Do not merge/install based on one isolated suite or obsolete email-first sequence.
 
 Read first:
 - docs/SCOPED-AUTHORIZATION-AND-HUMAN-AUTH.md
@@ -25,7 +27,7 @@ The implementation must make this difference explicit in policy configuration ra
 
 ## Objective
 
-Keep normal operation in Developer mode while allowing the owner to approve one exact consequential action without enabling broad Full mode.
+Build persistent low-friction Trusted Owner for personal use plus exact-action approval only for exceptional ASK cases. Keep the currently installed Developer service unchanged until the approved candidate passes privacy, owner, recovery and full-stack gates.
 
 Initial scope:
 1. one exact semantic UI press, especially an email Send button
@@ -47,7 +49,7 @@ Initial scope:
 - Do not let the agent permanently self-change AGENT_MODE.
 - Raw shell, catastrophic operations, system installs, and unrestricted credential access remain outside this initial scope.
 
-## Email live test
+## Restricted-profile email regression (retained, not mandatory routine prompts)
 
 After tests pass locally:
 1. Developer mode remains active.
@@ -67,7 +69,7 @@ After tests pass locally:
 
 Do not enable Full mode merely because the AI requests it.
 
-After scoped authorization is proven, implement a persistent owner-authenticated Full-mode profile:
+Implement and verify persistent owner-authenticated Full alongside the exceptional scoped-approval path:
 - no mandatory timer;
 - owner can choose "remember Full mode on this device" or session-only;
 - normal full-stack/developer work remains uninterrupted while Full is active;

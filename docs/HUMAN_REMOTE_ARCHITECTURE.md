@@ -1,5 +1,7 @@
 # Human Remote Architecture — v0.5+
 
+> **Roadmap authority — 2026-10-15:** This is a target architecture, not deployed behavior. F08/F09 show privacy lifecycle gaps; PRIV-01/02 and REMOTE-01..06 track the remaining work. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
+
 ## Product principle
 
 Personal Commands is a remote-computing platform with three optional clients:
@@ -228,3 +230,7 @@ On viewer disconnect, expiry, kill switch, or takeover:
 ## Local visibility
 
 While a remote viewer is connected, the Mac should display an obvious local status indicator. A later native menu-bar item is preferred; the first prototype may use a persistent agent status surface, but silent capture is not an acceptable default.
+
+## Privacy persistence clarification — 2026-10-15
+
+A transport session expiring, disconnecting or being revoked must not implicitly end Private Human. Store the privacy latch independently and require an explicit authenticated owner handback. Local marker changes and remote mode changes must converge on one privacy generation. Human requests require their own authenticated actor path; a human client ID string alone cannot bypass AI denial. These are OPEN acceptance requirements, not present guarantees.

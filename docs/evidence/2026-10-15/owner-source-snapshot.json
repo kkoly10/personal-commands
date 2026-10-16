@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-10-16T00:06:15.560Z",
+  "source": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsOwnerIntegration-20261015",
+  "sourceHead": "a84f0ad9e70873919e21c5408e9422739127bb08",
+  "sourceStatus": [
+    "M agent/.env.example",
+    " M agent/package.json",
+    " M agent/scripts/build-native.mjs",
+    " M agent/scripts/check.mjs",
+    " M agent/src/approval-store.mjs",
+    " M agent/src/config.mjs",
+    " M agent/src/native-ui.mjs",
+    " M agent/src/policy.mjs",
+    " M agent/src/runtime.mjs",
+    " M agent/src/tools/mac.mjs",
+    " M agent/tests/policy.test.mjs",
+    " M agent/tests/runtime.test.mjs",
+    " M agent/tests/tunnel.test.mjs",
+    "?? agent/native/OwnerTrust.swift",
+    "?? agent/scripts/build-owner-trust.mjs",
+    "?? agent/src/authorization/",
+    "?? agent/src/coordination/",
+    "?? agent/src/sensitive-surface.mjs",
+    "?? agent/tests/authorization-profiles.test.mjs",
+    "?? agent/tests/authorization-runtime.test.mjs",
+    "?? agent/tests/cloud-target-policy.test.mjs",
+    "?? agent/tests/owner-trust.test.mjs",
+    "?? agent/tests/resource-arbiter.test.mjs",
+    "?? agent/tests/scoped-approvals.test.mjs",
+    "?? agent/tests/sensitive-surfaces.test.mjs"
+  ],
+  "snapshotRelativePath": ".audit-snapshots/owner",
+  "files": [
+    {
+      "path": "agent/native/OwnerTrust.swift",
+      "sha256": "cffeadad278ec74495da81771d95d931dc5d123a6ba782f3203402da8d22d54e",
+      "size": 8354
+    },
+    {
+      "path": "agent/scripts/build-owner-trust.mjs",
+      "sha256": "6a42aa682d07e9ae698e980d0c383f6ad66c394aba644fb04fc493231d16752a",
+      "size": 1369
+    },
+    {
+      "path": "agent/src/authorization/action-manifest.mjs",
+      "sha256": "e5df9e19e7e360185fd9682c62920cceb1493f81817d629ffc816c33392e52bd",
+      "size": 7333
+    },
+    {
+      "path": "agent/src/authorization/decision-engine.mjs",
+      "sha256": "7dfdde88c85335888d7603742fed7ab22e19ba7d5202d8d79f3aef00cf6dab13",
+      "size": 6003
+    },
+    {
+      "path": "agent/src/authorization/effective-config.mjs",
+      "sha256": "a066e1be7e847c727a00990c103ec213f1f49824ffd20ed85da8d6840cae812f",
+      "size": 1606
+    },
+    {
+      "path": "agent/src/authorization/native-owner-authority.mjs",
+      "sha256": "e16b2ff72416af07655f34d8d76113a19fe039004c6ef9baa898e369ee5338c3",
+      "size": 2365
+    },
+    {
+      "path": "agent/src/authorization/policy-gate.mjs",
+      "sha256": "b15a8c7b96aeb6da07c3173234ea8ed17583596472dfecf41b420a7f4bc20edb",
+      "size": 2404
+    },
+    {
+      "path": "agent/src/authorization/target-registry.mjs",
+      "sha256": "e38f2c1cef477435c21ab2ee645093fa434bda7f1d963773fab01fb7412f643a",
+      "size": 4457
+    },
+    {
+      "path": "agent/src/coordination/resource-arbiter.mjs",
+      "sha256": "b7d93a2d5f777fd5b6b8787adb9637ef22fd51a8812c3f9d872ef99b04da2082",
+      "size": 6996
+    },
+    {
+      "path": "agent/src/sensitive-surface.mjs",
+      "sha256": "bfc41c8e3e79b224d5b994c3a4c586b1feaf7bb84e8c96d2f2b166ce36de1fe6",
+      "size": 3819
+    },
+    {
+      "path": "agent/tests/authorization-profiles.test.mjs",
+      "sha256": "5a3e227352e4766c2dfc69df617ce36a687861a79d5a99f1ea9b8c2c11496b83",
+      "size": 7971
+    },
+    {
+      "path": "agent/tests/authorization-runtime.test.mjs",
+      "sha256": "5131917a585c6ed6c2bf6fa47a1d2ad64c7e0686d270a6fefb192db018446274",
+      "size": 4763
+    },
+    {
+      "path": "agent/tests/cloud-target-policy.test.mjs",
+      "sha256": "9098bde551524e3bc7d8019d6c2810117b7514b09b609ba5be7f3ad86328d9ff",
+      "size": 7605
+    },
+    {
+      "path": "agent/tests/owner-trust.test.mjs",
+      "sha256": "9f5f2eadd8101eecaf3cc5cea0ae2b699a60b56feb869012e227250cace49e24",
+      "size": 5321
+    },
+    {
+      "path": "agent/tests/resource-arbiter.test.mjs",
+      "sha256": "1a2df772ef1da3ff8cc91e78703674a206f2aeff2960fa88ae947cda09e43a72",
+      "size": 5961
+    },
+    {
+      "path": "agent/tests/scoped-approvals.test.mjs",
+      "sha256": "2540aa2e6c76ec31ae48268712f127e9888d9138fa02299b425de9af5454615b",
+      "size": 6182
+    },
+    {
+      "path": "agent/tests/sensitive-surfaces.test.mjs",
+      "sha256": "1db520e9e6d96125f724453968f06dc35aa505b28e36d69e836b18a7f0c25ed7",
+      "size": 3409
+    },
+    {
+      "path": "agent/apps/mcp-http/src/index.mjs",
+      "sha256": "d3111f7d2ec77b23b74459b873a03a2ef28d7bf47e9a5840095f6b73051135b0",
+      "size": 2455
+    },
+    {
+      "path": "agent/apps/mcp-stdio/src/index.mjs",
+      "sha256": "64ec2e2e8b1c858442a7c9bb70980f0aef3fea291a504a9402c60d618932fb21",
+      "size": 262
+    },
+    {
+      "path": "agent/native/Accessibility.swift",
+      "sha256": "55d0ad369b783281691de87d550454c66c4887332f8d5eb9c92b6f97c6879ac2",
+      "size": 19656
+    },
+    {
+      "path": "agent/package-lock.json",
+      "sha256": "b7bcaaee5779499dbddaec7f4021dfafbf48f23aa18b50babd55beaaa652f4cc",
+      "size": 3001
+    },
+    {
+      "path": "agent/package.json",
+      "sha256": "316abbfb7969a4c2eaa7a202d378890303ef9c5732011fdb864adfbf3becf844",
+      "size": 650
+    },
+    {
+      "path": "agent/scripts/bootstrap-macos.sh",
+      "sha256": "0b0cb373aa16e74c0c05e27ac7a891a515461a3b89e3199d8d4dd31cbd0e2d9b",
+      "size": 1052
+    },
+    {
+      "path": "agent/scripts/build-native.mjs",
+      "sha256": "b502617303f23b1f70708541ea7efdba37f68e27ff9ba832c36923d1df25cc00",
+      "size": 1236
+    },
+    {
+      "path": "agent/scripts/check-native-build.mjs",
+      "sha256": "bd65181f7f3e57f5ad7cd383e581f1c0e388cfd0ba53d0380db5967ffab68fa4",
+      "size": 254
+    },
+    {
+      "path": "agent/scripts/check.mjs",
+      "sha256": "2f18bebc337e9a675fa02853413fdde258734af81bcbf3b11a6348fc53b55e76",
+      "size": 2048
+    },
+    {
+      "path": "agent/scripts/install-launchagent.sh",
+      "sha256": "a82f605f75251f3e6526ec83e79e148af385a1937db80663f2d4b7a15039f5b6",
+      "size": 2449
+    },
+    {
+      "path": "agent/scripts/install-tunnel-client.sh",
+      "sha256": "ee0f3e61645a086bf63d2a7bbf402d656b3961e7e5007577a81de1d852570498",
+      "size": 324
+    },
+    {
+      "path": "agent/scripts/install-tunnel-launchagent.sh",
+      "sha256": "804edf045ff52971cf9ebbeff8028d31f408585f7c07a7fd92fcbe061bd97139",
+      "size": 2309
+    },
+    {
+      "path": "agent/scripts/kill-switch-off.sh",
+      "sha256": "c584a3de8e5965da731d1286a0828389077e0280e634b716092c1b5ad3aa7dff",
+      "size": 126
+    },
+    {
+      "path": "agent/scripts/kill-switch-on.sh",
+      "sha256": "251828c714b81067940e8c8ae6473299050667b1d1fb6d640544a348f509147f",
+      "size": 202
+    },
+    {
+      "path": "agent/scripts/live-authorized-validation.mjs",
+      "sha256": "9241da38f6e0655909b02c946d200c449b9163b5d8b2253cc82728424925a35a",
+      "size": 4124
+    },
+    {
+      "path": "agent/scripts/live-background-validation.mjs",
+      "sha256": "38bd2c9914ee2a5a48533e0b507a2361508ad9412901145420f135637ccc55e4",
+      "size": 5371
+    },
+    {
+      "path": "agent/scripts/live-browser-extra.mjs",
+      "sha256": "2e9430a31039a39154e0526c2942d47e95aa7a39d499e7bfefbf1ce5fec2c7a3",
+      "size": 6822
+    },
+    {
+      "path": "agent/scripts/live-privileged-validation.mjs",
+      "sha256": "b85b02ffd77491b744da21fd09bc90704d2f6c8ae18e6184746aa929417a402f",
+      "size": 7327
+    },
+    {
+      "path": "agent/scripts/live-settings-validation.mjs",
+      "sha256": "05b07dc033bdcfd9cb372f1c62c3b452cc0754eff833d3bf9a6adebad44e3cbe",
+      "size": 1459
+    },
+    {
+      "path": "agent/scripts/live-tunnel-api-validation.mjs",
+      "sha256": "c92c5e146fa31ae91364af3845362acc036f107806ec5ec9c002a73b87cb4aa3",
+      "size": 2575
+    },
+    {
+      "path": "agent/scripts/live-ui-validation.mjs",
+      "sha256": "cde5d6b5782dfbb61f8fa8cd28bf90f5b6a5ed285f465731aa09cac8a83b1af3",
+      "size": 1164
+    },
+    {
+      "path": "agent/scripts/live-validation.mjs",
+      "sha256": "532ff6292d3487d93faa0db321460e47c479be45bbbbb9a45b3e3715635797ff",
+      "size": 6884
+    },
+    {
+      "path": "agent/scripts/mcp-auth-header.mjs",
+      "sha256": "6f0512fdf2b28e287247a5c493c815a7004c0defabb0325ded3db6c6dc177538",
+      "size": 229
+    },
+    {
+      "path": "agent/scripts/mcp-client.mjs",
+      "sha256": "b67815dad34418941fde73054502be10469f53785c1e2f02386f9a871a888f73",
+      "size": 1264
+    },
+    {
+      "path": "agent/scripts/mcp-loopback-proxy.mjs",
+      "sha256": "a048d3e61fb6d62ce49dacdaa396291f316453ff564b7295ff1bee4f440b00ca",
+      "size": 2327
+    },
+    {
+      "path": "agent/scripts/provision-mcp-auth.mjs",
+      "sha256": "c7b06bd598ef4df69622e7b60ca1689b1f673575323d8f53cdc377d4f27cd589",
+      "size": 592
+    },
+    {
+      "path": "agent/scripts/run-openai-tunnel.sh",
+      "sha256": "436816dd072f14eb3b5485b1aadb218f08c2aed9542a44ab90ac74d305d9f7d9",
+      "size": 3069
+    },
+    {
+      "path": "agent/scripts/self-test.mjs",
+      "sha256": "b798375b7530a1d41b1192dd35fd3b757192f497d3f94c9c445045e1d97529b5",
+      "size": 2468
+    },
+    {
+      "path": "agent/scripts/set-tunnel-id.sh",
+      "sha256": "14d3d5ab92c8295fdeb1517fee96fbfcb5377bff8dc74bbda74be4126b837874",
+      "size": 455
+    },
+    {
+      "path": "agent/scripts/store-tunnel-key.sh",
+      "sha256": "099fc037eff2e6f86bfa6c83806e37bda954679b9517685bce98a8a95e75cf25",
+      "size": 525
+    },
+    {
+      "path": "agent/scripts/store-tunnel-key.swift",
+      "sha256": "0024a1c42b6f5ee62f985f6adda809d2c93d3034c4ed203aa4ba494422d762db",
+      "size": 2081
+    },
+    {
+      "path": "agent/scripts/tunnel-mcp-stdio.sh",
+      "sha256": "ea5854700593f5e0de5b4450bfc117045a930d1af9991d664ebafb23a0ea37d7",
+      "size": 312
+    },
+    {
+      "path": "agent/scripts/tunnel-single-instance.py",
+      "sha256": "e317c692ee232cb0525999b2f1520d5018205ba627f30ae0e764826df094fcb0",
+      "size": 1037
+    },
+    {
+      "path": "agent/scripts/uninstall-launchagent.sh",
+      "sha256": "29505035504d23951f2f7cd22267393539dcb2f259d4d4c3b01424139f9191fb",
+      "size": 282
+    },
+    {
+      "path": "agent/scripts/validation-keychain.mjs",
+      "sha256": "fda825f65bdb4ae4da865b7b6d08f9326b21fb368a0071385f81dbc93667b215",
+      "size": 613
+    },
+    {
+      "path": "agent/scripts/validation-result.mjs",
+      "sha256": "3e7f5ab3ffcbe5b2bbc855c032dcd536b39d1ae53fa0d356f5ad5b30225e3b3c",
+      "size": 98
+    },
+    {
+      "path": "agent/scripts/validation-web-fixture.mjs",
+      "sha256": "57e8e219832e255052ffc5bef10b0ba37c5736ab4a96deaf16e67cd63b4380a3",
+      "size": 3976
+    },
+    {
+      "path": "agent/src/approval-store.mjs",
+      "sha256": "10c8c2b5f08793bc09a616f40430364e3aafc5409756741db17e85b9128bfce8",
+      "size": 7461
+    },
+    {
+      "path": "agent/src/audit.mjs",
+      "sha256": "2c486d6720de2d11b2c9ad57703635bbd92ce4f45e9081c665417b428a90a34d",
+      "size": 4457
+    },
+    {
+      "path": "agent/src/config.mjs",
+      "sha256": "adda04a7e8c5d183a2cf3055ac956b213c9d611a8ff84a86b74faf47ea11f997",
+      "size": 6631
+    },
+    {
+      "path": "agent/src/download-manager.mjs",
+      "sha256": "7477a4787acd59d3846984085d42d9179ff38fdaef914293459eb47512966e7e",
+      "size": 11449
+    },
+    {
+      "path": "agent/src/env.mjs",
+      "sha256": "360cee0070debe540b438c9eec0151b9c19806368024cf1069ee64411eb986f0",
+      "size": 682
+    },
+    {
+      "path": "agent/src/errors.mjs",
+      "sha256": "f22b91263c2ad2f5cd86e296ea9f7b4b2947289be4f49ab942e0f9c0db94d803",
+      "size": 403
+    },
+    {
+      "path": "agent/src/factory.mjs",
+      "sha256": "58e3dd3de9b019ef44aec787a09a066fdbf0d60ff68883c678f3a02e58903f90",
+      "size": 340
+    },
+    {
+      "path": "agent/src/http-health.mjs",
+      "sha256": "828f1eed7ef838cdb1be33c5f639feb4a49e7a1fb6cec4bc2ae2983c14050121",
+      "size": 456
+    },
+    {
+      "path": "agent/src/http-oauth-discovery.mjs",
+      "sha256": "b336b5eca6f0a5e3276cb15638cb066b525ca5e03efe80465959de733c771b08",
+      "size": 700
+    },
+    {
+      "path": "agent/src/idempotency.mjs",
+      "sha256": "602bcd52d5b01f2f3ae5028d86402d48b68d907a9d329b9040704d16c9818174",
+      "size": 6515
+    },
+    {
+      "path": "agent/src/mcp-auth.mjs",
+      "sha256": "47576a377532ad1c6ceec2e4cc76fe73bc5ae044ac4b05d6c753810969c54ec1",
+      "size": 476
+    },
+    {
+      "path": "agent/src/mcp-server.mjs",
+      "sha256": "aa0b78e27ef4339f3f1006aeba065c8704ee01d430ff83b04477989cb43571a4",
+      "size": 2470
+    },
+    {
+      "path": "agent/src/native-build-state.mjs",
+      "sha256": "8a60c3a2fa9a328481e1cd2ca967092a02e57010db1b1144147667d499c119b1",
+      "size": 1033
+    },
+    {
+      "path": "agent/src/native-ui.mjs",
+      "sha256": "2519f1235d14e534b9a21522d25e37a2107e42eeb79775ced66bce1a43ae71d0",
+      "size": 1426
+    },
+    {
+      "path": "agent/src/path-policy.mjs",
+      "sha256": "1f966c73bc105cb8c5c92c9bc1fc77a4fb619c03c4fbfe4b8b1111feb55771f5",
+      "size": 2761
+    },
+    {
+      "path": "agent/src/policy.mjs",
+      "sha256": "aa9df7befec217d389a7df03de33557106c1e6e3241718bbe1da6d92e257e716",
+      "size": 16009
+    },
+    {
+      "path": "agent/src/process-manager.mjs",
+      "sha256": "1eecbc3dbe60e61fe39820d1962b2e12f4300142be194fed9af3e8e4395e7f51",
+      "size": 7626
+    },
+    {
+      "path": "agent/src/registry.mjs",
+      "sha256": "7cb0d69fa2d39d546053340321da946dc4dda481e2e9f3c1289135e9552eebae",
+      "size": 48523
+    },
+    {
+      "path": "agent/src/remote/session-manager.mjs",
+      "sha256": "436cea322a7ae09437edf794b7ef955ac3e483dc3e5ea1a7e3f6bd263fe98bf2",
+      "size": 9247
+    },
+    {
+      "path": "agent/src/runtime.mjs",
+      "sha256": "afb92bd48d3e2c6fdafa28f402e9dd7ea86f18dcb11f190542e4c1ff17498173",
+      "size": 5735
+    },
+    {
+      "path": "agent/src/tools/app-management.mjs",
+      "sha256": "ba01f377ed3a0ba91d233d41250c0c3e7d285999696bdacdc3d8c0fa401a45af",
+      "size": 15451
+    },
+    {
+      "path": "agent/src/tools/automation.mjs",
+      "sha256": "4100d805c7d71fc274897a988ddaef7394544aab7e3c8bb93c9fa274f5e67ef9",
+      "size": 1376
+    },
+    {
+      "path": "agent/src/tools/browser.mjs",
+      "sha256": "e46192cb2ec2141ba04615fa91297535343e299a5060b63585c4cf9c7d680633",
+      "size": 7695
+    },
+    {
+      "path": "agent/src/tools/credentials.mjs",
+      "sha256": "93d3d6b75dc7c3129f437297d2537e7d0af255adb1c58b6054fc820840fc5ab7",
+      "size": 504
+    },
+    {
+      "path": "agent/src/tools/downloads.mjs",
+      "sha256": "43ab4260eb8d40dc9dceea2e95550ddf729adacf4c8df1938a1d8d9bb13d3945",
+      "size": 335
+    },
+    {
+      "path": "agent/src/tools/facetime.mjs",
+      "sha256": "1cbe31f4865e9ddb75b0a438956e4d0f9599eea14aac9db27032d8301769646e",
+      "size": 5011
+    },
+    {
+      "path": "agent/src/tools/filesystem.mjs",
+      "sha256": "832b159415e4c60a77b52e6b30f0d347b1c2341e7917503b79bcfd0168773f87",
+      "size": 12060
+    },
+    {
+      "path": "agent/src/tools/git.mjs",
+      "sha256": "23ec073be00a90d49d2f945ff8096811d2ebd9f57852cb526f78ea4eae71c797",
+      "size": 2374
+    },
+    {
+      "path": "agent/src/tools/mac.mjs",
+      "sha256": "e984bbfe5c06d5a7a2ccc19e1ebd5376aa265f29ef4c6d762a4231496406c706",
+      "size": 7892
+    },
+    {
+      "path": "agent/src/tools/mail.mjs",
+      "sha256": "a507f761cccf70cd3d44baf836d85904d2d3f097e398305b016ad84cc502ed3f",
+      "size": 2692
+    },
+    {
+      "path": "agent/src/tools/process.mjs",
+      "sha256": "24247329913656fb08b4a232245f5164a8446793af3a452e0750534350f4ac45",
+      "size": 2060
+    },
+    {
+      "path": "agent/src/tools/shell.mjs",
+      "sha256": "2cf5c29fac8494353c0800544c2a49654b71249313908a439a1c16848a541f74",
+      "size": 601
+    },
+    {
+      "path": "agent/src/tools/system-extended.mjs",
+      "sha256": "03e562504e16cce1665642d4e460cf2ab7d724e55fc62dd610ac833bc8b5d54c",
+      "size": 6606
+    },
+    {
+      "path": "agent/src/tools/system.mjs",
+      "sha256": "72585c6b51282c59babc17007bf6071a5e885072fab43b3a2bfba4289856c9fa",
+      "size": 2451
+    },
+    {
+      "path": "agent/src/tools/terminal.mjs",
+      "sha256": "76351d0e6efad35c746849ed4bb489282c3862706fcf2c894e8ea5fd0270603d",
+      "size": 3266
+    },
+    {
+      "path": "agent/src/utils.mjs",
+      "sha256": "812184f497beed855f2ebae43e1008525d28a250988631b1aaa2785a124ce17b",
+      "size": 1711
+    },
+    {
+      "path": "agent/src/zip-validation.mjs",
+      "sha256": "7950058631428c3827a41c373bc5d06332df9227807658f6417a00853cecbd6d",
+      "size": 1208
+    },
+    {
+      "path": "agent/tests/adversarial-local.test.mjs",
+      "sha256": "09f955f4e00123d10accea3ddbd25bbc288972c577c9eb4074b4035bb1f1b7b9",
+      "size": 6123
+    },
+    {
+      "path": "agent/tests/audit.test.mjs",
+      "sha256": "e62d7516df2e30cbaf06045373cd4b79e95f25b5e32cca12c3f64114bc120138",
+      "size": 1504
+    },
+    {
+      "path": "agent/tests/browser-fixture.test.mjs",
+      "sha256": "4a3cf19d2824f76100fbdccc04f0ae33e6649b0612103534b5d7c0241785e493",
+      "size": 1509
+    },
+    {
+      "path": "agent/tests/facetime.test.mjs",
+      "sha256": "53164ea8a94e8852aa5c1202c4468969811504ffe009f97d62ad46a9b2044f60",
+      "size": 3179
+    },
+    {
+      "path": "agent/tests/full-laptop.test.mjs",
+      "sha256": "b12cf6f790680df102cd4bba3f3446b3a6de7ade1a96f28e418b6529a9c1ecfe",
+      "size": 4410
+    },
+    {
+      "path": "agent/tests/git.test.mjs",
+      "sha256": "936da29995f694ec4097a65ff0db28aba6fe8b798348bfc63fbaac793fb24d46",
+      "size": 2094
+    },
+    {
+      "path": "agent/tests/helpers.mjs",
+      "sha256": "c185862d0b1e0bc34f1387edbf25fb12d72f3eeeddc7e81e970eb5eceb170243",
+      "size": 1924
+    },
+    {
+      "path": "agent/tests/http-oauth-discovery.test.mjs",
+      "sha256": "e76499326e51995532539344db77b3091330064a92cc48388d0571dc9b8612fc",
+      "size": 2603
+    },
+    {
+      "path": "agent/tests/idempotency.test.mjs",
+      "sha256": "204f8d2c36324fe2f66458b5beab1472fcde89db27c09e705ee25b7886ccc495",
+      "size": 2379
+    },
+    {
+      "path": "agent/tests/installed-regressions.test.mjs",
+      "sha256": "b330c146ea63e06e8dfdf1e3616f2d983f4e2421824e89fcfc064735a64ad7b7",
+      "size": 10236
+    },
+    {
+      "path": "agent/tests/operations-v04.test.mjs",
+      "sha256": "dfce40e753ba3b0e41112a539dc2cea042f12fd673b5882f352c79d1ba56c6e5",
+      "size": 3992
+    },
+    {
+      "path": "agent/tests/path-policy.test.mjs",
+      "sha256": "e1ff89d8d3c22a633e12db675ec17da3e93c181dc3efb069b840f4f52eeea043",
+      "size": 1176
+    },
+    {
+      "path": "agent/tests/policy.test.mjs",
+      "sha256": "0ac7e7890eadb5543df96218185cdc59e0a210ed01232ff16c6f101ade3b1f8b",
+      "size": 3048
+    },
+    {
+      "path": "agent/tests/remote-session.test.mjs",
+      "sha256": "8b5098d7213e1ce7e4a39248af3eac1ca695a2fe8634b685f8794899d742cb3d",
+      "size": 5220
+    },
+    {
+      "path": "agent/tests/runtime.test.mjs",
+      "sha256": "486fa159e9cda4ff4e51d52d5ad346b6005ba300c90780e0eba6a36c9eace1ad",
+      "size": 3100
+    },
+    {
+      "path": "agent/tests/tunnel.test.mjs",
+      "sha256": "67b05ac0f4c5df218ca00c747ab4f23a086136e2bb45e1f6f25cc0bc5d953bb8",
+      "size": 8115
+    }
+  ],
+  "consistentCapture": true
+}

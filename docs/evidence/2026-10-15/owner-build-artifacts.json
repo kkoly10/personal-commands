@@ -1,0 +1,27 @@
+{
+  "copiedAt": "2026-10-16T00:08:32.591Z",
+  "source": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsOwnerIntegration-20261015/agent/bin",
+  "copied": [
+    {
+      "name": "komlan-ax",
+      "sha256": "e3765a3d66865ba8aae8947b99ff9abcca4fef2ddc29b77b20b66aa4687c52a0",
+      "bytes": 164032
+    },
+    {
+      "name": "komlan-owner-trust",
+      "sha256": "7a817fc0082685a1ab039924d7a5b338def8171176a03890e60d083ea7ba2c69",
+      "bytes": 141792
+    },
+    {
+      "name": "native-build.json",
+      "sha256": "6dc4e8207ec9c389c1d21594e06d2b4391802cefb2ba6e5537123448aecb6c71",
+      "bytes": 165
+    },
+    {
+      "name": "owner-trust-build.json",
+      "sha256": "beb97db09877a7394859950311210eae898cfb62df2c5bf19b702c4dffd7d063",
+      "bytes": 177
+    }
+  ],
+  "note": "Existing binaries copied only for isolated reproducibility. No owner enrollment, live restart or permission change."
+}

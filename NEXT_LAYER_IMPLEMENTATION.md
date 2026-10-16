@@ -1,96 +1,21 @@
-# Personal Commands — Next Layer Implementation
+# Personal Commands — Next Implementation Layer
 
-## Decision
+The next layer is **foundation repair, legitimate low-friction owner activation and the original full-stack cloud gate**, not a new commercial product build or a full remote-desktop UI rewrite.
 
-The next major layer is **v0.5 Human Remote Foundation**.
+Read [roadmap realignment](docs/ROADMAP-REALIGNMENT-2026-10-15.md), [quality findings](docs/FOUNDATIONAL-QUALITY-REVIEW-2026-10-15.md) and [status](docs/ROADMAP-STATUS.json) first. The old v0.5-only order is preserved [here](docs/roadmap-history/2026-10-15/NEXT_LAYER_IMPLEMENTATION.md).
 
-Do not provision commercial cloud infrastructure yet. First prove the complete human-control loop locally on the real Mac:
+## Immediate sequence
 
-```
-Mac screen -> browser viewer -> human input -> Mac
-```
+1. Preserve and checkpoint the owner WIP and multi-client branch separately; integrate into a declared candidate without overwriting files.
+2. Repair F08/F09 privacy lifecycle failures; test local/remote transitions, pending results, expiry, reconnect and explicit handback.
+3. Repair owner classification, standing rules, recipient accounting, secret-output and retry/history defects. Keep routine personal operations low-friction.
+4. Wire legitimate owner authentication, verified targets and exceptional approval routes; prove enable/revoke/persistence on the Mac only after candidate tests pass and activation is authorized.
+5. Resume original FS-0 through FS-9: local code/terminal/Git, Vercel Development, Supabase test project, secrets, browser administration, failures and flagship cleanup.
+6. Complete minimum task-lifetime concurrency before real simultaneous clients; then durable no-AI jobs and original remote/PWA experience.
 
-The existing v0.4 agent remains the control/automation core. v0.5 adds a human remote-control surface beside MCP rather than making remote viewing an AI-only feature.
+Do not mark unknown targets allowed simply to turn the benchmark green. Resolve the target/account and apply standing owner authorization. Do not impose a full enterprise policy build as a prerequisite to personal use.
 
-## Version sequence
-
-### v0.4 — Whole-Mac agent
-Status: current implementation / live Mac validation by Codex.
-
-Core:
-- filesystem
-- Git
-- terminal/processes
-- Safari/Chrome
-- Mail
-- Settings
-- Keychain-backed credential fill
-- downloads/app management
-- macOS Accessibility/UI control
-- MCP
-- kill switch / audit / policy
-
-### v0.5 — Human Remote Foundation
-No external cloud dependency.
-
-Build:
-- native macOS screen-capture helper
-- display/window discovery
-- local browser viewer
-- low-latency frame transport abstraction
-- pointer / scroll / keyboard input
-- session controller / takeover rules
-- Private Human mode
-- local one-time pairing token
-- connection health / reconnect
-- local-only audit metadata
-
-Goal:
-> From another device on the same LAN, view and control the Mac reliably without exposing the session to AI.
-
-### v0.6 — Secure Personal Remote
-Use a private network first (Tailscale recommended for development) before building our own public control plane.
-
-Goal:
-> Control the Mac from an iPhone over cellular with no router configuration.
-
-### v0.7 — Personal Commands Cloud
-Build the commercial-grade connection layer:
-- device registration
-- presence
-- session signaling
-- ephemeral viewer tokens
-- WebRTC ICE
-- STUN
-- TURN fallback
-- device revocation
-
-The cloud is a **thin control plane**. It must not store screen video by default.
-
-### v0.8 — Human + AI Collaboration
-Add:
-- AI watches a human session only when explicitly allowed
-- human can pause/preempt AI
-- AI can request takeover
-- human can hand work back to AI
-- AI access can be revoked without terminating the human session
-
-### v1.0 — Personal Commands
-Human remote control + optional AI + automation as separate clients of the same computer agent.
-
-## v0.5 implementation rule
-
-Separate the capture source from the transport from day one:
-
-```
-ScreenCaptureKit -> FrameSource -> Transport -> Viewer
-```
-
-The first LAN build may use a simple framed-JPEG/WebSocket transport to accelerate real-device validation. The interfaces must allow the transport to be replaced by WebRTC without rewriting capture or input.
-
-Do not couple the product to a particular AI provider or to MCP.
-
-## Definition of done for v0.5
+## Deferred but retained v0.5 definition of done
 
 - Another browser on the same LAN can connect using a short-lived pairing token.
 - Viewer shows a selected Mac display with acceptable interactive latency.
@@ -104,7 +29,6 @@ Do not couple the product to a particular AI provider or to MCP.
 - Kill switch immediately stops remote input and capture.
 - Post-implementation adversarial review is completed and regression tests cover reproduced failures.
 
-
 ## v0.5 security/reliability corrections from architecture adversarial pass
 
 - No plaintext remote desktop session is acceptable, even on LAN. Use HTTPS/WSS with a development certificate or another encrypted private-network path. If secure transport is not established, remote view does not start.
@@ -116,3 +40,5 @@ Do not couple the product to a particular AI provider or to MCP.
 - Private Human transition is a barrier: revoke AI capabilities, invalidate queued AI input, close AI screen/AX streams, and prevent in-flight responses from exposing new private-session data.
 - Input/frame queues must be bounded with rate limits/backpressure.
 - ScreenCaptureKit display metadata must include macOS global origin, point size, pixel size, scale factor, and rotation so Retina/multi-monitor/negative-origin layouts map correctly.
+
+The full preserved capture/transport/input design remains in [Human Remote Architecture](docs/HUMAN_REMOTE_ARCHITECTURE.md). Capture source and transport stay independent. The new multi-client and deterministic slices are partial, not replacements for these commitments.

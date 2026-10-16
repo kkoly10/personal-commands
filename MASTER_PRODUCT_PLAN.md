@@ -1,217 +1,47 @@
 # Personal Commands — Master Product Plan
 
+## Current authority
+
+**Personal-first; evidence-gated; AI optional.** Follow [current execution gates](docs/ROADMAP-REALIGNMENT-2026-10-15.md) and the [status ledger](docs/ROADMAP-STATUS.json), not chronological version headings as a to-do queue. Original requirements are retained in [traceability](docs/ROADMAP-TRACEABILITY.json) and the [complete prior master plan](docs/roadmap-history/2026-10-15/MASTER_PRODUCT_PLAN.md).
+
 ## North star
 
-Personal Commands is a local-first remote-computing platform that lets a user access and control their own computers in three independent ways:
+One local computer service supports human remote control, optional AI clients and deterministic automation. The personal agent must become useful enough for Komlan to choose it for real work before commercialization. Build neither one privileged daemon per plugin nor an AI dependency into ordinary email/download commands.
 
-1. **Human Remote** — private screen, keyboard, mouse, files and terminal with no AI required.
-2. **AI Control** — optional MCP / agent access when the user chooses.
-3. **Automation** — local or scheduled workflows that do not require conversational AI.
+## Personal policy
 
-AI is an optional client of Personal Commands, not a dependency of the product.
+Persistent owner-authenticated Full / Trusted Owner, no mandatory timeout, low approval friction. Routine work follows standing owner permission. Exceptional/high-impact changes may ask; catastrophic operations, secret disclosure and provider-owned human verification remain block/handoff cases. Private Human and stop override the profile. Broad host execution is not a security sandbox.
 
-## Core promise
+## Current release reality
 
-> Your computer, accessible anywhere — by you, by automation, or by AI when you choose.
+Stable Mac service remains Developer mode. Native owner work is a separate WIP; multi-client coordination is a committed prototype. Independent suites are green, but privacy/security probes identify release blockers. No installed combined release, PWA, real two-provider coordination or cloud-wide completion is claimed.
 
-## Product modes
+## Delivery order
 
-### PRIVATE_HUMAN
-Human-only remote access. AI and automation are denied screen, Accessibility, files, terminal, browser/apps, clipboard and input for the private session.
+| Gate | Focus |
+| --- | --- |
+| G0 | Evidence and source reconciliation |
+| G1 | Personal privacy, owner control and safe Full activation |
+| G2 | Original full-stack benchmark FS-0 through FS-9 |
+| G3 | Safe concurrency and AI-independent personal workflows |
+| G4 | Original personal remote experience and remaining integrations |
+| G5 | Personal Assistant 1.0 qualification |
+| G6 | Conditional commercialization |
+| G7 | Deferred platform expansion |
 
-### HUMAN_WITH_AI
-Human owns control. AI can be granted explicit scopes for observation or assistance.
+## Preserved component/version targets
 
-### AI_AGENT
-AI controls approved surfaces while a human may observe and take over.
+| Legacy target | Retained scope | Current placement |
+| --- | --- | --- |
+| v0.4 Whole-Mac agent | Files, Git, terminal, browser, apps, credentials, audit and recovery | Existing foundation; revalidate G1/G2 |
+| v0.5 Human remote foundation | Continuous capture, display metadata, input, encrypted viewer, pairing, privacy and takeover | G4; safety pieces brought forward into G1/G3 |
+| v0.6 Secure personal remote | Private network, iPhone cellular, reconnect, PWA, telemetry, file transfer | G4 |
+| v0.7 Thin cloud | Device/account identity, presence, signaling, P2P, TURN and revocation | Personal fallback independently tracked; commercial control plane G6 |
+| v0.8 Collaboration | Observe/control scopes, leases, takeover/handback, privacy barrier and active-controller indicator | Minimum G1/G3; complete experience G4 |
+| v0.9 Productization | Signed installer/update, permission health, recovery, logs and devices | Personal recovery G1; broad onboarding G6 |
+| v1.0 release | Human remote, optional AI, workflows, PWA, files/terminal, history and privacy | Requires personal qualification G5 before commercial priority |
+| Later expansion | Windows, conditional native iOS/iPadOS, optional local AI and self-hosted/enterprise | G6/G7; not deleted |
 
-### SHARED_CONTROL
-Human and AI are connected, but only one input owner is active at a time. Human takeover always wins.
+AI-independent schedules/event triggers remain a real backlog item; two dispatcher templates do not complete the automation engine. No frame recording by default. No public remote-control rollout before local safety, no paid pilot before useful personal operation and external review, and no FileVault/OS-login bypass.
 
-## Architecture
-
-```
-                        Personal Commands
-                                |
-              +-----------------+-----------------+
-              |                 |                 |
-         Human Remote        AI / MCP        Automation
-              |                 |                 |
-              +-----------------+-----------------+
-                                |
-                         Local Mac Agent
-                                |
-       +-------------+----------+----------+-------------+
-       |             |                     |             |
-     Files        Terminal              Browser/Apps    Screen
-                                                     Native Helper
-```
-
-### Local agent
-Node-based policy/orchestration layer:
-- files
-- Git
-- terminal/processes
-- browsers
-- Mail
-- Settings
-- credentials
-- downloads
-- app updates
-- audit
-- session control
-- MCP
-
-### Native helper
-Swift/macOS-native layer:
-- ScreenCaptureKit
-- display/window discovery
-- pointer/keyboard/scroll injection
-- Accessibility status
-- local IPC
-- future audio capture
-
-### Human viewer
-Responsive browser client first:
-- live desktop
-- keyboard/mouse/touch
-- session mode
-- control ownership
-- reconnect
-- file/terminal surfaces later
-- PWA after browser behavior is validated
-
-### Cloud control plane
-Thin cloud layer only after local remote control works:
-- account/device identity
-- presence
-- session authorization
-- WebRTC signaling
-- STUN/TURN credentials
-- revocation
-- push notifications
-
-The cloud does not record or inspect screen media by default.
-
-## Version plan
-
-### v0.4 — Whole-Mac Agent
-Current live validation.
-
-### v0.5 — Human Remote Foundation
-LAN-only, encrypted:
-- Swift ScreenCaptureKit helper
-- local viewer
-- pointer/keyboard/scroll
-- display mapping
-- one-time pairing
-- session/control leases
-- PRIVATE_HUMAN enforcement
-- kill-switch integration
-
-### v0.6 — Secure Personal Remote
-Use private networking first:
-- Tailscale remote test
-- iPhone over cellular
-- reconnect/background behavior
-- PWA installability
-- performance telemetry
-- private file transfer
-
-### v0.7 — Personal Commands Cloud
-Replace Tailscale requirement for normal users:
-- account/device registration
-- device presence
-- WebRTC signaling
-- direct P2P preference
-- TURN fallback
-- ephemeral viewer tokens
-- device/session revoke
-
-### v0.8 — Human + AI Collaboration
-- AI observe scope
-- AI control lease
-- human takeover
-- hand back to AI
-- AI request assistance
-- privacy barrier transitions
-- active controller indicator
-
-### v0.9 — Productization
-- signed/notarized Mac installer
-- auto-update system
-- onboarding wizard
-- permissions health
-- crash recovery
-- structured logs
-- device management UI
-- pricing/plan enforcement only if commercial testing begins
-
-### v1.0 — Personal Commands
-Release candidate:
-- human remote
-- optional AI
-- automation
-- PWA/web viewer
-- remote files
-- remote terminal
-- session history
-- device list
-- privacy modes
-- secure cloud connection
-
-## Post-v1 platform expansion
-
-### Windows agent
-- screen capture
-- input
-- process/files/browser
-- installer/update
-- Windows credential vault
-
-### Native iOS/iPadOS viewer
-Build only if PWA limitations materially harm real use.
-
-### Local AI
-Optional local model for private workflows:
-- local file summarization
-- routine computer tasks
-- basic screen reasoning
-- no mandatory cloud AI
-
-### Automation engine
-- schedules
-- event triggers
-- local workflows
-- condition watches
-- user-defined actions
-
-### Enterprise/self-hosted
-Only after personal/SMB product-market evidence:
-- self-hosted signaling/TURN
-- organizations
-- RBAC
-- SSO
-- audit exports
-- compliance controls
-
-## Product principles
-
-1. AI optional.
-2. Local-first authority.
-3. Human takeover always wins.
-4. Privacy mode is technical enforcement, not a UI promise.
-5. Semantic control before blind mouse automation.
-6. Direct P2P media before relay.
-7. Cloud as control plane, not surveillance plane.
-8. No silent recording.
-9. Build for personal use first; commercial infrastructure follows evidence.
-10. Every implementation round gets a post-build adversarial pass.
-
-## Hard stop gates
-
-- No public cloud remote-control rollout until v0.5 local control is reliable.
-- No paid commercialization until installer/update/recovery are dependable.
-- No "private" marketing claim unless PRIVATE_HUMAN is verified at the agent boundary.
-- No enterprise claims before security and operational controls are independently reviewed.
-- No native mobile app until PWA/browser limitations are measured in real use.
+Run the [serial adversarial protocol](docs/SERIAL-ADVERSARIAL-REVIEW-PROTOCOL.md) after every meaningful change and update evidence and scope records before marking it done.

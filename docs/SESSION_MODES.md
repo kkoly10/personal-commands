@@ -1,5 +1,7 @@
 # Session Modes and Control Leases
 
+> **Roadmap authority — 2026-10-15:** Desired contracts below are not fully implemented. Session expiry currently clears the remote privacy barrier (F08), and local marker activation does not fence in-flight results (F09). See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
+
 Session mode is an enforcement primitive, not just a UI label.
 
 ## PRIVATE_HUMAN
@@ -108,3 +110,7 @@ The control arbiter tracks keys/buttons currently held by each controller.
 On lease revocation or disconnect, it must issue releases before another controller receives the lease.
 
 This is required for modifier keys such as Command/Control/Option/Shift and for drag operations.
+
+## Lifecycle and actor correction
+
+Privacy is independent of transport/session TTL and persists until explicit authorized handback. Human identity, AI-client identity and automation identity must be authenticated separately from the authorization profile. Direct human requests remain possible in Private Human; AI and unattended automation remain blocked. Current deterministic dispatch still enters an AI-only gate (F10); do not declare that human path delivered.
