@@ -76,7 +76,8 @@
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
         "docs/evidence/2026-10-16/simple-control-installed-verified.json",
-        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md"
+        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
+        "docs/evidence/2026-10-16/branding-live-verification.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1552,7 +1553,8 @@
         "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
         "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
         "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json",
-        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md"
+        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
+        "docs/evidence/2026-10-16/branding-live-verification.json"
       ],
       "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
       "architectureContracts": [
@@ -1732,7 +1734,8 @@
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
         "docs/evidence/2026-10-16/simple-control-installed-verified.json",
-        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md"
+        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
+        "docs/evidence/2026-10-16/branding-live-verification.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1788,7 +1791,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md"
+        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
+        "docs/evidence/2026-10-16/branding-live-verification.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1955,12 +1959,11 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "971b03489a1fcbff1382652fcf7646e715fd5d8b",
-    "mode": "developer",
-    "authorizationBasis": "restricted",
-    "ownerTrustActive": false,
-    "installation": "LIVE_VERIFIED",
-    "ownerConsent": "USER_OPT_IN_PENDING",
-    "evidence": "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+    "sourceCommit": "ef0dd3dc7d813a257c3edab2be5eaab1a12ea798",
+    "mode": "full",
+    "ownerTrustActive": true,
+    "authorizationBasis": "local_user_consent",
+    "installation": "BRANDED_RELEASE_LIVE_VERIFIED",
+    "evidence": "docs/evidence/2026-10-16/branding-live-verification.json"
   }
 }

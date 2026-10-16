@@ -75,3 +75,7 @@ Do not spend heavily on branding until:
 2. human remote + AI handoff proves differentiated;
 3. trademark/domain clearance is completed;
 4. a paid pilot validates the concept.
+
+## Approved brand tokens for website and PWA
+
+The owner-approved second PC monogram and light/dark design-system tokens are maintained in brand/. The canonical website theme source is brand/tokens/brand.tokens.json, exported as brand/tokens/theme.css and brand/tokens/brand.ts. Use brand/assets/svg/ for lockups and brand/assets/png/ for app and favicon icons. The Mac app is branded and verified in installed release ef0dd3d; public OpenAI directory branding still requires developer identity verification. See docs/BRANDING-IMPLEMENTATION-2026-10-16.md.

@@ -45,3 +45,9 @@ Installed acceptance requires: verified current release SHA; user's existing Ful
 ## Product constraints
 
 Preserve personal-first utility. This visual milestone does not add enterprise authorization, subscription onboarding, unnecessary approval prompts, a commercial cloud or a website build. Continue feature roadmap and original full-stack benchmarks once asset rollout is verified. The logo system is shared groundwork for commercial growth, not a reason to delay personal capabilities.
+
+## Live installation result
+
+On October 16, the Mac switched to versioned release `ef0dd3d` and passed three authenticated health confirmations. The owner-selected **Full Control remained active** (authorization basis `local_user_consent`). The branded native control window opened from the new stable `~/Applications/Personal Commands.app`, which is Dock-pinnable across versioned updates. Accessibility confirmed its image and **Full Control is enabled** status. Existing release/rollback state was preserved. No cloud deployment or email was sent.
+
+The Mac/GitHub push was attempted through Personal Commands and rejected with `EXTERNAL_TARGET_UNVERIFIED`. We did not bypass that denial. The branch and branding are committed locally, **not confirmed on GitHub**. The OpenAI Platform plugin page requires verified developer identity before ZIP upload/review; this is also **not published**. The validated ZIP and light/dark icons are ready locally. See [live verification evidence](evidence/2026-10-16/branding-live-verification.json).

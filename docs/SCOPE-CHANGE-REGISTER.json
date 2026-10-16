@@ -94,7 +94,7 @@
         "COMM-02"
       ],
       "displaces": [],
-      "status": "LIVE_PERSONAL_FULL_CONFIRMED_2026_10_16",
+      "status": "LIVE_FULL_VERIFIED_OWNER_SELECTED",
       "acceptance": "Verified local control panel, one-click Full/Restricted, persistence across restart, privacy/stop override, no password/paid team/provisioning, audited live mode and user understanding of broad host permissions.",
       "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
       "liveEvidence": "docs/evidence/2026-10-16/simple-control-installed-verified.json"
@@ -110,7 +110,7 @@
         "FS-7"
       ],
       "displaces": [],
-      "status": "AI_OPEN_CONTROL_WINDOW_LIVE_VERIFIED_2026_10_16",
+      "status": "LIVE_AI_OPEN_CONTROL_VERIFIED",
       "acceptance": "app.open and app.open_path launch verified installed control app through connected agent; human-only consent, privacy/kill, protected roots pass regression.",
       "report": "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
       "latestEvidence": "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json"
@@ -127,9 +127,12 @@
         "COMM-04"
       ],
       "displaces": [],
-      "status": "SOURCE_READY_MAC_ROLLOUT_PENDING_OPENAI_IDENTITY_VERIFICATION",
+      "status": "MAC_BRANDED_INSTALLED_GITHUB_PUSH_DENIED_OPENAI_IDENTITY_PENDING",
       "acceptance": "Stable Dock-pinnable branded app + unchanged Full preference; 300 tests; shared light/dark tokens in GitHub; valid icon metadata; OpenAI plugin listing changed only after verified publisher action.",
-      "report": "docs/BRANDING-IMPLEMENTATION-2026-10-16.md"
+      "report": "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
+      "installedSourceCommit": "ef0dd3dc7d813a257c3edab2be5eaab1a12ea798",
+      "latestEvidence": "docs/evidence/2026-10-16/branding-live-verification.json",
+      "publicationState": "ZIP_READY_DIRECTORY_NOT_PUBLISHED"
     }
   ]
 }
