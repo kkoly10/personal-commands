@@ -74,7 +74,14 @@
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "GOV-01",
@@ -93,7 +100,11 @@
       "evidence": [
         "docs/evidence/2026-10-15/review-validation.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "CONN-01",
@@ -114,7 +125,14 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification."
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C2",
+        "C4",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "CONN-02",
@@ -131,7 +149,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C2",
+        "C4",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "CONN-03",
@@ -148,7 +173,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C2",
+        "C4",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "AUTH-01",
@@ -168,7 +200,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "AUTH-02",
@@ -189,7 +227,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "AUTH-03",
@@ -211,7 +255,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "AUTH-04",
@@ -233,7 +283,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "AUTH-05",
@@ -254,7 +310,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "AUTH-06",
@@ -275,7 +337,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "AUTH-07",
@@ -297,7 +365,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C3",
+        "C5",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "PRIV-01",
@@ -318,7 +392,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "PRIV-02",
@@ -340,7 +420,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "PRIV-03",
@@ -360,7 +446,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "SEC-01",
@@ -382,7 +474,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C3",
+        "C5",
+        "C6"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "SEC-02",
@@ -404,7 +502,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C3",
+        "C5",
+        "C6"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "FS-0",
@@ -424,7 +528,13 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification."
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C2",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "FS-1",
@@ -445,7 +555,14 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification."
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "FS-2",
@@ -466,7 +583,14 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification."
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "FS-3",
@@ -489,7 +613,14 @@
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification."
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "FS-4",
@@ -512,7 +643,15 @@
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification."
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "FS-5",
@@ -529,7 +668,15 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "FS-6",
@@ -551,7 +698,15 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "FS-7",
@@ -572,7 +727,15 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification."
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "FS-8",
@@ -592,7 +755,14 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification."
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "FS-9",
@@ -609,7 +779,15 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "MULTI-01",
@@ -627,7 +805,13 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "MULTI-02",
@@ -648,7 +832,14 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "MULTI-03",
@@ -669,7 +860,14 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "MULTI-04",
@@ -691,7 +889,14 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "MULTI-05",
@@ -708,7 +913,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "JOBS-01",
@@ -725,7 +937,13 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "JOBS-02",
@@ -747,7 +965,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "AUTO-01",
@@ -766,7 +990,14 @@
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "AUTO-02",
@@ -788,7 +1019,13 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "AUTO-03",
@@ -805,7 +1042,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "AUTO-04",
@@ -822,7 +1066,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "REMOTE-01",
@@ -839,7 +1090,16 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "REMOTE-02",
@@ -856,7 +1116,16 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "REMOTE-03",
@@ -878,7 +1147,16 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "REMOTE-04",
@@ -902,7 +1180,16 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "REMOTE-05",
@@ -919,7 +1206,16 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "REMOTE-06",
@@ -936,7 +1232,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C6",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "PERSONAL-01",
@@ -957,7 +1260,14 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification."
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "PERSONAL-02",
@@ -974,7 +1284,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "PERSONAL-03",
@@ -999,7 +1316,14 @@
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification."
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "PERSONAL-04",
@@ -1021,7 +1345,14 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification."
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C5",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "PERSONAL-05",
@@ -1038,7 +1369,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "PERSONAL-06",
@@ -1058,7 +1396,14 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
       ],
-      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification."
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C5",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "PERSONAL-07",
@@ -1075,7 +1420,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "DIAG-01",
@@ -1095,7 +1447,14 @@
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C2",
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "QA-01",
@@ -1112,7 +1471,11 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "COMM-01",
@@ -1134,7 +1497,14 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json"
       ],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "COMM-02",
@@ -1151,7 +1521,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C7",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "COMM-03",
@@ -1168,7 +1545,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C6",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "COMM-04",
@@ -1185,7 +1569,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C6",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "EXP-01",
@@ -1202,7 +1593,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     },
     {
       "id": "EXP-02",
@@ -1219,7 +1617,14 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [],
-      "existingLiveEvidence": "No live completion claim."
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
     }
   ],
   "invariants": {

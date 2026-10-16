@@ -326,3 +326,7 @@ Repair F08/F09 with targeted regressions first; then canonical policy/targets, c
 ## Final review verification
 
 After building the existing Accessibility helper only inside the isolated review worktree, the complete review suite passed **138/138** with zero failures, skips or cancellations. This includes the 11 new adversarial roadmap-integrity tests; all tunnel test files were included. Syntax/dependency-pin/native-build checks, filesystem/process self-test and roadmap integrity also passed. See [final verification evidence](evidence/2026-10-15/review-validation.json). These checks validate the review branch and old tests; the 10 newly reproduced runtime defects remain OPEN and were not included as passing acceptance claims. The separately captured owner suite remains 159/159, not a combined installed release.
+
+## Scope clarification: architecture fit
+
+This defect/evidence review was not a complete future-platform sign-off. See the [architecture fit supplement](ARCHITECTURE-ROADMAP-FIT-2026-10-15.md) for all-workstream dependency mapping, shared-boundary changes and three additional mocked compatibility observations. AF observations remain separate from F01–F16 and do not mark existing findings fixed.

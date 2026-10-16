@@ -119,3 +119,7 @@ Repair PRIV-01 and PRIV-02 first, with tests for session expiry, disconnect, loc
 ## Automated documentation gate
 
 Run npm run roadmap:check from agent/. Both existing CI jobs now include this check. It validates the preserved source inventory, workstream ownership, evidence links and 102 registered MCP tools plus two deterministic workflow templates. It cannot infer every internal semantic change; the serial review and scope-change record remain mandatory.
+
+## Architecture coverage supplement
+
+The [architecture-to-roadmap assessment](ARCHITECTURE-ROADMAP-FIT-2026-10-15.md) distinguishes reusable code, necessary shared refactoring and genuinely new modules. All current workstreams map to concrete contracts in [the architecture map](ARCHITECTURE-ROADMAP-FIT.json). This corrects the scope of the previous review: preserved requirements and passing existing tests were not a whole-roadmap architectural sign-off. Existing release gates and personal-first priorities are unchanged.

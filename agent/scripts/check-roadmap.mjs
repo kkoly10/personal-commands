@@ -68,6 +68,18 @@ export async function validateRoadmap({root=defaultRoot,overrides={}}={}) {
   if(new Set(names).size!==names.length)err('DUPLICATE_CAPABILITY',label);
   for(const entry of documented??[])if(!entry.workstreams?.length||entry.workstreams.some(x=>!ids.has(x)))err('UNDOCUMENTED_CAPABILITY',entry.name);
  }
+ const architecture=overrides.architecture??await read('docs/ARCHITECTURE-ROADMAP-FIT.json');
+ const contracts=new Set((architecture.contracts??[]).map(x=>x.id));
+ if(contracts.size!==(architecture.contracts??[]).length)err('DUPLICATE_ARCHITECTURE_CONTRACT','Architecture contracts');
+ const mapped=new Set();
+ for(const item of architecture.dependencies??[]){
+  if(mapped.has(item.id))err('DUPLICATE_ARCHITECTURE_MAPPING',item.id);mapped.add(item.id);
+  if(!ids.has(item.id))err('STALE_ARCHITECTURE_MAPPING',item.id);
+  if(!item.contracts?.length||item.contracts.some(x=>!contracts.has(x)))err('UNKNOWN_ARCHITECTURE_CONTRACT',item.id);
+  const feature=ledger.features.find(x=>x.id===item.id);
+  if(feature&&JSON.stringify([...(feature.architectureContracts??[])].sort())!==JSON.stringify([...item.contracts].sort()))err('ARCHITECTURE_MAPPING_DRIFT',item.id);
+ }
+ for(const id of ids)if(!mapped.has(id))err('MISSING_ARCHITECTURE_MAPPING',id);
  const fragmentKeys=new Set();let expectedFragments=0;
  for(const source of trace.sources??[]){
   if(!relativeSafe(source.archive)||!await exists(path.join(root,source.archive))){err('ARCHIVE_MISSING',source.source);continue;}
