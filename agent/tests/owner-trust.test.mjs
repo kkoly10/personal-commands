@@ -93,6 +93,10 @@ test('runtime health reports effective mode when verified-owner enforcement is a
     assert.equal(health.mode,'full');
     assert.equal(health.configuredMode,'developer');
     assert.equal(health.ownerTrustActive,true);
+    const policy=await r.call('policy.status',{});
+    assert.equal(policy.allowGitPush,true);
+    assert.equal(policy.allowMailSend,true);
+    assert.equal(policy.allowCatastrophic,false);
   }finally{r.close();}
 });
 

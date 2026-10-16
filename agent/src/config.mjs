@@ -5,6 +5,8 @@ import { boolValue, clampInt, expandHome } from './utils.mjs';
 import { AgentError } from './errors.mjs';
 import { keychainToken } from './mcp-auth.mjs';
 import {loadOwnerSettings} from './authorization/owner-settings.mjs';
+import {fileURLToPath} from 'node:url';
+import {readReleaseInfo} from './installation/release-info.mjs';
 
 async function resolveRoot(raw, { create = false } = {}) {
   const resolved = path.resolve(expandHome(raw));
@@ -55,8 +57,10 @@ export async function loadConfig() {
   await fs.chmod(stateDir, 0o700);
 
   const ownerSettings=await loadOwnerSettings(stateDir);
+  const agentRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+  const release=await readReleaseInfo(agentRoot);
   return {
-    trustedTargets:ownerSettings.trustedTargets,standingPermissions:ownerSettings.standingPermissions,
+    trustedTargets:ownerSettings.trustedTargets,standingPermissions:ownerSettings.standingPermissions,release,
     name: 'Komlan Computer Agent — Personal',
     version: '0.4.0',
     hostname: os.hostname(),
@@ -102,7 +106,7 @@ export async function loadConfig() {
     searchMaxFiles: clampInt(process.env.SEARCH_MAX_FILES, 100, 100_000, 5000),
     searchMaxFileBytes: clampInt(process.env.SEARCH_MAX_FILE_BYTES, 1024, 16 * 1024 * 1024, 1024 * 1024),
     stateDir,
-    protectedRoots: [stateDir],
+    protectedRoots: [stateDir,...(release?[agentRoot,path.join(os.homedir(),'Library/Application Support/PersonalCommandsReleases'),path.join(os.homedir(),'Library/Application Support/KomlanComputerAgent')]:[])],
     killSwitchFile: path.resolve(expandHome(process.env.KILL_SWITCH_FILE ?? path.join(stateDir, 'KILL_SWITCH'))),
     auditLogFile: path.resolve(expandHome(process.env.AUDIT_LOG_FILE ?? path.join(stateDir, 'audit.jsonl'))),
     idempotencyFile: path.resolve(expandHome(process.env.IDEMPOTENCY_FILE ?? path.join(stateDir, 'idempotency.jsonl'))),

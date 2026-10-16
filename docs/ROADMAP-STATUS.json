@@ -89,6 +89,10 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "nextMilestone": {
+        "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
+        "status": "NATIVE_CONTROLS_AND_REVERSIBLE_ROLLOUT_READY_FOR_PREFLIGHT"
       }
     },
     {
@@ -164,7 +168,11 @@
         "C6",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "nextMilestone": {
+        "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
+        "status": "NATIVE_CONTROLS_AND_REVERSIBLE_ROLLOUT_READY_FOR_PREFLIGHT"
+      }
     },
     {
       "id": "CONN-03",
@@ -214,7 +222,11 @@
         "C2",
         "C3"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "nextMilestone": {
+        "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
+        "status": "NATIVE_CONTROLS_AND_REVERSIBLE_ROLLOUT_READY_FOR_PREFLIGHT"
+      }
     },
     {
       "id": "AUTH-02",
@@ -1682,7 +1694,11 @@
         "C7",
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "nextMilestone": {
+        "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
+        "status": "NATIVE_CONTROLS_AND_REVERSIBLE_ROLLOUT_READY_FOR_PREFLIGHT"
+      }
     },
     {
       "id": "COMM-03",

@@ -51,6 +51,9 @@ async function verificationGuard(config) {
 }
 
 export async function authorize(config, meta, args = {}, context = {}) {
+  if(context.actorKind!=='human'&&['ui','credential'].includes(meta.capability)&&/personal\s+commands.{0,5}owner(?:\s+controls)?/i.test(String(args.expectedApp??args.app??'')+' '+String(args.expectedWindow??''))) {
+    throw new PolicyError('Native owner controls require direct human interaction.','LOCAL_OWNER_UI_REQUIRED');
+  }
   if(context.actorKind!=='human'&&meta.toolName!=='system.health')await assertAiAccess(config);
   if(meta.toolName!=='system.health' && !meta.emergencyControl && await killSwitchActive(config))throw new PolicyError('Kill switch active; computer access is stopped.','KILL_SWITCH_ACTIVE');
   if (config.mode === 'observe' && meta.sideEffect) throw new PolicyError('AGENT_MODE=observe permits read-only tools only.', 'MODE_READ_ONLY');

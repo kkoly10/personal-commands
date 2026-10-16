@@ -16,15 +16,26 @@ export class NativeOwnerTrustAuthority {
     this.helper = path.join(rootDir, 'bin/komlan-owner-trust');
     this.source = path.join(rootDir, 'native/OwnerTrust.swift');
     this.buildRecord = path.join(rootDir, 'bin/owner-trust-build.json');
+    this.guiSource = path.join(rootDir, 'native/OwnerControl.swift');
+    this.guiBundle = path.join(rootDir, 'bin/Personal Commands Owner.app');
+    this.guiHelper = path.join(this.guiBundle, 'Contents/MacOS/PersonalCommandsOwner');
+    this.statusHelper = this.helper;
   }
 
   async helperBuildVerified() {
     try {
       const expected = JSON.parse(await fs.readFile(this.buildRecord, 'utf8'));
       const [actualSource, actualHelper] = await Promise.all([fs.readFile(this.source), fs.readFile(this.helper)]);
-      return expected.version === 1 &&
-        digest(actualSource) === expected.sourceSha256 &&
-        digest(actualHelper) === expected.binarySha256;
+      const cliValid = expected.version === 1 && digest(actualSource) === expected.sourceSha256 && digest(actualHelper) === expected.binarySha256;
+      if (!cliValid) return false;
+      if (expected.guiBinarySha256 !== undefined) {
+        const checks = [[this.guiSource, expected.guiSourceSha256], [this.guiHelper, expected.guiBinarySha256],
+          [path.join(this.guiBundle, 'Contents/Info.plist'), expected.guiInfoSha256],
+          [path.join(this.guiBundle, 'Contents/Resources/runtime.json'), expected.guiOptionsSha256]];
+        for (const [file, expectedHash] of checks) if (digest(await fs.readFile(file)) !== expectedHash) return false;
+        this.statusHelper = this.guiHelper;
+      } else this.statusHelper = this.helper;
+      return true;
     } catch { return false; }
   }
 
@@ -33,7 +44,7 @@ export class NativeOwnerTrustAuthority {
     if (!await this.helperBuildVerified()) return {active:false,reasonCode:'OWNER_HELPER_UNVERIFIED'};
     try {
       const {stdout} = await new Promise((resolve,reject) => {
-        this.probe(this.helper, ['status'], {
+        this.probe(this.statusHelper, ['status'], {
           timeout: 5000, maxBuffer: 8192, windowsHide: true
         }, (error,stdout,stderr) => error ? reject(error) : resolve({stdout}));
       });

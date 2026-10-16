@@ -1,0 +1,58 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import {spawn} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {verifyRelease,sha256,atomicPrivateWrite,launchAgentPlist,healthMatches,switchWithRollback,fail} from '../src/installation/release-kit.mjs';
+import {releaseBase,servicePlist,readPrivateConfig,stopService,startService,preservePrivacyForLegacyRollback} from '../src/installation/service-ops.mjs';
+
+const script=fileURLToPath(import.meta.url),command=process.argv[2],release=process.argv[3];
+let lock;
+try {
+  if(process.platform!=='darwin')fail('MACOS_REQUIRED');
+  if(!release||path.dirname(release)!==path.join(releaseBase(),'releases'))fail('RELEASE_PATH_INVALID');
+  const id=path.basename(release);if(!/^[a-f0-9]{40}$/.test(id))fail('RELEASE_ID_INVALID');
+  const records=path.join(releaseBase(),'rollouts');
+  const journal=path.join(records,id+'.rollout.json');
+  if(command==='--status') {
+    const state=JSON.parse(await fs.readFile(journal,'utf8'));console.log(JSON.stringify(state));
+  }else if(command==='--launch') {
+    await verifyRelease(release);
+    const check=JSON.parse(await fs.readFile(path.join(records,id+'.preflight.json'),'utf8'));
+    if(check.ok!==true||check.sourceCommit!==id)fail('RELEASE_PREFLIGHT_REQUIRED');
+    const child=spawn(process.execPath,[script,'--apply',release],{detached:true,stdio:'ignore',cwd:release});
+    await new Promise((resolve,reject)=>{child.once('spawn',resolve);child.once('error',reject);});child.unref();
+    console.log(JSON.stringify({ok:true,phase:'launched',workerPid:child.pid,sourceCommit:id}));
+  }else if(command==='--apply') {
+    await verifyRelease(release);
+    const plan=JSON.parse(await fs.readFile(path.join(records,id+'.plan.json'),'utf8'));
+    const check=JSON.parse(await fs.readFile(path.join(records,id+'.preflight.json'),'utf8'));
+    if(check.ok!==true||check.sourceCommit!==id||plan.releaseRoot!==release)fail('RELEASE_PREFLIGHT_REQUIRED');
+    lock=path.join(records,'active-rollout.lock');
+    await fs.writeFile(lock,JSON.stringify({pid:process.pid,sourceCommit:id}),{flag:'wx',mode:0o600});
+    const original=await fs.readFile(servicePlist());
+    if(sha256(original)!==plan.originalPlistSha256)fail('INSTALLED_SERVICE_CHANGED_SINCE_STAGING');
+    if(sha256(await fs.readFile(path.join(plan.originalInstallRoot,'.env')))!==plan.originalConfigSha256)fail('INSTALLED_CONFIG_CHANGED_SINCE_STAGING');
+    await atomicPrivateWrite(path.join(records,id+'.previous.plist'),original);
+    const {config,url,token}=await readPrivateConfig(release);
+    if(config.mode!=='developer'||config.authorizationPolicyEnforced)fail('INITIAL_ROLLOUT_MUST_NOT_ELEVATE');
+    const record=state=>atomicPrivateWrite(journal,JSON.stringify({sourceCommit:id,at:new Date().toISOString(),...state})+'\n');
+    await switchWithRollback({record,
+      apply:async()=>{
+        await stopService();
+        await atomicPrivateWrite(servicePlist(),launchAgentPlist({node:process.execPath,releaseRoot:release,home:os.homedir()}));
+        await startService();
+      },
+      verify:()=>healthMatches({url,token,sourceCommit:id,mode:'developer'}),
+      rollback:async()=>{await stopService();await preservePrivacyForLegacyRollback();await atomicPrivateWrite(servicePlist(),original);await startService();},
+      verifyRollback:async()=>{
+        for(let i=0;i<30;i++){
+          try{const r=await fetch(url,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(1000)});const h=await r.json();if(r.ok&&h.ok&&!h.release)return;}catch{}
+          await new Promise(r=>setTimeout(r,400));
+        }
+        fail('LEGACY_ROLLBACK_HEALTH_FAILED');
+      }
+    });
+  }else fail('RELEASE_COMMAND_INVALID');
+}catch(e){console.log(JSON.stringify({ok:false,code:e.code??'RELEASE_ROLLOUT_FAILED'}));process.exitCode=1;}
+finally{if(lock){try{const data=JSON.parse(await fs.readFile(lock,'utf8'));if(data.pid===process.pid)await fs.rm(lock);}catch{}}}

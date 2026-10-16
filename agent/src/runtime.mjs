@@ -154,7 +154,10 @@ export class AgentRuntime {
       try{await fence();}catch(barrier){if(tool.meta.sideEffect)await this.idempotency.complete(toolName,args,{}, {storeResult:false});throw barrier;}
       if(tool.meta.sideEffect)await this.idempotency.complete(toolName,args,result,{storeResult:tool.meta.idempotencyStoreResult===true});
       await fence();ok=true;
-      if(['system.health','policy.status'].includes(toolName)&&this.config.authorizationPolicyEnforced===true)return {...result,mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner'};
+      if(['system.health','policy.status'].includes(toolName)){
+        const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowUnsignedApps','allowCatastrophic'].map(key=>[key,effective[key]])):{};
+        return {...result,...flags,mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',release:this.config.release??null,processId:process.pid};
+      }
       return result;
     }catch(e){
       error={code:e.code??'EXECUTION_ERROR',name:e.name??'Error'};

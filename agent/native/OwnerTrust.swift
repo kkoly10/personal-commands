@@ -57,7 +57,7 @@ func ownerKey(create: Bool, context: LAContext? = nil) throws -> SecKey? {
     if status != errSecItemNotFound { throw OwnerTrustError.failed("Owner key cannot be accessed.") }
     if !create { return nil }
 
-    let attributes: [String: Any] = [
+    var attributes: [String: Any] = [
         kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom,
         kSecAttrKeySizeInBits as String: 256,
         kSecAttrTokenID as String: kSecAttrTokenIDSecureEnclave,
@@ -67,6 +67,7 @@ func ownerKey(create: Bool, context: LAContext? = nil) throws -> SecKey? {
             kSecAttrAccessControl as String: try accessControl()
         ]
     ]
+    if let context = context { attributes[kSecUseAuthenticationContext as String] = context }
     var error: Unmanaged<CFError>?
     guard let key = SecKeyCreateRandomKey(attributes as CFDictionary, &error) else {
         throw OwnerTrustError.failed("Cannot create hardware-backed owner key.")
@@ -80,9 +81,12 @@ func canonical(_ value: [String: Any]) throws -> Data {
 
 func checkSignedRecord() -> Bool {
     do {
+        // Read-only status must NEVER show an authentication prompt.
+        let readContext = LAContext()
+        readContext.interactionNotAllowed = true
         let url = try recordURL()
-        let values = try url.resourceValues(forKeys: [.isSymbolicLinkKey])
-        if values.isSymbolicLink == true { return false }
+        let values = try url.resourceValues(forKeys: [.isSymbolicLinkKey, .isRegularFileKey, .fileSizeKey])
+        if values.isSymbolicLink == true || values.isRegularFile != true || (values.fileSize ?? 0) > 8192 { return false }
         let data = try Data(contentsOf: url)
         guard let record = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let payload = record["payload"] as? [String: Any],
@@ -90,9 +94,10 @@ func checkSignedRecord() -> Bool {
               let signature = Data(base64Encoded: signatureBase64),
               payload["profile"] as? String == appProfile,
               payload["schemaVersion"] as? Int == 1,
+              payload["policyVersion"] as? Int == 1,
               payload["persistent"] as? Bool == true,
               payload["host"] as? String == ProcessInfo.processInfo.hostName,
-              let key = try ownerKey(create: false),
+              let key = try ownerKey(create: false, context: readContext),
               let publicKey = SecKeyCopyPublicKey(key) else { return false }
         let message = try canonical(payload)
         var error: Unmanaged<CFError>?
@@ -101,9 +106,9 @@ func checkSignedRecord() -> Bool {
     } catch { return false }
 }
 
-func enable() async throws {
+func enable(requireTerminal: Bool = true) async throws {
     // Explicit local, interactive initiation. This is not a remote MCP action.
-    guard isatty(STDIN_FILENO) == 1 else {
+    guard !requireTerminal || isatty(STDIN_FILENO) == 1 else {
         throw OwnerTrustError.failed("Open Terminal on the Mac to enable Trusted Owner locally.")
     }
     let auth = LAContext()
@@ -157,6 +162,7 @@ func disable() throws {
     emit(["active": false, "profile": "developer", "persistent": false])
 }
 
+#if !OWNER_CONTROL_GUI
 @main
 struct PersonalCommandsOwnerTrust {
     static func main() async {
@@ -186,3 +192,5 @@ struct PersonalCommandsOwnerTrust {
         }
     }
 }
+
+#endif

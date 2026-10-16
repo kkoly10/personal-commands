@@ -64,6 +64,22 @@
       "status": "PARTIAL_LOCAL_ONLY",
       "acceptance": "Shared core passes on actual Windows CI and native Windows providers pass real end-to-end acceptance; Mac-first utility remains priority.",
       "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+    },
+    {
+      "id": "SCOPE-005",
+      "title": "Native owner controls and reversible local release rollout",
+      "origin": "Next authorized personal milestone after foundation repairs",
+      "reason": "Close native activation and safe installed upgrade prerequisites without routine approval friction.",
+      "workstreams": [
+        "AUTH-01",
+        "CONN-02",
+        "COMM-02",
+        "BASE-01"
+      ],
+      "displaces": [],
+      "status": "LOCAL_IMPLEMENTATION_TESTED_LIVE_PENDING",
+      "acceptance": "Candidate survives staged preflight and verified installation; local human enrollment produces actual persistent Full; rollback and revocation remain functional.",
+      "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md"
     }
   ]
 }
