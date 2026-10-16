@@ -90,6 +90,27 @@ export function launchAgentPlist({node,releaseRoot,home,label='com.komlan.comput
 </dict></plist>\n`;
 }
 
+export function expectedModeAcrossUpdate(current, candidate) {
+  // A branded UI update must not silently disable or elevate an already
+  // owner-selected Full profile. The same local consent record is reused.
+  if(!current || current.ok!==true || !['developer','full'].includes(current.mode))
+    fail('CURRENT_AGENT_UNVERIFIED');
+  if(!candidate || candidate.mode!=='developer')
+    fail('CANDIDATE_BASE_MODE_INVALID');
+  if(current.mode==='full') {
+    if(current.ownerTrustActive!==true ||
+       current.authorizationBasis!=='local_user_consent' ||
+       candidate.policyProfile!=='personal_trusted_owner' ||
+       candidate.authorizationPolicyEnforced!==true)
+      fail('FULL_CONTROL_PERSISTENCE_MISMATCH');
+    return 'full';
+  }
+  if(candidate.policyProfile==='personal_trusted_owner' ||
+     candidate.authorizationPolicyEnforced===true)
+    fail('UPDATE_WOULD_ENABLE_FULL_UNEXPECTEDLY');
+  return 'developer';
+}
+
 export async function healthMatches({url,token,sourceCommit,mode,fetchImpl=fetch,attempts=30,delayMs=400}) {
   let consecutive=0,last=null;
   for(let i=0;i<attempts;i++) {

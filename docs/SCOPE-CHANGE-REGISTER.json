@@ -94,7 +94,7 @@
         "COMM-02"
       ],
       "displaces": [],
-      "status": "INSTALLED_RESTRICTED_USER_OPT_IN_PENDING",
+      "status": "LIVE_PERSONAL_FULL_CONFIRMED_2026_10_16",
       "acceptance": "Verified local control panel, one-click Full/Restricted, persistence across restart, privacy/stop override, no password/paid team/provisioning, audited live mode and user understanding of broad host permissions.",
       "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
       "liveEvidence": "docs/evidence/2026-10-16/simple-control-installed-verified.json"
@@ -110,10 +110,26 @@
         "FS-7"
       ],
       "displaces": [],
-      "status": "SOURCE_FULL_SUITE_GREEN_INSTALLED_ACCEPTANCE_PENDING",
+      "status": "AI_OPEN_CONTROL_WINDOW_LIVE_VERIFIED_2026_10_16",
       "acceptance": "app.open and app.open_path launch verified installed control app through connected agent; human-only consent, privacy/kill, protected roots pass regression.",
       "report": "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
       "latestEvidence": "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json"
+    },
+    {
+      "id": "SCOPE-009",
+      "title": "Approved Personal Commands PC logo and shared brand tokens",
+      "origin": "Owner approved second monogram and requested Mac, OpenAI plugin and GitHub repository updates",
+      "reason": "Personal agent needs a professional, pin-to-Dock identity and reusable theme tokens before website/PWA implementation",
+      "workstreams": [
+        "BASE-01",
+        "PERSONAL-04",
+        "COMM-02",
+        "COMM-04"
+      ],
+      "displaces": [],
+      "status": "SOURCE_READY_MAC_ROLLOUT_PENDING_OPENAI_IDENTITY_VERIFICATION",
+      "acceptance": "Stable Dock-pinnable branded app + unchanged Full preference; 300 tests; shared light/dark tokens in GitHub; valid icon metadata; OpenAI plugin listing changed only after verified publisher action.",
+      "report": "docs/BRANDING-IMPLEMENTATION-2026-10-16.md"
     }
   ]
 }

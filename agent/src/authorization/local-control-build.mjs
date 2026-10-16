@@ -15,7 +15,9 @@ export async function localControlBuildVerified(root=rootDefault) {
       ['sourceSha256',path.join(root,'native/PersonalControlPanel.swift')],
       ['binarySha256',path.join(root,'bin/Personal Commands Control.app/Contents/MacOS/PersonalCommandsControl')],
       ['plistSha256',path.join(root,'bin/Personal Commands Control.app/Contents/Info.plist')],
-      ['runtimeSha256',path.join(root,'bin/Personal Commands Control.app/Contents/Resources/runtime.json')]
+      ['runtimeSha256',path.join(root,'bin/Personal Commands Control.app/Contents/Resources/runtime.json')],
+      ['appIconSha256',path.join(root,'bin/Personal Commands Control.app/Contents/Resources/AppIcon.icns')],
+      ['brandMarkSha256',path.join(root,'bin/Personal Commands Control.app/Contents/Resources/BrandMark.png')]
     ];
     for(const [key,file] of files){
       const st=await fs.lstat(file);

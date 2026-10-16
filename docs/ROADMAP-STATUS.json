@@ -75,7 +75,8 @@
         "docs/evidence/2026-10-15/baseline-summary.json",
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
-        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json",
+        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -101,7 +102,8 @@
         "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json",
         "docs/evidence/2026-10-16/simple-control-installed-verified.json"
       ],
-      "closureEvidence": []
+      "closureEvidence": [],
+      "brandFoundation": "brand/tokens/brand.tokens.json"
     },
     {
       "id": "GOV-01",
@@ -1549,7 +1551,8 @@
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
         "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
-        "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json"
+        "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json",
+        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md"
       ],
       "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
       "architectureContracts": [
@@ -1558,7 +1561,8 @@
         "C5",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "brandFoundation": "brand/tokens/brand.tokens.json"
     },
     {
       "id": "PERSONAL-05",
@@ -1727,7 +1731,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json",
+        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1741,7 +1746,8 @@
         "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
         "status": "VERSIONED_LOCAL_INSTALLATION_VERIFIED_NOT_FULL_ACCEPTANCE",
         "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
-      }
+      },
+      "brandFoundation": "brand/tokens/brand.tokens.json"
     },
     {
       "id": "COMM-03",
@@ -1781,7 +1787,9 @@
       "acceptance": "Keep pricing/marketing/hypotheses deferred; measure support/bandwidth, external review and pilot before public claims.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -1789,7 +1797,8 @@
         "C6",
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "brandFoundation": "brand/tokens/brand.tokens.json"
     },
     {
       "id": "EXP-01",

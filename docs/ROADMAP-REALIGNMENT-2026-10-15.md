@@ -143,3 +143,7 @@ The simple control release is installed as 971b034 and has passed Restricted-mod
 ## October 16: AI may open Personal Commands window
 
 The owner explicitly requires an AI agent to **launch Personal Commands from chat** without having the human find/open it. The source fix is documented in [AI launch of Personal Commands](AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md). `app.open`, exact shortcut launching and harmless focus/inspection are allowed, while pressing Enable Full Control or authenticating is for the human. F20 tracks the overly broad policy block. Seven focused tests passed locally, but subsequent host safety checks blocked the control-app build and retest; **no new installed release or live open-from-chat acceptance is claimed**. This does not reintroduce Xcode/weekly enrollment.
+
+## Approved brand and visual design foundation (October 16)
+
+The owner approved the second PC monogram. [The branding implementation](BRANDING-IMPLEMENTATION-2026-10-16.md) adds canonical SVG geometry, deterministic PNG and macOS icons, accessible light/dark semantic tokens, a website preview, a stable Dock launcher and an OpenAI plugin branding ZIP. It does **not** commercialize the product or start building the website. The Mac application must retain the previously owner-selected Full profile during a branding-only update. A public OpenAI plugin submission remains gated by developer identity verification and publisher review, not by local Full mode.

@@ -38,19 +38,39 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         // Do not expose an unattended CLI/URL scheme to set the permission.
         if CommandLine.arguments.count > 1 { NSApp.terminate(nil); return }
         NSApp.setActivationPolicy(.regular)
+        if let iconURL=Bundle.main.url(forResource:"AppIcon",withExtension:"icns"),
+           let icon=NSImage(contentsOf:iconURL) {
+            NSApp.applicationIconImage=icon
+        }
         window=NSWindow(contentRect:NSRect(x:0,y:0,width:570,height:390),
             styleMask:[.titled,.closable,.miniaturizable],backing:.buffered,defer:false)
         window.title="Personal Commands — Control"
         window.center()
+        window.backgroundColor = .windowBackgroundColor
         let header=NSTextField(labelWithString:"Personal Commands")
-        header.font = .boldSystemFont(ofSize:25)
+        header.font = .systemFont(ofSize:26,weight:.semibold)
+        let brandImage=NSImageView()
+        if let imageURL=Bundle.main.url(forResource:"BrandMark",withExtension:"png"),
+           let image=NSImage(contentsOf:imageURL) { brandImage.image=image }
+        brandImage.imageScaling = .scaleProportionallyUpOrDown
+        brandImage.translatesAutoresizingMaskIntoConstraints=false
+        NSLayoutConstraint.activate([
+          brandImage.widthAnchor.constraint(equalToConstant:52),
+          brandImage.heightAnchor.constraint(equalToConstant:52)
+        ])
+        let brandHeader=NSStackView(views:[brandImage,header])
+        brandHeader.orientation = .horizontal
+        brandHeader.alignment = .centerY
+        brandHeader.spacing=14
         let subtitle=NSTextField(wrappingLabelWithString:
             "Choose what Personal Commands may do on this Mac. You can change your selection at any time.")
         subtitle.font = .systemFont(ofSize:14)
         statusLabel=NSTextField(wrappingLabelWithString:"Reading local settings…")
-        statusLabel.font = .boldSystemFont(ofSize:14)
+        statusLabel.font = .systemFont(ofSize:14,weight:.semibold)
+        statusLabel.textColor=NSColor(calibratedRed:0.04,green:0.46,blue:0.56,alpha:1)
         enableButton=NSButton(title:"Enable Full Control",target:self,action:#selector(enableClicked))
         enableButton.bezelStyle = .rounded
+        enableButton.bezelColor=NSColor(calibratedRed:0.05,green:0.19,blue:0.28,alpha:1)
         restrictButton=NSButton(title:"Restricted",target:self,action:#selector(restrictClicked))
         restrictButton.bezelStyle = .rounded
         let buttons=NSStackView(views:[enableButton,restrictButton])
@@ -65,7 +85,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         let note=NSTextField(wrappingLabelWithString:
             "No certificate, developer account, weekly renewal or repeated password is required. This setting stays until you change it.")
         note.font = .systemFont(ofSize:12)
-        let stack=NSStackView(views:[header,subtitle,statusLabel,buttons,disclosure,privacy,note])
+        let stack=NSStackView(views:[brandHeader,subtitle,statusLabel,buttons,disclosure,privacy,note])
         stack.translatesAutoresizingMaskIntoConstraints=false
         stack.orientation = .vertical
         stack.alignment = .leading

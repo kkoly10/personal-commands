@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "personal-commands",
+  "version": "0.1.0",
+  "description": "Use your connected Personal Commands desktop agent to control approved apps, files, and developer workflows from a chat.",
+  "author": {
+    "name": "Personal Commands"
+  },
+  "repository": "https://github.com/kkoly10/personal-commands",
+  "keywords": [
+    "desktop",
+    "personal assistant",
+    "computer control",
+    "automation",
+    "developer tools"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "onboardingSkill": "./skills/setup/SKILL.md",
+      "interface": {
+        "displayName": "Personal Commands",
+        "shortDescription": "Your computer, your command.",
+        "longDescription": "Open applications, work with files, run tests and inspect developer projects using the Personal Commands agent connected to your own computer. The computer owner selects Full Control locally; AI agents do not approve their own permissions.",
+        "developerName": "Personal Commands",
+        "category": "Productivity",
+        "capabilities": [
+          "Desktop workflows",
+          "Local files",
+          "Developer automation"
+        ],
+        "defaultPrompt": [
+          "Open Chrome on my Mac.",
+          "Run my local project's tests and summarize the failures.",
+          "Check whether Personal Commands is healthy."
+        ],
+        "brandColor": "#0F2D46",
+        "brandColorDark": "#06B6D4",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/composer-icon.png",
+        "composerIconDark": "./assets/composer-icon-dark.png"
+      }
+    }
+  }
+}

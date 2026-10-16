@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Commands — Brand System</title><link rel="stylesheet" href="../tokens/theme.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--pc-canvas);color:var(--pc-text);font-family:var(--pc-font-sans)}
+main{max-width:1120px;margin:48px auto;padding:0 28px 80px}h1{font-size:clamp(2.25rem,4vw,3.5rem);letter-spacing:-.05em;margin:.5rem 0}h2{font-size:1.125rem;margin:0 0 22px}p{color:var(--pc-text-muted);max-width:760px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.card{border:1px solid var(--pc-border);background:var(--pc-surface);padding:28px;border-radius:var(--pc-radius-lg);min-height:252px;box-shadow:var(--pc-shadow-sm)}
+.full{grid-column:1/-1}.card img{width:100%;max-width:530px;max-height:230px;object-fit:contain;object-position:left}
+.icons{display:flex;gap:20px;align-items:center}.icons img{height:140px;width:140px;object-fit:contain}
+.swatches{display:flex;flex-wrap:wrap;gap:18px}.swatch{display:flex;flex-direction:column;gap:8px;color:var(--pc-text-muted);font-size:.85rem}.swatch i{display:block;width:70px;height:70px;border-radius:18px;border:1px solid var(--pc-border)}
+.notice{border-left:3px solid var(--pc-accent);padding:4px 16px;margin-bottom:32px}footer{margin-top:40px;color:var(--pc-text-muted);font-size:.875rem}@media(max-width:660px){main{margin-top:24px}.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style></head>
+<body><main>
+<header><img src="../assets/svg/pc-mark.svg" alt="Personal Commands monogram" style="width:120px;height:auto">
+<h1>Personal Commands</h1><p>Your commands. A more capable you.</p></header>
+<div class="notice"><p>This is a local brand-system preview, not a deployed website. It uses the canonical PC mark and theme tokens for future pages.</p></div>
+<div class="grid">
+<section class="card full"><h2>Primary logo</h2><img src="../assets/svg/pc-horizontal.svg" alt="Primary horizontal logo"></section>
+<section class="card"><h2>Stacked signature</h2><img src="../assets/svg/pc-stacked.svg" alt="Stacked wordmark"></section>
+<section class="card"><h2>App icons</h2><div class="icons"><img src="../assets/png/pc-icon-light-256.png" alt="Light icon"><img src="../assets/png/pc-icon-dark-256.png" alt="Dark icon"></div></section>
+<section class="card"><h2>Color palette</h2><div class="swatches">
+<span class="swatch"><i style="background:#0F2D46"></i>Deep Navy</span><span class="swatch"><i style="background:#323F4A"></i>Charcoal</span><span class="swatch"><i style="background:#138DA7"></i>Teal</span><span class="swatch"><i style="background:#06B6D4"></i>Bright Teal</span><span class="swatch"><i style="background:#F8FAFC"></i>Snow</span>
+</div></section>
+<section class="card"><h2>Small sizes</h2><div class="icons"><img src="../assets/png/pc-compact-128.png" alt="Compact chevron"><img src="../assets/png/pc-icon-light-128.png" alt="Product icon"></div><p>Use the chevron-only mark at very small favicon sizes.</p></section>
+</div><footer>Personal Commands · Product design tokens are in brand/tokens/theme.css.</footer>
+</main></body></html>
