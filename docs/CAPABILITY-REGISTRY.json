@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-15",
-  "source": "Current bfc1284-derived runtime registry; presence does not prove complete function or live deployment.",
+  "asOf": "2026-10-16",
+  "source": "Legacy runtime registry extended with locally staged app recovery tools; presence does not establish an installed release or live qualification.",
   "mcpTools": [
     {
       "name": "agent.capabilities",
@@ -13,6 +13,14 @@
       "name": "app.check_for_updates_ui",
       "workstreams": [
         "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.diagnose",
+      "workstreams": [
+        "DIAG-01",
+        "PERSONAL-04",
+        "FS-8"
       ]
     },
     {
@@ -55,6 +63,14 @@
       "name": "app.quit",
       "workstreams": [
         "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "app.recover",
+      "workstreams": [
+        "DIAG-01",
+        "PERSONAL-04",
+        "FS-8"
       ]
     },
     {
@@ -483,6 +499,14 @@
       "name": "system.processes",
       "workstreams": [
         "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "system.resources",
+      "workstreams": [
+        "DIAG-01",
+        "FS-8",
+        "CONN-01"
       ]
     },
     {

@@ -3,8 +3,15 @@ import * as z from 'zod/v4';
 import { assertAiAccess } from './policy.mjs';
 import {publicOutput} from './output-boundary.mjs';
 
-function resultContent(toolName, result) {
+export function resultContent(toolName, result) {
   result=publicOutput(result);
+  // The ChatGPT plugin bridge treats a nested content key as transport content.
+  // Keep the runtime's content field for existing internal callers, but expose
+  // plain UTF-8 reads as text at the MCP presentation boundary.
+  if (toolName === 'filesystem.read' && result?.encoding === 'utf8' && typeof result.content === 'string') {
+    const {content: body, ...metadata} = result;
+    result = {...metadata, text: body};
+  }
   let textResult = result;
   if (toolName === 'screen.capture' && result?.data) {
     const { data, ...rest } = result;

@@ -30,7 +30,7 @@ function verifiedEnvironment(context) {
 
 function kindOf(tool, args = {}) {
   const exe = executableIdentity(args.executable);
-  if (tool.startsWith('process.') && ['vercel','supabase','gh'].includes(exe)) return 'cloud_resource';
+  if (tool.startsWith('process.') && ['vercel','supabase','gh','stripe'].includes(exe)) return 'cloud_resource';
   if (tool.startsWith('process.') && exe === 'git') return 'git_repository';
   if (tool.startsWith('git.')) return 'git_repository';
   if (tool.startsWith('filesystem.') || tool.startsWith('archive.')) return 'local_file';
@@ -45,7 +45,7 @@ function kindOf(tool, args = {}) {
 function actionImpact(tool, meta, args, context) {
   const exe = executableIdentity(args.executable);
   const argv = Array.isArray(args.args) ? args.args.map(String) : [];
-  if (tool.startsWith('process.') && ['vercel','supabase','gh'].includes(exe)) {
+  if (tool.startsWith('process.') && ['vercel','supabase','gh','stripe'].includes(exe)) {
     const one=argv[0]||'',two=argv[1]||'';
     const deleteProject=(['projects','project','repo'].includes(one) &&
       ['delete','destroy','remove','rm'].includes(two));
@@ -59,7 +59,8 @@ function actionImpact(tool, meta, args, context) {
       exe==='supabase' ? (
       ['status','--version','version'].includes(one) ||
       (one==='projects' && two==='list') ||
-      (['migration','functions'].includes(one) && two==='list')) : (
+      (['migration','functions'].includes(one) && two==='list')) :
+      exe==='stripe' ? (argv.length===1 && ['--version','version'].includes(one)) : (
       ['--version','version','status'].includes(one) ||
       (one==='auth' && two==='status') ||
       (one==='repo' && ['list','view'].includes(two)) ||

@@ -1,6 +1,10 @@
 import crypto from 'node:crypto';
-import { spawn } from 'node:child_process';
+import { spawn, execFile } from 'node:child_process';
+import {promisify} from 'node:util';
+import os from 'node:os';
 import { AgentError } from './errors.mjs';
+import {prepareManagedProcessEnvironment,recommendedNodeHeapLimitMb,managedProcessTreeUsage} from './process-resource-policy.mjs';
+const runPs=promisify(execFile);
 import { truncateUtf8 } from './utils.mjs';
 
 function splitLines(buffer) {
@@ -11,7 +15,46 @@ export class ProcessManager {
   constructor(config) {
     this.config = config;
     this.sessions = new Map();
+    this.resourceTimer=null;
+    this.resourceCheckBusy=false;
   }
+
+  _enforceMemorySnapshot(snapshot) {
+    const limit=this.config.processMemoryLimitMb??Math.min(4096,Math.max(1536,Math.floor(os.totalmem()/1024**2*0.3)));
+    for(const session of this.sessions.values()) {
+      if(session.status!=='running'||!session.pid||session.resourceLimitExceeded)continue;
+      const usage=managedProcessTreeUsage(snapshot,session.pid);
+      if(!usage.rootPresent||usage.rssMiB<=limit)continue;
+      session.resourceLimitExceeded={type:'MANAGED_PROCESS_RSS',limitMiB:limit,observedMiB:usage.rssMiB,processes:usage.processCount};
+      // Signal only the process group that *this* manager launched.
+      this.terminate(session.sessionId,'SIGTERM');
+      const delayed=setTimeout(()=>{
+        if(session.status==='running'&&session.resourceLimitExceeded)
+          this.terminate(session.sessionId,'SIGKILL');
+      },1500);
+      delayed.unref();
+    }
+  }
+
+  _startResourceWatch() {
+    if(this.resourceTimer||process.platform==='win32')return;
+    this.resourceTimer=setInterval(async()=>{
+      if(this.resourceCheckBusy)return;
+      if(![...this.sessions.values()].some(s=>s.status==='running')) {
+        this._stopResourceWatch();return;
+      }
+      this.resourceCheckBusy=true;
+      try {
+        const {stdout}=await runPs('/bin/ps',['-axo','pid=,ppid=,rss='],{timeout:2500,maxBuffer:512*1024});
+        this._enforceMemorySnapshot(stdout);
+      }catch {
+        // A failed sampling command never authorizes killing an unknown PID.
+      }finally{this.resourceCheckBusy=false;}
+    },this.config.processResourcePollMs??5000);
+    this.resourceTimer.unref();
+  }
+
+  _stopResourceWatch(){if(this.resourceTimer)clearInterval(this.resourceTimer);this.resourceTimer=null;}
 
   _trim(session) {
     const max = this.config.processSessionMaxLines;
@@ -70,13 +113,19 @@ export class ProcessManager {
 
   start({ executable, args = [], cwd, env = {}, interactive = false }) {
     this._pruneSessions();
+    const maxConcurrent=this.config.processMaxConcurrent??6;
+    const active=[...this.sessions.values()].filter(s=>s.status==='running').length;
+    if (active>=maxConcurrent)
+      throw new AgentError('Too many active agent-managed process sessions. Stop old work before starting more.','PROCESS_CONCURRENCY_LIMIT');
+    const launch=prepareManagedProcessEnvironment(executable,args,env,process.env,
+      this.config.processNodeHeapLimitMb??recommendedNodeHeapLimitMb());
     const sessionId = crypto.randomUUID();
     const child = spawn(executable, args, {
       cwd,
       shell: false,
       windowsHide: true,
       detached: process.platform !== 'win32',
-      env: { ...process.env, ...env },
+      env: launch.env,
       stdio: [interactive ? 'pipe' : 'ignore', 'pipe', 'pipe']
     });
     const session = {
@@ -94,10 +143,12 @@ export class ProcessManager {
       lines: [],
       baseLine: 0,
       nextLine: 0,
-      interactive
+      interactive,
+      resourcePolicy:launch.heapLimited?{nodeHeapLimitMb:launch.heapLimitMb}:null
     };
     this.sessions.set(sessionId, session);
     this._wire(child, session);
+    this._startResourceWatch();
     return this.describe(session);
   }
 
@@ -114,6 +165,8 @@ export class ProcessManager {
       exitCode: session.exitCode,
       signal: session.signal,
       interactive: session.interactive,
+      resourcePolicy: session.resourcePolicy,
+      resourceLimitExceeded: session.resourceLimitExceeded??null,
       availableFromLine: session.baseLine,
       nextLine: session.nextLine
     };
@@ -171,6 +224,7 @@ export class ProcessManager {
   }
 
   stopAll(signal='SIGTERM') {
+    this._stopResourceWatch();
     for(const s of this.sessions.values()) if(s.status==='running') this.terminate(s.sessionId,signal);
   }
 

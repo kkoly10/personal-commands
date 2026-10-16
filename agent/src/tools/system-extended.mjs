@@ -5,8 +5,23 @@ import { spawn } from 'node:child_process';
 import { assertAllowedPath, assertNoProtectedDescendants } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
 import {validateZip} from '../zip-validation.mjs';
+import {parseSwapUsage,parseTopMemoryProcesses,resourceWarnings} from '../resource-diagnostics.mjs';
 
 async function execFile(executable,args,{timeoutMs=30000,allowFailure=false}={}){return await new Promise((resolve,reject)=>{const c=spawn(executable,args,{shell:false,stdio:['ignore','pipe','pipe']});let o='',e='';const t=setTimeout(()=>c.kill('SIGTERM'),timeoutMs);c.stdout.on('data',d=>o+=d.toString());c.stderr.on('data',d=>e+=d.toString());c.on('error',reject);c.on('close',code=>{clearTimeout(t);(code===0||allowFailure)?resolve({stdout:o,stderr:e,code}):reject(new AgentError(e.trim()||`${executable} exited ${code}`,'SYSTEM_COMMAND_FAILED'));});});}
+
+// df / reports the sealed macOS system volume, not user-writable Data usage.
+// Parse one exact mount rather than inferring usage from a similarly named volume.
+export function parseDfStorage(output, requestedMount) {
+  const entries=String(output).split(/\r?\n/).slice(1);
+  for(const line of entries) {
+    const p=line.trim().match(/^(\S+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+%)\s+\d+\s+\d+\s+\d+%\s+(.+)$/);
+    if (!p || p[6] !== requestedMount) continue;
+    return {filesystem:p[1],totalBytes:Number(p[2])*1024,usedBytes:Number(p[3])*1024,
+      availableBytes:Number(p[4])*1024,capacity:p[5],mount:p[6],
+      accounting:requestedMount==='/System/Volumes/Data'?'user_data_volume':'root_volume_fallback'};
+  }
+  throw new AgentError('Disk statistics did not identify the expected mounted volume.','STORAGE_PARSE_FAILED');
+}
 
 const PANES={
   general:'x-apple.systempreferences:com.apple.systempreferences.GeneralSettings',
@@ -28,7 +43,33 @@ const PANES={
 export function createExtendedSystemTools(config, {notificationRunner=execFile}={}){
   function requireMac(){if(process.platform!=='darwin')throw new AgentError('This tool currently requires macOS.','MACOS_REQUIRED');}
   async function settingsOpen(args={}){requireMac();const pane=String(args.pane??'').toLowerCase();if(pane&&PANES[pane]){const r=await execFile('/usr/bin/open',[PANES[pane]],{allowFailure:true});if(r.code!==0)await execFile('/usr/bin/open',['-a','System Settings']);}else await execFile('/usr/bin/open',['-a','System Settings']);return{opened:true,pane:pane||null,knownPane:Boolean(PANES[pane])};}
-  async function storage(){requireMac();const r=await execFile('/bin/df',['-k','/']);const lines=r.stdout.trim().split(/\r?\n/);const p=lines.at(-1)?.trim().split(/\s+/)??[];return{filesystem:p[0]??null,totalBytes:Number(p[1]??0)*1024,usedBytes:Number(p[2]??0)*1024,availableBytes:Number(p[3]??0)*1024,capacity:p[4]??null,mount:p[8]??p.at(-1)??'/'};}
+  async function storage(){
+    requireMac();
+    const data='/System/Volumes/Data';
+    const mount=await fs.stat(data).then(s=>s.isDirectory()?data:'/').catch(()=>'/');
+    const r=await execFile('/bin/df',['-k',mount]);
+    return parseDfStorage(r.stdout,mount);
+  }
+  async function resourceHealth(){
+    requireMac();
+    // Bounded diagnostic. top's MEM is explicitly reported as accounting,
+    // not summed physical RAM or proof of a memory leak.
+    const data='/System/Volumes/Data';
+    const [df,swap,top]=await Promise.all([
+      execFile('/bin/df',['-k',data],{timeoutMs:6000}),
+      execFile('/usr/sbin/sysctl',['vm.swapusage'],{timeoutMs:6000}),
+      execFile('/usr/bin/top',['-l','1','-n','12','-o','mem','-stats','pid,command,mem,cpu'],{timeoutMs:10000})
+    ]);
+    const disk=parseDfStorage(df.stdout,data);
+    const swapUsage=parseSwapUsage(swap.stdout);
+    const consumers=parseTopMemoryProcesses(top.stdout);
+    const ramTotalMiB=Math.round(os.totalmem()/1024**2);
+    return {ramTotalMiB,ramUnusedMiB:Math.round(os.freemem()/1024**2),
+      swap:swapUsage,dataVolume:disk,topReportedProcesses:consumers,
+      warnings:resourceWarnings({ramTotalMiB,swapUsedMiB:swapUsage.usedMiB,
+        availableDiskBytes:disk.availableBytes,topProcesses:consumers}),
+      note:'top MEM may count compressed/shared/virtual footprint; it must not be summed as physical RSS.'};
+  }
   async function battery(){requireMac();const r=await execFile('/usr/bin/pmset',['-g','batt'],{allowFailure:true});return{raw:r.stdout.trim()||r.stderr.trim()};}
   async function volume(){requireMac();const r=await execFile('/usr/bin/osascript',['-e','get volume settings']);return{raw:r.stdout.trim()};}
   async function setVolume(args){requireMac();const n=Math.max(0,Math.min(Number(args.percent),100));await execFile('/usr/bin/osascript',['-e',`set volume output volume ${Math.round(n)}`]);return{percent:Math.round(n)};}
@@ -40,5 +81,5 @@ export function createExtendedSystemTools(config, {notificationRunner=execFile}=
   async function compress(args){requireMac();const source=await assertAllowedPath(args.source,config,{mustExist:true});const destination=await assertAllowedPath(args.destination,config,{mustExist:false});if(!destination.toLowerCase().endsWith('.zip'))throw new AgentError('Archive destination must end in .zip.','INVALID_ARGUMENT');await fs.mkdir(path.dirname(destination),{recursive:true});assertNoProtectedDescendants(source,config);await execFile('/usr/bin/ditto',['-c','-k','--sequesterRsrc',...((await fs.stat(source)).isDirectory()?['--keepParent']:[]),source,destination],{timeoutMs:10*60_000});return{compressed:true,source,destination};}
   async function extract(args){requireMac();const source=await assertAllowedPath(args.source,config,{mustExist:true});const destination=await assertAllowedPath(args.destination,config,{mustExist:false});await validateZip(source,destination,config);await fs.mkdir(destination,{recursive:true});await execFile('/usr/bin/ditto',['-x','-k',source,destination],{timeoutMs:10*60_000});return{extracted:true,source,destination};}
   async function openDownloads(){requireMac();const p=path.join(os.homedir(),'Downloads');await execFile('/usr/bin/open',[p]);return{opened:true,path:p};}
-  return{settingsOpen,storage,battery,volume,setVolume,notify,updateCheck,volumes,ejectVolume,reveal,compress,extract,openDownloads};
+  return{settingsOpen,storage,resourceHealth,battery,volume,setVolume,notify,updateCheck,volumes,ejectVolume,reveal,compress,extract,openDownloads};
 }

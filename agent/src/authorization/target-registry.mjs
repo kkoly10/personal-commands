@@ -40,7 +40,7 @@ export class VerifiedTargetRegistry {
       id:String(e.id||''),
       workspaceRoot:e.workspaceRoot?path.resolve(e.workspaceRoot):'',
       environment:String(e.environment||'unknown').toLowerCase(),
-      remoteName:e.remoteName??'origin',protectedBranches:Object.freeze([...(e.protectedBranches??['main','master'])]),
+      remoteName:e.remoteName??'origin',protectedBranches:Object.freeze([...(e.protectedBranches??['main','master'])]),allowedBranches:e.allowedBranches?Object.freeze([...e.allowedBranches]):null,
       protectedTarget:e.protectedTarget===true
     }));
   }
@@ -52,6 +52,7 @@ export class VerifiedTargetRegistry {
     const matches=this.entries.filter(e=>e.provider==='git'&&e.remoteName===remote);
     for(const e of matches){
       const root=await fs.realpath(e.workspaceRoot).catch(()=>null);if(!root||!within(root,cwd))continue;
+      if(e.allowedBranches&&!e.allowedBranches.includes(branch))continue;
       try{
         const opts={cwd,encoding:'utf8',timeout:5000,maxBuffer:8192,windowsHide:true};
         const top=(await runGit('git',['rev-parse','--show-toplevel'],opts)).stdout.trim();

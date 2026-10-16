@@ -11,6 +11,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
     private var statusLabel: NSTextField!
     private var enableButton: NSButton!
     private var restrictButton: NSButton!
+    private var trustGitButton: NSButton!
     private var busy = true
 
     private var releaseRoot: URL {
@@ -42,7 +43,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
            let icon=NSImage(contentsOf:iconURL) {
             NSApp.applicationIconImage=icon
         }
-        window=NSWindow(contentRect:NSRect(x:0,y:0,width:570,height:390),
+        window=NSWindow(contentRect:NSRect(x:0,y:0,width:610,height:540),
             styleMask:[.titled,.closable,.miniaturizable],backing:.buffered,defer:false)
         window.title="Personal Commands — Control"
         window.center()
@@ -76,6 +77,11 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         let buttons=NSStackView(views:[enableButton,restrictButton])
         buttons.orientation = .horizontal
         buttons.spacing=12
+        trustGitButton=NSButton(title:"Approve a Git repository branch…",target:self,action:#selector(approveGitClicked))
+        trustGitButton.bezelStyle = .rounded
+        let gitNote=NSTextField(wrappingLabelWithString:
+            "Git permissions require local verification of the repository, push URL and current branch. Force pushes and protected branches remain guarded.")
+        gitNote.font = .systemFont(ofSize:12)
         let disclosure=NSTextField(wrappingLabelWithString:
             "Full Control lets connected AI tools read and change files, run commands, use approved apps, send email and modify cloud resources with your macOS account permissions. It is not a sandbox. Only enable it if you trust the connected AI and the instructions it receives.")
         disclosure.font = .systemFont(ofSize:13)
@@ -85,11 +91,11 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         let note=NSTextField(wrappingLabelWithString:
             "No certificate, developer account, weekly renewal or repeated password is required. This setting stays until you change it.")
         note.font = .systemFont(ofSize:12)
-        let stack=NSStackView(views:[brandHeader,subtitle,statusLabel,buttons,disclosure,privacy,note])
+        let stack=NSStackView(views:[brandHeader,subtitle,statusLabel,buttons,trustGitButton,gitNote,disclosure,privacy,note])
         stack.translatesAutoresizingMaskIntoConstraints=false
         stack.orientation = .vertical
         stack.alignment = .leading
-        stack.spacing=17
+        stack.spacing=13
         window.contentView?.addSubview(stack)
         NSLayoutConstraint.activate([
             stack.topAnchor.constraint(equalTo:window.contentView!.topAnchor,constant:25),
@@ -114,6 +120,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         busy=value
         enableButton.isEnabled = !value && isVerifiedRelease
         restrictButton.isEnabled = !value && isVerifiedRelease
+        trustGitButton.isEnabled = !value && isVerifiedRelease
     }
 
     private func checkedFileData() throws -> Data? {
@@ -183,6 +190,125 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
     @objc private func restrictClicked(){
         guard !busy && isVerifiedRelease else {return}
         Task{await applySelection("restricted")}
+    }
+
+    private func localGit(_ directory:String,_ arguments:[String]) throws -> String {
+        let task=Process()
+        task.executableURL=URL(fileURLWithPath:"/usr/bin/git")
+        task.arguments=["-C",directory]+arguments
+        task.standardError=FileHandle.nullDevice
+        task.standardInput=FileHandle.nullDevice
+        let pipe=Pipe()
+        task.standardOutput=pipe
+        try task.run()
+        let data=pipe.fileHandleForReading.readDataToEndOfFile()
+        task.waitUntilExit()
+        guard task.terminationStatus == 0,data.count < 8192,
+              let output=String(data:data,encoding:.utf8) else {
+            throw NSError(domain:"GitTarget",code:1)
+        }
+        return output.trimmingCharacters(in:.whitespacesAndNewlines)
+    }
+
+    private func gitGrantDetails(_ selected:URL) throws -> (root:String,remote:String,branch:String) {
+        let chosen=selected.resolvingSymlinksInPath().path
+        let root=URL(fileURLWithPath:try localGit(chosen,["rev-parse","--show-toplevel"]))
+            .resolvingSymlinksInPath().path
+        let remotes=try localGit(root,["remote","get-url","--push","--all","origin"])
+            .split(separator:"\n").map(String.init)
+        guard remotes.count == 1 else {throw NSError(domain:"GitTarget",code:2)}
+        let remote=remotes[0]
+        let https=remote.hasPrefix("https://github.com/") &&
+            !remote.contains("@") && !remote.contains("?") && !remote.contains("#")
+        let ssh=remote.hasPrefix("git@github.com:") && !remote.contains("?")
+        guard (https || ssh),remote.count < 512 else {throw NSError(domain:"GitTarget",code:3)}
+        let branch=try localGit(root,["branch","--show-current"])
+        guard !branch.isEmpty,branch.count <= 140,
+              branch.range(of:"^[A-Za-z0-9][A-Za-z0-9._/-]*$",options:.regularExpression) != nil,
+              branch != "main",branch != "master" else {
+            throw NSError(domain:"GitTarget",code:4)
+        }
+        return (root,remote,branch)
+    }
+
+    private func saveGitGrant(root:String,remote:String,branch:String) throws -> Data? {
+        let fm=FileManager.default
+        let file=stateDir.appendingPathComponent("owner-settings.json")
+        guard fm.fileExists(atPath:stateDir.path) else {throw NSError(domain:"GitTarget",code:5)}
+        var previous:Data?
+        if fm.fileExists(atPath:file.path) {
+            let kind=try file.resourceValues(forKeys:[.isRegularFileKey,.isSymbolicLinkKey])
+            guard kind.isRegularFile == true && kind.isSymbolicLink != true else {
+                throw NSError(domain:"GitTarget",code:6)
+            }
+            previous=try Data(contentsOf:file)
+            guard previous!.count < 512*1024 else {throw NSError(domain:"GitTarget",code:7)}
+        }
+        var settings:[String:Any]=["version":1,"trustedTargets":[],"standingPermissions":[:]]
+        if let current=previous {
+            guard let object=try JSONSerialization.jsonObject(with:current) as? [String:Any],
+                  object["version"] as? Int == 1,
+                  object["trustedTargets"] is [[String:Any]],
+                  object["standingPermissions"] is [String:String],
+                  object.keys.count == 3 else {throw NSError(domain:"GitTarget",code:8)}
+            settings=object
+        }
+        var targets=(settings["trustedTargets"] as? [[String:Any]]) ?? []
+        targets.removeAll { ($0["provider"] as? String) == "git" &&
+          ($0["workspaceRoot"] as? String) == root }
+        targets.append(["provider":"git","id":remote,"workspaceRoot":root,
+            "environment":"development","remoteName":"origin",
+            "protectedBranches":["main","master"],"allowedBranches":[branch]])
+        guard targets.count <= 1000 else {throw NSError(domain:"GitTarget",code:9)}
+        settings["trustedTargets"]=targets
+        let data=try JSONSerialization.data(withJSONObject:settings,options:[.sortedKeys])
+        try data.write(to:file,options:.atomic)
+        try fm.setAttributes([.posixPermissions:0o600],ofItemAtPath:file.path)
+        return previous
+    }
+
+    @objc private func approveGitClicked() {
+        guard !busy && isVerifiedRelease else {return}
+        let panel=NSOpenPanel()
+        panel.message="Select the local Git repo whose current branch may be pushed."
+        panel.canChooseDirectories=true
+        panel.canChooseFiles=false
+        panel.allowsMultipleSelection=false
+        guard panel.runModal() == .OK,let folder=panel.url else {return}
+        do {
+            let details=try gitGrantDetails(folder)
+            let alert=NSAlert()
+            alert.messageText="Approve this exact Git push target?"
+            alert.informativeText="Repository: \(details.root)\nPush URL: \(details.remote)\nBranch: \(details.branch)\n\nOnly this branch is authorized. Protected and force pushes remain separately guarded."
+            alert.alertStyle = .warning
+            alert.addButton(withTitle:"Approve This Branch")
+            alert.addButton(withTitle:"Cancel")
+            guard alert.runModal() == .alertFirstButtonReturn else {return}
+            let confirmed=try gitGrantDetails(folder)
+            guard confirmed.root==details.root && confirmed.remote==details.remote &&
+                  confirmed.branch==details.branch else {throw NSError(domain:"GitTarget",code:10)}
+            setBusy(true)
+            let previous=try saveGitGrant(root:details.root,remote:details.remote,branch:details.branch)
+            statusLabel.stringValue="Applying exact Git trust for the selected branch…"
+            Task {
+                let mode=(try? currentSelection()) ?? "restricted"
+                if await restartAndVerify(expected:mode) {
+                    statusLabel.stringValue="Git target locally approved. Full Control selection preserved."
+                } else {
+                    let file=stateDir.appendingPathComponent("owner-settings.json")
+                    if let previous=previous {
+                        try? previous.write(to:file,options:.atomic)
+                        try? FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:file.path)
+                    } else {try? FileManager.default.removeItem(at:file)}
+                    _=await restartAndVerify(expected:mode)
+                    statusLabel.stringValue="Git approval could not be verified. Previous settings restored."
+                }
+                setBusy(false)
+            }
+        } catch {
+            statusLabel.stringValue="Target not approved. Select a valid unprotected GitHub branch."
+            setBusy(false)
+        }
     }
 
     private func saveSelection(_ mode:String) throws {

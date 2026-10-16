@@ -5,6 +5,7 @@ import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError, PolicyError } from '../errors.mjs';
 import { nativeUI } from '../native-ui.mjs';
 import {CONTROL_APP_NAME,isPersonalControlAppName,installedControlBundle,exactControlLaunchPath} from '../authorization/control-app-launch.mjs';
+import {diagnoseApplication,assertRecoverableApplication} from '../app-process-diagnostics.mjs';
 
 async function execFile(executable, args, { input = null, timeoutMs = 15000 } = {}) {
   return await new Promise((resolve, reject) => {
@@ -149,11 +150,56 @@ export function createMacTools(config) {
     return { opened: true, app: String(args.app) };
   }
 
+  async function appDiagnose(args) {
+    requireMac();
+    const data=await execFile('/bin/ps',['-axo','pid=,ppid=,stat=,comm='],{timeoutMs:5000});
+    return diagnoseApplication(data.stdout,args.app);
+  }
+
   async function appQuit(args) {
     requireMac();
-    const app = appleQuote(args.app);
-    await osascript(`tell application "${app}" to quit`);
-    return { quitRequested: true, app: String(args.app) };
+    const before=await appDiagnose(args);
+    if (!before.running) return {app:before.app,quitRequested:false,confirmedExit:true,alreadyStopped:true};
+    const target=assertRecoverableApplication(before,args.expectedPid??before.processes[0]?.pid);
+    // A stopped main process cannot consume Apple Events. Resume only
+    // the exact process, never its group or all applications.
+    if (target.suspended) process.kill(target.pid,'SIGCONT');
+    const app=appleQuote(before.app);
+    try {
+      await execFile('/usr/bin/osascript',['-e','tell application "'+app+'" to quit'],{timeoutMs:6000});
+    } catch (error) {
+      throw new AgentError('Normal application quit failed or timed out; use app.diagnose before further recovery.',
+        'APP_QUIT_UNRESPONSIVE',{app:before.app,pid:target.pid,cause:error.code??'UNKNOWN'});
+    }
+    for (let i=0;i<6;i++) {
+      const after=await appDiagnose(args);
+      if (!after.processes.some(p=>p.pid===target.pid))
+        return {app:before.app,pid:target.pid,quitRequested:true,confirmedExit:true,resumedBeforeQuit:target.suspended};
+      await new Promise(resolve=>setTimeout(resolve,250));
+    }
+    return {app:before.app,pid:target.pid,quitRequested:true,confirmedExit:false,reason:'APP_EXIT_NOT_CONFIRMED'};
+  }
+
+  async function appRecover(args) {
+    requireMac();
+    const action=String(args.action??'resume');
+    if (!['resume','quit','force_quit'].includes(action))
+      throw new AgentError('Invalid recovery action.','APP_ACTION_INVALID');
+    const before=await appDiagnose(args);
+    const target=assertRecoverableApplication(before,args.expectedPid);
+    if (action==='quit') return appQuit({app:before.app,expectedPid:target.pid});
+    // A force quit must be a separately classified exceptional action.
+    if (action==='force_quit' && args.force!==true)
+      throw new AgentError('Explicit force flag required.','APP_FORCE_CONFIRMATION_REQUIRED');
+    const now=await appDiagnose(args);
+    assertRecoverableApplication(now,target.pid);
+    process.kill(target.pid,action==='force_quit'?'SIGKILL':'SIGCONT');
+    const after=await appDiagnose(args);
+    return {app:before.app,pid:target.pid,action,
+      signalRequested:action==='force_quit'?'SIGKILL':'SIGCONT',
+      running:after.processes.some(p=>p.pid===target.pid),
+      verifiedStop:action==='force_quit'&&!after.processes.some(p=>p.pid===target.pid),
+      note:action==='resume'?'Signal sent; check responsiveness with an independent UI/browser probe.':undefined};
   }
 
   async function appOpenPath(args) {
@@ -202,5 +248,5 @@ export function createMacTools(config) {
     return { scrolled: true, direction, amount, target: await frontmost() };
   }
 
-  return { frontmost, screenCapture, snapshot, focusApp, focusElement, clickElement, setText, typeText, key, clickCoordinates, menuClick, scroll, clipboardRead, clipboardWrite, appList, appOpen, appOpenPath, appQuit };
+  return { frontmost, screenCapture, snapshot, focusApp, focusElement, clickElement, setText, typeText, key, clickCoordinates, menuClick, scroll, clipboardRead, clipboardWrite, appList, appOpen, appOpenPath, appQuit, appDiagnose, appRecover };
 }

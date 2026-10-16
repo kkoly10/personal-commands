@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import * as z from 'zod/v4';
 import {AgentError} from '../errors.mjs';
-const target=z.strictObject({provider:z.enum(['git','github','vercel','supabase']),id:z.string().min(1).max(512),workspaceRoot:z.string().min(1).max(4096),environment:z.enum(['local','development','preview','staging','production']),protectedTarget:z.boolean().optional(),remoteName:z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]*$/).optional(),protectedBranches:z.array(z.string().min(1).max(200)).max(100).optional()});
+const target=z.strictObject({provider:z.enum(['git','github','vercel','supabase']),id:z.string().min(1).max(512),workspaceRoot:z.string().min(1).max(4096),environment:z.enum(['local','development','preview','staging','production']),protectedTarget:z.boolean().optional(),remoteName:z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]*$/).optional(),protectedBranches:z.array(z.string().min(1).max(200)).max(100).optional(),allowedBranches:z.array(z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._/-]*$/)).min(1).max(100).optional()});
 const schema=z.strictObject({version:z.literal(1),trustedTargets:z.array(target).max(1000).default([]),standingPermissions:z.record(z.string().regex(/^[a-z][a-z0-9._-]*$/i),z.enum(['allow','ask','block'])).default({})});
 export async function loadOwnerSettings(stateDir){
  const file=path.join(stateDir,'owner-settings.json');

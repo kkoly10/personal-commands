@@ -19,7 +19,7 @@ export async function effectiveAuthorizationConfig(config, ownerAuthority) {
   const executables = new Set(config.allowedExecutables ?? []);
   // Every executable is still checked by the action policy and original
   // process allowlist. These are explicitly authorized development CLIs.
-  for (const cli of ['vercel', 'supabase', 'gh']) executables.add(cli);
+  for (const cli of ['vercel', 'supabase', 'gh', 'stripe']) executables.add(cli);
   return {
     ...config,
     mode: 'full',
