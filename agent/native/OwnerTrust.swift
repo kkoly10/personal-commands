@@ -37,7 +37,7 @@ func accessControl() throws -> SecAccessControl {
     guard let acl = SecAccessControlCreateWithFlags(nil,
         kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
         [.privateKeyUsage, .userPresence], &error) else {
-        throw OwnerTrustError.failed("Secure Enclave key protection unavailable.")
+        throw OwnerTrustError.failed("OWNER_ACL_UNAVAILABLE")
     }
     return acl
 }
@@ -54,10 +54,10 @@ func ownerKey(create: Bool, context: LAContext? = nil) throws -> SecKey? {
     var item: CFTypeRef?
     let status = SecItemCopyMatching(query as CFDictionary, &item)
     if status == errSecSuccess, let key = item { return (key as! SecKey) }
-    if status != errSecItemNotFound { throw OwnerTrustError.failed("Owner key cannot be accessed.") }
+    if status != errSecItemNotFound { throw OwnerTrustError.failed("OWNER_KEY_ACCESS_FAILED") }
     if !create { return nil }
 
-    var attributes: [String: Any] = [
+    let attributes: [String: Any] = [
         kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom,
         kSecAttrKeySizeInBits as String: 256,
         kSecAttrTokenID as String: kSecAttrTokenIDSecureEnclave,
@@ -67,10 +67,10 @@ func ownerKey(create: Bool, context: LAContext? = nil) throws -> SecKey? {
             kSecAttrAccessControl as String: try accessControl()
         ]
     ]
-    if let context = context { attributes[kSecUseAuthenticationContext as String] = context }
+    // Key-generation parameters must not contain the Keychain query authentication context.
     var error: Unmanaged<CFError>?
     guard let key = SecKeyCreateRandomKey(attributes as CFDictionary, &error) else {
-        throw OwnerTrustError.failed("Cannot create hardware-backed owner key.")
+        throw OwnerTrustError.failed("OWNER_KEY_CREATE_FAILED")
     }
     return key
 }
@@ -80,30 +80,7 @@ func canonical(_ value: [String: Any]) throws -> Data {
 }
 
 func checkSignedRecord() -> Bool {
-    do {
-        // Read-only status must NEVER show an authentication prompt.
-        let readContext = LAContext()
-        readContext.interactionNotAllowed = true
-        let url = try recordURL()
-        let values = try url.resourceValues(forKeys: [.isSymbolicLinkKey, .isRegularFileKey, .fileSizeKey])
-        if values.isSymbolicLink == true || values.isRegularFile != true || (values.fileSize ?? 0) > 8192 { return false }
-        let data = try Data(contentsOf: url)
-        guard let record = try JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let payload = record["payload"] as? [String: Any],
-              let signatureBase64 = record["signature"] as? String,
-              let signature = Data(base64Encoded: signatureBase64),
-              payload["profile"] as? String == appProfile,
-              payload["schemaVersion"] as? Int == 1,
-              payload["policyVersion"] as? Int == 1,
-              payload["persistent"] as? Bool == true,
-              payload["host"] as? String == ProcessInfo.processInfo.hostName,
-              let key = try ownerKey(create: false, context: readContext),
-              let publicKey = SecKeyCopyPublicKey(key) else { return false }
-        let message = try canonical(payload)
-        var error: Unmanaged<CFError>?
-        return SecKeyVerifySignature(publicKey, .ecdsaSignatureMessageX962SHA256,
-            message as CFData, signature as CFData, &error)
-    } catch { return false }
+    return ownerRecordStatus() == .valid
 }
 
 func enable(requireTerminal: Bool = true) async throws {
@@ -114,7 +91,7 @@ func enable(requireTerminal: Bool = true) async throws {
     let auth = LAContext()
     let reason = "Enable Personal Commands Trusted Owner on this Mac until you turn it off"
     let passed = try await auth.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason)
-    guard passed else { throw OwnerTrustError.failed("Mac owner did not approve Trusted Owner.") }
+    guard passed else { throw OwnerTrustError.failed("OWNER_AUTH_DECLINED") }
     guard let key = try ownerKey(create: true, context: auth) else {
         throw OwnerTrustError.failed("Hardware-backed owner key is unavailable.")
     }
@@ -129,8 +106,10 @@ func enable(requireTerminal: Bool = true) async throws {
     var error: Unmanaged<CFError>?
     guard let signature = SecKeyCreateSignature(key,
         .ecdsaSignatureMessageX962SHA256, try canonical(payload) as CFData, &error) as Data? else {
-        throw OwnerTrustError.failed("Owner presence could not sign trust decision.")
+        throw OwnerTrustError.failed("OWNER_SIGNATURE_CREATION_FAILED")
     }
+    // Store the public verification point separately from the protected private key.
+    try pinOwnerPublicKey(key)
     let record: [String: Any] = ["payload": payload, "signature": signature.base64EncodedString()]
     let url = try recordURL()
     if let values = try? url.resourceValues(forKeys: [.isSymbolicLinkKey]), values.isSymbolicLink == true {
@@ -138,16 +117,18 @@ func enable(requireTerminal: Bool = true) async throws {
     }
     try canonical(record).write(to: url, options: .atomic)
     try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
-    guard checkSignedRecord() else {
+    let verification = ownerRecordStatus()
+    guard verification == .valid else {
         try? FileManager.default.removeItem(at: url)
-        throw OwnerTrustError.failed("Trust signature validation failed.")
+        throw OwnerTrustError.failed(verification.rawValue)
     }
     emit(["active": true, "profile": appProfile, "persistent": true])
 }
 
 func disable() throws {
-    // Local revocation destroys the signing key, preventing an old signed
-    // receipt from re-enabling Full mode after it has been revoked.
+    // Remove the public verification anchor first. A stale signature cannot
+    // verify even if private-key deletion has to be retried locally.
+    try removePinnedPublicKey()
     let url = try recordURL()
     let query: [String: Any] = [
         kSecClass as String: kSecClassKey,
@@ -162,7 +143,7 @@ func disable() throws {
     emit(["active": false, "profile": "developer", "persistent": false])
 }
 
-#if !OWNER_CONTROL_GUI
+#if !OWNER_CONTROL_GUI && !OWNER_TRUST_TESTS
 @main
 struct PersonalCommandsOwnerTrust {
     static func main() async {
@@ -172,10 +153,12 @@ struct PersonalCommandsOwnerTrust {
             case "version":
                 emit(["name": "PersonalCommandsOwnerTrust", "version": "0.1.0"])
             case "status":
-                let active = checkSignedRecord()
+                let result = ownerRecordStatus()
+                let active = result == .valid
                 emit(["active": active,
                       "profile": active ? appProfile : "developer",
-                      "persistent": active])
+                      "persistent": active,
+                      "reasonCode": result.rawValue])
             case "enable":
                 try await enable()
             case "disable":

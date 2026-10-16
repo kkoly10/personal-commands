@@ -1,6 +1,7 @@
 #if OWNER_CONTROL_GUI
 import AppKit
 import Foundation
+import LocalAuthentication
 
 // First-party native owner control. Launching the app does not elevate anything.
 // Only a local button followed by LocalAuthentication can sign persistent trust.
@@ -68,14 +69,16 @@ final class OwnerControlDelegate: NSObject, NSApplicationDelegate {
         disableButton.isEnabled = !value
     }
 
-    private func control(_ operation: String) async -> (Bool, String) {
-        let bundle = Bundle.main.bundleURL
+    private func control(_ operation: String) async -> (Bool, String, Bool) {
+        // Desktop shortcuts may be symlinks into a versioned release.
+        // Resolve the real app bundle before locating its controlling runtime.
+        let bundle = Bundle.main.bundleURL.resolvingSymlinksInPath()
         let root = bundle.deletingLastPathComponent().deletingLastPathComponent()
         guard let resource = Bundle.main.url(forResource: "runtime", withExtension: "json"),
               let data = try? Data(contentsOf: resource),
               let options = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let node = options["nodePath"] as? String, node.hasPrefix("/") else {
-            return (false, "Owner controls are not configured for this installation.")
+            return (false, "Owner controls are not configured for this installation.", false)
         }
         return await Task.detached {
             let child = Process()
@@ -92,18 +95,55 @@ final class OwnerControlDelegate: NSObject, NSApplicationDelegate {
                 child.waitUntilExit()
                 guard reply.count < 16384,
                       let body = try JSONSerialization.jsonObject(with: reply) as? [String: Any] else {
-                    return (false, "The installed service could not return a verified status.")
+                    return (false, "The installed service could not return a verified status.", false)
                 }
-                return (child.terminationStatus == 0, body["message"] as? String ?? "Owner control completed.")
+                return (child.terminationStatus == 0, body["message"] as? String ?? "Owner control completed.",
+                        body["nativeOwnerRecordActive"] as? Bool == true)
             } catch {
-                return (false, "Unable to reach the installed owner-control service.")
+                return (false, "Unable to reach the installed owner-control service.", false)
             }
         }.value
     }
 
     private func refreshStatus() async {
-        let (_, message) = await control("status")
+        let (_, message, _) = await control("status")
         statusLabel.stringValue = message
+    }
+
+    private func enrollmentFailureMessage(_ error: Error) -> String {
+        if let authenticationError = error as? LAError {
+            switch authenticationError.code {
+            case .userCancel, .systemCancel, .appCancel:
+                return "Authentication was cancelled. Trusted Owner remains off."
+            case .authenticationFailed:
+                return "macOS did not confirm owner authentication. No trust was enabled."
+            case .biometryLockout, .biometryNotAvailable:
+                return "Biometric authentication is unavailable. Use the system-provided passcode/password fallback."
+            default:
+                return "macOS owner authentication failed. Trusted Owner remains off."
+            }
+        }
+        if case OwnerTrustError.failed(let code) = error {
+            switch code {
+            case "OWNER_KEY_CREATE_FAILED":
+                return "Mac authentication succeeded, but the Secure Enclave key could not be created. Code: OWNER_KEY_CREATE_FAILED."
+            case "OWNER_KEY_ACCESS_FAILED":
+                return "The previously created owner key could not be opened. Code: OWNER_KEY_ACCESS_FAILED."
+            case "OWNER_SIGNATURE_CREATION_FAILED":
+                return "The protected owner key could not sign the trust record. Code: OWNER_SIGNATURE_CREATION_FAILED."
+            case "OWNER_PUBLIC_KEY_SAVE_FAILED", "OWNER_PUBLIC_KEY_MISMATCH":
+                return "The noninteractive public verification key could not be saved or matched. Code: " + code
+            case "OWNER_PUBLIC_KEY_MISSING", "OWNER_PUBLIC_KEY_UNAVAILABLE", "OWNER_PUBLIC_KEY_INVALID":
+                return "The owner verification key is missing or unavailable. Code: " + code
+            case "OWNER_SIGNATURE_INVALID", "OWNER_RECORD_INVALID", "OWNER_RECORD_HOST_MISMATCH":
+                return "The signed ownership record could not be verified. Code: " + code
+            case "OWNER_AUTH_DECLINED":
+                return "The owner authentication was not approved."
+            default:
+                return "Trusted Owner could not be enabled after authentication. The service remains in Developer mode."
+            }
+        }
+        return "Trusted Owner could not be enabled. No change to the current service mode was confirmed."
     }
 
     @objc private func enableClicked() {
@@ -111,16 +151,23 @@ final class OwnerControlDelegate: NSObject, NSApplicationDelegate {
         setBusy(true)
         statusLabel.stringValue = "Checking the installed release before authentication…"
         Task {
-            let (ready, message) = await control("preflight")
+            let (ready, message, alreadyAuthenticated) = await control("preflight")
             guard ready else { statusLabel.stringValue = message; setBusy(false); return }
+            if alreadyAuthenticated {
+                statusLabel.stringValue = "A valid owner record already exists. Finishing activation…"
+                let (_, result, _) = await control("activate")
+                statusLabel.stringValue = result
+                setBusy(false)
+                return
+            }
             statusLabel.stringValue = "Complete the macOS authentication dialog to enable persistent Trusted Owner."
             do {
                 try await enable(requireTerminal: false)
                 statusLabel.stringValue = "Owner verified. Activating the installed profile…"
-                let (_, result) = await control("activate")
+                let (_, result, _) = await control("activate")
                 statusLabel.stringValue = result
             } catch {
-                statusLabel.stringValue = "Trusted Owner was not activated. Authentication was cancelled or the device could not verify it."
+                statusLabel.stringValue = enrollmentFailureMessage(error)
             }
             setBusy(false)
         }
@@ -132,7 +179,7 @@ final class OwnerControlDelegate: NSObject, NSApplicationDelegate {
         Task {
             do {
                 try disable()
-                let (_, result) = await control("deactivate")
+                let (_, result, _) = await control("deactivate")
                 statusLabel.stringValue = result
             } catch {
                 statusLabel.stringValue = "Revocation could not be confirmed. Use the local emergency stop and review the installation."
@@ -154,8 +201,10 @@ struct OwnerControlApplication {
         // CLI arguments cannot remotely press the enable button.
         if let command = CommandLine.arguments.dropFirst().first {
             if command == "status" {
-                let active = checkSignedRecord()
-                emit(["active": active, "profile": active ? appProfile : "developer", "persistent": active])
+                let result = ownerRecordStatus()
+                let active = result == .valid
+                emit(["active": active, "profile": active ? appProfile : "developer",
+                      "persistent": active, "reasonCode": result.rawValue])
                 return
             }
             if command == "version" { emit(["name": "PersonalCommandsOwner", "version": "0.2.0"]); return }

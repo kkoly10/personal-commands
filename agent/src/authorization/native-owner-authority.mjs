@@ -15,6 +15,7 @@ export class NativeOwnerTrustAuthority {
     this.probe = probe;
     this.helper = path.join(rootDir, 'bin/komlan-owner-trust');
     this.source = path.join(rootDir, 'native/OwnerTrust.swift');
+    this.publicSource = path.join(rootDir, 'native/OwnerPublicVerifier.swift');
     this.buildRecord = path.join(rootDir, 'bin/owner-trust-build.json');
     this.guiSource = path.join(rootDir, 'native/OwnerControl.swift');
     this.guiBundle = path.join(rootDir, 'bin/Personal Commands Owner.app');
@@ -28,6 +29,8 @@ export class NativeOwnerTrustAuthority {
       const [actualSource, actualHelper] = await Promise.all([fs.readFile(this.source), fs.readFile(this.helper)]);
       const cliValid = expected.version === 1 && digest(actualSource) === expected.sourceSha256 && digest(actualHelper) === expected.binarySha256;
       if (!cliValid) return false;
+      if (expected.publicSourceSha256 !== undefined &&
+          digest(await fs.readFile(this.publicSource)) !== expected.publicSourceSha256) return false;
       if (expected.guiBinarySha256 !== undefined) {
         const checks = [[this.guiSource, expected.guiSourceSha256], [this.guiHelper, expected.guiBinarySha256],
           [path.join(this.guiBundle, 'Contents/Info.plist'), expected.guiInfoSha256],
@@ -53,7 +56,13 @@ export class NativeOwnerTrustAuthority {
           parsed.profile === 'personal_trusted_owner') {
         return {active:true,profile:'personal_trusted_owner',persistent:true,reasonCode:'OWNER_DEVICE_PROOF_VALID'};
       }
-      return {active:false,reasonCode:'OWNER_NOT_ENABLED'};
+      const permitted = new Set([
+        'OWNER_RECORD_MISSING','OWNER_RECORD_INVALID','OWNER_RECORD_HOST_MISMATCH',
+        'OWNER_PUBLIC_KEY_MISSING','OWNER_PUBLIC_KEY_UNAVAILABLE',
+        'OWNER_SIGNATURE_INVALID'
+      ]);
+      return {active:false,reasonCode:permitted.has(parsed.reasonCode)
+        ? parsed.reasonCode : 'OWNER_NOT_ENABLED'};
     } catch {
       return {active:false,reasonCode:'OWNER_HELPER_UNAVAILABLE'};
     }

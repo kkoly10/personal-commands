@@ -3,7 +3,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {inventory,sha256,atomicPrivateWrite,verifyRelease,fail,ownerProfileEnvironment} from '../src/installation/release-kit.mjs';
+import {inventory,sha256,atomicPrivateWrite,verifyRelease,fail,ownerProfileEnvironment,currentManagedInstallRoot} from '../src/installation/release-kit.mjs';
 import {NativeOwnerTrustAuthority} from '../src/authorization/native-owner-authority.mjs';
 import {assertNativeBuild} from '../src/native-build-state.mjs';
 
@@ -31,14 +31,19 @@ try {
   const rows=await inventory(candidateRoot);
   const metadata={schemaVersion:1,sourceCommit,createdAt:new Date().toISOString(),treeDigest:sha256(JSON.stringify(rows)),files:rows};
   await atomicPrivateWrite(path.join(candidateRoot,'RELEASE.json'),JSON.stringify(metadata,null,2)+'\n');
-  const currentEnv=await fs.readFile(path.join(prior,'.env'),'utf8');
-  // First rollout stays in Developer mode until an actual local owner enrolls.
+  const originalPlist=await fs.readFile(plist);
+  const previousRoot=currentManagedInstallRoot(originalPlist.toString('utf8'),base,prior);
+  const currentEnv=await fs.readFile(path.join(previousRoot,'.env'),'utf8');
+  // Never silently downgrade a previously enrolled personal installation.
+  // Full-owner upgrades need explicit owner-proof migration acceptance.
+  if(/^\s*(?:export\s+)?ENFORCE_AUTHORIZATION_PROFILE\s*=\s*true\s*$/m.test(currentEnv) &&
+     /^\s*(?:export\s+)?POLICY_PROFILE\s*=\s*personal_trusted_owner\s*$/m.test(currentEnv))
+    fail('OWNER_ENABLED_UPGRADE_NEEDS_VERIFIED_MIGRATION');
   await atomicPrivateWrite(path.join(candidateRoot,'.env'),ownerProfileEnvironment(currentEnv,false));
   await verifyRelease(candidateRoot);
   await fs.rename(candidateRoot,releaseRoot);
-  const originalPlist=await fs.readFile(plist);
   await fs.mkdir(path.join(base,'rollouts'),{recursive:true,mode:0o700});
-  const plan={schemaVersion:1,sourceCommit,releaseRoot,originalInstallRoot:prior,
+  const plan={schemaVersion:1,sourceCommit,releaseRoot,originalInstallRoot:previousRoot,
     originalPlistSha256:sha256(originalPlist),originalConfigSha256:sha256(currentEnv),
     preparedAt:new Date().toISOString(),phase:'staged',nativeOwnerRequired:true};
   await atomicPrivateWrite(path.join(base,'rollouts',sourceCommit+'.plan.json'),JSON.stringify(plan,null,2)+'\n');

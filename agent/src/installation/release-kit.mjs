@@ -56,6 +56,15 @@ export async function verifyRelease(root) {
   return {sourceCommit:m.sourceCommit,treeDigest:m.treeDigest,createdAt:m.createdAt,fileCount:m.files.length};
 }
 
+export function currentManagedInstallRoot(plist,releaseBase,legacyRoot) {
+  if(typeof plist!=='string'||typeof releaseBase!=='string'||typeof legacyRoot!=='string')
+    fail('INSTALLED_SERVICE_INVALID');
+  const candidates=[...plist.matchAll(/PersonalCommandsReleases\/releases\/([a-f0-9]{40})\/apps\/mcp-http\/src\/index\.mjs/g)];
+  if(candidates.length>1)fail('INSTALLED_SERVICE_AMBIGUOUS');
+  return candidates.length===1
+    ? path.join(releaseBase,'releases',candidates[0][1]) : legacyRoot;
+}
+
 export function ownerProfileEnvironment(original,enabled) {
   if(typeof original!=='string'||original.length>1024*1024)fail('INSTALLED_CONFIG_INVALID');
   const names=['AGENT_MODE','POLICY_PROFILE','ENFORCE_AUTHORIZATION_PROFILE'];

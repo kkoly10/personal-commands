@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {inventory,sha256,verifyRelease,ownerProfileEnvironment,healthMatches,switchWithRollback} from '../src/installation/release-kit.mjs';
+import {inventory,sha256,verifyRelease,ownerProfileEnvironment,healthMatches,switchWithRollback,currentManagedInstallRoot} from '../src/installation/release-kit.mjs';
 import {readReleaseInfo} from '../src/installation/release-info.mjs';
 
 async function fixture(t){const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-release-test-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));return root;}
@@ -68,10 +68,13 @@ test('Finder metadata does not masquerade as application code drift',async t=>{
  await fs.writeFile(path.join(root,'.DS_Store'),'fixture metadata');assert.equal((await verifyRelease(root)).sourceCommit,'a'.repeat(40));
 });
 
-test('the native status code explicitly disables interaction',async()=>{
- const text=await fs.readFile(new URL('../native/OwnerTrust.swift',import.meta.url),'utf8');
- assert.ok(text.includes('readContext.interactionNotAllowed = true'));
- assert.ok(text.includes('ownerKey(create: false, context: readContext)'));
+test('the native status code disables interaction and verifies with only the public key',async()=>{
+ const trust=await fs.readFile(new URL('../native/OwnerTrust.swift',import.meta.url),'utf8');
+ const verifier=await fs.readFile(new URL('../native/OwnerPublicVerifier.swift',import.meta.url),'utf8');
+ assert.ok(verifier.includes('context.interactionNotAllowed = true'));
+ assert.ok(verifier.includes('readPinnedPublicBytes()'));
+ assert.ok(!verifier.includes('ownerKey(create: false'));
+ assert.ok(trust.includes('ownerRecordStatus()'));
 });
 
 test('AI interaction cannot press native owner-control buttons',async()=>{

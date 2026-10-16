@@ -47,11 +47,19 @@ try {
       verify:()=>healthMatches({url,token,sourceCommit:id,mode:'developer'}),
       rollback:async()=>{await stopService();await preservePrivacyForLegacyRollback();await atomicPrivateWrite(servicePlist(),original);await startService();},
       verifyRollback:async()=>{
+        const priorRoot=plan.originalInstallRoot;
+        const managed=path.dirname(priorRoot)===path.join(releaseBase(),'releases');
+        const priorCommit=managed?path.basename(priorRoot):null;
         for(let i=0;i<30;i++){
-          try{const r=await fetch(url,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(1000)});const h=await r.json();if(r.ok&&h.ok&&!h.release)return;}catch{}
-          await new Promise(r=>setTimeout(r,400));
+          try {
+            const r=await fetch(url,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(1000)});
+            const h=await r.json();
+            if(r.ok&&h.ok && (priorCommit
+              ? h.release?.sourceCommit===priorCommit : !h.release))return;
+          }catch{}
+          await new Promise(resolve=>setTimeout(resolve,400));
         }
-        fail('LEGACY_ROLLBACK_HEALTH_FAILED');
+        fail('PREVIOUS_RELEASE_ROLLBACK_HEALTH_FAILED');
       }
     });
   }else fail('RELEASE_COMMAND_INVALID');
