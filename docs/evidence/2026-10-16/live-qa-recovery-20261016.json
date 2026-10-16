@@ -33,6 +33,7 @@
       "restored": true
     },
     "appNormalQuitTest": "Calculator PASS",
+    "suspendedAppQuitReproduction": "Calculator AppleScript quit timed out after 4 seconds under SIGSTOP; quit succeeded after SIGCONT; process exited",
     "filesystem": {
       "singleUtf8Read": "EMPTY_RESULT_DEFECT",
       "readMultiple": "PASS",

@@ -41,6 +41,10 @@ This records real Mac tool observations after a macOS application-memory exhaust
 | FaceTime.status | APP_NOT_RUNNING | Not a failure of calling functionality; live call not tested |
 | Secrets/Keychain/MFA, email send, purchases, app installs, push, production mutations | NOT TESTED | Consequential effects require dedicated safe cases/approval |
 
+## Reproduced suspended-application quit failure
+
+A controlled disposable Calculator test established the mechanism: the ordinary AppleScript quit operation succeeded when Calculator was responsive, timed out after 4 seconds when that exact Calculator PID was suspended with SIGSTOP, and succeeded again after SIGCONT. Calculator was verified absent afterward. This is a condition-sensitive availability defect, **not** a reason to disable TCC permissions or force-kill all apps. A future app-recovery tool should distinguish a verified suspended target from a hung or busy application before offering a bounded resume/escalation.
+
 ## Reproducible quality defects and recommended fixes
 
 1. **P0 — Resource starvation and post-incident recovery**: instrument process-tree memory/swap/disk trends, cap Node dev/test memory, limit parallel headless browsers, and introduce a verified resume/relaunch workflow for paused UI apps. Do not blindly force-kill user work or erase local databases.
