@@ -123,3 +123,7 @@ Run npm run roadmap:check from agent/. Both existing CI jobs now include this ch
 ## Architecture coverage supplement
 
 The [architecture-to-roadmap assessment](ARCHITECTURE-ROADMAP-FIT-2026-10-15.md) distinguishes reusable code, necessary shared refactoring and genuinely new modules. All current workstreams map to concrete contracts in [the architecture map](ARCHITECTURE-ROADMAP-FIT.json). This corrects the scope of the previous review: preserved requirements and passing existing tests were not a whole-roadmap architectural sign-off. Existing release gates and personal-first priorities are unchanged.
+
+## Latest foundation repair checkpoint
+
+[The repair checkpoint](FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md) records the integrated local batch: 240/240 tests plus eight repeated privacy/coordination runs, with Windows platform logic tested on Mac only. Earlier findings remain preserved; targeted local repair progress does not assert installed completion. Windows native automation, owner activation, real multi-client cloud workflows and commercial containment remain outstanding.

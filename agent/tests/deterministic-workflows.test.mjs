@@ -1,7 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DeterministicWorkflowEngine } from '../src/workflows/deterministic-engine.mjs';
-import { AgentRuntime } from '../src/runtime.mjs';
+import {AgentRuntime as BaseAgentRuntime} from '../src/runtime.mjs';
+// These handlers are mocked below. Declare mock providers on non-Mac test
+// runners rather than weakening production platform availability checks.
+class AgentRuntime extends BaseAgentRuntime {
+ constructor(config,options={}){
+  const mockProviders=process.platform==='darwin'?[]:["mail.send"].map(tool=>({tool,platform:config.platform??process.platform,execute:async()=>{throw Error('Test must install its mock handler');}}));
+  super(config,{...options,capabilityProviders:[...mockProviders,...(options.capabilityProviders??[])]});
+ }
+}
+
 import { tempConfig } from './helpers.mjs';
 
 function workflowFixture() {

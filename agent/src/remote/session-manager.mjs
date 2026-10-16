@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { AgentError, PolicyError } from '../errors.mjs';
 import { resourcesForAction } from '../coordination/resource-arbiter.mjs';
+import {sessionToWire} from './session-protocol.mjs';
 
 export const SESSION_MODES = new Set(['PRIVATE_HUMAN','HUMAN_WITH_AI','AI_AGENT','SHARED_CONTROL']);
 const CONTROLLERS = new Set(['none','human','ai','automation']);
@@ -11,14 +12,14 @@ function scopeForTool(name) {
   if (name.startsWith('ui.')) return 'accessibility';
   if (name.startsWith('browser.')) return 'browser';
   if (name.startsWith('clipboard.')) return 'clipboard';
-  if (/^(?:filesystem|archive|download)./.test(name)) return 'files';
-  if (/^(?:git|process|terminal|shell)./.test(name)) return 'terminal';
-  if (/^(?:app|mail|facetime|credential|settings|finder)./.test(name)) return 'apps';
+  if (/^(?:filesystem|archive|download)\./.test(name)) return 'files';
+  if (/^(?:git|process|terminal|shell)\./.test(name)) return 'terminal';
+  if (/^(?:app|mail|facetime|credential|settings|finder)\./.test(name)) return 'apps';
   return null;
 }
 function requiresForegroundControl(name, meta) {
   if (!meta.sideEffect) return false;
-  return resourcesForAction(name, meta).some(r => r.kind === 'named' && r.key === 'mac:foreground');
+  return resourcesForAction(name, meta).some(r => r.kind === 'named' && r.key === 'device:foreground');
 }
 
 function digest(value) {
@@ -32,8 +33,10 @@ function sameDigest(a, b) {
 function iso(ms) { return new Date(ms).toISOString(); }
 
 export class RemoteSessionManager {
-  constructor({ clock = () => Date.now(), onPrivateBarrier = async () => {}, onHumanTakeover = () => {} } = {}) {
+  constructor({ clock = () => Date.now(), onPrivateBarrier = async () => {}, onHumanTakeover = () => {}, privacyState = null } = {}) {
     this.clock = clock;
+    this.privacyState = privacyState;
+    this.privateLatch = privacyState?.remoteActive() ?? false;
     this.onPrivateBarrier = onPrivateBarrier;
     this.onHumanTakeover = onHumanTakeover;
     this.pairings = new Map();
@@ -100,6 +103,8 @@ export class RemoteSessionManager {
     try { this.onHumanTakeover({sessionId, reason:'human-pairing'}); } catch { /* The foreground gate also denies stale AI leases. */ }
 
     if (mode === 'PRIVATE_HUMAN') {
+      this.privateLatch = true;
+      this.privacyState?.setRemote(true);
       this.privacyEpoch += 1;
       try { await this.onPrivateBarrier({ sessionId, leaseEpoch: session.leaseEpoch, privacyEpoch: this.privacyEpoch, reason: 'pairing' }); }
       catch (error) {
@@ -135,6 +140,8 @@ export class RemoteSessionManager {
     };
   }
 
+  getWireSession(args){return sessionToWire(this.getSession(args),{privacyEpoch:this.privacyEpoch});}
+
   getSession(args) {
     return this._public(this._authenticate(args.sessionId, args.sessionCredential));
   }
@@ -154,12 +161,16 @@ export class RemoteSessionManager {
     this.controlEpoch += 1;
 
     if (nextMode === 'PRIVATE_HUMAN') {
+      this.privateLatch = true;
+      this.privacyState?.setRemote(true);
       session.aiScopes = new Set();
       session.controlOwner = 'human';
       this.privacyEpoch += 1;
       try { await this.onPrivateBarrier({ sessionId, leaseEpoch: session.leaseEpoch, privacyEpoch: this.privacyEpoch, reason: 'mode-change' }); }
       catch (error) { session.barrierWarning = error?.code ?? 'PRIVATE_BARRIER_ERROR'; }
     } else {
+      const anotherPrivate=[...this.sessions.values()].some(s=>s.sessionId!==sessionId&&s.mode==='PRIVATE_HUMAN');
+      if(!anotherPrivate){this.privacyState?.setRemote(false);this.privateLatch=false;this.privacyEpoch++;}
       session.aiScopes = new Set(requestedScopes);
       if (!CONTROLLERS.has(session.controlOwner)) session.controlOwner = 'human';
     }
@@ -205,7 +216,7 @@ export class RemoteSessionManager {
 
   privateHumanActive() {
     this._cleanup();
-    return [...this.sessions.values()].some((session) => session.mode === 'PRIVATE_HUMAN');
+    return this.privateLatch || this.privacyState?.remoteActive() === true || [...this.sessions.values()].some((session) => session.mode === 'PRIVATE_HUMAN');
   }
 
   _blockedAiSurface(toolName) {

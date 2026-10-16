@@ -48,6 +48,9 @@ export function createMacTools(config) {
 
   async function screenCapture(args) {
     requireMac();
+    // Do not capture an unclassified secret-bearing foreground interface.
+    // This is a privacy guard, not a claim of full-window/occlusion redaction.
+    await nativeUI({ action: 'snapshot', maxElements: 600, includeValues: false });
     const target = await assertAllowedPath(args.path, config, { mustExist: false });
     await fs.mkdir(path.dirname(target), { recursive: true });
     await execFile('/usr/sbin/screencapture', ['-x', '-t', 'png', target], { timeoutMs: 20000 });

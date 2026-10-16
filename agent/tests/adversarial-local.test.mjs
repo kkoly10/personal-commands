@@ -5,7 +5,7 @@ test('recursive search/list cannot expose protected descendants; copy/move/trash
  assert.equal((await r.call('filesystem.search',{path:c.__root,pattern:'local-marker',includeGenerated:true})).resultCount,0);
  assert.equal((await r.call('filesystem.list',{path:c.__root,depth:3})).entries.some(x=>x.path.includes('.state')),false);
  for(const n of ['copy','move'])await assert.rejects(r.call('filesystem.'+n,{source:c.__root,destination:c.__root+'-copy'}),e=>e.code==='PATH_PROTECTED');
- await assert.rejects(r.call('filesystem.trash',{path:c.__root}),e=>e.code==='PATH_PROTECTED');
+ await assert.rejects(r.call('filesystem.trash',{path:c.__root}),e=>e.code===(process.platform==='darwin'?'PATH_PROTECTED':'PLATFORM_PROVIDER_NOT_IMPLEMENTED')); // Native Trash scope checked on macOS; absent providers must not execute elsewhere.
 });
 test('dangerous menu items and full-mode coordinate override fail policy',async()=>{
  const c=await tempConfig({enableUiAutomation:true});await assert.rejects(authorize(c,{sideEffect:true,capability:'ui'},{expectedApp:'Safari',item:'Delete'}),e=>e.code==='FULL_MODE_REQUIRED');

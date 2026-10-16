@@ -12,7 +12,8 @@ export function createProcessTools(config, processManager) {
   async function normalize(args) {
     validateArgs(args.args ?? []);
     const cwd = await assertAllowedPath(args.cwd, config, { mustExist: true });
-    const executable = path.basename(String(args.executable ?? ''));
+    const executable = String(args.executable ?? '');
+    if(/[\0\r\n]/.test(executable)||(!path.isAbsolute(executable)&&/[\\/]/.test(executable)))throw new AgentError('Executable must be a name or absolute path.','INVALID_ARGUMENT');
     if (!executable) throw new AgentError('executable is required.', 'INVALID_ARGUMENT');
     const env = args.env && typeof args.env === 'object' ? Object.fromEntries(Object.entries(args.env).filter(([k, v]) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(k) && typeof v === 'string').slice(0, 100)) : {};
     return { executable, args: args.args ?? [], cwd, env };

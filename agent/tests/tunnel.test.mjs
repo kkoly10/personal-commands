@@ -61,10 +61,11 @@ test('standalone stdio API (not production tunnel) initializes, lists 102 tools,
   const listed=await rpc('tools/list');assert.equal(listed.result?.tools.length,102);
   const health=await rpc('tools/call',{name:'system.health',arguments:{}});assert.ok(!health.result?.isError);
   await fs.writeFile(path.join(temp,'PRIVATE_HUMAN'),'private');
-  for(const name of ['system.health','policy.status','agent.capabilities']){
+  for(const name of ['policy.status','agent.capabilities']){
    const denied=await rpc('tools/call',{name,arguments:{}});
    assert.equal(denied.result?.isError,true);assert.match(JSON.stringify(denied),/PRIVATE_HUMAN_ACTIVE/);
   }
+  const privateHealth=await rpc('tools/call',{name:'system.health',arguments:{}});assert.ok(!privateHealth.result?.isError);
   await fs.unlink(path.join(temp,'PRIVATE_HUMAN'));
   const restored=await rpc('tools/call',{name:'system.health',arguments:{}});assert.ok(!restored.result?.isError);
  }finally{const exit=new Promise(r=>child.once('exit',r));child.kill('SIGTERM');await exit;await fs.rm(temp,{recursive:true,force:true});}

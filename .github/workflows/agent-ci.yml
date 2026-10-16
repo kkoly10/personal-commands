@@ -57,6 +57,7 @@ jobs:
         working-directory: .
         run: mac-helper/.build/release/personal-commands-mac-helper version
       - run: npm run build:native
+      - run: node scripts/build-owner-trust.mjs
       - run: npm test
       - run: npm run check
       - run: npm run self-test

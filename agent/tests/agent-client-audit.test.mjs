@@ -1,7 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import { AgentRuntime } from '../src/runtime.mjs';
+import {AgentRuntime as BaseAgentRuntime} from '../src/runtime.mjs';
+// These handlers are mocked below. Declare mock providers on non-Mac test
+// runners rather than weakening production platform availability checks.
+class AgentRuntime extends BaseAgentRuntime {
+ constructor(config,options={}){
+  const mockProviders=process.platform==='darwin'?[]:["mail.send"].map(tool=>({tool,platform:config.platform??process.platform,execute:async()=>{throw Error('Test must install its mock handler');}}));
+  super(config,{...options,capabilityProviders:[...mockProviders,...(options.capabilityProviders??[])]});
+ }
+}
+
 import { tempConfig } from './helpers.mjs';
 
 function defer() { let resolve; const promise=new Promise(r=>{resolve=r;});return {resolve,promise}; }
@@ -29,7 +38,8 @@ test('untrusted tool args do not impersonate another actor in top-level audit id
   const config=await tempConfig();
   const runtime=await new AgentRuntime(config).init();
   try{
-    await runtime.call('filesystem.list',{path:config.__root,clientId:'owner'});
+    await assert.rejects(runtime.call('filesystem.list',{path:config.__root,clientId:'owner'}),e=>e.code==='INVALID_ARGUMENT');
+    await runtime.call('filesystem.list',{path:config.__root});
     const rows=await readAudit(config);
     assert.equal(rows.at(-1).clientId,'legacy-mcp');
   }finally{runtime.close();}

@@ -2,3 +2,12 @@
 # Preserve exact unified-diff context lines in this source-evidence patch.
 # Its SHA-256 and successful apply are independently checked by roadmap:check.
 docs/evidence/2026-10-15/owner-work-in-progress.patch whitespace=-blank-at-eol
+
+# Keep source/evidence hashes portable across Windows and Unix checkouts.
+*.md text eol=lf
+*.json text eol=lf
+*.mjs text eol=lf
+*.swift text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.patch text eol=lf

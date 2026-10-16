@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import { boolValue, clampInt, expandHome } from './utils.mjs';
 import { AgentError } from './errors.mjs';
 import { keychainToken } from './mcp-auth.mjs';
+import {loadOwnerSettings} from './authorization/owner-settings.mjs';
 
 async function resolveRoot(raw, { create = false } = {}) {
   const resolved = path.resolve(expandHome(raw));
@@ -45,13 +46,17 @@ export async function loadConfig() {
   const mode = (process.env.AGENT_MODE ?? 'developer').toLowerCase();
   if (!['observe', 'developer', 'full'].includes(mode)) throw new AgentError(`Invalid AGENT_MODE: ${mode}`, 'CONFIG_INVALID');
 
+  const policyProfile=(process.env.POLICY_PROFILE??'developer').toLowerCase();
+  if(!['observe','developer','personal_trusted_owner','commercial_guarded'].includes(policyProfile))throw new AgentError('Invalid policy profile.','CONFIG_INVALID');
   let stateDir = path.resolve(expandHome(process.env.AGENT_STATE_DIR ?? '~/.komlan-agent'));
   await fs.mkdir(stateDir, { recursive: true, mode: 0o700 });
   if((await fs.lstat(stateDir)).isSymbolicLink())throw new AgentError('Agent state directory must not be a symlink.','CONFIG_INVALID');
   stateDir=await fs.realpath(stateDir);
   await fs.chmod(stateDir, 0o700);
 
+  const ownerSettings=await loadOwnerSettings(stateDir);
   return {
+    trustedTargets:ownerSettings.trustedTargets,standingPermissions:ownerSettings.standingPermissions,
     name: 'Komlan Computer Agent — Personal',
     version: '0.4.0',
     hostname: os.hostname(),
@@ -59,6 +64,9 @@ export async function loadConfig() {
     arch: process.arch,
     accessScope,
     mode,
+    policyProfile,
+    authorizationPolicyEnforced: boolValue(process.env.ENFORCE_AUTHORIZATION_PROFILE,false),
+    deviceAuthorityKey: 'personal-commands:'+process.platform+':'+os.homedir(),
     allowedRoots,
     enableProcessExecution: boolValue(process.env.ENABLE_PROCESS_EXECUTION, true),
     enableHostShell: boolValue(process.env.ENABLE_HOST_SHELL, false),

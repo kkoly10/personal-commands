@@ -249,3 +249,7 @@ Repair the existing highest-priority privacy failures first. As that work is int
 **Conclusion:** this is a viable base to evolve, not a foundation already complete for the whole roadmap. Targeted consolidation can preserve the useful code and reduce the risk of a later broad rewrite. The size of future refactoring cannot honestly be guaranteed before the missing native, durable-job and guarded execution paths have been proven.
 
 No live service, owner mode, cloud settings or runtime source changed during this supplement. It records architecture and mocked observations only.
+
+## Latest foundation repair checkpoint
+
+[The repair checkpoint](FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md) records the integrated local batch: 240/240 tests plus eight repeated privacy/coordination runs, with Windows platform logic tested on Mac only. Earlier findings remain preserved; targeted local repair progress does not assert installed completion. Windows native automation, owner activation, real multi-client cloud workflows and commercial containment remain outstanding.

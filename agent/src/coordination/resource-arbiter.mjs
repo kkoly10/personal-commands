@@ -20,7 +20,7 @@ function canonicalPath(value) {
       const resolved = path.resolve(real, ...suffix);
       // Over-locking on a case-sensitive macOS disk is safe. Under-locking on
       // default case-insensitive APFS volumes is not.
-      return process.platform === 'darwin' ? resolved.toLowerCase() : resolved;
+      return ['darwin','win32'].includes(process.platform) ? resolved.toLowerCase() : resolved;
     } catch (error) {
       if (error?.code !== 'ENOENT') return null;
       const parent = path.dirname(cursor);
@@ -47,8 +47,9 @@ function gitRoot(cwd) {
     candidate = parent;
   }
 }
+export function workspaceLease(cwd){const p=canonicalPath(cwd);return p?[{kind:'path',key:p,scope:'subtree'}]:[{kind:'host',key:'host:opaque'}];}
 function resource(kind, key, scope = 'exact') { return Object.freeze({ kind, key, scope }); }
-const foreground = () => resource('named', 'mac:foreground');
+const foreground = () => resource('named', 'device:foreground');
 const opaqueHost = () => resource('host', 'host:opaque');
 
 export function resourcesForAction(toolName, meta = {}, args = {}) {
@@ -63,6 +64,8 @@ export function resourcesForAction(toolName, meta = {}, args = {}) {
   if (/^browser\./.test(tool)) return [foreground()];
   if (/^mail\./.test(tool)) return [foreground(), resource('named', 'mail:outbox')];
   if (readOnly) return [];
+  // Actual ownership is checked in AgentRuntime before these control calls.
+  if(['process.input','process.terminate'].includes(tool))return [];
   if (/^(?:shell\.|terminal\.(?:exec|start|input)|process\.(?:exec|start|input))/.test(tool)) return [opaqueHost()];
   if (/^(?:filesystem\.|archive\.)/.test(tool)) {
     const paths = [args.path, args.source, args.destination].map(canonicalPath).filter(Boolean);
@@ -77,7 +80,7 @@ export function resourcesForAction(toolName, meta = {}, args = {}) {
     const destination = canonicalPath(args.destination);
     return destination ? [resource('path', destination)] : [resource('named', 'downloads:default')];
   }
-  if (/^app\./.test(tool)) return [resource('named', 'mac:app-management')];
+  if (/^app\./.test(tool)) return [foreground(), resource('named', 'device:app-management')];
   // Cloud operations require verified target details before selection.
   // Unknown cloud targets share a conservative service-level lock.
   if (/^(?:vercel|supabase|cloud)\./.test(tool)) return [resource('named', 'cloud:unverified')];
@@ -108,7 +111,10 @@ export class ResourceArbiter {
     this.active = new Map();
     this.nextId = 0;
     this.epoch = 0;
+    this.idleWaiters=new Set();
   }
+
+  whenIdle(){if(this.active.size===0&&this.waiters.length===0)return Promise.resolve();return new Promise(resolve=>this.idleWaiters.add(resolve));}
 
   get status() {
     return {
@@ -122,7 +128,7 @@ export class ResourceArbiter {
     this.epoch += 1;
     const pending = this.waiters.splice(0);
     for (const waiter of pending) {
-      const foreground = waiter.resources.some(r => r.kind === 'named' && r.key === 'mac:foreground');
+      const foreground = waiter.resources.some(r => r.kind === 'named' && r.key === 'device:foreground');
       if (foregroundOnly && !foreground) {
         this.waiters.push(waiter);
         continue;
@@ -146,9 +152,10 @@ export class ResourceArbiter {
       this.active.set(waiter.id, waiter);
       waiter.resolve();
     }
+    if(this.active.size===0&&this.waiters.length===0){for(const resolve of this.idleWaiters)resolve();this.idleWaiters.clear();}
   }
 
-  async run({ tool, meta = {}, args = {}, clientId = 'legacy-mcp', waitMs = this.maxWaitMs, signal } = {}, work) {
+  async run({ tool, meta = {}, args = {}, clientId = 'legacy-mcp', waitMs = this.maxWaitMs, signal, resourcesOverride } = {}, work) {
     if (typeof work !== 'function') throw new TypeError('work must be a function');
     if (signal?.aborted) throw err('Computer operation cancelled before execution.', 'ACTION_CANCELLED');
     if (this.waiters.length >= this.maxQueued) throw err('Computer work queue is full.', 'ACTION_QUEUE_FULL');
@@ -156,7 +163,7 @@ export class ResourceArbiter {
     // clientId is only diagnostics metadata supplied by an authenticated adapter.
     // It must not determine privileges or affect lock keys.
     const id = ++this.nextId;
-    const resources = resourcesForAction(tool, meta, args);
+    const resources = resourcesOverride ?? resourcesForAction(tool, meta, args);
     const entry = {
       id, clientId: String(clientId).slice(0, 80), resources,
       finished: false, reject: null, resolve: null
@@ -193,12 +200,14 @@ export class ResourceArbiter {
     this.waiters.push(entry);
     this._drain();
     await wait;
+    let retained;
+    const release=()=>{this.active.delete(entry.id);this._drain();};
+    const lease=Object.freeze({retainUntil:(completion,nextResources)=>{entry.resources=nextResources??entry.resources;retained=Promise.resolve(completion).catch(()=>{});this._drain();}});
     try {
       if (signal?.aborted) throw err('Computer operation cancelled before execution.', 'ACTION_CANCELLED');
-      return await work();
+      return await work(lease);
     } finally {
-      this.active.delete(entry.id);
-      this._drain();
+      if(retained)retained.finally(release);else release();
     }
   }
 }

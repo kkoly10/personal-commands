@@ -47,6 +47,23 @@
       "displaces": [],
       "status": "DOCUMENTARY_VERIFIED",
       "acceptance": "Original fragments preserved, links validated, findings tracked, public status tied to exact source/evidence."
+    },
+    {
+      "id": "SCOPE-004",
+      "title": "Shared Windows platform boundary brought forward during foundation repair",
+      "origin": "User requested Windows compatibility while authorizing foundation fixes",
+      "reason": "Prevent Mac-specific paths, shell assumptions and native provider calls from contaminating shared authorization and task foundations.",
+      "workstreams": [
+        "EXP-01",
+        "BASE-01",
+        "AUTH-02",
+        "MULTI-03",
+        "JOBS-01"
+      ],
+      "displaces": [],
+      "status": "PARTIAL_LOCAL_ONLY",
+      "acceptance": "Shared core passes on actual Windows CI and native Windows providers pass real end-to-end acceptance; Mac-first utility remains priority.",
+      "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
     }
   ]
 }

@@ -330,3 +330,7 @@ After building the existing Accessibility helper only inside the isolated review
 ## Scope clarification: architecture fit
 
 This defect/evidence review was not a complete future-platform sign-off. See the [architecture fit supplement](ARCHITECTURE-ROADMAP-FIT-2026-10-15.md) for all-workstream dependency mapping, shared-boundary changes and three additional mocked compatibility observations. AF observations remain separate from F01–F16 and do not mark existing findings fixed.
+
+## Latest foundation repair checkpoint
+
+[The repair checkpoint](FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md) records the integrated local batch: 240/240 tests plus eight repeated privacy/coordination runs, with Windows platform logic tested on Mac only. Earlier findings remain preserved; targeted local repair progress does not assert installed completion. Windows native automation, owner activation, real multi-client cloud workflows and commercial containment remain outstanding.

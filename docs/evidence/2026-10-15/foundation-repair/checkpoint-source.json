@@ -1,0 +1,301 @@
+{
+  "at": "2026-10-16T01:53:03.673Z",
+  "branch": "foundation-repair-cross-platform-20261015",
+  "base": "59c17cd62fcddd21e5cd840e3e86f1db2c2f0523",
+  "liveDeployment": false,
+  "windowsNativeVerified": false,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "d5d194c346de683c4e1644ba4537e288b3228731816eb6916fca16ca43923744"
+    },
+    {
+      "path": ".github/workflows/agent-ci.yml",
+      "sha256": "50ad2d3029fd5e58297e2e2e986b1a2f95975a3086ddf7f7bc6eac3d9a6bd06d"
+    },
+    {
+      "path": "agent/src/approval-store.mjs",
+      "sha256": "ed368abc3dc96a5aa4157566c03d6ff5fafdc60c2bb972fbdf108edb0289d355"
+    },
+    {
+      "path": "agent/src/config.mjs",
+      "sha256": "d523ee07ca253375370e5f2cfdfced4dd9ae41c8886361006b5c9ce7efa5872a"
+    },
+    {
+      "path": "agent/src/coordination/resource-arbiter.mjs",
+      "sha256": "ca9d4c3af7e794610f269a8aabafa8971c7370dcf703ab6e40a6a5c9178b023f"
+    },
+    {
+      "path": "agent/src/factory.mjs",
+      "sha256": "155fbb075abc2ca944cdfcd2b8d228032f64f28c1b260411181beea6054645eb"
+    },
+    {
+      "path": "agent/src/idempotency.mjs",
+      "sha256": "c26af56a3fcfe67db60f0b4cd5ecad1fd6dd5131df3e0d36ff9101beedc3166b"
+    },
+    {
+      "path": "agent/src/mcp-server.mjs",
+      "sha256": "3f2e3ab39ad6a492d34c8cb002eaed3d6b336d39f9fdbde3bc51e49e2d98bc20"
+    },
+    {
+      "path": "agent/src/native-ui.mjs",
+      "sha256": "15f09736b501caf7779f873dfe783a9313c9774573444deb46858f53d87c2574"
+    },
+    {
+      "path": "agent/src/path-policy.mjs",
+      "sha256": "e8477651bfb55960711caa2fe331aa29257f446129bc2b0cd33e2e71efba7c7a"
+    },
+    {
+      "path": "agent/src/policy.mjs",
+      "sha256": "142378f4a67dacad27cb6c0f644aee2f568db0c53538f80b96423d109bc47a8d"
+    },
+    {
+      "path": "agent/src/process-manager.mjs",
+      "sha256": "c26de847c651812cb797ca0499814d02067d62029ec4b1b941862fa40f68162d"
+    },
+    {
+      "path": "agent/src/remote/session-manager.mjs",
+      "sha256": "4ca4f1378df44213d566133dac285d43b607e287697fc4ec3f553d92bd12cbf6"
+    },
+    {
+      "path": "agent/src/runtime.mjs",
+      "sha256": "ac40019cc06d16ee2044f711cfa48ca0e17052cbf2135a9d8adba32984d3044c"
+    },
+    {
+      "path": "agent/src/tools/filesystem.mjs",
+      "sha256": "b94fd47edb218e466cb1141cb4b79f26745e152b18735d555fd009d79bc24338"
+    },
+    {
+      "path": "agent/src/tools/mac.mjs",
+      "sha256": "e984bbfe5c06d5a7a2ccc19e1ebd5376aa265f29ef4c6d762a4231496406c706"
+    },
+    {
+      "path": "agent/src/tools/process.mjs",
+      "sha256": "12ca2a40afd212a74b531b94f92a0ae5e73b629a0c4cc00aa9992d423a486fe1"
+    },
+    {
+      "path": "agent/src/tools/shell.mjs",
+      "sha256": "fa02050c34511794020845af9d8139fccc9d3ad42f2ea5e3f4f31fa0e680b336"
+    },
+    {
+      "path": "agent/tests/adversarial-local.test.mjs",
+      "sha256": "17c2076f43181751c55e08cba43c27f56bfee379ae40db57a32551c79a69dbb1"
+    },
+    {
+      "path": "agent/tests/agent-client-audit.test.mjs",
+      "sha256": "1a90e6c1203eea8c01f216167497cf1a465014bca1429b05a262855258758ed9"
+    },
+    {
+      "path": "agent/tests/coordination-runtime.test.mjs",
+      "sha256": "5f4bfba9f3f983233b0ae9bbaa5a724370ea2d0aa76195eac7119d1a9a7aff7e"
+    },
+    {
+      "path": "agent/tests/deterministic-workflows.test.mjs",
+      "sha256": "9c47f51c58894c1f20a438e00d9707313a02d2a8f0a55105d3f6e6027c6bc2a1"
+    },
+    {
+      "path": "agent/tests/installed-regressions.test.mjs",
+      "sha256": "6681b9949f2986addd1ccd403aa6b23defccf18782ab2508303b99539dea1419"
+    },
+    {
+      "path": "agent/tests/policy.test.mjs",
+      "sha256": "ed4dbed98d93d3c98203abb71c4aa81f4212862425649af60a82ab3380e7b8f8"
+    },
+    {
+      "path": "agent/tests/tunnel.test.mjs",
+      "sha256": "9be8da6393ba98764ff3c539eb805f26769837f958999f2317f109a3b7cc7a52"
+    },
+    {
+      "path": "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+      "sha256": "64f24e5b84e586e6b1ea7357d127c9cc43ee3685fb73142893e00e97b1c4784d"
+    },
+    {
+      "path": "docs/FOUNDATION-FINDINGS.json",
+      "sha256": "0b8c31a7337d74f631e3a235065bac043b9881a9e56a0987ce6a8b8648778fbf"
+    },
+    {
+      "path": "docs/FOUNDATIONAL-QUALITY-REVIEW-2026-10-15.md",
+      "sha256": "4b15ad902d1469a0da4b68b170e35b734d85a43185e09e47f4b71e4c4164a07a"
+    },
+    {
+      "path": "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+      "sha256": "90d14794f87977b2902295989e75cac0b41a3acdb09b302c3b2af4109c4c9447"
+    },
+    {
+      "path": "docs/ROADMAP-STATUS.json",
+      "sha256": "11d0dd35e40b7a175bc45de159309ff42a5105647472861310424b51126b2a41"
+    },
+    {
+      "path": "docs/SCOPE-CHANGE-REGISTER.json",
+      "sha256": "4c215442168c9c2a83f55272ab9b9897679b6fd7b7069bec433e41becb658d0b"
+    },
+    {
+      "path": ".github/workflows/windows-core.yml",
+      "sha256": "aeff92af46f9ea1fa06dd3507f2218eb1b665de477db1a06f3f447840cc65640"
+    },
+    {
+      "path": "agent/native/OwnerTrust.swift",
+      "sha256": "cffeadad278ec74495da81771d95d931dc5d123a6ba782f3203402da8d22d54e"
+    },
+    {
+      "path": "agent/protocol/session.schema.json",
+      "sha256": "40253c90363a8493ae366666da6422c98ebc88d2c34a830f041569e999230fd9"
+    },
+    {
+      "path": "agent/scripts/build-owner-trust.mjs",
+      "sha256": "6a42aa682d07e9ae698e980d0c383f6ad66c394aba644fb04fc493231d16752a"
+    },
+    {
+      "path": "agent/scripts/repair-foundation-batch-five.mjs",
+      "sha256": "53c331bbbb7d10f7f9c8c1b96ddf0e5a28461c2d5f2af999f1317108bb4dc01a"
+    },
+    {
+      "path": "agent/scripts/repair-foundation-batch-four.mjs",
+      "sha256": "126507734cd2454d2eb552d519b39bc4f13b4c82806ee2bdd2dc038b3a254dbd"
+    },
+    {
+      "path": "agent/scripts/repair-foundation-batch-one.mjs",
+      "sha256": "73b79a64776777bdd386e94dce95e62b370c360855f0f554036bb0132bc063b2"
+    },
+    {
+      "path": "agent/scripts/repair-foundation-batch-three.mjs",
+      "sha256": "67b610af8a6ff40da5e81bc94fa2a93f061e4a014c3b16b00a38aed555d4e602"
+    },
+    {
+      "path": "agent/scripts/repair-foundation-batch-two.mjs",
+      "sha256": "b1e43c439ae30cf0dfbe05e76ad7a451d5461d52b14e0e381c54b4e2ed75481e"
+    },
+    {
+      "path": "agent/src/authorization/action-manifest.mjs",
+      "sha256": "e156da8488dc0f50ecc4805d7dd3b45ad483d1d3c471aaf079a3075d66138e09"
+    },
+    {
+      "path": "agent/src/authorization/decision-engine.mjs",
+      "sha256": "4707fba225bf2e73cc7d913d07ab6bc4cc7e88550583d4d15547dd3e9c1ee4b7"
+    },
+    {
+      "path": "agent/src/authorization/effective-config.mjs",
+      "sha256": "a066e1be7e847c727a00990c103ec213f1f49824ffd20ed85da8d6840cae812f"
+    },
+    {
+      "path": "agent/src/authorization/native-owner-authority.mjs",
+      "sha256": "e16b2ff72416af07655f34d8d76113a19fe039004c6ef9baa898e369ee5338c3"
+    },
+    {
+      "path": "agent/src/authorization/owner-settings.mjs",
+      "sha256": "5b90aacba075ec4bbdaa165a580b71db64107442f16d703cfa7e0e1ac6d0a095"
+    },
+    {
+      "path": "agent/src/authorization/policy-gate.mjs",
+      "sha256": "d774a9ae5f0f47652c99008e382379fe94a219b12c133ea161df70c1be4a4528"
+    },
+    {
+      "path": "agent/src/authorization/target-registry.mjs",
+      "sha256": "0aac9729325345b6ecdaf1747f37d205d8a3b4f4cb39959f67c51c8db8ae98a1"
+    },
+    {
+      "path": "agent/src/device-authority.mjs",
+      "sha256": "4875dc0bf85f2d808f67dcb1ed0135c084853f493b483d4d5de0da4b2b27ee71"
+    },
+    {
+      "path": "agent/src/output-boundary.mjs",
+      "sha256": "ccb1e1810ae9e8a8d149752ece601abe726f0a6b750565462cf3544295ea7332"
+    },
+    {
+      "path": "agent/src/platform/contracts.mjs",
+      "sha256": "551f97bc6b888ac78930db7a54c6c0cde05f37170f3cd41ea3d8bcf261330660"
+    },
+    {
+      "path": "agent/src/privacy-state.mjs",
+      "sha256": "40074227aa6af00f555fa99669497d655e5fecab565cdfbf8dc16c1dc9ea05e4"
+    },
+    {
+      "path": "agent/src/remote/session-protocol.mjs",
+      "sha256": "36de85a3ed789ffd936e8ffec3c0fda39beb09e6572040a4bd76eb661f84e6e0"
+    },
+    {
+      "path": "agent/src/sensitive-surface.mjs",
+      "sha256": "9dbf6465f7b52f481eeb61c28ae0acd72df7c3941c7149602f28bc7088fae31b"
+    },
+    {
+      "path": "agent/src/tasks/task-journal.mjs",
+      "sha256": "5ae997fe02f211b7c59c52f0500012f7cbaf349d6753f9349bc124b3ac000197"
+    },
+    {
+      "path": "agent/tests/authorization-profiles.test.mjs",
+      "sha256": "5a3e227352e4766c2dfc69df617ce36a687861a79d5a99f1ea9b8c2c11496b83"
+    },
+    {
+      "path": "agent/tests/authorization-runtime.test.mjs",
+      "sha256": "5131917a585c6ed6c2bf6fa47a1d2ad64c7e0686d270a6fefb192db018446274"
+    },
+    {
+      "path": "agent/tests/cloud-target-policy.test.mjs",
+      "sha256": "9098bde551524e3bc7d8019d6c2810117b7514b09b609ba5be7f3ad86328d9ff"
+    },
+    {
+      "path": "agent/tests/cross-platform-foundation.test.mjs",
+      "sha256": "9c6f946649da41ba72c271298783f86babdf6baafa897a8419233a5551e6a4be"
+    },
+    {
+      "path": "agent/tests/foundation-repairs.test.mjs",
+      "sha256": "e68d3da9867eaa555100092bb0c3462cb7229ec6da49caeb644ddf98f9b9f2c0"
+    },
+    {
+      "path": "agent/tests/owner-target-repair.test.mjs",
+      "sha256": "a63d871047202b071293f7df67d5ab8ada7018e6808348e8a91e9646b65defb1"
+    },
+    {
+      "path": "agent/tests/owner-trust.test.mjs",
+      "sha256": "9f5f2eadd8101eecaf3cc5cea0ae2b699a60b56feb869012e227250cace49e24"
+    },
+    {
+      "path": "agent/tests/platform-core-smoke.test.mjs",
+      "sha256": "9170ad69329b7f6e2d77fbf44389426e7e8f218d057f99b75c0513e1f044b927"
+    },
+    {
+      "path": "agent/tests/scoped-approvals.test.mjs",
+      "sha256": "2540aa2e6c76ec31ae48268712f127e9888d9138fa02299b425de9af5454615b"
+    },
+    {
+      "path": "agent/tests/sensitive-surfaces.test.mjs",
+      "sha256": "1db520e9e6d96125f724453968f06dc35aa505b28e36d69e836b18a7f0c25ed7"
+    },
+    {
+      "path": "agent/tests/task-privacy-lifecycle.test.mjs",
+      "sha256": "e278e45dde36af9dc2b6e69c081f14baf9d66b14d69ec0ec82b0c36204bb7019"
+    },
+    {
+      "path": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+      "sha256": "ccee99f0604580394d31baff69dbfd2bb67669f0e1792df84bc4c293a96ed32b"
+    },
+    {
+      "path": "docs/evidence/2026-10-15/foundation-repair/integration-first.json",
+      "sha256": "e38a3b27ab419f413af6c7542c987aa4bfd1a2a0044363bfb426ebaa910a632e"
+    },
+    {
+      "path": "docs/evidence/2026-10-15/foundation-repair/integration-second.json",
+      "sha256": "96089bf94dc112132af59babd50e5253aa8a1513d8d6f02b29f94994bbee458c"
+    },
+    {
+      "path": "docs/evidence/2026-10-15/foundation-repair/preserved-owner-suite.json",
+      "sha256": "b7a224e9840b1dac4de40f667c0bc22a31bbe049b935a4ae7d2acdf23181516d"
+    },
+    {
+      "path": "docs/evidence/2026-10-15/foundation-repair/red-baseline.json",
+      "sha256": "b5294eeaf5e4b1619fe23a3b5785b3e15fb030e43ee51eac1fe965b44ce1fd17"
+    },
+    {
+      "path": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+      "sha256": "5a6560509421e2143dc764053072a79a1d1396c5b2023135b94d267652b80b1f"
+    },
+    {
+      "path": "docs/evidence/2026-10-15/foundation-repair/resume-repeated-adversarial-checks.json",
+      "sha256": "74d8f6e35c0128dcc95011b75539a8fe016545f73f6958ca4da0d1da1b7d447c"
+    },
+    {
+      "path": "docs/evidence/2026-10-15/foundation-repair/second-adversarial-pass.json",
+      "sha256": "bd74e83954a95724cf33104b9c67f8430f843903151be77ff062690a803c0f1f"
+    }
+  ]
+}

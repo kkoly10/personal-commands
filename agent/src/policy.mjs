@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { PolicyError } from './errors.mjs';
+import {executableIdentity} from './platform/contracts.mjs';
 
 const DANGEROUS_UI = /\b(send|submit|purchase|buy|pay|checkout|delete|remove|erase|deploy|publish|merge|approve|confirm|transfer|wire|withdraw|close account)\b/i;
 const HUMAN_VERIFICATION_UI = /\b(captcha|hcaptcha|recaptcha|turnstile|i\s*['’]?m\s+not\s+a\s+robot|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|human\s+verification)\b/i;
@@ -31,7 +32,7 @@ export function classifyCommand(command) {
 }
 
 export async function killSwitchActive(config) {
-  try { await fs.access(config.killSwitchFile); return true; } catch { return false; }
+  try { await fs.access(config.killSwitchFile); return true; } catch(error) { return error.code!=='ENOENT'; }
 }
 
 // A local-only privacy stop blocks reads as well as writes, on every transport.
@@ -49,9 +50,9 @@ async function verificationGuard(config) {
   } catch(e) { if(e.code==='ENOENT')return null;return {reason:'Human-verification state could not be read; resolve it locally before browser automation.'}; }
 }
 
-export async function authorize(config, meta, args = {}) {
-  await assertAiAccess(config);
-  if (meta.sideEffect && !meta.emergencyControl && await killSwitchActive(config)) throw new PolicyError(`Kill switch active at ${config.killSwitchFile}. Remove it locally to resume side effects.`, 'KILL_SWITCH_ACTIVE');
+export async function authorize(config, meta, args = {}, context = {}) {
+  if(context.actorKind!=='human'&&meta.toolName!=='system.health')await assertAiAccess(config);
+  if(meta.toolName!=='system.health' && !meta.emergencyControl && await killSwitchActive(config))throw new PolicyError('Kill switch active; computer access is stopped.','KILL_SWITCH_ACTIVE');
   if (config.mode === 'observe' && meta.sideEffect) throw new PolicyError('AGENT_MODE=observe permits read-only tools only.', 'MODE_READ_ONLY');
 
   if (meta.capability === 'process' && !config.enableProcessExecution) throw new PolicyError('Process execution is disabled locally.', 'CAPABILITY_DISABLED');
@@ -117,8 +118,8 @@ export async function authorize(config, meta, args = {}) {
   }
 
   if (meta.capability === 'process' && meta.rawProcess) {
-    const executable = path.basename(String(args.executable ?? '')).toLowerCase();
-    if (!config.allowedExecutables.has(executable)) throw new PolicyError(`Executable not in ALLOWED_EXECUTABLES: ${executable}`, 'EXECUTABLE_DENIED');
+    const executable = executableIdentity(args.executable);
+    if (![...config.allowedExecutables].some(x=>executableIdentity(x)===executable)) throw new PolicyError(`Executable not in ALLOWED_EXECUTABLES: ${executable}`, 'EXECUTABLE_DENIED');
     if (SHELL_EXECUTABLES.has(executable)) throw new PolicyError(`General-purpose shell denied from process tools: ${executable}`, 'EXECUTABLE_DENIED');
     if (NETWORK_EXECUTABLES.has(executable) && !config.allowNetworkCommands) throw new PolicyError(`Network executable disabled: ${executable}`, 'NETWORK_COMMAND_DISABLED');
     if (executable === 'git' && Array.isArray(args.args) && args.args[0] === 'push' && !config.allowGitPush) throw new PolicyError('git push is disabled unless ALLOW_GIT_PUSH=true.', 'REMOTE_WRITE_DISABLED');

@@ -36,7 +36,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Normalize executable identity once before both policy layers and before dispatch. Resolve the same provider/target for bare and qualified executable paths; add representative alias and argument-form regressions.",
-      "acceptance": "Named and qualified destructive fixture actions produce equivalent denial; no real cloud mutation."
+      "acceptance": "Named and qualified destructive fixture actions produce equivalent denial; no real cloud mutation.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/cross-platform-foundation.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F02",
@@ -63,7 +70,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Count TO, CC and BCC consistently, preserve account/attachment bindings and support owner-approved task budgets rather than creating repeated per-message prompts.",
-      "acceptance": "41 fixture recipients cannot be evaluated as one; ordinary single messages remain automatic under valid standing owner permission."
+      "acceptance": "41 fixture recipients cannot be evaluated as one; ordinary single messages remain automatic under valid standing owner permission.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/cross-platform-foundation.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F03",
@@ -92,7 +106,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Wire trusted repository/cloud target resolution in the runtime factory and implement a usable exceptional-approval route. Retain fail-closed unknown targets; do not downgrade policy to hide missing integration.",
-      "acceptance": "Known registered test repo ordinary push can proceed automatically, unknown repo is explained, exceptional action can obtain and consume legitimate approval."
+      "acceptance": "Known registered test repo ordinary push can proceed automatically, unknown repo is explained, exceptional action can obtain and consume legitimate approval.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/owner-target-repair.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F04",
@@ -142,7 +163,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Apply explicit standing hard blocks before the read-only ALLOW path, with defined precedence for narrowly exempt recovery health. Wire the persistent standing-rule manager separately.",
-      "acceptance": "Blocked read remains denied; allowed ordinary reads work without repeated approval."
+      "acceptance": "Blocked read remains denied; allowed ordinary reads work without repeated approval.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/cross-platform-foundation.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F06",
@@ -165,7 +193,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Unify resource classification for app activation/focus/quit and foreground typing/credential/UI operations. Keep headless downloads and unrelated repo work concurrent.",
-      "acceptance": "An app-open fixture cannot overlap active typing; unrelated download remains parallel."
+      "acceptance": "An app-open fixture cannot overlap active typing; unrelated download remains parallel.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/foundation-repairs.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F07",
@@ -194,7 +229,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Add task-level resource leases or transactional tool bundles with revalidation of app/window/origin/account and submission context. Single-call FIFO alone is insufficient.",
-      "acceptance": "No client can change the target between another task's fill and submit; no unnecessary prompts or global lock for unrelated work."
+      "acceptance": "No client can change the target between another task's fill and submit; no unnecessary prompts or global lock for unrelated work.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/task-privacy-lifecycle.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F08",
@@ -221,7 +263,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Separate persistent private-state latch from expiring viewer credentials. Make explicit authenticated handback the only route back to AI access, including after expiry, revoke, reconnect and restart.",
-      "acceptance": "Before and after viewer expiry the AI remains denied; only an authenticated owner handback clears privacy."
+      "acceptance": "Before and after viewer expiry the AI remains denied; only an authenticated owner handback clears privacy.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/foundation-repairs.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F09",
@@ -246,7 +295,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Unify local marker and remote mode state in an authoritative privacy generation. Recheck at result delivery, and mediate irreversible side effects at commit time. Observe brief on/off transitions, not only the final marker value.",
-      "acceptance": "Pending result is suppressed after local privacy activation; tests also cover rapid transitions, error paths, cached results and multiple adapters."
+      "acceptance": "Pending result is suppressed after local privacy activation; tests also cover rapid transitions, error paths, cached results and multiple adapters.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/foundation-repairs.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F10",
@@ -274,7 +330,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Introduce an authenticated actor-aware human command path beside AI/automation requests. A PWA client label is metadata, not proof of human authority.",
-      "acceptance": "Verified human can execute a permitted no-AI fixture in Private Human; AI and unattended automation remain blocked."
+      "acceptance": "Verified human can execute a permitted no-AI fixture in Private Human; AI and unattended automation remain blocked.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/task-privacy-lifecycle.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F11",
@@ -300,7 +363,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Bind leases to task/process/job lifetime, and release only after relevant descendants, download publication and uncertainty are reconciled. Use isolated worktrees for independent editing.",
-      "acceptance": "Returning from process.start does not release an ongoing protected task; cancellation/restart cannot silently orphan authority."
+      "acceptance": "Returning from process.start does not release an ongoing protected task; cancellation/restart cannot silently orphan authority.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/task-privacy-lifecycle.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F12",
@@ -325,7 +395,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Retain uncertain-effect tombstones and a reconciliation state independently of ordinary result-cache TTL. External state verification, not a new operationId, resolves lost acknowledgments.",
-      "acceptance": "Same uncertain operation remains non-executable after time advance until explicit verified resolution."
+      "acceptance": "Same uncertain operation remains non-executable after time advance until explicit verified resolution.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/foundation-repairs.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F13",
@@ -349,7 +426,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Detect malformed/incomplete journal state and enter a recoverable fail-closed mode instead of silently discarding execution history. Add crash-safe append/checkpoint handling.",
-      "acceptance": "Corrupted history cannot result in a duplicate fixture send; unaffected recovered records remain inspectable through safe diagnostics."
+      "acceptance": "Corrupted history cannot result in a duplicate fixture send; unaffected recovered records remain inspectable through safe diagnostics.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/foundation-repairs.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F14",
@@ -376,7 +460,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Design consumption lifecycle against stale backups/restores and signer/session/key revocation; document anti-rollback limits in personal mode and enforce stronger authority for guarded commercial mode.",
-      "acceptance": "Restoring an approved record cannot be claimed one-time safe without independent consumption state; old receipt replay has a regression and a clearly scoped guarantee."
+      "acceptance": "Restoring an approved record cannot be claimed one-time safe without independent consumption state; old receipt replay has a regression and a clearly scoped guarantee.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/cross-platform-foundation.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F15",
@@ -402,7 +493,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Add output-boundary enforcement and secret-aware brokers for process output, files, errors and screenshots. Keep synthetic leak tests. Pattern redaction alone is not an absolute guarantee against arbitrary owner-authorized code.",
-      "acceptance": "Known synthetic secret markers do not reach model-facing stdout/stderr/results; legitimate build logs remain useful. No real secrets needed for the test."
+      "acceptance": "Known synthetic secret markers do not reach model-facing stdout/stderr/results; legitimate build logs remain useful. No real secrets needed for the test.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/cross-platform-foundation.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     },
     {
       "id": "F16",
@@ -426,7 +524,14 @@
       ],
       "closure": "OPEN",
       "remediation": "Classify the actual password/vault origin or secret-bearing view rather than the whole provider domain. Include benign inbox/dev-console controls in the suite.",
-      "acceptance": "Ordinary mail inbox passes classification; vault/secret pages remain blocked without leaking their content."
+      "acceptance": "Ordinary mail inbox passes classification; vault/secret pages remain blocked without leaking their content.",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "scope": "Targeted local regression passes; original acceptance scope and installed qualification remain OPEN.",
+        "test": "agent/tests/cross-platform-foundation.test.mjs",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+      }
     }
   ]
 }

@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AgentRuntime } from '../src/runtime.mjs';
+import {AgentRuntime as BaseAgentRuntime} from '../src/runtime.mjs';
+// These handlers are mocked below. Declare mock providers on non-Mac test
+// runners rather than weakening production platform availability checks.
+class AgentRuntime extends BaseAgentRuntime {
+ constructor(config,options={}){
+  const mockProviders=process.platform==='darwin'?[]:["mail.send","ui.click_element"].map(tool=>({tool,platform:config.platform??process.platform,execute:async()=>{throw Error('Test must install its mock handler');}}));
+  super(config,{...options,capabilityProviders:[...mockProviders,...(options.capabilityProviders??[])]});
+ }
+}
+
 import { tempConfig } from './helpers.mjs';
 
 function deferred() {
@@ -61,6 +70,7 @@ test('switching to PRIVATE_HUMAN cancels queued AI work and suppresses in-flight
     await runtime.remoteSessions.setMode({sessionId:session.sessionId,sessionCredential:session.sessionCredential,mode:'HUMAN_WITH_AI',aiScopes:['accessibility','input']});
     runtime.remoteSessions.acquireControl({sessionId:session.sessionId,sessionCredential:session.sessionCredential,actor:'ai'});
     const first=runtime.call('ui.click_element',{name:'first',expectedApp:'Google Chrome'},{clientId:'chatgpt'});
+    const firstDenied=assert.rejects(first,e=>e.code==='PRIVATE_HUMAN_TRANSITION');
     const second=runtime.call('ui.click_element',{name:'second',expectedApp:'Google Chrome'},{clientId:'claude'});
     const denied = assert.rejects(second, e=>e.code==='PRIVATE_HUMAN_ACTIVE');
     await waitFor(()=>began.length===1,'first UI action');
@@ -70,7 +80,7 @@ test('switching to PRIVATE_HUMAN cancels queued AI work and suppresses in-flight
     });
     await denied;
     released.resolve();
-    await assert.rejects(first,e=>e.code==='PRIVATE_HUMAN_TRANSITION');
+    await firstDenied;
     assert.deepEqual(began,['first']);
   }finally{released.resolve();runtime.close();}
 });

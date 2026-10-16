@@ -174,6 +174,8 @@ export class ProcessManager {
     for(const s of this.sessions.values()) if(s.status==='running') this.terminate(s.sessionId,signal);
   }
 
+  waitForExit(sessionId){const s=this.get(sessionId);if(s.status!=='running')return Promise.resolve();return new Promise(resolve=>{s.child.once('close',resolve);s.child.once('error',resolve);});}
+
   list() {
     return [...this.sessions.values()].map((s) => this.describe(s));
   }

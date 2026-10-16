@@ -72,7 +72,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/baseline-summary.json"
+        "docs/evidence/2026-10-15/baseline-summary.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -81,7 +82,14 @@
         "C3",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "GOV-01",
@@ -225,7 +233,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -233,7 +242,14 @@
         "C2",
         "C3"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "AUTH-03",
@@ -253,7 +269,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -261,7 +278,14 @@
         "C2",
         "C3"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "AUTH-04",
@@ -281,7 +305,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -289,7 +314,14 @@
         "C2",
         "C3"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "AUTH-05",
@@ -308,7 +340,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -316,7 +349,14 @@
         "C2",
         "C3"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "AUTH-06",
@@ -335,7 +375,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -343,7 +384,14 @@
         "C3",
         "C4"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "AUTH-07",
@@ -390,7 +438,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -398,7 +447,14 @@
         "C2",
         "C3"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "PRIV-02",
@@ -418,7 +474,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -426,7 +483,14 @@
         "C2",
         "C3"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "PRIV-03",
@@ -444,7 +508,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/baseline-summary.json"
+        "docs/evidence/2026-10-15/baseline-summary.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -452,7 +517,14 @@
         "C2",
         "C3"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "SEC-01",
@@ -472,7 +544,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -480,7 +553,14 @@
         "C5",
         "C6"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "SEC-02",
@@ -500,7 +580,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -508,7 +589,14 @@
         "C5",
         "C6"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "FS-0",
@@ -804,14 +892,23 @@
       "acceptance": "Distinct verified ChatGPT/Claude/PWA/automation identities flow from transport, not supplied args; per-client job ownership and revoke without other-client interruption.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
         "C2",
         "C3"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "MULTI-02",
@@ -830,7 +927,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -839,13 +937,20 @@
         "C3",
         "C4"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "MULTI-03",
       "title": "Task-wide leases and resource snapshots",
       "gate": "G3",
-      "implementation": "UNBUILT",
+      "implementation": "PARTIAL",
       "verification": "INTEGRATION_GAP",
       "origin": "expanded",
       "findings": [
@@ -858,7 +963,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -867,13 +973,20 @@
         "C3",
         "C4"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "MULTI-04",
       "title": "Long-running job/process lifetime ownership",
       "gate": "G3",
-      "implementation": "UNBUILT",
+      "implementation": "PARTIAL",
       "verification": "INTEGRATION_GAP",
       "origin": "expanded",
       "findings": [
@@ -887,7 +1000,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -896,7 +1010,14 @@
         "C3",
         "C4"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "MULTI-05",
@@ -926,7 +1047,7 @@
       "id": "JOBS-01",
       "title": "Durable task journal and resumable work",
       "gate": "G3",
-      "implementation": "UNBUILT",
+      "implementation": "PARTIAL",
       "verification": "NOT_VERIFIED",
       "origin": "original",
       "findings": [],
@@ -936,14 +1057,23 @@
       "acceptance": "Persist task state/checkpoints/receipts, resume safe work after crash, distinguish queued/committing/completed/failed/uncertain, include progress and stop conditions.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C3",
         "C4",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "JOBS-02",
@@ -963,7 +1093,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -971,7 +1102,14 @@
         "C4",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "AUTO-01",
@@ -988,7 +1126,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/baseline-summary.json"
+        "docs/evidence/2026-10-15/baseline-summary.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -997,13 +1136,20 @@
         "C5",
         "C6"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "AUTO-02",
       "title": "Human command path independent of AI-private denial",
       "gate": "G3",
-      "implementation": "UNBUILT",
+      "implementation": "PARTIAL",
       "verification": "INTEGRATION_GAP",
       "origin": "brought_forward",
       "findings": [
@@ -1017,7 +1163,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1025,7 +1172,14 @@
         "C2",
         "C3"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "AUTO-03",
@@ -1582,7 +1736,7 @@
       "id": "EXP-01",
       "title": "Windows agent",
       "gate": "G7",
-      "implementation": "UNBUILT",
+      "implementation": "PARTIAL",
       "verification": "NOT_VERIFIED",
       "origin": "original",
       "findings": [],
@@ -1592,7 +1746,9 @@
       "acceptance": "Retain screen/input/files/process/browser, credential vault, installer/updater scope for Windows after personal Mac utility.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -1600,7 +1756,14 @@
         "C6",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
     },
     {
       "id": "EXP-02",

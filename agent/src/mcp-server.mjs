@@ -1,8 +1,10 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { assertAiAccess } from './policy.mjs';
+import {publicOutput} from './output-boundary.mjs';
 
 function resultContent(toolName, result) {
+  result=publicOutput(result);
   let textResult = result;
   if (toolName === 'screen.capture' && result?.data) {
     const { data, ...rest } = result;
@@ -37,7 +39,7 @@ export function buildMcpServer(runtime) {
           return { content: resultContent(descriptor.name, result) };
         } catch (error) {
           const body = { error: { name: error.name ?? 'Error', code: error.code ?? 'EXECUTION_ERROR', message: error.message ?? String(error), ...(error.details ? { details: error.details } : {}) } };
-          return { isError: true, content: [{ type: 'text', text: JSON.stringify(body, null, 2) }] };
+          return { isError: true, content: [{ type: 'text', text: JSON.stringify(publicOutput(body), null, 2) }] };
         }
       }
     );
@@ -52,7 +54,7 @@ export function buildMcpServer(runtime) {
     },
     async () => {
       try {
-        await assertAiAccess(runtime.config);
+        await runtime.assertAiMetadataAccess();
         return { content: [{ type: 'text', text: JSON.stringify({ tools: runtime.listTools() }, null, 2) }] };
       } catch (error) {
         return { isError: true, content: [{type:'text',text:JSON.stringify({error:{code:error.code,message:error.message}})}] };
