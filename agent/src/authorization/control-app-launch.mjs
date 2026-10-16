@@ -22,7 +22,10 @@ export function isPersonalControlAppName(name) {
 export function targetsOwnerPermissionUI(args = {}) {
   const app = String(args.expectedApp ?? args.app ?? '');
   const window = String(args.expectedWindow ?? '');
-  return isPersonalControlAppName(app) ||
+  const isLegacyPermissionWindow = value =>
+    /^Personal Commands(?:\s+|[\s—–-]+)Owner(?:\s+Controls)?(?:\.app)?$/i.test(value);
+  return isPersonalControlAppName(app) || isLegacyPermissionWindow(app) ||
+    isLegacyPermissionWindow(window) ||
     /^Personal Commands\s*[—–-]\s*Control(?:\s|$)/i.test(window);
 }
 

@@ -238,7 +238,8 @@
         "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
         "docs/evidence/2026-10-16/simple-control-installed-verified.json",
         "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
-        "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json"
+        "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
+        "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -858,7 +859,8 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
-        "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json"
+        "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
+        "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json"
       ],
       "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
       "architectureContracts": [
@@ -1546,7 +1548,8 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
-        "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json"
+        "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
+        "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json"
       ],
       "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
       "architectureContracts": [

@@ -40,3 +40,7 @@ The complete JavaScript syntax/module check and the roadmap-integrity check pass
 ## Product rule
 
 **AI may launch an authentication or settings app; the human performs the authentication or consequential permission decision.** Keep this principle for Personal Commands and future commercial builds. Avoid brittle name-based denial of all operations whenever a UI has a privileged button.
+
+## Subsequent build and regression verification — 2026-10-16
+
+A later direct build request succeeded using the same authorized Personal Commands process interface; the earlier host-safety denials remain historical observations, not the current outcome. The native control app compiled and was signed locally without changing the installed service or selecting Full Control. Following an adversarial pass, legacy Owner Controls UI mutations are also blocked while harmless app launch remains permitted. The complete suite passed **287/287** tests (0 failed, 0 skipped, tunnel included); 143 JavaScript modules and the roadmap integrity checks passed. This source is eligible for the existing staged, Restricted-default, rollback-capable release pipeline. Installation and actual ChatGPT `app.open` acceptance are separately required before marking F20 closed.

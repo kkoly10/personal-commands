@@ -79,7 +79,7 @@ test('the native status code disables interaction and verifies with only the pub
 
 test('AI interaction cannot press native owner-control buttons',async()=>{
  const {authorize}=await import('../src/policy.mjs');
- await assert.rejects(authorize({}, {capability:'ui',sideEffect:true},{expectedApp:'Personal Commands Owner',name:'Enable Trusted Owner'}),e=>e.code==='LOCAL_OWNER_UI_REQUIRED');
+ await assert.rejects(authorize({}, {capability:'ui',sideEffect:true},{expectedApp:'Personal Commands Owner',name:'Enable Trusted Owner'}),e=>e.code==='LOCAL_OWNER_CONSENT_REQUIRED');
 });
 
 test('transient bootstrap I/O failure gets only bounded same-operation retries',async()=>{

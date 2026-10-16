@@ -631,10 +631,11 @@
       "remediation": "Allow AI to launch/focus/read-only inspect exact installed control app, but reject AI UI mutation and retain protected filesystem roots.",
       "acceptance": "From ChatGPT connected Personal Commands, app.open displays the control window; clicking Enable Full Control via AI remains denied; normal app launch and privacy/stop policy unaffected.",
       "latestRepair": {
-        "status": "LOCAL_SOURCE_TESTS_PASS_7_OF_7_INSTALL_NOT_PERFORMED",
+        "status": "SOURCE_FULL_SUITE_GREEN_READY_FOR_STAGED_ROLLOUT",
         "report": "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
-        "evidence": "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
-        "hostSafetyBlock": "Owner control build and follow-up test retake blocked, not bypassed."
+        "evidence": "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json",
+        "passedTests": 287,
+        "installed": false
       }
     }
   ]

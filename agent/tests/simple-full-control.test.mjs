@@ -147,7 +147,7 @@ test('private human and emergency stop override Full as before',async t=>{
 test('AI cannot use normal UI tools to press local Full Control settings',async()=>{
   await assert.rejects(authorize({},{capability:'ui',sideEffect:true},{
     expectedApp:'Personal Commands Control',name:'Enable Full Control'
-  }),e=>e.code==='LOCAL_OWNER_UI_REQUIRED');
+  }),e=>e.code==='LOCAL_OWNER_CONSENT_REQUIRED');
 });
 
 test('no timed expiration or developer-profile requirement in the active selector',async()=>{

@@ -110,9 +110,10 @@
         "FS-7"
       ],
       "displaces": [],
-      "status": "LOCALLY_TESTED_NOT_INSTALLED_HOST_SAFETY_BLOCK",
+      "status": "SOURCE_FULL_SUITE_GREEN_INSTALLED_ACCEPTANCE_PENDING",
       "acceptance": "app.open and app.open_path launch verified installed control app through connected agent; human-only consent, privacy/kill, protected roots pass regression.",
-      "report": "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md"
+      "report": "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
+      "latestEvidence": "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json"
     }
   ]
 }
