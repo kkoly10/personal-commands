@@ -1,2 +1,5 @@
 # Local immutable audit input; evidence hashes are committed.
 .audit-snapshots/
+
+# Account-bound plugin ZIPs and original private app bindings; never publish.
+plugins/personal-commands/registered/
