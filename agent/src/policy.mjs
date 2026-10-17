@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {constants as fsConstants} from 'node:fs';
 import path from 'node:path';
 import { PolicyError } from './errors.mjs';
 import {executableIdentity} from './platform/contracts.mjs';
@@ -48,9 +49,21 @@ export async function killSwitchStatus(config) {
        (marker.mode & 0o022)!==0 ||
        (process.platform!=='win32' && typeof process.getuid==='function' &&
         marker.uid!==process.getuid()))return base;
-    let content;
-    try {content=await fs.readFile(config.killSwitchFile,'utf8');}
-    catch {return {...base,reason:'MARKER_STATE_UNREADABLE'};}
+    let content, handle;
+    try {
+      // No symlink-following or pathname replacement between inspection and
+      // content read. A racing/foreign marker remains a safety hold.
+      handle=await fs.open(config.killSwitchFile,fsConstants.O_RDONLY|(fsConstants.O_NOFOLLOW??0));
+      const checked=await handle.stat();
+      if(!checked.isFile()||checked.dev!==marker.dev||checked.ino!==marker.ino||
+         checked.size>2048||checked.uid!==marker.uid||(checked.mode & 0o022)!==0)
+        return {...base,reason:'MARKER_CHANGED_DURING_INSPECTION'};
+      content=await handle.readFile({encoding:'utf8'});
+    } catch {
+      return {...base,reason:'MARKER_STATE_UNREADABLE'};
+    } finally {
+      if(handle)await handle.close().catch(()=>{});
+    }
     if(content==='live-validation')
       return {...base,reason:'ORPHANED_LIVE_VALIDATION_MARKER'};
     try {
