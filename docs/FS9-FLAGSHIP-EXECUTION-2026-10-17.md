@@ -64,3 +64,7 @@ Continue G2 with these items while preserving the current personal-first/command
 5. Carry out the separately counted QA-01 **100+ distinct real-user tasks at >=95% success**, with wrong-target actions, legitimate human handoffs, latency, crashes and recovery tracked. A 20-step one-task workflow is **not 20 independent user tasks**.
 
 No changes to G3–G7 or commercialization scope are authorized by this test.
+
+## Later October 17 qualification continuation
+
+See [the reconciled G2 execution report](G2-EXECUTION-2026-10-17.md) for installed transfer-content repairs, 100 controlled tasks (99 first-attempt passes), resolved Supabase CLI scope and isolated hosted CRUD, plus the exact pending Keychain/app/preview acceptance. This historical phase remains preserved; the current roadmap ledger carries the newer evidence without claiming daily-use soak or full G2/FS-9 closure.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-16",
+  "asOf": "2026-10-17",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -40,6 +40,14 @@
         "actualUpstreamRecovery": "OPEN",
         "fullFS9": "OPEN",
         "globalReliability": "OPEN"
+      },
+      "latestQualification20261017": {
+        "status": "OPEN_LOCAL_REPAIRS_INSTALLED_HOSTED_APP_KEYCHAIN_HANDOFF",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "hostedEvidence": "docs/evidence/2026-10-17/g2-hosted-isolation-checkpoint.json",
+        "remaining": "App-native database TLS/CRUD and approved preview; reboot/phone/outage/crash requirements remain unqualified"
       }
     },
     {
@@ -60,7 +68,17 @@
       "id": "G5",
       "title": "Personal Assistant 1.0 qualification",
       "order": 5,
-      "exit": "At least 100 distinct supported real tasks; >=95% successful with legitimate handoffs reported separately; no observed secret disclosure, near-zero wrong-target actions, restart/reboot recovery and useful daily use."
+      "exit": "At least 100 distinct supported real tasks; >=95% successful with legitimate handoffs reported separately; no observed secret disclosure, near-zero wrong-target actions, restart/reboot recovery and useful daily use.",
+      "latestControlledBenchmark": {
+        "status": "OPEN_CONTROLLED_TASK_CATALOG_PASSED_SOAK_NOT_QUALIFIED",
+        "evidence": "docs/evidence/2026-10-17/g2-100-task-execution.json",
+        "distinctTasks": 100,
+        "firstAttemptPasses": 99,
+        "eventualCompletedTasks": 100,
+        "attempts": 101,
+        "dailyUseSoak": false,
+        "physicalPhoneOrRebootVerified": false
+      }
     },
     {
       "id": "G6",
@@ -168,7 +186,10 @@
       "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
-        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-tunnel-restart-recovery.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -181,7 +202,16 @@
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
-      ]
+      ],
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "deliberateLocalTunnelRestartRecovered": true,
+        "realProviderWideOutage": "NOT_TESTED",
+        "recoveryObservationSecondsUpperBound": 107.1
+      }
     },
     {
       "id": "CONN-02",
@@ -877,7 +907,7 @@
       "title": "Supabase account/scope and disposable project",
       "gate": "G2",
       "implementation": "PARTIAL",
-      "verification": "NOT_LIVE_REVERIFIED",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [],
       "code": [
@@ -887,7 +917,10 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-hosted-isolation-checkpoint.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -904,6 +937,18 @@
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
         "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "accountScopeResolved": true,
+        "isolatedProductionSchemaOwnerAuthorized": true,
+        "realCliInsertReadUpdateDelete": true,
+        "businessRowsChanged": false,
+        "qaRowsRemaining": 0,
+        "schemaRoleCleanup": "PENDING_HOSTED_APP_HANDOFF"
       }
     },
     {
@@ -926,7 +971,9 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json",
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
-        "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json"
+        "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -950,6 +997,16 @@
         "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
         "report": "docs/FS6-FS8-RELIABILITY-ACCEPTANCE-2026-10-17.md",
         "installedSource": "55df73d15413e0633cd7beec63035cc072573247"
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "boundedSemanticGitIndexAndMailContentGuard": "INSTALLED_LIVE_PASS",
+        "outputAndAuditCanaryScan": "NO_SYNTHETIC_CANARY_MATCH",
+        "sensitiveVercelRuntimeValue": "OPEN_PREVIEW_NOT_AUTHORIZED",
+        "priorCloudRotationEvidenceReused": true
       }
     },
     {
@@ -1025,7 +1082,9 @@
         "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
         "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
-        "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json"
+        "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1060,6 +1119,17 @@
         "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
         "report": "docs/FS6-FS8-RELIABILITY-ACCEPTANCE-2026-10-17.md",
         "installedSource": "55df73d15413e0633cd7beec63035cc072573247"
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "previousConflictAndHttpResultsReused": true,
+        "controlledTunnelRestartRecovered": true,
+        "exactPidAppResumeAndUsablePage": true,
+        "realUpstreamOutageAndTrueChromeCrash": "OPEN",
+        "harmlessHeredocClassifierFalsePositive": "OPEN"
       }
     },
     {
@@ -1077,7 +1147,10 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-hosted-isolation-checkpoint.json"
       ],
       "existingLiveEvidence": "Verified non-preview multi-service workflow, missing hosted app-Supabase/preview.",
       "architectureContracts": [
@@ -1094,6 +1167,16 @@
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
         "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "appUnitTests": 5,
+        "nativeHostedAppConnection": "BLOCKED_MACOS_KEYCHAIN_OWNER_AWAY",
+        "preview": "NOT_AUTHORIZED_BY_EARLIER_NO_DEPLOYMENT_INSTRUCTION",
+        "qaBusinessDataTouched": false
       }
     },
     {
@@ -1873,8 +1956,8 @@
       "id": "QA-01",
       "title": "100+ task personal qualification and reliability soak",
       "gate": "G5",
-      "implementation": "UNBUILT",
-      "verification": "NOT_VERIFIED",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [],
       "code": [
@@ -1884,14 +1967,18 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md"
+        "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-100-task-execution.json",
+        "docs/evidence/2026-10-17/g2-100-task-artifact-verification.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C8"
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
-      "currentExecutionPriority": "NEXT_AFTER_COMMAND_MATRIX; 70 tool calls are not 100 distinct user tasks",
+      "currentExecutionPriority": "CONTROLLED_100_TASK_CATALOG_DONE_CONTINUE_INDEPENDENT_REBOOT_PHONE_DAILY_USE_ACCEPTANCE",
       "latestFS9": {
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "distinctCompositeTasks": 1,
@@ -1904,6 +1991,18 @@
         "substeps": 28,
         "notEquivalentToDistinct100TaskSoak": true,
         "globalBenchmark": "OPEN"
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "controlledCatalogDistinctTasks": 100,
+        "firstAttemptPasses": 99,
+        "eventualCompleted": 100,
+        "attemptCount": 101,
+        "benchmarkSource": "69f9711fd84c923f2be846ea06dd9de46ff972b4",
+        "notLongitudinalDailyUseSoak": true
       }
     },
     {
@@ -2110,7 +2209,9 @@
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
         "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
         "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
-        "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json"
+        "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -2145,6 +2246,15 @@
         "installedAgentVerified": true,
         "realCloudCleanupVerified": true,
         "toolEvidenceUnionStill": 98
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "sourceAndConnectedSuite": 441,
+        "allRegistryToolsIndividuallyCertified": false,
+        "baselineCommandInventoryPreserved": true
       }
     },
     {
@@ -2152,7 +2262,7 @@
       "title": "Chrome crash/window/tab-session recovery and no silent data loss",
       "gate": "G2",
       "implementation": "PARTIAL",
-      "verification": "PROBE_FAILED",
+      "verification": "LIVE_PARTIAL",
       "origin": "owner_priority_addition_2026-10-16",
       "findings": [],
       "code": [
@@ -2165,7 +2275,9 @@
       "evidence": [
         "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
         "docs/evidence/2026-10-16/browser-crash-qa.json",
-        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -2183,6 +2295,16 @@
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "tabReloadAfterAppRestart": true,
         "ChromeProcessCrashStillUnqualified": true
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "exactPidSuspendResume": true,
+        "freshChromeAXInitialization": true,
+        "pidBoundMenuAndGracefulQaProfileQuit": true,
+        "trueCrashAndTabRestoration": "OPEN_NOT_EXECUTED"
       }
     }
   ],

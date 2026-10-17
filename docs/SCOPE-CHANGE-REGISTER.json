@@ -193,11 +193,21 @@
       "title": "G2 completion, transfer-content defects and distinct engineering task qualification",
       "origin": "Explicit October 17 owner request to finish FS6/FS8/G2/FS9/100-task work and reconcile branches",
       "reason": "Complete useful installed capabilities with actual independent postconditions and adversarial review rather than repeating completed work or expanding approval infrastructure.",
-      "workstreams": ["FS-5","FS-6","FS-8","FS-9","QA-01","QA-02"],
+      "workstreams": [
+        "FS-5",
+        "FS-6",
+        "FS-8",
+        "FS-9",
+        "QA-01",
+        "QA-02",
+        "QA-03"
+      ],
       "displaces": [],
-      "status": "IN_PROGRESS_SOURCE_REPAIR_AND_HOSTED_ISOLATED_QA",
+      "status": "INSTALLED_CONTROLLED_100_TASK_PASS_HOSTED_APP_KEYCHAIN_HANDOFF",
       "acceptance": "Fix reproducible semantic transfer defects, install and recheck, run independently defined task workflows, prove hosted integration and cleanup; preserve separate phone/reboot/soak requirements and earlier deployment restrictions.",
-      "report": "docs/G2-EXECUTION-2026-10-17.md"
+      "report": "docs/G2-EXECUTION-2026-10-17.md",
+      "latestEvidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+      "benchmarkEvidence": "docs/evidence/2026-10-17/g2-100-task-execution.json"
     }
   ]
 }

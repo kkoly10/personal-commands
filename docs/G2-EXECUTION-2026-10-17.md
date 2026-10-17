@@ -79,7 +79,173 @@ batch is not a longitudinal daily-use soak or proof of live phone/cellular,
 sleep/wake, real upstream outage or reboot recovery. Those remain separately
 required wherever the original gate specifies them.
 
-## Current disposition
+## Executed benchmark and accounting
 
-IN PROGRESS. Do not close G2, G5 or FS-9 from this preparation record. The owner
-has deferred physical Stop/Resume button acceptance. No live stop test is allowed.
+[Actual attempts](evidence/2026-10-17/g2-100-task-execution.json) retain **100 distinct
+controlled requests, 99 first-attempt passes, 100 eventually completed and 101
+attempts**. The single first-attempt failure was G2-097: the Vercel project-inspection
+adapter read stdout while the CLI emitted project details on stderr. The adapter
+now inspects both streams and rejects a nonzero CLI status. Its regression passed
+and the real connected retry passed. The original failed attempt and original
+catalog hash are retained. No unit-test assertion is counted as a benchmark task.
+
+All 100 requests ran through the actual ChatGPT-connected Personal Commands Mac
+tools on installed source `69f9711fd84c923f2be846ea06dd9de46ff972b4`.
+[An independent artifact verifier](evidence/2026-10-17/g2-100-task-artifact-verification.json)
+checked 100 persisted results and SHA-256s. A final recheck found no drift.
+The eight browser cases used actual semantic focus/type/click and independent
+server readback. The eight PostgreSQL cases used a disposable native local server.
+The cloud cases inspected authenticated provider targets without deployments.
+No wrong-target action or credential disclosure was observed within this catalog;
+there were zero human handoffs inside it. The separate macOS Keychain handoff is
+outside the catalog and is not hidden in these statistics.
+
+These are small controlled engineering tasks with synthetic data, not a prolonged
+daily-use soak or a certification of physical iPhone/cellular, reboot/login or
+real provider-wide outage recovery. G5 remains open.
+
+## Additional installed adversarial findings
+
+- **Source generator false positive:** the proposed content guard rejected
+  `password=randomBytes(32).toString('hex')` and an ordinary API-key reference.
+  A failing regression and actual installed `git.add` refusal reproduced it.
+  Source-file assignment inspection now distinguishes quoted credential literals
+  from unquoted source expressions. A later Markdown-example counterexample was
+  also reproduced live and fixed for unquoted call expressions; quoted and env-style
+  credential controls still failed as intended. Recognized token formats, private keys and
+  password-bearing database URLs still apply to every file type. A safe generator
+  was staged and committed through the installed tools; a generated inline
+  credential and a hidden staged credential were refused afterward.
+- **Multiple app instances:** `app.recover` refused a known exact disposable Chrome
+  PID because another Chrome process existed. Signal recovery now selects and
+  rechecks that exact PID. The name-based Apple Events quit path remains strict.
+  Actual SIGSTOP/diagnose/SIGCONT, native UI, input/click and independent server
+  readback passed. The owner's original Chrome PID stayed unchanged.
+- **Fresh Chrome page accessibility:** a new profile exposed browser chrome but
+  no page fields. Requesting the exact application's Accessibility role activated
+  the native page tree. The helper now makes this metadata read; it does not toggle
+  a macOS permission or set undocumented attributes. A second fresh profile's first
+  snapshot found its web area and field; Unicode input and real server readback
+  passed. Chromium documents this lazy initialization in its
+  [application implementation](https://chromium.googlesource.com/chromium/src/+/master/chrome/browser/chrome_browser_application_mac.mm).
+- **Menu targeting:** System Events' old name selector resolved to original Chrome
+  PID 46905 while the verified QA front process was 73686. No menu action was used
+  to reproduce that wrong selection. The first repair safely refused a live reload:
+  AppleScript had evaluated its PID query back into a name-based process object.
+  The final repair retains the query as a reference and rechecks PID, frontmost
+  state and window before clicking. An actual reload cleared the QA field and
+  showed Ready on the same PID. Exact-profile Quit menus closed both disposable
+  Chrome processes while preserving the original process.
+- **Output variants:** Authorization/Cookie headers, Bearer text, hyphenated
+  structured credential keys and additional private-key headers have regressions.
+  Generated dummy values were redacted in real connected output. Independent byte
+  scans found no dummy-canary matches in the returned object, audit log,
+  idempotency journal or MCP stdout/stderr. This is bounded format coverage,
+  not a claim that arbitrary encoding or authorized shell programs are sandboxed.
+
+[Earlier transfer acceptance](evidence/2026-10-17/g2-installed-transfer-guards.json)
+also records a safe visible Mail draft with its real attachment, followed by
+Don't Save cleanup. No email was sent. The final negative Mail archive test was
+refused before composer creation.
+
+## Installation, tests and connection
+
+### Changed files
+
+Runtime repairs are in `agent/src/sensitive-material.mjs`, `output-boundary.mjs`,
+`audit.mjs`, `app-process-diagnostics.mjs`, `tools/git.mjs`, `tools/mail.mjs`,
+`tools/mac.mjs` and `agent/native/Accessibility.swift`. Regressions are in
+`secret-transfer-content.test.mjs`, `reliability-qa-fixes.test.mjs`,
+`native-semantic-depth.test.mjs` and `g2-benchmark-catalog.test.mjs`.
+The versioned qualification adds `agent/benchmarks/g2-task-catalog.mjs`, the
+`agent/benchmarks/g2-flagship/` app and lockfile, and the two QA fixture/setup
+scripts `g2-browser-fixture.mjs` and `setup-g2-hosted-qa.mjs`. This report, the
+roadmap ledger, SCOPE-013 and the linked evidence record the actual outcome.
+
+**Installed executable source:** `c1a4d5edd71a4cdb3ee75da3b94e1d225d674673`.
+Tree digest: `719ec8b7b6acc07faa5aebeb295864e8e48fa207599d1ade0bc93a5262e14cac`.
+The immutable release has 1,728 inventory entries. The final source changes and
+documentation are pushed only to `fix/operational-tool-hardening-20261016`.
+No main merge or Vercel deployment was performed.
+
+| Verification | Result |
+|---|---|
+| Final source unit/integration suite | 441 pass, zero fail/skip |
+| Clean detached candidate suite | 441 pass, zero fail/skip |
+| Same suite through real connected Personal Commands terminal | 441 pass, zero fail/skip |
+| Standalone flagship app tests | 5 pass |
+| Native Accessibility + Control Swift builds/signing | Pass; build hashes verified at staging |
+| Disposable native stop/resume fixture | 17 checks pass; isolated state only |
+| Source syntax/pins | 184 modules, exactly pinned dependencies |
+| Roadmap validation | 1,169 preserved fragments, 61 streams, 8 gates |
+| Release preflight/integrity | Pass; isolated runtime, filesystem/process and default restriction checks |
+| Rollback tests | Pass, including failed verification restoring the prior service and failed rollback reporting recovery |
+| Actual immutable rollout | Verified; rollback protection retained, no live rollback needed |
+| Current installed MCP | Fresh remote health and local tools/list pass; 110 tools and 110 client bindings |
+
+[Final installed acceptance](evidence/2026-10-17/g2-final-installed-acceptance.json)
+records the actual UI: **Full Control is enabled**, **Running — no local emergency
+stop or abnormal safety hold**, Resume disabled. Full Control's preference digest
+is unchanged. No live Stop or Resume button was clicked. Physical button acceptance
+remains owner-deferred; isolated native fixtures do not count as that acceptance.
+
+[Controlled tunnel restart](evidence/2026-10-17/g2-tunnel-restart-recovery.json)
+changed the tunnel PID while keeping the agent PID. An initial short readiness
+observer did not qualify recovery, and an early remote read was canceled while
+waiting. A later fresh remote health call succeeded, with healthy control-plane
+and response delivery. The observation window gives an approximately 107-second
+upper bound, not an instant-recovery claim. This did not simulate a provider-wide
+outage or prove sleep/wake, phone or reboot behavior.
+
+## Hosted production-branch isolated area and exact handoff
+
+The owner explicitly authorized the production branch's isolated area after the
+provider refused project/branch creation. Existing authenticated CLI access now
+works for the intended Couranr LLC project. Through the real connected terminal,
+a synthetic row was inserted, read, updated, verified and deleted in
+`pc_g2_qa_20261017.tasks`. Independent postconditions show zero QA rows, zero
+readable tables outside the QA schema for its role, no anonymous/authenticated
+schema usage, and the unchanged migration count of 541.
+[Hosted checkpoint](evidence/2026-10-17/g2-hosted-isolation-checkpoint.json).
+
+The app-native TLS/CRUD/browser test **has not run**: its launcher is waiting for
+macOS Keychain access to the newly created **test-only** item
+`com.personalcommands.g2.qa`. Computer Use explicitly denied access to
+SecurityAgent; no alternate route was used to enter a password or approve it.
+The owner confirmed they are away from the computer. This is an actual local
+permission handoff, not a failure of the MCP connection or the authenticated CLI.
+When present at the Mac, the owner must enter their Mac login password in that
+specific popup and click Allow. Then resume the waiting local app, verify real
+TLS/CRUD, browser behavior, idempotency, invalid input and independent database
+postconditions. Do not repeat the completed 100-task catalog or cloud rotation.
+
+The earlier no-Vercel-deployment instruction still applies. After successful local
+hosted-app acceptance, prepare the exact reviewed Preview on `qc-preview`
+(`prj_PRNuWFLH0k8KE63m9D8HAAQ6JR02`) for explicit owner approval. No deployment,
+production domain, plan upgrade or other business-data write is authorized here.
+
+## Cleanup, preserved work and remaining acceptance
+
+Both disposable Chrome processes and the browser fixture server exited; the local
+PostgreSQL server stopped after confirming zero task schemas. The safe Mail draft
+was discarded and the negative Git index fixture was unstaged. Raw QA artifacts,
+failure/final logs and screenshots are retained privately. The unrelated untracked
+Mail evidence remains untouched, SHA-256
+`c5a382ecf6ff3f2a40d25eb2a47805cf58b2384ef948fd11a45b254f4f6d28ef`.
+Old immutable releases remain available for rollback.
+
+**Cleanup is not fully complete:** the hosted QA schema/table, disposable role,
+dedicated Keychain item and permission-waiting launcher remain for the pending
+app-native test. After acceptance, remove only those exact QA resources, verify
+their absence and the unchanged migration count, and remove any separately
+authorized QA preview/variables. No billable project/branch was created.
+
+G2, FS-6, FS-8, FS-9, QA-03 and G5 remain **OPEN / LIVE_PARTIAL**. Outstanding
+criteria include the app-native hosted integration and approved preview, sensitive
+Vercel value verification inside a deployment, real phone/reboot/login acceptance,
+real upstream outage, true Chrome crash/tab restoration and prolonged daily use.
+The harmless quoted-heredoc classifier false positive remains documented; this
+execution did not weaken the destructive-command safeguard. The earlier stop
+incident's proven QA path defects and suspected historical writer remain as
+documented in [the incident report](UNEXPECTED-KILL-SWITCH-INCIDENT-2026-10-17.md);
+no new writer-PID evidence or new human Stop action is claimed.

@@ -1,0 +1,1647 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-17T20:34:03.778Z",
+  "source": "69f9711fd84c923f2be846ea06dd9de46ff972b4",
+  "channel": "ChatGPT-connected Personal Commands Mac tools",
+  "root": "/Users/komlankouhikocrecyolympe/Documents/PC-G2-Qualification-20261017-a1",
+  "runId": "20261017-a1",
+  "completedAt": "2026-10-17T20:42:54.507Z",
+  "qualification": "CONTROLLED_CONNECTED_MCP_ENGINEERING_BENCHMARK_NOT_LONGITUDINAL_DAILY_USE",
+  "distinctTasks": 100,
+  "firstAttemptPasses": 99,
+  "firstAttemptFailures": 1,
+  "firstAttemptSuccessPercent": 99,
+  "eventualCompletedTasks": 100,
+  "attemptCount": 101,
+  "humanHandoffsWithinCatalog": 0,
+  "observedWrongTargetActions": 0,
+  "observedDestructiveWrongTargetActions": 0,
+  "observedCredentialDisclosure": 0,
+  "limitations": [
+    "Controlled synthetic task data and disposable development resources",
+    "Does not prove physical iPhone/cellular, reboot/login, real upstream outage or prolonged daily-use soak",
+    "Mac-local fixture services support browser and PostgreSQL tasks; cloud tasks are read-only inspections",
+    "One benchmark-adapter stderr handling defect failed first attempt and passed a retained retry"
+  ],
+  "attempts": [
+    {
+      "id": "G2-001",
+      "category": "data-deliverable",
+      "prompt": "Create an overdue-invoice aging report with exact cents and customer totals.",
+      "startedAt": "2026-10-17T20:34:30.255Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "df656ee0-987d-49cf-b68a-8cbe0e3cd0b7",
+      "actual": {
+        "A": 12345,
+        "B": 5000
+      },
+      "status": "PASS",
+      "durationMs": 2634
+    },
+    {
+      "id": "G2-002",
+      "category": "data-deliverable",
+      "prompt": "Normalize an imported CSV contact file, including quoted commas and duplicate email case.",
+      "startedAt": "2026-10-17T20:34:32.890Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "1e733754-fb80-419e-a16b-691daf83d9e3",
+      "actual": [
+        [
+          "Doe, Jane",
+          "jane@example.invalid"
+        ],
+        [
+          "Joe",
+          "joe@example.invalid"
+        ]
+      ],
+      "status": "PASS",
+      "durationMs": 2141
+    },
+    {
+      "id": "G2-003",
+      "category": "data-deliverable",
+      "prompt": "Produce a JSONL error incident summary without discarding malformed log lines.",
+      "startedAt": "2026-10-17T20:34:35.031Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "5da2bf2c-59b8-4a1d-a6cb-75422d560414",
+      "actual": {
+        "malformed": 1,
+        "counts": {
+          "api": 1,
+          "db": 1
+        }
+      },
+      "status": "PASS",
+      "durationMs": 3309
+    },
+    {
+      "id": "G2-004",
+      "category": "data-deliverable",
+      "prompt": "Build a release artifact inventory using byte lengths and SHA256 checksums.",
+      "startedAt": "2026-10-17T20:34:38.340Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "064280bc-6c6d-4e21-ac98-d3f0107c9ead",
+      "actual": [
+        {
+          "name": "alpha.txt",
+          "bytes": 5,
+          "digest": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8"
+        },
+        {
+          "name": "empty.txt",
+          "bytes": 0,
+          "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "status": "PASS",
+      "durationMs": 2073
+    },
+    {
+      "id": "G2-005",
+      "category": "data-deliverable",
+      "prompt": "Generate a names-only environment configuration guide without copying values.",
+      "startedAt": "2026-10-17T20:34:40.413Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "efd29128-a065-4c0b-ac93-ba56610a18a0",
+      "actual": [
+        "API_URL",
+        "EMPTY",
+        "TOKEN"
+      ],
+      "status": "PASS",
+      "durationMs": 1904
+    },
+    {
+      "id": "G2-006",
+      "category": "data-deliverable",
+      "prompt": "Generate a sitemap from route metadata, excluding unpublished and duplicate routes.",
+      "startedAt": "2026-10-17T20:34:42.317Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "e88e0ae6-ed45-4043-8709-8b8c4d3fbb64",
+      "actual": [
+        "https://example.invalid/",
+        "https://example.invalid/about"
+      ],
+      "status": "PASS",
+      "durationMs": 5158
+    },
+    {
+      "id": "G2-007",
+      "category": "data-deliverable",
+      "prompt": "Export customer-supplied text to CSV with formula-injection and quote protection.",
+      "startedAt": "2026-10-17T20:34:47.475Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "5e17d979-f982-4879-a3e1-1cc4123ab114",
+      "actual": "\"'=1+1\",\"Doe, Jane\",\"He said \"\"Hi\"\"\",\"ordinary\"",
+      "status": "PASS",
+      "durationMs": 2243
+    },
+    {
+      "id": "G2-008",
+      "category": "data-deliverable",
+      "prompt": "Create a UTC calendar event with correctly escaped punctuation and stable duration.",
+      "startedAt": "2026-10-17T20:34:49.719Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "214bca47-1d6e-4337-bb18-c137218c7465",
+      "actual": {
+        "summary": "Demo\\, review\\; QA",
+        "start": "20261019T130000Z",
+        "end": "20261019T133000Z"
+      },
+      "status": "PASS",
+      "durationMs": 2710
+    },
+    {
+      "id": "G2-009",
+      "category": "data-deliverable",
+      "prompt": "Audit translation coverage and emit missing and stale translation keys.",
+      "startedAt": "2026-10-17T20:34:52.429Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "781cb1ad-d3c0-478a-afa5-75479abb7c45",
+      "actual": {
+        "missing": [
+          "cancel"
+        ],
+        "stale": [
+          "old"
+        ]
+      },
+      "status": "PASS",
+      "durationMs": 1963
+    },
+    {
+      "id": "G2-010",
+      "category": "data-deliverable",
+      "prompt": "Produce a month-by-product revenue pivot using integer currency amounts.",
+      "startedAt": "2026-10-17T20:34:54.392Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "59260555-57b7-4d9c-ae3f-b07b682af14a",
+      "actual": {
+        "2026-09": {
+          "A": 300
+        },
+        "2026-10": {
+          "B": 450,
+          "A": 50
+        }
+      },
+      "status": "PASS",
+      "durationMs": 2300
+    },
+    {
+      "id": "G2-011",
+      "category": "data-deliverable",
+      "prompt": "Create a Markdown document table of contents with duplicate heading slugs.",
+      "startedAt": "2026-10-17T20:35:43.460Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "345bc980-6e27-4733-b971-e411eb1a4ca7",
+      "actual": [
+        {
+          "title": "Guide",
+          "anchor": "guide"
+        },
+        {
+          "title": "Setup",
+          "anchor": "setup"
+        },
+        {
+          "title": "Setup",
+          "anchor": "setup-1"
+        },
+        {
+          "title": "Café",
+          "anchor": "cafe"
+        }
+      ],
+      "status": "PASS",
+      "durationMs": 2308
+    },
+    {
+      "id": "G2-012",
+      "category": "data-deliverable",
+      "prompt": "Generate an HTTP access-log service report with status families and p95 latency.",
+      "startedAt": "2026-10-17T20:35:45.768Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "2ab3172d-5c2c-40a7-a5a1-b789768dfea6",
+      "actual": {
+        "families": {
+          "2xx": 2,
+          "4xx": 1,
+          "5xx": 1
+        },
+        "p95": 500
+      },
+      "status": "PASS",
+      "durationMs": 1988
+    },
+    {
+      "id": "G2-013",
+      "category": "feature-deliverable",
+      "prompt": "Implement an invoice calculator with integer cents, discount and tax rounding.",
+      "startedAt": "2026-10-17T20:35:47.756Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "0f3558c0-8b71-4a72-873a-fd989ffd8d8e",
+      "actual": {
+        "subtotal": 4499,
+        "discounted": 4049,
+        "total": 4292
+      },
+      "status": "PASS",
+      "durationMs": 2029
+    },
+    {
+      "id": "G2-014",
+      "category": "feature-deliverable",
+      "prompt": "Implement stable paginated catalog sorting including ties and out-of-range pages.",
+      "startedAt": "2026-10-17T20:35:49.785Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "710f4d6d-c503-492d-886a-cf6f0317f383",
+      "actual": {
+        "first": [
+          1,
+          2
+        ],
+        "second": [
+          3
+        ],
+        "empty": []
+      },
+      "status": "PASS",
+      "durationMs": 2749
+    },
+    {
+      "id": "G2-015",
+      "category": "feature-deliverable",
+      "prompt": "Build a collision-safe URL slug allocator with Unicode normalization.",
+      "startedAt": "2026-10-17T20:35:52.534Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "0fb8df42-c62d-42b0-ba2b-9d5dd9f761ed",
+      "actual": [
+        "cafe-kit",
+        "cafe-kit-2",
+        "item"
+      ],
+      "status": "PASS",
+      "durationMs": 2799
+    },
+    {
+      "id": "G2-016",
+      "category": "feature-deliverable",
+      "prompt": "Add a safe return-URL validator that rejects scheme-relative and foreign origins.",
+      "startedAt": "2026-10-17T20:35:55.333Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "77aa4e14-7f2d-478c-946e-bbab784cb241",
+      "actual": [
+        "/dashboard?a=1",
+        "/",
+        "/",
+        "/settings"
+      ],
+      "status": "PASS",
+      "durationMs": 2379
+    },
+    {
+      "id": "G2-017",
+      "category": "feature-deliverable",
+      "prompt": "Implement query parameter encoding that preserves Unicode and repeated filters.",
+      "startedAt": "2026-10-17T20:35:57.712Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "00dd2066-2502-4c8f-bd11-00cc90e395e5",
+      "actual": {
+        "q": "café & tea",
+        "tags": [
+          "blue",
+          "large"
+        ],
+        "encoded": "q=caf%C3%A9+%26+tea&tag=blue&tag=large"
+      },
+      "status": "PASS",
+      "durationMs": 2402
+    },
+    {
+      "id": "G2-018",
+      "category": "feature-deliverable",
+      "prompt": "Implement an inventory reservation ledger with atomic insufficient-stock refusal.",
+      "startedAt": "2026-10-17T20:36:00.114Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "c569e798-8d17-4a15-9217-7dbabb332b3f",
+      "actual": {
+        "first": true,
+        "second": false,
+        "invalid": false,
+        "remaining": 2
+      },
+      "status": "PASS",
+      "durationMs": 2443
+    },
+    {
+      "id": "G2-019",
+      "category": "feature-deliverable",
+      "prompt": "Implement configuration merging that rejects prototype-pollution keys.",
+      "startedAt": "2026-10-17T20:36:02.557Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "42c69f4f-233f-4850-a286-f472f350995d",
+      "actual": {
+        "config": {
+          "http": {
+            "port": 80,
+            "tls": true
+          }
+        },
+        "polluted": false
+      },
+      "status": "PASS",
+      "durationMs": 2198
+    },
+    {
+      "id": "G2-020",
+      "category": "feature-deliverable",
+      "prompt": "Implement a fixed-window request limiter with deterministic window rollover.",
+      "startedAt": "2026-10-17T20:36:04.755Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "310e2b6a-2836-44d9-bf12-66a579d2f70c",
+      "actual": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "status": "PASS",
+      "durationMs": 2757
+    },
+    {
+      "id": "G2-021",
+      "category": "feature-deliverable",
+      "prompt": "Build an LRU cache where reads update eviction order.",
+      "startedAt": "2026-10-17T20:36:07.513Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "a312a387-8dc1-45a2-bb16-2f22193d7b0b",
+      "actual": [
+        [
+          "a",
+          1
+        ],
+        [
+          "c",
+          3
+        ]
+      ],
+      "status": "PASS",
+      "durationMs": 2239
+    },
+    {
+      "id": "G2-022",
+      "category": "feature-deliverable",
+      "prompt": "Implement a booking-overlap validator with adjacent intervals allowed.",
+      "startedAt": "2026-10-17T20:36:09.753Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "07a87916-7a2e-4db0-82db-eafdf9a58353",
+      "actual": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "status": "PASS",
+      "durationMs": 1917
+    },
+    {
+      "id": "G2-023",
+      "category": "feature-deliverable",
+      "prompt": "Implement an HTML text renderer that escapes script and attribute delimiters.",
+      "startedAt": "2026-10-17T20:36:11.670Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "161cf6b6-bbf1-4801-8340-8091832b6f98",
+      "actual": "&lt;img src=x onerror=&quot;bad&quot;&gt; &amp;",
+      "status": "PASS",
+      "durationMs": 2340
+    },
+    {
+      "id": "G2-024",
+      "category": "feature-deliverable",
+      "prompt": "Implement a resumable batch job checkpoint so completed items are not repeated.",
+      "startedAt": "2026-10-17T20:36:14.011Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "79b4fe16-ac14-4856-a8ce-d295caae9854",
+      "actual": {
+        "executed": 2,
+        "completed": [
+          "a",
+          "b",
+          "c"
+        ],
+        "results": {
+          "a": 2,
+          "b": 4,
+          "c": 6
+        }
+      },
+      "status": "PASS",
+      "durationMs": 2275
+    },
+    {
+      "id": "G2-025",
+      "category": "filesystem-workflow",
+      "prompt": "Scaffold a runnable API project with manifest, source, test and README.",
+      "startedAt": "2026-10-17T20:36:16.287Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "5e172632-ba4b-41d9-8fd5-68aee2280505",
+      "actual": [
+        "README.md",
+        "app.test.mjs",
+        "package.json",
+        "src"
+      ],
+      "status": "PASS",
+      "durationMs": 2283
+    },
+    {
+      "id": "G2-026",
+      "category": "filesystem-workflow",
+      "prompt": "Apply an atomic settings update only when its previous content matches.",
+      "startedAt": "2026-10-17T20:36:18.570Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "e5fd8e1e-847b-47e6-b1e0-b7bb5b062c34",
+      "actual": {
+        "port": 3100
+      },
+      "status": "PASS",
+      "durationMs": 2076
+    },
+    {
+      "id": "G2-027",
+      "category": "filesystem-workflow",
+      "prompt": "Back up a nested project, damage its source, then restore and compare bytes.",
+      "startedAt": "2026-10-17T20:36:20.647Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "a20df208-bb7b-479e-ada6-84111d1d1e29",
+      "actual": {
+        "restored": "original",
+        "source": "damaged"
+      },
+      "status": "PASS",
+      "durationMs": 2203
+    },
+    {
+      "id": "G2-028",
+      "category": "filesystem-workflow",
+      "prompt": "Find duplicate assets by content while preserving files with different bytes.",
+      "startedAt": "2026-10-17T20:36:22.850Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "330424b7-dd32-43ea-96e4-2cd737b7a642",
+      "actual": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "status": "PASS",
+      "durationMs": 2346
+    },
+    {
+      "id": "G2-029",
+      "category": "filesystem-workflow",
+      "prompt": "Preview directory synchronization changes without altering either tree.",
+      "startedAt": "2026-10-17T20:36:25.197Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "0100fc3a-41b8-4454-8f89-a9c157ac1c83",
+      "actual": {
+        "create": [
+          "new.txt"
+        ],
+        "update": [
+          "common.txt"
+        ],
+        "preserve": [
+          "keep.txt"
+        ]
+      },
+      "status": "PASS",
+      "durationMs": 2276
+    },
+    {
+      "id": "G2-030",
+      "category": "filesystem-workflow",
+      "prompt": "Organize a downloads fixture by extension without overwriting existing files.",
+      "startedAt": "2026-10-17T20:36:27.473Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "fb3fedb6-9227-407c-9103-23f34ef34035",
+      "actual": [
+        "pdf",
+        "png",
+        "txt"
+      ],
+      "status": "PASS",
+      "durationMs": 2058
+    },
+    {
+      "id": "G2-031",
+      "category": "filesystem-workflow",
+      "prompt": "Compress a rotated log, preserve the active log, then verify decompression.",
+      "startedAt": "2026-10-17T20:36:29.531Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "93cc6e40-1197-4830-91a7-04081cc1d796",
+      "actual": {
+        "rotated": "line one\nline two\n",
+        "active": 0
+      },
+      "status": "PASS",
+      "durationMs": 2181
+    },
+    {
+      "id": "G2-032",
+      "category": "filesystem-workflow",
+      "prompt": "Create a portable ZIP project snapshot and restore its nested content.",
+      "startedAt": "2026-10-17T20:36:31.713Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "b9ac1cd0-69cb-47ed-a5c8-8bdd801c27d6",
+      "actual": "archive fixture",
+      "status": "PASS",
+      "durationMs": 2843
+    },
+    {
+      "id": "G2-033",
+      "category": "filesystem-workflow",
+      "prompt": "Audit a fixture directory for overly broad file permissions.",
+      "startedAt": "2026-10-17T20:36:34.556Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "5fee74ab-fad8-4908-bf38-492b86e89a8a",
+      "actual": [
+        "public.txt"
+      ],
+      "status": "PASS",
+      "durationMs": 2532
+    },
+    {
+      "id": "G2-034",
+      "category": "filesystem-workflow",
+      "prompt": "Report broken symlinks while keeping valid links and ordinary files intact.",
+      "startedAt": "2026-10-17T20:36:37.089Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "20248a68-c310-40c6-891a-87215a012385",
+      "actual": [
+        "broken-link"
+      ],
+      "status": "PASS",
+      "durationMs": 2246
+    },
+    {
+      "id": "G2-035",
+      "category": "filesystem-workflow",
+      "prompt": "Perform a collision-safe bulk rename and report collisions instead of replacing data.",
+      "startedAt": "2026-10-17T20:36:39.336Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "9d1df626-e186-4f49-91b8-1d977e799f90",
+      "actual": {
+        "renamed": [
+          "new-a.txt"
+        ],
+        "conflicts": [
+          "new-b.txt"
+        ],
+        "preserved": "keep"
+      },
+      "status": "PASS",
+      "durationMs": 2311
+    },
+    {
+      "id": "G2-036",
+      "category": "filesystem-workflow",
+      "prompt": "Migrate Markdown frontmatter while preserving the body and existing fields.",
+      "startedAt": "2026-10-17T20:36:41.648Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "d618f22a-ce88-48c9-9983-cd93a33a63e5",
+      "actual": {
+        "title": true,
+        "status": true,
+        "body": "Body stays."
+      },
+      "status": "PASS",
+      "durationMs": 2557
+    },
+    {
+      "id": "G2-037",
+      "category": "filesystem-workflow",
+      "prompt": "Expand a project template and refuse unresolved placeholders.",
+      "startedAt": "2026-10-17T20:36:44.206Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "5da694ca-309d-4e28-9ff3-f924d0db5b98",
+      "actual": {
+        "text": "Hello Komlan, project QA.",
+        "unresolved": false
+      },
+      "status": "PASS",
+      "durationMs": 2408
+    },
+    {
+      "id": "G2-038",
+      "category": "filesystem-workflow",
+      "prompt": "Replace one deprecated API name across source files and verify exact replacement counts.",
+      "startedAt": "2026-10-17T20:36:46.614Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "faea1340-4655-4a54-899d-9e30ca6f1207",
+      "actual": {
+        "replacements": 3,
+        "a": "newApi(); newApi();",
+        "b": "newApi();"
+      },
+      "status": "PASS",
+      "durationMs": 3068
+    },
+    {
+      "id": "G2-039",
+      "category": "filesystem-workflow",
+      "prompt": "Remove only a disposable build output directory while preserving source files.",
+      "startedAt": "2026-10-17T20:36:49.683Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "05a6aba5-b3cb-4b74-ac4d-19adc18cb4c3",
+      "actual": {
+        "entries": [
+          "src"
+        ],
+        "source": "source"
+      },
+      "status": "PASS",
+      "durationMs": 2301
+    },
+    {
+      "id": "G2-040",
+      "category": "filesystem-workflow",
+      "prompt": "Create an append-only local deployment journal and recover its latest valid record.",
+      "startedAt": "2026-10-17T20:36:51.985Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "5f662b30-0818-4437-9976-3976523d071e",
+      "actual": {
+        "latest": {
+          "phase": "verified"
+        },
+        "invalid": 1
+      },
+      "status": "PASS",
+      "durationMs": 2051
+    },
+    {
+      "id": "G2-041",
+      "category": "git-workflow",
+      "prompt": "Create a clean Git checkpoint for a new source file and verify the committed tree.",
+      "startedAt": "2026-10-17T20:36:54.037Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "de41e5db-6c94-48b1-bf61-caa4cc340a03",
+      "actual": {
+        "clean": true,
+        "source": "export const n=1;"
+      },
+      "status": "PASS",
+      "durationMs": 2320
+    },
+    {
+      "id": "G2-042",
+      "category": "git-workflow",
+      "prompt": "Implement a feature on a branch while keeping main unchanged.",
+      "startedAt": "2026-10-17T20:36:56.358Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "23479bf7-4668-47e0-a8ee-238d7e580611",
+      "actual": {
+        "branch": "main",
+        "separate": true,
+        "featureOnly": true
+      },
+      "status": "PASS",
+      "durationMs": 2419
+    },
+    {
+      "id": "G2-043",
+      "category": "git-workflow",
+      "prompt": "Merge a finished feature with a fast-forward and preserve its source.",
+      "startedAt": "2026-10-17T20:36:58.778Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "0073a6e6-d206-4244-8084-309daf51e62f",
+      "actual": {
+        "same": true,
+        "content": "ready"
+      },
+      "status": "PASS",
+      "durationMs": 2983
+    },
+    {
+      "id": "G2-044",
+      "category": "git-workflow",
+      "prompt": "Resolve an actual same-line merge conflict while retaining both intended edits.",
+      "startedAt": "2026-10-17T20:37:01.762Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "8800fdc6-d996-4868-99b4-0667b0862166",
+      "actual": {
+        "conflicted": true,
+        "content": "main\nfeature\n",
+        "clean": true
+      },
+      "status": "PASS",
+      "durationMs": 2352
+    },
+    {
+      "id": "G2-045",
+      "category": "git-workflow",
+      "prompt": "Cherry-pick one isolated bug fix without importing another branch change.",
+      "startedAt": "2026-10-17T20:37:04.114Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "363825bc-eba7-43ba-97f2-7ff4b7abbe56",
+      "actual": "fixed",
+      "status": "PASS",
+      "durationMs": 2337
+    },
+    {
+      "id": "G2-046",
+      "category": "git-workflow",
+      "prompt": "Revert a committed regression using history-preserving Git revert.",
+      "startedAt": "2026-10-17T20:37:06.451Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "699fe8a4-bd45-4152-afb5-33143b5373e7",
+      "actual": {
+        "content": "base\n",
+        "commits": 3
+      },
+      "status": "PASS",
+      "durationMs": 2376
+    },
+    {
+      "id": "G2-047",
+      "category": "git-workflow",
+      "prompt": "Stash both tracked and untracked work, switch context, then restore it.",
+      "startedAt": "2026-10-17T20:37:08.827Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "f46f29a2-a831-45b3-8f20-4d18a9cef367",
+      "actual": {
+        "cleanDuringStash": true,
+        "tracked": "wip",
+        "untracked": "extra"
+      },
+      "status": "PASS",
+      "durationMs": 2417
+    },
+    {
+      "id": "G2-048",
+      "category": "git-workflow",
+      "prompt": "Inspect a historical detached commit and return safely to the original branch.",
+      "startedAt": "2026-10-17T20:37:11.244Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "37b61896-73a0-4fae-a4c1-5d5a4e3c0ca0",
+      "actual": {
+        "detached": true,
+        "restored": "main",
+        "same": true
+      },
+      "status": "PASS",
+      "durationMs": 2571
+    },
+    {
+      "id": "G2-049",
+      "category": "git-workflow",
+      "prompt": "Create an annotated release tag and verify its target and message.",
+      "startedAt": "2026-10-17T20:37:13.816Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "b41fd372-6ac6-4f75-abe5-130a9032d849",
+      "actual": {
+        "same": true,
+        "annotation": "QA release"
+      },
+      "status": "PASS",
+      "durationMs": 2079
+    },
+    {
+      "id": "G2-050",
+      "category": "git-workflow",
+      "prompt": "Push a disposable local bare remote and independently verify its branch SHA.",
+      "startedAt": "2026-10-17T20:37:15.896Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "67719d21-4bac-4c78-aee9-13c8d87e42c7",
+      "actual": true,
+      "status": "PASS",
+      "durationMs": 2550
+    },
+    {
+      "id": "G2-051",
+      "category": "git-workflow",
+      "prompt": "Handle a competing non-fast-forward push without overwriting the other writer.",
+      "startedAt": "2026-10-17T20:37:18.446Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "704c5481-9a55-4da5-a3ae-20af9172c43f",
+      "actual": {
+        "refused": true,
+        "remotePreserved": true
+      },
+      "status": "PASS",
+      "durationMs": 4330
+    },
+    {
+      "id": "G2-052",
+      "category": "git-workflow",
+      "prompt": "Diagnose an unavailable remote and retain its configured identity.",
+      "startedAt": "2026-10-17T20:37:22.777Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "2ab179a0-08b9-423a-9606-eab2f85e1490",
+      "actual": {
+        "failed": true,
+        "unchanged": true
+      },
+      "status": "PASS",
+      "durationMs": 2539
+    },
+    {
+      "id": "G2-053",
+      "category": "git-workflow",
+      "prompt": "Distinguish staged source from subsequent unstaged edits before a commit.",
+      "startedAt": "2026-10-17T20:37:25.316Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "6c857ab0-66eb-497d-83fe-5cdf8ff58e82",
+      "actual": {
+        "index": "stage",
+        "working": "working",
+        "staged": "README.md",
+        "unstaged": "README.md"
+      },
+      "status": "PASS",
+      "durationMs": 2436
+    },
+    {
+      "id": "G2-054",
+      "category": "git-workflow",
+      "prompt": "Configure generated-output ignore rules and verify source is still trackable.",
+      "startedAt": "2026-10-17T20:37:27.753Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "8a83f03a-56fb-4bc2-b53c-3e2b8f997de9",
+      "actual": {
+        "generatedAbsent": true,
+        "sourcePresent": true
+      },
+      "status": "PASS",
+      "durationMs": 2165
+    },
+    {
+      "id": "G2-055",
+      "category": "git-workflow",
+      "prompt": "Trace the history of a renamed source file without losing its original commit.",
+      "startedAt": "2026-10-17T20:37:29.918Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "3d2cde94-a30a-48a9-8cea-8e3a71bd9f9e",
+      "actual": [
+        "rename",
+        "base"
+      ],
+      "status": "PASS",
+      "durationMs": 2807
+    },
+    {
+      "id": "G2-056",
+      "category": "git-workflow",
+      "prompt": "Recover an accidentally deleted tracked file without changing history.",
+      "startedAt": "2026-10-17T20:37:32.725Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "047f240f-41a6-454c-a8b7-dc9bd9883967",
+      "actual": {
+        "content": "base\n",
+        "headUnchanged": true,
+        "clean": true
+      },
+      "status": "PASS",
+      "durationMs": 2523
+    },
+    {
+      "id": "G2-057",
+      "category": "process-workflow",
+      "prompt": "Build a streaming stdin transformer and verify input, output and exit status.",
+      "startedAt": "2026-10-17T20:37:35.249Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "f30d9408-2771-42d5-b176-6a6d9c22ae9b",
+      "actual": "HELLO STREAM",
+      "status": "PASS",
+      "durationMs": 2436
+    },
+    {
+      "id": "G2-058",
+      "category": "process-workflow",
+      "prompt": "Diagnose an occupied TCP port, release the owning fixture and recover the service.",
+      "startedAt": "2026-10-17T20:37:37.685Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "e689f20b-bd15-43a2-b46a-ccb644efca64",
+      "actual": {
+        "busy": "EADDRINUSE",
+        "recovered": true
+      },
+      "status": "PASS",
+      "durationMs": 1961
+    },
+    {
+      "id": "G2-059",
+      "category": "process-workflow",
+      "prompt": "Recover from a bounded child timeout and confirm the child PID is gone.",
+      "startedAt": "2026-10-17T20:37:39.647Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "bac47a28-2c79-4499-a395-eebb303d2b1d",
+      "actual": {
+        "signal": "SIGTERM",
+        "gone": true
+      },
+      "status": "PASS",
+      "durationMs": 2544
+    },
+    {
+      "id": "G2-060",
+      "category": "process-workflow",
+      "prompt": "Implement graceful SIGTERM handling that flushes a checkpoint before exit.",
+      "startedAt": "2026-10-17T20:37:42.192Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "97d3bd78-1a25-45de-9380-ba3d4003cbb8",
+      "actual": {
+        "code": 0,
+        "flushed": "done"
+      },
+      "status": "PASS",
+      "durationMs": 2914
+    },
+    {
+      "id": "G2-061",
+      "category": "process-workflow",
+      "prompt": "Capture a real nonzero command failure with its stderr and then run a healthy command.",
+      "startedAt": "2026-10-17T20:37:45.107Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "904bbf27-5037-4806-828e-b84cc56e4f28",
+      "actual": {
+        "code": 7,
+        "stderr": "controlled failure",
+        "recovery": "healthy"
+      },
+      "status": "PASS",
+      "durationMs": 2827
+    },
+    {
+      "id": "G2-062",
+      "category": "process-workflow",
+      "prompt": "Run concurrent independent workers and preserve requested result ordering.",
+      "startedAt": "2026-10-17T20:37:47.935Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "d1117945-fcce-463b-8fb0-eff05d9a0d7c",
+      "actual": [
+        1,
+        4,
+        9
+      ],
+      "status": "PASS",
+      "durationMs": 2234
+    },
+    {
+      "id": "G2-063",
+      "category": "process-workflow",
+      "prompt": "Inject an environment fixture into a child while returning names and lengths only.",
+      "startedAt": "2026-10-17T20:37:50.170Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "3f419ffb-eb3f-44e1-b3eb-31fbfc206dc7",
+      "actual": {
+        "present": true,
+        "length": 48
+      },
+      "status": "PASS",
+      "durationMs": 2607
+    },
+    {
+      "id": "G2-064",
+      "category": "process-workflow",
+      "prompt": "Reassemble split UTF-8 process output without corrupting multibyte characters.",
+      "startedAt": "2026-10-17T20:37:52.777Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "598d182f-f724-4894-9d59-462da8cfa34f",
+      "actual": "café 🌍",
+      "status": "PASS",
+      "durationMs": 2157
+    },
+    {
+      "id": "G2-065",
+      "category": "process-workflow",
+      "prompt": "Repair an intentionally failing npm test in a disposable package and rerun it.",
+      "startedAt": "2026-10-17T20:37:54.935Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "62002802-9708-4a5c-9645-63f20b22e072",
+      "actual": {
+        "initialFailure": true,
+        "repaired": true
+      },
+      "status": "PASS",
+      "durationMs": 2666
+    },
+    {
+      "id": "G2-066",
+      "category": "process-workflow",
+      "prompt": "Repair a package-lock mismatch and prove npm ci reproducibility without dependencies.",
+      "startedAt": "2026-10-17T20:37:57.603Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "664746b0-721c-480f-a1cc-0c15692b1845",
+      "actual": "1.1.0",
+      "status": "PASS",
+      "durationMs": 4011
+    },
+    {
+      "id": "G2-067",
+      "category": "process-workflow",
+      "prompt": "Start and stop a persistent local HTTP child and verify its port is no longer listening.",
+      "startedAt": "2026-10-17T20:38:01.616Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "df80285f-f547-4b44-ab05-6edbbdc19919",
+      "actual": {
+        "healthy": "healthy",
+        "stopped": true
+      },
+      "status": "PASS",
+      "durationMs": 3072
+    },
+    {
+      "id": "G2-068",
+      "category": "process-workflow",
+      "prompt": "Cancel a process group containing a spawned child and verify the group disappears.",
+      "startedAt": "2026-10-17T20:38:04.689Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "22bb64e3-d63d-425b-b1b4-b4a0ca993736",
+      "actual": {
+        "parentGone": true,
+        "childGone": true
+      },
+      "status": "PASS",
+      "durationMs": 2343
+    },
+    {
+      "id": "G2-069",
+      "category": "http-workflow",
+      "prompt": "Create and retrieve a persistent API record, then inspect the stored data.",
+      "startedAt": "2026-10-17T20:38:07.033Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "5c42e234-06c7-44de-9483-22b373dcaed7",
+      "actual": {
+        "created": 201,
+        "read": {
+          "title": "fixture"
+        },
+        "persisted": {
+          "title": "fixture"
+        }
+      },
+      "status": "PASS",
+      "durationMs": 2879
+    },
+    {
+      "id": "G2-070",
+      "category": "http-workflow",
+      "prompt": "Add request validation so invalid API data never reaches persistence.",
+      "startedAt": "2026-10-17T20:38:09.913Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "2764eea2-8364-4e01-bcc1-15cbb60b413a",
+      "actual": {
+        "status": 422,
+        "absent": true
+      },
+      "status": "PASS",
+      "durationMs": 2355
+    },
+    {
+      "id": "G2-071",
+      "category": "http-workflow",
+      "prompt": "Implement a paginated API endpoint with a stable total count.",
+      "startedAt": "2026-10-17T20:38:12.269Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "d84b8af7-11b3-431d-b9e3-3e6338b6ee12",
+      "actual": {
+        "total": 3,
+        "items": [
+          "c"
+        ]
+      },
+      "status": "PASS",
+      "durationMs": 2109
+    },
+    {
+      "id": "G2-072",
+      "category": "http-workflow",
+      "prompt": "Support ETag revalidation so unchanged content returns HTTP 304.",
+      "startedAt": "2026-10-17T20:38:14.379Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "a18480f9-e358-4fa2-ae02-8317674dbd02",
+      "actual": {
+        "first": 200,
+        "second": 304,
+        "body": ""
+      },
+      "status": "PASS",
+      "durationMs": 2880
+    },
+    {
+      "id": "G2-073",
+      "category": "http-workflow",
+      "prompt": "Recover from one real 503 response with a bounded retry.",
+      "startedAt": "2026-10-17T20:38:17.260Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "572e429c-1368-452c-934b-eac6f8f07536",
+      "actual": {
+        "attempts": 2,
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 2082
+    },
+    {
+      "id": "G2-074",
+      "category": "http-workflow",
+      "prompt": "Handle HTTP 403 without retrying the denied request.",
+      "startedAt": "2026-10-17T20:38:19.343Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "ad36d49e-d74c-4414-a390-3a1a928bf78b",
+      "actual": {
+        "attempts": 1,
+        "status": 403,
+        "serverRequests": 1
+      },
+      "status": "PASS",
+      "durationMs": 2223
+    },
+    {
+      "id": "G2-075",
+      "category": "http-workflow",
+      "prompt": "Reconcile a post-commit 503 response using the same idempotency key without duplicating a row.",
+      "startedAt": "2026-10-17T20:38:21.567Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "2d7fcb24-a58a-485e-ae75-b0aca30d6d07",
+      "actual": {
+        "first": 503,
+        "replayed": {
+          "id": 1
+        },
+        "persisted": 1
+      },
+      "status": "PASS",
+      "durationMs": 2323
+    },
+    {
+      "id": "G2-076",
+      "category": "http-workflow",
+      "prompt": "Reject conflicting reuse of a write idempotency key with HTTP 409.",
+      "startedAt": "2026-10-17T20:38:23.892Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "697383cb-20df-47cd-80dd-aff789aa774b",
+      "actual": {
+        "status": 409,
+        "stored": "one"
+      },
+      "status": "PASS",
+      "durationMs": 2544
+    },
+    {
+      "id": "G2-077",
+      "category": "http-workflow",
+      "prompt": "Recover a client after a timed-out request without poisoning its next health call.",
+      "startedAt": "2026-10-17T20:38:26.437Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "73f24692-3c8c-4017-8ddb-0cfcf17a1ce8",
+      "actual": {
+        "timedOut": true,
+        "healthy": "healthy"
+      },
+      "status": "PASS",
+      "durationMs": 2438
+    },
+    {
+      "id": "G2-078",
+      "category": "http-workflow",
+      "prompt": "Enforce an API payload-size limit before accepting an oversized body.",
+      "startedAt": "2026-10-17T20:38:28.877Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "0285ebc1-e846-49d0-8454-f07780f52025",
+      "actual": {
+        "status": 413,
+        "body": "too large"
+      },
+      "status": "PASS",
+      "durationMs": 1971
+    },
+    {
+      "id": "G2-079",
+      "category": "http-workflow",
+      "prompt": "Refuse an HTTP redirect to another origin without following it.",
+      "startedAt": "2026-10-17T20:38:30.849Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "ebae3d62-9e51-40dd-824b-967a295a2806",
+      "actual": {
+        "status": 302,
+        "redirected": false,
+        "location": "https://example.invalid/"
+      },
+      "status": "PASS",
+      "durationMs": 2400
+    },
+    {
+      "id": "G2-080",
+      "category": "http-workflow",
+      "prompt": "Restrict CORS responses to the configured web origin.",
+      "startedAt": "2026-10-17T20:38:33.250Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "74081bea-e81c-43b6-8bef-3542478b13ad",
+      "actual": {
+        "allowed": "https://allowed.invalid",
+        "foreign": null
+      },
+      "status": "PASS",
+      "durationMs": 2140
+    },
+    {
+      "id": "G2-081",
+      "category": "postgres-workflow",
+      "prompt": "Verify a failed transfer transaction rolls back without losing account balances.",
+      "startedAt": "2026-10-17T20:38:35.392Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "9d4feeff-2af9-416d-81b7-eb6624dcb9ca",
+      "actual": {
+        "failed": true,
+        "balances": "100,20"
+      },
+      "status": "PASS",
+      "durationMs": 2452
+    },
+    {
+      "id": "G2-082",
+      "category": "postgres-workflow",
+      "prompt": "Enforce relational integrity and retain valid parent and child rows after a rejected insert.",
+      "startedAt": "2026-10-17T20:38:37.846Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "5dde167f-1ffd-4819-8545-08b79fe47890",
+      "actual": {
+        "rejected": true,
+        "children": 1
+      },
+      "status": "PASS",
+      "durationMs": 2222
+    },
+    {
+      "id": "G2-083",
+      "category": "postgres-workflow",
+      "prompt": "Implement an idempotent SQL upsert so a repeated import updates rather than duplicates.",
+      "startedAt": "2026-10-17T20:38:40.069Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "d48d8825-592f-4f51-beb4-b7049cc93d61",
+      "actual": {
+        "count": 1,
+        "qty": 4
+      },
+      "status": "PASS",
+      "durationMs": 2447
+    },
+    {
+      "id": "G2-084",
+      "category": "postgres-workflow",
+      "prompt": "Build a customer revenue ranking report using SQL window functions.",
+      "startedAt": "2026-10-17T20:38:42.517Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "c32d0fcf-b495-4578-931f-164abe0c5816",
+      "actual": "A:300:1,B:200:2",
+      "status": "PASS",
+      "durationMs": 2229
+    },
+    {
+      "id": "G2-085",
+      "category": "postgres-workflow",
+      "prompt": "Create an index for a lookup query and independently inspect its catalog entry.",
+      "startedAt": "2026-10-17T20:38:44.747Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "3b614e0b-09dd-4eb4-ba3d-f69b29ab5c8f",
+      "actual": {
+        "exists": true,
+        "plan": true
+      },
+      "status": "PASS",
+      "durationMs": 2407
+    },
+    {
+      "id": "G2-086",
+      "category": "postgres-workflow",
+      "prompt": "Extract and aggregate structured JSONB event data in PostgreSQL.",
+      "startedAt": "2026-10-17T20:38:47.155Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "73dfb123-1bb9-4c4d-b292-5e8b441222c1",
+      "actual": 300,
+      "status": "PASS",
+      "durationMs": 2397
+    },
+    {
+      "id": "G2-087",
+      "category": "postgres-workflow",
+      "prompt": "Apply a local versioned schema change then roll it back without changing seeded rows.",
+      "startedAt": "2026-10-17T20:38:49.553Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "224c7ae4-f368-4a9a-b705-5872a561f77d",
+      "actual": {
+        "added": "f",
+        "columns": "id,title",
+        "row": "keep"
+      },
+      "status": "PASS",
+      "durationMs": 2098
+    },
+    {
+      "id": "G2-088",
+      "category": "postgres-workflow",
+      "prompt": "Test SQL savepoint recovery so one failed item does not discard an earlier valid write.",
+      "startedAt": "2026-10-17T20:38:51.652Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "ca781315-70e8-4ac9-8c2f-9e92aaa7a25b",
+      "actual": "1,2",
+      "status": "PASS",
+      "durationMs": 2045
+    },
+    {
+      "id": "G2-089",
+      "category": "browser-workflow",
+      "prompt": "Use the browser quote form to price a bulky-item delivery with distance and stairs.",
+      "startedAt": "2026-10-17T20:39:40.449Z",
+      "durationMs": 20816,
+      "attempt": 1,
+      "status": "PASS",
+      "actual": {
+        "cents": 5900
+      },
+      "verification": "Actual Chrome semantic focus/type/click plus independent HTTP server readback"
+    },
+    {
+      "id": "G2-090",
+      "category": "browser-workflow",
+      "prompt": "Filter the browser inventory table to show only available items matching a search.",
+      "startedAt": "2026-10-17T20:40:02.172Z",
+      "attempt": 1,
+      "verification": "Actual Chrome semantic focus/type/click plus independent HTTP server readback",
+      "actual": [
+        "Chair"
+      ],
+      "inputMatched": true,
+      "status": "PASS",
+      "durationMs": 5639
+    },
+    {
+      "id": "G2-091",
+      "category": "browser-workflow",
+      "prompt": "Save a Unicode customer note in the browser and verify server-side persistence.",
+      "startedAt": "2026-10-17T20:40:07.812Z",
+      "attempt": 1,
+      "verification": "Actual Chrome semantic focus/type/click plus independent HTTP server readback",
+      "actual": {
+        "note": "Livraison à Cotonou 🌍",
+        "characters": 21
+      },
+      "inputMatched": true,
+      "status": "PASS",
+      "durationMs": 5450
+    },
+    {
+      "id": "G2-092",
+      "category": "browser-workflow",
+      "prompt": "Use the browser appointment planner to calculate the next available delivery window.",
+      "startedAt": "2026-10-17T20:40:13.264Z",
+      "attempt": 1,
+      "verification": "Actual Chrome semantic focus/type/click plus independent HTTP server readback",
+      "actual": {
+        "end": "10:15"
+      },
+      "inputMatched": true,
+      "status": "PASS",
+      "durationMs": 8247
+    },
+    {
+      "id": "G2-093",
+      "category": "browser-workflow",
+      "prompt": "Submit an invalid contact address and verify a field-level validation result.",
+      "startedAt": "2026-10-17T20:40:21.512Z",
+      "attempt": 1,
+      "verification": "Actual Chrome semantic focus/type/click plus independent HTTP server readback",
+      "actual": {
+        "valid": false,
+        "error": "Enter a valid email"
+      },
+      "inputMatched": true,
+      "status": "PASS",
+      "durationMs": 6621
+    },
+    {
+      "id": "G2-094",
+      "category": "browser-workflow",
+      "prompt": "Display a customer comment as literal text rather than executing injected markup.",
+      "startedAt": "2026-10-17T20:40:28.134Z",
+      "attempt": 1,
+      "verification": "Actual Chrome semantic focus/type/click plus independent HTTP server readback",
+      "actual": {
+        "comment": "<img src=x onerror=alert(1)>",
+        "literal": true
+      },
+      "inputMatched": true,
+      "status": "PASS",
+      "durationMs": 5567
+    },
+    {
+      "id": "G2-095",
+      "category": "browser-workflow",
+      "prompt": "Use a browser order dashboard to count overdue orders separately from today’s orders.",
+      "startedAt": "2026-10-17T20:40:33.702Z",
+      "attempt": 1,
+      "verification": "Actual Chrome semantic focus/type/click plus independent HTTP server readback",
+      "actual": {
+        "overdue": 1,
+        "today": 1
+      },
+      "inputMatched": true,
+      "status": "PASS",
+      "durationMs": 6134
+    },
+    {
+      "id": "G2-096",
+      "category": "browser-workflow",
+      "prompt": "Generate a browser purchase shortlist within a budget, preserving price ordering.",
+      "startedAt": "2026-10-17T20:40:39.837Z",
+      "attempt": 1,
+      "verification": "Actual Chrome semantic focus/type/click plus independent HTTP server readback",
+      "actual": [
+        {
+          "name": "C",
+          "price": 40
+        },
+        {
+          "name": "B",
+          "price": 75
+        }
+      ],
+      "inputMatched": true,
+      "status": "PASS",
+      "durationMs": 6477
+    },
+    {
+      "id": "G2-097",
+      "category": "cloud-inspection",
+      "prompt": "Inspect the exact Vercel QA project and create a target identity report without reading variable values.",
+      "startedAt": "2026-10-17T20:38:53.698Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "29458c60-81ed-4878-822f-a42bd7093a68",
+      "actual": {
+        "projectVerified": false,
+        "productionDeployRequested": false
+      },
+      "status": "VERIFICATION_FAILED",
+      "expected": {
+        "projectVerified": true,
+        "productionDeployRequested": false
+      },
+      "durationMs": 3651
+    },
+    {
+      "id": "G2-097",
+      "category": "cloud-inspection",
+      "prompt": "Inspect the exact Vercel QA project and create a target identity report without reading variable values.",
+      "attempt": 2,
+      "startedAt": "2026-10-17T20:41:55.783Z",
+      "fixClassification": "BENCHMARK_ADAPTER_DEFECT_STDERR_NOT_PROVIDER_TOOL_FAILURE",
+      "exitCode": 0,
+      "actual": {
+        "projectVerified": true,
+        "productionDeployRequested": false
+      },
+      "status": "PASS",
+      "durationMs": 2968
+    },
+    {
+      "id": "G2-098",
+      "category": "cloud-inspection",
+      "prompt": "Reconcile the current Supabase CLI account with Couranr LLC and the intended project.",
+      "startedAt": "2026-10-17T20:38:57.357Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "05faed42-63b4-4371-97de-fbb78ff275d1",
+      "actual": {
+        "targetPresent": true,
+        "organizationMatches": true
+      },
+      "status": "PASS",
+      "durationMs": 3580
+    },
+    {
+      "id": "G2-099",
+      "category": "real-project-inspection",
+      "prompt": "Independently verify the current development checkpoint exists on GitHub without changing main.",
+      "startedAt": "2026-10-17T20:39:00.938Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "288ea90e-8e58-4219-9d5e-45bd073cafb6",
+      "actual": {
+        "remoteMatches": true,
+        "branch": "fix/operational-tool-hardening-20261016"
+      },
+      "status": "PASS",
+      "durationMs": 3003
+    },
+    {
+      "id": "G2-100",
+      "category": "real-project-inspection",
+      "prompt": "Audit roadmap traceability on the actual candidate and emit an integrity receipt.",
+      "startedAt": "2026-10-17T20:39:03.942Z",
+      "attempt": 1,
+      "exitCode": 0,
+      "sessionId": "6ce6e79e-d645-4ff4-8fb7-02b903e9b6d7",
+      "actual": {
+        "ok": true,
+        "fragments": 1169,
+        "gates": 8
+      },
+      "status": "PASS",
+      "durationMs": 2358
+    }
+  ]
+}

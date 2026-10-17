@@ -1,0 +1,31 @@
+{
+  "at": "2026-10-17T21:14:40.793795+00:00",
+  "canarySha256": "c4bc219983a7ab2ea71f2b652f9112ce6b4c70cbed3d02931c11670ea18537aa",
+  "files": [
+    {
+      "file": "final-redacted-public-reply.json",
+      "bytes": 1267,
+      "canaryFound": false
+    },
+    {
+      "file": "audit.jsonl",
+      "bytes": 2038681,
+      "canaryFound": false
+    },
+    {
+      "file": "idempotency.jsonl",
+      "bytes": 1576407,
+      "canaryFound": false
+    },
+    {
+      "file": "mcp.stdout.log",
+      "bytes": 15720,
+      "canaryFound": false
+    },
+    {
+      "file": "mcp.stderr.log",
+      "bytes": 0,
+      "canaryFound": false
+    }
+  ]
+}

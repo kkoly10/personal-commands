@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-17T21:10:37.125Z",
+  "project": "gotyqamdmjxadntkvhkk",
+  "organization": "qwdriezkdshbvihlpjff",
+  "branch": "mainProduction",
+  "qaSchema": "pc_g2_qa_20261017",
+  "qaRole": "pc_g2_qa_20261017",
+  "channel": "Real ChatGPT-connected Personal Commands terminal + authenticated Supabase CLI",
+  "cliCRUD": {
+    "exitCode": 0,
+    "insertReadUpdateDeletePostconditions": true,
+    "qaRowsAfter": 0,
+    "migrationCountAfter": 541
+  },
+  "isolation": {
+    "anonUsage": false,
+    "authenticatedUsage": false,
+    "otherReadableTables": 0,
+    "rowLevelSecurity": "enabled and forced"
+  },
+  "appNativeConnection": "NOT_EXECUTED_KEYCHAIN_PERMISSION_PENDING",
+  "ownerHandoff": "Owner stated away from computer; computer-use explicitly denied SecurityAgent access",
+  "billing": {
+    "freeProjectCreated": false,
+    "paidBranchCreated": false,
+    "newBillableResource": false
+  },
+  "retainedResources": [
+    "QA schema/table and disposable role",
+    "Dedicated QA Keychain item",
+    "Local app launcher waiting on SecurityAgent permission"
+  ],
+  "cleanup": "QA rows removed; schema/role credential cleanup intentionally pending hosted-app acceptance. No business rows or migration history changed."
+}
