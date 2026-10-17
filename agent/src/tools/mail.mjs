@@ -1,6 +1,8 @@
 import {macExecFile} from './mac-exec.mjs';
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
+import { createMacTools } from './mac.mjs';
+import { nativeUI } from '../native-ui.mjs';
 
 export async function runOsa(script,timeoutMs=20000,{runner=macExecFile}={}){
   try{
@@ -19,7 +21,51 @@ export async function runOsa(script,timeoutMs=20000,{runner=macExecFile}={}){
 
 function as(v) { return String(v ?? '').replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\r?\n/g,'" & return & "'); }
 
-export function createMailTools(config) {
+export async function ensureMailWindow({activate,frontmost,snapshot,openViewer,
+  wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}){
+  await activate();
+  let viewerAttempted=false,viewerError=null;
+  for(let attempt=0;attempt<18;attempt++){
+    let front;
+    try{front=await frontmost();}
+    catch(error){
+      if(!['WINDOW_MISSING','APP_NOT_RUNNING'].includes(error?.code))throw error;
+      front=null;
+    }
+    if(front?.app==='Mail'){
+      try{
+        const view=await snapshot();
+        // A crash dialog or empty toolbar also contains enabled buttons.
+        // Require recognizable Mail viewer/composer controls, not generic AX.
+        const actionable=(view?.elements??[]).some(e=>e.enabled!==false&&(
+          e.identifier==='MailboxesOutlineView'||e.identifier==='Mail.messageList'||
+          e.identifier==='Mail.subjectField'||
+          (e.role==='AXButton'&&e.description==='New Message')||
+          (e.role==='AXOutline'&&e.description==='mailboxes')||
+          (e.role==='AXTable'&&e.description==='messages')));
+        if(view?.window&&actionable)
+          return {opened:true,app:'Mail',windowReady:true,verified:true,
+            viewerCreated:viewerAttempted,recoveredAfterPoll:attempt>0};
+      }catch(error){
+        if(!['WINDOW_MISSING','APP_NOT_RUNNING'].includes(error?.code))throw error;
+      }
+      // A running Mail process is not evidence of a usable viewer. Open one
+      // only once after a short startup grace period; never retry uncertain UI clicks.
+      if(attempt>=4&&!viewerAttempted){
+        viewerAttempted=true;
+        try{await openViewer();}catch(error){viewerError=error?.code??'UNKNOWN';}
+      }
+    }
+    if(attempt<17)await wait(180);
+  }
+  throw new AgentError('Apple Mail did not expose a usable viewer window.',
+    'MAIL_WINDOW_UNAVAILABLE',{viewerAttempted,viewerError});
+}
+
+export function createMailTools(config,{
+  mac=createMacTools(config),snapshotNative=nativeUI,
+  wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+}={}) {
   function requireMac(){ if(process.platform!=='darwin') throw new AgentError('Mail.app automation currently requires macOS.','MACOS_REQUIRED'); }
 
   async function compose(args, doSend=false){
@@ -37,6 +83,15 @@ export function createMailTools(config) {
     return { created:true, sent:doSend, deliveryVerified:false, toCount:to.length, ccCount:cc.length, bccCount:bcc.length, attachmentCount:attachments.length, subject:args.subject??'' };
   }
 
-  async function open(){ requireMac(); await runOsa('tell application "Mail" to activate'); return {opened:true}; }
+  async function open(){
+    requireMac();
+    return ensureMailWindow({
+      activate:()=>runOsa('tell application "Mail" to activate'),
+      frontmost:()=>mac.frontmost(),
+      snapshot:()=>snapshotNative({action:'snapshot',app:'Mail',includeValues:false,maxElements:160}),
+      openViewer:()=>mac.menuClick({expectedApp:'Mail',menu:'File',item:'New Viewer Window'}),
+      wait
+    });
+  }
   return { open, composeDraft:(args)=>compose(args,false), send:(args)=>compose(args,true) };
 }

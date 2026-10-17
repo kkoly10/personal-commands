@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-17",
+  "branch": "fix/operational-tool-hardening-20261016",
+  "installedSourceObserved": "127c3bdd5131b66cc9524f990636df3608470350",
+  "status": "PARTIAL_AGENT_QUALIFICATION_NOT_100_TASK_ACCEPTANCE",
+  "realToolSamples": 62,
+  "uniqueToolsObserved": 62,
+  "methodsNote": "Each recorded endpoint has positive execution evidence except mail.open which exhibited a false-success. This is not 100 distinct task scenarios and not a denominator for global 95% acceptance.",
+  "observations": [
+    {
+      "tool": "messages.open",
+      "intent": "real installed cold-start",
+      "observedPostcondition": "New PID, recoveredAfterPoll true, usable window confirmed",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "messages.status",
+      "intent": "real installed status",
+      "observedPostcondition": "Composer availability and message input inspected independently",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "messages.prepare",
+      "intent": "real installed self-addressed draft only",
+      "observedPostcondition": "Exact iCloud recipient chip, exact body and iMessage placeholder; cleared",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "filesystem.mkdir",
+      "intent": "disposable folder creation",
+      "observedPostcondition": "New folder appeared in metadata and listing",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "filesystem.write",
+      "intent": "disposable 54-byte file",
+      "observedPostcondition": "File metadata and direct read matched exact content",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "filesystem.info",
+      "intent": "disposable file metadata",
+      "observedPostcondition": "Type=file and expected size independently matched file read",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "filesystem.read",
+      "intent": "disposable text read",
+      "observedPostcondition": "Contents match marker written by separate write operation",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "filesystem.append",
+      "intent": "disposable line append",
+      "observedPostcondition": "Separate filesystem.read confirmed new ending line",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "filesystem.copy",
+      "intent": "disposable text copy",
+      "observedPostcondition": "Separate filesystem.read of copied file matched source",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "filesystem.move",
+      "intent": "disposable text rename",
+      "observedPostcondition": "Directory listing showed renamed path and absent original",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "filesystem.list",
+      "intent": "disposable directory enumeration",
+      "observedPostcondition": "Expected file names appeared in directory entries",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "filesystem.read_multiple",
+      "intent": "two distinct disposable text files",
+      "observedPostcondition": "Response contained both files and their values",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "filesystem.search",
+      "intent": "content search for unique test marker",
+      "observedPostcondition": "Found both matching disposable files and line numbers",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "filesystem.trash",
+      "intent": "only a disposable file",
+      "observedPostcondition": "New listing confirmed that exact path absent; macOS Trash acknowledged",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "archive.compress_zip",
+      "intent": "disposable ZIP creation",
+      "observedPostcondition": "First tool response disconnected, ZIP existed and extracted; same operationId replay returned idempotentReplay and SHA remained unchanged",
+      "status": "PASS_WITH_TRANSPORT_GAP",
+      "remainingWeakness": "Tool transport can lose success response; same operationId replay worked"
+    },
+    {
+      "tool": "archive.extract_zip",
+      "intent": "disposable archive extraction",
+      "observedPostcondition": "Independent file listing confirmed original files and expected sizes",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "download.verify",
+      "intent": "local disposable SHA-256",
+      "observedPostcondition": "Computed deterministic SHA for source and ZIP, ZIP remained unchanged after idempotent replay",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "process.exec",
+      "intent": "Node version, file creation and failure exit",
+      "observedPostcondition": "Real file independently read; nonzero exit code 7 preserved",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "process.start",
+      "intent": "local HTTP server and Node REPL",
+      "observedPostcondition": "PID and live session returned; process output and HTTP availability observed",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "process.read",
+      "intent": "managed process output",
+      "observedPostcondition": "Read HTTP port and interactive Node output; later termination status exited",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "process.input",
+      "intent": "interactive Node REPL",
+      "observedPostcondition": "Output contained exact requested marker",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "process.terminate",
+      "intent": "owned local HTTP server and Node REPL",
+      "observedPostcondition": "Status exited and local HTTP endpoint unavailable after termination",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "process.list",
+      "intent": "owned sessions inspection",
+      "observedPostcondition": "Read session list; no running sessions at final check",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "dev.http_probe",
+      "intent": "localhost credential-free endpoint",
+      "observedPostcondition": "HTTP 200 with JSON route, postterminate unavailable; query strings denied per intentional policy",
+      "status": "PASS_LIMITED_BY_DESIGN",
+      "remainingWeakness": "Query strings denied; host lease blocked some concurrent shell actions"
+    },
+    {
+      "tool": "terminal.exec",
+      "intent": "raw direct terminal marker and source tests",
+      "observedPostcondition": "Independent filesystem read and correct exit code",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "shell.exec",
+      "intent": "raw shell writes marker",
+      "observedPostcondition": "Independent filesystem.read verified",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "terminal.start",
+      "intent": "interactive shell session",
+      "observedPostcondition": "Managed session ID and PID returned",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "terminal.input",
+      "intent": "interactive shell command",
+      "observedPostcondition": "Output marker and independent file confirmed",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "terminal.read",
+      "intent": "interactive shell output",
+      "observedPostcondition": "Exact requested marker observed",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "terminal.terminate",
+      "intent": "owned interactive shell",
+      "observedPostcondition": "SIGTERM accepted, session closed",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "terminal.app_run",
+      "intent": "visible Terminal app command",
+      "observedPostcondition": "Exact session exit0 and independent file read matched marker",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "git.status",
+      "intent": "isolated disposable Git repository",
+      "observedPostcondition": "Reported untracked initial README, clean after commit and switch",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "git.add",
+      "intent": "stage disposable README",
+      "observedPostcondition": "git.diff(staged) showed exact new content",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "git.diff",
+      "intent": "staged and unstaged README diff",
+      "observedPostcondition": "Diff contained exact known branch-specific line",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "git.commit",
+      "intent": "disposable local commits",
+      "observedPostcondition": "git.log observed first 989b8ba; variant commit changed branch history",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "git.log",
+      "intent": "disposable commit inspection",
+      "observedPostcondition": "Returned expected first test commit",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "git.switch_branch",
+      "intent": "temporary main/variant switching",
+      "observedPostcondition": "git.branch showed expected, main README lacked variant-only content",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "git.branch",
+      "intent": "isolation verification",
+      "observedPostcondition": "Reported qa/variant immediately after switch",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "git.push",
+      "intent": "development branch push of Messages fix",
+      "observedPostcondition": "Git ls-remote source SHA matched installed release 127c3bd",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "app.open",
+      "intent": "Calculator",
+      "observedPostcondition": "Frontmost window Calculator, controls actionable",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "ui.frontmost",
+      "intent": "Calculator, Messages, Chrome, Mail",
+      "observedPostcondition": "Foreground app/window cross-checked before controls",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "ui.snapshot",
+      "intent": "Calculator + Mail + Messages",
+      "observedPostcondition": "Calculator display 15, Mail draft and Messages recipient/body independently matched",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "ui.click_element",
+      "intent": "Calculator arithmetic",
+      "observedPostcondition": "AX buttons 7+8= produced static-text 15",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "ui.key",
+      "intent": "Calculator escape, Chrome close tab",
+      "observedPostcondition": "Calculator display reset to 0 and disposable Chrome tab disappeared",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "app.quit",
+      "intent": "Calculator, Messages",
+      "observedPostcondition": "app.diagnose confirmed processes exited",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "app.diagnose",
+      "intent": "Messages, Calculator, Mail",
+      "observedPostcondition": "Process PID status checked independently",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "screen.capture",
+      "intent": "Calculator screenshot",
+      "observedPostcondition": "PNG 2.8MB created in disposable location, verified metadata, moved to Trash",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "browser.open_url",
+      "intent": "disposable example.com Chrome tab",
+      "observedPostcondition": "New third tab URL, title Example Domain",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "browser.navigate",
+      "intent": "existing disposable tab to example.org",
+      "observedPostcondition": "browser.front_url returned exact new URL",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "browser.front_url",
+      "intent": "Chrome tab verification",
+      "observedPostcondition": "Observed original TikTok and example URLs at switch points",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "browser.front_title",
+      "intent": "disposable tab title",
+      "observedPostcondition": "Returned Example Domain consistent with URL",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "browser.list_tabs",
+      "intent": "tab inventory",
+      "observedPostcondition": "Tab count 2 before, 3 during QA, 2 after cleanup",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "browser.switch_tab",
+      "intent": "original 2 and disposable 3",
+      "observedPostcondition": "Independent browser.front_url confirmed exact tab selection, preserved auth session",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "browser.verification_status",
+      "intent": "example.org",
+      "observedPostcondition": "Reported no challenge on benign page",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "clipboard.read",
+      "intent": "read original clipboard then marker then restored",
+      "observedPostcondition": "Original clipboard empty; replacement marker and restoration independently checked",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "clipboard.write",
+      "intent": "temporary marker + restore",
+      "observedPostcondition": "Read-back confirmed marker and original restored",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "mail.open",
+      "intent": "activation with no viewer",
+      "observedPostcondition": "Reported opened true but UI window empty; manual File->New Viewer Window recovered UI",
+      "status": "FAILED_INSTALLED_127C3BD_FIX_PENDING",
+      "remainingWeakness": "Mail activation produced no accessible window; source fix staged for QA"
+    },
+    {
+      "tool": "mail.compose_draft",
+      "intent": "self-addressed unsent Mail with attachment",
+      "observedPostcondition": "AX snapshot verified exact subject/body and file attachment; exact AppleScript outgoing-message count 1 then 0 after deletion; no send",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "ui.menu_click",
+      "intent": "Mail File -> New Viewer Window",
+      "observedPostcondition": "Independent ui.frontmost returned real Inbox window",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "system.health",
+      "intent": "live installed release",
+      "observedPostcondition": "Verified healthy/full owner trust and source commit",
+      "status": "PASS_RELEASE_127C3BD",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "system.resources",
+      "intent": "live memory/disk stats",
+      "observedPostcondition": "Reported bounded process details, 8GiB RAM, 4GiB swap, data volume 81%; no processes terminated",
+      "status": "READ_ONLY_RETURN_VERIFIED",
+      "remainingWeakness": null
+    },
+    {
+      "tool": "agent.capabilities",
+      "intent": "capability inventory",
+      "observedPostcondition": "Returned 109 operational tools; catalog presence not operational proof",
+      "status": "METADATA_ONLY",
+      "remainingWeakness": null
+    }
+  ],
+  "newMailIssue": {
+    "falseSuccess": "mail.open returned opened true with frontmost Mail but empty window; ui.snapshot WINDOW_MISSING",
+    "manualRecovery": "File -> New Viewer Window created a real inbox viewer; independently verified",
+    "sourceCorrection": "wait/poll for real Mail viewer control; invoke New Viewer Window once after grace; report failure if absent",
+    "sourceTests": "10 targeted regression tests PASS; complete suite 397/397 PASS",
+    "installedCorrection": "PENDING_NEW_RELEASE"
+  },
+  "preservation": {
+    "tiktokLoggedIn": true,
+    "noNewRealMailSent": true,
+    "noNewRealIMessageSent": true,
+    "existingFullControlPreserved": true,
+    "existingTunnelUntouched": true,
+    "noCommercialDeploys": true
+  },
+  "knownLimitations": [
+    "Global >=100 distinct real task 95% benchmark not yet qualified",
+    "Some high-risk tools intentionally not exercised (actual app updates, cloud writes, FaceTime calls, arbitrary external communications)",
+    "Desktop Commander monthly quota exhausted; no retry performed",
+    "Local dev.http_probe query string disallowed by intentional credential-leakage policy",
+    "An opaque host lease blocked a shell command while managed HTTP server stayed alive"
+  ]
+}
