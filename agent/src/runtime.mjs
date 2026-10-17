@@ -116,11 +116,15 @@ export class AgentRuntime {
     if(context.kind!=='human')this.remoteSessions.assertAiToolAllowed('task.run');
     const record=await this.tasks.begin({clientId:context.clientId,operationId:parsed.data.operationId,fingerprint,steps:steps.length});
     if(record.replay){context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {taskId:record.id,status:'completed',idempotentReplay:true,priorResultUnavailable:true};}
-    const resources=steps.flatMap(step=>resourcesForAction(step.tool.name,step.tool.meta,step.args));
+    const currentResources=()=>steps.flatMap(step=>resourcesForAction(step.tool.name,step.tool.meta,step.args));
+    const resources=currentResources();
+    const assertResources=()=>{if(jsonStable(currentResources())!==jsonStable(resources))throw new AgentError('Task resources changed; remaining steps were not executed.','ACTION_RESOURCE_CHANGED');};
     try{return await this.coordinator.run({tool:'task.run',meta:{sideEffect:true},clientId:context.clientId,signal:invocation.signal,resourcesOverride:resources},async()=>{
+      assertResources();
       await this.tasks.update(record.id,{status:'running'});const results=[];
       for(let i=0;i<steps.length;i++){
         this._context(invocation);
+        assertResources();
         const {tool,args}=steps[i];const key=sha256(context.clientId+'\0'+parsed.data.operationId+'\0'+i);
         results.push(await this._execute(tool,{...args,...(tool.meta.sideEffect?{operationId:key}:{})},context));
         await this.tasks.update(record.id,{completedSteps:i+1});

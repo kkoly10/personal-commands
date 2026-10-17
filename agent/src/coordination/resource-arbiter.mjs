@@ -31,20 +31,57 @@ function canonicalPath(value) {
   }
   return null;
 }
-function gitRoot(cwd) {
+function smallMetadataFile(file) {
+  // O_NONBLOCK plus fstat avoids hanging on a FIFO, including one substituted
+  // between path inspection and open. No repository metadata is returned.
+  const fd=fs.openSync(file,fs.constants.O_RDONLY|fs.constants.O_NONBLOCK);
+  try {
+    const stat=fs.fstatSync(fd);
+    if(!stat.isFile()||stat.size>8192)throw Error('Unusable Git metadata');
+    const bytes=Buffer.alloc(8193),length=fs.readSync(fd,bytes,0,bytes.length,0);
+    if(length>8192)throw Error('Oversized Git metadata');
+    return bytes.subarray(0,length).toString('utf8');
+  }finally{fs.closeSync(fd);}
+}
+function gitResources(cwd) {
   const root = canonicalPath(cwd);
-  if (!root) return null;
-  let candidate = root;
+  if (!root) return [opaqueHost()];
+  // Inspect actual case-preserving paths, then canonicalize only lock keys.
+  let candidate = path.resolve(cwd);
   while (true) {
     try {
       fs.lstatSync(path.join(candidate, '.git'));
-      return candidate;
     } catch (error) {
-      if (error?.code !== 'ENOENT') return null;
+      if (error?.code !== 'ENOENT') return [opaqueHost()];
+      const parent=path.dirname(candidate);
+      if(parent===candidate)return [resource('path',root,'subtree')];
+      candidate=parent;continue;
     }
-    const parent = path.dirname(candidate);
-    if (parent === candidate) return root;
-    candidate = parent;
+    try {
+      const workspace=fs.realpathSync.native(candidate),entry=path.join(workspace,'.git');
+      let gitDir;
+      const stat=fs.statSync(entry);
+      if(stat.isDirectory())gitDir=entry;
+      else {
+        const pointer=smallMetadataFile(entry).match(/^gitdir: ([^\0\r\n]+)(?:\r?\n)?$/);
+        if(!pointer)throw Error('Invalid Git pointer');
+        gitDir=fs.realpathSync.native(path.resolve(workspace,pointer[1]));
+      }
+      if(!fs.statSync(gitDir).isDirectory())throw Error('Invalid Git directory');
+      const commonFile=path.join(gitDir,'commondir');
+      let commonPresent=false;
+      try{fs.lstatSync(commonFile);commonPresent=true;}catch(error){if(error.code!=='ENOENT')throw error;}
+      let commonDir=gitDir;
+      if(commonPresent){
+        const pointer=smallMetadataFile(commonFile).match(/^([^\0\r\n]+)(?:\r?\n)?$/);
+        if(!pointer)throw Error('Invalid common Git directory');
+        commonDir=fs.realpathSync.native(path.resolve(gitDir,pointer[1]));
+        if(!fs.statSync(commonDir).isDirectory())throw Error('Invalid common Git directory');
+      }
+      const keys=[canonicalPath(workspace),canonicalPath(commonDir)];
+      if(keys.some(key=>!key))throw Error('Unresolved Git lock key');
+      return [...new Set(keys)].map(key=>resource('path',key,'subtree'));
+    }catch{return [opaqueHost()];}
   }
 }
 export function workspaceLease(cwd){const p=canonicalPath(cwd);return p?[{kind:'path',key:p,scope:'subtree'}]:[{kind:'host',key:'host:opaque'}];}
@@ -73,8 +110,7 @@ export function resourcesForAction(toolName, meta = {}, args = {}) {
     return [...new Set(paths)].map(p => resource('path', p, /(?:\.trash|\.move|\.copy|\.extract_zip|\.mkdir)$/.test(tool) ? 'subtree' : 'exact'));
   }
   if (/^git\./.test(tool)) {
-    const cwd = gitRoot(args.cwd);
-    return cwd ? [resource('path', cwd, 'subtree')] : [resource('named', 'git:unknown')];
+    return gitResources(args.cwd);
   }
   if (tool === 'download.start') {
     const destination = canonicalPath(args.destination);
@@ -205,6 +241,8 @@ export class ResourceArbiter {
     const lease=Object.freeze({retainUntil:(completion,nextResources)=>{entry.resources=nextResources??entry.resources;retained=Promise.resolve(completion).catch(()=>{});this._drain();}});
     try {
       if (signal?.aborted) throw err('Computer operation cancelled before execution.', 'ACTION_CANCELLED');
+      if(!resourcesOverride&&/^git\./.test(tool)&&JSON.stringify(resourcesForAction(tool,meta,args))!==JSON.stringify(resources))
+        throw err('Repository resources changed while waiting; no action was executed.','ACTION_RESOURCE_CHANGED');
       return await work(lease);
     } finally {
       if(retained)retained.finally(release);else release();
