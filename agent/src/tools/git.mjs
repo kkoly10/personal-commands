@@ -31,6 +31,55 @@ export function createGitTools(config, processManager) {
       if (!String(args.branch ?? '').trim()) throw new AgentError('branch is required.', 'INVALID_ARGUMENT');
       return await run(args, args.create ? ['switch', '-c', String(args.branch)] : ['switch', String(args.branch)]);
     },
-    push: async (args) => run(args, ['push', ...(args.remote ? [String(args.remote)] : []), ...(args.branch ? [String(args.branch)] : [])], 300000)
+    push: async (args) => {
+      const remote = args.remote == null ? null : String(args.remote).trim();
+      const branch = args.branch == null ? null : String(args.branch).trim();
+      if ((branch && !remote) ||
+          (args.remote != null && (!remote || remote.startsWith('-') || /[\r\n]/.test(remote))) ||
+          (args.branch != null && (!branch || branch.startsWith('-') ||
+            !/^[A-Za-z0-9_][A-Za-z0-9._/-]*$/.test(branch) ||
+            branch.includes('..') || branch.includes('//') ||
+            branch.endsWith('/') || branch.endsWith('.') || branch.endsWith('.lock'))))
+        throw new AgentError('An unambiguous remote and branch are required.', 'GIT_PUSH_TARGET_INVALID');
+      let expectedSha=null;
+      const dir=await cwd(args);
+      await ensureRepo(dir);
+      if(remote && branch) {
+        const before=await processManager.exec({
+          executable:'git',args:['rev-parse','--verify',`refs/heads/${branch}`],
+          cwd:dir,timeoutMs:30000
+        });
+        const value=String(before.rendered??'').replace(/^\[stdout\]\s*/gm,'').trim();
+        if(before.exitCode!==0||!/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/i.test(value))
+          throw new AgentError('Cannot verify the exact local branch before push.', 'GIT_PUSH_SOURCE_UNVERIFIED');
+        expectedSha=value.toLowerCase();
+      }
+      const result=await run(args,['push',...(remote?[remote]:[]),...(branch?[branch]:[])],300000);
+      // A successful git exit does not independently establish remote state.
+      // Do not retry a potentially completed push when remote inspection fails.
+      if(!expectedSha)return {...result,pushRequested:true,remoteVerified:false,
+        verified:false,retrySafe:false,reason:'EXPLICIT_REMOTE_AND_BRANCH_REQUIRED'};
+      let readback;
+      try {
+        readback=await processManager.exec({
+          executable:'git',args:['ls-remote','--heads',remote,`refs/heads/${branch}`],
+          cwd:dir,timeoutMs:30000
+        });
+      }catch {
+        return {...result,pushRequested:true,remoteVerified:false,verified:false,
+          remote,branch,expectedSha,retrySafe:false,reason:'REMOTE_READBACK_UNAVAILABLE'};
+      }
+      if(readback.exitCode!==0)
+        return {...result,pushRequested:true,remoteVerified:false,verified:false,
+          remote,branch,expectedSha,retrySafe:false,reason:'REMOTE_READBACK_UNAVAILABLE'};
+      const matches=String(readback.rendered??'').split(/\r?\n/).map(line=>
+        line.replace(/^\[stdout\]\s*/,'').split('\t')).filter(parts=>
+          parts.length===2&&parts[1]===`refs/heads/${branch}`&&
+          /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/i.test(parts[0]));
+      const remoteSha=matches.length===1?matches[0][0].toLowerCase():null;
+      return {...result,pushRequested:true,remoteVerified:remoteSha===expectedSha,
+        verified:remoteSha===expectedSha,remote,branch,expectedSha,remoteSha,
+        retrySafe:false,...(remoteSha!==expectedSha?{reason:'REMOTE_SHA_NOT_CONFIRMED'}:{})};
+    }
   };
 }
