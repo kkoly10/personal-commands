@@ -29,7 +29,9 @@
     "Four operational tool bindings are missing from this ChatGPT tool catalog. Reconnection/Refresh tools has not yet verified their availability.",
     "Chrome crash recurrence, prior tab restoration, live cellular iPhone operation and the 100-distinct-task >=95% benchmark remain unqualified.",
     "The live timeout smoke and Calculator open/quit after install 8327d31 are additional release acceptance, not retroactively included in the 104 prefinal QA call denominator.",
-    "October 16 later audio/browser/FaceTime/Mail tests documented separately in operational-hardening-round.json; the initial 104-call count is intentionally not inflated by fixture tests."
+    "October 16 later audio/browser/FaceTime/Mail tests documented separately in operational-hardening-round.json; the initial 104-call count is intentionally not inflated by fixture tests.",
+    "Later 349-test release b15bef4 and its live checks are separate from the historical 104-call matrix denominator; see operational-postinstall-verified.json.",
+    "October 16 tool refresh resolved four static discovery gaps; the original 104-call historical sample remains unchanged and later positive probes are recorded separately."
   ],
   "tools": [
     {
@@ -51,8 +53,10 @@
     },
     {
       "tool": "app.check_for_updates_ui",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "EXPECTED_NO_UPDATER_MENU",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -60,12 +64,14 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialNote": "TextEdit has no common updater action; tool returned menu not found"
     },
     {
       "tool": "app.diagnose",
-      "status": "CLIENT_DISCOVERY_GAP",
+      "status": "LIVE_PASS",
       "evidence": [
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
         "docs/evidence/2026-10-16/qa-tool-post-release.json"
       ],
       "workstreams": [
@@ -79,7 +85,9 @@
       "recordedFailureCodes": [
         "CLIENT_DISCOVERY_GAP"
       ],
-      "adversarialNote": "Installed runtime exposes this, but the current ChatGPT connector does not advertise a callable action."
+      "adversarialNote": "Previously not callable; now directly exercised through refreshed existing ChatGPT plugin. This is one safe scenario, not every behavior.",
+      "latestAdversarialEvidenceStrength": "EXACT_PROCESS_CONFIRMED",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "app.inspect_signature",
@@ -99,8 +107,10 @@
     },
     {
       "tool": "app.install_file",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "NEGATIVE_INPUT_ONLY",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -108,7 +118,8 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialNote": "Non-installer fixture correctly refused"
     },
     {
       "tool": "app.inventory",
@@ -163,8 +174,10 @@
     },
     {
       "tool": "app.open_path",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -172,7 +185,9 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "EXACT_TEXTEDIT_DOCUMENT_WINDOW_VERIFIED",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "app.quit",
@@ -192,8 +207,9 @@
     },
     {
       "tool": "app.recover",
-      "status": "CLIENT_DISCOVERY_GAP",
+      "status": "LIVE_PASS",
       "evidence": [
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
         "docs/evidence/2026-10-16/qa-tool-post-release.json"
       ],
       "workstreams": [
@@ -207,7 +223,9 @@
       "recordedFailureCodes": [
         "CLIENT_DISCOVERY_GAP"
       ],
-      "adversarialNote": "Installed runtime exposes this, but the current ChatGPT connector does not advertise a callable action."
+      "adversarialNote": "Previously not callable; now directly exercised through refreshed existing ChatGPT plugin. This is one safe scenario, not every behavior.",
+      "latestAdversarialEvidenceStrength": "VERIFIED_PID_RESUMED_AND_EXITED",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "app.reveal",
@@ -253,8 +271,10 @@
     },
     {
       "tool": "app.update_check",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -262,7 +282,9 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "READ_ONLY_UPDATE_REPORT_RETURNED",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "archive.compress_zip",
@@ -314,8 +336,10 @@
     },
     {
       "tool": "automation.applescript",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "DISABLED_BY_CONFIG",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -323,7 +347,8 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialNote": "Generic AppleScript is disabled in existing settings; no unrestricted policy change"
     },
     {
       "tool": "browser.front_title",
@@ -451,8 +476,10 @@
     },
     {
       "tool": "clipboard.read",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -460,12 +487,16 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "RESTORED_PRIVATE_CLIPBOARD_ROUND_TRIP",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "clipboard.write",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -473,7 +504,9 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "RESTORED_PRIVATE_CLIPBOARD_ROUND_TRIP",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "credential.fill_keychain",
@@ -490,9 +523,10 @@
     },
     {
       "tool": "dev.http_probe",
-      "status": "CLIENT_DISCOVERY_GAP",
+      "status": "LIVE_PASS",
       "evidence": [
         "agent/tests/local-http-reliability.test.mjs",
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
         "docs/evidence/2026-10-16/qa-tool-post-release.json"
       ],
       "workstreams": [
@@ -507,12 +541,16 @@
       "recordedFailureCodes": [
         "CLIENT_DISCOVERY_GAP"
       ],
-      "adversarialNote": "Installed runtime exposes this, but the current ChatGPT connector does not advertise a callable action."
+      "adversarialNote": "Previously not callable; now directly exercised through refreshed existing ChatGPT plugin. This is one safe scenario, not every behavior.",
+      "latestAdversarialEvidenceStrength": "HTTP_200_VERIFIED_DURING_MANAGED_PROCESS",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "download.cancel",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "NEGATIVE_INPUT_ONLY",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -520,7 +558,8 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialNote": "Nonexistent job rejected; real running-job cancellation not tested"
     },
     {
       "tool": "download.list",
@@ -653,8 +692,9 @@
     },
     {
       "tool": "facetime.status",
-      "status": "APP_NOT_RUNNING",
+      "status": "WINDOW_NOT_READY",
       "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json",
         "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
       ],
       "workstreams": [
@@ -666,7 +706,8 @@
       "recordedFailureCodes": [
         "APP_NOT_RUNNING"
       ],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialNote": "FaceTime launched but no AX window, tool truthfully returned unavailable"
     },
     {
       "tool": "filesystem.append",
@@ -833,8 +874,10 @@
     },
     {
       "tool": "filesystem.trash",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -842,7 +885,9 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "DISPOSABLE_SOURCE_ABSENT_AFTER_TRASH",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "filesystem.write",
@@ -1037,8 +1082,10 @@
     },
     {
       "tool": "mail.open",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-03"
       ],
@@ -1046,7 +1093,9 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "MAIL_RUNNING_AFTER_OPEN",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "mail.send",
@@ -1197,8 +1246,10 @@
     },
     {
       "tool": "settings.open",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -1206,7 +1257,9 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "SOUND_PANEL_FOREGROUND_VERIFIED",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "shell.exec",
@@ -1242,8 +1295,10 @@
     },
     {
       "tool": "system.eject_volume",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "NEGATIVE_INPUT_ONLY",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -1251,7 +1306,8 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialNote": "Absent test volume correctly refused; no external drive ejected"
     },
     {
       "tool": "system.health",
@@ -1287,8 +1343,10 @@
     },
     {
       "tool": "system.notify",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -1296,7 +1354,9 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "ACKNOWLEDGEMENT_ONLY_NOT_DELIVERY",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "system.processes",
@@ -1316,8 +1376,9 @@
     },
     {
       "tool": "system.resources",
-      "status": "CLIENT_DISCOVERY_GAP",
+      "status": "LIVE_PASS",
       "evidence": [
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
         "docs/evidence/2026-10-16/qa-tool-post-release.json"
       ],
       "workstreams": [
@@ -1331,12 +1392,16 @@
       "recordedFailureCodes": [
         "CLIENT_DISCOVERY_GAP"
       ],
-      "adversarialNote": "Installed runtime exposes this, but the current ChatGPT connector does not advertise a callable action."
+      "adversarialNote": "Previously not callable; now directly exercised through refreshed existing ChatGPT plugin. This is one safe scenario, not every behavior.",
+      "latestAdversarialEvidenceStrength": "POSTCONDITION_READ_ONLY",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "system.set_volume",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -1344,7 +1409,9 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "MUTE_STATE_AND_TARGET_LEVEL_READ_BACK",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "system.storage",
@@ -1364,8 +1431,10 @@
     },
     {
       "tool": "system.update_check",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
       "workstreams": [
         "PERSONAL-04"
       ],
@@ -1373,7 +1442,9 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "OS_UPDATE_CHECK_EXIT_ZERO_NO_INSTALL",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
     },
     {
       "tool": "system.volume",
@@ -1409,16 +1480,19 @@
     },
     {
       "tool": "terminal.app_run",
-      "status": "NOT_LIVE_TESTED",
-      "evidence": [],
+      "status": "SOURCE_FUNCTIONALLY_VERIFIED_PLUGIN_CALL_PENDING",
+      "evidence": [
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json"
+      ],
       "workstreams": [
         "FS-2"
       ],
-      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "nextAcceptance": "Install source release, call the connected terminal.app_run tool, and independently verify exact tab output and file effects.",
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "LIVE_MAC_SOURCE_ACTION_WITH_INDEPENDENT_FILESYSTEM_RESULT"
     },
     {
       "tool": "terminal.exec",
@@ -1717,5 +1791,32 @@
   ],
   "latestInstalledRelease": "8327d314314b0531f8b57febb7c0666b0d097cb2",
   "latestReleaseEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json",
-  "nextSourceOnlyOperationalRound": "docs/evidence/2026-10-16/operational-hardening-round.json"
+  "nextSourceOnlyOperationalRound": "docs/evidence/2026-10-16/terminal-functional-recovery.json",
+  "latestOperationalRoundInstalledSource": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+  "recentOperationalPostinstallEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+  "currentChatToolCatalog": {
+    "source": "Existing connected private Personal Commands Mac after Refresh tools",
+    "advertisedOperational": 105,
+    "chatCallableOperational": 105,
+    "missing": 0,
+    "refreshVerifiedByDirectCalls": [
+      "system.resources",
+      "app.diagnose",
+      "app.recover",
+      "dev.http_probe"
+    ]
+  },
+  "latestOperationalStatusCounts": {
+    "DISABLED_BY_CONFIG": 1,
+    "EXPECTED_NO_UPDATER_MENU": 1,
+    "LIVE_PASS": 86,
+    "NEGATIVE_INPUT_ONLY": 3,
+    "NOT_LIVE_TESTED": 14,
+    "WINDOW_NOT_READY": 1
+  },
+  "latestOperationalPositiveToolsExcludingMetadata": 85,
+  "latestOperationalToolRoundEvidence": [
+    "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+    "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
+  ]
 }

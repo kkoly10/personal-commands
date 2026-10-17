@@ -1,0 +1,55 @@
+{
+  "asOf": "2026-10-16",
+  "installedSource": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+  "existingPrivatePlugin": {
+    "name": "Personal Commands Mac",
+    "appId": "asdk_app_6ad027bc797481919be6c462bdc937bf",
+    "action": "Refresh tools used on existing connected app; no duplicate",
+    "newVersionUploaded": false,
+    "connectionPreserved": true
+  },
+  "discovery": {
+    "advertisedOperational": 105,
+    "chatCallableOperational": 105,
+    "metadataToolPresent": true,
+    "missing": [],
+    "previouslyMissingNowCallable": [
+      "system.resources",
+      "app.diagnose",
+      "app.recover",
+      "dev.http_probe"
+    ]
+  },
+  "liveVerification": [
+    {
+      "tool": "system.resources",
+      "result": "PASS",
+      "detail": "8GiB RAM; read-only swap and Data volume figures returned"
+    },
+    {
+      "tool": "app.diagnose",
+      "result": "PASS",
+      "detail": "Verified Chrome exact PID and absence of fake app; later diagnosed Calculator PID before/after recovery"
+    },
+    {
+      "tool": "dev.http_probe",
+      "result": "PASS",
+      "detail": "During agent-managed Node HTTP server, GET /health and /api/tasks returned 200 and expected JSON; process terminated and exit observed"
+    },
+    {
+      "tool": "app.recover",
+      "result": "PASS",
+      "detail": "Exact Calculator PID suspended by disposable QA, resume issued via plugin, process confirmed not suspended, normal quit confirmed"
+    }
+  ],
+  "otherSourceRoundAcceptance": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+  "historicalCallMatrix": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
+  "remainingLimitations": [
+    "Callable tool catalog does not establish all 105 full workflows succeed",
+    "Mail send/FaceTime call, app update/install, external drive eject, end-to-end mobile cellular and browser session restoration remain unqualified",
+    "Notification delivery is only acknowledged, not independently confirmed"
+  ],
+  "productionSaasMutation": false,
+  "consequentialMessageSent": false,
+  "phoneOrMacFullControlChanged": false
+}

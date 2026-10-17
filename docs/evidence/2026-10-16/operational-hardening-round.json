@@ -90,7 +90,7 @@
     "agent/tests/browser-switch-verified.test.mjs",
     "agent/tests/operational-communications.test.mjs"
   ],
-  "installationState": "SOURCE_ONLY_AWAITING_RELEASE",
+  "installationState": "INSTALLED_AND_LIVE_PARTIALLY_VERIFIED",
   "productionChanged": false,
   "existingFullControlChanged": false,
   "externalCommunicationSent": false,
@@ -99,5 +99,7 @@
     "audio": "Preserve and verify mute state, no-op same volume, rollback on failure",
     "macOS_subprocesses": "Bounded timeout and output across browser, app management, system and mail",
     "facetime": "Readiness status and bounded startup retry"
-  }
+  },
+  "installedSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+  "postinstallEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json"
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-10-16",
-  "source": "Installed macOS 8327d31: 105 operational tools and agent.capabilities (106 total). ChatGPT static client still omits four operational actions in this chat.",
+  "source": "Installed source b15bef4; all 105 operational tools now discovered by existing ChatGPT plugin after Refresh tools.",
   "mcpTools": [
     {
       "name": "agent.capabilities",
@@ -687,5 +687,8 @@
   ],
   "limits": "Registry/template additions are checked automatically. Internal semantic changes still require serial human/agent review and a scope/status update.",
   "currentLiveQualification": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
-  "latestReleaseEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json"
+  "latestReleaseEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json",
+  "currentChatCallableOperational": 105,
+  "currentChatDiscoveryGaps": 0,
+  "latestRefreshEvidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
 }

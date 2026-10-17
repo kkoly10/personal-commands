@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-16",
+  "branch": "fix/operational-tool-hardening-20261016",
+  "sourceCommit": "cd2288c",
+  "releaseState": "SOURCE_TESTED_AND_COMMITTED_PENDING_INSTALLED_CALL",
+  "issue": "terminal.app_run previously returned TERMINAL_COMMAND_FAILED and failed to execute because open -a Terminal targeted a two-day-old GUI with no accessible window; error classification alone did not resolve work",
+  "rootCauseEvidence": {
+    "staleTerminal": {
+      "pid": 31402,
+      "state": "S",
+      "windowAccessible": false,
+      "normalAppleEvents": "unresponsive",
+      "forcedTermination": "not attempted after app.recover policy declined"
+    },
+    "healthyTerminal": {
+      "pid": 62794,
+      "launch": "open -n -a Terminal",
+      "foregroundWindow": true,
+      "focusedRole": "AXTextArea"
+    },
+    "liveProof": [
+      "Mac UI typing + Return displayed exact output",
+      "Terminal AppleScript do script reported a tab reference",
+      "Terminal get contents returned unique numeric completion marker and exit 0",
+      "Source createTerminalTools.appRun created a file in a disposable folder and independent filesystem.read verified exact content",
+      "Source createTerminalTools.appRun with intentional nonzero command returned exitCode 1 and success false",
+      "Source path containing apostrophe and command containing quote created exactly expected data, then exitCode 7"
+    ],
+    "priorAuthorization": "app.recover force_quit for stale Terminal returned AUTHORIZATION_REQUIRED, was not circumvented"
+  },
+  "implementation": {
+    "tools": [
+      "agent/src/tools/terminal.mjs",
+      "agent/src/registry.mjs"
+    ],
+    "behavior": "Read-only Terminal-window readiness check first; if no working GUI, open -n a fresh Terminal without killing another process; submit exactly once using AppleScript do script; parse exact tab/window reference; poll tab contents for a unique printed shell exit status; return verified completed result or pending/uncertain. Never retry after ambiguous submission.",
+    "regressions": {
+      "passed": 358,
+      "failed": 0,
+      "skipped": 0
+    },
+    "limits": [
+      "Actual new-instance fallback covered by mocked readiness tests and a separate real open -n recovery; direct appRun fallback-from-zero not yet installed-tested",
+      "Long-running scripts return pending, not false completion; revisit managed process monitoring separately",
+      "No forced termination of stale PID; it remains idle and must not be treated as a resolved process cleanup",
+      "Terminal.app source invocation proven, installed plugin terminal.app_run still needs independent acceptance"
+    ]
+  },
+  "noProductionMutation": true,
+  "noAppSecurityChanges": true
+}

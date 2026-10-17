@@ -71,3 +71,15 @@ The current source candidate adds only a **known-Chrome-crash-dialog** recovery 
 ## October 16 continuing adversarial round (source candidate)
 
 Live tool probes exposed an unrequested **output-unmute** on system.set_volume, a FaceTime startup WINDOW_MISSING failure, and volatile Chrome tab indices; others (clipboard round trip, Finder, Settings, app update discovery, disposable Trash) worked. New source fixes preserve audio mute, independently verify browser tab target in its own window, distinguish stale from timeout, support long tab lists, make communication readiness explicit and bound subprocess execution in four more tool families. **349/349 source regression tests passed; installation and live postconditions still required.** See [operational evidence](evidence/2026-10-16/operational-hardening-round.json). No FaceTime call, email, software installation or production change was used as a test.
+
+## Latest verified tool-hardening release (October 16)
+
+The corrected source b15bef4f was installed with the previous release verified as rollback, 349/349 tests passed and Full Control retained. Audio mute preservation and exact Chrome tab selection passed real connected-tool tests; Mail opened and OS update discovery returned without mutation. FaceTime window readiness now reports an explicit unavailable condition, not false success. Remaining test classes include four missing ChatGPT client bindings, real Mail send/FaceTime call only with safe test recipients, and 100 real workflows. [Latest post-install evidence](evidence/2026-10-16/operational-postinstall-verified.json).
+
+## Static tool-discovery defect resolved in existing plugin
+
+A Refresh tools action was performed on the existing connected Personal Commands Mac plugin, not a new app. Subsequent inventory exposed all 105 runtime operational tools. The four previously missing tools were individually tested live, including verified PID resume and a concurrent-server loopback API probe. [Connected evidence](evidence/2026-10-16/operational-refresh-live-verification.json). Communication sends, provider sign-in, app installs and disaster recovery remain open acceptance scenarios. Registered/callable does not mean fully end-to-end qualified.
+
+## Visible Terminal.app execution recovery — tested source
+
+An older Terminal GUI had no working window and macOS open -a repeatedly returned a timeout. The adverse fix is not only a clearer error: the source now attempts a read-only ready-window probe, launches a fresh normal Terminal instance with open -n only if needed, submits the shell command exactly once, verifies the returned Terminal tab/window reference and reads a unique exit marker from that tab. Actual source-level Mac execution created a disposable file, matched its exact contents with Personal Commands filesystem.read and correctly returned deliberate nonzero exits (1 and 7) including quoting with an apostrophe in the cwd. **358/358 tests passed**. Existing Full Control remains unchanged. **Pending:** install cd2288c release and test terminal.app_run through ChatGPT itself. [Exact evidence](docs/evidence/2026-10-16/terminal-functional-recovery.json).

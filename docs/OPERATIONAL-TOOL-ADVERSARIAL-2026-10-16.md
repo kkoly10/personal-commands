@@ -39,7 +39,7 @@ Actual phone-originated command functionality, verified results and recovery rem
 
 ## Outstanding before qualification
 
-- This patch is source-only until a versioned rollout passes isolated preflight, preserves installed Full Control and is retested from actual connected ChatGPT tools.
+- Installed release b15bef4f passed isolated preflight and prior rollback verification. The connected agent reconnected healthy in Full Control; live audio mute preservation, browser tab switching, Mail open, update discovery and OS software update checks were verified. See [post-install evidence](evidence/2026-10-16/operational-postinstall-verified.json).
 - Four ChatGPT client tool bindings remain missing: `system.resources`, `app.diagnose`, `app.recover`, `dev.http_probe`; the installed runtime reports them but this conversation's callable catalog does not.
 - Real FaceTime call, Mail send, software installation/update, external drive eject and phone cellular/restart conditions require dedicated targets; negative validation is not a successful positive-operation test.
 - Chrome crashed in a previous run. Session/tab restoration after an OS/browser crash and the 100-distinct-real-task success threshold remain open.
@@ -47,3 +47,11 @@ Actual phone-originated command functionality, verified results and recovery rem
 ## Adversarial principle
 
 Tool acknowledgements, correct negative denials, source unit tests and independently verified positive side effects must be counted separately. Do not inflate a supported-task reliability percentage using repeated or simulated calls.
+
+## Verified existing-plugin tool refresh
+
+The existing private ChatGPT plugin Refresh tools action was activated after release b15bef4. All 105 operational tools now appear in the callable catalog. The four previously missing actions (system.resources, app.diagnose, app.recover and dev.http_probe) were each exercised with real safe fixtures. The localhost probe worked while a managed HTTP server was running, and Calculator was resumed by exact PID and then quit. This resolves the catalog gap but not the broader 100-task qualification. [Refresh evidence](evidence/2026-10-16/operational-refresh-live-verification.json).
+
+## Adversarial functional repair: Terminal.app
+
+A prior narrow patch classified a hung visible Terminal app correctly but left the tool unable to run commands. A non-destructive open -n launch yielded an actual Terminal zsh window. AppleScript do script and get contents of the exact tab were proven functional. The source was repaired to reuse a responsive window or launch a new one, submit once, and independently confirm an exit code. Real source invocation produced observable files and accurate shell failure codes, not just an acknowledged tool call. The stale process was not force-terminated after a tool authorization denial; shell and GUI contents are not returned in tool errors. Installed-tool acceptance still pending. [Proof](docs/evidence/2026-10-16/terminal-functional-recovery.json).

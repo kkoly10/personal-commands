@@ -734,7 +734,8 @@
       "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
-        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -747,7 +748,8 @@
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-disposable-process.json",
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/qa-tool-disposable-process.json"
-      ]
+      ],
+      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code."
     },
     {
       "id": "FS-3",
@@ -926,7 +928,10 @@
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-16/qa-tool-post-release.json",
         "docs/evidence/2026-10-16/serial-final-live-verification.json",
-        "docs/evidence/2026-10-16/operational-hardening-round.json"
+        "docs/evidence/2026-10-16/operational-hardening-round.json",
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -936,12 +941,14 @@
         "C5"
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
-      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-post-release.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/browser-crash-qa.json"
       ],
-      "latestInstalledSourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2",
-      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction."
+      "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
+      "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
+      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code."
     },
     {
       "id": "FS-9",
@@ -1599,7 +1606,10 @@
         "docs/evidence/2026-10-16/branding-live-verification.json",
         "docs/evidence/2026-10-16/qa-tool-post-release.json",
         "docs/evidence/2026-10-16/serial-final-live-verification.json",
-        "docs/evidence/2026-10-16/operational-hardening-round.json"
+        "docs/evidence/2026-10-16/operational-hardening-round.json",
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1610,12 +1620,14 @@
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "brandFoundation": "brand/tokens/brand.tokens.json",
-      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-post-release.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
       ],
-      "latestInstalledSourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2",
-      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction."
+      "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
+      "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
+      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code."
     },
     {
       "id": "PERSONAL-05",
@@ -1709,7 +1721,9 @@
       "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json",
-        "docs/evidence/2026-10-16/operational-hardening-round.json"
+        "docs/evidence/2026-10-16/operational-hardening-round.json",
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1719,11 +1733,13 @@
         "C7"
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
-      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
       ],
-      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction."
+      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
+      "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+      "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings"
     },
     {
       "id": "QA-01",
@@ -1946,7 +1962,10 @@
         "docs/evidence/2026-10-16/branch-reconciliation.json",
         "docs/evidence/2026-10-16/qa-tool-post-release.json",
         "docs/evidence/2026-10-16/serial-final-live-verification.json",
-        "docs/evidence/2026-10-16/operational-hardening-round.json"
+        "docs/evidence/2026-10-16/operational-hardening-round.json",
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -1961,10 +1980,12 @@
       "liveAcceptanceEvidence": [
         "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json"
       ],
-      "latestInstalledSourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2",
-      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-post-release.json",
+      "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
       "qualificationNote": "104 recorded calls, 98 positive responses, 71 distinct operational tools with at least one positive call, 4 static client binding gaps; all 61 workstreams remain open.",
-      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction."
+      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
+      "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
+      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code."
     },
     {
       "id": "QA-03",
@@ -2097,17 +2118,18 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2",
+    "sourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "LIVE_INSTALLED_VERIFIED_WITH_PARTIAL_TOOL_QUALIFICATION",
-    "evidence": "docs/evidence/2026-10-16/serial-final-live-verification.json"
+    "installation": "LIVE_VERIFIED_TOOL_HARDENING_PARTIAL_ACCEPTANCE",
+    "evidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json"
   },
   "currentQaWorktree": {
     "branch": "fix/operational-tool-hardening-20261016",
-    "status": "SOURCE_TESTED_349_PASS_PENDING_INSTALL",
-    "evidence": "docs/evidence/2026-10-16/operational-hardening-round.json"
+    "status": "SOURCE_TERMINAL_FUNCTIONAL_E2E_VERIFIED_INSTALLED_TOOL_PENDING",
+    "sourceCommit": "cd2288c",
+    "evidence": "docs/evidence/2026-10-16/terminal-functional-recovery.json"
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
@@ -2118,7 +2140,11 @@
     "callsReturningError": 1,
     "appPreconditionNotMet": 1,
     "clientDiscoveryGaps": 4,
-    "note": "Per-call successes, independent postconditions, and complete user-workflow success rates are distinct metrics."
+    "note": "Historical 104 calls remain archived; additional later live tests are separately recorded and do not establish 95% complete-workflow reliability.",
+    "currentChatCallableOperationalTools": 105,
+    "currentChatMissingOperationalTools": 0,
+    "latestOperationalPositiveTools": 85,
+    "latestRefreshEvidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
   },
   "latestSerialAdversarialReview": "docs/evidence/2026-10-16/serial-adversarial-review.json"
 }
