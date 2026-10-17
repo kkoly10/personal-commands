@@ -35,7 +35,7 @@ export function inspectMessageCompose(snapshot,{to=null,text=null}={}){
     hasUnsentText:body.length>0
   };
 }
-export function messagePostcondition(snapshot,content){
+export function messagePostcondition(snapshot,content,{minMatchingCount=1}={}){
   const rows=snapshot?.elements??[];
   const matches=rows.filter(e=>e.role==='AXStaticText'&&
     [e.description,e.name,e.value].some(s=>typeof s==='string'&&s.includes(content)));
@@ -51,7 +51,8 @@ export function messagePostcondition(snapshot,content){
     .sort((a,b)=>a.distance-b.distance)[0]?.element;
   const input=rows.find(e=>e.identifier==='messageBodyField');
   return {
-    sentObserved:messageIndices.length>0&&!(input?.value??'').includes(content),
+    matchingCount:messageIndices.length,
+    sentObserved:messageIndices.length>=minMatchingCount&&!(input?.value??'').includes(content),
     deliveryIndicator:nearest?.description??nearest?.name??null,
     messageInputCleared:!(input?.value??'').includes(content)
   };
@@ -77,7 +78,11 @@ export function createMessagesTools(config,{
       if(front?.app==='Messages'){
         try{
           const state=await snap(false);
-          if(state.window)return {opened:true,app:'Messages',windowReady:true,
+          // A transient blank AX window is not yet an operational Messages UI.
+          const usable=(state.elements??[]).some(e=>e.enabled!==false&&(
+            e.identifier==='composeButton'||e.identifier==='messageBodyField'||
+            (e.role==='AXTextField'&&e.description==='To:')));
+          if(state.window&&usable)return {opened:true,app:'Messages',windowReady:true,
             verified:true,recoveredAfterPoll:attempt>0};
         }catch(error){
           if(!['WINDOW_MISSING','APP_NOT_RUNNING'].includes(error?.code))throw error;
@@ -157,7 +162,10 @@ export function createMessagesTools(config,{
       throw new AgentError('Could not focus Messages compose field. No send attempted.','MESSAGE_FOCUS_UNVERIFIED');
     // One final exact-recipient/channel/body inspection prevents a Tab-key
     // focus change from silently retargeting the outgoing message.
-    const finalState=inspectMessageCompose(await snap(true),{to:recipient,text});
+    const beforeSend=await snap(true);
+    const finalState=inspectMessageCompose(beforeSend,{to:recipient,text});
+    // Matching old bubbles must never be mistaken for this send's postcondition.
+    const priorMatchingCount=messagePostcondition(beforeSend,text).matchingCount;
     if(!finalState.exactRecipient||!finalState.imessageVerified||!finalState.messageExact||!finalState.focusedMessage)
       throw new AgentError('Message changed before send. No send attempted.','MESSAGE_TARGET_CHANGED');
     pending=null; // Before attempting to send: never auto-send twice on an uncertain response.
@@ -166,7 +174,7 @@ export function createMessagesTools(config,{
     for(let i=0;i<12;i++){
       await pause();
       const after=await snap(true);
-      const proof=messagePostcondition(after,text);
+      const proof=messagePostcondition(after,text,{minMatchingCount:priorMatchingCount+1});
       if(proof.sentObserved)
         return {sendRequested:true,conversationVerified:true,imessageVerified:true,
           messageObserved:true,deliveryIndicator:proof.deliveryIndicator,

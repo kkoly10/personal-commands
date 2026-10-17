@@ -13,7 +13,7 @@ import {ProcessManager} from '../src/process-manager.mjs';
 const ownerEmail='owner@example.invalid';
 const body='Personal Commands disposable iMessage test marker pc-fixture-verified';
 function fixture({placeholder='iMessage',recipientsAfterCommit=[ownerEmail],
-   failOnSend=false,createBubble=true,changeRecipient=false}={}){
+   failOnSend=false,createBubble=true,changeRecipient=false,historicBubble=false}={}){
  const state={mode:'existing',to:'',recipients:[],text:'',focus:'To:',submitted:0,composeClicks:0,sendAttempts:0};
  const calls=[];
  function makeSnapshot(){
@@ -23,7 +23,11 @@ function fixture({placeholder='iMessage',recipientsAfterCommit=[ownerEmail],
     elements.push({role:'AXPopUpButton',description:changeRecipient?'other@example.invalid':recipient});
   elements.push({role:'AXTextField',identifier:'messageBodyField',description:'Message',
     placeholder,value:state.text});
-  if(state.submitted&&createBubble){
+  if(historicBubble){
+    elements.push({role:'AXStaticText',index:17,description:body});
+    elements.push({role:'AXStaticText',index:18,description:'Delivered'});
+   }
+   if(state.submitted&&createBubble){
     elements.push({role:'AXStaticText',index:30,description:body});
     elements.push({role:'AXStaticText',index:31,description:'Delivered'});
   }
@@ -178,7 +182,7 @@ test('Messages.open retries transient missing windows then verifies actual GUI r
  let inspected=0,opened=0;
  const tools=createMessagesTools({},{
   mac:{appOpen:async()=>{opened++;return {opened:true}},frontmost:async()=>({app:'Messages',window:''})},
-  snapshotNative:async()=>{inspected++;if(inspected<3)throw new AgentError('window starting','WINDOW_MISSING');return {window:'Messages',elements:[]}},
+  snapshotNative:async()=>{inspected++;if(inspected<3)throw new AgentError('window starting','WINDOW_MISSING');return {window:'Messages',elements:[{role:'AXButton',identifier:'composeButton',enabled:true}]}},
   wait:async()=>{}
  });
  const result=await tools.open();
@@ -211,4 +215,50 @@ test('Messages.open does not take action on a different foreground app',async()=
  });
  await assert.rejects(tools.open(),e=>e.code==='MESSAGES_WINDOW_UNAVAILABLE');
  assert.equal(opened,1);assert.equal(read,0);
+});
+
+test('Messages.open waits until an actual compose control appears in a blank window',async()=>{
+  let windows=0,opens=0;
+  const tools=createMessagesTools({},{
+    mac:{appOpen:async()=>{opens++;return {opened:true}},frontmost:async()=>({app:'Messages'})},
+    snapshotNative:async()=>{
+      windows++;
+      return {window:'Messages',elements:windows<5?[]:[{role:'AXButton',identifier:'composeButton',enabled:true}]};
+    },
+    wait:async()=>{}
+  });
+  const result=await tools.open();
+  assert.equal(result.verified,true);
+  assert.equal(result.recoveredAfterPoll,true);
+  assert.equal(windows,5);
+  assert.equal(opens,1);
+});
+
+test('Messages.open refuses to claim success for a persistently blank AX window',async()=>{
+  let attempts=0;
+  const tools=createMessagesTools({},{
+    mac:{appOpen:async()=>({opened:true}),frontmost:async()=>({app:'Messages'})},
+    snapshotNative:async()=>{attempts++;return {window:'Messages',elements:[]}},
+    wait:async()=>{}
+  });
+  await assert.rejects(tools.open(),e=>e.code==='MESSAGES_WINDOW_UNAVAILABLE');
+  assert.equal(attempts,16);
+});
+
+test('old identical text does not falsely prove that a new send occurred',async()=>{
+  const f=fixture({historicBubble:true,createBubble:false});
+  const result=await f.tools.send({to:ownerEmail,text:body});
+  assert.equal(result.sendRequested,true);
+  assert.equal(result.messageObserved,false);
+  assert.equal(result.deliveryVerified,false);
+  assert.equal(result.retrySafe,false);
+  assert.equal(f.state.sendAttempts,1);
+});
+
+test('a new identical bubble beyond the old matching message proves a new send',async()=>{
+  const f=fixture({historicBubble:true,createBubble:true});
+  const result=await f.tools.send({to:ownerEmail,text:body});
+  assert.equal(result.messageObserved,true);
+  assert.equal(result.deliveryVerified,true);
+  assert.equal(f.state.sendAttempts,1);
 });

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-17",
+  "project": "Personal Commands",
+  "branch": "fix/operational-tool-hardening-20261016",
+  "subject": "Messages startup and duplicate-content qualification",
+  "baseline": {
+    "developmentHead": "840c651",
+    "installedSourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad",
+    "agentMode": "full",
+    "killSwitchActive": false
+  },
+  "observedPrepatchLive": {
+    "normalOpen": {
+      "opened": true,
+      "windowReady": true,
+      "verified": true,
+      "independentChecks": [
+        "ui.frontmost matched Messages",
+        "messages.status reported usable iMessage input"
+      ]
+    },
+    "coldStart": {
+      "procedure": "gracefully quit Messages; independent process absence; messages.open; independent process and status checks",
+      "opened": true,
+      "recoveredAfterPoll": true,
+      "windowReady": true,
+      "processReplaced": true,
+      "confirmedNewProcess": true
+    },
+    "prepare": {
+      "recipient": "self iCloud address (not stored)",
+      "prepared": true,
+      "exactRecipientChip": true,
+      "exactBody": true,
+      "channel": "iMessage",
+      "sent": false,
+      "cleanup": "disposable body cleared and empty message input independently observed"
+    }
+  },
+  "adversarialFindings": [
+    {
+      "code": "BLANK_AX_FALSE_SUCCESS",
+      "issue": "A Messages window could be present but have no actionable UI controls.",
+      "correction": "Poll until enabled compose button, message input, or To field is visible; fail otherwise.",
+      "regression": "Transient blank window recovers, permanently blank window fails."
+    },
+    {
+      "code": "IDENTICAL_HISTORY_FALSE_SUCCESS",
+      "issue": "An old message matching the requested body could be mistaken for a new outgoing message.",
+      "correction": "Record matching content count immediately before submission and require an increased count afterward; do not blindly resubmit.",
+      "regression": "Old identical body alone does not verify new send; appended identical bubble does."
+    }
+  ],
+  "sourceVerification": {
+    "messagesTests": {
+      "pass": 19,
+      "fail": 0
+    },
+    "fullRegression": {
+      "pass": 387,
+      "fail": 0,
+      "skip": 0
+    },
+    "javascriptCheck": {
+      "modules": 167,
+      "pass": true
+    },
+    "roadmapCheck": {
+      "pass": true
+    },
+    "gitDiffCheck": {
+      "pass": true
+    }
+  },
+  "installedNewPatch": {
+    "state": "AWAITING_RELEASE"
+  },
+  "caveats": [
+    "The repeated-identical-message scenario is fixture-tested but has not been deliberately re-sent live.",
+    "No new real iMessage was sent in this work.",
+    "Global 100-distinct-task >=95% threshold is not yet qualified.",
+    "No prior user login secret was stored in this evidence."
+  ]
+}
