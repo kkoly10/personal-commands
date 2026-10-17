@@ -31,7 +31,7 @@ in an innocent filename; Mail created a composer for a selected `.env` attachmen
 The shared bounded transfer inspection now checks Git candidates, exact index
 blobs and Mail attachments before their side effects. It detects known credential
 formats, private-key headers, explicit credential assignments and UTF-16 material,
-and inspects bounded ZIP, gzip and ordinary USTAR data without extraction.
+password-bearing database URLs, and inspects bounded ZIP, gzip and ordinary USTAR data without extraction.
 Errors never include credential bytes. Encrypted, unsupported, oversized or
 uninspectable archives are refused rather than treated as scanned successfully.
 
@@ -39,7 +39,10 @@ Review of the proposed fix found and repaired two benign counterexamples:
 deleting an old tracked credential must remain possible, and commits from a
 subdirectory must scan the root-relative index blob. Regressions also cover
 sanitized working copies hiding staged credentials, nested compressed material,
-corrupt/encrypted/oversized archives, ordinary templates, symlinks and FIFOs.
+corrupt/encrypted/oversized archives, ordinary templates, publishable legacy anon
+keys, symlinks and FIFOs. A second failing regression reproduced database URL and
+quoted JSON credential exposure in model output; output and audit redaction now
+cover these formats and structured recovery-code fields.
 This remains an accident guard on semantic transfer paths, not a sandbox over
 arbitrary owner-authorized shell programs or arbitrary encoded exfiltration.
 

@@ -21,8 +21,7 @@ const credentialPatterns=[
  /\b(?:sk_(?:live|test)_|sb_secret_|sk-proj-|sk-ant-)[A-Za-z0-9_-]{12,}\b/,
  /\bgh[pousr]_[A-Za-z0-9]{20,}\b/,
  /\bAKIA[0-9A-Z]{16}\b/,
- /\bxox[baprs]-[A-Za-z0-9-]{18,}\b/,
- /\beyJ[A-Za-z0-9_-]{12,}\.eyJ[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{12,}\b/
+ /\bxox[baprs]-[A-Za-z0-9-]{18,}\b/
 ];
 function failInspection(){throw new AgentError('Cannot safely inspect selected transfer material within the bounded scan.','SENSITIVE_INSPECTION_UNAVAILABLE');}
 function deny(){throw new AgentError('Selected transfer material contains a credential-like filename or recognized secret.','SENSITIVE_MATERIAL_DENIED');}
@@ -36,6 +35,18 @@ function hasCredential(bytes){
   const copy=Buffer.from(bytes.subarray(2,bytes.length-(bytes.length%2)));copy.swap16();text+='\n'+copy.toString('utf16le');
  }else if(bytes.includes(0)&&bytes.length%2===0)text+='\n'+bytes.toString('utf16le');
  if(credentialPatterns.some(p=>p.test(text)))return true;
+ for(const match of text.matchAll(/\b(?:postgres(?:ql)?|mysql|redis|mongodb(?:\+srv)?):\/\/[^\s"'<>]+/gi)){
+  try{
+   const password=decodeURIComponent(new URL(match[0]).password);
+   if(password.length>=8&&!/^(?:\$|your[-_]|example|placeholder|changeme|password$|replace[-_]|\[)/i.test(password))return true;
+  }catch{}
+ }
+ for(const match of text.matchAll(/\beyJ[A-Za-z0-9_-]{12,}\.eyJ[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{12,}\b/g)){
+  // Supabase's legacy anon key is explicitly publishable; service-role and
+  // user session JWTs are credentials. No signature or token is returned.
+  try{if(JSON.parse(Buffer.from(match[0].split('.')[1],'base64url')).role==='anon')continue;}catch{}
+  return true;
+ }
  const assignments=/["']?\b(?:password|passwd|access[_-]?token|refresh[_-]?token|api[_-]?key|client[_-]?secret|recovery[_-]?codes?)["']?\s*[:=]\s*["']?([^\s"'<>;,}\]]{12,})/gi;
  for(const match of text.matchAll(assignments)){
   const value=match[1];

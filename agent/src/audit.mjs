@@ -1,8 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { sha256 } from './utils.mjs';
+import {redactText} from './output-boundary.mjs';
 
-const SECRET_KEY = /(password|passwd|secret|token|api[_-]?key|authorization|cookie|credential|private[_-]?key|session)/i;
+const SECRET_KEY = /(password|passwd|secret|token|api[_-]?key|authorization|cookie|credential|private[_-]?key|session|recovery[_-]?code|database[_-]?url|connection[_-]?string)/i;
 const SECRET_PATTERNS = [
   /\bsk-[A-Za-z0-9_-]{12,}\b/g,
   /\bgh[pousr]_[A-Za-z0-9_]{20,}\b/g,
@@ -14,7 +15,7 @@ const SECRET_PATTERNS = [
 function redactString(value) {
   let output = String(value);
   for (const pattern of SECRET_PATTERNS) output = output.replace(pattern, (m, prefix) => prefix ? `${prefix}[REDACTED]` : '[REDACTED]');
-  return output;
+  return redactText(output);
 }
 
 function redactObject(value, key = '') {

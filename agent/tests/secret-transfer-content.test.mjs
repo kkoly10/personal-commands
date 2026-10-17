@@ -9,6 +9,8 @@ import {createMailTools} from '../src/tools/mail.mjs';
 import {tempConfig} from './helpers.mjs';
 import {assertSafeTransferBytes,assertSafeTransferFile,SENSITIVE_MAX_BYTES} from '../src/sensitive-material.mjs';
 import {deflateRawSync,gzipSync} from 'node:zlib';
+import {publicOutput} from '../src/output-boundary.mjs';
+import {sanitizeAuditArgs} from '../src/audit.mjs';
 
 const git=(cwd,...args)=>execFileSync('git',args,{cwd,encoding:'utf8'}).trim();
 test('Git refuses a generated credential in an innocent filename before staging',async()=>{
@@ -99,4 +101,19 @@ test('file scanner does not follow links or block on FIFOs',async()=>{
   const fifo=path.join(config.__root,'pipe');execFileSync('mkfifo',[fifo]);
   await assert.rejects(assertSafeTransferFile(fifo),e=>e.code==='SENSITIVE_INSPECTION_UNAVAILABLE');
  }
+});
+test('database URL credentials are refused while password placeholders and publishable JWTs remain usable',()=>{
+ const password=randomBytes(20).toString('hex');
+ assert.throws(()=>assertSafeTransferBytes(Buffer.from('DATABASE_URL=postgresql://qa:'+password+'@database.invalid/postgres')),e=>e.code==='SENSITIVE_MATERIAL_DENIED');
+ assert.doesNotThrow(()=>assertSafeTransferBytes(Buffer.from('DATABASE_URL=postgresql://qa:YOUR_PASSWORD@database.invalid/postgres')));
+ const part=v=>Buffer.from(JSON.stringify(v)).toString('base64url');
+ const token=role=>[part({alg:'HS256',typ:'JWT'}),part({role,iss:'supabase',ref:'qa_fixture_project'}),randomBytes(20).toString('base64url')].join('.');
+ assert.doesNotThrow(()=>assertSafeTransferBytes(Buffer.from(token('anon'))));
+ assert.throws(()=>assertSafeTransferBytes(Buffer.from(token('service_role'))),e=>e.code==='SENSITIVE_MATERIAL_DENIED');
+});
+test('model output redacts database passwords, quoted credential assignments and recovery-code fields',()=>{
+ const canary=randomBytes(24).toString('hex');
+ const source={rendered:'postgresql://qa:'+canary+'@database.invalid/postgres\n'+JSON.stringify({api_key:canary,recovery_code:canary}),database_url:'postgresql://qa:'+canary+'@database.invalid/postgres',recovery_codes:[canary]};
+ assert.equal(JSON.stringify(publicOutput(source)).includes(canary),false);
+ assert.equal(JSON.stringify(sanitizeAuditArgs('qa.fixture',source)).includes(canary),false);
 });
