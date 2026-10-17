@@ -50,3 +50,27 @@ test('Mail uses the bounded runner without including message contents in errors'
   await assert.rejects(runOsa('private text',1000,{runner:async()=>{throw new AgentError('private text','MAC_COMMAND_FAILED')}}),
     e=>e.code==='MAIL_AUTOMATION_FAILED'&&!e.message.includes('private text'));
 });
+
+test('Cancel outside the tool immediately invalidates FaceTime preparation and prevents confirmation',async()=>{
+ const target='pc-fixture@example.invalid';
+ let ui=[{role:'AXTextField',name:'To'}];
+ const presses=[];
+ const adapter={
+  focus:async()=>{},
+  inspect:async()=>({window:'FaceTime',elements:ui}),
+  set:async input=>assert.equal(input,target),
+  commit:async()=>{ui=[{role:'AXPopUpButton',description:target},{role:'AXButton',name:'FaceTime',enabled:true}];},
+  press:async name=>presses.push(name)
+ };
+ const f=createFaceTimeTools({}, {adapter});
+ await f.prepareCall({target});
+ assert.equal((await f.status()).prepared,true);
+ // macOS user clicked Cancel, reverting to its normal New window.
+ ui=[{role:'AXButton',name:'New',enabled:true}];
+ const after=await f.status();
+ assert.equal(after.available,true);
+ assert.equal(after.prepared,false);
+ assert.ok(after.controls.some(x=>x.name==='New'));
+ await assert.rejects(f.confirmCall({target}),e=>e.code==='FACETIME_NOT_PREPARED');
+ assert.deepEqual(presses,[]);
+});

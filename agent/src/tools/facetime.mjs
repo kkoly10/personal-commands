@@ -40,12 +40,18 @@ export function createFaceTimeTools(config, injected={}) {
  async function status(){
   try{
    const state=await inspect();
+   const verifiedPrepared=Boolean(pending&&Date.now()-pending.at<120000&&recipientMatches(state,pending.target));
+   // A person can press Cancel in the native UI outside this tool. That
+   // invalidates the pending call; do not claim it is still prepared.
+   if(!verifiedPrepared)pending=null;
    return {available:true,window:state.window,
     controls:state.elements.filter(e=>e.role==='AXButton'&&['New','FaceTime','Accept','Answer','Decline','End','End Call','Leave','Cancel'].includes(e.name||e.description)).map(e=>({name:e.name||e.description,enabled:e.enabled})),
-    prepared:Boolean(pending&&Date.now()-pending.at<120000)};
+    prepared:verifiedPrepared};
   }catch(error){
-   if(['APP_NOT_RUNNING','WINDOW_MISSING'].includes(error?.code))
-    return {available:false,reason:error.code,prepared:Boolean(pending&&Date.now()-pending.at<120000)};
+   if(['APP_NOT_RUNNING','WINDOW_MISSING'].includes(error?.code)){
+    pending=null;
+    return {available:false,reason:error.code,prepared:false};
+   }
    throw error;
   }
  }
