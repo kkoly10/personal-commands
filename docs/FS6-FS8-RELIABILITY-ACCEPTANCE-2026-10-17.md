@@ -71,3 +71,7 @@ The Preview test variables were deleted and independently confirmed absent in al
 The current QA branch contains only the guarded runtime source/tests and documentary qualification evidence. An unrelated previously untracked Mail evidence file was preserved.
 
 **Next:** finish provider-scoped hosted Supabase CLI access where genuinely needed, add separately scoped content/attachment secret-leak tests, prove real phone/tunnel crash recovery, and continue the 100-distinct-task reliability benchmark. FS-9's preview and app-native Supabase integration remain unqualified until a safe non-production deployment is authorized.
+
+## Interrupted verification recovered
+
+The interrupted documentary updates and qualification evidence were preserved and committed on the existing development branch during the October 17 kill-switch repair. The newer Git credential-path implementation and regression tests were retained rather than overwritten by the older preliminary branch. Final source and installed-managed-terminal suites passed **420/420**; roadmap validation preserved all 1,169 fragments. The actual immutable release is `2e4c5317cd92d532f65208b25c0bbeed94ed1c17`; see [post-install acceptance](evidence/2026-10-17/kill-switch-repair-installed-acceptance.json). A fresh read-only `qc-preview` variable inventory found no FS6-named QA keys in Development, Preview or Production. No cloud variables were created/rotated and no Vercel deployment was made in this repair execution. Historical sensitive-value limits, G2, FS-9 and the distinct 100-task benchmark remain open.

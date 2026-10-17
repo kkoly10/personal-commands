@@ -2283,22 +2283,20 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "55df73d15413e0633cd7beec63035cc072573247",
+    "sourceCommit": "2e4c5317cd92d532f65208b25c0bbeed94ed1c17",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "LIVE_VERIFIED_GIT_SENSITIVE_STAGE_AND_COMMIT_GUARD",
-    "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
-    "latestOperationalEvidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
-    "latestFunctionalAcceptance": "GIT_SENSITIVE_PATH_DENIED",
-    "sourceTestSuitePassing": 408
+    "installation": "LIVE_VERIFIED_NORMAL_OPERATIONS_HUMAN_STOP_RESUME_BUTTON_ACCEPTANCE_PENDING",
+    "evidence": "docs/evidence/2026-10-17/kill-switch-repair-installed-acceptance.json",
+    "sourceTestSuitePassing": 420
   },
   "currentQaWorktree": {
     "branch": "fix/operational-tool-hardening-20261016",
-    "status": "G2_CURRENT_FUNCTIONAL_GUARD_RELEASE_AND_FS6_FS8_EVIDENCE",
-    "sourceCommit": "55df73d15413e0633cd7beec63035cc072573247",
+    "status": "KILL_SWITCH_REPAIRED_INSTALLED_BUTTON_ACCEPTANCE_PENDING_G2_OPEN",
+    "sourceCommit": "2e4c5317cd92d532f65208b25c0bbeed94ed1c17",
     "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
-    "sourceCommitAsOf": "Executable release before final documentation commit"
+    "sourceCommitAsOf": "Executable release; later documentary commit records post-install results"
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
@@ -2436,14 +2434,19 @@
     "productionChanges": false
   },
   "killSwitchRepair20261017": {
-    "status": "SOURCE_VERIFIED_INSTALL_ACCEPTANCE_PENDING",
+    "status": "INSTALLED_NORMAL_TOOLS_VERIFIED_HUMAN_BUTTON_ACCEPTANCE_PENDING",
     "previousInstalledSource": "55df73d15413e0633cd7beec63035cc072573247",
-    "testsPassing": 418,
+    "testsPassing": 420,
     "testsFailed": 0,
     "humanStopAndAbnormalHoldDistinct": true,
     "report": "docs/UNEXPECTED-KILL-SWITCH-INCIDENT-2026-10-17.md",
     "G2": "OPEN",
     "FS9": "OPEN",
-    "hundredDistinctTaskBenchmark": "OPEN"
+    "hundredDistinctTaskBenchmark": "OPEN",
+    "installedSource": "2e4c5317cd92d532f65208b25c0bbeed94ed1c17",
+    "nativeStopChecks": 17,
+    "rollbackTestsPassing": 20,
+    "liveChecklistPassing": 13,
+    "evidence": "docs/evidence/2026-10-17/kill-switch-repair-installed-acceptance.json"
   }
 }

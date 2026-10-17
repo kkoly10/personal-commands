@@ -183,7 +183,7 @@
         "FS-8"
       ],
       "displaces": [],
-      "status": "SOURCE_VERIFIED_INSTALL_ACCEPTANCE_PENDING",
+      "status": "INSTALLED_NORMAL_OPERATIONS_VERIFIED_HUMAN_BUTTON_ACCEPTANCE_PENDING",
       "acceptance": "Isolated tests, native builds, immutable preflight and rollback, installed UI plus human Stop/Resume and normal tool recovery; never use live stop state as a QA fixture.",
       "report": "docs/UNEXPECTED-KILL-SWITCH-INCIDENT-2026-10-17.md"
     }

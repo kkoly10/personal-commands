@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-17T16:06:10.607593-04:00",
+  "branch": "fix/operational-tool-hardening-20261016",
+  "previousInstalledSource": "55df73d15413e0633cd7beec63035cc072573247",
+  "installedSource": "2e4c5317cd92d532f65208b25c0bbeed94ed1c17",
+  "installation": "IMMUTABLE_RELEASE_PREFLIGHT_AND_ROLLOUT_VERIFIED",
+  "tests": {
+    "sourceSuite": {
+      "pass": 420,
+      "fail": 0,
+      "skip": 0
+    },
+    "nativeHelperCompilation": "PASS",
+    "nativeControlCompilationAndSignature": "PASS",
+    "nativeStopTransactionChecks": 17,
+    "releaseRollbackTests": {
+      "pass": 20,
+      "fail": 0
+    },
+    "check": "PASS_175_MODULES",
+    "selfTest": "PASS",
+    "roadmapCheck": "PASS_1169_PRESERVED_FRAGMENTS",
+    "installedManagedTerminalSuite": {
+      "pass": 420,
+      "exitCode": 0,
+      "stopAfter": false
+    },
+    "installedLiveChecklist": {
+      "pass": 13,
+      "fail": 0
+    }
+  },
+  "installedAcceptance": {
+    "health": true,
+    "fullControl": true,
+    "ownerTrustActive": true,
+    "authorizationBasis": "local_user_consent",
+    "killSwitchActive": false,
+    "ownerEmergencyStopActive": false,
+    "safetyHoldActive": false,
+    "toolsListed": 110,
+    "explicitAgentRestart": "PASS_NEW_PID_SAME_SHA_FULL_AND_NO_STOP",
+    "controlUI": "VISIBLE_FULL_CONTROL_ENABLED_RUNNING_STOP_BUTTON_AND_RESUME_BUTTON",
+    "controlProcessPathVerified": true,
+    "terminal": "PASS_THROUGH_CONNECTED_MCP",
+    "filesystem": "PASS_READ_WRITE_SEARCH_COPY_MOVE_TRASH",
+    "git": "PASS_DISPOSABLE_COMMIT_DIFF_BRANCH_AND_UNVERIFIED_PUSH_REFUSAL",
+    "browser": "PASS_CONNECTED_MCP_OPEN_URL_FOCUS_TYPE_CLICK_AND_INDEPENDENT_LOCAL_SERVER_READBACK",
+    "browserExpectedReadback": "pc-repair-browser-ok",
+    "screenCapture": "PASS",
+    "humanStopResumeButtonsLive": "PENDING_OWNER_PHYSICAL_ACTION_NOT_AUTOMATED"
+  },
+  "historicalCause": {
+    "provenDefects": [
+      "live-validation wrote live owner marker",
+      "consent fixtures inherited explicit owner state paths while changing only AGENT_STATE_DIR"
+    ],
+    "currentMarkerBytes": "STOP",
+    "creationLocal": "2026-10-17T13:41:53.760-04:00",
+    "causeAssessment": "Strong timestamp/content/audit correlation with consent fixture; no OS writer-PID proof. Do not claim current marker was live-validation string.",
+    "recovery": "Owner explicitly instructed recovery; exact verified artifact archived, no remote toggle API added"
+  },
+  "fullControlPreferenceSha256BeforeAndAfter": "219eef5f32ad3eb2e368266681ce32a8462ef164a0f36179b03bdb56be70513d",
+  "cleanup": {
+    "fourOwnLiveValidationFoldersMovedToTrash": true,
+    "disposableBrowserTabClosed": true,
+    "disposableHTTPServerStopped": true,
+    "nativeFixturesRemoved": true,
+    "originalMarkerArchived": true,
+    "privateAuditEvidenceKeptLocal": true,
+    "unrelatedMailEvidenceUntouchedAndUntracked": true,
+    "vercelReadOnlyInventory": {
+      "project": "qc-preview",
+      "scopes": [
+        "development",
+        "preview",
+        "production"
+      ],
+      "noFS6NamedQAKeysRemaining": true
+    },
+    "noVercelDeployment": true,
+    "noProductionBusinessDataChanged": true,
+    "noMainMerge": true
+  },
+  "roadmap": {
+    "FS6": "LIVE_PARTIAL",
+    "FS8": "LIVE_PARTIAL",
+    "G2": "OPEN",
+    "FS9": "OPEN",
+    "hundredDistinctTasks": "OPEN",
+    "previousFS6FS8EvidencePreserved": true
+  },
+  "logDigests": {
+    "final-release-suite.log": {
+      "sha256": "97f9af852d3d063c6607bd7c201469d2708a2fa5820765d06b8fd168b266ca9f",
+      "bytes": 37137
+    },
+    "final-native-stop.log": {
+      "sha256": "32c00571597a241b416ab533426408e55daf6a33798ad00266542c79c3c2d9de",
+      "bytes": 636
+    },
+    "final-rollback-tests.log": {
+      "sha256": "a7b44b22cff82a47fc39264ecbbc526c559242f02077eeedc57882213cc478bd",
+      "bytes": 1694
+    },
+    "final-installed-live-validation.log": {
+      "sha256": "cfd7f146a0f9a01b7722807a9b2753ffa2e0a180e390681bb227f896549cb79f",
+      "bytes": 591
+    }
+  },
+  "limits": [
+    "No actual owner Stop/Resume click cycle has been observed yet.",
+    "Native stop/resume/recovery transactions executed only with disposable state.",
+    "No reboot or real upstream provider outage test in this execution."
+  ]
+}
