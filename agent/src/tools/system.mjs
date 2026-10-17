@@ -1,7 +1,7 @@
 import os from 'node:os';
 import fs from 'node:fs/promises';
 import { spawn } from 'node:child_process';
-import { policySummary, killSwitchActive } from '../policy.mjs';
+import { policySummary, killSwitchActive, killSwitchStatus } from '../policy.mjs';
 
 async function listSystemProcesses(limit = 200) {
   const output = await new Promise((resolve, reject) => {
@@ -26,7 +26,10 @@ export function createSystemTools(config, processManager) {
       return { name: config.name, version: config.version, hostname: os.hostname(), platform: process.platform, arch: process.arch, node: process.version, uptimeSeconds: Math.round(os.uptime()), totalMemoryBytes: os.totalmem(), freeMemoryBytes: os.freemem(), cpus: os.cpus().length, home: os.homedir() };
     },
     async health() {
-      return { ok: true, timestamp: new Date().toISOString(), killSwitchActive: await killSwitchActive(config), processSessions: processManager.list().length, mode: config.mode };
+      const killSwitch=await killSwitchStatus(config);
+      return { ok: true, timestamp: new Date().toISOString(),
+        killSwitchActive: killSwitch.active, killSwitch,
+        processSessions: processManager.list().length, mode: config.mode };
     },
     async policyStatus() { return { ...policySummary(config), killSwitchActive: await killSwitchActive(config) }; },
     async processes(args) { return await listSystemProcesses(args.limit); },
