@@ -50,4 +50,15 @@ local authentication, with the credential only in runner memory. This is not
 separate ChatGPT/Claude identity acceptance. The bounded hook and all commits
 belong to a disposable local repository without a remote.
 
+Another adversarial pass found an alias pointing directly into a nested
+worktree folder could miss the physical repository ancestor. Its added test
+failed before the correction. Root discovery now resolves the case-preserving
+physical working directory first. Ten added regressions cover the complete slice.
+
+The first clean-checkout test run preceded native builds and correctly failed
+three native prerequisites, with one skip. Build ordering was corrected; the
+next clean run passed all 450 then-existing tests. That staged candidate was
+not installed because the later nested-alias regression was still being fixed.
+The final candidate must pass all 451 tests before installation.
+
 Candidate installation and installed after-repair comparison remain pending.

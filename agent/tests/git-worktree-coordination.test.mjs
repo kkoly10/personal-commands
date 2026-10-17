@@ -41,6 +41,12 @@ test('linked-worktree aliases resolve the same common metadata and preserve dist
  assert.notDeepEqual(primary,direct);
 }));
 
+test('an alias pointing into a nested worktree directory still finds the real repository root',()=>fixture(async({root,linked})=>{
+ const alias=path.join(root,'nested-alias');await fs.symlink(path.join(linked,'nested'),alias);
+ assert.equal(git(alias,'rev-parse','--show-toplevel'),linked);
+ assert.deepEqual(resourcesForAction('git.add',{sideEffect:true},{cwd:alias}),resourcesForAction('git.add',{sideEffect:true},{cwd:linked}));
+}));
+
 test('relative gitdir and absolute commondir resolve the actual shared repository',()=>fixture(async({main,linked})=>{
  const gitDir=git(linked,'rev-parse','--absolute-git-dir');
  await fs.writeFile(path.join(linked,'.git'),'gitdir: '+path.relative(linked,gitDir)+'\n');

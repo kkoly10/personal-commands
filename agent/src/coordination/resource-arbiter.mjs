@@ -47,7 +47,8 @@ function gitResources(cwd) {
   const root = canonicalPath(cwd);
   if (!root) return [opaqueHost()];
   // Inspect actual case-preserving paths, then canonicalize only lock keys.
-  let candidate = path.resolve(cwd);
+  let candidate;
+  try{candidate=fs.realpathSync.native(cwd);}catch(error){if(error.code!=='ENOENT')return [opaqueHost()];candidate=path.resolve(cwd);}
   while (true) {
     try {
       fs.lstatSync(path.join(candidate, '.git'));
