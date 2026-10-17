@@ -25,6 +25,18 @@ async function assertTarget(args) {
   return current;
 }
 
+export function targetedMenuScript(args,target) {
+  if(!Number.isSafeInteger(target?.pid)||target.pid<=1)throw new AgentError('Exact menu process is required.','APP_PID_REQUIRED');
+  const menu=appleQuote(args.menu),item=appleQuote(args.item);
+  const select=args.subitem
+    ? `tell menu item "${item}"\ntell menu 1\nclick menu item "${appleQuote(args.subitem)}"\nend tell\nend tell`
+    : `click menu item "${item}"`;
+  const windowCheck=args.expectedWindow
+    ? `if not (name of front window contains "${appleQuote(args.expectedWindow)}") then error "Menu window changed"\n`
+    : '';
+  return `tell application "System Events"\nset chosen to first application process whose unix id is ${target.pid}\nif not frontmost of chosen then error "Menu process changed"\ntell chosen\n${windowCheck}tell menu bar 1\ntell menu bar item "${menu}"\ntell menu "${menu}"\n${select}\nend tell\nend tell\nend tell\nend tell\nend tell`;
+}
+
 export function createMacTools(config) {
   function requireMac() {
     if (process.platform !== 'darwin') throw new AgentError('This tool currently requires macOS.', 'MACOS_REQUIRED');
@@ -228,14 +240,8 @@ export function createMacTools(config) {
 
   async function menuClick(args) {
     requireMac();
-    await assertTarget(args);
-    const app = appleQuote(args.expectedApp);
-    const menu = appleQuote(args.menu);
-    const item = appleQuote(args.item);
-    const subitem = args.subitem ? appleQuote(args.subitem) : '';
-    const script = args.subitem
-      ? `tell application "System Events"\ntell application process "${app}"\ntell menu bar 1\ntell menu bar item "${menu}"\ntell menu "${menu}"\ntell menu item "${item}"\ntell menu 1\nclick menu item "${subitem}"\nend tell\nend tell\nend tell\nend tell\nend tell\nend tell`
-      : `tell application "System Events"\ntell application process "${app}"\ntell menu bar 1\ntell menu bar item "${menu}"\ntell menu "${menu}"\nclick menu item "${item}"\nend tell\nend tell\nend tell\nend tell\nend tell`;
+    const target=await assertTarget(args);
+    const script=targetedMenuScript(args,target);
     await osascript(script);
     return { clicked: true, menu: args.menu, item: args.item, subitem: args.subitem ?? null, target: await frontmost() };
   }

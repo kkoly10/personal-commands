@@ -61,6 +61,17 @@ import {diagnoseApplication,assertRecoverableApplication,parseMacProcessTable} f
 import {recommendedNodeHeapLimitMb,prepareManagedProcessEnvironment} from '../src/process-resource-policy.mjs';
 import {ProcessManager} from '../src/process-manager.mjs';
 import {AgentRuntime} from '../src/runtime.mjs';
+import {targetedMenuScript} from '../src/tools/mac.mjs';
+
+test('menu actions bind the verified front PID and recheck focus instead of selecting another same-name app',()=>{
+ const script=targetedMenuScript({expectedApp:'Google Chrome',expectedWindow:'QA "window"',menu:'View',item:'Reload This Page'},{pid:73686});
+ assert.match(script,/first application process whose unix id is 73686/);
+ assert.match(script,/if not frontmost of chosen then error/);
+ assert.match(script,/name of front window contains "QA \\"window\\""/);
+ assert.doesNotMatch(script,/application process "Google Chrome"/);
+ assert.match(targetedMenuScript({menu:'History',item:'Recent',subitem:'QA'},{pid:73686}),/tell menu item "Recent"\ntell menu 1\nclick menu item "QA"/);
+ assert.throws(()=>targetedMenuScript({menu:'View',item:'Reload'},{pid:1}),e=>e.code==='APP_PID_REQUIRED');
+});
 
 test('app diagnostic targets only the exact main app and detects SIGSTOP/T', () => {
   const ps=[
