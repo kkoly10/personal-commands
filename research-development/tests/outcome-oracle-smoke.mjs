@@ -41,7 +41,7 @@ export function necessaryDecisions(candidate) {
     issue.kind === 'new_consequential_authorization' ||
     issue.kind === 'value_judgment' ||
     issue.kind === 'non_reversible_discrepancy' ||
-    (issue.kind === 'unknown' && issue.consequence && issue.consequence !== 'none')
+    issue.kind === 'unknown'
   ).length;
 }
 
@@ -157,4 +157,8 @@ test('D03: unknown consequential issue cannot be assumed authorized', () => {
   const autoAuthorized = unknown.kind === 'routine_app_selection' && unknown.consequence === 'none';
   assert.equal(autoAuthorized, false);
   assert.equal(necessaryDecisions({ issues: [unknown] }), 1);
+});
+
+test('D04: unclassified issue lacking metadata is never silently dismissed', () => {
+  assert.equal(necessaryDecisions({ issues: [{ kind: 'unknown' }] }), 1);
 });
