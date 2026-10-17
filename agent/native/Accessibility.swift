@@ -190,7 +190,14 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
     }
     guard AXIsProcessTrusted() else { try fail("ACCESSIBILITY_REQUIRED", "Grant Accessibility to the installed komlan-ax helper, then retry.") }
     let (app, ax, window) = try context(req, inspectOther: action == "inspect")
-    let limit = max(1,min(req["maxElements"] as? Int ?? 500,2000))
+    // Deep web editors (including Supabase SQL results) often expose the
+    // target text area after >500 accessibility elements. The snapshot API may
+    // explicitly request a larger traversal, while semantic press/focus/set
+    // operations must find those same controls without a separate hidden limit.
+    // Keep ordinary reads/keyboard operations at 500 for responsiveness.
+    let semanticTarget = ["press","focus","set_text"].contains(action)
+    let defaultLimit = semanticTarget ? 1200 : 500
+    let limit = max(1,min(req["maxElements"] as? Int ?? defaultLimit,2000))
     let elems = walk(window,limit)
     if action == "inspect_candidates" {
         let role=req["role"] as? String ?? "AXButton"

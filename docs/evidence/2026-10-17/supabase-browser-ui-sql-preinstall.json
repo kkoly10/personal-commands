@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-17",
+  "objective": "Qualify Supabase Studio SQL Editor as an independent browser fallback through the installed Personal Commands Mac MCP tools, not via Supabase CLI",
+  "agentSourceBeforeFix": "c0cba424fbfcc21560f3842c52c1c0b71ff7a165",
+  "browser": "Google Chrome",
+  "site": "https://supabase.com/dashboard",
+  "project": {
+    "name": "rental-software",
+    "ref": "gotyqamdmjxadntkvhkk",
+    "environment": "PRODUCTION",
+    "organization": "couranrllc"
+  },
+  "path": [
+    "Personal Commands browser.open_url",
+    "Personal Commands ui.snapshot",
+    "Personal Commands ui.click_element on exact organization/project/SQL Editor",
+    "Personal Commands ui.set_text",
+    "Independent ui.snapshot includeValues matching SQL exactly",
+    "Personal Commands ui.click_element Run",
+    "Independent ui.snapshot result-table readback"
+  ],
+  "observed": {
+    "authentication": "Existing Chrome session reached Supabase organizations without login",
+    "organization": "Browser showed 3 organizations, 9 projects in total; connected Supabase MCP inventory matches couranrllc org's 4 projects",
+    "readOnlyQuery": "select 'pc_browser_qa_20261017'::text as qa_marker, 7*6 as answer, current_database()::text as database_name;",
+    "result": {
+      "qa_marker": "pc_browser_qa_20261017",
+      "answer": 42,
+      "database_name": "postgres"
+    },
+    "sideEffects": "Only a new SQL Editor draft/tab; no production schema/data changes"
+  },
+  "adversarialFailure": {
+    "step": "Repeat ui.set_text with a different harmless SELECT after the first result",
+    "errorCode": "CONTROL_MISSING",
+    "observedEditorIndexAfterResult": 504,
+    "nativeDefaultActionScanLimitBeforeFix": 500,
+    "independentSnapshotWithExpandedLimit": "Editor content AXTextArea remained present and held original query; second query was not executed",
+    "rootCause": "The native helper accepted maxElements for snapshots but no explicit maxElements for semantic actions, which defaulted to 500. SQL Editor's editor shifted beyond this limit after a result grid rendered.",
+    "sourceCorrection": "Semantic press, focus and set_text actions now search up to 1200 elements; ordinary snapshots/reads and keyboard operations remain at default 500; hard bound remains 2000.",
+    "nativeBuild": "Ad-hoc local Swift helper compiled and native-build manifest updated",
+    "regression": {
+      "newContractTests": 2,
+      "pass": 2,
+      "fullAgentTests": 405,
+      "fullAgentPass": 405
+    },
+    "installedReleaseAcceptance": "PENDING"
+  },
+  "securityAndPreservation": {
+    "noServiceSecretsRead": true,
+    "noProductionWrites": true,
+    "noMFAChallengeBypassed": true,
+    "noTunnelOrFullControlChange": true,
+    "originalChromeTabsPreserved": true
+  },
+  "remaining": [
+    "Validate corrected native helper through staged immutable release, isolated preflight, rollback tests and actual installed Mac connector",
+    "Run second read-only SQL query, intentionally invalid SQL with error readback, and successful recovery; independently cross-check project via Supabase MCP",
+    "Clean only QA SQL Editor draft if safe and identifiable; preserve other SQL snippets",
+    "Verify browser original tabs and installed agent health; push branch and verify remote SHA"
+  ]
+}
