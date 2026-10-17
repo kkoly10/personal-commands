@@ -32,8 +32,34 @@ export function classifyCommand(command) {
   return { level: 'normal', reason: 'no elevated risk pattern detected' };
 }
 
+// A marker or unreadable emergency-stop state always fails closed. The
+// diagnostic is read-only and never authorizes an AI to clear the stop.
+export async function killSwitchStatus(config) {
+  try {
+    const marker = await fs.lstat(config.killSwitchFile);
+    const markerType = marker.isSymbolicLink() ? 'symlink' :
+      marker.isFile() ? 'regular_file' : 'other';
+    let reason = 'MARKER_PRESENT';
+    // Historical live-validation code wrote this exact dummy marker to the
+    // REAL owner state directory. Recognize it for diagnosis, but NEVER ignore it.
+    if (marker.isFile() && marker.size === 'live-validation'.length) {
+      try {
+        if (await fs.readFile(config.killSwitchFile,'utf8') === 'live-validation')
+          reason = 'LEGACY_LIVE_VALIDATION_MARKER';
+      } catch {
+        // Do not change the active-stop decision if marker contents are unreadable.
+      }
+    }
+    return {active:true,reason,markerType,modifiedAt:marker.mtime.toISOString()};
+  } catch(error) {
+    if(error?.code==='ENOENT')return {active:false,reason:'MARKER_ABSENT'};
+    const errorCode=['EACCES','EPERM','EIO','ELOOP','ENOTDIR'].includes(error?.code)
+      ? error.code : 'UNKNOWN';
+    return {active:true,reason:'MARKER_STATE_UNREADABLE',errorCode};
+  }
+}
 export async function killSwitchActive(config) {
-  try { await fs.access(config.killSwitchFile); return true; } catch(error) { return error.code!=='ENOENT'; }
+  return (await killSwitchStatus(config)).active;
 }
 
 // A local-only privacy stop blocks reads as well as writes, on every transport.
