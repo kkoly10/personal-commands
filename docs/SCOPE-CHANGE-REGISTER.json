@@ -243,6 +243,21 @@
         "physicalPhoneRebootAndSoak": "OPEN",
         "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
       }
+    },
+    {
+      "id": "SCOPE-014",
+      "title": "Shared worktree metadata and queued target revalidation",
+      "origin": "October 17 owner deferred G2 and requested other roadmap tasks",
+      "reason": "Prevent competing Git operations in linked worktrees from racing shared metadata while independent work remains parallel",
+      "workstreams": [
+        "MULTI-02",
+        "MULTI-03"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
+      "acceptance": "Failing regressions, actual installed MCP before/after serialization, unrelated progress, retarget denial, native build, immutable preflight and cleanup",
+      "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
+      "latestEvidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json"
     }
   ]
 }

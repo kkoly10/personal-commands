@@ -1,5 +1,8 @@
 # Personal Commands — Multi-Client & AI-Independent Runtime
 
+> **Latest October 17 slice:** [Installed worktree coordination](G3-CONCURRENCY-CONTINUATION-2026-10-17.md) adds live shared-metadata and retarget checks. Historical prototype status below is preserved; actual distinct-provider identities and complete G3 acceptance remain open. G2 is owner-deferred.
+
+
 > **Roadmap authority — 2026-10-15:** Follow-up audit reproduced 126 passes plus one native-helper skip with all tunnel tests included; known integration gaps and new bugs remain in the quality register. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
 
 Date: 2026-10-15

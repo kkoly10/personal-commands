@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-17T23:30:51.864Z",
+  "status": "INSTALLED_WORKTREE_AND_RETARGET_SLICE_PASS_G3_OPEN_G2_DEFERRED",
+  "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
+  "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+  "previousInstalledSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+  "installedRelease": {
+    "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "treeDigest": "2a5dc28e157218063079400f9e567e86a66ab098955d0e0e94c9f44cc6f9fe46",
+    "createdAt": "2026-10-17T23:27:09.652Z"
+  },
+  "sourceFilesSha256": {
+    "agent/src/coordination/resource-arbiter.mjs": "652a8d73b6dcc9f4958a915505c2763f0d3953af54ece875a0a7c713a1669d5e",
+    "agent/src/runtime.mjs": "d4c2ddcbc04087fffc731ef0f8a624c4c9d1e47efc5224f87949fcdab207daf7",
+    "agent/tests/git-worktree-coordination.test.mjs": "b9f6d127bd57cb3799797342a6dd421ed7b71a809e688e379a3baf51acaf8ad4"
+  },
+  "candidateVerification": {
+    "at": "2026-10-17T23:27:10.413Z",
+    "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "release": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "ok": true,
+    "results": [
+      {
+        "name": "dependencies",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 648
+      },
+      {
+        "name": "native-helper",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 3329
+      },
+      {
+        "name": "native-control",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 2313
+      },
+      {
+        "name": "tests",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 5310,
+        "pass": 451,
+        "fail": 0,
+        "skipped": 0
+      },
+      {
+        "name": "syntax",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 6886,
+        "summary": "check ok: 200 JavaScript modules; dependencies exactly pinned"
+      },
+      {
+        "name": "roadmap",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 162
+      },
+      {
+        "name": "native-stop-isolated",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 731,
+        "nativeChecks": 17
+      },
+      {
+        "name": "stage",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 1139,
+        "summary": "{\"ok\":true,\"phase\":\"staged\",\"releaseRoot\":\"/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/d2f1d6841da682151043bd70a1f48e8b0ff38e96\",\"sourceCommit\":\"d2f1d6841da682151043bd70a1f48e8b0ff38e96\",\"treeDigest\":\"2a5dc28e157218063079400f9e567e86a66ab098955d0e0e94c9f44cc6f9fe46\",\"createdAt\":\"2026-10-17T23:27:09.652Z\",\"fileCount\":1728,\"serviceChanged\":false,\"ownerEnabled\":false}"
+      },
+      {
+        "name": "preflight",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 391,
+        "summary": "{\"schemaVersion\":1,\"at\":\"2026-10-17T23:27:10.402Z\",\"ok\":true,\"sourceCommit\":\"d2f1d6841da682151043bd70a1f48e8b0ff38e96\",\"checks\":{\"releaseIntegrity\":true,\"existingJournalCompatible\":true,\"isolatedRuntimeHealthy\":true,\"disposableFilesystem\":true,\"nodeExecution\":true,\"unenrolledShellDenied\":true,\"localControlBuilt\":true,\"restrictedByDefault\":true},\"localControlStatus\":{\"enabled\":false,\"mode\":\"restricted\",\"reasonCode\":\"LOCAL_CONTROL_NOT_SELECTED\"},\"liveServiceChanged\":false,\"realCloudOperations\":0}"
+      }
+    ]
+  },
+  "rollout": {
+    "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "at": "2026-10-17T23:27:20.967Z",
+    "phase": "verified",
+    "result": {
+      "ok": true,
+      "mode": "full",
+      "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+      "ownerTrustActive": true,
+      "desktopShortcut": "updated",
+      "legacyShortcut": "already_absent"
+    },
+    "history": [
+      {
+        "at": "2026-10-17T23:27:18.480Z",
+        "phase": "applying"
+      },
+      {
+        "at": "2026-10-17T23:27:20.967Z",
+        "phase": "verified",
+        "result": {
+          "ok": true,
+          "mode": "full",
+          "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+          "ownerTrustActive": true,
+          "desktopShortcut": "updated",
+          "legacyShortcut": "already_absent"
+        }
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-10-17T23:24:49.850Z",
+    "phase": "before",
+    "release": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+    "started": 1792279486590,
+    "hookStarted": 1792279486769,
+    "hookEnded": 1792279489772,
+    "competingStarted": 1792279486790,
+    "competingFinished": 1792279486938,
+    "commitFinished": 1792279489849,
+    "overlapped": true,
+    "commitExit": 0,
+    "addExit": 0,
+    "transport": "two concurrent authenticated loopback MCP requests to actual installed server",
+    "distinctProviderIdentities": false,
+    "credentialsReturned": false
+  },
+  "after": {
+    "at": "2026-10-17T23:27:31.064Z",
+    "phase": "after",
+    "release": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "started": 1792279647645,
+    "hookStarted": 1792279647822,
+    "hookEnded": 1792279650825,
+    "competingStarted": 1792279647823,
+    "competingFinished": 1792279651063,
+    "commitFinished": 1792279650913,
+    "overlapped": false,
+    "commitExit": 0,
+    "addExit": 0,
+    "transport": "two concurrent authenticated loopback MCP requests to actual installed server",
+    "distinctProviderIdentities": false,
+    "credentialsReturned": false
+  },
+  "adversarial": {
+    "at": "2026-10-17T23:28:45.392Z",
+    "ok": true,
+    "release": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "independentGitAndFileCompletedBeforeHookEnd": true,
+    "independentHeadroomMs": 2797,
+    "queuedRetargetError": "ACTION_RESOURCE_CHANGED",
+    "refusedFileAbsentFromIndex": true,
+    "originalPointerRestored": true,
+    "distinctProviderIdentities": false,
+    "credentialsReturned": false
+  },
+  "observations": {
+    "health": {
+      "ok": true,
+      "timestamp": "2026-10-17T23:29:15.184Z",
+      "killSwitchActive": false,
+      "ownerEmergencyStopActive": false,
+      "safetyHoldActive": false,
+      "killSwitch": {
+        "active": false,
+        "ownerEmergencyStopActive": false,
+        "safetyHoldActive": false,
+        "reason": "MARKER_ABSENT"
+      },
+      "processSessions": 32,
+      "mode": "full",
+      "configuredMode": "developer",
+      "policyProfile": "personal_trusted_owner",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "release": {
+        "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+        "treeDigest": "2a5dc28e157218063079400f9e567e86a66ab098955d0e0e94c9f44cc6f9fe46",
+        "createdAt": "2026-10-17T23:27:09.652Z"
+      },
+      "processId": 28068
+    },
+    "ui": {
+      "app": "Personal Commands Control",
+      "pid": 28273,
+      "window": "Personal Commands — Control",
+      "elements": [
+        {
+          "name": "Personal Commands",
+          "role": "AXStaticText",
+          "enabled": true
+        },
+        {
+          "name": "Choose what Personal Commands may do on this Mac. You can change your selection at any time.",
+          "role": "AXStaticText",
+          "enabled": true
+        },
+        {
+          "name": "Full Control is enabled.",
+          "role": "AXStaticText",
+          "enabled": true
+        },
+        {
+          "name": "Your verified GitHub development branches work from your phone. This optional Mac action is a fallback for other remote targets; protected actions remain guarded.",
+          "role": "AXStaticText",
+          "enabled": true
+        },
+        {
+          "name": "Full Control lets connected AI tools read and change files, run commands, use approved apps, send email and modify cloud resources with your macOS account permissions. It is not a sandbox. Only enable it if you trust the connected AI and the instructions it receives.",
+          "role": "AXStaticText",
+          "enabled": true
+        },
+        {
+          "name": "Private Human, the emergency stop and macOS privacy permissions continue to apply. High-risk actions and provider-owned verification may still require your involvement.",
+          "role": "AXStaticText",
+          "enabled": true
+        },
+        {
+          "name": "Emergency stop",
+          "role": "AXStaticText",
+          "enabled": true
+        },
+        {
+          "name": "Running — no local emergency stop or abnormal safety hold.",
+          "role": "AXStaticText",
+          "enabled": true
+        },
+        {
+          "name": "Stop AI, automation and remote tools",
+          "role": "AXButton",
+          "enabled": true
+        },
+        {
+          "name": "Resume tools…",
+          "role": "AXButton",
+          "enabled": false
+        },
+        {
+          "name": "No certificate, developer account, weekly renewal or repeated password is required. This setting stays until you change it.",
+          "role": "AXStaticText",
+          "enabled": true
+        },
+        {
+          "name": "Personal Commands — Control",
+          "role": "AXStaticText",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  "cleanup": {
+    "at": "2026-10-17T23:29:47.298Z",
+    "ok": true,
+    "qaRepositoriesRemoved": true,
+    "qaHookRemoved": true,
+    "temporaryBuildWorktreeRemoved": true,
+    "uninstalledSupersededCandidateRemoved": "ee5d6ecbd21f0e14fac22c2f37dd96a7ad110ac0",
+    "previousWorkingReleasePreserved": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+    "installedReleasePreserved": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "privateLogsAndEvidenceRetained": true,
+    "noRunningQaSessions": true
+  },
+  "failingBefore": {
+    "correctedProductBaseline": {
+      "pass": 1,
+      "fail": 4
+    },
+    "queuedPointerAndTaskStepRetarget": {
+      "reproduced": true
+    },
+    "nestedAlias": {
+      "reproduced": true
+    }
+  },
+  "harnessCorrections": [
+    {
+      "case": "relative-path setup",
+      "detail": "Canonicalized /var versus /private/var before recording product baseline"
+    },
+    {
+      "case": "fresh checkout native prerequisites",
+      "pass": 446,
+      "fail": 3,
+      "skipped": 1,
+      "correction": "Built native helper and Control before rerunning full suite; final 451/0/0"
+    },
+    {
+      "case": "connector concurrency attempt",
+      "detail": "Serialized upstream; not counted as actual overlap or separate-provider proof"
+    },
+    {
+      "case": "log filter",
+      "detail": "rg absent from service PATH; read captured output with coding tools"
+    },
+    {
+      "case": "cleanup",
+      "detail": "Unborn independent QA repository had no HEAD; corrected bookkeeping before any deletion"
+    }
+  ],
+  "tests": {
+    "agentPass": 451,
+    "agentFail": 0,
+    "agentSkip": 0,
+    "addedRegressions": 10,
+    "nativeTransactions": 17,
+    "syntaxModules": 200,
+    "nativeHelperBuild": true,
+    "nativeControlBuildAndSignature": true,
+    "installedPreflight": true,
+    "rollbackRegressionSuiteIncluded": true
+  },
+  "boundaries": {
+    "g2": "DEFERRED_BY_OWNER",
+    "fs9": "ACCEPTED_REPRESENTATIVE_WORKFLOW",
+    "g3": "OPEN_PARTIAL",
+    "distinctChatGPTClaudeIdentities": false,
+    "taskOriginAccountAndInodeSnapshotsComplete": false,
+    "rawHostShellIsSandboxed": false,
+    "liveHumanStopClicked": false,
+    "macRebooted": false,
+    "productionDataChanged": false,
+    "cloudDeploymentCreated": false,
+    "mainMerged": false,
+    "newAuthenticationCeremony": false,
+    "distinctTasksAddedToCatalog": 0
+  },
+  "preserved": {
+    "fullControlSha256": "219eef5f32ad3eb2e368266681ce32a8462ef164a0f36179b03bdb56be70513d",
+    "unrelatedMailSha256": "c5a382ecf6ff3f2a40d25eb2a47805cf58b2384ef948fd11a45b254f4f6d28ef",
+    "previousWorkingRelease": true,
+    "privacyAndStopState": true
+  },
+  "remaining": [
+    "Actual distinct transport-derived provider identities and revocation",
+    "Complete task app/window/origin/account/repository snapshots",
+    "Durable job recovery and no-AI workflow acceptance",
+    "All owner-deferred G2 checks remain open"
+  ],
+  "finalRoadmapCheck": {
+    "ok": true,
+    "workstreams": 61,
+    "gates": 8,
+    "preservedFragments": 1169,
+    "mcpTools": 110,
+    "linksChecked": 85
+  },
+  "finalSourceSuite": {
+    "pass": 451,
+    "fail": 0,
+    "skipped": 0
+  }
+}

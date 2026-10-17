@@ -96,7 +96,17 @@
       "title": "Safe concurrency and AI-independent personal workflows",
       "order": 3,
       "exit": "Authenticated actual clients, task/process-lifetime leases, durable jobs, human-vs-AI routing and no-AI workflow execution pass real integration tests. Minimum collision guards precede any concurrent live use.",
-      "currentExecutionPriority": "NEXT_NON_G2_ROADMAP_WORK"
+      "currentExecutionPriority": "NEXT_NON_G2_ROADMAP_WORK",
+      "latestWorktreeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
+        "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+        "installedSource": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+        "agentTests": 451,
+        "addedRegressions": 10,
+        "installedConcurrentLoopbackMcp": true,
+        "actualDifferentProviderIdentities": false
+      }
     },
     {
       "id": "G4",
@@ -1582,7 +1592,7 @@
       "title": "Task-wide leases and resource snapshots",
       "gate": "G3",
       "implementation": "PARTIAL",
-      "verification": "INTEGRATION_GAP",
+      "verification": "LIVE_PARTIAL",
       "origin": "expanded",
       "findings": [
         "F07"
@@ -1592,12 +1602,13 @@
       ],
       "acceptance": "Hold or revalidate app/window/origin/account/repo throughout multi-step tasks; separate worktrees and shared Git metadata/ref conflict handling; avoid global queue for unrelated tasks.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json",
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json"
       ],
-      "existingLiveEvidence": "No live completion claim.",
+      "existingLiveEvidence": "Installed shared-worktree metadata coordination, queued target refusal and task-step revalidation; complete origin/account snapshots and actual distinct-provider acceptance remain open.",
       "architectureContracts": [
         "C1",
         "C2",
@@ -1611,6 +1622,19 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json"
+      ],
+      "latestWorktreeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
+        "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+        "installedSource": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+        "agentTests": 451,
+        "addedRegressions": 10,
+        "installedConcurrentLoopbackMcp": true,
+        "actualDifferentProviderIdentities": false
       }
     },
     {
@@ -2826,21 +2850,21 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
-    "treeDigest": "719ec8b7b6acc07faa5aebeb295864e8e48fa207599d1ade0bc93a5262e14cac",
+    "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "treeDigest": "2a5dc28e157218063079400f9e567e86a66ab098955d0e0e94c9f44cc6f9fe46",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "LIVE_VERIFIED_NORMAL_OPERATIONS_HUMAN_BUTTON_CHECK_DEFERRED_BY_OWNER",
-    "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
-    "sourceTestSuitePassing": 441
+    "installation": "INSTALLED_G3_WORKTREE_SLICE_VERIFIED_HUMAN_STOP_CHECK_DEFERRED",
+    "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+    "sourceTestSuitePassing": 451
   },
   "currentQaWorktree": {
     "branch": "fix/operational-tool-hardening-20261016",
-    "status": "FS9_ACCEPTED_G2_DEVICE_AND_RELIABILITY_SCOPES_OPEN",
-    "sourceCommit": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
-    "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
-    "sourceCommitAsOf": "Validated benchmark implementation commit; following documentary commit records these postconditions"
+    "status": "G3_WORKTREE_SLICE_INSTALLED_G2_DEFERRED_BY_OWNER",
+    "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+    "sourceCommitAsOf": "Executable candidate; following documentary commit records installed acceptance"
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
@@ -2946,6 +2970,16 @@
       "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
       "physicalPhoneRebootAndSoak": "OPEN",
       "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+    },
+    "latestG3WorktreeAcceptance": {
+      "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
+      "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
+      "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+      "installedSource": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+      "agentTests": 451,
+      "addedRegressions": 10,
+      "installedConcurrentLoopbackMcp": true,
+      "actualDifferentProviderIdentities": false
     }
   },
   "latestSerialAdversarialReview": "docs/evidence/2026-10-16/serial-adversarial-review.json",
@@ -3060,5 +3094,15 @@
     "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
     "physicalPhoneRebootAndSoak": "OPEN",
     "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+  },
+  "latestG3WorktreeAcceptance": {
+    "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
+    "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
+    "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+    "installedSource": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "agentTests": 451,
+    "addedRegressions": 10,
+    "installedConcurrentLoopbackMcp": true,
+    "actualDifferentProviderIdentities": false
   }
 }
