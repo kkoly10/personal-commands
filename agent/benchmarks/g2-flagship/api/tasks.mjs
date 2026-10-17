@@ -17,10 +17,16 @@ export function getPool(){
  return pool;
 }
 export async function readBody(req){
- if(req.body!==undefined){
-  const encoded=Buffer.isBuffer(req.body)?req.body.toString('utf8'):typeof req.body==='string'?req.body:JSON.stringify(req.body);
+ let body;
+ try{body=req.body;}catch(error){
+  if(error.statusCode===400)throw new SyntaxError('INVALID_JSON');
+  if(error.statusCode===413)throw Error('BODY_TOO_LARGE');
+  throw error;
+ }
+ if(body!==undefined){
+  const encoded=Buffer.isBuffer(body)?body.toString('utf8'):typeof body==='string'?body:JSON.stringify(body);
   if(Buffer.byteLength(encoded)>8192)throw Error('BODY_TOO_LARGE');
-  return typeof req.body==='string'||Buffer.isBuffer(req.body)?JSON.parse(encoded):req.body;
+  return typeof body==='string'||Buffer.isBuffer(body)?JSON.parse(encoded):body;
  }
  const parts=[];let bytes=0;
  for await(const chunk of req){const b=Buffer.isBuffer(chunk)?chunk:Buffer.from(chunk);bytes+=b.length;if(bytes>8192)throw Error('BODY_TOO_LARGE');parts.push(b);}

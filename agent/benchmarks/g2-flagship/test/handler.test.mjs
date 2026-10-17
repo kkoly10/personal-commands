@@ -47,3 +47,16 @@ test('UTF-8 split across request chunks preserves the exact Unicode task',async(
  const h=createHandler({db:()=>({query:async(sql,args)=>({rows:[{id:'qa',title:args[0],done:false}]})})});
  await h(req,{setHeader(){},end(text){result=JSON.parse(text)}});assert.equal(result.title,title);
 });
+test('platform body getter errors preserve 400/413 without exposing parser data',async()=>{
+ let calls=0;const h=createHandler({db:()=>{calls++;throw Error('unexpected')}});
+ for(const statusCode of [400,413]){
+  const req=Readable.from([]);req.method='POST';Object.defineProperty(req,'body',{get(){throw Object.assign(Error('untrusted parser detail'),{statusCode})}});
+  let status,value;await h(req,{set statusCode(v){status=v},setHeader(){},end(v){value=JSON.parse(v)}});
+  assert.equal(status,statusCode);assert.deepEqual(value,{error:statusCode===400?'INVALID_JSON':'BODY_TOO_LARGE'});
+ }
+ assert.equal(calls,0);
+});
+test('a database error with a 400 status is still a generic backend failure',async()=>{
+ const h=createHandler({db:()=>{throw Object.assign(Error('private database detail'),{statusCode:400})}});
+ const r=await invoke(h,'GET');assert.equal(r.status,503);assert.deepEqual(r.value,{error:'QA_DATABASE_UNAVAILABLE'});
+});

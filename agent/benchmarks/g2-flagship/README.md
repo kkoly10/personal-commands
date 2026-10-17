@@ -10,7 +10,7 @@ when absent or on the wrong target and never opens an unexpected Keychain prompt
 No credentials belong in Git, logs, screenshots, command arguments or browser
 code. The server exports only synthetic task data and a dummy-canary digest.
 
-The current app has 23 API/browser-runtime/lifecycle regressions, including malformed
+The current app has 28 API/browser-runtime/lifecycle/target-guard regressions, including malformed
 payloads, strict UUID types, bounded platform-parsed bodies, concurrent/replayed
 submissions and a pending request surviving page reload. Pending synthetic form
 state is kept in tab-local sessionStorage; it never auto-submits on page load.
@@ -55,10 +55,25 @@ The opt-in HTTP test uses only synthetic QA rows. Independently verify its row
 counts, then stop the app before exact schema/table/role cleanup. Do not run
 destructive lifecycle tests against business tables or the live emergency stop.
 
-A preview needs separate owner authorization because an earlier instruction
-prohibited Vercel deployments. Exact intended target: `qc-preview`, project
+The owner explicitly authorized the temporary protected Preview on October 17.
+Exact target: `qc-preview`, project
 `prj_PRNuWFLH0k8KE63m9D8HAAQ6JR02`, owner team `komlan-kouhikos-projects`,
-Preview only, no main merge or production-domain assignment. Its QA database
-URL must be a sensitive, branch-scoped Preview variable. Delete deployment,
-variables, QA schema and disposable role after acceptance; verify absence and
-the unchanged migration count. Do not rerun setup against an existing QA area.
+Preview only, no main merge or production-domain assignment. The attempted
+branch-scoped write-only Secret was rejected because this isolated QA branch
+was absent from the project's connected repository. The actual acceptance used
+single-deployment encrypted runtime variables. Values reached the CLI through
+its child environment; only variable names appeared in arguments. This does
+not prove runtime consumption of a project-level write-only Secret.
+
+The dated `preview-create`, `preview-check`, `preview-finish` and
+`preview-database-cleanup` fixtures require explicit flags and exact target,
+source/journal and owned-resource checks. They are evidence/reproduction scripts
+for this specific run, not a general installer or CI job. They never run during
+`npm test`. Do not rerun their lifecycle against an existing or reused QA area.
+The final Preview, Development canary, automation access token, schema and role
+were removed and independently checked. See
+[the Preview acceptance report](../../../docs/G2-PREVIEW-QA-2026-10-17.md).
+
+Native `vercel curl` can create an automation protection-bypass token. Keep
+deployment protection enabled, track any token created for QA, revoke only that
+owned token after checks, and do not invoke that command again after revocation.
