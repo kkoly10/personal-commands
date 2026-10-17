@@ -28,7 +28,8 @@ export function createSystemTools(config, processManager) {
     async health() {
       const killSwitch=await killSwitchStatus(config);
       return { ok: true, timestamp: new Date().toISOString(),
-        killSwitchActive: killSwitch.active, killSwitch,
+        killSwitchActive: killSwitch.active, ownerEmergencyStopActive: killSwitch.ownerEmergencyStopActive,
+        safetyHoldActive: killSwitch.safetyHoldActive, killSwitch,
         processSessions: processManager.list().length, mode: config.mode };
     },
     async policyStatus() { return { ...policySummary(config), killSwitchActive: await killSwitchActive(config) }; },
