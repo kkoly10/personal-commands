@@ -32,7 +32,8 @@
     "October 16 later audio/browser/FaceTime/Mail tests documented separately in operational-hardening-round.json; the initial 104-call count is intentionally not inflated by fixture tests.",
     "Later 349-test release b15bef4 and its live checks are separate from the historical 104-call matrix denominator; see operational-postinstall-verified.json.",
     "October 16 tool refresh resolved four static discovery gaps; the original 104-call historical sample remains unchanged and later positive probes are recorded separately.",
-    "Four Messages tools added after baseline; source self iMessage delivered, but connected plugin tool qualification requires installed Refresh tools."
+    "Four Messages tools added after baseline; source self iMessage delivered, but connected plugin tool qualification requires installed Refresh tools.",
+    "October 16 later acceptance: verified TikTok real sign-out/sign-in, secure field targeting, four Messages tools including actual self-delivery and cold-start window readiness. Historical probe denominator remains unchanged."
   ],
   "tools": [
     {
@@ -1113,11 +1114,12 @@
     },
     {
       "tool": "messages.open",
-      "status": "SOURCE_FIX_TESTED_REAL_PLUGIN_RETEST_PENDING",
+      "status": "LIVE_PASS",
       "evidence": [
         "agent/tests/messages-operational.test.mjs",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
-        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
       ],
       "evidenceStrength": "SOURCE_TEST",
       "workstreams": [
@@ -1126,7 +1128,9 @@
         "FS-8"
       ],
       "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result",
-      "adversarialNote": "Connected tool first returned WINDOW_MISSING during macOS window startup, though actual Messages opened. Bounded startup wait source-tested; installed retest required."
+      "adversarialNote": "Initial false WINDOW_MISSING fixed by readiness polling. Quit/reopen from Chrome verified windowReady and recoveredAfterPoll.",
+      "latestAdversarialEvidenceStrength": "INDEPENDENT_REAL_MAC_POSTCONDITION",
+      "latestInstalledSourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad"
     },
     {
       "tool": "messages.prepare",
@@ -1134,7 +1138,8 @@
       "evidence": [
         "agent/tests/messages-operational.test.mjs",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
-        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
       ],
       "evidenceStrength": "REAL_MAC_SOURCE_ACTION_AND_UNIT_TESTS",
       "workstreams": [
@@ -1143,7 +1148,8 @@
         "FS-8"
       ],
       "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result",
-      "latestAdversarialEvidenceStrength": "Messages send independently showed own-address iMessage outgoing bubble and Delivered; status eventually showed window ready."
+      "latestAdversarialEvidenceStrength": "INDEPENDENT_REAL_MAC_POSTCONDITION",
+      "latestInstalledSourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad"
     },
     {
       "tool": "messages.send",
@@ -1151,7 +1157,8 @@
       "evidence": [
         "agent/tests/messages-operational.test.mjs",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
-        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
       ],
       "evidenceStrength": "REAL_MAC_SOURCE_ACTION_AND_UNIT_TESTS",
       "workstreams": [
@@ -1160,7 +1167,8 @@
         "FS-8"
       ],
       "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result",
-      "latestAdversarialEvidenceStrength": "Messages send independently showed own-address iMessage outgoing bubble and Delivered; status eventually showed window ready."
+      "latestAdversarialEvidenceStrength": "INDEPENDENT_REAL_MAC_POSTCONDITION",
+      "latestInstalledSourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad"
     },
     {
       "tool": "messages.status",
@@ -1168,7 +1176,8 @@
       "evidence": [
         "agent/tests/messages-operational.test.mjs",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
-        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
       ],
       "evidenceStrength": "SOURCE_TEST",
       "workstreams": [
@@ -1177,7 +1186,8 @@
         "FS-8"
       ],
       "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result",
-      "latestAdversarialEvidenceStrength": "Messages send independently showed own-address iMessage outgoing bubble and Delivered; status eventually showed window ready."
+      "latestAdversarialEvidenceStrength": "INDEPENDENT_REAL_MAC_POSTCONDITION",
+      "latestInstalledSourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad"
     },
     {
       "tool": "policy.status",
@@ -1862,21 +1872,21 @@
       "recordedFailureCodes": []
     }
   ],
-  "latestInstalledRelease": "8327d314314b0531f8b57febb7c0666b0d097cb2",
+  "latestInstalledRelease": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad",
   "latestReleaseEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json",
   "nextSourceOnlyOperationalRound": "docs/evidence/2026-10-16/terminal-functional-recovery.json",
   "latestOperationalRoundInstalledSource": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
   "recentOperationalPostinstallEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
   "currentChatToolCatalog": {
-    "source": "Existing connected private Personal Commands Mac after Refresh tools",
-    "advertisedOperational": 105,
-    "chatCallableOperational": 105,
+    "source": "Existing private plugin after refresh, Mac release a59b22a6",
+    "advertisedOperational": 109,
+    "chatCallableOperational": 109,
     "missing": 0,
     "refreshVerifiedByDirectCalls": [
-      "system.resources",
-      "app.diagnose",
-      "app.recover",
-      "dev.http_probe"
+      "messages.open",
+      "messages.status",
+      "messages.prepare",
+      "messages.send"
     ]
   },
   "latestOperationalStatusCounts": {
@@ -1894,6 +1904,6 @@
   ],
   "sourceRegistryTotalIncludingMetadata": 110,
   "latestMessagesEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
-  "latestAuthEvidence": "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+  "latestAuthEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
   "installedSourceBeforeMessagesOpenPatch": "0b5250b4e32b63caef6a9905c83b057a6311b8d2"
 }

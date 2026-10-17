@@ -933,7 +933,8 @@
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
         "docs/evidence/2026-10-16/terminal-functional-recovery.json",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
-        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -943,7 +944,7 @@
         "C5"
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
-      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/browser-crash-qa.json"
       ],
@@ -953,8 +954,8 @@
       "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
       "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
       "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
-      "currentAuthAcceptance": "Real TikTok logout+login and exact secure login form targeting tested. One site only; not 10/10 global.",
-      "messagesOpenLatestFinding": "Launch caused WINDOW_MISSING race but app eventually opened; bounded readiness retry source-tested, release pending."
+      "currentAuthAcceptance": "One real TikTok logout+login passed; Chrome disclosed breached-password warning, no 2FA challenge. No global 10/10 authentication claim.",
+      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true."
     },
     {
       "id": "FS-9",
@@ -1617,7 +1618,8 @@
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
         "docs/evidence/2026-10-16/terminal-functional-recovery.json",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
-        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1628,7 +1630,7 @@
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "brandFoundation": "brand/tokens/brand.tokens.json",
-      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
       ],
@@ -1638,8 +1640,8 @@
       "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
       "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
       "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
-      "currentAuthAcceptance": "Real TikTok logout+login and exact secure login form targeting tested. One site only; not 10/10 global.",
-      "messagesOpenLatestFinding": "Launch caused WINDOW_MISSING race but app eventually opened; bounded readiness retry source-tested, release pending."
+      "currentAuthAcceptance": "One real TikTok logout+login passed; Chrome disclosed breached-password warning, no 2FA challenge. No global 10/10 authentication claim.",
+      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true."
     },
     {
       "id": "PERSONAL-05",
@@ -1979,7 +1981,8 @@
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
         "docs/evidence/2026-10-16/terminal-functional-recovery.json",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
-        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -1995,15 +1998,15 @@
         "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json"
       ],
       "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
-      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
       "qualificationNote": "104 recorded calls, 98 positive responses, 71 distinct operational tools with at least one positive call, 4 static client binding gaps; all 61 workstreams remain open.",
       "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
       "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
       "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
       "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
       "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
-      "currentAuthAcceptance": "Real TikTok logout+login and exact secure login form targeting tested. One site only; not 10/10 global.",
-      "messagesOpenLatestFinding": "Launch caused WINDOW_MISSING race but app eventually opened; bounded readiness retry source-tested, release pending."
+      "currentAuthAcceptance": "One real TikTok logout+login passed; Chrome disclosed breached-password warning, no 2FA challenge. No global 10/10 authentication claim.",
+      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true."
     },
     {
       "id": "QA-03",
@@ -2136,17 +2139,18 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "0b5250b4e32b63caef6a9905c83b057a6311b8d2",
+    "sourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "LIVE_VERIFIED_TOOL_HARDENING_PARTIAL_ACCEPTANCE",
-    "evidence": "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
+    "installation": "LIVE_VERIFIED_TIKTOK_AUTH_AND_MESSAGES_COLD_START_PARTIAL_OVERALL_ACCEPTANCE",
+    "evidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
   },
   "currentQaWorktree": {
     "branch": "fix/operational-tool-hardening-20261016",
-    "status": "383_REGRESSIONS_REAL_TIKTOK_LOGIN_VERIFIED_MESSAGES_OPEN_READINESS_SOURCE_ONLY",
-    "evidence": "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
+    "status": "INSTALLED_383_TESTS_TIKTOK_AUTH_MESSAGES_COLD_START_VERIFIED",
+    "sourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad",
+    "evidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
@@ -2158,10 +2162,11 @@
     "appPreconditionNotMet": 1,
     "clientDiscoveryGaps": 4,
     "note": "Historical 104 calls remain archived; additional later live tests are separately recorded and do not establish 95% complete-workflow reliability.",
-    "currentChatCallableOperationalTools": 105,
+    "currentChatCallableOperationalTools": 109,
     "currentChatMissingOperationalTools": 0,
     "latestOperationalPositiveTools": 85,
-    "latestRefreshEvidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
+    "latestRefreshEvidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+    "latestTikTokAndMessagesEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
   },
   "latestSerialAdversarialReview": "docs/evidence/2026-10-16/serial-adversarial-review.json"
 }

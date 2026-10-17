@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-10-16",
-  "source": "Staged operational registry adds native Accessibility Messages/iMessage tools; installed and live via ChatGPT acceptance still pending.",
+  "source": "Installed Mac release a59b22a6; 109 operational tools plus agent.capabilities (110 registry total) and all currently callable in this ChatGPT session.",
   "mcpTools": [
     {
       "name": "agent.capabilities",
@@ -720,8 +720,9 @@
   "limits": "Registry/template additions are checked automatically. Internal semantic changes still require serial human/agent review and a scope/status update.",
   "currentLiveQualification": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
   "latestReleaseEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json",
-  "currentChatCallableOperational": 105,
+  "currentChatCallableOperational": 109,
   "currentChatDiscoveryGaps": 0,
   "latestRefreshEvidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
-  "latestMessagesToolEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json"
+  "latestMessagesToolEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
+  "latestAcceptanceEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
 }
