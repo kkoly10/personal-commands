@@ -1,4 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
-rm -f "$HOME/.komlan-agent/KILL_SWITCH"
-echo "Kill switch OFF. Local policy mode still applies."
+# Obsolete manual filesystem toggle: leave installed owner state untouched.
+# Only the local first-party Personal Commands Control UI should activate or
+# release the emergency stop. This script is intentionally non-mutating.
+print -u2 "Open Personal Commands.app on this Mac and choose Resume tools."
+exit 2
