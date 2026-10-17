@@ -55,6 +55,9 @@ function hasCredential(bytes,name){
  for(const match of text.matchAll(assignments)){
   if(sourceFile&&!match[1])continue;
   const value=match[2];
+  // Documentation can contain the same unquoted function-call examples as
+  // source. A call expression is not an embedded credential literal.
+  if(!match[1]&&/^[A-Za-z_$][\w.$]*\(/.test(value))continue;
   if(/^(?:\$|process\.env\.|os\.environ|import\.meta\.env\.|env\.|undefined|null|replace[-_]|your[-_]|example|placeholder|changeme|not[-_]a[-_]|\[REDACTED\])/i.test(value))continue;
   if(/[a-z]/i.test(value)&&/[0-9]/.test(value))return true;
  }

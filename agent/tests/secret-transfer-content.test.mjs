@@ -129,3 +129,10 @@ test('content guard permits source credential generators and references while st
  assert.throws(()=>assertSafeTransferBytes(Buffer.from('const apiKey="'+value+'";'),{name:'app.mjs'}),e=>e.code==='SENSITIVE_MATERIAL_DENIED');
  assert.throws(()=>assertSafeTransferBytes(Buffer.from('API_KEY='+value),{name:'report.txt'}),e=>e.code==='SENSITIVE_MATERIAL_DENIED');
 });
+
+test('Markdown generator examples are allowed without allowing quoted or env-style credential literals',()=>{
+ assert.doesNotThrow(()=>assertSafeTransferBytes(Buffer.from("Example: `password=randomBytes(32).toString('hex')`"),{name:'README.md'}));
+ const value=randomBytes(20).toString('hex');
+ for(const text of ['API_KEY='+value,'Example: password="'+value+'"'])
+  assert.throws(()=>assertSafeTransferBytes(Buffer.from(text),{name:'README.md'}),e=>e.code==='SENSITIVE_MATERIAL_DENIED');
+});
