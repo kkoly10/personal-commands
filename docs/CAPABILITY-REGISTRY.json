@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-10-16",
-  "source": "Installed Mac release a59b22a6; 109 operational tools plus agent.capabilities (110 registry total) and all currently callable in this ChatGPT session.",
+  "source": "109 operational MCP tools plus metadata, currently callable; installed Mac source efd68e13068694e78b38efdfbc47c4d8d43f4596 in Full Control. Tool coverage not a global task success rate.",
   "mcpTools": [
     {
       "name": "agent.capabilities",
@@ -719,10 +719,13 @@
   ],
   "limits": "Registry/template additions are checked automatically. Internal semantic changes still require serial human/agent review and a scope/status update.",
   "currentLiveQualification": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
-  "latestReleaseEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json",
+  "latestReleaseEvidence": "docs/evidence/2026-10-17/supabase-browser-sql-postinstall-verified.json",
   "currentChatCallableOperational": 109,
   "currentChatDiscoveryGaps": 0,
   "latestRefreshEvidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
   "latestMessagesToolEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
-  "latestAcceptanceEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
+  "latestAcceptanceEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
+  "latestInstalledLiveSourceCommit": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+  "latestFlagshipFS9Evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+  "latestFlagshipFS9Status": "LIVE_PARTIAL_NO_PREVIEW"
 }

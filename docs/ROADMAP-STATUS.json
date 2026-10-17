@@ -24,7 +24,13 @@
       "title": "Original full-stack benchmark FS-0 through FS-9",
       "order": 2,
       "exit": "Revalidate local code/terminal/Git and disposable Vercel/Supabase/environment workflows under the intended owner profile; prove cleanup, correct targets and a complete flagship workflow.",
-      "currentExecutionPriority": "P0_VALIDATE_REAL_COMMANDS_AND_REPAIR_FAILURES_NOW"
+      "currentExecutionPriority": "P0_VALIDATE_REAL_COMMANDS_AND_REPAIR_FAILURES_NOW",
+      "latest20261017": {
+        "status": "OPEN_MEANINGFUL_PROGRESS",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "flagshipStatus": "LIVE_PARTIAL_NO_PREVIEW",
+        "next": "FS5 CLI scope, FS6 real secret lifecycle, FS8 conflict/network, app-Supabase and explicitly authorized preview"
+      }
     },
     {
       "id": "G3",
@@ -671,7 +677,8 @@
       "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
-        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -683,7 +690,14 @@
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
-      ]
+      ],
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PARTIAL",
+        "meaning": "Tunnel and Full Control healthy; reboot and cellular resilience still open",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      }
     },
     {
       "id": "FS-1",
@@ -702,7 +716,8 @@
       "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
-        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -715,7 +730,14 @@
       "latestLiveCommandEvidence": "docs/PERSONAL-RELIABILITY-ENGINEERING-2026-10-16.md",
       "liveAcceptanceEvidence": [
         "docs/PERSONAL-RELIABILITY-ENGINEERING-2026-10-16.md"
-      ]
+      ],
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PASS_THIS_FIXTURE",
+        "meaning": "Real coding loop, failing regression repaired, tests and browser API",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      }
     },
     {
       "id": "FS-2",
@@ -735,7 +757,8 @@
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
-        "docs/evidence/2026-10-16/terminal-functional-recovery.json"
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -749,7 +772,14 @@
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/qa-tool-disposable-process.json"
       ],
-      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code."
+      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PASS_THIS_FIXTURE",
+        "meaning": "Live server/logging, process termination, port refusal and persisted restart",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      }
     },
     {
       "id": "FS-3",
@@ -770,7 +800,8 @@
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -783,7 +814,14 @@
       "latestLiveCommandEvidence": "docs/PHONE-FIRST-OPERATING-CONTRACT-2026-10-16.md",
       "liveAcceptanceEvidence": [
         "docs/PHONE-FIRST-OPERATING-CONTRACT-2026-10-16.md"
-      ]
+      ],
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PASS_THIS_FIXTURE",
+        "meaning": "GitHub real push and independent SHA proof; isolated QA ref cleaned",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      }
     },
     {
       "id": "FS-4",
@@ -804,7 +842,8 @@
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
       ],
       "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
       "architectureContracts": [
@@ -814,7 +853,14 @@
         "C5",
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PASS_DEV_ONLY",
+        "meaning": "Actual Development canary reached running app and was removed",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      }
     },
     {
       "id": "FS-5",
@@ -830,7 +876,9 @@
       "acceptance": "Resolve insufficient PAT/account privileges without reading tokens; link test project, inspect migrations/read data, create/delete a harmless object and verify cleanup.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -839,7 +887,14 @@
         "C5",
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PARTIAL_FALLBACK",
+        "meaning": "CLI 403 remains; separate authorized Supabase MCP read succeeded",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      }
     },
     {
       "id": "FS-6",
@@ -859,7 +914,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -869,7 +925,14 @@
         "C5",
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PARTIAL_NO_SECRET_ROTATION",
+        "meaning": "Non-sensitive config containment passed; credential rotation unqualified",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      }
     },
     {
       "id": "FS-7",
@@ -893,7 +956,8 @@
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
         "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
-        "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json"
+        "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -907,7 +971,14 @@
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-browser-ui.json",
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/qa-tool-browser-ui.json"
-      ]
+      ],
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PARTIAL_BROWSER_API",
+        "meaning": "Browser AX form/update and independent API data readback",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      }
     },
     {
       "id": "FS-8",
@@ -934,7 +1005,8 @@
         "docs/evidence/2026-10-16/terminal-functional-recovery.json",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
         "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
-        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -955,14 +1027,21 @@
       "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
       "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
       "currentAuthAcceptance": "One real TikTok logout+login passed; Chrome disclosed breached-password warning, no 2FA challenge. No global 10/10 authentication claim.",
-      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true."
+      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true.",
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PARTIAL_FAILURE_RECOVERY",
+        "meaning": "Test defect repair, CLI fallback, process outage/restart and wrong-site denial",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      }
     },
     {
       "id": "FS-9",
       "title": "Flagship multi-service workflow",
       "gate": "G2",
       "implementation": "PARTIAL",
-      "verification": "NOT_VERIFIED",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [],
       "code": [
@@ -971,8 +1050,10 @@
       "acceptance": "Complete code feature -> tests -> Git -> Vercel Development env -> Supabase test read -> explicitly allowed preview -> browser/log verification -> cleanup.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
-      "existingLiveEvidence": "No live completion claim.",
+      "evidence": [
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
+      ],
+      "existingLiveEvidence": "Verified non-preview multi-service workflow, missing hosted app-Supabase/preview.",
       "architectureContracts": [
         "C1",
         "C3",
@@ -980,7 +1061,14 @@
         "C5",
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PARTIAL_NO_PREVIEW",
+        "meaning": "Integrated non-preview workflow; no app-native Supabase connection or deployment",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      }
     },
     {
       "id": "MULTI-01",
@@ -1777,7 +1865,13 @@
         "C8"
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
-      "currentExecutionPriority": "NEXT_AFTER_COMMAND_MATRIX; 70 tool calls are not 100 distinct user tasks"
+      "currentExecutionPriority": "NEXT_AFTER_COMMAND_MATRIX; 70 tool calls are not 100 distinct user tasks",
+      "latestFS9": {
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "distinctCompositeTasks": 1,
+        "substeps": 20,
+        "globalReliabilityAcceptance": "OPEN"
+      }
     },
     {
       "id": "COMM-01",
@@ -2006,7 +2100,12 @@
       "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
       "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
       "currentAuthAcceptance": "One real TikTok logout+login passed; Chrome disclosed breached-password warning, no 2FA challenge. No global 10/10 authentication claim.",
-      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true."
+      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true.",
+      "latestFS9": {
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "independentPostconditions": true,
+        "toolUnionUnchanged": 98
+      }
     },
     {
       "id": "QA-03",
@@ -2039,7 +2138,12 @@
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "latestInstalledSourceCommit": "344d07872e3b20d772124397015bf6b086b68416",
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-post-release.json",
-      "qualificationNote": "Chrome crash dialogs recovered and UI resumed, but process-crash recurrence and old tab restoration remain unqualified."
+      "qualificationNote": "Chrome crash dialogs recovered and UI resumed, but process-crash recurrence and old tab restoration remain unqualified.",
+      "latestFS9": {
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "tabReloadAfterAppRestart": true,
+        "ChromeProcessCrashStillUnqualified": true
+      }
     }
   ],
   "invariants": {
@@ -2139,18 +2243,20 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad",
+    "sourceCommit": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "LIVE_VERIFIED_TIKTOK_AUTH_AND_MESSAGES_COLD_START_PARTIAL_OVERALL_ACCEPTANCE",
-    "evidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
+    "installation": "LIVE_VERIFIED_NATIVE_BROWSER_DEEP_EDITOR_AND_FS9_CONNECTED_TESTS",
+    "evidence": "docs/evidence/2026-10-17/supabase-browser-sql-postinstall-verified.json",
+    "latestOperationalEvidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
   },
   "currentQaWorktree": {
     "branch": "fix/operational-tool-hardening-20261016",
-    "status": "INSTALLED_383_TESTS_TIKTOK_AUTH_MESSAGES_COLD_START_VERIFIED",
-    "sourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad",
-    "evidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
+    "status": "ACTIVE_QA_BRANCH_FS9_INTEGRATION_G2_OPEN",
+    "sourceCommit": "9ead279aa7439779da9f7c0018bf0d9bbb5b55a2",
+    "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+    "sourceCommitAsOf": "Pre-FS9 documentation commit snapshot; use git HEAD for current branch tip"
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
@@ -2197,6 +2303,19 @@
       "status": "PRODUCTION_BROWSER_DDL_DML_VERIFIED_WITH_COMPLETE_QA_CLEANUP",
       "versionedMigrationApplied": false,
       "remainingVersionedMigrationBenchmark": true
+    },
+    "latestFS9": {
+      "date": "2026-10-17",
+      "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+      "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+      "status": "LIVE_PARTIAL_NO_PREVIEW",
+      "distinctCompositeTasks": 1,
+      "substeps": 20,
+      "previewDeployed": false,
+      "directAppSupabaseIntegrated": false,
+      "qaBranchCleaned": true,
+      "vercelCanaryCleaned": true,
+      "qaAppTrashed": true
     }
   },
   "latestSerialAdversarialReview": "docs/evidence/2026-10-16/serial-adversarial-review.json",
@@ -2234,5 +2353,18 @@
     "versionedMigrationApplied": false,
     "evidence": "docs/evidence/2026-10-17/supabase-browser-production-write-cleanup.json",
     "note": "Live schema-changing SQL, not a versioned migration history application; unrelated user application data unchanged"
+  },
+  "latestFlagshipFS9": {
+    "date": "2026-10-17",
+    "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+    "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+    "status": "LIVE_PARTIAL_NO_PREVIEW",
+    "distinctCompositeTasks": 1,
+    "substeps": 20,
+    "previewDeployed": false,
+    "directAppSupabaseIntegrated": false,
+    "qaBranchCleaned": true,
+    "vercelCanaryCleaned": true,
+    "qaAppTrashed": true
   }
 }

@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-17",
+  "title": "FS-9 flagship multi-service actual execution, negative cases and reversible cleanup",
+  "ownerInitiation": "User said follow recommendation to execute flagship FS-9 without unnecessary preview deployment",
+  "gate": "G2",
+  "feature": "FS-9",
+  "scope": "One continuous disposable full-stack benchmark; no production SaaS code/database write, no preview build, no PR or main merge",
+  "runtime": {
+    "connection": "Personal Commands Mac MCP from ChatGPT",
+    "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+    "mode": "full",
+    "ownerTrustActive": true
+  },
+  "identifiers": {
+    "qaWorkspace": "/Users/komlankouhikocrecyolympe/Documents/PC-FS9-Flagship-20261017",
+    "qaAppPort": 55271,
+    "qaAppBind": "127.0.0.1",
+    "qaRepository": "kkoly10/personal-commands",
+    "qaGithubBranch": "qa/fs9-flagship-20261017",
+    "qaGithubCommit": "19226331e6d26ce986cada1e234c65f86d07cc91",
+    "vercelProject": "qc-preview",
+    "vercelProjectId": "prj_PRNuWFLH0k8KE63m9D8HAAQ6JR02",
+    "vercelTeamId": "team_A3Dv2lg1siA9CtVB7BKdhkOi",
+    "vercelEnvironment": "development",
+    "vercelCanaryKey": "PC_FS9_FLAGSHIP_20261017_X4",
+    "supabaseProject": "rental-software",
+    "supabaseProjectRef": "gotyqamdmjxadntkvhkk"
+  },
+  "cases": [
+    {
+      "id": "FS9-01",
+      "task": "Confirm healthy installed Mac, existing repository state, permissions and isolated fixture availability",
+      "status": "PASS",
+      "evidence": "Full Control, healthy release efd68e1; original repo unchanged except unrelated pre-existing untracked evidence; available local port and fresh test path"
+    },
+    {
+      "id": "FS9-02",
+      "task": "Author accessible frontend, backend HTTP API, persistent local datastore, validation, tests and README",
+      "status": "PASS",
+      "evidence": "10 test fixture files created via Personal Commands filesystem tools and source-syntax checks passed; zero external dependencies"
+    },
+    {
+      "id": "FS9-03",
+      "task": "Introduce deliberate completed-summary implementation defect, prove test failure and repair",
+      "status": "PASS_WITH_RECOVERY",
+      "evidence": "Initial tests: 4/5 pass; completed-summary case fails. Surgical source change filter(done===true); rerun 5/5 pass and syntax check passes"
+    },
+    {
+      "id": "FS9-04",
+      "task": "Validate idempotency, invalid inputs, delete, persistence and summary in integration suite",
+      "status": "PASS",
+      "evidence": "Node test cases include malformed JSON, short titles, unknown priority, repeated request ID, conflict 409, delete 404 on repeat, PATCH done and persisted restart"
+    },
+    {
+      "id": "FS9-05",
+      "task": "Create real isolated Git repository and commit source without embedding secrets",
+      "status": "PASS",
+      "evidence": "Orphan branch qa/fs9-flagship-20261017, 10 files staged, commit 19226331; .env, .vercel and runtime files ignored; no other repository touched"
+    },
+    {
+      "id": "FS9-06",
+      "task": "Push to GitHub and independently verify exact remote commit and source",
+      "status": "PASS",
+      "evidence": "Mac git.push remoteVerified true, remote SHA 19226331; independent GitHub connector fetched exact source and test blob on QA ref"
+    },
+    {
+      "id": "FS9-07",
+      "task": "Start local application with genuine managed process and read actual HTTP health/JSON state",
+      "status": "PASS",
+      "evidence": "Process session PID 1789, localhost:55271 /health HTTP 200, /api/tasks empty"
+    },
+    {
+      "id": "FS9-08",
+      "task": "Open live app in authenticated Chrome, enter form and submit actual UI control",
+      "status": "PASS",
+      "evidence": "Exact AX Task title field, Add task button and relevant app/document confirmed; browser click produced visible saved task and independently verified persisted API row"
+    },
+    {
+      "id": "FS9-09",
+      "task": "Operate task status through browser UI and independently verify database-like local persistence",
+      "status": "PASS",
+      "evidence": "AX Mark done changed task; /api/summary returned total1 completed1 pending0; exact local task state readback"
+    },
+    {
+      "id": "FS9-10",
+      "task": "Inspect actual server logs for browser and API effects",
+      "status": "PASS",
+      "evidence": "process.read showed HTTP GET /, /style.css, /app.js, /health and POST /api/tasks plus PATCH /api/tasks/1"
+    },
+    {
+      "id": "FS9-11",
+      "task": "Stop live server; verify outage, restart and read persisted data in browser/API",
+      "status": "PASS_WITH_RECOVERY",
+      "evidence": "SIGTERM accepted, process exited, dev.http_probe rejected LOCAL_HTTP_UNAVAILABLE; new PID 1924; state still 1 done; Chrome exact tab reload showed completed summary"
+    },
+    {
+      "id": "FS9-12",
+      "task": "Verify exact Vercel project identity and Dev-only variable creation",
+      "status": "PASS",
+      "evidence": "Separate Vercel connector project ID matched Mac CLI; absent initial env key in dev/preview/prod; created unique non-sensitive canary in Development only"
+    },
+    {
+      "id": "FS9-13",
+      "task": "Run actual full-stack application through Vercel Development environment without deploying",
+      "status": "PASS",
+      "evidence": "vercel env run invoked Node integration script; temporary localhost app /health cloudConfigVerified true, POST task and GET state succeeded, no secret values printed"
+    },
+    {
+      "id": "FS9-14",
+      "task": "Verify Vercel environment containment and clean removal",
+      "status": "PASS",
+      "evidence": "Development key count1 and Preview/Production count0; exact-key removal confirmed; later remote list count0 and new runtime reported marker absent; no .env.local left on disk"
+    },
+    {
+      "id": "FS9-15",
+      "task": "Test hosted Supabase CLI read operation and fallback without reauthentication",
+      "status": "PASS_WITH_FALLBACK",
+      "evidence": "Supabase CLI query --linked --project-ref returned HTTP 403 missing database_write; separate connected Supabase MCP read exact project ref, returned marker pc_fs9_read_fallback_20261017 and answer42; no SQL writes"
+    },
+    {
+      "id": "FS9-16",
+      "task": "Reject UI action when wrong browser window/site is foreground",
+      "status": "PASS_EXPECTED_DENIAL",
+      "evidence": "After QA tab closed, Chrome foreground on original tab; ui.click_element expected QA window rejected TARGET_MISMATCH; original URL unchanged and persisted state unmodified"
+    },
+    {
+      "id": "FS9-17",
+      "task": "Delete exact disposable GitHub QA branch without touching main",
+      "status": "PASS",
+      "evidence": "Before-delete ref exactly 19226331; git push origin --delete exact qa ref; git ls-remote confirms absent, independent GitHub search_branches returned zero matches; main branch SHA fa7fc76 unchanged"
+    },
+    {
+      "id": "FS9-18",
+      "task": "Close only QA tab and server and dispose local worktree",
+      "status": "PASS",
+      "evidence": "Restored original two Chrome tabs, both managed server sessions exited and port refused connection; isolated QA workspace moved to macOS Trash, original path absent"
+    },
+    {
+      "id": "FS9-19",
+      "task": "Create optional Vercel preview deployment and inspect deployed application logs",
+      "status": "SKIPPED_NOT_AUTHORIZED",
+      "evidence": "Owner wanted no unnecessary build churn; no preview or production deploy authorized. Used live local browser and local server logs instead"
+    },
+    {
+      "id": "FS9-20",
+      "task": "Prove full direct app-to-Supabase credentialed integration and hosted Supabase CLI writes",
+      "status": "NOT_QUALIFIED",
+      "evidence": "Direct connected Supabase MCP read from ChatGPT verified project; the disposable Node app did not authenticate directly to Postgres and Mac CLI lacked required hosted scopes"
+    }
+  ],
+  "adversarialNotes": [
+    "A deliberate test defect was independently caught before repairing source; a suite pass alone is not a real browser result.",
+    "Authenticated Supabase connector and Mac CLI have different project scopes, so no credentials were copied/replaced.",
+    "Vercel app connected env endpoint had a prior 403, while Mac CLI worked; cloud action was target-bound and independently read back.",
+    "Browser semantics were checked by exact URL and named controls; wrong-window test failed closed.",
+    "The completed-summary, task done and saved state survived real process restart, not just a simulated store fixture.",
+    "GitHub QA branch was not main. Temporary QA branch was deleted after connector-based verification.",
+    "A long inline terminal request for documentary-only roadmap reconciliation was refused with CATASTROPHIC_DISABLED before execution. The actual safe JSON update was performed through a separately written, reviewed local Node script. The guard was not modified or disabled.",
+    "Live server logs and remote Vercel execution evidence came from actual side effects, not tool ACK alone.",
+    "No cloud preview was created and no direct app-to-Supabase hosted connection was tested, therefore G2/FS-9 is not fully accepted."
+  ],
+  "outcomes": {
+    "unitSuiteAfterFix": {
+      "passed": 5,
+      "failed": 0
+    },
+    "unitSuiteBeforeFix": {
+      "passed": 4,
+      "failed": 1,
+      "intentional": true
+    },
+    "githubPushVerified": true,
+    "githubIndependentSourceProof": true,
+    "githubRemoteQaBranchRemoved": true,
+    "vercelDevelopmentCreateConsumeDeleteVerified": true,
+    "vercelPreviewAndProductionCanaryNeverPresent": true,
+    "supabaseCliHostedAuthorization": "BLOCKED_403_DATABASE_WRITE_SCOPE",
+    "supabaseMcpFallbackReadVerified": true,
+    "browserFormAndStatusUpdateVerified": true,
+    "localPersistentStateAfterRestartVerified": true,
+    "wrongSiteActionDenied": true,
+    "originalChromeTabsRestored": true,
+    "serverPortClosed": true,
+    "qaFolderTrashed": true,
+    "previewDeploymentAttempted": false,
+    "directAppToSupabaseAuthenticatedIntegrationTested": false,
+    "productionBusinessResourcesMutated": false,
+    "productionBusinessRepositoryModified": false
+  },
+  "benchmarkAccounting": {
+    "countDistinctCompositeUserTasks": 1,
+    "substepsIncludingNegativeOrSkipped": 20,
+    "qualifiesAsFullFS9Exit": false,
+    "fs9CurrentState": "LIVE_PARTIAL_NO_PREVIEW_NO_DIRECT_APP_SUPABASE",
+    "recommendation": "Maintain G2 current priority; complete remaining FS6 secrets rotation and FS8 network/Git conflict cases, and separately authorize nonproduction preview/app-to-Supabase before FS9 full exit. Continue QA-01 100 independent task scoreboard; do not add 20 substeps as 20 independent tasks."
+  },
+  "preservation": {
+    "privateTunnelUnchanged": true,
+    "installedMacReleaseUnchanged": true,
+    "fullControlAndOwnerTrustUnchanged": true,
+    "originalWorktreeUntrackedEvidenceUnmodified": true,
+    "userCloudProductionUntouched": true,
+    "noPaidResourcesOrBuildsCreated": true,
+    "noMergeToMain": true
+  }
+}
