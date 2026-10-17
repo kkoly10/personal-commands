@@ -4,14 +4,16 @@ const root=path.join(os.homedir(),'Documents','KomlanAgentValidation',Date.now()
 const rows=[];
 async function step(name,fn){try{await fn();rows.push({name,status:'pass'});console.log('PASS',name);}catch(e){rows.push({name,status:'fail',code:e.code??'ERROR',message:e.message});console.log('FAIL',name,e.code??'',e.message);}}
 async function rejects(name,args,code){try{await call(name,args);throw Error('Expected refusal');}catch(e){if(e.code!==code)throw e;}}
-// Consult the running owner agent before creating even disposable fixtures.
+// Initialize the MCP session before tool calls. Do not create any QA files
+// if the real owner's emergency stop is active or unavailable.
+const initialization=await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'komlan-installed-live-validation',version:'1'}});
 const initialHealth=await call('system.health',{});
 if(initialHealth.killSwitchActive){
   console.error('LIVE_QA_ABORTED_OWNER_EMERGENCY_STOP_ACTIVE');
   process.exit(2);
 }
 await fs.mkdir(root,{recursive:true,mode:0o700});
-await step('MCP initialize/list',async()=>{const x=await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'komlan-installed-live-validation',version:'1'}});if(!x.serverInfo)throw Error('Missing server');if((await rpc('tools/list')).tools.length<99)throw Error('Missing tools');});
+await step('MCP initialize/list',async()=>{if(!initialization.serverInfo)throw Error('Missing server');if((await rpc('tools/list')).tools.length<99)throw Error('Missing tools');});
 await step('unauthenticated HTTP denied',async()=>{try{await rpc('tools/list',{},false);throw Error('Expected 401');}catch(e){if(e.status!==401)throw e;}});
 await step('new home project filesystem workflow',async()=>{
  const a=path.join(root,'a.txt'),b=path.join(root,'b.txt'),c=path.join(root,'c.txt');await call('filesystem.write',{path:a,content:'live-validation-ok',operationId:crypto.randomUUID()});
