@@ -83,6 +83,11 @@ func context(_ req: [String: Any], inspectOther: Bool = false) throws -> (NSRunn
     }
     let ax = AXUIElementCreateApplication(chosen.processIdentifier)
     AXUIElementSetMessagingTimeout(ax, 2)
+    // Chromium starts native page accessibility lazily when an assistive
+    // client requests the application's role. Window-only inspection leaves
+    // a fresh profile's web fields absent. This reads metadata, changes no
+    // macOS permission, and uses the already selected exact application PID.
+    if chosen.bundleIdentifier == "com.google.Chrome" { _ = attr(ax,kAXRoleAttribute) }
     guard let window = element(ax, kAXFocusedWindowAttribute) ?? (attr(ax, kAXWindowsAttribute) as? [AXUIElement])?.first else { try fail("WINDOW_MISSING", "No accessible window. Check Accessibility permission and app readiness.") }
     if let expectedWindow = req["expectedWindow"] as? String, !text(window, kAXTitleAttribute).contains(expectedWindow) { try fail("TARGET_MISMATCH", "Frontmost window changed.") }
     return (chosen, ax, window)

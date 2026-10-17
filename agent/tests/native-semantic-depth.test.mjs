@@ -4,6 +4,16 @@ import {readFile} from 'node:fs/promises';
 
 const nativeSource=new URL('../native/Accessibility.swift',import.meta.url);
 
+test('fresh Chrome page accessibility requests the exact application role without toggling permissions',async()=>{
+  const source=await readFile(nativeSource,'utf8');
+  const context=source.slice(source.indexOf('func context('),source.indexOf('func browserOrigin('));
+  assert.ok(context.indexOf('AXUIElementCreateApplication(chosen.processIdentifier)')<context.indexOf('if chosen.bundleIdentifier == "com.google.Chrome"'));
+  assert.match(context,/if chosen.bundleIdentifier == "com.google.Chrome" \{ _ = attr\(ax,kAXRoleAttribute\) \}/);
+  assert.doesNotMatch(context,/AXUIElementSetAttributeValue|AXEnhancedUserInterface|AXManualAccessibility/);
+  assert.match(context,/app.localizedName == expected/);
+  assert.match(context,/expectedWindow/);
+});
+
 test('semantic native actions can locate deep SQL editors after result panes render',async()=>{
   const source=await readFile(nativeSource,'utf8');
   assert.match(source,/let semanticTarget = \["press","focus","set_text"\]\.contains\(action\)/);
