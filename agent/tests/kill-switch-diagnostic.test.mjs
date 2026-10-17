@@ -6,77 +6,152 @@ import {fileURLToPath} from 'node:url';
 import {tempConfig} from './helpers.mjs';
 import {killSwitchActive,killSwitchStatus,authorize} from '../src/policy.mjs';
 import {createSystemTools} from '../src/tools/system.mjs';
+import {targetsOwnerPermissionUI,isOwnerControlNavigation} from '../src/authorization/control-app-launch.mjs';
 
+const root=path.dirname(fileURLToPath(import.meta.url));
 async function isolated(callback) {
   const config=await tempConfig();
   try {await callback(config);} finally {await fs.rm(config.__root,{recursive:true,force:true});}
 }
+async function stateWith(config,content) {
+  await fs.writeFile(config.killSwitchFile,content,{mode:0o600});
+  return killSwitchStatus(config);
+}
 
-test('missing marker reports inactive without authorizing any hidden writes',async()=>{
+test('absent emergency marker means the owner stop was never triggered',async()=>{
   await isolated(async config=>{
     const state=await killSwitchStatus(config);
-    assert.deepEqual(state,{active:false,reason:'MARKER_ABSENT'});
+    assert.deepEqual(state,{active:false,ownerEmergencyStopActive:false,
+      safetyHoldActive:false,reason:'MARKER_ABSENT'});
     assert.equal(await killSwitchActive(config),false);
     const health=await createSystemTools(config,{list:()=>[]}).health();
     assert.equal(health.killSwitchActive,false);
-    assert.equal(health.killSwitch.reason,'MARKER_ABSENT');
+    assert.equal(health.ownerEmergencyStopActive,false);
+    assert.equal(health.safetyHoldActive,false);
   });
 });
 
-test('legacy live-validation marker is diagnosed but still BLOCKS access',async()=>{
+test('valid local-Control-UI record alone is reported as owner stop',async()=>{
   await isolated(async config=>{
-    await fs.writeFile(config.killSwitchFile,'live-validation',{mode:0o600});
-    const state=await killSwitchStatus(config);
+    const data={version:1,action:'stop_ai_and_automation',
+      initiatedBy:'local_control_ui',confirmedOnDevice:true,
+      createdAt:'2026-10-17T17:00:00Z'};
+    const state=await stateWith(config,JSON.stringify(data));
     assert.equal(state.active,true);
-    assert.equal(state.reason,'LEGACY_LIVE_VALIDATION_MARKER');
+    assert.equal(state.ownerEmergencyStopActive,true);
+    assert.equal(state.safetyHoldActive,false);
+    assert.equal(state.reason,'OWNER_UI_STOP_RECORDED');
     assert.equal(state.markerType,'regular_file');
-    assert.match(state.modifiedAt,/^\d{4}-\d{2}-\d{2}T/);
-    assert.equal(await killSwitchActive(config),true);
+    assert.match(state.modifiedAt,/^\\d{4}-\\d{2}-\\d{2}T/);
+    const health=await createSystemTools(config,{list:()=>[]}).health();
+    assert.equal(health.ownerEmergencyStopActive,true);
+    assert.equal(health.safetyHoldActive,false);
+    await assert.rejects(
+      ()=>authorize(config,{toolName:'filesystem.read',capability:'filesystem',sideEffect:false},{}),
+      e=>e.code==='KILL_SWITCH_ACTIVE');
+  });
+});
+
+test('orphaned QA marker is abnormal safety hold, NEVER a human activation',async()=>{
+  await isolated(async config=>{
+    const state=await stateWith(config,'live-validation');
+    assert.equal(state.active,true);
+    assert.equal(state.ownerEmergencyStopActive,false);
+    assert.equal(state.safetyHoldActive,true);
+    assert.equal(state.reason,'ORPHANED_LIVE_VALIDATION_MARKER');
     const health=await createSystemTools(config,{list:()=>[]}).health();
     assert.equal(health.killSwitchActive,true);
-    assert.equal(health.killSwitch.reason,'LEGACY_LIVE_VALIDATION_MARKER');
+    assert.equal(health.ownerEmergencyStopActive,false);
+    assert.equal(health.safetyHoldActive,true);
     assert.equal(JSON.stringify(health).includes('live-validation'),false);
     await assert.rejects(
-      ()=>authorize(config,{sideEffect:false,capability:'filesystem',toolName:'filesystem.read'},{}),
-      error=>error.code==='KILL_SWITCH_ACTIVE'
-    );
+      ()=>authorize(config,{toolName:'filesystem.read',capability:'filesystem',sideEffect:false},{}),
+      e=>e.code==='KILL_SWITCH_ACTIVE');
   });
 });
 
-test('unknown marker remains active without disclosing arbitrary contents',async()=>{
+test('old empty shell marker remains a SAFETY HOLD rather than false owner stop',async()=>{
   await isolated(async config=>{
-    await fs.writeFile(config.killSwitchFile,'unrecognized local control text',{mode:0o600});
-    const state=await killSwitchStatus(config);
+    const state=await stateWith(config,'');
     assert.equal(state.active,true);
-    assert.equal(state.reason,'MARKER_PRESENT');
-    assert.equal(state.markerType,'regular_file');
-    assert.equal(JSON.stringify(state).includes('unrecognized local control text'),false);
+    assert.equal(state.ownerEmergencyStopActive,false);
+    assert.equal(state.safetyHoldActive,true);
+    assert.equal(state.reason,'UNRECOGNIZED_STOP_MARKER');
   });
 });
 
-test('dangling symlink and unreadable marker lookup fail closed',async()=>{
+test('forged or malformed UI records do not establish a human stop',async()=>{
+  await isolated(async config=>{
+    const bad=[
+      {version:1,action:'stop_ai_and_automation',initiatedBy:'remote_agent',
+        confirmedOnDevice:true,createdAt:'2026-10-17T17:00:00Z'},
+      {version:1,action:'stop_ai_and_automation',initiatedBy:'local_control_ui',
+        confirmedOnDevice:false,createdAt:'2026-10-17T17:00:00Z'},
+      {version:1,action:'stop_ai_and_automation',initiatedBy:'local_control_ui',
+        confirmedOnDevice:true,createdAt:'not-a-date'},
+      {version:1,action:'stop_ai_and_automation',initiatedBy:'local_control_ui',
+        confirmedOnDevice:true,createdAt:'2026-10-17T17:00:00Z',extra:'unexpected'}
+    ];
+    for(const record of bad){
+      await fs.writeFile(config.killSwitchFile,JSON.stringify(record),{mode:0o600});
+      const state=await killSwitchStatus(config);
+      assert.equal(state.ownerEmergencyStopActive,false);
+      assert.equal(state.safetyHoldActive,true);
+      assert.equal(state.active,true);
+    }
+  });
+});
+
+test('symlinks, unexpectedly large markers and unreadable states fail closed',async()=>{
   await isolated(async config=>{
     await fs.symlink('missing-marker',config.killSwitchFile);
-    const alias=await killSwitchStatus(config);
-    assert.equal(alias.active,true);
-    assert.equal(alias.markerType,'symlink');
+    let state=await killSwitchStatus(config);
+    assert.equal(state.active,true);
+    assert.equal(state.ownerEmergencyStopActive,false);
+    assert.equal(state.safetyHoldActive,true);
+    assert.equal(state.markerType,'symlink');
     await fs.unlink(config.killSwitchFile);
+    state=await stateWith(config,'x'.repeat(2049));
+    assert.equal(state.safetyHoldActive,true);
     const parent=path.join(config.__root,'ordinary-file');
     await fs.writeFile(parent,'not a directory');
-    const unreadable=await killSwitchStatus({...config,killSwitchFile:path.join(parent,'KILL_SWITCH')});
-    assert.equal(unreadable.active,true);
-    assert.equal(unreadable.reason,'MARKER_STATE_UNREADABLE');
-    assert.equal(unreadable.errorCode,'ENOTDIR');
+    state=await killSwitchStatus({...config,killSwitchFile:path.join(parent,'KILL_SWITCH')});
+    assert.equal(state.active,true);
+    assert.equal(state.reason,'MARKER_STATE_UNREADABLE');
+    assert.equal(state.errorCode,'ENOTDIR');
   });
 });
 
-test('live validation script never toggles owner real kill switch',async()=>{
-  const here=path.dirname(fileURLToPath(import.meta.url));
-  const script=await fs.readFile(path.join(here,'../scripts/live-validation.mjs'),'utf8');
-  assert.doesNotMatch(script,/fs\.writeFile\(switchFile/);
-  assert.doesNotMatch(script,/fs\.rm\(switchFile/);
-  assert.doesNotMatch(script,/\.komlan-agent\/KILL_SWITCH/);
-  assert.match(script,/initialHealth=await call\('system\.health'/);
-  assert.match(script,/LIVE_QA_ABORTED_OWNER_EMERGENCY_STOP_ACTIVE/);
-  assert.match(script,/read-only owner emergency-stop status/);
+test('automated live-validation and legacy CLI scripts cannot toggle owner marker',async()=>{
+  const validation=await fs.readFile(path.join(root,'../scripts/live-validation.mjs'),'utf8');
+  assert.doesNotMatch(validation,/fs\\.writeFile\\(switchFile/);
+  assert.doesNotMatch(validation,/fs\\.rm\\(switchFile/);
+  assert.doesNotMatch(validation,/\\.komlan-agent\\/KILL_SWITCH/);
+  assert.match(validation,/LIVE_QA_ABORTED_OWNER_EMERGENCY_STOP_ACTIVE/);
+  assert.ok(validation.indexOf("const initialization=await rpc('initialize'")<
+    validation.indexOf("const initialHealth=await call('system.health'"));
+  assert.ok(validation.indexOf("const initialHealth=await call('system.health'")<
+    validation.indexOf("await fs.mkdir(root"));
+  for(const f of ['kill-switch-on.sh','kill-switch-off.sh']){
+    const sh=await fs.readFile(path.join(root,'../scripts',f),'utf8');
+    assert.match(sh,/intentionally non-mutating/);
+    assert.doesNotMatch(sh,/^touch /m);
+    assert.doesNotMatch(sh,/^rm -f /m);
+  }
+});
+
+test('first-party control UI is the only implemented normal stop trigger',async()=>{
+  const ui=await fs.readFile(path.join(root,'../native/PersonalControlPanel.swift'),'utf8');
+  assert.match(ui,/@objc private func stopToolsClicked/);
+  assert.match(ui,/@objc private func resumeToolsClicked/);
+  assert.match(ui,/O_WRONLY \\| O_CREAT \\| O_EXCL \\| O_NOFOLLOW/);
+  assert.match(ui,/initiatedBy":"local_control_ui/);
+  assert.match(ui,/Review & clear QA hold/);
+  assert.match(ui,/Confirm removal of the unverified stop marker/);
+  assert.match(ui,/localEmergencyState\\(\\) == \\.normal/);
+  const launch=ui.split('func applicationDidFinishLaunching')[1].split('func applicationShouldTerminateAfterLastWindowClosed')[0];
+  assert.doesNotMatch(launch,/writeLocalStopRecord\\(/);
+  assert.doesNotMatch(launch,/stopToolsClicked\\(/);
+  assert.equal(targetsOwnerPermissionUI({expectedApp:'Personal Commands Control'}),true);
+  assert.equal(isOwnerControlNavigation('ui.click_element',{sideEffect:true}),false);
 });
