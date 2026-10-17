@@ -2185,8 +2185,32 @@
         "Colima/Docker unavailable"
       ],
       "globalBenchmark": "OPEN"
+    },
+    "latestBrowserSqlQualification": {
+      "evidence": "docs/evidence/2026-10-17/supabase-browser-sql-postinstall-verified.json",
+      "status": "BROWSER_SQL_READ_ONLY_FUNCTIONALLY_QUALIFIED",
+      "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+      "note": "Reconciled tool count unchanged. Repeated semantic SQL editor actions verified after native AX depth fix."
     }
   },
   "latestSerialAdversarialReview": "docs/evidence/2026-10-16/serial-adversarial-review.json",
-  "latestCloudOperationalQualification": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json"
+  "latestCloudOperationalQualification": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+  "latestSupabaseBrowserSQL": {
+    "date": "2026-10-17",
+    "evidence": "docs/evidence/2026-10-17/supabase-browser-sql-postinstall-verified.json",
+    "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+    "status": "BROWSER_SQL_READ_ONLY_FUNCTIONALLY_QUALIFIED",
+    "testedProjectRef": "gotyqamdmjxadntkvhkk",
+    "positiveReadOnlySQLQueries": 4,
+    "negativeSyntaxErrorObserved": true,
+    "syntaxErrorSQLState": "42601",
+    "errorRecoveryObserved": true,
+    "nativeAxDeepEditorFixed": true,
+    "verifiedByIndependentSupabaseMcp": true,
+    "closedQaDraft": true,
+    "originalChromeTabsRestored": true,
+    "productionWritesVerified": false,
+    "productionWritesAttempted": 0,
+    "warning": "Browser UI is not a transactional guarantee or production DDL qualification; project/SQL/result verification required for every operation"
+  }
 }

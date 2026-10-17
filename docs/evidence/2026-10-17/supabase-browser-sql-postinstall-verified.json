@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-17",
+  "objective": "Supabase browser SQL Editor fallback through Personal Commands Mac MCP; independent of Supabase CLI",
+  "project": {
+    "displayName": "rental-software",
+    "projectRef": "gotyqamdmjxadntkvhkk",
+    "environment": "PRODUCTION",
+    "organization": "couranrllc",
+    "origin": "https://supabase.com"
+  },
+  "installed": {
+    "source": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+    "fullControlPreserved": true,
+    "ownerTrustActive": true,
+    "killSwitchInactive": true,
+    "pluginToolsRefreshed": false,
+    "toolCatalogChanged": false
+  },
+  "access": {
+    "existingChromeSessionAuthenticated": true,
+    "organizationCount": 3,
+    "organizationProjectCountForTarget": 4,
+    "projectIDMatchesSupabaseConnector": true,
+    "cliAccountDifferent": true,
+    "captchaOrMfaNotRequired": true
+  },
+  "qualifiedCases": [
+    {
+      "id": "BSQL-01",
+      "intent": "Open actual Supabase Dashboard and identify project",
+      "action": "browser.open_url, native AX navigation to org and rental-software",
+      "postcondition": "Chrome title SQL Editor | rental-software; browser URL exact project ref",
+      "status": "PASS"
+    },
+    {
+      "id": "BSQL-02",
+      "intent": "Enter exact initial SQL and execute",
+      "action": "ui.set_text Editor content then ui.click_element Run",
+      "postcondition": "AX result row pc_browser_qa_20261017 42 postgres; no schema changes",
+      "status": "PASS"
+    },
+    {
+      "id": "BSQL-03",
+      "intent": "Challenge repeated editor targeting after results",
+      "action": "ui.set_text again after first result grid appeared",
+      "postcondition": "Old release returned CONTROL_MISSING; AX snapshot with >500 elements showed Editor content at index 504",
+      "status": "DEFECT_REPRODUCED"
+    },
+    {
+      "id": "BSQL-04",
+      "intent": "Implement and stage source correction",
+      "action": "native semantic press/focus/set_text action traversal 1200, ordinary reads 500, hard cap 2000; rebuild helper",
+      "postcondition": "Native helper build and manifest coherent; 405/405 full source tests, 14/14 release transaction tests, isolated preflight passed",
+      "status": "PASS"
+    },
+    {
+      "id": "BSQL-05",
+      "intent": "Run second SQL through patched installed agent",
+      "action": "ui.set_text new catalog SELECT when editor beyond index 500 then click Run",
+      "postcondition": "Exact editor value observed at index 505; result postgres true 1",
+      "status": "PASS_INSTALLED"
+    },
+    {
+      "id": "BSQL-06",
+      "intent": "Verify independent Supabase MCP agreement",
+      "action": "Separate Supabase execute_sql read-only query on exact same project ref",
+      "postcondition": "Independent MCP returned database_name postgres, public_schema_exists true, catalog_count 1",
+      "status": "PASS"
+    },
+    {
+      "id": "BSQL-07",
+      "intent": "Verify real SQL execution errors are surfaced",
+      "action": "Deliberately invalid read-only SELECT and click Run",
+      "postcondition": "Browser showed PostgreSQL ERROR 42601 syntax error near from; prior success row not erroneously reused",
+      "status": "PASS"
+    },
+    {
+      "id": "BSQL-08",
+      "intent": "Recover SQL Editor after failed query",
+      "action": "Replace invalid SQL with read-only sqrt(81)::int SELECT and Run",
+      "postcondition": "Browser returned pc_browser_recovery_20261017 9 and previous error disappeared",
+      "status": "PASS"
+    },
+    {
+      "id": "BSQL-09",
+      "intent": "Alternative deep-editor keyboard entry",
+      "action": "ui.focus_element >500 then Cmd+A, ui.type multiline CTE, verify exact contents, click Run",
+      "postcondition": "CTE VALUES 2,3,5 returned marker pc_browser_cte_20261017 total=10 items=3",
+      "status": "PASS"
+    },
+    {
+      "id": "BSQL-10",
+      "intent": "Discard only the unsaved QA SQL editor draft",
+      "action": "Click SQL Editor Close tab on known QA query UUID, then click Discard changes on verified warning",
+      "postcondition": "Browser routed to /sql/new; QA Untitled query tab no longer open; existing named query snippets untouched",
+      "status": "PASS"
+    },
+    {
+      "id": "BSQL-11",
+      "intent": "Close temporary Chrome dashboard tab",
+      "action": "Cmd+W then handle only Supabase Leave site? dialog",
+      "postcondition": "Third Chrome tab removed, count returned to 2, original authenticated TikTok tab restored",
+      "status": "PASS"
+    },
+    {
+      "id": "BSQL-12",
+      "intent": "Wrong-site semantic actions fail closed",
+      "action": "With original TikTok tab foreground, attempt ui.set_text and Run click guarded by expectedWindow SQL Editor | rental-software",
+      "postcondition": "Both rejected TARGET_MISMATCH, browser original URL unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "BSQL-13",
+      "intent": "Preserve Mac agent running mode",
+      "action": "system.health after release and browser cleanup",
+      "postcondition": "ok=true, mode=full, source commit efd68e1, kill switch inactive",
+      "status": "PASS"
+    }
+  ],
+  "sourcePatch": {
+    "file": "agent/native/Accessibility.swift",
+    "oldSemanticTraversalLimit": 500,
+    "newSemanticTraversalLimit": 1200,
+    "hardLimit": 2000,
+    "readOnlyInspectionDefault": 500,
+    "verificationSuite": {
+      "total": 405,
+      "passed": 405,
+      "failed": 0
+    },
+    "releasePreflight": "PASS",
+    "rollbackSimulation": "14/14",
+    "installedAcceptance": "PASS",
+    "sourceCommit": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+  },
+  "constraints": {
+    "productionWritesAttempted": 0,
+    "databaseDDLAttempted": 0,
+    "productionDataRead": false,
+    "databaseQueryOperationsOnlyReadOnly": true,
+    "secretRetrieval": false,
+    "existingBrowserTabsPreserved": true,
+    "unrelatedGitWorktreePreserved": true
+  },
+  "adversarialNotes": [
+    "A browser click acknowledgment is not SQL success. Results must include the expected marker/value or a specific SQL error.",
+    "Chrome and direct Supabase MCP authenticated the same selected project, but the Mac Supabase CLI had a different project inventory; do not assume identical account scopes.",
+    "SQL Editor can append row LIMIT; invalid test UI showed a limit suffix. For complex statements inspect effective query/row limit settings.",
+    "Dynamic accessibility trees reorder and exceed 500 nodes; native semantic traversal now reaches deep editors. Future layouts beyond 1200 nodes remain unqualified.",
+    "Browser beforeunload Leave site confirmation required independent handling after closing the unsaved query.",
+    "Multi-call workflow is not fully atomic against concurrent human navigation; check expected project URL and title at each step and independently verify results. A future dedicated exact-project guarded workflow may improve this.",
+    "Only read-only SQL qualified against this Production project; create/update/delete/DDL via browser require a separately verified, disposable non-production project."
+  ],
+  "cleanup": {
+    "qaSqlTabDiscarded": true,
+    "chromeSupabaseTabClosed": true,
+    "originalChromeTabCountRestored": 2,
+    "originalActiveTabRestored": true,
+    "productionTablesUnchangedByQA": true
+  },
+  "status": "BROWSER_SQL_READ_ONLY_QUALIFIED_ADVERSARIAL_NOT_FULL_WRITE",
+  "note": "Do not count 13 cases as 13 fully independent real-world tasks. Provider permission scopes, project selection, and browser UI drift remain separate risks."
+}
