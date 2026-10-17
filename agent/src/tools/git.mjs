@@ -1,22 +1,13 @@
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
 
-// Common credential-bearing filenames are a staging/commit safety boundary.
-// Generic source files and documented .env templates remain allowed; content
-// scanners and provider-side push protection are separate acceptance gates.
-export function isSensitiveGitPath(candidate) {
-  const normalized=String(candidate??'').replaceAll('\\','/').toLowerCase();
-  const basename=normalized.split('/').filter(Boolean).at(-1)??'';
-  if(!basename)return false;
-  if(/^\.env(?:\..+)?\.(?:example|sample|template|dist)$/.test(basename))return false;
-  if(basename==='.env'||/^\.env\./.test(basename)||basename==='.envrc')return true;
-  if(['.npmrc','.pypirc','credentials','secrets.json','secrets.yaml','secrets.yml',
-      'id_rsa','id_dsa','id_ecdsa','id_ed25519','application_default_credentials.json',
-      'terraform.tfstate','terraform.tfstate.backup'].includes(basename))return true;
-  if(/\.(?:pem|p12|pfx|key|keystore|jks|kdbx|tfstate|tfvars)$/.test(basename))return true;
-  if(/(?:private[-_.]?key|service[-_.]?account[-_.]?key)/.test(basename))return true;
-  return false;
-}
+import fs from 'node:fs/promises';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import path from 'node:path';
+import {isSensitiveGitPath,assertSafeTransferBytes,assertSafeTransferFile,SENSITIVE_MAX_BYTES} from '../sensitive-material.mjs';
+export {isSensitiveGitPath} from '../sensitive-material.mjs';
+const execFileAsync=promisify(execFile);
 
 export function parseGitNulNames(result) {
   if(result.exitCode!==0||result.truncated||
@@ -45,15 +36,41 @@ export function createGitTools(config, processManager) {
     return { cwd: dir, output: result.rendered, exitCode: result.exitCode };
   }
   async function refuseSensitiveFiles(args,{staged=false}={}) {
-    const dir=await cwd(args);
-    await ensureRepo(dir);
+    const requestedDir=await cwd(args),repoRoot=await ensureRepo(requestedDir);
+    const dir=staged?repoRoot:requestedDir;
     const patterns=Array.isArray(args.paths)&&args.paths.length?args.paths:['.'];
-    const gitArgs=staged?['diff','--cached','--name-only','-z']:
+    const gitArgs=staged?['diff','--cached','--name-only','--diff-filter=ACMRT','-z']:
       ['ls-files','--modified','--others','--deleted','--exclude-standard','-z','--',...patterns];
     const result=await processManager.exec({executable:'git',args:gitArgs,cwd:dir,timeoutMs:30000});
     const names=parseGitNulNames(result);
-    if(names.some(isSensitiveGitPath))
+    if(staged&&names.some(isSensitiveGitPath))
       throw new AgentError('Refusing to stage or commit a credential-like file. Remove it from the selected paths and audit Git status.','GIT_SENSITIVE_PATH_DENIED');
+    const budget={bytes:0};
+    for(const name of names){
+      if(staged){
+        // Read the index blob, never the possibly sanitized working copy.
+        // Keep raw bytes out of managed process transcripts and public errors.
+        try{
+          const {stdout:kind}=await execFileAsync('git',['cat-file','-t',':'+name],{cwd:dir,encoding:'utf8',timeout:5000,maxBuffer:128});
+          if(kind.trim()==='commit')continue; // submodule Git link
+          if(kind.trim()!=='blob')throw Error('uninspectable index object');
+          const {stdout}=await execFileAsync('git',['cat-file','blob',':'+name],{cwd:dir,encoding:'buffer',timeout:5000,maxBuffer:SENSITIVE_MAX_BYTES});
+          assertSafeTransferBytes(stdout,{name,budget});
+        }catch(error){
+          if(error?.code==='SENSITIVE_MATERIAL_DENIED'||error?.code==='SENSITIVE_INSPECTION_UNAVAILABLE')throw error;
+          throw new AgentError('Cannot inspect selected Git index content.','SENSITIVE_INSPECTION_UNAVAILABLE');
+        }
+      }else{
+        const file=path.resolve(dir,name),relative=path.relative(repoRoot,file);
+        if(relative==='..'||relative.startsWith('..'+path.sep)||path.isAbsolute(relative))
+          throw new AgentError('Candidate Git path escapes the repository.','SENSITIVE_INSPECTION_UNAVAILABLE');
+        const stat=await fs.lstat(file).catch(error=>{if(error.code==='ENOENT')return null;throw error;});
+        if(!stat||stat.isDirectory())continue; // deletion or submodule
+        if(isSensitiveGitPath(name))throw new AgentError('Refusing to stage a credential-like file.','GIT_SENSITIVE_PATH_DENIED');
+        if(stat.isSymbolicLink())assertSafeTransferBytes(Buffer.from(await fs.readlink(file)),{name,budget});
+        else await assertSafeTransferFile(file,{name,budget});
+      }
+    }
   }
   return {
     status: (args) => run(args, ['status', '--short', '--branch']),

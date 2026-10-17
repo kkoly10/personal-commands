@@ -3,6 +3,7 @@ import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
 import { createMacTools } from './mac.mjs';
 import { nativeUI } from '../native-ui.mjs';
+import {assertSafeTransferFile} from '../sensitive-material.mjs';
 
 export async function runOsa(script,timeoutMs=20000,{runner=macExecFile}={}){
   try{
@@ -64,7 +65,7 @@ export async function ensureMailWindow({activate,frontmost,snapshot,openViewer,
 
 export function createMailTools(config,{
   mac=createMacTools(config),snapshotNative=nativeUI,
-  wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+  wait=ms=>new Promise(resolve=>setTimeout(resolve,ms)),runScript=runOsa
 }={}) {
   function requireMac(){ if(process.platform!=='darwin') throw new AgentError('Mail.app automation currently requires macOS.','MACOS_REQUIRED'); }
 
@@ -75,11 +76,16 @@ export function createMailTools(config,{
     const bcc = Array.isArray(args.bcc) ? args.bcc : [];
     if (!to.length) throw new AgentError('At least one To recipient is required.','INVALID_ARGUMENT');
     const attachments=[];
-    for (const p of args.attachments ?? []) attachments.push(await assertAllowedPath(p,config,{mustExist:true}));
+    const budget={bytes:0};
+    for (const p of args.attachments ?? []) {
+      const file=await assertAllowedPath(p,config,{mustExist:true});
+      await assertSafeTransferFile(file,{name:String(p).split(/[\\/]/).at(-1),budget});
+      attachments.push(file);
+    }
     const recips=(type, items)=>items.map(x=>`make new ${type} recipient at end of ${type} recipients with properties {address:"${as(x)}"}`).join('\n');
     const attach=attachments.map(p=>`make new attachment with properties {file name:POSIX file "${as(p)}"} at after the last paragraph`).join('\n');
     const script=`tell application "Mail"\nset m to make new outgoing message with properties {subject:"${as(args.subject??'')}", content:"${as(args.body??'')}" & return & return, visible:true}\ntell m\n${recips('to',to)}\n${recips('cc',cc)}\n${recips('bcc',bcc)}\n${attach}\n${doSend?'if not (send m) then error "Mail did not accept the send request."':''}\nend tell\nactivate\nend tell`;
-    await runOsa(script);
+    await runScript(script);
     return { created:true, sent:doSend, deliveryVerified:false, toCount:to.length, ccCount:cc.length, bccCount:bcc.length, attachmentCount:attachments.length, subject:args.subject??'' };
   }
 

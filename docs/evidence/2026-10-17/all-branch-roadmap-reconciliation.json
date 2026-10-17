@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-17T20:14:11.615609+00:00",
+  "candidate": "5eaeba16f6eb4ea67cbbb1bc105c09aef53e5d37",
+  "branch": "fix/operational-tool-hardening-20261016",
+  "refs": [
+    {
+      "ref": "refs/heads/brand/personal-commands-identity-20261016",
+      "sha": "773f2f3a5189eef0d4593f03bd94d9302074fe48",
+      "currentOnlyCommits": 31,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/feat/ai-open-control-app-20261016",
+      "sha": "c1057d409145e17415783ff9df8b3311e22c0f79",
+      "currentOnlyCommits": 37,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/fix-trusted-owner-activation-20261016",
+      "sha": "56ed57aee674519be4b47a58b3514c4a12e29b96",
+      "currentOnlyCommits": 43,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "START_HERE_FOR_CODEX.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/fix/operational-tool-hardening-20261016",
+      "sha": "5eaeba16f6eb4ea67cbbb1bc105c09aef53e5d37",
+      "currentOnlyCommits": 0,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 26,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/fix/owner-keychain-entitlements-20261015",
+      "sha": "09fb133a5c8201a3261f081590c667387437c501",
+      "currentOnlyCommits": 47,
+      "branchOnlyCommits": 1,
+      "ancestorOfCurrent": false,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "START_HERE_FOR_CODEX.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": [
+        "09fb133 Diagnose owner signing failures before authentication"
+      ]
+    },
+    {
+      "ref": "refs/heads/fix/personal-reliability-qa-20261016",
+      "sha": "8e6a0a958dbe3239dd06d5020c41d58a3b7a7623",
+      "currentOnlyCommits": 30,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/fix/phone-first-owner-target-20261016",
+      "sha": "fd76e9da99d2917824cbacb90773b9110c2b7471",
+      "currentOnlyCommits": 28,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/foundation-repair-cross-platform-20261015",
+      "sha": "5dd3449e44d8df89abe3fe85418cd3ad9657bd98",
+      "currentOnlyCommits": 49,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "START_HERE_FOR_CODEX.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/main",
+      "sha": "43a8d430b20c99d565d9c9d77d4f513918f5934a",
+      "currentOnlyCommits": 117,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 4,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "CODEX_IMPLEMENTATION_PROMPT.md",
+        "START_HERE_FOR_CODEX.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/owner-signing-provisioning-20261016",
+      "sha": "d01c5d7b78c256812c2b81126476018d2e1b5e53",
+      "currentOnlyCommits": 43,
+      "branchOnlyCommits": 2,
+      "ancestorOfCurrent": false,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "START_HERE_FOR_CODEX.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": [
+        "d01c5d7 docs(owner): verify Personal Team keychain signing and track 7-day provisioning limit",
+        "cff6845 feat(owner): add Xcode automatic signing target and preflight for Personal Team"
+      ]
+    },
+    {
+      "ref": "refs/heads/personal-first-integrated-20261015",
+      "sha": "a84f0ad9e70873919e21c5408e9422739127bb08",
+      "currentOnlyCommits": 53,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 10,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "CODEX_IMPLEMENTATION_PROMPT.md",
+        "SCOPED_AUTH_IMPLEMENTATION_PROMPT.md",
+        "START_HERE_FOR_CODEX.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/SCOPED-AUTHORIZATION-AND-HUMAN-AUTH.md"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/personal-full-control-simple-20261016",
+      "sha": "9981bb4db2633c5d9ea37014216bd96b5ebc422c",
+      "currentOnlyCommits": 39,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/personal-multiclient-20261015",
+      "sha": "bfc12845bcb153559d453494b73cce5b22548e18",
+      "currentOnlyCommits": 52,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 10,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "CODEX_IMPLEMENTATION_PROMPT.md",
+        "SCOPED_AUTH_IMPLEMENTATION_PROMPT.md",
+        "START_HERE_FOR_CODEX.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/SCOPED-AUTHORIZATION-AND-HUMAN-AUTH.md"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/personal-roadmap-audit-20261015",
+      "sha": "59c17cd62fcddd21e5cd840e3e86f1db2c2f0523",
+      "currentOnlyCommits": 50,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "START_HERE_FOR_CODEX.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/FOUNDATIONAL-QUALITY-REVIEW-2026-10-15.md",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/qa/command-capability-reconciliation-20261016",
+      "sha": "113781ea279cf7e3f6d3f729ba82a2666c7f42a9",
+      "currentOnlyCommits": 24,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 26,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/heads/research/durable-owner-auth-20261016",
+      "sha": "ff562b22e13f337a7f487a007ddc19dc4fd6682f",
+      "currentOnlyCommits": 43,
+      "branchOnlyCommits": 3,
+      "ancestorOfCurrent": false,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "START_HERE_FOR_CODEX.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": [
+        "ff562b2 research(owner): validate durable macOS authorization alternatives and document protected trust root",
+        "d01c5d7 docs(owner): verify Personal Team keychain signing and track 7-day provisioning limit",
+        "cff6845 feat(owner): add Xcode automatic signing target and preflight for Personal Team"
+      ]
+    },
+    {
+      "ref": "refs/heads/trusted-owner-rollout-20261015",
+      "sha": "05d640333d6173ca4491c85ae93d74270c6c6b68",
+      "currentOnlyCommits": 46,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "START_HERE_FOR_CODEX.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/remotes/origin/fix/kill-switch-qa-safety-diagnostics-20261017",
+      "sha": "6b8b9019f57d71a3f7040003ede4002026c9b0fb",
+      "currentOnlyCommits": 5,
+      "branchOnlyCommits": 21,
+      "ancestorOfCurrent": false,
+      "roadmapFiles": 26,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": [
+        "6b8b901 test(evidence): record stop provenance source checks without Mac bypass",
+        "f45b2ce fix(stop): verify UI record readback before claiming activation",
+        "42d37f8 docs(roadmap): require explicit human emergency stop and separate safety hold",
+        "522e411 chore(stop): remove unused health import",
+        "ee094e8 fix(stop): inspect marker without symlink-following or pathname race",
+        "a6244a5 fix(stop): correct date validation regex and native audit escaping",
+        "112116a fix(stop): correct date validation regex and native audit escaping",
+        "52fe00f fix(stop): correct date validation regex and native audit escaping",
+        "dc4bf4a test(stop): qualify human UI trigger, legacy holds and no autonomous writes",
+        "c69bda6 fix(safety): retire direct kill-switch resume shell toggle",
+        "4926ba0 fix(safety): retire direct kill-switch stop shell toggle",
+        "d061f61 feat(macos): implement human-only local stop/resume with legacy-hold recovery",
+        "f23f4b2 feat(macos): expose explicit emergency stop and resume controls",
+        "96b9ebf feat(health): separately report owner stop and anomalous safety hold",
+        "618306d fix(stop): distinguish local UI trigger from anomalous safety hold",
+        "aaa398e fix(qa): initialize MCP before read-only stop preflight",
+        "69ddb2b docs(incident): explain emergency-stop orphan race and owner-local recovery",
+        "945de2a test(safety): assert orphaned QA stop markers stay fail-closed",
+        "9fabead fix(qa): never toggle real owner emergency stop during validation",
+        "e5a4d9f feat(diagnostics): report fail-closed kill-switch state in health",
+        "3beac7f fix(safety): explain emergency stop origin without bypass"
+      ]
+    },
+    {
+      "ref": "refs/remotes/origin/fix/operational-tool-hardening-20261016",
+      "sha": "5eaeba16f6eb4ea67cbbb1bc105c09aef53e5d37",
+      "currentOnlyCommits": 0,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 26,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/remotes/origin/fix/phone-first-owner-target-20261016",
+      "sha": "fd76e9da99d2917824cbacb90773b9110c2b7471",
+      "currentOnlyCommits": 28,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 25,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "docs/ARCHITECTURE-ROADMAP-FIT-2026-10-15.md",
+        "docs/ARCHITECTURE-ROADMAP-FIT.json",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/ROADMAP-TRACEABILITY.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/remotes/origin/human-remote-v0.5-foundation",
+      "sha": "94f651912f3c1754f2cb68ebd9450c8e486f923e",
+      "currentOnlyCommits": 81,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 3,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "CODEX_IMPLEMENTATION_PROMPT.md",
+        "START_HERE_FOR_CODEX.md"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "sha": "fa7fc76dc7cfddb820d797462985be94a3f93871",
+      "currentOnlyCommits": 113,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 4,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "CODEX_IMPLEMENTATION_PROMPT.md",
+        "START_HERE_FOR_CODEX.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/remotes/origin/qa/command-capability-reconciliation-20261016",
+      "sha": "113781ea279cf7e3f6d3f729ba82a2666c7f42a9",
+      "currentOnlyCommits": 24,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 26,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "docs/CAPABILITY-REGISTRY.json",
+        "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/ROADMAP-STATUS.json",
+        "docs/SCOPE-CHANGE-REGISTER.json"
+      ],
+      "branchOnlySubjects": []
+    },
+    {
+      "ref": "refs/remotes/origin/scoped-authorizations-v0.4",
+      "sha": "7ea21b2025182d2154cfee69c7def3da3d33d4b5",
+      "currentOnlyCommits": 98,
+      "branchOnlyCommits": 0,
+      "ancestorOfCurrent": true,
+      "roadmapFiles": 10,
+      "roadmapFilesMissingFromCurrent": [],
+      "roadmapFilesDifferent": [
+        "CODEX_IMPLEMENTATION_PROMPT.md",
+        "SCOPED_AUTH_IMPLEMENTATION_PROMPT.md",
+        "START_HERE_FOR_CODEX.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "docs/SCOPED-AUTHORIZATION-AND-HUMAN-AUTH.md"
+      ],
+      "branchOnlySubjects": []
+    }
+  ],
+  "scope": "Read-only reconciliation of all current local and fetched origin branches; no merge or worktree checkout",
+  "preservedUntracked": {
+    "path": "docs/evidence/2026-10-17/mail-release-and-flagship-postinstall.json",
+    "sha256": "c5a382ecf6ff3f2a40d25eb2a47805cf58b2384ef948fd11a45b254f4f6d28ef"
+  }
+}
