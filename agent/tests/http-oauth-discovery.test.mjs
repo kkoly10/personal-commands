@@ -32,7 +32,10 @@ test('Chrome page buttons choose one guarded semantic keyboard activation before
  const branch=source.indexOf('if action == "press", isChromeWebButton');
  assert.ok(branch>0&&branch<source.indexOf('else { result = AXUIElementPerformAction'));
  const body=source.slice(branch,source.indexOf('var result: AXError',branch));
- assert.match(body,/CFEqual\(focused,control\)/);assert.match(body,/try checkKill\(req\)/);
+ assert.match(body,/CFEqual\(focused,candidate\)/);
+  assert.match(source,/sameVisibleChromeButton\(matches,window\)/);
+  assert.match(source,/matches\.count==1 \|\| duplicatePageButton/);
+  assert.equal((body.match(/down\.postToPid/g)??[]).length,1,'no duplicated keyboard activation');assert.match(body,/try checkKill\(req\)/);
  assert.match(body,/down\.postToPid\(app\.processIdentifier\)/);
  assert.doesNotMatch(body,/AXUIElementPerformAction/);
 });

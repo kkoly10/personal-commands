@@ -14,6 +14,15 @@ func element(_ e: AXUIElement, _ name: String) -> AXUIElement? {
 }
 func children(_ e: AXUIElement) -> [AXUIElement] { attr(e, kAXChildrenAttribute) as? [AXUIElement] ?? [] }
 func secure(_ e: AXUIElement) -> Bool { text(e, kAXSubroleAttribute) == kAXSecureTextFieldSubrole }
+func frameOf(_ e: AXUIElement) -> CGRect? {
+    guard let position = attr(e,kAXPositionAttribute), CFGetTypeID(position) == AXValueGetTypeID(),
+          let size = attr(e,kAXSizeAttribute), CFGetTypeID(size) == AXValueGetTypeID() else { return nil }
+    let p = unsafeBitCast(position,to:AXValue.self)
+    let z = unsafeBitCast(size,to:AXValue.self)
+    var origin=CGPoint.zero, dimensions=CGSize.zero
+    guard AXValueGetValue(p,.cgPoint,&origin),AXValueGetValue(z,.cgSize,&dimensions) else {return nil}
+    return CGRect(origin:origin,size:dimensions)
+}
 func isChromeWebButton(_ app: NSRunningApplication, _ control: AXUIElement) -> Bool {
     guard app.bundleIdentifier == "com.google.Chrome", text(control,kAXRoleAttribute) == "AXButton" else { return false }
     var ancestor = element(control,kAXParentAttribute)
@@ -23,6 +32,30 @@ func isChromeWebButton(_ app: NSRunningApplication, _ control: AXUIElement) -> B
         ancestor = element(current,kAXParentAttribute)
     }
     return false
+}
+// Chrome's AX tree sometimes exposes two wrappers for the exact same visible
+// page button. A duplicate is safe to disambiguate ONLY when every candidate
+// has the same nonempty frame, parent role and exact label, fully within the
+// currently focused window. Never weaken password/credential targeting.
+func sameVisibleChromeButton(_ matches:[AXUIElement], _ window:AXUIElement) -> Bool {
+    guard matches.count>=2 && matches.count<=4,
+          let outer=frameOf(window),
+          let first=frameOf(matches[0]),
+          first.width>=8 && first.height>=8,
+          outer.contains(first) else {return false}
+    let parentRole=element(matches[0],kAXParentAttribute).map{text($0,kAXRoleAttribute)} ?? ""
+    guard !parentRole.isEmpty else {return false}
+    for e in matches {
+        guard let candidate=frameOf(e),outer.contains(candidate),
+              text(e,kAXRoleAttribute)=="AXButton",
+              (element(e,kAXParentAttribute).map{text($0,kAXRoleAttribute)} ?? "")==parentRole,
+              attr(e,kAXEnabledAttribute) as? Bool ?? true,
+              abs(candidate.minX-first.minX)<=0.5,
+              abs(candidate.minY-first.minY)<=0.5,
+              abs(candidate.width-first.width)<=0.5,
+              abs(candidate.height-first.height)<=0.5 else {return false}
+    }
+    return true
 }
 func walk(_ e: AXUIElement, _ limit: Int) -> [AXUIElement] {
     var out = [AXUIElement](), queue = [e]; var seen = Set<CFHashCode>()
@@ -159,6 +192,30 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
     let (app, ax, window) = try context(req, inspectOther: action == "inspect")
     let limit = max(1,min(req["maxElements"] as? Int ?? 500,2000))
     let elems = walk(window,limit)
+    if action == "inspect_candidates" {
+        let role=req["role"] as? String ?? "AXButton"
+        let name=req["name"] as? String ?? ""
+        let matches=elems.filter {
+            text($0,kAXRoleAttribute)==role &&
+              (text($0,kAXTitleAttribute)==name || text($0,kAXDescriptionAttribute)==name ||
+               text($0,kAXIdentifierAttribute)==name)
+        }
+        let rows=matches.map { e -> [String:Any] in
+            var row:[String:Any]=["role":role,"name":name,
+              "enabled":attr(e,kAXEnabledAttribute) as? Bool ?? true,
+              "focused":attr(e,kAXFocusedAttribute) as? Bool ?? false,
+              "parentRole":element(e,kAXParentAttribute).map {text($0,kAXRoleAttribute)} ?? ""]
+            if let frame=frameOf(e) {
+                row["x"]=frame.minX;row["y"]=frame.minY
+                row["width"]=frame.width;row["height"]=frame.height
+            }
+            return row
+        }
+        return ["window":text(window,kAXTitleAttribute),"matchingCount":rows.count,
+          "sameVisibleChromeButton":sameVisibleChromeButton(matches,window),
+          "webButtonMatches":matches.filter{isChromeWebButton(app,$0)}.count,
+          "candidates":rows]
+    }
     if action == "snapshot" || action == "inspect" {
         let values = req["includeValues"] as? Bool ?? false
         let rows: [[String:Any]] = elems.enumerated().map { i,e in
@@ -239,8 +296,14 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
     }
     let name = req["name"] as? String ?? "", role = req["role"] as? String ?? "AXButton"
     let matches = elems.filter { text($0,kAXRoleAttribute) == role && (text($0,kAXTitleAttribute) == name || text($0,kAXDescriptionAttribute) == name || text($0,kAXIdentifierAttribute) == name || (role=="AXStaticText" && text($0,kAXValueAttribute)==name)) }
-    guard matches.count == 1 else { try fail(matches.isEmpty ? "CONTROL_MISSING" : "CONTROL_AMBIGUOUS", "Expected exactly one matching control.") }
-    let control = matches[0]
+    guard !matches.isEmpty else {try fail("CONTROL_MISSING","Expected matching control is missing.")}
+    let duplicatePageButton=(action=="press" && role=="AXButton" &&
+        matches.count>1 && sameVisibleChromeButton(matches,window) &&
+        matches.allSatisfy{isChromeWebButton(app,$0)})
+    guard matches.count==1 || duplicatePageButton else {
+        try fail("CONTROL_AMBIGUOUS","Multiple distinct matching controls; no action was taken.")
+    }
+    var control=matches[0]
     guard attr(control,kAXEnabledAttribute) as? Bool ?? true else { try fail("CONTROL_DISABLED", "Control is disabled.") }
     let (_,_,reWindow) = try context(req)
     guard CFEqual(reWindow,window) else { try fail("TARGET_CHANGED", "Window changed before action.") }
@@ -252,14 +315,24 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
     if action == "press", isChromeWebButton(app,control) {
         // Chrome can acknowledge AXPress without activating a page button.
         // Choose one keyboard activation up front, never retry an ambiguous press.
-        guard AXUIElementSetAttributeValue(control,kAXFocusedAttribute as CFString,kCFBooleanTrue) == .success else {try fail("AX_ACTION_FAILED","Cannot focus the page button.")}
-        var focusedButton = false
-        for _ in 0..<20 {
-            RunLoop.current.run(until:Date(timeIntervalSinceNow:0.05))
-            let (currentApp,currentAX,currentWindow) = try context(req)
-            guard currentApp.processIdentifier == app.processIdentifier, CFEqual(currentWindow,window) else {try fail("TARGET_CHANGED","Page window changed before activation.")}
-            try checkKill(req)
-            if let focused = element(currentAX,kAXFocusedUIElementAttribute), CFEqual(focused,control) { focusedButton=true;break }
+        var focusedButton=false
+        // Focus one candidate at a time but NEVER send a key until the exact
+        // candidate is independently confirmed focused. Only one activation
+        // event is emitted, even for identical AX wrappers.
+        for candidate in matches {
+            if AXUIElementSetAttributeValue(candidate,kAXFocusedAttribute as CFString,kCFBooleanTrue) != .success {continue}
+            for _ in 0..<12 {
+                RunLoop.current.run(until:Date(timeIntervalSinceNow:0.05))
+                let (currentApp,currentAX,currentWindow)=try context(req)
+                guard currentApp.processIdentifier==app.processIdentifier,CFEqual(currentWindow,window) else {
+                    try fail("TARGET_CHANGED","Page window changed before activation.")
+                }
+                try checkKill(req)
+                if let focused=element(currentAX,kAXFocusedUIElementAttribute),CFEqual(focused,candidate) {
+                    control=candidate;focusedButton=true;break
+                }
+            }
+            if focusedButton {break}
         }
         guard focusedButton else {try fail("TARGET_CHANGED","Page button focus changed before activation.")}
         try checkKill(req)
