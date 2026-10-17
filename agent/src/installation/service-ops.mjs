@@ -12,7 +12,7 @@ export const servicePlist=()=>path.join(os.homedir(),'Library/LaunchAgents',serv
 export const releaseBase=()=>path.join(os.homedir(),'Library/Application Support/PersonalCommandsReleases');
 export async function readPrivateConfig(root) {
   process.chdir(root);
-  for(const key of ['AGENT_MODE','POLICY_PROFILE','ENFORCE_AUTHORIZATION_PROFILE','MCP_HOST','MCP_PORT','AGENT_STATE_DIR','LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE','LOCAL_MCP_TOKEN_KEYCHAIN_ACCOUNT','LOCAL_MCP_TOKEN'])delete process.env[key];
+  for(const key of ['AGENT_MODE','POLICY_PROFILE','ENFORCE_AUTHORIZATION_PROFILE','MCP_HOST','MCP_PORT','AGENT_STATE_DIR','KILL_SWITCH_FILE','AUDIT_LOG_FILE','IDEMPOTENCY_FILE','HUMAN_VERIFICATION_GUARD_FILE','LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE','LOCAL_MCP_TOKEN_KEYCHAIN_ACCOUNT','LOCAL_MCP_TOKEN'])delete process.env[key];
   const {loadDotEnv}=await import(pathToFileURL(path.join(root,'src/env.mjs')));loadDotEnv();
   const {loadConfig}=await import(pathToFileURL(path.join(root,'src/config.mjs')));
   const c=await loadConfig();

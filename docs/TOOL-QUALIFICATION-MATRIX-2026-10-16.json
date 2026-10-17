@@ -977,7 +977,14 @@
       "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
       "recordedCalls": 1,
       "recordedSuccessfulResponses": 1,
-      "recordedFailureCodes": []
+      "recordedFailureCodes": [],
+      "latest20261017Installed": {
+        "source": "55df73d15413e0633cd7beec63035cc072573247",
+        "status": "LIVE_REAL_SIDE_EFFECT_GUARDED",
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "postcondition": "Fake .env.production rejected for explicit and broad path selections, while .env.example allowed",
+        "fullTaskQualification": "PARTIAL"
+      }
     },
     {
       "tool": "git.branch",
@@ -1010,7 +1017,14 @@
       "adversarialNote": "Git log and clean status checked",
       "recordedCalls": 1,
       "recordedSuccessfulResponses": 1,
-      "recordedFailureCodes": []
+      "recordedFailureCodes": [],
+      "latest20261017Installed": {
+        "source": "55df73d15413e0633cd7beec63035cc072573247",
+        "status": "LIVE_REAL_SIDE_EFFECT_GUARDED",
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "postcondition": "Already staged fake .env.production rejected; local HEAD unchanged; safe .env.example committed",
+        "fullTaskQualification": "PARTIAL"
+      }
     },
     {
       "tool": "git.diff",
@@ -1997,5 +2011,15 @@
     "versionedMigrationApplied": false,
     "evidence": "docs/evidence/2026-10-17/supabase-browser-production-write-cleanup.json",
     "note": "Live schema-changing SQL, not a versioned migration history application; unrelated user application data unchanged"
+  },
+  "latestFS6FS8": {
+    "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+    "installedSource": "55df73d15413e0633cd7beec63035cc072573247",
+    "positiveUniqueOperationalToolsUnchanged": 98,
+    "advertisedOperationalTools": 109,
+    "FS6": "LIVE_PARTIAL",
+    "FS8": "LIVE_PARTIAL",
+    "falsePositiveCatastrophicClassifier": "OPEN",
+    "100Task95Percent": "OPEN"
   }
 }

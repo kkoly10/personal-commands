@@ -4,6 +4,8 @@ import os from 'node:os';
 import {randomUUID} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {verifyRelease,atomicPrivateWrite,fail} from '../src/installation/release-kit.mjs';
+import {readPrivateConfig} from '../src/installation/service-ops.mjs';
+import {killSwitchStatus} from '../src/policy.mjs';
 
 const home=os.homedir(),base=path.join(home,'Library/Application Support/PersonalCommandsReleases');
 let temporary,work,runtime;
@@ -11,8 +13,11 @@ try {
   const release=process.argv[2];
   if(!release||path.dirname(release)!==path.join(base,'releases'))fail('RELEASE_PATH_INVALID');
   const verified=await verifyRelease(release);
-  const globalState=path.join(home,'.komlan-agent');
-  for(const file of ['KILL_SWITCH','PRIVATE_HUMAN'])if(await fs.stat(path.join(globalState,file)).catch(()=>null))fail('OWNER_PRIVACY_OR_STOP_ACTIVE');
+  const {config:installedConfig}=await readPrivateConfig(release);
+  const globalState=installedConfig.stateDir;
+  if((await killSwitchStatus(installedConfig)).active)fail('OWNER_PRIVACY_OR_STOP_ACTIVE');
+  try {await fs.lstat(path.join(globalState,'PRIVATE_HUMAN'));fail('OWNER_PRIVACY_OR_STOP_ACTIVE');}
+  catch(e){if(e.code!=='ENOENT')throw e;}
   const remote=await fs.readFile(path.join(globalState,'PRIVATE_REMOTE.json'),'utf8').catch(e=>{if(e.code==='ENOENT')return '';throw e;});
   if(remote&&JSON.parse(remote).active===true)fail('OWNER_PRIVACY_OR_STOP_ACTIVE');
   temporary=await fs.mkdtemp(path.join(base,'preflight-state-'));

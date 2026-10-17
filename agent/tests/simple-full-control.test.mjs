@@ -25,10 +25,15 @@ async function userSelection(state,mode){
 }
 async function configFromState(state,opts={}) {
   const keys=['AGENT_STATE_DIR','AGENT_MODE','POLICY_PROFILE','ENFORCE_AUTHORIZATION_PROFILE',
-    'LOCAL_MCP_TOKEN','LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE','ACCESS_SCOPE'];
+    'LOCAL_MCP_TOKEN','LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE','ACCESS_SCOPE',
+    'KILL_SWITCH_FILE','AUDIT_LOG_FILE','IDEMPOTENCY_FILE','HUMAN_VERIFICATION_GUARD_FILE'];
   const previous=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
   try {
     process.env.AGENT_STATE_DIR=state;
+    for(const [key,name] of Object.entries({KILL_SWITCH_FILE:'KILL_SWITCH',AUDIT_LOG_FILE:'audit.jsonl',
+      IDEMPOTENCY_FILE:'idempotency.jsonl',HUMAN_VERIFICATION_GUARD_FILE:'HUMAN_VERIFICATION_REQUIRED.json'})) {
+      process.env[key]=path.join(state,name);
+    }
     process.env.AGENT_MODE=opts.agentMode??'developer';
     process.env.POLICY_PROFILE=opts.profile??'developer';
     process.env.ENFORCE_AUTHORIZATION_PROFILE=opts.enforce??'false';
@@ -36,6 +41,8 @@ async function configFromState(state,opts={}) {
     process.env.LOCAL_MCP_TOKEN='';
     process.env.ACCESS_SCOPE='home';
     const config=await loadConfig();
+    assert.equal(config.killSwitchFile,path.join(state,'KILL_SWITCH'));
+    assert.equal(config.auditLogFile,path.join(state,'audit.jsonl'));
     config.deviceAuthorityKey='simple-consent-fixture:'+state;
     return config;
   } finally {

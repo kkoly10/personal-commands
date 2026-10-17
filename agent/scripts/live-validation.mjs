@@ -4,8 +4,16 @@ const root=path.join(os.homedir(),'Documents','KomlanAgentValidation',Date.now()
 const rows=[];
 async function step(name,fn){try{await fn();rows.push({name,status:'pass'});console.log('PASS',name);}catch(e){rows.push({name,status:'fail',code:e.code??'ERROR',message:e.message});console.log('FAIL',name,e.code??'',e.message);}}
 async function rejects(name,args,code){try{await call(name,args);throw Error('Expected refusal');}catch(e){if(e.code!==code)throw e;}}
+// Initialize the MCP session before tool calls. Do not create any QA files
+// if the real owner's emergency stop is active or unavailable.
+const initialization=await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'komlan-installed-live-validation',version:'1'}});
+const initialHealth=await call('system.health',{});
+if(initialHealth.killSwitchActive){
+  console.error('LIVE_QA_ABORTED_OWNER_EMERGENCY_STOP_ACTIVE');
+  process.exit(2);
+}
 await fs.mkdir(root,{recursive:true,mode:0o700});
-await step('MCP initialize/list',async()=>{const x=await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'komlan-installed-live-validation',version:'1'}});if(!x.serverInfo)throw Error('Missing server');if((await rpc('tools/list')).tools.length<99)throw Error('Missing tools');});
+await step('MCP initialize/list',async()=>{if(!initialization.serverInfo)throw Error('Missing server');if((await rpc('tools/list')).tools.length<99)throw Error('Missing tools');});
 await step('unauthenticated HTTP denied',async()=>{try{await rpc('tools/list',{},false);throw Error('Expected 401');}catch(e){if(e.status!==401)throw e;}});
 await step('new home project filesystem workflow',async()=>{
  const a=path.join(root,'a.txt'),b=path.join(root,'b.txt'),c=path.join(root,'c.txt');await call('filesystem.write',{path:a,content:'live-validation-ok',operationId:crypto.randomUUID()});
@@ -34,10 +42,13 @@ await step('HTTPS download/SHA/quarantine/progress/list',async()=>{
  for(let i=0;i<100;i++){s=await call('download.status',{id:job.id});if(s.status!=='running')break;await new Promise(r=>setTimeout(r,100));}
  if(s.status!=='completed')throw Error('Download status '+s.status);if(!s.quarantineApplied)throw Error('No quarantine');const hash=crypto.createHash('sha256').update(await fs.readFile(destination)).digest('hex');if(!(await call('download.verify',{path:destination,expectedSha256:hash})).matches)throw Error('SHA mismatch');await call('download.list',{limit:5});
 });
-await step('kill switch during running process',async()=>{
- const switchFile=path.join(os.homedir(),'.komlan-agent/KILL_SWITCH');if(await fs.stat(switchFile).catch(()=>null))throw Error('Preexisting switch requires owner');
- const p=await call('process.start',{executable:'node',args:['-e','setInterval(()=>{},1000)'],cwd:root});
- try{await fs.writeFile(switchFile,'live-validation',{mode:0o600});await new Promise(r=>setTimeout(r,400));if((await call('process.read',{sessionId:p.sessionId})).status==='running')throw Error('Process did not stop');await rejects('filesystem.write',{path:path.join(root,'blocked'),content:'blocked'},'KILL_SWITCH_ACTIVE');await call('policy.status',{});}finally{await fs.rm(switchFile,{force:true});}
+// Automated live QA must NEVER write to the installed owner's emergency-stop
+// marker. A test process can be SIGKILLed by the safety watcher before any
+// JavaScript finally block, leaving a permanent false stop. Separate isolated
+// policy tests cover emergency-stop enforcement without touching owner state.
+await step('read-only owner emergency-stop status',async()=>{
+ const health=await call('system.health',{});
+ if(health.killSwitchActive)throw Error('Owner emergency stop active; never toggle it from live QA');
 });
 await step('Finder reveal',async()=>{await call('finder.reveal',{path:root});});
 await step('storage/battery/audio/volume inventory',async()=>{for(const n of ['system.storage','system.battery','system.volume','system.volumes'])await call(n,{});});

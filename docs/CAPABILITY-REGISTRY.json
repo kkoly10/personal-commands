@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-10-16",
-  "source": "109 operational MCP tools plus metadata, currently callable; installed Mac source efd68e13068694e78b38efdfbc47c4d8d43f4596 in Full Control. Tool coverage not a global task success rate.",
+  "source": "109 operational callable MCP tools + metadata endpoint. Mac installed source 55df73d15413e0633cd7beec63035cc072573247 verified in existing Full Control; G2 FS6/FS8 partial and full 100-task benchmark still open.",
   "mcpTools": [
     {
       "name": "agent.capabilities",
@@ -719,13 +719,19 @@
   ],
   "limits": "Registry/template additions are checked automatically. Internal semantic changes still require serial human/agent review and a scope/status update.",
   "currentLiveQualification": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
-  "latestReleaseEvidence": "docs/evidence/2026-10-17/supabase-browser-sql-postinstall-verified.json",
+  "latestReleaseEvidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
   "currentChatCallableOperational": 109,
   "currentChatDiscoveryGaps": 0,
   "latestRefreshEvidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
   "latestMessagesToolEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
   "latestAcceptanceEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
-  "latestInstalledLiveSourceCommit": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+  "latestInstalledLiveSourceCommit": "55df73d15413e0633cd7beec63035cc072573247",
   "latestFlagshipFS9Evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
-  "latestFlagshipFS9Status": "LIVE_PARTIAL_NO_PREVIEW"
+  "latestFlagshipFS9Status": "LIVE_PARTIAL_NO_PREVIEW",
+  "latestFS6FS8Evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+  "latestFS6FS8Qualification": {
+    "status": "LIVE_PARTIAL_WITH_INSTALLED_GIT_GUARD",
+    "source": "55df73d15413e0633cd7beec63035cc072573247",
+    "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json"
+  }
 }

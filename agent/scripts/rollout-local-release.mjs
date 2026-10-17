@@ -45,6 +45,7 @@ try {
     if(current.ok!==true || (priorIsManaged &&
       current.release?.sourceCommit!==path.basename(plan.originalInstallRoot)))
       fail('CURRENT_AGENT_UNVERIFIED');
+    if(current.killSwitchActive===true)fail('OWNER_PRIVACY_OR_STOP_ACTIVE');
     const expectedMode=expectedModeAcrossUpdate(current,config);
     const history=[];
     const record=state=>{history.push({at:new Date().toISOString(),...state});return atomicPrivateWrite(journal,JSON.stringify({sourceCommit:id,...history.at(-1),history})+'\n');};

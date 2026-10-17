@@ -30,6 +30,16 @@
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "flagshipStatus": "LIVE_PARTIAL_NO_PREVIEW",
         "next": "FS5 CLI scope, FS6 real secret lifecycle, FS8 conflict/network, app-Supabase and explicitly authorized preview"
+      },
+      "latestFS6FS8": {
+        "status": "OPEN_MEANINGFUL_PROGRESS",
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "report": "docs/FS6-FS8-RELIABILITY-ACCEPTANCE-2026-10-17.md",
+        "source": "55df73d15413e0633cd7beec63035cc072573247",
+        "secretContentScan": "OPEN",
+        "actualUpstreamRecovery": "OPEN",
+        "fullFS9": "OPEN",
+        "globalReliability": "OPEN"
       }
     },
     {
@@ -901,7 +911,7 @@
       "title": "Environment and secrets workflow",
       "gate": "G2",
       "implementation": "PARTIAL",
-      "verification": "PROBE_FAILED",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [
         "F15"
@@ -915,7 +925,8 @@
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json",
-        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -932,6 +943,13 @@
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
         "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latest20261017FS6FS8": {
+        "status": "LIVE_PARTIAL_WITH_INDEPENDENT_POSTCONDITIONS",
+        "explanation": "Encrypted config exact-value injection/rotation and sensitive write-only metadata rotation verified; installed Git filename stage/commit protection repaired. Still no provider-readback of sensitive value, content/attachment scanning or complete credential rotation.",
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "report": "docs/FS6-FS8-RELIABILITY-ACCEPTANCE-2026-10-17.md",
+        "installedSource": "55df73d15413e0633cd7beec63035cc072573247"
       }
     },
     {
@@ -1006,7 +1024,8 @@
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
         "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
         "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
-        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1034,6 +1053,13 @@
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
         "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latest20261017FS6FS8": {
+        "status": "LIVE_PARTIAL_WITH_INDEPENDENT_POSTCONDITIONS",
+        "explanation": "Real non-fast-forward competing push, merge conflict/resolution, unavailable remote, HTTP 503/403, bounded retries, post-commit idempotency, timeout/config recovery verified locally; real cloud outage and browser crash remain.",
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "report": "docs/FS6-FS8-RELIABILITY-ACCEPTANCE-2026-10-17.md",
+        "installedSource": "55df73d15413e0633cd7beec63035cc072573247"
       }
     },
     {
@@ -1871,6 +1897,13 @@
         "distinctCompositeTasks": 1,
         "substeps": 20,
         "globalReliabilityAcceptance": "OPEN"
+      },
+      "latest20261017FS6FS8": {
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "compositeScenariosAdded": 2,
+        "substeps": 28,
+        "notEquivalentToDistinct100TaskSoak": true,
+        "globalBenchmark": "OPEN"
       }
     },
     {
@@ -2076,7 +2109,8 @@
         "docs/evidence/2026-10-16/terminal-functional-recovery.json",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
         "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
-        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
+        "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -2105,6 +2139,12 @@
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "independentPostconditions": true,
         "toolUnionUnchanged": 98
+      },
+      "latest20261017FS6FS8": {
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "installedAgentVerified": true,
+        "realCloudCleanupVerified": true,
+        "toolEvidenceUnionStill": 98
       }
     },
     {
@@ -2243,20 +2283,22 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+    "sourceCommit": "55df73d15413e0633cd7beec63035cc072573247",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "LIVE_VERIFIED_NATIVE_BROWSER_DEEP_EDITOR_AND_FS9_CONNECTED_TESTS",
-    "evidence": "docs/evidence/2026-10-17/supabase-browser-sql-postinstall-verified.json",
-    "latestOperationalEvidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
+    "installation": "LIVE_VERIFIED_GIT_SENSITIVE_STAGE_AND_COMMIT_GUARD",
+    "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+    "latestOperationalEvidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+    "latestFunctionalAcceptance": "GIT_SENSITIVE_PATH_DENIED",
+    "sourceTestSuitePassing": 408
   },
   "currentQaWorktree": {
     "branch": "fix/operational-tool-hardening-20261016",
-    "status": "ACTIVE_QA_BRANCH_FS9_INTEGRATION_G2_OPEN",
-    "sourceCommit": "9ead279aa7439779da9f7c0018bf0d9bbb5b55a2",
-    "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
-    "sourceCommitAsOf": "Pre-FS9 documentation commit snapshot; use git HEAD for current branch tip"
+    "status": "G2_CURRENT_FUNCTIONAL_GUARD_RELEASE_AND_FS6_FS8_EVIDENCE",
+    "sourceCommit": "55df73d15413e0633cd7beec63035cc072573247",
+    "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+    "sourceCommitAsOf": "Executable release before final documentation commit"
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
@@ -2316,6 +2358,19 @@
       "qaBranchCleaned": true,
       "vercelCanaryCleaned": true,
       "qaAppTrashed": true
+    },
+    "latestFS6FS8": {
+      "date": "2026-10-17",
+      "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+      "report": "docs/FS6-FS8-RELIABILITY-ACCEPTANCE-2026-10-17.md",
+      "status": "LIVE_PARTIAL",
+      "installedSource": "55df73d15413e0633cd7beec63035cc072573247",
+      "FS6cases": 15,
+      "FS8cases": 13,
+      "sensitiveValueIndependentlyVerified": false,
+      "encryptedSecretRotationExactValueVerified": true,
+      "gitStagingDefectFixedAndInstalled": true,
+      "productionChanges": false
     }
   },
   "latestSerialAdversarialReview": "docs/evidence/2026-10-16/serial-adversarial-review.json",
@@ -2366,5 +2421,29 @@
     "qaBranchCleaned": true,
     "vercelCanaryCleaned": true,
     "qaAppTrashed": true
+  },
+  "latestFS6FS8": {
+    "date": "2026-10-17",
+    "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+    "report": "docs/FS6-FS8-RELIABILITY-ACCEPTANCE-2026-10-17.md",
+    "status": "LIVE_PARTIAL",
+    "installedSource": "55df73d15413e0633cd7beec63035cc072573247",
+    "FS6cases": 15,
+    "FS8cases": 13,
+    "sensitiveValueIndependentlyVerified": false,
+    "encryptedSecretRotationExactValueVerified": true,
+    "gitStagingDefectFixedAndInstalled": true,
+    "productionChanges": false
+  },
+  "killSwitchRepair20261017": {
+    "status": "SOURCE_VERIFIED_INSTALL_ACCEPTANCE_PENDING",
+    "previousInstalledSource": "55df73d15413e0633cd7beec63035cc072573247",
+    "testsPassing": 418,
+    "testsFailed": 0,
+    "humanStopAndAbnormalHoldDistinct": true,
+    "report": "docs/UNEXPECTED-KILL-SWITCH-INCIDENT-2026-10-17.md",
+    "G2": "OPEN",
+    "FS9": "OPEN",
+    "hundredDistinctTaskBenchmark": "OPEN"
   }
 }

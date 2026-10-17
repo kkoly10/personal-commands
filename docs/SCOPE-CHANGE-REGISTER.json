@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-16",
+  "asOf": "2026-10-17",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -170,6 +170,22 @@
       "acceptance": "Live server remains running while dev.http_probe GET returns exact response without credential or remote redirects; test through callable ChatGPT integration, verify process cleanup.",
       "report": "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
       "latestEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json"
+    },
+    {
+      "id": "SCOPE-012",
+      "title": "Human emergency-stop repair and QA state isolation",
+      "origin": "Explicit owner incident repair and installation request, October 17",
+      "reason": "Automated QA inherited live marker paths and falsely stopped the phone-first agent. Separate real human actions from abnormal state without adding authentication machinery.",
+      "workstreams": [
+        "PRIV-01",
+        "PRIV-02",
+        "QA-01",
+        "FS-8"
+      ],
+      "displaces": [],
+      "status": "SOURCE_VERIFIED_INSTALL_ACCEPTANCE_PENDING",
+      "acceptance": "Isolated tests, native builds, immutable preflight and rollback, installed UI plus human Stop/Resume and normal tool recovery; never use live stop state as a QA fixture.",
+      "report": "docs/UNEXPECTED-KILL-SWITCH-INCIDENT-2026-10-17.md"
     }
   ]
 }

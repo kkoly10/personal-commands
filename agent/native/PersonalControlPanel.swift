@@ -12,15 +12,40 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
     private var enableButton: NSButton!
     private var restrictButton: NSButton!
     private var trustGitButton: NSButton!
+    private var emergencyStatusLabel: NSTextField!
+    private var stopButton: NSButton!
+    private var resumeButton: NSButton!
     private var busy = true
+
+    private enum EmergencyState: Equatable {
+        case normal, stoppedByLocalUI, orphanedValidation, unrecognized, unavailable
+    }
+    private var emergencyMarker: URL {
+        configuredPath("KILL_SWITCH_FILE", fallback:stateDir.appendingPathComponent("KILL_SWITCH"))
+    }
 
     private var releaseRoot: URL {
         Bundle.main.bundleURL.resolvingSymlinksInPath()
             .deletingLastPathComponent().deletingLastPathComponent()
     }
     private var stateDir: URL {
-        FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent(".komlan-agent", isDirectory: true)
+        configuredPath("AGENT_STATE_DIR", fallback:FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent(".komlan-agent", isDirectory:true))
+    }
+    private func configuredPath(_ key:String, fallback:URL) -> URL {
+        // Match the installed .env. LaunchAgent does not override these paths.
+        guard let text=try? String(contentsOf:releaseRoot.appendingPathComponent(".env"),encoding:.utf8) else {return fallback}
+        for line in text.components(separatedBy:.newlines) {
+            let trimmed=line.trimmingCharacters(in:.whitespaces)
+            guard !trimmed.hasPrefix("#"),let eq=trimmed.firstIndex(of:"=") else {continue}
+            guard trimmed[..<eq].trimmingCharacters(in:.whitespaces)==key else {continue}
+            var value=String(trimmed[trimmed.index(after:eq)...]).trimmingCharacters(in:.whitespaces)
+            if value.count>=2 && ((value.first=="\"" && value.last=="\"") || (value.first=="'" && value.last=="'")) {value=String(value.dropFirst().dropLast())}
+            if value=="~" {value=FileManager.default.homeDirectoryForCurrentUser.path}
+            else if value.hasPrefix("~/") {value=FileManager.default.homeDirectoryForCurrentUser.path+String(value.dropFirst())}
+            return URL(fileURLWithPath:value,relativeTo:releaseRoot).standardizedFileURL
+        }
+        return fallback
     }
     private var preference: URL {
         stateDir.appendingPathComponent("full-control.json")
@@ -43,7 +68,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
            let icon=NSImage(contentsOf:iconURL) {
             NSApp.applicationIconImage=icon
         }
-        window=NSWindow(contentRect:NSRect(x:0,y:0,width:610,height:540),
+        window=NSWindow(contentRect:NSRect(x:0,y:0,width:610,height:660),
             styleMask:[.titled,.closable,.miniaturizable],backing:.buffered,defer:false)
         window.title="Personal Commands — Control"
         window.center()
@@ -88,10 +113,22 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         let privacy=NSTextField(wrappingLabelWithString:
             "Private Human, the emergency stop and macOS privacy permissions continue to apply. High-risk actions and provider-owned verification may still require your involvement.")
         privacy.font = .systemFont(ofSize:13)
+        let emergencyTitle=NSTextField(labelWithString:"Emergency stop")
+        emergencyTitle.font = .systemFont(ofSize:16,weight:.semibold)
+        emergencyStatusLabel=NSTextField(wrappingLabelWithString:"Checking stop state…")
+        emergencyStatusLabel.font = .systemFont(ofSize:13)
+        stopButton=NSButton(title:"Stop AI, automation and remote tools",target:self,action:#selector(stopToolsClicked))
+        stopButton.bezelStyle = .rounded
+        stopButton.contentTintColor = NSColor.systemRed
+        resumeButton=NSButton(title:"Resume tools…",target:self,action:#selector(resumeToolsClicked))
+        resumeButton.bezelStyle = .rounded
+        let emergencyButtons=NSStackView(views:[stopButton,resumeButton])
+        emergencyButtons.orientation = .horizontal
+        emergencyButtons.spacing=12
         let note=NSTextField(wrappingLabelWithString:
             "No certificate, developer account, weekly renewal or repeated password is required. This setting stays until you change it.")
         note.font = .systemFont(ofSize:12)
-        let stack=NSStackView(views:[brandHeader,subtitle,statusLabel,buttons,trustGitButton,gitNote,disclosure,privacy,note])
+        let stack=NSStackView(views:[brandHeader,subtitle,statusLabel,buttons,trustGitButton,gitNote,disclosure,privacy,emergencyTitle,emergencyStatusLabel,emergencyButtons,note])
         stack.translatesAutoresizingMaskIntoConstraints=false
         stack.orientation = .vertical
         stack.alignment = .leading
@@ -112,6 +149,9 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps:true)
         refresh()
+        Timer.scheduledTimer(withTimeInterval:0.5,repeats:true) { [weak self] _ in
+            Task { @MainActor in self?.updateEmergencyUI() }
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication)->Bool { true }
@@ -121,6 +161,167 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         enableButton.isEnabled = !value && isVerifiedRelease
         restrictButton.isEnabled = !value && isVerifiedRelease
         trustGitButton.isEnabled = !value && isVerifiedRelease
+        updateEmergencyUI()
+    }
+
+    // The emergency stop has exactly one ordinary activation path: a human
+    // pressing Stop in this local Control app. Starting the app, installing
+    // releases, refreshing state and running tests NEVER create the marker.
+    // The state directory is a same-user local preference boundary, not a
+    // security sandbox against arbitrary code already running as that user.
+    private func localEmergencyState() -> EmergencyState {
+        var metadata=stat()
+        if Darwin.lstat(emergencyMarker.path,&metadata) != 0 {
+            return errno == ENOENT ? .normal : .unavailable
+        }
+        guard (metadata.st_mode & 0o170000) == 0o100000,
+              metadata.st_uid == getuid(),
+              (metadata.st_mode & 0o022) == 0,
+              metadata.st_size <= 2048 else {return .unavailable}
+        guard let data=try? Data(contentsOf:emergencyMarker) else {return .unavailable}
+        if data == Data("live-validation".utf8) {return .orphanedValidation}
+        guard let object=try? JSONSerialization.jsonObject(with:data) as? [String:Any],
+              object.count == 5,
+              object["version"] as? Int == 1,
+              object["action"] as? String == "stop_ai_and_automation",
+              object["initiatedBy"] as? String == "local_control_ui",
+              object["confirmedOnDevice"] as? Bool == true,
+              let time=object["createdAt"] as? String,
+              ISO8601DateFormatter().date(from:time) != nil else {return .unrecognized}
+        return .stoppedByLocalUI
+    }
+
+    private func updateEmergencyUI() {
+        guard emergencyStatusLabel != nil, stopButton != nil, resumeButton != nil else {return}
+        let state=localEmergencyState()
+        switch state {
+        case .normal:
+            emergencyStatusLabel.stringValue="Running — no local emergency stop or abnormal safety hold."
+            resumeButton.title="Resume tools…"
+        case .stoppedByLocalUI:
+            emergencyStatusLabel.stringValue="STOPPED by a recorded local Control UI action. AI and remote tools are blocked."
+            resumeButton.title="Resume tools…"
+        case .orphanedValidation:
+            emergencyStatusLabel.stringValue="SAFETY HOLD: legacy automated QA marker, not an owner UI stop."
+            resumeButton.title="Review & clear QA hold…"
+        case .unrecognized:
+            emergencyStatusLabel.stringValue="ABNORMAL HOLD: unverified stop marker at \(emergencyMarker.path). No human action is established."
+            resumeButton.title="Review & clear unknown hold…"
+        case .unavailable:
+            emergencyStatusLabel.stringValue="SAFETY HOLD: stop state cannot be safely inspected; local diagnosis required."
+            resumeButton.title="Resume unavailable"
+        }
+        stopButton.isEnabled = isVerifiedRelease && state == .normal
+        resumeButton.isEnabled = !busy && isVerifiedRelease &&
+            (state == .stoppedByLocalUI || state == .orphanedValidation || state == .unrecognized)
+    }
+
+    private func verifyPrivateStateDir() throws {
+        var metadata=stat()
+        guard Darwin.lstat(stateDir.path,&metadata) == 0,
+              (metadata.st_mode & 0o170000) == 0o040000,
+              metadata.st_uid == getuid(),
+              (metadata.st_mode & 0o022) == 0 else {
+            throw NSError(domain:"PersonalEmergencyStop",code:10)
+        }
+    }
+
+    // Best-effort local audit. The emergency stop must work even when
+    // writing an optional audit event fails.
+    private func recordStopEvent(_ event:String) {
+        let history=stateDir.appendingPathComponent("emergency-stop-events.jsonl")
+        let line:[String:Any]=["event":event,"source":"local_control_ui",
+            "at":ISO8601DateFormatter().string(from:Date())]
+        guard let data=try? JSONSerialization.data(withJSONObject:line,options:[.sortedKeys]),
+              let newline="\n".data(using:.utf8) else {return}
+        let fd=Darwin.open(history.path,O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW,0o600)
+        guard fd >= 0 else {return}
+        defer { _ = Darwin.close(fd) }
+        var bytes=data
+        bytes.append(newline)
+        _ = bytes.withUnsafeBytes { Darwin.write(fd,$0.baseAddress,$0.count) }
+    }
+
+    private func writeLocalStopRecord() throws {
+        try verifyPrivateStateDir()
+        guard localEmergencyState() == .normal else {
+            throw NSError(domain:"PersonalEmergencyStop",code:11)
+        }
+        let record:[String:Any]=[
+            "version":1,"action":"stop_ai_and_automation",
+            "initiatedBy":"local_control_ui","confirmedOnDevice":true,
+            "createdAt":ISO8601DateFormatter().string(from:Date())
+        ]
+        let data=try JSONSerialization.data(withJSONObject:record,options:[.sortedKeys])
+        // Exclusive creation prevents overwriting a genuine or anomalous hold.
+        let fd=Darwin.open(emergencyMarker.path,O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW,0o600)
+        guard fd >= 0 else {throw NSError(domain:"PersonalEmergencyStop",code:12)}
+        defer { _ = Darwin.close(fd) }
+        let count=data.withUnsafeBytes { Darwin.write(fd,$0.baseAddress,$0.count) }
+        guard count == data.count, Darwin.fsync(fd) == 0,
+              localEmergencyState() == .stoppedByLocalUI else {
+            throw NSError(domain:"PersonalEmergencyStop",code:13)
+        }
+        recordStopEvent("human_stop")
+    }
+
+    @objc private func stopToolsClicked() {
+        guard isVerifiedRelease && localEmergencyState() == .normal else {return}
+        // Deliberately one click: a human emergency stop must take effect
+        // immediately, without AI, tunnel, authentication or a modal delay.
+        do {
+            try writeLocalStopRecord()
+            updateEmergencyUI()
+        } catch {
+            updateEmergencyUI()
+            statusLabel.stringValue="Emergency stop could not be verified. Inspect its status before continuing."
+        }
+    }
+
+    @objc private func resumeToolsClicked() {
+        guard !busy && isVerifiedRelease else {return}
+        let current=localEmergencyState()
+        guard current == .stoppedByLocalUI ||
+              current == .orphanedValidation ||
+              current == .unrecognized else {return}
+        var original=stat()
+        guard Darwin.lstat(emergencyMarker.path,&original)==0,
+              let recordedBytes=try? Data(contentsOf:emergencyMarker) else {return}
+        let alert=NSAlert()
+        alert.alertStyle = .warning
+        if current == .stoppedByLocalUI {
+            alert.messageText="Resume Personal Commands?"
+            alert.informativeText="This clears your locally activated emergency stop. Connected AI, automation and remote tools may run again under your existing permissions."
+        } else {
+            alert.messageText="Clear an unverified safety hold?"
+            alert.informativeText="This marker does not verify a human Stop button action. Only clear it if you personally know the stop is accidental. Inspect the local cause before resuming AI tools."
+        }
+        alert.addButton(withTitle:current == .stoppedByLocalUI ? "Resume tools" : "Review & clear hold")
+        alert.addButton(withTitle:"Keep stopped")
+        guard alert.runModal() == .alertFirstButtonReturn else {return}
+        do {
+            try verifyPrivateStateDir()
+            var latest=stat()
+            guard Darwin.lstat(emergencyMarker.path,&latest)==0,
+                  original.st_dev==latest.st_dev && original.st_ino==latest.st_ino,
+                  original.st_mtimespec.tv_sec==latest.st_mtimespec.tv_sec &&
+                  original.st_mtimespec.tv_nsec==latest.st_mtimespec.tv_nsec,
+                  localEmergencyState() == current,
+                  let currentBytes=try? Data(contentsOf:emergencyMarker),
+                  currentBytes == recordedBytes else {
+                throw NSError(domain:"PersonalEmergencyStop",code:14)
+            }
+            try FileManager.default.removeItem(at:emergencyMarker)
+            guard localEmergencyState() == .normal else {
+                throw NSError(domain:"PersonalEmergencyStop",code:15)
+            }
+            recordStopEvent(current == .stoppedByLocalUI ? "human_resume" : "human_clear_legacy_hold")
+            statusLabel.stringValue="Local stop cleared. Existing Full/Restricted selection was preserved."
+            updateEmergencyUI()
+        } catch {
+            statusLabel.stringValue="Stop state changed or could not be cleared; no resume is claimed."
+            updateEmergencyUI()
+        }
     }
 
     private func checkedFileData() throws -> Data? {
