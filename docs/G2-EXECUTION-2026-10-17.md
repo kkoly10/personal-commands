@@ -1,5 +1,8 @@
 # G2 qualification continuation — October 17
 
+> **Latest c1 result:** [Protected Preview acceptance](G2-PREVIEW-QA-2026-10-17.md) supersedes the earlier Preview blockers below. FS-9 is accepted for its representative workflow; G2, remaining FS-6/FS-8 scope, physical device checks and daily-use qualification remain open. Earlier phase results are retained as history.
+
+
 ## Authority, preserved work and branch reconciliation
 
 The owner requested completion of FS-6, FS-8, G2, FS-9 and the distinct-task

@@ -1,5 +1,8 @@
 # Personal Assistant Full-Stack Capability Benchmark
 
+> **Latest c1 result:** [Protected Preview acceptance](G2-PREVIEW-QA-2026-10-17.md) supersedes the earlier Preview blockers below. FS-9 is accepted for its representative workflow; G2, remaining FS-6/FS-8 scope, physical device checks and daily-use qualification remain open. Earlier phase results are retained as history.
+
+
 > **Roadmap authority — 2026-10-15:** FS-0 through FS-9 remain the original required sequence. Historical live entries below are not a current all-cloud or installed-release certification. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
 
 Date: 2026-10-16 (command-quality baseline refreshed; original FS-0..FS-9 preserved)

@@ -1,5 +1,8 @@
 # Personal Commands — FS-9 flagship multi-service execution
 
+> **Latest c1 result:** [Protected Preview acceptance](G2-PREVIEW-QA-2026-10-17.md) supersedes the earlier Preview blockers below. FS-9 is accepted for its representative workflow; G2, remaining FS-6/FS-8 scope, physical device checks and daily-use qualification remain open. Earlier phase results are retained as history.
+
+
 **Date:** October 17, 2026
 
 **Command channel:** The installed Personal Commands Mac MCP agent, controlled from ChatGPT on the owner's phone

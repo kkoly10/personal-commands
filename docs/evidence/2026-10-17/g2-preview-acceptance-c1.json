@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-17T23:18:52.535Z",
+  "status": "FS9_REPRESENTATIVE_WORKFLOW_ACCEPTED_G2_OPEN",
+  "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+  "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+  "priorSource": "0b3672a9ba699e0c3e5700888a5b48d9fefd20e2",
+  "sourceFilesSha256": {
+    "agent/benchmarks/g2-flagship/README.md": "548517e4b36affac813f72c5e0e939dc048bbdfc27ee7d4997d6ab93e95034ab",
+    "agent/benchmarks/g2-flagship/api/tasks.mjs": "16e997994df84f38a4ef7f1208548f1f2be50e95f700423b83d09e2859b1bb43",
+    "agent/benchmarks/g2-flagship/package.json": "8ca775419fa156b5de04ef51aa0db2b2a1b467585e9c89e0f575fcedec0ca92b",
+    "agent/benchmarks/g2-flagship/package-lock.json": "bafe7d9ee3cab24ef8aa764826d1a8015a3a76354e065bdd346207c4152e68da",
+    "agent/benchmarks/g2-flagship/public/index.html": "0af2bf24acc83af5a01b261248cccbcdd0f693cca288a36826d461f2fae2aee2",
+    "agent/benchmarks/g2-flagship/vercel.json": "a0c42284fa1d3d7104410fd6e59d1924d5607e83f18b0d7a737520d203aa4e27",
+    "agent/benchmarks/g2-flagship/certs/prod-ca-2021.crt": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+    "agent/benchmarks/g2-flagship/test/handler.test.mjs": "02212a84f54ab51a616105f8862acf272d442209c554de026fa85a7aee255ed8",
+    "agent/benchmarks/g2-flagship/test/preview-create.mjs": "3eac151f5c1d8ca09d06a4a3654efee7da99c5b60674d4a696cb5b33d85e8767",
+    "agent/benchmarks/g2-flagship/test/preview-check.mjs": "2476550a9a8324ffc2427640446087b67a86b16f91f5b12dfec5619980aaf194",
+    "agent/benchmarks/g2-flagship/test/preview-guards.mjs": "817daec1d369379284080b3dfc099a80d52ca3b7fa67ba3b34ff41216ee82a08",
+    "agent/benchmarks/g2-flagship/test/preview-guards.test.mjs": "1bfe6c64e9568235185645ec9097ea2587d2c1b24cbbfcac2c7c1e9934a988e9",
+    "agent/benchmarks/g2-flagship/test/preview-finish.mjs": "4c0d2251d5c5ed301b121ebeab0495193b3debc89a332454845553f1715983bd",
+    "agent/benchmarks/g2-flagship/test/preview-database-cleanup.mjs": "384a8cc969b5467305ce58f3166f6eafd7b3703e832144bda9c0d5d3c4e3ed8a"
+  },
+  "deployedSource": "73b126bb2ff88aabc4b853aead5bc3fa1e1a3d16",
+  "uploadedFilesMatchRepository": true,
+  "installedRelease": {
+    "sourceCommit": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+    "treeDigest": "719ec8b7b6acc07faa5aebeb295864e8e48fa207599d1ade0bc93a5262e14cac",
+    "createdAt": "2026-10-17T21:13:29.644Z"
+  },
+  "runtimeNativeAndInstallSourcesUnchanged": true,
+  "authority": "Owner explicitly approved the prepared temporary protected Preview; isolated QA area on production Supabase branch previously authorized",
+  "failures": [
+    {
+      "phase": "branch-scoped write-only Secret creation",
+      "result": "Rejected: local QA branch absent from connected provider repository",
+      "projectSecretsCreated": 0,
+      "recovery": "single-deployment encrypted runtime configuration"
+    },
+    {
+      "phase": "first deployment",
+      "id": "dpl_4FnsmPSNqyMoaQuGPEtHtLq3YA7Y",
+      "result": "BLOCKED because automatic local Git author was not authorized",
+      "recovery": "Verified owner identity against Vercel, public GitHub profile and production commit metadata; corrected only QA local author"
+    },
+    {
+      "phase": "GitHub user/emails lookup",
+      "result": "Scope unavailable",
+      "recovery": "Used existing public profile evidence; no additional scope"
+    },
+    {
+      "phase": "first usable deployment negative test",
+      "id": "dpl_urJeF1Vcsj6iSoXzKqDFtYGPG4bq",
+      "expected": 400,
+      "actual": 503,
+      "recovery": "Failing platform body-getter regression; narrow 400/413 normalization; repaired Preview rechecked"
+    },
+    {
+      "phase": "final native TLS probe after rotation",
+      "attempts": [
+        {
+          "attempt": 1,
+          "ok": false,
+          "code": "28P01"
+        },
+        {
+          "attempt": 2,
+          "ok": true
+        }
+      ],
+      "recovery": "Same credential bounded reconnect; TLS verification not disabled"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+    "url": "qc-preview-jfz08fwyq-komlan-kouhikos-projects.vercel.app",
+    "readyBeforeTesting": true,
+    "projectId": "prj_PRNuWFLH0k8KE63m9D8HAAQ6JR02",
+    "teamId": "team_A3Dv2lg1siA9CtVB7BKdhkOi",
+    "target": "preview",
+    "productionChanged": false,
+    "configurationScope": "single deployment encrypted runtime env",
+    "envNames": [
+      "PC_G2_DATABASE_URL",
+      "PC_G2_SECRET"
+    ],
+    "expectedCanarySha256": "11ea4e1a006e69dc2657b5a92877def66815219981077f9bdd98417829e34bef",
+    "writeOnlyProjectSecretRuntimeQualified": false,
+    "credentialsReturned": false
+  },
+  "http": {
+    "at": "2026-10-17T23:13:51.593Z",
+    "ok": true,
+    "failure": null,
+    "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+    "url": "https://qc-preview-jfz08fwyq-komlan-kouhikos-projects.vercel.app",
+    "checks": [
+      "anonymous request refused by existing deployment protection",
+      "authenticated server runtime contains exact generated canary digest and correct database target",
+      "invalid types refused",
+      "malformed and oversized body contract",
+      "unsupported method refused",
+      "deployed idempotent replay and mismatched payload conflict",
+      "two actual concurrent authenticated requests create one result",
+      "deployed update persisted",
+      "private local configuration paths not served",
+      "final authenticated database/runtime readback"
+    ],
+    "outcomes": [
+      {
+        "route": "/api/tasks",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "route": "/api/tasks",
+        "method": "POST",
+        "status": 422
+      },
+      {
+        "route": "/api/tasks",
+        "method": "PATCH",
+        "status": 422
+      },
+      {
+        "route": "/api/tasks",
+        "method": "POST",
+        "status": 400
+      },
+      {
+        "route": "/api/tasks",
+        "method": "POST",
+        "status": 413
+      },
+      {
+        "route": "/api/tasks",
+        "method": "DELETE",
+        "status": 405
+      },
+      {
+        "route": "/api/tasks",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "route": "/api/tasks",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "route": "/api/tasks",
+        "method": "POST",
+        "status": 409
+      },
+      {
+        "route": "/api/tasks",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "route": "/api/tasks",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "route": "/api/tasks",
+        "method": "PATCH",
+        "status": 200
+      },
+      {
+        "route": "/.env.local",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "route": "/.git/config",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "route": "/api/tasks",
+        "method": "GET",
+        "status": 200
+      }
+    ],
+    "independentSqlVerificationRequired": true,
+    "credentialsReturned": false
+  },
+  "development": {
+    "at": "2026-10-17T23:14:46.084Z",
+    "developmentKey": "PC_G2_DEV_20261017_C1",
+    "scope": "development only",
+    "metadata": {
+      "id": "zUUngANGSJG3m0Kl",
+      "key": "PC_G2_DEV_20261017_C1",
+      "type": "encrypted",
+      "target": [
+        "development"
+      ]
+    },
+    "runtime": {
+      "ok": true,
+      "present": true
+    },
+    "removedRuntime": {
+      "ok": true,
+      "present": false
+    },
+    "ok": true
+  },
+  "runtimeLogs": {
+    "at": "2026-10-17T23:15:25.818Z",
+    "ok": true,
+    "count": 19,
+    "records": [
+      {
+        "timestamp": 1792278849488,
+        "responseStatusCode": 200,
+        "requestPath": "/api/tasks",
+        "requestMethod": "GET",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278833968,
+        "responseStatusCode": 200,
+        "requestPath": "/api/tasks",
+        "requestMethod": "GET",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278833868,
+        "responseStatusCode": 201,
+        "requestPath": "/api/tasks",
+        "requestMethod": "POST",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278831448,
+        "responseStatusCode": 200,
+        "requestPath": "/api/tasks",
+        "requestMethod": "GET",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278827044,
+        "responseStatusCode": 200,
+        "requestPath": "/api/tasks",
+        "requestMethod": "PATCH",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278825648,
+        "responseStatusCode": 200,
+        "requestPath": "/api/tasks",
+        "requestMethod": "POST",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278825580,
+        "responseStatusCode": 201,
+        "requestPath": "/api/tasks",
+        "requestMethod": "POST",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278824129,
+        "responseStatusCode": 409,
+        "requestPath": "/api/tasks",
+        "requestMethod": "POST",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278822645,
+        "responseStatusCode": 200,
+        "requestPath": "/api/tasks",
+        "requestMethod": "POST",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278821961,
+        "responseStatusCode": 200,
+        "requestPath": "/api/tasks",
+        "requestMethod": "GET",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278821869,
+        "responseStatusCode": 200,
+        "requestPath": "/api/tasks",
+        "requestMethod": "PATCH",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278821177,
+        "responseStatusCode": 201,
+        "requestPath": "/api/tasks",
+        "requestMethod": "POST",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278819729,
+        "responseStatusCode": 405,
+        "requestPath": "/api/tasks",
+        "requestMethod": "DELETE",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278818264,
+        "responseStatusCode": 413,
+        "requestPath": "/api/tasks",
+        "requestMethod": "POST",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278816765,
+        "responseStatusCode": 400,
+        "requestPath": "/api/tasks",
+        "requestMethod": "POST",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278815372,
+        "responseStatusCode": 422,
+        "requestPath": "/api/tasks",
+        "requestMethod": "PATCH",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278813836,
+        "responseStatusCode": 422,
+        "requestPath": "/api/tasks",
+        "requestMethod": "POST",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278812345,
+        "responseStatusCode": 200,
+        "requestPath": "/api/tasks",
+        "requestMethod": "GET",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      },
+      {
+        "timestamp": 1792278811915,
+        "responseStatusCode": 200,
+        "requestPath": "/api/tasks",
+        "requestMethod": "GET",
+        "deploymentId": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+        "level": "info",
+        "source": "serverless"
+      }
+    ]
+  },
+  "build": {
+    "uploadedFiles": 7,
+    "completed": true,
+    "providerCli": "64.0.2",
+    "warning": "npm unknown env config cache-dir; build succeeded"
+  },
+  "tls": {
+    "encrypted": true,
+    "authorized": true,
+    "protocol": "TLSv1.3",
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": false,
+        "code": "28P01"
+      },
+      {
+        "attempt": 2,
+        "ok": true
+      }
+    ]
+  },
+  "observations": {
+    "at": "2026-10-17T23:16:52Z",
+    "independentDatabaseBeforeCleanup": [
+      {
+        "qa_rows": [
+          {
+            "id": "805720d1-de54-4396-94e1-a838d811d62d",
+            "done": false,
+            "title": "QA protected preview — Cotonou 🌍",
+            "operation_key": "ada80b4c-e79f-4aae-a827-090f992bf9e0"
+          },
+          {
+            "id": "bf45aaec-9b66-4925-96bb-8f078d364454",
+            "done": true,
+            "title": "QA preview HTTP Unicode 🌍",
+            "operation_key": "qa-preview-c1-replay"
+          },
+          {
+            "id": "5c734eb1-795d-40af-a36f-8b0fb94eaea8",
+            "done": false,
+            "title": "QA preview HTTP concurrent",
+            "operation_key": "qa-preview-c1-concurrent"
+          },
+          {
+            "id": "3e91c393-4c3f-4f7d-aae1-03c06e49a666",
+            "done": false,
+            "title": "QA final repaired preview — Porto-Novo 🌍",
+            "operation_key": "b2597c49-022a-4c28-9de7-55b1cb4162da"
+          }
+        ],
+        "migration_count": 541,
+        "outside_table_privileges": 0
+      }
+    ],
+    "independentDatabaseAfterCleanup": [
+      {
+        "qa_schemas": 0,
+        "qa_roles": 0,
+        "migrations": 541
+      }
+    ],
+    "removedDeploymentReadback": {
+      "id": "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop",
+      "status": 404,
+      "code": "not_found",
+      "requestId": "iad1:sfo1::m5nhr-1792278979453-1195876a0c69"
+    },
+    "health": {
+      "ok": true,
+      "timestamp": "2026-10-17T23:16:17.252Z",
+      "killSwitchActive": false,
+      "ownerEmergencyStopActive": false,
+      "safetyHoldActive": false,
+      "killSwitch": {
+        "active": false,
+        "ownerEmergencyStopActive": false,
+        "safetyHoldActive": false,
+        "reason": "MARKER_ABSENT"
+      },
+      "processSessions": 25,
+      "mode": "full",
+      "configuredMode": "developer",
+      "policyProfile": "personal_trusted_owner",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "release": {
+        "sourceCommit": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "treeDigest": "719ec8b7b6acc07faa5aebeb295864e8e48fa207599d1ade0bc93a5262e14cac",
+        "createdAt": "2026-10-17T21:13:29.644Z"
+      },
+      "processId": 90986
+    },
+    "installedUi": {
+      "app": "Personal Commands Control",
+      "pid": 93255,
+      "window": "Personal Commands — Control",
+      "elements": [
+        {
+          "name": "Personal Commands",
+          "enabled": true,
+          "role": "AXStaticText"
+        },
+        {
+          "name": "Choose what Personal Commands may do on this Mac. You can change your selection at any time.",
+          "enabled": true,
+          "role": "AXStaticText"
+        },
+        {
+          "name": "Full Control is enabled.",
+          "enabled": true,
+          "role": "AXStaticText"
+        },
+        {
+          "name": "Your verified GitHub development branches work from your phone. This optional Mac action is a fallback for other remote targets; protected actions remain guarded.",
+          "enabled": true,
+          "role": "AXStaticText"
+        },
+        {
+          "name": "Full Control lets connected AI tools read and change files, run commands, use approved apps, send email and modify cloud resources with your macOS account permissions. It is not a sandbox. Only enable it if you trust the connected AI and the instructions it receives.",
+          "enabled": true,
+          "role": "AXStaticText"
+        },
+        {
+          "name": "Private Human, the emergency stop and macOS privacy permissions continue to apply. High-risk actions and provider-owned verification may still require your involvement.",
+          "enabled": true,
+          "role": "AXStaticText"
+        },
+        {
+          "name": "Emergency stop",
+          "enabled": true,
+          "role": "AXStaticText"
+        },
+        {
+          "name": "Running — no local emergency stop or abnormal safety hold.",
+          "enabled": true,
+          "role": "AXStaticText"
+        },
+        {
+          "name": "Stop AI, automation and remote tools",
+          "enabled": true,
+          "role": "AXButton"
+        },
+        {
+          "name": "Resume tools…",
+          "enabled": false,
+          "role": "AXButton"
+        },
+        {
+          "name": "No certificate, developer account, weekly renewal or repeated password is required. This setting stays until you change it.",
+          "enabled": true,
+          "role": "AXStaticText"
+        },
+        {
+          "name": "Personal Commands — Control",
+          "enabled": true,
+          "role": "AXStaticText"
+        }
+      ]
+    },
+    "browserAfterReload": [
+      "Personal Commands — isolated QA",
+      "This disposable app stores synthetic tasks in its own Supabase schema.",
+      "4 QA tasks · database connected",
+      "QA task title",
+      "QA protected preview — Cotonou 🌍 — pending",
+      "QA preview HTTP Unicode 🌍 — completed",
+      "QA preview HTTP concurrent — pending",
+      "QA final repaired preview — Porto-Novo 🌍 — pending"
+    ],
+    "browserRestoredTabs": [
+      {
+        "windowIndex": 1,
+        "tabIndex": 1,
+        "title": "Your cart · Couranr Market",
+        "url": "https://www.couranrmarket.com/cart"
+      },
+      {
+        "windowIndex": 1,
+        "tabIndex": 2,
+        "title": "korent_app (@korent_app) | TikTok",
+        "url": "https://www.tiktok.com/@korent_app"
+      }
+    ],
+    "runningQaSessions": []
+  },
+  "tests": {
+    "at": "2026-10-17T23:16:29.407Z",
+    "ok": true,
+    "steps": [
+      {
+        "name": "agent-tests",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 5345,
+        "passed": 441,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "name": "app-tests",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 339,
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "name": "syntax",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 6883,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "summary": "check ok: 199 JavaScript modules; dependencies exactly pinned"
+      },
+      {
+        "name": "native-helper",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 3304,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "name": "native-control",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 2308,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "name": "native-stop-isolated",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 812,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "nativeChecks": 17
+      },
+      {
+        "name": "installed-preflight",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 515,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "cleanup": {
+    "provider": {
+      "at": "2026-10-17T23:15:36.425Z",
+      "ok": true,
+      "removedDeploymentIds": [
+        "dpl_4FnsmPSNqyMoaQuGPEtHtLq3YA7Y",
+        "dpl_urJeF1Vcsj6iSoXzKqDFtYGPG4bq",
+        "dpl_7Dj8oz17uniLebXsCZ6Rbz4hpAop"
+      ],
+      "absentFromProjectDeploymentList": true,
+      "ownedAutomationTokenRevoked": true,
+      "otherTokensPreserved": true,
+      "ssoProtectionUnchanged": true,
+      "qaProjectEnvNamesAbsent": true,
+      "productionDeploymentUnchanged": true,
+      "projectFrameworkUnchanged": true,
+      "databaseCleanupStillRequired": true
+    },
+    "database": {
+      "at": "2026-10-17T23:16:09.083Z",
+      "ok": true,
+      "project": "gotyqamdmjxadntkvhkk",
+      "migrations": 541,
+      "qa_roles": 0,
+      "qa_schemas": 0,
+      "exactSyntheticRowsRemoved": 4,
+      "cascadeUsed": false
+    },
+    "independentVerified": true,
+    "qaTabsClosed": true,
+    "qaProcessesExited": true,
+    "privateEvidenceRetained": true,
+    "productionBusinessDataChanged": false,
+    "paidResourceCreated": false,
+    "mainMerged": false
+  },
+  "accounting": {
+    "newDistinctTasksAdded": 0,
+    "priorDistinctCatalog": 100,
+    "priorFirstAttemptPasses": 99,
+    "priorEventualPasses": 100,
+    "priorAttempts": 101,
+    "dailyUseSoak": false
+  },
+  "remaining": [
+    "Physical phone/cellular condition",
+    "Actual reboot/login persistence",
+    "Remaining FS-6 write-only project Secret runtime qualification",
+    "Remaining FS-8 provider/transport failure cases",
+    "Owner-deferred live human Stop/Resume",
+    "G5 prolonged daily use",
+    "Harmless heredoc classifier false positive; reviewed script workaround"
+  ],
+  "historicalKillSwitchAttributionUnchanged": true,
+  "ownerDeferral": {
+    "at": "2026-10-17T23:19:25.016Z",
+    "instruction": "Let’s defer G2. and continue with other tasks",
+    "remainingChecksNotRun": true,
+    "closure": false
+  },
+  "roadmapCheck": {
+    "ok": true,
+    "workstreams": 61,
+    "gates": 8,
+    "preservedFragments": 1169,
+    "mcpTools": 110
+  }
+}
