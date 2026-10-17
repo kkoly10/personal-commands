@@ -1,7 +1,7 @@
 import os from 'node:os';
 import fs from 'node:fs/promises';
 import { spawn } from 'node:child_process';
-import { policySummary, killSwitchActive, killSwitchStatus } from '../policy.mjs';
+import { policySummary, killSwitchStatus } from '../policy.mjs';
 
 async function listSystemProcesses(limit = 200) {
   const output = await new Promise((resolve, reject) => {
