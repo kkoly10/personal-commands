@@ -39,3 +39,10 @@ test('Chrome page buttons choose one guarded semantic keyboard activation before
  assert.match(body,/down\.postToPid\(app\.processIdentifier\)/);
  assert.doesNotMatch(body,/AXUIElementPerformAction/);
 });
+
+test('unnamed Chrome login inputs can be selected by visible placeholder without disclosing a secure field',async()=>{
+ const source=await fs.readFile(new URL('../native/Accessibility.swift',import.meta.url),'utf8');
+ assert.match(source,/role=="AXTextField" && !name\.isEmpty && text\(\$0,kAXPlaceholderValueAttribute\)==name/);
+ assert.match(source,/row\["placeholder"\]=text\(e,kAXPlaceholderValueAttribute\)/);
+ assert.match(source,/secure\(e\) \? "\[REDACTED\]" : text\(e,kAXValueAttribute\)/);
+});

@@ -221,11 +221,10 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
         let rows: [[String:Any]] = elems.enumerated().map { i,e in
             var row: [String:Any] = ["index":i+1,"role":text(e,kAXRoleAttribute),"subrole":text(e,kAXSubroleAttribute),"name":text(e,kAXTitleAttribute),"description":text(e,kAXDescriptionAttribute),"identifier":text(e,kAXIdentifierAttribute),"enabled":attr(e,kAXEnabledAttribute) as? Bool ?? true,"focused":attr(e,kAXFocusedAttribute) as? Bool ?? false]
             if text(e,kAXRoleAttribute)=="AXStaticText",text(e,kAXTitleAttribute).isEmpty,text(e,kAXDescriptionAttribute).isEmpty {row["name"]=text(e,kAXValueAttribute)}
-            // Placeholder strings are non-secret UI metadata. Messages uses
-            // "iMessage" versus "Text Message" to indicate the delivery
-            // channel, which must be verified before sending a chat.
-            if text(e,kAXRoleAttribute)=="AXTextField",
-               text(e,kAXIdentifierAttribute)=="messageBodyField" {
+            // Placeholder strings are non-secret metadata. They distinguish
+            // unlabeled login fields and iMessage from SMS while values in
+            // secure input controls remain redacted.
+            if text(e,kAXRoleAttribute)=="AXTextField" {
                 row["placeholder"]=text(e,kAXPlaceholderValueAttribute)
             }
             if values { row["value"] = secure(e) ? "[REDACTED]" : text(e,kAXValueAttribute) }
@@ -295,7 +294,12 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
         return ["filled":true,"valueVerified":text(reFocus,kAXValueAttribute)==secret,"clipboardRestored":true,"clipboardTouched":false]
     }
     let name = req["name"] as? String ?? "", role = req["role"] as? String ?? "AXButton"
-    let matches = elems.filter { text($0,kAXRoleAttribute) == role && (text($0,kAXTitleAttribute) == name || text($0,kAXDescriptionAttribute) == name || text($0,kAXIdentifierAttribute) == name || (role=="AXStaticText" && text($0,kAXValueAttribute)==name)) }
+    let matches = elems.filter { text($0,kAXRoleAttribute) == role &&
+        (text($0,kAXTitleAttribute) == name ||
+         text($0,kAXDescriptionAttribute) == name ||
+         text($0,kAXIdentifierAttribute) == name ||
+         (role=="AXTextField" && !name.isEmpty && text($0,kAXPlaceholderValueAttribute)==name) ||
+         (role=="AXStaticText" && text($0,kAXValueAttribute)==name)) }
     guard !matches.isEmpty else {try fail("CONTROL_MISSING","Expected matching control is missing.")}
     let duplicatePageButton=(action=="press" && role=="AXButton" &&
         matches.count>1 && sameVisibleChromeButton(matches,window) &&
