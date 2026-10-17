@@ -14,7 +14,8 @@
     "self-test": "node scripts/self-test.mjs",
     "build:native": "node scripts/build-native.mjs",
     "build:control": "node scripts/build-local-control.mjs",
-    "roadmap:check": "node scripts/check-roadmap.mjs"
+    "roadmap:check": "node scripts/check-roadmap.mjs",
+    "test:native-stop": "node scripts/test-native-stop.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/node": "2.1.1",

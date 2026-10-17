@@ -183,3 +183,18 @@ test('startup, restart, stop, managed cancellation and resume preserve independe
     } finally {await runtime.close();}
   });
 });
+
+test('live validator follows MCP text presentation and preserves Full target-verification denial',async()=>{
+  const validation=await fs.readFile(new URL('../scripts/live-validation.mjs',import.meta.url),'utf8');
+  assert.match(validation,/\.text\?\.includes\('live-validation-ok'\)/);
+  assert.match(validation,/REMOTE_WRITE_DISABLED','AUTHORIZATION_REQUIRED/);
+  assert.match(validation,/independent local Terminal/);
+});
+
+test('native stop diagnostics use bounded no-follow reads and optional audit cannot block on FIFO',async()=>{
+  const ui=await fs.readFile(new URL('../native/PersonalControlPanel.swift',import.meta.url),'utf8');
+  assert.match(ui,/O_RDONLY \| O_NOFOLLOW \| O_NONBLOCK/);
+  assert.match(ui,/O_APPEND \| O_CREAT \| O_NOFOLLOW \| O_NONBLOCK/);
+  assert.match(ui,/count<=2048/);
+  assert.doesNotMatch(ui,/Data\(contentsOf:emergencyMarker\)/);
+});

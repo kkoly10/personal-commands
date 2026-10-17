@@ -169,6 +169,26 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
     // releases, refreshing state and running tests NEVER create the marker.
     // The state directory is a same-user local preference boundary, not a
     // security sandbox against arbitrary code already running as that user.
+    private func checkedMarkerData() -> Data? {
+        var before=stat()
+        guard Darwin.lstat(emergencyMarker.path,&before)==0,
+              (before.st_mode & 0o170000)==0o100000,
+              before.st_uid==getuid(),(before.st_mode & 0o022)==0,
+              before.st_size<=2048 else {return nil}
+        let fd=Darwin.open(emergencyMarker.path,O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+        guard fd>=0 else {return nil}
+        defer {_ = Darwin.close(fd)}
+        var checked=stat()
+        guard Darwin.fstat(fd,&checked)==0,
+              checked.st_dev==before.st_dev && checked.st_ino==before.st_ino,
+              (checked.st_mode & 0o170000)==0o100000,
+              checked.st_uid==getuid(),(checked.st_mode & 0o022)==0 else {return nil}
+        var buffer=[UInt8](repeating:0,count:2049)
+        let count=Darwin.read(fd,&buffer,buffer.count)
+        guard count>=0 && count<=2048 else {return nil}
+        return Data(buffer.prefix(count))
+    }
+
     private func localEmergencyState() -> EmergencyState {
         var metadata=stat()
         if Darwin.lstat(emergencyMarker.path,&metadata) != 0 {
@@ -178,7 +198,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
               metadata.st_uid == getuid(),
               (metadata.st_mode & 0o022) == 0,
               metadata.st_size <= 2048 else {return .unavailable}
-        guard let data=try? Data(contentsOf:emergencyMarker) else {return .unavailable}
+        guard let data=checkedMarkerData() else {return .unavailable}
         if data == Data("live-validation".utf8) {return .orphanedValidation}
         guard let object=try? JSONSerialization.jsonObject(with:data) as? [String:Any],
               object.count == 5,
@@ -234,9 +254,13 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
             "at":ISO8601DateFormatter().string(from:Date())]
         guard let data=try? JSONSerialization.data(withJSONObject:line,options:[.sortedKeys]),
               let newline="\n".data(using:.utf8) else {return}
-        let fd=Darwin.open(history.path,O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW,0o600)
+        let fd=Darwin.open(history.path,O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW | O_NONBLOCK,0o600)
         guard fd >= 0 else {return}
         defer { _ = Darwin.close(fd) }
+        var metadata=stat()
+        guard Darwin.fstat(fd,&metadata)==0,
+              (metadata.st_mode & 0o170000)==0o100000,
+              metadata.st_uid==getuid(),(metadata.st_mode & 0o022)==0 else {return}
         var bytes=data
         bytes.append(newline)
         _ = bytes.withUnsafeBytes { Darwin.write(fd,$0.baseAddress,$0.count) }
@@ -278,6 +302,25 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         }
     }
 
+    private func clearObservedStop(current:EmergencyState,original:stat,recordedBytes:Data) throws {
+        try verifyPrivateStateDir()
+        var latest=stat()
+        guard Darwin.lstat(emergencyMarker.path,&latest)==0,
+              original.st_dev==latest.st_dev && original.st_ino==latest.st_ino,
+              original.st_mtimespec.tv_sec==latest.st_mtimespec.tv_sec &&
+              original.st_mtimespec.tv_nsec==latest.st_mtimespec.tv_nsec,
+              localEmergencyState() == current,
+              let currentBytes=checkedMarkerData(),
+              currentBytes == recordedBytes else {
+            throw NSError(domain:"PersonalEmergencyStop",code:14)
+        }
+        try FileManager.default.removeItem(at:emergencyMarker)
+        guard localEmergencyState() == .normal else {
+            throw NSError(domain:"PersonalEmergencyStop",code:15)
+        }
+        recordStopEvent(current == .stoppedByLocalUI ? "human_resume" : "human_clear_legacy_hold")
+    }
+
     @objc private func resumeToolsClicked() {
         guard !busy && isVerifiedRelease else {return}
         let current=localEmergencyState()
@@ -286,7 +329,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
               current == .unrecognized else {return}
         var original=stat()
         guard Darwin.lstat(emergencyMarker.path,&original)==0,
-              let recordedBytes=try? Data(contentsOf:emergencyMarker) else {return}
+              let recordedBytes=checkedMarkerData() else {return}
         let alert=NSAlert()
         alert.alertStyle = .warning
         if current == .stoppedByLocalUI {
@@ -300,22 +343,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         alert.addButton(withTitle:"Keep stopped")
         guard alert.runModal() == .alertFirstButtonReturn else {return}
         do {
-            try verifyPrivateStateDir()
-            var latest=stat()
-            guard Darwin.lstat(emergencyMarker.path,&latest)==0,
-                  original.st_dev==latest.st_dev && original.st_ino==latest.st_ino,
-                  original.st_mtimespec.tv_sec==latest.st_mtimespec.tv_sec &&
-                  original.st_mtimespec.tv_nsec==latest.st_mtimespec.tv_nsec,
-                  localEmergencyState() == current,
-                  let currentBytes=try? Data(contentsOf:emergencyMarker),
-                  currentBytes == recordedBytes else {
-                throw NSError(domain:"PersonalEmergencyStop",code:14)
-            }
-            try FileManager.default.removeItem(at:emergencyMarker)
-            guard localEmergencyState() == .normal else {
-                throw NSError(domain:"PersonalEmergencyStop",code:15)
-            }
-            recordStopEvent(current == .stoppedByLocalUI ? "human_resume" : "human_clear_legacy_hold")
+            try clearObservedStop(current:current,original:original,recordedBytes:recordedBytes)
             statusLabel.stringValue="Local stop cleared. Existing Full/Restricted selection was preserved."
             updateEmergencyUI()
         } catch {
