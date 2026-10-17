@@ -188,13 +188,15 @@ export function createMacTools(config) {
     if (!['resume','quit','force_quit'].includes(action))
       throw new AgentError('Invalid recovery action.','APP_ACTION_INVALID');
     const before=await appDiagnose(args);
-    const target=assertRecoverableApplication(before,args.expectedPid);
+    // Signals target an explicit reverified PID. Apple Events quit remains
+    // name-based and must still reject multiple matching application processes.
+    const target=assertRecoverableApplication(before,args.expectedPid,{allowExactPidAmongMultiple:action!=='quit'});
     if (action==='quit') return appQuit({app:before.app,expectedPid:target.pid});
     // A force quit must be a separately classified exceptional action.
     if (action==='force_quit' && args.force!==true)
       throw new AgentError('Explicit force flag required.','APP_FORCE_CONFIRMATION_REQUIRED');
     const now=await appDiagnose(args);
-    assertRecoverableApplication(now,target.pid);
+    assertRecoverableApplication(now,target.pid,{allowExactPidAmongMultiple:true});
     process.kill(target.pid,action==='force_quit'?'SIGKILL':'SIGCONT');
     const after=await appDiagnose(args);
     return {app:before.app,pid:target.pid,action,

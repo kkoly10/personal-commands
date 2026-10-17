@@ -92,6 +92,18 @@ test('explicit force quit is a protected destructive action before any PID signa
   assert.equal(result.reasonCode,'DESTRUCTIVE_ENVIRONMENT_UNVERIFIED');
 });
 
+test('explicit PID signal recovery can identify one Chrome profile without authorizing a name-based quit',()=>{
+ const ps='73678 1 T /Applications/Google Chrome.app/Contents/MacOS/Google Chrome\n73679 1 S /Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+ const diag=diagnoseApplication(ps,'Google Chrome');
+ assert.equal(assertRecoverableApplication(diag,73678,{allowExactPidAmongMultiple:true}).pid,73678);
+ assert.equal(assertRecoverableApplication(diag,73679,{allowExactPidAmongMultiple:true}).pid,73679);
+ assert.throws(()=>assertRecoverableApplication(diag,73678),e=>e.code==='APP_TARGET_AMBIGUOUS');
+ assert.throws(()=>assertRecoverableApplication(diag,999,{allowExactPidAmongMultiple:true}),e=>e.code==='APP_TARGET_MISMATCH');
+ assert.throws(()=>assertRecoverableApplication(diag,1,{allowExactPidAmongMultiple:true}),e=>e.code==='APP_PID_REQUIRED');
+ const protectedDiag=diagnoseApplication('2567 1 S /tmp/Personal Commands Control.app/Contents/MacOS/PersonalCommandsControl','Personal Commands Control');
+ assert.throws(()=>assertRecoverableApplication(protectedDiag,2567,{allowExactPidAmongMultiple:true}),e=>e.code==='PROTECTED_APP_TARGET');
+});
+
 test('node heap cap applies to managed sessions and rejects larger direct overrides', () => {
   assert.equal(recommendedNodeHeapLimitMb(8*1024**3),1024);
   assert.equal(recommendedNodeHeapLimitMb(16*1024**3),2048);

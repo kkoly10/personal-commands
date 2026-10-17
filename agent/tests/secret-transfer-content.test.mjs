@@ -117,3 +117,15 @@ test('model output redacts database passwords, quoted credential assignments and
  assert.equal(JSON.stringify(publicOutput(source)).includes(canary),false);
  assert.equal(JSON.stringify(sanitizeAuditArgs('qa.fixture',source)).includes(canary),false);
 });
+test('output redaction covers credential header formats and hyphenated structured field names',()=>{
+ const canary=randomBytes(24).toString('hex');
+ for(const source of [{rendered:'Authorization: Bearer '+canary},{rendered:'Set-Cookie: session='+canary+'; Secure'},{'access-token':canary,'recovery-codes':[canary],token:canary,secret:canary},{rendered:'-----BEGIN '+'ENCRYPTED PRIVATE KEY-----\n'+canary+'\n-----END '+'ENCRYPTED PRIVATE KEY-----'}])
+  assert.equal(JSON.stringify(publicOutput(source)).includes(canary),false);
+});
+test('content guard permits source credential generators and references while still rejecting inline credentials',()=>{
+ for(const name of ['setup.mjs','app.ts','service.py','client.swift'])
+  assert.doesNotThrow(()=>assertSafeTransferBytes(Buffer.from("const password=randomBytes(32).toString('hex'); const apiKey=myConfiguredKey123;"),{name}));
+ const value=randomBytes(20).toString('hex');
+ assert.throws(()=>assertSafeTransferBytes(Buffer.from('const apiKey="'+value+'";'),{name:'app.mjs'}),e=>e.code==='SENSITIVE_MATERIAL_DENIED');
+ assert.throws(()=>assertSafeTransferBytes(Buffer.from('API_KEY='+value),{name:'report.txt'}),e=>e.code==='SENSITIVE_MATERIAL_DENIED');
+});

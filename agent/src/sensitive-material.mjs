@@ -28,7 +28,7 @@ function deny(){throw new AgentError('Selected transfer material contains a cred
 
 // Only recognized credential formats and explicit credential assignments are
 // detected. This is an accident guard, not an arbitrary-code exfiltration sandbox.
-function hasCredential(bytes){
+function hasCredential(bytes,name){
  let text=bytes.toString('utf8');
  if(bytes.length>=2&&bytes[0]===0xff&&bytes[1]===0xfe)text+='\n'+bytes.subarray(2).toString('utf16le');
  else if(bytes.length>=2&&bytes[0]===0xfe&&bytes[1]===0xff){
@@ -47,9 +47,14 @@ function hasCredential(bytes){
   try{if(JSON.parse(Buffer.from(match[0].split('.')[1],'base64url')).role==='anon')continue;}catch{}
   return true;
  }
- const assignments=/["']?\b(?:password|passwd|access[_-]?token|refresh[_-]?token|api[_-]?key|client[_-]?secret|recovery[_-]?codes?)["']?\s*[:=]\s*["']?([^\s"'<>;,}\]]{12,})/gi;
+ // In source files an unquoted right-hand side can be an expression or a
+ // reference, not a credential. Inspect quoted literals here; recognizable
+ // token formats, private keys and database URLs remain checked above.
+ const sourceFile=/\.(?:[cm]?js|jsx|tsx?|py|swift|rb|go)$/i.test(name);
+ const assignments=/["']?\b(?:password|passwd|access[_-]?token|refresh[_-]?token|api[_-]?key|client[_-]?secret|recovery[_-]?codes?)["']?\s*[:=]\s*(["']?)([^\s"'<>;,}\]]{12,})\1/gi;
  for(const match of text.matchAll(assignments)){
-  const value=match[1];
+  if(sourceFile&&!match[1])continue;
+  const value=match[2];
   if(/^(?:\$|process\.env\.|os\.environ|import\.meta\.env\.|env\.|undefined|null|replace[-_]|your[-_]|example|placeholder|changeme|not[-_]a[-_]|\[REDACTED\])/i.test(value))continue;
   if(/[a-z]/i.test(value)&&/[0-9]/.test(value))return true;
  }
@@ -59,7 +64,7 @@ export function assertSafeTransferBytes(input,{name='',depth=0,budget={bytes:0}}
  const bytes=Buffer.isBuffer(input)?input:Buffer.from(input);
  if(bytes.length>SENSITIVE_MAX_BYTES||depth>3)failInspection();
  budget.bytes+=bytes.length;if(budget.bytes>4*SENSITIVE_MAX_BYTES)failInspection();
- if(isSensitiveGitPath(name)||hasCredential(bytes))deny();
+ if(isSensitiveGitPath(name)||hasCredential(bytes,name))deny();
  try{
   if(bytes.length>=4&&[0x04034b50,0x06054b50].includes(bytes.readUInt32LE(0))){
    // Inspect ZIP members in memory; never extract untrusted paths to disk.

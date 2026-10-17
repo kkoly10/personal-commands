@@ -30,7 +30,7 @@ export function diagnoseApplication(output, name) {
   };
 }
 
-export function assertRecoverableApplication(diagnosis, expectedPid) {
+export function assertRecoverableApplication(diagnosis, expectedPid,{allowExactPidAmongMultiple=false}={}) {
   const name=diagnosis?.app??'';
   if (['Finder','loginwindow','WindowServer','Personal Commands Control','Personal Commands','PersonalCommandsControl'].includes(name))
     throw new AgentError('Recovery of protected system/agent controls is not supported.','PROTECTED_APP_TARGET');
@@ -38,10 +38,11 @@ export function assertRecoverableApplication(diagnosis, expectedPid) {
     throw new AgentError('A verified exact process ID is required.','APP_PID_REQUIRED');
   if (!diagnosis?.running)
     throw new AgentError('Application is not running.','APP_NOT_RUNNING');
-  if (diagnosis.ambiguous)
+  if (diagnosis.ambiguous&&!allowExactPidAmongMultiple)
     throw new AgentError('More than one main application matches; choose a uniquely verified app.','APP_TARGET_AMBIGUOUS');
-  const process=diagnosis.processes[0];
-  if (process.pid!==expectedPid || !process.executable.includes('.app/Contents/MacOS/'))
+  const matches=diagnosis.processes.filter(process=>process.pid===expectedPid);
+  const process=matches[0];
+  if (matches.length!==1 || !process.executable.includes('.app/Contents/MacOS/'))
     throw new AgentError('Application PID or executable changed.','APP_TARGET_MISMATCH');
   return process;
 }
