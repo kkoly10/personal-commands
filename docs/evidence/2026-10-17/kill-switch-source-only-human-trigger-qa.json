@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-17",
+  "purpose": "Validate isolated source-only fix for accidental live kill switch activation and human UI stop semantics",
+  "branch": "fix/kill-switch-qa-safety-diagnostics-20261017",
+  "baseCommit": "2990c9e8be33aa112551703a1e535af305bddbeb",
+  "installedReleaseAtIncident": "55df73d15413e0633cd7beec63035cc072573247",
+  "observedIncident": {
+    "macHealthOk": true,
+    "mode": "full",
+    "killSwitchActive": true,
+    "ownerSaysTheyDidNotActivate": true,
+    "actualMarkerBytesInspected": false,
+    "sourceOfCurrentMarkerProven": false
+  },
+  "rootCauseCandidate": {
+    "source": "agent/scripts/live-validation.mjs",
+    "oldBehavior": "Writes 'live-validation' to real ~/.komlan-agent/KILL_SWITCH from automated validation and tries deleting it in finally",
+    "runtimeInteraction": "Agent stop watcher checks at ~100ms, SIGKILL of managed child can prevent finally, leaving orphaned marker",
+    "conclusion": "Demonstrable failure mode, not proven historical process attribution"
+  },
+  "repairedDesign": {
+    "normalTrigger": "Local human clicks Stop AI, automation and remote tools in first-party Personal Commands Control macOS UI",
+    "normalRelease": "Local human clicks Resume, confirms, exact file identity/content rechecked and only the stop marker removed",
+    "legacyHoldRelease": "Human sees unrecognized/legacy marker and deliberately confirms twice before clearing",
+    "unexpectedMarker": "Reported as abnormal safety hold, never as a recorded owner UI stop; remains fail-closed",
+    "audit": "Best-effort owner UI stop/resume local audit journal; the emergency stop does not wait on audit success",
+    "unauthenticatedRemoteWriteToolsAdded": 0,
+    "CLIStopToggles": "Retired shell toggles now print instructions without mutating the marker",
+    "automatedValidation": "Never touches real owner stop marker; read-only health preflight aborts if stop active",
+    "outOfScope": "The personal UI stop record is not hardware-signed and cannot resist arbitrary malicious same-user shell code; documented existing Trusted Host threat model."
+  },
+  "sourceChecks": {
+    "javascriptFunctionSyntax": [
+      "agent/src/policy.mjs",
+      "agent/src/tools/system.mjs",
+      "agent/tests/kill-switch-diagnostic.test.mjs"
+    ],
+    "javascriptSyntaxParsedVia": "Isolated JavaScript V8 source parser, imports stripped only for syntax checking",
+    "isolatedFunctionMocking": {
+      "source": "exact killSwitchStatus/killSwitchActive code read through GitHub; injected fake fs and process, not an installed Mac call",
+      "passed": 7,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "absent_marker",
+          "result": "MARKER_ABSENT",
+          "blocked": false,
+          "ownerUI": false,
+          "hold": false
+        },
+        {
+          "name": "valid_UI_record",
+          "result": "OWNER_UI_STOP_RECORDED",
+          "blocked": true,
+          "ownerUI": true,
+          "hold": false
+        },
+        {
+          "name": "orphaned_live_validation_marker",
+          "result": "ORPHANED_LIVE_VALIDATION_MARKER",
+          "blocked": true,
+          "ownerUI": false,
+          "hold": true
+        },
+        {
+          "name": "empty_legacy_marker",
+          "result": "UNRECOGNIZED_STOP_MARKER",
+          "blocked": true,
+          "ownerUI": false,
+          "hold": true
+        },
+        {
+          "name": "symlink_marker",
+          "result": "UNRECOGNIZED_STOP_MARKER",
+          "blocked": true,
+          "ownerUI": false,
+          "hold": true
+        },
+        {
+          "name": "marker_changed_between_lookup_and_open",
+          "result": "MARKER_CHANGED_DURING_INSPECTION",
+          "blocked": true,
+          "ownerUI": false,
+          "hold": true
+        },
+        {
+          "name": "read_error",
+          "result": "MARKER_STATE_UNREADABLE",
+          "blocked": true,
+          "ownerUI": false,
+          "hold": true
+        }
+      ]
+    },
+    "nativeSwift": {
+      "source": "agent/native/PersonalControlPanel.swift",
+      "sourceInspection": "Explicit Stop and Resume button callbacks, O_EXCL/O_NOFOLLOW create, readback verification, local-only confirmations, separate abnormal hold UI labels",
+      "compilerRun": false,
+      "binaryBuilt": false,
+      "uiInstalled": false
+    },
+    "nodeSuiteRun": false,
+    "roadmapValidatorRun": false,
+    "macFullControlRegressionRun": false,
+    "humanUIRealStopResumeRun": false
+  },
+  "preservation": {
+    "macKillSwitchUntouched": true,
+    "alternateComputerConnectorToBypassUsed": false,
+    "runningMacServiceModified": false,
+    "originalAgentBranchUnmodified": true,
+    "mainUnmodified": true,
+    "noRealSecretsAccessed": true
+  },
+  "nextGate": "Human-local review/clear current stop; reconcile isolated fix branch into newer Mac worktree; compile Swift UI; run npm tests and roadmap check; stage/preflight/rollback/install; human clicks Stop/Resume and ChatGPT verifies respective health/provenance and blocked tool behavior."
+}
