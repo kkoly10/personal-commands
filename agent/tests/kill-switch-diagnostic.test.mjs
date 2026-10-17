@@ -42,7 +42,7 @@ test('valid local-Control-UI record alone is reported as owner stop',async()=>{
     assert.equal(state.safetyHoldActive,false);
     assert.equal(state.reason,'OWNER_UI_STOP_RECORDED');
     assert.equal(state.markerType,'regular_file');
-    assert.match(state.modifiedAt,/^\\d{4}-\\d{2}-\\d{2}T/);
+    assert.match(state.modifiedAt,/^\d{4}-\d{2}-\d{2}T/);
     const health=await createSystemTools(config,{list:()=>[]}).health();
     assert.equal(health.ownerEmergencyStopActive,true);
     assert.equal(health.safetyHoldActive,false);
@@ -124,9 +124,9 @@ test('symlinks, unexpectedly large markers and unreadable states fail closed',as
 
 test('automated live-validation and legacy CLI scripts cannot toggle owner marker',async()=>{
   const validation=await fs.readFile(path.join(root,'../scripts/live-validation.mjs'),'utf8');
-  assert.doesNotMatch(validation,/fs\\.writeFile\\(switchFile/);
-  assert.doesNotMatch(validation,/fs\\.rm\\(switchFile/);
-  assert.doesNotMatch(validation,/\\.komlan-agent\\/KILL_SWITCH/);
+  assert.doesNotMatch(validation,/fs\.writeFile\(switchFile/);
+  assert.doesNotMatch(validation,/fs\.rm\(switchFile/);
+  assert.doesNotMatch(validation,/\.komlan-agent\/KILL_SWITCH/);
   assert.match(validation,/LIVE_QA_ABORTED_OWNER_EMERGENCY_STOP_ACTIVE/);
   assert.ok(validation.indexOf("const initialization=await rpc('initialize'")<
     validation.indexOf("const initialHealth=await call('system.health'"));
@@ -144,14 +144,14 @@ test('first-party control UI is the only implemented normal stop trigger',async(
   const ui=await fs.readFile(path.join(root,'../native/PersonalControlPanel.swift'),'utf8');
   assert.match(ui,/@objc private func stopToolsClicked/);
   assert.match(ui,/@objc private func resumeToolsClicked/);
-  assert.match(ui,/O_WRONLY \\| O_CREAT \\| O_EXCL \\| O_NOFOLLOW/);
+  assert.match(ui,/O_WRONLY \| O_CREAT \| O_EXCL \| O_NOFOLLOW/);
   assert.match(ui,/initiatedBy":"local_control_ui/);
   assert.match(ui,/Review & clear QA hold/);
   assert.match(ui,/Confirm removal of the unverified stop marker/);
-  assert.match(ui,/localEmergencyState\\(\\) == \\.normal/);
+  assert.match(ui,/localEmergencyState\(\) == \.normal/);
   const launch=ui.split('func applicationDidFinishLaunching')[1].split('func applicationShouldTerminateAfterLastWindowClosed')[0];
-  assert.doesNotMatch(launch,/writeLocalStopRecord\\(/);
-  assert.doesNotMatch(launch,/stopToolsClicked\\(/);
+  assert.doesNotMatch(launch,/writeLocalStopRecord\(/);
+  assert.doesNotMatch(launch,/stopToolsClicked\(/);
   assert.equal(targetsOwnerPermissionUI({expectedApp:'Personal Commands Control'}),true);
   assert.equal(isOwnerControlNavigation('ui.click_element',{sideEffect:true}),false);
 });
