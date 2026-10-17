@@ -240,7 +240,8 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         guard fd >= 0 else {throw NSError(domain:"PersonalEmergencyStop",code:12)}
         defer { _ = Darwin.close(fd) }
         let count=data.withUnsafeBytes { Darwin.write(fd,$0.baseAddress,$0.count) }
-        guard count == data.count, Darwin.fsync(fd) == 0 else {
+        guard count == data.count, Darwin.fsync(fd) == 0,
+              localEmergencyState() == .stoppedByLocalUI else {
             throw NSError(domain:"PersonalEmergencyStop",code:13)
         }
         recordStopEvent("human_stop")
