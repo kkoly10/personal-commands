@@ -62,7 +62,7 @@ export async function killSwitchStatus(config) {
         record.initiatedBy==='local_control_ui' &&
         record.confirmedOnDevice===true &&
         typeof record.createdAt==='string' &&
-        /^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?Z$/.test(record.createdAt) &&
+        /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(record.createdAt) &&
         !Number.isNaN(Date.parse(record.createdAt))) {
           // This is a local-user preference format, not cryptographic proof
           // against untrusted programs already running as the same Mac user.
