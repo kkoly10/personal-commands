@@ -249,3 +249,84 @@ execution did not weaken the destructive-command safeguard. The earlier stop
 incident's proven QA path defects and suspected historical writer remain as
 documented in [the incident report](UNEXPECTED-KILL-SWITCH-INCIDENT-2026-10-17.md);
 no new writer-PID evidence or new human Stop action is claimed.
+
+## Later QA continuation — b1
+
+The owner's follow-up asked to execute QA and G2/FS-9. The installed agent remains
+`c1a4d5edd71a4cdb3ee75da3b94e1d225d674673`, healthy in Full Control with no stop.
+This continuation changes the existing benchmark app and its QA fixtures, not
+the installed MCP runtime, authentication model or business applications.
+
+### App repairs and live local acceptance
+
+Four failing API regressions exposed JSON null/non-object payloads returning 503,
+invalid UUID shapes reaching PostgreSQL, unsupported methods parsing bodies
+before returning 405, and platform-preparsed bodies bypassing the size bound.
+The repairs validate object shape and UUID type/groups, enforce the same body
+bound, and reject unsupported methods before parsing. Input errors no longer
+masquerade as database outages. The old browser also generated a new operation
+key after an ambiguous POST reply, admitted double submits and surfaced update
+failures as unhandled rejections. Regressions against that old HTML failed.
+The corrected form reuses its key, prevents concurrent form submission, displays
+update failures and keeps pending synthetic requests in tab-local storage for
+explicit retry after a reload. It does not auto-submit recovered state.
+
+**Final verification through the connected Personal Commands terminal:**
+441 agent tests and **16 app tests** pass, zero failures/skips; syntax/pin checks
+cover 188 modules; roadmap validation still preserves 1,169 fragments.
+
+[Local adversarial evidence](evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json)
+records nine real HTTP/PostgreSQL scenario groups: validation, method/body
+contracts, actual SQL parameter binding, replay/conflict, eight concurrent retry
+requests producing one row, updates, committed-response loss and independent SQL
+counts. Real native browser input/click tests separately verified a lost reply
+followed by a same-key retry, visible update failure and successful retry.
+
+The first local HTTP attempt rejected a stale fixture lacking its local-mode
+header before test writes; it passed after restarting the fixture. One browser
+reload attempt was inconclusive (empty form, retry not submitted), and a second
+network-close case produced a same-key retry before manual action. Neither was
+claimed as the desired manual reload pass. A deterministic final case returned
+**503 after a real 201 database commit**, reloaded the exact SHA-256-verified HTML,
+retained the pending title/key, and completed an explicit retry with database
+status 200 and **one row**. Those failures and distinctions remain in the evidence.
+The final app code has additional regressions for reload persistence, unavailable
+storage and malformed saved state. When tab storage is unavailable, only ordinary
+in-memory retry persistence is promised.
+
+All of these database-dependent app checks used the owned **local PostgreSQL
+UNIX socket**, not the production Supabase project. They do not close hosted
+TLS/app-native acceptance or authorize a Vercel deployment. No tasks were added
+to, or recounted in, the already completed 100-request catalog.
+
+### Actual Chrome crash and recovery acceptance
+
+[Crash evidence](evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json)
+records two actual SIGKILL crashes of an **agent-owned process session** in its
+disposable Chrome profile. Ownership-checked `process.terminate` was used; no
+arbitrary app force-quit override or emergency-stop action was used. The original
+user Chrome PID 46905 stayed running. QA Chrome changed PID 96499 → 96687 → 96972.
+Both recoveries used the observed semantic Restore button after startup exposed
+New Tab/Restore pages. The startup flag alone did not restore crashed pages.
+Both QA tabs returned; the second cycle also restored an unsubmitted synthetic
+form draft and the completed database task. Input, submit, update, error recovery
+and exact-PID menus worked after recovery. This supplies the previously missing
+controlled crash/tab/state evidence, without claiming every site's state or a
+universal automatic browser recovery guarantee. The primary Chromium
+[session-restoration tests](https://chromium.googlesource.com/chromium/src/+/HEAD/chrome/browser/sessions/session_restore_browsertest.cc)
+document the startup restoration behavior; the results here are observed on this Mac.
+
+### Cleanup and remaining handoff
+
+All owned QA Chrome processes/helpers exited, the local HTTP fixture stopped,
+its QA schema was independently verified absent, and the local PostgreSQL server
+stopped. Failure/final logs and fixture artifacts are preserved privately. The
+unrelated Mail evidence remains untouched.
+
+The hosted launcher again waits on the specific `com.personalcommands.g2.qa`
+Keychain permission; port 61927 is not serving. Computer Use denied access to
+SecurityAgent, and the pending local owner action has not been completed. The
+hosted QA schema/role/item remain for that handoff. G2 and FS-9 remain open until
+the hosted app, permitted preview and cleanup criteria are met. Phone/reboot,
+provider-wide outage and daily-use soak remain separately unqualified. No new
+deployment, main merge, paid resource or production business-data write occurred.

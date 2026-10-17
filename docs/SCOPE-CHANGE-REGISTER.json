@@ -207,7 +207,14 @@
       "acceptance": "Fix reproducible semantic transfer defects, install and recheck, run independently defined task workflows, prove hosted integration and cleanup; preserve separate phone/reboot/soak requirements and earlier deployment restrictions.",
       "report": "docs/G2-EXECUTION-2026-10-17.md",
       "latestEvidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
-      "benchmarkEvidence": "docs/evidence/2026-10-17/g2-100-task-execution.json"
+      "benchmarkEvidence": "docs/evidence/2026-10-17/g2-100-task-execution.json",
+      "qaContinuationB1": {
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "agentTests": 441,
+        "appTests": 16,
+        "hostedHandoff": "PENDING"
+      }
     }
   ]
 }

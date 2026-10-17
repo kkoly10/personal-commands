@@ -13,7 +13,11 @@ export function getPool(){
  return pool;
 }
 export async function readBody(req){
- if(req.body&&typeof req.body==='object')return req.body;
+ if(req.body!==undefined){
+  const encoded=Buffer.isBuffer(req.body)?req.body.toString('utf8'):typeof req.body==='string'?req.body:JSON.stringify(req.body);
+  if(Buffer.byteLength(encoded)>8192)throw Error('BODY_TOO_LARGE');
+  return typeof req.body==='string'||Buffer.isBuffer(req.body)?JSON.parse(encoded):req.body;
+ }
  let text='';for await(const b of req){text+=b;if(Buffer.byteLength(text)>8192)throw Error('BODY_TOO_LARGE');}
  return JSON.parse(text||'{}');
 }
@@ -21,11 +25,13 @@ export function createHandler({db=getPool,canary=()=>process.env.PC_G2_SECRET}={
  return async(req,res)=>{
   const reply=(status,data)=>{res.statusCode=status;res.setHeader('content-type','application/json');res.setHeader('cache-control','no-store');res.end(JSON.stringify(data));};
   try{
+   if(!['GET','POST','PATCH'].includes(req.method)){res.setHeader('allow','GET, POST, PATCH');return reply(405,{error:'METHOD_NOT_ALLOWED'});}
    if(req.method==='GET'){
     const rows=await db().query(`select id,title,done from ${schema}.tasks order by created_at,id`);
     return reply(200,{tasks:rows.rows,project:'gotyqamdmjxadntkvhkk',schema,canarySha256:canary()?createHash('sha256').update(canary()).digest('hex'):null});
    }
    const body=await readBody(req);
+   if(!body||typeof body!=='object'||Array.isArray(body))return reply(422,{error:req.method==='POST'?'INVALID_TASK':'INVALID_UPDATE'});
    if(req.method==='POST'){
     if(typeof body.title!=='string'||!body.title.trim()||body.title.length>200||typeof body.operationKey!=='string'||!/^[A-Za-z0-9_-]{8,100}$/.test(body.operationKey))return reply(422,{error:'INVALID_TASK'});
     const created=await db().query(`insert into ${schema}.tasks(title,operation_key) values($1,$2) on conflict(operation_key) do nothing returning id,title,done`,[body.title.trim(),body.operationKey]);
@@ -36,7 +42,7 @@ export function createHandler({db=getPool,canary=()=>process.env.PC_G2_SECRET}={
     return reply(200,existing.rows[0]);
    }
    if(req.method==='PATCH'){
-    if(!/^[a-f0-9-]{36}$/i.test(body.id??'')||typeof body.done!=='boolean')return reply(422,{error:'INVALID_UPDATE'});
+    if(typeof body.id!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(body.id)||typeof body.done!=='boolean')return reply(422,{error:'INVALID_UPDATE'});
     const r=await db().query(`update ${schema}.tasks set done=$1 where id=$2 returning id,title,done`,[body.done,body.id]);
     return r.rows[0]?reply(200,r.rows[0]):reply(404,{error:'NOT_FOUND'});
    }

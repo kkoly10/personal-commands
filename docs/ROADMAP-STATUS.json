@@ -48,6 +48,13 @@
         "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
         "hostedEvidence": "docs/evidence/2026-10-17/g2-hosted-isolation-checkpoint.json",
         "remaining": "App-native database TLS/CRUD and approved preview; reboot/phone/outage/crash requirements remain unqualified"
+      },
+      "latestQaContinuationB1": {
+        "status": "OPEN_HOSTED_APP_AND_PREVIEW_PENDING",
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "controlledChromeCrashPreviouslyMissing": "NOW_PASSED_TWO_OWNED_CYCLES",
+        "rebootPhoneAndOutage": "OPEN"
       }
     },
     {
@@ -757,7 +764,9 @@
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
-        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -777,6 +786,16 @@
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
         "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQaContinuationB1": {
+        "status": "CONTROLLED_LIVE_SCENARIOS_PASSED_PARENT_GATE_OPEN",
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 16,
+        "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
+        "preview": "NOT_DEPLOYED"
       }
     },
     {
@@ -1084,7 +1103,9 @@
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
         "docs/G2-EXECUTION-2026-10-17.md",
-        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json"
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1128,8 +1149,21 @@
         "previousConflictAndHttpResultsReused": true,
         "controlledTunnelRestartRecovered": true,
         "exactPidAppResumeAndUsablePage": true,
-        "realUpstreamOutageAndTrueChromeCrash": "OPEN",
+        "realUpstreamOutageAndTrueChromeCrash": "UPSTREAM_OPEN_CONTROLLED_CHROME_CRASH_NOW_PASSED_SEE_B1",
         "harmlessHeredocClassifierFalsePositive": "OPEN"
+      },
+      "latestQaContinuationB1": {
+        "status": "CONTROLLED_LIVE_SCENARIOS_PASSED_PARENT_GATE_OPEN",
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 16,
+        "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
+        "preview": "NOT_DEPLOYED",
+        "actualControlledChromeCrash": "PASS_TWO_CYCLES",
+        "postCommit503ThenBrowserReloadAndSameKeyRetry": "PASS_ONE_ROW",
+        "realProviderOutage": "OPEN"
       }
     },
     {
@@ -1150,7 +1184,9 @@
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/G2-EXECUTION-2026-10-17.md",
         "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
-        "docs/evidence/2026-10-17/g2-hosted-isolation-checkpoint.json"
+        "docs/evidence/2026-10-17/g2-hosted-isolation-checkpoint.json",
+        "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json"
       ],
       "existingLiveEvidence": "Verified non-preview multi-service workflow, missing hosted app-Supabase/preview.",
       "architectureContracts": [
@@ -1177,6 +1213,16 @@
         "nativeHostedAppConnection": "BLOCKED_MACOS_KEYCHAIN_OWNER_AWAY",
         "preview": "NOT_AUTHORIZED_BY_EARLIER_NO_DEPLOYMENT_INSTRUCTION",
         "qaBusinessDataTouched": false
+      },
+      "latestQaContinuationB1": {
+        "status": "CONTROLLED_LIVE_SCENARIOS_PASSED_PARENT_GATE_OPEN",
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 16,
+        "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
+        "preview": "NOT_DEPLOYED"
       }
     },
     {
@@ -2211,7 +2257,9 @@
         "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
         "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
         "docs/G2-EXECUTION-2026-10-17.md",
-        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json"
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -2255,6 +2303,16 @@
         "sourceAndConnectedSuite": 441,
         "allRegistryToolsIndividuallyCertified": false,
         "baselineCommandInventoryPreserved": true
+      },
+      "latestQaContinuationB1": {
+        "status": "CONTROLLED_LIVE_SCENARIOS_PASSED_PARENT_GATE_OPEN",
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 16,
+        "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
+        "preview": "NOT_DEPLOYED"
       }
     },
     {
@@ -2277,7 +2335,9 @@
         "docs/evidence/2026-10-16/browser-crash-qa.json",
         "docs/evidence/2026-10-16/qa-tool-post-release.json",
         "docs/G2-EXECUTION-2026-10-17.md",
-        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json"
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -2304,7 +2364,23 @@
         "exactPidSuspendResume": true,
         "freshChromeAXInitialization": true,
         "pidBoundMenuAndGracefulQaProfileQuit": true,
-        "trueCrashAndTabRestoration": "OPEN_NOT_EXECUTED"
+        "trueCrashAndTabRestoration": "TWO_OWNED_CRASH_SCENARIOS_PASSED_SEE_LATEST_B1_EVIDENCE"
+      },
+      "latestQaContinuationB1": {
+        "status": "CONTROLLED_LIVE_SCENARIOS_PASSED_PARENT_GATE_OPEN",
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 16,
+        "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
+        "preview": "NOT_DEPLOYED",
+        "actualOwnedChromeCrashes": 2,
+        "bothTabsRestored": true,
+        "syntheticUnsavedInputRestored": true,
+        "postRecoveryCommandsVerified": true,
+        "originalUserChromePreserved": true,
+        "universalSiteStateGuarantee": false
       }
     }
   ],

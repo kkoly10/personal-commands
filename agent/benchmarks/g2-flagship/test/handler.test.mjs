@@ -6,3 +6,28 @@ test('invalid task and malformed JSON never touch the database',async()=>{let ca
 test('SQL stays in the QA schema and user text remains a bound parameter',async()=>{let seen;const h=createHandler({db:()=>({query:async(sql,args)=>{seen={sql,args};return {rows:[{id:'qa',title:args[0],done:false}]};}})});const title="'; drop schema public cascade; --";assert.equal((await invoke(h,'POST',{title,operationKey:'test-case-02'})).status,201);assert.ok(seen.sql.includes('pc_g2_qa_20261017.tasks'));assert.ok(!seen.sql.includes(title));assert.equal(seen.args[0],title);});
 test('idempotent replay verifies the original payload and refuses mismatches',async()=>{const h=createHandler({db:()=>({query:async sql=>({rows:sql.startsWith('insert')?[]:[{id:'qa',title:'original',done:false}]})})});assert.equal((await invoke(h,'POST',{title:'original',operationKey:'test-case-03'})).status,200);assert.equal((await invoke(h,'POST',{title:'changed',operationKey:'test-case-03'})).status,409);});
 test('database errors never expose connection or driver data',async()=>{const h=createHandler({db:()=>{throw Error('private driver detail')}});const r=await invoke(h,'GET');assert.equal(r.status,503);assert.deepEqual(r.value,{error:'QA_DATABASE_UNAVAILABLE'});});
+test('null and non-object JSON payloads return validation errors without database access',async()=>{
+ let calls=0;const h=createHandler({db:()=>{calls++;throw Error('unexpected')}});
+ for(const method of ['POST','PATCH'])for(const value of ['null','[]','true','42','"text"']){
+  const r=await invoke(h,method,value);assert.equal(r.status,422);
+  assert.equal(r.value.error,method==='POST'?'INVALID_TASK':'INVALID_UPDATE');
+ }
+ assert.equal(calls,0);
+});
+test('UUID validation requires canonical groups before database access',async()=>{
+ let calls=0;const h=createHandler({db:()=>{calls++;throw Error('unexpected')}});
+ for(const id of ['------------------------------------','a'.repeat(36),'00000000-0000-0000-0000-00000000000z',['00000000-0000-4000-8000-000000000001'],{toString:null},42,true])
+  assert.equal((await invoke(h,'PATCH',{id,done:true})).status,422);
+ assert.equal(calls,0);
+});
+test('unsupported methods return 405 before parsing an invalid request body',async()=>{
+ const h=createHandler({db:()=>{throw Error('unexpected')}});
+ for(const method of ['DELETE','PUT','HEAD'])assert.equal((await invoke(h,method,'bad JSON')).status,405);
+});
+test('streamed and platform-preparsed oversized payloads are bounded consistently',async()=>{
+ const h=createHandler({db:()=>{throw Error('unexpected')}});
+ assert.equal((await invoke(h,'POST',JSON.stringify({title:'x'.repeat(9000),operationKey:'oversized-01'}))).status,413);
+ let status,payload;const req=Readable.from([]);req.method='POST';req.body={title:'x'.repeat(9000),operationKey:'oversized-02'};
+ await h(req,{set statusCode(v){status=v},setHeader(){},end(v){payload=JSON.parse(v)}});
+ assert.equal(status,413);assert.deepEqual(payload,{error:'BODY_TOO_LARGE'});
+});

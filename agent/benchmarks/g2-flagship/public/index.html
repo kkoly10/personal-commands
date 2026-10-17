@@ -4,7 +4,17 @@
 <form id="form"><label for="title">QA task title</label><p><input id="title" maxlength="200" required placeholder="QA task title"><button>Add QA task</button></p></form><p id="status" role="status"></p><ul id="tasks"></ul>
 <script type="module">
 const status=document.querySelector('#status'),list=document.querySelector('#tasks');
-async function load(){const response=await fetch('/api/tasks');const data=await response.json();if(!response.ok)throw Error(data.error);list.replaceChildren();for(const task of data.tasks){const li=document.createElement('li'),text=document.createElement('span'),button=document.createElement('button');text.textContent=task.title+(task.done?' — completed':' — pending');button.textContent=task.done?'Mark pending':'Mark completed';button.onclick=async()=>{const r=await fetch('/api/tasks',{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({id:task.id,done:!task.done})});if(!r.ok)throw Error('Update failed');await load();};li.append(text,' ',button);list.append(li);}status.textContent=data.tasks.length+' QA tasks · database connected';}
-document.querySelector('#form').onsubmit=async e=>{e.preventDefault();const title=document.querySelector('#title');try{const r=await fetch('/api/tasks',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({title:title.value,operationKey:crypto.randomUUID()})});if(!r.ok)throw Error('Task rejected');title.value='';await load();}catch(error){status.textContent=error.message;}};
+let pendingSubmission=null;
+const pendingStorageKey='pc-g2-qa-pending';
+try{
+ const saved=JSON.parse(sessionStorage.getItem(pendingStorageKey)??'null');
+ if(saved&&typeof saved.title==='string'&&saved.title.trim()&&saved.title.length<=200&&typeof saved.operationKey==='string'&&/^[A-Za-z0-9_-]{8,100}$/.test(saved.operationKey)){
+  pendingSubmission={title:saved.title.trim(),operationKey:saved.operationKey};
+  document.querySelector('#title').value=pendingSubmission.title;
+ }
+}catch{}
+function rememberPending(){try{if(pendingSubmission)sessionStorage.setItem(pendingStorageKey,JSON.stringify(pendingSubmission));else sessionStorage.removeItem(pendingStorageKey);}catch{}}
+async function load(){const response=await fetch('/api/tasks');const data=await response.json();if(!response.ok)throw Error(data.error);list.replaceChildren();for(const task of data.tasks){const li=document.createElement('li'),text=document.createElement('span'),button=document.createElement('button');text.textContent=task.title+(task.done?' — completed':' — pending');button.textContent=task.done?'Mark pending':'Mark completed';button.onclick=async()=>{button.disabled=true;try{const r=await fetch('/api/tasks',{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({id:task.id,done:!task.done})});if(!r.ok)throw Error('Update failed');await load();}catch(error){status.textContent=error.message;}finally{button.disabled=false;}};li.append(text,' ',button);list.append(li);}status.textContent=data.tasks.length+' QA tasks · database connected';}
+document.querySelector('#form').onsubmit=async e=>{e.preventDefault();const title=document.querySelector('#title'),submit=e.currentTarget.querySelector('button');if(submit.disabled)return;const value=title.value.trim();if(!pendingSubmission||pendingSubmission.title!==value)pendingSubmission={title:value,operationKey:crypto.randomUUID()};rememberPending();submit.disabled=true;title.disabled=true;try{const r=await fetch('/api/tasks',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(pendingSubmission)});if(!r.ok)throw Error('Task rejected');title.value='';pendingSubmission=null;rememberPending();await load();}catch(error){status.textContent=error.message;}finally{submit.disabled=false;title.disabled=false;}};
 load().catch(e=>{status.textContent=e.message;});
 </script></html>

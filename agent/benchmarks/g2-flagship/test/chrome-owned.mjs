@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawn} from 'node:child_process';
+const root=process.cwd();
+if(path.basename(root)!=='browser-session'||!root.includes('/PC-QA-Continuation-20261017-b1/'))throw Error('EXACT_DISPOSABLE_ROOT_REQUIRED');
+const profile=path.join(root,'profile');
+const args=['--user-data-dir='+profile,'--no-first-run','--no-default-browser-check'];
+if(process.argv.includes('--restore'))args.push('--restore-last-session');
+else args.push('http://127.0.0.1:61930/','http://127.0.0.1:61930/session-note');
+const child=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args,{stdio:'ignore',detached:false});
+const record={wrapperPid:process.pid,chromePid:child.pid,profile,restore:process.argv.includes('--restore'),at:new Date().toISOString()};
+fs.writeFileSync(record.restore?'restored.json':'launched.json',JSON.stringify(record,null,2)+'\n');
+console.log(JSON.stringify(record));
+child.once('exit',(code,signal)=>{console.log(JSON.stringify({chromeExited:true,code,signal}));process.exit(code??0)});
