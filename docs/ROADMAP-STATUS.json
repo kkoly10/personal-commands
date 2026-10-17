@@ -925,7 +925,8 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-16/qa-tool-post-release.json",
-        "docs/evidence/2026-10-16/serial-final-live-verification.json"
+        "docs/evidence/2026-10-16/serial-final-live-verification.json",
+        "docs/evidence/2026-10-16/operational-hardening-round.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -939,7 +940,8 @@
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/browser-crash-qa.json"
       ],
-      "latestInstalledSourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2"
+      "latestInstalledSourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2",
+      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction."
     },
     {
       "id": "FS-9",
@@ -1596,7 +1598,8 @@
         "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
         "docs/evidence/2026-10-16/branding-live-verification.json",
         "docs/evidence/2026-10-16/qa-tool-post-release.json",
-        "docs/evidence/2026-10-16/serial-final-live-verification.json"
+        "docs/evidence/2026-10-16/serial-final-live-verification.json",
+        "docs/evidence/2026-10-16/operational-hardening-round.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1611,7 +1614,8 @@
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
       ],
-      "latestInstalledSourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2"
+      "latestInstalledSourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2",
+      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction."
     },
     {
       "id": "PERSONAL-05",
@@ -1704,7 +1708,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
       "evidence": [
-        "docs/evidence/2026-10-15/baseline-summary.json"
+        "docs/evidence/2026-10-15/baseline-summary.json",
+        "docs/evidence/2026-10-16/operational-hardening-round.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1717,7 +1722,8 @@
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
-      ]
+      ],
+      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction."
     },
     {
       "id": "QA-01",
@@ -1939,7 +1945,8 @@
         "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
         "docs/evidence/2026-10-16/branch-reconciliation.json",
         "docs/evidence/2026-10-16/qa-tool-post-release.json",
-        "docs/evidence/2026-10-16/serial-final-live-verification.json"
+        "docs/evidence/2026-10-16/serial-final-live-verification.json",
+        "docs/evidence/2026-10-16/operational-hardening-round.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -1956,7 +1963,8 @@
       ],
       "latestInstalledSourceCommit": "8327d314314b0531f8b57febb7c0666b0d097cb2",
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-post-release.json",
-      "qualificationNote": "104 recorded calls, 98 positive responses, 71 distinct operational tools with at least one positive call, 4 static client binding gaps; all 61 workstreams remain open."
+      "qualificationNote": "104 recorded calls, 98 positive responses, 71 distinct operational tools with at least one positive call, 4 static client binding gaps; all 61 workstreams remain open.",
+      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction."
     },
     {
       "id": "QA-03",
@@ -2097,9 +2105,9 @@
     "evidence": "docs/evidence/2026-10-16/serial-final-live-verification.json"
   },
   "currentQaWorktree": {
-    "branch": "qa/command-capability-reconciliation-20261016",
-    "status": "LOCAL_SOURCE_CHANGES_NOT_YET_INSTALLED",
-    "evidence": "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md"
+    "branch": "fix/operational-tool-hardening-20261016",
+    "status": "SOURCE_TESTED_349_PASS_PENDING_INSTALL",
+    "evidence": "docs/evidence/2026-10-16/operational-hardening-round.json"
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",

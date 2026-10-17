@@ -4,7 +4,7 @@ import {AgentError} from '../errors.mjs';
 // All Apple Events and small native CLI operations must settle even if a
 // paused macOS helper ignores SIGTERM. Never terminate unrelated PIDs.
 export function macExecFile(executable,args,{input=null,timeoutMs=15000,
-  graceMs=700,maxOutputBytes=1024*1024,spawnProcess=spawn}={}) {
+  graceMs=700,maxOutputBytes=1024*1024,allowFailure=false,env=process.env,spawnProcess=spawn}={}) {
   return new Promise((resolve,reject)=>{
     let child,timeout=null,escalation=null,settled=false,timedOut=false,overLimit=false;
     let stdout='',stderr='',total=0;
@@ -15,7 +15,7 @@ export function macExecFile(executable,args,{input=null,timeoutMs=15000,
     }
     function signal(sig){if(child?.pid){try{child.kill(sig);}catch{ /* process already exited */ }}}
     try {
-      child=spawnProcess(executable,args,{shell:false,stdio:[input==null?'ignore':'pipe','pipe','pipe']});
+      child=spawnProcess(executable,args,{shell:false,stdio:[input==null?'ignore':'pipe','pipe','pipe'],env});
     }catch(error){return finish(new AgentError('Native process could not launch.','MAC_COMMAND_LAUNCH_FAILED',{executable,cause:error.code??'UNKNOWN'}));}
     function cancel(reason){
       if(timedOut||overLimit||settled)return;
@@ -50,7 +50,7 @@ export function macExecFile(executable,args,{input=null,timeoutMs=15000,
       if(timedOut||overLimit)return finish(new AgentError(
         timedOut?'Native command exceeded the allowed execution time.':'Native command output exceeded the safe output limit.',
         timedOut?'MAC_COMMAND_TIMEOUT':'MAC_COMMAND_OUTPUT_LIMIT',{executable,timeoutMs}));
-      if(code!==0)return finish(new AgentError(stderr.trim()||'Native command failed.',
+      if(code!==0&&!allowFailure)return finish(new AgentError(stderr.trim()||'Native command failed.',
         'MAC_COMMAND_FAILED',{executable,code,signal}));
       finish(null,{stdout,stderr,code,signal});
     });

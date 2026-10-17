@@ -1,16 +1,22 @@
-import { spawn } from 'node:child_process';
+import {macExecFile} from './mac-exec.mjs';
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
 
-async function runOsa(script, timeoutMs = 20000) {
-  return await new Promise((resolve, reject) => {
-    const child = spawn('/usr/bin/osascript', ['-'], { shell: false, stdio: ['pipe','pipe','pipe'] });
-    let out='', err=''; const timer=setTimeout(()=>child.kill('SIGTERM'), timeoutMs);
-    child.stdout.on('data',d=>out+=d.toString()); child.stderr.on('data',d=>err+=d.toString()); child.on('error',reject);
-    child.on('close',code=>{clearTimeout(timer); code===0?resolve(out.trim()):reject(new AgentError(err.trim()||`osascript exited ${code}`,'MAIL_AUTOMATION_FAILED'));});
-    child.stdin.end(script);
-  });
+export async function runOsa(script,timeoutMs=20000,{runner=macExecFile}={}){
+  try{
+    const result=await runner('/usr/bin/osascript',['-'],
+      {input:String(script),timeoutMs,maxOutputBytes:256*1024});
+    return result.stdout.trim();
+  }catch(error){
+    const code=error?.code==='MAC_COMMAND_TIMEOUT'?'MAIL_AUTOMATION_TIMEOUT':'MAIL_AUTOMATION_FAILED';
+    // Never include the generated AppleScript: it may contain email recipients
+    // and message contents.
+    throw new AgentError(code==='MAIL_AUTOMATION_TIMEOUT'?
+      'Apple Mail did not respond before the bounded timeout.':
+      'Apple Mail automation failed.',code,{cause:error?.code??'UNKNOWN'});
+  }
 }
+
 function as(v) { return String(v ?? '').replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\r?\n/g,'" & return & "'); }
 
 export function createMailTools(config) {

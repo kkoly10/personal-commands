@@ -1,27 +1,16 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import { spawn } from 'node:child_process';
+import {macExecFile} from './mac-exec.mjs';
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
 import { validateZip } from '../zip-validation.mjs';
 
-async function execFile(executable, args, { timeoutMs = 120000, allowFailure = false, noBrewAutoUpdate = false } = {}) {
-  return await new Promise((resolve, reject) => {
-    const env = noBrewAutoUpdate ? { ...process.env, HOMEBREW_NO_AUTO_UPDATE: '1' } : process.env;
-    const child = spawn(executable, args, { shell: false, stdio: ['ignore', 'pipe', 'pipe'], env });
-    let stdout = '', stderr = '';
-    const timer = setTimeout(() => child.kill('SIGTERM'), timeoutMs);
-    child.stdout.on('data', (d) => { stdout += d.toString(); });
-    child.stderr.on('data', (d) => { stderr += d.toString(); });
-    child.on('error', (e) => { clearTimeout(timer); reject(e); });
-    child.on('close', (code, signal) => {
-      clearTimeout(timer);
-      if (code === 0 || allowFailure) resolve({ stdout, stderr, code, signal });
-      else reject(new AgentError(stderr.trim() || `${executable} exited ${code}`, 'APP_COMMAND_FAILED', { executable, code, signal }));
-    });
-  });
+async function execFile(executable,args,{timeoutMs=120000,allowFailure=false,noBrewAutoUpdate=false}={}){
+  const env=noBrewAutoUpdate?{...process.env,HOMEBREW_NO_AUTO_UPDATE:'1'}:process.env;
+  return macExecFile(executable,args,{timeoutMs,allowFailure,env,maxOutputBytes:2*1024*1024});
 }
+
 
 async function exists(p) { try { await fs.access(p); return true; } catch { return false; } }
 async function findCommand(candidates) { for (const c of candidates) if (await exists(c)) return c; return null; }

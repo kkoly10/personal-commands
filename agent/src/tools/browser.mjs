@@ -1,39 +1,36 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
-import { spawn } from 'node:child_process';
+import {macExecFile} from './mac-exec.mjs';
 import { AgentError } from '../errors.mjs';
 import {nativeUI} from '../native-ui.mjs';
 
 const HUMAN_VERIFICATION = /\b(hcaptcha|recaptcha|captcha|turnstile|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|i\s*['’]?m\s+not\s+a\s+robot|human\s+verification|checking\s+your\s+browser)\b/i;
 const SUPPORTED = ['Safari', 'Google Chrome', 'Chromium', 'Brave Browser', 'Microsoft Edge'];
 
-async function execFile(executable, args) {
-  return await new Promise((resolve, reject) => {
-    const child = spawn(executable, args, { shell: false, detached:true, stdio: ['ignore', 'pipe', 'pipe'] });
-    const timer=setTimeout(()=>{try{process.kill(-child.pid,'SIGKILL');}catch{}},30000);
-    let stdout = '', stderr = '';
-    child.stdout.on('data', (d) => { stdout += d.toString(); });
-    child.stderr.on('data', (d) => { stderr += d.toString(); });
-    child.on('error',e=>{clearTimeout(timer);reject(e);});
-    child.on('close', (code) => {
-      clearTimeout(timer);
-      if (code === 0) resolve({ stdout, stderr });
-      else reject(new AgentError(stderr.trim() || `Command exited ${code}`, 'BROWSER_COMMAND_FAILED'));
-    });
-  });
+async function execFile(executable,args,{timeoutMs=12000}={}){
+  try{
+    return await macExecFile(executable,args,{timeoutMs,maxOutputBytes:512*1024});
+  }catch(error){
+    const code=error?.code==='MAC_COMMAND_TIMEOUT'?'BROWSER_COMMAND_TIMEOUT':
+      error?.code==='MAC_COMMAND_OUTPUT_LIMIT'?'BROWSER_RESPONSE_TOO_LARGE':'BROWSER_COMMAND_FAILED';
+    throw new AgentError(
+      code==='BROWSER_COMMAND_TIMEOUT'?'Browser automation helper did not respond. Verify browser process/window and retry.':
+      code==='BROWSER_RESPONSE_TOO_LARGE'?'Browser returned excessive tab metadata. Reduce the number of tabs being inspected.':
+      error?.message??'Browser command failed.',
+      code,{cause:error?.code??'UNKNOWN'});
+  }
 }
 
 function quote(v) { return String(v ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"'); }
-async function osa(script) { return (await execFile('/usr/bin/osascript', ['-e', script])).stdout.trim(); }
-
 export function parseTabs(raw) {
  const rows=JSON.parse(raw);
  if(!Array.isArray(rows)||rows.some(t=>!Number.isInteger(t.windowIndex)||t.windowIndex<1||!Number.isInteger(t.tabIndex)||t.tabIndex<1||typeof t.title!=='string'||typeof t.url!=='string'))throw new AgentError('Invalid browser tab response.','BROWSER_RESPONSE_INVALID');
  return rows;
 }
 
-export function createBrowserTools(config) {
+export function createBrowserTools(config,{commandRunner=execFile}={}) {
+  const osa=async script=>(await commandRunner('/usr/bin/osascript',['-e',script])).stdout.trim();
   function requireMac() { if (process.platform !== 'darwin') throw new AgentError('Browser Apple Events currently require macOS.', 'MACOS_REQUIRED'); }
 
   async function openUrl(args) {
@@ -41,7 +38,7 @@ export function createBrowserTools(config) {
     const url = new URL(String(args.url));
     if (!['http:', 'https:'].includes(url.protocol)) throw new AgentError('Only http/https URLs are supported.', 'URL_SCHEME_DENIED');
     const cmd = args.app ? ['-a', String(args.app), url.toString()] : [url.toString()];
-    await execFile('/usr/bin/open', cmd);
+    await commandRunner('/usr/bin/open', cmd);
     return { opened: true, url: url.toString(), app: args.app ?? null };
   }
 
@@ -74,7 +71,7 @@ export function createBrowserTools(config) {
     if(!SUPPORTED.includes(browser))throw new AgentError('Unsupported browser.','BROWSER_UNSUPPORTED');
     const titleProperty=browser==='Safari'?'name':'title';
     const script=`const app=Application(${JSON.stringify(browser)}); const tabs=[];app.windows().forEach((w,wi)=>w.tabs().forEach((t,ti)=>tabs.push({windowIndex:wi+1,tabIndex:ti+1,title:t.${titleProperty}(),url:t.url()})));JSON.stringify(tabs);`;
-    const output=(await execFile('/usr/bin/osascript',['-l','JavaScript','-e',script])).stdout;
+    const output=(await commandRunner('/usr/bin/osascript',['-l','JavaScript','-e',script])).stdout;
     const tabs=parseTabs(output).slice(0,limit);
     return { browser, count: tabs.length, tabs };
   }
@@ -109,10 +106,57 @@ export function createBrowserTools(config) {
     return {navigated:true,browser,url:url.href};
   }
   async function switchTab(args){
-    requireMac();const browser=String(args.browser??'Safari');if(!SUPPORTED.includes(browser))throw new AgentError('Unsupported browser.','BROWSER_UNSUPPORTED');
-    const windowIndex=Number(args.windowIndex??1),tabIndex=Number(args.tabIndex);if(!Number.isInteger(windowIndex)||windowIndex<1||!Number.isInteger(tabIndex)||tabIndex<1)throw new AgentError('Positive tab/window indices required.','INVALID_ARGUMENT');
-    await osa(browser==='Safari'?`tell application "Safari" to set current tab of window ${windowIndex} to tab ${tabIndex} of window ${windowIndex}`:`tell application "${quote(browser)}" to set active tab index of window ${windowIndex} to ${tabIndex}`);
-    return {switched:true,browser,windowIndex,tabIndex};
+    requireMac();
+    const browser=String(args.browser??'Safari');
+    if(!SUPPORTED.includes(browser))throw new AgentError('Unsupported browser.','BROWSER_UNSUPPORTED');
+    const windowIndex=Number(args.windowIndex??1),tabIndex=Number(args.tabIndex);
+    if(!Number.isInteger(windowIndex)||windowIndex<1||!Number.isInteger(tabIndex)||tabIndex<1)
+      throw new AgentError('Positive tab/window indices required.','INVALID_ARGUMENT');
+    let candidate=null;
+    try {
+      const listed=await listTabs({browser,limit:200});
+      candidate=listed.tabs.find(t=>t.windowIndex===windowIndex&&t.tabIndex===tabIndex)??null;
+    }catch(error){
+      // Large sessions may exceed the JXA output cap. A targeted tab query
+      // is still valid without enumerating the full browser session.
+      if(error?.code!=='BROWSER_RESPONSE_TOO_LARGE')throw error;
+    }
+    if(!candidate){
+      // The public list is bounded to 200 rows; its omission alone does not
+      // prove a tab is missing, especially in a second browser window.
+      try{
+        const targetUrl=await osa('tell application "'+quote(browser)+'" to get URL of tab '+tabIndex+' of window '+windowIndex);
+        if(!targetUrl)throw new Error('empty tab URL');
+        candidate={windowIndex,tabIndex,title:null,url:targetUrl};
+      }catch(error){
+        // Do not relabel an Apple Events timeout or permission error as a
+        // stale tab; preserve the actual recovery/authorization failure.
+        if(error?.code&&error.code!=='BROWSER_COMMAND_FAILED')throw error;
+        if(error?.code==='BROWSER_COMMAND_FAILED' &&
+          !/invalid tab index|can't get tab|can’t get tab|-1728/i.test(error.message??''))throw error;
+        throw new AgentError('Requested tab no longer exists. Refresh browser.list_tabs; indices may have shifted.','BROWSER_TAB_STALE');
+      }
+    }
+    await osa(browser==='Safari'?
+      'tell application "Safari" to set current tab of window '+windowIndex+' to tab '+tabIndex+' of window '+windowIndex:
+      'tell application "'+quote(browser)+'" to set active tab index of window '+windowIndex+' to '+tabIndex);
+    const actualIndex=Number(await osa(browser==='Safari'?
+      'tell application "Safari" to get index of current tab of window '+windowIndex:
+      'tell application "'+quote(browser)+'" to get active tab index of window '+windowIndex));
+    if(actualIndex!==tabIndex)
+      throw new AgentError('Browser did not activate the requested tab index.','BROWSER_SWITCH_UNVERIFIED',
+        {expectedIndex:tabIndex,observedIndex:actualIndex});
+    // Query the selected window, not merely the *frontmost* browser window.
+    // Otherwise a background-window tab switch could be reported incorrectly.
+    const actualUrl=await osa(browser==='Safari'?
+      'tell application "Safari" to get URL of current tab of window '+windowIndex:
+      'tell application "'+quote(browser)+'" to get URL of active tab of window '+windowIndex);
+    if(actualUrl!==candidate.url)
+      throw new AgentError('The browser tab changed while selecting it; list tabs and retry.','BROWSER_TAB_STALE',
+        {windowIndex,tabIndex,expectedUrl:candidate.url,observedUrl:actualUrl});
+    return {switched:true,verified:true,browser,windowIndex,tabIndex,
+      titleAtSelection:candidate.title,activeUrl:actualUrl};
   }
+
   return { openUrl, frontUrl, frontTitle, listTabs, verificationStatus,navigate,switchTab };
 }

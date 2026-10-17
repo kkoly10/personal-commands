@@ -1,0 +1,49 @@
+# Personal Commands — Operational tool adversarial round
+
+Date: October 16, 2026. Execution branch: `fix/operational-tool-hardening-20261016` (forked from the completed command-QA branch).
+
+## Priority and boundary
+
+Actual phone-originated command functionality, verified results and recovery remain the product priority. Existing Full Control, macOS requirements and private connection are preserved. No new approval workflow or commercial feature is included in this patch. All fixtures were disposable; no email was sent, no FaceTime call was placed and no production cloud resource was modified.
+
+## Connected-tool probes against installed prior release `8327d31`
+
+| Tool / scenario | Result | Independently checked? |
+| --- | --- | --- |
+| clipboard.read/write | Passed; original clipboard restored | Yes, exact round trip without exposing original contents |
+| app.open_path on disposable text file | Positive open request; TextEdit present | Partial; exact document window not yet verified |
+| settings.open(sound) | Passed | Yes, Sound was foreground System Settings pane |
+| system.notify | Accepted | No delivery confirmation; tool reported `deliveryVerified:false` |
+| app.update_check | Returned Homebrew/App Store update data | Read-only result; no updates installed |
+| app.check_for_updates_ui(TextEdit) | Correctly reported no matching menu | Negative test; no updater action performed |
+| filesystem.trash | Passed | Disposable source file absent afterward |
+| system.set_volume(44) while output muted | **Live defect**: changed mute to unmuted | Yes; original mute immediately restored |
+| browser.switch_tab (public disposable tabs) | Index switch worked when current; indices shifted when initial Chrome New Tab vanished | Yes, subsequent URL checks; old implementation did not enforce this |
+| facetime.status immediately after launching FaceTime | `WINDOW_MISSING` | Genuine startup/accessibility condition; no call placed |
+| app.install_file(non-app), system.eject_volume(nonexistent), download.cancel(nonexistent) | Rejected invalid/absent targets | Negative input validation only, not successful install/eject/cancel |
+| automation.applescript | Disabled in current config | Configuration restriction, not executable failure |
+
+## Serial adversarial outcomes implemented in source
+
+1. **Shared native process timeouts:** `system-extended`, `app-management`, `browser`, and `mail` now use the bounded process launcher, which has a TERM → KILL escalation, finite output buffer, predictable error codes, explicit environment support, and an optional expected-nonzero result mode. A suspended Apple Events helper must not leave a command hanging forever. Browser and Mail translate timeout errors to their own error types without leaking Mail script contents.
+2. **Audio controls:** `system.set_volume` now reads mute and level, rejects invalid values, leaves exact no-op requests untouched, restores mute after changing level, verifies postconditions and attempts rollback on failed verification. The live pre-fix unmute error is preserved as regression evidence.
+3. **Browser tabs:** the tool now checks the fresh tab list, uses an exact targeted lookup when the bounded list omits a valid tab (including sessions with more than 200 tabs), verifies active index in the requested window (not just foreground), checks the selected URL, and preserves real timeout/permission errors. A stale or redirected tab cannot be silently claimed as switched.
+4. **FaceTime readiness:** read-only status maps a temporarily missing window to `{available:false,reason:'WINDOW_MISSING'}`. Call preparation tolerates a bounded period of missing window startup, but the caller still must explicitly confirm before a call could occur.
+5. **Mail:** AppleScript execution is bounded, terminated on hang, limits output and returns sanitized automation error messages. No mail sending test was performed.
+
+## Source acceptance
+
+- **349/349 tests pass**, zero failures/skips (local test log `/tmp/pc-operational-allfamilies-full-20261016.log`).
+- JavaScript dependency/syntax check and 61-workstream/1,169-fragment roadmap integrity checks pass.
+- New deterministic tests cover zero-side-effect volume no-op, preserved mute, rollback, wrong browser URL/window, stale tab indices, ignored tab switch, FaceTime startup and Mail timeout/redaction.
+
+## Outstanding before qualification
+
+- This patch is source-only until a versioned rollout passes isolated preflight, preserves installed Full Control and is retested from actual connected ChatGPT tools.
+- Four ChatGPT client tool bindings remain missing: `system.resources`, `app.diagnose`, `app.recover`, `dev.http_probe`; the installed runtime reports them but this conversation's callable catalog does not.
+- Real FaceTime call, Mail send, software installation/update, external drive eject and phone cellular/restart conditions require dedicated targets; negative validation is not a successful positive-operation test.
+- Chrome crashed in a previous run. Session/tab restoration after an OS/browser crash and the 100-distinct-real-task success threshold remain open.
+
+## Adversarial principle
+
+Tool acknowledgements, correct negative denials, source unit tests and independently verified positive side effects must be counted separately. Do not inflate a supported-task reliability percentage using repeated or simulated calls.
