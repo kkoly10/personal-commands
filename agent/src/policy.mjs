@@ -32,30 +32,52 @@ export function classifyCommand(command) {
   return { level: 'normal', reason: 'no elevated risk pattern detected' };
 }
 
-// A marker or unreadable emergency-stop state always fails closed. The
-// diagnostic is read-only and never authorizes an AI to clear the stop.
+// A genuine emergency stop is a declared local UI action. Legacy, malformed
+// or unreadable marker state is a separate SAFETY HOLD, not evidence that the
+// owner clicked Stop. Both block commands until locally resolved; an AI cannot
+// clear either state by calling an MCP tool.
 export async function killSwitchStatus(config) {
   try {
     const marker = await fs.lstat(config.killSwitchFile);
     const markerType = marker.isSymbolicLink() ? 'symlink' :
       marker.isFile() ? 'regular_file' : 'other';
-    let reason = 'MARKER_PRESENT';
-    // Historical live-validation code wrote this exact dummy marker to the
-    // REAL owner state directory. Recognize it for diagnosis, but NEVER ignore it.
-    if (marker.isFile() && marker.size === 'live-validation'.length) {
-      try {
-        if (await fs.readFile(config.killSwitchFile,'utf8') === 'live-validation')
-          reason = 'LEGACY_LIVE_VALIDATION_MARKER';
-      } catch {
-        // Do not change the active-stop decision if marker contents are unreadable.
+    const modifiedAt=marker.mtime.toISOString();
+    const base={active:true,ownerEmergencyStopActive:false,safetyHoldActive:true,
+      reason:'UNRECOGNIZED_STOP_MARKER',markerType,modifiedAt};
+    if(markerType!=='regular_file' || marker.size>2048 ||
+       (marker.mode & 0o022)!==0 ||
+       (process.platform!=='win32' && typeof process.getuid==='function' &&
+        marker.uid!==process.getuid()))return base;
+    let content;
+    try {content=await fs.readFile(config.killSwitchFile,'utf8');}
+    catch {return {...base,reason:'MARKER_STATE_UNREADABLE'};}
+    if(content==='live-validation')
+      return {...base,reason:'ORPHANED_LIVE_VALIDATION_MARKER'};
+    try {
+      const record=JSON.parse(content);
+      if(record && !Array.isArray(record) &&
+        Object.keys(record).length===5 &&
+        record.version===1 &&
+        record.action==='stop_ai_and_automation' &&
+        record.initiatedBy==='local_control_ui' &&
+        record.confirmedOnDevice===true &&
+        typeof record.createdAt==='string' &&
+        /^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?Z$/.test(record.createdAt) &&
+        !Number.isNaN(Date.parse(record.createdAt))) {
+          // This is a local-user preference format, not cryptographic proof
+          // against untrusted programs already running as the same Mac user.
+          return {...base,ownerEmergencyStopActive:true,safetyHoldActive:false,
+            reason:'OWNER_UI_STOP_RECORDED'};
       }
-    }
-    return {active:true,reason,markerType,modifiedAt:marker.mtime.toISOString()};
+    } catch {}
+    return base;
   } catch(error) {
-    if(error?.code==='ENOENT')return {active:false,reason:'MARKER_ABSENT'};
+    if(error?.code==='ENOENT')
+      return {active:false,ownerEmergencyStopActive:false,safetyHoldActive:false,reason:'MARKER_ABSENT'};
     const errorCode=['EACCES','EPERM','EIO','ELOOP','ENOTDIR'].includes(error?.code)
       ? error.code : 'UNKNOWN';
-    return {active:true,reason:'MARKER_STATE_UNREADABLE',errorCode};
+    return {active:true,ownerEmergencyStopActive:false,safetyHoldActive:true,
+      reason:'MARKER_STATE_UNREADABLE',errorCode};
   }
 }
 export async function killSwitchActive(config) {
