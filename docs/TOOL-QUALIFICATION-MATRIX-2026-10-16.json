@@ -1113,10 +1113,11 @@
     },
     {
       "tool": "messages.open",
-      "status": "SOURCE_FUNCTIONALLY_VERIFIED_PLUGIN_CALL_PENDING",
+      "status": "SOURCE_FIX_TESTED_REAL_PLUGIN_RETEST_PENDING",
       "evidence": [
+        "agent/tests/messages-operational.test.mjs",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
-        "agent/tests/messages-operational.test.mjs"
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
       ],
       "evidenceStrength": "SOURCE_TEST",
       "workstreams": [
@@ -1124,14 +1125,16 @@
         "PERSONAL-04",
         "FS-8"
       ],
-      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result"
+      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result",
+      "adversarialNote": "Connected tool first returned WINDOW_MISSING during macOS window startup, though actual Messages opened. Bounded startup wait source-tested; installed retest required."
     },
     {
       "tool": "messages.prepare",
-      "status": "SOURCE_FUNCTIONALLY_VERIFIED_PLUGIN_CALL_PENDING",
+      "status": "LIVE_PASS",
       "evidence": [
+        "agent/tests/messages-operational.test.mjs",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
-        "agent/tests/messages-operational.test.mjs"
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
       ],
       "evidenceStrength": "REAL_MAC_SOURCE_ACTION_AND_UNIT_TESTS",
       "workstreams": [
@@ -1139,14 +1142,16 @@
         "PERSONAL-04",
         "FS-8"
       ],
-      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result"
+      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result",
+      "latestAdversarialEvidenceStrength": "Messages send independently showed own-address iMessage outgoing bubble and Delivered; status eventually showed window ready."
     },
     {
       "tool": "messages.send",
-      "status": "SOURCE_FUNCTIONALLY_VERIFIED_PLUGIN_CALL_PENDING",
+      "status": "LIVE_PASS",
       "evidence": [
+        "agent/tests/messages-operational.test.mjs",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
-        "agent/tests/messages-operational.test.mjs"
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
       ],
       "evidenceStrength": "REAL_MAC_SOURCE_ACTION_AND_UNIT_TESTS",
       "workstreams": [
@@ -1154,14 +1159,16 @@
         "PERSONAL-04",
         "FS-8"
       ],
-      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result"
+      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result",
+      "latestAdversarialEvidenceStrength": "Messages send independently showed own-address iMessage outgoing bubble and Delivered; status eventually showed window ready."
     },
     {
       "tool": "messages.status",
-      "status": "SOURCE_FUNCTIONALLY_VERIFIED_PLUGIN_CALL_PENDING",
+      "status": "LIVE_PASS",
       "evidence": [
+        "agent/tests/messages-operational.test.mjs",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
-        "agent/tests/messages-operational.test.mjs"
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
       ],
       "evidenceStrength": "SOURCE_TEST",
       "workstreams": [
@@ -1169,7 +1176,8 @@
         "PERSONAL-04",
         "FS-8"
       ],
-      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result"
+      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result",
+      "latestAdversarialEvidenceStrength": "Messages send independently showed own-address iMessage outgoing bubble and Delivered; status eventually showed window ready."
     },
     {
       "tool": "policy.status",
@@ -1669,7 +1677,8 @@
       "tool": "ui.click_element",
       "status": "LIVE_PASS",
       "evidence": [
-        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
       ],
       "workstreams": [
         "FS-7",
@@ -1681,7 +1690,8 @@
       "adversarialNote": "Resulting created task in subsequent AX snapshot",
       "recordedCalls": 1,
       "recordedSuccessfulResponses": 1,
-      "recordedFailureCodes": []
+      "recordedFailureCodes": [],
+      "latestAuthEvidence": "TikTok duplicated logout AX controls and unlabeled email/password fields handled via native fix; real sign-out and login completed."
     },
     {
       "tool": "ui.focus_app",
@@ -1795,7 +1805,8 @@
       "status": "LIVE_PASS",
       "evidence": [
         "docs/evidence/2026-10-16/qa-tool-post-release.json",
-        "docs/evidence/2026-10-16/qa-tool-recovered-browser-input.json"
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-input.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
       ],
       "workstreams": [
         "FS-7",
@@ -1807,7 +1818,8 @@
       "adversarialNote": "Task input and post-submit page inspected",
       "recordedCalls": 2,
       "recordedSuccessfulResponses": 2,
-      "recordedFailureCodes": []
+      "recordedFailureCodes": [],
+      "latestAuthEvidence": "TikTok duplicated logout AX controls and unlabeled email/password fields handled via native fix; real sign-out and login completed."
     },
     {
       "tool": "ui.snapshot",
@@ -1881,5 +1893,7 @@
     "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
   ],
   "sourceRegistryTotalIncludingMetadata": 110,
-  "latestMessagesEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json"
+  "latestMessagesEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
+  "latestAuthEvidence": "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+  "installedSourceBeforeMessagesOpenPatch": "0b5250b4e32b63caef6a9905c83b057a6311b8d2"
 }

@@ -932,7 +932,8 @@
         "docs/evidence/2026-10-16/operational-postinstall-verified.json",
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
         "docs/evidence/2026-10-16/terminal-functional-recovery.json",
-        "docs/evidence/2026-10-16/communications-desktop-qa.json"
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -951,7 +952,9 @@
       "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
       "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
       "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
-      "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery."
+      "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
+      "currentAuthAcceptance": "Real TikTok logout+login and exact secure login form targeting tested. One site only; not 10/10 global.",
+      "messagesOpenLatestFinding": "Launch caused WINDOW_MISSING race but app eventually opened; bounded readiness retry source-tested, release pending."
     },
     {
       "id": "FS-9",
@@ -1613,7 +1616,8 @@
         "docs/evidence/2026-10-16/operational-postinstall-verified.json",
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
         "docs/evidence/2026-10-16/terminal-functional-recovery.json",
-        "docs/evidence/2026-10-16/communications-desktop-qa.json"
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1633,7 +1637,9 @@
       "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
       "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
       "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
-      "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery."
+      "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
+      "currentAuthAcceptance": "Real TikTok logout+login and exact secure login form targeting tested. One site only; not 10/10 global.",
+      "messagesOpenLatestFinding": "Launch caused WINDOW_MISSING race but app eventually opened; bounded readiness retry source-tested, release pending."
     },
     {
       "id": "PERSONAL-05",
@@ -1972,7 +1978,8 @@
         "docs/evidence/2026-10-16/operational-postinstall-verified.json",
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
         "docs/evidence/2026-10-16/terminal-functional-recovery.json",
-        "docs/evidence/2026-10-16/communications-desktop-qa.json"
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -1994,7 +2001,9 @@
       "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
       "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
       "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
-      "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery."
+      "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
+      "currentAuthAcceptance": "Real TikTok logout+login and exact secure login form targeting tested. One site only; not 10/10 global.",
+      "messagesOpenLatestFinding": "Launch caused WINDOW_MISSING race but app eventually opened; bounded readiness retry source-tested, release pending."
     },
     {
       "id": "QA-03",
@@ -2127,17 +2136,17 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+    "sourceCommit": "0b5250b4e32b63caef6a9905c83b057a6311b8d2",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
     "installation": "LIVE_VERIFIED_TOOL_HARDENING_PARTIAL_ACCEPTANCE",
-    "evidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+    "evidence": "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
   },
   "currentQaWorktree": {
     "branch": "fix/operational-tool-hardening-20261016",
-    "status": "SOURCE_FOUR_MESSAGES_TOOLS_376_TESTS_PENDING_INSTALL",
-    "evidence": "docs/evidence/2026-10-16/communications-desktop-qa.json"
+    "status": "383_REGRESSIONS_REAL_TIKTOK_LOGIN_VERIFIED_MESSAGES_OPEN_READINESS_SOURCE_ONLY",
+    "evidence": "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",

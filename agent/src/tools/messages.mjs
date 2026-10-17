@@ -66,10 +66,27 @@ export function createMessagesTools(config,{
   const pause=async()=>{await wait(180);};
   async function open(){
     await mac.appOpen({app:'Messages'});
-    const front=await mac.frontmost();
-    if(front.app!=='Messages')throw new AgentError('Messages did not become foreground.','MESSAGES_NOT_READY');
-    const state=await snap(false);
-    return {opened:true,app:'Messages',windowReady:Boolean(state.window)};
+    // App activation is asynchronous on macOS. An app can be foreground but
+    // still lack a usable AX window for a few hundred milliseconds.
+    // Poll readiness without resubmitting or opening duplicate windows.
+    for(let attempt=0;attempt<16;attempt++){
+      const front=await mac.frontmost().catch(error=>{
+        if(['WINDOW_MISSING','APP_NOT_RUNNING'].includes(error?.code))return null;
+        throw error;
+      });
+      if(front?.app==='Messages'){
+        try{
+          const state=await snap(false);
+          if(state.window)return {opened:true,app:'Messages',windowReady:true,
+            verified:true,recoveredAfterPoll:attempt>0};
+        }catch(error){
+          if(!['WINDOW_MISSING','APP_NOT_RUNNING'].includes(error?.code))throw error;
+        }
+      }
+      if(attempt<15)await wait(180);
+    }
+    throw new AgentError('Messages launched but no accessible window became ready.',
+      'MESSAGES_WINDOW_UNAVAILABLE',{appOpened:true,windowVerified:false});
   }
   async function status(){
     try{

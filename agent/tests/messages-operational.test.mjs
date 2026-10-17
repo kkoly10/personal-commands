@@ -173,3 +173,42 @@ test('unsent text still in message input does not count as delivered',()=>{
  ]};
  assert.equal(messagePostcondition(s,body).sentObserved,false);
 });
+
+test('Messages.open retries transient missing windows then verifies actual GUI readiness',async()=>{
+ let inspected=0,opened=0;
+ const tools=createMessagesTools({},{
+  mac:{appOpen:async()=>{opened++;return {opened:true}},frontmost:async()=>({app:'Messages',window:''})},
+  snapshotNative:async()=>{inspected++;if(inspected<3)throw new AgentError('window starting','WINDOW_MISSING');return {window:'Messages',elements:[]}},
+  wait:async()=>{}
+ });
+ const result=await tools.open();
+ assert.equal(result.opened,true);
+ assert.equal(result.windowReady,true);
+ assert.equal(result.verified,true);
+ assert.equal(result.recoveredAfterPoll,true);
+ assert.equal(opened,1,'must not create multiple app instances or submit any message');
+ assert.equal(inspected,3);
+});
+
+test('Messages.open reports a genuine persistent startup failure without falsely claiming success',async()=>{
+ let launches=0,checks=0;
+ const tools=createMessagesTools({},{
+  mac:{appOpen:async()=>{launches++},frontmost:async()=>({app:'Messages'})},
+  snapshotNative:async()=>{checks++;throw new AgentError('window missing','WINDOW_MISSING')},
+  wait:async()=>{}
+ });
+ await assert.rejects(tools.open(),e=>e.code==='MESSAGES_WINDOW_UNAVAILABLE'&&e.details.windowVerified===false);
+ assert.equal(launches,1);
+ assert.equal(checks,16);
+});
+
+test('Messages.open does not take action on a different foreground app',async()=>{
+ let opened=0,read=0;
+ const tools=createMessagesTools({},{
+  mac:{appOpen:async()=>{opened++},frontmost:async()=>({app:'Google Chrome'})},
+  snapshotNative:async()=>{read++;return {window:'Messages',elements:[]}},
+  wait:async()=>{}
+ });
+ await assert.rejects(tools.open(),e=>e.code==='MESSAGES_WINDOW_UNAVAILABLE');
+ assert.equal(opened,1);assert.equal(read,0);
+});
