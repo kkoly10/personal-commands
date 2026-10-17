@@ -1,6 +1,33 @@
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
 
+// Common credential-bearing filenames are a staging/commit safety boundary.
+// Generic source files and documented .env templates remain allowed; content
+// scanners and provider-side push protection are separate acceptance gates.
+export function isSensitiveGitPath(candidate) {
+  const normalized=String(candidate??'').replaceAll('\\','/').toLowerCase();
+  const basename=normalized.split('/').filter(Boolean).at(-1)??'';
+  if(!basename)return false;
+  if(/^\.env(?:\..+)?\.(?:example|sample|template|dist)$/.test(basename))return false;
+  if(basename==='.env'||/^\.env\./.test(basename)||basename==='.envrc')return true;
+  if(['.npmrc','.pypirc','credentials','secrets.json','secrets.yaml','secrets.yml',
+      'id_rsa','id_dsa','id_ecdsa','id_ed25519','application_default_credentials.json',
+      'terraform.tfstate','terraform.tfstate.backup'].includes(basename))return true;
+  if(/\.(?:pem|p12|pfx|key|keystore|jks|kdbx|tfstate|tfvars)$/.test(basename))return true;
+  if(/(?:private[-_.]?key|service[-_.]?account[-_.]?key)/.test(basename))return true;
+  return false;
+}
+
+export function parseGitNulNames(result) {
+  if(result.exitCode!==0||result.truncated||
+     (result.lines??[]).some(line=>line.lineTruncated))
+    throw new AgentError('Cannot safely inspect candidate Git paths.','GIT_STAGING_PREFLIGHT_UNAVAILABLE');
+  const stdout=(result.lines??[]).filter(line=>line.kind==='stdout').map(line=>line.text).join('\n');
+  if(stdout&&!stdout.endsWith('\0'))
+    throw new AgentError('Git path inventory is incomplete.','GIT_STAGING_PREFLIGHT_UNAVAILABLE');
+  return stdout.split('\0').filter(Boolean);
+}
+
 export function createGitTools(config, processManager) {
   async function cwd(args) { return await assertAllowedPath(args.cwd, config, { mustExist: true }); }
   async function ensureRepo(dir) {
@@ -17,14 +44,26 @@ export function createGitTools(config, processManager) {
     if (result.exitCode !== 0) throw new AgentError(result.rendered || `git exited ${result.exitCode}`, 'GIT_ERROR', { exitCode: result.exitCode });
     return { cwd: dir, output: result.rendered, exitCode: result.exitCode };
   }
+  async function refuseSensitiveFiles(args,{staged=false}={}) {
+    const dir=await cwd(args);
+    await ensureRepo(dir);
+    const patterns=Array.isArray(args.paths)&&args.paths.length?args.paths:['.'];
+    const gitArgs=staged?['diff','--cached','--name-only','-z']:
+      ['ls-files','--modified','--others','--deleted','--exclude-standard','-z','--',...patterns];
+    const result=await processManager.exec({executable:'git',args:gitArgs,cwd:dir,timeoutMs:30000});
+    const names=parseGitNulNames(result);
+    if(names.some(isSensitiveGitPath))
+      throw new AgentError('Refusing to stage or commit a credential-like file. Remove it from the selected paths and audit Git status.','GIT_SENSITIVE_PATH_DENIED');
+  }
   return {
     status: (args) => run(args, ['status', '--short', '--branch']),
     diff: (args) => run(args, ['diff', ...(args.staged ? ['--staged'] : []), ...(args.path ? ['--', args.path] : [])]),
     log: (args) => run(args, ['log', `-${Math.max(1, Math.min(Number(args.limit) || 20, 100))}`, '--date=iso', '--pretty=format:%h%x09%ad%x09%an%x09%s']),
     branch: (args) => run(args, ['branch', '--show-current']),
-    add: (args) => run(args, ['add', '--', ...(Array.isArray(args.paths) && args.paths.length ? args.paths : ['.'])]),
+    add: async (args) => { await refuseSensitiveFiles(args); return run(args, ['add', '--', ...(Array.isArray(args.paths) && args.paths.length ? args.paths : ['.'])]); },
     commit: async (args) => {
       if (!String(args.message ?? '').trim()) throw new AgentError('Commit message is required.', 'INVALID_ARGUMENT');
+      await refuseSensitiveFiles(args,{staged:true});
       return await run(args, ['commit', '-m', String(args.message)]);
     },
     switchBranch: async (args) => {
