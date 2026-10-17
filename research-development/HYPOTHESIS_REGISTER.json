@@ -1,0 +1,126 @@
+{
+  "schema_version": "0.2",
+  "project": "Personal Commands",
+  "workstream": "RESEARCH DEVELOPMENT — independent commercial-viability discovery",
+  "branch": "research/outcome-first-commercial-discovery-20261017",
+  "date": "2026-10-17",
+  "authority": "NON_AUTHORITATIVE_NOT_APPROVED_FOR_ROADMAP_OR_IMPLEMENTATION",
+  "participant_policy": "No external human participants, outreach, surveys, or recruitment",
+  "research_status": "DESK_RESEARCH_AND_PROTOCOL_ONLY",
+  "commercial_validation": "NOT_ESTABLISHED",
+  "novelty_status": "UNPROVEN_PRIOR_ART_EXISTS",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "name": "Outcome-first quiet-by-default interface",
+      "status": "UNTESTED",
+      "rank": "PRIMARY",
+      "responsibility_removed": "Selecting software, supervising routine tool steps, chasing verification",
+      "buyer_hypothesis": "solo technical operator/small IT",
+      "prior_art": [
+        "Claude Dispatch",
+        "Perplexity Personal Computer",
+        "ChatGPT Work"
+      ],
+      "disconfirming_test": "Competent chat-first baseline equals or beats outcome surface for verified result per required human interaction",
+      "permission_boundary": "No silent escalation, auto-send, payments or deployments"
+    },
+    {
+      "id": "H2",
+      "name": "Outcome receipt verified against actual target",
+      "status": "UNTESTED_AS_PRODUCT",
+      "rank": "SECONDARY",
+      "responsibility_removed": "Rechecking claims of completion",
+      "buyer_hypothesis": "technical operator",
+      "prior_art": [
+        "RPA audit",
+        "CI/CD verification",
+        "UiPath Maestro"
+      ],
+      "disconfirming_test": "Receipts falsely mark success when API acknowledges but destination unchanged"
+    },
+    {
+      "id": "H3",
+      "name": "Proportionate decision and approval",
+      "status": "UNTESTED",
+      "rank": "SECONDARY",
+      "responsibility_removed": "Repetitive approval fatigue while keeping judgment",
+      "buyer_hypothesis": "solo founders/business operators",
+      "prior_art": [
+        "human-in-loop enterprise workflow",
+        "AI agent approvals"
+      ],
+      "disconfirming_test": "Proposed UI suppresses meaningful consent or issues more unnecessary confirmations than baseline"
+    },
+    {
+      "id": "H4",
+      "name": "Aftercare for time-sensitive outcomes",
+      "status": "UNTESTED",
+      "rank": "RESERVE",
+      "responsibility_removed": "Remembering to revisit outcomes that later regress",
+      "buyer_hypothesis": "remote IT operations",
+      "prior_art": [
+        "monitoring tools",
+        "scheduled agents"
+      ],
+      "disconfirming_test": "Monitoring costs or false alarms exceed saved work; owner would rather disable it"
+    },
+    {
+      "id": "H5",
+      "name": "Once-only authorized intent and data",
+      "status": "UNTESTED",
+      "rank": "RESERVE",
+      "responsibility_removed": "Re-entering already-given information across apps",
+      "buyer_hypothesis": "small business back office",
+      "prior_art": [
+        "EU once-only",
+        "enterprise integrations",
+        "CRM workflow"
+      ],
+      "disconfirming_test": "Data permissions or unreliable provenance make retrieval slower/less trustworthy than manual entry"
+    },
+    {
+      "id": "H6",
+      "name": "Guided consented task demonstration",
+      "status": "UNTESTED",
+      "rank": "LOW",
+      "responsibility_removed": "Learning automation-builder configurations",
+      "buyer_hypothesis": "nontechnical operator",
+      "prior_art": [
+        "UiPath Task Capture",
+        "Microsoft task mining"
+      ],
+      "disconfirming_test": "Existing recording workflow equally simple and reliable, or demonstrations capture unwanted personal data"
+    },
+    {
+      "id": "H7",
+      "name": "Multi-agent coordination as differentiation",
+      "status": "EXCLUDED_ALREADY_ROADMAP_AND_PRIOR_ART",
+      "rank": "DO_NOT_ADD",
+      "responsibility_removed": "None unique; engineering stability concern",
+      "buyer_hypothesis": null,
+      "prior_art": [
+        "AutoGen",
+        "OpenAI Agents SDK",
+        "CrewAI",
+        "UiPath"
+      ],
+      "disconfirming_test": "Not applicable: do not create duplicate innovation initiative"
+    }
+  ],
+  "metrics": {
+    "primary": "human interventions per independently verified outcome",
+    "hard_fail": [
+      "false VERIFIED receipt",
+      "unauthorized consequential side effect"
+    ],
+    "unmeasurable_with_synthetic_only": [
+      "user trust",
+      "psychological relief",
+      "comprehension by real users",
+      "willingness to pay",
+      "product-market fit"
+    ]
+  },
+  "promotion_rule": "Requires explicit owner's approval and a separate reviewed engineering proposal; repository research text confers no authority"
+}
