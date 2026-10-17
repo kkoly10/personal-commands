@@ -1,44 +1,67 @@
-# Personal Commands — Unexpected kill-switch activation investigation
+# Personal Commands — Kill-switch activation defect and UI-owned repair
 
-Date: October 17, 2026. Status: **source repair prepared in an isolated GitHub branch; NOT installed on the owner's Mac**.
+Date: October 17, 2026
+Status: **SOURCE PREPARED IN AN ISOLATED GITHUB BRANCH — NOT INSTALLED OR MAC-VERIFIED**
+Branch: `fix/kill-switch-qa-safety-diagnostics-20261017`
 
-## Observed behavior
+## Roadmap authority and product decision
 
-The existing connected Mac agent's read-only `system.health` returned `ok:true`, effective `mode:"full"`, owner trust active, and `killSwitchActive:true`. The owner explicitly reports never activating the emergency stop. Normal tool calls are blocked with `KILL_SWITCH_ACTIVE`, as designed. Do **not** bypass this block via another computer connector.
+The preserved Master Product Plan defines distinct Human Remote, optional AI control, and deterministic automation. The current G1/PRIV-03 acceptance calls for emergency stop and human takeover semantics, including queued commands, streams, input and explicit handback. The October 16 Simple Full Control design delegates permission selection to the first-party local Mac UI and expressly retains human/private overrides. G2 prioritizes useful real work and prohibits repeated routine approval friction.
 
-## Concrete source defect found
+**An emergency stop is a human action, not an autonomous system action.** A protected runtime failure may require a separate **safety hold** (denying tools until diagnosed), but it must not be presented as proof that the owner clicked Stop. Full Control by itself must not activate or clear either state. Remote AI/tools never activate or release the emergency stop through an MCP permission action. Future authenticated phone Human Remote should expose an appropriately authenticated human control, not an AI-issued button click; this branch implements the existing first-party Mac UI only.
 
-Before this patch, `agent/scripts/live-validation.mjs` wrote the literal string `live-validation` directly to the installed owner's `~/.komlan-agent/KILL_SWITCH` file, then removed the file in a JavaScript `finally` block. Meanwhile, `agent/src/runtime.mjs` polls the stop approximately every 100ms and terminates running managed sessions with `SIGKILL` when it detects the marker. `SIGKILL` cannot run JavaScript cleanup. If the validation script is itself launched through the managed process path—or otherwise terminated before cleanup—the test marker can remain indefinitely and appear as an owner-activated emergency stop. This is a **plausible, demonstrable race**, not yet a proven historical explanation for this particular marker.
+## Live incident and concrete implementation defect
 
-`agent/src/policy.mjs` previously computed the boolean state from `fs.access` and returned active on any failure other than `ENOENT`. The boolean does not reveal whether a marker exists, its source or its modification time.
+The active Personal Commands Mac service reported healthy, `mode:full`, owner trust active, and `killSwitchActive:true`; the owner explicitly said they had not activated a stop. All remote work became blocked as intended by the old file-presence switch.
 
-## Source-only changes on this branch
+Original `agent/scripts/live-validation.mjs` wrote `live-validation` **directly to the real** `~/.komlan-agent/KILL_SWITCH`, tested the result, and attempted removal in JavaScript `finally`. The installed runtime's 100ms stop watcher uses `SIGKILL` for managed processes upon detecting the switch. If the validator was killed before its `finally` ran, the QA marker would be left behind indefinitely. This is a reproducible **race/design defect**, but the actual bytes, creator and modification time of the current marker remain unread from this chat due to the active safety boundary. It is a plausible cause, not established attribution.
 
-1. **Remove all live-owner marker writes from automated live validation.** Add a read-only `system.health` preflight before creating QA artifacts. A legitimate active stop aborts QA rather than being toggled or worked around.
-2. **Add a read-only `killSwitchStatus(config)`** that distinguishes absent marker, present marker, legacy `live-validation` payload, symlink and unreadable state, while always treating any present/unreadable marker as active. It returns only a category and modification timestamp, not arbitrary file contents or credential data. Existing `killSwitchActive(config)` remains a fail-closed boolean.
-3. **Expose `killSwitch` diagnostics in `system.health`** while retaining the existing `killSwitchActive` field and avoiding changes to authorization and remote commands.
-4. **Add isolated unit regressions** with temporary state directories; no test reaches the owner's real emergency-stop path.
+## Implemented source design on the isolated branch
 
-These are **GitHub source changes only**. The current Mac release is `55df73d15413e0633cd7beec63035cc072573247` (at incident time), and the last known GitHub QA branch base is `2990c9e8be33aa112551703a1e535af305bddbeb`. The installed Mac also has unpublished local work; do not automatically merge this remote branch into local `main` or overwrite it. Reconcile by fetching/cherry-picking after legitimate local recovery and run full source, immutable preflight/rollback and connected-tool acceptance.
+### 1. Only explicit first-party Control UI activations
 
-## Owner-local diagnosis and recovery
+`agent/native/PersonalControlPanel.swift` now has a separate emergency-stop section with:
 
-The **local person using their Mac** should first verify the exact effective stop marker. The default path is `$HOME/.komlan-agent/KILL_SWITCH`; a custom `AGENT_STATE_DIR` or `KILL_SWITCH_FILE` environment setting can override that.
+- **Stop AI, automation and remote tools**: one deliberate local click. It exclusively creates a bounded, private `KILL_SWITCH` JSON record (version 1, action `stop_ai_and_automation`, origin claim `local_control_ui`, `confirmedOnDevice:true`, timestamp). No startup, status refresh, release installation, mode selection or validation automatically creates it.
+- **Resume tools**: an explicit local confirmation removes a known local-UI stop and preserves the existing Full/Restricted selection.
+- **Review & clear QA hold** or **Review & clear unknown hold**: legacy `live-validation` and other readable but unrecognized markers are visibly identified as abnormal safety holds, not owner actions, and need **two deliberate local confirmations**. A changed/unreadable/symlinked/unsafe marker cannot be silently cleared.
+- A best-effort private local `emergency-stop-events.jsonl` records UI stop/resume events. The stop is not made dependent on successful optional logging.
+- The Control app itself is independent of MCP/the phone and remains available when the agent's stop has blocked remote tools. Existing agent policy already rejects AI attempts to press owner UI controls.
 
-Read-only Terminal checks on the Mac:
+No mandatory macOS authentication, certificate or Secure Enclave setup was added, consistent with Simple Full Control. This is a local-user preference boundary **not hardware-backed proof against arbitrary malicious programs running under the same macOS user**, a limitation already acknowledged by the personal roadmap.
 
-```sh
-ls -ldT "$HOME/.komlan-agent/KILL_SWITCH"
-stat -f 'Type: %HT  Modified: %Sm' -t '%Y-%m-%d %H:%M:%S' "$HOME/.komlan-agent/KILL_SWITCH"
-cat "$HOME/.komlan-agent/KILL_SWITCH"
-```
+### 2. Stop state is no longer falsely attributed to the human
 
-An exact marker containing `live-validation`, particularly with a modification time near the interruption, strongly supports the orphaned automated-QA-marker hypothesis, although it cannot prove the originating process identity. If the marker is absent, unreadable, a symlink, or contains other content, inspect the effective configured path and local audit details instead of guessing.
+`agent/src/policy.mjs` preserves the fail-closed enforcement but reads the stop marker with lstat, bounded non-symlink-following open and inode confirmation, and reports two distinct causes:
 
-**After the owner verifies it is an unintended QA marker, only the owner at the Mac should clear it** using the trusted local kill-switch-off script or an exact, intentional removal of the checked marker. Never remove an unknown or potentially genuine emergency stop automatically. After local recovery, call `system.health` again from ChatGPT to prove the result. Do not ask the owner to share passwords, bearer tokens, or other secrets.
+- `OWNER_UI_STOP_RECORDED`: a well-formed local UI record. `ownerEmergencyStopActive:true`, `safetyHoldActive:false`.
+- `ORPHANED_LIVE_VALIDATION_MARKER`, `UNRECOGNIZED_STOP_MARKER`, `MARKER_CHANGED_DURING_INSPECTION`, or `MARKER_STATE_UNREADABLE`: **not** proof of human activation. `ownerEmergencyStopActive:false`, `safetyHoldActive:true`.
+- `MARKER_ABSENT`: both inactive, tool use may continue under existing policy.
 
-## Unverified until recovery
+Existing `killSwitchActive` is retained as the overall **blocking** Boolean for backward compatibility. Read-only `system.health` also exposes `ownerEmergencyStopActive`, `safetyHoldActive`, and the classification object. An anomalous state stays protective, but is no longer called a deliberate owner stop.
 
-We have not inspected the live marker bytes, type, modification time or local process/audit history. Therefore we cannot conclude which process activated it or that the trigger was definitely `live-validation.mjs`. The separate branch has not run its new unit suite on the owner's Mac or been installed. The only observed claim is that the agent is currently healthy but emergency-stopped.
+### 3. Remove automatic writers
 
-No active policy restriction was weakened, no emergency file was removed, and no alternate remote computer path was used.
+`agent/scripts/live-validation.mjs` initializes MCP and checks read-only health before creating even disposable test artifacts. It no longer writes to or removes the real owner stop marker. Existing isolated tests in temporary folders still exercise the stop policy safely.
+
+The old `kill-switch-on.sh` and `kill-switch-off.sh` are intentionally non-mutating and direct the local human to the first-party app. They cannot themselves activate or clear a stop, including when called by an unattended validator.
+
+### 4. Regression coverage
+
+The new `agent/tests/kill-switch-diagnostic.test.mjs` covers absent state, validated UI-shaped state, legacy orphaned QA marker, empty and malformed markers, symlinks/unsafe file states, no automatic validation/script writes, and first-party-only UI handlers. Existing policy tests continue to demand that a stop or abnormal safety hold block tools and prevent normal AI access.
+
+## Current installed Mac and recovery boundary
+
+At incident time, the last observed installed Mac source was `55df73d15413e0633cd7beec63035cc072573247`. This proposed source patch lives on a separate GitHub branch based on an earlier clean QA commit and **has NOT been compiled on macOS, merged with newer unpublished local work, staged, installed or acceptance-tested through the Mac**.
+
+The live owner-selected stop is still active. **Do not bypass it with a different computer connector, automatically remove it, or claim the new UI is already available.** A local owner must inspect the actual effective marker (default `$HOME/.komlan-agent/KILL_SWITCH`; `AGENT_STATE_DIR` or `KILL_SWITCH_FILE` can override). For a known accidental `live-validation` fixture, a human can preserve evidence and clear that exact local marker. For unknown/unsafe state, inspect first; never blindly erase a genuine stop.
+
+After legitimate human-local recovery:
+1. Re-check `system.health` from ChatGPT.
+2. Reconcile this isolated branch with the **newer installed/local working tree** and any unrelated untracked files, without merging into `main`.
+3. Compile the AppKit UI with `npm run build:control`, run complete Node/roadmap regressions and native build checks, then staged immutable release preflight and rollback tests.
+4. Install only with the standard safe release workflow. Verify Full Control and the private tunnel are preserved.
+5. Human acceptance: open the installed Control app, observe no stop by default, **personally click Stop**, verify `ownerEmergencyStopActive:true` and paused AI, then personally click Resume, verify `MARKER_ABSENT`. Independently test a simulated legacy QA marker only in a disposable **isolated state directory**, not in the live home state.
+6. Record exact browser/UI/MCP recovery and unexpected-stop provenance before marking G1/PRIV-03 complete.
+
+**Success criteria:** The system never creates a real stop marker without an intentional local human action; all autonomous test paths use isolated fixtures; a genuine stop immediately blocks AI and waits for explicit human release; anomalous state is independently visible and cannot be mistaken for the human selecting Stop. Real Mac installation and acceptance remain the next gate.
