@@ -215,13 +215,13 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         let line:[String:Any]=["event":event,"source":"local_control_ui",
             "at":ISO8601DateFormatter().string(from:Date())]
         guard let data=try? JSONSerialization.data(withJSONObject:line,options:[.sortedKeys]),
-              let newline="\\n".data(using:.utf8) else {return}
+              let newline="\n".data(using:.utf8) else {return}
         let fd=Darwin.open(history.path,O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW,0o600)
         guard fd >= 0 else {return}
         defer { _ = Darwin.close(fd) }
         var bytes=data
         bytes.append(newline)
-        _ = bytes.withUnsafeBytes { Darwin.write(fd,$0.baseAddress,bytes.count) }
+        _ = bytes.withUnsafeBytes { Darwin.write(fd,$0.baseAddress,$0.count) }
     }
 
     private func writeLocalStopRecord() throws {
