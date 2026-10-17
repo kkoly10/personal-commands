@@ -20,9 +20,21 @@ async function assertAppReadablePath(input, config) {
   const permitted = ['/Applications', '/System/Applications', path.join(os.homedir(), 'Applications')];
   if (permitted.some((root) => absolute === root || absolute.startsWith(root + path.sep))) {
     if (!(await exists(absolute))) throw new AgentError(`Application path not found: ${absolute}`, 'PATH_NOT_FOUND');
-    return await fs.realpath(absolute);
+    const resolved=await fs.realpath(absolute);
+    if(!permitted.some(root=>resolved===root||resolved.startsWith(root+path.sep)))
+      throw new AgentError('Application path resolves outside the recognized app directories.','SYMLINK_ESCAPE');
+    return resolved;
   }
   return await assertAllowedPath(absolute, config, { mustExist: true });
+}
+
+export async function resolveAppInstallSource(input,config){
+  const requested=path.resolve(String(input??''));
+  // Only recognized .app bundles can use the special app-directory scope.
+  // All other installer formats remain scoped to allowed local file roots.
+  return requested.toLowerCase().endsWith('.app') ?
+    assertAppReadablePath(requested,config) :
+    assertAllowedPath(requested,config,{mustExist:true});
 }
 
 async function readPlistValue(plist, key) {
@@ -188,7 +200,9 @@ export function createAppManagementTools(config) {
 
   async function installFile(args) {
     requireMac();
-    const source = await assertAllowedPath(args.path, config, { mustExist: true });
+    // Signed .app bundles from macOS application directories are legitimate
+    // app management inputs; ZIP/DMG/PKG remain inside allowed file roots.
+    const source=await resolveAppInstallSource(args.path,config);
     const ext = path.extname(source).toLowerCase();
     const scope = args.scope === 'system' ? 'system' : 'user';
     const targetRoot = scope === 'system' ? '/Applications' : path.join(os.homedir(), 'Applications');
