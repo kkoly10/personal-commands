@@ -1981,5 +1981,21 @@
     "productionWritesVerified": false,
     "productionWritesAttempted": 0,
     "warning": "Browser UI is not a transactional guarantee or production DDL qualification; project/SQL/result verification required for every operation"
+  },
+  "latestSupabaseBrowserProductionQA": {
+    "date": "2026-10-17",
+    "projectRef": "gotyqamdmjxadntkvhkk",
+    "verifiedThrough": "Existing Personal Commands Mac MCP -> authenticated Chrome Supabase SQL Editor",
+    "installedAgentSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+    "capabilityStatus": "PRODUCTION_BROWSER_DDL_DML_VERIFIED_WITH_COMPLETE_QA_CLEANUP",
+    "cases": 9,
+    "scope": "Uniquely named non-exposed private QA schema, RLS on, anon/authenticated grants denied",
+    "cleanupConfirmed": true,
+    "migrationHistoryUnchanged": true,
+    "migrationCount": 541,
+    "disposableSchema": "pc_agent_prodqa_20261017_r6c4",
+    "versionedMigrationApplied": false,
+    "evidence": "docs/evidence/2026-10-17/supabase-browser-production-write-cleanup.json",
+    "note": "Live schema-changing SQL, not a versioned migration history application; unrelated user application data unchanged"
   }
 }

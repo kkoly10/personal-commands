@@ -47,3 +47,17 @@ Evidence: [preinstall defect and source test](evidence/2026-10-17/supabase-brows
 `ChatGPT iPhone` acts as the model/tool host. The existing private Personal Commands integration advertises an MCP tool registry and forwards authenticated calls through the pre-existing private tunnel to the **locally loopback-bound** `agent/apps/mcp-http` server on the Mac. The server enforces its local bearer credential and hands calls to the agent runtime; the runtime then chooses the macOS Accessibility helper, Terminal, process manager, filesystem or browser automation. Tool responses return through the same channel.
 
 The protocol defines tool discovery, structured tool arguments and returned results; it does **not** itself implement Chrome clicks or SQL execution. The Supabase MCP connector is a separate MCP server/connection with its own provider authorization, distinct from Personal Commands' browser and CLI automation. A healthy MCP connection proves transport, not that every advertised operation works. Continue checking side effects and independent postconditions.
+
+## Production write/DDL extension — October 17
+
+With explicit user authorization, the same installed Personal Commands MCP browser route executed production SQL **only inside a uniquely named private QA schema**, then removed all QA objects. These were genuine PostgreSQL writes and schema changes, not simulated migrations.
+
+On project `rental-software` (`gotyqamdmjxadntkvhkk`), the browser created `pc_agent_prodqa_20261017_r6c4` and `probe` in a transaction; confirmed RLS and denial of `anon`/`authenticated` usage and SELECT; altered the test table by adding a column; inserted and updated one QA row; observed expected duplicate-PK SQLSTATE `23505`; confirmed a rolled-back INSERT remained absent; and deleted the QA row. The final browser transaction dropped the **exact table then the exact schema** without CASCADE. Separate Supabase MCP queries verified every important postcondition.
+
+Cleanup verification showed **zero matching schemas, zero QA tables, zero rows, and unchanged Supabase migration history of 541 entries** with the same latest migration. The unsaved SQL Editor test draft was discarded and the third Chrome test tab closed; original authenticated tabs were preserved.
+
+Additional UX reliability observations: Monaco auto-indented a multi-statement script, and its AXTextArea exposed only the viewport. Before executing the transaction, the full SQL was selected and copied to verify all 13 lines, then the original clipboard was restored. Selection changed the toolbar action from `Run` to `Run selected`; exact button names must be used. Concurrent Safari/Chrome foreground changes were caught as mismatches and reconciled through the exact Chrome tab. DELETE and DROP correctly presented Supabase's destructive-operation confirmation; each was explicitly scoped, confirmed once, and independently verified.
+
+**Qualification boundary:** A reversible, browser-executed migration-style DDL transaction is now proven in production. A **versioned `apply_migration` workflow was not used** because the user required all QA effects removed and versioned migration history would persist. Follow the same source-controlled migration review/rollback procedures for real releases rather than using this disposable test as a migration-history benchmark.
+
+Evidence: [Production browser SQL writes and complete cleanup](evidence/2026-10-17/supabase-browser-production-write-cleanup.json).

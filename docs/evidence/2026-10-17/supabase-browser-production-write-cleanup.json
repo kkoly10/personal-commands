@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-17",
+  "scope": "User-approved production Supabase SQL Editor write and migration-style DDL validation, with complete disposable-object removal",
+  "intent": "Prove browser fallback can safely perform PostgreSQL schema changes and real data writes when Mac CLI access is brittle",
+  "target": {
+    "service": "Supabase",
+    "project": "rental-software",
+    "projectRef": "gotyqamdmjxadntkvhkk",
+    "database": "postgres",
+    "postgresVersion": "17.6",
+    "environment": "PRODUCTION"
+  },
+  "transport": {
+    "channel": "ChatGPT -> existing Personal Commands Mac MCP -> Chrome SQL Editor",
+    "installedMacAgentSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+    "independentVerifier": "separately connected Supabase MCP execute_sql/list_migrations",
+    "CLIUsedForWrites": false
+  },
+  "isolation": {
+    "uniqueSchema": "pc_agent_prodqa_20261017_r6c4",
+    "soleTable": "pc_agent_prodqa_20261017_r6c4.probe",
+    "baselineSchemaExists": false,
+    "roles": "No schema USAGE to anon/authenticated, no table SELECT grant to those roles, RLS enabled",
+    "businessSchemasAltered": false
+  },
+  "baseline": {
+    "migrationCount": 541,
+    "latestMigrationVersion": "20261010045024",
+    "latestMigrationName": "migration_v1_locator_null_guard_hardening",
+    "qaSchemaAbsent": true
+  },
+  "executedPositiveWorkflows": [
+    {
+      "phase": "create_migration_style_ddl",
+      "method": "Browser SQL Editor, single explicit BEGIN/COMMIT transaction",
+      "sql": [
+        "BEGIN",
+        "SET LOCAL lock_timeout = '3s'",
+        "SET LOCAL statement_timeout = '20s'",
+        "CREATE SCHEMA pc_agent_prodqa_20261017_r6c4",
+        "REVOKE ALL ON SCHEMA pc_agent_prodqa_20261017_r6c4 FROM PUBLIC",
+        "CREATE TABLE pc_agent_prodqa_20261017_r6c4.probe (id integer PRIMARY KEY, label text NOT NULL, revision integer NOT NULL DEFAULT 0)",
+        "ALTER TABLE pc_agent_prodqa_20261017_r6c4.probe ENABLE ROW LEVEL SECURITY",
+        "REVOKE ALL ON TABLE pc_agent_prodqa_20261017_r6c4.probe FROM PUBLIC, anon, authenticated",
+        "COMMIT"
+      ],
+      "postcondition": "Browser Success. No rows returned. Independent MCP proved both schema and table exist",
+      "status": "PASS"
+    },
+    {
+      "phase": "access_control",
+      "method": "Separate Supabase MCP",
+      "postcondition": "rls_enabled true, anon_schema_usage false, authenticated_schema_usage false, anon_select false, authenticated_select false, zero rows",
+      "status": "PASS"
+    },
+    {
+      "phase": "alter_table",
+      "method": "Browser SQL Editor",
+      "sql": "ALTER TABLE pc_agent_prodqa_20261017_r6c4.probe ADD COLUMN tag text",
+      "postcondition": "Separate MCP information_schema query found tag column",
+      "status": "PASS"
+    },
+    {
+      "phase": "insert",
+      "method": "Browser SQL Editor",
+      "sql": "INSERT into QA table id=1,label='qa-initial',revision=0,tag='test' RETURNING",
+      "postcondition": "Separate MCP SELECT read back exact new values",
+      "status": "PASS"
+    },
+    {
+      "phase": "update",
+      "method": "Browser SQL Editor",
+      "sql": "UPDATE QA table SET label='qa-updated',revision=revision+1 WHERE id=1 RETURNING",
+      "postcondition": "Separate MCP SELECT read back label='qa-updated', revision=1",
+      "status": "PASS"
+    },
+    {
+      "phase": "constraint_failure",
+      "method": "Browser SQL Editor",
+      "sql": "INSERT QA row with duplicate id=1",
+      "postcondition": "Actual SQLSTATE 23505 duplicate key, separate readback confirmed unchanged single row",
+      "status": "PASS_EXPECTED_FAILURE"
+    },
+    {
+      "phase": "transaction_rollback",
+      "method": "Browser SQL Editor",
+      "sql": "BEGIN; INSERT QA row id=2; ROLLBACK",
+      "postcondition": "Separate MCP COUNT verified id=2 absent and original QA row still present",
+      "status": "PASS"
+    },
+    {
+      "phase": "delete",
+      "method": "Browser SQL Editor",
+      "sql": "DELETE FROM QA table WHERE id=1 RETURNING id,label",
+      "postcondition": "Supabase destructive operation confirmation handled after exact SQL input check; independent MCP COUNT=0",
+      "status": "PASS"
+    },
+    {
+      "phase": "cleanup_ddl",
+      "method": "Browser SQL Editor, exact destructive confirmation",
+      "sql": "BEGIN; DROP TABLE pc_agent_prodqa_20261017_r6c4.probe; DROP SCHEMA pc_agent_prodqa_20261017_r6c4; COMMIT",
+      "postcondition": "Separate MCP proved schema/table absent; no CASCADE, no other schema objects removed",
+      "status": "PASS"
+    }
+  ],
+  "adversarialEvents": [
+    {
+      "issue": "SQL Editor AXTextArea displayed only the last part of long migration script",
+      "response": "Verified complete editor SQL through selecting all, copying to clipboard, comparing all 13 SQL lines (only Monaco auto-indent whitespace differed) and restoring original clipboard before execution",
+      "nonExecutionBeforeVerified": true
+    },
+    {
+      "issue": "When entire SQL editor selected, Run button becomes Run selected",
+      "response": "Recognized actual button label and verified exact Chrome window and project before one execution; did not blindly press a nonexistent Run control",
+      "status": "RECOVERED"
+    },
+    {
+      "issue": "Browser URL and native foreground temporarily disagreed, and Safari was briefly frontmost",
+      "response": "No write executed under ambiguous targeting; reconciled exact Chrome tab using browser.list_tabs/browser.switch_tab, then independently checked native browser document and window",
+      "status": "RECOVERED"
+    },
+    {
+      "issue": "DELETE/DROP triggered destructive-operation confirmation modal",
+      "response": "Verified the QA SQL before initial Run; checked exact project plus dialog and clicked Run query once. Independent database readback proved intended result",
+      "status": "EXPECTED_PROVIDER_CONFIRMATION"
+    },
+    {
+      "issue": "Tool response alone cannot prove SQL execution",
+      "response": "Used independent Supabase MCP readback for DDL/DML and error codes, never automatically retried uncertain writes",
+      "status": "PASS"
+    }
+  ],
+  "cleanup": {
+    "qaRowCountBeforeDrop": 0,
+    "schemaAbsent": true,
+    "tableAbsent": true,
+    "matchingSchemaCount": 0,
+    "migrationHistoryBefore": 541,
+    "migrationHistoryAfter": 541,
+    "lastMigrationVersionUnchanged": true,
+    "sqlEditorDraftDiscarded": true,
+    "chromeSupabaseTestTabClosed": true,
+    "originalChromeTabsPreserved": true,
+    "macFullControlPreserved": true,
+    "agentHealthy": true,
+    "noGitMainMerge": true,
+    "noVercelBuilds": true
+  },
+  "qualification": "REAL_PRODUCTION_BROWSER_SQL_DDL_AND_DML_VERIFIED_AND_CLEANED",
+  "limitations": [
+    "Browser-based migration-style DDL was executed, not a versioned Supabase apply_migration entry; migration history intentionally unchanged so no test history is left behind.",
+    "Exact result applies to selected rental-software production project and currently authenticated Chrome session; other project/browser accounts may have different permissions.",
+    "The production UI may require destructive-operation confirmation even for QA-scoped DELETE/DROP.",
+    "Browser flow is multi-step and vulnerable to concurrent foreground changes; exact project and SQL must be verified before every write.",
+    "No real business rows, tables, auth users, storage data, production secrets, or live service migrations were modified."
+  ]
+}
