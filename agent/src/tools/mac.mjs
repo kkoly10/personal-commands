@@ -34,7 +34,9 @@ export function targetedMenuScript(args,target) {
   const windowCheck=args.expectedWindow
     ? `if not (name of front window contains "${appleQuote(args.expectedWindow)}") then error "Menu window changed"\n`
     : '';
-  return `tell application "System Events"\nset chosen to first application process whose unix id is ${target.pid}\nif not frontmost of chosen then error "Menu process changed"\ntell chosen\n${windowCheck}tell menu bar 1\ntell menu bar item "${menu}"\ntell menu "${menu}"\n${select}\nend tell\nend tell\nend tell\nend tell\nend tell`;
+  // Preserve the PID query as a reference. Assigning its evaluated process
+  // object makes System Events coerce same-name instances back to a name.
+  return `tell application "System Events"\nset chosen to a reference to (first application process whose unix id is ${target.pid})\nif (unix id of chosen) is not ${target.pid} then error "Menu PID changed"\nif not frontmost of chosen then error "Menu process changed"\ntell chosen\n${windowCheck}tell menu bar 1\ntell menu bar item "${menu}"\ntell menu "${menu}"\n${select}\nend tell\nend tell\nend tell\nend tell\nend tell`;
 }
 
 export function createMacTools(config) {

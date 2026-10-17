@@ -66,6 +66,8 @@ import {targetedMenuScript} from '../src/tools/mac.mjs';
 test('menu actions bind the verified front PID and recheck focus instead of selecting another same-name app',()=>{
  const script=targetedMenuScript({expectedApp:'Google Chrome',expectedWindow:'QA "window"',menu:'View',item:'Reload This Page'},{pid:73686});
  assert.match(script,/first application process whose unix id is 73686/);
+ assert.match(script,/set chosen to a reference to \(first application process/);
+ assert.match(script,/if \(unix id of chosen\) is not 73686 then error/);
  assert.match(script,/if not frontmost of chosen then error/);
  assert.match(script,/name of front window contains "QA \\"window\\""/);
  assert.doesNotMatch(script,/application process "Google Chrome"/);
