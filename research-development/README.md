@@ -42,6 +42,10 @@ The last question cannot be settled without real customer evidence; that evidenc
 | [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) | Pre-registered comparison and rejection criteria, no-human simulation plan | Protocol proposal |
 | [HYPOTHESIS_REGISTER.json](HYPOTHESIS_REGISTER.json) | Concepts, competitors, evidence status, falsification tests | Hypothesis inventory |
 | [EVIDENCE_AND_PRIOR_ART.md](EVIDENCE_AND_PRIOR_ART.md) | Source links and limits, known competitive overlap, open questions | Desk research, not legal opinion |
+| [HYPOTHESIS_REGISTER.json](HYPOTHESIS_REGISTER.json) | Ranked hypotheses and disconfirming tests | Non-binding inventory |
+| [fixtures/paired_outcomes_v0.json](fixtures/paired_outcomes_v0.json) | 30 pre-registered synthetic task/failure fixtures | Designed; not executed as paired A/B |
+| [tests/outcome-oracle-smoke.mjs](tests/outcome-oracle-smoke.mjs) | Research-only evidence/attention rules | Synthetic rule tests, not agent QA |
+| [RESULTS_2026-10-17.md](RESULTS_2026-10-17.md) | 18 local synthetic smoke checks and explicit limitations | Research result, no user/market proof |
 
 ## Safest next research action
 
