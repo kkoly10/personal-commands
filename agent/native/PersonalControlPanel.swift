@@ -12,7 +12,17 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
     private var enableButton: NSButton!
     private var restrictButton: NSButton!
     private var trustGitButton: NSButton!
+    private var emergencyStatusLabel: NSTextField!
+    private var stopButton: NSButton!
+    private var resumeButton: NSButton!
     private var busy = true
+
+    private enum EmergencyState: Equatable {
+        case normal, stoppedByLocalUI, orphanedValidation, unrecognized, unavailable
+    }
+    private var emergencyMarker: URL {
+        stateDir.appendingPathComponent("KILL_SWITCH")
+    }
 
     private var releaseRoot: URL {
         Bundle.main.bundleURL.resolvingSymlinksInPath()
@@ -43,7 +53,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
            let icon=NSImage(contentsOf:iconURL) {
             NSApp.applicationIconImage=icon
         }
-        window=NSWindow(contentRect:NSRect(x:0,y:0,width:610,height:540),
+        window=NSWindow(contentRect:NSRect(x:0,y:0,width:610,height:660),
             styleMask:[.titled,.closable,.miniaturizable],backing:.buffered,defer:false)
         window.title="Personal Commands — Control"
         window.center()
@@ -88,10 +98,22 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         let privacy=NSTextField(wrappingLabelWithString:
             "Private Human, the emergency stop and macOS privacy permissions continue to apply. High-risk actions and provider-owned verification may still require your involvement.")
         privacy.font = .systemFont(ofSize:13)
+        let emergencyTitle=NSTextField(labelWithString:"Emergency stop")
+        emergencyTitle.font = .systemFont(ofSize:16,weight:.semibold)
+        emergencyStatusLabel=NSTextField(wrappingLabelWithString:"Checking stop state…")
+        emergencyStatusLabel.font = .systemFont(ofSize:13)
+        stopButton=NSButton(title:"Stop AI, automation and remote tools",target:self,action:#selector(stopToolsClicked))
+        stopButton.bezelStyle = .rounded
+        stopButton.contentTintColor = NSColor.systemRed
+        resumeButton=NSButton(title:"Resume tools…",target:self,action:#selector(resumeToolsClicked))
+        resumeButton.bezelStyle = .rounded
+        let emergencyButtons=NSStackView(views:[stopButton,resumeButton])
+        emergencyButtons.orientation = .horizontal
+        emergencyButtons.spacing=12
         let note=NSTextField(wrappingLabelWithString:
             "No certificate, developer account, weekly renewal or repeated password is required. This setting stays until you change it.")
         note.font = .systemFont(ofSize:12)
-        let stack=NSStackView(views:[brandHeader,subtitle,statusLabel,buttons,trustGitButton,gitNote,disclosure,privacy,note])
+        let stack=NSStackView(views:[brandHeader,subtitle,statusLabel,buttons,trustGitButton,gitNote,disclosure,privacy,emergencyTitle,emergencyStatusLabel,emergencyButtons,note])
         stack.translatesAutoresizingMaskIntoConstraints=false
         stack.orientation = .vertical
         stack.alignment = .leading
@@ -121,6 +143,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         enableButton.isEnabled = !value && isVerifiedRelease
         restrictButton.isEnabled = !value && isVerifiedRelease
         trustGitButton.isEnabled = !value && isVerifiedRelease
+        updateEmergencyUI()
     }
 
     private func checkedFileData() throws -> Data? {
