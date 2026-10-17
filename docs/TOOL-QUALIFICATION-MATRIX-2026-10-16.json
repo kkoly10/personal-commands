@@ -521,7 +521,13 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latest20261017": {
+        "status": "LIVE_POSITIVE_WITH_POSTCONDITION",
+        "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+        "postcondition": "Dummy Keychain value submitted to local HTTP server; exact match independently verified; secure AX valueVerified:false",
+        "note": "One actual scenario only; global reliability not implied"
+      }
     },
     {
       "tool": "dev.http_probe",
@@ -561,7 +567,13 @@
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
       "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
-      "latestAdversarialNote": "Nonexistent job rejected; real running-job cancellation not tested"
+      "latestAdversarialNote": "Nonexistent job rejected; real running-job cancellation not tested",
+      "latest20261017": {
+        "status": "LIVE_POSITIVE_WITH_POSTCONDITION",
+        "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+        "postcondition": "Real remote transfer cancelled; final job cancelled and partial absent",
+        "note": "One actual scenario only; global reliability not implied"
+      }
     },
     {
       "tool": "download.list",
@@ -690,7 +702,13 @@
       "recordedCalls": 0,
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
-      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latest20261017": {
+        "status": "LIVE_POSITIVE_WITH_POSTCONDITION",
+        "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+        "postcondition": "Exact self recipient prepared, canceled, and prepared:false observed",
+        "note": "One actual scenario only; global reliability not implied"
+      }
     },
     {
       "tool": "facetime.status",
@@ -709,7 +727,13 @@
         "APP_NOT_RUNNING"
       ],
       "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
-      "latestAdversarialNote": "FaceTime launched but no AX window, tool truthfully returned unavailable"
+      "latestAdversarialNote": "FaceTime launched but no AX window, tool truthfully returned unavailable",
+      "latest20261017": {
+        "status": "LIVE_POSITIVE_WITH_POSTCONDITION",
+        "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+        "postcondition": "Live app controls available after bounded startup delay; no call placed",
+        "note": "One actual scenario only; global reliability not implied"
+      }
     },
     {
       "tool": "filesystem.append",
@@ -1386,7 +1410,13 @@
       "recordedSuccessfulResponses": 0,
       "recordedFailureCodes": [],
       "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
-      "latestAdversarialNote": "Absent test volume correctly refused; no external drive ejected"
+      "latestAdversarialNote": "Absent test volume correctly refused; no external drive ejected",
+      "latest20261017": {
+        "status": "LIVE_POSITIVE_WITH_POSTCONDITION",
+        "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+        "postcondition": "Exact disposable HFS+ image ejected; prior mounted and afterward absent",
+        "note": "One actual scenario only; global reliability not implied"
+      }
     },
     {
       "tool": "system.health",
@@ -1905,5 +1935,33 @@
   "sourceRegistryTotalIncludingMetadata": 110,
   "latestMessagesEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
   "latestAuthEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
-  "installedSourceBeforeMessagesOpenPatch": "0b5250b4e32b63caef6a9905c83b057a6311b8d2"
+  "installedSourceBeforeMessagesOpenPatch": "0b5250b4e32b63caef6a9905c83b057a6311b8d2",
+  "latest20261017": {
+    "asOf": "2026-10-17",
+    "installedRelease": "c0cba424fbfcc21560f3842c52c1c0b71ff7a165",
+    "advertisedOperationalTools": 109,
+    "positiveUniqueOperationalTools": 98,
+    "remainingWithoutReconciledPositiveObservation": [
+      "app.check_for_updates_ui",
+      "app.install_file",
+      "app.update",
+      "app.update_all",
+      "automation.applescript",
+      "facetime.answer",
+      "facetime.confirm_call",
+      "facetime.decline",
+      "facetime.end",
+      "mail.send",
+      "ui.click_coordinates"
+    ],
+    "newPositiveTools": [
+      "download.cancel",
+      "facetime.status",
+      "facetime.prepare_call",
+      "system.eject_volume",
+      "credential.fill_keychain"
+    ],
+    "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+    "interpretation": "Historical original counts remain unchanged. The union of live positive responses and 2026-10-17 postconditions is not full tool qualification nor a 100-distinct-task >=95% pass."
+  }
 }

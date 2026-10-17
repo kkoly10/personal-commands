@@ -34,3 +34,13 @@ ChatGPT orchestrates the connected tools. The GitHub connector does not automati
 - Source tests pass but the installed tool still fails? **Keep status open, repair functional path.**
 - GitHub connector and Mac disagree about remote SHA? **Do not claim synchronization.**
 - Production merge, deployment, environment update or credentials not explicitly in scope? **Do not perform.**
+
+## Cloud CLI workflow correction — October 17
+
+The live cloud benchmark found that a nominally read-only Supabase CLI command unexpectedly wrote `supabase/.temp/linked-project.json` in the current repository. Execute cloud CLI discovery/query/test operations from a **disposable, isolated working directory** or a deliberately selected project's own worktree. Check `git status` before and afterward; remove only files proven to have been created by the current QA operation.
+
+Always pass exact Vercel `--project` and `--scope` and explicit environment (`development` for canary tests). Confirm target identity from both the CLI and an independent source before external writes. Never rely on the CLI's default account or a connector's account context: the connected Supabase app and installed Mac CLI showed **different project inventories**. A CLI with permission to list projects may still be unable to query a database or read Edge Functions.
+
+Vercel `link` may download an `.env.local` containing tokens into the chosen directory; treat it as credential-bearing and do not print, commit or casually copy it. A read-only Vercel connector 403 does not imply the Mac CLI is broken: on October 17 the Mac CLI successfully completed a Development-only environment create, read, update and remove workflow with independent local runtime readback. Preserve the connector permission error as a distinct issue.
+
+Do not address Supabase hosted permission errors by copying personal tokens from browser sessions or by switching the default CLI profile without an explicit project/account reconciliation and legitimate provider authorization. Local native PostgreSQL `--db-url` tests can qualify SQL CLI execution without granting production access; they do not qualify hosted Supabase privileges or its full Docker stack.
