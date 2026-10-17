@@ -164,6 +164,13 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
         let rows: [[String:Any]] = elems.enumerated().map { i,e in
             var row: [String:Any] = ["index":i+1,"role":text(e,kAXRoleAttribute),"subrole":text(e,kAXSubroleAttribute),"name":text(e,kAXTitleAttribute),"description":text(e,kAXDescriptionAttribute),"identifier":text(e,kAXIdentifierAttribute),"enabled":attr(e,kAXEnabledAttribute) as? Bool ?? true,"focused":attr(e,kAXFocusedAttribute) as? Bool ?? false]
             if text(e,kAXRoleAttribute)=="AXStaticText",text(e,kAXTitleAttribute).isEmpty,text(e,kAXDescriptionAttribute).isEmpty {row["name"]=text(e,kAXValueAttribute)}
+            // Placeholder strings are non-secret UI metadata. Messages uses
+            // "iMessage" versus "Text Message" to indicate the delivery
+            // channel, which must be verified before sending a chat.
+            if text(e,kAXRoleAttribute)=="AXTextField",
+               text(e,kAXIdentifierAttribute)=="messageBodyField" {
+                row["placeholder"]=text(e,kAXPlaceholderValueAttribute)
+            }
             if values { row["value"] = secure(e) ? "[REDACTED]" : text(e,kAXValueAttribute) }
             return row
         }

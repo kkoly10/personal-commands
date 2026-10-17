@@ -931,7 +931,8 @@
         "docs/evidence/2026-10-16/operational-hardening-round.json",
         "docs/evidence/2026-10-16/operational-postinstall-verified.json",
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
-        "docs/evidence/2026-10-16/terminal-functional-recovery.json"
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json",
+        "docs/evidence/2026-10-16/communications-desktop-qa.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -948,7 +949,9 @@
       "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
       "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
       "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
-      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code."
+      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
+      "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
+      "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery."
     },
     {
       "id": "FS-9",
@@ -1609,7 +1612,8 @@
         "docs/evidence/2026-10-16/operational-hardening-round.json",
         "docs/evidence/2026-10-16/operational-postinstall-verified.json",
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
-        "docs/evidence/2026-10-16/terminal-functional-recovery.json"
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json",
+        "docs/evidence/2026-10-16/communications-desktop-qa.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1627,7 +1631,9 @@
       "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
       "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
       "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
-      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code."
+      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
+      "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
+      "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery."
     },
     {
       "id": "PERSONAL-05",
@@ -1965,7 +1971,8 @@
         "docs/evidence/2026-10-16/operational-hardening-round.json",
         "docs/evidence/2026-10-16/operational-postinstall-verified.json",
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
-        "docs/evidence/2026-10-16/terminal-functional-recovery.json"
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json",
+        "docs/evidence/2026-10-16/communications-desktop-qa.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -1985,7 +1992,9 @@
       "qualificationNote": "104 recorded calls, 98 positive responses, 71 distinct operational tools with at least one positive call, 4 static client binding gaps; all 61 workstreams remain open.",
       "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
       "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
-      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code."
+      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
+      "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
+      "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery."
     },
     {
       "id": "QA-03",
@@ -2127,9 +2136,8 @@
   },
   "currentQaWorktree": {
     "branch": "fix/operational-tool-hardening-20261016",
-    "status": "SOURCE_TERMINAL_FUNCTIONAL_E2E_VERIFIED_INSTALLED_TOOL_PENDING",
-    "sourceCommit": "cd2288c",
-    "evidence": "docs/evidence/2026-10-16/terminal-functional-recovery.json"
+    "status": "SOURCE_FOUR_MESSAGES_TOOLS_376_TESTS_PENDING_INSTALL",
+    "evidence": "docs/evidence/2026-10-16/communications-desktop-qa.json"
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",

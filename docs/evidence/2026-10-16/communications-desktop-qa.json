@@ -1,0 +1,108 @@
+{
+  "date": "2026-10-16",
+  "branch": "fix/operational-tool-hardening-20261016",
+  "previousInstalledSource": "652844f57ed367879bd5e4299956ed3902aaf9bf",
+  "userRequest": "Live-test self-addressed email, Messages/iMessage, Codex desktop opening and prior chats; repair actual functionality rather than error formatting.",
+  "realWorkflows": [
+    {
+      "capability": "mail.send_plain_to_self",
+      "source": "Connected Personal Commands Mac mail.send",
+      "result": "DELIVERED",
+      "independentCheck": "Primary connected Gmail Inbox contained exact subject, body token and intended recipient",
+      "deliveries": 1
+    },
+    {
+      "capability": "mail.send_attachment_to_self",
+      "source": "Connected Personal Commands Mac mail.send",
+      "result": "DELIVERED",
+      "independentCheck": "Primary Gmail Inbox contained test email with text/plain attachment with exact fixture filename and size 121 bytes",
+      "deliveries": 1,
+      "attachmentCount": 1
+    },
+    {
+      "capability": "desktop.open_codex_chatgpt",
+      "source": "Personal Commands Mac app.open",
+      "result": "VERIFIED",
+      "independentCheck": "Foreground bundle com.openai.codex with live ChatGPT desktop window and Codex services"
+    },
+    {
+      "capability": "desktop.open_existing_chat",
+      "source": "Personal Commands Mac ui.key, clipboard.write, browser-independent screen capture",
+      "result": "VERIFIED",
+      "independentCheck": "Used command palette Cmd+K, search exact conversation, Ctrl+1 open matching result; screen inspection confirmed the requested existing chat title and contents; original clipboard restored",
+      "knownIssue": "Electron desktop Accessibility tree omitted most UI controls; ui.type returned CONTROL_MISSING; keyboard-shortcut path works; does not establish general semantic navigation"
+    },
+    {
+      "capability": "messages.imessage_self_sending_generic_ui",
+      "source": "Personal Commands Mac ui.click_element/ui.set_text/ui.key/ui.snapshot",
+      "result": "DELIVERED",
+      "independentCheck": "Exact single owner iCloud recipient, message input, iMessage composer label, actual outgoing bubble, cleared input and nearby Delivered indicator; no SMS"
+    },
+    {
+      "capability": "messages.imessage_source_tool_send",
+      "source": "Real macOS Messages via staged createMessagesTools handler",
+      "result": "DELIVERED",
+      "independentCheck": "Real prepare returned exact recipient, body and iMessage channel; send observed outgoing bubble and Delivered indicator without blind retry"
+    },
+    {
+      "capability": "app.install_file_signed_fixture",
+      "source": "Connected Personal Commands Mac app.install_file",
+      "result": "VERIFIED",
+      "independentCheck": "Temporary signed Zoom Join helper appeared in ~/Applications, matched original bundle id/version, and passed codesign and Gatekeeper; exact temporary copy moved to Trash afterward"
+    },
+    {
+      "capability": "app.install_file_sip_builtin",
+      "source": "Personal Commands Mac app.install_file",
+      "result": "UNSUPPORTED_COPY",
+      "independentCheck": "SIP-protected Chess.app source copied with ditto failed Operation not permitted; plain cp copy failed signature/Gatekeeper; fixture removed; original Chess.app preserved",
+      "openFix": "Treat already-installed SIP-protected built-ins as installed, not copyable user apps"
+    }
+  ],
+  "newTools": [
+    {
+      "tool": "messages.open",
+      "status": "SOURCE_TESTED"
+    },
+    {
+      "tool": "messages.status",
+      "status": "SOURCE_TESTED"
+    },
+    {
+      "tool": "messages.prepare",
+      "status": "SOURCE_AND_REAL_MAC_VERIFIED"
+    },
+    {
+      "tool": "messages.send",
+      "status": "SOURCE_AND_REAL_IMESSAGE_DELIVERED"
+    }
+  ],
+  "implementation": [
+    "agent/src/tools/messages.mjs",
+    "agent/native/Accessibility.swift",
+    "agent/src/registry.mjs",
+    "agent/src/policy.mjs",
+    "agent/src/audit.mjs",
+    "agent/src/authorization/action-manifest.mjs",
+    "agent/tests/messages-operational.test.mjs"
+  ],
+  "tests": {
+    "suitePassed": 379,
+    "failed": 0,
+    "skipped": 0
+  },
+  "privacy": {
+    "userEmailAddressIncludedInRepo": false,
+    "messageTextIncludedInRepo": false,
+    "screenshotsContainingConversationContentCommitted": false,
+    "actualSendRecipient": "VERIFIED_ACCOUNT_OWNER_ONLY",
+    "nonOwnerRecipientsContacted": 0
+  },
+  "remaining": [
+    "Install release and call messages.* from existing ChatGPT plugin after Refresh tools",
+    "AppInstaller SIP built-ins limitation",
+    "Desktop ChatGPT semantic AX navigation sparse, keyboard shortcuts functional for known title",
+    "All operational tools are not yet end-to-end qualified",
+    "No production resource changes made"
+  ],
+  "newTestsAdversarial": "New negative tests cover delivery status immediately preceding a bubble, a distant stale Delivered label, and unsent text remaining in the input field."
+}

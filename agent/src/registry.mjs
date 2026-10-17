@@ -7,6 +7,7 @@ import { createProcessTools } from './tools/process.mjs';
 import { createShellTools } from './tools/shell.mjs';
 import { createTerminalTools } from './tools/terminal.mjs';
 import { createFaceTimeTools } from './tools/facetime.mjs';
+import {createMessagesTools} from './tools/messages.mjs';
 import { createAutomationTools } from './tools/automation.mjs';
 import { DownloadManager } from './download-manager.mjs';
 import { createDownloadTools } from './tools/downloads.mjs';
@@ -30,6 +31,7 @@ export function buildRegistry(config, processManager) {
   const shell = createShellTools(config, processManager);
   const terminal = createTerminalTools(config, processManager);
   const facetime = createFaceTimeTools(config);
+  const messages=createMessagesTools(config);
   const automation = createAutomationTools(config);
   const downloadManager = new DownloadManager(config);
   const downloads = createDownloadTools(config, downloadManager);
@@ -153,6 +155,10 @@ export function buildRegistry(config, processManager) {
     def('browser.switch_tab','Switch browser tabs by current one-based window/tab indices and independently verify the exact selected tab.',{sideEffect:true,capability:'browser',annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:true,openWorldHint:false}},{type:'object',required:['tabIndex'],properties:{browser:{type:'string'},windowIndex:{type:'integer',minimum:1},tabIndex:{type:'integer',minimum:1},operationId:op},additionalProperties:false},browser.switchTab),
     def('browser.verification_status', 'Detect CAPTCHA/hCaptcha/reCAPTCHA/Turnstile or similar human-verification UI. If detected, browser automation is paused and the challenge is handed to the human; this tool never solves or bypasses it.', { sideEffect: false, capability: 'browser', bypassVerificationGuard: true, annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true } }, { type: 'object', properties: { browser: { type: 'string' }, maxElements: { type: 'integer', minimum: 1, maximum: 700 } }, additionalProperties: false }, browser.verificationStatus),
 
+    def('messages.open', 'Open macOS Messages and verify a usable window without reading or sending conversations.', {sideEffect:true,capability:'messages',annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:true,openWorldHint:false}}, {type:'object',properties:{operationId:op},additionalProperties:false},messages.open),
+    def('messages.status', 'Read Messages UI availability and whether the active composer uses iMessage, without exposing conversation contents.', {sideEffect:false,capability:'messages',annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}}, {type:'object',properties:{},additionalProperties:false},messages.status),
+    def('messages.prepare', 'Prepare exactly one recipient and iMessage body in macOS Messages without sending. Verify recipient, text and iMessage channel.', {sideEffect:true,capability:'messages',annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:false,openWorldHint:false}}, {type:'object',required:['to','text'],properties:{to:{type:'string',minLength:3,maxLength:320},text:{type:'string',minLength:1,maxLength:4096},operationId:op},additionalProperties:false},messages.prepare),
+    def('messages.send', 'Send one iMessage using a verified exact recipient and iMessage composer; inspect the resulting message and delivery indicator without blind retry.', {sideEffect:true,capability:'messages',risk:'full',annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:true}}, {type:'object',required:['to','text'],properties:{to:{type:'string',minLength:3,maxLength:320},text:{type:'string',minLength:1,maxLength:4096},operationId:op},additionalProperties:false},messages.send),
     def('facetime.status', 'Read FaceTime controls without calling; report app/window-not-ready conditions as unavailable.', { sideEffect: false, capability: 'facetime', annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true } }, { type: 'object', properties: { limit: { type: 'integer', minimum: 1, maximum: 500 } }, additionalProperties: false }, facetime.status),
     def('facetime.prepare_call', 'Prepare a FaceTime recipient without placing a call; independently verify the exact recipient. The call requires a separate confirmation.', { sideEffect: true, capability: 'facetime', facetimeAction:'prepare', annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true } }, { type: 'object', required: ['target'], properties: { target: { type: 'string', minLength: 1, maxLength: 320 }, operationId: op }, additionalProperties: false }, facetime.prepareCall),
     def('facetime.confirm_call', 'Confirm a prepared FaceTime call only after verifying the requested target is visible in FaceTime. Use only when the user explicitly asked to place the call.', { sideEffect: true, capability: 'facetime', annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true } }, { type: 'object', required: ['target'], properties: { target: { type: 'string', minLength: 1, maxLength: 320 }, operationId: op }, additionalProperties: false }, facetime.confirmCall),

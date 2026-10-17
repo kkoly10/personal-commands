@@ -31,7 +31,8 @@
     "The live timeout smoke and Calculator open/quit after install 8327d31 are additional release acceptance, not retroactively included in the 104 prefinal QA call denominator.",
     "October 16 later audio/browser/FaceTime/Mail tests documented separately in operational-hardening-round.json; the initial 104-call count is intentionally not inflated by fixture tests.",
     "Later 349-test release b15bef4 and its live checks are separate from the historical 104-call matrix denominator; see operational-postinstall-verified.json.",
-    "October 16 tool refresh resolved four static discovery gaps; the original 104-call historical sample remains unchanged and later positive probes are recorded separately."
+    "October 16 tool refresh resolved four static discovery gaps; the original 104-call historical sample remains unchanged and later positive probes are recorded separately.",
+    "Four Messages tools added after baseline; source self iMessage delivered, but connected plugin tool qualification requires installed Refresh tools."
   ],
   "tools": [
     {
@@ -1111,6 +1112,66 @@
       "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
     },
     {
+      "tool": "messages.open",
+      "status": "SOURCE_FUNCTIONALLY_VERIFIED_PLUGIN_CALL_PENDING",
+      "evidence": [
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "agent/tests/messages-operational.test.mjs"
+      ],
+      "evidenceStrength": "SOURCE_TEST",
+      "workstreams": [
+        "QA-02",
+        "PERSONAL-04",
+        "FS-8"
+      ],
+      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result"
+    },
+    {
+      "tool": "messages.prepare",
+      "status": "SOURCE_FUNCTIONALLY_VERIFIED_PLUGIN_CALL_PENDING",
+      "evidence": [
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "agent/tests/messages-operational.test.mjs"
+      ],
+      "evidenceStrength": "REAL_MAC_SOURCE_ACTION_AND_UNIT_TESTS",
+      "workstreams": [
+        "QA-02",
+        "PERSONAL-04",
+        "FS-8"
+      ],
+      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result"
+    },
+    {
+      "tool": "messages.send",
+      "status": "SOURCE_FUNCTIONALLY_VERIFIED_PLUGIN_CALL_PENDING",
+      "evidence": [
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "agent/tests/messages-operational.test.mjs"
+      ],
+      "evidenceStrength": "REAL_MAC_SOURCE_ACTION_AND_UNIT_TESTS",
+      "workstreams": [
+        "QA-02",
+        "PERSONAL-04",
+        "FS-8"
+      ],
+      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result"
+    },
+    {
+      "tool": "messages.status",
+      "status": "SOURCE_FUNCTIONALLY_VERIFIED_PLUGIN_CALL_PENDING",
+      "evidence": [
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "agent/tests/messages-operational.test.mjs"
+      ],
+      "evidenceStrength": "SOURCE_TEST",
+      "workstreams": [
+        "QA-02",
+        "PERSONAL-04",
+        "FS-8"
+      ],
+      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result"
+    },
+    {
       "tool": "policy.status",
       "status": "LIVE_PASS",
       "evidence": [
@@ -1818,5 +1879,7 @@
   "latestOperationalToolRoundEvidence": [
     "docs/evidence/2026-10-16/operational-postinstall-verified.json",
     "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
-  ]
+  ],
+  "sourceRegistryTotalIncludingMetadata": 110,
+  "latestMessagesEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json"
 }

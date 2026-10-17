@@ -76,6 +76,7 @@ export async function authorize(config, meta, args = {}, context = {}) {
   if (meta.capability === 'app_manage' && !config.enableAppManagement) throw new PolicyError('Application management is disabled locally.', 'CAPABILITY_DISABLED');
   if (meta.capability === 'credential' && !config.enableCredentialBroker) throw new PolicyError('Local Keychain credential broker is disabled.', 'CAPABILITY_DISABLED');
   if (meta.capability === 'mail' && !config.enableMailAutomation) throw new PolicyError('Mail.app automation is disabled locally.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'messages' && !config.enableUiAutomation) throw new PolicyError('Messages UI automation is disabled locally.', 'CAPABILITY_DISABLED');
   if (meta.capability === 'applescript' && !config.enableAppleScript) throw new PolicyError('Generic AppleScript automation is disabled locally.', 'CAPABILITY_DISABLED');
 
   if (meta.risk === 'full' && config.mode !== 'full') throw new PolicyError('This operation requires AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
@@ -166,6 +167,9 @@ export async function authorize(config, meta, args = {}, context = {}) {
     if (config.mode !== 'full') throw new PolicyError('Sending email requires AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
     if (!config.allowMailSend) throw new PolicyError('Mail sending is disabled unless ALLOW_MAIL_SEND=true.', 'EXTERNAL_COMMUNICATION_DISABLED');
   }
+
+  if(meta.capability==='messages'&&meta.sideEffect&&config.mode!=='full')
+    throw new PolicyError('Changing or sending Messages requires existing Full Control.','FULL_MODE_REQUIRED');
 
   if (meta.capability === 'facetime' && meta.sideEffect) {
     if (config.mode !== 'full') throw new PolicyError('FaceTime actions require AGENT_MODE=full.', 'FULL_MODE_REQUIRED');

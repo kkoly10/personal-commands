@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-10-16",
-  "source": "Installed source b15bef4; all 105 operational tools now discovered by existing ChatGPT plugin after Refresh tools.",
+  "source": "Staged operational registry adds native Accessibility Messages/iMessage tools; installed and live via ChatGPT acceptance still pending.",
   "mcpTools": [
     {
       "name": "agent.capabilities",
@@ -413,6 +413,38 @@
       ]
     },
     {
+      "name": "messages.open",
+      "workstreams": [
+        "QA-02",
+        "PERSONAL-04",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "messages.prepare",
+      "workstreams": [
+        "QA-02",
+        "PERSONAL-04",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "messages.send",
+      "workstreams": [
+        "QA-02",
+        "PERSONAL-04",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "messages.status",
+      "workstreams": [
+        "QA-02",
+        "PERSONAL-04",
+        "FS-8"
+      ]
+    },
+    {
       "name": "policy.status",
       "workstreams": [
         "DIAG-01"
@@ -690,5 +722,6 @@
   "latestReleaseEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json",
   "currentChatCallableOperational": 105,
   "currentChatDiscoveryGaps": 0,
-  "latestRefreshEvidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
+  "latestRefreshEvidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+  "latestMessagesToolEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json"
 }

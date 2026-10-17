@@ -36,6 +36,7 @@ function kindOf(tool, args = {}) {
   if (tool.startsWith('filesystem.') || tool.startsWith('archive.')) return 'local_file';
   if (tool.startsWith('browser.') || tool.startsWith('ui.') || tool.startsWith('credential.')) return 'application';
   if (tool.startsWith('mail.')) return 'communication';
+  if (tool.startsWith('messages.')) return 'communication';
   if (tool.startsWith('process.') || tool.startsWith('shell.') || tool.startsWith('terminal.')) return 'host_process';
   if (tool.startsWith('app.')) return 'installed_application';
   if (tool.startsWith('cloud.') || tool.startsWith('vercel.') || tool.startsWith('supabase.')) return 'cloud_resource';
