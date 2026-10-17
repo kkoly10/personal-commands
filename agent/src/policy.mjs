@@ -168,8 +168,13 @@ export async function authorize(config, meta, args = {}, context = {}) {
   }
 
   if (meta.capability === 'facetime' && meta.sideEffect) {
-    if (config.mode !== 'full') throw new PolicyError('FaceTime call actions require AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
-    if (!config.allowFaceTimeCalls) throw new PolicyError('FaceTime call actions are disabled unless ALLOW_FACETIME_CALLS=true.', 'EXTERNAL_COMMUNICATION_DISABLED');
+    if (config.mode !== 'full') throw new PolicyError('FaceTime actions require AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
+    // Preparing an unsent recipient is not placing a call. Permit it under
+    // existing Full Control, but retain the separate call-action setting
+    // for confirm, answer, decline and end. Only registry-owned metadata
+    // can mark this operation as a preparation.
+    if (meta.facetimeAction !== 'prepare' && !config.allowFaceTimeCalls)
+      throw new PolicyError('FaceTime call actions are disabled unless ALLOW_FACETIME_CALLS=true.', 'EXTERNAL_COMMUNICATION_DISABLED');
   }
 }
 
