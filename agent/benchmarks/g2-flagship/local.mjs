@@ -1,8 +1,8 @@
 import http from 'node:http';
 import fs from 'node:fs/promises';
-import {execFileSync} from 'node:child_process';
-if(!process.env.PC_G2_DATABASE_URL)process.env.PC_G2_DATABASE_URL=execFileSync('/usr/bin/security',['find-generic-password','-s','com.personalcommands.g2.qa','-a','pc_g2_qa_20261017','-w'],{encoding:'utf8',stdio:['pipe','pipe','pipe']}).trim();
-const {default:handler}=await import('./api/tasks.mjs');
+if(!process.env.PC_G2_DATABASE_URL)throw Error('QA_DATABASE_URL_REQUIRED');
+const {default:handler,verifiedConnection}=await import('./api/tasks.mjs');
+verifiedConnection(process.env.PC_G2_DATABASE_URL);
 const server=http.createServer(async(req,res)=>{
  if(req.url.split('?')[0]==='/api/tasks')return handler(req,res);
  if(req.url==='/'){res.setHeader('content-type','text/html; charset=utf-8');res.setHeader('cache-control','no-store');return res.end(await fs.readFile(new URL('./public/index.html',import.meta.url)));}

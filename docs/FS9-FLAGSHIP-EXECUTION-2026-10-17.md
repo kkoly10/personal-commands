@@ -68,3 +68,9 @@ No changes to G3–G7 or commercialization scope are authorized by this test.
 ## Later October 17 qualification continuation
 
 See [the reconciled G2 execution report](G2-EXECUTION-2026-10-17.md) for installed transfer-content repairs, 100 controlled tasks (99 first-attempt passes), resolved Supabase CLI scope and isolated hosted CRUD, plus the exact pending Keychain/app/preview acceptance. This historical phase remains preserved; the current roadmap ledger carries the newer evidence without claiming daily-use soak or full G2/FS-9 closure.
+
+The still-later [b2 hosted QA report](G2-HOSTED-QA-2026-10-17.md) records the now
+passed app-native verified TLS/CRUD/browser path and complete disposable hosted
+schema/role/Keychain cleanup. The obsolete Keychain handoff no longer blocks that
+test. The app has 23 passing regressions. The actual protected Preview and its
+runtime/log acceptance remain pending explicit authorization; FS-9 stays open.

@@ -1,15 +1,19 @@
 import {Pool} from 'pg';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 export const schema='pc_g2_qa_20261017';
 export function verifiedConnection(value){
  const u=new URL(value);
  if(!['postgres:','postgresql:'].includes(u.protocol)||u.hostname!=='aws-1-us-east-1.pooler.supabase.com'||
-    u.port!=='6543'||u.pathname!=='/postgres'||u.username!=='pc_g2_qa_20261017.gotyqamdmjxadntkvhkk')throw Error('QA_CONNECTION_TARGET_MISMATCH');
+    u.port!=='6543'||u.pathname!=='/postgres'||u.username!=='pc_g2_qa_20261017.gotyqamdmjxadntkvhkk'||u.search||u.hash)throw Error('QA_CONNECTION_TARGET_MISMATCH');
  return value;
+}
+export function poolOptions(value){
+ return {connectionString:verifiedConnection(value),ssl:{rejectUnauthorized:true,ca:readFileSync(new URL('../certs/prod-ca-2021.crt',import.meta.url),'utf8')},max:2,connectionTimeoutMillis:10000,idleTimeoutMillis:1000,query_timeout:10000};
 }
 let pool;
 export function getPool(){
- if(!pool)pool=new Pool({connectionString:verifiedConnection(process.env.PC_G2_DATABASE_URL),ssl:{rejectUnauthorized:true},max:2,connectionTimeoutMillis:10000,idleTimeoutMillis:1000});
+ if(!pool)pool=new Pool(poolOptions(process.env.PC_G2_DATABASE_URL));
  return pool;
 }
 export async function readBody(req){
@@ -18,8 +22,9 @@ export async function readBody(req){
   if(Buffer.byteLength(encoded)>8192)throw Error('BODY_TOO_LARGE');
   return typeof req.body==='string'||Buffer.isBuffer(req.body)?JSON.parse(encoded):req.body;
  }
- let text='';for await(const b of req){text+=b;if(Buffer.byteLength(text)>8192)throw Error('BODY_TOO_LARGE');}
- return JSON.parse(text||'{}');
+ const parts=[];let bytes=0;
+ for await(const chunk of req){const b=Buffer.isBuffer(chunk)?chunk:Buffer.from(chunk);bytes+=b.length;if(bytes>8192)throw Error('BODY_TOO_LARGE');parts.push(b);}
+ return JSON.parse(Buffer.concat(parts,bytes).toString('utf8')||'{}');
 }
 export function createHandler({db=getPool,canary=()=>process.env.PC_G2_SECRET}={}){
  return async(req,res)=>{

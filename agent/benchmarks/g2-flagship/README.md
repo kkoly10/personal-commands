@@ -4,12 +4,13 @@ Prepared only for the October 17 owner-authorized qualification. It uses the
 `pc_g2_qa_20261017` schema in `gotyqamdmjxadntkvhkk`, a disposable login role with
 no readable business tables, RLS, and a verified TLS pooler connection.
 
-`npm ci --ignore-scripts`, `npm test`, and `npm start` run the local app. The
-launcher reads its connection URL from the dedicated macOS Keychain item.
+`npm ci --ignore-scripts` and `npm test` install and check the local app.
+`npm start` requires a creator-injected `PC_G2_DATABASE_URL`; it fails clearly
+when absent or on the wrong target and never opens an unexpected Keychain prompt.
 No credentials belong in Git, logs, screenshots, command arguments or browser
 code. The server exports only synthetic task data and a dummy-canary digest.
 
-The current app has 16 API/browser-runtime regressions, including malformed
+The current app has 23 API/browser-runtime/lifecycle regressions, including malformed
 payloads, strict UUID types, bounded platform-parsed bodies, concurrent/replayed
 submissions and a pending request surviving page reload. Pending synthetic form
 state is kept in tab-local sessionStorage; it never auto-submits on page load.
@@ -24,7 +25,7 @@ It serves only `127.0.0.1:61930`, marks API replies as local fixtures, and recor
 the exact served HTML digest. `node test/local-live-check.mjs` runs real HTTP/SQL
 checks, including concurrent retries and failure after commit, and removes its
 rows. Stop the server with SIGTERM to drop only its locally created QA schema.
-These fixtures never read the hosted Keychain credential and are not proof of
+These fixtures never read a hosted credential and are not proof of
 the hosted app's Supabase connection.
 
 `test/chrome-owned.mjs` is an opt-in browser process fixture confined to the
@@ -33,6 +34,26 @@ terminate only that owned session to simulate a crash. Use `--restore` and the
 visible Chrome Restore action as needed. Never use an unrelated user's Chrome
 process or profile as a crash fixture. Neither the live fixtures nor Chrome
 launcher run during the ordinary unit test command.
+
+## Opt-in hosted acceptance
+
+The October 17 hosted QA schema/role and obsolete Keychain item were removed
+after acceptance. These scripts do not recreate cloud resources automatically.
+Prepare the exact isolated schema and limited role only with owner authorization.
+
+`node test/hosted-ephemeral.mjs --rotate-disposable-role-and-start --with-http-check`
+checks the exact project, empty QA table, migration count, restricted role and
+absence of outside-table privileges. It generates a fresh test-role password in
+memory, rotates it through the already authenticated management CLI's anonymous
+stdin pipe, and injects it into the app child's environment. It never reads a
+Keychain credential or changes an ACL. TLS uses the bundled official public CA
+and preserves hostname verification. Post-rotation `28P01` retries use the same
+credential, three attempts maximum, 15 seconds apart; TLS and unrelated errors
+are never retried as authentication-cache failures.
+
+The opt-in HTTP test uses only synthetic QA rows. Independently verify its row
+counts, then stop the app before exact schema/table/role cleanup. Do not run
+destructive lifecycle tests against business tables or the live emergency stop.
 
 A preview needs separate owner authorization because an earlier instruction
 prohibited Vercel deployments. Exact intended target: `qc-preview`, project

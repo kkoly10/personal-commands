@@ -203,10 +203,10 @@
         "QA-03"
       ],
       "displaces": [],
-      "status": "INSTALLED_CONTROLLED_100_TASK_PASS_HOSTED_APP_KEYCHAIN_HANDOFF",
+      "status": "HOSTED_NATIVE_QA_PASS_PREVIEW_APPROVAL_PENDING",
       "acceptance": "Fix reproducible semantic transfer defects, install and recheck, run independently defined task workflows, prove hosted integration and cleanup; preserve separate phone/reboot/soak requirements and earlier deployment restrictions.",
       "report": "docs/G2-EXECUTION-2026-10-17.md",
-      "latestEvidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+      "latestEvidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
       "benchmarkEvidence": "docs/evidence/2026-10-17/g2-100-task-execution.json",
       "qaContinuationB1": {
         "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
@@ -214,6 +214,19 @@
         "agentTests": 441,
         "appTests": 16,
         "hostedHandoff": "PENDING"
+      },
+      "qaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
       }
     }
   ]

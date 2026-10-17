@@ -55,6 +55,19 @@
         "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
         "controlledChromeCrashPreviouslyMissing": "NOW_PASSED_TWO_OWNED_CYCLES",
         "rebootPhoneAndOutage": "OPEN"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
       }
     },
     {
@@ -766,7 +779,8 @@
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
-        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json"
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -796,6 +810,19 @@
         "appTests": 16,
         "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
         "preview": "NOT_DEPLOYED"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
       }
     },
     {
@@ -817,7 +844,8 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-16/terminal-functional-recovery.json",
-        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -838,6 +866,19 @@
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
         "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
       }
     },
     {
@@ -939,7 +980,8 @@
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/G2-EXECUTION-2026-10-17.md",
         "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
-        "docs/evidence/2026-10-17/g2-hosted-isolation-checkpoint.json"
+        "docs/evidence/2026-10-17/g2-hosted-isolation-checkpoint.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -968,6 +1010,19 @@
         "businessRowsChanged": false,
         "qaRowsRemaining": 0,
         "schemaRoleCleanup": "PENDING_HOSTED_APP_HANDOFF"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
       }
     },
     {
@@ -992,7 +1047,8 @@
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
         "docs/G2-EXECUTION-2026-10-17.md",
-        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json"
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1026,6 +1082,19 @@
         "outputAndAuditCanaryScan": "NO_SYNTHETIC_CANARY_MATCH",
         "sensitiveVercelRuntimeValue": "OPEN_PREVIEW_NOT_AUTHORIZED",
         "priorCloudRotationEvidenceReused": true
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
       }
     },
     {
@@ -1051,7 +1120,8 @@
         "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
         "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
         "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json",
-        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json"
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1072,6 +1142,19 @@
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
         "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
       }
     },
     {
@@ -1105,7 +1188,8 @@
         "docs/G2-EXECUTION-2026-10-17.md",
         "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
         "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
-        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json"
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1164,6 +1248,19 @@
         "actualControlledChromeCrash": "PASS_TWO_CYCLES",
         "postCommit503ThenBrowserReloadAndSameKeyRetry": "PASS_ONE_ROW",
         "realProviderOutage": "OPEN"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
       }
     },
     {
@@ -1186,7 +1283,8 @@
         "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
         "docs/evidence/2026-10-17/g2-hosted-isolation-checkpoint.json",
         "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
-        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json"
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json"
       ],
       "existingLiveEvidence": "Verified non-preview multi-service workflow, missing hosted app-Supabase/preview.",
       "architectureContracts": [
@@ -1223,6 +1321,19 @@
         "appTests": 16,
         "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
         "preview": "NOT_DEPLOYED"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
       }
     },
     {
@@ -2259,7 +2370,8 @@
         "docs/G2-EXECUTION-2026-10-17.md",
         "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
         "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
-        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json"
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -2313,6 +2425,19 @@
         "appTests": 16,
         "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
         "preview": "NOT_DEPLOYED"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
       }
     },
     {
@@ -2567,6 +2692,19 @@
       "encryptedSecretRotationExactValueVerified": true,
       "gitStagingDefectFixedAndInstalled": true,
       "productionChanges": false
+    },
+    "latestQaContinuationB2": {
+      "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+      "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+      "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+      "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+      "agentTests": 441,
+      "appTests": 23,
+      "hostedTlsCrudAndBrowser": "PASS",
+      "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+      "keychainPermissionNoLongerRequired": true,
+      "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+      "physicalPhoneRebootAndSoak": "OPEN"
     }
   },
   "latestSerialAdversarialReview": "docs/evidence/2026-10-16/serial-adversarial-review.json",
@@ -2648,5 +2786,18 @@
     "rollbackTestsPassing": 20,
     "liveChecklistPassing": 13,
     "evidence": "docs/evidence/2026-10-17/kill-switch-repair-installed-acceptance.json"
+  },
+  "latestQaContinuationB2": {
+    "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+    "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+    "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+    "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+    "agentTests": 441,
+    "appTests": 23,
+    "hostedTlsCrudAndBrowser": "PASS",
+    "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+    "keychainPermissionNoLongerRequired": true,
+    "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+    "physicalPhoneRebootAndSoak": "OPEN"
   }
 }

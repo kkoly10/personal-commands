@@ -330,3 +330,33 @@ hosted QA schema/role/item remain for that handoff. G2 and FS-9 remain open unti
 the hosted app, permitted preview and cleanup criteria are met. Phone/reboot,
 provider-wide outage and daily-use soak remain separately unqualified. No new
 deployment, main merge, paid resource or production business-data write occurred.
+
+## Latest hosted continuation — b2
+
+[Hosted QA report](G2-HOSTED-QA-2026-10-17.md) and
+[evidence](evidence/2026-10-17/g2-hosted-native-acceptance-b2.json) supersede the
+pending hosted-app/Keychain handoff above. The actual app passed verified TLS,
+hosted CRUD, eight-way idempotent concurrency, split-Unicode HTTP, real browser
+input/update/reload and independent database readback. The QA role's outside
+table query was denied with 42501. Missing CA trust, transient post-rotation
+authentication handling and a reproduced chunk-decoding defect were repaired.
+
+441 agent tests, 23 app tests, both native builds, 17 isolated native transaction
+checks and installed release preflight pass. The executable agent remains c1a4d5e;
+the new changes affect the benchmark app/fixtures and reports. Full Control,
+connected tools and the running installed UI remain verified, without a live
+Stop click or authentication-UI automation.
+
+Hosted QA schema/role and the obsolete dedicated Keychain item are now removed;
+both CLI and independent Supabase readback confirm cleanup and migration count
+541. No test server or managed QA session remains running. An old SecurityAgent
+overlay may still require the owner to choose Deny; its old requestor and item
+are absent, and approving it is unnecessary. A fresh test-role credential was
+generated/injected in memory through the authorized management path; no old
+Keychain value was read or ACL changed.
+
+The protected qc-preview artifact is prepared and dry-run only. The pending
+explicit preview request has not been answered, so the prior no-deployment rule
+still applies. G2/FS-9 remain open, as do separately unqualified phone/reboot,
+provider-outage, individual tool/state coverage, harmless heredoc classifier and
+daily-use acceptance. The existing 100-task accounting is unchanged.
