@@ -2287,13 +2287,13 @@
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "LIVE_VERIFIED_NORMAL_OPERATIONS_HUMAN_STOP_RESUME_BUTTON_ACCEPTANCE_PENDING",
+    "installation": "LIVE_VERIFIED_NORMAL_OPERATIONS_HUMAN_BUTTON_CHECK_DEFERRED_BY_OWNER",
     "evidence": "docs/evidence/2026-10-17/kill-switch-repair-installed-acceptance.json",
     "sourceTestSuitePassing": 420
   },
   "currentQaWorktree": {
     "branch": "fix/operational-tool-hardening-20261016",
-    "status": "KILL_SWITCH_REPAIRED_INSTALLED_BUTTON_ACCEPTANCE_PENDING_G2_OPEN",
+    "status": "KILL_SWITCH_REPAIR_AND_INTERRUPTED_VERIFICATION_COMPLETE_HUMAN_CHECK_DEFERRED_G2_OPEN",
     "sourceCommit": "2e4c5317cd92d532f65208b25c0bbeed94ed1c17",
     "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
     "sourceCommitAsOf": "Executable release; later documentary commit records post-install results"
@@ -2434,7 +2434,9 @@
     "productionChanges": false
   },
   "killSwitchRepair20261017": {
-    "status": "INSTALLED_NORMAL_TOOLS_VERIFIED_HUMAN_BUTTON_ACCEPTANCE_PENDING",
+    "status": "INSTALLED_NORMAL_TOOLS_VERIFIED_HUMAN_BUTTON_CHECK_DEFERRED_BY_OWNER",
+    "humanButtonAcceptance": "DEFERRED_BY_OWNER_20261017_NOT_TESTED",
+    "interruptedFS6FS8VerificationAndDocumentation": "RECOVERED_AND_VERIFIED_RECORDED_CASES_ONLY",
     "previousInstalledSource": "55df73d15413e0633cd7beec63035cc072573247",
     "testsPassing": 420,
     "testsFailed": 0,

@@ -49,7 +49,13 @@
     "browser": "PASS_CONNECTED_MCP_OPEN_URL_FOCUS_TYPE_CLICK_AND_INDEPENDENT_LOCAL_SERVER_READBACK",
     "browserExpectedReadback": "pc-repair-browser-ok",
     "screenCapture": "PASS",
-    "humanStopResumeButtonsLive": "PENDING_OWNER_PHYSICAL_ACTION_NOT_AUTOMATED"
+    "humanStopResumeButtonsLive": "DEFERRED_BY_OWNER_20261017_NOT_TESTED",
+    "humanStopResumeDeferral": {
+      "date": "2026-10-17",
+      "instruction": "Continue remaining work without clicking Stop now",
+      "automatedLiveStopAttempted": false,
+      "acceptancePassed": false
+    }
   },
   "historicalCause": {
     "provenDefects": [
@@ -67,6 +73,7 @@
     "disposableBrowserTabClosed": true,
     "disposableHTTPServerStopped": true,
     "nativeFixturesRemoved": true,
+    "ownCleanReleaseBuildWorktreeRemoved": true,
     "originalMarkerArchived": true,
     "privateAuditEvidenceKeptLocal": true,
     "unrelatedMailEvidenceUntouchedAndUntracked": true,
@@ -109,8 +116,24 @@
       "bytes": 591
     }
   },
+  "finalReadOnlyAudit": {
+    "at": "2026-10-17T20:10:07.562Z",
+    "privateArtifact": "owner-deferred-final-audit.json",
+    "releaseManifestEntriesVerified": 1725,
+    "releaseContentDrift": false,
+    "treeDigest": "9bb9e9be6201004476beb09550127b6a0b65222681af729e78e8d5732358ab44",
+    "launchConfigurationAndDesktopShortcutCurrent": true,
+    "rolloutFinalPhase": "verified",
+    "rolloutLockAbsent": true,
+    "fullControlPreferenceUnchanged": true,
+    "archivedIncidentMarkerDigestUnchanged": true,
+    "retainedTestLogDigestsMatch": true,
+    "managedRunningQaSessions": 0,
+    "soleControlProcessUsesFinalRelease": true,
+    "ownValidationFoldersAndHTTPListenerAbsent": true
+  },
   "limits": [
-    "No actual owner Stop/Resume click cycle has been observed yet.",
+    "The owner deferred the actual installed Stop/Resume click cycle on October 17; it remains untested.",
     "Native stop/resume/recovery transactions executed only with disposable state.",
     "No reboot or real upstream provider outage test in this execution."
   ]
