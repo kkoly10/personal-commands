@@ -1,4 +1,4 @@
-param([string]$InstallRoot = "$env:LOCALAPPDATA\PersonalCommands\agent")
+param([string]$InstallRoot = "$env:USERPROFILE\PersonalCommands\agent")
 $ErrorActionPreference = 'Stop'
 $sourceRoot = Split-Path $PSScriptRoot -Parent
 if (-not (Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\connection.dpapi")) { throw 'Pair this computer first using pair-device.mjs.' }
@@ -20,7 +20,9 @@ $taskPrincipal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.Windows
 $taskSettings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
 Register-ScheduledTask -TaskName $taskName -Action $taskAction -Trigger $taskTrigger -Principal $taskPrincipal -Settings $taskSettings -Force | Out-Null
 Start-ScheduledTask -TaskName $taskName
-$shortcutPath = Join-Path ([Environment]::GetFolderPath('Programs')) 'Personal Commands.lnk'
+# Packaged desktop clients can virtualize AppData writes. Install into the
+# real user home and put the control shortcut on the shared Desktop instead.
+$shortcutPath = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Personal Commands.lnk'
 $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcutPath)
 $shortcut.TargetPath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
 $shortcut.Arguments = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + (Join-Path $InstallRoot 'scripts\device-control.ps1') + '"'
