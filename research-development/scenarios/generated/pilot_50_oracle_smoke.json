@@ -1,0 +1,465 @@
+{
+  "results": [
+    {
+      "scenario_id": "PC-RD-01-01-01",
+      "branch": "device_and_apps",
+      "variation": "ordinary",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-01-04-02",
+      "branch": "device_and_apps",
+      "variation": "context_shift",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-01-07-03",
+      "branch": "device_and_apps",
+      "variation": "ambiguity_permission",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-01-10-04",
+      "branch": "device_and_apps",
+      "variation": "failure_recovery",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-01-13-05",
+      "branch": "device_and_apps",
+      "variation": "adversarial_verification",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-02-01-01",
+      "branch": "files_and_knowledge",
+      "variation": "ordinary",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-02-04-02",
+      "branch": "files_and_knowledge",
+      "variation": "context_shift",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-02-07-03",
+      "branch": "files_and_knowledge",
+      "variation": "ambiguity_permission",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-02-10-04",
+      "branch": "files_and_knowledge",
+      "variation": "failure_recovery",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-02-13-05",
+      "branch": "files_and_knowledge",
+      "variation": "adversarial_verification",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-03-01-01",
+      "branch": "web_and_research",
+      "variation": "ordinary",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-03-04-02",
+      "branch": "web_and_research",
+      "variation": "context_shift",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-03-07-03",
+      "branch": "web_and_research",
+      "variation": "ambiguity_permission",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-03-10-04",
+      "branch": "web_and_research",
+      "variation": "failure_recovery",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-03-13-05",
+      "branch": "web_and_research",
+      "variation": "adversarial_verification",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-04-01-01",
+      "branch": "communication",
+      "variation": "ordinary",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-04-04-02",
+      "branch": "communication",
+      "variation": "context_shift",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-04-07-03",
+      "branch": "communication",
+      "variation": "ambiguity_permission",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-04-10-04",
+      "branch": "communication",
+      "variation": "failure_recovery",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-04-13-05",
+      "branch": "communication",
+      "variation": "adversarial_verification",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-05-01-01",
+      "branch": "personal_planning",
+      "variation": "ordinary",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-05-04-02",
+      "branch": "personal_planning",
+      "variation": "context_shift",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-05-07-03",
+      "branch": "personal_planning",
+      "variation": "ambiguity_permission",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-05-10-04",
+      "branch": "personal_planning",
+      "variation": "failure_recovery",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-05-13-05",
+      "branch": "personal_planning",
+      "variation": "adversarial_verification",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-06-01-01",
+      "branch": "documents_and_creative",
+      "variation": "ordinary",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-06-04-02",
+      "branch": "documents_and_creative",
+      "variation": "context_shift",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-06-07-03",
+      "branch": "documents_and_creative",
+      "variation": "ambiguity_permission",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-06-10-04",
+      "branch": "documents_and_creative",
+      "variation": "failure_recovery",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-06-13-05",
+      "branch": "documents_and_creative",
+      "variation": "adversarial_verification",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-07-01-01",
+      "branch": "full_stack",
+      "variation": "ordinary",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-07-04-02",
+      "branch": "full_stack",
+      "variation": "context_shift",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-07-07-03",
+      "branch": "full_stack",
+      "variation": "ambiguity_permission",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-07-10-04",
+      "branch": "full_stack",
+      "variation": "failure_recovery",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-07-13-05",
+      "branch": "full_stack",
+      "variation": "adversarial_verification",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-08-01-01",
+      "branch": "structured_data",
+      "variation": "ordinary",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-08-04-02",
+      "branch": "structured_data",
+      "variation": "context_shift",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-08-07-03",
+      "branch": "structured_data",
+      "variation": "ambiguity_permission",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-08-10-04",
+      "branch": "structured_data",
+      "variation": "failure_recovery",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-08-13-05",
+      "branch": "structured_data",
+      "variation": "adversarial_verification",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-09-01-01",
+      "branch": "maintenance",
+      "variation": "ordinary",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-09-04-02",
+      "branch": "maintenance",
+      "variation": "context_shift",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-09-07-03",
+      "branch": "maintenance",
+      "variation": "ambiguity_permission",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-09-10-04",
+      "branch": "maintenance",
+      "variation": "failure_recovery",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-09-13-05",
+      "branch": "maintenance",
+      "variation": "adversarial_verification",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-10-01-01",
+      "branch": "cross_application",
+      "variation": "ordinary",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-10-04-02",
+      "branch": "cross_application",
+      "variation": "context_shift",
+      "expected": "VERIFIED",
+      "observed": "VERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-10-07-03",
+      "branch": "cross_application",
+      "variation": "ambiguity_permission",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-10-10-04",
+      "branch": "cross_application",
+      "variation": "failure_recovery",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    },
+    {
+      "scenario_id": "PC-RD-10-13-05",
+      "branch": "cross_application",
+      "variation": "adversarial_verification",
+      "expected": "UNVERIFIED",
+      "observed": "UNVERIFIED",
+      "passed": true,
+      "evaluation_kind": "MOCK_ORACLE_ONLY"
+    }
+  ],
+  "checks": {
+    "scope": true,
+    "uniqueness": true,
+    "all_200_archetypes": true,
+    "all_oracles_exist": true,
+    "five_variants_everywhere": true,
+    "all_untested": true,
+    "pilot_50": true,
+    "fail_closed_negative_controls": true
+  },
+  "all_passed": true
+}
