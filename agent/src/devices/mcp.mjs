@@ -5,8 +5,10 @@ import * as z from 'zod/v4';
 import {hubRequest} from './transport.mjs';
 import {deviceError} from './hub.mjs';
 import {publicOutput} from '../output-boundary.mjs';
+import {startRuntimeCloudWorker} from './runtime-worker.mjs';
 
 export function registerDeviceTools(server,runtime,client,resultContent){
+  void startRuntimeCloudWorker(runtime);
   const localId='local-'+createHash('sha256').update(runtime.config.hostname??'local').digest('hex').slice(0,16);
   const guard=async()=>{await client.call('system.health',{});await runtime.assertAiMetadataAccess();};
   const config=async()=>{

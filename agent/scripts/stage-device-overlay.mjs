@@ -17,12 +17,13 @@ const previous=currentManagedInstallRoot(original.toString('utf8'),base,path.joi
 const originalRelease=await verifyRelease(previous);
 const release=path.join(base,'releases',commit);if(await fs.stat(release).catch(()=>null))fail('RELEASE_ALREADY_STAGED');
 await fs.cp(previous,release,{recursive:true,errorOnExist:true,force:false,verbatimSymlinks:true});
-await fs.cp(path.join(source,'src/devices'),path.join(release,'src/devices'),{recursive:true,errorOnExist:true,force:false});
+await fs.cp(path.join(source,'src/devices'),path.join(release,'src/devices'),{recursive:true,force:true});
 const mcpFile=path.join(release,'src/mcp-server.mjs');let mcp=await fs.readFile(mcpFile,'utf8');
-if(mcp.includes('registerDeviceTools'))fail('DEVICE_OVERLAY_ALREADY_PRESENT');
+if(!mcp.includes('registerDeviceTools')){
 if((mcp.match(/  return server;/g)??[]).length!==1)fail('MCP_OVERLAY_TARGET_CHANGED');
 mcp="import {registerDeviceTools} from './devices/mcp.mjs';\n"+mcp.replace('  return server;','  registerDeviceTools(server,runtime,client,resultContent);\n  return server;');
 await fs.writeFile(mcpFile,mcp);
+}
 await atomicPrivateWrite(path.join(release,'DEVICE-OVERLAY.json'),JSON.stringify({schemaVersion:1,baseInstalledSource:originalRelease.sourceCommit,baseTreeDigest:originalRelease.treeDigest,overlaySource:commit,changed:['src/mcp-server.mjs','src/devices/'],executorPreserved:true,at:new Date().toISOString()},null,2));
 const files=await inventory(release);
 await atomicPrivateWrite(path.join(release,'RELEASE.json'),JSON.stringify({schemaVersion:1,sourceCommit:commit,createdAt:new Date().toISOString(),treeDigest:sha256(JSON.stringify(files)),files},null,2));
