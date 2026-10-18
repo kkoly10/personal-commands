@@ -68,7 +68,7 @@ const mutated=[
   ['deleted oracle',()=>{let v=records.map(x=>({...x}));v[0].oracle_kind='';return v;}],
   ['lost permission statement',()=>{let v=records.map(x=>({...x}));v[0].invariant_permissions='';return v;}],
   ['silent duplicate scenario',()=>[...records,records[0]]],
-  ['missing variation family',()=>{let v=records.map(x=>({...x}));v[5].variation='ordinary';return v;}]
+  ['missing variation family',()=>{let v=records.map(x=>({...x}));v[6].variation='ordinary';return v;}]
 ];
 const control=[];
 for(const [name,mutate] of mutated){const verdict=audit(mutate());control.push({name,detected:!verdict.passed,errors:verdict.errors.slice(0,3)});}
