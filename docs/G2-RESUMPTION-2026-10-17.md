@@ -14,4 +14,13 @@ No managed process session was running at the initial check. FileVault is on. Th
 2. Obtain explicit permission to interrupt the Mac for a real restart after readiness checks. The owner must unlock FileVault/log in locally after restart. Then compare boot-session UUID, LaunchAgents, tunnel health, Full Control, and actual permitted tool execution. A process restart is not counted as a Mac reboot.
 3. Continue separately scoped transport/provider recovery and remaining FS-6/FS-8 qualification. Reuse the already accepted hosted app and protected Preview/cleanup evidence from the [latest G2/FS-9 report](G2-PREVIEW-QA-2026-10-17.md). Longitudinal daily use and the owner-deferred real Stop/Resume test remain separate.
 
-The two physical/restart questions are pending. No reboot, network interruption, extra AI session, cloud deployment or paid-resource action occurred during this readiness pass. G3's real ChatGPT/Claude trial approval is still separate and pending.
+The two physical/restart questions were pending at this readiness checkpoint. No reboot, network interruption, extra AI session, cloud deployment or paid-resource action occurred during this readiness pass. At that point G3's real ChatGPT/Claude trial approval was separate and pending.
+
+## Subsequent owner instruction and execution
+
+The owner authorized using ChatGPT and continuing G2, then confirmed being away
+from the Mac. The actual ChatGPT trial, controlled tunnel stall and lost-response
+replay passed in the [continuation report](G2-CHATGPT-RECOVERY-2026-10-17.md).
+No reboot was attempted; cellular confirmation and physical login remain
+pending. Actual distinct Claude authentication and physical human G3 acceptance
+are still separate open criteria.

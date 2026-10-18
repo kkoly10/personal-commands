@@ -2,7 +2,7 @@
 
 ## Result
 
-**Installed and working; G3 remains open for actual ChatGPT/Claude and physical human acceptance.** G2 remains owner-deferred. No new 100-task benchmark completion is claimed.
+**Installed and working; G3 remains open for actual separately authenticated ChatGPT/Claude concurrency and physical human acceptance.** G2 has since resumed. The subsequent real ChatGPT trial passed; see the [G2 continuation](G2-CHATGPT-RECOVERY-2026-10-17.md). No new 100-task benchmark completion is claimed.
 
 - Validated executable source and installed release: `c5928eb17540a58cd73ee80cdeed2e7610a427fe`.
 - Installed tree digest: `18bef4c120165cf7de4fdb31fe8b3c85ab0c4800f95e82a9f1af7cee97ad88c4`.
@@ -107,7 +107,7 @@ No main merge, business deployment, paid resource, production database mutation 
 
 ## Required to close G3
 
-1. **MULTI-05:** the required actual separately authenticated ChatGPT and Claude concurrency trial. Claude Code is already signed in, but the request for explicit permission to run another AI session remains unanswered. Loopback fixture names do not satisfy this criterion. The ChatGPT session must also be real; the current Codex connector alone does not establish that proof.
+1. **MULTI-05:** the required actual separately authenticated ChatGPT and Claude concurrency trial. The owner subsequently authorized ChatGPT, and a real website/connector session passed calculation/write/readback. Its transport is still `legacy-mcp`, shared with Codex; this is not distinct-provider concurrency proof. Claude was not started. Loopback fixture names do not satisfy the remaining criterion.
 2. **AUTO-02 / final no-AI acceptance:** the owner must physically open Personal routines, select Private Human, complete a deterministic email/download command, and hand control back. Automation must not impersonate this human action. Isolated role/privacy tests pass; physical acceptance remains pending.
 3. **AUTH-06 limitation:** ordinary payload binding and one-use tombstones are tested; full same-account rollback of all state is not claimed to be hardware resistant. This remains explicitly recorded under the existing Trusted Host product model, with no unrelated security architecture added.
 

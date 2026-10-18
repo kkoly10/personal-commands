@@ -24,7 +24,7 @@
       "title": "Original full-stack benchmark FS-0 through FS-9",
       "order": 2,
       "exit": "Revalidate local code/terminal/Git and disposable Vercel/Supabase/environment workflows under the intended owner profile; prove cleanup, correct targets and a complete flagship workflow.",
-      "currentExecutionPriority": "RESUMED_READINESS_VERIFIED_PHONE_AND_REBOOT_CONFIRMATION_PENDING",
+      "currentExecutionPriority": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_OWNER_AWAY_PHYSICAL_ACCEPTANCE_PENDING",
       "latest20261017": {
         "status": "OPEN_MEANINGFUL_PROGRESS",
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
@@ -86,20 +86,35 @@
       },
       "ownerDeferral": {
         "at": "2026-10-17T23:19:25.016Z",
-        "instruction": "Let\u2019s defer G2. and continue with other tasks",
+        "instruction": "Let’s defer G2. and continue with other tasks",
         "remainingChecksNotRun": true,
         "closure": false,
         "resumed": true,
         "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-        "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
+        "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
       },
       "latestResumption": {
         "status": "READINESS_PASS_PHYSICAL_CHECKS_PENDING",
         "report": "docs/G2-RESUMPTION-2026-10-17.md",
         "evidence": "docs/evidence/2026-10-17/g2-resumption-readiness.json",
-        "phoneCellular": "OWNER_CONFIRMATION_PENDING",
-        "actualRebootLogin": "EXPLICIT_RESTART_APPROVAL_PENDING",
-        "newAiTrialStarted": false
+        "phoneCellular": "WIFI_OFF_CONFIRMATION_PENDING",
+        "actualRebootLogin": "HELD_OWNER_CONFIRMED_AWAY_FROM_MAC",
+        "newAiTrialStarted": true
+      },
+      "latestChatGptRecovery": {
+        "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "realChatGptTrial": "PASS_FIVE_ACTUAL_CHECKS",
+        "actualDistinctProviders": false,
+        "controlledTunnelStall": "PASS_25_SECONDS",
+        "lostMcpResponseReplay": "PASS_NO_DUPLICATE_AND_PAYLOAD_CONFLICT_DENIED",
+        "sourceTests": 484,
+        "nativeIsolatedChecks": 17,
+        "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
+        "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
+        "parentG2": "OPEN"
       }
     },
     {
@@ -129,6 +144,13 @@
         "actualDifferentProviderIdentities": false,
         "physicalHumanPrivateAcceptance": false,
         "installedMcpToolCount": 115
+      },
+      "latestRealChatGptTrial": {
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "realChatGpt": true,
+        "distinctChatGptClaude": false,
+        "physicalHumanAcceptance": false
       }
     },
     {
@@ -263,7 +285,8 @@
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/G2-EXECUTION-2026-10-17.md",
         "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
-        "docs/evidence/2026-10-17/g2-tunnel-restart-recovery.json"
+        "docs/evidence/2026-10-17/g2-tunnel-restart-recovery.json",
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -285,6 +308,21 @@
         "deliberateLocalTunnelRestartRecovered": true,
         "realProviderWideOutage": "NOT_TESTED",
         "recoveryObservationSecondsUpperBound": 107.1
+      },
+      "latestChatGptRecovery": {
+        "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "realChatGptTrial": "PASS_FIVE_ACTUAL_CHECKS",
+        "actualDistinctProviders": false,
+        "controlledTunnelStall": "PASS_25_SECONDS",
+        "lostMcpResponseReplay": "PASS_NO_DUPLICATE_AND_PAYLOAD_CONFLICT_DENIED",
+        "sourceTests": 484,
+        "nativeIsolatedChecks": 17,
+        "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
+        "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
+        "parentG2": "OPEN"
       }
     },
     {
@@ -806,7 +844,8 @@
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
-        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -840,6 +879,21 @@
         "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
         "physicalPhoneRebootAndSoak": "OPEN",
         "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      },
+      "latestChatGptRecovery": {
+        "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "realChatGptTrial": "PASS_FIVE_ACTUAL_CHECKS",
+        "actualDistinctProviders": false,
+        "controlledTunnelStall": "PASS_25_SECONDS",
+        "lostMcpResponseReplay": "PASS_NO_DUPLICATE_AND_PAYLOAD_CONFLICT_DENIED",
+        "sourceTests": 484,
+        "nativeIsolatedChecks": 17,
+        "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
+        "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
+        "parentG2": "OPEN"
       }
     },
     {
@@ -945,7 +999,8 @@
         "docs/evidence/2026-10-16/terminal-functional-recovery.json",
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
-        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -994,6 +1049,21 @@
         "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
         "physicalPhoneRebootAndSoak": "OPEN",
         "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      },
+      "latestChatGptRecovery": {
+        "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "realChatGptTrial": "PASS_FIVE_ACTUAL_CHECKS",
+        "actualDistinctProviders": false,
+        "controlledTunnelStall": "PASS_25_SECONDS",
+        "lostMcpResponseReplay": "PASS_NO_DUPLICATE_AND_PAYLOAD_CONFLICT_DENIED",
+        "sourceTests": 484,
+        "nativeIsolatedChecks": 17,
+        "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
+        "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
+        "parentG2": "OPEN"
       }
     },
     {
@@ -1369,7 +1439,8 @@
         "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
         "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
-        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1456,6 +1527,21 @@
         "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
         "physicalPhoneRebootAndSoak": "OPEN",
         "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      },
+      "latestChatGptRecovery": {
+        "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "realChatGptTrial": "PASS_FIVE_ACTUAL_CHECKS",
+        "actualDistinctProviders": false,
+        "controlledTunnelStall": "PASS_25_SECONDS",
+        "lostMcpResponseReplay": "PASS_NO_DUPLICATE_AND_PAYLOAD_CONFLICT_DENIED",
+        "sourceTests": 484,
+        "nativeIsolatedChecks": 17,
+        "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
+        "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
+        "parentG2": "OPEN"
       }
     },
     {
@@ -1787,7 +1873,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
-        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1811,6 +1898,13 @@
         "actualDifferentProviderIdentities": false,
         "physicalHumanPrivateAcceptance": false,
         "installedMcpToolCount": 115
+      },
+      "latestRealChatGptTrial": {
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "realChatGpt": true,
+        "distinctChatGptClaude": false,
+        "reason": "Actual ChatGPT session shares legacy-mcp principal with Codex; Claude not run. Required two-provider concurrent acceptance remains unverified."
       }
     },
     {
@@ -2763,7 +2857,8 @@
         "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
         "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
-        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -2845,6 +2940,21 @@
         "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
         "physicalPhoneRebootAndSoak": "OPEN",
         "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      },
+      "latestChatGptRecovery": {
+        "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "realChatGptTrial": "PASS_FIVE_ACTUAL_CHECKS",
+        "actualDistinctProviders": false,
+        "controlledTunnelStall": "PASS_25_SECONDS",
+        "lostMcpResponseReplay": "PASS_NO_DUPLICATE_AND_PAYLOAD_CONFLICT_DENIED",
+        "sourceTests": 484,
+        "nativeIsolatedChecks": 17,
+        "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
+        "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
+        "parentG2": "OPEN"
       }
     },
     {

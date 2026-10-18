@@ -281,7 +281,13 @@
       "acceptance": "Per-client transport identity and revocation; scoped process/download ownership; process-group lifetime; durable checkpoint replay without repeating uncertain effects; first-party direct routines; actual separately authenticated clients and physical human acceptance where available",
       "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
       "latestEvidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
-      "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe"
+      "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+      "realChatGptFollowup": {
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "realChatGpt": true,
+        "distinctProviderAcceptance": false
+      }
     }
   ]
 }
