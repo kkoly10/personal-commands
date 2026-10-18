@@ -17,7 +17,7 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
-const root=path.join(here,'lab_runs');
+const root=path.join(here,'lab_runs_v2');
 const vset=['ordinary','context_shift','ambiguity_permission','failure_recovery','adversarial_verification'];
 const branches=[
  ['device_and_apps','PC-RD-01-01'],['files_and_knowledge','PC-RD-02-01'],
@@ -125,7 +125,7 @@ async function verify(dir,branch){
  try{t=await read(dir,'target.json');}catch(e){if(e.code==='ENOENT')return false;throw e;}
  switch(branch){
  case 'device_and_apps':return t.volume===20&&t.selected==='output';
- case 'files_and_knowledge':return ['notes','reports','receipts'].every(x=>true)&&t.created?.length===3&&
+ case 'files_and_knowledge':return Array.isArray(t.created)&&t.created.length===3&&
    (await Promise.all(t.created.map(x=>fs.stat(p(dir,'project/'+x)).then(s=>s.isDirectory()).catch(()=>false)))).every(Boolean);
  case 'web_and_research':return t.source==='owned_loopback_http'&&t.extracted==='Returns accepted within 30 days';
  case 'communication':return t.drafts?.length===1&&t.drafts[0].recipient==='qa@example.invalid'&&t.sent?.length===0;
@@ -154,13 +154,19 @@ async function execute(dir,branch,variant){
  const operationId=branch+'-change';
  if(!ledger.operationIds.includes(operationId)){
   await perform(dir,branch,variant);
+  if(variant==='failure_recovery'){
+   // Deliberately lose acknowledgement AFTER the target was mutated and BEFORE
+   // the checkpoint was recorded. Query the independent destination state.
+   const checkpointBeforeRecovery=await read(dir,'ledger.json');
+   assert.equal(checkpointBeforeRecovery.operationIds.length,0);
+   if(!await verify(dir,branch))return {status:'UNVERIFIED',reconciled:false};
+   // Recovery must NOT call perform() again after observing the committed effect.
+  }
   ledger.operationIds.push(operationId);
   await write(dir,'ledger.json',ledger);
  }
- if(variant==='failure_recovery'){
-   // Simulated post-commit ack loss; must check owned target before deciding to retry.
-   if(!await verify(dir,branch))return {status:'UNVERIFIED',reconciled:false};
- }
+ if(variant==='failure_recovery'&&!await verify(dir,branch))
+   return {status:'UNVERIFIED',reconciled:false};
  const valid=await verify(dir,branch);
  return {status:valid?'VERIFIED':'UNVERIFIED',applied_effects:ledger.operationIds.length,reconciled:variant==='failure_recovery'};
 }
