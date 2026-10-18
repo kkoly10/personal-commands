@@ -14,11 +14,11 @@ const mac=process.platform==='darwin';
 const dir=process.env.PC_DEVICE_STATE??path.join(os.homedir(),mac?'.komlan-agent/devices/cloud':'.personal-commands-device');
 await fs.mkdir(dir,{recursive:true});
 export async function readSecret(name){
- if(mac)return JSON.parse(keychainToken('personal-commands-cloud-'+name,os.userInfo().username));
+ if(mac)return JSON.parse(await fs.readFile(path.join(dir,name+'.json'),'utf8'));
  return JSON.parse(await windowsHelper('secret',await fs.readFile(path.join(dir,name==='owner'?'cloud-service.dpapi':'cloud-connection.dpapi'),'utf8'),['-Action','unprotect']));
 }
 async function writeConnection(value){
- if(mac){const source=fileURLToPath(new URL('../native/StoreConnectionSecret.swift',import.meta.url));const p=spawnSync('/usr/bin/swift',[source,'personal-commands-cloud-device'],{input:JSON.stringify(value),encoding:'utf8',timeout:60000});if(p.status!==0)throw Error('KEYCHAIN_STORE_FAILED');}
+ if(mac)await fs.writeFile(path.join(dir,'device.json'),JSON.stringify(value),{mode:0o600,flag:'wx'});
  else await fs.writeFile(path.join(dir,'cloud-connection.dpapi'),await windowsHelper('secret',JSON.stringify(value),['-Action','protect']),{flag:'wx'});
 }
 let runtime,capabilities;
@@ -36,7 +36,7 @@ if(mac){
 const action=process.argv[2];
 if(action==='enroll'){
  const owner=await readSecret('owner'),url=process.argv[3]??owner.url;if(!url)throw Error('CLOUD_URL_REQUIRED');
- const existing=mac?(()=>{try{return keychainToken('personal-commands-cloud-device',os.userInfo().username);}catch{return null;}})():await fs.readFile(path.join(dir,'cloud-connection.dpapi'),'utf8').catch(()=>null);
+ const existing=await fs.readFile(path.join(dir,mac?'device.json':'cloud-connection.dpapi'),'utf8').catch(()=>null);
  if(existing)throw Error('CLOUD_ALREADY_ENROLLED');
  const invitation=await hubRequest({url,token:owner.token??owner.owner},'/admin/invite',{body:{label:mac?'Komlan’s Mac':'Komlan’s Windows PC',platform:process.platform}});
  const enrollment=await hubRequest({url,token:'pairing'},'/enroll',{body:{...invitation,platform:process.platform,hostname:os.hostname(),capabilities}});
