@@ -301,9 +301,12 @@
         "MULTI-05"
       ],
       "displaces": [],
-      "status": "SOURCE_CANDIDATE_NATIVE_UI_BUILT_INSTALLED_ACCEPTANCE_PENDING",
+      "status": "INSTALLED_LIVE_PARTIAL_CHATGPT_SCENARIO_VERIFIED_PHYSICAL_HUMAN_PENDING",
       "acceptance": "Real ChatGPT task/replay and refreshed bindings; isolated adversarial scheduling/privacy/restart/ownership tests; immutable installed deterministic routine proof; truthful physical and provider deferrals",
-      "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md"
+      "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+      "latestEvidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+      "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "agentTests": 508
     }
   ]
 }

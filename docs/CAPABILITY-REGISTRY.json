@@ -793,20 +793,42 @@
   ],
   "limits": "Registry/template additions are checked automatically. Internal semantic changes still require serial human/agent review and a scope/status update.",
   "currentLiveQualification": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
-  "latestReleaseEvidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
-  "currentChatCallableOperational": 109,
-  "currentChatDiscoveryGaps": 0,
-  "latestRefreshEvidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+  "latestReleaseEvidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+  "latestRefreshEvidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
   "latestMessagesToolEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
-  "latestAcceptanceEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
-  "latestInstalledLiveSourceCommit": "55df73d15413e0633cd7beec63035cc072573247",
-  "latestFlagshipFS9Evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
-  "latestFlagshipFS9Status": "LIVE_PARTIAL_NO_PREVIEW",
+  "latestAcceptanceEvidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+  "latestInstalledLiveSourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+  "latestFlagshipFS9Evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+  "latestFlagshipFS9Status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OWNER_DEFERRED",
   "latestFS6FS8Evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
   "latestFS6FS8Qualification": {
     "status": "LIVE_PARTIAL_WITH_INSTALLED_GIT_GUARD",
     "source": "55df73d15413e0633cd7beec63035cc072573247",
     "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json"
   },
-  "pendingRoutineInstallation": true
+  "pendingRoutineInstallation": false,
+  "historicalChatCatalog": {
+    "operational": 109,
+    "discoveryGaps": 0,
+    "evidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
+  },
+  "installedCatalogCount": 122,
+  "currentCodexConversationCachedCatalogCount": 110,
+  "freshChatGptBindingVerification": {
+    "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+    "actuallyExecuted": [
+      "task.run",
+      "task.status",
+      "task.resume",
+      "workflow.run",
+      "routine.save",
+      "routine.list",
+      "routine.run",
+      "routine.history",
+      "routine.set_enabled",
+      "routine.remove"
+    ],
+    "routine.emit": "Verified through actual installed loopback MCP, not the ChatGPT trial",
+    "allCatalogToolsFunctionallyCertified": false
+  }
 }

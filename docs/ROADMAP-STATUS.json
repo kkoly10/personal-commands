@@ -86,7 +86,7 @@
       },
       "ownerDeferral": {
         "at": "2026-10-18T01:52:47.873Z",
-        "instruction": "Okay let’s defer G2 again I’m not at the mac.",
+        "instruction": "Okay let\u2019s defer G2 again I\u2019m not at the mac.",
         "reason": "Owner away from the Mac",
         "remainingChecksNotRun": true,
         "closure": false,
@@ -122,12 +122,12 @@
       "ownerDeferralHistory": [
         {
           "at": "2026-10-17T23:19:25.016Z",
-          "instruction": "Let’s defer G2. and continue with other tasks",
+          "instruction": "Let\u2019s defer G2. and continue with other tasks",
           "remainingChecksNotRun": true,
           "closure": false,
           "resumed": true,
           "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-          "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
+          "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
         }
       ]
     },
@@ -148,6 +148,34 @@
         "actualDifferentProviderIdentities": false
       },
       "latestRuntimeAcceptance": {
+        "status": "CHATGPT_TASKS_AND_WORKFLOW_PASS_PHYSICAL_HUMAN_PENDING_TWO_PROVIDER_OWNER_DEFERRED",
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+        "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+        "agentTests": 508,
+        "addedRegressions": 24,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 122
+      },
+      "latestRealChatGptTrial": {
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+        "realChatGpt": true,
+        "distinctChatGptClaude": false,
+        "physicalHumanAcceptance": false,
+        "taskReplay": true,
+        "workflowDownload": true,
+        "routineLifecycle": true,
+        "renderFailureRecoveredWithReadOnlyFollowup": true
+      },
+      "ownerProviderScope": {
+        "instruction": "Just do ChatGPT",
+        "claudeRequested": false,
+        "twoProviderAcceptance": "OWNER_DEFERRED_NOT_PASSED",
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md"
+      },
+      "previousRuntimeAcceptance": {
         "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
         "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
         "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
@@ -158,19 +186,6 @@
         "actualDifferentProviderIdentities": false,
         "physicalHumanPrivateAcceptance": false,
         "installedMcpToolCount": 115
-      },
-      "latestRealChatGptTrial": {
-        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
-        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
-        "realChatGpt": true,
-        "distinctChatGptClaude": false,
-        "physicalHumanAcceptance": false
-      },
-      "ownerProviderScope": {
-        "instruction": "Just do ChatGPT",
-        "claudeRequested": false,
-        "twoProviderAcceptance": "OWNER_DEFERRED_NOT_PASSED",
-        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md"
       }
     },
     {
@@ -178,7 +193,7 @@
       "title": "Original personal remote experience and remaining integrations",
       "order": 4,
       "exit": "Encrypted viewer, continuous capture, native input, PWA usability, human handback, recovery and remaining personal features are validated without an AI dependency.",
-      "currentExecutionPriority": "IMPLEMENT_SAVED_ROUTINES_AND_SCHEDULING_WITHOUT_G2"
+      "currentExecutionPriority": "SAVED_ROUTINES_INSTALLED_PARTIAL_PWA_REMOTE_AND_RECOVERY_SCOPE_REMAINS"
     },
     {
       "id": "G5",
@@ -1931,6 +1946,14 @@
         "criterion": "Actual separate ChatGPT/Claude concurrency",
         "passed": false,
         "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md"
+      },
+      "latestChatGptAcceptance": {
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+        "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+        "realChatGpt": true,
+        "physicalHumanAcceptance": false,
+        "distinctProviderAcceptance": "OWNER_DEFERRED_NOT_PASSED"
       }
     },
     {
@@ -1979,6 +2002,14 @@
         "actualDifferentProviderIdentities": false,
         "physicalHumanPrivateAcceptance": false,
         "installedMcpToolCount": 115
+      },
+      "latestChatGptAcceptance": {
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+        "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+        "realChatGpt": true,
+        "physicalHumanAcceptance": false,
+        "distinctProviderAcceptance": "OWNER_DEFERRED_NOT_PASSED"
       }
     },
     {
@@ -2117,6 +2148,14 @@
         "actualDifferentProviderIdentities": false,
         "physicalHumanPrivateAcceptance": false,
         "installedMcpToolCount": 115
+      },
+      "latestChatGptAcceptance": {
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+        "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+        "realChatGpt": true,
+        "physicalHumanAcceptance": false,
+        "distinctProviderAcceptance": "OWNER_DEFERRED_NOT_PASSED"
       }
     },
     {
@@ -2124,7 +2163,7 @@
       "title": "Schedules, events, conditions and saved routines",
       "gate": "G4",
       "implementation": "PARTIAL",
-      "verification": "BASELINE_TESTED",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [],
       "code": [
@@ -2134,11 +2173,12 @@
       ],
       "acceptance": "Build a local authenticated deterministic trigger runner, bounded job policies and durable queue; inference outage must not stop registered non-AI routines.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
-        "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md"
+        "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json"
       ],
-      "existingLiveEvidence": "No live completion claim.",
+      "existingLiveEvidence": "Actual installed manual, once, one-minute interval, file-change/condition and authenticated event checks; real ChatGPT saved routine lifecycle. Physical human UI, operational archive/reconciliation and broader soak remain open.",
       "architectureContracts": [
         "C1",
         "C4",
@@ -2146,7 +2186,21 @@
         "C6"
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
-      "currentExecutionPriority": "NATIVE_UI_BUILT_FULL_CANDIDATE_AND_INSTALLED_ACCEPTANCE_NEXT"
+      "currentExecutionPriority": "INSTALLED_LIVE_PARTIAL_HUMAN_UI_AND_LONG_RUN_ACCEPTANCE_PENDING",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json"
+      ],
+      "latestInstalledAcceptance": {
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+        "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+        "agentTests": 508,
+        "newTests": 24,
+        "nativeStopChecks": 17,
+        "scheduledBackgroundEffects": true,
+        "realChatGptLifecycle": true,
+        "physicalHumanUiAcceptance": false
+      }
     },
     {
       "id": "AUTO-04",
@@ -3170,20 +3224,21 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
-    "treeDigest": "2a5dc28e157218063079400f9e567e86a66ab098955d0e0e94c9f44cc6f9fe46",
+    "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+    "treeDigest": "5b210b5ba4305b10027536ee8f43ad1edad80836932c725f37ae4b2a0e2a58ce",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "INSTALLED_G3_WORKTREE_SLICE_VERIFIED_HUMAN_STOP_CHECK_DEFERRED",
-    "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
-    "sourceTestSuitePassing": 451
+    "installation": "INSTALLED_CHATGPT_TASKS_AND_SAVED_ROUTINES_VERIFIED_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+    "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+    "sourceTestSuitePassing": 508,
+    "installedMcpTools": 122
   },
   "currentQaWorktree": {
     "branch": "fix/operational-tool-hardening-20261016",
-    "status": "G3_WORKTREE_SLICE_INSTALLED_G2_DEFERRED_BY_OWNER",
-    "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
-    "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+    "status": "CHATGPT_ONLY_INSTALLED_ACCEPTANCE_PASSED_G2_OWNER_DEFERRED",
+    "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+    "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
     "sourceCommitAsOf": "Executable candidate; following documentary commit records installed acceptance"
   },
   "currentQualificationSnapshot": {
@@ -3196,8 +3251,6 @@
     "appPreconditionNotMet": 1,
     "clientDiscoveryGaps": 4,
     "note": "Historical 104 calls remain archived; additional later live tests are separately recorded and do not establish 95% complete-workflow reliability.",
-    "currentChatCallableOperationalTools": 109,
-    "currentChatMissingOperationalTools": 0,
     "latestOperationalPositiveTools": 85,
     "latestRefreshEvidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
     "latestTikTokAndMessagesEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
@@ -3300,9 +3353,26 @@
       "addedRegressions": 10,
       "installedConcurrentLoopbackMcp": true,
       "actualDifferentProviderIdentities": false
+    },
+    "historicalChatCatalog": {
+      "operational": 109,
+      "missing": 0,
+      "evidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
+    },
+    "latestChatGptRoutines": {
+      "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+      "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+      "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "installedCatalogCount": 122,
+      "realChatGptTaskReplay": true,
+      "realChatGptWorkflowDownload": true,
+      "realChatGptSavedRoutineLifecycle": true,
+      "all122ToolsFunctionallyCertified": false,
+      "initialResponseRenderFailureRecovered": true,
+      "fullGateClosed": false
     }
   },
-  "latestSerialAdversarialReview": "docs/evidence/2026-10-16/serial-adversarial-review.json",
+  "latestSerialAdversarialReview": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
   "latestCloudOperationalQualification": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
   "latestSupabaseBrowserSQL": {
     "date": "2026-10-17",
@@ -3425,5 +3495,15 @@
     "installedConcurrentLoopbackMcp": true,
     "actualDifferentProviderIdentities": false
   },
-  "currentStatusReport": "docs/PROJECT-STATUS.md"
+  "currentStatusReport": "docs/PROJECT-STATUS.md",
+  "previousInstalledReleaseCheckpoint": {
+    "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "treeDigest": "2a5dc28e157218063079400f9e567e86a66ab098955d0e0e94c9f44cc6f9fe46",
+    "mode": "full",
+    "ownerTrustActive": true,
+    "authorizationBasis": "local_user_consent",
+    "installation": "INSTALLED_G3_WORKTREE_SLICE_VERIFIED_HUMAN_STOP_CHECK_DEFERRED",
+    "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+    "sourceTestSuitePassing": 451
+  }
 }

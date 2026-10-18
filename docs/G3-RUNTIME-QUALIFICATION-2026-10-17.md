@@ -112,3 +112,15 @@ No main merge, business deployment, paid resource, production database mutation 
 3. **AUTH-06 limitation:** ordinary payload binding and one-use tombstones are tested; full same-account rollback of all state is not claimed to be hardware resistant. This remains explicitly recorded under the existing Trusted Host product model, with no unrelated security architecture added.
 
 G2 stays deferred. FS-9's preceding representative acceptance and the broader benchmark's open requirements are unchanged.
+
+## Later ChatGPT-only continuation
+
+The owner subsequently directed **“Just do ChatGPT.”** The separately
+authenticated two-provider criterion above is now owner-deferred, not passed.
+The actual ChatGPT task/status/resume and workflow download, plus saved routine
+lifecycle, were exercised after repairing stale connector metadata. A newer
+immutable release, 508-test candidate and installed background routine proof
+are documented in [the continuation report](G3-G4-CHATGPT-ROUTINES-2026-10-17.md).
+That report also preserves a ChatGPT response-rendering failure and its
+read-only recovery. Physical human acceptance is still pending; G2 was not
+resumed. This dated report's original c592 evidence remains historical.

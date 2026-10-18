@@ -4,65 +4,65 @@ Updated October 17, 2026 (America/New_York).
 
 ## Current position
 
-The personal Mac agent is installed and usable. Full Control and owner trust are
-enabled; the live emergency marker and abnormal hold are absent. Installed
-executable source is `c5928eb17540a58cd73ee80cdeed2e7610a427fe`.
-The latest engineering evidence was pushed in `05ef3d9` on
-`fix/operational-tool-hardening-20261016`. This status update follows that commit.
+The installed Mac agent is healthy, with Full Control and owner trust enabled,
+and no live emergency stop or abnormal hold. Executable source is
+`a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a`; the installed catalog contains 122
+tools. The development branch is `fix/operational-tool-hardening-20261016`.
+Following documentation commits record evidence without changing that release.
 
-**G2 is deferred again at the owner's request because the owner is away from the
-Mac. It is not complete.** Its checkpoint and completed evidence are retained.
-Do not resume its tests, restart the Mac or repeat the accepted hosted workflow
-until the owner resumes G2. This deferral does not disable normal agent use.
+The owner directed **“Just do ChatGPT.”** Real ChatGPT task replay, workflow
+download and saved-routine execution/removal passed. The former missing
+orchestration bindings were restored by refreshing connector metadata and
+starting a fresh conversation. Claude is no longer requested; its temporary
+client was revoked and Keychain item deleted. The two-provider criterion is
+deferred, not passed.
+
+**G2 remains owner-deferred.** No reboot, cellular trial or repeat of its
+accepted hosted workflow occurred. Its checkpoint remains available.
 
 ## Roadmap position
 
-| Area | Current position | What remains |
+| Area | Verified position | Remaining scope |
 | --- | --- | --- |
-| G0 / G1: integrated source and owner control | Current release installed; Full Control and repaired stop-state handling working | Broader gate acceptance remains open; physical owner controls are not certified by automated fixtures |
-| G2: full-stack qualification | **Owner-deferred.** FS-9 representative workflow accepted; real ChatGPT and controlled connection recovery passed | Actual reboot/login, confirmed cellular conditions and remaining FS-6/FS-8 scope |
-| G3: concurrency, durable tasks, personal routines | Runtime implemented and installed; distinct credential fixtures, ownership, checkpoints, browser and deterministic Mail/download checks passed | Actual separately authenticated ChatGPT/Claude concurrency and physical Personal routines/Private Human acceptance; disclosed AUTH-06 Trusted Host limitation |
-| G4: remote experience and integrations | Mixed partial implementation, scaffolds and unbuilt work | Saved routines/scheduling, phone/PWA experience, remote viewer/input/handback and remaining integrations |
-| G5: Personal Assistant 1.0 reliability | Controlled 100-task catalog: 99 first-attempt successes; all 100 completed over 101 attempts | Daily-use soak and full restart/device acceptance; not yet a 1.0 reliability certification |
-| G6 / G7 | Deferred | Commercialization and broader platform expansion follow demonstrated personal utility |
+| G0 / G1 | Current immutable release installed; Full Control and repaired stop handling maintained | Broader gate acceptance and physical owner controls |
+| G2 | Owner-deferred; FS-9 representative workflow previously accepted | Actual reboot/login, cellular conditions and remaining FS-6/FS-8 qualification |
+| G3 | Installed concurrency/ownership/checkpoint engine; actual ChatGPT task replay and deterministic download passed | Physical Personal routines/Private Human handback; two-provider check owner-deferred; AUTH-06 Trusted Host limitation |
+| G4 | Saved routines installed and partially live qualified: manual, once, interval, file condition/change and authenticated event | Physical human UI, archive/reconciliation/recovery, PWA, remote viewer/input and remaining integrations |
+| G5 | Controlled 100-task catalog: 99 first-attempt successes; 100 completed over 101 attempts | Real daily-use soak and full device/restart acceptance; no 1.0 reliability certification |
+| G6 / G7 | Deferred under personal-first priority | Commercialization and broader platform work |
 
-Gate names describe scope, not a completion percentage. The ledger tracks 61
-workstreams across eight gates and preserves 1,169 source requirement fragments.
-Only FS-9 has formal CLOSED status in the current workstream ledger; many other
-capabilities have installed partial acceptance. A passed unit suite is not used
-to close their unverified real-world criteria.
+The roadmap preserves 61 workstreams, eight gates and 1,169 source requirement
+fragments. FS-9's representative closure remains distinct from closing G2 or
+certifying general full-stack reliability.
 
-## Last completed verification
+## Latest completed verification
 
-- 484 source unit/integration tests passed; zero failed/cancelled/skipped.
-- 204 JavaScript modules and dependency pins checked.
-- Swift native stop fixture compiled; 17 isolated checks passed.
-- 115 tools discovered; final tunnel doctor passed 14 checks.
-- Real ChatGPT completed health, Node execution, file write and readback.
-- A 25-second pause of the actual tunnel recovered. A lost MCP response after a
-  committed append replayed without duplication; changed payload was refused.
-- Installed Control UI showed Full Control enabled, Running and Resume disabled.
+- Clean candidate: **508 tests passed**, zero failed/cancelled/skipped.
+- 206 JavaScript modules and exact dependency pins checked.
+- Both native Swift builds succeeded; 17 isolated stop checks passed.
+- Immutable staging/preflight and rollback-protected installed rollout passed.
+- Installed Control showed Full Control enabled, Running and Resume disabled.
+- Tunnel doctor passed all 14 checks.
+- Actual installed schedules/events/conditions and duplicate protection passed.
+- Real ChatGPT produced one task receipt and one saved-routine occurrence;
+  independent audit/file checks corroborated the provider's report.
+- All seven disposable routines were removed; no test schedule remains active.
 
-These are the latest verified results, not a claim that tests were rerun for
-this documentary deferral. No runtime source or installation changed here.
+ChatGPT's first completed response failed to render and its tab became
+unresponsive. Reopening the saved conversation and asking for a plain-text
+summary recovered the report without repeating effects. Its underlying
+website problem is unresolved; the agent stayed healthy. The existing Codex
+conversation's cached 110 bindings are distinct from the refreshed ChatGPT
+session and installed 122-tool catalog. Not every advertised tool was retested.
 
-## Documentation and evidence
+## Reports and preserved evidence
 
-- [Roadmap ledger](ROADMAP-STATUS.json): current per-workstream state, evidence and owner deferrals.
-- [Scope register](SCOPE-CHANGE-REGISTER.json): additions and acceptance records.
-- [G2 ChatGPT/recovery report](G2-CHATGPT-RECOVERY-2026-10-17.md) and [evidence](evidence/2026-10-17/g2-chatgpt-recovery-followup.json).
-- [G3 installed report](G3-RUNTIME-QUALIFICATION-2026-10-17.md) and [evidence](evidence/2026-10-17/g3-runtime-installed-acceptance.json).
-- [FS-9 accepted hosted workflow](G2-PREVIEW-QA-2026-10-17.md).
+- [Latest ChatGPT/routines report](G3-G4-CHATGPT-ROUTINES-2026-10-17.md) and [machine evidence](evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json).
+- [Roadmap ledger](ROADMAP-STATUS.json), [scope register](SCOPE-CHANGE-REGISTER.json), [capability catalog](CAPABILITY-REGISTRY.json).
+- [Earlier G3 installed report](G3-RUNTIME-QUALIFICATION-2026-10-17.md).
+- [Deferred G2 checkpoint](G2-RESUMPTION-2026-10-17.md) and [accepted FS-9 workflow](G2-PREVIEW-QA-2026-10-17.md).
 
-Older dated reports preserve intermediate failures and superseded checkpoints.
-Read this page and the latest fields in the ledger for current execution status.
-The unrelated untracked Mail evidence remains preserved and excluded from these
-documentation commits.
-
-## Recommended next work while the owner is away
-
-The next useful engineering slice is G4's saved routines and scheduling
-(`AUTO-03`), building on the installed deterministic Mail/download engine.
-That work can be developed and tested remotely. It has not started as part of
-this status request. G3's physical acceptance and the owner's deferred G2 tests
-remain saved separately.
+The unrelated untracked Mail evidence is preserved and excluded from commits.
+Private build logs, UI captures and test receipts remain in
+`~/Documents/PC-G4-Routines-QA-20261017`. No business deployment, production data
+change, paid resource or main merge was made in this continuation.
