@@ -17,7 +17,8 @@ export function prepareRoutine(request,now=Date.now()){
  prepareWorkflow({workflow:request.workflow,input:request.input,operationId:request.operationId});
  const trigger=request.trigger??{type:'manual'};
  strict(trigger,['type','at','everyMs','path','name']);
- const allowed={manual:['type'],once:['type','at'],interval:['type','everyMs'],'file.changed':['type','path'],event:['type','name']}[trigger.type];
+ const triggerFields={manual:['type'],once:['type','at'],interval:['type','everyMs'],'file.changed':['type','path'],event:['type','name']};
+ const allowed=Object.hasOwn(triggerFields,trigger.type)?triggerFields[trigger.type]:null;
  if(!allowed||Object.keys(trigger).some(k=>!allowed.includes(k)))fail('Unsupported trigger.');
  if(trigger.type==='once'&&(typeof trigger.at!=='string'||!Number.isFinite(Date.parse(trigger.at))||Date.parse(trigger.at)<now-60000))fail('Choose a future date for a one-time routine.');
  if(trigger.type==='interval'&&(!Number.isSafeInteger(trigger.everyMs)||trigger.everyMs<60000||trigger.everyMs>366*86400000))fail('Repeat interval must be at least one minute.');
@@ -77,7 +78,7 @@ export class RoutineStore{
  async tick(){if(this.closed||this.fault||this.ticking)return;const work=this._tick();this.ticking=work;try{await work;}finally{if(this.ticking===work)this.ticking=null;}}
  async _tick(){
   if(this.pollDownload)for(const run of [...this.state.runs].filter(x=>x.status==='submitted'&&x.result?.downloadId)){
-   const r=this.state.routines.find(x=>x.id===run.routineId);try{const job=await this.pollDownload(r.owner,run.result.downloadId);if(['completed','failed','cancelled','interrupted'].includes(job.status))await this._mutate(s=>{const x=s.runs.find(x=>x.id===run.id);x.status=job.status==='completed'?'completed':'failed';x.reason=job.status==='completed'?null:'DOWNLOAD_'+job.status.toUpperCase();x.result={...x.result,downloadStatus:job.status,bytesReceived:job.bytesReceived};});}catch(e){if(e.code==='CLIENT_REVOKED')await this._mutate(s=>{const x=s.runs.find(x=>x.id===run.id);x.status='failed';x.reason='CLIENT_REVOKED';});}
+   const r=this.state.routines.find(x=>x.id===run.routineId);try{const job=await this.pollDownload(r.owner,run.result.downloadId);if(['completed','failed','cancelled','interrupted'].includes(job.status))await this._mutate(s=>{const x=s.runs.find(x=>x.id===run.id);x.status=job.status==='completed'?'completed':'failed';x.reason=job.status==='completed'?null:'DOWNLOAD_'+job.status.toUpperCase();x.result={...x.result,downloadStatus:job.status,bytesReceived:job.bytesReceived};});}catch(e){if(e.code==='CLIENT_REVOKED')await this._mutate(s=>{const x=s.runs.find(x=>x.id===run.id);x.status='failed';x.reason='CLIENT_REVOKED';});else if(e.code==='DOWNLOAD_NOT_FOUND')await this._mutate(s=>{const x=s.runs.find(x=>x.id===run.id);x.status='uncertain';x.reason='DOWNLOAD_RECEIPT_UNAVAILABLE';const item=s.routines.find(x=>x.id===run.routineId);item.enabled=false;item.reason='RECONCILIATION_REQUIRED';});}
   }
   for(const snapshot of [...this.state.routines]){
    if(this.closed)break;if(!snapshot.enabled||snapshot.deleted||this._busy(this.state,snapshot))continue;
