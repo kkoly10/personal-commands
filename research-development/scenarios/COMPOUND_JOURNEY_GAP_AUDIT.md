@@ -1,5 +1,7 @@
 # Compound-journey gap audit — Excel-from-web and document-to-email
 
+> **2026-10-17 V2 UPDATE:** The complete Word-to-Sent journey and web-to-native-Excel-PivotTable journey have now been authored as [PC-E2E-016 and PC-E2E-036 in the independent research gold 50](../complete-requests/HUMAN_INTENTION_GOLD_50.md). **They have NOT been executed, verified against real app targets or shown to work in Personal Commands.** The findings below remain accurate about the original frozen v0.1 matrix, not the newer specification corpus.
+
 > **PERSONAL COMMANDS R&D / NON-AUTHORITATIVE / CANDIDATES NOT PRESENT IN V0.1'S 1,000 SCENARIOS.**  
 > Date: 2026-10-17. This is an audit of the actual 200-archetype catalog. It does not change the frozen research matrix, approved G roadmap, live integrations, or other agents' tasks. No real contacts, messages, payments, logins, or customer data are authorized.
 
