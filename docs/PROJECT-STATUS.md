@@ -51,8 +51,14 @@ certifying general full-stack reliability.
 ChatGPT's first completed response failed to render and its tab became
 unresponsive. A follow-up reproduced the failure in plain ChatGPT with no
 selected plugin or tool calls. A native cache-bypassing reload restored that
-control and the original reports without repeating effects. The underlying
-client/service cause remains unproven; the agent stayed healthy. See the
+control and the original reports without repeating effects. The follow-up
+completed an owner-approved site-data reset, but the response
+failure and a confirmed Statsig storage-quota exception recurred on a fresh
+page. The exact causal link remains unproven. A manual clean-Chrome-profile
+comparison is pending because browser policy denied extension-settings access.
+Five actual SDK wire regressions were added; the full source suite now passes
+513 tests and the source check covers 207 modules. Runtime behavior and the
+installed release remain unchanged; the agent stayed healthy. See the
 [rendering investigation](CHATGPT-RENDERING-INVESTIGATION-2026-10-17.md). The existing Codex
 conversation's cached 110 bindings are distinct from the refreshed ChatGPT
 session and installed 122-tool catalog. Not every advertised tool was retested.
@@ -68,3 +74,12 @@ The unrelated untracked Mail evidence is preserved and excluded from commits.
 Private build logs, UI captures and test receipts remain in
 `~/Documents/PC-G4-Routines-QA-20261017`. No business deployment, production data
 change, paid resource or main merge was made in this continuation.
+
+## Latest cleanup
+
+Authorized cache and diagnostic-tab cleanup reclaimed about 1.17 GB of Data-volume
+space; approximately 40.7 GB is available. The system reported 51% memory free
+afterward (42% before). Projects, installed packages, rollback releases and
+existing evidence were preserved. These observations do not establish the
+ChatGPT rendering failure's cause or close G2/G3. See the updated rendering
+investigation for the exact remaining clean-profile comparison.

@@ -5,9 +5,9 @@ import {publicOutput} from './output-boundary.mjs';
 
 export function resultContent(toolName, result) {
   result=publicOutput(result);
-  // The ChatGPT plugin bridge treats a nested content key as transport content.
-  // Keep the runtime's content field for existing internal callers, but expose
-  // plain UTF-8 reads as text at the MCP presentation boundary.
+  // Preserve the established UTF-8 presentation shape for existing clients.
+  // This compatibility normalization is not a demonstrated fix for ChatGPT's
+  // response-rendering failure; JSON fields inside TextContent remain data.
   if (toolName === 'filesystem.read' && result?.encoding === 'utf8' && typeof result.content === 'string') {
     const {content: body, ...metadata} = result;
     result = {...metadata, text: body};

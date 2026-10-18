@@ -188,11 +188,17 @@
         "installedMcpToolCount": 115
       },
       "clientRenderingInvestigation": {
-        "status": "REPRODUCED_WITHOUT_MCP_RECOVERED_WITH_HARD_RELOAD_INTERNAL_CAUSE_UNPROVEN",
+        "status": "OPEN_SITE_RESET_INSUFFICIENT_CLEAN_PROFILE_COMPARISON_PENDING",
         "report": "docs/CHATGPT-RENDERING-INVESTIGATION-2026-10-17.md",
-        "evidence": "docs/evidence/2026-10-17/chatgpt-response-rendering-investigation.json",
-        "runtimeSourceChanged": false,
-        "humanPrivateAcceptancePending": true
+        "evidence": "docs/evidence/2026-10-17/chatgpt-rendering-holistic-followup.json",
+        "runtimeSourceChanged": true,
+        "humanPrivateAcceptancePending": true,
+        "runtimeBehaviorChanged": false,
+        "newProtocolWireRegressionTests": 5,
+        "sourceTestsPassed": 513,
+        "siteDataResetCompleted": true,
+        "siteDataResetResolvedFailure": false,
+        "cleanProfileComparisonPending": true
       }
     },
     {

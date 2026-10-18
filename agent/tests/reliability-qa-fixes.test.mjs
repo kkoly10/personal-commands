@@ -7,7 +7,7 @@ import {createActionManifest} from '../src/authorization/action-manifest.mjs';
 import {evaluateAction} from '../src/authorization/decision-engine.mjs';
 import {tempConfig} from './helpers.mjs';
 
-test('MCP single UTF-8 file read uses text rather than transport-owned content key', () => {
+test('MCP single UTF-8 file read preserves the established text presentation', () => {
   const result=resultContent('filesystem.read',{path:'/tmp/fixture',encoding:'utf8',content:'hello from Mac',lineCount:1,truncated:false});
   assert.equal(result.length,1);
   assert.equal(result[0].type,'text');
