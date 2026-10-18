@@ -25,6 +25,9 @@ public static class PcWorkerJob {
   [DllImport("kernel32.dll")] public static extern bool CloseHandle(IntPtr handle);
 }
 '@
+$restartDelay = 1
+while ($true) {
+$startedAt = [DateTime]::UtcNow
 $jobHandle = [PcWorkerJob]::CreateJobObject([IntPtr]::Zero, $null)
 if ($jobHandle -eq [IntPtr]::Zero) { throw 'Device process job unavailable' }
 $childProcess = $null
@@ -51,4 +54,10 @@ try {
   [void][PcWorkerJob]::CloseHandle($jobHandle)
   if ($null -ne $childProcess) { $childProcess.Dispose() }
 }
-exit $workerExitCode
+if ($workerExitCode -eq 0) { exit 0 }
+# Recovery belongs to the launcher too: Task Scheduler restart behavior varies
+# for manually started tasks. The live parent retries a crashed worker itself.
+if (([DateTime]::UtcNow - $startedAt).TotalSeconds -gt 30) { $restartDelay = 1 }
+Start-Sleep -Seconds $restartDelay
+$restartDelay = [Math]::Min(30, $restartDelay * 2)
+}

@@ -335,7 +335,8 @@
         "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
         "docs/evidence/2026-10-17/g2-tunnel-restart-recovery.json",
         "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
-        "docs/MULTI-DEVICE-2026-10-18.md"
+        "docs/MULTI-DEVICE-2026-10-18.md",
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -378,6 +379,11 @@
         "status": "IMPLEMENTED_LIVE_ACCEPTANCE_PENDING",
         "report": "docs/MULTI-DEVICE-2026-10-18.md",
         "limits": "Mac hub must be online and privately reachable. No independent worldwide Windows connectivity or reboot claim."
+      },
+      "latestCommercialDeviceWork": {
+        "status": "IN_PROGRESS",
+        "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "ownerConstraint": "No new approval gates or security-product features"
       }
     },
     {
@@ -1713,7 +1719,8 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
-        "docs/MULTI-DEVICE-2026-10-18.md"
+        "docs/MULTI-DEVICE-2026-10-18.md",
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1749,6 +1756,11 @@
         "status": "IMPLEMENTED_LIVE_ACCEPTANCE_PENDING",
         "report": "docs/MULTI-DEVICE-2026-10-18.md",
         "limits": "Mac hub must be online and privately reachable. No independent worldwide Windows connectivity or reboot claim."
+      },
+      "latestCommercialDeviceWork": {
+        "status": "IN_PROGRESS",
+        "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "ownerConstraint": "No new approval gates or security-product features"
       }
     },
     {
@@ -2267,7 +2279,9 @@
       "acceptance": "Keep single-frame prototype; implement continuous memory-only capture, display/window selection, bounded queues and metadata without repeated shell screenshots.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -2277,7 +2291,12 @@
         "C6",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestCommercialDeviceWork": {
+        "status": "IN_PROGRESS",
+        "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "ownerConstraint": "No new approval gates or security-product features"
+      }
     },
     {
       "id": "REMOTE-02",
@@ -2894,7 +2913,8 @@
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
-        "docs/MULTI-DEVICE-2026-10-18.md"
+        "docs/MULTI-DEVICE-2026-10-18.md",
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2916,6 +2936,11 @@
         "status": "IMPLEMENTED_LIVE_ACCEPTANCE_PENDING",
         "report": "docs/MULTI-DEVICE-2026-10-18.md",
         "limits": "Mac hub must be online and privately reachable. No independent worldwide Windows connectivity or reboot claim."
+      },
+      "latestCommercialDeviceWork": {
+        "status": "IN_PROGRESS",
+        "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "ownerConstraint": "No new approval gates or security-product features"
       }
     },
     {

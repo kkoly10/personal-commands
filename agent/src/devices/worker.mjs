@@ -28,7 +28,7 @@ export class DeviceWorker {
     await this.status('connecting');
     while(!this.stopped){try{await this.once();}catch(error){
       this.failures++;await this.status('reconnecting',{reasonCode:error.code??'NETWORK_UNAVAILABLE'});
-      if(error.code==='DEVICE_AUTHENTICATION_REQUIRED'){await this.status('revoked_or_invalid');return;}
+      if(['DEVICE_AUTHENTICATION_REQUIRED','DEVICE_UNKNOWN_OR_REVOKED'].includes(error.code)){await this.status('revoked_or_invalid');return;}
       await delay(Math.min(30000,500*2**Math.min(this.failures,6))+Math.floor(Math.random()*500));
     }}
   }

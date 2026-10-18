@@ -322,6 +322,22 @@
       "status": "IMPLEMENTED_LIVE_ACCEPTANCE_PENDING",
       "acceptance": "Real two-computer routing, privacy/stop, certificate trust, one-use enrollment, revocation, offline and restart acceptance; independently reachable cross-network hosting remains explicit.",
       "report": "docs/MULTI-DEVICE-2026-10-18.md"
+    },
+    {
+      "id": "SCOPE-018",
+      "title": "Commercial-quality device connection and full Windows execution",
+      "origin": "Direct owner request 2026-10-18",
+      "reason": "Independent cloud connection, reliable adding/recovery, and specialized-agent Windows operation with Mac-equivalent practical breadth; no new approval or security-product work.",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "REMOTE-01",
+        "MULTI-01"
+      ],
+      "displaces": [],
+      "status": "IN_PROGRESS_LIVE_ACCEPTANCE_REQUIRED",
+      "acceptance": "Independent cloud-backed two-device routing, failure recovery and Windows native execution with serial adversarial and physical acceptance.",
+      "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md"
     }
   ]
 }

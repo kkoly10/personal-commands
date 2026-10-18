@@ -1,0 +1,38 @@
+import {createHash,timingSafeEqual} from 'node:crypto';
+import {ConnectionStore} from '../src/store.mjs';
+import {connectionMcpHandler} from '../src/mcp.mjs';
+const hash=x=>createHash('sha256').update(String(x)).digest();
+let store,mcp;
+async function json(req,max=3*1024*1024){
+ if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))throw Object.assign(Error('JSON required'),{code:'JSON_REQUIRED'});
+ if(req.body&&typeof req.body==='object'){if(Buffer.byteLength(JSON.stringify(req.body))>max)throw Object.assign(Error('Payload too large'),{code:'CONNECTION_PAYLOAD_TOO_LARGE'});return req.body;}
+ let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>max)throw Object.assign(Error('Payload too large'),{code:'CONNECTION_PAYLOAD_TOO_LARGE'});chunks.push(chunk);}return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+}
+export default async function handler(req,res){
+ const send=(status,value)=>{if(res.headersSent||res.destroyed)return;const data=JSON.stringify(value);if(Buffer.byteLength(data)>4*1024*1024){res.writeHead(413,{'content-type':'application/json'});res.end(JSON.stringify({error:{code:'CONNECTION_OUTPUT_TOO_LARGE'}}));return;}res.writeHead(status,{'content-type':'application/json','cache-control':'no-store'});res.end(data);};
+ const pathname=new URL(req.url,'https://connection.invalid').pathname;
+ try{
+  if(pathname==='/health')return send(200,{service:'Personal Commands Connection',protocolVersion:1});
+  if(!process.env.PC_DB_TRANSPORT||!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
+  store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT});
+  const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
+  const owner=!!token&&timingSafeEqual(hash(token),hash(process.env.PC_OWNER_TOKEN));
+  if(pathname==='/enroll'&&req.method==='POST')return send(200,await store.enroll(await json(req,65536)));
+  const match=pathname.match(/^\/devices\/([a-f0-9-]{36})\/(poll|result|announce)$/);
+  if(match){
+   const [,id,action]=match;if(!token)return send(401,{error:{code:'DEVICE_AUTHENTICATION_REQUIRED'}});
+   if(action==='poll'&&req.method==='GET')return send(200,{job:await store.poll(id,token,new URL(req.url,'https://connection.invalid').searchParams.get('session'))});
+   if(action==='result'&&req.method==='POST')return send(200,await store.complete(id,token,await json(req)));
+   if(action==='announce'&&req.method==='POST')return send(200,await store.announce(id,token,await json(req,65536)));
+  }
+  if(!owner)return send(401,{error:{code:'CONNECTION_OWNER_REQUIRED'}});
+  if(pathname==='/mcp'){
+   mcp??=connectionMcpHandler(store,{defaultDeviceId:process.env.PC_DEFAULT_DEVICE_ID,ownerToken:process.env.PC_OWNER_TOKEN});return await mcp(req,res);
+  }
+  if(pathname==='/admin/devices'&&req.method==='GET')return send(200,{devices:await store.list()});
+  if(pathname==='/admin/invite'&&req.method==='POST')return send(200,await store.invite(await json(req,65536)));
+  if(pathname==='/admin/revoke'&&req.method==='POST')return send(200,await store.revoke((await json(req,65536)).deviceId));
+  if(pathname==='/admin/call'&&req.method==='POST')return send(200,await store.call(await json(req,65536)));
+  send(404,{error:{code:'NOT_FOUND'}});
+ }catch(error){console.error(JSON.stringify({event:'connection_error',code:error.code??'CONNECTION_REQUEST_FAILED',route:pathname.replace(/[a-f0-9-]{36}/g,':device')}));send(400,{error:{code:error.code??'CONNECTION_REQUEST_FAILED'}});}
+}
