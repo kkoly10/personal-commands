@@ -135,6 +135,12 @@ These are examples of evaluation methodology, not directly comparable performanc
 7. **Does removing supervision mean removing control?** Preserve necessary judgment, inspectability, safe stops and real verification.
 8. **Will human pain be inferred from simulations?** Synthetic trials can measure state correctness and scripted interaction burden, not subjective relief or product-market fit.
 
+## Coverage audit after concrete user examples
+
+The owner asked about two plausible complete requests: website data to an Excel workbook with a **native PivotTable**, and finding a Word document, drafting an email, sending it to an identified recipient, and verifying Sent state.
+
+**These exact compound end-to-end journeys are NOT in the frozen 200 archetypes/1,000 variants.** Parts are present in several branches, which is not equivalent to proving correct composition. The human-readable inventory and additional candidate journeys are documented in [the scenario catalog](scenarios/HUMAN_READABLE_CATALOG.md) and [compound-journey gap audit](scenarios/COMPOUND_JOURNEY_GAP_AUDIT.md). Preserve the original versioned matrix for reproducibility; add compound journeys only as an explicit, reviewed future research update.
+
 ## Most important conclusion
 
 The tree is a **scope hypothesis about human digital outcomes**. It is not an architectural diagram to implement or a promise that every activity can be automated. Broad capability evaluation is compatible with a focused first market.
