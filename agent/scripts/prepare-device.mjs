@@ -1,0 +1,10 @@
+import {generateKeyPairSync} from 'node:crypto';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {windowsHelper} from '../src/platform/windows.mjs';
+const dir=process.env.PC_DEVICE_STATE??path.join(os.homedir(),'.personal-commands-device');await fs.mkdir(dir,{recursive:true});
+const {publicKey,privateKey}=generateKeyPairSync('rsa',{modulusLength:3072,publicKeyEncoding:{type:'spki',format:'pem'},privateKeyEncoding:{type:'pkcs8',format:'pem'}});
+const sealed=await windowsHelper('secret',privateKey,['-Action','protect']);
+await fs.writeFile(path.join(dir,'pairing-key.dpapi'),sealed,{flag:'wx'});
+await fs.writeFile(path.join(dir,'pairing-public.pem'),publicKey);console.log(publicKey);

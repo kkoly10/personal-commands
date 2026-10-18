@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import {DeviceHub} from '../src/devices/hub.mjs';
+import {createDeviceHubServer} from '../src/devices/hub-server.mjs';
+const dir=process.env.PC_DEVICE_HUB_STATE??path.join(os.homedir(),'.komlan-agent','devices');
+const cfg=JSON.parse(await fs.readFile(path.join(dir,'hub.json'),'utf8'));
+const hub=await new DeviceHub({stateDir:dir}).init();
+const server=createDeviceHubServer(hub,{key:await fs.readFile(path.join(dir,'hub.key')),cert:await fs.readFile(path.join(dir,'hub.crt')),adminToken:cfg.adminToken});
+server.listen(cfg.port??8791,cfg.host??'0.0.0.0',()=>console.log('Personal Commands device hub listening; TLS and pairing required.'));
+for(const sig of ['SIGTERM','SIGINT'])process.on(sig,()=>{hub.close();server.close(()=>process.exit(0));setTimeout(()=>process.exit(0),2000).unref();});

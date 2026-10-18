@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-17",
+  "asOf": "2026-10-18",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -307,6 +307,21 @@
       "latestEvidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
       "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
       "agentTests": 508
+    },
+    {
+      "id": "SCOPE-017",
+      "title": "Personal Windows enrollment and explicit multi-device routing",
+      "origin": "Direct owner request on 2026-10-18",
+      "reason": "Connect this Windows computer through Personal Commands alongside the Mac, with reliable reconnect and future device enrollment.",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ],
+      "displaces": [],
+      "status": "IMPLEMENTED_LIVE_ACCEPTANCE_PENDING",
+      "acceptance": "Real two-computer routing, privacy/stop, certificate trust, one-use enrollment, revocation, offline and restart acceptance; independently reachable cross-network hosting remains explicit.",
+      "report": "docs/MULTI-DEVICE-2026-10-18.md"
     }
   ]
 }

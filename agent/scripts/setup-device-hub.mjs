@@ -1,0 +1,15 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import {randomBytes} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+if(process.platform!=='darwin')throw Error('The current personal hub installer requires macOS.');
+const dir=path.join(os.homedir(),'.komlan-agent','devices');
+await fs.mkdir(dir,{recursive:true,mode:0o700});
+if(await fs.stat(path.join(dir,'hub.json')).catch(()=>null))throw Error('Hub already configured; existing credentials were preserved.');
+execFileSync('/usr/bin/openssl',['req','-x509','-newkey','rsa:3072','-sha256','-nodes','-days','365','-subj','/CN=personal-commands-hub','-keyout',path.join(dir,'hub.key'),'-out',path.join(dir,'hub.crt')],{stdio:'ignore'});
+await fs.chmod(path.join(dir,'hub.key'),0o600);
+const token=randomBytes(32).toString('base64url'),ca=await fs.readFile(path.join(dir,'hub.crt'),'utf8');
+await fs.writeFile(path.join(dir,'hub.json'),JSON.stringify({host:'0.0.0.0',port:8791,adminToken:token}),{mode:0o600,flag:'wx'});
+await fs.writeFile(path.join(dir,'gateway.json'),JSON.stringify({url:'https://127.0.0.1:8791',ca,token}),{mode:0o600,flag:'wx'});
+console.log('TLS device hub configured. No public router port was opened.');

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-17",
+  "asOf": "2026-10-18",
   "source": "Source catalog includes saved deterministic routines. Installed acceptance and actual ChatGPT bindings are recorded separately; do not infer live availability from this list.",
   "mcpTools": [
     {
@@ -770,6 +770,38 @@
       "name": "routine.emit",
       "workstreams": [
         "AUTO-03"
+      ]
+    },
+    {
+      "name": "devices.list",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ]
+    },
+    {
+      "name": "devices.select",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ]
+    },
+    {
+      "name": "devices.capabilities",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ]
+    },
+    {
+      "name": "devices.call",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
       ]
     }
   ],

@@ -86,7 +86,7 @@
       },
       "ownerDeferral": {
         "at": "2026-10-18T01:52:47.873Z",
-        "instruction": "Okay let\u2019s defer G2 again I\u2019m not at the mac.",
+        "instruction": "Okay let’s defer G2 again I’m not at the mac.",
         "reason": "Owner away from the Mac",
         "remainingChecksNotRun": true,
         "closure": false,
@@ -122,12 +122,12 @@
       "ownerDeferralHistory": [
         {
           "at": "2026-10-17T23:19:25.016Z",
-          "instruction": "Let\u2019s defer G2. and continue with other tasks",
+          "instruction": "Let’s defer G2. and continue with other tasks",
           "remainingChecksNotRun": true,
           "closure": false,
           "resumed": true,
           "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-          "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
+          "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
         }
       ]
     },
@@ -334,7 +334,8 @@
         "docs/G2-EXECUTION-2026-10-17.md",
         "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
         "docs/evidence/2026-10-17/g2-tunnel-restart-recovery.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/MULTI-DEVICE-2026-10-18.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -371,6 +372,12 @@
         "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
         "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
         "parentG2": "OPEN"
+      },
+      "latestDeviceExpansion": {
+        "date": "2026-10-18",
+        "status": "IMPLEMENTED_LIVE_ACCEPTANCE_PENDING",
+        "report": "docs/MULTI-DEVICE-2026-10-18.md",
+        "limits": "Mac hub must be online and privately reachable. No independent worldwide Windows connectivity or reboot claim."
       }
     },
     {
@@ -1705,7 +1712,8 @@
       "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
-        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "docs/MULTI-DEVICE-2026-10-18.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1735,6 +1743,12 @@
         "actualDifferentProviderIdentities": false,
         "physicalHumanPrivateAcceptance": false,
         "installedMcpToolCount": 115
+      },
+      "latestDeviceExpansion": {
+        "date": "2026-10-18",
+        "status": "IMPLEMENTED_LIVE_ACCEPTANCE_PENDING",
+        "report": "docs/MULTI-DEVICE-2026-10-18.md",
+        "limits": "Mac hub must be online and privately reachable. No independent worldwide Windows connectivity or reboot claim."
       }
     },
     {
@@ -2879,7 +2893,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/MULTI-DEVICE-2026-10-18.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2895,6 +2910,12 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "latestDeviceExpansion": {
+        "date": "2026-10-18",
+        "status": "IMPLEMENTED_LIVE_ACCEPTANCE_PENDING",
+        "report": "docs/MULTI-DEVICE-2026-10-18.md",
+        "limits": "Mac hub must be online and privately reachable. No independent worldwide Windows connectivity or reboot claim."
       }
     },
     {
