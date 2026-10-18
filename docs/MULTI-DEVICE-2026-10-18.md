@@ -43,9 +43,12 @@ support restart, logon startup, battery operation and single-instance behavior.
    and temporary pairing private key are removed after successful pairing.
 5. Run `agent/scripts/install-windows-device.ps1`. It creates a per-user,
    limited-privilege logon task, installs pinned dependencies into a version
-   directory, and adds Personal Commands to the Start menu. The control window
+   directory under the real user home, and adds Personal Commands to the Desktop. The control window
    shows connection state, Private mode and Reconnect. Existing version
    directories are preserved for rollback. No administrator password is needed.
+   AppData is deliberately avoided because MSIX file virtualization can hide
+   installed files from Task Scheduler. A native Windows job object closes only
+   the worker's process tree when its launcher stops or crashes.
 
 To revoke a device, use the authenticated, loopback-only `/admin/revoke` route
 with its exact ID. Revocation persists across hub restarts. It blocks new work

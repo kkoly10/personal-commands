@@ -8,7 +8,7 @@ import {publicOutput} from '../output-boundary.mjs';
 export class DeviceWorker {
   constructor({config,runtime,request=hubRequest,stateDir}){this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;}
   async status(status,extra={}){
-    await fs.writeFile(path.join(this.stateDir,'connection-status.json'),JSON.stringify({status,deviceId:this.config.deviceId,updatedAt:new Date().toISOString(),failures:this.failures,...extra}),{mode:0o600});
+    await fs.writeFile(path.join(this.stateDir,'connection-status.json'),JSON.stringify({status,deviceId:this.config.deviceId,processId:process.pid,updatedAt:new Date().toISOString(),failures:this.failures,...extra}),{mode:0o600});
   }
   async once(){
     const {job}=await this.request(this.config,`/devices/${this.config.deviceId}/poll?session=${this.session}`,{timeoutMs:30000});

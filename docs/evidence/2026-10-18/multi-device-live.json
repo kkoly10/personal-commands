@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-18",
+  "status": "LIVE_PARTIAL_PRIVATE_NETWORK",
+  "macInstalledComposition": {
+    "executorBase": "bbee8888cb43cb41eecf73aba9ecd12edd848e34",
+    "deviceOverlay": "02e12f603470e7d0a044d87aa74a7921d7a58e30",
+    "treeDigest": "c2416e267d0e79a4f4b3ce6a033fe2b4e03f34198249404b8919bb998c17eb3d",
+    "modePreserved": "full",
+    "rollbackReleasePreserved": true
+  },
+  "devices": [
+    {"id": "local-8af63e20d35560af", "label": "MacBook Air", "platform": "darwin", "hostname": "komlans-MacBook-Air.local"},
+    {"id": "3d2b9888-97f8-4e06-9549-f026556421db", "label": "Windows PC", "platform": "win32", "hostname": "DESKTOP-GK1O0VJ"}
+  ],
+  "verified": {
+    "realTlsEnrollment": true,
+    "dpapiCurrentUserCredential": true,
+    "macAndWindowsExplicitTargetCalls": true,
+    "windowsFileRoundTrip": true,
+    "windowsProcessExitZero": true,
+    "windowsRemoteScreen": {"width": 1920, "height": 1080, "imageReturnedViaMcp": true, "visuallyInspected": true},
+    "windowsPrivateHumanDenied": true,
+    "windowsScheduledTaskRunning": true,
+    "windowsTaskStopClosedWorker": true,
+    "windowsSyntheticJobClosedOwnedDescendant": true,
+    "stablePrivateHostnameTlsVerified": true,
+    "macCandidatePreflight": true,
+    "macOriginalFullControlPreserved": true,
+    "newDeviceToolsExposedByInstalledMcp": ["devices.list", "devices.select", "devices.capabilities", "devices.call"]
+  },
+  "testEvidence": {
+    "fullMacSuiteAfterNativeBuild": {"tests": 527, "pass": 527, "fail": 0, "skip": 0},
+    "focusedWindowsSuiteWithJobLifecycle": {"tests": 15, "pass": 15, "fail": 0, "skip": 0},
+    "initialFullWindowsSuite": {"tests": 523, "pass": 408, "fail": 105, "skip": 10, "note": "Existing Mac-specific test paths/platform assumptions. This is not a passing whole-suite Windows claim."}
+  },
+  "remainingAcceptance": ["Offline and restart follow-up recorded below after execution", "ChatGPT plugin tool discovery refresh", "Physical sign-in/reboot", "Cross-network and Mac-offline connectivity"],
+  "limitations": [
+    "Mac hub and its existing OpenAI tunnel must stay online; Windows must reach the Mac over the private network.",
+    "No separate always-on cloud relay or public router port was provisioned.",
+    "Windows shared tools plus screen capture are supported; native Mac-only UI/Mail/FaceTime/Keychain are unavailable.",
+    "Windows starts in Developer mode; unrestricted host shell was not silently enabled.",
+    "No claim of reboot or upstream OpenAI outage acceptance."
+  ]
+}

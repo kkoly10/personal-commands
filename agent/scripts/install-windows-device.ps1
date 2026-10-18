@@ -9,12 +9,9 @@ $nodePath = (Get-Command node.exe).Source
 Push-Location $InstallRoot
 try { & npm.cmd ci --ignore-scripts; if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' } } finally { Pop-Location }
 $taskName = 'Personal Commands Device'
-$launchPath = Join-Path $InstallRoot 'scripts\launch-device.ps1'
-$nodeLiteral = $nodePath.Replace("'", "''")
-$scriptLiteral = ('"' + (Join-Path $InstallRoot 'scripts\start-device.mjs') + '"').Replace("'", "''")
-$runner = "`$deviceProcess = Start-Process -FilePath '$nodeLiteral' -ArgumentList '$scriptLiteral' -WindowStyle Hidden -Wait -PassThru`r`nexit `$deviceProcess.ExitCode`r`n"
-[IO.File]::WriteAllText($launchPath, $runner)
-$taskAction = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Argument ('-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $launchPath + '"')
+$launchPath = Join-Path $InstallRoot 'native\windows\launch-device.ps1'
+$taskArguments = '-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $launchPath + '" -NodePath "' + $nodePath + '" -WorkerPath "' + (Join-Path $InstallRoot 'scripts\start-device.mjs') + '"'
+$taskAction = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Argument $taskArguments
 $taskTrigger = New-ScheduledTaskTrigger -AtLogOn -User ([Security.Principal.WindowsIdentity]::GetCurrent().Name)
 $taskPrincipal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
 $taskSettings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
