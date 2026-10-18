@@ -34,6 +34,11 @@ export function createClientHttpHandler(runtime){
     if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});
     return send(200,await entry.client.workflow(await readJson(req)));
    }
+   if(pathname==='/personal/routines'&&req.method==='POST'){
+    if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});
+    const body=await readJson(req);if(!body||Object.keys(body).some(x=>!['action','args'].includes(x)))throw Object.assign(Error('Invalid routine action.'),{code:'INVALID_ARGUMENT'});
+    return send(200,await entry.client.routine(body.action,body.args??{}));
+   }
    if(pathname==='/personal/download-status'&&req.method==='GET'){
     if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});
     return send(200,await entry.client.call('download.status',{id:new URL(req.url,'http://localhost').searchParams.get('id')}));

@@ -136,7 +136,7 @@
       "title": "Safe concurrency and AI-independent personal workflows",
       "order": 3,
       "exit": "Authenticated actual clients, task/process-lifetime leases, durable jobs, human-vs-AI routing and no-AI workflow execution pass real integration tests. Minimum collision guards precede any concurrent live use.",
-      "currentExecutionPriority": "FINAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+      "currentExecutionPriority": "CHATGPT_ONLY_ACTUAL_BINDINGS_REPAIRED_HUMAN_ACCEPTANCE_PENDING",
       "latestWorktreeAcceptance": {
         "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
         "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
@@ -165,6 +165,12 @@
         "realChatGpt": true,
         "distinctChatGptClaude": false,
         "physicalHumanAcceptance": false
+      },
+      "ownerProviderScope": {
+        "instruction": "Just do ChatGPT",
+        "claudeRequested": false,
+        "twoProviderAcceptance": "OWNER_DEFERRED_NOT_PASSED",
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md"
       }
     },
     {
@@ -172,7 +178,7 @@
       "title": "Original personal remote experience and remaining integrations",
       "order": 4,
       "exit": "Encrypted viewer, continuous capture, native input, PWA usability, human handback, recovery and remaining personal features are validated without an AI dependency.",
-      "currentExecutionPriority": "DEFER_PHONE_APPROVAL_FEATURE_BUILD_UNTIL_COMMAND_QUALITY"
+      "currentExecutionPriority": "IMPLEMENT_SAVED_ROUTINES_AND_SCHEDULING_WITHOUT_G2"
     },
     {
       "id": "G5",
@@ -1919,6 +1925,12 @@
         "realChatGpt": true,
         "distinctChatGptClaude": false,
         "reason": "Actual ChatGPT session shares legacy-mcp principal with Codex; Claude not run. Required two-provider concurrent acceptance remains unverified."
+      },
+      "ownerDeferral": {
+        "instruction": "Just do ChatGPT",
+        "criterion": "Actual separate ChatGPT/Claude concurrency",
+        "passed": false,
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md"
       }
     },
     {
@@ -2111,17 +2123,21 @@
       "id": "AUTO-03",
       "title": "Schedules, events, conditions and saved routines",
       "gate": "G4",
-      "implementation": "UNBUILT",
-      "verification": "NOT_VERIFIED",
+      "implementation": "PARTIAL",
+      "verification": "BASELINE_TESTED",
       "origin": "original",
       "findings": [],
       "code": [
-        "multi:MASTER_PRODUCT_PLAN.md"
+        "multi:MASTER_PRODUCT_PLAN.md",
+        "review:agent/src/workflows/routine-store.mjs",
+        "review:agent/tests/routines.test.mjs"
       ],
       "acceptance": "Build a local authenticated deterministic trigger runner, bounded job policies and durable queue; inference outage must not stop registered non-AI routines.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -2129,7 +2145,8 @@
         "C5",
         "C6"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "currentExecutionPriority": "NATIVE_UI_BUILT_FULL_CANDIDATE_AND_INSTALLED_ACCEPTANCE_NEXT"
     },
     {
       "id": "AUTO-04",

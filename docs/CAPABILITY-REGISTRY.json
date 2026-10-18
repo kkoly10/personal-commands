@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-16",
-  "source": "109 operational callable MCP tools + metadata endpoint. Mac installed source 55df73d15413e0633cd7beec63035cc072573247 verified in existing Full Control; G2 FS6/FS8 partial and full 100-task benchmark still open.",
+  "asOf": "2026-10-17",
+  "source": "Source catalog includes saved deterministic routines. Installed acceptance and actual ChatGPT bindings are recorded separately; do not infer live availability from this list.",
   "mcpTools": [
     {
       "name": "agent.capabilities",
@@ -729,6 +729,48 @@
         "AUTO-01",
         "AUTO-02"
       ]
+    },
+    {
+      "name": "routine.save",
+      "workstreams": [
+        "AUTO-03"
+      ]
+    },
+    {
+      "name": "routine.list",
+      "workstreams": [
+        "AUTO-03"
+      ]
+    },
+    {
+      "name": "routine.history",
+      "workstreams": [
+        "AUTO-03"
+      ]
+    },
+    {
+      "name": "routine.run",
+      "workstreams": [
+        "AUTO-03"
+      ]
+    },
+    {
+      "name": "routine.set_enabled",
+      "workstreams": [
+        "AUTO-03"
+      ]
+    },
+    {
+      "name": "routine.remove",
+      "workstreams": [
+        "AUTO-03"
+      ]
+    },
+    {
+      "name": "routine.emit",
+      "workstreams": [
+        "AUTO-03"
+      ]
     }
   ],
   "deterministicWorkflows": [
@@ -765,5 +807,6 @@
     "status": "LIVE_PARTIAL_WITH_INSTALLED_GIT_GUARD",
     "source": "55df73d15413e0633cd7beec63035cc072573247",
     "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json"
-  }
+  },
+  "pendingRoutineInstallation": true
 }

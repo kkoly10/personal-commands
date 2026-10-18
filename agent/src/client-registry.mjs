@@ -39,4 +39,9 @@ export class ClientRegistry {
   const assertActive=()=>{const current=this.read().clients.find(x=>x.clientId===p.clientId);if(!current||current.revoked||current.generation!==p.generation||current.digest!==p.digest)throw denied();};
   return {...p,verified:true,assertActive};
  }
+ // Trusted scheduler recovery only; HTTP/MCP inputs cannot select this owner.
+ restoreSavedOwner(owner){
+  const check=()=>{const p=this.read().clients.find(x=>x.clientId===owner.clientId&&!x.revoked);if(!p||p.kind!==owner.kind||p.generation!==owner.generation)throw denied();return p;};
+  const p=check();return {...p,verified:true,assertActive:()=>{check();}};
+ }
 }

@@ -288,6 +288,22 @@
         "realChatGpt": true,
         "distinctProviderAcceptance": false
       }
+    },
+    {
+      "id": "SCOPE-016",
+      "title": "ChatGPT orchestration binding repair and saved deterministic routines",
+      "origin": "Owner requested all remaining work except G2, then ChatGPT only",
+      "reason": "Make installed durable tasks callable and add useful no-AI schedules/events/conditions using existing policy and authentication",
+      "workstreams": [
+        "JOBS-01",
+        "AUTO-03",
+        "AUTO-02",
+        "MULTI-05"
+      ],
+      "displaces": [],
+      "status": "SOURCE_CANDIDATE_NATIVE_UI_BUILT_INSTALLED_ACCEPTANCE_PENDING",
+      "acceptance": "Real ChatGPT task/replay and refreshed bindings; isolated adversarial scheduling/privacy/restart/ownership tests; immutable installed deterministic routine proof; truthful physical and provider deferrals",
+      "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md"
     }
   ]
 }

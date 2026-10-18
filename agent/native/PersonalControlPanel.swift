@@ -21,6 +21,10 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
     private var routinesWindow: NSWindow?
     private var routineStatus: NSTextField?
     private var lastDownloadID: String?
+    private var savedRoutinesWindow:NSWindow?
+    private var savedRoutineMenu:NSPopUpButton?
+    private var savedRoutineStatus:NSTextField?
+    private var savedRoutineItems=[[String:Any]]()
 
     private enum EmergencyState: Equatable {
         case normal, stoppedByLocalUI, orphanedValidation, unrecognized, unavailable
@@ -226,7 +230,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
     }
     @objc private func routinesClicked() {
         if let w=routinesWindow {w.makeKeyAndOrderFront(nil);refreshRoutines();return}
-        let w=NSWindow(contentRect:NSRect(x:0,y:0,width:570,height:360),styleMask:[.titled,.closable],backing:.buffered,defer:false)
+        let w=NSWindow(contentRect:NSRect(x:0,y:0,width:570,height:490),styleMask:[.titled,.closable],backing:.buffered,defer:false)
         w.title="Personal Commands — Personal routines";w.isReleasedWhenClosed=false;w.center();routinesWindow=w
         let title=NSTextField(labelWithString:"Personal routines")
         title.font = .systemFont(ofSize:23,weight:.semibold)
@@ -237,7 +241,10 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         let enter=NSButton(title:"Enter Private Human",target:self,action:#selector(routinePrivateClicked))
         let leave=NSButton(title:"Allow AI tools again",target:self,action:#selector(routineHandbackClicked))
         let refresh=NSButton(title:"Refresh status",target:self,action:#selector(refreshRoutines))
-        let stack=NSStackView(views:[title,note,state,mail,download,enter,leave,refresh]);stack.orientation = .vertical;stack.alignment = .leading;stack.spacing=12;stack.translatesAutoresizingMaskIntoConstraints=false
+        let saveMail=NSButton(title:"Save email routine…",target:self,action:#selector(saveEmailRoutine))
+        let saveDownload=NSButton(title:"Save download routine…",target:self,action:#selector(saveDownloadRoutine))
+        let saved=NSButton(title:"Saved routines and schedules…",target:self,action:#selector(showSavedRoutines))
+        let stack=NSStackView(views:[title,note,state,mail,download,saveMail,saveDownload,saved,enter,leave,refresh]);stack.orientation = .vertical;stack.alignment = .leading;stack.spacing=12;stack.translatesAutoresizingMaskIntoConstraints=false
         w.contentView?.addSubview(stack)
         NSLayoutConstraint.activate([stack.topAnchor.constraint(equalTo:w.contentView!.topAnchor,constant:22),stack.leadingAnchor.constraint(equalTo:w.contentView!.leadingAnchor,constant:24),stack.trailingAnchor.constraint(equalTo:w.contentView!.trailingAnchor,constant:-24)])
         w.makeKeyAndOrderFront(nil);refreshRoutines()
@@ -278,6 +285,73 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
             else {self?.routineStatus?.stringValue="Mail accepted the send request. Check Sent and the recipient inbox. Reference: "+operationId}
         }
     }
+    private func saveRoutine(_ workflow:String,input:[String:Any]) {
+        guard let details=routineForm("Name this routine",fields:[("Name","Morning download"),("Run only when this file exists (optional)","/Users/…/ready.txt")],submit:"Next") else {return}
+        let alert=NSAlert();alert.messageText="When should it run?";alert.addButton(withTitle:"Continue");alert.addButton(withTitle:"Cancel")
+        let menu=NSPopUpButton(frame:NSRect(x:0,y:0,width:350,height:28));menu.addItems(withTitles:["Only when I run it","Once at a chosen time","Repeat every few minutes","When a file changes","When a named event arrives"]);alert.accessoryView=menu
+        guard alert.runModal() == .alertFirstButtonReturn else {return}
+        var trigger:[String:Any]=["type":"manual"]
+        switch menu.indexOfSelectedItem {
+        case 1:
+            let date=NSDatePicker(frame:NSRect(x:0,y:0,width:350,height:28));date.datePickerStyle = .textFieldAndStepper;date.datePickerElements=[.yearMonthDay,.hourMinuteSecond];date.dateValue=Date().addingTimeInterval(300)
+            let a=NSAlert();a.messageText="Choose the run date and time";a.addButton(withTitle:"Save");a.addButton(withTitle:"Cancel");a.accessoryView=date
+            guard a.runModal() == .alertFirstButtonReturn else {return};trigger=["type":"once","at":ISO8601DateFormatter().string(from:date.dateValue)]
+        case 2:
+            guard let f=routineForm("Repeat routine",fields:[("Minutes between runs","60")],submit:"Save"),let minutes=Double(f[0]),minutes.isFinite,minutes>=1,minutes<=527040,minutes*60000==floor(minutes*60000) else {return};trigger=["type":"interval","everyMs":Int(minutes*60000)]
+        case 3:
+            guard let f=routineForm("Watch a file",fields:[("File to watch","/Users/…/source.txt")],submit:"Save") else {return};trigger=["type":"file.changed","path":f[0]]
+        case 4:
+            guard let f=routineForm("Named event",fields:[("Event name","report.ready")],submit:"Save") else {return};trigger=["type":"event","name":f[0]]
+        default:break
+        }
+        var args:[String:Any]=["operationId":UUID().uuidString,"name":details[0],"workflow":workflow,"input":input,"trigger":trigger]
+        if !details[1].isEmpty {args["condition"]=["type":"file.exists","path":details[1]]}
+        routineRequest("routines",payload:["action":"save","args":args]){[weak self] object,error in
+            self?.routineStatus?.stringValue=error ?? ("Saved routine: "+(object?["name"] as? String ?? "Routine"))
+        }
+    }
+    @objc private func saveEmailRoutine(){
+        guard let f=routineForm("Email for a saved routine",fields:[("From (optional configured account)","you@icloud.com"),("To","name@example.com"),("Subject","Subject"),("Message","Message"),("Attachment (optional absolute path)","/Users/…/file.pdf")],submit:"Next") else {return}
+        var input:[String:Any]=["to":f[1],"subject":f[2],"body":f[3],"attachments":f[4].isEmpty ? [] : [f[4]]];if !f[0].isEmpty {input["from"]=f[0]};saveRoutine("email.send",input:input)
+    }
+    @objc private func saveDownloadRoutine(){
+        guard let f=routineForm("Download for a saved routine",fields:[("HTTPS URL","https://…"),("Save to absolute path","/Users/…/Downloads/file"),("SHA-256 (optional)","64 hexadecimal characters")],submit:"Next") else {return}
+        var input:[String:Any]=["url":f[0],"destination":f[1]];if !f[2].isEmpty {input["expectedSha256"]=f[2]};saveRoutine("download.https",input:input)
+    }
+    @objc private func showSavedRoutines(){
+        if let w=savedRoutinesWindow {w.makeKeyAndOrderFront(nil);refreshSavedRoutines();return}
+        let w=NSWindow(contentRect:NSRect(x:0,y:0,width:590,height:360),styleMask:[.titled,.closable],backing:.buffered,defer:false);w.title="Personal Commands — Saved routines";w.isReleasedWhenClosed=false;w.center();savedRoutinesWindow=w
+        let title=NSTextField(labelWithString:"Saved routines and schedules");title.font = .systemFont(ofSize:22,weight:.semibold)
+        let note=NSTextField(wrappingLabelWithString:"These are your local human routines. Connected AI clients manage their own routines. Pausing cancels queued work; an action already submitted may still complete.")
+        let menu=NSPopUpButton(frame:.zero);menu.target=self;menu.action=#selector(savedRoutineSelected);menu.widthAnchor.constraint(equalToConstant:530).isActive=true;savedRoutineMenu=menu
+        let state=NSTextField(wrappingLabelWithString:"Reading saved routines…");savedRoutineStatus=state
+        let row=NSStackView(views:[NSButton(title:"Run now",target:self,action:#selector(runSavedRoutine)),NSButton(title:"Pause",target:self,action:#selector(pauseSavedRoutine)),NSButton(title:"Enable",target:self,action:#selector(enableSavedRoutine))]);row.spacing=10
+        let second=NSStackView(views:[NSButton(title:"Recent runs",target:self,action:#selector(savedRoutineHistory)),NSButton(title:"Remove",target:self,action:#selector(removeSavedRoutine)),NSButton(title:"Refresh",target:self,action:#selector(refreshSavedRoutines))]);second.spacing=10
+        let stack=NSStackView(views:[title,note,menu,state,row,second]);stack.orientation = .vertical;stack.alignment = .leading;stack.spacing=14;stack.translatesAutoresizingMaskIntoConstraints=false;w.contentView?.addSubview(stack)
+        NSLayoutConstraint.activate([stack.topAnchor.constraint(equalTo:w.contentView!.topAnchor,constant:22),stack.leadingAnchor.constraint(equalTo:w.contentView!.leadingAnchor,constant:24),stack.trailingAnchor.constraint(equalTo:w.contentView!.trailingAnchor,constant:-24)])
+        w.makeKeyAndOrderFront(nil);refreshSavedRoutines()
+    }
+    @objc private func refreshSavedRoutines(){routineRequest("routines",payload:["action":"list","args":[:]]){[weak self] object,error in
+        guard let self=self else {return};if let error=error {self.savedRoutineStatus?.stringValue=error;return}
+        self.savedRoutineItems=object?["routines"] as? [[String:Any]] ?? [];self.savedRoutineMenu?.removeAllItems()
+        for item in self.savedRoutineItems {self.savedRoutineMenu?.addItem(withTitle:(item["name"] as? String ?? "Routine")+((item["enabled"] as? Bool == true) ? " — Enabled" : " — Paused"))}
+        if let fault=object?["fault"] as? String {self.savedRoutineStatus?.stringValue=fault}else{self.savedRoutineSelected()}
+    }}
+    private func selectedSavedRoutine()->[String:Any]? {let i=savedRoutineMenu?.indexOfSelectedItem ?? -1;return i>=0 && i<savedRoutineItems.count ? savedRoutineItems[i] : nil}
+    @objc private func savedRoutineSelected(){guard let item=selectedSavedRoutine() else {savedRoutineStatus?.stringValue="No saved human routines yet.";return};let next=item["nextAt"] as? String ?? "Manual, event or file trigger";savedRoutineStatus?.stringValue="Next: "+next+"\n"+(item["reason"] as? String ?? "Ready")}
+    private func savedRoutineAction(_ action:String,extra:[String:Any]=[:]){guard let item=selectedSavedRoutine(),let id=item["id"] as? String else {return};var args=extra;args["id"]=id
+        routineRequest("routines",payload:["action":action,"args":args]){[weak self] object,error in
+            if let error=error {self?.savedRoutineStatus?.stringValue=error;return}
+            if action=="history" {let runs=object?["runs"] as? [[String:Any]] ?? [];let text=runs.suffix(10).map{($0["createdAt"] as? String ?? "")+" — "+($0["status"] as? String ?? "unknown")+" "+($0["reason"] as? String ?? "")}.joined(separator:"\n");let a=NSAlert();a.messageText="Recent runs";a.informativeText=text.isEmpty ? "No runs yet." : text;a.addButton(withTitle:"Close");a.runModal()}
+            else if action=="run" {self?.savedRoutineStatus?.stringValue="Queued. Refresh Recent runs to check the actual outcome."}
+            else {self?.refreshSavedRoutines()}
+        }
+    }
+    @objc private func runSavedRoutine(){savedRoutineAction("run",extra:["operationId":UUID().uuidString])}
+    @objc private func pauseSavedRoutine(){savedRoutineAction("set_enabled",extra:["enabled":false])}
+    @objc private func enableSavedRoutine(){savedRoutineAction("set_enabled",extra:["enabled":true])}
+    @objc private func removeSavedRoutine(){savedRoutineAction("remove")}
+    @objc private func savedRoutineHistory(){savedRoutineAction("history")}
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication)->Bool { true }
 

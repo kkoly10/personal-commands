@@ -14,6 +14,8 @@ import {jsonStable,sha256} from './utils.mjs';
 import {DeviceAuthority} from './device-authority.mjs';
 import {PrivacyState} from './privacy-state.mjs';
 import {publicOutput,redactText} from './output-boundary.mjs';
+import {RoutineStore} from './workflows/routine-store.mjs';
+import {assertAllowedPath} from './path-policy.mjs';
 import {capabilityAvailability,assertPlatformCapability} from './platform/contracts.mjs';
 import {LocalConsentAuthority} from './authorization/local-consent.mjs';
 import {effectiveAuthorizationConfig} from './authorization/effective-config.mjs';
@@ -43,10 +45,11 @@ export class AgentRuntime {
       onPrivateBarrier:async()=>{this.coordinator.invalidateQueued('PRIVATE_HUMAN_ACTIVE',{nonHumanOnly:true});for(const s of this.processManager.sessions.values())if(s.status==='running'&&s.actorKind!=='human')this.processManager.terminate(s.sessionId,'SIGKILL');await this._stopDownloads();}
     });
     this.idempotency=new IdempotencyStore(config);this.closed=false;this.tasks=new TaskJournal(config);this.downloadOwners=new Map();
+    this.routines=new RoutineStore(config,{validatePath:p=>assertAllowedPath(p,config,{mustExist:false}),preflight:(owner,definition)=>this._routinePreflight(owner,definition),execute:(owner,request)=>this._routineExecute(owner,request),pollDownload:(owner,id)=>this._withRoutineOwner(owner,proof=>this.call('download.status',{id},{principalToken:proof}))});
   }
   async init(){
     await this.authority.acquire();
-    try{await this.idempotency.init();await this.tasks.init();this.privacy.init();this.initialized=true;}
+    try{await this.idempotency.init();await this.tasks.init();this.privacy.init();await this.routines.init();this.initialized=true;}
     catch(error){await this.authority.release();this.privacy.close();throw error;}
     this.killWatcher=setInterval(async()=>{
       if(this.checkingKill||this.closed)return;this.checkingKill=true;
@@ -62,7 +65,7 @@ export class AgentRuntime {
     },100);this.killWatcher.unref();return this;
   }
   async _stopDownloads({includeHuman=false}={}){const jobs=await this.registry.get('download.list')?.handler({}).catch(()=>null);for(const job of jobs?.downloads??[])if(job.status==='running'&&(includeHuman||this.downloadOwners.get(job.id)?.kind!=='human'))await this.registry.get('download.cancel')?.handler({id:job.id}).catch(()=>{});}
-  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');return this.closing=this.coordinator.whenIdle().then(()=>this.authority.release());}
+  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);const routinesClosed=this.routines.close();this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');return this.closing=Promise.all([this.coordinator.whenIdle(),routinesClosed]).then(()=>this.authority.release());}
   async assertAiMetadataAccess(){this.privacy.begin('agent.capabilities');this.remoteSessions.assertAiToolAllowed('agent.capabilities');if(await killSwitchActive(this.config))throw new PolicyError('Kill switch active.','KILL_SWITCH_ACTIVE');}
   listTools(){return [...this.registry.values()].map(({name,description,meta,inputSchema})=>({name,description,annotations:meta.annotations,inputSchema,availability:this.nativeProviders.has(name)?{supported:true,provider:this.config.platform??process.platform,verification:'REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE'}:capabilityAvailability(name,this.config.platform??process.platform)}));}
 
@@ -72,7 +75,7 @@ export class AgentRuntime {
     if(typeof this.authenticateClient!=='function')throw new PolicyError('Client authentication adapter is not configured.','CLIENT_AUTHENTICATION_REQUIRED');
     const p=await this.authenticateClient(transportProof);
     if(!p||p.verified!==true||!['human','ai','automation'].includes(p.kind)||typeof p.clientId!=='string'||!p.clientId||p.clientId.length>80)throw new PolicyError('Client authentication failed.','CLIENT_AUTHENTICATION_REQUIRED');
-    const token=Object.freeze({});this.#principals.set(token,Object.freeze({kind:p.kind,clientId:p.clientId,assertTransport:p.assertActive}));
+    const token=Object.freeze({});this.#principals.set(token,Object.freeze({kind:p.kind,clientId:p.clientId,generation:p.generation??1,assertTransport:p.assertActive}));
     p.assertActive?.();this.liveClients.set(p.clientId,p.assertActive??(()=>{}));
     let revoked=false;
     return Object.freeze({
@@ -83,6 +86,7 @@ export class AgentRuntime {
       taskStatus:operationId=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.taskStatus(operationId,{principalToken:token}),
       cancelTask:operationId=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.cancelTask(operationId,{principalToken:token}),
       workflow:request=>{if(revoked)return Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED'));const {tool,args}=prepareWorkflow(request);return this.call(tool,args,{principalToken:token});},
+      routine:(action,args={})=>this.routine(action,args,{principalToken:token}),
       setPrivateHuman:active=>{if(revoked)throw new PolicyError('Client revoked.','CLIENT_REVOKED');const c=this._context({principalToken:token});if(c.kind!=='human')throw new PolicyError('Only the authenticated human path may select privacy.','HUMAN_REQUIRED');this.privacy.setRemote(active);this.remoteSessions.privateLatch=Boolean(active);return this.privacy.snapshot();},
       revoke:()=>{revoked=true;this.#principals.delete(token);this.revokeClient(p.clientId);}
 
@@ -101,6 +105,39 @@ export class AgentRuntime {
   async taskStatus(operationId,invocation={}){const c=this._metadataContext(invocation),epoch=c.kind!=='human'?this.privacy.begin('task.status'):null;const record=await this.tasks.status({clientId:c.clientId,operationId});c.assertActive?.();if(epoch)this.privacy.assertCurrent(epoch);if(await killSwitchActive(this.config))throw new PolicyError('Emergency stop active.','KILL_SWITCH_ACTIVE');return record;}
   async cancelTask(operationId,invocation={}){const c=this._metadataContext(invocation),record=await this.taskStatus(operationId,invocation);const active=this.activeTasks.get(record.id);if(active){active.controller.abort();return {taskId:record.id,cancellationRequested:true};}if(record.status==='completed')return record;return this.tasks.update(record.id,{status:record.status==='committing'||record.inFlight?.sideEffect?'uncertain':'paused',reasonCode:'TASK_CANCELLED'});}
   _effectArgs(args,context){return args.operationId&&context.clientId!=='legacy-mcp'?{...args,operationId:sha256(context.clientId+'\0'+args.operationId)}:args;}
+  async _routinePreflight(owner,definition){
+    if(this.closed||!this.initialized)throw new AgentError('Runtime inactive.','AGENT_CLOSED');
+    const p=this.clientRegistry?.restoreSavedOwner(owner);if(!p)throw new PolicyError('Saved routine owner unavailable.','CLIENT_REVOKED');
+    const {tool,args}=prepareWorkflow({workflow:definition.workflow,input:definition.input,operationId:'routine-preflight'}),descriptor=this.registry.get(tool);
+    if(p.kind!=='human'){this.privacy.begin('routine.run');this.remoteSessions.assertAiToolAllowed('routine.run');}
+    const effective=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);
+    await authorize(effective,{...descriptor.meta,toolName:tool},args,{actorKind:p.kind});
+    if(this.config.authorizationPolicyEnforced===true)await this.profilePolicy.enforce({tool,meta:descriptor.meta,args,privateHuman:p.kind!=='human'&&(this.privacy.refresh().privateHuman||this.remoteSessions.privateHumanActive()),killSwitch:await killSwitchActive(this.config)});
+    p.assertActive();
+  }
+  async _withRoutineOwner(owner,fn){
+    const p=this.clientRegistry?.restoreSavedOwner(owner);if(!p)throw new PolicyError('Saved routine owner unavailable.','CLIENT_REVOKED');
+    const proof=Object.freeze({});this.#principals.set(proof,{kind:p.kind,clientId:p.clientId,generation:p.generation,assertTransport:p.assertActive});
+    try{return await fn(proof);}finally{this.#principals.delete(proof);}
+  }
+  _routineExecute(owner,request){return this._withRoutineOwner(owner,proof=>this.workflow(request,{principalToken:proof}));}
+  async routine(action,args={},invocation={}){
+    if(this.closed||!this.initialized)throw new AgentError('Runtime inactive.','AGENT_CLOSED');this.authority.assertHeld();
+    const c=this._metadataContext(invocation);if(!c.generation)throw new PolicyError('Authenticated client required.','CLIENT_AUTHENTICATION_REQUIRED');
+    const epoch=c.kind!=='human'?this.privacy.begin('routine.'+action):null;
+    if(await killSwitchActive(this.config))throw new PolicyError('Emergency stop active.','KILL_SWITCH_ACTIVE');
+    if(!args||typeof args!=='object'||Array.isArray(args))throw new AgentError('Invalid routine request.','ROUTINE_INPUT_INVALID');
+    const owner={clientId:c.clientId,kind:c.kind,generation:c.generation};let result;
+    if(action==='save'){await this._routinePreflight(owner,args);result=await this.routines.save(args,owner);}
+    else if(action==='list'&&Object.keys(args).length===0)result=this.routines.list(owner);
+    else if(action==='history'&&Object.keys(args).every(x=>x==='id'))result=this.routines.history(owner,args.id);
+    else if(action==='set_enabled'&&Object.keys(args).every(x=>['id','enabled'].includes(x)))result=await this.routines.setEnabled(owner,args);
+    else if(action==='remove'&&Object.keys(args).every(x=>x==='id'))result=await this.routines.remove(owner,args);
+    else if(action==='run'&&Object.keys(args).every(x=>['id','operationId'].includes(x)))result=await this.routines.run(owner,args);
+    else if(action==='emit'&&Object.keys(args).every(x=>['name','operationId'].includes(x)))result=await this.routines.emit(owner,args);
+    else throw new AgentError('Unsupported routine action.','ROUTINE_INPUT_INVALID');
+    c.assertActive?.();if(epoch)this.privacy.assertCurrent(epoch);await writeAudit(this.config,{tool:'routine.'+action,clientId:c.clientId,actorKind:c.kind,args:{id:result?.id??args.id??null,operationId:args.operationId??null,requestDigest:sha256(jsonStable(args))},ok:true}).catch(()=>{});return publicOutput(result);
+  }
   async call(toolName,args={},invocation={}){
     if(this.closed||!this.initialized)throw new AgentError('Runtime is not active.','AGENT_CLOSED');this.authority.assertHeld();
     const tool=this.registry.get(toolName);if(!tool)throw new AgentError('Unknown capability.','TOOL_NOT_FOUND');
