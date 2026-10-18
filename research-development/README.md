@@ -27,6 +27,14 @@ Personal Commands began as a way to complete demanding full-stack development wo
 
 [The tree model and proposed 1,000-scenario research program](UNIVERSAL_TREE_AND_1000_SCENARIO_RESEARCH.md) specify ten outcome branches, 200 distinct task archetypes, five meaningful variations each, and separate difficulty/safety/coverage measures. The **200 curated task archetypes and 1,000 generated scenario specifications now exist** in this research branch; they are **not 1,000 completed Personal Commands tests, product capabilities, or an engineering milestone**. An initial standalone fixture lab exercised 10 distinct tasks under five variations each, but the deployed Personal Commands agent was not scored. The 12-order example remains a disposable test fixture, not the target audience. Product-market fit and the initial buyer segment remain unknown.
 
+## Browse the actual scenarios and identified coverage gaps
+
+- **[Full human-readable list: all 200 base scenarios](scenarios/HUMAN_READABLE_CATALOG.md)** — names, IDs, difficulty, and proposed acceptance checks, grouped into ten branches.
+- **[Raw matrix: all 1,000 designed variants](scenarios/generated/scenario_matrix_1000.jsonl)** — specifications, not executed agent tasks.
+- **[Audit of your Excel-from-web and Word-document-to-email examples](scenarios/COMPOUND_JOURNEY_GAP_AUDIT.md)** — neither exact end-to-end chain was included in the first 1,000; their component operations were represented separately. Full journeys are candidates for a separate benchmark version.
+
+**Important correction:** 1,000 generated scenarios do not demonstrate 1,000 supported end-to-end user outcomes. The matrix currently emphasizes individual task archetypes and branch-templated failure conditions. Real user journeys that chain apps, enforce exact approvals and verify native artifacts need separate acceptance tests. None of these research findings authorizes changing the existing G roadmap.
+
 ## Governance and non-interference
 
 1. **The current Personal Commands roadmap, implementation, security policy, owner instructions, live validation, and other agents' assigned work take precedence over everything in this directory.**
