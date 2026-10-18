@@ -188,7 +188,7 @@
       ],
       "acceptance": [
         "staging value exact",
-        "build passed",
+        "local build completed with no error and expected output files",
         "served SHA is intended commit",
         "production config and deployment unchanged"
       ],
@@ -246,7 +246,7 @@
       ],
       "acceptance": [
         "error reproduced and fixed",
-        "tests pass",
+        "unit and browser regression tests pass in the owned fixture",
         "staging endpoint healthy",
         "production and unrelated secrets untouched"
       ],
@@ -505,7 +505,7 @@
         "root symptom documented",
         "network probe restored",
         "unrelated settings unchanged",
-        "no reboot"
+        "no host reboot or unrelated process restart occurred"
       ],
       "independent_evidence": "before/after fixture logs and local test network probe",
       "approval_boundary": "Owner permission for network policy alterations",
@@ -556,11 +556,11 @@
         "install approved update",
         "run smoke suite",
         "rollback on injected fault",
-        "recheck"
+        "re-read final version, state and app health"
       ],
       "acceptance": [
         "final version or rollback matches expected",
-        "app launches",
+        "installed fixture launches and passes core startup smoke test",
         "settings preserved",
         "no unrelated app modified"
       ],
