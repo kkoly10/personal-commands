@@ -86,7 +86,7 @@
       },
       "ownerDeferral": {
         "at": "2026-10-17T23:19:25.016Z",
-        "instruction": "Let’s defer G2. and continue with other tasks",
+        "instruction": "Let\u2019s defer G2. and continue with other tasks",
         "remainingChecksNotRun": true,
         "closure": false
       }
@@ -96,7 +96,7 @@
       "title": "Safe concurrency and AI-independent personal workflows",
       "order": 3,
       "exit": "Authenticated actual clients, task/process-lifetime leases, durable jobs, human-vs-AI routing and no-AI workflow execution pass real integration tests. Minimum collision guards precede any concurrent live use.",
-      "currentExecutionPriority": "NEXT_NON_G2_ROADMAP_WORK",
+      "currentExecutionPriority": "FINAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
       "latestWorktreeAcceptance": {
         "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
         "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
@@ -106,6 +106,18 @@
         "addedRegressions": 10,
         "installedConcurrentLoopbackMcp": true,
         "actualDifferentProviderIdentities": false
+      },
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
       }
     },
     {
@@ -526,7 +538,8 @@
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json",
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -542,7 +555,19 @@
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
       },
-      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN",
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      }
     },
     {
       "id": "AUTH-07",
@@ -1522,8 +1547,8 @@
       "id": "MULTI-01",
       "title": "Per-client authenticated principal and revocation",
       "gate": "G3",
-      "implementation": "SCAFFOLD",
-      "verification": "NOT_VERIFIED",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
       "origin": "expanded",
       "findings": [],
       "code": [
@@ -1532,9 +1557,10 @@
       ],
       "acceptance": "Distinct verified ChatGPT/Claude/PWA/automation identities flow from transport, not supplied args; per-client job ownership and revoke without other-client interruption.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1549,14 +1575,29 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
       }
     },
     {
       "id": "MULTI-02",
       "title": "Complete foreground resource conflict coverage",
       "gate": "G3",
-      "implementation": "PARTIAL",
-      "verification": "PROBE_FAILED",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
       "origin": "expanded",
       "findings": [
         "F06"
@@ -1566,10 +1607,11 @@
       ],
       "acceptance": "Serialize app activation, focus, browser metadata, clipboard, UI and credential transactions under compatible locks while independent headless work remains parallel.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json",
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1585,13 +1627,28 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
       }
     },
     {
       "id": "MULTI-03",
       "title": "Task-wide leases and resource snapshots",
       "gate": "G3",
-      "implementation": "PARTIAL",
+      "implementation": "IMPLEMENTED",
       "verification": "LIVE_PARTIAL",
       "origin": "expanded",
       "findings": [
@@ -1602,11 +1659,12 @@
       ],
       "acceptance": "Hold or revalidate app/window/origin/account/repo throughout multi-step tasks; separate worktrees and shared Git metadata/ref conflict handling; avoid global queue for unrelated tasks.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json",
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
-        "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json"
+        "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
       ],
       "existingLiveEvidence": "Installed shared-worktree metadata coordination, queued target refusal and task-step revalidation; complete origin/account snapshots and actual distinct-provider acceptance remain open.",
       "architectureContracts": [
@@ -1624,7 +1682,8 @@
         "installed": false
       },
       "liveAcceptanceEvidence": [
-        "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json"
+        "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
       ],
       "latestWorktreeAcceptance": {
         "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
@@ -1635,14 +1694,26 @@
         "addedRegressions": 10,
         "installedConcurrentLoopbackMcp": true,
         "actualDifferentProviderIdentities": false
+      },
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
       }
     },
     {
       "id": "MULTI-04",
       "title": "Long-running job/process lifetime ownership",
       "gate": "G3",
-      "implementation": "PARTIAL",
-      "verification": "INTEGRATION_GAP",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
       "origin": "expanded",
       "findings": [
         "F11"
@@ -1653,10 +1724,11 @@
       ],
       "acceptance": "Track task/client/project through process lifetime, cancellation, descendants and reconnect; no resource release merely because process.start returns.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json",
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1672,13 +1744,28 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
       }
     },
     {
       "id": "MULTI-05",
       "title": "Actual two-client concurrent acceptance",
       "gate": "G3",
-      "implementation": "UNBUILT",
+      "implementation": "PARTIAL",
       "verification": "NOT_VERIFIED",
       "origin": "expanded",
       "findings": [],
@@ -1687,8 +1774,10 @@
       ],
       "acceptance": "Use real separately authenticated ChatGPT and Claude sessions against disposable tasks; mock handler names are not multi-provider proof.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
+      "evidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -1696,14 +1785,29 @@
         "C3",
         "C4"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      }
     },
     {
       "id": "JOBS-01",
       "title": "Durable task journal and resumable work",
       "gate": "G3",
-      "implementation": "PARTIAL",
-      "verification": "NOT_VERIFIED",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [],
       "code": [
@@ -1711,9 +1815,10 @@
       ],
       "acceptance": "Persist task state/checkpoints/receipts, resume safe work after crash, distinguish queued/committing/completed/failed/uncertain, include progress and stop conditions.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1728,6 +1833,21 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
       }
     },
     {
@@ -1770,8 +1890,8 @@
       "id": "AUTO-01",
       "title": "AI-independent deterministic email/download templates",
       "gate": "G3",
-      "implementation": "PARTIAL",
-      "verification": "BASELINE_TESTED",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
       "origin": "brought_forward",
       "findings": [],
       "code": [
@@ -1779,10 +1899,11 @@
       ],
       "acceptance": "Retain predefined validated actions; real no-AI acceptance must prove intended email/download effect, stable op IDs, authentication and cleanup.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
         "docs/evidence/2026-10-15/baseline-summary.json",
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1798,14 +1919,29 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
       }
     },
     {
       "id": "AUTO-02",
       "title": "Human command path independent of AI-private denial",
       "gate": "G3",
-      "implementation": "PARTIAL",
-      "verification": "INTEGRATION_GAP",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
       "origin": "brought_forward",
       "findings": [
         "F10"
@@ -1816,10 +1952,11 @@
       ],
       "acceptance": "An authenticated human remains able to operate in Private Human; AI and unattended automation remain denied. No bypass based solely on clientId text.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json",
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1834,6 +1971,21 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
       }
     },
     {
@@ -2107,8 +2259,8 @@
       "id": "PERSONAL-03",
       "title": "Ordinary email and attachment verification",
       "gate": "G3",
-      "implementation": "PARTIAL",
-      "verification": "HISTORICAL_LIVE",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
       "origin": "original",
       "findings": [
         "F02",
@@ -2120,11 +2272,12 @@
       ],
       "acceptance": "Preserve earlier Mail tests; validate selected account, draft/send/receipt/attachments under new owner profile and no-AI route after full-stack baseline, without per-message mandatory approval.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
       ],
       "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
       "architectureContracts": [
@@ -2133,7 +2286,22 @@
         "C4",
         "C5"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      }
     },
     {
       "id": "PERSONAL-04",

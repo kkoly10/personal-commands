@@ -277,9 +277,11 @@
         "AUTH-06"
       ],
       "displaces": [],
-      "status": "IMPLEMENTATION_AND_ACCEPTANCE_IN_PROGRESS",
+      "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
       "acceptance": "Per-client transport identity and revocation; scoped process/download ownership; process-group lifetime; durable checkpoint replay without repeating uncertain effects; first-party direct routines; actual separately authenticated clients and physical human acceptance where available",
-      "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md"
+      "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+      "latestEvidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+      "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe"
     }
   ]
 }
