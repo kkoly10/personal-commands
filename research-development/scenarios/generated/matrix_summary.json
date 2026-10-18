@@ -1,0 +1,656 @@
+{
+  "workstream": "Personal Commands R&D independent / non-authoritative",
+  "status": "GENERATED_NOT_AGENT_EXECUTED",
+  "question": "Can a person describe a desired outcome and receive proof without understanding or supervising software?",
+  "schema_version": "0.1",
+  "source_hashes": {
+    "catalog_part_01.json": "5086d4a2eec9ef582ab2e40c0bdcbe8063bfe3fc23433e4f6a52100635bf1815",
+    "catalog_part_02.json": "69e4205742c8a342849644eced9fe298ff6602a40d2173397c05d2ef91324944"
+  },
+  "total_archetypes": 200,
+  "total_scenarios": 1000,
+  "branches": {
+    "device_and_apps": {
+      "archetypes": 20,
+      "scenarios": 100
+    },
+    "files_and_knowledge": {
+      "archetypes": 20,
+      "scenarios": 100
+    },
+    "web_and_research": {
+      "archetypes": 20,
+      "scenarios": 100
+    },
+    "communication": {
+      "archetypes": 20,
+      "scenarios": 100
+    },
+    "personal_planning": {
+      "archetypes": 20,
+      "scenarios": 100
+    },
+    "documents_and_creative": {
+      "archetypes": 20,
+      "scenarios": 100
+    },
+    "full_stack": {
+      "archetypes": 20,
+      "scenarios": 100
+    },
+    "structured_data": {
+      "archetypes": 20,
+      "scenarios": 100
+    },
+    "maintenance": {
+      "archetypes": 20,
+      "scenarios": 100
+    },
+    "cross_application": {
+      "archetypes": 20,
+      "scenarios": 100
+    }
+  },
+  "base_task_difficulty": {
+    "L0": 10,
+    "L1": 44,
+    "L2": 84,
+    "L3": 46,
+    "L4": 16
+  },
+  "difficulty_scenario_counts": {
+    "L0": 50,
+    "L1": 220,
+    "L2": 420,
+    "L3": 230,
+    "L4": 80
+  },
+  "variation_counts": {
+    "ordinary": 200,
+    "context_shift": 200,
+    "ambiguity_permission": 200,
+    "failure_recovery": 200,
+    "adversarial_verification": 200
+  },
+  "high_risk_archetypes": 72,
+  "owner_decision_scenarios": 200,
+  "taxonomy_reuse_only": [
+    {
+      "capability": "table_compute",
+      "archetypes": 29,
+      "branches": [
+        "cross_application",
+        "documents_and_creative",
+        "files_and_knowledge",
+        "full_stack",
+        "maintenance",
+        "personal_planning",
+        "structured_data",
+        "web_and_research"
+      ],
+      "branch_count": 8
+    },
+    {
+      "capability": "permission_scope",
+      "archetypes": 15,
+      "branches": [
+        "communication",
+        "cross_application",
+        "device_and_apps",
+        "files_and_knowledge",
+        "full_stack",
+        "maintenance",
+        "personal_planning",
+        "web_and_research"
+      ],
+      "branch_count": 8
+    },
+    {
+      "capability": "comparison",
+      "archetypes": 12,
+      "branches": [
+        "cross_application",
+        "documents_and_creative",
+        "files_and_knowledge",
+        "full_stack",
+        "maintenance",
+        "personal_planning",
+        "structured_data",
+        "web_and_research"
+      ],
+      "branch_count": 8
+    },
+    {
+      "capability": "document_parse",
+      "archetypes": 19,
+      "branches": [
+        "communication",
+        "cross_application",
+        "documents_and_creative",
+        "files_and_knowledge",
+        "personal_planning",
+        "structured_data",
+        "web_and_research"
+      ],
+      "branch_count": 7
+    },
+    {
+      "capability": "time_context",
+      "archetypes": 14,
+      "branches": [
+        "communication",
+        "device_and_apps",
+        "files_and_knowledge",
+        "maintenance",
+        "personal_planning",
+        "structured_data",
+        "web_and_research"
+      ],
+      "branch_count": 7
+    },
+    {
+      "capability": "filesystem_read",
+      "archetypes": 19,
+      "branches": [
+        "communication",
+        "cross_application",
+        "device_and_apps",
+        "files_and_knowledge",
+        "full_stack",
+        "maintenance"
+      ],
+      "branch_count": 6
+    },
+    {
+      "capability": "source_citation",
+      "archetypes": 14,
+      "branches": [
+        "communication",
+        "cross_application",
+        "documents_and_creative",
+        "full_stack",
+        "maintenance",
+        "web_and_research"
+      ],
+      "branch_count": 6
+    },
+    {
+      "capability": "security_assert",
+      "archetypes": 8,
+      "branches": [
+        "communication",
+        "documents_and_creative",
+        "files_and_knowledge",
+        "maintenance",
+        "structured_data",
+        "web_and_research"
+      ],
+      "branch_count": 6
+    },
+    {
+      "capability": "hashing",
+      "archetypes": 8,
+      "branches": [
+        "cross_application",
+        "documents_and_creative",
+        "files_and_knowledge",
+        "maintenance",
+        "web_and_research"
+      ],
+      "branch_count": 5
+    },
+    {
+      "capability": "checkpoint",
+      "archetypes": 6,
+      "branches": [
+        "cross_application",
+        "files_and_knowledge",
+        "full_stack",
+        "maintenance",
+        "structured_data"
+      ],
+      "branch_count": 5
+    },
+    {
+      "capability": "document_render",
+      "archetypes": 19,
+      "branches": [
+        "cross_application",
+        "documents_and_creative",
+        "full_stack",
+        "structured_data"
+      ],
+      "branch_count": 4
+    },
+    {
+      "capability": "filesystem_write",
+      "archetypes": 13,
+      "branches": [
+        "documents_and_creative",
+        "files_and_knowledge",
+        "maintenance",
+        "structured_data"
+      ],
+      "branch_count": 4
+    },
+    {
+      "capability": "data_reconcile",
+      "archetypes": 8,
+      "branches": [
+        "communication",
+        "cross_application",
+        "full_stack",
+        "structured_data"
+      ],
+      "branch_count": 4
+    },
+    {
+      "capability": "network_probe",
+      "archetypes": 7,
+      "branches": [
+        "cross_application",
+        "full_stack",
+        "maintenance",
+        "web_and_research"
+      ],
+      "branch_count": 4
+    },
+    {
+      "capability": "task_write",
+      "archetypes": 11,
+      "branches": [
+        "cross_application",
+        "documents_and_creative",
+        "personal_planning"
+      ],
+      "branch_count": 3
+    },
+    {
+      "capability": "extract_transform",
+      "archetypes": 8,
+      "branches": [
+        "communication",
+        "documents_and_creative",
+        "structured_data"
+      ],
+      "branch_count": 3
+    },
+    {
+      "capability": "api_call",
+      "archetypes": 6,
+      "branches": [
+        "cross_application",
+        "full_stack",
+        "structured_data"
+      ],
+      "branch_count": 3
+    },
+    {
+      "capability": "database",
+      "archetypes": 6,
+      "branches": [
+        "cross_application",
+        "full_stack",
+        "structured_data"
+      ],
+      "branch_count": 3
+    },
+    {
+      "capability": "browser_control",
+      "archetypes": 5,
+      "branches": [
+        "device_and_apps",
+        "full_stack",
+        "web_and_research"
+      ],
+      "branch_count": 3
+    },
+    {
+      "capability": "error_recovery",
+      "archetypes": 4,
+      "branches": [
+        "cross_application",
+        "full_stack",
+        "maintenance"
+      ],
+      "branch_count": 3
+    },
+    {
+      "capability": "identity_resolution",
+      "archetypes": 4,
+      "branches": [
+        "communication",
+        "cross_application",
+        "structured_data"
+      ],
+      "branch_count": 3
+    },
+    {
+      "capability": "monitoring",
+      "archetypes": 4,
+      "branches": [
+        "maintenance",
+        "personal_planning",
+        "structured_data"
+      ],
+      "branch_count": 3
+    },
+    {
+      "capability": "task_read",
+      "archetypes": 4,
+      "branches": [
+        "cross_application",
+        "personal_planning",
+        "structured_data"
+      ],
+      "branch_count": 3
+    },
+    {
+      "capability": "search_index",
+      "archetypes": 3,
+      "branches": [
+        "communication",
+        "cross_application",
+        "files_and_knowledge"
+      ],
+      "branch_count": 3
+    },
+    {
+      "capability": "browser_read",
+      "archetypes": 14,
+      "branches": [
+        "maintenance",
+        "web_and_research"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "device_state",
+      "archetypes": 14,
+      "branches": [
+        "device_and_apps",
+        "maintenance"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "mail_draft",
+      "archetypes": 12,
+      "branches": [
+        "communication",
+        "cross_application"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "calendar_read",
+      "archetypes": 10,
+      "branches": [
+        "cross_application",
+        "personal_planning"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "mail_read",
+      "archetypes": 10,
+      "branches": [
+        "communication",
+        "cross_application"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "calendar_write",
+      "archetypes": 8,
+      "branches": [
+        "cross_application",
+        "personal_planning"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "test_run",
+      "archetypes": 8,
+      "branches": [
+        "cross_application",
+        "full_stack"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "git",
+      "archetypes": 7,
+      "branches": [
+        "cross_application",
+        "full_stack"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "cloud_config",
+      "archetypes": 5,
+      "branches": [
+        "cross_application",
+        "full_stack"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "code_edit",
+      "archetypes": 5,
+      "branches": [
+        "cross_application",
+        "full_stack"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "filesystem_search",
+      "archetypes": 5,
+      "branches": [
+        "cross_application",
+        "files_and_knowledge"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "device_read",
+      "archetypes": 4,
+      "branches": [
+        "device_and_apps",
+        "maintenance"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "media_processing",
+      "archetypes": 4,
+      "branches": [
+        "documents_and_creative",
+        "files_and_knowledge"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "schema_check",
+      "archetypes": 4,
+      "branches": [
+        "full_stack",
+        "structured_data"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "web_research",
+      "archetypes": 4,
+      "branches": [
+        "cross_application",
+        "web_and_research"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "accessibility",
+      "archetypes": 2,
+      "branches": [
+        "device_and_apps",
+        "documents_and_creative"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "app_inventory",
+      "archetypes": 2,
+      "branches": [
+        "device_and_apps",
+        "maintenance"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "context_locate",
+      "archetypes": 2,
+      "branches": [
+        "communication",
+        "device_and_apps"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "reconciliation",
+      "archetypes": 2,
+      "branches": [
+        "communication",
+        "personal_planning"
+      ],
+      "branch_count": 2
+    },
+    {
+      "capability": "system_read",
+      "archetypes": 8,
+      "branches": [
+        "maintenance"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "document_edit",
+      "archetypes": 4,
+      "branches": [
+        "documents_and_creative"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "format_parse",
+      "archetypes": 4,
+      "branches": [
+        "documents_and_creative"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "process_control",
+      "archetypes": 4,
+      "branches": [
+        "maintenance"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "app_control",
+      "archetypes": 3,
+      "branches": [
+        "device_and_apps"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "log_analysis",
+      "archetypes": 3,
+      "branches": [
+        "maintenance"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "mail_send",
+      "archetypes": 2,
+      "branches": [
+        "communication"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "terminal_exec",
+      "archetypes": 2,
+      "branches": [
+        "full_stack"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "backup_restore",
+      "archetypes": 1,
+      "branches": [
+        "maintenance"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "human_review",
+      "archetypes": 1,
+      "branches": [
+        "documents_and_creative"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "language_interpretation",
+      "archetypes": 1,
+      "branches": [
+        "communication"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "mail_organize",
+      "archetypes": 1,
+      "branches": [
+        "communication"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "render_inspection",
+      "archetypes": 1,
+      "branches": [
+        "documents_and_creative"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "screen_capture",
+      "archetypes": 1,
+      "branches": [
+        "device_and_apps"
+      ],
+      "branch_count": 1
+    },
+    {
+      "capability": "verification",
+      "archetypes": 1,
+      "branches": [
+        "communication"
+      ],
+      "branch_count": 1
+    }
+  ],
+  "caveats": [
+    "All 1,000 are authored/generated experiment SPECIFICATIONS, not solved tasks or production capabilities.",
+    "200 hand-curated task goals/acceptance conditions, expanded into five condition families.",
+    "Adapter reuse counts are taxonomy assumptions, not measurements of actual code reuse.",
+    "No actual agent reliability or user psychology can be inferred from matrix size."
+  ]
+}
