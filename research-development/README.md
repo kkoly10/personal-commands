@@ -12,6 +12,15 @@ Personal Commands currently has a personal-first implementation and separate G2/
 
 We are researching **Outcome-First Computing**: the main user-facing object may be a desired end state and evidence of what became true, rather than a chat transcript or remote desktop. Both chat and remote desktop remain useful optional mechanisms.
 
+## The single engine-neutral research question
+
+> **Can someone describe the result they want and receive proof it happened—without having to understand or supervise the software that made it happen?**
+
+**The answer is not assumed to require AI.** Deterministic code, an AI-directed agent, a limited hybrid, or a nonsoftware alternative may be best for different supported outcomes. Research must start with the desired experience and compare technologies under equal conditions. The user retains responsibility for consequential judgment and authorization.
+
+- [Jobs' methods, failures and their research implications](JOBS_METHODS_AND_MISTAKES.md)
+- [Core question and AI-vs-deterministic-vs-hybrid comparison](CORE_QUESTION_AND_ENGINE_NEUTRALITY.md)
+
 ## Governance and non-interference
 
 1. **The current Personal Commands roadmap, implementation, security policy, owner instructions, live validation, and other agents' assigned work take precedence over everything in this directory.**
@@ -38,6 +47,8 @@ The last question cannot be settled without real customer evidence; that evidenc
 | Document | Purpose | Authority |
 | --- | --- | --- |
 | [CHARTER.md](CHARTER.md) | Scope, decision rights, psychological design lens, commercialization hypotheses | Research only |
+| [JOBS_METHODS_AND_MISTAKES.md](JOBS_METHODS_AND_MISTAKES.md) | Historically sourced methods, failures, correction and adversarial product lessons | Research lens, not historical formula |
+| [CORE_QUESTION_AND_ENGINE_NEUTRALITY.md](CORE_QUESTION_AND_ENGINE_NEUTRALITY.md) | One simple question and D/A/H implementation hypotheses with a fair test | Research only; engine choice undecided |
 | [OUTCOME_FIRST_EXPERIENCE.md](OUTCOME_FIRST_EXPERIENCE.md) | User experience concept, example outcome cards, failure/permission behavior | Concept, not product spec |
 | [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) | Pre-registered comparison and rejection criteria, no-human simulation plan | Protocol proposal |
 | [HYPOTHESIS_REGISTER.json](HYPOTHESIS_REGISTER.json) | Concepts, competitors, evidence status, falsification tests | Hypothesis inventory |
