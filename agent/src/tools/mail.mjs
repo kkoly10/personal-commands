@@ -86,9 +86,9 @@ export function createMailTools(config,{
     }
     const recips=(type, items)=>items.map(x=>`make new ${type} recipient at end of ${type} recipients with properties {address:"${as(x)}"}`).join('\n');
     const attach=attachments.map(p=>`make new attachment with properties {file name:POSIX file "${as(p)}"} at after the last paragraph`).join('\n');
-    const senderCheck=from?`set senderFound to false\nrepeat with a in every account\nif enabled of a then\nrepeat with e in email addresses of a\nif (e as text) is "${as(from)}" then set senderFound to true\nend repeat\nend if\nend repeat\nif not senderFound then error "Configured sender account not found"\n`:'';
+    const senderCheck=from?`set senderFound to false\nrepeat with a in every account\nif enabled of a then\nset senderAddresses to get email addresses of a\nif senderAddresses contains "${as(from)}" then set senderFound to true\nend if\nend repeat\nif not senderFound then error "Configured sender account not found"\n`:'';
     const senderProperty=from?`, sender:"${as(from)}"`:'';
-    const script=`tell application "Mail"\n${senderCheck}set m to make new outgoing message with properties {subject:"${as(args.subject??'')}", content:"${as(args.body??'')}" & return & return, visible:true${senderProperty}}\ntell m\n${recips('to',to)}\n${recips('cc',cc)}\n${recips('bcc',bcc)}\n${attach}\n${doSend?'if not (send m) then error "Mail did not accept the send request."':''}\nend tell\nactivate\nend tell`;
+    const script=`tell application "Mail"\n${senderCheck}set m to make new outgoing message with properties {subject:"${as(args.subject??'')}", content:"${as(args.body??'')}" & return & return, visible:true${senderProperty}}\ntell m\n${recips('to',to)}\n${recips('cc',cc)}\n${recips('bcc',bcc)}\n${attachments.length?'tell content\n'+attach+'\nend tell':''}\n${doSend?'if not (send m) then error "Mail did not accept the send request."':''}\nend tell\nactivate\nend tell`;
     await runScript(script);
     return { created:true, sent:doSend, deliveryVerified:false, toCount:to.length, ccCount:cc.length, bccCount:bcc.length, attachmentCount:attachments.length, selectedSender:from??null, subject:args.subject??'' };
   }
