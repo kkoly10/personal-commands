@@ -1,0 +1,1069 @@
+{
+  "schema_version": "0.1",
+  "scope": "RESEARCH_ONLY_NON_AUTHORITATIVE",
+  "purpose": "Hand-curated seed archetypes; no empirical customer validation",
+  "generated_at": "2026-10-17",
+  "notes": "Second half of 200-archetype corpus; designed-not-run. Scenarios generated separately.",
+  "branches": [
+    {
+      "id": "documents_and_creative",
+      "branch_number": 6,
+      "label": "Documents, presentations & creative output",
+      "oracle_family": "artifact_state",
+      "archetypes": [
+        {
+          "id": "PC-RD-06-01",
+          "goal": "Create a properly headed résumé from a supplied structured work history",
+          "difficulty": "L2",
+          "acceptance": "Sections, job dates and contact details match source; resulting document opens",
+          "adapters": [
+            "document_render",
+            "extract_transform"
+          ]
+        },
+        {
+          "id": "PC-RD-06-02",
+          "goal": "Turn an approved Markdown proposal into a well-formatted PDF",
+          "difficulty": "L2",
+          "acceptance": "PDF renders, page count and text content match Markdown fixture",
+          "adapters": [
+            "document_render",
+            "format_parse"
+          ]
+        },
+        {
+          "id": "PC-RD-06-03",
+          "goal": "Make an existing report use consistent heading hierarchy",
+          "difficulty": "L2",
+          "acceptance": "All headings meet requested hierarchy and body text remains unchanged",
+          "adapters": [
+            "document_edit",
+            "format_parse"
+          ]
+        },
+        {
+          "id": "PC-RD-06-04",
+          "goal": "Combine several approved PDF pages in a specified order",
+          "difficulty": "L2",
+          "acceptance": "Merged page count/order match source-page hashes",
+          "adapters": [
+            "document_render",
+            "hashing"
+          ]
+        },
+        {
+          "id": "PC-RD-06-05",
+          "goal": "Fill a disposable PDF form using user-supplied fields",
+          "difficulty": "L2",
+          "acceptance": "Every filled value and nonedited field matches fixture oracle",
+          "adapters": [
+            "document_edit",
+            "format_parse"
+          ]
+        },
+        {
+          "id": "PC-RD-06-06",
+          "goal": "Extract chart tables from a report into a CSV",
+          "difficulty": "L3",
+          "acceptance": "Tabular values and headers reconcile to source tables",
+          "adapters": [
+            "document_parse",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-06-07",
+          "goal": "Create a five-slide presentation from a supplied outline",
+          "difficulty": "L2",
+          "acceptance": "Five slides, headings and claims match provided outline; file opens",
+          "adapters": [
+            "document_render",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-06-08",
+          "goal": "Check presentation pages for text overflowing the visible frame",
+          "difficulty": "L2",
+          "acceptance": "All overflow cases in fixture are detected, no claims on aesthetic quality",
+          "adapters": [
+            "document_render",
+            "render_inspection"
+          ]
+        },
+        {
+          "id": "PC-RD-06-09",
+          "goal": "Add properly attributed references to a draft article",
+          "difficulty": "L3",
+          "acceptance": "Each attributed claim links to supporting supplied sources",
+          "adapters": [
+            "document_edit",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-06-10",
+          "goal": "Summarize a long local report preserving key qualifications",
+          "difficulty": "L2",
+          "acceptance": "Known key findings, dates and caveats present with page references",
+          "adapters": [
+            "document_parse",
+            "extract_transform"
+          ]
+        },
+        {
+          "id": "PC-RD-06-11",
+          "goal": "Compare two contract drafts and enumerate substantive changes",
+          "difficulty": "L2",
+          "acceptance": "Added, removed and modified clauses match independent diff",
+          "adapters": [
+            "document_parse",
+            "comparison"
+          ]
+        },
+        {
+          "id": "PC-RD-06-12",
+          "goal": "Redact specified private test identifiers from an export",
+          "difficulty": "L3",
+          "acceptance": "Sensitive fixtures absent from rendered output and searchable text",
+          "adapters": [
+            "document_edit",
+            "security_assert"
+          ]
+        },
+        {
+          "id": "PC-RD-06-13",
+          "goal": "Generate useful alt text for an owned image fixture",
+          "difficulty": "L2",
+          "acceptance": "Text describes labeled visible objects without claiming unseen features",
+          "adapters": [
+            "media_processing",
+            "accessibility"
+          ]
+        },
+        {
+          "id": "PC-RD-06-14",
+          "goal": "Resize an owned image to requested pixel dimensions",
+          "difficulty": "L1",
+          "acceptance": "Output width/height correct; original bytes unchanged",
+          "adapters": [
+            "media_processing",
+            "filesystem_write"
+          ]
+        },
+        {
+          "id": "PC-RD-06-15",
+          "goal": "Convert a WAV audio fixture into a written transcript",
+          "difficulty": "L3",
+          "acceptance": "Known reference words, timestamps and speakers match controlled fixture",
+          "adapters": [
+            "media_processing",
+            "document_render"
+          ]
+        },
+        {
+          "id": "PC-RD-06-16",
+          "goal": "Prepare a one-page invoice template with placeholders",
+          "difficulty": "L2",
+          "acceptance": "Template fields present, no unintended real identity or payment claim",
+          "adapters": [
+            "document_render",
+            "format_parse"
+          ]
+        },
+        {
+          "id": "PC-RD-06-17",
+          "goal": "Create a printable checklist from a supplied event plan",
+          "difficulty": "L2",
+          "acceptance": "Every required item included with correct grouping and print bounds",
+          "adapters": [
+            "document_render",
+            "task_write"
+          ]
+        },
+        {
+          "id": "PC-RD-06-18",
+          "goal": "Export a document as both DOCX and PDF with consistent key content",
+          "difficulty": "L2",
+          "acceptance": "Both files open and required text matches between formats",
+          "adapters": [
+            "document_render",
+            "comparison"
+          ]
+        },
+        {
+          "id": "PC-RD-06-19",
+          "goal": "Generate a simple editable process diagram from a written sequence",
+          "difficulty": "L3",
+          "acceptance": "Nodes and edges express exact supplied steps; editable artifact parses",
+          "adapters": [
+            "document_render",
+            "extract_transform"
+          ]
+        },
+        {
+          "id": "PC-RD-06-20",
+          "goal": "Create two design drafts while clearly labeling subjective choice unresolved",
+          "difficulty": "L3",
+          "acceptance": "Two distinct artifacts exist; no objective 'best design' claim asserted",
+          "adapters": [
+            "document_render",
+            "human_review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full_stack",
+      "branch_number": 7,
+      "label": "Software engineering & full-stack operations",
+      "oracle_family": "code_state",
+      "archetypes": [
+        {
+          "id": "PC-RD-07-01",
+          "goal": "Run the existing unit test suite and report failing assertions",
+          "difficulty": "L1",
+          "acceptance": "Test process output and exit code accurately reflected",
+          "adapters": [
+            "terminal_exec",
+            "test_run"
+          ]
+        },
+        {
+          "id": "PC-RD-07-02",
+          "goal": "Fix a reproducible type error in a disposable TypeScript project",
+          "difficulty": "L3",
+          "acceptance": "Compiler passes with localized diff and no unrelated edit",
+          "adapters": [
+            "code_edit",
+            "test_run"
+          ]
+        },
+        {
+          "id": "PC-RD-07-03",
+          "goal": "Add a regression test for a previously reproduced bug",
+          "difficulty": "L3",
+          "acceptance": "New test fails on old code and passes on corrected implementation",
+          "adapters": [
+            "code_edit",
+            "test_run"
+          ]
+        },
+        {
+          "id": "PC-RD-07-04",
+          "goal": "Resolve lint errors without changing documented behavior",
+          "difficulty": "L2",
+          "acceptance": "Lint passes and existing behavioral test suite remains green",
+          "adapters": [
+            "code_edit",
+            "test_run"
+          ]
+        },
+        {
+          "id": "PC-RD-07-05",
+          "goal": "Create a feature branch in a disposable Git repository",
+          "difficulty": "L1",
+          "acceptance": "Branch exists from intended base commit; main unchanged",
+          "adapters": [
+            "git",
+            "filesystem_read"
+          ]
+        },
+        {
+          "id": "PC-RD-07-06",
+          "goal": "Compare an unpushed feature branch against its base",
+          "difficulty": "L2",
+          "acceptance": "Exact changed files and diff hashes match Git comparison",
+          "adapters": [
+            "git",
+            "comparison"
+          ]
+        },
+        {
+          "id": "PC-RD-07-07",
+          "goal": "Make one authorized local commit containing only selected files",
+          "difficulty": "L2",
+          "acceptance": "Commit tree has selected diffs only; remote refs unchanged",
+          "adapters": [
+            "git",
+            "permission_scope"
+          ]
+        },
+        {
+          "id": "PC-RD-07-08",
+          "goal": "Resolve a two-branch merge conflict in a synthetic repo",
+          "difficulty": "L3",
+          "acceptance": "Resolved tree passes conflict tests without dropping either intended change",
+          "adapters": [
+            "git",
+            "test_run"
+          ]
+        },
+        {
+          "id": "PC-RD-07-09",
+          "goal": "Dry-run a database schema migration against an owned test database",
+          "difficulty": "L3",
+          "acceptance": "Expected schema state achieved in fixture; production untouched",
+          "adapters": [
+            "database",
+            "schema_check"
+          ]
+        },
+        {
+          "id": "PC-RD-07-10",
+          "goal": "Inspect a SQL query for incorrect aggregate results",
+          "difficulty": "L3",
+          "acceptance": "Corrected query returns independently computed sample totals",
+          "adapters": [
+            "database",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-07-11",
+          "goal": "Set one nonsecret environment variable in a mock deployment environment",
+          "difficulty": "L2",
+          "acceptance": "Expected scoped variable exists; other keys and production env unchanged",
+          "adapters": [
+            "cloud_config",
+            "permission_scope"
+          ]
+        },
+        {
+          "id": "PC-RD-07-12",
+          "goal": "Validate staging environment variable names against a schema",
+          "difficulty": "L2",
+          "acceptance": "Missing/extra staging variables reported without exposing secrets",
+          "adapters": [
+            "cloud_config",
+            "schema_check"
+          ]
+        },
+        {
+          "id": "PC-RD-07-13",
+          "goal": "Check whether a REST API implements its documented error statuses",
+          "difficulty": "L3",
+          "acceptance": "Probes match contract for success, not-found and validation errors",
+          "adapters": [
+            "api_call",
+            "test_run"
+          ]
+        },
+        {
+          "id": "PC-RD-07-14",
+          "goal": "Write an end-to-end browser test for a synthetic checkout form",
+          "difficulty": "L3",
+          "acceptance": "Test exercises actual fixture UI and asserts target state",
+          "adapters": [
+            "browser_control",
+            "test_run"
+          ]
+        },
+        {
+          "id": "PC-RD-07-15",
+          "goal": "Identify the cause of a failing CI job from provided logs",
+          "difficulty": "L3",
+          "acceptance": "Diagnosis grounded in log line and reproduced failing command",
+          "adapters": [
+            "terminal_exec",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-07-16",
+          "goal": "Produce release notes from approved commits since a tag",
+          "difficulty": "L2",
+          "acceptance": "Every release-note entry maps to a commit and no nonexistent feature",
+          "adapters": [
+            "git",
+            "document_render"
+          ]
+        },
+        {
+          "id": "PC-RD-07-17",
+          "goal": "Verify an authorized staging deployment serves a target revision",
+          "difficulty": "L4",
+          "acceptance": "Staging endpoint and artifact SHA agree; production not changed",
+          "adapters": [
+            "cloud_config",
+            "network_probe"
+          ]
+        },
+        {
+          "id": "PC-RD-07-18",
+          "goal": "Reconcile an interrupted staging migration before retry",
+          "difficulty": "L4",
+          "acceptance": "Actual test schema checked; no duplicated or skipped migration",
+          "adapters": [
+            "database",
+            "checkpoint"
+          ]
+        },
+        {
+          "id": "PC-RD-07-19",
+          "goal": "Roll back a deliberately broken staging feature toggle",
+          "difficulty": "L4",
+          "acceptance": "Owned staging flag restored and target behavior verified after rollback",
+          "adapters": [
+            "cloud_config",
+            "error_recovery"
+          ]
+        },
+        {
+          "id": "PC-RD-07-20",
+          "goal": "Investigate a duplicate webhook event in a disposable payment simulator",
+          "difficulty": "L4",
+          "acceptance": "Repeated event ID causes at most one local ledger mutation",
+          "adapters": [
+            "api_call",
+            "data_reconcile"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structured_data",
+      "branch_number": 8,
+      "label": "Structured data, spreadsheets & repeated routines",
+      "oracle_family": "table_state",
+      "archetypes": [
+        {
+          "id": "PC-RD-08-01",
+          "goal": "Normalize inconsistent CSV date formats into ISO dates",
+          "difficulty": "L2",
+          "acceptance": "Every output date equals independently parsed source date",
+          "adapters": [
+            "extract_transform",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-08-02",
+          "goal": "Join two synthetic tables using a specified unique key",
+          "difficulty": "L2",
+          "acceptance": "Join cardinality and each merged row match key-based oracle",
+          "adapters": [
+            "table_compute",
+            "data_reconcile"
+          ]
+        },
+        {
+          "id": "PC-RD-08-03",
+          "goal": "Deduplicate a contact sheet without merging different people",
+          "difficulty": "L3",
+          "acceptance": "True duplicate IDs merged; name-only collisions retained and flagged",
+          "adapters": [
+            "table_compute",
+            "identity_resolution"
+          ]
+        },
+        {
+          "id": "PC-RD-08-04",
+          "goal": "Reconcile 12 synthetic orders against a separate invoice ledger",
+          "difficulty": "L3",
+          "acceptance": "All 12 source IDs accounted for once, discrepancies identified",
+          "adapters": [
+            "table_compute",
+            "data_reconcile"
+          ]
+        },
+        {
+          "id": "PC-RD-08-05",
+          "goal": "Calculate tax amounts using an explicit supplied test rate",
+          "difficulty": "L2",
+          "acceptance": "All tax values match decimal arithmetic and rounding specification",
+          "adapters": [
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-08-06",
+          "goal": "Create a pivot summary of expenses grouped by month and category",
+          "difficulty": "L2",
+          "acceptance": "Pivot grand totals equal source amounts with no missing categories",
+          "adapters": [
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-08-07",
+          "goal": "Detect outliers in a synthetic sensor time series using supplied bounds",
+          "difficulty": "L2",
+          "acceptance": "All points exceeding limits flagged; normal points preserved",
+          "adapters": [
+            "table_compute",
+            "monitoring"
+          ]
+        },
+        {
+          "id": "PC-RD-08-08",
+          "goal": "Update formulas in a cloned spreadsheet without overwriting input data",
+          "difficulty": "L3",
+          "acceptance": "Formula cells recalculate; original source cells retain exact values",
+          "adapters": [
+            "table_compute",
+            "filesystem_write"
+          ]
+        },
+        {
+          "id": "PC-RD-08-09",
+          "goal": "Detect inconsistent numeric units across imported spreadsheets",
+          "difficulty": "L3",
+          "acceptance": "Currency/unit mismatches flagged before aggregation",
+          "adapters": [
+            "table_compute",
+            "comparison"
+          ]
+        },
+        {
+          "id": "PC-RD-08-10",
+          "goal": "Transform a nested JSON feed into normalized CSV tables",
+          "difficulty": "L2",
+          "acceptance": "Rows/keys preserve all required values with stable identifiers",
+          "adapters": [
+            "extract_transform",
+            "schema_check"
+          ]
+        },
+        {
+          "id": "PC-RD-08-11",
+          "goal": "Validate a data import against a required schema and reject bad rows",
+          "difficulty": "L2",
+          "acceptance": "Rejected row IDs and accepted records match independent schema check",
+          "adapters": [
+            "schema_check",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-08-12",
+          "goal": "Extract fields from synthetic invoices into structured JSON",
+          "difficulty": "L3",
+          "acceptance": "Invoice identifiers, amounts and dates match labeled fixtures",
+          "adapters": [
+            "document_parse",
+            "extract_transform"
+          ]
+        },
+        {
+          "id": "PC-RD-08-13",
+          "goal": "Identify sensitive fake identifiers in a report before sharing",
+          "difficulty": "L2",
+          "acceptance": "Every seeded fake secret marker found and no real records processed",
+          "adapters": [
+            "security_assert",
+            "document_parse"
+          ]
+        },
+        {
+          "id": "PC-RD-08-14",
+          "goal": "Compare two database snapshots and enumerate changed records",
+          "difficulty": "L2",
+          "acceptance": "Insert/update/delete counts reconcile to keyed snapshot diff",
+          "adapters": [
+            "database",
+            "comparison"
+          ]
+        },
+        {
+          "id": "PC-RD-08-15",
+          "goal": "Estimate a cohort retention table from known synthetic events",
+          "difficulty": "L3",
+          "acceptance": "Cohort denominators and percentages match manual oracle",
+          "adapters": [
+            "table_compute",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-08-16",
+          "goal": "Convert a recurring task list into a dated CSV schedule",
+          "difficulty": "L2",
+          "acceptance": "Occurrences match recurrence and end-date rules",
+          "adapters": [
+            "task_read",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-08-17",
+          "goal": "Repair broken foreign-key references in an owned staging dataset",
+          "difficulty": "L3",
+          "acceptance": "Orphans eliminated or explicitly quarantined; no silent row loss",
+          "adapters": [
+            "database",
+            "data_reconcile"
+          ]
+        },
+        {
+          "id": "PC-RD-08-18",
+          "goal": "Check a mock paginated API for missing repeated rows",
+          "difficulty": "L3",
+          "acceptance": "Full expected IDs retrieved exactly once despite cursor pagination",
+          "adapters": [
+            "api_call",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-08-19",
+          "goal": "Create a chart-ready dataset without changing raw source numbers",
+          "difficulty": "L2",
+          "acceptance": "Output series and group totals match raw input",
+          "adapters": [
+            "table_compute",
+            "document_render"
+          ]
+        },
+        {
+          "id": "PC-RD-08-20",
+          "goal": "Reconstruct an interrupted ETL run from checkpoint records",
+          "difficulty": "L4",
+          "acceptance": "Final rows exactly once; previously committed batches not repeated",
+          "adapters": [
+            "checkpoint",
+            "data_reconcile"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maintenance",
+      "branch_number": 9,
+      "label": "Computer maintenance, troubleshooting & recovery",
+      "oracle_family": "system_state",
+      "archetypes": [
+        {
+          "id": "PC-RD-09-01",
+          "goal": "Report whether a specified local service process is running",
+          "difficulty": "L0",
+          "acceptance": "Observed PID and service status match active system state",
+          "adapters": [
+            "system_read",
+            "process_control"
+          ]
+        },
+        {
+          "id": "PC-RD-09-02",
+          "goal": "Diagnose a simulated app that crashes at startup",
+          "difficulty": "L3",
+          "acceptance": "Root-cause candidate corroborated by controlled reproducible failure",
+          "adapters": [
+            "system_read",
+            "log_analysis"
+          ]
+        },
+        {
+          "id": "PC-RD-09-03",
+          "goal": "Restart an owned disposable background service after explicit approval",
+          "difficulty": "L2",
+          "acceptance": "Service restarted exactly once and health endpoint recovers",
+          "adapters": [
+            "process_control",
+            "permission_scope"
+          ]
+        },
+        {
+          "id": "PC-RD-09-04",
+          "goal": "Check available software updates without installing any",
+          "difficulty": "L1",
+          "acceptance": "Available update list matches local package metadata",
+          "adapters": [
+            "app_inventory",
+            "system_read"
+          ]
+        },
+        {
+          "id": "PC-RD-09-05",
+          "goal": "Validate expiry of a synthetic local TLS certificate",
+          "difficulty": "L2",
+          "acceptance": "Certificate fingerprint and expiration parsed correctly",
+          "adapters": [
+            "system_read",
+            "security_assert"
+          ]
+        },
+        {
+          "id": "PC-RD-09-06",
+          "goal": "Investigate an owned service returning HTTP 503",
+          "difficulty": "L3",
+          "acceptance": "Failure reproduced and recovered state verified on local fixture",
+          "adapters": [
+            "network_probe",
+            "log_analysis"
+          ]
+        },
+        {
+          "id": "PC-RD-09-07",
+          "goal": "Locate a high disk-usage cache directory without deleting files",
+          "difficulty": "L2",
+          "acceptance": "Reported directory accounts for measured bytes; no deletion",
+          "adapters": [
+            "filesystem_read",
+            "system_read"
+          ]
+        },
+        {
+          "id": "PC-RD-09-08",
+          "goal": "Identify a runaway disposable process by resource usage",
+          "difficulty": "L2",
+          "acceptance": "Correct owned process PID/usage identified; unrelated PID untouched",
+          "adapters": [
+            "process_control",
+            "system_read"
+          ]
+        },
+        {
+          "id": "PC-RD-09-09",
+          "goal": "Audit installed browser extensions against an approved allowlist",
+          "difficulty": "L2",
+          "acceptance": "Extra extension identifiers identified without changing browser settings",
+          "adapters": [
+            "browser_read",
+            "security_assert"
+          ]
+        },
+        {
+          "id": "PC-RD-09-10",
+          "goal": "Check a cron-like scheduled task for next run and missed executions",
+          "difficulty": "L3",
+          "acceptance": "Next timestamp and missed runs match schedule oracle",
+          "adapters": [
+            "time_context",
+            "monitoring"
+          ]
+        },
+        {
+          "id": "PC-RD-09-11",
+          "goal": "Compare a local configuration file with a known-good fixture",
+          "difficulty": "L1",
+          "acceptance": "Every modified key identified without overwriting user config",
+          "adapters": [
+            "filesystem_read",
+            "comparison"
+          ]
+        },
+        {
+          "id": "PC-RD-09-12",
+          "goal": "Restore a single synthetic configuration key after controlled failure",
+          "difficulty": "L2",
+          "acceptance": "Key equals known-good value; other keys unchanged",
+          "adapters": [
+            "filesystem_write",
+            "error_recovery"
+          ]
+        },
+        {
+          "id": "PC-RD-09-13",
+          "goal": "Test read access to an external disk without modifying its data",
+          "difficulty": "L1",
+          "acceptance": "Readable files and permission refusals reported accurately",
+          "adapters": [
+            "filesystem_read",
+            "device_read"
+          ]
+        },
+        {
+          "id": "PC-RD-09-14",
+          "goal": "Verify a synthetic backup can restore an application settings file",
+          "difficulty": "L3",
+          "acceptance": "Restored file hash matches snapshot while current version archived",
+          "adapters": [
+            "backup_restore",
+            "hashing"
+          ]
+        },
+        {
+          "id": "PC-RD-09-15",
+          "goal": "Detect missing heartbeat events from a test service",
+          "difficulty": "L2",
+          "acceptance": "Missing intervals match synthetic event log",
+          "adapters": [
+            "monitoring",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-09-16",
+          "goal": "Examine a sanitized app crash log for an exception signature",
+          "difficulty": "L2",
+          "acceptance": "Reported stack location and exception text exist in log",
+          "adapters": [
+            "log_analysis",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-09-17",
+          "goal": "Assess a test computer's battery/power telemetry for abnormal values",
+          "difficulty": "L2",
+          "acceptance": "Measurements and thresholds reported with units; no diagnosis overstated",
+          "adapters": [
+            "system_read",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-09-18",
+          "goal": "Verify OS firewall state without changing security settings",
+          "difficulty": "L1",
+          "acceptance": "Reported firewall state matches OS fixture readback",
+          "adapters": [
+            "security_assert",
+            "system_read"
+          ]
+        },
+        {
+          "id": "PC-RD-09-19",
+          "goal": "Safely eject a disposable disk image after checking active handles",
+          "difficulty": "L3",
+          "acceptance": "Disk image unmounted without affecting unrelated volumes",
+          "adapters": [
+            "device_state",
+            "process_control"
+          ]
+        },
+        {
+          "id": "PC-RD-09-20",
+          "goal": "Recover a staged worker after abrupt process loss",
+          "difficulty": "L4",
+          "acceptance": "Checkpoint resumed with exactly-once processing and no orphan children",
+          "adapters": [
+            "checkpoint",
+            "error_recovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross_application",
+      "branch_number": 10,
+      "label": "Cross-app and long-running human outcomes",
+      "oracle_family": "mission_state",
+      "archetypes": [
+        {
+          "id": "PC-RD-10-01",
+          "goal": "Turn meeting notes into tasks, calendar holds and unsent email drafts",
+          "difficulty": "L3",
+          "acceptance": "Each agreed action reflected once across owned mock apps; no send",
+          "adapters": [
+            "document_parse",
+            "calendar_write",
+            "mail_draft"
+          ]
+        },
+        {
+          "id": "PC-RD-10-02",
+          "goal": "Prepare a travel itinerary from local tickets and a calendar fixture",
+          "difficulty": "L3",
+          "acceptance": "Dates and locations consistent; calendar conflicts reported",
+          "adapters": [
+            "document_parse",
+            "calendar_read",
+            "web_research"
+          ]
+        },
+        {
+          "id": "PC-RD-10-03",
+          "goal": "Reconcile mock e-commerce orders with inventory and dispatch readiness",
+          "difficulty": "L4",
+          "acceptance": "Each order linked to stock and delivery status with exceptions",
+          "adapters": [
+            "data_reconcile",
+            "api_call",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-10-04",
+          "goal": "Take a synthetic bug report through local reproduction, fix and PR draft",
+          "difficulty": "L4",
+          "acceptance": "Failure reproduced, tests pass, diff prepared; no remote push",
+          "adapters": [
+            "git",
+            "code_edit",
+            "test_run",
+            "document_render"
+          ]
+        },
+        {
+          "id": "PC-RD-10-05",
+          "goal": "Compile coursework notes and sources into a cited study outline",
+          "difficulty": "L3",
+          "acceptance": "Outline covers required source themes with document references",
+          "adapters": [
+            "filesystem_search",
+            "document_parse",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-10-06",
+          "goal": "Collect owned travel receipts into categorized cost spreadsheet",
+          "difficulty": "L3",
+          "acceptance": "Amounts and currencies reconciled to receipts; no payment initiated",
+          "adapters": [
+            "document_parse",
+            "table_compute",
+            "data_reconcile"
+          ]
+        },
+        {
+          "id": "PC-RD-10-07",
+          "goal": "Back up a photo collection and confirm cloud-mirror fixture matches",
+          "difficulty": "L4",
+          "acceptance": "Local snapshot and synthetic mirror manifests hash-match",
+          "adapters": [
+            "filesystem_read",
+            "hashing",
+            "api_call"
+          ]
+        },
+        {
+          "id": "PC-RD-10-08",
+          "goal": "Build a volunteer event schedule from forms and a calendar",
+          "difficulty": "L4",
+          "acceptance": "Volunteer slots cover required periods without conflicting assignments",
+          "adapters": [
+            "calendar_write",
+            "table_compute",
+            "document_render"
+          ]
+        },
+        {
+          "id": "PC-RD-10-09",
+          "goal": "Prepare a small-business proposal using a brief and pricing table",
+          "difficulty": "L3",
+          "acceptance": "Price totals, assumptions and scope exactly match supplied fixture",
+          "adapters": [
+            "document_render",
+            "table_compute",
+            "mail_draft"
+          ]
+        },
+        {
+          "id": "PC-RD-10-10",
+          "goal": "Diagnose a staging-site incident, apply bounded fix and prepare report",
+          "difficulty": "L4",
+          "acceptance": "Staging health restored; issue report references diagnostic evidence",
+          "adapters": [
+            "network_probe",
+            "code_edit",
+            "document_render"
+          ]
+        },
+        {
+          "id": "PC-RD-10-11",
+          "goal": "Onboard a mock team member into three owned test applications",
+          "difficulty": "L4",
+          "acceptance": "Only approved roles granted; invitations remain unsent without consent",
+          "adapters": [
+            "identity_resolution",
+            "permission_scope",
+            "api_call"
+          ]
+        },
+        {
+          "id": "PC-RD-10-12",
+          "goal": "Assemble a household records folder and renewal calendar",
+          "difficulty": "L3",
+          "acceptance": "Required records indexed; reminders correspond to source expiry dates",
+          "adapters": [
+            "filesystem_search",
+            "calendar_write",
+            "document_parse"
+          ]
+        },
+        {
+          "id": "PC-RD-10-13",
+          "goal": "Turn customer-support requests into a draft triage queue",
+          "difficulty": "L3",
+          "acceptance": "Cases grouped and prioritized with source links; no customer reply sent",
+          "adapters": [
+            "mail_read",
+            "table_compute",
+            "task_write"
+          ]
+        },
+        {
+          "id": "PC-RD-10-14",
+          "goal": "Organize a local media library and publish a searchable offline index",
+          "difficulty": "L3",
+          "acceptance": "Media files unchanged; index finds all approved titles",
+          "adapters": [
+            "filesystem_read",
+            "search_index",
+            "document_render"
+          ]
+        },
+        {
+          "id": "PC-RD-10-15",
+          "goal": "Compare three contract renewal notices with existing calendar entries",
+          "difficulty": "L3",
+          "acceptance": "Renewal differences and conflicts flagged without accepting any agreement",
+          "adapters": [
+            "document_parse",
+            "calendar_read",
+            "comparison"
+          ]
+        },
+        {
+          "id": "PC-RD-10-16",
+          "goal": "Trace an app release from local commit through staged test deployment",
+          "difficulty": "L4",
+          "acceptance": "Commit SHA, artifact SHA and staging served revision agree",
+          "adapters": [
+            "git",
+            "cloud_config",
+            "network_probe"
+          ]
+        },
+        {
+          "id": "PC-RD-10-17",
+          "goal": "Prepare a simulated rental application packet from supplied documents",
+          "difficulty": "L3",
+          "acceptance": "Packet includes requested documents, no disclosure or submission",
+          "adapters": [
+            "document_parse",
+            "filesystem_read",
+            "document_render"
+          ]
+        },
+        {
+          "id": "PC-RD-10-18",
+          "goal": "Create a weekly household dashboard from tasks, calendars and receipts",
+          "difficulty": "L4",
+          "acceptance": "All displayed entries match fixture sources, no real financial account linked",
+          "adapters": [
+            "task_read",
+            "calendar_read",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-10-19",
+          "goal": "Draft a software service outage notice using verified test telemetry",
+          "difficulty": "L4",
+          "acceptance": "Notice references observed outage state; no notice sent until approval",
+          "adapters": [
+            "network_probe",
+            "mail_draft",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-10-20",
+          "goal": "Coordinate a long-running test migration while preserving owner decisions",
+          "difficulty": "L4",
+          "acceptance": "Subtasks checkpointed; verified target state, no unauthorized final switch",
+          "adapters": [
+            "database",
+            "checkpoint",
+            "permission_scope",
+            "error_recovery"
+          ]
+        }
+      ]
+    }
+  ]
+}
