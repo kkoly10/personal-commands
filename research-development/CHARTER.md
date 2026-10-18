@@ -14,6 +14,18 @@ The question is not “How many actions can an AI perform?” It is **“What re
 
 The broader user problem: *people want to accomplish things without understanding the internal organization of software*. Today's users often remain responsible for app selection, remembering locations and states, deciding how to break down work, monitoring progress, recovering from failure, and checking whether success messages correspond to reality.
 
+## Technology independence — expanded research principle, October 17, 2026
+
+**Our single product-research question:** “Can someone describe the result they want and receive proof it happened—without having to understand or supervise the software that made it happen?”
+
+This is intentionally **not** a question about whether an AI model can operate a computer. Traditional deterministic software may completely solve a supported job, including intent selection, execution, recovery and independent verification. AI-directed execution is only one candidate method. A hybrid is another candidate, **not** the predetermined winner.
+
+The research process must compare at least three alternative implementations where appropriate: **D** — deterministic rules/workflows; **A** — bounded model-directed execution; and **H** — hybrid, with ordinary code controlling critical state transitions. All retain independent outcome checks and appropriate human consent. None is authorized for the production roadmap by this paragraph.
+
+Do not conflate the existing A/B **interface experience** preregistration with a new D/A/H **execution engine** comparison. See [CORE_QUESTION_AND_ENGINE_NEUTRALITY.md](CORE_QUESTION_AND_ENGINE_NEUTRALITY.md).
+
+The Jobs lens is balanced by documented counterexamples: the G4 Cube was discontinued despite design ambition, MobileMe was criticized by Jobs for launch/test shortcomings, and Apple's iPhone third-party development stance evolved between 2007 and 2008. See [JOBS_METHODS_AND_MISTAKES.md](JOBS_METHODS_AND_MISTAKES.md). Product elegance, strong convictions or architectural novelty never substitute for tested customer value.
+
 ## Jobs-inspired design filter
 
 This is an interpretation of **public product decisions and interviews**, not a psychological diagnosis of Steve Jobs. Use the design logic critically rather than quoting him as an authority.
