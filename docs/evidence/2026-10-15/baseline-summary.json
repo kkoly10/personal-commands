@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-10-16T00:09:12.385Z",
+  "runs": [
+    {
+      "name": "multiclient-bfc1284",
+      "exitCode": 0,
+      "timedOut": false,
+      "counters": {
+        "tests": 127,
+        "pass": 126,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      }
+    },
+    {
+      "name": "owner-wip-snapshot",
+      "exitCode": 0,
+      "timedOut": false,
+      "counters": {
+        "tests": 159,
+        "pass": 159,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ]
+}

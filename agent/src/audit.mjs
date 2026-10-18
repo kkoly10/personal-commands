@@ -1,8 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { sha256 } from './utils.mjs';
+import {redactText} from './output-boundary.mjs';
 
-const SECRET_KEY = /(password|passwd|secret|token|api[_-]?key|authorization|cookie|credential|private[_-]?key|session)/i;
+const SECRET_KEY = /(password|passwd|secret|token|api[_-]?key|authorization|cookie|credential|private[_-]?key|session|recovery[_-]?code|database[_-]?url|connection[_-]?string)/i;
 const SECRET_PATTERNS = [
   /\bsk-[A-Za-z0-9_-]{12,}\b/g,
   /\bgh[pousr]_[A-Za-z0-9_]{20,}\b/g,
@@ -14,7 +15,7 @@ const SECRET_PATTERNS = [
 function redactString(value) {
   let output = String(value);
   for (const pattern of SECRET_PATTERNS) output = output.replace(pattern, (m, prefix) => prefix ? `${prefix}[REDACTED]` : '[REDACTED]');
-  return output;
+  return redactText(output);
 }
 
 function redactObject(value, key = '') {
@@ -28,7 +29,7 @@ function redactObject(value, key = '') {
 export function sanitizeAuditArgs(tool, args) {
   const cloned = { ...(args ?? {}) };
   const sensitiveFields = new Set(['text', 'content', 'data', 'stdin', 'body', 'subject', 'oldText','newText']);
-  if (['ui.type', 'ui.set_text', 'clipboard.write', 'filesystem.write', 'filesystem.append', 'filesystem.replace_exact', 'process.input', 'terminal.input', 'mail.compose_draft', 'mail.send'].includes(tool)) {
+  if (['ui.type', 'ui.set_text', 'clipboard.write', 'filesystem.write', 'filesystem.append', 'filesystem.replace_exact', 'process.input', 'terminal.input', 'mail.compose_draft', 'mail.send', 'messages.prepare', 'messages.send'].includes(tool)) {
     for (const field of sensitiveFields) {
       if (typeof cloned[field] === 'string') {
         cloned[field] = { redacted: true, chars: cloned[field].length, sha256: sha256(cloned[field]) };
@@ -54,6 +55,10 @@ export function sanitizeAuditArgs(tool, args) {
   if (tool === 'download.start' && typeof cloned.url === 'string') {
     try { const u = new URL(cloned.url); cloned.url = `${u.origin}${u.pathname}`; } catch { cloned.url = '[REDACTED_URL]'; }
   }
+  if(tool.startsWith('messages.')&&typeof cloned.to==='string'){
+    cloned.to={redacted:true,chars:cloned.to.length,sha256:sha256(cloned.to)};
+  }
+
   if (tool.startsWith('mail.')) {
     for (const field of ['to','cc','bcc']) {
       if (Array.isArray(cloned[field])) cloned[field] = cloned[field].map((v) => ({ redacted: true, chars: String(v).length, sha256: sha256(String(v)) }));

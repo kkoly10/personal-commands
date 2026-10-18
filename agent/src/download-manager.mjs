@@ -37,7 +37,7 @@ export class DownloadManager {
 
   #public(job) {
     return {
-      id: job.id, status: job.status, url: safePublicUrl(job.url), destination: job.destination,
+      id: job.id, ownerClientId:job.ownerClientId??'legacy-mcp', taskId:job.taskId??null, status: job.status, url: safePublicUrl(job.url), destination: job.destination,
       bytesReceived: job.bytesReceived, totalBytes: job.totalBytes,
       startedAt: job.startedAt, completedAt: job.completedAt ?? null,
       sha256: job.sha256 ?? null, contentType: job.contentType ?? null,
@@ -55,7 +55,7 @@ export class DownloadManager {
     try { return JSON.parse(await fs.readFile(path.join(this.downloadStateDir, `${validateId(id)}.json`), 'utf8')); } catch { return null; }
   }
 
-  async start(args) {
+  async start(args, context={}) {
     const parsed = new URL(String(args.url));
     const allowed = parsed.protocol === 'https:' || (parsed.protocol === 'http:' && this.config.allowInsecureHttpDownloads);
     if(parsed.username||parsed.password)throw new AgentError('URL credentials are not accepted.','DOWNLOAD_CREDENTIAL_URL_DENIED');
@@ -77,7 +77,7 @@ export class DownloadManager {
     const tempPath = `${destination}.part-${id}`;
     const controller = new AbortController();
     const job = {
-      id, url: parsed.toString(), destination, tempPath, maxBytes, overwrite:args.overwrite===true,
+      id, ownerClientId:context.ownerClientId??'legacy-mcp', taskId:context.taskId??null, url: parsed.toString(), destination, tempPath, maxBytes, overwrite:args.overwrite===true,
       expectedSha256: args.expectedSha256 ? String(args.expectedSha256).toLowerCase() : null,
       status: 'running', bytesReceived: 0, totalBytes: null,
       startedAt: new Date().toISOString(), controller, sessionId: this.sessionId

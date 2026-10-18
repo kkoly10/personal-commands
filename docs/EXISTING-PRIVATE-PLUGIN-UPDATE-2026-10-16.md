@@ -1,0 +1,11 @@
+# Existing private plugin branding update — October 16, 2026
+
+The existing connected **Personal Commands Mac** plugin was located in the ChatGPT plugin directory and confirmed as a **development/private cloud plugin**. Its current package (version 1.0.0) was downloaded using **Download plugin ZIP** from that exact listing. The package references the already-connected app; no replacement connection, tunnel, credentials, or second MCP server should be created.
+
+A new **1.0.1** ZIP was built locally with four approved light/dark brand icons and refreshed descriptive metadata. The update builder checks the SHA-256 of the downloaded original and preserves `.app.json` exactly, including the existing registered app reference. All six entries were inspected and the resulting ZIP passed integrity checks. This package remains in the private, Git-ignored local directory `plugins/personal-commands/registered/dist/` and is also staged as `~/Downloads/PersonalCommands-Mac-Existing-Plugin-v1.0.1.zip` for the existing-plugin editor. Do not commit either package or private binding identifiers into a public GitHub repository.
+
+**Status: NOT UPLOADED OR ACTIVATED.** During selection of the prepared ZIP on **Upload new version**, the connected Mac browser interaction received an OpenAI safety-status block. The assistant stopped further file-picker interaction and did not try another tool path to circumvent it. The original connected plugin remains untouched. This is distinct from the separate OpenAI Platform public plugin submission and identity-verification page.
+
+The approved Mac branding and theme assets are already installed as source release `ef0dd3d`, with Full Control preserved; 300/300 tests passed. GitHub push was separately denied by `EXTERNAL_TARGET_UNVERIFIED` and remains pending appropriate external-target authorization.
+
+Next authorized action: resume the existing **Personal Commands Mac → More actions → Upload new version** editor, choose the already-staged 1.0.1 ZIP, review validation findings and confirm the original app binding was retained. Verify the listing icon and connection health after the update. Do not submit a new public plugin or delete/recreate the private cloud plugin.

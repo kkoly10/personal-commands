@@ -1,0 +1,22 @@
+{
+  "asOf": "2026-10-16",
+  "sourceBranch": "fix-trusted-owner-activation-20261016",
+  "scope": "isolated code; no live owner authentication or credentials",
+  "focusedSwiftFixture": 4,
+  "fullSuite": {
+    "total": 258,
+    "passed": 258,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "checks": {
+    "module": true,
+    "roadmap": true,
+    "tunnelFile": true
+  },
+  "liveModeAtObservation": "developer",
+  "ownerTrustActive": false,
+  "installation": "NOT_YET_UPDATED_WITH_FIX",
+  "confirmation": "Source test output from Personal Commands process.exec; fixture uses synthetic non-Keychain P-256 keys."
+}

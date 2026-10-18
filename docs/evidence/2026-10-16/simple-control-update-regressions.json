@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-16",
+  "branch": "personal-full-control-simple-20261016",
+  "checkpoint": "precise privacy event + managed shortcut upgrade",
+  "tests": {
+    "total": 280,
+    "passed": 280,
+    "failed": 0,
+    "skipped": 0,
+    "includingTunnel": true,
+    "processSession": "c599e1d4-af4b-4326-8559-f9db4ef2127f"
+  },
+  "desktopMigration": {
+    "newShortcut": "Personal Commands.app",
+    "legacyRetiredOnlyIfRecognized": true,
+    "previousTargetRestoredOnRollback": true,
+    "unrelatedDesktopPreserved": true,
+    "disposableTestsPassed": 6
+  },
+  "fullControlEnabledByAssistant": false,
+  "installedUpdatePending": true
+}

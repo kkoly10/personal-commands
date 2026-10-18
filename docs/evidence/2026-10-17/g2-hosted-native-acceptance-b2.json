@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-17T22:04:10.426Z",
+  "status": "HOSTED_NATIVE_ACCEPTANCE_PASSED_G2_FS9_OPEN",
+  "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+  "validationBase": "1b13e46976e01c32631a4ea26e07811a24c80091",
+  "appSourceSha256": {
+    "agent/benchmarks/g2-flagship/certs/README.md": "0b158df718d61260ee786a2a43771811bf5aafe9f508ba371c8c49585cb55280",
+    "agent/benchmarks/g2-flagship/certs/prod-ca-2021.crt": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+    "agent/benchmarks/g2-flagship/test/hosted-ephemeral.mjs": "21360f46d5af2c9a7e0ef5dc3defafca227490a224d0d14a5b19957d8289b57a",
+    "agent/benchmarks/g2-flagship/test/hosted-live-check.mjs": "17063eb8183fd1c5bfc20ade2898e03c066c798e4abf04e10366d9ff5cc0e508",
+    "agent/benchmarks/g2-flagship/test/launcher.test.mjs": "6f3cd764ec1348bbdf8d0bb0d1c8a9e0e47c8b2d2480a6207a2ec428aa22139b",
+    "agent/benchmarks/g2-flagship/test/pooler-rotation.mjs": "8f34cb3174738b29719ae51012d33c5080860fec9f0cf0e2d8b5439f3e454b79",
+    "agent/benchmarks/g2-flagship/test/pooler-rotation.test.mjs": "31c5c64b330b9fe6c606a3b3a0b51a46c52b01e338dca88ea735bd7cada78a73",
+    "agent/benchmarks/g2-flagship/.gitignore": "dc00748ec9aa414f796227db392de44a2ee58040c3c0dd01289791a78bf9f6f4",
+    "agent/benchmarks/g2-flagship/README.md": "d528f4cf8af29ad7b3367ff859c1d82056dfeb4652f9de97d1a011b360417236",
+    "agent/benchmarks/g2-flagship/StoreQaCredential.swift": "dbec9b3579d693fe5c62356a468f45c143e93a3e006c9969c611875daa345132",
+    "agent/benchmarks/g2-flagship/api/tasks.mjs": "895c64d9a5c7922a0f38f7d30f22e8abac743010e33f90eb0dd5e815267c18fe",
+    "agent/benchmarks/g2-flagship/local.mjs": "19e07e53a41f538d4612a3d3cb62aa105c2c492775a0d7fb68c07a84c4d8627c",
+    "agent/benchmarks/g2-flagship/package-lock.json": "bafe7d9ee3cab24ef8aa764826d1a8015a3a76354e065bdd346207c4152e68da",
+    "agent/benchmarks/g2-flagship/package.json": "8ca775419fa156b5de04ef51aa0db2b2a1b467585e9c89e0f575fcedec0ca92b",
+    "agent/benchmarks/g2-flagship/public/index.html": "0af2bf24acc83af5a01b261248cccbcdd0f693cca288a36826d461f2fae2aee2",
+    "agent/benchmarks/g2-flagship/test/browser-runtime.test.mjs": "3a5933510f4d5da7c8ba5e16158b5885a2019f2aabc4e0003a164c05b6460f2e",
+    "agent/benchmarks/g2-flagship/test/chrome-owned.mjs": "70dbd85f5ee54265b5278047e2cac36ef11cb1697f312821ec0ea955d951108a",
+    "agent/benchmarks/g2-flagship/test/handler.test.mjs": "049a93e72cb592d5403da8c14edb0884cea55fa2bb7fc1b580404bde4fbf6091",
+    "agent/benchmarks/g2-flagship/test/local-live-check.mjs": "f2025da2c9385406ee6b6c061d4c78940f500602d272e5652aa90a0409e0c0d0",
+    "agent/benchmarks/g2-flagship/test/local-live-server.mjs": "6fcc421dc5f82928620169428303c835c062725e80dc2a6dd4fddd40d0c1f764",
+    "agent/benchmarks/g2-flagship/vercel.json": "a0c42284fa1d3d7104410fd6e59d1924d5607e83f18b0d7a737520d203aa4e27"
+  },
+  "installedRelease": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+  "runtimeSourceChanged": false,
+  "tests": {
+    "agent": 441,
+    "app": 23,
+    "failed": 0,
+    "skipped": 0,
+    "nativeTransactions": 17,
+    "nativeHelperBuild": true,
+    "nativeControlBuildAndSignature": true,
+    "installedReleasePreflight": true,
+    "rollbackRegressionsIncluded": true,
+    "syntaxModules": 193,
+    "roadmap": {
+      "ok": true,
+      "workstreams": 61,
+      "gates": 8,
+      "preservedFragments": 1169,
+      "mcpTools": 110
+    }
+  },
+  "hosted": {
+    "project": "gotyqamdmjxadntkvhkk",
+    "schema": "pc_g2_qa_20261017",
+    "role": "pc_g2_qa_20261017",
+    "tls": {
+      "encrypted": true,
+      "authorized": true,
+      "protocol": "TLSv1.3"
+    },
+    "preconditions": {
+      "limited_role": true,
+      "migrations": 541,
+      "outside_accessible": 0,
+      "role_memberships": 0,
+      "rows": 0,
+      "tables": 1
+    },
+    "connectionAttempts": [
+      {
+        "attempt": 1,
+        "ok": false,
+        "code": "28P01"
+      },
+      {
+        "attempt": 2,
+        "ok": true
+      }
+    ],
+    "outsideTableQueryDenied": "42501",
+    "httpGroups": 9,
+    "httpChecks": [
+      "exact hosted app identity",
+      "invalid body and UUID types refused",
+      "malformed and oversized inputs",
+      "method contract",
+      "literal SQL-like title and idempotent replay/conflict",
+      "8 concurrent attempts create exactly one logical result",
+      "update and missing row",
+      "split UTF-8 through actual chunked HTTP",
+      "HTTP state readback"
+    ],
+    "independentSqlCounts": [
+      {
+        "operationKey": "qa-hosted-b2-bound",
+        "rows": 1,
+        "done": true
+      },
+      {
+        "operationKey": "qa-hosted-b2-concurrent",
+        "rows": 1,
+        "done": false
+      },
+      {
+        "operationKey": "qa-hosted-b2-utf8",
+        "rows": 1,
+        "done": false
+      }
+    ],
+    "browser": {
+      "appPid": 46905,
+      "create": true,
+      "update": true,
+      "reloadPersisted": true,
+      "independentSupabaseReadback": true,
+      "finalRepairedHandlerCreate": true,
+      "screenshotHasStaleSecurityAgentOverlay": true
+    },
+    "credentialLifecycle": {
+      "freshGeneratedInMemory": true,
+      "anonymousManagementStdin": true,
+      "childEnvironment": true,
+      "credentialInArgs": false,
+      "credentialFileCreated": false,
+      "oldKeychainRead": false,
+      "keychainAclChanged": false
+    }
+  },
+  "retainedFailures": [
+    {
+      "at": "2026-10-17T21:48:37.313Z",
+      "code": "SELF_SIGNED_CERT_IN_CHAIN",
+      "resolution": "Official dashboard CA supplied; validation remains on"
+    },
+    {
+      "at": "2026-10-17T21:54:46.470Z",
+      "code": "28P01",
+      "resolution": "Bounded same-credential reconnect; actual final attempt 1 failed, attempt 2 passed",
+      "historicalPoolerCacheCause": "Consistent with official documentation; not independently proved with a direct connection"
+    },
+    {
+      "code": "ERR_ASSERTION",
+      "case": "split Unicode",
+      "before": "Cotonou replacement characters",
+      "after": "Exact globe/Unicode retained; unit plus actual HTTP"
+    },
+    {
+      "code": "ACTION_RESOURCE_BUSY",
+      "effect": "No action executed",
+      "resolution": "Reviewed managed fixture launches its own test child; host coordination retained"
+    }
+  ],
+  "cleanup": {
+    "appSessionExited": true,
+    "appPort61927Absent": true,
+    "managedRunningSessions": 0,
+    "qaSchemas": 0,
+    "qaRoles": 0,
+    "qaKeychainItemAbsent": true,
+    "keychainMetadataLookupExit": 44,
+    "migrations": 541,
+    "independentConnectorVerified": true,
+    "extraHostedTabsClosed": true,
+    "originalChromePidPreserved": 46905,
+    "businessRowsChanged": false,
+    "newBillableResources": 0,
+    "vercelDeployments": 0,
+    "vercelVariablesCreated": 0,
+    "mainMerged": false,
+    "staleOsPromptMayNeedOwnerDeny": true,
+    "securityAgentUiNotAutomated": true,
+    "unrelatedMailEvidenceSha256": "c5a382ecf6ff3f2a40d25eb2a47805cf58b2384ef948fd11a45b254f4f6d28ef"
+  },
+  "installedUi": {
+    "pid": 93255,
+    "fullEnabled": true,
+    "running": true,
+    "resumeDisabled": true,
+    "liveStopClicked": false,
+    "fullControlPreferenceSha256": "219eef5f32ad3eb2e368266681ce32a8462ef164a0f36179b03bdb56be70513d"
+  },
+  "preview": {
+    "status": "AWAITING_EXPLICIT_APPROVAL_PRIOR_NO_DEPLOYMENT_INSTRUCTION",
+    "project": "prj_PRNuWFLH0k8KE63m9D8HAAQ6JR02",
+    "name": "qc-preview",
+    "team": "komlan-kouhikos-projects",
+    "preparedCommit": "23b120416b30920c4619e28d15a13ec28c7d4429",
+    "dryOnly": true,
+    "fileCount": 7,
+    "framework": {
+      "name": "Other",
+      "slug": null
+    },
+    "credentialFilesIncluded": false,
+    "existingSsoProtection": "all_except_custom_domains",
+    "actualBundleAndRuntime": "NOT_DEPLOYED_OR_CLAIMED"
+  },
+  "controlledCatalogUnchanged": {
+    "tasks": 100,
+    "firstAttemptPasses": 99,
+    "eventualCompleted": 100,
+    "attempts": 101,
+    "dailyUseSoak": false
+  },
+  "remaining": [
+    "Explicit protected-preview approval/build/runtime secret injection/logs/cleanup",
+    "Physical phone/cellular and reboot/login acceptance",
+    "Real upstream outage and prolonged daily use",
+    "QA-02 individual command/state coverage",
+    "Known harmless heredoc catastrophic-keyword false positive",
+    "Owner-deferred live human Stop/Resume exercise"
+  ],
+  "privateLogSha256": {
+    "agent-final-verified.log": "c304f69229809b8d19fb7d061ff610f5b0bc9624ac984712ab77a546bae8c0e7",
+    "app-tests.log": "e7fb9c7e09b017f7739d24a383250be80d788cfec33b071eba41fe000ca51686",
+    "utf8-before-fix.log": "06a16a8b75c32dfa06fbb3b3c77a2bc9ccd4659d94dd2a4aa961ef4885254122",
+    "connected-observations.json": "ebeaa5db77ea8d82b3c5044298b2e9c88fbda2808b88ceec2c512be92a97d3e0",
+    "final-connected-observations.json": "2893cb243a129649daf1a81b93177a5ca75dca1c52e99e91a4d16e11f0fd8b2f",
+    "hosted-browser.png": "71ad0382f46bd01150d41a28960cef789f0a8098e339f8dd65aead560d4f2621"
+  }
+}

@@ -1,72 +1,271 @@
-import { performance } from 'node:perf_hooks';
-import { ProcessManager } from './process-manager.mjs';
-import { buildRegistry } from './registry.mjs';
-import { authorize, killSwitchActive } from './policy.mjs';
-import { writeAudit, sanitizeAuditArgs } from './audit.mjs';
-import { IdempotencyStore } from './idempotency.mjs';
-import { AgentError } from './errors.mjs';
-
-function publicError(error) {
-  return { name: error.name ?? 'Error', code: error.code ?? 'EXECUTION_ERROR', message: error.message ?? String(error), ...(error.details ? { details: error.details } : {}) };
-}
+import {prepareWorkflow} from './workflows/deterministic-engine.mjs';
+import {performance} from 'node:perf_hooks';
+import * as z from 'zod/v4';
+import {ProcessManager} from './process-manager.mjs';
+import {buildRegistry} from './registry.mjs';
+import {authorize,killSwitchActive} from './policy.mjs';
+import {writeAudit,sanitizeAuditArgs} from './audit.mjs';
+import {IdempotencyStore} from './idempotency.mjs';
+import {AgentError,PolicyError} from './errors.mjs';
+import {RemoteSessionManager} from './remote/session-manager.mjs';
+import {ResourceArbiter,resourcesForAction,workspaceLease} from './coordination/resource-arbiter.mjs';
+import {TaskJournal} from './tasks/task-journal.mjs';
+import {jsonStable,sha256} from './utils.mjs';
+import {DeviceAuthority} from './device-authority.mjs';
+import {PrivacyState} from './privacy-state.mjs';
+import {publicOutput,redactText} from './output-boundary.mjs';
+import {RoutineStore} from './workflows/routine-store.mjs';
+import {assertAllowedPath} from './path-policy.mjs';
+import {capabilityAvailability,assertPlatformCapability} from './platform/contracts.mjs';
+import {LocalConsentAuthority} from './authorization/local-consent.mjs';
+import {effectiveAuthorizationConfig} from './authorization/effective-config.mjs';
+import {ProfilePolicyGate} from './authorization/policy-gate.mjs';
+import {VerifiedTargetRegistry} from './authorization/target-registry.mjs';
 
 export class AgentRuntime {
-  constructor(config) {
-    this.config = config;
-    this.processManager = new ProcessManager(config);
-    this.registry = buildRegistry(config, this.processManager);
-    this.idempotency = new IdempotencyStore(config);
+  #principals=new WeakMap();
+  constructor(config,{ownerAuthority=null,targetResolver=null,authenticateClient=null,registryFactory=buildRegistry,capabilityProviders=[]}={}){
+    this.config=config;this.authenticateClient=authenticateClient;this.liveClients=new Map();this.activeTasks=new Map();
+    this.authority=new DeviceAuthority(config);
+    this.ownerAuthority=ownerAuthority??new LocalConsentAuthority({stateDir:config.stateDir});
+    this.profilePolicy=new ProfilePolicyGate(config,{ownerAuthority:this.ownerAuthority,targetResolver:targetResolver??new VerifiedTargetRegistry(config.trustedTargets??[])});
+    this.coordinator=new ResourceArbiter();this.processManager=new ProcessManager(config);
+    this.registry=registryFactory(config,this.processManager);
+    this.nativeProviders=new Set();
+    for(const provider of capabilityProviders){
+      if(provider.platform!==(config.platform??process.platform))continue;
+      const descriptor=this.registry.get(provider.tool);
+      if(!descriptor||typeof provider.execute!=='function')throw new AgentError('Invalid native capability provider.','PLATFORM_PROVIDER_INVALID');
+      descriptor.handler=(args,context)=>provider.execute(args,context);this.nativeProviders.add(provider.tool);
+    }
+    this.schemas=new Map([...this.registry.values()].map(d=>[d.name,z.fromJSONSchema(d.inputSchema)]));
+    this.privacy=new PrivacyState(config,{onChange:s=>{if(s.privateHuman)this.coordinator.invalidateQueued('PRIVATE_HUMAN_ACTIVE',{nonHumanOnly:true});}});
+    this.remoteSessions=new RemoteSessionManager({privacyState:this.privacy,
+      onHumanTakeover:()=>this.coordinator.invalidateQueued('REMOTE_CONTROL_LEASE_DENIED',{foregroundOnly:true,nonHumanOnly:true}),
+      onPrivateBarrier:async()=>{this.coordinator.invalidateQueued('PRIVATE_HUMAN_ACTIVE',{nonHumanOnly:true});for(const s of this.processManager.sessions.values())if(s.status==='running'&&s.actorKind!=='human')this.processManager.terminate(s.sessionId,'SIGKILL');await this._stopDownloads();}
+    });
+    this.idempotency=new IdempotencyStore(config);this.closed=false;this.tasks=new TaskJournal(config);this.downloadOwners=new Map();
+    this.routines=new RoutineStore(config,{validatePath:p=>assertAllowedPath(p,config,{mustExist:false}),preflight:(owner,definition)=>this._routinePreflight(owner,definition),execute:(owner,request)=>this._routineExecute(owner,request),pollDownload:(owner,id)=>this._withRoutineOwner(owner,proof=>this.call('download.status',{id},{principalToken:proof}))});
   }
-
-  async init() {
-    await this.idempotency.init();
+  async init(){
+    await this.authority.acquire();
+    try{await this.idempotency.init();await this.tasks.init();this.privacy.init();await this.routines.init();this.initialized=true;}
+    catch(error){await this.authority.release();this.privacy.close();throw error;}
     this.killWatcher=setInterval(async()=>{
-      if(this.checkingKill)return;this.checkingKill=true;
-      try { if(await killSwitchActive(this.config)) {
-        this.processManager.stopAll('SIGKILL');
-        const jobs=await this.registry.get('download.list').handler({});
-        for(const job of jobs.downloads??[])if(job.status==='running')await this.registry.get('download.cancel').handler({id:job.id});
-      }} catch { /* Retry the emergency monitor on its next bounded tick. */ } finally {this.checkingKill=false;}
+      if(this.checkingKill||this.closed)return;this.checkingKill=true;
+      try{
+        for(const [id,check] of this.liveClients){try{check();}catch{this.revokeClient(id);}}
+        const stopped=await killSwitchActive(this.config);if(this.closed)return;const privateNow=this.privacy.refresh().privateHuman;
+        if(stopped||privateNow){
+          if(!this.wasStopped)this.coordinator.invalidateQueued(stopped?'KILL_SWITCH_ACTIVE':'PRIVATE_HUMAN_ACTIVE',{nonHumanOnly:!stopped});
+          this.wasStopped=true;for(const session of this.processManager.sessions.values())if(session.status==='running'&&(stopped||session.actorKind!=='human'))this.processManager.terminate(session.sessionId,'SIGKILL');await this._stopDownloads({includeHuman:stopped});
+        }else this.wasStopped=false;
+      }catch{this.coordinator.invalidateQueued('SAFETY_STATE_UNAVAILABLE');this.processManager.stopAll('SIGKILL');}
+      finally{this.checkingKill=false;}
     },100);this.killWatcher.unref();return this;
   }
-  close(){clearInterval(this.killWatcher);this.processManager.stopAll();}
+  async _stopDownloads({includeHuman=false}={}){const jobs=await this.registry.get('download.list')?.handler({}).catch(()=>null);for(const job of jobs?.downloads??[])if(job.status==='running'&&(includeHuman||this.downloadOwners.get(job.id)?.kind!=='human'))await this.registry.get('download.cancel')?.handler({id:job.id}).catch(()=>{});}
+  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);const routinesClosed=this.routines.close();this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');return this.closing=Promise.all([this.coordinator.whenIdle(),routinesClosed]).then(()=>this.authority.release());}
+  async assertAiMetadataAccess(){this.privacy.begin('agent.capabilities');this.remoteSessions.assertAiToolAllowed('agent.capabilities');if(await killSwitchActive(this.config))throw new PolicyError('Kill switch active.','KILL_SWITCH_ACTIVE');}
+  listTools(){return [...this.registry.values()].map(({name,description,meta,inputSchema})=>({name,description,annotations:meta.annotations,inputSchema,availability:this.nativeProviders.has(name)?{supported:true,provider:this.config.platform??process.platform,verification:'REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE'}:capabilityAvailability(name,this.config.platform??process.platform)}));}
 
-  listTools() {
-    return [...this.registry.values()].map(({ name, description, meta, inputSchema }) => ({ name, description, annotations: meta.annotations, inputSchema }));
+  // Only a trusted transport verifier can construct a human execution context.
+  // clientId/kind/verified flags inside MCP arguments or invocation metadata grant nothing.
+  async connectClient(transportProof){
+    if(typeof this.authenticateClient!=='function')throw new PolicyError('Client authentication adapter is not configured.','CLIENT_AUTHENTICATION_REQUIRED');
+    const p=await this.authenticateClient(transportProof);
+    if(!p||p.verified!==true||!['human','ai','automation'].includes(p.kind)||typeof p.clientId!=='string'||!p.clientId||p.clientId.length>80)throw new PolicyError('Client authentication failed.','CLIENT_AUTHENTICATION_REQUIRED');
+    const token=Object.freeze({});this.#principals.set(token,Object.freeze({kind:p.kind,clientId:p.clientId,generation:p.generation??1,assertTransport:p.assertActive}));
+    p.assertActive?.();this.liveClients.set(p.clientId,p.assertActive??(()=>{}));
+    let revoked=false;
+    return Object.freeze({
+      identity:Object.freeze({clientId:p.clientId,kind:p.kind,generation:p.generation??1}),
+      call:(name,args)=>{if(revoked)return Promise.reject(new PolicyError('Client has been revoked.','CLIENT_REVOKED'));return this.call(name,args,{principalToken:token});},
+      runTask:request=>{if(revoked)return Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED'));return this.runTask(request,{principalToken:token});},
+      resumeTask:request=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.runTask(request,{principalToken:token,resume:true}),
+      taskStatus:operationId=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.taskStatus(operationId,{principalToken:token}),
+      cancelTask:operationId=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.cancelTask(operationId,{principalToken:token}),
+      workflow:request=>{if(revoked)return Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED'));const {tool,args}=prepareWorkflow(request);return this.call(tool,args,{principalToken:token});},
+      routine:(action,args={})=>this.routine(action,args,{principalToken:token}),
+      setPrivateHuman:active=>{if(revoked)throw new PolicyError('Client revoked.','CLIENT_REVOKED');const c=this._context({principalToken:token});if(c.kind!=='human')throw new PolicyError('Only the authenticated human path may select privacy.','HUMAN_REQUIRED');this.privacy.setRemote(active);this.remoteSessions.privateLatch=Boolean(active);return this.privacy.snapshot();},
+      revoke:()=>{revoked=true;this.#principals.delete(token);this.revokeClient(p.clientId);}
+
+    });
+  }
+  _context(invocation){
+    const proof=invocation?.principalToken;
+    if(proof!==undefined){const p=this.#principals.get(proof);if(!p)throw new PolicyError('Unrecognized client authority.','CLIENT_AUTHENTICATION_REQUIRED');p.assertTransport?.();return {...p,assertActive:()=>{p.assertTransport?.();if(!this.#principals.has(proof))throw new PolicyError('Client revoked during operation.','CLIENT_REVOKED');}};}
+    const clientId=typeof invocation?.clientId==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,79}$/.test(invocation.clientId)?invocation.clientId:'legacy-mcp';
+    return {kind:'ai',clientId};
+  }
+  resumeTask(request,invocation={}){return this.runTask(request,{...invocation,resume:true});}
+  workflow(request,invocation={}){const {tool,args}=prepareWorkflow(request);return this.call(tool,args,invocation);}
+  revokeClient(clientId){this.liveClients.delete(clientId);this.processManager.stopOwner(clientId);for(const task of this.activeTasks.values())if(task.clientId===clientId)task.controller.abort();for(const [id,owner]of this.downloadOwners)if(owner.clientId===clientId)this.registry.get('download.cancel')?.handler({id}).catch(()=>{});}
+  _metadataContext(invocation){const c=this._context(invocation);c.assertActive?.();if(c.kind!=='human'){this.privacy.begin('task.status');this.remoteSessions.assertAiToolAllowed('task.status');}return c;}
+  async taskStatus(operationId,invocation={}){const c=this._metadataContext(invocation),epoch=c.kind!=='human'?this.privacy.begin('task.status'):null;const record=await this.tasks.status({clientId:c.clientId,operationId});c.assertActive?.();if(epoch)this.privacy.assertCurrent(epoch);if(await killSwitchActive(this.config))throw new PolicyError('Emergency stop active.','KILL_SWITCH_ACTIVE');return record;}
+  async cancelTask(operationId,invocation={}){const c=this._metadataContext(invocation),record=await this.taskStatus(operationId,invocation);const active=this.activeTasks.get(record.id);if(active){active.controller.abort();return {taskId:record.id,cancellationRequested:true};}if(record.status==='completed')return record;return this.tasks.update(record.id,{status:record.status==='committing'||record.inFlight?.sideEffect?'uncertain':'paused',reasonCode:'TASK_CANCELLED'});}
+  _effectArgs(args,context){return args.operationId&&context.clientId!=='legacy-mcp'?{...args,operationId:sha256(context.clientId+'\0'+args.operationId)}:args;}
+  async _routinePreflight(owner,definition){
+    if(this.closed||!this.initialized)throw new AgentError('Runtime inactive.','AGENT_CLOSED');
+    const p=this.clientRegistry?.restoreSavedOwner(owner);if(!p)throw new PolicyError('Saved routine owner unavailable.','CLIENT_REVOKED');
+    const {tool,args}=prepareWorkflow({workflow:definition.workflow,input:definition.input,operationId:'routine-preflight'}),descriptor=this.registry.get(tool);
+    if(p.kind!=='human'){this.privacy.begin('routine.run');this.remoteSessions.assertAiToolAllowed('routine.run');}
+    const effective=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);
+    await authorize(effective,{...descriptor.meta,toolName:tool},args,{actorKind:p.kind});
+    if(this.config.authorizationPolicyEnforced===true)await this.profilePolicy.enforce({tool,meta:descriptor.meta,args,privateHuman:p.kind!=='human'&&(this.privacy.refresh().privateHuman||this.remoteSessions.privateHumanActive()),killSwitch:await killSwitchActive(this.config)});
+    p.assertActive();
+  }
+  async _withRoutineOwner(owner,fn){
+    const p=this.clientRegistry?.restoreSavedOwner(owner);if(!p)throw new PolicyError('Saved routine owner unavailable.','CLIENT_REVOKED');
+    const proof=Object.freeze({});this.#principals.set(proof,{kind:p.kind,clientId:p.clientId,generation:p.generation,assertTransport:p.assertActive});
+    try{return await fn(proof);}finally{this.#principals.delete(proof);}
+  }
+  _routineExecute(owner,request){return this._withRoutineOwner(owner,proof=>this.workflow(request,{principalToken:proof}));}
+  async routine(action,args={},invocation={}){
+    if(this.closed||!this.initialized)throw new AgentError('Runtime inactive.','AGENT_CLOSED');this.authority.assertHeld();
+    const c=this._metadataContext(invocation);if(!c.generation)throw new PolicyError('Authenticated client required.','CLIENT_AUTHENTICATION_REQUIRED');
+    const epoch=c.kind!=='human'?this.privacy.begin('routine.'+action):null;
+    if(await killSwitchActive(this.config))throw new PolicyError('Emergency stop active.','KILL_SWITCH_ACTIVE');
+    if(!args||typeof args!=='object'||Array.isArray(args))throw new AgentError('Invalid routine request.','ROUTINE_INPUT_INVALID');
+    const owner={clientId:c.clientId,kind:c.kind,generation:c.generation};let result;
+    if(action==='save'){await this._routinePreflight(owner,args);result=await this.routines.save(args,owner);}
+    else if(action==='list'&&Object.keys(args).length===0)result=this.routines.list(owner);
+    else if(action==='history'&&Object.keys(args).every(x=>x==='id'))result=this.routines.history(owner,args.id);
+    else if(action==='set_enabled'&&Object.keys(args).every(x=>['id','enabled'].includes(x)))result=await this.routines.setEnabled(owner,args);
+    else if(action==='remove'&&Object.keys(args).every(x=>x==='id'))result=await this.routines.remove(owner,args);
+    else if(action==='run'&&Object.keys(args).every(x=>['id','operationId'].includes(x)))result=await this.routines.run(owner,args);
+    else if(action==='emit'&&Object.keys(args).every(x=>['name','operationId'].includes(x)))result=await this.routines.emit(owner,args);
+    else throw new AgentError('Unsupported routine action.','ROUTINE_INPUT_INVALID');
+    c.assertActive?.();if(epoch)this.privacy.assertCurrent(epoch);await writeAudit(this.config,{tool:'routine.'+action,clientId:c.clientId,actorKind:c.kind,args:{id:result?.id??args.id??null,operationId:args.operationId??null,requestDigest:sha256(jsonStable(args))},ok:true}).catch(()=>{});return publicOutput(result);
+  }
+  async call(toolName,args={},invocation={}){
+    if(this.closed||!this.initialized)throw new AgentError('Runtime is not active.','AGENT_CLOSED');this.authority.assertHeld();
+    const tool=this.registry.get(toolName);if(!tool)throw new AgentError('Unknown capability.','TOOL_NOT_FOUND');
+    const parsed=this.schemas.get(toolName).safeParse(args);
+    if(!parsed.success)throw new AgentError('Arguments do not match the capability schema.','INVALID_ARGUMENT');
+    const context=this._context(invocation);if(!this.nativeProviders.has(toolName))assertPlatformCapability(toolName,this.config.platform??process.platform);
+    let began=false;
+    try{return await this.coordinator.run({tool:toolName,meta:tool.meta,args:parsed.data,clientId:context.clientId,actorKind:context.kind,signal:invocation.signal},async lease=>{
+      began=true;this._context(invocation);
+      const result=await this._execute(tool,parsed.data,context);
+      if(result?.sessionId){const process=this.processManager.sessions.get(result.sessionId);if(process){process.ownerClientId=context.clientId;process.actorKind=context.kind;lease.retainUntil(this.processManager.waitForExit(result.sessionId),workspaceLease(process.cwd));}}
+      return result;
+    });}catch(error){
+      if(!began)await writeAudit(this.config,{tool:toolName,clientId:context.clientId,phase:'coordination',ok:false,error:{code:error.code??'EXECUTION_ERROR'}}).catch(()=>{});
+      error.message=redactText(error.message??'Operation failed.');if(error.details)error.details=publicOutput(error.details);throw error;
+    }
+  }
+  async _taskTarget(tool,args,snapshots){
+    if(this.config.enforceTaskSnapshots!==true||!tool.meta.sideEffect)return snapshots;
+    if(['ui.focus_app','browser.navigate','browser.open_url','browser.switch_tab'].includes(tool.name))return {};
+    const app=args.expectedApp??(tool.name.startsWith('browser.')?args.browser??'Safari':null);
+    if(!app)return snapshots;
+    const front=await this.registry.get('ui.frontmost').handler({});
+    if(front.app!==app||args.expectedWindow&&!front.window?.includes(args.expectedWindow))throw new AgentError('Task foreground target changed.','TASK_TARGET_CHANGED');
+    if(!Number.isSafeInteger(front.windowNumber)||front.windowNumber<=0)throw new AgentError('A stable window identity could not be verified.','TASK_TARGET_UNVERIFIED');
+    let origin=null;
+    if(['Safari','Google Chrome','Chromium','Brave Browser','Microsoft Edge'].includes(app)){const result=await this.registry.get('browser.front_url').handler({browser:app});origin=new URL(result.url).origin;}
+    if(args.expectedOrigin&&new URL(args.expectedOrigin).origin!==origin)throw new AgentError('Task browser origin changed.','TASK_TARGET_CHANGED');
+    const fingerprint=sha256(jsonStable({app,pid:front.pid,window:front.window,windowNumber:front.windowNumber??null,origin}));
+    if(snapshots[app]&&snapshots[app]!==fingerprint)throw new AgentError('Task app, window or origin changed; remaining steps were not executed.','TASK_TARGET_CHANGED');
+    return {...snapshots,[app]:fingerprint};
+  }
+  async runTask(request,invocation={}){
+    if(this.closed||!this.initialized)throw new AgentError('Runtime inactive.','AGENT_CLOSED');this.authority.assertHeld();
+    const schema=z.strictObject({operationId:z.string().min(8).max(128),steps:z.array(z.strictObject({tool:z.string(),args:z.record(z.string(),z.unknown())})).min(1).max(100)});
+    const parsed=schema.safeParse(request);if(!parsed.success)throw new AgentError('Invalid task request.','INVALID_ARGUMENT');
+    const context=this._context(invocation);
+    const steps=parsed.data.steps.map(step=>{const tool=this.registry.get(step.tool);if(!tool)throw new AgentError('Unknown task capability.','TOOL_NOT_FOUND');
+      if(['process.start','terminal.start','download.start'].includes(step.tool))throw new AgentError('Asynchronous jobs are separate task-lifetime operations.','TASK_ASYNC_STEP_UNSUPPORTED');
+      const args=this.schemas.get(step.tool).safeParse(step.args);if(!args.success)throw new AgentError('Invalid task-step input.','INVALID_ARGUMENT');
+      if(!this.nativeProviders.has(step.tool))assertPlatformCapability(step.tool,this.config.platform??process.platform);return {tool,args:args.data};});
+    const fingerprint=sha256(jsonStable(parsed.data.steps));
+    const taskPrivacy=context.kind!=='human'?this.privacy.begin('task.run'):null;
+    if(context.kind!=='human')this.remoteSessions.assertAiToolAllowed('task.run');
+    const record=await this.tasks.begin({clientId:context.clientId,operationId:parsed.data.operationId,fingerprint,steps:steps.length,resume:invocation.resume===true});
+    if(record.replay){context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {taskId:record.id,status:'completed',idempotentReplay:true,priorResultUnavailable:true};}
+    if(this.activeTasks.has(record.id))throw new AgentError('Task is already active.','TASK_ALREADY_RUNNING');
+    const controller=new AbortController(),abort=()=>controller.abort();invocation.signal?.addEventListener('abort',abort,{once:true});if(invocation.signal?.aborted)abort();
+    this.activeTasks.set(record.id,{controller,clientId:context.clientId});context.signal=controller.signal;context.taskId=record.id;
+    try{
+    if(record.inFlight?.uncertainOutcome)throw new AgentError('The interrupted step did not confirm success; reconcile before resuming.','TASK_RECONCILIATION_REQUIRED');
+    if(record.inFlight?.sideEffect){const i=record.inFlight.index,step=steps[i];const operationId=sha256(context.clientId+'\0'+parsed.data.operationId+'\0'+i);const receipt=await this.idempotency.receipt(step.tool.name,this._effectArgs({...step.args,operationId},context));
+      if(receipt?.status!=='completed')throw new AgentError('Interrupted external effect needs reconciliation; it was not retried.','TASK_RECONCILIATION_REQUIRED');
+      record.completedSteps=i+1;record.receipts=[...(record.receipts??[]),{index:i,tool:step.tool.name,resultHash:receipt.resultHash,reconciled:true}];record.inFlight=null;await this.tasks.update(record.id,{completedSteps:record.completedSteps,receipts:record.receipts,inFlight:null});
+    }
+    const currentResources=()=>steps.flatMap(step=>resourcesForAction(step.tool.name,step.tool.meta,step.args));
+    const resources=currentResources();
+    const assertResources=()=>{if(jsonStable(currentResources())!==jsonStable(resources))throw new AgentError('Task resources changed; remaining steps were not executed.','ACTION_RESOURCE_CHANGED');};
+    return await this.coordinator.run({tool:'task.run',meta:{sideEffect:true},clientId:context.clientId,actorKind:context.kind,signal:controller.signal,resourcesOverride:resources},async()=>{
+      assertResources();
+      await this.tasks.update(record.id,{status:'running'});const results=[];let outputBytes=0;let receipts=record.receipts??[];let targetSnapshots=record.targetSnapshots??{};
+      for(let i=record.completedSteps??0;i<steps.length;i++){
+        if(controller.signal.aborted)throw new AgentError('Task cancelled.','TASK_CANCELLED');
+        this._context(invocation);
+        assertResources();
+        const {tool,args}=steps[i];const key=sha256(context.clientId+'\0'+parsed.data.operationId+'\0'+i);
+        targetSnapshots=await this._taskTarget(tool,args,targetSnapshots);
+        await this.tasks.update(record.id,{targetSnapshots,status:tool.meta.sideEffect?'committing':'running',inFlight:{index:i,tool:tool.name,sideEffect:Boolean(tool.meta.sideEffect)}});
+        const result=await this._execute(tool,{...args,...(tool.meta.sideEffect?{operationId:key}:{})},context);
+        if(result?.timedOut===true||result?.signal||result?.pending===true||result?.success===false||result?.executionVerified===false||typeof result?.exitCode==='number'&&result.exitCode!==0){await this.tasks.update(record.id,{inFlight:{index:i,tool:tool.name,sideEffect:Boolean(tool.meta.sideEffect),uncertainOutcome:true}});throw new AgentError('Task step did not confirm successful completion; remaining steps were not executed.','TASK_STEP_FAILED');}
+        const bytes=Buffer.byteLength(JSON.stringify(result));outputBytes+=bytes;results.push(outputBytes<=this.config.maxToolOutputBytes?result:{resultOmitted:true,index:i,reason:'TASK_OUTPUT_LIMIT'});
+        receipts=[...receipts,{index:i,tool:tool.name,resultHash:sha256(jsonStable(result)),completedAt:new Date().toISOString()}];
+        await this.tasks.update(record.id,{status:'running',completedSteps:i+1,inFlight:null,receipts});
+      }
+      await this.tasks.update(record.id,{status:'completed'});context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {taskId:record.id,status:'completed',results};
+    });}catch(error){const current=await this.tasks.status({clientId:context.clientId,operationId:parsed.data.operationId}).catch(()=>null);await this.tasks.update(record.id,{status:current?.inFlight?.sideEffect?'uncertain':controller.signal.aborted?'paused':'failed',reasonCode:error.code??'TASK_FAILED'}).catch(()=>{});throw error;}
+    finally{invocation.signal?.removeEventListener('abort',abort);this.activeTasks.delete(record.id);}
   }
 
-  async call(toolName, args = {}) {
-    const tool = this.registry.get(toolName);
-    if (!tool) throw new AgentError(`Unknown tool: ${toolName}`, 'TOOL_NOT_FOUND');
-    const started = performance.now();
-    let ok = false;
-    let result;
-    let error;
-    let reserved = false;
-    try {
-      await authorize(this.config, tool.meta, args);
-      if (tool.meta.sideEffect) {
-        const reservation = await this.idempotency.reserve(toolName, args);
-        reserved = reservation.reserved;
-        if (reservation.replay != null) {
-          ok = true;
-          result = typeof reservation.replay === 'object' && reservation.replay !== null
-            ? { ...reservation.replay, idempotentReplay: true }
-            : { value: reservation.replay, idempotentReplay: true };
-          return result;
-        }
+  async _execute(tool,args,context){
+    const started=performance.now();let ok=false,reserved=false,error,local,remote;
+    const toolName=tool.name,isAi=context.kind!=='human';
+    const fence=async()=>{
+      context.assertActive?.();
+      if(context.signal?.aborted)throw new AgentError('Task was cancelled during execution.','TASK_CANCELLED');
+      if(this.closed)throw new AgentError('Agent closed during operation.','AGENT_CLOSED');
+      if(toolName!=='system.health'&&await killSwitchActive(this.config))throw new PolicyError('Emergency stop active.','KILL_SWITCH_ACTIVE');
+      if(isAi){this.privacy.assertCurrent(local);this.remoteSessions.assertAiCompletionAllowed(remote);}
+    };
+    try{
+      if(isAi){local=this.privacy.begin(toolName);remote=this.remoteSessions.beginAiOperation(toolName,tool.meta);}
+      if(['process.input','process.terminate','process.read','terminal.input','terminal.terminate','terminal.read'].includes(toolName)){const session=this.processManager.sessions.get(args.sessionId);if(session&&(session.ownerClientId??'legacy-mcp')!==context.clientId&&context.kind!=='human')throw new PolicyError('Process belongs to another authenticated client.','PROCESS_OWNER_MISMATCH');}
+      if(['download.status','download.cancel'].includes(toolName)&&context.kind!=='human'){const job=await this.registry.get('download.status').handler({id:args.id});if((job.ownerClientId??'legacy-mcp')!==context.clientId)throw new PolicyError('Download belongs to another authenticated client.','DOWNLOAD_OWNER_MISMATCH');}
+      const effective=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);
+      await authorize(effective,{...tool.meta,toolName},args,{actorKind:context.kind});
+      if(this.config.authorizationPolicyEnforced===true)await this.profilePolicy.enforce({tool:toolName,meta:tool.meta,args,
+        privateHuman:isAi&&(this.privacy.refresh().privateHuman||this.remoteSessions.privateHumanActive()),killSwitch:await killSwitchActive(this.config)});
+      await fence();
+      const effectArgs=this._effectArgs(args,context);
+      if(tool.meta.sideEffect){const reservation=await this.idempotency.reserve(toolName,effectArgs);reserved=reservation.reserved;
+        if(reservation.replay!=null){await fence();ok=true;return publicOutput({...reservation.replay,idempotentReplay:true});}}
+      await fence();
+      const handlerContext={effectiveConfig:effective,actorKind:context.kind,ownerClientId:context.clientId,taskId:context.taskId,signal:context.signal};
+      let raw=await this.processManager.runWithOwner(handlerContext,()=>tool.handler(args,handlerContext));
+      if(context.kind!=='human'&&['process.list','terminal.list'].includes(toolName))raw={...raw,sessions:raw.sessions.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};
+      if(context.kind!=='human'&&toolName==='download.list')raw={...raw,downloads:raw.downloads.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};
+      const result=publicOutput(raw);
+      if(toolName==='download.start'&&result?.id)this.downloadOwners.set(result.id,context);
+      try{await fence();}catch(barrier){if(tool.meta.sideEffect){if(context.signal?.aborted)await this.idempotency.fail(toolName,effectArgs,barrier);else await this.idempotency.complete(toolName,effectArgs,{}, {storeResult:false});}throw barrier;}
+      if(tool.meta.sideEffect)await this.idempotency.complete(toolName,effectArgs,result,{storeResult:tool.meta.idempotencyStoreResult===true});
+      await fence();ok=true;
+      if(['system.health','policy.status'].includes(toolName)){
+        const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowUnsignedApps','allowCatastrophic'].map(key=>[key,effective[key]])):{};
+        return {...result,...flags,mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',authorizationBasis:this.config.controlBasis??'legacy_configuration',release:this.config.release??null,processId:process.pid};
       }
-      result = await tool.handler(args);
-      ok = true;
-      if (tool.meta.sideEffect) await this.idempotency.complete(toolName, args, result, { storeResult: tool.meta.idempotencyStoreResult === true });
       return result;
-    } catch (e) {
-      error = publicError(e);
-      if (reserved) await this.idempotency.fail(toolName, args, e).catch(() => {});
-      throw e;
-    } finally {
-      const durationMs = Math.round(performance.now() - started);
-      await writeAudit(this.config, { tool: toolName, args: sanitizeAuditArgs(toolName, args), ok, ...(error ? { error: {code:error.code, name:error.name} } : {}), durationMs }).catch(() => {});
+    }catch(e){
+      error={code:e.code??'EXECUTION_ERROR',name:e.name??'Error'};
+      if(reserved)await this.idempotency.fail(toolName,this._effectArgs(args,context),e).catch(()=>{});
+      // Keep emergency-stop precedence stable even when its filesystem event
+      // also advances the privacy generation. Both paths suppress the result.
+      if(toolName!=='system.health'&&await killSwitchActive(this.config))throw new PolicyError('Kill switch active.','KILL_SWITCH_ACTIVE');
+      // A thrown handler error can itself contain private output.
+      if(isAi&&toolName!=='system.health'){this.privacy.assertCurrent(local);this.remoteSessions.assertAiCompletionAllowed(remote);}
+      e.message=redactText(e.message??'Operation failed.');if(e.details)e.details=publicOutput(e.details);throw e;
+    }finally{
+      if(remote)this.remoteSessions.endAiOperation(remote);
+      await writeAudit(this.config,{tool:toolName,clientId:context.clientId,actorKind:context.kind,args:sanitizeAuditArgs(toolName,args),ok,...(error?{error}:{}),durationMs:Math.round(performance.now()-started)}).catch(()=>{});
     }
   }
 }

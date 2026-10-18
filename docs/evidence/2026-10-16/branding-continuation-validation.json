@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-16",
+  "scope": "existing private Personal Commands Mac plugin branding update, no duplicate creation",
+  "verified": {
+    "macHealth": {
+      "ok": true,
+      "mode": "full",
+      "authorizationBasis": "local_user_consent",
+      "sourceCommit": "ef0dd3dc7d813a257c3edab2be5eaab1a12ea798",
+      "killSwitchActive": false
+    },
+    "agentCapabilitiesCount": 101,
+    "pluginPackage": {
+      "version": "1.0.1",
+      "sha256": "f60571234dda5fd21d8da07511ee5d1e58219dd115d6caff876bd01e8f31c300",
+      "bytes": 86717,
+      "files": 6,
+      "assets": 4,
+      "originalAppBindingByteIdentical": true,
+      "appId": "asdk_app_6ad027bc797481919be6c462bdc937bf",
+      "noMcpReconfiguration": true
+    }
+  },
+  "publication": {
+    "uploaded": false,
+    "reason": "Mac browser front window unavailable; Chrome/Safari WINDOW_MISSING and BROWSER_COMMAND_FAILED, Apple Events -1712; no file picker bypass",
+    "privateVersionInChatGPT": "not reverified"
+  },
+  "git": {
+    "branch": "brand/personal-commands-identity-20261016",
+    "remote": "https://github.com/kkoly10/personal-commands.git",
+    "pushed": false,
+    "reason": "Previously EXTERNAL_TARGET_UNVERIFIED; trusted target must be registered through owner-managed native/local process",
+    "accountBoundZipIgnored": true
+  },
+  "localRemediation": {
+    "removed": "regenerable ~/Library/Caches/node-gyp headers cache only",
+    "sizeApproxMB": 127,
+    "availableSpaceAfterApproxGB": 2,
+    "projectFilesDeleted": false
+  },
+  "chatgptPermissionsReadOnly": {
+    "lookup": "Personal Commands Mac",
+    "globalDefault": "Allow low-risk actions",
+    "pluginOverride": "Allow all actions",
+    "modified": false,
+    "riskNote": "Existing elevated permission; no change was made"
+  },
+  "unchanged": {
+    "pluginDuplicateCreated": false,
+    "fullControlChanged": false,
+    "macTunnelChanged": false,
+    "policyBypassed": false
+  }
+}

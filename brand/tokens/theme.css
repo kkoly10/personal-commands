@@ -1,0 +1,96 @@
+/* Generated brand variables from brand.tokens.json */
+:root {
+  color-scheme: light;
+  --pc-palette-navy: #0F2D46;
+  --pc-palette-charcoal: #323F4A;
+  --pc-palette-teal: #138DA7;
+  --pc-palette-teal-bright: #06B6D4;
+  --pc-palette-teal-deep: #087B93;
+  --pc-palette-white: #FFFFFF;
+  --pc-palette-snow: #F8FAFC;
+  --pc-palette-mist: #E9EFF3;
+  --pc-palette-slate: #536879;
+  --pc-palette-night: #0B1B28;
+  --pc-palette-navy-surface: #142A3A;
+  --pc-palette-border-dark: #284153;
+  --pc-palette-success: #208262;
+  --pc-palette-warning: #B36B1E;
+  --pc-palette-danger: #C74949;
+  --pc-canvas: #F8FAFC;
+  --pc-surface: #FFFFFF;
+  --pc-surface-raised: #FFFFFF;
+  --pc-text: #0F2D46;
+  --pc-text-muted: #536879;
+  --pc-link: #087B93;
+  --pc-primary: #0F2D46;
+  --pc-primary-text: #FFFFFF;
+  --pc-secondary: #E9EFF3;
+  --pc-secondary-text: #0F2D46;
+  --pc-accent: #087B93;
+  --pc-accent-text: #FFFFFF;
+  --pc-accent-surface: #E5F6F9;
+  --pc-border: #D5E0E7;
+  --pc-divider: #E2E9EF;
+  --pc-focus: #087B93;
+  --pc-destructive: #C74949;
+  --pc-text-xs: 0.75rem;
+  --pc-text-sm: 0.875rem;
+  --pc-text-base: 1rem;
+  --pc-text-md: 1.125rem;
+  --pc-text-lg: 1.25rem;
+  --pc-text-xl: 1.5rem;
+  --pc-text-2xl: 2rem;
+  --pc-text-3xl: 2.5rem;
+  --pc-text-4xl: 3.25rem;
+  --pc-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', Arial, sans-serif;
+  --pc-font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', Arial, sans-serif;
+  --pc-font-mono: 'SFMono-Regular', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  --pc-space-0: 0;
+  --pc-space-1: 0.25rem;
+  --pc-space-2: 0.5rem;
+  --pc-space-3: 0.75rem;
+  --pc-space-4: 1rem;
+  --pc-space-5: 1.25rem;
+  --pc-space-6: 1.5rem;
+  --pc-space-8: 2rem;
+  --pc-space-10: 2.5rem;
+  --pc-space-12: 3rem;
+  --pc-space-16: 4rem;
+  --pc-space-20: 5rem;
+  --pc-radius-xs: 0.375rem;
+  --pc-radius-sm: 0.625rem;
+  --pc-radius-md: 0.875rem;
+  --pc-radius-lg: 1.25rem;
+  --pc-radius-xl: 1.75rem;
+  --pc-radius-pill: 9999px;
+  --pc-shadow-sm: 0 2px 10px rgba(11,27,40,0.07);
+  --pc-shadow-md: 0 12px 35px rgba(11,27,40,0.11);
+  --pc-shadow-xl: 0 24px 64px rgba(11,27,40,0.16);
+  --pc-motion-fast: 120ms;
+  --pc-motion-normal: 180ms;
+  --pc-motion-slow: 260ms;
+  --pc-motion-easing: cubic-bezier(0.2, 0.75, 0.3, 1);
+}
+:root[data-theme="dark"], .pc-theme-dark {
+  color-scheme: dark;
+  --pc-canvas: #0B1B28;
+  --pc-surface: #142A3A;
+  --pc-surface-raised: #1D3445;
+  --pc-text: #F8FAFC;
+  --pc-text-muted: #B0C0CA;
+  --pc-link: #44C8DE;
+  --pc-primary: #06B6D4;
+  --pc-primary-text: #081D2B;
+  --pc-secondary: #284153;
+  --pc-secondary-text: #F8FAFC;
+  --pc-accent: #44C8DE;
+  --pc-accent-text: #081D2B;
+  --pc-accent-surface: #173B4C;
+  --pc-border: #365266;
+  --pc-divider: #284153;
+  --pc-focus: #44C8DE;
+  --pc-destructive: #FF8585;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --pc-motion-fast: 0ms; --pc-motion-normal: 0ms; --pc-motion-slow: 0ms; }
+}

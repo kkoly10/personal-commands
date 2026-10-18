@@ -1,0 +1,41 @@
+{
+  "scope": "disposable git and process",
+  "results": [
+    {
+      "name": "process.exec",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "name": "git.status",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "name": "git.add",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "name": "git.commit",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "name": "git.switch_branch",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "name": "git.branch",
+      "status": "PASS",
+      "exitCode": 0,
+      "branch": "[stdout] qa/second-branch"
+    },
+    {
+      "name": "git.log",
+      "status": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

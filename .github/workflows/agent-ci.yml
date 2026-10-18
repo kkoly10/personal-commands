@@ -29,6 +29,10 @@ jobs:
           cache: npm
           cache-dependency-path: agent/package-lock.json
       - run: npm ci --ignore-scripts
+      - run: npm run roadmap:check
+      - name: Validate Personal Commands plugin metadata and icons
+        working-directory: .
+        run: node plugins/personal-commands/validate.mjs
       - run: npm test
       - run: npm run check
       - run: npm run self-test
@@ -48,7 +52,27 @@ jobs:
           cache: npm
           cache-dependency-path: agent/package-lock.json
       - run: npm ci --ignore-scripts
+      - run: npm run roadmap:check
+      - name: Build v0.5 ScreenCaptureKit helper
+        working-directory: .
+        run: swift build --package-path mac-helper -c release
+      - name: Smoke v0.5 native helper
+        working-directory: .
+        run: mac-helper/.build/release/personal-commands-mac-helper version
       - run: npm run build:native
+      - name: Build the branded local control app
+        run: npm run build:control
+      - name: Build stable Dock launcher
+        run: node scripts/build-dock-launcher.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate platform-specific plugin and brand assets
+        working-directory: .
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          python3 brand/scripts/verify_assets.py
+          node plugins/personal-commands/validate.mjs
       - run: npm test
       - run: npm run check
       - run: npm run self-test

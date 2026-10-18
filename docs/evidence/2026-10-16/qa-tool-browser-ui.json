@@ -1,0 +1,40 @@
+{
+  "scope": "public Example Domain safe browser UI",
+  "results": [
+    {
+      "name": "browser.open_url",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "browser.navigate",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "browser.front_title",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "browser.front_url",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "ui.snapshot",
+      "status": "PASS",
+      "detail": {
+        "window": "Example Domain - Google Chrome",
+        "elementCount": 65
+      }
+    },
+    {
+      "name": "screen.capture",
+      "status": "PASS",
+      "detail": {
+        "bytes": 1632910
+      }
+    }
+  ]
+}

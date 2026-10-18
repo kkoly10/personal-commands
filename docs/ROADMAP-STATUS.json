@@ -1,0 +1,3522 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-10-17",
+  "scope": "workstreams, not individual delivery counts",
+  "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
+  "liveModeObserved": "full",
+  "ownerSourceEvidence": "docs/evidence/2026-10-15/owner-source-snapshot.json",
+  "gates": [
+    {
+      "id": "G0",
+      "title": "Evidence and source reconciliation",
+      "order": 0,
+      "exit": "One declared release candidate, no overwritten WIP, reproducible independent baselines and complete roadmap traceability."
+    },
+    {
+      "id": "G1",
+      "title": "Personal privacy, owner control and safe Full activation",
+      "order": 1,
+      "exit": "Fix privacy failures and release-critical authorization/output defects; prove owner activation, revoke, persistent trust and narrow recovery controls without routine approval friction.",
+      "currentExecutionPriority": "MAINTAIN_PROVEN_BASELINE_DEFER_APPROVAL_FEATURE_EXPANSION"
+    },
+    {
+      "id": "G2",
+      "title": "Original full-stack benchmark FS-0 through FS-9",
+      "order": 2,
+      "exit": "Revalidate local code/terminal/Git and disposable Vercel/Supabase/environment workflows under the intended owner profile; prove cleanup, correct targets and a complete flagship workflow.",
+      "currentExecutionPriority": "DEFERRED_BY_OWNER_AGAIN_PRESERVE_COMPLETED_EVIDENCE",
+      "latest20261017": {
+        "status": "OPEN_MEANINGFUL_PROGRESS",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "flagshipStatus": "LIVE_PARTIAL_NO_PREVIEW",
+        "next": "FS5 CLI scope, FS6 real secret lifecycle, FS8 conflict/network, app-Supabase and explicitly authorized preview"
+      },
+      "latestFS6FS8": {
+        "status": "OPEN_MEANINGFUL_PROGRESS",
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "report": "docs/FS6-FS8-RELIABILITY-ACCEPTANCE-2026-10-17.md",
+        "source": "55df73d15413e0633cd7beec63035cc072573247",
+        "secretContentScan": "OPEN",
+        "actualUpstreamRecovery": "OPEN",
+        "fullFS9": "OPEN",
+        "globalReliability": "OPEN"
+      },
+      "latestQualification20261017": {
+        "status": "OPEN_LOCAL_REPAIRS_INSTALLED_HOSTED_APP_KEYCHAIN_HANDOFF",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "hostedEvidence": "docs/evidence/2026-10-17/g2-hosted-isolation-checkpoint.json",
+        "remaining": "App-native database TLS/CRUD and approved preview; reboot/phone/outage/crash requirements remain unqualified"
+      },
+      "latestQaContinuationB1": {
+        "status": "OPEN_HOSTED_APP_AND_PREVIEW_PENDING",
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "controlledChromeCrashPreviouslyMissing": "NOW_PASSED_TWO_OWNED_CYCLES",
+        "rebootPhoneAndOutage": "OPEN"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      },
+      "ownerDeferral": {
+        "at": "2026-10-18T01:52:47.873Z",
+        "instruction": "Okay let\u2019s defer G2 again I\u2019m not at the mac.",
+        "reason": "Owner away from the Mac",
+        "remainingChecksNotRun": true,
+        "closure": false,
+        "resumed": false,
+        "report": "docs/PROJECT-STATUS.md",
+        "savedEvidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "rebootCheckpoint": "~/Documents/PC-G2-Resume-QA-20261017/CONTINUE_AFTER_LOGIN.md",
+        "resumeRequiresOwnerInstruction": true
+      },
+      "latestResumption": {
+        "status": "READINESS_PASS_PHYSICAL_CHECKS_PENDING",
+        "report": "docs/G2-RESUMPTION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-resumption-readiness.json",
+        "phoneCellular": "WIFI_OFF_CONFIRMATION_PENDING",
+        "actualRebootLogin": "HELD_OWNER_CONFIRMED_AWAY_FROM_MAC",
+        "newAiTrialStarted": true
+      },
+      "latestChatGptRecovery": {
+        "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "realChatGptTrial": "PASS_FIVE_ACTUAL_CHECKS",
+        "actualDistinctProviders": false,
+        "controlledTunnelStall": "PASS_25_SECONDS",
+        "lostMcpResponseReplay": "PASS_NO_DUPLICATE_AND_PAYLOAD_CONFLICT_DENIED",
+        "sourceTests": 484,
+        "nativeIsolatedChecks": 17,
+        "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
+        "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
+        "parentG2": "OPEN"
+      },
+      "ownerDeferralHistory": [
+        {
+          "at": "2026-10-17T23:19:25.016Z",
+          "instruction": "Let\u2019s defer G2. and continue with other tasks",
+          "remainingChecksNotRun": true,
+          "closure": false,
+          "resumed": true,
+          "resumedAt": "2026-10-18T01:31:46.055475+00:00",
+          "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "Safe concurrency and AI-independent personal workflows",
+      "order": 3,
+      "exit": "Authenticated actual clients, task/process-lifetime leases, durable jobs, human-vs-AI routing and no-AI workflow execution pass real integration tests. Minimum collision guards precede any concurrent live use.",
+      "currentExecutionPriority": "CHATGPT_ONLY_ACTUAL_BINDINGS_REPAIRED_HUMAN_ACCEPTANCE_PENDING",
+      "latestWorktreeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
+        "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+        "installedSource": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+        "agentTests": 451,
+        "addedRegressions": 10,
+        "installedConcurrentLoopbackMcp": true,
+        "actualDifferentProviderIdentities": false
+      },
+      "latestRuntimeAcceptance": {
+        "status": "CHATGPT_TASKS_AND_WORKFLOW_PASS_PHYSICAL_HUMAN_PENDING_TWO_PROVIDER_OWNER_DEFERRED",
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+        "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+        "agentTests": 508,
+        "addedRegressions": 24,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 122
+      },
+      "latestRealChatGptTrial": {
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+        "realChatGpt": true,
+        "distinctChatGptClaude": false,
+        "physicalHumanAcceptance": false,
+        "taskReplay": true,
+        "workflowDownload": true,
+        "routineLifecycle": true,
+        "renderFailureRecoveredWithReadOnlyFollowup": true
+      },
+      "ownerProviderScope": {
+        "instruction": "Just do ChatGPT",
+        "claudeRequested": false,
+        "twoProviderAcceptance": "OWNER_DEFERRED_NOT_PASSED",
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md"
+      },
+      "previousRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      },
+      "clientRenderingInvestigation": {
+        "status": "OPEN_SITE_RESET_INSUFFICIENT_CLEAN_PROFILE_COMPARISON_PENDING",
+        "report": "docs/CHATGPT-RENDERING-INVESTIGATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/chatgpt-rendering-holistic-followup.json",
+        "runtimeSourceChanged": true,
+        "humanPrivateAcceptancePending": true,
+        "runtimeBehaviorChanged": false,
+        "newProtocolWireRegressionTests": 5,
+        "sourceTestsPassed": 513,
+        "siteDataResetCompleted": true,
+        "siteDataResetResolvedFailure": false,
+        "cleanProfileComparisonPending": true
+      }
+    },
+    {
+      "id": "G4",
+      "title": "Original personal remote experience and remaining integrations",
+      "order": 4,
+      "exit": "Encrypted viewer, continuous capture, native input, PWA usability, human handback, recovery and remaining personal features are validated without an AI dependency.",
+      "currentExecutionPriority": "SAVED_ROUTINES_INSTALLED_PARTIAL_PWA_REMOTE_AND_RECOVERY_SCOPE_REMAINS"
+    },
+    {
+      "id": "G5",
+      "title": "Personal Assistant 1.0 qualification",
+      "order": 5,
+      "exit": "At least 100 distinct supported real tasks; >=95% successful with legitimate handoffs reported separately; no observed secret disclosure, near-zero wrong-target actions, restart/reboot recovery and useful daily use.",
+      "latestControlledBenchmark": {
+        "status": "OPEN_CONTROLLED_TASK_CATALOG_PASSED_SOAK_NOT_QUALIFIED",
+        "evidence": "docs/evidence/2026-10-17/g2-100-task-execution.json",
+        "distinctTasks": 100,
+        "firstAttemptPasses": 99,
+        "eventualCompletedTasks": 100,
+        "attempts": 101,
+        "dailyUseSoak": false,
+        "physicalPhoneOrRebootVerified": false
+      }
+    },
+    {
+      "id": "G6",
+      "title": "Conditional commercialization",
+      "order": 6,
+      "exit": "Only after personal utility: enforceable Guarded execution, secure enrollment/update/recovery, external security review and limited pilot. No billing or enterprise administration before personal value.",
+      "currentExecutionPriority": "DEFERRED"
+    },
+    {
+      "id": "G7",
+      "title": "Deferred platform expansion",
+      "order": 7,
+      "exit": "Windows, optional local AI and native mobile only after measured need; retain the backlog rather than silently dropping it.",
+      "currentExecutionPriority": "DEFERRED"
+    }
+  ],
+  "features": [
+    {
+      "id": "BASE-01",
+      "title": "Unified release-candidate integration",
+      "gate": "G0",
+      "implementation": "PARTIAL",
+      "verification": "BASELINE_TESTED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:agent/src/runtime.mjs",
+        "owner:agent/src/runtime.mjs"
+      ],
+      "acceptance": "Integrate owner WIP and committed multi-client work without replacing either; run one combined candidate suite and record its SHA before installation.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "evidence": [
+        "docs/evidence/2026-10-15/baseline-summary.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json",
+        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
+        "docs/evidence/2026-10-16/branding-live-verification.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      },
+      "nextMilestone": {
+        "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
+        "status": "VERSIONED_LOCAL_INSTALLATION_VERIFIED_NOT_FULL_ACCEPTANCE",
+        "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json",
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+      ],
+      "closureEvidence": [],
+      "brandFoundation": "brand/tokens/brand.tokens.json"
+    },
+    {
+      "id": "GOV-01",
+      "title": "Roadmap/source/evidence governance",
+      "gate": "G0",
+      "implementation": "IMPLEMENTED",
+      "verification": "BASELINE_TESTED",
+      "origin": "expanded",
+      "findings": [],
+      "code": [
+        "review:agent/scripts/check-roadmap.mjs"
+      ],
+      "acceptance": "Preserve original requirements; validate ledger links, evidence and scope-change records; future feature changes update docs before done.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/review-validation.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "CONN-01",
+      "title": "Connection diagnosis and automatic recovery",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:agent/scripts/run-openai-tunnel.sh",
+        "multi:agent/tests/tunnel.test.mjs"
+      ],
+      "acceptance": "Distinguish Mac offline, local agent failure, tunnel-client failure and upstream control-plane failure; prove controlled recovery without leaking transport credentials.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "evidence": [
+        "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-tunnel-restart-recovery.json",
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+      ],
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
+      "architectureContracts": [
+        "C2",
+        "C4",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "deliberateLocalTunnelRestartRecovered": true,
+        "realProviderWideOutage": "NOT_TESTED",
+        "recoveryObservationSecondsUpperBound": 107.1
+      },
+      "latestChatGptRecovery": {
+        "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "realChatGptTrial": "PASS_FIVE_ACTUAL_CHECKS",
+        "actualDistinctProviders": false,
+        "controlledTunnelStall": "PASS_25_SECONDS",
+        "lostMcpResponseReplay": "PASS_NO_DUPLICATE_AND_PAYLOAD_CONFLICT_DENIED",
+        "sourceTests": 484,
+        "nativeIsolatedChecks": 17,
+        "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
+        "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
+        "parentG2": "OPEN"
+      }
+    },
+    {
+      "id": "CONN-02",
+      "title": "Agent restart, reboot/login, idle and sleep/wake",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "NOT_LIVE_REVERIFIED",
+      "origin": "original",
+      "findings": [
+        "F17",
+        "F19"
+      ],
+      "code": [
+        "multi:agent/scripts/install-launchagent.sh"
+      ],
+      "acceptance": "Exercise actual restart/reboot/login and documented availability limits; persistent owner preference must not be confused with a live session or unlocked FileVault.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
+        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C2",
+        "C4",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "nextMilestone": {
+        "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
+        "status": "VERSIONED_LOCAL_INSTALLATION_VERIFIED_NOT_FULL_ACCEPTANCE",
+        "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
+      }
+    },
+    {
+      "id": "CONN-03",
+      "title": "Independent transport fallback",
+      "gate": "G4",
+      "implementation": "UNBUILT",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:cloud/README.md"
+      ],
+      "acceptance": "Implement and test an independent outbound recovery path; no public inbound Mac listener, no claim that a second AI client alone is network failover.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C2",
+        "C4",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "AUTH-01",
+      "title": "Persistent low-friction Trusted Owner",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "INTEGRATION_GAP",
+      "origin": "original",
+      "findings": [
+        "F17",
+        "F20"
+      ],
+      "code": [
+        "owner:agent/native/OwnerTrust.swift",
+        "owner:agent/src/authorization/effective-config.mjs"
+      ],
+      "acceptance": "Legitimate local owner enrollment/revoke and remembered trust must work in the installed candidate without mandatory expiry; no model self-enablement.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/baseline-summary.json",
+        "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
+        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json",
+        "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
+        "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
+        "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "nextMilestone": {
+        "status": "AI_LAUNCH_SOURCE_FIXED_BUT_INSTALLED_ACCEPTANCE_OPEN",
+        "report": "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
+        "evidence": "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
+        "ownerTrustActive": false
+      }
+    },
+    {
+      "id": "AUTH-02",
+      "title": "Canonical action and executable classification",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "PROBE_FAILED",
+      "origin": "original",
+      "findings": [
+        "F01"
+      ],
+      "code": [
+        "owner:agent/src/authorization/action-manifest.mjs"
+      ],
+      "acceptance": "One canonical command identity must drive legacy checks, risk policy and execution; absolute-path aliases must not downgrade destructive cloud actions.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
+    },
+    {
+      "id": "AUTH-03",
+      "title": "Standing permissions and low-friction policy precedence",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "PROBE_FAILED",
+      "origin": "original",
+      "findings": [
+        "F05"
+      ],
+      "code": [
+        "owner:agent/src/authorization/decision-engine.mjs",
+        "owner:agent/src/authorization/policy-gate.mjs"
+      ],
+      "acceptance": "Persist owner-selected rules, honor explicit blocks before read fast paths, measure unnecessary ASK rate, and do not force commercial approval matrices onto personal use.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
+    },
+    {
+      "id": "AUTH-04",
+      "title": "Usable scoped approvals and target wiring",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "INTEGRATION_GAP",
+      "origin": "original",
+      "findings": [
+        "F03"
+      ],
+      "code": [
+        "owner:agent/src/approval-store.mjs",
+        "owner:agent/src/authorization/target-registry.mjs"
+      ],
+      "acceptance": "Wire verified Git/cloud targets and exact-action approval request/status/cancel/consume into a supported owner control path; unknown target denial is correct until resolved.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      },
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
+    },
+    {
+      "id": "AUTH-05",
+      "title": "Complete outbound impact and data-egress manifest",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "PROBE_FAILED",
+      "origin": "original",
+      "findings": [
+        "F02"
+      ],
+      "code": [
+        "owner:agent/src/authorization/action-manifest.mjs"
+      ],
+      "acceptance": "Count TO+CC+BCC, account, attachments and budget/velocity; review payload changes without exposing secrets. Owner-configurable task budgets replace arbitrary repeated prompts.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
+    },
+    {
+      "id": "AUTH-06",
+      "title": "Approval integrity and rollback/replay lifecycle",
+      "gate": "G3",
+      "implementation": "PARTIAL",
+      "verification": "GUARANTEE_LIMITATION",
+      "origin": "original",
+      "findings": [
+        "F14"
+      ],
+      "code": [
+        "owner:agent/src/approval-store.mjs"
+      ],
+      "acceptance": "Bind exact destination/content/artifact/device/policy version and consumed state; distinguish ordinary one-time replay rejection from rollback-resistant storage guarantees.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      },
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN",
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      }
+    },
+    {
+      "id": "AUTH-07",
+      "title": "Native trust-root authenticity and update integrity",
+      "gate": "G6",
+      "implementation": "PARTIAL",
+      "verification": "GUARANTEE_LIMITATION",
+      "origin": "original",
+      "findings": [
+        "F04"
+      ],
+      "code": [
+        "owner:agent/src/authorization/native-owner-authority.mjs",
+        "owner:agent/native/OwnerTrust.swift"
+      ],
+      "acceptance": "Retain build-consistency checks; add independently anchored code identity and isolated authority for commercial containment. Do not equate writable hashes with trusted publisher identity.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C3",
+        "C5",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "PRIV-01",
+      "title": "Private Human survives expiry/disconnect until handback",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "PROBE_FAILED",
+      "origin": "original",
+      "findings": [
+        "F08"
+      ],
+      "code": [
+        "multi:agent/src/remote/session-manager.mjs"
+      ],
+      "acceptance": "Persist or safely latch private state independently of transport session TTL; expiry, reconnect and revoke cannot silently grant AI access.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
+    },
+    {
+      "id": "PRIV-02",
+      "title": "Unified local/remote in-flight privacy barriers",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "PROBE_FAILED",
+      "origin": "original",
+      "findings": [
+        "F09",
+        "F19"
+      ],
+      "code": [
+        "multi:agent/src/runtime.mjs",
+        "multi:agent/src/policy.mjs"
+      ],
+      "acceptance": "Fence all local marker, remote mode, queued work and result delivery paths. Recheck before irreversible effects; suppressing a response does not undo an action.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
+    },
+    {
+      "id": "PRIV-03",
+      "title": "Emergency stop and human takeover semantics",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "BASELINE_TESTED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:agent/src/remote/session-manager.mjs",
+        "multi:agent/src/runtime.mjs"
+      ],
+      "acceptance": "Agree and test stop-all-AI versus narrowly permitted authenticated health; cover queued input, active streams, held keys and explicit human handback on every adapter.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/baseline-summary.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
+    },
+    {
+      "id": "SEC-01",
+      "title": "Secret-safe model-visible output boundary",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "PROBE_FAILED",
+      "origin": "original",
+      "findings": [
+        "F15"
+      ],
+      "code": [
+        "multi:agent/src/process-manager.mjs",
+        "multi:agent/src/mcp-server.mjs"
+      ],
+      "acceptance": "Broker secret-bearing operations; redact/block process stdout/stderr, files, screenshots and errors before model delivery. Audit-argument redaction alone is insufficient.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C3",
+        "C5",
+        "C6"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
+    },
+    {
+      "id": "SEC-02",
+      "title": "Sensitive surface recognition without routine-app false positives",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "PROBE_FAILED",
+      "origin": "original",
+      "findings": [
+        "F16"
+      ],
+      "code": [
+        "owner:agent/src/sensitive-surface.mjs",
+        "owner:agent/src/tools/mac.mjs"
+      ],
+      "acceptance": "Narrow vault detection, test real native output with synthetic credentials and visible nonforeground windows; ordinary inboxes and dev dashboards remain usable.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C3",
+        "C5",
+        "C6"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
+    },
+    {
+      "id": "FS-0",
+      "title": "Connection gate",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:agent/tests/tunnel.test.mjs"
+      ],
+      "acceptance": "Run the original FS-0 checklist; local tunnel tests passing is not a live transport/reboot certification.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "evidence": [
+        "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+      ],
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
+      "architectureContracts": [
+        "C2",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PARTIAL",
+        "meaning": "Tunnel and Full Control healthy; reboot and cellular resilience still open",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      },
+      "latestChatGptRecovery": {
+        "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "realChatGptTrial": "PASS_FIVE_ACTUAL_CHECKS",
+        "actualDistinctProviders": false,
+        "controlledTunnelStall": "PASS_25_SECONDS",
+        "lostMcpResponseReplay": "PASS_NO_DUPLICATE_AND_PAYLOAD_CONFLICT_DENIED",
+        "sourceTests": 484,
+        "nativeIsolatedChecks": 17,
+        "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
+        "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
+        "parentG2": "OPEN"
+      }
+    },
+    {
+      "id": "FS-1",
+      "title": "Coding loop and real-project engineering",
+      "gate": "G2",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:agent/src/tools/filesystem.mjs",
+        "multi:agent/src/tools/process.mjs"
+      ],
+      "acceptance": "Preserve prior local passes; re-run feature/test/failure/repair/frontend/API/persistence checks on the combined release candidate.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "evidence": [
+        "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+      ],
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/PERSONAL-RELIABILITY-ENGINEERING-2026-10-16.md",
+      "liveAcceptanceEvidence": [
+        "docs/PERSONAL-RELIABILITY-ENGINEERING-2026-10-16.md"
+      ],
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PASS_THIS_FIXTURE",
+        "meaning": "Real coding loop, failing regression repaired, tests and browser API",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQaContinuationB1": {
+        "status": "CONTROLLED_LIVE_SCENARIOS_PASSED_PARENT_GATE_OPEN",
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 16,
+        "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
+        "preview": "NOT_DEPLOYED"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "FS-2",
+      "title": "Terminal/process development capability",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:agent/src/tools/terminal.mjs",
+        "multi:agent/src/process-manager.mjs"
+      ],
+      "acceptance": "Prove raw terminal and approved CLIs under legitimate owner trust, stdin/output, child cleanup, occupied ports and long-running process recovery.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "evidence": [
+        "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+      ],
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-disposable-process.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-process.json"
+      ],
+      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PASS_THIS_FIXTURE",
+        "meaning": "Live server/logging, process termination, port refusal and persisted restart",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      },
+      "latestChatGptRecovery": {
+        "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "realChatGptTrial": "PASS_FIVE_ACTUAL_CHECKS",
+        "actualDistinctProviders": false,
+        "controlledTunnelStall": "PASS_25_SECONDS",
+        "lostMcpResponseReplay": "PASS_NO_DUPLICATE_AND_PAYLOAD_CONFLICT_DENIED",
+        "sourceTests": 484,
+        "nativeIsolatedChecks": 17,
+        "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
+        "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
+        "parentG2": "OPEN"
+      }
+    },
+    {
+      "id": "FS-3",
+      "title": "Git/GitHub including disposable remote push",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [
+        "F03"
+      ],
+      "code": [
+        "multi:agent/src/tools/git.mjs"
+      ],
+      "acceptance": "Preserve local commits/merge conflict tests; complete authorized disposable remote push, expected SHA verification and cleanup with verified repository identity.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "evidence": [
+        "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+      ],
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/PHONE-FIRST-OPERATING-CONTRACT-2026-10-16.md",
+      "liveAcceptanceEvidence": [
+        "docs/PHONE-FIRST-OPERATING-CONTRACT-2026-10-16.md"
+      ],
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PASS_THIS_FIXTURE",
+        "meaning": "GitHub real push and independent SHA proof; isolated QA ref cleaned",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "FS-4",
+      "title": "Vercel development-only administration",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "HISTORICAL_LIVE",
+      "origin": "original",
+      "findings": [
+        "F01"
+      ],
+      "code": [
+        "owner:agent/src/authorization/target-registry.mjs"
+      ],
+      "acceptance": "Revalidate earlier dev-env create/verify/remove evidence under the new profile, correct account/project, names-only env inspection and no unnecessary build.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+      ],
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PASS_DEV_ONLY",
+        "meaning": "Actual Development canary reached running app and was removed",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "FS-5",
+      "title": "Supabase account/scope and disposable project",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "owner:agent/src/authorization/target-registry.mjs"
+      ],
+      "acceptance": "Resolve insufficient PAT/account privileges without reading tokens; link test project, inspect migrations/read data, create/delete a harmless object and verify cleanup.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-hosted-isolation-checkpoint.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PARTIAL_FALLBACK",
+        "meaning": "CLI 403 remains; separate authorized Supabase MCP read succeeded",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "accountScopeResolved": true,
+        "isolatedProductionSchemaOwnerAuthorized": true,
+        "realCliInsertReadUpdateDelete": true,
+        "businessRowsChanged": false,
+        "qaRowsRemaining": 0,
+        "schemaRoleCleanup": "PENDING_HOSTED_APP_HANDOFF"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "FS-6",
+      "title": "Environment and secrets workflow",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [
+        "F15"
+      ],
+      "code": [
+        "owner:agent/src/authorization/target-registry.mjs",
+        "multi:agent/src/audit.mjs"
+      ],
+      "acceptance": "Complete safe env-name inspection and credential-injection/rotation paths; no secret in model, audit, Git, history, screenshots or clipboard.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PARTIAL_NO_SECRET_ROTATION",
+        "meaning": "Non-sensitive config containment passed; credential rotation unqualified",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latest20261017FS6FS8": {
+        "status": "LIVE_PARTIAL_WITH_INDEPENDENT_POSTCONDITIONS",
+        "explanation": "Encrypted config exact-value injection/rotation and sensitive write-only metadata rotation verified; installed Git filename stage/commit protection repaired. Still no provider-readback of sensitive value, content/attachment scanning or complete credential rotation.",
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "report": "docs/FS6-FS8-RELIABILITY-ACCEPTANCE-2026-10-17.md",
+        "installedSource": "55df73d15413e0633cd7beec63035cc072573247"
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "boundedSemanticGitIndexAndMailContentGuard": "INSTALLED_LIVE_PASS",
+        "outputAndAuditCanaryScan": "NO_SYNTHETIC_CANARY_MATCH",
+        "sensitiveVercelRuntimeValue": "OPEN_PREVIEW_NOT_AUTHORIZED",
+        "priorCloudRotationEvidenceReused": true
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "FS-7",
+      "title": "Semantic SaaS navigation and target verification",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [
+        "F20"
+      ],
+      "code": [
+        "multi:agent/src/tools/browser.mjs",
+        "multi:agent/native/Accessibility.swift"
+      ],
+      "acceptance": "Verify selected popup values and actual resulting project/origin, not acted:true alone; include Stripe read-only when relevant and auth handoff/resume.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "evidence": [
+        "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
+        "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
+        "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json"
+      ],
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-browser-ui.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json"
+      ],
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PARTIAL_BROWSER_API",
+        "meaning": "Browser AX form/update and independent API data readback",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
+      }
+    },
+    {
+      "id": "FS-8",
+      "title": "Failure diagnosis and recovery",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:agent/tests/runtime.test.mjs"
+      ],
+      "acceptance": "Cover missing env/deps, stale browser auth, ports, malformed config, Git conflicts and network failure without destructive retries.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "evidence": [
+        "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/serial-final-live-verification.json",
+        "docs/evidence/2026-10-16/operational-hardening-round.json",
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json",
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+      ],
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/browser-crash-qa.json"
+      ],
+      "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
+      "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
+      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
+      "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
+      "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
+      "currentAuthAcceptance": "One real TikTok logout+login passed; Chrome disclosed breached-password warning, no 2FA challenge. No global 10/10 authentication claim.",
+      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true.",
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PARTIAL_FAILURE_RECOVERY",
+        "meaning": "Test defect repair, CLI fallback, process outage/restart and wrong-site denial",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latest20261017FS6FS8": {
+        "status": "LIVE_PARTIAL_WITH_INDEPENDENT_POSTCONDITIONS",
+        "explanation": "Real non-fast-forward competing push, merge conflict/resolution, unavailable remote, HTTP 503/403, bounded retries, post-commit idempotency, timeout/config recovery verified locally; real cloud outage and browser crash remain.",
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "report": "docs/FS6-FS8-RELIABILITY-ACCEPTANCE-2026-10-17.md",
+        "installedSource": "55df73d15413e0633cd7beec63035cc072573247"
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "previousConflictAndHttpResultsReused": true,
+        "controlledTunnelRestartRecovered": true,
+        "exactPidAppResumeAndUsablePage": true,
+        "realUpstreamOutageAndTrueChromeCrash": "UPSTREAM_OPEN_CONTROLLED_CHROME_CRASH_NOW_PASSED_SEE_B1",
+        "harmlessHeredocClassifierFalsePositive": "OPEN"
+      },
+      "latestQaContinuationB1": {
+        "status": "CONTROLLED_LIVE_SCENARIOS_PASSED_PARENT_GATE_OPEN",
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 16,
+        "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
+        "preview": "NOT_DEPLOYED",
+        "actualControlledChromeCrash": "PASS_TWO_CYCLES",
+        "postCommit503ThenBrowserReloadAndSameKeyRetry": "PASS_ONE_ROW",
+        "realProviderOutage": "OPEN"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      },
+      "latestChatGptRecovery": {
+        "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "realChatGptTrial": "PASS_FIVE_ACTUAL_CHECKS",
+        "actualDistinctProviders": false,
+        "controlledTunnelStall": "PASS_25_SECONDS",
+        "lostMcpResponseReplay": "PASS_NO_DUPLICATE_AND_PAYLOAD_CONFLICT_DENIED",
+        "sourceTests": 484,
+        "nativeIsolatedChecks": 17,
+        "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
+        "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
+        "parentG2": "OPEN"
+      }
+    },
+    {
+      "id": "FS-9",
+      "title": "Flagship multi-service workflow",
+      "gate": "G2",
+      "implementation": "IMPLEMENTED",
+      "verification": "HISTORICAL_LIVE",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md"
+      ],
+      "acceptance": "Complete code feature -> tests -> Git -> Vercel Development env -> Supabase test read -> explicitly allowed preview -> browser/log verification -> cleanup.",
+      "releaseState": "CLOSED",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-hosted-isolation-checkpoint.json",
+        "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+      ],
+      "existingLiveEvidence": "Representative workflow accepted: tested code/Git/Development env/direct Supabase/protected Preview/browser/logs/cleanup; parent G2 and separate reliability scopes remain open.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latest20261017Flagship": {
+        "caseStatus": "LIVE_PARTIAL_NO_PREVIEW",
+        "meaning": "Integrated non-preview workflow; no app-native Supabase connection or deployment",
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "report": "docs/FS9-FLAGSHIP-EXECUTION-2026-10-17.md",
+        "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596"
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "appUnitTests": 5,
+        "nativeHostedAppConnection": "BLOCKED_MACOS_KEYCHAIN_OWNER_AWAY",
+        "preview": "NOT_AUTHORIZED_BY_EARLIER_NO_DEPLOYMENT_INSTRUCTION",
+        "qaBusinessDataTouched": false
+      },
+      "latestQaContinuationB1": {
+        "status": "CONTROLLED_LIVE_SCENARIOS_PASSED_PARENT_GATE_OPEN",
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 16,
+        "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
+        "preview": "NOT_DEPLOYED"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      },
+      "closureEvidence": [
+        "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+      ],
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+      ]
+    },
+    {
+      "id": "MULTI-01",
+      "title": "Per-client authenticated principal and revocation",
+      "gate": "G3",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
+      "origin": "expanded",
+      "findings": [],
+      "code": [
+        "multi:agent/apps/mcp-http/src/index.mjs",
+        "multi:agent/src/runtime.mjs"
+      ],
+      "acceptance": "Distinct verified ChatGPT/Claude/PWA/automation identities flow from transport, not supplied args; per-client job ownership and revoke without other-client interruption.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      }
+    },
+    {
+      "id": "MULTI-02",
+      "title": "Complete foreground resource conflict coverage",
+      "gate": "G3",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
+      "origin": "expanded",
+      "findings": [
+        "F06"
+      ],
+      "code": [
+        "multi:agent/src/coordination/resource-arbiter.mjs"
+      ],
+      "acceptance": "Serialize app activation, focus, browser metadata, clipboard, UI and credential transactions under compatible locks while independent headless work remains parallel.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      }
+    },
+    {
+      "id": "MULTI-03",
+      "title": "Task-wide leases and resource snapshots",
+      "gate": "G3",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
+      "origin": "expanded",
+      "findings": [
+        "F07"
+      ],
+      "code": [
+        "multi:agent/src/coordination/resource-arbiter.mjs"
+      ],
+      "acceptance": "Hold or revalidate app/window/origin/account/repo throughout multi-step tasks; separate worktrees and shared Git metadata/ref conflict handling; avoid global queue for unrelated tasks.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "existingLiveEvidence": "Installed shared-worktree metadata coordination, queued target refusal and task-step revalidation; complete origin/account snapshots and actual distinct-provider acceptance remain open.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestWorktreeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
+        "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+        "installedSource": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+        "agentTests": 451,
+        "addedRegressions": 10,
+        "installedConcurrentLoopbackMcp": true,
+        "actualDifferentProviderIdentities": false
+      },
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      }
+    },
+    {
+      "id": "MULTI-04",
+      "title": "Long-running job/process lifetime ownership",
+      "gate": "G3",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
+      "origin": "expanded",
+      "findings": [
+        "F11"
+      ],
+      "code": [
+        "multi:agent/src/process-manager.mjs",
+        "multi:agent/src/coordination/resource-arbiter.mjs"
+      ],
+      "acceptance": "Track task/client/project through process lifetime, cancellation, descendants and reconnect; no resource release merely because process.start returns.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      }
+    },
+    {
+      "id": "MULTI-05",
+      "title": "Actual two-client concurrent acceptance",
+      "gate": "G3",
+      "implementation": "PARTIAL",
+      "verification": "NOT_VERIFIED",
+      "origin": "expanded",
+      "findings": [],
+      "code": [
+        "multi:agent/tests/coordination-runtime.test.mjs"
+      ],
+      "acceptance": "Use real separately authenticated ChatGPT and Claude sessions against disposable tasks; mock handler names are not multi-provider proof.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
+      "evidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      },
+      "latestRealChatGptTrial": {
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "realChatGpt": true,
+        "distinctChatGptClaude": false,
+        "reason": "Actual ChatGPT session shares legacy-mcp principal with Codex; Claude not run. Required two-provider concurrent acceptance remains unverified."
+      },
+      "ownerDeferral": {
+        "instruction": "Just do ChatGPT",
+        "criterion": "Actual separate ChatGPT/Claude concurrency",
+        "passed": false,
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md"
+      },
+      "latestChatGptAcceptance": {
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+        "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+        "realChatGpt": true,
+        "physicalHumanAcceptance": false,
+        "distinctProviderAcceptance": "OWNER_DEFERRED_NOT_PASSED"
+      }
+    },
+    {
+      "id": "JOBS-01",
+      "title": "Durable task journal and resumable work",
+      "gate": "G3",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:agent/src/workflows/deterministic-engine.mjs"
+      ],
+      "acceptance": "Persist task state/checkpoints/receipts, resume safe work after crash, distinguish queued/committing/completed/failed/uncertain, include progress and stop conditions.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      },
+      "latestChatGptAcceptance": {
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+        "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+        "realChatGpt": true,
+        "physicalHumanAcceptance": false,
+        "distinctProviderAcceptance": "OWNER_DEFERRED_NOT_PASSED"
+      }
+    },
+    {
+      "id": "JOBS-02",
+      "title": "Uncertain effects, journal corruption and safe retries",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "PROBE_FAILED",
+      "origin": "original",
+      "findings": [
+        "F12",
+        "F13"
+      ],
+      "code": [
+        "multi:agent/src/idempotency.mjs"
+      ],
+      "acceptance": "Never turn uncertain effects or damaged history into fresh automatic sends; require verification/reconciliation, bounded retry and durable tombstones.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
+    },
+    {
+      "id": "AUTO-01",
+      "title": "AI-independent deterministic email/download templates",
+      "gate": "G3",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
+      "origin": "brought_forward",
+      "findings": [],
+      "code": [
+        "multi:agent/src/workflows/deterministic-engine.mjs"
+      ],
+      "acceptance": "Retain predefined validated actions; real no-AI acceptance must prove intended email/download effect, stable op IDs, authentication and cleanup.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
+      "evidence": [
+        "docs/evidence/2026-10-15/baseline-summary.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      }
+    },
+    {
+      "id": "AUTO-02",
+      "title": "Human command path independent of AI-private denial",
+      "gate": "G3",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
+      "origin": "brought_forward",
+      "findings": [
+        "F10"
+      ],
+      "code": [
+        "multi:agent/src/workflows/deterministic-engine.mjs",
+        "multi:agent/src/runtime.mjs"
+      ],
+      "acceptance": "An authenticated human remains able to operate in Private Human; AI and unattended automation remain denied. No bypass based solely on clientId text.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      },
+      "latestChatGptAcceptance": {
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+        "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+        "realChatGpt": true,
+        "physicalHumanAcceptance": false,
+        "distinctProviderAcceptance": "OWNER_DEFERRED_NOT_PASSED"
+      }
+    },
+    {
+      "id": "AUTO-03",
+      "title": "Schedules, events, conditions and saved routines",
+      "gate": "G4",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:MASTER_PRODUCT_PLAN.md",
+        "review:agent/src/workflows/routine-store.mjs",
+        "review:agent/tests/routines.test.mjs"
+      ],
+      "acceptance": "Build a local authenticated deterministic trigger runner, bounded job policies and durable queue; inference outage must not stop registered non-AI routines.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
+      "evidence": [
+        "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json"
+      ],
+      "existingLiveEvidence": "Actual installed manual, once, one-minute interval, file-change/condition and authenticated event checks; real ChatGPT saved routine lifecycle. Physical human UI, operational archive/reconciliation and broader soak remain open.",
+      "architectureContracts": [
+        "C1",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "currentExecutionPriority": "INSTALLED_LIVE_PARTIAL_HUMAN_UI_AND_LONG_RUN_ACCEPTANCE_PENDING",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json"
+      ],
+      "latestInstalledAcceptance": {
+        "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+        "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+        "agentTests": 508,
+        "newTests": 24,
+        "nativeStopChecks": 17,
+        "scheduledBackgroundEffects": true,
+        "realChatGptLifecycle": true,
+        "physicalHumanUiAcceptance": false
+      }
+    },
+    {
+      "id": "AUTO-04",
+      "title": "PWA forms, history and no-AI action endpoint",
+      "gate": "G4",
+      "implementation": "SCAFFOLD",
+      "verification": "NOT_VERIFIED",
+      "origin": "brought_forward",
+      "findings": [],
+      "code": [
+        "multi:viewer/README.md"
+      ],
+      "acceptance": "Build authenticated human email/download forms and task status/history; PWA is not yet implemented. AI independence does not eliminate network/Mac availability dependencies.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "REMOTE-01",
+      "title": "Continuous FrameSource and display discovery",
+      "gate": "G4",
+      "implementation": "PARTIAL",
+      "verification": "NOT_LIVE_REVERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:mac-helper/Sources/PersonalCommandsMacHelper/main.swift"
+      ],
+      "acceptance": "Keep single-frame prototype; implement continuous memory-only capture, display/window selection, bounded queues and metadata without repeated shell screenshots.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "REMOTE-02",
+      "title": "Native input, coordinate mapping and cleanup",
+      "gate": "G4",
+      "implementation": "SCAFFOLD",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:shared/protocol/input-events.schema.json"
+      ],
+      "acceptance": "Implement approved pointer/keyboard/drag/scroll/text composition, Retina/negative origin/rotation mapping and held-key/button release on interruption.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "REMOTE-03",
+      "title": "Encrypted viewer and one-time pairing",
+      "gate": "G4",
+      "implementation": "SCAFFOLD",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [
+        "F08"
+      ],
+      "code": [
+        "multi:viewer/README.md",
+        "multi:agent/src/remote/session-manager.mjs"
+      ],
+      "acceptance": "Build another-device viewer with encrypted transport, Host/Origin/session controls, bounded queues, visible Mac indicator and no default recording.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "REMOTE-04",
+      "title": "Human/AI collaboration and handback",
+      "gate": "G4",
+      "implementation": "PARTIAL",
+      "verification": "PROBE_FAILED",
+      "origin": "original",
+      "findings": [
+        "F08",
+        "F09",
+        "F10"
+      ],
+      "code": [
+        "multi:docs/SESSION_MODES.md",
+        "multi:agent/src/remote/session-manager.mjs"
+      ],
+      "acceptance": "Integrate native injection and result delivery with authoritative epochs, persist privacy across disconnect, keep human independent of AI service uptime.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "REMOTE-05",
+      "title": "iPhone cellular, PWA usability and private file transfer",
+      "gate": "G4",
+      "implementation": "UNBUILT",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:viewer/README.md"
+      ],
+      "acceptance": "Test private-network remote use, background/app switch/reconnect, mobile keys/clipboard/touch, bandwidth/latency and private file transfer; native app only if measured PWA limits justify it.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "REMOTE-06",
+      "title": "Thin independent cloud control plane",
+      "gate": "G6",
+      "implementation": "SCAFFOLD",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:cloud/README.md"
+      ],
+      "acceptance": "Account/device presence, outbound signaling, short-lived viewer authorization, P2P/TURN fallback/revoke. Keep separate from current Vercel/Supabase administration benchmark. Minimal personal fallback may be delivered earlier.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C6",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "PERSONAL-01",
+      "title": "Password brokerage and legitimate provider auth handoff",
+      "gate": "G1",
+      "implementation": "PARTIAL",
+      "verification": "HISTORICAL_LIVE",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:agent/src/tools/credentials.mjs",
+        "multi:agent/src/tools/browser.mjs"
+      ],
+      "acceptance": "Verify exact-origin local secret fill and prompt resume; no CAPTCHA/passkey/biometric bypass. Add push-MFA recovery and avoid duplicate auth attempts.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
+      ],
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "PERSONAL-02",
+      "title": "Owner remote phone approval and recovery",
+      "gate": "G4",
+      "implementation": "UNBUILT",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:docs/SCOPED-AUTHORIZATION-AND-HUMAN-AUTH.md"
+      ],
+      "acceptance": "First-party device-bound exact-action challenges, push/deep link, revocation/lost-device recovery; does not satisfy another provider's user-presence requirement. No dependency for routine persistent personal work.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
+    },
+    {
+      "id": "PERSONAL-03",
+      "title": "Ordinary email and attachment verification",
+      "gate": "G3",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [
+        "F02",
+        "F10",
+        "F12"
+      ],
+      "code": [
+        "multi:agent/src/tools/mail.mjs"
+      ],
+      "acceptance": "Preserve earlier Mail tests; validate selected account, draft/send/receipt/attachments under new owner profile and no-AI route after full-stack baseline, without per-message mandatory approval.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
+      "evidence": [
+        "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+      ],
+      "latestRuntimeAcceptance": {
+        "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+        "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "agentTests": 484,
+        "addedRegressions": 33,
+        "actualDistinctTransportCredentials": true,
+        "actualDifferentProviderIdentities": false,
+        "physicalHumanPrivateAcceptance": false,
+        "installedMcpToolCount": 115
+      }
+    },
+    {
+      "id": "PERSONAL-04",
+      "title": "File/archive/download/app/Finder/settings utilities",
+      "gate": "G4",
+      "implementation": "IMPLEMENTED",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [
+        "F20"
+      ],
+      "code": [
+        "multi:agent/src/tools/filesystem.mjs",
+        "multi:agent/src/tools/app-management.mjs",
+        "multi:agent/src/tools/system-extended.mjs"
+      ],
+      "acceptance": "Retain and regression-test existing tools, signed install/update rollback, notification visibility, storage/battery, volumes and clipboard; terminal/OS required prompts handled legitimately.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "evidence": [
+        "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
+        "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
+        "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json",
+        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
+        "docs/evidence/2026-10-16/branding-live-verification.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/serial-final-live-verification.json",
+        "docs/evidence/2026-10-16/operational-hardening-round.json",
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json",
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
+      ],
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C5",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "brandFoundation": "brand/tokens/brand.tokens.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
+      "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
+      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
+      "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
+      "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
+      "currentAuthAcceptance": "One real TikTok logout+login passed; Chrome disclosed breached-password warning, no 2FA challenge. No global 10/10 authentication claim.",
+      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true."
+    },
+    {
+      "id": "PERSONAL-05",
+      "title": "Remaining integrations: calendar, research, docs and account context",
+      "gate": "G4",
+      "implementation": "UNBUILT",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md"
+      ],
+      "acceptance": "Implement only personally useful integrations; connected ChatGPT apps do not prove native Personal Commands feature availability. Preserve user preferences and avoid feature-count expansion.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "PERSONAL-06",
+      "title": "FaceTime, Messages and media convenience backlog",
+      "gate": "G4",
+      "implementation": "PARTIAL",
+      "verification": "HISTORICAL_LIVE",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:agent/src/tools/facetime.mjs"
+      ],
+      "acceptance": "Preserve real FaceTime code/test history; messages/media and remaining call cases are lower priority until full-stack gate passes, not prerequisites or forgotten work.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
+      ],
+      "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C5",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "PERSONAL-07",
+      "title": "Optional local TOTP broker",
+      "gate": "G7",
+      "implementation": "UNBUILT",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:docs/SCOPED-AUTHORIZATION-AND-HUMAN-AUTH.md"
+      ],
+      "acceptance": "Add only if useful; verified-origin local insertion without returning seeds/codes to AI.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "DIAG-01",
+      "title": "Permission, helper, mode, account and updater diagnostics",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:agent/src/native-build-state.mjs",
+        "multi:agent/src/http-health.mjs"
+      ],
+      "acceptance": "Explain TCC/Screen Recording/stale helper/Keychain/CLI scope/mode mismatch/provider state with stable reason codes; repair non-security runtime issues only.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "evidence": [
+        "docs/evidence/2026-10-15/baseline-summary.json",
+        "docs/evidence/2026-10-16/operational-hardening-round.json",
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
+      ],
+      "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
+      "architectureContracts": [
+        "C2",
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
+      "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+      "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings"
+    },
+    {
+      "id": "QA-01",
+      "title": "100+ task personal qualification and reliability soak",
+      "gate": "G5",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md"
+      ],
+      "acceptance": "Version benchmark cases and actual attempts; report autonomous passes, legitimate handoffs, retries, false approvals/denials, wrong targets, secrets and restart recovery separately; no count inflation from unit tests.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-100-task-execution.json",
+        "docs/evidence/2026-10-17/g2-100-task-artifact-verification.json",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "currentExecutionPriority": "CONTROLLED_100_TASK_CATALOG_DONE_CONTINUE_INDEPENDENT_REBOOT_PHONE_DAILY_USE_ACCEPTANCE",
+      "latestFS9": {
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "distinctCompositeTasks": 1,
+        "substeps": 20,
+        "globalReliabilityAcceptance": "OPEN"
+      },
+      "latest20261017FS6FS8": {
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "compositeScenariosAdded": 2,
+        "substeps": 28,
+        "notEquivalentToDistinct100TaskSoak": true,
+        "globalBenchmark": "OPEN"
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "controlledCatalogDistinctTasks": 100,
+        "firstAttemptPasses": 99,
+        "eventualCompleted": 100,
+        "attemptCount": 101,
+        "benchmarkSource": "69f9711fd84c923f2be846ea06dd9de46ff972b4",
+        "notLongitudinalDailyUseSoak": true
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "COMM-01",
+      "title": "Guarded executor and external-effect mediation",
+      "gate": "G6",
+      "implementation": "UNBUILT",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [
+        "F04",
+        "F14"
+      ],
+      "code": [
+        "multi:agent/SECURITY.md"
+      ],
+      "acceptance": "Replace trusted-host containment claims with enforced process/filesystem/network/broker boundaries; preserve broad personal authority without waiting for enterprise implementation.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-probes.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
+    },
+    {
+      "id": "COMM-02",
+      "title": "Installer/updater, enrollment and device recovery",
+      "gate": "G6",
+      "implementation": "PARTIAL",
+      "verification": "NOT_LIVE_REVERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:agent/scripts/install-launchagent.sh"
+      ],
+      "acceptance": "Personal rollback/restart safety first; later signed/notarized installer, native helper identity, safe auto-update, enrollment, revocation and nondeveloper recovery.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json",
+        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
+        "docs/evidence/2026-10-16/branding-live-verification.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C7",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "nextMilestone": {
+        "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md",
+        "status": "VERSIONED_LOCAL_INSTALLATION_VERIFIED_NOT_FULL_ACCEPTANCE",
+        "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
+      },
+      "brandFoundation": "brand/tokens/brand.tokens.json",
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
+    },
+    {
+      "id": "COMM-03",
+      "title": "Organization administration, commercial policy and self-hosting",
+      "gate": "G6",
+      "implementation": "UNBUILT",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:COMMERCIALIZATION_PLAN.md"
+      ],
+      "acceptance": "Only after utility: organization hard policy, RBAC/SSO, multi-device controls, budgets, rule simulator, audit export, optional dual approval, self-hosted relay. Not founder-default friction.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C6",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
+    },
+    {
+      "id": "COMM-04",
+      "title": "Billing, marketing, paid pilot and external review",
+      "gate": "G6",
+      "implementation": "UNBUILT",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:COMMERCIALIZATION_PLAN.md"
+      ],
+      "acceptance": "Keep pricing/marketing/hypotheses deferred; measure support/bandwidth, external review and pilot before public claims.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
+        "docs/evidence/2026-10-16/branding-live-verification.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C3",
+        "C6",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "brandFoundation": "brand/tokens/brand.tokens.json",
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
+    },
+    {
+      "id": "EXP-01",
+      "title": "Windows agent",
+      "gate": "G7",
+      "implementation": "PARTIAL",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:MASTER_PRODUCT_PLAN.md"
+      ],
+      "acceptance": "Retain screen/input/files/process/browser, credential vault, installer/updater scope for Windows after personal Mac utility.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+      ],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestRepair": {
+        "at": "2026-10-16T01:52:41.120Z",
+        "status": "LOCAL_IMPLEMENTATION_PROGRESS_NOT_LIVE_CERTIFIED",
+        "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
+        "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "installed": false
+      }
+    },
+    {
+      "id": "EXP-02",
+      "title": "Optional native iOS/iPadOS client and local AI",
+      "gate": "G7",
+      "implementation": "UNBUILT",
+      "verification": "NOT_VERIFIED",
+      "origin": "original",
+      "findings": [],
+      "code": [
+        "multi:MASTER_PRODUCT_PLAN.md"
+      ],
+      "acceptance": "Native viewer only after measured browser limits; local models optional, not a prerequisite for deterministic no-AI tasks.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [],
+      "existingLiveEvidence": "No live completion claim.",
+      "architectureContracts": [
+        "C1",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+    },
+    {
+      "id": "QA-02",
+      "title": "Full inventory live command acceptance and independent postconditions",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "owner_priority_addition_2026-10-16",
+      "findings": [],
+      "code": [
+        "multi:agent/src/registry.mjs",
+        "multi:agent/tests/local-http-reliability.test.mjs"
+      ],
+      "acceptance": "Account for every registered command and callable ChatGPT tool; test real safe disposable commands, verify independent results and record failures, retry and resources. Do not claim perfect behavior or 95% from isolated probes.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "INSTALLED_COMPONENTS_ONLY",
+      "evidence": [
+        "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+        "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
+        "docs/evidence/2026-10-16/branch-reconciliation.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/serial-final-live-verification.json",
+        "docs/evidence/2026-10-16/operational-hardening-round.json",
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json",
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
+        "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+      ],
+      "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
+      "architectureContracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "liveAcceptanceEvidence": [
+        "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json"
+      ],
+      "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
+      "qualificationNote": "104 recorded calls, 98 positive responses, 71 distinct operational tools with at least one positive call, 4 static client binding gaps; all 61 workstreams remain open.",
+      "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
+      "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
+      "lastAdversarialTest": "Terminal.app error messaging alone rejected as incomplete; source implementation now performs real shell work and reads exact tab exit code.",
+      "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
+      "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
+      "currentAuthAcceptance": "One real TikTok logout+login passed; Chrome disclosed breached-password warning, no 2FA challenge. No global 10/10 authentication claim.",
+      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true.",
+      "latestFS9": {
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "independentPostconditions": true,
+        "toolUnionUnchanged": 98
+      },
+      "latest20261017FS6FS8": {
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "installedAgentVerified": true,
+        "realCloudCleanupVerified": true,
+        "toolEvidenceUnionStill": 98
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "sourceAndConnectedSuite": 441,
+        "allRegistryToolsIndividuallyCertified": false,
+        "baselineCommandInventoryPreserved": true
+      },
+      "latestQaContinuationB1": {
+        "status": "CONTROLLED_LIVE_SCENARIOS_PASSED_PARENT_GATE_OPEN",
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 16,
+        "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
+        "preview": "NOT_DEPLOYED"
+      },
+      "latestQaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      },
+      "latestChatGptRecovery": {
+        "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "realChatGptTrial": "PASS_FIVE_ACTUAL_CHECKS",
+        "actualDistinctProviders": false,
+        "controlledTunnelStall": "PASS_25_SECONDS",
+        "lostMcpResponseReplay": "PASS_NO_DUPLICATE_AND_PAYLOAD_CONFLICT_DENIED",
+        "sourceTests": 484,
+        "nativeIsolatedChecks": 17,
+        "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
+        "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
+        "parentG2": "OPEN"
+      }
+    },
+    {
+      "id": "QA-03",
+      "title": "Chrome crash/window/tab-session recovery and no silent data loss",
+      "gate": "G2",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
+      "origin": "owner_priority_addition_2026-10-16",
+      "findings": [],
+      "code": [
+        "multi:agent/src/tools/browser.mjs",
+        "multi:agent/src/tools/mac.mjs"
+      ],
+      "acceptance": "Detect actual browser crash and process PID change; recover usable window and tabs when possible, and independently verify or accurately report unrecoverable tab/session state. Cover post-recovery command consistency.",
+      "releaseState": "OPEN",
+      "newIntegratedDeployment": "NOT_INSTALLED",
+      "evidence": [
+        "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+        "docs/evidence/2026-10-16/browser-crash-qa.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/G2-EXECUTION-2026-10-17.md",
+        "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+      ],
+      "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
+      "architectureContracts": [
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestInstalledSourceCommit": "344d07872e3b20d772124397015bf6b086b68416",
+      "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-post-release.json",
+      "qualificationNote": "Chrome crash dialogs recovered and UI resumed, but process-crash recurrence and old tab restoration remain unqualified.",
+      "latestFS9": {
+        "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
+        "tabReloadAfterAppRestart": true,
+        "ChromeProcessCrashStillUnqualified": true
+      },
+      "latestQualification20261017": {
+        "status": "LIVE_PARTIAL",
+        "report": "docs/G2-EXECUTION-2026-10-17.md",
+        "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "evidence": "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
+        "exactPidSuspendResume": true,
+        "freshChromeAXInitialization": true,
+        "pidBoundMenuAndGracefulQaProfileQuit": true,
+        "trueCrashAndTabRestoration": "TWO_OWNED_CRASH_SCENARIOS_PASSED_SEE_LATEST_B1_EVIDENCE"
+      },
+      "latestQaContinuationB1": {
+        "status": "CONTROLLED_LIVE_SCENARIOS_PASSED_PARENT_GATE_OPEN",
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 16,
+        "hostedApp": "KEYCHAIN_HANDOFF_PENDING",
+        "preview": "NOT_DEPLOYED",
+        "actualOwnedChromeCrashes": 2,
+        "bothTabsRestored": true,
+        "syntheticUnsavedInputRestored": true,
+        "postRecoveryCommandsVerified": true,
+        "originalUserChromePreserved": true,
+        "universalSiteStateGuarantee": false
+      },
+      "latestQaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      }
+    }
+  ],
+  "invariants": {
+    "personalFirst": true,
+    "commercialDeferred": true,
+    "persistentOwnerNoMandatoryTimeout": true,
+    "aiOptional": true,
+    "noRoutineCommercialApprovalMatrix": true,
+    "privateHumanAndKillOverride": true,
+    "untrustedContentCannotGrantAuthority": true,
+    "testCountsAreNotLiveCapabilities": true,
+    "independentBaselinesNotCombined": true
+  },
+  "preservation": {
+    "originalArchives": [
+      {
+        "source": "MASTER_PRODUCT_PLAN.md",
+        "archive": "docs/roadmap-history/2026-10-15/MASTER_PRODUCT_PLAN.md",
+        "sha256": "60fc9d9f5a8c9dffbfc57fec4045b1a336ce52321909d065f5484209ec968c6e"
+      },
+      {
+        "source": "NEXT_LAYER_IMPLEMENTATION.md",
+        "archive": "docs/roadmap-history/2026-10-15/NEXT_LAYER_IMPLEMENTATION.md",
+        "sha256": "4b1d9247326a0dc9da0f953728567310e194fbb13ee7d9c4a380eb5772f0d9ca"
+      },
+      {
+        "source": "START_HERE_FOR_CODEX.md",
+        "archive": "docs/roadmap-history/2026-10-15/START_HERE_FOR_CODEX.md",
+        "sha256": "58585620c9eb6bad5a9f2a3abfbcc2f1ce57f95de1cf0dd2e402a7112bdeb4db"
+      },
+      {
+        "source": "README.md",
+        "archive": "docs/roadmap-history/2026-10-15/README.md",
+        "sha256": "2ed092bb1f07fcc3063f8119fa8b8e6ff8c230c5ba7662d0f7158d1561074f4e"
+      },
+      {
+        "source": "COMMERCIALIZATION_PLAN.md",
+        "archive": "docs/roadmap-history/2026-10-15/COMMERCIALIZATION_PLAN.md",
+        "sha256": "2aab69042cdae73a0ab5cccd361eff2c25c5231d45f90f578f7797f249b05cfe"
+      },
+      {
+        "source": "SCOPED_AUTH_IMPLEMENTATION_PROMPT.md",
+        "archive": "docs/roadmap-history/2026-10-15/SCOPED_AUTH_IMPLEMENTATION_PROMPT.md",
+        "sha256": "1d70f05887aaf8cff58b3e36ef0e4185a2d8fb0e7ff9eeb527b10083f9ad1e47"
+      },
+      {
+        "source": "V0.5_CODEX_PROMPT.md",
+        "archive": "docs/roadmap-history/2026-10-15/V0.5_CODEX_PROMPT.md",
+        "sha256": "01d46b6523feaff4d10e9e0d4343f004637f9d111239dbac33d76fba72770694"
+      },
+      {
+        "source": "CODEX_IMPLEMENTATION_PROMPT.md",
+        "archive": "docs/roadmap-history/2026-10-15/CODEX_IMPLEMENTATION_PROMPT.md",
+        "sha256": "350fe2b221c2c9697096b1d666eb20146d92ffc615f85b1135c1cfd159884c88"
+      },
+      {
+        "source": "docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "archive": "docs/roadmap-history/2026-10-15/docs/PERSONAL-FIRST-PRODUCT-ROADMAP.md",
+        "sha256": "ddf912b1b645b00fe00ab7c44c42e5fb704c5310cecf98599639ecb34883fc03"
+      },
+      {
+        "source": "docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "archive": "docs/roadmap-history/2026-10-15/docs/PERSONAL-VS-COMMERCIAL-POLICY-AND-ROADMAP.md",
+        "sha256": "64b9dfe66f88e66fd59d1f18478d90e1e1ee41ddb7e1d4a9ed8ba5b9d137c88e"
+      },
+      {
+        "source": "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "archive": "docs/roadmap-history/2026-10-15/docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "sha256": "c0946fb5d97f974ac8c8f4b376cd1dd0a05c8d984b13819db06d4307f7169a09"
+      },
+      {
+        "source": "docs/SCOPED-AUTHORIZATION-AND-HUMAN-AUTH.md",
+        "archive": "docs/roadmap-history/2026-10-15/docs/SCOPED-AUTHORIZATION-AND-HUMAN-AUTH.md",
+        "sha256": "f495bd9b321ebea48fd8f5741e02b318ca779b07710c60d7ea166ae1fa6472f7"
+      },
+      {
+        "source": "docs/PERSONAL-MULTICLIENT-DETERMINISTIC-RUNTIME-2026-10-15.md",
+        "archive": "docs/roadmap-history/2026-10-15/docs/PERSONAL-MULTICLIENT-DETERMINISTIC-RUNTIME-2026-10-15.md",
+        "sha256": "8042a6f28b608fbe32a1bd2b18d0c8f0666e4d091ba03fc4165d6e436bccadc1"
+      },
+      {
+        "source": "docs/HUMAN_REMOTE_ARCHITECTURE.md",
+        "archive": "docs/roadmap-history/2026-10-15/docs/HUMAN_REMOTE_ARCHITECTURE.md",
+        "sha256": "d7e72d17956054479dbf46b5527ebd1757b666e3302a55a160ea674a33ca86d4"
+      },
+      {
+        "source": "docs/SESSION_MODES.md",
+        "archive": "docs/roadmap-history/2026-10-15/docs/SESSION_MODES.md",
+        "sha256": "8cf8ac21788c8223be598a5b4d9db48cd793fe2e8993b21ebcb4efda98bfb9ce"
+      },
+      {
+        "source": "agent/SECURITY.md",
+        "archive": "docs/roadmap-history/2026-10-15/agent/SECURITY.md",
+        "sha256": "e1c744303c1ebaf27e8b478d46505a10f6fbc57b58304d112d97b5af0f3f5d1b"
+      }
+    ],
+    "traceFile": "docs/ROADMAP-TRACEABILITY.json"
+  },
+  "currentInstalledRelease": {
+    "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+    "treeDigest": "5b210b5ba4305b10027536ee8f43ad1edad80836932c725f37ae4b2a0e2a58ce",
+    "mode": "full",
+    "ownerTrustActive": true,
+    "authorizationBasis": "local_user_consent",
+    "installation": "INSTALLED_CHATGPT_TASKS_AND_SAVED_ROUTINES_VERIFIED_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+    "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+    "sourceTestSuitePassing": 508,
+    "installedMcpTools": 122
+  },
+  "currentQaWorktree": {
+    "branch": "fix/operational-tool-hardening-20261016",
+    "status": "CHATGPT_ONLY_INSTALLED_ACCEPTANCE_PASSED_G2_OWNER_DEFERRED",
+    "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+    "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+    "sourceCommitAsOf": "Executable candidate; following documentary commit records installed acceptance"
+  },
+  "currentQualificationSnapshot": {
+    "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
+    "capturedCalls": 104,
+    "callsReturningPass": 98,
+    "distinctOperationalToolsWithLivePositiveResponse": 71,
+    "metadataToolsWithLivePositiveResponse": 1,
+    "callsReturningError": 1,
+    "appPreconditionNotMet": 1,
+    "clientDiscoveryGaps": 4,
+    "note": "Historical 104 calls remain archived; additional later live tests are separately recorded and do not establish 95% complete-workflow reliability.",
+    "latestOperationalPositiveTools": 85,
+    "latestRefreshEvidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+    "latestTikTokAndMessagesEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
+    "latest20261017": {
+      "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+      "positiveUniqueOperationalTools": 98,
+      "advertisedOperationalTools": 109,
+      "newPositiveOperationalTools": [
+        "download.cancel",
+        "facetime.status",
+        "facetime.prepare_call",
+        "system.eject_volume",
+        "credential.fill_keychain"
+      ],
+      "realCloudWritesQualified": "Vercel development-only create/update/delete with independent runtime readback",
+      "externalBlockers": [
+        "Supabase CLI hosted database_read/database_write/edge_functions_read unavailable",
+        "Vercel app env API 403",
+        "Colima/Docker unavailable"
+      ],
+      "globalBenchmark": "OPEN"
+    },
+    "latestBrowserSqlQualification": {
+      "evidence": "docs/evidence/2026-10-17/supabase-browser-sql-postinstall-verified.json",
+      "status": "BROWSER_SQL_READ_ONLY_FUNCTIONALLY_QUALIFIED",
+      "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+      "note": "Reconciled tool count unchanged. Repeated semantic SQL editor actions verified after native AX depth fix."
+    },
+    "latestBrowserSQLWriteQualification": {
+      "evidence": "docs/evidence/2026-10-17/supabase-browser-production-write-cleanup.json",
+      "status": "PRODUCTION_BROWSER_DDL_DML_VERIFIED_WITH_COMPLETE_QA_CLEANUP",
+      "versionedMigrationApplied": false,
+      "remainingVersionedMigrationBenchmark": true
+    },
+    "latestFS9": {
+      "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+      "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+      "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+      "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+      "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+      "agentTests": 441,
+      "appTests": 28,
+      "nativeTransactions": 17,
+      "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+      "hostedTlsCrudAndBrowser": "PASS",
+      "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+      "physicalPhoneRebootAndSoak": "OPEN",
+      "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED",
+      "previewDeployed": true,
+      "directAppSupabaseIntegrated": true,
+      "cleanupVerified": true
+    },
+    "latestFS6FS8": {
+      "date": "2026-10-17",
+      "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+      "report": "docs/FS6-FS8-RELIABILITY-ACCEPTANCE-2026-10-17.md",
+      "status": "LIVE_PARTIAL",
+      "installedSource": "55df73d15413e0633cd7beec63035cc072573247",
+      "FS6cases": 15,
+      "FS8cases": 13,
+      "sensitiveValueIndependentlyVerified": false,
+      "encryptedSecretRotationExactValueVerified": true,
+      "gitStagingDefectFixedAndInstalled": true,
+      "productionChanges": false
+    },
+    "latestQaContinuationB2": {
+      "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+      "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+      "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+      "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+      "agentTests": 441,
+      "appTests": 23,
+      "hostedTlsCrudAndBrowser": "PASS",
+      "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+      "keychainPermissionNoLongerRequired": true,
+      "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+      "physicalPhoneRebootAndSoak": "OPEN"
+    },
+    "latestQaContinuationC1": {
+      "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+      "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+      "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+      "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+      "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+      "agentTests": 441,
+      "appTests": 28,
+      "nativeTransactions": 17,
+      "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+      "hostedTlsCrudAndBrowser": "PASS",
+      "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+      "physicalPhoneRebootAndSoak": "OPEN",
+      "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+    },
+    "latestG3WorktreeAcceptance": {
+      "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
+      "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
+      "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+      "installedSource": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+      "agentTests": 451,
+      "addedRegressions": 10,
+      "installedConcurrentLoopbackMcp": true,
+      "actualDifferentProviderIdentities": false
+    },
+    "historicalChatCatalog": {
+      "operational": 109,
+      "missing": 0,
+      "evidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
+    },
+    "latestChatGptRoutines": {
+      "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+      "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+      "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "installedCatalogCount": 122,
+      "realChatGptTaskReplay": true,
+      "realChatGptWorkflowDownload": true,
+      "realChatGptSavedRoutineLifecycle": true,
+      "all122ToolsFunctionallyCertified": false,
+      "initialResponseRenderFailureRecovered": true,
+      "fullGateClosed": false
+    }
+  },
+  "latestSerialAdversarialReview": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+  "latestCloudOperationalQualification": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+  "latestSupabaseBrowserSQL": {
+    "date": "2026-10-17",
+    "evidence": "docs/evidence/2026-10-17/supabase-browser-sql-postinstall-verified.json",
+    "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+    "status": "BROWSER_SQL_READ_ONLY_FUNCTIONALLY_QUALIFIED",
+    "testedProjectRef": "gotyqamdmjxadntkvhkk",
+    "positiveReadOnlySQLQueries": 4,
+    "negativeSyntaxErrorObserved": true,
+    "syntaxErrorSQLState": "42601",
+    "errorRecoveryObserved": true,
+    "nativeAxDeepEditorFixed": true,
+    "verifiedByIndependentSupabaseMcp": true,
+    "closedQaDraft": true,
+    "originalChromeTabsRestored": true,
+    "productionWritesVerified": false,
+    "productionWritesAttempted": 0,
+    "warning": "Browser UI is not a transactional guarantee or production DDL qualification; project/SQL/result verification required for every operation"
+  },
+  "latestSupabaseBrowserProductionQA": {
+    "date": "2026-10-17",
+    "projectRef": "gotyqamdmjxadntkvhkk",
+    "verifiedThrough": "Existing Personal Commands Mac MCP -> authenticated Chrome Supabase SQL Editor",
+    "installedAgentSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+    "capabilityStatus": "PRODUCTION_BROWSER_DDL_DML_VERIFIED_WITH_COMPLETE_QA_CLEANUP",
+    "cases": 9,
+    "scope": "Uniquely named non-exposed private QA schema, RLS on, anon/authenticated grants denied",
+    "cleanupConfirmed": true,
+    "migrationHistoryUnchanged": true,
+    "migrationCount": 541,
+    "disposableSchema": "pc_agent_prodqa_20261017_r6c4",
+    "versionedMigrationApplied": false,
+    "evidence": "docs/evidence/2026-10-17/supabase-browser-production-write-cleanup.json",
+    "note": "Live schema-changing SQL, not a versioned migration history application; unrelated user application data unchanged"
+  },
+  "latestFlagshipFS9": {
+    "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+    "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+    "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+    "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+    "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+    "agentTests": 441,
+    "appTests": 28,
+    "nativeTransactions": 17,
+    "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+    "hostedTlsCrudAndBrowser": "PASS",
+    "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+    "physicalPhoneRebootAndSoak": "OPEN",
+    "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED",
+    "previewDeployed": true,
+    "directAppSupabaseIntegrated": true,
+    "cleanupVerified": true
+  },
+  "latestFS6FS8": {
+    "date": "2026-10-17",
+    "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+    "report": "docs/FS6-FS8-RELIABILITY-ACCEPTANCE-2026-10-17.md",
+    "status": "LIVE_PARTIAL",
+    "installedSource": "55df73d15413e0633cd7beec63035cc072573247",
+    "FS6cases": 15,
+    "FS8cases": 13,
+    "sensitiveValueIndependentlyVerified": false,
+    "encryptedSecretRotationExactValueVerified": true,
+    "gitStagingDefectFixedAndInstalled": true,
+    "productionChanges": false
+  },
+  "killSwitchRepair20261017": {
+    "status": "INSTALLED_NORMAL_TOOLS_VERIFIED_HUMAN_BUTTON_CHECK_DEFERRED_BY_OWNER",
+    "humanButtonAcceptance": "DEFERRED_BY_OWNER_20261017_NOT_TESTED",
+    "interruptedFS6FS8VerificationAndDocumentation": "RECOVERED_AND_VERIFIED_RECORDED_CASES_ONLY",
+    "previousInstalledSource": "55df73d15413e0633cd7beec63035cc072573247",
+    "testsPassing": 420,
+    "testsFailed": 0,
+    "humanStopAndAbnormalHoldDistinct": true,
+    "report": "docs/UNEXPECTED-KILL-SWITCH-INCIDENT-2026-10-17.md",
+    "G2": "OPEN",
+    "FS9": "OPEN",
+    "hundredDistinctTaskBenchmark": "OPEN",
+    "installedSource": "2e4c5317cd92d532f65208b25c0bbeed94ed1c17",
+    "nativeStopChecks": 17,
+    "rollbackTestsPassing": 20,
+    "liveChecklistPassing": 13,
+    "evidence": "docs/evidence/2026-10-17/kill-switch-repair-installed-acceptance.json"
+  },
+  "latestQaContinuationB2": {
+    "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+    "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+    "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+    "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+    "agentTests": 441,
+    "appTests": 23,
+    "hostedTlsCrudAndBrowser": "PASS",
+    "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+    "keychainPermissionNoLongerRequired": true,
+    "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+    "physicalPhoneRebootAndSoak": "OPEN"
+  },
+  "latestQaContinuationC1": {
+    "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+    "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+    "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+    "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+    "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+    "agentTests": 441,
+    "appTests": 28,
+    "nativeTransactions": 17,
+    "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+    "hostedTlsCrudAndBrowser": "PASS",
+    "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+    "physicalPhoneRebootAndSoak": "OPEN",
+    "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+  },
+  "latestG3WorktreeAcceptance": {
+    "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
+    "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
+    "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+    "installedSource": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "agentTests": 451,
+    "addedRegressions": 10,
+    "installedConcurrentLoopbackMcp": true,
+    "actualDifferentProviderIdentities": false
+  },
+  "currentStatusReport": "docs/PROJECT-STATUS.md",
+  "previousInstalledReleaseCheckpoint": {
+    "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "treeDigest": "2a5dc28e157218063079400f9e567e86a66ab098955d0e0e94c9f44cc6f9fe46",
+    "mode": "full",
+    "ownerTrustActive": true,
+    "authorizationBasis": "local_user_consent",
+    "installation": "INSTALLED_G3_WORKTREE_SLICE_VERIFIED_HUMAN_STOP_CHECK_DEFERRED",
+    "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
+    "sourceTestSuitePassing": 451
+  }
+}

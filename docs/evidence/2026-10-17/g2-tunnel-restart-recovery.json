@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "restartedAt": "2026-10-17T20:45:32.804Z",
+  "observedRemoteRecoveryAt": "2026-10-17T20:47:19.887Z",
+  "oldTunnelPid": 46873,
+  "newTunnelPid": 43416,
+  "localAgentPidUnchanged": 41813,
+  "localAgentRelease": "69f9711fd84c923f2be846ea06dd9de46ff972b4",
+  "connectedRemoteHealthSucceeded": true,
+  "toolsListedViaLocalMcp": 110,
+  "live": true,
+  "ready": true,
+  "controlPlane": "ok",
+  "responseDelivery": "ok",
+  "initialObserver": "The initial short readiness check did not qualify recovery; one early remote read was canceled while waiting. The later fresh remote call succeeded.",
+  "limits": [
+    "Deliberate local tunnel LaunchAgent restart; no actual provider-wide outage, sleep/wake, physical phone or reboot test",
+    "Native HTTP transport MCP component same-child evidence is not_observed; actual tools/list and remote health provide independent functional evidence"
+  ]
+}

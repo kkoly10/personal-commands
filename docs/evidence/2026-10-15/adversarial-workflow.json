@@ -1,0 +1,26 @@
+{
+  "pass": "workflow",
+  "capturedAt": "2026-10-16T00:15:58.935Z",
+  "results": [
+    {
+      "id": "F10",
+      "pass": "workflow",
+      "severity": "P1",
+      "type": "INTEGRATION_GAP",
+      "title": "Human deterministic workflow is still routed through AI-only privacy gate",
+      "expected": "A separately authenticated human action remains available in Private Human; AI/automation remain denied.",
+      "source": [
+        "multi:src/workflows/deterministic-engine.mjs",
+        "multi:src/runtime.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "code": "PRIVATE_HUMAN_ACTIVE",
+        "mockedSends": 0
+      },
+      "scope": "No PWA endpoint exists yet; actor-aware human path is missing, not deployed broken email.",
+      "status": "OBSERVED_INTEGRATION_GAP",
+      "at": "2026-10-16T00:15:58.859Z"
+    }
+  ]
+}

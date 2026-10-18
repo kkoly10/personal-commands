@@ -32,11 +32,12 @@ test('developer UI requires expected app and rejects dangerous semantic labels',
   await authorize(config, meta, { expectedApp: 'Visual Studio Code', name: 'Save' });
 });
 
-test('kill switch blocks side effects but not reads', async () => {
+test('kill switch blocks reads and writes except narrow health', async () => {
   const config = await tempConfig();
   await fs.writeFile(config.killSwitchFile, 'stop');
   await assert.rejects(() => authorize(config, { sideEffect: true, capability: 'filesystem' }, {}), /Kill switch active/);
-  await authorize(config, { sideEffect: false, capability: 'filesystem' }, {});
+  await assert.rejects(authorize(config,{sideEffect:false,capability:'filesystem'},{}),e=>e.code==='KILL_SWITCH_ACTIVE');
+  await authorize(config,{sideEffect:false,capability:'system',toolName:'system.health'},{});
 });
 
 test('Private Human blocks reads and writes until the marker is removed locally', async () => {

@@ -98,13 +98,13 @@ export function createFilesystemTools(config) {
     return { path: target, created: true };
   }
 
-  async function move(args) {
+  async function move(args,execution={}) {
     const source = await assertAllowedPath(args.source, config, { mustExist: true });
     assertNoProtectedDescendants(source, config);
     const destination = await assertAllowedPath(args.destination, config, { mustExist: false });
     const exists = await fs.access(destination).then(() => true).catch(() => false);
     if (exists && !args.overwrite) throw new AgentError('Destination exists. Set overwrite=true explicitly.', 'TARGET_EXISTS');
-    if (exists && config.mode !== 'full') throw new AgentError('Overwriting an existing move destination requires AGENT_MODE=full. Use a new destination in developer mode.', 'FULL_MODE_REQUIRED');
+    if (exists && (execution.effectiveConfig??config).mode !== 'full') throw new AgentError('Overwriting an existing move destination requires AGENT_MODE=full. Use a new destination in developer mode.', 'FULL_MODE_REQUIRED');
     if (exists) { assertNoProtectedDescendants(destination, config); await fs.rm(destination, { recursive: true, force: true }); }
     await fs.mkdir(path.dirname(destination), { recursive: true });
     await fs.rename(source, destination);

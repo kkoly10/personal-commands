@@ -12,20 +12,21 @@ export function createProcessTools(config, processManager) {
   async function normalize(args) {
     validateArgs(args.args ?? []);
     const cwd = await assertAllowedPath(args.cwd, config, { mustExist: true });
-    const executable = path.basename(String(args.executable ?? ''));
+    const executable = String(args.executable ?? '');
+    if(/[\0\r\n]/.test(executable)||(!path.isAbsolute(executable)&&/[\\/]/.test(executable)))throw new AgentError('Executable must be a name or absolute path.','INVALID_ARGUMENT');
     if (!executable) throw new AgentError('executable is required.', 'INVALID_ARGUMENT');
     const env = args.env && typeof args.env === 'object' ? Object.fromEntries(Object.entries(args.env).filter(([k, v]) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(k) && typeof v === 'string').slice(0, 100)) : {};
     return { executable, args: args.args ?? [], cwd, env };
   }
 
   return {
-    async exec(args) {
+    async exec(args, context={}) {
       const normalized = await normalize(args);
-      return await processManager.exec({ ...normalized, timeoutMs: args.timeoutMs });
+      return await processManager.exec({ ...normalized, timeoutMs: args.timeoutMs, ...context });
     },
-    async start(args) {
+    async start(args, context={}) {
       const normalized = await normalize(args);
-      return processManager.start({ ...normalized, interactive: Boolean(args.interactive) });
+      return processManager.start({ ...normalized, interactive: Boolean(args.interactive), ...context });
     },
     async read(args) { return processManager.read(String(args.sessionId), { offset: Number(args.offset ?? -100), limit: Number(args.limit ?? 200) }); },
     async input(args) { return processManager.input(String(args.sessionId), String(args.text ?? ''), { appendNewline: args.appendNewline !== false }); },

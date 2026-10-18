@@ -1,0 +1,23 @@
+{
+  "scope": "interactive disposable Node process",
+  "results": [
+    {
+      "name": "process.start",
+      "status": "PASS",
+      "heapCap": 1024
+    },
+    {
+      "name": "process.input",
+      "status": "PASS"
+    },
+    {
+      "name": "process.read",
+      "status": "PASS",
+      "echoSeen": true
+    },
+    {
+      "name": "process.terminate",
+      "status": "PASS"
+    }
+  ]
+}

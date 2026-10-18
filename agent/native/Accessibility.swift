@@ -14,6 +14,33 @@ func element(_ e: AXUIElement, _ name: String) -> AXUIElement? {
 }
 func children(_ e: AXUIElement) -> [AXUIElement] { attr(e, kAXChildrenAttribute) as? [AXUIElement] ?? [] }
 func secure(_ e: AXUIElement) -> Bool { text(e, kAXSubroleAttribute) == kAXSecureTextFieldSubrole }
+func frameOf(_ e: AXUIElement) -> CGRect? {
+    guard let position = attr(e,kAXPositionAttribute), CFGetTypeID(position) == AXValueGetTypeID(),
+          let size = attr(e,kAXSizeAttribute), CFGetTypeID(size) == AXValueGetTypeID() else { return nil }
+    let p = unsafeBitCast(position,to:AXValue.self)
+    let z = unsafeBitCast(size,to:AXValue.self)
+    var origin=CGPoint.zero, dimensions=CGSize.zero
+    guard AXValueGetValue(p,.cgPoint,&origin),AXValueGetValue(z,.cgSize,&dimensions) else {return nil}
+    return CGRect(origin:origin,size:dimensions)
+}
+// Window titles are not identities: two browser windows can have the same
+// title and bounds. CoreGraphics orders on-screen windows front to back.
+// Match the focused AX window's PID and frame, then bind its server window ID.
+func focusedWindowNumber(_ window:AXUIElement,pid:pid_t)->NSNumber? {
+    if let number=attr(window,"AXWindowNumber") as? NSNumber,number.intValue>0 {return number}
+    guard let frame=frameOf(window),let rows=CGWindowListCopyWindowInfo([.optionOnScreenOnly,.excludeDesktopElements],kCGNullWindowID) as? [[String:Any]] else {return nil}
+    for row in rows {
+        guard (row[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value==pid,
+              (row[kCGWindowLayer as String] as? NSNumber)?.intValue==0,
+              let data=row[kCGWindowBounds as String] as? [String:Any],
+              let bounds=CGRect(dictionaryRepresentation:data as CFDictionary),
+              abs(bounds.minX-frame.minX)<2,abs(bounds.minY-frame.minY)<2,
+              abs(bounds.width-frame.width)<2,abs(bounds.height-frame.height)<2,
+              let number=row[kCGWindowNumber as String] as? NSNumber else {continue}
+        return number
+    }
+    return nil
+}
 func isChromeWebButton(_ app: NSRunningApplication, _ control: AXUIElement) -> Bool {
     guard app.bundleIdentifier == "com.google.Chrome", text(control,kAXRoleAttribute) == "AXButton" else { return false }
     var ancestor = element(control,kAXParentAttribute)
@@ -23,6 +50,30 @@ func isChromeWebButton(_ app: NSRunningApplication, _ control: AXUIElement) -> B
         ancestor = element(current,kAXParentAttribute)
     }
     return false
+}
+// Chrome's AX tree sometimes exposes two wrappers for the exact same visible
+// page button. A duplicate is safe to disambiguate ONLY when every candidate
+// has the same nonempty frame, parent role and exact label, fully within the
+// currently focused window. Never weaken password/credential targeting.
+func sameVisibleChromeButton(_ matches:[AXUIElement], _ window:AXUIElement) -> Bool {
+    guard matches.count>=2 && matches.count<=4,
+          let outer=frameOf(window),
+          let first=frameOf(matches[0]),
+          first.width>=8 && first.height>=8,
+          outer.contains(first) else {return false}
+    let parentRole=element(matches[0],kAXParentAttribute).map{text($0,kAXRoleAttribute)} ?? ""
+    guard !parentRole.isEmpty else {return false}
+    for e in matches {
+        guard let candidate=frameOf(e),outer.contains(candidate),
+              text(e,kAXRoleAttribute)=="AXButton",
+              (element(e,kAXParentAttribute).map{text($0,kAXRoleAttribute)} ?? "")==parentRole,
+              attr(e,kAXEnabledAttribute) as? Bool ?? true,
+              abs(candidate.minX-first.minX)<=0.5,
+              abs(candidate.minY-first.minY)<=0.5,
+              abs(candidate.width-first.width)<=0.5,
+              abs(candidate.height-first.height)<=0.5 else {return false}
+    }
+    return true
 }
 func walk(_ e: AXUIElement, _ limit: Int) -> [AXUIElement] {
     var out = [AXUIElement](), queue = [e]; var seen = Set<CFHashCode>()
@@ -50,6 +101,11 @@ func context(_ req: [String: Any], inspectOther: Bool = false) throws -> (NSRunn
     }
     let ax = AXUIElementCreateApplication(chosen.processIdentifier)
     AXUIElementSetMessagingTimeout(ax, 2)
+    // Chromium starts native page accessibility lazily when an assistive
+    // client requests the application's role. Window-only inspection leaves
+    // a fresh profile's web fields absent. This reads metadata, changes no
+    // macOS permission, and uses the already selected exact application PID.
+    if chosen.bundleIdentifier == "com.google.Chrome" { _ = attr(ax,kAXRoleAttribute) }
     guard let window = element(ax, kAXFocusedWindowAttribute) ?? (attr(ax, kAXWindowsAttribute) as? [AXUIElement])?.first else { try fail("WINDOW_MISSING", "No accessible window. Check Accessibility permission and app readiness.") }
     if let expectedWindow = req["expectedWindow"] as? String, !text(window, kAXTitleAttribute).contains(expectedWindow) { try fail("TARGET_MISMATCH", "Frontmost window changed.") }
     return (chosen, ax, window)
@@ -83,6 +139,43 @@ func normalizedRecipient(_ raw: String) -> String {
     if s.range(of:"^[+0-9 ()-]+$",options:.regularExpression) != nil {return s.filter {$0.isNumber}}
     return s.lowercased()
 }
+// Recover only two macOS Chrome-crash dialogs with exact system process identity
+// and expected text. Never press an unknown modal, authentication or TCC prompt.
+func dismissStaleChromeSystemDialogs() throws -> [String: Any] {
+    let targets: [(name:String,executable:String,marker:String)] = [
+      ("CoreServicesUIAgent",
+       "/System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent",
+       "You can’t open the application “Google Chrome” because it is not responding."),
+      ("Problem Reporter",
+       "/System/Library/CoreServices/Problem Reporter.app/Contents/MacOS/Problem Reporter",
+       "Google Chrome quit unexpectedly.")
+    ]
+    var attempts=[[String:Any]]()
+    for target in targets {
+        guard let app=NSWorkspace.shared.runningApplications.first(where:{
+            $0.localizedName==target.name &&
+            $0.executableURL?.resolvingSymlinksInPath().path==target.executable
+        }) else { continue }
+        let root=AXUIElementCreateApplication(app.processIdentifier)
+        AXUIElementSetMessagingTimeout(root,2)
+        guard let window=element(root,kAXFocusedWindowAttribute) ??
+            (attr(root,kAXWindowsAttribute) as? [AXUIElement])?.first else {continue}
+        let cells=walk(window,180)
+        let verified=cells.contains { row in
+            let body=text(row,kAXValueAttribute).isEmpty ? text(row,kAXTitleAttribute) : text(row,kAXValueAttribute)
+            return text(row,kAXRoleAttribute) == "AXStaticText" && body.contains(target.marker)
+        }
+        if !verified { continue }
+        guard let button=cells.first(where:{ text($0,kAXRoleAttribute)=="AXButton" &&
+                text($0,kAXTitleAttribute)=="OK" }) else {
+            attempts.append(["app":target.name,"matched":true,"buttonMissing":true]);continue
+        }
+        let result=AXUIElementPerformAction(button,kAXPressAction as CFString)
+        attempts.append(["app":target.name,"matched":true,"okPressed":result == .success])
+    }
+    return ["recovery":"verified_chrome_crash_dialogs_only","attempts":attempts]
+}
+
 func main(_ req: [String: Any]) throws -> [String: Any] {
     let action = req["action"] as? String ?? "snapshot"
     if action == "trash" {
@@ -92,7 +185,28 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
         try FileManager.default.trashItem(at: URL(fileURLWithPath:path), resultingItemURL:&resulting)
         return ["movedToTrash":true,"path":path]
     }
-    if action == "frontmost" { let a = try front(); let ax = AXUIElementCreateApplication(a.processIdentifier); return ["app": a.localizedName ?? "", "pid": a.processIdentifier, "window": element(ax, kAXFocusedWindowAttribute).map { text($0,kAXTitleAttribute) } ?? ""] }
+    if action == "app_list" {
+        // NSWorkspace does not depend on an Apple Events request to every
+        // application. Closing a stale GUI cannot break remote app discovery.
+        let apps=NSWorkspace.shared.runningApplications
+            .filter { !$0.isTerminated && $0.activationPolicy == .regular }
+            .compactMap { $0.localizedName }
+        return ["apps":Array(Set(apps)).sorted(),"provider":"NSWorkspace"]
+    }
+    if action == "dismiss_stale_chrome_dialogs" {
+        try checkKill(req)
+        guard AXIsProcessTrusted() else {
+            try fail("ACCESSIBILITY_REQUIRED","Accessibility permission is required.")
+        }
+        return try dismissStaleChromeSystemDialogs()
+    }
+    if action == "frontmost" {
+        let a=try front();let ax=AXUIElementCreateApplication(a.processIdentifier)
+        let window=element(ax,kAXFocusedWindowAttribute)
+        var result:[String:Any]=["app":a.localizedName ?? "","pid":a.processIdentifier,"window":window.map{text($0,kAXTitleAttribute)} ?? ""]
+        if let window=window,let number=focusedWindowNumber(window,pid:a.processIdentifier) {result["windowNumber"]=number}
+        return result
+    }
     if action == "focus_app" {
         try checkKill(req)
         guard let name=req["app"] as? String,let chosen=NSWorkspace.shared.runningApplications.first(where:{$0.localizedName==name}) else {try fail("APP_NOT_RUNNING","Requested app is not running.")}
@@ -105,13 +219,50 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
     }
     guard AXIsProcessTrusted() else { try fail("ACCESSIBILITY_REQUIRED", "Grant Accessibility to the installed komlan-ax helper, then retry.") }
     let (app, ax, window) = try context(req, inspectOther: action == "inspect")
-    let limit = max(1,min(req["maxElements"] as? Int ?? 500,2000))
+    // Deep web editors (including Supabase SQL results) often expose the
+    // target text area after >500 accessibility elements. The snapshot API may
+    // explicitly request a larger traversal, while semantic press/focus/set
+    // operations must find those same controls without a separate hidden limit.
+    // Keep ordinary reads/keyboard operations at 500 for responsiveness.
+    let semanticTarget = ["press","focus","set_text"].contains(action)
+    let defaultLimit = semanticTarget ? 1200 : 500
+    let limit = max(1,min(req["maxElements"] as? Int ?? defaultLimit,2000))
     let elems = walk(window,limit)
+    if action == "inspect_candidates" {
+        let role=req["role"] as? String ?? "AXButton"
+        let name=req["name"] as? String ?? ""
+        let matches=elems.filter {
+            text($0,kAXRoleAttribute)==role &&
+              (text($0,kAXTitleAttribute)==name || text($0,kAXDescriptionAttribute)==name ||
+               text($0,kAXIdentifierAttribute)==name)
+        }
+        let rows=matches.map { e -> [String:Any] in
+            var row:[String:Any]=["role":role,"name":name,
+              "enabled":attr(e,kAXEnabledAttribute) as? Bool ?? true,
+              "focused":attr(e,kAXFocusedAttribute) as? Bool ?? false,
+              "parentRole":element(e,kAXParentAttribute).map {text($0,kAXRoleAttribute)} ?? ""]
+            if let frame=frameOf(e) {
+                row["x"]=frame.minX;row["y"]=frame.minY
+                row["width"]=frame.width;row["height"]=frame.height
+            }
+            return row
+        }
+        return ["window":text(window,kAXTitleAttribute),"matchingCount":rows.count,
+          "sameVisibleChromeButton":sameVisibleChromeButton(matches,window),
+          "webButtonMatches":matches.filter{isChromeWebButton(app,$0)}.count,
+          "candidates":rows]
+    }
     if action == "snapshot" || action == "inspect" {
         let values = req["includeValues"] as? Bool ?? false
         let rows: [[String:Any]] = elems.enumerated().map { i,e in
             var row: [String:Any] = ["index":i+1,"role":text(e,kAXRoleAttribute),"subrole":text(e,kAXSubroleAttribute),"name":text(e,kAXTitleAttribute),"description":text(e,kAXDescriptionAttribute),"identifier":text(e,kAXIdentifierAttribute),"enabled":attr(e,kAXEnabledAttribute) as? Bool ?? true,"focused":attr(e,kAXFocusedAttribute) as? Bool ?? false]
             if text(e,kAXRoleAttribute)=="AXStaticText",text(e,kAXTitleAttribute).isEmpty,text(e,kAXDescriptionAttribute).isEmpty {row["name"]=text(e,kAXValueAttribute)}
+            // Placeholder strings are non-secret metadata. They distinguish
+            // unlabeled login fields and iMessage from SMS while values in
+            // secure input controls remain redacted.
+            if text(e,kAXRoleAttribute)=="AXTextField" {
+                row["placeholder"]=text(e,kAXPlaceholderValueAttribute)
+            }
             if values { row["value"] = secure(e) ? "[REDACTED]" : text(e,kAXValueAttribute) }
             return row
         }
@@ -179,9 +330,20 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
         return ["filled":true,"valueVerified":text(reFocus,kAXValueAttribute)==secret,"clipboardRestored":true,"clipboardTouched":false]
     }
     let name = req["name"] as? String ?? "", role = req["role"] as? String ?? "AXButton"
-    let matches = elems.filter { text($0,kAXRoleAttribute) == role && (text($0,kAXTitleAttribute) == name || text($0,kAXDescriptionAttribute) == name || text($0,kAXIdentifierAttribute) == name || (role=="AXStaticText" && text($0,kAXValueAttribute)==name)) }
-    guard matches.count == 1 else { try fail(matches.isEmpty ? "CONTROL_MISSING" : "CONTROL_AMBIGUOUS", "Expected exactly one matching control.") }
-    let control = matches[0]
+    let matches = elems.filter { text($0,kAXRoleAttribute) == role &&
+        (text($0,kAXTitleAttribute) == name ||
+         text($0,kAXDescriptionAttribute) == name ||
+         text($0,kAXIdentifierAttribute) == name ||
+         (role=="AXTextField" && !name.isEmpty && text($0,kAXPlaceholderValueAttribute)==name) ||
+         (role=="AXStaticText" && text($0,kAXValueAttribute)==name)) }
+    guard !matches.isEmpty else {try fail("CONTROL_MISSING","Expected matching control is missing.")}
+    let duplicatePageButton=(action=="press" && role=="AXButton" &&
+        matches.count>1 && sameVisibleChromeButton(matches,window) &&
+        matches.allSatisfy{isChromeWebButton(app,$0)})
+    guard matches.count==1 || duplicatePageButton else {
+        try fail("CONTROL_AMBIGUOUS","Multiple distinct matching controls; no action was taken.")
+    }
+    var control=matches[0]
     guard attr(control,kAXEnabledAttribute) as? Bool ?? true else { try fail("CONTROL_DISABLED", "Control is disabled.") }
     let (_,_,reWindow) = try context(req)
     guard CFEqual(reWindow,window) else { try fail("TARGET_CHANGED", "Window changed before action.") }
@@ -193,14 +355,24 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
     if action == "press", isChromeWebButton(app,control) {
         // Chrome can acknowledge AXPress without activating a page button.
         // Choose one keyboard activation up front, never retry an ambiguous press.
-        guard AXUIElementSetAttributeValue(control,kAXFocusedAttribute as CFString,kCFBooleanTrue) == .success else {try fail("AX_ACTION_FAILED","Cannot focus the page button.")}
-        var focusedButton = false
-        for _ in 0..<20 {
-            RunLoop.current.run(until:Date(timeIntervalSinceNow:0.05))
-            let (currentApp,currentAX,currentWindow) = try context(req)
-            guard currentApp.processIdentifier == app.processIdentifier, CFEqual(currentWindow,window) else {try fail("TARGET_CHANGED","Page window changed before activation.")}
-            try checkKill(req)
-            if let focused = element(currentAX,kAXFocusedUIElementAttribute), CFEqual(focused,control) { focusedButton=true;break }
+        var focusedButton=false
+        // Focus one candidate at a time but NEVER send a key until the exact
+        // candidate is independently confirmed focused. Only one activation
+        // event is emitted, even for identical AX wrappers.
+        for candidate in matches {
+            if AXUIElementSetAttributeValue(candidate,kAXFocusedAttribute as CFString,kCFBooleanTrue) != .success {continue}
+            for _ in 0..<12 {
+                RunLoop.current.run(until:Date(timeIntervalSinceNow:0.05))
+                let (currentApp,currentAX,currentWindow)=try context(req)
+                guard currentApp.processIdentifier==app.processIdentifier,CFEqual(currentWindow,window) else {
+                    try fail("TARGET_CHANGED","Page window changed before activation.")
+                }
+                try checkKill(req)
+                if let focused=element(currentAX,kAXFocusedUIElementAttribute),CFEqual(focused,candidate) {
+                    control=candidate;focusedButton=true;break
+                }
+            }
+            if focusedButton {break}
         }
         guard focusedButton else {try fail("TARGET_CHANGED","Page button focus changed before activation.")}
         try checkKill(req)

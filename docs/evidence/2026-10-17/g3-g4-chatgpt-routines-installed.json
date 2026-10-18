@@ -1,0 +1,1623 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-18T02:24:51.339923+00:00",
+  "scope": {
+    "provider": "ChatGPT",
+    "claude": "owner-deferred",
+    "g2": "owner-deferred",
+    "rebootPerformed": false,
+    "physicalHumanAcceptance": false
+  },
+  "candidate": {
+    "at": "2026-10-18T02:17:56.249Z",
+    "sourceCommit": "23d2cef02226d6b99819d314681a4c336407c5da",
+    "release": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/23d2cef02226d6b99819d314681a4c336407c5da",
+    "ok": true,
+    "results": [
+      {
+        "name": "dependencies",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 600
+      },
+      {
+        "name": "native-helper",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 4037
+      },
+      {
+        "name": "native-control",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 3586
+      },
+      {
+        "name": "tests",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 6705,
+        "pass": 506,
+        "fail": 0,
+        "skipped": 0
+      },
+      {
+        "name": "syntax",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 7088,
+        "summary": "check ok: 206 JavaScript modules; dependencies exactly pinned"
+      },
+      {
+        "name": "roadmap",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 156
+      },
+      {
+        "name": "native-stop-isolated",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 724,
+        "nativeChecks": 17
+      },
+      {
+        "name": "stage",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 1225,
+        "summary": "{\"ok\":true,\"phase\":\"staged\",\"releaseRoot\":\"/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/23d2cef02226d6b99819d314681a4c336407c5da\",\"sourceCommit\":\"23d2cef02226d6b99819d314681a4c336407c5da\",\"treeDigest\":\"0332a42b6d239ad4e5da1fb6f47ea983a2b39723cc58084e6dde481dc5758fd2\",\"createdAt\":\"2026-10-18T02:17:55.507Z\",\"fileCount\":1732,\"serviceChanged\":false,\"ownerEnabled\":false}"
+      },
+      {
+        "name": "preflight",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 388,
+        "summary": "{\"schemaVersion\":1,\"at\":\"2026-10-18T02:17:56.239Z\",\"ok\":true,\"sourceCommit\":\"23d2cef02226d6b99819d314681a4c336407c5da\",\"checks\":{\"releaseIntegrity\":true,\"existingJournalCompatible\":true,\"isolatedRuntimeHealthy\":true,\"disposableFilesystem\":true,\"nodeExecution\":true,\"unenrolledShellDenied\":true,\"localControlBuilt\":true,\"restrictedByDefault\":true},\"localControlStatus\":{\"enabled\":false,\"mode\":\"restricted\",\"reasonCode\":\"LOCAL_CONTROL_NOT_SELECTED\"},\"liveServiceChanged\":false,\"realCloudOperations\":0}"
+      }
+    ]
+  },
+  "rollout": {
+    "sourceCommit": "23d2cef02226d6b99819d314681a4c336407c5da",
+    "at": "2026-10-18T02:18:16.874Z",
+    "phase": "verified",
+    "result": {
+      "ok": true,
+      "mode": "full",
+      "sourceCommit": "23d2cef02226d6b99819d314681a4c336407c5da",
+      "ownerTrustActive": true,
+      "desktopShortcut": "updated",
+      "legacyShortcut": "already_absent"
+    },
+    "history": [
+      {
+        "at": "2026-10-18T02:18:14.385Z",
+        "phase": "applying"
+      },
+      {
+        "at": "2026-10-18T02:18:16.874Z",
+        "phase": "verified",
+        "result": {
+          "ok": true,
+          "mode": "full",
+          "sourceCommit": "23d2cef02226d6b99819d314681a4c336407c5da",
+          "ownerTrustActive": true,
+          "desktopShortcut": "updated",
+          "legacyShortcut": "already_absent"
+        }
+      }
+    ]
+  },
+  "installedRoutines": {
+    "at": "2026-10-18T02:18:21.963Z",
+    "checks": [
+      {
+        "name": "installed-health",
+        "at": "2026-10-18T02:18:22.048Z",
+        "health": {
+          "ok": true,
+          "timestamp": "2026-10-18T02:18:22.040Z",
+          "killSwitchActive": false,
+          "ownerEmergencyStopActive": false,
+          "safetyHoldActive": false,
+          "killSwitch": {
+            "active": false,
+            "ownerEmergencyStopActive": false,
+            "safetyHoldActive": false,
+            "reason": "MARKER_ABSENT"
+          },
+          "processSessions": 0,
+          "mode": "full",
+          "configuredMode": "developer",
+          "policyProfile": "personal_trusted_owner",
+          "ownerTrustActive": true,
+          "authorizationBasis": "local_user_consent",
+          "release": {
+            "sourceCommit": "23d2cef02226d6b99819d314681a4c336407c5da",
+            "treeDigest": "0332a42b6d239ad4e5da1fb6f47ea983a2b39723cc58084e6dde481dc5758fd2",
+            "createdAt": "2026-10-18T02:17:55.507Z"
+          },
+          "processId": 70772
+        }
+      },
+      {
+        "name": "tools-discovery",
+        "at": "2026-10-18T02:18:22.099Z",
+        "count": 122
+      },
+      {
+        "name": "manual-download-and-replay",
+        "at": "2026-10-18T02:18:27.440Z",
+        "status": "completed",
+        "bytes": 577,
+        "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "runId": "3ec6d726b694bf3625917077565f931946e6857019a7201c9dd1ed18c2c23506",
+        "noSecondEffect": true
+      },
+      {
+        "name": "file-change-and-condition",
+        "at": "2026-10-18T02:18:32.306Z",
+        "blockedUntilCondition": true,
+        "completed": true
+      },
+      {
+        "name": "authenticated-event-and-replay",
+        "at": "2026-10-18T02:18:34.534Z",
+        "completed": true,
+        "occurrences": 1
+      },
+      {
+        "name": "paused-schedule",
+        "at": "2026-10-18T02:18:38.684Z",
+        "effects": 0
+      },
+      {
+        "name": "one-time-background-schedule",
+        "at": "2026-10-18T02:18:38.731Z",
+        "completed": true,
+        "modelInferenceUsed": false
+      },
+      {
+        "name": "one-minute-background-schedule",
+        "at": "2026-10-18T02:19:31.194Z",
+        "completed": true,
+        "modelInferenceUsed": false,
+        "pausedAfterFirst": true
+      },
+      {
+        "name": "metadata-private-inputs",
+        "at": "2026-10-18T02:19:31.250Z",
+        "inputUrlAbsent": true
+      }
+    ],
+    "routines": [
+      {
+        "label": "manual",
+        "id": "9b4b759373e674e596960d75382d0a6c8b1c1396edccff47fb39dd9ff5161751"
+      },
+      {
+        "label": "once",
+        "id": "3ce0c37ada7e8530fd3a120db3945b9605fa896317c0bc7a40b1bbc36e246f8c"
+      },
+      {
+        "label": "interval",
+        "id": "d6baec29256db35cdca295a35ba0b2ea2f0ba93498a933cde145e0f0d43690f9"
+      },
+      {
+        "label": "file",
+        "id": "e7b9ec4b8ba743eb8bb2b2367334a12c2a1f43ed0f5b14b220ae67cee373f96c"
+      },
+      {
+        "label": "event",
+        "id": "da6a4df59e56bf3edece9d2cde5a4ac93b2abdda95753c8bfb711e0ed08e6354"
+      },
+      {
+        "label": "paused",
+        "id": "5e0c7a8b30352b03e26a7f15a6e6925c6594d570e6b21ab0b02bade9bd63b9fa"
+      }
+    ],
+    "failures": [],
+    "cleanup": {
+      "removedOwned": 6,
+      "remainingOwned": 0
+    },
+    "finalHealth": {
+      "ok": true,
+      "timestamp": "2026-10-18T02:19:31.774Z",
+      "killSwitchActive": false,
+      "ownerEmergencyStopActive": false,
+      "safetyHoldActive": false,
+      "killSwitch": {
+        "active": false,
+        "ownerEmergencyStopActive": false,
+        "safetyHoldActive": false,
+        "reason": "MARKER_ABSENT"
+      },
+      "processSessions": 3,
+      "mode": "full",
+      "configuredMode": "developer",
+      "policyProfile": "personal_trusted_owner",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "release": {
+        "sourceCommit": "23d2cef02226d6b99819d314681a4c336407c5da",
+        "treeDigest": "0332a42b6d239ad4e5da1fb6f47ea983a2b39723cc58084e6dde481dc5758fd2",
+        "createdAt": "2026-10-18T02:17:55.507Z"
+      },
+      "processId": 70772
+    },
+    "ok": true
+  },
+  "installedAdversarial": {
+    "at": "2026-10-18T02:20:12.986Z",
+    "ok": true,
+    "checks": [
+      {
+        "name": "routine.save",
+        "expected": "INVALID_PARAMS",
+        "rejected": true,
+        "code": "MCP_SCHEMA_REJECTED"
+      },
+      {
+        "name": "routine.run",
+        "expected": "ROUTINE_NOT_FOUND",
+        "rejected": true,
+        "code": "ROUTINE_NOT_FOUND"
+      },
+      {
+        "name": "routine.save",
+        "expected": "INVALID_PARAMS",
+        "rejected": true,
+        "code": "MCP_SCHEMA_REJECTED"
+      },
+      {
+        "name": "human-route-refuses-AI",
+        "status": 403
+      }
+    ],
+    "health": {
+      "ok": true,
+      "timestamp": "2026-10-18T02:20:12.984Z",
+      "killSwitchActive": false,
+      "ownerEmergencyStopActive": false,
+      "safetyHoldActive": false,
+      "killSwitch": {
+        "active": false,
+        "ownerEmergencyStopActive": false,
+        "safetyHoldActive": false,
+        "reason": "MARKER_ABSENT"
+      },
+      "processSessions": 3,
+      "mode": "full",
+      "configuredMode": "developer",
+      "policyProfile": "personal_trusted_owner",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "release": {
+        "sourceCommit": "23d2cef02226d6b99819d314681a4c336407c5da",
+        "treeDigest": "0332a42b6d239ad4e5da1fb6f47ea983a2b39723cc58084e6dde481dc5758fd2",
+        "createdAt": "2026-10-18T02:17:55.507Z"
+      },
+      "processId": 70772
+    },
+    "fullControlSha256": "219eef5f32ad3eb2e368266681ce32a8462ef164a0f36179b03bdb56be70513d"
+  },
+  "doctor": {
+    "at": "2026-10-18T02:19:29.786Z",
+    "exitCode": 0,
+    "checks": [
+      {
+        "name": "config_source",
+        "status": "PASS"
+      },
+      {
+        "name": "profile_load",
+        "status": "PASS"
+      },
+      {
+        "name": "tunnel_id",
+        "status": "PASS"
+      },
+      {
+        "name": "control_plane_api_key",
+        "status": "PASS"
+      },
+      {
+        "name": "tunnels_management_url",
+        "status": "PASS"
+      },
+      {
+        "name": "runtime_api_keys_url",
+        "status": "PASS"
+      },
+      {
+        "name": "admin_api_keys_url",
+        "status": "PASS"
+      },
+      {
+        "name": "chatgpt_connector_settings_url",
+        "status": "PASS"
+      },
+      {
+        "name": "mcp_target",
+        "status": "PASS"
+      },
+      {
+        "name": "mcp_server_reachable",
+        "status": "PASS"
+      },
+      {
+        "name": "oauth_metadata",
+        "status": "PASS"
+      },
+      {
+        "name": "health_listener",
+        "status": "PASS"
+      },
+      {
+        "name": "ui",
+        "status": "PASS"
+      },
+      {
+        "name": "codex_plugin",
+        "status": "PASS"
+      }
+    ],
+    "rawOutputStored": false
+  },
+  "nativeUi": {
+    "app": "Personal Commands Control",
+    "count": 23,
+    "document": "",
+    "elements": [
+      {
+        "description": "",
+        "enabled": true,
+        "focused": true,
+        "identifier": "",
+        "index": 1,
+        "name": "Personal Commands \u2014 Control",
+        "role": "AXWindow",
+        "subrole": "AXStandardWindow",
+        "value": ""
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 2,
+        "name": "",
+        "role": "AXImage",
+        "subrole": "",
+        "value": ""
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 3,
+        "name": "Personal Commands",
+        "role": "AXStaticText",
+        "subrole": "",
+        "value": "Personal Commands"
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 4,
+        "name": "Choose what Personal Commands may do on this Mac. You can change your selection at any time.",
+        "role": "AXStaticText",
+        "subrole": "",
+        "value": "Choose what Personal Commands may do on this Mac. You can change your selection at any time."
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 5,
+        "name": "Full Control is enabled.",
+        "role": "AXStaticText",
+        "subrole": "",
+        "value": "Full Control is enabled."
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 6,
+        "name": "Enable Full Control",
+        "role": "AXButton",
+        "subrole": "",
+        "value": ""
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 7,
+        "name": "Restricted",
+        "role": "AXButton",
+        "subrole": "",
+        "value": ""
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 8,
+        "name": "Optional: approve external Git branch\u2026",
+        "role": "AXButton",
+        "subrole": "",
+        "value": ""
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 9,
+        "name": "Your verified GitHub development branches work from your phone. This optional Mac action is a fallback for other remote targets; protected actions remain guarded.",
+        "role": "AXStaticText",
+        "subrole": "",
+        "value": "Your verified GitHub development branches work from your phone. This optional Mac action is a fallback for other remote targets; protected actions remain guarded."
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 10,
+        "name": "Full Control lets connected AI tools read and change files, run commands, use approved apps, send email and modify cloud resources with your macOS account permissions. It is not a sandbox. Only enable it if you trust the connected AI and the instructions it receives.",
+        "role": "AXStaticText",
+        "subrole": "",
+        "value": "Full Control lets connected AI tools read and change files, run commands, use approved apps, send email and modify cloud resources with your macOS account permissions. It is not a sandbox. Only enable it if you trust the connected AI and the instructions it receives."
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 11,
+        "name": "Private Human, the emergency stop and macOS privacy permissions continue to apply. High-risk actions and provider-owned verification may still require your involvement.",
+        "role": "AXStaticText",
+        "subrole": "",
+        "value": "Private Human, the emergency stop and macOS privacy permissions continue to apply. High-risk actions and provider-owned verification may still require your involvement."
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 12,
+        "name": "Emergency stop",
+        "role": "AXStaticText",
+        "subrole": "",
+        "value": "Emergency stop"
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 13,
+        "name": "Running \u2014 no local emergency stop or abnormal safety hold.",
+        "role": "AXStaticText",
+        "subrole": "",
+        "value": "Running \u2014 no local emergency stop or abnormal safety hold."
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 14,
+        "name": "Stop AI, automation and remote tools",
+        "role": "AXButton",
+        "subrole": "",
+        "value": ""
+      },
+      {
+        "description": "",
+        "enabled": false,
+        "focused": false,
+        "identifier": "",
+        "index": 15,
+        "name": "Resume tools\u2026",
+        "role": "AXButton",
+        "subrole": "",
+        "value": ""
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 16,
+        "name": "Personal routines\u2026 (no AI required)",
+        "role": "AXButton",
+        "subrole": "",
+        "value": ""
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 17,
+        "name": "No certificate, developer account, weekly renewal or repeated password is required. This setting stays until you change it.",
+        "role": "AXStaticText",
+        "subrole": "",
+        "value": "No certificate, developer account, weekly renewal or repeated password is required. This setting stays until you change it."
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 18,
+        "name": "",
+        "role": "AXButton",
+        "subrole": "AXCloseButton",
+        "value": ""
+      },
+      {
+        "description": "",
+        "enabled": false,
+        "focused": false,
+        "identifier": "",
+        "index": 19,
+        "name": "",
+        "role": "AXButton",
+        "subrole": "AXZoomButton",
+        "value": ""
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 20,
+        "name": "",
+        "role": "AXButton",
+        "subrole": "AXMinimizeButton",
+        "value": ""
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 21,
+        "name": "Personal Commands \u2014 Control",
+        "role": "AXStaticText",
+        "subrole": "",
+        "value": "Personal Commands \u2014 Control"
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 22,
+        "name": "",
+        "role": "AXGroup",
+        "subrole": "",
+        "value": ""
+      },
+      {
+        "description": "",
+        "enabled": true,
+        "focused": false,
+        "identifier": "",
+        "index": 23,
+        "name": "",
+        "role": "AXGroup",
+        "subrole": "",
+        "value": ""
+      }
+    ],
+    "focusedDescription": "",
+    "focusedRole": "AXWindow",
+    "focusedSubrole": "AXStandardWindow",
+    "pid": 70812,
+    "webURLs": [],
+    "window": "Personal Commands \u2014 Control"
+  },
+  "fullControlSha256": "219eef5f32ad3eb2e368266681ce32a8462ef164a0f36179b03bdb56be70513d",
+  "chatGptAcceptance": {
+    "status": "PASS_FOR_TESTED_SCENARIO",
+    "visibleReport": {
+      "provider": "ChatGPT",
+      "sourceCommit": "23d2cef02226d6b99819d314681a4c336407c5da",
+      "taskReplay": {
+        "completedSteps": 2,
+        "idempotentReplay": true
+      },
+      "workflow": {
+        "status": "completed",
+        "bytes": 577
+      },
+      "routine": {
+        "completedOccurrences": 1,
+        "removed": true
+      },
+      "initialReportRenderFailure": true,
+      "readOnlySummaryRecovered": true,
+      "scopeCaveat": "Provider described G4 acceptance PASSED; this report applies only to the disposable test scenario, not the entire roadmap gate. G2 and physical human acceptance were not run.",
+      "recordedAt": "2026-10-18T02:24:51.339923+00:00"
+    },
+    "independentProof": {
+      "at": "2026-10-18T02:21:43.514Z",
+      "task": {
+        "version": 1,
+        "id": "beca85aeb2c886a4fb6536e2454902c3d56a498d09be18f3e8621503538b2891",
+        "fingerprint": "264260762d6fa864306f4d487bee46b2c366dab0da00b9ebecc8ba55c382a076",
+        "status": "completed",
+        "steps": 2,
+        "completedSteps": 2,
+        "createdAt": "2026-10-18T02:20:11.596Z",
+        "updatedAt": "2026-10-18T02:20:11.732Z",
+        "targetSnapshots": {},
+        "inFlight": null,
+        "receipts": [
+          {
+            "index": 0,
+            "tool": "filesystem.write",
+            "resultHash": "84cc6b93b8c568f89e794915eff778f2840ea241dbde45cb10f940fe6cb143a7",
+            "completedAt": "2026-10-18T02:20:11.696Z"
+          },
+          {
+            "index": 1,
+            "tool": "filesystem.read",
+            "resultHash": "32bf22069251f3ba49f31ec791628a4ce4a9503160c06331adb0cea3443b9210",
+            "completedAt": "2026-10-18T02:20:11.722Z"
+          }
+        ]
+      },
+      "files": [
+        {
+          "name": "task-receipt.txt",
+          "bytes": 15,
+          "sha256": "ef3f67d9fe7f31752d6510c1151c23c7df7ee7451a3d1c99d22bbeb2bb01d7e4",
+          "text": "G4_CHATGPT_ONCE"
+        },
+        {
+          "name": "workflow.html",
+          "bytes": 577,
+          "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484"
+        },
+        {
+          "name": "routine.html",
+          "bytes": 577,
+          "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484"
+        }
+      ],
+      "routine": {
+        "id": "d72d79e053c374dc5e31401a68411918569e398b30e39db33d4bb32f49fb2b3d",
+        "enabled": false,
+        "deleted": true,
+        "runs": [
+          {
+            "id": "64e40d4774aeac990fc2b8dcc3b4cb3a1f5279eac958dd03ccc69ecc96fe1257",
+            "routineId": "d72d79e053c374dc5e31401a68411918569e398b30e39db33d4bb32f49fb2b3d",
+            "sequence": 1,
+            "operationId": "routine-64e40d4774aeac990fc2b8dcc3b4cb3a1f5279eac958dd03ccc69ecc96fe1257",
+            "status": "completed",
+            "createdAt": "2026-10-18T02:21:06.584Z",
+            "reason": null,
+            "startedAt": "2026-10-18T02:21:07.469Z",
+            "finishedAt": "2026-10-18T02:21:07.560Z",
+            "result": {
+              "downloadId": "ebccb84a-d7f5-498d-a507-9bef857447cb",
+              "resultDigest": "bba05100286626b9396ab54a0fb33abeef7cee5fc868eb5df37b80bdad207fe5",
+              "downloadStatus": "completed",
+              "bytesReceived": 577
+            }
+          }
+        ]
+      },
+      "audit": [
+        {
+          "ts": "2026-10-18T02:20:09.840Z",
+          "tool": "filesystem.mkdir",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "path": "/Users/komlankouhikocrecyolympe/Documents/PC-G4-Routines-QA-20261017/chatgpt",
+            "recursive": true,
+            "operationId": "g4-chatgpt-mkdir-20261017-a"
+          },
+          "ok": true,
+          "durationMs": 52
+        },
+        {
+          "ts": "2026-10-18T02:20:11.696Z",
+          "tool": "filesystem.write",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "path": "/Users/komlankouhikocrecyolympe/Documents/PC-G4-Routines-QA-20261017/chatgpt/task-receipt.txt",
+            "content": {
+              "redacted": true,
+              "chars": 15,
+              "sha256": "ef3f67d9fe7f31752d6510c1151c23c7df7ee7451a3d1c99d22bbeb2bb01d7e4"
+            },
+            "overwrite": false,
+            "operationId": "2ca592eed6a3dd6ea268f0bb1118841c574e22852987138dc9426945b4b86fa8"
+          },
+          "ok": true,
+          "durationMs": 60
+        },
+        {
+          "ts": "2026-10-18T02:20:11.722Z",
+          "tool": "filesystem.read",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "path": "/Users/komlankouhikocrecyolympe/Documents/PC-G4-Routines-QA-20261017/chatgpt/task-receipt.txt"
+          },
+          "ok": true,
+          "durationMs": 2
+        },
+        {
+          "ts": "2026-10-18T02:20:30.881Z",
+          "tool": "download.start",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "url": "https://example.com/",
+            "destination": "/Users/komlankouhikocrecyolympe/Documents/PC-G4-Routines-QA-20261017/chatgpt/workflow.html",
+            "overwrite": false,
+            "maxBytes": 65536,
+            "operationId": "g4-chatgpt-workflow-20261017-a"
+          },
+          "ok": true,
+          "durationMs": 919
+        },
+        {
+          "ts": "2026-10-18T02:20:59.265Z",
+          "tool": "routine.save",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "id": "d72d79e053c374dc5e31401a68411918569e398b30e39db33d4bb32f49fb2b3d",
+            "operationId": "g4-chatgpt-save-20261017-a",
+            "requestDigest": "0e1f9a0468ff100907cf5631cb991cf136e1007f081baaff926d8bdfe98184b7"
+          },
+          "ok": true
+        },
+        {
+          "ts": "2026-10-18T02:21:06.599Z",
+          "tool": "routine.run",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "id": "64e40d4774aeac990fc2b8dcc3b4cb3a1f5279eac958dd03ccc69ecc96fe1257",
+            "operationId": "g4-chatgpt-run-20261017-a",
+            "requestDigest": "f350195c49dc708a45df78f8668bf36d5160bca8d3b2d9eecffd727400473d48"
+          },
+          "ok": true
+        },
+        {
+          "ts": "2026-10-18T02:21:07.221Z",
+          "tool": "routine.history",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "id": "d72d79e053c374dc5e31401a68411918569e398b30e39db33d4bb32f49fb2b3d",
+            "operationId": null,
+            "requestDigest": "33d4fb818a2c90e02a3ed26f93c7a0941b43a2f76526b038ad15cd4f67be80bb"
+          },
+          "ok": true
+        },
+        {
+          "ts": "2026-10-18T02:21:07.559Z",
+          "tool": "download.start",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "url": "https://example.com/",
+            "destination": "/Users/komlankouhikocrecyolympe/Documents/PC-G4-Routines-QA-20261017/chatgpt/routine.html",
+            "overwrite": false,
+            "maxBytes": 65536,
+            "operationId": "routine-64e40d4774aeac990fc2b8dcc3b4cb3a1f5279eac958dd03ccc69ecc96fe1257"
+          },
+          "ok": true,
+          "durationMs": 73
+        },
+        {
+          "ts": "2026-10-18T02:21:13.686Z",
+          "tool": "routine.history",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "id": "d72d79e053c374dc5e31401a68411918569e398b30e39db33d4bb32f49fb2b3d",
+            "operationId": null,
+            "requestDigest": "33d4fb818a2c90e02a3ed26f93c7a0941b43a2f76526b038ad15cd4f67be80bb"
+          },
+          "ok": true
+        },
+        {
+          "ts": "2026-10-18T02:21:23.663Z",
+          "tool": "routine.run",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "id": "64e40d4774aeac990fc2b8dcc3b4cb3a1f5279eac958dd03ccc69ecc96fe1257",
+            "operationId": "g4-chatgpt-run-20261017-a",
+            "requestDigest": "f350195c49dc708a45df78f8668bf36d5160bca8d3b2d9eecffd727400473d48"
+          },
+          "ok": true
+        },
+        {
+          "ts": "2026-10-18T02:21:24.039Z",
+          "tool": "routine.history",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "id": "d72d79e053c374dc5e31401a68411918569e398b30e39db33d4bb32f49fb2b3d",
+            "operationId": null,
+            "requestDigest": "33d4fb818a2c90e02a3ed26f93c7a0941b43a2f76526b038ad15cd4f67be80bb"
+          },
+          "ok": true
+        },
+        {
+          "ts": "2026-10-18T02:21:25.646Z",
+          "tool": "routine.set_enabled",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "id": "d72d79e053c374dc5e31401a68411918569e398b30e39db33d4bb32f49fb2b3d",
+            "operationId": null,
+            "requestDigest": "b0f611f6a466d1c814b990d433f7a34cc02299b36ca2fe44a2e63579772c648e"
+          },
+          "ok": true
+        },
+        {
+          "ts": "2026-10-18T02:21:27.235Z",
+          "tool": "routine.remove",
+          "clientId": "legacy-mcp",
+          "actorKind": "ai",
+          "args": {
+            "id": "d72d79e053c374dc5e31401a68411918569e398b30e39db33d4bb32f49fb2b3d",
+            "operationId": null,
+            "requestDigest": "33d4fb818a2c90e02a3ed26f93c7a0941b43a2f76526b038ad15cd4f67be80bb"
+          },
+          "ok": true
+        }
+      ],
+      "provider": "ChatGPT",
+      "oneTaskWrite": true
+    },
+    "rendererFailure": {
+      "observed": true,
+      "unresponsiveRendererCpuPercent": 99.7,
+      "systemMemoryFreePercent": 37,
+      "recovery": "Closed only owned unresponsive tab, reopened saved conversation, requested read-only plain-text summary; no effect repeated",
+      "historicalSoleCauseProven": false
+    }
+  },
+  "cleanup": {
+    "ownedRoutinesRemoved": 14,
+    "ownedRoutinesRemaining": 0,
+    "temporaryClaudeClientRevoked": true,
+    "temporaryClaudeKeychainItemDeleted": true,
+    "g2Untouched": true,
+    "unrelatedMailEvidenceSha256": "c5a382ecf6ff3f2a40d25eb2a47805cf58b2384ef948fd11a45b254f4f6d28ef",
+    "qaOutputs": "Retained privately as evidence; no recurring work remains",
+    "releaseWorktree": "Owned clean release worktree removed; installed release and rollback releases retained"
+  },
+  "finalVerification": {
+    "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+    "candidate": {
+      "at": "2026-10-18T02:28:01.705Z",
+      "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "release": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "ok": true,
+      "results": [
+        {
+          "name": "dependencies",
+          "exitCode": 0,
+          "signal": null,
+          "durationMs": 631
+        },
+        {
+          "name": "native-helper",
+          "exitCode": 0,
+          "signal": null,
+          "durationMs": 3439
+        },
+        {
+          "name": "native-control",
+          "exitCode": 0,
+          "signal": null,
+          "durationMs": 3611
+        },
+        {
+          "name": "tests",
+          "exitCode": 0,
+          "signal": null,
+          "durationMs": 6643,
+          "pass": 508,
+          "fail": 0,
+          "skipped": 0
+        },
+        {
+          "name": "syntax",
+          "exitCode": 0,
+          "signal": null,
+          "durationMs": 7082,
+          "summary": "check ok: 206 JavaScript modules; dependencies exactly pinned"
+        },
+        {
+          "name": "roadmap",
+          "exitCode": 0,
+          "signal": null,
+          "durationMs": 155
+        },
+        {
+          "name": "native-stop-isolated",
+          "exitCode": 0,
+          "signal": null,
+          "durationMs": 743,
+          "nativeChecks": 17
+        },
+        {
+          "name": "stage",
+          "exitCode": 0,
+          "signal": null,
+          "durationMs": 1141,
+          "summary": "{\"ok\":true,\"phase\":\"staged\",\"releaseRoot\":\"/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a\",\"sourceCommit\":\"a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a\",\"treeDigest\":\"5b210b5ba4305b10027536ee8f43ad1edad80836932c725f37ae4b2a0e2a58ce\",\"createdAt\":\"2026-10-18T02:28:00.931Z\",\"fileCount\":1732,\"serviceChanged\":false,\"ownerEnabled\":false}"
+        },
+        {
+          "name": "preflight",
+          "exitCode": 0,
+          "signal": null,
+          "durationMs": 412,
+          "summary": "{\"schemaVersion\":1,\"at\":\"2026-10-18T02:28:01.694Z\",\"ok\":true,\"sourceCommit\":\"a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a\",\"checks\":{\"releaseIntegrity\":true,\"existingJournalCompatible\":true,\"isolatedRuntimeHealthy\":true,\"disposableFilesystem\":true,\"nodeExecution\":true,\"unenrolledShellDenied\":true,\"localControlBuilt\":true,\"restrictedByDefault\":true},\"localControlStatus\":{\"enabled\":false,\"mode\":\"restricted\",\"reasonCode\":\"LOCAL_CONTROL_NOT_SELECTED\"},\"liveServiceChanged\":false,\"realCloudOperations\":0}"
+        }
+      ]
+    },
+    "installed": {
+      "at": "2026-10-18T02:28:19.246Z",
+      "checks": [
+        {
+          "name": "installed-health",
+          "at": "2026-10-18T02:28:19.287Z",
+          "health": {
+            "ok": true,
+            "timestamp": "2026-10-18T02:28:19.285Z",
+            "killSwitchActive": false,
+            "ownerEmergencyStopActive": false,
+            "safetyHoldActive": false,
+            "killSwitch": {
+              "active": false,
+              "ownerEmergencyStopActive": false,
+              "safetyHoldActive": false,
+              "reason": "MARKER_ABSENT"
+            },
+            "processSessions": 0,
+            "mode": "full",
+            "configuredMode": "developer",
+            "policyProfile": "personal_trusted_owner",
+            "ownerTrustActive": true,
+            "authorizationBasis": "local_user_consent",
+            "release": {
+              "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+              "treeDigest": "5b210b5ba4305b10027536ee8f43ad1edad80836932c725f37ae4b2a0e2a58ce",
+              "createdAt": "2026-10-18T02:28:00.931Z"
+            },
+            "processId": 77010
+          }
+        },
+        {
+          "name": "tools-discovery",
+          "at": "2026-10-18T02:28:19.328Z",
+          "count": 122
+        },
+        {
+          "name": "manual-download-and-replay",
+          "at": "2026-10-18T02:28:24.628Z",
+          "status": "completed",
+          "bytes": 577,
+          "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+          "runId": "fb74e6f013691a4b9b433b64da64fd5ffd312b73f030efc1335e5eb7c0b4d562",
+          "noSecondEffect": true
+        },
+        {
+          "name": "file-change-and-condition",
+          "at": "2026-10-18T02:28:29.515Z",
+          "blockedUntilCondition": true,
+          "completed": true
+        },
+        {
+          "name": "authenticated-event-and-replay",
+          "at": "2026-10-18T02:28:31.657Z",
+          "completed": true,
+          "occurrences": 1
+        },
+        {
+          "name": "paused-schedule",
+          "at": "2026-10-18T02:28:35.745Z",
+          "effects": 0
+        },
+        {
+          "name": "one-time-background-schedule",
+          "at": "2026-10-18T02:28:35.875Z",
+          "completed": true,
+          "modelInferenceUsed": false
+        },
+        {
+          "name": "one-minute-background-schedule",
+          "at": "2026-10-18T02:29:28.304Z",
+          "completed": true,
+          "modelInferenceUsed": false,
+          "pausedAfterFirst": true
+        },
+        {
+          "name": "metadata-private-inputs",
+          "at": "2026-10-18T02:29:28.357Z",
+          "inputUrlAbsent": true
+        }
+      ],
+      "routines": [
+        {
+          "label": "manual",
+          "id": "603a3f8e9dc50d78b441342062e1d49188e7627ee93c1be82ed4bdb7cb0705e0"
+        },
+        {
+          "label": "once",
+          "id": "fe2f10c9dbfac6d03d228bfa3bfcfe032b9c8d6a5591b49359e4038f30ad2bf6"
+        },
+        {
+          "label": "interval",
+          "id": "9263f7364fac93a8d5f3c1debb6544e0b499d66eac620acc213ab61879cf4273"
+        },
+        {
+          "label": "file",
+          "id": "f130529b2c09908ab98ba7d18e97fc8a371db1fa201a8085b4494b95cc23c9ff"
+        },
+        {
+          "label": "event",
+          "id": "7602cbbe15a228fea6b76d945c0ef2b84aa8fe82f40281e80a3c222e773707e4"
+        },
+        {
+          "label": "paused",
+          "id": "6796573440e3a47d62fba58c95d3e978598549520aa7ef9708f6eb70c33ba7b6"
+        }
+      ],
+      "failures": [],
+      "cleanup": {
+        "removedOwned": 6,
+        "remainingOwned": 0
+      },
+      "finalHealth": {
+        "ok": true,
+        "timestamp": "2026-10-18T02:29:28.891Z",
+        "killSwitchActive": false,
+        "ownerEmergencyStopActive": false,
+        "safetyHoldActive": false,
+        "killSwitch": {
+          "active": false,
+          "ownerEmergencyStopActive": false,
+          "safetyHoldActive": false,
+          "reason": "MARKER_ABSENT"
+        },
+        "processSessions": 3,
+        "mode": "full",
+        "configuredMode": "developer",
+        "policyProfile": "personal_trusted_owner",
+        "ownerTrustActive": true,
+        "authorizationBasis": "local_user_consent",
+        "release": {
+          "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+          "treeDigest": "5b210b5ba4305b10027536ee8f43ad1edad80836932c725f37ae4b2a0e2a58ce",
+          "createdAt": "2026-10-18T02:28:00.931Z"
+        },
+        "processId": 77010
+      },
+      "ok": true
+    },
+    "adversarial": {
+      "at": "2026-10-18T02:28:47.738Z",
+      "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "ok": true,
+      "checks": [
+        {
+          "type": "constructor",
+          "code": "ROUTINE_INPUT_INVALID",
+          "effects": 0
+        },
+        {
+          "type": "__proto__",
+          "code": "ROUTINE_INPUT_INVALID",
+          "effects": 0
+        },
+        {
+          "type": "toString",
+          "code": "ROUTINE_INPUT_INVALID",
+          "effects": 0
+        }
+      ]
+    },
+    "doctor": {
+      "at": "2026-10-18T02:28:47.603Z",
+      "exitCode": 0,
+      "checks": [
+        {
+          "name": "config_source",
+          "status": "PASS"
+        },
+        {
+          "name": "profile_load",
+          "status": "PASS"
+        },
+        {
+          "name": "tunnel_id",
+          "status": "PASS"
+        },
+        {
+          "name": "control_plane_api_key",
+          "status": "PASS"
+        },
+        {
+          "name": "tunnels_management_url",
+          "status": "PASS"
+        },
+        {
+          "name": "runtime_api_keys_url",
+          "status": "PASS"
+        },
+        {
+          "name": "admin_api_keys_url",
+          "status": "PASS"
+        },
+        {
+          "name": "chatgpt_connector_settings_url",
+          "status": "PASS"
+        },
+        {
+          "name": "mcp_target",
+          "status": "PASS"
+        },
+        {
+          "name": "mcp_server_reachable",
+          "status": "PASS"
+        },
+        {
+          "name": "oauth_metadata",
+          "status": "PASS"
+        },
+        {
+          "name": "health_listener",
+          "status": "PASS"
+        },
+        {
+          "name": "ui",
+          "status": "PASS"
+        },
+        {
+          "name": "codex_plugin",
+          "status": "PASS"
+        }
+      ],
+      "rawOutputStored": false
+    },
+    "nativeUi": {
+      "app": "Personal Commands Control",
+      "count": 23,
+      "document": "",
+      "elements": [
+        {
+          "description": "",
+          "enabled": true,
+          "focused": true,
+          "identifier": "",
+          "index": 1,
+          "name": "Personal Commands \u2014 Control",
+          "role": "AXWindow",
+          "subrole": "AXStandardWindow",
+          "value": ""
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 2,
+          "name": "",
+          "role": "AXImage",
+          "subrole": "",
+          "value": ""
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 3,
+          "name": "Personal Commands",
+          "role": "AXStaticText",
+          "subrole": "",
+          "value": "Personal Commands"
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 4,
+          "name": "Choose what Personal Commands may do on this Mac. You can change your selection at any time.",
+          "role": "AXStaticText",
+          "subrole": "",
+          "value": "Choose what Personal Commands may do on this Mac. You can change your selection at any time."
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 5,
+          "name": "Full Control is enabled.",
+          "role": "AXStaticText",
+          "subrole": "",
+          "value": "Full Control is enabled."
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 6,
+          "name": "Enable Full Control",
+          "role": "AXButton",
+          "subrole": "",
+          "value": ""
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 7,
+          "name": "Restricted",
+          "role": "AXButton",
+          "subrole": "",
+          "value": ""
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 8,
+          "name": "Optional: approve external Git branch\u2026",
+          "role": "AXButton",
+          "subrole": "",
+          "value": ""
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 9,
+          "name": "Your verified GitHub development branches work from your phone. This optional Mac action is a fallback for other remote targets; protected actions remain guarded.",
+          "role": "AXStaticText",
+          "subrole": "",
+          "value": "Your verified GitHub development branches work from your phone. This optional Mac action is a fallback for other remote targets; protected actions remain guarded."
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 10,
+          "name": "Full Control lets connected AI tools read and change files, run commands, use approved apps, send email and modify cloud resources with your macOS account permissions. It is not a sandbox. Only enable it if you trust the connected AI and the instructions it receives.",
+          "role": "AXStaticText",
+          "subrole": "",
+          "value": "Full Control lets connected AI tools read and change files, run commands, use approved apps, send email and modify cloud resources with your macOS account permissions. It is not a sandbox. Only enable it if you trust the connected AI and the instructions it receives."
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 11,
+          "name": "Private Human, the emergency stop and macOS privacy permissions continue to apply. High-risk actions and provider-owned verification may still require your involvement.",
+          "role": "AXStaticText",
+          "subrole": "",
+          "value": "Private Human, the emergency stop and macOS privacy permissions continue to apply. High-risk actions and provider-owned verification may still require your involvement."
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 12,
+          "name": "Emergency stop",
+          "role": "AXStaticText",
+          "subrole": "",
+          "value": "Emergency stop"
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 13,
+          "name": "Running \u2014 no local emergency stop or abnormal safety hold.",
+          "role": "AXStaticText",
+          "subrole": "",
+          "value": "Running \u2014 no local emergency stop or abnormal safety hold."
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 14,
+          "name": "Stop AI, automation and remote tools",
+          "role": "AXButton",
+          "subrole": "",
+          "value": ""
+        },
+        {
+          "description": "",
+          "enabled": false,
+          "focused": false,
+          "identifier": "",
+          "index": 15,
+          "name": "Resume tools\u2026",
+          "role": "AXButton",
+          "subrole": "",
+          "value": ""
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 16,
+          "name": "Personal routines\u2026 (no AI required)",
+          "role": "AXButton",
+          "subrole": "",
+          "value": ""
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 17,
+          "name": "No certificate, developer account, weekly renewal or repeated password is required. This setting stays until you change it.",
+          "role": "AXStaticText",
+          "subrole": "",
+          "value": "No certificate, developer account, weekly renewal or repeated password is required. This setting stays until you change it."
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 18,
+          "name": "",
+          "role": "AXButton",
+          "subrole": "AXCloseButton",
+          "value": ""
+        },
+        {
+          "description": "",
+          "enabled": false,
+          "focused": false,
+          "identifier": "",
+          "index": 19,
+          "name": "",
+          "role": "AXButton",
+          "subrole": "AXZoomButton",
+          "value": ""
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 20,
+          "name": "",
+          "role": "AXButton",
+          "subrole": "AXMinimizeButton",
+          "value": ""
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 21,
+          "name": "Personal Commands \u2014 Control",
+          "role": "AXStaticText",
+          "subrole": "",
+          "value": "Personal Commands \u2014 Control"
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 22,
+          "name": "",
+          "role": "AXGroup",
+          "subrole": "",
+          "value": ""
+        },
+        {
+          "description": "",
+          "enabled": true,
+          "focused": false,
+          "identifier": "",
+          "index": 23,
+          "name": "",
+          "role": "AXGroup",
+          "subrole": "",
+          "value": ""
+        }
+      ],
+      "focusedDescription": "",
+      "focusedRole": "AXWindow",
+      "focusedSubrole": "AXStandardWindow",
+      "pid": 77047,
+      "webURLs": [],
+      "window": "Personal Commands \u2014 Control"
+    },
+    "releaseIntegrity": {
+      "at": "2026-10-18T02:29:51.114Z",
+      "ok": true,
+      "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "treeDigest": "5b210b5ba4305b10027536ee8f43ad1edad80836932c725f37ae4b2a0e2a58ce",
+      "createdAt": "2026-10-18T02:28:00.931Z",
+      "fileCount": 1732
+    },
+    "realChatGpt": {
+      "at": "2026-10-18T02:29:51.494Z",
+      "health": {
+        "ok": true,
+        "timestamp": "2026-10-18T02:29:51.492Z",
+        "killSwitchActive": false,
+        "ownerEmergencyStopActive": false,
+        "safetyHoldActive": false,
+        "killSwitch": {
+          "active": false,
+          "ownerEmergencyStopActive": false,
+          "safetyHoldActive": false,
+          "reason": "MARKER_ABSENT"
+        },
+        "processSessions": 4,
+        "mode": "full",
+        "configuredMode": "developer",
+        "policyProfile": "personal_trusted_owner",
+        "ownerTrustActive": true,
+        "authorizationBasis": "local_user_consent",
+        "release": {
+          "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+          "treeDigest": "5b210b5ba4305b10027536ee8f43ad1edad80836932c725f37ae4b2a0e2a58ce",
+          "createdAt": "2026-10-18T02:28:00.931Z"
+        },
+        "processId": 77010
+      },
+      "task": {
+        "version": 1,
+        "id": "beca85aeb2c886a4fb6536e2454902c3d56a498d09be18f3e8621503538b2891",
+        "fingerprint": "264260762d6fa864306f4d487bee46b2c366dab0da00b9ebecc8ba55c382a076",
+        "status": "completed",
+        "steps": 2,
+        "completedSteps": 2,
+        "createdAt": "2026-10-18T02:20:11.596Z",
+        "updatedAt": "2026-10-18T02:20:11.732Z",
+        "targetSnapshots": {},
+        "inFlight": null,
+        "receipts": [
+          {
+            "index": 0,
+            "tool": "filesystem.write",
+            "resultHash": "84cc6b93b8c568f89e794915eff778f2840ea241dbde45cb10f940fe6cb143a7",
+            "completedAt": "2026-10-18T02:20:11.696Z"
+          },
+          {
+            "index": 1,
+            "tool": "filesystem.read",
+            "resultHash": "32bf22069251f3ba49f31ec791628a4ce4a9503160c06331adb0cea3443b9210",
+            "completedAt": "2026-10-18T02:20:11.722Z"
+          }
+        ]
+      },
+      "routine": {
+        "id": "a0fdaf375c46a8d1ab2b817d95d1138a318c0eaa679996a270e54c10c85fcea9",
+        "deleted": true,
+        "runs": [
+          {
+            "id": "e517682d41fc44bfef07e193ca247480b85eef37e82c9c0b3cd5f6fd00ec9588",
+            "routineId": "a0fdaf375c46a8d1ab2b817d95d1138a318c0eaa679996a270e54c10c85fcea9",
+            "sequence": 1,
+            "operationId": "routine-e517682d41fc44bfef07e193ca247480b85eef37e82c9c0b3cd5f6fd00ec9588",
+            "status": "completed",
+            "createdAt": "2026-10-18T02:29:08.643Z",
+            "reason": null,
+            "startedAt": "2026-10-18T02:29:09.167Z",
+            "finishedAt": "2026-10-18T02:29:09.245Z",
+            "result": {
+              "downloadId": "06571063-0525-41ea-9674-a9047286e749",
+              "resultDigest": "44577e868ea668243ea5a1fa348183bc5f5e9215c4d34806437b97370f0b52d5",
+              "downloadStatus": "completed",
+              "bytesReceived": 577
+            }
+          }
+        ]
+      },
+      "download": {
+        "bytes": 577,
+        "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484"
+      },
+      "activeQaRoutines": []
+    },
+    "visibleProviderReport": {
+      "status": "PASS_FOR_TESTED_SCENARIO",
+      "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "health": true,
+      "mode": "full",
+      "priorTaskCompletedSteps": 2,
+      "completedRoutineOccurrences": 1,
+      "removed": true,
+      "entireG3G4Closed": false,
+      "renderedNormally": true
+    },
+    "rollout": {
+      "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "at": "2026-10-18T02:28:13.822Z",
+      "phase": "verified",
+      "result": {
+        "ok": true,
+        "mode": "full",
+        "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+        "ownerTrustActive": true,
+        "desktopShortcut": "updated",
+        "legacyShortcut": "already_absent"
+      },
+      "history": [
+        {
+          "at": "2026-10-18T02:28:11.334Z",
+          "phase": "applying"
+        },
+        {
+          "at": "2026-10-18T02:28:13.822Z",
+          "phase": "verified",
+          "result": {
+            "ok": true,
+            "mode": "full",
+            "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+            "ownerTrustActive": true,
+            "desktopShortcut": "updated",
+            "legacyShortcut": "already_absent"
+          }
+        }
+      ]
+    }
+  },
+  "adversarialBeforeFix": {
+    "at": "2026-10-18T02:26:52.755Z",
+    "reproducedOn": "23d2cef02226d6b99819d314681a4c336407c5da",
+    "name": "prototype-trigger-error-classification",
+    "code": "EXECUTION_ERROR",
+    "message": "allowed.includes is not a function",
+    "expected": "ROUTINE_INPUT_INVALID",
+    "effectCreated": false
+  },
+  "recordedAt": "2026-10-18T02:30:22.717388+00:00"
+}

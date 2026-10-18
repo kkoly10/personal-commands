@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-16",
+  "status": "EXISTING_PLUGIN_CONFIRMED_UPDATE_ZIP_READY_UPLOAD_FILE_SELECTION_PENDING",
+  "chatgptPlugin": {
+    "name": "Personal Commands Mac",
+    "scope": "PRIVATE",
+    "reviewStatus": "DEVELOPMENT",
+    "connectedOn": "2026-10-14",
+    "versionBefore": "1.0.0",
+    "technicalId": "plugin_asdk_app_6ad027bc797481919be6c462bdc937bf"
+  },
+  "connectedApp": {
+    "id": "asdk_app_6ad027bc797481919be6c462bdc937bf",
+    "unchanged": true
+  },
+  "baseline": {
+    "downloadedUsing": "Existing plugin detail More actions > Download plugin ZIP",
+    "bytes": 615,
+    "sha256": "c35e0d593183f3b51ea134eca08014746dbd5cc096c9c2d067dae123924c108f",
+    "files": [
+      ".app.json",
+      ".codex-plugin/plugin.json"
+    ]
+  },
+  "update": {
+    "version": "1.0.1",
+    "path": "plugins/personal-commands/registered/dist/personal-commands-mac-1.0.1.zip",
+    "downloadsCopy": "~/Downloads/PersonalCommandsMac-ExistingPlugin-v1.0.1.zip",
+    "sha256": "f60571234dda5fd21d8da07511ee5d1e58219dd115d6caff876bd01e8f31c300",
+    "bytes": 86717,
+    "entries": 6,
+    "assets": 4,
+    "originalAppBindingByteIdentical": true,
+    "noNewMcpServer": true
+  },
+  "upload": {
+    "dialogOpened": true,
+    "stage": "MACOS_OPEN_PANEL_FILE_SELECTION",
+    "completed": false,
+    "reason": "AXCell values expose file names without uniquely targetable control labels; coordinate clicks locally disabled; no bypass attempted"
+  },
+  "openaiPlatform": {
+    "separatePublicVerificationPromptObserved": true,
+    "requiredForThisPrivateDevelopmentUpdate": false
+  },
+  "liveAgent": {
+    "healthCheckedEarlier": true,
+    "mode": "full",
+    "installedRelease": "ef0dd3dc7d813a257c3edab2be5eaab1a12ea798",
+    "unchangedByPluginUpdate": true
+  },
+  "next": "Select exact update ZIP in open Downloads file-picker; verify v1.0.1, icon, app ID and MCP health."
+}

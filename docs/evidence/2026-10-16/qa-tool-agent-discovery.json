@@ -1,0 +1,19 @@
+{
+  "scope": "live connector discovery",
+  "results": [
+    {
+      "date": "2026-10-16",
+      "name": "agent.capabilities",
+      "status": "PASS",
+      "agentOperational": 105,
+      "clientOperationalDeclared": 101,
+      "missingInChatGPT": [
+        "system.resources",
+        "dev.http_probe",
+        "app.diagnose",
+        "app.recover"
+      ],
+      "origin": "Live installed agent with current ChatGPT Mac tool catalog; no assumption that registered tool is directly callable"
+    }
+  ]
+}

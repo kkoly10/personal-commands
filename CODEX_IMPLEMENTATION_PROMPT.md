@@ -1,5 +1,7 @@
 # Codex implementation prompt — install and validate Komlan Computer Agent Personal v0.4
 
+> **Roadmap authority — 2026-10-15:** Installation reference only. Do not reinstall or prioritize FaceTime from this old prompt; follow current start-here and release gates. Preserve pinned lockfile and use npm ci for reproducibility. See [current gates](docs/ROADMAP-REALIGNMENT-2026-10-15.md) and [status](docs/ROADMAP-STATUS.json).
+
 You are continuing an existing project. Do not redesign it from scratch.
 
 ## Objective
@@ -28,7 +30,7 @@ Install this repository on the user's Mac as a local-first MCP computer agent, v
 6. Copy `.env.example` to `.env` and configure for a personal Mac install. Start from:
    - `ACCESS_SCOPE=home`
    - loopback-only MCP HTTP binding
-   - Developer mode as normal working mode
+   - Developer as pre-enrollment installed state; persistent owner-authenticated Full is the intended personal operating profile after the current gates
    - raw coordinate clicking disabled unless needed as fallback
    - generic AppleScript fallback disabled initially
    - unsigned app installation disabled

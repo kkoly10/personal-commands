@@ -37,7 +37,8 @@ export class IdempotencyStore {
 
   async _reloadUnlocked() {
     const raw = await fs.readFile(this.file, 'utf8').catch((error) => {
-      if (error?.code === 'ENOENT') return '';
+      if (error?.code === 'ENOENT' && this.entries.size===0) return '';
+      if(error?.code==='ENOENT')throw new AgentError('Execution history unexpectedly disappeared.','IDEMPOTENCY_HISTORY_CORRUPT');
       throw error;
     });
     const now = Date.now();
@@ -45,24 +46,28 @@ export class IdempotencyStore {
     for (const line of raw.split(/\r?\n/).filter(Boolean)) {
       try {
         const e = JSON.parse(line);
-        if (e?.operationId && now - new Date(e.ts).getTime() <= this.ttlMs) fresh.set(e.operationId, e);
-      } catch {}
+        if(typeof e?.operationId!=='string'||typeof e.tool!=='string'||typeof e.fingerprint!=='string'||!Number.isFinite(Date.parse(e.ts))||!['reserved','completed','failed_or_uncertain'].includes(e.status))throw Error('Invalid journal record');
+        if(now-new Date(e.ts).getTime()>this.ttlMs&&e.status==='completed'){delete e.result;e.resultStored=false;}
+        fresh.set(e.operationId,e);
+      } catch {throw new AgentError('Execution history is corrupt; reconcile before further effects.','IDEMPOTENCY_HISTORY_CORRUPT');}
     }
+    if(!raw.trim()&&this.entries.size>0)throw new AgentError('Execution history was truncated.','IDEMPOTENCY_HISTORY_CORRUPT');
     this.entries = fresh;
   }
 
   async _appendUnlocked(entry) {
+    const handle=await fs.open(this.file,'a',0o600);
+    try{await handle.writeFile(JSON.stringify(entry)+'\n');await handle.sync();}finally{await handle.close();}
     this.entries.set(entry.operationId, entry);
-    await fs.appendFile(this.file, JSON.stringify(entry) + '\n', { encoding: 'utf8', mode: 0o600 });
     await fs.chmod(this.file, 0o600).catch(() => {});
     if (this.entries.size > this.maxEntries) await this._compactUnlocked();
   }
 
   async _compactUnlocked() {
     const now = Date.now();
-    const live = [...this.entries.values()]
-      .filter((e) => now - new Date(e.ts).getTime() <= this.ttlMs)
-      .slice(-this.maxEntries);
+    const live = [...this.entries.values()].map(e=>{
+      if(now-new Date(e.ts).getTime()>this.ttlMs){const {result,...rest}=e;return {...rest,resultStored:false};}return e;
+    });
     this.entries = new Map(live.map((e) => [e.operationId, e]));
     const body = live.map((e) => JSON.stringify(e)).join('\n') + (live.length ? '\n' : '');
     const temporary = this.file + '.tmp-' + randomUUID();
@@ -104,16 +109,17 @@ export class IdempotencyStore {
     }
   }
 
+  async receipt(tool,args) {
+    return this._withLock(async()=>{await this._reloadUnlocked();const e=this.entries.get(args.operationId);if(!e)return null;this._validateExisting(e,tool,args);return {status:e.status,resultHash:e.resultHash??null};});
+  }
+
   async reserve(tool, args) {
     const operationId = args?.operationId;
     if (!operationId) return { reserved: false, replay: null };
     return this._withLock(async () => {
       await this._reloadUnlocked();
       let existing = this.entries.get(operationId);
-      if (existing && Date.now() - new Date(existing.ts).getTime() > this.ttlMs) {
-        this.entries.delete(operationId);
-        existing = null;
-      }
+      // Attempt tombstones never expire into a new automatically executable operation.
       if (existing) {
         this._validateExisting(existing, tool, args);
         if (existing.status === 'completed') {

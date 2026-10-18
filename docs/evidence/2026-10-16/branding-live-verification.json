@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-10-16",
+  "sourceCommit": "ef0dd3dc7d813a257c3edab2be5eaab1a12ea798",
+  "branch": "brand/personal-commands-identity-20261016",
+  "tests": {
+    "agent": "300 passed, 0 failed, 0 skipped",
+    "moduleCheck": "148 JavaScript modules",
+    "roadmap": "59 workstreams, 8 gates, 1169 preserved fragments",
+    "brand": "canonical 63 files including 11 SVG, 46 PNG and 10 ICNS chunks; light link contrast 4.71, dark 8.79",
+    "plugin": "metadata validated, icon assets 4, ZIP built"
+  },
+  "mac": {
+    "installedRelease": "ef0dd3dc7d813a257c3edab2be5eaab1a12ea798",
+    "healthOk": true,
+    "mode": "full",
+    "ownerTrustActive": true,
+    "authorizationBasis": "local_user_consent",
+    "killSwitchActive": false,
+    "rollout": "verified",
+    "rollbackCandidatePreserved": true,
+    "dockLauncher": "/Users/komlankouhikocrecyolympe/Applications/Personal Commands.app",
+    "dockLauncherInstalled": true,
+    "controlWindowFrontmost": "Personal Commands — Control",
+    "brandImageVisibleInAccessibility": true,
+    "fullControlPreserved": true
+  },
+  "git": {
+    "localCommit": "ef0dd3dc7d813a257c3edab2be5eaab1a12ea798",
+    "pushAttempt": "denied",
+    "code": "EXTERNAL_TARGET_UNVERIFIED",
+    "branchOnRemoteNotVerified": true,
+    "notBypassed": true
+  },
+  "openaiDirectory": {
+    "platformPage": "https://platform.openai.com/plugins",
+    "status": "developer_identity_verification_required",
+    "published": false,
+    "localPackage": "plugins/personal-commands/dist/personal-commands-0.1.0.zip",
+    "next": "Owner completes identity verification; publisher submits approved package and completes review"
+  },
+  "website": {
+    "deploymentChanged": false,
+    "sharedTokens": "brand/tokens/brand.tokens.json",
+    "css": "brand/tokens/theme.css",
+    "ts": "brand/tokens/brand.ts"
+  }
+}

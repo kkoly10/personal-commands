@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-17T21:42:26.792726+00:00",
+  "baselineBranchHead": "996aef52a9395edc92b6531088afc695d6e2bf80",
+  "installedAgentUnchanged": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+  "sourceSha256": {
+    "api/tasks.mjs": "b77e015cbffac5dfbf5fb4434a6816ddb0b633eb066bee442a884fd50b6f6eb4",
+    "local.mjs": "cf9e371f497f1cb2b799e7ac31768ce48311dced00ae54e566b97727c9d91648",
+    "public/index.html": "0af2bf24acc83af5a01b261248cccbcdd0f693cca288a36826d461f2fae2aee2",
+    "test/handler.test.mjs": "e70cc2970066e28be36ddf27bee0a39dd39840d4389c865b82b4feb24c4bfa29",
+    "test/browser-runtime.test.mjs": "3a5933510f4d5da7c8ba5e16158b5885a2019f2aabc4e0003a164c05b6460f2e",
+    "test/local-live-server.mjs": "6fcc421dc5f82928620169428303c835c062725e80dc2a6dd4fddd40d0c1f764",
+    "test/local-live-check.mjs": "f2025da2c9385406ee6b6c061d4c78940f500602d272e5652aa90a0409e0c0d0",
+    "test/chrome-owned.mjs": "70dbd85f5ee54265b5278047e2cac36ef11cb1697f312821ec0ea955d951108a"
+  },
+  "agentSuite": {
+    "pass": 441,
+    "fail": 0,
+    "skip": 0,
+    "via": "Real connected Personal Commands terminal"
+  },
+  "appSuite": {
+    "pass": 16,
+    "fail": 0,
+    "skip": 0
+  },
+  "beforeFix": {
+    "apiRegressionFailures": 4,
+    "oldFrontendRegressionFailures": 3,
+    "memoryOnlyReloadRegressionFailed": true
+  },
+  "localHttpSqlAcceptance": {
+    "at": "2026-10-17T21:36:28.941Z",
+    "ok": true,
+    "failure": null,
+    "mode": "LOCAL_POSTGRES_HTTP_NOT_HOSTED_SUPABASE",
+    "checks": [
+      "invalid shapes/UUID refused",
+      "method contract",
+      "malformed/oversized body",
+      "actual pg bound parameter preserved",
+      "idempotent replay/mismatch",
+      "8 concurrent retries create one row",
+      "update and missing row",
+      "lost response after real commit recovers",
+      "independent SQL counts"
+    ],
+    "remainingQaRows": 0
+  },
+  "browserLive": {
+    "firstLostReplyManualRetry": {
+      "attempts": 2,
+      "sameKey": true,
+      "databaseStatuses": [
+        201,
+        200
+      ],
+      "rows": 1
+    },
+    "updateFailureThenRetry": {
+      "visibleError": "Update failed",
+      "buttonReenabled": true,
+      "independentSqlAfterSuccessfulRetry": {
+        "rows": 1,
+        "done": true
+      }
+    },
+    "reloadAfterCommit503": {
+      "at": "2026-10-17T21:39:58.866Z",
+      "ok": true,
+      "htmlLoads": 3,
+      "browserAttempts": 2,
+      "sameOperationKey": true,
+      "databaseStatuses": [
+        201,
+        200
+      ],
+      "wireStatuses": [
+        503,
+        200
+      ],
+      "reloadBetweenAttempts": true,
+      "automaticSubmissionOnReload": false
+    }
+  },
+  "attemptAccounting": {
+    "initialLocalHttpProbe": "Refused stale fixture without expected local-mode header before test writes; fixture restarted and rerun passed",
+    "firstReloadCase": {
+      "at": "2026-10-17T21:36:56.907Z",
+      "browserAttempts": 1,
+      "sameOperationKey": true,
+      "statuses": [
+        201
+      ],
+      "firstReplyDropped": true,
+      "reloadBetweenAttempts": true,
+      "ok": false,
+      "outcome": "INCONCLUSIVE_FIELD_EMPTY_AFTER_RELOAD_RETRY_NOT_SUBMITTED",
+      "cause": "Not proven; cached restored page or native form restoration suspected. No success claimed."
+    },
+    "secondNetworkCloseCase": "Observed two same-key POSTs before manual action, database statuses 201/200 and one row. This was not claimed as a manual reload retry.",
+    "finalDeterministicCase": "Committed row followed by wire 503, fresh HTML hash matched, real reload, explicit retry returned 200 with the same key and one row"
+  },
+  "cleanup": {
+    "localHttpServerStopped": true,
+    "localQaSchemaAbsent": true,
+    "localPostgresStopped": true,
+    "ownedChromeProcessesRemaining": 0,
+    "originalUserChromePreserved": true,
+    "hostedQaSchemaRoleCredential": "Retained pending separate Keychain handoff"
+  },
+  "notClaimed": [
+    "Hosted Supabase app-native TLS/CRUD",
+    "Vercel Preview deployment",
+    "Mac reboot/login or physical phone/cellular",
+    "100 new benchmark tasks or daily-use soak",
+    "Universal crash/form-state guarantees"
+  ],
+  "codeStageAccounting": {
+    "firstBrowserReplayAndCrashCases": "Initial b1 API/form fixes, before the tab-storage follow-up; installed MCP runtime unchanged",
+    "finalReloadCase": "Final HTML hash verified against the working-tree source before explicit 503-after-commit/reload/retry"
+  }
+}

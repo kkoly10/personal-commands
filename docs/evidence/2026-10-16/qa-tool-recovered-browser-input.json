@@ -1,0 +1,27 @@
+{
+  "scope": "disposable unsubmitted form input, cleared afterward",
+  "result": [
+    {
+      "name": "ui.focus_element",
+      "status": "PASS",
+      "proof": null
+    },
+    {
+      "name": "ui.type",
+      "status": "PASS",
+      "proof": null
+    },
+    {
+      "name": "ui.snapshot",
+      "status": "PASS",
+      "proof": {
+        "typedTextFound": true
+      }
+    },
+    {
+      "name": "ui.set_text",
+      "status": "PASS",
+      "proof": null
+    }
+  ]
+}

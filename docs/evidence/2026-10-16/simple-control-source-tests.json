@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-16",
+  "sourceBranch": "personal-full-control-simple-20261016",
+  "tests": {
+    "count": 273,
+    "passed": 273,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "executedFiles": "All tests included; native and tunnel tests included",
+    "testCommand": "npm test",
+    "processSession": "c348d414-3011-4378-903b-ac05c4a425a6"
+  },
+  "additionalChecks": {
+    "javascriptModuleSyntax": "139 JS modules passed prior to latest 2-line watcher patch",
+    "roadmap": "Passed, 59 workstreams and original 1169 fragments"
+  },
+  "nativePanel": {
+    "compiled": true,
+    "adHocSigned": true,
+    "requiresXcodeTeam": false,
+    "requiresMacPassword": false
+  },
+  "installed": {
+    "changed": false,
+    "mode": "developer",
+    "ownerSelectionPerformed": false
+  },
+  "securityModel": "User-selected Trusted Host, not hard sandbox or cryptographic owner proof",
+  "plannedDeployment": "Versioned release; Restricted by default; human selects Full locally"
+}

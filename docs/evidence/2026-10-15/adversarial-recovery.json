@@ -1,0 +1,62 @@
+{
+  "pass": "recovery",
+  "capturedAt": "2026-10-16T00:15:58.935Z",
+  "results": [
+    {
+      "id": "F12",
+      "pass": "recovery",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Uncertain idempotency record expires into a fresh executable request",
+      "expected": "Uncertain external side effects require reconciliation, not automatic replay after TTL.",
+      "source": [
+        "multi:src/idempotency.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "freshReservationAfterUncertainExpiry": true,
+        "actualEmails": 0
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.865Z"
+    },
+    {
+      "id": "F13",
+      "pass": "recovery",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Corrupt idempotency journal is treated as missing execution history",
+      "expected": "Corrupt execution history fails closed for external side effects and exposes a recovery state.",
+      "source": [
+        "multi:src/idempotency.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "freshReservationAfterCorruption": true,
+        "actualEmails": 0
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.870Z"
+    },
+    {
+      "id": "F14",
+      "pass": "recovery",
+      "severity": "P1",
+      "type": "GUARANTEE_LIMITATION",
+      "title": "Restoring a previously approved record permits second consumption",
+      "expected": "One-time receipt consumption is protected against stale local state restoration.",
+      "source": [
+        "owner:src/approval-store.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "firstConsumption": true,
+        "secondAfterRestore": true,
+        "signer": "synthetic-only"
+      },
+      "scope": "Local state rollback test; same-account hostile-code containment is not promised in Trusted Host.",
+      "status": "OBSERVED_GUARANTEE_LIMITATION",
+      "at": "2026-10-16T00:15:58.875Z"
+    }
+  ]
+}

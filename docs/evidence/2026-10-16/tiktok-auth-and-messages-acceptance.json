@@ -1,0 +1,87 @@
+{
+  "date": "2026-10-16",
+  "branch": "fix/operational-tool-hardening-20261016",
+  "focus": "real TikTok logout/login, semantic Chrome field correctness, connected Messages readiness",
+  "testedFrom": "ChatGPT phone session via Personal Commands Mac",
+  "browser": {
+    "host": "www.tiktok.com",
+    "originalState": "authenticated_business_profile_A",
+    "duplicateLogoutButton": {
+      "observedAXMatches": 2,
+      "identicalRole": true,
+      "identicalLabel": true,
+      "identicalFrame": true,
+      "origin": "official TikTok profile",
+      "firstClickError": "CONTROL_AMBIGUOUS",
+      "fixedNativeSource": "605c3a7",
+      "postFix": "One semantic focused-space click; logout confirmation disappeared and login page appeared",
+      "duplicateDifferentFramesStillGuarded": true
+    },
+    "emailPasswordLogin": {
+      "method": "TikTok username or email plus password",
+      "initialFieldLabels": "both unnamed in Chrome AX",
+      "fix": "placeholder based exact AXTextField selection in 0b5250b",
+      "inputVerified": {
+        "emailValueMatchedUserInput": true,
+        "passwordSecureAXField": true,
+        "passwordValueRedacted": true,
+        "originVerified": true
+      },
+      "submittedOnce": true,
+      "chromePasswordManagerWarning": "Supplied password flagged as appearing in a data breach; password never stored in repo",
+      "challenge": "No two-step verification requested by site",
+      "resultingState": "Authenticated personal/business profile B (different from originally logged-out profile A)",
+      "authenticatedPostcondition": "Clicked Profile: account-specific Edit profile available, profile URL changed, no login form",
+      "passwordChanged": false,
+      "personalAccountSettingsChanged": false
+    }
+  },
+  "messages": {
+    "toolsAddedAndDiscovered": [
+      "messages.open",
+      "messages.status",
+      "messages.prepare",
+      "messages.send"
+    ],
+    "source": "5d266bf",
+    "initialPluginTest": {
+      "status": "WINDOW_MISSING during async Messages activation; app did subsequently open"
+    },
+    "directPluginSelfSend": {
+      "recipient": "verified account owner",
+      "prepared": true,
+      "exactRecipient": true,
+      "imessageChannel": true,
+      "outgoingBubbleObserved": true,
+      "deliveryIndicator": "Delivered",
+      "sendAttempts": 1,
+      "noBlindRetry": true
+    },
+    "readinessFix": {
+      "file": "agent/src/tools/messages.mjs",
+      "behavior": "bounded wait for actual window after macOS activation",
+      "sourceMacSmoke": "Messages opened from Chrome foreground, actual window verified",
+      "sourceRegressions": 3,
+      "needsInstalledAcceptance": true
+    }
+  },
+  "tests": {
+    "fullSourceSuitePassed": 383,
+    "failed": 0,
+    "skipped": 0,
+    "roadmapValidator": true
+  },
+  "limitations": [
+    "TikTok login succeeded only for one browser/account scenario; not an overall 10/10 login success rate",
+    "Actual MFA/2FA remains untested because TikTok did not request it",
+    "Chrome Password Manager warned password appeared in a data breach; owner should rotate it",
+    "Messages.open readiness fix is source-verified but needs installed tool retest",
+    "All advertised Personal Commands tools are still not 100% independently qualified"
+  ],
+  "privacy": {
+    "actualPasswordNeverWrittenToRepo": true,
+    "fullEmailNotWrittenToRepo": true,
+    "otpNotAccessed": true,
+    "screenshotsOfAccountContentNotCommitted": true
+  }
+}

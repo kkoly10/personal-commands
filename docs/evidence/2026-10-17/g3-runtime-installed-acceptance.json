@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-18T01:04:10.405272+00:00",
+  "gate": "G3",
+  "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+  "validatedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+  "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+  "candidate": {
+    "at": "2026-10-18T01:00:31.514Z",
+    "sourceCommit": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+    "release": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+    "ok": true,
+    "results": [
+      {
+        "name": "dependencies",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 630
+      },
+      {
+        "name": "native-helper",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 4054
+      },
+      {
+        "name": "native-control",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 3122
+      },
+      {
+        "name": "tests",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 5975,
+        "pass": 484,
+        "fail": 0,
+        "skipped": 0
+      },
+      {
+        "name": "syntax",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 7015,
+        "summary": "check ok: 204 JavaScript modules; dependencies exactly pinned"
+      },
+      {
+        "name": "roadmap",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 158
+      },
+      {
+        "name": "native-stop-isolated",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 746,
+        "nativeChecks": 17
+      },
+      {
+        "name": "stage",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 1127,
+        "summary": "{\"ok\":true,\"phase\":\"staged\",\"releaseRoot\":\"/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/c5928eb17540a58cd73ee80cdeed2e7610a427fe\",\"sourceCommit\":\"c5928eb17540a58cd73ee80cdeed2e7610a427fe\",\"treeDigest\":\"18bef4c120165cf7de4fdb31fe8b3c85ab0c4800f95e82a9f1af7cee97ad88c4\",\"createdAt\":\"2026-10-18T01:00:30.775Z\",\"fileCount\":1731,\"serviceChanged\":false,\"ownerEnabled\":false}"
+      },
+      {
+        "name": "preflight",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 380,
+        "summary": "{\"schemaVersion\":1,\"at\":\"2026-10-18T01:00:31.502Z\",\"ok\":true,\"sourceCommit\":\"c5928eb17540a58cd73ee80cdeed2e7610a427fe\",\"checks\":{\"releaseIntegrity\":true,\"existingJournalCompatible\":true,\"isolatedRuntimeHealthy\":true,\"disposableFilesystem\":true,\"nodeExecution\":true,\"unenrolledShellDenied\":true,\"localControlBuilt\":true,\"restrictedByDefault\":true},\"localControlStatus\":{\"enabled\":false,\"mode\":\"restricted\",\"reasonCode\":\"LOCAL_CONTROL_NOT_SELECTED\"},\"liveServiceChanged\":false,\"realCloudOperations\":0}"
+      }
+    ]
+  },
+  "installedMcp": {
+    "at": "2026-10-18T01:01:00.653Z",
+    "release": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+    "fixtureRoot": "/Users/komlankouhikocrecyolympe/Documents/PC-G3-Runtime-QA-20261017/installed-live-1792285260565",
+    "transport": "Actual installed localhost MCP with separate ephemeral credential digests; no model clients impersonated",
+    "distinctProviderSessions": false,
+    "humanPhysicalAcceptance": false,
+    "checks": [
+      {
+        "name": "installed_release_full_control_and_normal_startup",
+        "ok": true
+      },
+      {
+        "name": "tools_list_includes_durable_tasks_and_workflows",
+        "ok": true
+      },
+      {
+        "name": "per_client_operation_id_namespace",
+        "ok": true
+      },
+      {
+        "name": "safe_resume_completed_effect_not_repeated",
+        "ok": true,
+        "operationId": "g3-installed-safe-resume-c5928eb1-1792285260565"
+      },
+      {
+        "name": "orphan_descendant_holds_lease_while_independent_client_progresses",
+        "ok": true
+      },
+      {
+        "name": "revocation_stops_owned_process_without_revoking_other_client",
+        "ok": true
+      },
+      {
+        "name": "failed_prerequisite_blocks_following_steps_and_resume",
+        "ok": true
+      },
+      {
+        "name": "deterministic_https_download_verified_and_not_duplicated",
+        "ok": true,
+        "jobId": "9f68aa7a-0fa6-48d4-a8f6-68f6ed870278",
+        "bytes": 577
+      },
+      {
+        "name": "actual_browser_focus_fill_click_with_task_snapshot",
+        "ok": true,
+        "windowNumber": 14155,
+        "fixtureUrl": "http://127.0.0.1:65389"
+      },
+      {
+        "name": "actual_screen_capture",
+        "ok": true,
+        "imageSaved": true,
+        "disposablePath": true
+      },
+      {
+        "name": "emergency_marker_not_created",
+        "ok": true
+      }
+    ],
+    "credentialsPrinted": false,
+    "health": {
+      "ok": true,
+      "timestamp": "2026-10-18T01:01:00.749Z",
+      "killSwitchActive": false,
+      "ownerEmergencyStopActive": false,
+      "safetyHoldActive": false,
+      "killSwitch": {
+        "active": false,
+        "ownerEmergencyStopActive": false,
+        "safetyHoldActive": false,
+        "reason": "MARKER_ABSENT"
+      },
+      "processSessions": 0,
+      "mode": "full",
+      "configuredMode": "developer",
+      "policyProfile": "personal_trusted_owner",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "release": {
+        "sourceCommit": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+        "treeDigest": "18bef4c120165cf7de4fdb31fe8b3c85ab0c4800f95e82a9f1af7cee97ad88c4",
+        "createdAt": "2026-10-18T01:00:30.775Z"
+      },
+      "processId": 56754
+    },
+    "toolCount": 115,
+    "processStartLatencyMs": 13,
+    "ok": true
+  },
+  "restartAndMail": {
+    "at": "2026-10-18T01:02:32.168Z",
+    "release": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+    "ok": true,
+    "subject": "Personal Commands G3 validation 1792285279042",
+    "selectedSender": "komlankouhiko@icloud.com",
+    "attachmentCount": 1,
+    "inboxCount": 1,
+    "sentCount": 1,
+    "attachmentPayloadVerified": true,
+    "receivedSourceSha256": "a8e0a2edde2db6a1e673fcf15c74ac2ccd718bf8cf47b755bc7ab9abff681845",
+    "sameOperationReplayVerified": true,
+    "duplicateSendCount": 0,
+    "plaintextSourceSaved": false,
+    "checkHarnessCorrection": "Initial reader treated AppleScript list output as a delimited string; independent numeric queries verified the existing message. No second send was attempted.",
+    "restartChecks": [
+      {
+        "name": "actual_launchagent_restart_preserves_identity_and_durable_task_receipts",
+        "ok": true,
+        "beforePid": 56754,
+        "afterPid": 56905
+      },
+      {
+        "name": "forged_human_headers_do_not_grant_the_native_human_route",
+        "ok": true
+      }
+    ]
+  },
+  "keychainClient": {
+    "keychainRead": true,
+    "authenticated": true,
+    "secretsInOutput": false,
+    "createAndRepeatEnrollmentPassed": true
+  },
+  "cleanup": {
+    "at": "2026-10-18T01:03:27.960Z",
+    "ok": true,
+    "revokedFixtureClients": [
+      "g3-installed-fixture-a",
+      "g3-installed-fixture-b",
+      "g3-keychain-fixture"
+    ],
+    "qaKeychainItemRemoved": true,
+    "closedOwnedFixtureTabs": 3,
+    "retiredOwnedPriorControl": true,
+    "fixtureDirectoriesRemoved": 3,
+    "disposableScreenshotsRemoved": true,
+    "neverInstalledCandidatesRemoved": [
+      "3c43f336fa96a5314acce93014675db1e0225c8b",
+      "fa784ea8a7866c4f19b5420b2769dc97f42e051a",
+      "79c220108c19a7e482c87d7cfceb5bcf73635573",
+      "4906a01f3c7d844fad28a7f20da30b64348a2c8f"
+    ],
+    "priorInstalledRollbackReleasePreserved": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
+    "durableReceiptsAndAuditPreserved": true,
+    "selfAddressedValidationMailRetained": true,
+    "unrelatedFilesTouched": false
+  },
+  "nativeUI": {
+    "pid": 57033,
+    "window": "Personal Commands \u2014 Control",
+    "fullControl": true,
+    "running": true,
+    "routinesButton": {
+      "description": "",
+      "enabled": true,
+      "focused": false,
+      "identifier": "",
+      "index": 16,
+      "name": "Personal routines\u2026 (no AI required)",
+      "role": "AXButton",
+      "subrole": ""
+    },
+    "resumeButton": {
+      "description": "",
+      "enabled": false,
+      "focused": false,
+      "identifier": "",
+      "index": 15,
+      "name": "Resume tools\u2026",
+      "role": "AXButton",
+      "subrole": ""
+    }
+  },
+  "tooling": {
+    "sourceBuildAndTests": "Personal Commands process/terminal tools",
+    "liveEffects": "Actual installed authenticated MCP",
+    "observer": "Host-side observer keeps concurrent and restart checks outside the managed-process lease it is testing",
+    "actualDistinctCredentialClients": true,
+    "actualChatgptAndClaudeSessions": false,
+    "physicalHumanPrivateAcceptance": false
+  },
+  "preservation": {
+    "fullControlSha256": "219eef5f32ad3eb2e368266681ce32a8462ef164a0f36179b03bdb56be70513d",
+    "unrelatedUntrackedEvidenceSha256": "c5a382ecf6ff3f2a40d25eb2a47805cf58b2384ef948fd11a45b254f4f6d28ef"
+  },
+  "limitations": [
+    "Actual separately authenticated ChatGPT and Claude session test awaits explicit additional-AI-session authorization.",
+    "Physical first-party human route in Private Human must be operated by the owner; isolated authenticated-human fixtures are not physical acceptance.",
+    "Same-account complete local-state rollback remains a documented Trusted Host limitation, not a hardware rollback-resistance guarantee.",
+    "Safe task resume requires resubmitting identical steps; uncertain external commands are deliberately not retried.",
+    "Arbitrary raw host commands are conservatively serialized and are not a sandbox."
+  ],
+  "g2": "OWNER_DEFERRED_UNCHANGED",
+  "benchmark": "NO_NEW_100_TASK_COMPLETION_CLAIM"
+}

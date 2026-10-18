@@ -1,0 +1,338 @@
+{
+  "asOf": "2026-10-16",
+  "comparedAgainstInstalledSource": "fd76e9da99d2917824cbacb90773b9110c2b7471",
+  "installedSourceBranch": "fix/phone-first-owner-target-20261016",
+  "localNamedBranches": 16,
+  "remoteTrackingBranches": 4,
+  "refs": [
+    {
+      "ref": "brand/personal-commands-identity-20261016",
+      "headSha": "773f2f3a5189eef0d4593f03bd94d9302074fe48",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "feat/ai-open-control-app-20261016",
+      "headSha": "c1057d409145e17415783ff9df8b3311e22c0f79",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "fix-trusted-owner-activation-20261016",
+      "headSha": "56ed57aee674519be4b47a58b3514c4a12e29b96",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "fix/owner-keychain-entitlements-20261015",
+      "headSha": "09fb133a5c8201a3261f081590c667387437c501",
+      "commitsNotYetInInstalledBaseline": 1,
+      "uniqueChangeFiles": 4,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [
+        "09fb133 Diagnose owner signing failures before authentication"
+      ],
+      "alreadyContainedByInstalled": false
+    },
+    {
+      "ref": "fix/personal-reliability-qa-20261016",
+      "headSha": "8e6a0a958dbe3239dd06d5020c41d58a3b7a7623",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "fix/phone-first-owner-target-20261016",
+      "headSha": "fd76e9da99d2917824cbacb90773b9110c2b7471",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "foundation-repair-cross-platform-20261015",
+      "headSha": "5dd3449e44d8df89abe3fe85418cd3ad9657bd98",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "main",
+      "headSha": "43a8d430b20c99d565d9c9d77d4f513918f5934a",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "owner-signing-provisioning-20261016",
+      "headSha": "d01c5d7b78c256812c2b81126476018d2e1b5e53",
+      "commitsNotYetInInstalledBaseline": 2,
+      "uniqueChangeFiles": 19,
+      "uniqueRoadmapFiles": [
+        "docs/ROADMAP-STATUS.json"
+      ],
+      "recentUniqueCommits": [
+        "d01c5d7 docs(owner): verify Personal Team keychain signing and track 7-day provisioning limit",
+        "cff6845 feat(owner): add Xcode automatic signing target and preflight for Personal Team"
+      ],
+      "alreadyContainedByInstalled": false
+    },
+    {
+      "ref": "personal-first-integrated-20261015",
+      "headSha": "a84f0ad9e70873919e21c5408e9422739127bb08",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "personal-full-control-simple-20261016",
+      "headSha": "9981bb4db2633c5d9ea37014216bd96b5ebc422c",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "personal-multiclient-20261015",
+      "headSha": "bfc12845bcb153559d453494b73cce5b22548e18",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "personal-roadmap-audit-20261015",
+      "headSha": "59c17cd62fcddd21e5cd840e3e86f1db2c2f0523",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "qa/command-capability-reconciliation-20261016",
+      "headSha": "fd76e9da99d2917824cbacb90773b9110c2b7471",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "research/durable-owner-auth-20261016",
+      "headSha": "ff562b22e13f337a7f487a007ddc19dc4fd6682f",
+      "commitsNotYetInInstalledBaseline": 3,
+      "uniqueChangeFiles": 27,
+      "uniqueRoadmapFiles": [
+        "docs/ROADMAP-REALIGNMENT-2026-10-15.md",
+        "docs/ROADMAP-STATUS.json"
+      ],
+      "recentUniqueCommits": [
+        "ff562b2 research(owner): validate durable macOS authorization alternatives and document protected trust root",
+        "d01c5d7 docs(owner): verify Personal Team keychain signing and track 7-day provisioning limit",
+        "cff6845 feat(owner): add Xcode automatic signing target and preflight for Personal Team"
+      ],
+      "alreadyContainedByInstalled": false
+    },
+    {
+      "ref": "trusted-owner-rollout-20261015",
+      "headSha": "05d640333d6173ca4491c85ae93d74270c6c6b68",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "origin/fix/phone-first-owner-target-20261016",
+      "headSha": "fd76e9da99d2917824cbacb90773b9110c2b7471",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "origin/human-remote-v0.5-foundation",
+      "headSha": "94f651912f3c1754f2cb68ebd9450c8e486f923e",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "origin/main",
+      "headSha": "fa7fc76dc7cfddb820d797462985be94a3f93871",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    },
+    {
+      "ref": "origin/scoped-authorizations-v0.4",
+      "headSha": "7ea21b2025182d2154cfee69c7def3da3d33d4b5",
+      "commitsNotYetInInstalledBaseline": 0,
+      "uniqueChangeFiles": 0,
+      "uniqueRoadmapFiles": [],
+      "recentUniqueCommits": [],
+      "alreadyContainedByInstalled": true
+    }
+  ],
+  "worktrees": [
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/Codex/2026-10-12/i-want-you-to-find-my/personal-commands",
+      "sha": "43a8d430b20c99d565d9c9d77d4f513918f5934a",
+      "branch": "main",
+      "dirtyTracked": 0,
+      "untracked": 0,
+      "samplePathStates": []
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/Codex/personal-commands-owner-keychain-fix",
+      "sha": "09fb133a5c8201a3261f081590c667387437c501",
+      "branch": "fix/owner-keychain-entitlements-20261015",
+      "dirtyTracked": 0,
+      "untracked": 0,
+      "samplePathStates": []
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-PhoneFirst-20261016",
+      "sha": "fd76e9da99d2917824cbacb90773b9110c2b7471",
+      "branch": "qa/command-capability-reconciliation-20261016",
+      "dirtyTracked": 1,
+      "untracked": 14,
+      "samplePathStates": [
+        "M agent/src/registry.mjs",
+        "?? agent/src/tools/local-http.mjs",
+        "?? agent/tests/local-http-reliability.test.mjs",
+        "?? docs/evidence/2026-10-16/qa-tool-browser-ui.json",
+        "?? docs/evidence/2026-10-16/qa-tool-disposable-files-a.json",
+        "?? docs/evidence/2026-10-16/qa-tool-disposable-files-b.json",
+        "?? docs/evidence/2026-10-16/qa-tool-disposable-git-a.json",
+        "?? docs/evidence/2026-10-16/qa-tool-disposable-process.json"
+      ]
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsBrandKit-20261016",
+      "sha": "8e6a0a958dbe3239dd06d5020c41d58a3b7a7623",
+      "branch": "fix/personal-reliability-qa-20261016",
+      "dirtyTracked": 0,
+      "untracked": 1,
+      "samplePathStates": [
+        "?? agent/src/tools/local-http.mjs"
+      ]
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsDurableOwnerResearch-20261016",
+      "sha": "ff562b22e13f337a7f487a007ddc19dc4fd6682f",
+      "branch": "research/durable-owner-auth-20261016",
+      "dirtyTracked": 0,
+      "untracked": 0,
+      "samplePathStates": []
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsMultiClient-20261015",
+      "sha": "bfc12845bcb153559d453494b73cce5b22548e18",
+      "branch": "personal-multiclient-20261015",
+      "dirtyTracked": 0,
+      "untracked": 0,
+      "samplePathStates": []
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsOpenFromChat-20261016",
+      "sha": "c1057d409145e17415783ff9df8b3311e22c0f79",
+      "branch": "feat/ai-open-control-app-20261016",
+      "dirtyTracked": 0,
+      "untracked": 0,
+      "samplePathStates": []
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsOwnerFix-20261016",
+      "sha": "56ed57aee674519be4b47a58b3514c4a12e29b96",
+      "branch": "fix-trusted-owner-activation-20261016",
+      "dirtyTracked": 1,
+      "untracked": 0,
+      "samplePathStates": [
+        "M docs/evidence/2026-10-16/owner-nontunnel-suite.json"
+      ]
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsOwnerIntegration-20261015",
+      "sha": "a84f0ad9e70873919e21c5408e9422739127bb08",
+      "branch": "personal-first-integrated-20261015",
+      "dirtyTracked": 13,
+      "untracked": 12,
+      "samplePathStates": [
+        "M agent/.env.example",
+        " M agent/package.json",
+        " M agent/scripts/build-native.mjs",
+        " M agent/scripts/check.mjs",
+        " M agent/src/approval-store.mjs",
+        " M agent/src/config.mjs",
+        " M agent/src/native-ui.mjs",
+        " M agent/src/policy.mjs"
+      ]
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsOwnerReleaseCandidate-20261016",
+      "sha": "56ed57aee674519be4b47a58b3514c4a12e29b96",
+      "detached": true,
+      "dirtyTracked": 0,
+      "untracked": 0,
+      "samplePathStates": []
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsRoadmapAudit-20261015",
+      "sha": "05d640333d6173ca4491c85ae93d74270c6c6b68",
+      "branch": "trusted-owner-rollout-20261015",
+      "dirtyTracked": 0,
+      "untracked": 0,
+      "samplePathStates": []
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsSigningFix-20261016",
+      "sha": "d01c5d7b78c256812c2b81126476018d2e1b5e53",
+      "branch": "owner-signing-provisioning-20261016",
+      "dirtyTracked": 1,
+      "untracked": 0,
+      "samplePathStates": [
+        "M agent/owner-app/PersonalCommandsOwner.xcodeproj/project.pbxproj"
+      ]
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsSimpleConsent-20261016",
+      "sha": "9981bb4db2633c5d9ea37014216bd96b5ebc422c",
+      "branch": "personal-full-control-simple-20261016",
+      "dirtyTracked": 0,
+      "untracked": 0,
+      "samplePathStates": []
+    }
+  ],
+  "notes": [
+    "Uncommitted worktree changes were inspected by filename/status only and were not reset, copied or merged.",
+    "Unique signed-owner/provisioning branch work is preserved but approval work is deferred for tool-function QA.",
+    "PR #1 on human-remote-v0.5-foundation remains unmerged; current installed branch already contains its remote commits."
+  ]
+}

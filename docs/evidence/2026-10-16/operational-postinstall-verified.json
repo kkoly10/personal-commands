@@ -1,0 +1,89 @@
+{
+  "asOf": "2026-10-16",
+  "installedRelease": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+  "previousRollback": "8327d314314b0531f8b57febb7c0666b0d097cb2",
+  "regressions": {
+    "passed": 349,
+    "failed": 0,
+    "skipped": 0
+  },
+  "preflight": {
+    "releaseIntegrity": true,
+    "isolatedRuntimeHealthy": true,
+    "disposableFilesystem": true,
+    "nodeExecution": true,
+    "localControlBuilt": true,
+    "priorRollbackVerified": true
+  },
+  "installedHealth": {
+    "ok": true,
+    "mode": "full",
+    "authorizationBasis": "local_user_consent",
+    "killSwitchActive": false
+  },
+  "liveResults": [
+    {
+      "tool": "system.set_volume",
+      "result": "PASS",
+      "postcondition": "same-level no-op, muted output remained muted, changed 44 to 43 and restored 44 with mute preserved"
+    },
+    {
+      "tool": "browser.switch_tab",
+      "result": "PASS",
+      "postcondition": "fixture example.com exact tab/window active URL verified; nonexistent index reported BROWSER_TAB_STALE; fixture tab closed, other tab preserved"
+    },
+    {
+      "tool": "facetime.status",
+      "result": "ACCURATE_UNAVAILABLE",
+      "postcondition": "FaceTime launched but had WINDOW_MISSING, returned available:false cleanly; app closed; no call"
+    },
+    {
+      "tool": "mail.open",
+      "result": "PASS",
+      "postcondition": "Mail was running after activation; no message sent"
+    },
+    {
+      "tool": "app.open_path",
+      "result": "PASS",
+      "postcondition": "TextEdit AX window and document name matched disposable sample.txt; Chrome foreground restored"
+    },
+    {
+      "tool": "app.update_check",
+      "result": "PASS_READ_ONLY",
+      "postcondition": "Homebrew and App Store capability status returned; no install"
+    },
+    {
+      "tool": "system.update_check",
+      "result": "PASS_READ_ONLY",
+      "postcondition": "macOS softwareupdate returned exit code 0; nothing installed"
+    },
+    {
+      "tool": "clipboard.read+write",
+      "result": "PASS_PRIOR_RELEASE",
+      "postcondition": "marker round-trip and original clipboard restored without exposing original text"
+    },
+    {
+      "tool": "settings.open",
+      "result": "PASS_PRIOR_RELEASE",
+      "postcondition": "Sound pane foreground"
+    },
+    {
+      "tool": "filesystem.trash",
+      "result": "PASS_PRIOR_RELEASE",
+      "postcondition": "disposable file vanished from original location"
+    }
+  ],
+  "unqualified": [
+    "FaceTime usable window, preparation, calling, decline/end are not end-to-end qualified",
+    "Mail compose/send must use a dedicated safe test inbox before live sending",
+    "App install/update/eject positive paths require signed disposable fixtures or external volume",
+    "Four installed operational tools are still absent from this chat's static callable tool catalog",
+    "Notification visual delivery has not been independently verified",
+    "100-distinct-task 95% benchmark, phone cellular/sleep/reboot reliability and browser crash tab restoration remain open"
+  ],
+  "sourceBranch": "fix/operational-tool-hardening-20261016",
+  "productionModified": false,
+  "macSettingsPreserved": true,
+  "realMessagesSent": false,
+  "realCallsPlaced": false
+}

@@ -1,0 +1,34 @@
+{
+  "scope": "benign browser navigation after Chrome crash recovery",
+  "results": [
+    {
+      "name": "browser.switch_tab",
+      "status": "PASS",
+      "responseKeys": [
+        "switched",
+        "browser",
+        "windowIndex",
+        "tabIndex"
+      ]
+    },
+    {
+      "name": "ui.key",
+      "status": "PASS",
+      "responseKeys": [
+        "acted",
+        "app",
+        "pid"
+      ]
+    },
+    {
+      "name": "ui.scroll",
+      "status": "PASS",
+      "responseKeys": [
+        "scrolled",
+        "direction",
+        "amount",
+        "target"
+      ]
+    }
+  ]
+}

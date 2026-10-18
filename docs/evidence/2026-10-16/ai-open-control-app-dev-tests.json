@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-16",
+  "scope": "Local development worktree; not installed",
+  "branch": "feat/ai-open-control-app-20261016",
+  "baseline": "9981bb4",
+  "initialReproduction": {
+    "command": "app.open({app:'Personal Commands Control'})",
+    "error": "LOCAL_OWNER_UI_REQUIRED"
+  },
+  "secondaryReproduction": {
+    "command": "app.open_path({path:'~/Desktop/Personal Commands.app'})",
+    "error": "PATH_PROTECTED"
+  },
+  "codeChange": [
+    "agent/src/policy.mjs",
+    "agent/src/tools/mac.mjs",
+    "agent/src/authorization/control-app-launch.mjs"
+  ],
+  "targetedRegression": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "skipped": 0,
+    "evidence": "pc-chat-launch-path-test-retest-20261016-c3"
+  },
+  "integrityChecks": {
+    "javascriptModules": 143,
+    "status": "PASS",
+    "roadmap": "PASS"
+  },
+  "guardedTestRetake": {
+    "result": "BLOCKED_BY_HOST_SAFETY_CHECK",
+    "didNotBypass": true
+  },
+  "ownerControlBuildAttempt": {
+    "result": "BLOCKED_BY_HOST_SAFETY_CHECK",
+    "didNotBypass": true
+  },
+  "installed": {
+    "release": "971b03489a1fcbff1382652fcf7646e715fd5d8b",
+    "mode": "developer",
+    "ownerTrustActive": false,
+    "changed": false
+  },
+  "acceptance": "Open window from ChatGPT via app.open, keep AI consent-button actions denied"
+}

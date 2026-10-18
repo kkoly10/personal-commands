@@ -1,0 +1,38 @@
+{
+  "scope": "disposable Finder navigation and Chrome focus",
+  "results": [
+    {
+      "name": "finder.reveal",
+      "status": "PASS",
+      "keyOutput": [
+        "revealed",
+        "path"
+      ]
+    },
+    {
+      "name": "app.reveal",
+      "status": "PASS",
+      "keyOutput": [
+        "revealed",
+        "path"
+      ]
+    },
+    {
+      "name": "finder.open_downloads",
+      "status": "PASS",
+      "keyOutput": [
+        "opened",
+        "path"
+      ]
+    },
+    {
+      "name": "ui.focus_app",
+      "status": "PASS",
+      "keyOutput": [
+        "app",
+        "pid",
+        "window"
+      ]
+    }
+  ]
+}

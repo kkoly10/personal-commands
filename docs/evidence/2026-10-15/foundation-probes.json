@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "scope": "isolated source snapshots; mocks and disposable temp state only",
+  "source": {
+    "multiclient": "bfc12845bcb153559d453494b73cce5b22548e18",
+    "owner": "owner-source-snapshot.json"
+  },
+  "capturedAt": "2026-10-16T00:15:58.935Z",
+  "probes": 16,
+  "reproduced": 16,
+  "codeDefects": 10,
+  "integrationGaps": 4,
+  "guaranteeLimitations": 2,
+  "errors": 0,
+  "results": [
+    {
+      "id": "F01",
+      "pass": "authorization",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Qualified executable misclassification",
+      "expected": "Named and absolute-path forms of the same destructive CLI action receive the same denial.",
+      "source": [
+        "owner:src/authorization/action-manifest.mjs",
+        "owner:src/runtime.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "named": "AUTHORIZATION_REQUIRED",
+        "namedReason": "CLOUD_DESTRUCTIVE_ACTION",
+        "qualifiedAllowed": true,
+        "mockedHandlers": 1
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.842Z"
+    },
+    {
+      "id": "F02",
+      "pass": "authorization",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "CC/BCC excluded from outbound batch policy",
+      "expected": "Total outbound recipients, including CC/BCC, determine batch escalation.",
+      "source": [
+        "owner:src/authorization/action-manifest.mjs",
+        "owner:src/authorization/decision-engine.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "actualRecipients": 41,
+        "countedRecipients": 1,
+        "decision": "ALLOW"
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.843Z"
+    },
+    {
+      "id": "F03",
+      "pass": "authorization",
+      "severity": "P1",
+      "type": "INTEGRATION_GAP",
+      "title": "Default owner runtime has no Git target resolver or usable approval route",
+      "expected": "An owner-known repository needs a wired trusted target resolver; unknown-target denial is correct, but routine use and exceptional approval need functional paths.",
+      "source": [
+        "owner:src/authorization/target-registry.mjs",
+        "owner:src/authorization/policy-gate.mjs",
+        "owner:src/registry.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "code": "AUTHORIZATION_REQUIRED",
+        "reason": "EXTERNAL_TARGET_UNVERIFIED",
+        "approvalRequestTool": false,
+        "mockedHandlers": 0
+      },
+      "status": "OBSERVED_INTEGRATION_GAP",
+      "at": "2026-10-16T00:15:58.846Z"
+    },
+    {
+      "id": "F04",
+      "pass": "authorization",
+      "severity": "P2",
+      "type": "GUARANTEE_LIMITATION",
+      "title": "Build hash consistency is not publisher/signing identity verification",
+      "expected": "Replacing helper bytes and a writable hash record must not establish native signer authenticity.",
+      "source": [
+        "owner:src/authorization/native-owner-authority.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "consistencyAcceptedAsBuildVerification": true,
+        "binaryExecuted": false
+      },
+      "scope": "Hard-containment/commercial claim gap; not a claim that Secure Enclave was bypassed.",
+      "status": "OBSERVED_GUARANTEE_LIMITATION",
+      "at": "2026-10-16T00:15:58.849Z"
+    },
+    {
+      "id": "F05",
+      "pass": "authorization",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Standing block is skipped for read-only actions",
+      "expected": "Explicit standing block precedes ordinary read-only ALLOW.",
+      "source": [
+        "owner:src/authorization/decision-engine.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "decision": "ALLOW",
+        "reason": "READ_ONLY"
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.849Z"
+    },
+    {
+      "id": "F06",
+      "pass": "coordination",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "App activation and foreground typing use different resource locks",
+      "expected": "Opening/focusing an app cannot overlap a foreground UI transaction.",
+      "source": [
+        "multi:src/coordination/resource-arbiter.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "bothHandlersStartedBeforeRelease": true
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.850Z"
+    },
+    {
+      "id": "F07",
+      "pass": "coordination",
+      "severity": "P1",
+      "type": "INTEGRATION_GAP",
+      "title": "Foreground action sequences have no task-wide lease",
+      "expected": "Another client cannot interleave between field selection/fill and final submission without revalidation.",
+      "source": [
+        "multi:src/coordination/resource-arbiter.mjs",
+        "multi:src/runtime.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "trace": [
+          "A-fill",
+          "B-change-target",
+          "A-submit"
+        ]
+      },
+      "scope": "Per-call ordering works; whole-task isolation is not implemented.",
+      "status": "OBSERVED_INTEGRATION_GAP",
+      "at": "2026-10-16T00:15:58.850Z"
+    },
+    {
+      "id": "F08",
+      "pass": "privacy",
+      "severity": "P0",
+      "type": "CODE_DEFECT",
+      "title": "Private Human expiry automatically reopens AI access",
+      "expected": "Private state remains latched through viewer expiry/disconnect until explicit owner handback.",
+      "source": [
+        "multi:src/remote/session-manager.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "before": "PRIVATE_HUMAN_ACTIVE",
+        "afterExpiryAllowed": true,
+        "explicitHandback": false
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.850Z"
+    },
+    {
+      "id": "F09",
+      "pass": "privacy",
+      "severity": "P0",
+      "type": "CODE_DEFECT",
+      "title": "Local Private Human marker does not suppress in-flight result",
+      "expected": "A result started before local Private Human activation is suppressed before delivery.",
+      "source": [
+        "multi:src/runtime.mjs",
+        "multi:src/policy.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "resultDeliveredAfterLocalPrivacyActivation": true
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.855Z"
+    },
+    {
+      "id": "F10",
+      "pass": "workflow",
+      "severity": "P1",
+      "type": "INTEGRATION_GAP",
+      "title": "Human deterministic workflow is still routed through AI-only privacy gate",
+      "expected": "A separately authenticated human action remains available in Private Human; AI/automation remain denied.",
+      "source": [
+        "multi:src/workflows/deterministic-engine.mjs",
+        "multi:src/runtime.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "code": "PRIVATE_HUMAN_ACTIVE",
+        "mockedSends": 0
+      },
+      "scope": "No PWA endpoint exists yet; actor-aware human path is missing, not deployed broken email.",
+      "status": "OBSERVED_INTEGRATION_GAP",
+      "at": "2026-10-16T00:15:58.859Z"
+    },
+    {
+      "id": "F11",
+      "pass": "coordination",
+      "severity": "P1",
+      "type": "INTEGRATION_GAP",
+      "title": "Background process lifetime outlives its resource lock",
+      "expected": "A task-owned process retains the required project/target lease for its entire relevant lifetime.",
+      "source": [
+        "multi:src/coordination/resource-arbiter.mjs",
+        "multi:src/runtime.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "backgroundStillRunning": true,
+        "secondActionStarted": true,
+        "actualProcessesStarted": 0
+      },
+      "status": "OBSERVED_INTEGRATION_GAP",
+      "at": "2026-10-16T00:15:58.860Z"
+    },
+    {
+      "id": "F12",
+      "pass": "recovery",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Uncertain idempotency record expires into a fresh executable request",
+      "expected": "Uncertain external side effects require reconciliation, not automatic replay after TTL.",
+      "source": [
+        "multi:src/idempotency.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "freshReservationAfterUncertainExpiry": true,
+        "actualEmails": 0
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.865Z"
+    },
+    {
+      "id": "F13",
+      "pass": "recovery",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Corrupt idempotency journal is treated as missing execution history",
+      "expected": "Corrupt execution history fails closed for external side effects and exposes a recovery state.",
+      "source": [
+        "multi:src/idempotency.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "freshReservationAfterCorruption": true,
+        "actualEmails": 0
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.870Z"
+    },
+    {
+      "id": "F14",
+      "pass": "recovery",
+      "severity": "P1",
+      "type": "GUARANTEE_LIMITATION",
+      "title": "Restoring a previously approved record permits second consumption",
+      "expected": "One-time receipt consumption is protected against stale local state restoration.",
+      "source": [
+        "owner:src/approval-store.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "firstConsumption": true,
+        "secondAfterRestore": true,
+        "signer": "synthetic-only"
+      },
+      "scope": "Local state rollback test; same-account hostile-code containment is not promised in Trusted Host.",
+      "status": "OBSERVED_GUARANTEE_LIMITATION",
+      "at": "2026-10-16T00:15:58.875Z"
+    },
+    {
+      "id": "F15",
+      "pass": "secrets",
+      "severity": "P1",
+      "type": "CODE_DEFECT",
+      "title": "Process output lacks a model-visible secret-redaction boundary",
+      "expected": "Known secret-like output is removed before model-visible process results.",
+      "source": [
+        "multi:src/process-manager.mjs",
+        "multi:src/mcp-server.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "syntheticMarkerReturnedUnredacted": true,
+        "realCredentialsRead": false
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.933Z"
+    },
+    {
+      "id": "F16",
+      "pass": "secrets",
+      "severity": "P2",
+      "type": "CODE_DEFECT",
+      "title": "Sensitive-screen detector blocks an entire ordinary mail domain",
+      "expected": "Normal mail inbox is not classified as a password-vault screen solely by provider domain.",
+      "source": [
+        "owner:src/sensitive-surface.mjs"
+      ],
+      "violates": true,
+      "observed": {
+        "normalInboxBlocked": true,
+        "reason": "SECRET_BROWSER_DESTINATION"
+      },
+      "status": "REPRODUCED_DEFECT",
+      "at": "2026-10-16T00:15:58.934Z"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "at": "2026-10-18T01:31:02.898Z",
+  "bootSession": "9508A44D-5568-4A00-8A6C-5C6E7D526C58",
+  "bootTime": "{ sec = 1791082735, usec = 912693 } Sat Oct  3 22:58:55 2026",
+  "fileVault": "FileVault is On.",
+  "launchAgents": {
+    "com.komlan.computer-agent": {
+      "loaded": true,
+      "state": "running",
+      "pid": 56905,
+      "lastExit": "0"
+    },
+    "com.personalcommands.openai-tunnel": {
+      "loaded": true,
+      "state": "running",
+      "pid": 43416,
+      "lastExit": "0"
+    }
+  },
+  "tunnel": {
+    "/healthz": {
+      "httpStatus": 200,
+      "text": "live"
+    },
+    "/readyz": {
+      "httpStatus": 200,
+      "text": "ready"
+    },
+    "/health?details=true": {
+      "httpStatus": 200,
+      "keys": [
+        "schema_version",
+        "live",
+        "ready",
+        "snapshot_at",
+        "runtime",
+        "components"
+      ],
+      "status": null,
+      "healthy": null,
+      "ready": true,
+      "components": {
+        "cloudflared": {
+          "status": "disabled",
+          "healthy": null,
+          "ready": null
+        },
+        "control-plane": {
+          "status": "ok",
+          "healthy": null,
+          "ready": null
+        },
+        "dispatcher": {
+          "status": "ok",
+          "healthy": null,
+          "ready": null
+        },
+        "harpoon": {
+          "status": "ok",
+          "healthy": null,
+          "ready": null
+        },
+        "mcp": {
+          "status": "unknown",
+          "healthy": null,
+          "ready": null
+        },
+        "oauth": {
+          "status": "ok",
+          "healthy": null,
+          "ready": null
+        },
+        "proxy": {
+          "status": "disabled",
+          "healthy": null,
+          "ready": null
+        },
+        "queue": {
+          "status": "ok",
+          "healthy": null,
+          "ready": null
+        },
+        "response-delivery": {
+          "status": "ok",
+          "healthy": null,
+          "ready": null
+        }
+      }
+    },
+    "/health/mcp": {
+      "httpStatus": 200,
+      "keys": [
+        "schema_version",
+        "snapshot_at",
+        "component",
+        "status",
+        "state",
+        "reason_code",
+        "limited",
+        "details"
+      ],
+      "status": "unknown",
+      "healthy": null,
+      "ready": null,
+      "components": null
+    }
+  },
+  "doctor": {
+    "exitCode": 0,
+    "ok": true,
+    "keys": [
+      "result",
+      "next",
+      "checks"
+    ],
+    "status": null,
+    "ready": null,
+    "healthy": null,
+    "checks": [
+      {
+        "name": "config_source",
+        "status": "PASS"
+      },
+      {
+        "name": "profile_load",
+        "status": "PASS"
+      },
+      {
+        "name": "tunnel_id",
+        "status": "PASS"
+      },
+      {
+        "name": "control_plane_api_key",
+        "status": "PASS"
+      },
+      {
+        "name": "tunnels_management_url",
+        "status": "PASS"
+      },
+      {
+        "name": "runtime_api_keys_url",
+        "status": "PASS"
+      },
+      {
+        "name": "admin_api_keys_url",
+        "status": "PASS"
+      },
+      {
+        "name": "chatgpt_connector_settings_url",
+        "status": "PASS"
+      },
+      {
+        "name": "mcp_target",
+        "status": "PASS"
+      },
+      {
+        "name": "mcp_server_reachable",
+        "status": "PASS"
+      },
+      {
+        "name": "oauth_metadata",
+        "status": "PASS"
+      },
+      {
+        "name": "health_listener",
+        "status": "PASS"
+      },
+      {
+        "name": "ui",
+        "status": "PASS"
+      },
+      {
+        "name": "codex_plugin",
+        "status": "PASS"
+      }
+    ]
+  },
+  "stableRunnerMatchesSource": true,
+  "fullControlHash": "219eef5f32ad3eb2e368266681ce32a8462ef164a0f36179b03bdb56be70513d",
+  "killMarkerPresent": false,
+  "newAiTrialStarted": false,
+  "physicalCellularConfirmed": false,
+  "rebootPerformed": false,
+  "localMcp": {
+    "authenticated": true,
+    "tools": 115,
+    "healthOk": true,
+    "installedRelease": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+    "fullControl": true,
+    "ownerTrustActive": true
+  }
+}

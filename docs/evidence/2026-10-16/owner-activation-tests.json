@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-16T03:36:45.381Z",
+  "results": [
+    {
+      "name": "full",
+      "exitCode": 1,
+      "counts": {},
+      "sourceRoot": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsOwnerFix-20261016/agent",
+      "excluded": []
+    }
+  ],
+  "ownerEnrollmentAttempted": false,
+  "liveServiceChanged": false
+}

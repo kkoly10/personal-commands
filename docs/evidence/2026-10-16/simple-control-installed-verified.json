@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-16T14:43:00Z",
+  "installedRelease": "971b03489a1fcbff1382652fcf7646e715fd5d8b",
+  "sourceBranch": "personal-full-control-simple-20261016",
+  "priorRelease": "98f9215e2334d9c6fc8fe7f567aec25d93ee406f",
+  "health": {
+    "ok": true,
+    "mode": "developer",
+    "policyProfile": "developer",
+    "authorizationBasis": "restricted",
+    "ownerTrustActive": false,
+    "killSwitchActive": false,
+    "processId": 92275
+  },
+  "rollout": {
+    "phase": "verified",
+    "authenticatedConsecutiveHealth": true,
+    "desktopShortcut": "updated",
+    "legacyShortcut": "retired_legacy_shortcut",
+    "rollbackCandidatePreserved": true
+  },
+  "tests": {
+    "sourceSuite": 280,
+    "passed": 280,
+    "failed": 0,
+    "skipped": 0,
+    "includesTunnel": true,
+    "postInstallPrivacyTests": 3,
+    "postInstallPrivacyTestPasses": 3,
+    "postInstallLongCommands": 3,
+    "postInstallLongCommandsPassed": 3,
+    "priorFalseTransitionObserved": true,
+    "latestFalseTransitionObserved": false
+  },
+  "activation": {
+    "userSelectedFull": false,
+    "ownerUIOpenedByAI": false,
+    "ownerUIInteraction": "human-only",
+    "desktopShortcut": "Desktop/Personal Commands.app",
+    "userActionRemaining": "Open Personal Commands.app, acknowledge Full Control risk, click Enable Full Control"
+  },
+  "liveCloudWrites": 0,
+  "liveEmailsSent": 0,
+  "cloudDeployments": 0,
+  "knownLimitations": [
+    "Native Full Control button has not yet been exercised by the human on this installed release",
+    "Personal Trusted Host mode is not a containment sandbox",
+    "No installed live privacy-toggling test without human instruction"
+  ]
+}

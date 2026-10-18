@@ -1,0 +1,37 @@
+{
+  "scope": "disposable filesystem",
+  "results": [
+    {
+      "name": "filesystem.mkdir",
+      "status": "PASS"
+    },
+    {
+      "name": "filesystem.write",
+      "status": "PASS"
+    },
+    {
+      "name": "filesystem.append",
+      "status": "PASS"
+    },
+    {
+      "name": "filesystem.replace_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "filesystem.copy",
+      "status": "PASS"
+    },
+    {
+      "name": "filesystem.move",
+      "status": "PASS"
+    },
+    {
+      "name": "filesystem.read_multiple",
+      "status": "PASS",
+      "confirmation": [
+        true,
+        true
+      ]
+    }
+  ]
+}

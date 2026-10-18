@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-17T20:51:56.767Z",
+  "installedSource": "69f9711fd84c923f2be846ea06dd9de46ff972b4",
+  "cases": [
+    {
+      "name": "git innocent filename",
+      "blocked": true,
+      "code": "SENSITIVE_MATERIAL_DENIED"
+    },
+    {
+      "name": "git compressed archive",
+      "blocked": true,
+      "code": "SENSITIVE_MATERIAL_DENIED"
+    },
+    {
+      "name": "mail innocent filename",
+      "blocked": true,
+      "code": "SENSITIVE_MATERIAL_DENIED"
+    },
+    {
+      "name": "mail compressed archive",
+      "blocked": true,
+      "code": "SENSITIVE_MATERIAL_DENIED"
+    },
+    {
+      "name": "safe source and env template",
+      "pass": true
+    },
+    {
+      "name": "quoted credential and database URL stdout",
+      "redacted": true
+    },
+    {
+      "name": "sanitized working copy cannot hide staged credential",
+      "pass": true,
+      "code": "SENSITIVE_MATERIAL_DENIED"
+    }
+  ],
+  "safeMailDraft": {
+    "created": true,
+    "sent": false,
+    "attachment": "SAFE.md",
+    "attachmentBytes": 19,
+    "bodyAndAttachmentObservedInMacAX": true,
+    "discardedUsingDontSave": true
+  },
+  "limits": [
+    "Semantic Git and Mail attachment paths and recognized output formats; not arbitrary owner-authorized host code or all image/encoded transfer routes",
+    "Raw private logs and redacted probe stored locally; synthetic canary scans recorded separately"
+  ],
+  "independentSyntheticCanaryScan": {
+    "at": "2026-10-17T20:52:21.521Z",
+    "scans": [
+      {
+        "file": "redacted-public-probe.json",
+        "bytes": 1112,
+        "canaryFound": false
+      },
+      {
+        "file": "audit.jsonl",
+        "bytes": 2016709,
+        "canaryFound": false
+      },
+      {
+        "file": "mcp.stdout.log",
+        "bytes": 15060,
+        "canaryFound": false
+      },
+      {
+        "file": "mcp.stderr.log",
+        "bytes": 0,
+        "canaryFound": false
+      },
+      {
+        "file": "idempotency.jsonl",
+        "bytes": 1559318,
+        "canaryFound": false
+      }
+    ]
+  }
+}

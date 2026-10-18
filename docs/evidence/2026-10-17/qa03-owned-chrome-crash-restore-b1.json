@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-17T21:42:26.681Z",
+  "baselineBranchHead": "996aef52a9395edc92b6531088afc695d6e2bf80",
+  "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+  "scope": "Disposable agent-owned Chrome profile; original user profile preserved",
+  "route": "Personal Commands process.start, ownership-checked process.terminate(SIGKILL), ui.snapshot, semantic Restore, browser form/menu actions",
+  "ownerEmergencyStopUsed": false,
+  "unrelatedAppForceQuitUsed": false,
+  "originalUserChromePid": 46905,
+  "crashes": [
+    {
+      "sessionId": "290178b7-2b4e-4b6b-b9cc-9de8ea10bcfd",
+      "wrapperPid": 96498,
+      "oldChromePid": 96499,
+      "newChromePid": 96687,
+      "signal": "SIGKILL",
+      "oldPidIndependentlyAbsent": true,
+      "initialRestart": "New Tab with Restore pages",
+      "restorePressedViaSemanticMacTool": true,
+      "restoredTabs": [
+        "Personal Commands G2 Flagship",
+        "G2 QA session note"
+      ]
+    },
+    {
+      "sessionId": "e07f50a7-f711-4aed-8069-eadb2a30ce98",
+      "wrapperPid": 96686,
+      "oldChromePid": 96687,
+      "newChromePid": 96972,
+      "signal": "SIGKILL",
+      "oldPidIndependentlyAbsent": true,
+      "restorePressedViaSemanticMacTool": true,
+      "restoredTabs": [
+        "Personal Commands G2 Flagship",
+        "G2 QA session note"
+      ],
+      "unsavedSyntheticInputPreserved": true,
+      "savedTaskCompletedStatePreserved": true,
+      "independentLocalSqlState": {
+        "taskCount": 1,
+        "allDone": true
+      }
+    }
+  ],
+  "postRecovery": {
+    "focusAndUnicodeType": true,
+    "submitLostReplyReplayOneRow": true,
+    "patch503VisibleError": true,
+    "patchRetrySuccess": true,
+    "pidBoundMenus": true
+  },
+  "ownershipRecords": [
+    {
+      "sessionId": "290178b7-2b4e-4b6b-b9cc-9de8ea10bcfd",
+      "pid": 96498,
+      "status": "exited",
+      "exitCode": null,
+      "signal": "SIGKILL"
+    },
+    {
+      "sessionId": "e07f50a7-f711-4aed-8069-eadb2a30ce98",
+      "pid": 96686,
+      "status": "exited",
+      "exitCode": null,
+      "signal": "SIGKILL"
+    },
+    {
+      "sessionId": "b296e90d-49b4-4d23-b45b-a8154a4fec65",
+      "pid": 96968,
+      "status": "exited",
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "cleanup": {
+    "ownedMainChromePidsGone": true,
+    "ownedChromeHelpersRemaining": 0,
+    "originalChromePidStillRunning": 46905,
+    "gracefulQuitExitCode": 0,
+    "localHttpServerStopped": true,
+    "localQaSchemaAbsent": true,
+    "localPostgresStopped": true
+  },
+  "limitations": [
+    "Two controlled process crashes in a disposable profile; does not certify every real account/tab, site, file upload or unsaved application state.",
+    "Recovery required the visible Chrome Restore action; the startup flag alone did not automatically restore crashed pages.",
+    "No actual phone/cellular, Mac reboot/login, real cloud outage, hosted Supabase app connection or Vercel deployment acceptance in this case."
+  ]
+}

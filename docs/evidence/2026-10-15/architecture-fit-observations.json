@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-16T00:52:02.808Z",
+  "sourceCommit": "a9c597c207c94f5ae5a2a575b809fe979f64127f",
+  "scope": "Architectural dependency review of the full current roadmap; source inspection plus three mocked compatibility probes. Not a line-by-line implementation certification.",
+  "topology": {
+    "viewerFiles": [
+      "viewer/README.md"
+    ],
+    "cloudFiles": [
+      "cloud/README.md"
+    ],
+    "sharedProtocols": [
+      "shared/protocol/input-events.schema.json",
+      "shared/protocol/session.schema.json"
+    ],
+    "coreModules": 41,
+    "runtimeImportsMcp": false,
+    "directExecutionModuleCount": 12,
+    "note": "Static import scan is an inventory, not proof of runtime reachability or a complete security audit."
+  },
+  "findings": [
+    {
+      "id": "AF-01",
+      "type": "ARCHITECTURAL_INTEGRATION_GAP",
+      "title": "One authority per device is not enforced by the per-process factory",
+      "observed": {
+        "runtimeObjects": 2,
+        "sameStateDirectory": true,
+        "maxSimultaneousForegroundHandlers": 2,
+        "completed": 2,
+        "realUiActions": 0
+      },
+      "conclusion": "The per-runtime coordinator works within one instance, not across HTTP/stdio services or separately started runtimes. Use one device daemon or a shared authority before supporting multiple entrypoints concurrently.",
+      "sources": [
+        "agent/src/factory.mjs:5-12",
+        "agent/apps/mcp-http/src/index.mjs:9-18",
+        "agent/apps/mcp-stdio/src/index.mjs:1-6",
+        "agent/src/runtime.mjs:15-32"
+      ]
+    },
+    {
+      "id": "AF-02",
+      "type": "ARCHITECTURAL_INTEGRATION_GAP",
+      "title": "Input schema validation lives in the MCP adapter rather than the common service boundary",
+      "observed": {
+        "schemaRejected": true,
+        "directRuntimeAllowed": true,
+        "mockedHandlers": 1,
+        "realVolumeChanges": 0
+      },
+      "conclusion": "MCP validation is useful and must be retained; new human/PWA/scheduler adapters must share core validation rather than duplicate it or rely on transport-specific checks.",
+      "sources": [
+        "agent/src/mcp-server.mjs:24-36",
+        "agent/src/runtime.mjs:54-105",
+        "agent/src/registry.mjs:51"
+      ]
+    },
+    {
+      "id": "AF-03",
+      "type": "UNBUILT_PROTOCOL_ADAPTER",
+      "title": "Shared wire schema and internal session object need an explicit adapter",
+      "observed": {
+        "internalObjectDirectlyConforms": false,
+        "missingRequiredFields": [
+          "protocol_version",
+          "session_id",
+          "control_owner",
+          "lease_epoch",
+          "created_at",
+          "expires_at"
+        ],
+        "sessionSecretsPrinted": false
+      },
+      "conclusion": "This does not prove a shipped viewer is broken: no viewer is shipped. Add a versioned serializer/validator and contract tests before a PWA or another native client depends on the schema.",
+      "sources": [
+        "shared/protocol/session.schema.json:6-36",
+        "agent/src/remote/session-manager.mjs"
+      ]
+    }
+  ],
+  "graph": [
+    {
+      "file": "agent/apps/mcp-http/src/index.mjs",
+      "sha256": "d3111f7d2ec77b23b74459b873a03a2ef28d7bf47e9a5840095f6b73051135b0",
+      "imports": [
+        "node:http",
+        "@modelcontextprotocol/server",
+        "@modelcontextprotocol/node",
+        "../../../src/factory.mjs",
+        "../../../src/mcp-server.mjs",
+        "../../../src/http-oauth-discovery.mjs",
+        "../../../src/http-health.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/apps/mcp-stdio/src/index.mjs",
+      "sha256": "64ec2e2e8b1c858442a7c9bb70980f0aef3fea291a504a9402c60d618932fb21",
+      "imports": [
+        "@modelcontextprotocol/server/stdio",
+        "../../../src/factory.mjs",
+        "../../../src/mcp-server.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/approval-store.mjs",
+      "sha256": "43247ab97896a02464aba5e9c711e97f8135ff077fa0861468d1fc31e9945c2f",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:crypto",
+        "./errors.mjs",
+        "./utils.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": [
+        "ApprovalStore"
+      ]
+    },
+    {
+      "file": "agent/src/audit.mjs",
+      "sha256": "2c486d6720de2d11b2c9ad57703635bbd92ce4f45e9081c665417b428a90a34d",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "./utils.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/config.mjs",
+      "sha256": "c3c3f59d35278756d916b8066a643c95aa55ca74b995092ff97ed71f20e7a000",
+      "imports": [
+        "node:os",
+        "node:path",
+        "node:fs/promises",
+        "./utils.mjs",
+        "./errors.mjs",
+        "./mcp-auth.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/coordination/resource-arbiter.mjs",
+      "sha256": "84d7eb36fa587bdd2eeaaa2c515aa012dee17bd07bfdeafba9f66019e704478e",
+      "imports": [
+        "node:path",
+        "node:fs",
+        "../errors.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": [
+        "ResourceArbiter"
+      ]
+    },
+    {
+      "file": "agent/src/download-manager.mjs",
+      "sha256": "7477a4787acd59d3846984085d42d9179ff38fdaef914293459eb47512966e7e",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:os",
+        "node:crypto",
+        "node:crypto",
+        "./path-policy.mjs",
+        "./errors.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": [
+        "DownloadManager"
+      ]
+    },
+    {
+      "file": "agent/src/env.mjs",
+      "sha256": "360cee0070debe540b438c9eec0151b9c19806368024cf1069ee64411eb986f0",
+      "imports": [
+        "node:fs",
+        "node:path"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/errors.mjs",
+      "sha256": "f22b91263c2ad2f5cd86e296ea9f7b4b2947289be4f49ab942e0f9c0db94d803",
+      "imports": [],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": [
+        "AgentError",
+        "PolicyError"
+      ]
+    },
+    {
+      "file": "agent/src/factory.mjs",
+      "sha256": "58e3dd3de9b019ef44aec787a09a066fdbf0d60ff68883c678f3a02e58903f90",
+      "imports": [
+        "./env.mjs",
+        "./config.mjs",
+        "./runtime.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/http-health.mjs",
+      "sha256": "828f1eed7ef838cdb1be33c5f639feb4a49e7a1fb6cec4bc2ae2983c14050121",
+      "imports": [],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/http-oauth-discovery.mjs",
+      "sha256": "b336b5eca6f0a5e3276cb15638cb066b525ca5e03efe80465959de733c771b08",
+      "imports": [],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/idempotency.mjs",
+      "sha256": "602bcd52d5b01f2f3ae5028d86402d48b68d907a9d329b9040704d16c9818174",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:crypto",
+        "./errors.mjs",
+        "./utils.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": [
+        "IdempotencyStore"
+      ]
+    },
+    {
+      "file": "agent/src/mcp-auth.mjs",
+      "sha256": "47576a377532ad1c6ceec2e4cc76fe73bc5ae044ac4b05d6c753810969c54ec1",
+      "imports": [
+        "node:child_process",
+        "./errors.mjs"
+      ],
+      "directChildProcess": true,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/mcp-server.mjs",
+      "sha256": "aa0b78e27ef4339f3f1006aeba065c8704ee01d430ff83b04477989cb43571a4",
+      "imports": [
+        "@modelcontextprotocol/server",
+        "zod/v4",
+        "./policy.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/native-build-state.mjs",
+      "sha256": "8a60c3a2fa9a328481e1cd2ca967092a02e57010db1b1144147667d499c119b1",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:crypto",
+        "./errors.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/native-ui.mjs",
+      "sha256": "5a072b18dc6288f8a982c7c175e4faad3b5ae6438a5326fb83946b75c4647f26",
+      "imports": [
+        "node:child_process",
+        "node:path",
+        "node:url",
+        "./native-build-state.mjs",
+        "./errors.mjs"
+      ],
+      "directChildProcess": true,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/path-policy.mjs",
+      "sha256": "1f966c73bc105cb8c5c92c9bc1fc77a4fb619c03c4fbfe4b8b1111feb55771f5",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "./errors.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/policy.mjs",
+      "sha256": "2fe53753d99607cc03f1d259e5289ba08b007e586cc875044ae4b0b6765d3fc0",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "./errors.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/process-manager.mjs",
+      "sha256": "1eecbc3dbe60e61fe39820d1962b2e12f4300142be194fed9af3e8e4395e7f51",
+      "imports": [
+        "node:crypto",
+        "node:child_process",
+        "./errors.mjs",
+        "./utils.mjs"
+      ],
+      "directChildProcess": true,
+      "nativeBridge": false,
+      "definedClasses": [
+        "ProcessManager"
+      ]
+    },
+    {
+      "file": "agent/src/registry.mjs",
+      "sha256": "7cb0d69fa2d39d546053340321da946dc4dda481e2e9f3c1289135e9552eebae",
+      "imports": [
+        "./tools/filesystem.mjs",
+        "./tools/git.mjs",
+        "./tools/mac.mjs",
+        "./tools/browser.mjs",
+        "./tools/system.mjs",
+        "./tools/process.mjs",
+        "./tools/shell.mjs",
+        "./tools/terminal.mjs",
+        "./tools/facetime.mjs",
+        "./tools/automation.mjs",
+        "./download-manager.mjs",
+        "./tools/downloads.mjs",
+        "./tools/app-management.mjs",
+        "./tools/credentials.mjs",
+        "./tools/mail.mjs",
+        "./tools/system-extended.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/remote/session-manager.mjs",
+      "sha256": "ea83857a4d800712f956aaa9862aea8166258e995ef57c28f7e7d07b7c4a94b8",
+      "imports": [
+        "node:crypto",
+        "../errors.mjs",
+        "../coordination/resource-arbiter.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": [
+        "RemoteSessionManager"
+      ]
+    },
+    {
+      "file": "agent/src/runtime.mjs",
+      "sha256": "59b55489a830a379d7fbedfae1c4b0761cee74446524f4f46b36087a7970ef1c",
+      "imports": [
+        "node:perf_hooks",
+        "./process-manager.mjs",
+        "./registry.mjs",
+        "./policy.mjs",
+        "./audit.mjs",
+        "./idempotency.mjs",
+        "./errors.mjs",
+        "./remote/session-manager.mjs",
+        "./coordination/resource-arbiter.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": [
+        "AgentRuntime"
+      ]
+    },
+    {
+      "file": "agent/src/tools/app-management.mjs",
+      "sha256": "ba01f377ed3a0ba91d233d41250c0c3e7d285999696bdacdc3d8c0fa401a45af",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:os",
+        "node:child_process",
+        "../path-policy.mjs",
+        "../errors.mjs",
+        "../zip-validation.mjs"
+      ],
+      "directChildProcess": true,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/automation.mjs",
+      "sha256": "4100d805c7d71fc274897a988ddaef7394544aab7e3c8bb93c9fa274f5e67ef9",
+      "imports": [
+        "node:child_process",
+        "../errors.mjs"
+      ],
+      "directChildProcess": true,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/browser.mjs",
+      "sha256": "e46192cb2ec2141ba04615fa91297535343e299a5060b63585c4cf9c7d680633",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:crypto",
+        "node:child_process",
+        "../errors.mjs",
+        "../native-ui.mjs"
+      ],
+      "directChildProcess": true,
+      "nativeBridge": true,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/credentials.mjs",
+      "sha256": "93d3d6b75dc7c3129f437297d2537e7d0af255adb1c58b6054fc820840fc5ab7",
+      "imports": [
+        "../native-ui.mjs",
+        "../errors.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": true,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/downloads.mjs",
+      "sha256": "43ab4260eb8d40dc9dceea2e95550ddf729adacf4c8df1938a1d8d9bb13d3945",
+      "imports": [],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/facetime.mjs",
+      "sha256": "1cbe31f4865e9ddb75b0a438956e4d0f9599eea14aac9db27032d8301769646e",
+      "imports": [
+        "./mac.mjs",
+        "../native-ui.mjs",
+        "../errors.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": true,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/filesystem.mjs",
+      "sha256": "832b159415e4c60a77b52e6b30f0d347b1c2341e7917503b79bcfd0168773f87",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:crypto",
+        "../path-policy.mjs",
+        "../errors.mjs",
+        "../native-ui.mjs",
+        "../utils.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": true,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/git.mjs",
+      "sha256": "23ec073be00a90d49d2f945ff8096811d2ebd9f57852cb526f78ea4eae71c797",
+      "imports": [
+        "../path-policy.mjs",
+        "../errors.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/mac.mjs",
+      "sha256": "724f94b472d6c8def5fcfa4ab79914e546568d1d1197dc1b2f0b819c1eae00e6",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:child_process",
+        "../path-policy.mjs",
+        "../errors.mjs",
+        "../native-ui.mjs"
+      ],
+      "directChildProcess": true,
+      "nativeBridge": true,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/mail.mjs",
+      "sha256": "a507f761cccf70cd3d44baf836d85904d2d3f097e398305b016ad84cc502ed3f",
+      "imports": [
+        "node:child_process",
+        "../path-policy.mjs",
+        "../errors.mjs"
+      ],
+      "directChildProcess": true,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/process.mjs",
+      "sha256": "24247329913656fb08b4a232245f5164a8446793af3a452e0750534350f4ac45",
+      "imports": [
+        "node:path",
+        "../path-policy.mjs",
+        "../errors.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/shell.mjs",
+      "sha256": "2cf5c29fac8494353c0800544c2a49654b71249313908a439a1c16848a541f74",
+      "imports": [
+        "../path-policy.mjs",
+        "../errors.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/system-extended.mjs",
+      "sha256": "03e562504e16cce1665642d4e460cf2ab7d724e55fc62dd610ac833bc8b5d54c",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:os",
+        "node:child_process",
+        "../path-policy.mjs",
+        "../errors.mjs",
+        "../zip-validation.mjs"
+      ],
+      "directChildProcess": true,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/system.mjs",
+      "sha256": "72585c6b51282c59babc17007bf6071a5e885072fab43b3a2bfba4289856c9fa",
+      "imports": [
+        "node:os",
+        "node:fs/promises",
+        "node:child_process",
+        "../policy.mjs"
+      ],
+      "directChildProcess": true,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/tools/terminal.mjs",
+      "sha256": "76351d0e6efad35c746849ed4bb489282c3862706fcf2c894e8ea5fd0270603d",
+      "imports": [
+        "node:child_process",
+        "../path-policy.mjs",
+        "../errors.mjs"
+      ],
+      "directChildProcess": true,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/utils.mjs",
+      "sha256": "812184f497beed855f2ebae43e1008525d28a250988631b1aaa2785a124ce17b",
+      "imports": [
+        "node:crypto",
+        "node:os",
+        "node:path"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": []
+    },
+    {
+      "file": "agent/src/workflows/deterministic-engine.mjs",
+      "sha256": "ffee16ba5cabc6de75fb16a272093012a5487cb83cd98a086d35b0f18c7f6d0e",
+      "imports": [
+        "node:path",
+        "../errors.mjs"
+      ],
+      "directChildProcess": false,
+      "nativeBridge": false,
+      "definedClasses": [
+        "DeterministicWorkflowEngine"
+      ]
+    },
+    {
+      "file": "agent/src/zip-validation.mjs",
+      "sha256": "7950058631428c3827a41c373bc5d06332df9227807658f6417a00853cecbd6d",
+      "imports": [
+        "node:child_process",
+        "node:path",
+        "./path-policy.mjs",
+        "./errors.mjs"
+      ],
+      "directChildProcess": true,
+      "nativeBridge": false,
+      "definedClasses": []
+    }
+  ]
+}

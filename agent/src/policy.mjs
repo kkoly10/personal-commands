@@ -1,6 +1,9 @@
 import fs from 'node:fs/promises';
+import {constants as fsConstants} from 'node:fs';
 import path from 'node:path';
 import { PolicyError } from './errors.mjs';
+import {executableIdentity} from './platform/contracts.mjs';
+import {targetsOwnerPermissionUI,isOwnerControlNavigation} from './authorization/control-app-launch.mjs';
 
 const DANGEROUS_UI = /\b(send|submit|purchase|buy|pay|checkout|delete|remove|erase|deploy|publish|merge|approve|confirm|transfer|wire|withdraw|close account)\b/i;
 const HUMAN_VERIFICATION_UI = /\b(captcha|hcaptcha|recaptcha|turnstile|i\s*['’]?m\s+not\s+a\s+robot|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|human\s+verification)\b/i;
@@ -30,8 +33,68 @@ export function classifyCommand(command) {
   return { level: 'normal', reason: 'no elevated risk pattern detected' };
 }
 
+// A genuine emergency stop is a declared local UI action. Legacy, malformed
+// or unreadable marker state is a separate SAFETY HOLD, not evidence that the
+// owner clicked Stop. Both block commands until locally resolved; an AI cannot
+// clear either state by calling an MCP tool.
+export async function killSwitchStatus(config) {
+  try {
+    const marker = await fs.lstat(config.killSwitchFile);
+    const markerType = marker.isSymbolicLink() ? 'symlink' :
+      marker.isFile() ? 'regular_file' : 'other';
+    const modifiedAt=marker.mtime.toISOString();
+    const base={active:true,ownerEmergencyStopActive:false,safetyHoldActive:true,
+      reason:'UNRECOGNIZED_STOP_MARKER',markerType,modifiedAt};
+    if(markerType!=='regular_file' || marker.size>2048 ||
+       (marker.mode & 0o022)!==0 ||
+       (process.platform!=='win32' && typeof process.getuid==='function' &&
+        marker.uid!==process.getuid()))return base;
+    let content, handle;
+    try {
+      // No symlink-following or pathname replacement between inspection and
+      // content read. A racing/foreign marker remains a safety hold.
+      handle=await fs.open(config.killSwitchFile,fsConstants.O_RDONLY|(fsConstants.O_NOFOLLOW??0));
+      const checked=await handle.stat();
+      if(!checked.isFile()||checked.dev!==marker.dev||checked.ino!==marker.ino||
+         checked.size>2048||checked.uid!==marker.uid||(checked.mode & 0o022)!==0)
+        return {...base,reason:'MARKER_CHANGED_DURING_INSPECTION'};
+      content=await handle.readFile({encoding:'utf8'});
+    } catch {
+      return {...base,reason:'MARKER_STATE_UNREADABLE'};
+    } finally {
+      if(handle)await handle.close().catch(()=>{});
+    }
+    if(content==='live-validation')
+      return {...base,reason:'ORPHANED_LIVE_VALIDATION_MARKER'};
+    try {
+      const record=JSON.parse(content);
+      if(record && !Array.isArray(record) &&
+        Object.keys(record).length===5 &&
+        record.version===1 &&
+        record.action==='stop_ai_and_automation' &&
+        record.initiatedBy==='local_control_ui' &&
+        record.confirmedOnDevice===true &&
+        typeof record.createdAt==='string' &&
+        /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(record.createdAt) &&
+        !Number.isNaN(Date.parse(record.createdAt))) {
+          // This is a local-user preference format, not cryptographic proof
+          // against untrusted programs already running as the same Mac user.
+          return {...base,ownerEmergencyStopActive:true,safetyHoldActive:false,
+            reason:'OWNER_UI_STOP_RECORDED'};
+      }
+    } catch {}
+    return base;
+  } catch(error) {
+    if(error?.code==='ENOENT')
+      return {active:false,ownerEmergencyStopActive:false,safetyHoldActive:false,reason:'MARKER_ABSENT'};
+    const errorCode=['EACCES','EPERM','EIO','ELOOP','ENOTDIR'].includes(error?.code)
+      ? error.code : 'UNKNOWN';
+    return {active:true,ownerEmergencyStopActive:false,safetyHoldActive:true,
+      reason:'MARKER_STATE_UNREADABLE',errorCode};
+  }
+}
 export async function killSwitchActive(config) {
-  try { await fs.access(config.killSwitchFile); return true; } catch { return false; }
+  return (await killSwitchStatus(config)).active;
 }
 
 // A local-only privacy stop blocks reads as well as writes, on every transport.
@@ -49,9 +112,16 @@ async function verificationGuard(config) {
   } catch(e) { if(e.code==='ENOENT')return null;return {reason:'Human-verification state could not be read; resolve it locally before browser automation.'}; }
 }
 
-export async function authorize(config, meta, args = {}) {
-  await assertAiAccess(config);
-  if (meta.sideEffect && !meta.emergencyControl && await killSwitchActive(config)) throw new PolicyError(`Kill switch active at ${config.killSwitchFile}. Remove it locally to resume side effects.`, 'KILL_SWITCH_ACTIVE');
+export async function authorize(config, meta, args = {}, context = {}) {
+  // An AI may LAUNCH, FOCUS, or INSPECT the user-facing settings app when
+  // asked. Only changing its permissions/credentials is a human action.
+  // Blocking app.open here prevented the owner from even reaching the dialog.
+  if(context.actorKind!=='human' && ['ui','credential'].includes(meta.capability) &&
+      targetsOwnerPermissionUI(args) && !isOwnerControlNavigation(meta.toolName,meta)) {
+    throw new PolicyError('The agent may open Personal Commands, but only the local person may change Full Control permissions.','LOCAL_OWNER_CONSENT_REQUIRED');
+  }
+  if(context.actorKind!=='human'&&meta.toolName!=='system.health')await assertAiAccess(config);
+  if(meta.toolName!=='system.health' && !meta.emergencyControl && await killSwitchActive(config))throw new PolicyError('Kill switch active; computer access is stopped.','KILL_SWITCH_ACTIVE');
   if (config.mode === 'observe' && meta.sideEffect) throw new PolicyError('AGENT_MODE=observe permits read-only tools only.', 'MODE_READ_ONLY');
 
   if (meta.capability === 'process' && !config.enableProcessExecution) throw new PolicyError('Process execution is disabled locally.', 'CAPABILITY_DISABLED');
@@ -67,6 +137,7 @@ export async function authorize(config, meta, args = {}) {
   if (meta.capability === 'app_manage' && !config.enableAppManagement) throw new PolicyError('Application management is disabled locally.', 'CAPABILITY_DISABLED');
   if (meta.capability === 'credential' && !config.enableCredentialBroker) throw new PolicyError('Local Keychain credential broker is disabled.', 'CAPABILITY_DISABLED');
   if (meta.capability === 'mail' && !config.enableMailAutomation) throw new PolicyError('Mail.app automation is disabled locally.', 'CAPABILITY_DISABLED');
+  if (meta.capability === 'messages' && !config.enableUiAutomation) throw new PolicyError('Messages UI automation is disabled locally.', 'CAPABILITY_DISABLED');
   if (meta.capability === 'applescript' && !config.enableAppleScript) throw new PolicyError('Generic AppleScript automation is disabled locally.', 'CAPABILITY_DISABLED');
 
   if (meta.risk === 'full' && config.mode !== 'full') throw new PolicyError('This operation requires AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
@@ -117,8 +188,8 @@ export async function authorize(config, meta, args = {}) {
   }
 
   if (meta.capability === 'process' && meta.rawProcess) {
-    const executable = path.basename(String(args.executable ?? '')).toLowerCase();
-    if (!config.allowedExecutables.has(executable)) throw new PolicyError(`Executable not in ALLOWED_EXECUTABLES: ${executable}`, 'EXECUTABLE_DENIED');
+    const executable = executableIdentity(args.executable);
+    if (![...config.allowedExecutables].some(x=>executableIdentity(x)===executable)) throw new PolicyError(`Executable not in ALLOWED_EXECUTABLES: ${executable}`, 'EXECUTABLE_DENIED');
     if (SHELL_EXECUTABLES.has(executable)) throw new PolicyError(`General-purpose shell denied from process tools: ${executable}`, 'EXECUTABLE_DENIED');
     if (NETWORK_EXECUTABLES.has(executable) && !config.allowNetworkCommands) throw new PolicyError(`Network executable disabled: ${executable}`, 'NETWORK_COMMAND_DISABLED');
     if (executable === 'git' && Array.isArray(args.args) && args.args[0] === 'push' && !config.allowGitPush) throw new PolicyError('git push is disabled unless ALLOW_GIT_PUSH=true.', 'REMOTE_WRITE_DISABLED');
@@ -158,9 +229,17 @@ export async function authorize(config, meta, args = {}) {
     if (!config.allowMailSend) throw new PolicyError('Mail sending is disabled unless ALLOW_MAIL_SEND=true.', 'EXTERNAL_COMMUNICATION_DISABLED');
   }
 
+  if(meta.capability==='messages'&&meta.sideEffect&&config.mode!=='full')
+    throw new PolicyError('Changing or sending Messages requires existing Full Control.','FULL_MODE_REQUIRED');
+
   if (meta.capability === 'facetime' && meta.sideEffect) {
-    if (config.mode !== 'full') throw new PolicyError('FaceTime call actions require AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
-    if (!config.allowFaceTimeCalls) throw new PolicyError('FaceTime call actions are disabled unless ALLOW_FACETIME_CALLS=true.', 'EXTERNAL_COMMUNICATION_DISABLED');
+    if (config.mode !== 'full') throw new PolicyError('FaceTime actions require AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
+    // Preparing an unsent recipient is not placing a call. Permit it under
+    // existing Full Control, but retain the separate call-action setting
+    // for confirm, answer, decline and end. Only registry-owned metadata
+    // can mark this operation as a preparation.
+    if (meta.facetimeAction !== 'prepare' && !config.allowFaceTimeCalls)
+      throw new PolicyError('FaceTime call actions are disabled unless ALLOW_FACETIME_CALLS=true.', 'EXTERNAL_COMMUNICATION_DISABLED');
   }
 }
 

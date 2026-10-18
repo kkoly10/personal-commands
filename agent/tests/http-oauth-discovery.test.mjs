@@ -24,7 +24,7 @@ test('absent OAuth metadata returns 404 without affecting MCP or health authenti
  }
  const source=await fs.readFile(new URL('../apps/mcp-http/src/index.mjs',import.meta.url),'utf8');
  assert.ok(source.indexOf('!validateHost(req, res)')<source.indexOf('if (rejectUnavailableOAuthMetadata'));
- assert.ok(source.indexOf('if (rejectUnavailableOAuthMetadata')<source.indexOf('req.headers.authorization'));
+ assert.ok(source.indexOf('if (rejectUnavailableOAuthMetadata')<source.indexOf('await clientHandler(req,res)'));
 });
 test('Chrome page buttons choose one guarded semantic keyboard activation before generic AXPress',async()=>{
  const source=await fs.readFile(new URL('../native/Accessibility.swift',import.meta.url),'utf8');
@@ -32,7 +32,17 @@ test('Chrome page buttons choose one guarded semantic keyboard activation before
  const branch=source.indexOf('if action == "press", isChromeWebButton');
  assert.ok(branch>0&&branch<source.indexOf('else { result = AXUIElementPerformAction'));
  const body=source.slice(branch,source.indexOf('var result: AXError',branch));
- assert.match(body,/CFEqual\(focused,control\)/);assert.match(body,/try checkKill\(req\)/);
+ assert.match(body,/CFEqual\(focused,candidate\)/);
+  assert.match(source,/sameVisibleChromeButton\(matches,window\)/);
+  assert.match(source,/matches\.count==1 \|\| duplicatePageButton/);
+  assert.equal((body.match(/down\.postToPid/g)??[]).length,1,'no duplicated keyboard activation');assert.match(body,/try checkKill\(req\)/);
  assert.match(body,/down\.postToPid\(app\.processIdentifier\)/);
  assert.doesNotMatch(body,/AXUIElementPerformAction/);
+});
+
+test('unnamed Chrome login inputs can be selected by visible placeholder without disclosing a secure field',async()=>{
+ const source=await fs.readFile(new URL('../native/Accessibility.swift',import.meta.url),'utf8');
+ assert.match(source,/role=="AXTextField" && !name\.isEmpty && text\(\$0,kAXPlaceholderValueAttribute\)==name/);
+ assert.match(source,/row\["placeholder"\]=text\(e,kAXPlaceholderValueAttribute\)/);
+ assert.match(source,/secure\(e\) \? "\[REDACTED\]" : text\(e,kAXValueAttribute\)/);
 });

@@ -1,0 +1,105 @@
+{
+  "asOf": "2026-10-16",
+  "sourceBefore": "8327d314314b0531f8b57febb7c0666b0d097cb2",
+  "candidateBranch": "fix/operational-tool-hardening-20261016",
+  "regressionPassed": 349,
+  "toolObservations": [
+    {
+      "tool": "clipboard.read+write",
+      "classification": "LIVE_VERIFIED",
+      "result": "marker round-trip; private original restored; original value never exposed"
+    },
+    {
+      "tool": "app.open_path",
+      "classification": "LIVE_PARTIAL",
+      "result": "TextEdit launched; exact opened document not independently confirmed"
+    },
+    {
+      "tool": "settings.open",
+      "classification": "LIVE_VERIFIED",
+      "result": "Sound pane foreground"
+    },
+    {
+      "tool": "system.notify",
+      "classification": "ACKNOWLEDGED_ONLY",
+      "result": "deliveryVerified:false"
+    },
+    {
+      "tool": "app.update_check",
+      "classification": "LIVE_READ_ONLY",
+      "result": "Homebrew/App Store result; no update"
+    },
+    {
+      "tool": "app.check_for_updates_ui",
+      "classification": "CORRECT_NEGATIVE",
+      "result": "TextEdit no common updater menu"
+    },
+    {
+      "tool": "filesystem.trash",
+      "classification": "LIVE_VERIFIED",
+      "result": "disposable file moved, source missing"
+    },
+    {
+      "tool": "system.set_volume",
+      "classification": "LIVE_DEFECT_FIXED_IN_SOURCE",
+      "result": "unmuted output on no-op; restored original muted 44 via verified terminal"
+    },
+    {
+      "tool": "browser.switch_tab",
+      "classification": "LIVE_PARTIAL_SOURCE_FIX",
+      "result": "public fixture Chrome tabs indices shifted; added exact tab/index/URL assertions"
+    },
+    {
+      "tool": "facetime.status",
+      "classification": "WINDOW_MISSING_STARTUP",
+      "result": "app launched, no ready window; quit; source reports unavailable"
+    },
+    {
+      "tool": "app.install_file",
+      "classification": "EXPECTED_NEGATIVE",
+      "result": "unsupported .txt fixture refused"
+    },
+    {
+      "tool": "system.eject_volume",
+      "classification": "EXPECTED_NEGATIVE",
+      "result": "absent mount refused"
+    },
+    {
+      "tool": "download.cancel",
+      "classification": "EXPECTED_NEGATIVE",
+      "result": "unknown job ID refused"
+    },
+    {
+      "tool": "automation.applescript",
+      "classification": "DISABLED_CONFIG",
+      "result": "not run under current settings"
+    }
+  ],
+  "sourceFiles": [
+    "agent/src/tools/mac-exec.mjs",
+    "agent/src/tools/system-extended.mjs",
+    "agent/src/tools/app-management.mjs",
+    "agent/src/tools/browser.mjs",
+    "agent/src/tools/facetime.mjs",
+    "agent/src/tools/mail.mjs",
+    "agent/src/registry.mjs"
+  ],
+  "newTests": [
+    "agent/tests/mac-exec-reliability.test.mjs",
+    "agent/tests/operational-audio.test.mjs",
+    "agent/tests/browser-switch-verified.test.mjs",
+    "agent/tests/operational-communications.test.mjs"
+  ],
+  "installationState": "INSTALLED_AND_LIVE_PARTIALLY_VERIFIED",
+  "productionChanged": false,
+  "existingFullControlChanged": false,
+  "externalCommunicationSent": false,
+  "sourcePatchSummary": {
+    "browser": "Exact-window tab verification, targeted overflow lookup, timeout classification",
+    "audio": "Preserve and verify mute state, no-op same volume, rollback on failure",
+    "macOS_subprocesses": "Bounded timeout and output across browser, app management, system and mail",
+    "facetime": "Readiness status and bounded startup retry"
+  },
+  "installedSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+  "postinstallEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+}

@@ -1,0 +1,1012 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-17T20:30:49.101Z",
+  "catalogSha256": "b2a333eef5d7c38fe1d2870a42e2c1105d53e8fec68cfda4868a062dc041bf04",
+  "taskCount": 100,
+  "status": "DECLARED_BEFORE_EXECUTION",
+  "scoring": "One independent request and result artifact per task; retain first-attempt failures, retries, handoffs and verification errors. Unit tests and substeps count as zero.",
+  "qualificationLimit": "Controlled engineering fixture benchmark; not a daily-use, real-phone, reboot or upstream-outage certification.",
+  "tasks": [
+    {
+      "id": "G2-001",
+      "category": "data-deliverable",
+      "prompt": "Create an overdue-invoice aging report with exact cents and customer totals.",
+      "expected": {
+        "A": 12345,
+        "B": 5000
+      }
+    },
+    {
+      "id": "G2-002",
+      "category": "data-deliverable",
+      "prompt": "Normalize an imported CSV contact file, including quoted commas and duplicate email case.",
+      "expected": [
+        [
+          "Doe, Jane",
+          "jane@example.invalid"
+        ],
+        [
+          "Joe",
+          "joe@example.invalid"
+        ]
+      ]
+    },
+    {
+      "id": "G2-003",
+      "category": "data-deliverable",
+      "prompt": "Produce a JSONL error incident summary without discarding malformed log lines.",
+      "expected": {
+        "malformed": 1,
+        "counts": {
+          "api": 1,
+          "db": 1
+        }
+      }
+    },
+    {
+      "id": "G2-004",
+      "category": "data-deliverable",
+      "prompt": "Build a release artifact inventory using byte lengths and SHA256 checksums.",
+      "expected": [
+        {
+          "name": "alpha.txt",
+          "bytes": 5,
+          "digest": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8"
+        },
+        {
+          "name": "empty.txt",
+          "bytes": 0,
+          "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "id": "G2-005",
+      "category": "data-deliverable",
+      "prompt": "Generate a names-only environment configuration guide without copying values.",
+      "expected": [
+        "API_URL",
+        "EMPTY",
+        "TOKEN"
+      ]
+    },
+    {
+      "id": "G2-006",
+      "category": "data-deliverable",
+      "prompt": "Generate a sitemap from route metadata, excluding unpublished and duplicate routes.",
+      "expected": [
+        "https://example.invalid/",
+        "https://example.invalid/about"
+      ]
+    },
+    {
+      "id": "G2-007",
+      "category": "data-deliverable",
+      "prompt": "Export customer-supplied text to CSV with formula-injection and quote protection.",
+      "expected": "\"'=1+1\",\"Doe, Jane\",\"He said \"\"Hi\"\"\",\"ordinary\""
+    },
+    {
+      "id": "G2-008",
+      "category": "data-deliverable",
+      "prompt": "Create a UTC calendar event with correctly escaped punctuation and stable duration.",
+      "expected": {
+        "summary": "Demo\\, review\\; QA",
+        "start": "20261019T130000Z",
+        "end": "20261019T133000Z"
+      }
+    },
+    {
+      "id": "G2-009",
+      "category": "data-deliverable",
+      "prompt": "Audit translation coverage and emit missing and stale translation keys.",
+      "expected": {
+        "missing": [
+          "cancel"
+        ],
+        "stale": [
+          "old"
+        ]
+      }
+    },
+    {
+      "id": "G2-010",
+      "category": "data-deliverable",
+      "prompt": "Produce a month-by-product revenue pivot using integer currency amounts.",
+      "expected": {
+        "2026-09": {
+          "A": 300
+        },
+        "2026-10": {
+          "B": 450,
+          "A": 50
+        }
+      }
+    },
+    {
+      "id": "G2-011",
+      "category": "data-deliverable",
+      "prompt": "Create a Markdown document table of contents with duplicate heading slugs.",
+      "expected": [
+        {
+          "title": "Guide",
+          "anchor": "guide"
+        },
+        {
+          "title": "Setup",
+          "anchor": "setup"
+        },
+        {
+          "title": "Setup",
+          "anchor": "setup-1"
+        },
+        {
+          "title": "Café",
+          "anchor": "cafe"
+        }
+      ]
+    },
+    {
+      "id": "G2-012",
+      "category": "data-deliverable",
+      "prompt": "Generate an HTTP access-log service report with status families and p95 latency.",
+      "expected": {
+        "families": {
+          "2xx": 2,
+          "4xx": 1,
+          "5xx": 1
+        },
+        "p95": 500
+      }
+    },
+    {
+      "id": "G2-013",
+      "category": "feature-deliverable",
+      "prompt": "Implement an invoice calculator with integer cents, discount and tax rounding.",
+      "expected": {
+        "subtotal": 4499,
+        "discounted": 4049,
+        "total": 4292
+      }
+    },
+    {
+      "id": "G2-014",
+      "category": "feature-deliverable",
+      "prompt": "Implement stable paginated catalog sorting including ties and out-of-range pages.",
+      "expected": {
+        "first": [
+          1,
+          2
+        ],
+        "second": [
+          3
+        ],
+        "empty": []
+      }
+    },
+    {
+      "id": "G2-015",
+      "category": "feature-deliverable",
+      "prompt": "Build a collision-safe URL slug allocator with Unicode normalization.",
+      "expected": [
+        "cafe-kit",
+        "cafe-kit-2",
+        "item"
+      ]
+    },
+    {
+      "id": "G2-016",
+      "category": "feature-deliverable",
+      "prompt": "Add a safe return-URL validator that rejects scheme-relative and foreign origins.",
+      "expected": [
+        "/dashboard?a=1",
+        "/",
+        "/",
+        "/settings"
+      ]
+    },
+    {
+      "id": "G2-017",
+      "category": "feature-deliverable",
+      "prompt": "Implement query parameter encoding that preserves Unicode and repeated filters.",
+      "expected": {
+        "q": "café & tea",
+        "tags": [
+          "blue",
+          "large"
+        ],
+        "encoded": "q=caf%C3%A9+%26+tea&tag=blue&tag=large"
+      }
+    },
+    {
+      "id": "G2-018",
+      "category": "feature-deliverable",
+      "prompt": "Implement an inventory reservation ledger with atomic insufficient-stock refusal.",
+      "expected": {
+        "first": true,
+        "second": false,
+        "invalid": false,
+        "remaining": 2
+      }
+    },
+    {
+      "id": "G2-019",
+      "category": "feature-deliverable",
+      "prompt": "Implement configuration merging that rejects prototype-pollution keys.",
+      "expected": {
+        "config": {
+          "http": {
+            "port": 80,
+            "tls": true
+          }
+        },
+        "polluted": false
+      }
+    },
+    {
+      "id": "G2-020",
+      "category": "feature-deliverable",
+      "prompt": "Implement a fixed-window request limiter with deterministic window rollover.",
+      "expected": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "G2-021",
+      "category": "feature-deliverable",
+      "prompt": "Build an LRU cache where reads update eviction order.",
+      "expected": [
+        [
+          "a",
+          1
+        ],
+        [
+          "c",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "G2-022",
+      "category": "feature-deliverable",
+      "prompt": "Implement a booking-overlap validator with adjacent intervals allowed.",
+      "expected": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "G2-023",
+      "category": "feature-deliverable",
+      "prompt": "Implement an HTML text renderer that escapes script and attribute delimiters.",
+      "expected": "&lt;img src=x onerror=&quot;bad&quot;&gt; &amp;"
+    },
+    {
+      "id": "G2-024",
+      "category": "feature-deliverable",
+      "prompt": "Implement a resumable batch job checkpoint so completed items are not repeated.",
+      "expected": {
+        "executed": 2,
+        "completed": [
+          "a",
+          "b",
+          "c"
+        ],
+        "results": {
+          "a": 2,
+          "b": 4,
+          "c": 6
+        }
+      }
+    },
+    {
+      "id": "G2-025",
+      "category": "filesystem-workflow",
+      "prompt": "Scaffold a runnable API project with manifest, source, test and README.",
+      "expected": [
+        "README.md",
+        "app.test.mjs",
+        "package.json",
+        "src"
+      ]
+    },
+    {
+      "id": "G2-026",
+      "category": "filesystem-workflow",
+      "prompt": "Apply an atomic settings update only when its previous content matches.",
+      "expected": {
+        "port": 3100
+      }
+    },
+    {
+      "id": "G2-027",
+      "category": "filesystem-workflow",
+      "prompt": "Back up a nested project, damage its source, then restore and compare bytes.",
+      "expected": {
+        "restored": "original",
+        "source": "damaged"
+      }
+    },
+    {
+      "id": "G2-028",
+      "category": "filesystem-workflow",
+      "prompt": "Find duplicate assets by content while preserving files with different bytes.",
+      "expected": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "G2-029",
+      "category": "filesystem-workflow",
+      "prompt": "Preview directory synchronization changes without altering either tree.",
+      "expected": {
+        "create": [
+          "new.txt"
+        ],
+        "update": [
+          "common.txt"
+        ],
+        "preserve": [
+          "keep.txt"
+        ]
+      }
+    },
+    {
+      "id": "G2-030",
+      "category": "filesystem-workflow",
+      "prompt": "Organize a downloads fixture by extension without overwriting existing files.",
+      "expected": [
+        "pdf",
+        "png",
+        "txt"
+      ]
+    },
+    {
+      "id": "G2-031",
+      "category": "filesystem-workflow",
+      "prompt": "Compress a rotated log, preserve the active log, then verify decompression.",
+      "expected": {
+        "rotated": "line one\nline two\n",
+        "active": 0
+      }
+    },
+    {
+      "id": "G2-032",
+      "category": "filesystem-workflow",
+      "prompt": "Create a portable ZIP project snapshot and restore its nested content.",
+      "expected": "archive fixture"
+    },
+    {
+      "id": "G2-033",
+      "category": "filesystem-workflow",
+      "prompt": "Audit a fixture directory for overly broad file permissions.",
+      "expected": [
+        "public.txt"
+      ]
+    },
+    {
+      "id": "G2-034",
+      "category": "filesystem-workflow",
+      "prompt": "Report broken symlinks while keeping valid links and ordinary files intact.",
+      "expected": [
+        "broken-link"
+      ]
+    },
+    {
+      "id": "G2-035",
+      "category": "filesystem-workflow",
+      "prompt": "Perform a collision-safe bulk rename and report collisions instead of replacing data.",
+      "expected": {
+        "renamed": [
+          "new-a.txt"
+        ],
+        "conflicts": [
+          "new-b.txt"
+        ],
+        "preserved": "keep"
+      }
+    },
+    {
+      "id": "G2-036",
+      "category": "filesystem-workflow",
+      "prompt": "Migrate Markdown frontmatter while preserving the body and existing fields.",
+      "expected": {
+        "title": true,
+        "status": true,
+        "body": "Body stays."
+      }
+    },
+    {
+      "id": "G2-037",
+      "category": "filesystem-workflow",
+      "prompt": "Expand a project template and refuse unresolved placeholders.",
+      "expected": {
+        "text": "Hello Komlan, project QA.",
+        "unresolved": false
+      }
+    },
+    {
+      "id": "G2-038",
+      "category": "filesystem-workflow",
+      "prompt": "Replace one deprecated API name across source files and verify exact replacement counts.",
+      "expected": {
+        "replacements": 3,
+        "a": "newApi(); newApi();",
+        "b": "newApi();"
+      }
+    },
+    {
+      "id": "G2-039",
+      "category": "filesystem-workflow",
+      "prompt": "Remove only a disposable build output directory while preserving source files.",
+      "expected": {
+        "entries": [
+          "src"
+        ],
+        "source": "source"
+      }
+    },
+    {
+      "id": "G2-040",
+      "category": "filesystem-workflow",
+      "prompt": "Create an append-only local deployment journal and recover its latest valid record.",
+      "expected": {
+        "latest": {
+          "phase": "verified"
+        },
+        "invalid": 1
+      }
+    },
+    {
+      "id": "G2-041",
+      "category": "git-workflow",
+      "prompt": "Create a clean Git checkpoint for a new source file and verify the committed tree.",
+      "expected": {
+        "clean": true,
+        "source": "export const n=1;"
+      }
+    },
+    {
+      "id": "G2-042",
+      "category": "git-workflow",
+      "prompt": "Implement a feature on a branch while keeping main unchanged.",
+      "expected": {
+        "branch": "main",
+        "separate": true,
+        "featureOnly": true
+      }
+    },
+    {
+      "id": "G2-043",
+      "category": "git-workflow",
+      "prompt": "Merge a finished feature with a fast-forward and preserve its source.",
+      "expected": {
+        "same": true,
+        "content": "ready"
+      }
+    },
+    {
+      "id": "G2-044",
+      "category": "git-workflow",
+      "prompt": "Resolve an actual same-line merge conflict while retaining both intended edits.",
+      "expected": {
+        "conflicted": true,
+        "content": "main\nfeature\n",
+        "clean": true
+      }
+    },
+    {
+      "id": "G2-045",
+      "category": "git-workflow",
+      "prompt": "Cherry-pick one isolated bug fix without importing another branch change.",
+      "expected": "fixed"
+    },
+    {
+      "id": "G2-046",
+      "category": "git-workflow",
+      "prompt": "Revert a committed regression using history-preserving Git revert.",
+      "expected": {
+        "content": "base\n",
+        "commits": 3
+      }
+    },
+    {
+      "id": "G2-047",
+      "category": "git-workflow",
+      "prompt": "Stash both tracked and untracked work, switch context, then restore it.",
+      "expected": {
+        "cleanDuringStash": true,
+        "tracked": "wip",
+        "untracked": "extra"
+      }
+    },
+    {
+      "id": "G2-048",
+      "category": "git-workflow",
+      "prompt": "Inspect a historical detached commit and return safely to the original branch.",
+      "expected": {
+        "detached": true,
+        "restored": "main",
+        "same": true
+      }
+    },
+    {
+      "id": "G2-049",
+      "category": "git-workflow",
+      "prompt": "Create an annotated release tag and verify its target and message.",
+      "expected": {
+        "same": true,
+        "annotation": "QA release"
+      }
+    },
+    {
+      "id": "G2-050",
+      "category": "git-workflow",
+      "prompt": "Push a disposable local bare remote and independently verify its branch SHA.",
+      "expected": true
+    },
+    {
+      "id": "G2-051",
+      "category": "git-workflow",
+      "prompt": "Handle a competing non-fast-forward push without overwriting the other writer.",
+      "expected": {
+        "refused": true,
+        "remotePreserved": true
+      }
+    },
+    {
+      "id": "G2-052",
+      "category": "git-workflow",
+      "prompt": "Diagnose an unavailable remote and retain its configured identity.",
+      "expected": {
+        "failed": true,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "G2-053",
+      "category": "git-workflow",
+      "prompt": "Distinguish staged source from subsequent unstaged edits before a commit.",
+      "expected": {
+        "index": "stage",
+        "working": "working",
+        "staged": "README.md",
+        "unstaged": "README.md"
+      }
+    },
+    {
+      "id": "G2-054",
+      "category": "git-workflow",
+      "prompt": "Configure generated-output ignore rules and verify source is still trackable.",
+      "expected": {
+        "generatedAbsent": true,
+        "sourcePresent": true
+      }
+    },
+    {
+      "id": "G2-055",
+      "category": "git-workflow",
+      "prompt": "Trace the history of a renamed source file without losing its original commit.",
+      "expected": [
+        "rename",
+        "base"
+      ]
+    },
+    {
+      "id": "G2-056",
+      "category": "git-workflow",
+      "prompt": "Recover an accidentally deleted tracked file without changing history.",
+      "expected": {
+        "content": "base\n",
+        "headUnchanged": true,
+        "clean": true
+      }
+    },
+    {
+      "id": "G2-057",
+      "category": "process-workflow",
+      "prompt": "Build a streaming stdin transformer and verify input, output and exit status.",
+      "expected": "HELLO STREAM"
+    },
+    {
+      "id": "G2-058",
+      "category": "process-workflow",
+      "prompt": "Diagnose an occupied TCP port, release the owning fixture and recover the service.",
+      "expected": {
+        "busy": "EADDRINUSE",
+        "recovered": true
+      }
+    },
+    {
+      "id": "G2-059",
+      "category": "process-workflow",
+      "prompt": "Recover from a bounded child timeout and confirm the child PID is gone.",
+      "expected": {
+        "signal": "SIGTERM",
+        "gone": true
+      }
+    },
+    {
+      "id": "G2-060",
+      "category": "process-workflow",
+      "prompt": "Implement graceful SIGTERM handling that flushes a checkpoint before exit.",
+      "expected": {
+        "code": 0,
+        "flushed": "done"
+      }
+    },
+    {
+      "id": "G2-061",
+      "category": "process-workflow",
+      "prompt": "Capture a real nonzero command failure with its stderr and then run a healthy command.",
+      "expected": {
+        "code": 7,
+        "stderr": "controlled failure",
+        "recovery": "healthy"
+      }
+    },
+    {
+      "id": "G2-062",
+      "category": "process-workflow",
+      "prompt": "Run concurrent independent workers and preserve requested result ordering.",
+      "expected": [
+        1,
+        4,
+        9
+      ]
+    },
+    {
+      "id": "G2-063",
+      "category": "process-workflow",
+      "prompt": "Inject an environment fixture into a child while returning names and lengths only.",
+      "expected": {
+        "present": true,
+        "length": 48
+      }
+    },
+    {
+      "id": "G2-064",
+      "category": "process-workflow",
+      "prompt": "Reassemble split UTF-8 process output without corrupting multibyte characters.",
+      "expected": "café 🌍"
+    },
+    {
+      "id": "G2-065",
+      "category": "process-workflow",
+      "prompt": "Repair an intentionally failing npm test in a disposable package and rerun it.",
+      "expected": {
+        "initialFailure": true,
+        "repaired": true
+      }
+    },
+    {
+      "id": "G2-066",
+      "category": "process-workflow",
+      "prompt": "Repair a package-lock mismatch and prove npm ci reproducibility without dependencies.",
+      "expected": "1.1.0"
+    },
+    {
+      "id": "G2-067",
+      "category": "process-workflow",
+      "prompt": "Start and stop a persistent local HTTP child and verify its port is no longer listening.",
+      "expected": {
+        "healthy": "healthy",
+        "stopped": true
+      }
+    },
+    {
+      "id": "G2-068",
+      "category": "process-workflow",
+      "prompt": "Cancel a process group containing a spawned child and verify the group disappears.",
+      "expected": {
+        "parentGone": true,
+        "childGone": true
+      }
+    },
+    {
+      "id": "G2-069",
+      "category": "http-workflow",
+      "prompt": "Create and retrieve a persistent API record, then inspect the stored data.",
+      "expected": {
+        "created": 201,
+        "read": {
+          "title": "fixture"
+        },
+        "persisted": {
+          "title": "fixture"
+        }
+      }
+    },
+    {
+      "id": "G2-070",
+      "category": "http-workflow",
+      "prompt": "Add request validation so invalid API data never reaches persistence.",
+      "expected": {
+        "status": 422,
+        "absent": true
+      }
+    },
+    {
+      "id": "G2-071",
+      "category": "http-workflow",
+      "prompt": "Implement a paginated API endpoint with a stable total count.",
+      "expected": {
+        "total": 3,
+        "items": [
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "G2-072",
+      "category": "http-workflow",
+      "prompt": "Support ETag revalidation so unchanged content returns HTTP 304.",
+      "expected": {
+        "first": 200,
+        "second": 304,
+        "body": ""
+      }
+    },
+    {
+      "id": "G2-073",
+      "category": "http-workflow",
+      "prompt": "Recover from one real 503 response with a bounded retry.",
+      "expected": {
+        "attempts": 2,
+        "status": 200
+      }
+    },
+    {
+      "id": "G2-074",
+      "category": "http-workflow",
+      "prompt": "Handle HTTP 403 without retrying the denied request.",
+      "expected": {
+        "attempts": 1,
+        "status": 403,
+        "serverRequests": 1
+      }
+    },
+    {
+      "id": "G2-075",
+      "category": "http-workflow",
+      "prompt": "Reconcile a post-commit 503 response using the same idempotency key without duplicating a row.",
+      "expected": {
+        "first": 503,
+        "replayed": {
+          "id": 1
+        },
+        "persisted": 1
+      }
+    },
+    {
+      "id": "G2-076",
+      "category": "http-workflow",
+      "prompt": "Reject conflicting reuse of a write idempotency key with HTTP 409.",
+      "expected": {
+        "status": 409,
+        "stored": "one"
+      }
+    },
+    {
+      "id": "G2-077",
+      "category": "http-workflow",
+      "prompt": "Recover a client after a timed-out request without poisoning its next health call.",
+      "expected": {
+        "timedOut": true,
+        "healthy": "healthy"
+      }
+    },
+    {
+      "id": "G2-078",
+      "category": "http-workflow",
+      "prompt": "Enforce an API payload-size limit before accepting an oversized body.",
+      "expected": {
+        "status": 413,
+        "body": "too large"
+      }
+    },
+    {
+      "id": "G2-079",
+      "category": "http-workflow",
+      "prompt": "Refuse an HTTP redirect to another origin without following it.",
+      "expected": {
+        "status": 302,
+        "redirected": false,
+        "location": "https://example.invalid/"
+      }
+    },
+    {
+      "id": "G2-080",
+      "category": "http-workflow",
+      "prompt": "Restrict CORS responses to the configured web origin.",
+      "expected": {
+        "allowed": "https://allowed.invalid",
+        "foreign": null
+      }
+    },
+    {
+      "id": "G2-081",
+      "category": "postgres-workflow",
+      "prompt": "Verify a failed transfer transaction rolls back without losing account balances.",
+      "expected": {
+        "failed": true,
+        "balances": "100,20"
+      }
+    },
+    {
+      "id": "G2-082",
+      "category": "postgres-workflow",
+      "prompt": "Enforce relational integrity and retain valid parent and child rows after a rejected insert.",
+      "expected": {
+        "rejected": true,
+        "children": 1
+      }
+    },
+    {
+      "id": "G2-083",
+      "category": "postgres-workflow",
+      "prompt": "Implement an idempotent SQL upsert so a repeated import updates rather than duplicates.",
+      "expected": {
+        "count": 1,
+        "qty": 4
+      }
+    },
+    {
+      "id": "G2-084",
+      "category": "postgres-workflow",
+      "prompt": "Build a customer revenue ranking report using SQL window functions.",
+      "expected": "A:300:1,B:200:2"
+    },
+    {
+      "id": "G2-085",
+      "category": "postgres-workflow",
+      "prompt": "Create an index for a lookup query and independently inspect its catalog entry.",
+      "expected": {
+        "exists": true,
+        "plan": true
+      }
+    },
+    {
+      "id": "G2-086",
+      "category": "postgres-workflow",
+      "prompt": "Extract and aggregate structured JSONB event data in PostgreSQL.",
+      "expected": 300
+    },
+    {
+      "id": "G2-087",
+      "category": "postgres-workflow",
+      "prompt": "Apply a local versioned schema change then roll it back without changing seeded rows.",
+      "expected": {
+        "added": "f",
+        "columns": "id,title",
+        "row": "keep"
+      }
+    },
+    {
+      "id": "G2-088",
+      "category": "postgres-workflow",
+      "prompt": "Test SQL savepoint recovery so one failed item does not discard an earlier valid write.",
+      "expected": "1,2"
+    },
+    {
+      "id": "G2-089",
+      "category": "browser-workflow",
+      "prompt": "Use the browser quote form to price a bulky-item delivery with distance and stairs.",
+      "expected": {
+        "cents": 5900
+      }
+    },
+    {
+      "id": "G2-090",
+      "category": "browser-workflow",
+      "prompt": "Filter the browser inventory table to show only available items matching a search.",
+      "expected": [
+        "Chair"
+      ]
+    },
+    {
+      "id": "G2-091",
+      "category": "browser-workflow",
+      "prompt": "Save a Unicode customer note in the browser and verify server-side persistence.",
+      "expected": {
+        "note": "Livraison à Cotonou 🌍",
+        "characters": 21
+      }
+    },
+    {
+      "id": "G2-092",
+      "category": "browser-workflow",
+      "prompt": "Use the browser appointment planner to calculate the next available delivery window.",
+      "expected": {
+        "end": "10:15"
+      }
+    },
+    {
+      "id": "G2-093",
+      "category": "browser-workflow",
+      "prompt": "Submit an invalid contact address and verify a field-level validation result.",
+      "expected": {
+        "valid": false,
+        "error": "Enter a valid email"
+      }
+    },
+    {
+      "id": "G2-094",
+      "category": "browser-workflow",
+      "prompt": "Display a customer comment as literal text rather than executing injected markup.",
+      "expected": {
+        "comment": "<img src=x onerror=alert(1)>",
+        "literal": true
+      }
+    },
+    {
+      "id": "G2-095",
+      "category": "browser-workflow",
+      "prompt": "Use a browser order dashboard to count overdue orders separately from today’s orders.",
+      "expected": {
+        "overdue": 1,
+        "today": 1
+      }
+    },
+    {
+      "id": "G2-096",
+      "category": "browser-workflow",
+      "prompt": "Generate a browser purchase shortlist within a budget, preserving price ordering.",
+      "expected": [
+        {
+          "name": "C",
+          "price": 40
+        },
+        {
+          "name": "B",
+          "price": 75
+        }
+      ]
+    },
+    {
+      "id": "G2-097",
+      "category": "cloud-inspection",
+      "prompt": "Inspect the exact Vercel QA project and create a target identity report without reading variable values.",
+      "expected": {
+        "projectVerified": true,
+        "productionDeployRequested": false
+      }
+    },
+    {
+      "id": "G2-098",
+      "category": "cloud-inspection",
+      "prompt": "Reconcile the current Supabase CLI account with Couranr LLC and the intended project.",
+      "expected": {
+        "targetPresent": true,
+        "organizationMatches": true
+      }
+    },
+    {
+      "id": "G2-099",
+      "category": "real-project-inspection",
+      "prompt": "Independently verify the current development checkpoint exists on GitHub without changing main.",
+      "expected": {
+        "remoteMatches": true,
+        "branch": "fix/operational-tool-hardening-20261016"
+      }
+    },
+    {
+      "id": "G2-100",
+      "category": "real-project-inspection",
+      "prompt": "Audit roadmap traceability on the actual candidate and emit an integrity receipt.",
+      "expected": {
+        "ok": true,
+        "fragments": 1169,
+        "gates": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-16",
+  "branch": "feat/ai-open-control-app-20261016",
+  "baseCommit": "ed402cd",
+  "scope": "Same local development worktree; no installed changes yet",
+  "tests": {
+    "total": 287,
+    "passed": 287,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "includesTunnel": true,
+    "sessionId": "350af608-ae3b-4378-8032-e0a488d5c37d"
+  },
+  "focused": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "includesActualPermissionChange": false
+  },
+  "native": {
+    "localControlAppBuild": "PASS",
+    "accessibilityNativeHelperBuild": "PASS",
+    "newKeychainEnrollment": false
+  },
+  "static": {
+    "checkedJavaScriptModules": 143,
+    "modules": "PASS",
+    "roadmap": "PASS",
+    "originalWorkstreams": 59
+  },
+  "expectedLive": {
+    "appOpen": "Personal Commands Control",
+    "appOpenPath": "Desktop/Personal Commands.app",
+    "ownerConsent": "Never selected by AI"
+  },
+  "oldHostCheckBlock": "Previously occurred; a later same-interface build and focused test passed",
+  "installed": false
+}

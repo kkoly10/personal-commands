@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-17T21:15:08.198865+00:00",
+  "installedSource": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+  "releaseTreeDigest": "719ec8b7b6acc07faa5aebeb295864e8e48fa207599d1ade0bc93a5262e14cac",
+  "releaseEntries": 1728,
+  "mode": "full",
+  "ownerTrustActive": true,
+  "killSwitchActive": false,
+  "safetyHoldActive": false,
+  "agentPid": 90986,
+  "connection": "Fresh ChatGPT-connected Personal Commands Mac health succeeded",
+  "fullControlPreferenceSha256": "219eef5f32ad3eb2e368266681ce32a8462ef164a0f36179b03bdb56be70513d",
+  "unitAndIntegration": {
+    "source": 441,
+    "cleanCandidate": 441,
+    "connectedManagedTerminal": 441,
+    "failed": 0,
+    "skipped": 0,
+    "standaloneFlagship": 5,
+    "nativeStopFixtures": 17,
+    "actualHumanStopResume": "OWNER_DEFERRED_NOT_EXECUTED",
+    "nativeHelperBuilt": true,
+    "nativeControlBuilt": true,
+    "roadmapFragments": 1169,
+    "roadmapStreams": 61,
+    "mcpTools": 110,
+    "releasePreflight": true,
+    "rollbackProtection": "Release transaction success/failure/rollback tests passed; actual rollout verified without needing rollback"
+  },
+  "installedControlUI": {
+    "pid": 93255,
+    "window": "Personal Commands \u2014 Control",
+    "fullEnabled": true,
+    "running": true,
+    "resumeDisabled": true,
+    "stopClicked": false
+  },
+  "liveCases": {
+    "safeCredentialGeneratorStageAndCommit": true,
+    "safeDisposableGitCommit": "2e07688",
+    "quotedInlineCredentialRefused": true,
+    "archiveMailAttachmentRefusedBeforeComposer": true,
+    "sanitizedWorkingCopyCannotHideCredentialInIndex": true,
+    "authorizationCookieAndHyphenCredentialOutputRedacted": true,
+    "exactChromePidResume": {
+      "source": "346a54d8807a0c154e47a767b23dcbfdf8cbeb78",
+      "fixturePid": 55769,
+      "originalPid": 46905,
+      "suspendedStateObserved": "Ts",
+      "resumedStateObserved": "Ss",
+      "independentBrowserInputClickAndServerReadback": true
+    },
+    "freshChromePageAccessibility": {
+      "source": "388470c93a5b84f79722a8afd9ca5e1225d0884a",
+      "fixturePid": 73686,
+      "firstSnapshotFoundWebAreaAndField": true,
+      "unicodeInputClickAndServerReadback": true,
+      "usesApplicationRoleReadOnly": true
+    },
+    "pidBoundMenu": {
+      "fixturePid": 73686,
+      "originalNameBasedSelectionPid": 46905,
+      "firstPatchSafeRefusal": "System Events evaluated PID result into name; frontmost check refused without clicking",
+      "finalPatch": "Preserve PID query reference and recheck PID/focus/window",
+      "reloadAcknowledged": true,
+      "independentReloadPostcondition": "QA field cleared and Ready text appeared on the same PID",
+      "testedSource": "9fe9ae8bd641b864d4c8a3f09bf775c8412a26e5",
+      "implementationUnchangedInFinalRelease": true
+    },
+    "facetimeStatus": {
+      "available": false,
+      "reason": "APP_NOT_RUNNING",
+      "outgoingCallAttempted": false
+    },
+    "safeMarkdownGeneratorStageAndCommit": {
+      "source": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+      "passed": true,
+      "commit": "c7f2139"
+    }
+  },
+  "cleanup": {
+    "localPostgresFixtureStopped": true,
+    "localDatabaseTaskSchemasRemaining": 0,
+    "browserFixtureServerStopped": true,
+    "ownChromeProfilesQuitViaExactPidMenu": true,
+    "ownChromePidsAbsent": [
+      55769,
+      73686
+    ],
+    "originalUserChromePidPreserved": 46905,
+    "safeMailDraftDiscarded": true,
+    "mailSent": false,
+    "disposableArtifactsRetainedPrivately": true,
+    "unrelatedMailEvidenceUnchanged": true,
+    "supabaseQaSchemaAndRole": "RETAINED_PENDING_KEYCHAIN_HANDOFF",
+    "qaRows": 0,
+    "migrationHistoryCount": 541,
+    "anonSchemaUsage": false,
+    "authenticatedSchemaUsage": false,
+    "otherReadableTables": 0,
+    "productionBusinessRowsChanged": false,
+    "newBillableResourcesCreated": false,
+    "vercelDeploymentCreated": false
+  },
+  "blockers": [
+    "Owner away from Mac; SecurityAgent computer-use access was denied. Dedicated test credential Keychain permission requires local owner action.",
+    "App-native Supabase TLS/CRUD/browser acceptance unproved; no password was entered by automation and no alternate authentication route used.",
+    "Earlier explicit no-Vercel-deployment instruction still applies; concrete preview must be approved after local hosted app acceptance.",
+    "Physical phone/cellular, real reboot/login, actual provider outage, true Chrome crash/tab restore and prolonged daily-use soak remain unqualified."
+  ],
+  "benchmark": {
+    "source": "69f9711fd84c923f2be846ea06dd9de46ff972b4",
+    "distinctControlledTasks": 100,
+    "firstAttemptPasses": 99,
+    "eventualPasses": 100,
+    "attempts": 101,
+    "isLongitudinalSoak": false
+  },
+  "localMcpToolsListed": 110,
+  "clientToolBindingsListed": 110,
+  "hostedCliSyntheticCRUD": {
+    "passed": true,
+    "qaRowsAfter": 0,
+    "migrationCountAfter": 541
+  },
+  "finalOutputCanaryEvidence": "docs/evidence/2026-10-17/g2-final-output-canary-scan.json",
+  "managedProcessesStillRunningAtFinalCheck": 0
+}

@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-16",
+  "review": "Serial adversarial checks against Personal Commands Mac command QA",
+  "sourceParent": "344d07872e3b20d772124397015bf6b086b68416",
+  "passes": [
+    {
+      "index": 1,
+      "name": "Native macOS process command reliability",
+      "challenger": "A suspended Apple Events helper can ignore a normal quit; a naive timeout that only sends SIGTERM can leave a command hanging indefinitely, and unlimited output can exhaust an 8 GB Mac.",
+      "outcome": "Replaced previous mac.mjs process runner with a shared bounded native command executor that sends TERM, then KILL if needed, limits output, distinguishes timeout/output/exit failures, and handles an early stdin EPIPE. Existing Full Control settings unchanged.",
+      "implementation": [
+        "agent/src/tools/mac-exec.mjs",
+        "agent/src/tools/mac.mjs"
+      ],
+      "acceptance": "Five added mac-exec-reliability tests passed, covering ignored TERM, output limits, nonzero exit and stdin race.",
+      "residual": "No physical process can be guaranteed stoppable during uninterruptible kernel activity. Runtime post-rollout still needed."
+    },
+    {
+      "index": 2,
+      "name": "Evidence quality, tool discoverability and false-success assessment",
+      "challenger": "Counting 69/70 as task success was wrong; stored evidence contains newer files, aliases for the same process tool, and agent.capabilities metadata rather than an operational command.",
+      "outcome": "Re-read every qa-tool evidence file, normalized aliases, retained the old Chrome modal UI error, separated metadata from operational tools, marked response-only evidence distinctly and updated structured roadmap statistics.",
+      "implementation": [
+        "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
+        "docs/ROADMAP-STATUS.json"
+      ],
+      "acceptance": "20 evidence files, 104 tool calls, 98 positive responses, 71 distinct operational tools with a positive response plus 1 metadata; four callable tool gaps, one unmet FaceTime precondition and one historical Chrome-modal focus error.",
+      "residual": "A positive tool response does not qualify a complete end-to-end task. Real 100-task benchmark remains open."
+    },
+    {
+      "index": 3,
+      "name": "Regression, release and external publication",
+      "challenger": "A passed unit suite does not establish installed Mac ability, persistent Full authority, preservation of a rollback or a matching remote Git commit.",
+      "outcome": "Source checked and all 330 tests passed; candidate staged, isolated preflight and prior rollback verified; installed release 8327d314314b0531f8b57febb7c0666b0d097cb2 healthy with Full Control preserved, live app/Chrome/filesystem/Git smoke passed, and exact remote development branch SHA matched.",
+      "implementation": [
+        "agent/scripts/stage-local-release.mjs",
+        "agent/scripts/release-preflight.mjs",
+        "agent/scripts/rollout-local-release.mjs"
+      ],
+      "acceptance": "VERIFIED: versioned rollout journal, live installed 8327d31, Full consent preserved, normal Calculator quit, installed native command timeout reproducer, remote SHA identical. See docs/evidence/2026-10-16/serial-final-live-verification.json",
+      "residual": "Four plugin client-discovery gaps remain (Refresh tools requested, not yet seen in current chat), browser crash/tab continuity and real 100+ distinct task target remain OPEN."
+    }
+  ],
+  "preservation": {
+    "otherWorktreesTouched": false,
+    "productionSaasChanged": false,
+    "privateTunnelMadePublic": false,
+    "newApprovalFeaturesAdded": false,
+    "blockedAuthBypassed": false
+  },
+  "latestInstalledRelease": "8327d314314b0531f8b57febb7c0666b0d097cb2",
+  "latestLiveEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json"
+}

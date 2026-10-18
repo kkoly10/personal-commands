@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const source=path.join(repo,'brand/assets/png');
+const target=path.join(repo,'plugins/personal-commands/assets');
+await fs.mkdir(target,{recursive:true});
+const names=['logo.png','logo-dark.png','composer-icon.png','composer-icon-dark.png'];
+for(const name of names)await fs.copyFile(path.join(source,name),path.join(target,name));
+console.log(JSON.stringify({copied:names.length,folder:'plugins/personal-commands/assets'}));

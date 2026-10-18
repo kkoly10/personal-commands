@@ -1,0 +1,445 @@
+{
+  "at": "2026-10-18T01:40:24.275Z",
+  "status": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_G2_OPEN",
+  "sourceBaseline": "ab3bbd47e82f40545ea9b098151f4d21f74644e9",
+  "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+  "installedTreeDigest": "18bef4c120165cf7de4fdb31fe8b3c85ab0c4800f95e82a9f1af7cee97ad88c4",
+  "authorization": {
+    "realChatGptTrial": "Explicitly authorized by owner",
+    "macRestart": "Not performed because owner confirmed away from Mac",
+    "cellular": "Awaiting explicit Wi-Fi-off condition"
+  },
+  "realChatGpt": {
+    "observedVia": "Chrome ChatGPT website, Computer Use accessibility state",
+    "firstTrial": {
+      "health": true,
+      "inputRead": true,
+      "actualNodeExitCode": 0,
+      "actualNodeSum": 42,
+      "resultWritten": true,
+      "independentReadback": true,
+      "resultDigest": "3abf2204a42e20b78106277a2579f71eab6d3676cc8d5f6f32499a4e9016fdbd",
+      "result": {
+        "trial": "g2-chatgpt-real-session-20261017-a",
+        "nonce": "market-river-42",
+        "calculatedSum": 42,
+        "sourceCommit": "c5928eb17540a58cd73ee80cdeed2e7610a427fe"
+      },
+      "reportedChecks": 5,
+      "reportedFailures": 0
+    },
+    "secondTrial": {
+      "healthTimestamp": "2026-10-18T01:38:03.074Z",
+      "healthPid": 56905,
+      "fileRead": true,
+      "connectionErrorObserved": false,
+      "timeoutObserved": false,
+      "retryPerformed": false,
+      "uiVerdict": "Read-only calls pass; ChatGPT alone cannot establish interruption/recovery"
+    },
+    "identityLimitation": "Actual ChatGPT session verified, but connector shares legacy-mcp principal with Codex; not distinct authenticated ChatGPT/Claude concurrency proof"
+  },
+  "auditCorroboration": [
+    {
+      "ts": "2026-10-18T01:35:40.976Z",
+      "tool": "system.health",
+      "clientId": "legacy-mcp",
+      "actorKind": "ai",
+      "ok": true,
+      "durationMs": 3,
+      "operationId": null,
+      "contentDigest": null
+    },
+    {
+      "ts": "2026-10-18T01:35:44.894Z",
+      "tool": "filesystem.read",
+      "clientId": "legacy-mcp",
+      "actorKind": "ai",
+      "ok": true,
+      "durationMs": 6,
+      "operationId": null,
+      "contentDigest": null
+    },
+    {
+      "ts": "2026-10-18T01:35:57.755Z",
+      "tool": "terminal.exec",
+      "clientId": "legacy-mcp",
+      "actorKind": "ai",
+      "ok": true,
+      "durationMs": 165,
+      "operationId": null,
+      "contentDigest": null
+    },
+    {
+      "ts": "2026-10-18T01:36:04.357Z",
+      "tool": "filesystem.write",
+      "clientId": "legacy-mcp",
+      "actorKind": "ai",
+      "ok": true,
+      "durationMs": 62,
+      "operationId": "g2-real-chatgpt-result-20261017-a",
+      "contentDigest": "3abf2204a42e20b78106277a2579f71eab6d3676cc8d5f6f32499a4e9016fdbd"
+    },
+    {
+      "ts": "2026-10-18T01:36:10.076Z",
+      "tool": "filesystem.read",
+      "clientId": "legacy-mcp",
+      "actorKind": "ai",
+      "ok": true,
+      "durationMs": 3,
+      "operationId": null,
+      "contentDigest": null
+    },
+    {
+      "ts": "2026-10-18T01:36:34.533Z",
+      "tool": "filesystem.read",
+      "clientId": "legacy-mcp",
+      "actorKind": "ai",
+      "ok": true,
+      "durationMs": 3,
+      "operationId": null,
+      "contentDigest": null
+    },
+    {
+      "ts": "2026-10-18T01:37:31.790Z",
+      "tool": "system.health",
+      "clientId": "legacy-mcp",
+      "actorKind": "ai",
+      "ok": true,
+      "durationMs": 1,
+      "operationId": null,
+      "contentDigest": null
+    },
+    {
+      "ts": "2026-10-18T01:37:38.032Z",
+      "tool": "system.health",
+      "clientId": "legacy-mcp",
+      "actorKind": "ai",
+      "ok": true,
+      "durationMs": 1,
+      "operationId": null,
+      "contentDigest": null
+    },
+    {
+      "ts": "2026-10-18T01:37:38.088Z",
+      "tool": "system.health",
+      "clientId": "legacy-mcp",
+      "actorKind": "ai",
+      "ok": true,
+      "durationMs": 7,
+      "operationId": null,
+      "contentDigest": null
+    },
+    {
+      "ts": "2026-10-18T01:38:03.075Z",
+      "tool": "system.health",
+      "clientId": "legacy-mcp",
+      "actorKind": "ai",
+      "ok": true,
+      "durationMs": 2,
+      "operationId": null,
+      "contentDigest": null
+    },
+    {
+      "ts": "2026-10-18T01:38:03.117Z",
+      "tool": "system.health",
+      "clientId": "legacy-mcp",
+      "actorKind": "ai",
+      "ok": true,
+      "durationMs": 2,
+      "operationId": null,
+      "contentDigest": null
+    },
+    {
+      "ts": "2026-10-18T01:38:06.401Z",
+      "tool": "filesystem.read",
+      "clientId": "legacy-mcp",
+      "actorKind": "ai",
+      "ok": true,
+      "durationMs": 3,
+      "operationId": null,
+      "contentDigest": null
+    }
+  ],
+  "responseLoss": {
+    "at": "2026-10-18T01:37:31.359Z",
+    "scope": "Actual installed MCP, loopback response-loss fixture; not a provider-wide outage",
+    "checks": {
+      "connectionLostAfterUpstreamResponse": true,
+      "effectCommittedBeforeRetry": true,
+      "sameOperationReplayReturned": true,
+      "noDuplicateAppend": true,
+      "changedPayloadDenied": true,
+      "conflictDidNotMutate": true,
+      "discoveryStill115": true,
+      "fullControlAndNoStopPreserved": true
+    },
+    "firstClientFailure": "TypeError",
+    "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+    "effectDigest": "8c2fea8a6e9740f9334012a080f48d866575fd612f9c2e8c2d974f36fa8e7f06",
+    "proxyRequests": 3,
+    "pass": true
+  },
+  "tunnelStall": {
+    "at": "2026-10-18T01:37:37.951Z",
+    "scope": "Bounded SIGSTOP/SIGCONT of existing tunnel process; actual local runtime failure, not a provider-wide outage",
+    "checks": {
+      "localAgentRemainsHealthy": true,
+      "tunnelHealthTimesOutDuringStall": true,
+      "exactOriginalProcessResumed": true,
+      "readinessRecovered": true,
+      "agentAndFullControlPreserved": true
+    },
+    "pid": 43416,
+    "agentPid": 56905,
+    "startedAt": "2026-10-18T01:37:38.040Z",
+    "stoppedAt": "2026-10-18T01:37:38.041Z",
+    "resumedAt": "2026-10-18T01:38:03.052Z",
+    "components": {
+      "cloudflared": {
+        "status": "disabled"
+      },
+      "control-plane": {
+        "status": "ok"
+      },
+      "dispatcher": {
+        "status": "ok"
+      },
+      "harpoon": {
+        "status": "ok"
+      },
+      "mcp": {
+        "status": "unknown"
+      },
+      "oauth": {
+        "status": "ok"
+      },
+      "proxy": {
+        "status": "disabled"
+      },
+      "queue": {
+        "status": "ok"
+      },
+      "response-delivery": {
+        "status": "ok"
+      }
+    },
+    "pass": true,
+    "completedAt": "2026-10-18T01:38:03.119Z"
+  },
+  "harnessFailure": {
+    "initialManagedObserverSession": "ea9c3126-cf49-4421-9bc7-c786813e2ca7",
+    "result": "Nested MCP observer waited on its own managed cwd lease; intentionally terminated with SIGTERM after about 8 seconds. Re-run as independent host observer passed.",
+    "noFirstAttemptSuccessClaim": true
+  },
+  "verification": {
+    "unitIntegration": {
+      "sessionId": "679c75e7-4609-4c11-bf91-446960259837",
+      "startedAt": "2026-10-18T01:39:20.824Z",
+      "endedAt": "2026-10-18T01:39:28.070Z",
+      "exitCode": 0,
+      "passed": 484,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "syntax": {
+      "modules": 204,
+      "exactPins": true
+    },
+    "nativeStop": {
+      "isolatedChecks": 17,
+      "swiftCompiled": true,
+      "liveStopClicked": false
+    },
+    "readinessOnly": {
+      "at": "2026-10-18T01:38:51.643Z",
+      "baselineBootSession": "9508A44D-5568-4A00-8A6C-5C6E7D526C58",
+      "checks": {
+        "fullControlPreferenceUnchanged": true,
+        "health": true,
+        "fullControl": true,
+        "noStopOrAbnormalHold": true,
+        "discovery": true,
+        "com.komlan.computer-agent": true,
+        "com.personalcommands.openai-tunnel": true,
+        "tunnelReady": true
+      },
+      "bootSession": "9508A44D-5568-4A00-8A6C-5C6E7D526C58",
+      "actualNewBoot": false,
+      "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+      "toolCount": 115,
+      "status": "PREPARED_ONLY_NOT_REBOOT_ACCEPTANCE"
+    },
+    "sameBootGuard": {
+      "normalPostbootInvocationExitCode": 1,
+      "reason": "A real reboot/login has not occurred; process restart is insufficient",
+      "postbootEffectsAttempted": false
+    },
+    "finalTunnelDoctor": {
+      "at": "2026-10-18T01:42:49.950Z",
+      "exitCode": 0,
+      "checks": [
+        {
+          "name": "config_source",
+          "status": "PASS"
+        },
+        {
+          "name": "profile_load",
+          "status": "PASS"
+        },
+        {
+          "name": "tunnel_id",
+          "status": "PASS"
+        },
+        {
+          "name": "control_plane_api_key",
+          "status": "PASS"
+        },
+        {
+          "name": "tunnels_management_url",
+          "status": "PASS"
+        },
+        {
+          "name": "runtime_api_keys_url",
+          "status": "PASS"
+        },
+        {
+          "name": "admin_api_keys_url",
+          "status": "PASS"
+        },
+        {
+          "name": "chatgpt_connector_settings_url",
+          "status": "PASS"
+        },
+        {
+          "name": "mcp_target",
+          "status": "PASS"
+        },
+        {
+          "name": "mcp_server_reachable",
+          "status": "PASS"
+        },
+        {
+          "name": "oauth_metadata",
+          "status": "PASS"
+        },
+        {
+          "name": "health_listener",
+          "status": "PASS"
+        },
+        {
+          "name": "ui",
+          "status": "PASS"
+        },
+        {
+          "name": "codex_plugin",
+          "status": "PASS"
+        }
+      ],
+      "rawOutputStored": false
+    },
+    "roadmap": {
+      "ok": true,
+      "workstreams": 61,
+      "gates": 8,
+      "preservedFragments": 1169,
+      "mcpTools": 115,
+      "workflowTemplates": 2
+    }
+  },
+  "currentHealth": {
+    "ok": true,
+    "timestamp": "2026-10-18T01:40:24.258Z",
+    "killSwitchActive": false,
+    "ownerEmergencyStopActive": false,
+    "safetyHoldActive": false,
+    "killSwitch": {
+      "active": false,
+      "ownerEmergencyStopActive": false,
+      "safetyHoldActive": false,
+      "reason": "MARKER_ABSENT"
+    },
+    "processSessions": 36,
+    "mode": "full",
+    "configuredMode": "developer",
+    "policyProfile": "personal_trusted_owner",
+    "ownerTrustActive": true,
+    "authorizationBasis": "local_user_consent",
+    "release": {
+      "sourceCommit": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+      "treeDigest": "18bef4c120165cf7de4fdb31fe8b3c85ab0c4800f95e82a9f1af7cee97ad88c4",
+      "createdAt": "2026-10-18T01:00:30.775Z"
+    },
+    "processId": 56905
+  },
+  "changes": {
+    "runtimeSourceChanged": false,
+    "reinstallationNeeded": false
+  },
+  "remaining": {
+    "actualRebootLogin": "Owner physical presence required; FileVault on",
+    "phoneCellular": "Owner condition confirmation pending",
+    "humanStopResume": "Still owner-deferred; not automated",
+    "providerWideOutage": "Not induced or claimed; local process stall and dropped-response fixtures are narrower evidence",
+    "fs6WriteOnlyProjectSecretRuntime": "Not qualified; accepted deployment-config digest proof retained",
+    "fs8Classifier": "Known benign quoted-heredoc false positive remains scoped open",
+    "g3ClaudeAndHumanPrivate": "Separate actual authenticated Claude and physical Personal routines acceptance remain open",
+    "g5Soak": "Open; no new benchmark task count"
+  },
+  "cleanup": {
+    "pending": false,
+    "responseLossFixture": "Moved to macOS Trash through installed filesystem.trash",
+    "proxyClosed": true,
+    "watchdogExited": true,
+    "managedQaProcessesRunning": 0,
+    "ownedChatGptTabClosed": true,
+    "smallTrialInputAndResult": "Retained intentionally with audit receipt and private conversation URL",
+    "privateCheckpointAndObserverEvidence": "Retained intentionally",
+    "unrelatedMailEvidenceUnchanged": true
+  },
+  "installedUi": {
+    "pid": 60886,
+    "window": "Personal Commands — Control",
+    "elements": [
+      {
+        "name": "Full Control is enabled.",
+        "enabled": true,
+        "role": "AXStaticText"
+      },
+      {
+        "name": "Running — no local emergency stop or abnormal safety hold.",
+        "enabled": true,
+        "role": "AXStaticText"
+      },
+      {
+        "name": "Stop AI, automation and remote tools",
+        "enabled": true,
+        "role": "AXButton"
+      },
+      {
+        "name": "Resume tools…",
+        "enabled": false,
+        "role": "AXButton"
+      },
+      {
+        "name": "Personal routines… (no AI required)",
+        "enabled": true,
+        "role": "AXButton"
+      }
+    ],
+    "exactBinaryPathVerified": "Library/Application Support/PersonalCommandsReleases/releases/c5928eb17540a58cd73ee80cdeed2e7610a427fe/bin/Personal Commands Control.app/Contents/MacOS/PersonalCommandsControl",
+    "ownerControlsClicked": false
+  },
+  "callerError": {
+    "initialAppOpen": "Caller incorrectly supplied native/ instead of bin/ for the installed Control bundle; app.open correctly returned file-not-found. Retried only after reading the actual installed path; native UI then verified.",
+    "productDefect": false
+  },
+  "fullControlHash": "219eef5f32ad3eb2e368266681ce32a8462ef164a0f36179b03bdb56be70513d",
+  "observerDigests": {
+    "mcp-response-loss.mjs": "9cafe9581fbeb8fbb80fd0371b5a47ade4343e9a095ce5acad387eccafca55df",
+    "tunnel-stall.mjs": "2e82174faa9a54074215875306d47976f3e83203f2c2efa484fe871dfa11937d",
+    "postboot.mjs": "b2638211cabb7afa721fd5a4516e62bcb54a6b148328c785bf67e2b135a366e4",
+    "CONTINUE_AFTER_LOGIN.md": "e823db526d3c62642ce5bea7c991cb599754e3e3d32b88014e9f07c332d75048"
+  }
+}

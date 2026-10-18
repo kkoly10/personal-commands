@@ -1,0 +1,887 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-10-16",
+  "sourceCommit": "a9c597c207c94f5ae5a2a575b809fe979f64127f",
+  "priorReviewScope": "Roadmap preservation, source status, independent baseline tests and selected safety/recovery probes; not an exhaustive full-roadmap architectural sign-off.",
+  "verdict": "Reusable core and a viable evolutionary path; substantial shared foundation work remains. No blanket claim that current code already supports the entire roadmap or guarantees no future refactoring.",
+  "contracts": [
+    {
+      "id": "C1",
+      "name": "Validated actor-aware action boundary",
+      "state": "REFACTOR_EXISTING_BOUNDARY",
+      "when": "Before additional human/PWA/scheduler adapters",
+      "reuse": "AgentRuntime.call, registry schemas, MCP adapter and deterministic input templates",
+      "gap": "The runtime does not share registry schema validation with non-MCP callers; clientId is diagnostics metadata rather than a verified actor context.",
+      "minimum": "Core validates capability schema. Trusted adapters attach actor kind, verified owner/device/client identity, task/request/operation IDs and cancellation. Authentication is never inferred from caller-supplied tool fields.",
+      "prove": "Same invalid request rejected via MCP, direct authenticated human and deterministic adapter; human access in Private Human is distinct from AI/automation."
+    },
+    {
+      "id": "C2",
+      "name": "One authoritative device runtime and lifecycle supervisor",
+      "state": "REFACTOR_RUNTIME_OWNERSHIP",
+      "when": "Before multiple production entrypoints run concurrently",
+      "reuse": "Current local HTTP service, factory and resource arbiter",
+      "gap": "The factory singleton is per Node process. HTTP and stdio entrypoints can own different runtime objects; resource locks are not shared across them.",
+      "minimum": "One daemon owns device state, policy and job/resource managers. Other transports proxy to it over authenticated local IPC/HTTP. A second owner instance cannot silently act on the same device.",
+      "prove": "Two actual adapters contend for the same foreground lease; one service restart/revoke does not lose privacy or permit duplicate background effects."
+    },
+    {
+      "id": "C3",
+      "name": "Unified policy, owner authority and privacy state",
+      "state": "CONSOLIDATE_PARTIAL_IMPLEMENTATIONS",
+      "when": "Before new Trusted Owner activation",
+      "reuse": "Existing policy checks, owner ActionManifest/ProfilePolicyGate and RemoteSessionManager",
+      "gap": "Separate owner/multi-client runtimes, duplicate command classification, local and remote privacy paths and unconnected exceptional approvals.",
+      "minimum": "One canonical target/action interpretation; one privacy generation independent of transport TTL; standing personal permission and exceptional approval evaluated against verified local owner authority.",
+      "prove": "Fix original F01/F02/F03/F05/F08/F09 and rerun positive no-prompt owner cases. No commercial approval matrix imposed on personal operation."
+    },
+    {
+      "id": "C4",
+      "name": "Durable tasks, resource leases, effect receipts and events",
+      "state": "EXTEND_AND_CONSOLIDATE_STATE",
+      "when": "Minimum lease safety before concurrency; durable layer before autonomous resumable jobs",
+      "reuse": "ResourceArbiter, ProcessManager, persisted download records, IdempotencyStore, audit history, deterministic templates",
+      "gap": "Per-call locks, in-memory process ownership, specialized storage and TTL-based idempotency do not form a durable task engine.",
+      "minimum": "Task/step state, verified action snapshots, task/process-lifetime lease ownership, stable idempotency scopes, external-effect receipts and uncertainty reconciliation. Persist privacy/revocation; require migrations and safe recovery.",
+      "prove": "Crash during an external action yields completed, failed-before-effect or uncertain, never an automatic duplicate. Form-fill/submit cannot interleave another target change. Events support PWA progress without retaining secret payloads."
+    },
+    {
+      "id": "C5",
+      "name": "Capability providers and effect/secret execution boundary",
+      "state": "INTRODUCE_REPLACEABLE_EXECUTION_INTERFACES",
+      "when": "Small interface now; Guarded implementation only in commercial phase",
+      "reuse": "Existing tool factories, semantic native bridge, process/download primitives and owner target registry",
+      "gap": "Several tools directly spawn native/host processes; replacing ProcessManager alone would not contain every effect. Provider target and secret output handling is incomplete.",
+      "minimum": "Small provider contracts for host commands, native UI/input, cloud changes and credential brokerage. Personal backend retains broad owner-authorized access. Later guarded backend mediates protected effects and egress.",
+      "prove": "Canonical target matches the executed project/account; known secret-bearing paths are brokered. A backend contract test demonstrates substitutability without pretending unrestricted host code is sandboxed."
+    },
+    {
+      "id": "C6",
+      "name": "Versioned client protocol plus separate command and media paths",
+      "state": "BUILD_MISSING_ADAPTERS_NOT_A_CORE_REWRITE",
+      "when": "Before viewer/PWA/native client depends on public payloads",
+      "reuse": "MCP wrapper, draft shared input/session schemas, Swift display/single-frame prototype",
+      "gap": "No viewer/cloud application code; internal session shape does not directly match shared wire schema. No continuous media or native remote-input service exists.",
+      "minimum": "Explicit serialize/validate protocol adapters, capability discovery/version negotiation, authorized task events, reconnect/resume. Continuous FrameSource and frame transport are separate from low-volume commands and input leases.",
+      "prove": "Session model maps through a versioned serializer; unknown versions reject cleanly. Slow media consumers cannot block stop/input. No default frame storage or AI requirement."
+    },
+    {
+      "id": "C7",
+      "name": "Platform, installation, update and recovery contracts",
+      "state": "EXTEND_PLATFORM_AND_RELEASE_BOUNDARIES",
+      "when": "Safe local release/rollback before rollout; Windows implementation later",
+      "reuse": "Mac tool factories, Accessibility helper, build records, health and LaunchAgent installation",
+      "gap": "OS-specific commands sit in concrete implementations; copying a tree in place is not an atomic versioned release/rollback system; data migration/compatibility contracts are absent.",
+      "minimum": "Keep current Mac implementations behind meaningful capability/provider boundaries, report unsupported features explicitly. Version runtime/helper/protocol/state and install to staged releases with health-gated switch and tested rollback.",
+      "prove": "Failed update restores a working release without discarding privacy, approvals or uncertain jobs. Windows later supplies OS-specific providers; it is new platform work, not automatic portability."
+    },
+    {
+      "id": "C8",
+      "name": "Evidence qualification and conditional commercial control plane",
+      "state": "PRESERVE_GATES_AND_ADD_LATER",
+      "when": "Personal benchmark now; commercial organization/billing only after utility",
+      "reuse": "Test fixtures, source evidence, roadmap tracking and intended thin-cloud separation",
+      "gap": "Passing unit suites are not real client/recovery qualification. Commercial cloud/device/organization data and enforceable isolation are not implemented.",
+      "minimum": "Tie claims to a candidate SHA and live benchmark. Preserve stable owner/device identities and authenticated resource ownership in local contracts; later add device enrollment, cloud presence/signaling, organization policy and commercial services outside the Mac executor.",
+      "prove": "At least 100 supported real tasks, explicit handoff/false-block/error reporting, restart/reboot and no-AI cases. External review and containment acceptance before commercial security claims."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "BASE-01",
+      "title": "Unified release-candidate integration",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "GOV-01",
+      "title": "Roadmap/source/evidence governance",
+      "currentImplementation": "IMPLEMENTED",
+      "contracts": [
+        "C8"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "CONN-01",
+      "title": "Connection diagnosis and automatic recovery",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C2",
+        "C4",
+        "C6",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "CONN-02",
+      "title": "Agent restart, reboot/login, idle and sleep/wake",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C2",
+        "C4",
+        "C6",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "CONN-03",
+      "title": "Independent transport fallback",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C2",
+        "C4",
+        "C6",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "AUTH-01",
+      "title": "Persistent low-friction Trusted Owner",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "AUTH-02",
+      "title": "Canonical action and executable classification",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "AUTH-03",
+      "title": "Standing permissions and low-friction policy precedence",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "AUTH-04",
+      "title": "Usable scoped approvals and target wiring",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "AUTH-05",
+      "title": "Complete outbound impact and data-egress manifest",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "AUTH-06",
+      "title": "Approval integrity and rollback/replay lifecycle",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "AUTH-07",
+      "title": "Native trust-root authenticity and update integrity",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C3",
+        "C5",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "PRIV-01",
+      "title": "Private Human survives expiry/disconnect until handback",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "PRIV-02",
+      "title": "Unified local/remote in-flight privacy barriers",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "PRIV-03",
+      "title": "Emergency stop and human takeover semantics",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "SEC-01",
+      "title": "Secret-safe model-visible output boundary",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C3",
+        "C5",
+        "C6"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "SEC-02",
+      "title": "Sensitive surface recognition without routine-app false positives",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C3",
+        "C5",
+        "C6"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "FS-0",
+      "title": "Connection gate",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C2",
+        "C6",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "FS-1",
+      "title": "Coding loop and real-project engineering",
+      "currentImplementation": "IMPLEMENTED",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "FS-2",
+      "title": "Terminal/process development capability",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "FS-3",
+      "title": "Git/GitHub including disposable remote push",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "FS-4",
+      "title": "Vercel development-only administration",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "FS-5",
+      "title": "Supabase account/scope and disposable project",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "FS-6",
+      "title": "Environment and secrets workflow",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "FS-7",
+      "title": "Semantic SaaS navigation and target verification",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "FS-8",
+      "title": "Failure diagnosis and recovery",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "FS-9",
+      "title": "Flagship multi-service workflow",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "MULTI-01",
+      "title": "Per-client authenticated principal and revocation",
+      "currentImplementation": "SCAFFOLD",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "MULTI-02",
+      "title": "Complete foreground resource conflict coverage",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "MULTI-03",
+      "title": "Task-wide leases and resource snapshots",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "MULTI-04",
+      "title": "Long-running job/process lifetime ownership",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "MULTI-05",
+      "title": "Actual two-client concurrent acceptance",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "JOBS-01",
+      "title": "Durable task journal and resumable work",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "JOBS-02",
+      "title": "Uncertain effects, journal corruption and safe retries",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "AUTO-01",
+      "title": "AI-independent deterministic email/download templates",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "AUTO-02",
+      "title": "Human command path independent of AI-private denial",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "AUTO-03",
+      "title": "Schedules, events, conditions and saved routines",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "AUTO-04",
+      "title": "PWA forms, history and no-AI action endpoint",
+      "currentImplementation": "SCAFFOLD",
+      "contracts": [
+        "C1",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "REMOTE-01",
+      "title": "Continuous FrameSource and display discovery",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "REMOTE-02",
+      "title": "Native input, coordinate mapping and cleanup",
+      "currentImplementation": "SCAFFOLD",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "REMOTE-03",
+      "title": "Encrypted viewer and one-time pairing",
+      "currentImplementation": "SCAFFOLD",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "REMOTE-04",
+      "title": "Human/AI collaboration and handback",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "REMOTE-05",
+      "title": "iPhone cellular, PWA usability and private file transfer",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "REMOTE-06",
+      "title": "Thin independent cloud control plane",
+      "currentImplementation": "SCAFFOLD",
+      "contracts": [
+        "C1",
+        "C2",
+        "C6",
+        "C8"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "PERSONAL-01",
+      "title": "Password brokerage and legitimate provider auth handoff",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "PERSONAL-02",
+      "title": "Owner remote phone approval and recovery",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C3",
+        "C6",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "PERSONAL-03",
+      "title": "Ordinary email and attachment verification",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "PERSONAL-04",
+      "title": "File/archive/download/app/Finder/settings utilities",
+      "currentImplementation": "IMPLEMENTED",
+      "contracts": [
+        "C1",
+        "C3",
+        "C5",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "PERSONAL-05",
+      "title": "Remaining integrations: calendar, research, docs and account context",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "PERSONAL-06",
+      "title": "FaceTime, Messages and media convenience backlog",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C5",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "PERSONAL-07",
+      "title": "Optional local TOTP broker",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "DIAG-01",
+      "title": "Permission, helper, mode, account and updater diagnostics",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C2",
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "QA-01",
+      "title": "100+ task personal qualification and reliability soak",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C8"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "COMM-01",
+      "title": "Guarded executor and external-effect mediation",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C3",
+        "C5",
+        "C8"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "COMM-02",
+      "title": "Installer/updater, enrollment and device recovery",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C3",
+        "C7",
+        "C8"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "COMM-03",
+      "title": "Organization administration, commercial policy and self-hosting",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C3",
+        "C6",
+        "C8"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "COMM-04",
+      "title": "Billing, marketing, paid pilot and external review",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C3",
+        "C6",
+        "C8"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "EXP-01",
+      "title": "Windows agent",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "EXP-02",
+      "title": "Optional native iOS/iPadOS client and local AI",
+      "currentImplementation": "UNBUILT",
+      "contracts": [
+        "C1",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "assessment": "Architectural dependency mapping; not an implementation or live pass."
+    },
+    {
+      "id": "QA-02",
+      "title": "Full inventory live command acceptance and independent postconditions",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C8"
+      ],
+      "assessment": "New owner-priority command-quality workstream; observed tests and failures captured in docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md. Not a fully complete capability."
+    },
+    {
+      "id": "QA-03",
+      "title": "Chrome crash/window/tab-session recovery and no silent data loss",
+      "currentImplementation": "PARTIAL",
+      "contracts": [
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "assessment": "New owner-priority command-quality workstream; observed tests and failures captured in docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md. Not a fully complete capability."
+    }
+  ],
+  "observations": [
+    {
+      "id": "AF-01",
+      "type": "ARCHITECTURAL_INTEGRATION_GAP",
+      "title": "One authority per device is not enforced by the per-process factory",
+      "observed": {
+        "runtimeObjects": 2,
+        "sameStateDirectory": true,
+        "maxSimultaneousForegroundHandlers": 2,
+        "completed": 2,
+        "realUiActions": 0
+      },
+      "conclusion": "The per-runtime coordinator works within one instance, not across HTTP/stdio services or separately started runtimes. Use one device daemon or a shared authority before supporting multiple entrypoints concurrently.",
+      "sources": [
+        "agent/src/factory.mjs:5-12",
+        "agent/apps/mcp-http/src/index.mjs:9-18",
+        "agent/apps/mcp-stdio/src/index.mjs:1-6",
+        "agent/src/runtime.mjs:15-32"
+      ]
+    },
+    {
+      "id": "AF-02",
+      "type": "ARCHITECTURAL_INTEGRATION_GAP",
+      "title": "Input schema validation lives in the MCP adapter rather than the common service boundary",
+      "observed": {
+        "schemaRejected": true,
+        "directRuntimeAllowed": true,
+        "mockedHandlers": 1,
+        "realVolumeChanges": 0
+      },
+      "conclusion": "MCP validation is useful and must be retained; new human/PWA/scheduler adapters must share core validation rather than duplicate it or rely on transport-specific checks.",
+      "sources": [
+        "agent/src/mcp-server.mjs:24-36",
+        "agent/src/runtime.mjs:54-105",
+        "agent/src/registry.mjs:51"
+      ]
+    },
+    {
+      "id": "AF-03",
+      "type": "UNBUILT_PROTOCOL_ADAPTER",
+      "title": "Shared wire schema and internal session object need an explicit adapter",
+      "observed": {
+        "internalObjectDirectlyConforms": false,
+        "missingRequiredFields": [
+          "protocol_version",
+          "session_id",
+          "control_owner",
+          "lease_epoch",
+          "created_at",
+          "expires_at"
+        ],
+        "sessionSecretsPrinted": false
+      },
+      "conclusion": "This does not prove a shipped viewer is broken: no viewer is shipped. Add a versioned serializer/validator and contract tests before a PWA or another native client depends on the schema.",
+      "sources": [
+        "shared/protocol/session.schema.json:6-36",
+        "agent/src/remote/session-manager.mjs"
+      ]
+    }
+  ],
+  "verification": {
+    "workstreams": 61,
+    "unmapped": [],
+    "sourceInspection": true,
+    "mockedCompatibilityProbes": 3,
+    "liveRuntimeOrSettingsChanged": false
+  },
+  "latestCommandReconciliation": "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+  "installedMacSourceAtCommandReconciliation": "fd76e9da99d2917824cbacb90773b9110c2b7471"
+}

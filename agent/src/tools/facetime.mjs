@@ -23,8 +23,38 @@ export function createFaceTimeTools(config, injected={}) {
  };
  let pending=null;
  async function inspect(){return adapter.inspect();}
- async function settle(check){for(let i=0;i<30;i++){const s=await inspect();if(check(s))return s;await new Promise(r=>setTimeout(r,100));}throw new AgentError('FaceTime did not expose the expected compose state.','CONTROL_MISSING');}
- async function status(){try{const s=await inspect();return{available:true,window:s.window,controls:s.elements.filter(e=>e.role==='AXButton'&&['New','FaceTime','Accept','Answer','Decline','End','End Call','Leave','Cancel'].includes(e.name||e.description)).map(e=>({name:e.name||e.description,enabled:e.enabled})),prepared:Boolean(pending&&Date.now()-pending.at<120000)};}catch(e){if(e.code==='APP_NOT_RUNNING')return{available:false,reason:e.code};throw e;}}
+ async function settle(check){
+  for(let i=0;i<30;i++){
+   try{
+    const state=await inspect();
+    if(check(state))return state;
+   }catch(error){
+    // Missing AX window immediately after launch is a transient readiness
+    // state, not a reason to abort a prepared (not yet placed) call.
+    if(!['WINDOW_MISSING','APP_NOT_RUNNING'].includes(error?.code))throw error;
+   }
+   await new Promise(r=>setTimeout(r,100));
+  }
+  throw new AgentError('FaceTime did not expose the expected compose state.','CONTROL_MISSING');
+ }
+ async function status(){
+  try{
+   const state=await inspect();
+   const verifiedPrepared=Boolean(pending&&Date.now()-pending.at<120000&&recipientMatches(state,pending.target));
+   // A person can press Cancel in the native UI outside this tool. That
+   // invalidates the pending call; do not claim it is still prepared.
+   if(!verifiedPrepared)pending=null;
+   return {available:true,window:state.window,
+    controls:state.elements.filter(e=>e.role==='AXButton'&&['New','FaceTime','Accept','Answer','Decline','End','End Call','Leave','Cancel'].includes(e.name||e.description)).map(e=>({name:e.name||e.description,enabled:e.enabled})),
+    prepared:verifiedPrepared};
+  }catch(error){
+   if(['APP_NOT_RUNNING','WINDOW_MISSING'].includes(error?.code)){
+    pending=null;
+    return {available:false,reason:error.code,prepared:false};
+   }
+   throw error;
+  }
+ }
  async function prepareCall({target}) {
   const normalized=normalizeTarget(target);pending=null;
   await adapter.focus();let s=await settle(s=>s.elements.some(e=>e.role==='AXTextField'||e.role==='AXPopUpButton'||(e.role==='AXButton'&&(e.name||e.description)==='New')));

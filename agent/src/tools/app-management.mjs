@@ -1,27 +1,16 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import { spawn } from 'node:child_process';
+import {macExecFile} from './mac-exec.mjs';
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
 import { validateZip } from '../zip-validation.mjs';
 
-async function execFile(executable, args, { timeoutMs = 120000, allowFailure = false, noBrewAutoUpdate = false } = {}) {
-  return await new Promise((resolve, reject) => {
-    const env = noBrewAutoUpdate ? { ...process.env, HOMEBREW_NO_AUTO_UPDATE: '1' } : process.env;
-    const child = spawn(executable, args, { shell: false, stdio: ['ignore', 'pipe', 'pipe'], env });
-    let stdout = '', stderr = '';
-    const timer = setTimeout(() => child.kill('SIGTERM'), timeoutMs);
-    child.stdout.on('data', (d) => { stdout += d.toString(); });
-    child.stderr.on('data', (d) => { stderr += d.toString(); });
-    child.on('error', (e) => { clearTimeout(timer); reject(e); });
-    child.on('close', (code, signal) => {
-      clearTimeout(timer);
-      if (code === 0 || allowFailure) resolve({ stdout, stderr, code, signal });
-      else reject(new AgentError(stderr.trim() || `${executable} exited ${code}`, 'APP_COMMAND_FAILED', { executable, code, signal }));
-    });
-  });
+async function execFile(executable,args,{timeoutMs=120000,allowFailure=false,noBrewAutoUpdate=false}={}){
+  const env=noBrewAutoUpdate?{...process.env,HOMEBREW_NO_AUTO_UPDATE:'1'}:process.env;
+  return macExecFile(executable,args,{timeoutMs,allowFailure,env,maxOutputBytes:2*1024*1024});
 }
+
 
 async function exists(p) { try { await fs.access(p); return true; } catch { return false; } }
 async function findCommand(candidates) { for (const c of candidates) if (await exists(c)) return c; return null; }
@@ -31,9 +20,21 @@ async function assertAppReadablePath(input, config) {
   const permitted = ['/Applications', '/System/Applications', path.join(os.homedir(), 'Applications')];
   if (permitted.some((root) => absolute === root || absolute.startsWith(root + path.sep))) {
     if (!(await exists(absolute))) throw new AgentError(`Application path not found: ${absolute}`, 'PATH_NOT_FOUND');
-    return await fs.realpath(absolute);
+    const resolved=await fs.realpath(absolute);
+    if(!permitted.some(root=>resolved===root||resolved.startsWith(root+path.sep)))
+      throw new AgentError('Application path resolves outside the recognized app directories.','SYMLINK_ESCAPE');
+    return resolved;
   }
   return await assertAllowedPath(absolute, config, { mustExist: true });
+}
+
+export async function resolveAppInstallSource(input,config){
+  const requested=path.resolve(String(input??''));
+  // Only recognized .app bundles can use the special app-directory scope.
+  // All other installer formats remain scoped to allowed local file roots.
+  return requested.toLowerCase().endsWith('.app') ?
+    assertAppReadablePath(requested,config) :
+    assertAllowedPath(requested,config,{mustExist:true});
 }
 
 async function readPlistValue(plist, key) {
@@ -199,7 +200,9 @@ export function createAppManagementTools(config) {
 
   async function installFile(args) {
     requireMac();
-    const source = await assertAllowedPath(args.path, config, { mustExist: true });
+    // Signed .app bundles from macOS application directories are legitimate
+    // app management inputs; ZIP/DMG/PKG remain inside allowed file roots.
+    const source=await resolveAppInstallSource(args.path,config);
     const ext = path.extname(source).toLowerCase();
     const scope = args.scope === 'system' ? 'system' : 'user';
     const targetRoot = scope === 'system' ? '/Applications' : path.join(os.homedir(), 'Applications');

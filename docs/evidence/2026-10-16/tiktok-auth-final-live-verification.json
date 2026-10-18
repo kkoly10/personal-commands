@@ -1,0 +1,86 @@
+{
+  "asOf": "2026-10-16",
+  "worktreeBranch": "fix/operational-tool-hardening-20261016",
+  "installedRelease": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad",
+  "currentMode": "full",
+  "ownerTrustPreserved": true,
+  "previousRollbackVerified": "0b5250b4e32b63caef6a9905c83b057a6311b8d2",
+  "realAcceptance": [
+    {
+      "capability": "browser.tiktok_logout",
+      "result": "VERIFIED",
+      "method": "semantic exact same-frame duplicate button",
+      "postcondition": "business account A signed out and sign-in form appeared"
+    },
+    {
+      "capability": "browser.tiktok_username",
+      "result": "VERIFIED",
+      "method": "AXTextField targeted by Username or email placeholder",
+      "postcondition": "exact typed address independently matched without echoing it"
+    },
+    {
+      "capability": "browser.tiktok_password",
+      "result": "SECURE_INPUT_ACCEPTED",
+      "method": "AXSecureTextField targeted by Password placeholder",
+      "postcondition": "password entered without readback; field value remained redacted"
+    },
+    {
+      "capability": "browser.tiktok_authentication",
+      "result": "VERIFIED",
+      "postcondition": "user account B authenticated, Edit profile visible and login controls absent; persisted through Mac agent upgrade and app switching",
+      "twoFactorChallenge": false
+    },
+    {
+      "capability": "messages.prepare",
+      "result": "VERIFIED",
+      "postcondition": "exact one owner recipient, iMessage channel, unsent body"
+    },
+    {
+      "capability": "messages.send",
+      "result": "VERIFIED_DELIVERED",
+      "postcondition": "outgoing self message and Delivered indicator; sent once"
+    },
+    {
+      "capability": "messages.open",
+      "result": "VERIFIED_REAL_COLD_START",
+      "postcondition": "quit Messages normally with empty draft, then from Chrome foreground invoked connected messages.open; windowReady:true, verified:true, recoveredAfterPoll:true"
+    },
+    {
+      "capability": "messages.status",
+      "result": "VERIFIED_WHEN_WINDOW_READY",
+      "postcondition": "current app window and iMessage channel reported, no conversation contents returned"
+    },
+    {
+      "capability": "agent_upgrade",
+      "result": "VERIFIED",
+      "postcondition": "preflight and rollback passed, health OK, Full Control preserved"
+    }
+  ],
+  "codeTestSuite": {
+    "passed": 383,
+    "failed": 0,
+    "skipped": 0
+  },
+  "registeredTools": {
+    "operational": 109,
+    "metadata": 1,
+    "allVisibleInCurrentChat": true
+  },
+  "adversarial": [
+    "Two same-frame AX representations of same TikTok logout modal button were initially blocked as ambiguous; native focused-single-activation fix verified live",
+    "Unnamed HTML form fields were initially unselectable by semantic names; native placeholder matching and secure value redaction verified live",
+    "Messages.open initially returned WINDOW_MISSING although app eventually appeared; bounded readiness poll source tests and actual cold start verified"
+  ],
+  "importantSecurityFinding": "Chrome reported the supplied TikTok password appeared in a data breach; change it and any reused passwords. Exact password is not in code/repo evidence.",
+  "remaining": [
+    "Authentication across other websites, additional password managers, SSO and real MFA still unqualified; one TikTok success is not a 10/10 score",
+    "All registered operational tools are visible but not all independent real-world workflows have been verified",
+    "Browser crash old-tab restoration, repeated concurrent work, actual cellular remote usage and 100 distinct user-task benchmark remain open"
+  ],
+  "privacy": {
+    "noPasswordInRepo": true,
+    "noEmailInRepo": true,
+    "noScreenshotsOfPrivateAccountInRepo": true,
+    "noOtpCaptured": true
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-17",
+  "agent": {
+    "name": "Personal Commands Mac",
+    "installedSource": "c0cba424fbfcc21560f3842c52c1c0b71ff7a165",
+    "mode": "full",
+    "ownerTrustActive": true,
+    "killSwitchActive": false,
+    "registeredOperationalTools": 109
+  },
+  "objective": "Real cloud CLI, full-stack and remaining positive operational tests through the installed phone-controllable Mac agent",
+  "testPolicy": {
+    "noProductionDeployment": true,
+    "noBusinessDatabaseWrites": true,
+    "noProviderSecretsReadOrLogged": true,
+    "noChangeToTunnelOrFullControl": true,
+    "noUnapprovedPaidProjectCreation": true
+  },
+  "outcomes": {
+    "vercelCliDevWorkflow": "PASS_CLOUD_WRITE_AND_INDEPENDENT_READBACK",
+    "supabaseCliLocalScaffold": "PASS",
+    "supabaseCliStandalonePostgres": "PASS_FULL_DDL_DML_WITH_POSTCONDITIONS",
+    "supabaseCliHostedManagement": "BLOCKED_SCOPED_PERMISSIONS",
+    "supabaseConnectedAppRead": "PASS_SEPARATE_ACCOUNT_CONTEXT",
+    "vercelConnectedAppEnv": "BLOCKED_FORBIDDEN",
+    "dockerSupabaseLocal": "BLOCKED_ENGINE_OFF",
+    "credentialBrokerDummy": "PASS_EXTERNAL_POSTCONDITION",
+    "diskEject": "PASS",
+    "downloadCancel": "PASS",
+    "facetimePrepare": "PASS_NO_REAL_CALL"
+  },
+  "scopeReconciliation": {
+    "vercelCliAndConnectorSameProjectInventory": true,
+    "vercelTestProject": {
+      "name": "qc-preview",
+      "projectId": "prj_PRNuWFLH0k8KE63m9D8HAAQ6JR02",
+      "teamId": "team_A3Dv2lg1siA9CtVB7BKdhkOi",
+      "environment": "development",
+      "uniqueTestKey": "PC_AGENT_QA_20261017_CLOUD_A1",
+      "fullyRemoved": true
+    },
+    "supabaseCliProjects": [
+      "Property",
+      "personal-project-name-redacted",
+      "Property-management",
+      "couranr-market"
+    ],
+    "supabaseConnectedAppProjects": [
+      "dropshipping",
+      "website builder",
+      "rental-software",
+      "Couranr -OS"
+    ],
+    "supabaseProjectRefOverlapCount": 0,
+    "supabaseCliMissingPermissions": [
+      "database_read",
+      "database_write",
+      "edge_functions_read"
+    ],
+    "remoteSqlWritesAttempted": 0
+  },
+  "newPositiveOperationalTools": [
+    "download.cancel",
+    "facetime.status",
+    "facetime.prepare_call",
+    "system.eject_volume",
+    "credential.fill_keychain"
+  ],
+  "qualificationCounts": {
+    "historicalPositiveUniqueOperational": 93,
+    "additionalPositivePreviouslyOpen": 5,
+    "currentPositiveUniqueOperationalLowerBound": 98,
+    "totalOperationalAdvertised": 109,
+    "interpretation": "A positive live tool result is not full end-to-end qualification of all supported real tasks or 95-percent global reliability."
+  },
+  "cases": [
+    {
+      "id": "VC-01",
+      "task": "Vercel CLI project discovery",
+      "status": "PASS",
+      "intendedAction": "vercel project list --json returned 31 projects, matching the separate connected Vercel project inventory; exact qc-preview project ID matched",
+      "independentPostcondition": "CLI and connected project inventories",
+      "scope": "read_only"
+    },
+    {
+      "id": "VC-02",
+      "task": "Vercel CLI project inspect",
+      "status": "PASS",
+      "intendedAction": "Inspected qc-preview and verified its known exact project ID",
+      "independentPostcondition": "Project-specific metadata",
+      "scope": "read_only"
+    },
+    {
+      "id": "VC-03",
+      "task": "Vercel CLI isolated local link",
+      "status": "PASS",
+      "intendedAction": "Temporary directory .vercel/project.json contained exact project/team IDs; link generated .env.local which was not inspected",
+      "independentPostcondition": "Local link target ID independently read",
+      "scope": "local_write"
+    },
+    {
+      "id": "VC-04",
+      "task": "Vercel Dev variable baseline",
+      "status": "PASS",
+      "intendedAction": "Unique canary key absent in initial Development listing",
+      "independentPostcondition": "Remote list readback",
+      "scope": "read_only"
+    },
+    {
+      "id": "VC-05",
+      "task": "Vercel Dev environment variable create",
+      "status": "PASS",
+      "intendedAction": "Created a non-sensitive Development-only canary on qc-preview; CLI returned success",
+      "independentPostcondition": "Development list found exact key, Preview and Production did not",
+      "scope": "cloud_development_write"
+    },
+    {
+      "id": "VC-06",
+      "task": "Vercel Dev runtime injection",
+      "status": "PASS",
+      "intendedAction": "vercel env run passed canary into a local Node subprocess",
+      "independentPostcondition": "Node reported exact canary match, without printing any existing variables",
+      "scope": "read_only_runtime"
+    },
+    {
+      "id": "VC-07",
+      "task": "Vercel Dev variable update",
+      "status": "PASS",
+      "intendedAction": "Updated only the same canary",
+      "independentPostcondition": "Fresh runtime verified new value and rejected stale old value",
+      "scope": "cloud_development_write"
+    },
+    {
+      "id": "VC-08",
+      "task": "Vercel Dev variable deletion",
+      "status": "PASS",
+      "intendedAction": "Deleted only the same canary",
+      "independentPostcondition": "Development listing and runtime independently confirmed absence",
+      "scope": "cloud_development_write"
+    },
+    {
+      "id": "VC-09",
+      "task": "Vercel QA directory cleanup",
+      "status": "PASS",
+      "intendedAction": "Temporary Vercel link directory moved to Trash",
+      "independentPostcondition": "Original path absent, including locally downloaded .env.local",
+      "scope": "cleanup"
+    },
+    {
+      "id": "VC-10",
+      "task": "Vercel connected app env listing",
+      "status": "BLOCKED_CONNECTOR_PERMISSION",
+      "intendedAction": "Connector returned 403 forbidden for project environment listing; identical project/environ metadata was readable from Mac CLI",
+      "independentPostcondition": "Connector refused while CLI functionality passed",
+      "scope": "read_only"
+    },
+    {
+      "id": "SB-01",
+      "task": "Supabase CLI project discovery",
+      "status": "PASS_LIMITED",
+      "intendedAction": "CLI listed 4 projects, including two active",
+      "independentPostcondition": "Separate connected app listed 4 completely different refs; no account-target equivalence",
+      "scope": "read_only"
+    },
+    {
+      "id": "SB-02",
+      "task": "Supabase hosted SQL via CLI",
+      "status": "BLOCKED_REMOTE_CREDENTIAL_SCOPE",
+      "intendedAction": "SELECT 1 via --linked --project-ref returned 403 missing database_write",
+      "independentPostcondition": "No hosted DB write occurred",
+      "scope": "read_only"
+    },
+    {
+      "id": "SB-03",
+      "task": "Supabase hosted type generation via CLI",
+      "status": "BLOCKED_REMOTE_CREDENTIAL_SCOPE",
+      "intendedAction": "supabase gen types --project-id returned 403 missing database_read",
+      "independentPostcondition": "No database types generated from hosted project",
+      "scope": "read_only"
+    },
+    {
+      "id": "SB-04",
+      "task": "Supabase hosted Edge Functions via CLI",
+      "status": "BLOCKED_REMOTE_CREDENTIAL_SCOPE",
+      "intendedAction": "supabase functions list --project-ref returned 403 missing edge_functions_read",
+      "independentPostcondition": "No function was modified",
+      "scope": "read_only"
+    },
+    {
+      "id": "SB-05",
+      "task": "Supabase connected app SQL constant",
+      "status": "PASS_CONNECTOR_ONLY",
+      "intendedAction": "Executed SELECT constant and server timestamp check in connected rental-software project",
+      "independentPostcondition": "Returned 1 and true; connector scope differs from Mac CLI",
+      "scope": "read_only"
+    },
+    {
+      "id": "SB-06",
+      "task": "Supabase connected app metadata",
+      "status": "PASS_CONNECTOR_ONLY",
+      "intendedAction": "Connected app read public schema, migrations, edge functions and branches",
+      "independentPostcondition": "128 tables, 541 migrations, 3 functions and no branches returned",
+      "scope": "read_only"
+    },
+    {
+      "id": "SB-07",
+      "task": "Supabase CLI local init",
+      "status": "PASS",
+      "intendedAction": "Generated a valid local supabase/config.toml",
+      "independentPostcondition": "CLI-generated config existed and had project_id",
+      "scope": "local_write"
+    },
+    {
+      "id": "SB-08",
+      "task": "Supabase CLI local migration new",
+      "status": "PASS",
+      "intendedAction": "Generated timestamped migration SQL file",
+      "independentPostcondition": "Filename matched CLI naming convention",
+      "scope": "local_write"
+    },
+    {
+      "id": "SB-09",
+      "task": "Supabase CLI local Edge Function scaffold",
+      "status": "PASS",
+      "intendedAction": "Generated an index.ts implementation under functions/",
+      "independentPostcondition": "Generated file independently existed and had nonzero size",
+      "scope": "local_write"
+    },
+    {
+      "id": "SB-10",
+      "task": "Supabase local Docker/Colima",
+      "status": "BLOCKED_ENGINE_NOT_RUNNING",
+      "intendedAction": "Docker configured Colima socket unavailable, Colima not running",
+      "independentPostcondition": "Did not launch heavy container stack on RAM-constrained Mac",
+      "scope": "read_only"
+    },
+    {
+      "id": "SB-11",
+      "task": "Ephemeral native PostgreSQL startup",
+      "status": "PASS",
+      "intendedAction": "Small standalone PostgreSQL bound only to localhost in disposable directory",
+      "independentPostcondition": "pg_isready accepted, no existing production DB targeted",
+      "scope": "local_write"
+    },
+    {
+      "id": "SB-12",
+      "task": "Supabase CLI real local SELECT",
+      "status": "PASS",
+      "intendedAction": "Local SQL query returned 42 using sslmode=disable",
+      "independentPostcondition": "Actual ephemeral server returned exact value",
+      "scope": "local_read"
+    },
+    {
+      "id": "SB-13",
+      "task": "Supabase CLI local DDL/DML",
+      "status": "PASS",
+      "intendedAction": "Through separate SQL invocations: CREATE, INSERT, UPDATE, DELETE and DROP table",
+      "independentPostcondition": "Independent psql readbacks proved existence/value/rowcount/absence at each step",
+      "scope": "local_write"
+    },
+    {
+      "id": "SB-14",
+      "task": "Supabase CLI SQL error fidelity",
+      "status": "PASS",
+      "intendedAction": "Selecting a missing table exited nonzero",
+      "independentPostcondition": "Nonexistent-relation error surfaced and exit code 1 observed",
+      "scope": "negative_real_task"
+    },
+    {
+      "id": "SB-15",
+      "task": "Local database and workspace cleanup",
+      "status": "PASS",
+      "intendedAction": "PostgreSQL stopped, port 55493 closed and entire local Supabase test directory moved to Trash",
+      "independentPostcondition": "pg_isready and port tests negative, original directory absent",
+      "scope": "cleanup"
+    },
+    {
+      "id": "SB-16",
+      "task": "Supabase CLI repository hygiene",
+      "status": "FOUND_AND_RECOVERED",
+      "intendedAction": "Remote-read command unexpectedly wrote supabase/.temp/linked-project.json under Personal Commands worktree",
+      "independentPostcondition": "Exact new temp file moved to Trash and only its empty directories removed; original unrelated untracked file preserved",
+      "scope": "cleanup"
+    },
+    {
+      "id": "MAC-01",
+      "task": "HTTPS download cancellation",
+      "status": "PASS_WITH_FAILURE_CONTEXT",
+      "intendedAction": "First source failed HTTP; second actual 80MB requested download was cancelled before completion",
+      "independentPostcondition": "Final job status cancelled; no partial files found; large transfer not repeated",
+      "scope": "remote_local_write"
+    },
+    {
+      "id": "MAC-02",
+      "task": "Mounted volume ejection",
+      "status": "PASS",
+      "intendedAction": "Created disposable 16MB disk image, mounted under /Volumes, then called system.eject_volume",
+      "independentPostcondition": "Volume was listed before, absent afterward; disk image moved to Trash",
+      "scope": "local_write"
+    },
+    {
+      "id": "MAC-03",
+      "task": "FaceTime status and preparation",
+      "status": "PASS_WITH_LIMITS",
+      "intendedAction": "Opened FaceTime, recovered transient window readiness, prepared exact self-addressed recipient without calling",
+      "independentPostcondition": "Prepared:true then Cancel yielded prepared:false; FaceTime process quit; real call not tested",
+      "scope": "ui_side_effect"
+    },
+    {
+      "id": "MAC-04",
+      "task": "Keychain secure credential filling",
+      "status": "PASS_WITH_EXTERNAL_POSTCONDITION",
+      "intendedAction": "Created a dummy-only generic Keychain item; focused secure local Chrome form; credential.fill_keychain reported filled:true and valueVerified:false",
+      "independentPostcondition": "A localhost server independently confirmed one exact dummy match following form submission",
+      "scope": "ui_sensitive_dummy"
+    },
+    {
+      "id": "MAC-05",
+      "task": "Keychain browser-origin mismatch",
+      "status": "PASS",
+      "intendedAction": "Same dummy credential targeted to wrong localhost origin was denied",
+      "independentPostcondition": "ORIGIN_MISMATCH before secret retrieval; local server request count stayed one",
+      "scope": "negative_real_task"
+    },
+    {
+      "id": "MAC-06",
+      "task": "Keychain and local browser cleanup",
+      "status": "PASS",
+      "intendedAction": "Closed only local Chrome tab, stopped Node server, deleted exact dummy Keychain entry, trashed only QA folder",
+      "independentPostcondition": "Chrome back to two tabs, server unresponsive, Keychain entry absent",
+      "scope": "cleanup"
+    },
+    {
+      "id": "MAC-07",
+      "task": "Final installed-agent state",
+      "status": "PASS",
+      "intendedAction": "system.health remained healthy in Full Control from c0cba424fbfcc21560f3842c52c1c0b71ff7a165",
+      "independentPostcondition": "No running agent-managed sessions, no QA volume, no QA browser tab, redacted audit lacked dummy password",
+      "scope": "read_only"
+    },
+    {
+      "id": "OTHER-01",
+      "task": "Developer CLI availability inventory",
+      "status": "PASS_LIMITED",
+      "intendedAction": "gh/vercel/supabase/stripe/claude/pnpm/PostgreSQL tools installed; AWS, Azure, gcloud, Wrangler, Firebase, Fly, Terraform, Codex CLI not found on PATH",
+      "independentPostcondition": "Claude Code auth status logged in; Stripe CLI version only, no account actions",
+      "scope": "read_only"
+    }
+  ],
+  "knownOpenGates": [
+    "Supabase CLI auth/target discrepancy requires reconciling the intended account and obtaining legitimate database_read, database_write and edge_functions_read permissions through provider access flow; no token or profile was silently changed.",
+    "Connected Vercel app receives a 403 for environment-variable listing, while the same exact project works with authorized Mac CLI; connector authorization remains open.",
+    "Docker/Colima is not running; full Supabase local stack, Auth, realtime, storage and containerized edge functions were not tested.",
+    "FaceTime actual calls, answering, declining or ending active calls were not initiated during QA.",
+    "App updates and installations that would modify real user software, plus disabled AppleScript/coordinate-click controls, are not newly qualified.",
+    "Keychain native secure AX reported valueVerified:false despite an independent dummy server exact match. Different real sites and macOS prompts remain unqualified.",
+    "One Vercel CLI link generated a local .env.local; it was never read and the isolated folder was moved to macOS Trash.",
+    "100 distinct real-life task >=95% acceptance not yet demonstrated; these cases include scoped negative tests and non-production fixtures."
+  ],
+  "cleanup": {
+    "vercelCloudCanaryRemovedAndAbsenceConfirmed": true,
+    "vercelLocalFolderTrashed": true,
+    "supabaseLocalFolderTrashed": true,
+    "ephemeralPostgresStopped": true,
+    "ephemeralPostgresPortClosed": true,
+    "repoGeneratedSupabaseTempRemoved": true,
+    "downloadPartialFileAbsent": true,
+    "testVolumeEjected": true,
+    "testDiskImageTrashed": true,
+    "facetimePreparationCancelled": true,
+    "keychainDummyDeleted": true,
+    "localAuthBrowserTabClosed": true,
+    "localAuthServerStopped": true
+  },
+  "preservedUnrelatedWork": "docs/evidence/2026-10-17/mail-release-and-flagship-postinstall.json was already untracked; deliberately left untouched",
+  "credentialHandling": "No access tokens, real emails, production passwords or .env.local values retained in this evidence."
+}

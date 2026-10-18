@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "brand": "Personal Commands",
+  "source": "approved PC mark #2",
+  "files": [
+    {
+      "path": "assets/svg/pc-app-icon-dark.svg",
+      "bytes": 1475,
+      "sha256": "2661575c45464f443e6c818a12f9253b0180617ca6f62c4c7949619580994c95"
+    },
+    {
+      "path": "assets/svg/pc-app-icon-light.svg",
+      "bytes": 1475,
+      "sha256": "30aa4202b529e024a77731f62944c3563febe939619514a5361310cafc31018a"
+    },
+    {
+      "path": "assets/svg/pc-favicon.svg",
+      "bytes": 487,
+      "sha256": "842ecae2322865f6615a10f7cc8c55f3f0e8593e4090b8156d94d65404d1017b"
+    },
+    {
+      "path": "assets/svg/pc-horizontal-inverse.svg",
+      "bytes": 1676,
+      "sha256": "4f02157d6e88631b59ea89c90009b50866a890d773bb24a4ec0ab398752ba8a7"
+    },
+    {
+      "path": "assets/svg/pc-horizontal.svg",
+      "bytes": 1676,
+      "sha256": "cf4bdf4cce1dc0b558a264b0a26c94d324dacf6965676f028d4406e5feebba6d"
+    },
+    {
+      "path": "assets/svg/pc-mark-inverse.svg",
+      "bytes": 1366,
+      "sha256": "f891bcb00a96ca8ecd6f40f4a724a0583d14e80fc2a6f752dc825aa74d833dcf"
+    },
+    {
+      "path": "assets/svg/pc-mark-monochrome.svg",
+      "bytes": 1354,
+      "sha256": "684c0f54bae010534a6c4ca27a650081a17c0eb56aab064203cbe88e01e449c0"
+    },
+    {
+      "path": "assets/svg/pc-mark-white.svg",
+      "bytes": 1354,
+      "sha256": "6c4e05f33ae51546668abbac69c7cb04bf21b72a2125702441ed893164869b82"
+    },
+    {
+      "path": "assets/svg/pc-mark.svg",
+      "bytes": 1366,
+      "sha256": "12093a09af2fff1d3e495fa754dd60e15c0cdf0d2854756510bdfd0fecbd3c13"
+    },
+    {
+      "path": "assets/svg/pc-stacked-inverse.svg",
+      "bytes": 1937,
+      "sha256": "7783ff3ed4bf39be39db1b1d22f3058d48a9d161f709b51ca06d59077fe48ee2"
+    },
+    {
+      "path": "assets/svg/pc-stacked.svg",
+      "bytes": 1937,
+      "sha256": "f324154a9a1a09ad5d598a3ff73daa4de9d4c71272a373f12da0d6d8202e13bd"
+    },
+    {
+      "path": "assets/png/app-icon-dark-1024.png",
+      "bytes": 51929,
+      "sha256": "b41b21190ac815a650e4b14764d58749f7833bf7e6ffec9035626fd92fba9dd2"
+    },
+    {
+      "path": "assets/png/app-icon-dark-128.png",
+      "bytes": 7387,
+      "sha256": "18be7c5f3b6a086bc69a4a34db570c7111181ef2dfcaae2475b0d5785b5a09a9"
+    },
+    {
+      "path": "assets/png/app-icon-dark-16.png",
+      "bytes": 750,
+      "sha256": "1d1bd7fde0faf41369716ee9dd09f6705d939ad65b732d6815c21a0e05d5a34f"
+    },
+    {
+      "path": "assets/png/app-icon-dark-256.png",
+      "bytes": 14604,
+      "sha256": "2b9e9b94af218d2232d1a462c98b86ae82f6488255d55a580534c10865846804"
+    },
+    {
+      "path": "assets/png/app-icon-dark-32.png",
+      "bytes": 1638,
+      "sha256": "c920303b6344d11213ee958f7ed9a262bfbac598ceee73744ddde360861d9e1f"
+    },
+    {
+      "path": "assets/png/app-icon-dark-48.png",
+      "bytes": 2673,
+      "sha256": "c6ef9f109f55a9572d84466c13b4bbbbb7a0d16c40092ce70d20802cb52ec207"
+    },
+    {
+      "path": "assets/png/app-icon-dark-512.png",
+      "bytes": 28366,
+      "sha256": "897ca779ef06664aaf71810a370e56867d295b2050f0d47c24657b5c128e1c12"
+    },
+    {
+      "path": "assets/png/app-icon-dark-64.png",
+      "bytes": 3515,
+      "sha256": "3a56ba8e0e5927dce1c03691e4b45d178566b3913a7ba58f8137cd6b75a5202f"
+    },
+    {
+      "path": "assets/png/app-icon-light-1024.png",
+      "bytes": 54779,
+      "sha256": "0f4e23c2c0b160d00f77d4e0ddb5f92792c678347a64776593c0de28ba9ad07e"
+    },
+    {
+      "path": "assets/png/app-icon-light-128.png",
+      "bytes": 7782,
+      "sha256": "acadf7815bab8aa5f6a2dcc44f07466ac78808d13709f2da8a05fa2edc4f98bf"
+    },
+    {
+      "path": "assets/png/app-icon-light-16.png",
+      "bytes": 728,
+      "sha256": "82a93ae764e6d94327228e1ecef1f12759ed4c27713edf4b3d032e0a44caa60a"
+    },
+    {
+      "path": "assets/png/app-icon-light-256.png",
+      "bytes": 15335,
+      "sha256": "346f0dc51a5e5872acbbdaefa24e91c8d1f5b00341656c97aae73c4f7be07610"
+    },
+    {
+      "path": "assets/png/app-icon-light-32.png",
+      "bytes": 1677,
+      "sha256": "d6e4fa49298d10f39ee4b02db961217419fa1243033671798027dc0b89992d8d"
+    },
+    {
+      "path": "assets/png/app-icon-light-48.png",
+      "bytes": 2677,
+      "sha256": "cf9483e56bdce842f30d464247c54afeac69090ec78c80658130f94a7844067f"
+    },
+    {
+      "path": "assets/png/app-icon-light-512.png",
+      "bytes": 29838,
+      "sha256": "3d4bb9dc2a08e5e572d1de131767b3530f23a0ee7361ded5e19ab53fb87ae73d"
+    },
+    {
+      "path": "assets/png/app-icon-light-64.png",
+      "bytes": 3602,
+      "sha256": "5b6325b7da4bf66cd802920fd9e313ea50a7f88095eb35f827fd77c9e993bbaf"
+    },
+    {
+      "path": "assets/png/composer-icon-dark.png",
+      "bytes": 13729,
+      "sha256": "06f383eef9fd1f98b1f9239085aee9f2277e72bd7b118bd8cd23ef64d5b9f785"
+    },
+    {
+      "path": "assets/png/composer-icon.png",
+      "bytes": 15153,
+      "sha256": "86d75c0bce667be8b0edce6430920595fa93f4d4de08c7ea8291b5602eea8492"
+    },
+    {
+      "path": "assets/png/favicon-128.png",
+      "bytes": 4934,
+      "sha256": "ed5ced44f106621f7a46a9d1204bcaa4a0d0010474b5996cb68251f3eef0c1be"
+    },
+    {
+      "path": "assets/png/favicon-16.png",
+      "bytes": 530,
+      "sha256": "cf3e4960a1d937ea7a0c0aedee8831bbfd0821c81232ab346242d9d649d33ea7"
+    },
+    {
+      "path": "assets/png/favicon-256.png",
+      "bytes": 7816,
+      "sha256": "afb00a1ffd738876c864fa63e1947af69d9f21f8e0e12d90af071e043feb7a3a"
+    },
+    {
+      "path": "assets/png/favicon-32.png",
+      "bytes": 1134,
+      "sha256": "2368ee54bb6f6f056cb629024ca3da0182db5547e997a472c8c1f04b85adc6e3"
+    },
+    {
+      "path": "assets/png/favicon-64.png",
+      "bytes": 2264,
+      "sha256": "66e326e3d554f21d25237251205412a1a620e717d39a9a7662ac2d09a0bc45ce"
+    },
+    {
+      "path": "assets/png/logo-dark.png",
+      "bytes": 27674,
+      "sha256": "a4d1c7bbb3f912363bc9dd6472e917e7d377dba901884af689d0eb4fabed752b"
+    },
+    {
+      "path": "assets/png/logo.png",
+      "bytes": 30363,
+      "sha256": "3d225d183694609adf53060bc24411c4786e264f9be7c618ef0cc7c1b7a14308"
+    },
+    {
+      "path": "assets/png/pc-compact-128.png",
+      "bytes": 4723,
+      "sha256": "fd6b9d991f8740bc91c4827be2fadd14b8860fbc5ed26d49ea8ef878aace42b7"
+    },
+    {
+      "path": "assets/png/pc-compact-16.png",
+      "bytes": 570,
+      "sha256": "73480be640114dc06f323f9c41613d1151482acc66a71297bfb5c7c654bae0b9"
+    },
+    {
+      "path": "assets/png/pc-compact-256.png",
+      "bytes": 8294,
+      "sha256": "3f26fbe4be5e298379443daa898a33571c784debf447e036fb629aa8e221005e"
+    },
+    {
+      "path": "assets/png/pc-compact-32.png",
+      "bytes": 1127,
+      "sha256": "297558eed6d35ee27a8c9d1094bfcea878892dbf8a3e331810a19a7ba6ad5369"
+    },
+    {
+      "path": "assets/png/pc-compact-48.png",
+      "bytes": 1673,
+      "sha256": "84c482e30e24f78bdbd415a11528897a2d5dab2ccba27a9abeaff560c631c85b"
+    },
+    {
+      "path": "assets/png/pc-compact-64.png",
+      "bytes": 2123,
+      "sha256": "9af3f123807edee16591feccd6e35fb570a98ad68894383285b5359fcb29e9b7"
+    },
+    {
+      "path": "assets/png/pc-icon-dark-1024.png",
+      "bytes": 53311,
+      "sha256": "bb58ccc16e392660db91e4c0e672a4c145a032473ea3b20579477e1f0cb00eca"
+    },
+    {
+      "path": "assets/png/pc-icon-dark-128.png",
+      "bytes": 7044,
+      "sha256": "6bfca9327c5d7068129ec01149c0dd0d5f6d150fae03b27b33ee70a3585cf75c"
+    },
+    {
+      "path": "assets/png/pc-icon-dark-16.png",
+      "bytes": 758,
+      "sha256": "eb6022123d44d6e7f902b0ffcff9ffd220d1cac472d512608367f8e049e8c931"
+    },
+    {
+      "path": "assets/png/pc-icon-dark-256.png",
+      "bytes": 13729,
+      "sha256": "06f383eef9fd1f98b1f9239085aee9f2277e72bd7b118bd8cd23ef64d5b9f785"
+    },
+    {
+      "path": "assets/png/pc-icon-dark-32.png",
+      "bytes": 1692,
+      "sha256": "f0f08cae244af149eb56b035e0dc4793556dc3872978f0487ba76f111ede0608"
+    },
+    {
+      "path": "assets/png/pc-icon-dark-512.png",
+      "bytes": 27674,
+      "sha256": "a4d1c7bbb3f912363bc9dd6472e917e7d377dba901884af689d0eb4fabed752b"
+    },
+    {
+      "path": "assets/png/pc-icon-dark-64.png",
+      "bytes": 3396,
+      "sha256": "6f75993c002f97306117dab8e574b5912f781e0cfdb20659a4ecfdba63b4b123"
+    },
+    {
+      "path": "assets/png/pc-icon-light-1024.png",
+      "bytes": 58650,
+      "sha256": "cc52930873d4ad457eb877195d15f7f4ecbb1c879e278ee69d3f1cab65597a10"
+    },
+    {
+      "path": "assets/png/pc-icon-light-128.png",
+      "bytes": 7576,
+      "sha256": "658b054d804bc46f612468880fe41ef8d983d17bb39d791c59d65b26d3b89c82"
+    },
+    {
+      "path": "assets/png/pc-icon-light-16.png",
+      "bytes": 730,
+      "sha256": "534c545771411e3db9f58910cd5622ecbd63be75c471bf177fe5d698c79715c3"
+    },
+    {
+      "path": "assets/png/pc-icon-light-256.png",
+      "bytes": 15153,
+      "sha256": "86d75c0bce667be8b0edce6430920595fa93f4d4de08c7ea8291b5602eea8492"
+    },
+    {
+      "path": "assets/png/pc-icon-light-32.png",
+      "bytes": 1800,
+      "sha256": "cefbf86231a7e9e17f9bd60df2969e5ee1e7da0dc2a7a15b1cf786eed12bc939"
+    },
+    {
+      "path": "assets/png/pc-icon-light-512.png",
+      "bytes": 30363,
+      "sha256": "3d225d183694609adf53060bc24411c4786e264f9be7c618ef0cc7c1b7a14308"
+    },
+    {
+      "path": "assets/png/pc-icon-light-64.png",
+      "bytes": 3683,
+      "sha256": "903d4b77727216407b4c6fea3e488cf9000e2e413b807d8557d926b5a175412d"
+    },
+    {
+      "path": "assets/png/pc-mark-transparent.png",
+      "bytes": 40246,
+      "sha256": "6d4fd4ad22c8988323e9717922120681739efd89cd823abd87a6128f11f2a236"
+    },
+    {
+      "path": "assets/mac/PersonalCommands.icns",
+      "bytes": 168319,
+      "sha256": "5dfc63e357caa93ff836c3a5c16105840f22cd97f0e949ad88cf3cf7c5204f35"
+    },
+    {
+      "path": "tokens/BrandTheme.swift",
+      "bytes": 583,
+      "sha256": "c9792d63140181bbef695846e184107a880f8e29ffba87f294d776cac50b4040"
+    },
+    {
+      "path": "tokens/README.md",
+      "bytes": 341,
+      "sha256": "72e9227064c894f2b33d7d334c7a2266b438e17e76c0b4e2c67e58ba27a1b78c"
+    },
+    {
+      "path": "tokens/brand.tokens.json",
+      "bytes": 3373,
+      "sha256": "9ccfe1be421de64505372edbd44f2e1dcf24334fae48189a66264ffd82b02821"
+    },
+    {
+      "path": "tokens/brand.ts",
+      "bytes": 3529,
+      "sha256": "b162371e04f2e01f614cfebdda47a470f79008c2ab87a43ab03494e9f592d16b"
+    },
+    {
+      "path": "tokens/theme.css",
+      "bytes": 2953,
+      "sha256": "0e6ad5a195f68007906cc1f8d284285c705e6d393b1efe5c32d832f846723901"
+    }
+  ]
+}

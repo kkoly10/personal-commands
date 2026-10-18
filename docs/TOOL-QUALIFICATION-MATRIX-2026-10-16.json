@@ -1,0 +1,2025 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-10-16",
+  "sourceCommit": "344d07872e3b20d772124397015bf6b086b68416",
+  "scope": "Live Mac-connected tool outcomes collected for release 344d078; acknowledged tool responses not equal fully verified tasks.",
+  "counts": {
+    "registryEndpointsIncludingMetadata": 106,
+    "installedOperationalTools": 105,
+    "clientCallableOperationalTools": 101,
+    "capturedCalls": 104,
+    "callsReturningPass": 98,
+    "callsReturningError": 1,
+    "callsWithUnmetAppPrerequisite": 1,
+    "clientDiscoveryErrors": 4,
+    "distinctSuccessfulOperationalTools": 71,
+    "distinctSuccessfulMetadataTools": 1,
+    "statusCounts": {
+      "APP_NOT_RUNNING": 1,
+      "CLIENT_DISCOVERY_GAP": 4,
+      "LIVE_PASS": 72,
+      "NOT_LIVE_TESTED": 29
+    }
+  },
+  "notes": [
+    "All twenty QA evidence files are counted once, including four post-release evidence files. Duplicate tool calls remain separate attempts.",
+    "agent.capabilities is a metadata tool, not an operational command.",
+    "LIVE_PASS means at least one positive response, not completed end-to-end functionality. evidenceStrength records which responses had an independently observed postcondition.",
+    "One earlier ui.focus_element failure under a stale Chrome modal is preserved, despite later recovery.",
+    "Four operational tool bindings are missing from this ChatGPT tool catalog. Reconnection/Refresh tools has not yet verified their availability.",
+    "Chrome crash recurrence, prior tab restoration, live cellular iPhone operation and the 100-distinct-task >=95% benchmark remain unqualified.",
+    "The live timeout smoke and Calculator open/quit after install 8327d31 are additional release acceptance, not retroactively included in the 104 prefinal QA call denominator.",
+    "October 16 later audio/browser/FaceTime/Mail tests documented separately in operational-hardening-round.json; the initial 104-call count is intentionally not inflated by fixture tests.",
+    "Later 349-test release b15bef4 and its live checks are separate from the historical 104-call matrix denominator; see operational-postinstall-verified.json.",
+    "October 16 tool refresh resolved four static discovery gaps; the original 104-call historical sample remains unchanged and later positive probes are recorded separately.",
+    "Four Messages tools added after baseline; source self iMessage delivered, but connected plugin tool qualification requires installed Refresh tools.",
+    "October 16 later acceptance: verified TikTok real sign-out/sign-in, secure field targeting, four Messages tools including actual self-delivery and cold-start window readiness. Historical probe denominator remains unchanged."
+  ],
+  "tools": [
+    {
+      "tool": "agent.capabilities",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-agent-discovery.json"
+      ],
+      "workstreams": [
+        "DIAG-01"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "app.check_for_updates_ui",
+      "status": "EXPECTED_NO_UPDATER_MENU",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialNote": "TextEdit has no common updater action; tool returned menu not found"
+    },
+    {
+      "tool": "app.diagnose",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      ],
+      "workstreams": [
+        "DIAG-01",
+        "PERSONAL-04",
+        "FS-8"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [
+        "CLIENT_DISCOVERY_GAP"
+      ],
+      "adversarialNote": "Previously not callable; now directly exercised through refreshed existing ChatGPT plugin. This is one safe scenario, not every behavior.",
+      "latestAdversarialEvidenceStrength": "EXACT_PROCESS_CONFIRMED",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "app.inspect_signature",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "app.install_file",
+      "status": "NEGATIVE_INPUT_ONLY",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialNote": "Non-installer fixture correctly refused"
+    },
+    {
+      "tool": "app.inventory",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "app.list",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-app-lifecycle.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "app.open",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-app-lifecycle.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Frontmost usable Chrome window independently checked",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "app.open_path",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "EXACT_TEXTEDIT_DOCUMENT_WINDOW_VERIFIED",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "app.quit",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-app-lifecycle.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Exited Calculator verified"
+    },
+    {
+      "tool": "app.recover",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      ],
+      "workstreams": [
+        "DIAG-01",
+        "PERSONAL-04",
+        "FS-8"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [
+        "CLIENT_DISCOVERY_GAP"
+      ],
+      "adversarialNote": "Previously not callable; now directly exercised through refreshed existing ChatGPT plugin. This is one safe scenario, not every behavior.",
+      "latestAdversarialEvidenceStrength": "VERIFIED_PID_RESUMED_AND_EXITED",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "app.reveal",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-finder-ui.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open."
+    },
+    {
+      "tool": "app.update",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+    },
+    {
+      "tool": "app.update_all",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+    },
+    {
+      "tool": "app.update_check",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "READ_ONLY_UPDATE_REPORT_RETURNED",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "archive.compress_zip",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "archive.extract_zip",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Round trip contents compared",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "audit.tail",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "DIAG-01"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "automation.applescript",
+      "status": "DISABLED_BY_CONFIG",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialNote": "Generic AppleScript is disabled in existing settings; no unrestricted policy change"
+    },
+    {
+      "tool": "browser.front_title",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "browser.front_url",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "browser.list_tabs",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "browser.navigate",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "browser.open_url",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json",
+        "docs/evidence/2026-10-16/qa-tool-local-ui.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "browser.switch_tab",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/browser-crash-qa.json",
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-navigation.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "browser.verification_status",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "clipboard.read",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "RESTORED_PRIVATE_CLIPBOARD_ROUND_TRIP",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "clipboard.write",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "RESTORED_PRIVATE_CLIPBOARD_ROUND_TRIP",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "credential.fill_keychain",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-01"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latest20261017": {
+        "status": "LIVE_POSITIVE_WITH_POSTCONDITION",
+        "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+        "postcondition": "Dummy Keychain value submitted to local HTTP server; exact match independently verified; secure AX valueVerified:false",
+        "note": "One actual scenario only; global reliability not implied"
+      }
+    },
+    {
+      "tool": "dev.http_probe",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "agent/tests/local-http-reliability.test.mjs",
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      ],
+      "workstreams": [
+        "FS-2",
+        "FS-8",
+        "QA-02"
+      ],
+      "nextAcceptance": "Staged release, discover in ChatGPT, live concurrent server",
+      "latestObservation": "Registered in installed agent 344d078 but missing in current ChatGPT tool catalog.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [
+        "CLIENT_DISCOVERY_GAP"
+      ],
+      "adversarialNote": "Previously not callable; now directly exercised through refreshed existing ChatGPT plugin. This is one safe scenario, not every behavior.",
+      "latestAdversarialEvidenceStrength": "HTTP_200_VERIFIED_DURING_MANAGED_PROCESS",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "download.cancel",
+      "status": "NEGATIVE_INPUT_ONLY",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialNote": "Nonexistent job rejected; real running-job cancellation not tested",
+      "latest20261017": {
+        "status": "LIVE_POSITIVE_WITH_POSTCONDITION",
+        "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+        "postcondition": "Real remote transfer cancelled; final job cancelled and partial absent",
+        "note": "One actual scenario only; global reliability not implied"
+      }
+    },
+    {
+      "tool": "download.list",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "download.start",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-download.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "download.status",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-download.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "download.verify",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "SHA-256 verified",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "facetime.answer",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-06"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+    },
+    {
+      "tool": "facetime.confirm_call",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-06"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+    },
+    {
+      "tool": "facetime.decline",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-06"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+    },
+    {
+      "tool": "facetime.end",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-06"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+    },
+    {
+      "tool": "facetime.prepare_call",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-06"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latest20261017": {
+        "status": "LIVE_POSITIVE_WITH_POSTCONDITION",
+        "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+        "postcondition": "Exact self recipient prepared, canceled, and prepared:false observed",
+        "note": "One actual scenario only; global reliability not implied"
+      }
+    },
+    {
+      "tool": "facetime.status",
+      "status": "WINDOW_NOT_READY",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-06"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [
+        "APP_NOT_RUNNING"
+      ],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialNote": "FaceTime launched but no AX window, tool truthfully returned unavailable",
+      "latest20261017": {
+        "status": "LIVE_POSITIVE_WITH_POSTCONDITION",
+        "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+        "postcondition": "Live app controls available after bounded startup delay; no call placed",
+        "note": "One actual scenario only; global reliability not implied"
+      }
+    },
+    {
+      "tool": "filesystem.append",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json",
+        "docs/evidence/2026-10-16/qa-tool-disposable-shell.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "filesystem.copy",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Content comparison after operation",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "filesystem.info",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "filesystem.list",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "filesystem.mkdir",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "filesystem.move",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Content read from moved path",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "filesystem.read",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "UTF-8 body observed",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "filesystem.read_multiple",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json",
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-b.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Readback content matched fixture",
+      "recordedCalls": 3,
+      "recordedSuccessfulResponses": 3,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "filesystem.replace_exact",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Readback fixture matched",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "filesystem.search",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "filesystem.trash",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "DISPOSABLE_SOURCE_ABSENT_AFTER_TRASH",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "filesystem.write",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-files-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "finder.open_downloads",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-finder-ui.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open."
+    },
+    {
+      "tool": "finder.reveal",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-finder-ui.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open."
+    },
+    {
+      "tool": "git.add",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "latest20261017Installed": {
+        "source": "55df73d15413e0633cd7beec63035cc072573247",
+        "status": "LIVE_REAL_SIDE_EFFECT_GUARDED",
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "postcondition": "Fake .env.production rejected for explicit and broad path selections, while .env.example allowed",
+        "fullTaskQualification": "PARTIAL"
+      }
+    },
+    {
+      "tool": "git.branch",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "git.commit",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Git log and clean status checked",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "latest20261017Installed": {
+        "source": "55df73d15413e0633cd7beec63035cc072573247",
+        "status": "LIVE_REAL_SIDE_EFFECT_GUARDED",
+        "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+        "postcondition": "Already staged fake .env.production rejected; local HEAD unchanged; safe .env.example committed",
+        "fullTaskQualification": "PARTIAL"
+      }
+    },
+    {
+      "tool": "git.diff",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-shell.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "git.log",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "git.push",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+    },
+    {
+      "tool": "git.status",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json",
+        "docs/evidence/2026-10-16/qa-tool-disposable-shell.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-c.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 3,
+      "recordedSuccessfulResponses": 3,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "git.switch_branch",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json"
+      ],
+      "workstreams": [
+        "FS-3"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "mail.compose_draft",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-03"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+    },
+    {
+      "tool": "mail.open",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-03"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "MAIL_RUNNING_AFTER_OPEN",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "mail.send",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "PERSONAL-03"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+    },
+    {
+      "tool": "messages.open",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "agent/tests/messages-operational.test.mjs",
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
+      ],
+      "evidenceStrength": "SOURCE_TEST",
+      "workstreams": [
+        "QA-02",
+        "PERSONAL-04",
+        "FS-8"
+      ],
+      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result",
+      "adversarialNote": "Initial false WINDOW_MISSING fixed by readiness polling. Quit/reopen from Chrome verified windowReady and recoveredAfterPoll.",
+      "latestAdversarialEvidenceStrength": "INDEPENDENT_REAL_MAC_POSTCONDITION",
+      "latestInstalledSourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad"
+    },
+    {
+      "tool": "messages.prepare",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "agent/tests/messages-operational.test.mjs",
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
+      ],
+      "evidenceStrength": "REAL_MAC_SOURCE_ACTION_AND_UNIT_TESTS",
+      "workstreams": [
+        "QA-02",
+        "PERSONAL-04",
+        "FS-8"
+      ],
+      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result",
+      "latestAdversarialEvidenceStrength": "INDEPENDENT_REAL_MAC_POSTCONDITION",
+      "latestInstalledSourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad"
+    },
+    {
+      "tool": "messages.send",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "agent/tests/messages-operational.test.mjs",
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
+      ],
+      "evidenceStrength": "REAL_MAC_SOURCE_ACTION_AND_UNIT_TESTS",
+      "workstreams": [
+        "QA-02",
+        "PERSONAL-04",
+        "FS-8"
+      ],
+      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result",
+      "latestAdversarialEvidenceStrength": "INDEPENDENT_REAL_MAC_POSTCONDITION",
+      "latestInstalledSourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad"
+    },
+    {
+      "tool": "messages.status",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "agent/tests/messages-operational.test.mjs",
+        "docs/evidence/2026-10-16/communications-desktop-qa.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
+      ],
+      "evidenceStrength": "SOURCE_TEST",
+      "workstreams": [
+        "QA-02",
+        "PERSONAL-04",
+        "FS-8"
+      ],
+      "nextAcceptance": "Install existing release, Refresh tools, invoke through ChatGPT and verify real Mac result",
+      "latestAdversarialEvidenceStrength": "INDEPENDENT_REAL_MAC_POSTCONDITION",
+      "latestInstalledSourceCommit": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad"
+    },
+    {
+      "tool": "policy.status",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "DIAG-01"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "process.exec",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-dev-cli.json",
+        "docs/evidence/2026-10-16/qa-tool-disposable-git-a.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 5,
+      "recordedSuccessfulResponses": 5,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "process.input",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-process.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "process.list",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "process.read",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-process.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Process READY/echo observed",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "process.start",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-process.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Session and READY output read",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "process.terminate",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-process.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "screen.capture",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "settings.open",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "SOUND_PANEL_FOREGROUND_VERIFIED",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "shell.exec",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-shell.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "system.battery",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "system.eject_volume",
+      "status": "NEGATIVE_INPUT_ONLY",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialNote": "Absent test volume correctly refused; no external drive ejected",
+      "latest20261017": {
+        "status": "LIVE_POSITIVE_WITH_POSTCONDITION",
+        "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+        "postcondition": "Exact disposable HFS+ image ejected; prior mounted and afterward absent",
+        "note": "One actual scenario only; global reliability not implied"
+      }
+    },
+    {
+      "tool": "system.health",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "system.info",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "system.notify",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "ACKNOWLEDGEMENT_ONLY_NOT_DELIVERY",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "system.processes",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "system.resources",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json"
+      ],
+      "workstreams": [
+        "DIAG-01",
+        "FS-8",
+        "CONN-01"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [
+        "CLIENT_DISCOVERY_GAP"
+      ],
+      "adversarialNote": "Previously not callable; now directly exercised through refreshed existing ChatGPT plugin. This is one safe scenario, not every behavior.",
+      "latestAdversarialEvidenceStrength": "POSTCONDITION_READ_ONLY",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "system.set_volume",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "MUTE_STATE_AND_TARGET_LEVEL_READ_BACK",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "system.storage",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "system.update_check",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/operational-postinstall-verified.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "OS_UPDATE_CHECK_EXIT_ZERO_NO_INSTALL",
+      "latestSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303"
+    },
+    {
+      "tool": "system.volume",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "system.volumes",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "PERSONAL-04"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "terminal.app_run",
+      "status": "SOURCE_FUNCTIONALLY_VERIFIED_PLUGIN_CALL_PENDING",
+      "evidence": [
+        "docs/evidence/2026-10-16/terminal-functional-recovery.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Install source release, call the connected terminal.app_run tool, and independently verify exact tab output and file effects.",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result.",
+      "latestAdversarialEvidenceStrength": "LIVE_MAC_SOURCE_ACTION_WITH_INDEPENDENT_FILESYSTEM_RESULT"
+    },
+    {
+      "tool": "terminal.exec",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-shell.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "terminal.input",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-terminal.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "terminal.list",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "terminal.read",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-terminal.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "terminal.start",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-terminal.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "terminal.terminate",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-disposable-terminal.json"
+      ],
+      "workstreams": [
+        "FS-2"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "ui.click_coordinates",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+    },
+    {
+      "tool": "ui.click_element",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Resulting created task in subsequent AX snapshot",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "latestAuthEvidence": "TikTok duplicated logout AX controls and unlabeled email/password fields handled via native fix; real sign-out and login completed."
+    },
+    {
+      "tool": "ui.focus_app",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-finder-ui.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": [],
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open."
+    },
+    {
+      "tool": "ui.focus_element",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-local-ui.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-input.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 3,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": [
+        "ERROR"
+      ]
+    },
+    {
+      "tool": "ui.frontmost",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-readonly-b.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "ui.key",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/browser-crash-qa.json",
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-navigation.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "ui.menu_click",
+      "status": "NOT_LIVE_TESTED",
+      "evidence": [],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "recordedCalls": 0,
+      "recordedSuccessfulResponses": 0,
+      "recordedFailureCodes": [],
+      "adversarialNote": "Do not assign a user-task reliability score until exercised with a valid fixture and independent result."
+    },
+    {
+      "tool": "ui.scroll",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-navigation.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "CALL_ACKNOWLEDGED_ONLY",
+      "adversarialNote": "Positive tool response is only a preliminary probe; exact-effect verification and failure variants remain open.",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "ui.set_text",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-input.json",
+        "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Task input and post-submit page inspected",
+      "recordedCalls": 2,
+      "recordedSuccessfulResponses": 2,
+      "recordedFailureCodes": [],
+      "latestAuthEvidence": "TikTok duplicated logout AX controls and unlabeled email/password fields handled via native fix; real sign-out and login completed."
+    },
+    {
+      "tool": "ui.snapshot",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-browser-ui.json",
+        "docs/evidence/2026-10-16/qa-tool-local-ui.json",
+        "docs/evidence/2026-10-16/qa-tool-post-release.json",
+        "docs/evidence/2026-10-16/qa-tool-readonly-d.json",
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-input.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Additional variants, stress/restart/multi-client retries",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Actual page content observed",
+      "recordedCalls": 6,
+      "recordedSuccessfulResponses": 6,
+      "recordedFailureCodes": []
+    },
+    {
+      "tool": "ui.type",
+      "status": "LIVE_PASS",
+      "evidence": [
+        "docs/evidence/2026-10-16/qa-tool-recovered-browser-input.json"
+      ],
+      "workstreams": [
+        "FS-7",
+        "SEC-02"
+      ],
+      "nextAcceptance": "Real exact-target side effect and independent postcondition",
+      "latestObservation": "Live tool call returned success; not a full workflow guarantee.",
+      "evidenceStrength": "POSTCONDITION_RECORDED",
+      "adversarialNote": "Typed text observed in next page snapshot",
+      "recordedCalls": 1,
+      "recordedSuccessfulResponses": 1,
+      "recordedFailureCodes": []
+    }
+  ],
+  "latestInstalledRelease": "a59b22a6a89f9bd3fb0f864bac95a9b2b73973ad",
+  "latestReleaseEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json",
+  "nextSourceOnlyOperationalRound": "docs/evidence/2026-10-16/terminal-functional-recovery.json",
+  "latestOperationalRoundInstalledSource": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
+  "recentOperationalPostinstallEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+  "currentChatToolCatalog": {
+    "source": "Existing private plugin after refresh, Mac release a59b22a6",
+    "advertisedOperational": 109,
+    "chatCallableOperational": 109,
+    "missing": 0,
+    "refreshVerifiedByDirectCalls": [
+      "messages.open",
+      "messages.status",
+      "messages.prepare",
+      "messages.send"
+    ]
+  },
+  "latestOperationalStatusCounts": {
+    "DISABLED_BY_CONFIG": 1,
+    "EXPECTED_NO_UPDATER_MENU": 1,
+    "LIVE_PASS": 86,
+    "NEGATIVE_INPUT_ONLY": 3,
+    "NOT_LIVE_TESTED": 14,
+    "WINDOW_NOT_READY": 1
+  },
+  "latestOperationalPositiveToolsExcludingMetadata": 85,
+  "latestOperationalToolRoundEvidence": [
+    "docs/evidence/2026-10-16/operational-postinstall-verified.json",
+    "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
+  ],
+  "sourceRegistryTotalIncludingMetadata": 110,
+  "latestMessagesEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
+  "latestAuthEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
+  "installedSourceBeforeMessagesOpenPatch": "0b5250b4e32b63caef6a9905c83b057a6311b8d2",
+  "latest20261017": {
+    "asOf": "2026-10-17",
+    "installedRelease": "c0cba424fbfcc21560f3842c52c1c0b71ff7a165",
+    "advertisedOperationalTools": 109,
+    "positiveUniqueOperationalTools": 98,
+    "remainingWithoutReconciledPositiveObservation": [
+      "app.check_for_updates_ui",
+      "app.install_file",
+      "app.update",
+      "app.update_all",
+      "automation.applescript",
+      "facetime.answer",
+      "facetime.confirm_call",
+      "facetime.decline",
+      "facetime.end",
+      "mail.send",
+      "ui.click_coordinates"
+    ],
+    "newPositiveTools": [
+      "download.cancel",
+      "facetime.status",
+      "facetime.prepare_call",
+      "system.eject_volume",
+      "credential.fill_keychain"
+    ],
+    "evidence": "docs/evidence/2026-10-17/cloud-and-remaining-operational-qa.json",
+    "interpretation": "Historical original counts remain unchanged. The union of live positive responses and 2026-10-17 postconditions is not full tool qualification nor a 100-distinct-task >=95% pass."
+  },
+  "latestSupabaseBrowserSQL": {
+    "date": "2026-10-17",
+    "evidence": "docs/evidence/2026-10-17/supabase-browser-sql-postinstall-verified.json",
+    "installedSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+    "status": "BROWSER_SQL_READ_ONLY_FUNCTIONALLY_QUALIFIED",
+    "testedProjectRef": "gotyqamdmjxadntkvhkk",
+    "positiveReadOnlySQLQueries": 4,
+    "negativeSyntaxErrorObserved": true,
+    "syntaxErrorSQLState": "42601",
+    "errorRecoveryObserved": true,
+    "nativeAxDeepEditorFixed": true,
+    "verifiedByIndependentSupabaseMcp": true,
+    "closedQaDraft": true,
+    "originalChromeTabsRestored": true,
+    "productionWritesVerified": false,
+    "productionWritesAttempted": 0,
+    "warning": "Browser UI is not a transactional guarantee or production DDL qualification; project/SQL/result verification required for every operation"
+  },
+  "latestSupabaseBrowserProductionQA": {
+    "date": "2026-10-17",
+    "projectRef": "gotyqamdmjxadntkvhkk",
+    "verifiedThrough": "Existing Personal Commands Mac MCP -> authenticated Chrome Supabase SQL Editor",
+    "installedAgentSource": "efd68e13068694e78b38efdfbc47c4d8d43f4596",
+    "capabilityStatus": "PRODUCTION_BROWSER_DDL_DML_VERIFIED_WITH_COMPLETE_QA_CLEANUP",
+    "cases": 9,
+    "scope": "Uniquely named non-exposed private QA schema, RLS on, anon/authenticated grants denied",
+    "cleanupConfirmed": true,
+    "migrationHistoryUnchanged": true,
+    "migrationCount": 541,
+    "disposableSchema": "pc_agent_prodqa_20261017_r6c4",
+    "versionedMigrationApplied": false,
+    "evidence": "docs/evidence/2026-10-17/supabase-browser-production-write-cleanup.json",
+    "note": "Live schema-changing SQL, not a versioned migration history application; unrelated user application data unchanged"
+  },
+  "latestFS6FS8": {
+    "evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
+    "installedSource": "55df73d15413e0633cd7beec63035cc072573247",
+    "positiveUniqueOperationalToolsUnchanged": 98,
+    "advertisedOperationalTools": 109,
+    "FS6": "LIVE_PARTIAL",
+    "FS8": "LIVE_PARTIAL",
+    "falsePositiveCatastrophicClassifier": "OPEN",
+    "100Task95Percent": "OPEN"
+  }
+}

@@ -1,0 +1,2354 @@
+diff --git a/agent/native/OwnerTrust.swift b/agent/native/OwnerTrust.swift
+new file mode 100644
+index 0000000..c109615
+--- /dev/null
++++ b/agent/native/OwnerTrust.swift
+@@ -0,0 +1,188 @@
++import Foundation
++import Security
++import LocalAuthentication
++import Darwin
++
++// Mac-local owner enrollment. This executable is NOT exported as an MCP tool.
++// A one-time physical Mac authentication signs a persistent device-bound record.
++// Commercial hardening will place the signer in a signed, isolated XPC service.
++enum OwnerTrustError: Error {
++    case failed(String)
++}
++let ownerTag = Data("com.personalcommands.owner-trust.v1.secure-enclave".utf8)
++let appProfile = "personal_trusted_owner"
++
++func emit(_ object: [String: Any]) {
++    guard let data = try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys]),
++          let line = String(data: data, encoding: .utf8) else {
++        print("{\"active\":false}")
++        return
++    }
++    print(line)
++}
++
++func trustDirectory() throws -> URL {
++    let url = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".komlan-agent", isDirectory: true)
++    if let attr = try? FileManager.default.attributesOfItem(atPath: url.path),
++       attr[.type] as? FileAttributeType == .typeSymbolicLink {
++        throw OwnerTrustError.failed("State directory must not be a symlink.")
++    }
++    try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
++    return url
++}
++func recordURL() throws -> URL { try trustDirectory().appendingPathComponent("owner-trust.json") }
++
++func accessControl() throws -> SecAccessControl {
++    var error: Unmanaged<CFError>?
++    guard let acl = SecAccessControlCreateWithFlags(nil,
++        kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
++        [.privateKeyUsage, .userPresence], &error) else {
++        throw OwnerTrustError.failed("Secure Enclave key protection unavailable.")
++    }
++    return acl
++}
++
++func ownerKey(create: Bool, context: LAContext? = nil) throws -> SecKey? {
++    var query: [String: Any] = [
++        kSecClass as String: kSecClassKey,
++        kSecAttrApplicationTag as String: ownerTag,
++        kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom,
++        kSecReturnRef as String: true,
++        kSecMatchLimit as String: kSecMatchLimitOne
++    ]
++    if let context = context { query[kSecUseAuthenticationContext as String] = context }
++    var item: CFTypeRef?
++    let status = SecItemCopyMatching(query as CFDictionary, &item)
++    if status == errSecSuccess, let key = item { return (key as! SecKey) }
++    if status != errSecItemNotFound { throw OwnerTrustError.failed("Owner key cannot be accessed.") }
++    if !create { return nil }
++
++    let attributes: [String: Any] = [
++        kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom,
++        kSecAttrKeySizeInBits as String: 256,
++        kSecAttrTokenID as String: kSecAttrTokenIDSecureEnclave,
++        kSecPrivateKeyAttrs as String: [
++            kSecAttrIsPermanent as String: true,
++            kSecAttrApplicationTag as String: ownerTag,
++            kSecAttrAccessControl as String: try accessControl()
++        ]
++    ]
++    var error: Unmanaged<CFError>?
++    guard let key = SecKeyCreateRandomKey(attributes as CFDictionary, &error) else {
++        throw OwnerTrustError.failed("Cannot create hardware-backed owner key.")
++    }
++    return key
++}
++
++func canonical(_ value: [String: Any]) throws -> Data {
++    return try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys])
++}
++
++func checkSignedRecord() -> Bool {
++    do {
++        let url = try recordURL()
++        let values = try url.resourceValues(forKeys: [.isSymbolicLinkKey])
++        if values.isSymbolicLink == true { return false }
++        let data = try Data(contentsOf: url)
++        guard let record = try JSONSerialization.jsonObject(with: data) as? [String: Any],
++              let payload = record["payload"] as? [String: Any],
++              let signatureBase64 = record["signature"] as? String,
++              let signature = Data(base64Encoded: signatureBase64),
++              payload["profile"] as? String == appProfile,
++              payload["schemaVersion"] as? Int == 1,
++              payload["persistent"] as? Bool == true,
++              payload["host"] as? String == ProcessInfo.processInfo.hostName,
++              let key = try ownerKey(create: false),
++              let publicKey = SecKeyCopyPublicKey(key) else { return false }
++        let message = try canonical(payload)
++        var error: Unmanaged<CFError>?
++        return SecKeyVerifySignature(publicKey, .ecdsaSignatureMessageX962SHA256,
++            message as CFData, signature as CFData, &error)
++    } catch { return false }
++}
++
++func enable() async throws {
++    // Explicit local, interactive initiation. This is not a remote MCP action.
++    guard isatty(STDIN_FILENO) == 1 else {
++        throw OwnerTrustError.failed("Open Terminal on the Mac to enable Trusted Owner locally.")
++    }
++    let auth = LAContext()
++    let reason = "Enable Personal Commands Trusted Owner on this Mac until you turn it off"
++    let passed = try await auth.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason)
++    guard passed else { throw OwnerTrustError.failed("Mac owner did not approve Trusted Owner.") }
++    guard let key = try ownerKey(create: true, context: auth) else {
++        throw OwnerTrustError.failed("Hardware-backed owner key is unavailable.")
++    }
++    let payload: [String: Any] = [
++        "schemaVersion": 1,
++        "profile": appProfile,
++        "persistent": true,
++        "host": ProcessInfo.processInfo.hostName,
++        "issuedAt": ISO8601DateFormatter().string(from: Date()),
++        "policyVersion": 1
++    ]
++    var error: Unmanaged<CFError>?
++    guard let signature = SecKeyCreateSignature(key,
++        .ecdsaSignatureMessageX962SHA256, try canonical(payload) as CFData, &error) as Data? else {
++        throw OwnerTrustError.failed("Owner presence could not sign trust decision.")
++    }
++    let record: [String: Any] = ["payload": payload, "signature": signature.base64EncodedString()]
++    let url = try recordURL()
++    if let values = try? url.resourceValues(forKeys: [.isSymbolicLinkKey]), values.isSymbolicLink == true {
++        throw OwnerTrustError.failed("Owner trust record must not be a symlink.")
++    }
++    try canonical(record).write(to: url, options: .atomic)
++    try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
++    guard checkSignedRecord() else {
++        try? FileManager.default.removeItem(at: url)
++        throw OwnerTrustError.failed("Trust signature validation failed.")
++    }
++    emit(["active": true, "profile": appProfile, "persistent": true])
++}
++
++func disable() throws {
++    // Local revocation destroys the signing key, preventing an old signed
++    // receipt from re-enabling Full mode after it has been revoked.
++    let url = try recordURL()
++    let query: [String: Any] = [
++        kSecClass as String: kSecClassKey,
++        kSecAttrApplicationTag as String: ownerTag,
++        kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom
++    ]
++    let status = SecItemDelete(query as CFDictionary)
++    if status != errSecSuccess && status != errSecItemNotFound {
++        throw OwnerTrustError.failed("Hardware key revocation could not be confirmed.")
++    }
++    try? FileManager.default.removeItem(at: url)
++    emit(["active": false, "profile": "developer", "persistent": false])
++}
++
++@main
++struct PersonalCommandsOwnerTrust {
++    static func main() async {
++        let operation = CommandLine.arguments.dropFirst().first ?? "status"
++        do {
++            switch operation {
++            case "version":
++                emit(["name": "PersonalCommandsOwnerTrust", "version": "0.1.0"])
++            case "status":
++                let active = checkSignedRecord()
++                emit(["active": active,
++                      "profile": active ? appProfile : "developer",
++                      "persistent": active])
++            case "enable":
++                try await enable()
++            case "disable":
++                guard isatty(STDIN_FILENO) == 1 else {
++                    throw OwnerTrustError.failed("Trusted Owner can only be revoked locally through Terminal.")
++                }
++                try disable()
++            default:
++                throw OwnerTrustError.failed("Only version, status, enable, disable are supported.")
++            }
++        } catch {
++            emit(["active": false, "error": "OWNER_TRUST_UNAVAILABLE"])
++            exit(1)
++        }
++    }
++}
+diff --git a/agent/package.json b/agent/package.json
+index 4773fc5..dcc2a81 100644
+--- a/agent/package.json
++++ b/agent/package.json
+@@ -12,7 +12,8 @@
+     "test": "node --test tests/*.test.mjs",
+     "check": "node scripts/check.mjs",
+     "self-test": "node scripts/self-test.mjs",
+-    "build:native": "node scripts/build-native.mjs"
++    "build:native": "node scripts/build-native.mjs",
++    "build:owner-trust": "node scripts/build-owner-trust.mjs"
+   },
+   "dependencies": {
+     "@modelcontextprotocol/node": "2.1.1",
+diff --git a/agent/scripts/build-native.mjs b/agent/scripts/build-native.mjs
+index de9f761..ac67a3c 100644
+--- a/agent/scripts/build-native.mjs
++++ b/agent/scripts/build-native.mjs
+@@ -13,3 +13,6 @@ try{
+  await fs.rename(temporary,output);await recordNativeBuild(root);
+ }finally{await fs.rm(temporary,{force:true}).catch(()=>{});}
+ console.log('Built and recorded local Accessibility helper.');
++// A single supported native build path installs both the Accessibility helper
++// and the Mac-local owner-authentication helper; neither is activated by build.
++execFileSync(process.execPath,[path.join(root,'scripts/build-owner-trust.mjs')],{stdio:'inherit',timeout:180000});
+diff --git a/agent/scripts/build-owner-trust.mjs b/agent/scripts/build-owner-trust.mjs
+new file mode 100644
+index 0000000..22726d4
+--- /dev/null
++++ b/agent/scripts/build-owner-trust.mjs
+@@ -0,0 +1,26 @@
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import crypto from 'node:crypto';
++import { execFileSync } from 'node:child_process';
++import { fileURLToPath } from 'node:url';
++
++const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++if (process.platform !== 'darwin') {
++  console.log('Owner trust helper requires macOS.');
++  process.exit(0);
++}
++const source = path.join(root, 'native/OwnerTrust.swift');
++const output = path.join(root, 'bin/komlan-owner-trust');
++const temporary = output + '.build-' + process.pid;
++await fs.mkdir(path.dirname(output), {recursive: true});
++try {
++  execFileSync('/usr/bin/xcrun', ['swiftc', '-parse-as-library', '-O', source, '-o', temporary], { stdio: 'inherit', timeout: 120000 });
++  execFileSync('/usr/bin/codesign', ['--force', '--sign', '-', temporary], { stdio: 'inherit', timeout: 15000 });
++  await fs.rename(temporary, output);
++  const sha = async p => crypto.createHash('sha256').update(await fs.readFile(p)).digest('hex');
++  const manifest = {sourceSha256: await sha(source), binarySha256: await sha(output), version: 1};
++  await fs.writeFile(path.join(root, 'bin/owner-trust-build.json'), JSON.stringify(manifest), {mode: 0o600});
++  console.log('Built device-local owner trust helper; no owner trust state was changed.');
++} finally {
++  await fs.rm(temporary, {force:true}).catch(()=>{});
++}
+diff --git a/agent/scripts/check.mjs b/agent/scripts/check.mjs
+index 8f7dbfe..a7ac55d 100644
+--- a/agent/scripts/check.mjs
++++ b/agent/scripts/check.mjs
+@@ -1,5 +1,6 @@
+ import fs from 'node:fs/promises';
+ import {assertNativeBuild} from '../src/native-build-state.mjs';
++import {NativeOwnerTrustAuthority} from '../src/authorization/native-owner-authority.mjs';
+ import path from 'node:path';
+ import { spawnSync } from 'node:child_process';
+ 
+@@ -29,5 +30,8 @@ if (!/^ACCESS_SCOPE=(home|custom|full_disk)$/m.test(envExample)) throw new Error
+ if (!/^ALLOWED_ROOTS=/m.test(envExample)) throw new Error('.env.example must document optional ALLOWED_ROOTS.');
+ if (!/^ALLOW_CATASTROPHIC=false$/m.test(envExample)) throw new Error('.env.example must keep catastrophic commands disabled by default.');
+ 
+-if(process.platform==='darwin')await assertNativeBuild(root);
++if(process.platform==='darwin'){
++  await assertNativeBuild(root);
++  if(!await new NativeOwnerTrustAuthority().helperBuildVerified())throw new Error('Owner trust helper build is missing or stale. Run npm run build:native.');
++}
+ console.log(`check ok: ${files.length} JavaScript modules; dependencies exactly pinned`);
+diff --git a/agent/src/approval-store.mjs b/agent/src/approval-store.mjs
+index d3c1370..926d9c8 100644
+--- a/agent/src/approval-store.mjs
++++ b/agent/src/approval-store.mjs
+@@ -1,89 +1,167 @@
+ import fs from 'node:fs/promises';
+ import path from 'node:path';
+ import crypto from 'node:crypto';
+-import {AgentError,PolicyError} from './errors.mjs';
+-import {jsonStable,sha256} from './utils.mjs';
++import { PolicyError } from './errors.mjs';
++import { assertAiAccess, killSwitchActive } from './policy.mjs';
++import { jsonStable, sha256 } from './utils.mjs';
+ 
+-const ALLOWED_SCOPED_TOOLS=new Set([
+-  'ui.click_element',
+-  'mail.send',
+-  'facetime.confirm_call',
+-  'facetime.answer',
+-  'credential.fill_keychain'
++const ALLOWED_SCOPED_TOOLS = new Set([
++  'ui.click_element', 'mail.send', 'facetime.confirm_call',
++  'facetime.answer', 'credential.fill_keychain', 'git.push'
+ ]);
+ 
+-function cleanedArgs(args={}){
+- const clone={...args};
+- delete clone.approvalId;
+- delete clone.operationId;
+- return clone;
++function cleanedArgs(args = {}) {
++  const clone = {...args};
++  delete clone.approvalId;
++  delete clone.operationId;
++  return clone;
+ }
+-function safeText(v,max=120){return String(v??'').replace(/[\r\n\t]+/g,' ').trim().slice(0,max);}
+-function summaryFor(tool,args){
+- switch(tool){
+-  case 'ui.click_element': return `Press "${safeText(args.name)}" in ${safeText(args.expectedApp)}${args.expectedWindow?` / ${safeText(args.expectedWindow)}`:''}`;
+-  case 'mail.send': {
+-   const to=Array.isArray(args.to)?args.to:[args.to];
+-   return `Send email to ${to.filter(Boolean).map(v=>safeText(v,80)).join(', ')}${args.subject?` — "${safeText(args.subject,120)}"`:''}`;
++function safeText(value, max = 120) {
++  return String(value ?? '').replace(/[\r\n\t]+/g,' ').trim().slice(0,max);
++}
++function summaryFor(tool, args) {
++  switch (tool) {
++    case 'ui.click_element': return 'Press "' + safeText(args.name) + '" in ' + safeText(args.expectedApp);
++    case 'mail.send': {
++      const to = Array.isArray(args.to) ? args.to : [args.to];
++      return 'Send email to ' + to.filter(Boolean).map(v=>safeText(v,80)).join(', ') +
++        (args.subject ? ' — "' + safeText(args.subject,120) + '"' : '');
++    }
++    case 'facetime.confirm_call': return 'Place FaceTime call to ' + safeText(args.target,160);
++    case 'facetime.answer': return 'Answer the currently ringing FaceTime call';
++    case 'credential.fill_keychain': return 'Fill verified credential for ' + safeText(args.expectedOrigin || args.server || args.service,160);
++    case 'git.push': return 'Push exact Git ref ' + safeText(args.branch || 'current') + ' to ' + safeText(args.remote || 'default');
++    default: return 'Authorize ' + tool;
+   }
+-  case 'facetime.confirm_call': return `Place FaceTime call to ${safeText(args.target,160)}`;
+-  case 'facetime.answer': return 'Answer the currently ringing FaceTime call';
+-  case 'credential.fill_keychain': return `Fill a saved credential in ${safeText(args.expectedApp)} for ${safeText(args.expectedOrigin||args.server||args.service,160)}`;
+-  default:return `Authorize ${tool}`;
+- }
+ }
+ 
+-export class ApprovalStore{
+- constructor(config){
+-  this.config=config;
+-  this.dir=path.join(config.stateDir,'approvals');
+-  this.maxTtlMs=5*60_000;
+- }
+- async init(){await fs.mkdir(this.dir,{recursive:true,mode:0o700});await fs.chmod(this.dir,0o700).catch(()=>{});return this;}
+- fingerprint(tool,args){return sha256(`${tool}:${jsonStable(cleanedArgs(args))}`);}
+- file(id){if(!/^[0-9a-f-]{36}$/i.test(String(id)))throw new PolicyError('Invalid approval id.','APPROVAL_INVALID');return path.join(this.dir,`${id}.json`);}
+- async request({tool,args={},ttlSeconds=120}){
+-  if(!ALLOWED_SCOPED_TOOLS.has(tool))throw new PolicyError('This tool is not eligible for scoped authorization.','APPROVAL_SCOPE_DENIED');
+-  const id=crypto.randomUUID(),now=Date.now();
+-  const ttl=Math.max(15_000,Math.min(Number(ttlSeconds||120)*1000,this.maxTtlMs));
+-  const record={id,tool,fingerprint:this.fingerprint(tool,args),summary:summaryFor(tool,args),createdAt:new Date(now).toISOString(),expiresAt:new Date(now+ttl).toISOString(),status:'pending'};
+-  await fs.writeFile(this.file(id),JSON.stringify(record),{mode:0o600,flag:'wx'});
+-  return {approvalId:id,tool,summary:record.summary,status:'pending',expiresAt:record.expiresAt};
+- }
+- async read(id){
+-  let record;
+-  try{record=JSON.parse(await fs.readFile(this.file(id),'utf8'));}catch(e){if(e?.code==='ENOENT')throw new PolicyError('Approval request not found.','APPROVAL_NOT_FOUND');throw e;}
+-  if(Date.now()>new Date(record.expiresAt).getTime()&&record.status!=='consumed')record.status='expired';
+-  return record;
+- }
+- async approve(id,authResult={}){
+-  const file=this.file(id),lock=file+'.lock';
+-  try{await fs.mkdir(lock,{mode:0o700});}catch(e){if(e?.code==='EEXIST')throw new PolicyError('Approval request is busy.','APPROVAL_BUSY');throw e;}
+-  try{
+-   const record=await this.read(id);
+-   if(record.status!=='pending')throw new PolicyError(`Approval request is ${record.status}.`,'APPROVAL_NOT_PENDING');
+-   const out={...record,status:'approved',approvedAt:new Date().toISOString(),authMethod:safeText(authResult.method||'local-auth',60)};
+-   await fs.writeFile(file,JSON.stringify(out),{mode:0o600});
+-   return {approvalId:id,tool:out.tool,summary:out.summary,status:out.status,expiresAt:out.expiresAt,authMethod:out.authMethod};
+-  }finally{await fs.rm(lock,{recursive:true,force:true}).catch(()=>{});}
+- }
+- async consume({approvalId,tool,args}){
+-  if(!approvalId)return false;
+-  const file=this.file(approvalId),lock=file+'.lock';
+-  try{await fs.mkdir(lock,{mode:0o700});}catch(e){if(e?.code==='EEXIST')throw new PolicyError('Approval request is busy.','APPROVAL_BUSY');throw e;}
+-  try{
+-   const record=await this.read(approvalId);
+-   if(record.status!=='approved')throw new PolicyError(`Approval request is ${record.status}.`,'APPROVAL_NOT_APPROVED');
+-   if(record.tool!==tool||record.fingerprint!==this.fingerprint(tool,args))throw new PolicyError('Approval does not match this exact action.','APPROVAL_MISMATCH');
+-   const out={...record,status:'consumed',consumedAt:new Date().toISOString()};
+-   await fs.writeFile(file,JSON.stringify(out),{mode:0o600});
+-   return true;
+-  }finally{await fs.rm(lock,{recursive:true,force:true}).catch(()=>{});}
+- }
+- async status(id){
+-  const r=await this.read(id);
+-  return {approvalId:r.id,tool:r.tool,summary:r.summary,status:r.status,createdAt:r.createdAt,expiresAt:r.expiresAt,approvedAt:r.approvedAt??null,consumedAt:r.consumedAt??null,authMethod:r.authMethod??null};
+- }
+-}
++export class ApprovalStore {
++  constructor(config, {ownerAuthenticator = null} = {}) {
++    this.config = config;
++    this.ownerAuthenticator = ownerAuthenticator;
++    this.dir = path.join(config.stateDir,'approvals');
++    this.maxTtlMs = 5 * 60_000;
++  }
++  async init() {
++    await fs.mkdir(this.dir,{recursive:true,mode:0o700});
++    await fs.chmod(this.dir,0o700);
++    return this;
++  }
++  fingerprint(tool,args) {
++    return sha256(tool + ':' + jsonStable(cleanedArgs(args)));
++  }
++  file(id) {
++    if (!/^[0-9a-f-]{36}$/i.test(String(id))) throw new PolicyError('Invalid approval ID.','APPROVAL_INVALID');
++    return path.join(this.dir,id+'.json');
++  }
++  _challenge(record) {
++    return Object.freeze({
++      approvalId:record.id, tool:record.tool, fingerprint:record.fingerprint,
++      summary:record.summary, expiresAt:record.expiresAt
++    });
++  }
++  async _lock(id, fn) {
++    const file = this.file(id), lock=file+'.lock';
++    try { await fs.mkdir(lock,{mode:0o700}); }
++    catch(error) {
++      if(error?.code==='EEXIST')throw new PolicyError('Approval request is busy.','APPROVAL_BUSY');
++      throw error;
++    }
++    try { return await fn(file); }
++    finally { await fs.rm(lock,{recursive:true,force:true}).catch(()=>{}); }
++  }
++  async _assertActive() {
++    await assertAiAccess(this.config);
++    if(await killSwitchActive(this.config))throw new PolicyError('Emergency stop blocks approvals.','KILL_SWITCH_ACTIVE');
++  }
++  async request({tool,args={},ttlSeconds=120}) {
++    await this._assertActive();
++    if (!ALLOWED_SCOPED_TOOLS.has(tool)) throw new PolicyError('Tool is not eligible for one-time authorization.','APPROVAL_SCOPE_DENIED');
++    const id=crypto.randomUUID(),now=Date.now();
++    const ttl=Math.max(15_000,Math.min(Number(ttlSeconds||120)*1000,this.maxTtlMs));
++    const record={id,tool,fingerprint:this.fingerprint(tool,args),
++      summary:summaryFor(tool,args),createdAt:new Date(now).toISOString(),
++      expiresAt:new Date(now+ttl).toISOString(),status:'pending'};
++    await fs.writeFile(this.file(id),JSON.stringify(record),{mode:0o600,flag:'wx'});
++    return {approvalId:id,tool,summary:record.summary,status:'pending',expiresAt:record.expiresAt};
++  }
++  async read(id) {
++    let record;
++    try { record=JSON.parse(await fs.readFile(this.file(id),'utf8')); }
++    catch(error) {
++      if(error?.code==='ENOENT')throw new PolicyError('Approval not found.','APPROVAL_NOT_FOUND');
++      throw error;
++    }
++    if(Date.now()>new Date(record.expiresAt).getTime() && record.status!=='consumed') {
++      record.status='expired';
++    }
++    return record;
++  }
++
++  async approve(id) {
++    await this._assertActive();
++    // NO authResult, caller assertion, or remotely supplied "approved" flag.
++    // The trusted native authority must obtain *real* owner authentication and
++    // sign the exact challenge before the file can become approved.
++    if (!this.ownerAuthenticator ||
++      typeof this.ownerAuthenticator.authenticateExact !== 'function' ||
++      typeof this.ownerAuthenticator.verifyExact !== 'function') {
++      throw new PolicyError('Authenticated local approval authority is not installed.','OWNER_AUTH_UNAVAILABLE');
++    }
++    return this._lock(id,async(file)=>{
++      const record=await this.read(id);
++      if(record.status!=='pending')throw new PolicyError('Approval is not pending.','APPROVAL_NOT_PENDING');
++      const challenge=this._challenge(record);
++      const receipt=await this.ownerAuthenticator.authenticateExact(challenge);
++      await this._assertActive();
++      if(!receipt || await this.ownerAuthenticator.verifyExact(challenge,receipt)!==true) {
++        throw new PolicyError('Owner authentication could not be verified.','OWNER_AUTH_INVALID');
++      }
++      const saved={...record,status:'approved',approvedAt:new Date().toISOString(),
++        receipt,authMethod:'native-owner-proof'};
++      await fs.writeFile(file,JSON.stringify(saved),{mode:0o600});
++      return {approvalId:id,tool:record.tool,summary:record.summary,
++        status:'approved',expiresAt:record.expiresAt,authMethod:saved.authMethod};
++    });
++  }
+ 
++  async consume({approvalId,tool,args}) {
++    if(!approvalId)return false;
++    await this._assertActive();
++    return this._lock(approvalId,async(file)=>{
++      await this._assertActive();
++      const record=await this.read(approvalId);
++      if(record.status!=='approved')throw new PolicyError('Approval is not active.','APPROVAL_NOT_APPROVED');
++      if(record.tool!==tool || record.fingerprint!==this.fingerprint(tool,args)) {
++        throw new PolicyError('Approval does not match exact action.','APPROVAL_MISMATCH');
++      }
++      if(!this.ownerAuthenticator ||
++         typeof this.ownerAuthenticator.verifyExact !== 'function' ||
++         !record.receipt ||
++         await this.ownerAuthenticator.verifyExact(this._challenge(record),record.receipt)!==true) {
++        throw new PolicyError('Signed owner receipt is missing or invalid.','OWNER_AUTH_INVALID');
++      }
++      const consumed={...record,status:'consumed',consumedAt:new Date().toISOString()};
++      await fs.writeFile(file,JSON.stringify(consumed),{mode:0o600});
++      return true;
++    });
++  }
++  async cancel(id) {
++    return this._lock(id,async(file)=>{
++      const record=await this.read(id);
++      if(['consumed','expired'].includes(record.status)) {
++        throw new PolicyError('Approval can no longer be cancelled.','APPROVAL_NOT_CANCELLABLE');
++      }
++      await fs.writeFile(file,JSON.stringify({...record,status:'cancelled'}),{mode:0o600});
++      return {approvalId:id,status:'cancelled'};
++    });
++  }
++  async status(id) {
++    const r=await this.read(id);
++    return {approvalId:r.id,tool:r.tool,summary:r.summary,status:r.status,
++      createdAt:r.createdAt,expiresAt:r.expiresAt,
++      approvedAt:r.approvedAt??null,consumedAt:r.consumedAt??null,
++      authMethod:r.authMethod??null};
++  }
++}
+ export {ALLOWED_SCOPED_TOOLS};
+diff --git a/agent/src/authorization/action-manifest.mjs b/agent/src/authorization/action-manifest.mjs
+new file mode 100644
+index 0000000..f1fbb8d
+--- /dev/null
++++ b/agent/src/authorization/action-manifest.mjs
+@@ -0,0 +1,128 @@
++import { createHash } from 'node:crypto';
++
++// A stable, secret-free policy input. Tool arguments remain with the executor;
++// this manifest never copies passwords, tokens, command bodies or email content.
++export const ACTION_SCHEMA_VERSION = 1;
++const ENVIRONMENTS = new Set(['local', 'development', 'preview', 'staging', 'production']);
++const SENSITIVE_ACTION = /(?:credential|password|secret|api[_-]?key|recovery[_-]?code).*(?:read|reveal|export|copy|dump)/i;
++const DESTRUCTIVE_ACTION = /(?:delete|drop|destroy|erase|truncate|reset|force[_-]?push|remove[_-]?project)/i;
++const BROWSER_APPS = new Set(['Safari', 'Google Chrome', 'Chromium', 'Brave Browser', 'Microsoft Edge', 'Firefox']);
++
++function bounded(value, limit = 256) {
++  return typeof value === 'string' ? value.trim().slice(0, limit) : '';
++}
++
++function parsedOrigin(value) {
++  if (typeof value !== 'string' || !value.trim()) return '';
++  try {
++    const url = new URL(value);
++    return ['https:', 'http:'].includes(url.protocol) ? url.origin : '';
++  } catch { return ''; }
++}
++
++function verifiedEnvironment(context) {
++  // Only the trusted local target registry may provide verifiedEnvironment.
++  // Caller-supplied args.environment is an untrusted claim and has no authority.
++  const value = String(context?.verifiedEnvironment ?? '').toLowerCase();
++  return ENVIRONMENTS.has(value) ? value : 'unknown';
++}
++
++function kindOf(tool, args = {}) {
++  const exe = bounded(args.executable, 96).toLowerCase();
++  if (tool.startsWith('process.') && ['vercel','supabase','gh'].includes(exe)) return 'cloud_resource';
++  if (tool.startsWith('process.') && exe === 'git') return 'git_repository';
++  if (tool.startsWith('git.')) return 'git_repository';
++  if (tool.startsWith('filesystem.') || tool.startsWith('archive.')) return 'local_file';
++  if (tool.startsWith('browser.') || tool.startsWith('ui.') || tool.startsWith('credential.')) return 'application';
++  if (tool.startsWith('mail.')) return 'communication';
++  if (tool.startsWith('process.') || tool.startsWith('shell.') || tool.startsWith('terminal.')) return 'host_process';
++  if (tool.startsWith('app.')) return 'installed_application';
++  if (tool.startsWith('cloud.') || tool.startsWith('vercel.') || tool.startsWith('supabase.')) return 'cloud_resource';
++  return 'computer';
++}
++
++function actionImpact(tool, meta, args, context) {
++  const exe = bounded(args.executable, 96).toLowerCase();
++  const argv = Array.isArray(args.args) ? args.args.map(String) : [];
++  if (tool.startsWith('process.') && ['vercel','supabase','gh'].includes(exe)) {
++    const one=argv[0]||'',two=argv[1]||'';
++    const deleteProject=(['projects','project','repo'].includes(one) &&
++      ['delete','destroy','remove','rm'].includes(two));
++    const resetDatabase=(one==='db' && ['reset','drop'].includes(two));
++    if(deleteProject||resetDatabase)return 'destructive';
++    const mutations=['--delete','--force','--prod','--production','--yes'];
++    const noMutationFlags=!argv.some(x=>mutations.includes(x));
++    const readOnly=exe==='vercel' ? (
++      ['whoami','ls','list','inspect','version','--version'].includes(one) ||
++      (['projects','env'].includes(one) && ['ls','list'].includes(two))) :
++      exe==='supabase' ? (
++      ['status','--version','version'].includes(one) ||
++      (one==='projects' && two==='list') ||
++      (['migration','functions'].includes(one) && two==='list')) : (
++      ['--version','version','status'].includes(one) ||
++      (one==='auth' && two==='status') ||
++      (one==='repo' && ['list','view'].includes(two)) ||
++      (one==='pr' && ['list','view','checks','status'].includes(two)));
++    if(readOnly && noMutationFlags)return 'read';
++    return 'external_write';
++  }
++  if (tool.startsWith('process.') && exe === 'git' && argv[0] === 'push') return 'external_write';
++  if (meta.risk === 'catastrophic' || context.catastrophic === true) return 'catastrophic';
++  if (SENSITIVE_ACTION.test(tool) || context.secretDisclosure === true) return 'secret_disclosure';
++  if (context.authenticationCeremony === true) return 'human_authentication';
++  if (context.destructive === true || DESTRUCTIVE_ACTION.test(tool) || args.force === true) return 'destructive';
++  if (context.securityPolicyChange === true || /^authorization\.(?:enable|disable|set|update)/.test(tool)) return 'trust_change';
++  if (context.externalWrite === true || meta.risk === 'external' || /(?:\.push|\.send|\.deploy|\.publish|\.transfer)$/.test(tool)) return 'external_write';
++  if (meta.sideEffect) return 'local_change';
++  return 'read';
++}
++
++export function createActionManifest({ tool, meta = {}, args = {}, context = {} }) {
++  const name = bounded(tool, 128);
++  if (!name || !/^[a-z][a-z0-9._-]*$/i.test(name)) throw new TypeError('An exact tool identity is required');
++  const clean = args && typeof args === 'object' && !Array.isArray(args) ? args : {};
++  const expectedApp = bounded(clean.expectedApp || clean.app, 128);
++  const rawOrigin = bounded(clean.expectedOrigin || context.verifiedOrigin, 1024);
++  const origin = parsedOrigin(rawOrigin);
++  const environment = verifiedEnvironment(context);
++  const impact = actionImpact(name, meta, clean, context);
++  const manifest = {
++    schemaVersion: ACTION_SCHEMA_VERSION,
++    tool: name,
++    capability: bounded(meta.capability, 80) || kindOf(name, clean),
++    sideEffect: Boolean(meta.sideEffect),
++    impact,
++    resource: Object.freeze({
++      kind: kindOf(name, clean),
++      expectedApp,
++      verifiedOrigin: origin && Boolean(context.originVerified) ? origin : '',
++      claimedOrigin: origin && !context.originVerified ? origin : '',
++      environment,
++      claimedEnvironment: bounded(clean.environment, 32).toLowerCase(),
++      targetVerified: Boolean(context.targetVerified),
++      protectedTarget: Boolean(context.protectedTarget)
++    }),
++    operation: Object.freeze({
++      recipients: Array.isArray(clean.to) ? clean.to.length : clean.to ? 1 : 0,
++      attachments: Array.isArray(clean.attachments) ? clean.attachments.length : 0,
++      batchSize: Number.isSafeInteger(context.batchSize) && context.batchSize > 0 ? context.batchSize : 1,
++      // Use a hash for content and command text. Never put their raw content in policy reports.
++      contentDigest: typeof clean.command === 'string' || typeof clean.body === 'string'
++        ? createHash('sha256').update(String(clean.command ?? clean.body)).digest('hex') : '',
++      executable: bounded(clean.executable, 96),
++      branch: bounded(clean.branch, 140),
++      force: clean.force === true || (Array.isArray(clean.args) && clean.args.some(x=>/^--force(?:-with-lease)?$/.test(String(x))))
++    }),
++    provenance: Object.freeze({
++      originatedFromUntrustedContent: Boolean(context.untrustedContent),
++      ownerStandingGrantVerified: Boolean(context.ownerStandingGrantVerified),
++      organizationHardDeny: Boolean(context.organizationHardDeny),
++      humanVerification: Boolean(context.humanVerification),
++      sensitiveSurface: Boolean(context.sensitiveSurface)
++    }),
++    opaqueHostExecution: ['shell.exec', 'terminal.exec', 'terminal.input', 'terminal.start', 'process.exec', 'process.start'].includes(name),
++    verifiedExternalTarget: Boolean(context.verifiedExternalTarget)
++  };
++  if (BROWSER_APPS.has(expectedApp) && rawOrigin && !origin) throw new TypeError('Invalid browser origin');
++  return Object.freeze(manifest);
++}
+diff --git a/agent/src/authorization/decision-engine.mjs b/agent/src/authorization/decision-engine.mjs
+new file mode 100644
+index 0000000..db75a6f
+--- /dev/null
++++ b/agent/src/authorization/decision-engine.mjs
+@@ -0,0 +1,123 @@
++// Deterministic, profile-driven authorization decisions.
++// This is intentionally separate from session privacy (who can access the Mac).
++// Commercial guarded mode requires an actual sandbox/egress broker before
++// arbitrary host execution can be described as contained.
++export const AUTHORIZATION_DECISIONS = Object.freeze(['ALLOW', 'ASK', 'BLOCK', 'HUMAN_HANDOFF']);
++export const AUTHORIZATION_PROFILES = Object.freeze([
++  'observe', 'developer', 'personal_trusted_owner', 'commercial_guarded'
++]);
++export const POLICY_ENGINE_VERSION = 1;
++
++function outcome(decision, reasonCode, extra = {}) {
++  return Object.freeze({ decision, reasonCode, policyVersion: POLICY_ENGINE_VERSION, ...extra });
++}
++
++export function evaluateAction(manifest, options = {}) {
++  if (!manifest || manifest.schemaVersion !== 1 || !manifest.tool || !manifest.resource) {
++    return outcome('BLOCK', 'MANIFEST_INVALID');
++  }
++  const {
++    profile = 'developer',
++    ownerAuthenticated = false,
++    privateHuman = false,
++    killSwitch = false,
++    standingPermission = null,
++    guardedExecutorVerified = false,
++    organizationHardDeny = false
++  } = options;
++  if (!AUTHORIZATION_PROFILES.includes(profile)) return outcome('BLOCK', 'PROFILE_UNKNOWN');
++
++  // Emergency controls and status have deliberately tiny exemptions.
++  const statusOnly = manifest.tool === 'system.health';
++  if (privateHuman && !statusOnly) return outcome('BLOCK', 'PRIVATE_HUMAN_ACTIVE');
++  if (killSwitch && !statusOnly) return outcome('BLOCK', 'KILL_SWITCH_ACTIVE');
++  if (manifest.provenance.sensitiveSurface) return outcome('BLOCK', 'SENSITIVE_SURFACE_BLOCKED');
++  if (manifest.provenance.humanVerification || manifest.impact === 'human_authentication') {
++    return outcome('HUMAN_HANDOFF', 'PROVIDER_HUMAN_AUTH_REQUIRED');
++  }
++  if (manifest.impact === 'secret_disclosure') return outcome('BLOCK', 'SECRET_DISCLOSURE_BLOCKED');
++  if (manifest.impact === 'catastrophic') return outcome('BLOCK', 'CATASTROPHIC_BLOCKED');
++  if (organizationHardDeny || manifest.provenance.organizationHardDeny) {
++    return outcome('BLOCK', 'ORGANIZATION_HARD_DENY');
++  }
++  if (profile === 'observe' && manifest.sideEffect) return outcome('BLOCK', 'OBSERVE_READ_ONLY');
++  if (statusOnly || !manifest.sideEffect || manifest.impact === 'read') return outcome('ALLOW', 'READ_ONLY');
++
++  // A verified owner transition is required independently of model arguments,
++  // environment variables, and the claimed profile name.
++  if (profile === 'personal_trusted_owner' && !ownerAuthenticated) {
++    return outcome('ASK', 'OWNER_AUTHENTICATION_REQUIRED');
++  }
++
++  const resource = manifest.resource;
++  const external = ['external_write', 'destructive', 'trust_change'].includes(manifest.impact);
++  const production = resource.environment === 'production';
++  const unknownCloudTarget = resource.kind === 'cloud_resource' &&
++    !resource.targetVerified;
++
++  // Neither prompt-injected content nor an ordinary approval may change policy.
++  if (manifest.impact === 'trust_change') return outcome('ASK', 'TRUST_CHANGE_OWNER_AUTH_REQUIRED');
++  if (manifest.provenance.originatedFromUntrustedContent &&
++      !manifest.provenance.ownerStandingGrantVerified && external) {
++    return outcome('ASK', 'UNTRUSTED_CONTENT_CANNOT_GRANT_AUTHORITY');
++  }
++  if (resource.kind === 'git_repository' &&
++      (manifest.operation.force || resource.protectedTarget)) {
++    return outcome('ASK', 'PROTECTED_OR_FORCE_PUSH');
++  }
++  if (manifest.impact === 'destructive' && resource.kind === 'cloud_resource') {
++    return outcome('ASK', 'CLOUD_DESTRUCTIVE_ACTION');
++  }
++  if (manifest.impact === 'destructive' && (production || resource.protectedTarget)) {
++    return outcome('ASK', 'DESTRUCTIVE_PROTECTED_TARGET');
++  }
++  if (production && external) return outcome('ASK', 'PRODUCTION_EXTERNAL_CHANGE');
++  if (unknownCloudTarget) return outcome('ASK', 'CLOUD_TARGET_UNVERIFIED');
++  if (resource.kind === 'cloud_resource' && external &&
++      resource.environment === 'unknown') return outcome('ASK', 'CLOUD_ENVIRONMENT_UNVERIFIED');
++
++  if (manifest.impact === 'external_write' && resource.kind === 'git_repository' &&
++      (manifest.operation.force || resource.protectedTarget)) {
++    return outcome('ASK', 'PROTECTED_OR_FORCE_PUSH');
++  }
++
++  if (profile === 'commercial_guarded') {
++    if (manifest.opaqueHostExecution && !guardedExecutorVerified) {
++      return outcome('BLOCK', 'GUARDED_EXECUTOR_REQUIRED');
++    }
++    if (external && !manifest.verifiedExternalTarget) {
++      return outcome('ASK', 'EXTERNAL_TARGET_UNVERIFIED');
++    }
++    if (standingPermission === 'block') return outcome('BLOCK', 'STANDING_BLOCK');
++    if (standingPermission === 'allow') return outcome('ALLOW', 'STANDING_ALLOW');
++    return outcome('ASK', 'MANAGED_POLICY_APPROVAL_REQUIRED');
++  }
++
++  if (profile === 'developer') {
++    if (manifest.opaqueHostExecution && manifest.capability === 'shell') {
++      return outcome('BLOCK', 'DEVELOPER_RAW_SHELL_DISABLED');
++    }
++    if (external) return outcome('ASK', 'DEVELOPER_EXTERNAL_ACTION');
++    return outcome('ALLOW', 'DEVELOPER_ROUTINE');
++  }
++
++  // Personal owner: routine work is automatic, not per-action ASK.
++  if (standingPermission === 'block') return outcome('BLOCK', 'STANDING_BLOCK');
++  if (standingPermission === 'ask') return outcome('ASK', 'STANDING_ASK');
++
++  if (external && manifest.resource.kind === 'communication' &&
++      manifest.operation.recipients > 10) {
++    return outcome('ASK', 'LARGE_OUTBOUND_BATCH');
++  }
++  if (manifest.impact === 'destructive' && resource.environment === 'unknown') {
++    return outcome('ASK', 'DESTRUCTIVE_ENVIRONMENT_UNVERIFIED');
++  }
++  if (manifest.operation.batchSize > 100) return outcome('ASK', 'HIGH_VELOCITY');
++  if (external && !manifest.verifiedExternalTarget &&
++      resource.kind !== 'communication') {
++    return outcome('ASK', 'EXTERNAL_TARGET_UNVERIFIED');
++  }
++  return outcome('ALLOW', 'TRUSTED_OWNER_ROUTINE', {
++    ...(manifest.opaqueHostExecution ? { containment: 'TRUSTED_HOST_NOT_SANDBOXED' } : {})
++  });
++}
+diff --git a/agent/src/authorization/effective-config.mjs b/agent/src/authorization/effective-config.mjs
+new file mode 100644
+index 0000000..f82dfef
+--- /dev/null
++++ b/agent/src/authorization/effective-config.mjs
+@@ -0,0 +1,39 @@
++// Trusted Owner is a device-authenticated policy profile, not a string sent
++// by the model and not a timer-based temporary elevation.
++// The configured Developer mode stays intact until the Mac-local signed record
++// is verified. No code path here enables or signs that record.
++export async function effectiveAuthorizationConfig(config, ownerAuthority) {
++  if (config.authorizationPolicyEnforced !== true ||
++      config.policyProfile !== 'personal_trusted_owner') return config;
++  if (config.mode === 'observe') return config;
++
++  const verified = ownerAuthority?.verifiedOwnerTrust
++    ? await ownerAuthority.verifiedOwnerTrust() === true : false;
++  if (!verified) {
++    return {
++      ...config, mode: 'developer', allowGitPush: false, allowMailSend: false,
++      allowAppUpdates: false, allowAppInstalls: false
++    };
++  }
++
++  const executables = new Set(config.allowedExecutables ?? []);
++  // Every executable is still checked by the action policy and original
++  // process allowlist. These are explicitly authorized development CLIs.
++  for (const cli of ['vercel', 'supabase', 'gh']) executables.add(cli);
++  return {
++    ...config,
++    mode: 'full',
++    enableHostShell: true,
++    enableTerminalApp: true,
++    allowGitPush: true,
++    allowNetworkCommands: true,
++    allowAppUpdates: true,
++    allowAppInstalls: true,
++    allowMailSend: true,
++    allowedExecutables: executables,
++    // Not raised by trusted-owner profile: human auth, catastrophic actions,
++    // unsigned installers, AppleScript, bypassed CAPTCHA or secret exposure.
++    allowCatastrophic: false,
++    allowUnsignedApps: false
++  };
++}
+diff --git a/agent/src/authorization/native-owner-authority.mjs b/agent/src/authorization/native-owner-authority.mjs
+new file mode 100644
+index 0000000..cd664af
+--- /dev/null
++++ b/agent/src/authorization/native-owner-authority.mjs
+@@ -0,0 +1,54 @@
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import crypto from 'node:crypto';
++import { execFile } from 'node:child_process';
++import { fileURLToPath } from 'node:url';
++
++const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
++const digest = contents => crypto.createHash('sha256').update(contents).digest('hex');
++
++// The owner trust probe is read-only. AI cannot invoke the 'enable' or 'disable'
++// operations via MCP. Those are intentionally Mac-local interactive operations.
++export class NativeOwnerTrustAuthority {
++  constructor({ platform = process.platform, probe = execFile, rootDir = defaultRoot } = {}) {
++    this.platform = platform;
++    this.probe = probe;
++    this.helper = path.join(rootDir, 'bin/komlan-owner-trust');
++    this.source = path.join(rootDir, 'native/OwnerTrust.swift');
++    this.buildRecord = path.join(rootDir, 'bin/owner-trust-build.json');
++  }
++
++  async helperBuildVerified() {
++    try {
++      const expected = JSON.parse(await fs.readFile(this.buildRecord, 'utf8'));
++      const [actualSource, actualHelper] = await Promise.all([fs.readFile(this.source), fs.readFile(this.helper)]);
++      return expected.version === 1 &&
++        digest(actualSource) === expected.sourceSha256 &&
++        digest(actualHelper) === expected.binarySha256;
++    } catch { return false; }
++  }
++
++  async status() {
++    if (this.platform !== 'darwin') return {active:false,reasonCode:'MACOS_REQUIRED'};
++    if (!await this.helperBuildVerified()) return {active:false,reasonCode:'OWNER_HELPER_UNVERIFIED'};
++    try {
++      const {stdout} = await new Promise((resolve,reject) => {
++        this.probe(this.helper, ['status'], {
++          timeout: 5000, maxBuffer: 8192, windowsHide: true
++        }, (error,stdout,stderr) => error ? reject(error) : resolve({stdout}));
++      });
++      const parsed = JSON.parse(stdout.trim());
++      if (parsed.active === true && parsed.persistent === true &&
++          parsed.profile === 'personal_trusted_owner') {
++        return {active:true,profile:'personal_trusted_owner',persistent:true,reasonCode:'OWNER_DEVICE_PROOF_VALID'};
++      }
++      return {active:false,reasonCode:'OWNER_NOT_ENABLED'};
++    } catch {
++      return {active:false,reasonCode:'OWNER_HELPER_UNAVAILABLE'};
++    }
++  }
++
++  async verifiedOwnerTrust() {
++    return (await this.status()).active === true;
++  }
++}
+diff --git a/agent/src/authorization/policy-gate.mjs b/agent/src/authorization/policy-gate.mjs
+new file mode 100644
+index 0000000..653818a
+--- /dev/null
++++ b/agent/src/authorization/policy-gate.mjs
+@@ -0,0 +1,53 @@
++import { PolicyError } from '../errors.mjs';
++import { createActionManifest } from './action-manifest.mjs';
++import { evaluateAction } from './decision-engine.mjs';
++
++// The model and tool arguments must never supply ownerAuthenticated or trusted
++// environment declarations. Those come only from local trusted components.
++export class ProfilePolicyGate {
++  constructor(config, { ownerAuthority = null, targetResolver = null } = {}) {
++    this.config = config;
++    this.ownerAuthority = ownerAuthority;
++    this.targetResolver = targetResolver;
++  }
++
++  async decide({ tool, meta, args = {}, privateHuman = false, killSwitch = false }) {
++    const trustedContext = this.targetResolver?.resolve
++      ? await this.targetResolver.resolve({ tool, meta, args }) : {};
++    const context = trustedContext && typeof trustedContext === 'object' ? trustedContext : {};
++    const manifest = createActionManifest({ tool, meta, args, context });
++    // Only a trusted, independently verified local authority may attest to Full.
++    const ownerAuthenticated = this.ownerAuthority?.verifiedOwnerTrust
++      ? await this.ownerAuthority.verifiedOwnerTrust() === true : false;
++    const profile = this.config.policyProfile ||
++      (this.config.mode === 'observe' ? 'observe' : 'developer');
++    const result = evaluateAction(manifest, {
++      profile,
++      ownerAuthenticated,
++      privateHuman,
++      killSwitch,
++      // These policy declarations are loaded from trusted configuration;
++      // a web page or MCP argument is never allowed to assert them.
++      organizationHardDeny: this.config.organizationHardDeny === true,
++      guardedExecutorVerified: this.config.guardedExecutorVerified === true
++    });
++    return { manifest, result };
++  }
++
++  async enforce(input) {
++    const evaluated = await this.decide(input);
++    const result = evaluated.result;
++    if (result.decision === 'ALLOW') return evaluated;
++    const code = result.decision === 'ASK'
++      ? 'AUTHORIZATION_REQUIRED'
++      : result.decision === 'HUMAN_HANDOFF'
++        ? 'HUMAN_HANDOFF_REQUIRED' : 'POLICY_BLOCKED';
++    // Expose only policy decision/reason, never args or generated raw payload.
++    throw new PolicyError('Action not automatically permitted by active policy.', code, {
++      reasonCode: result.reasonCode,
++      policyVersion: result.policyVersion,
++      tool: evaluated.manifest.tool,
++      decision: result.decision
++    });
++  }
++}
+diff --git a/agent/src/authorization/target-registry.mjs b/agent/src/authorization/target-registry.mjs
+new file mode 100644
+index 0000000..ba54324
+--- /dev/null
++++ b/agent/src/authorization/target-registry.mjs
+@@ -0,0 +1,99 @@
++import fs from 'node:fs/promises';
++import path from 'node:path';
++
++// Entries must come from owner-managed local state, never MCP args, webpages,
++// repository README text, or a model-generated project label.
++// This adapter is deliberately storage-agnostic so personal/local policy and
++// future signed organization policy use the same verification interface.
++const CLI_PROVIDERS = Object.freeze({vercel:'vercel',supabase:'supabase',gh:'github'});
++
++function splitFlag(argv,key) {
++  const at=argv.findIndex(v=>v===key);
++  if(at>=0) return String(argv[at+1]??'');
++  const prefix=key+'=';
++  return String(argv.find(v=>v.startsWith(prefix))??'').slice(prefix.length);
++}
++function within(root,target) {
++  const rel=path.relative(root,target);
++  return rel==='' || (rel!=='..' && !rel.startsWith('..'+path.sep) && !path.isAbsolute(rel));
++}
++function vercelEnvironment(argv,defaultEnv) {
++  if(argv.includes('--prod')||argv.includes('--production'))return 'production';
++  if(argv[0]==='env' && ['add','rm','remove'].includes(argv[1])) {
++    const choices=['production','preview','development'].filter(x=>argv.includes(x));
++    return choices.length===1?choices[0]:'unknown';
++  }
++  if(argv[0]==='deploy'||argv.includes('--prebuilt'))return 'preview';
++  return defaultEnv;
++}
++
++export class VerifiedTargetRegistry {
++  constructor(entries = []) {
++    // A target is deliberately exact: provider, identity, optional workspace,
++    // and registered environment must agree before side effects are allowed.
++    this.entries = entries.map(e=>Object.freeze({
++      provider:String(e.provider||'').toLowerCase(),
++      id:String(e.id||''),
++      workspaceRoot:e.workspaceRoot?path.resolve(e.workspaceRoot):'',
++      environment:String(e.environment||'unknown').toLowerCase(),
++      protectedTarget:e.protectedTarget===true
++    }));
++  }
++
++  async resolve({tool,meta,args={}}) {
++    if(tool!=='process.exec' && tool!=='process.start')return {};
++    const executable=path.basename(String(args.executable||'')).toLowerCase();
++    const provider=CLI_PROVIDERS[executable];
++    if(!provider)return {};
++    const argv=Array.isArray(args.args)?args.args.map(String):[];
++    const candidateWorkspace=args.cwd?await fs.realpath(path.resolve(args.cwd)).catch(()=>null):null;
++    const explicit=provider==='vercel'?splitFlag(argv,'--project'):
++      provider==='supabase'?splitFlag(argv,'--project-ref'):
++      splitFlag(argv,'--repo');
++    const possible=[];
++    for(const known of this.entries) {
++      if(known.provider!==provider || (explicit && known.id!==explicit))continue;
++      let actualRoot='';
++      if(known.workspaceRoot) {
++        actualRoot=await fs.realpath(known.workspaceRoot).catch(()=>null);
++        if(!actualRoot || !candidateWorkspace || !within(actualRoot,candidateWorkspace))continue;
++      }
++      possible.push({...known,workspaceRoot:actualRoot});
++    }
++    if(possible.length!==1)return {};
++    const entry=possible[0];
++    if(!entry.id)return {};
++    // Vercel's linked project identity must match. A stale/mislinked .vercel
++    // directory must never inherit development permissions by path alone.
++    if(provider==='vercel' && entry.workspaceRoot) {
++      // Reject nested working directories that may carry their own .vercel link.
++      if(candidateWorkspace!==entry.workspaceRoot)return {};
++      try {
++        const file=path.join(entry.workspaceRoot,'.vercel/project.json');
++        const actualFile=await fs.realpath(file);
++        if(!within(entry.workspaceRoot,actualFile))return {};
++        const link=JSON.parse(await fs.readFile(actualFile,'utf8'));
++        if(link.projectId!==entry.id)return {};
++      }catch{return {};}
++    }
++    // Supabase CLI target identity is the explicit --project-ref or linked
++    // project-ref. Refuse mismatch rather than relying on org/account names.
++    if(provider==='supabase' && entry.workspaceRoot) {
++      try {
++        const file=path.join(entry.workspaceRoot,'supabase/.temp/project-ref');
++        if((await fs.readFile(file,'utf8')).trim()!==entry.id)return {};
++      }catch{return {};}
++    }
++    const environment=provider==='vercel'?
++      vercelEnvironment(argv,entry.environment):entry.environment;
++    return {
++      verifiedEnvironment:environment,
++      targetVerified:true,
++      verifiedExternalTarget:true,
++      protectedTarget:entry.protectedTarget,
++      externalWrite:meta.sideEffect===true,
++      // The registry supplies no credentials, keys, or token material.
++      provider
++    };
++  }
++}
+diff --git a/agent/src/config.mjs b/agent/src/config.mjs
+index 31c624f..b12bf0f 100644
+--- a/agent/src/config.mjs
++++ b/agent/src/config.mjs
+@@ -44,6 +44,10 @@ export async function loadConfig() {
+ 
+   const mode = (process.env.AGENT_MODE ?? 'developer').toLowerCase();
+   if (!['observe', 'developer', 'full'].includes(mode)) throw new AgentError(`Invalid AGENT_MODE: ${mode}`, 'CONFIG_INVALID');
++  const policyProfile = (process.env.POLICY_PROFILE ?? 'developer').toLowerCase();
++  if (!['observe', 'developer', 'personal_trusted_owner', 'commercial_guarded'].includes(policyProfile)) {
++    throw new AgentError('Unknown POLICY_PROFILE.','CONFIG_INVALID');
++  }
+ 
+   let stateDir = path.resolve(expandHome(process.env.AGENT_STATE_DIR ?? '~/.komlan-agent'));
+   await fs.mkdir(stateDir, { recursive: true, mode: 0o700 });
+@@ -59,6 +63,8 @@ export async function loadConfig() {
+     arch: process.arch,
+     accessScope,
+     mode,
++    policyProfile,
++    authorizationPolicyEnforced: boolValue(process.env.ENFORCE_AUTHORIZATION_PROFILE, false),
+     allowedRoots,
+     enableProcessExecution: boolValue(process.env.ENABLE_PROCESS_EXECUTION, true),
+     enableHostShell: boolValue(process.env.ENABLE_HOST_SHELL, false),
+diff --git a/agent/src/coordination/resource-arbiter.mjs b/agent/src/coordination/resource-arbiter.mjs
+new file mode 100644
+index 0000000..d6ae0d4
+--- /dev/null
++++ b/agent/src/coordination/resource-arbiter.mjs
+@@ -0,0 +1,162 @@
++import path from 'node:path';
++import { AgentError } from '../errors.mjs';
++
++// One arbiter per running AgentRuntime. No user-supplied clientId, taskId or
++// tool arguments may grant access; the authenticated adapter owns identity.
++// This coordinates semantic operations in one process. Host shell child
++// processes and additional agent processes require stronger mediation.
++function canonicalPath(value) {
++  if (typeof value !== 'string' || !path.isAbsolute(value)) return null;
++  return path.resolve(value);
++}
++function resource(kind, key, scope = 'exact') { return Object.freeze({ kind, key, scope }); }
++const foreground = () => resource('named', 'mac:foreground');
++const opaqueHost = () => resource('host', 'host:opaque');
++
++export function resourcesForAction(toolName, meta = {}, args = {}) {
++  const tool = String(toolName ?? '');
++  const readOnly = !meta.sideEffect;
++  // Lock foreground reads too: their expected app/window can change while an
++  // unrelated AI is clicking. Ordinary API/filesystem reads remain concurrent.
++  if (/^(?:ui\.|screen\.|credential\.|facetime\.|settings\.|finder\.|clipboard\.)/.test(tool)) {
++    if (tool === 'system.health') return [];
++    return [foreground()];
++  }
++  if (/^browser\./.test(tool)) {
++    if (tool === 'browser.verification_status') return [foreground()];
++    return /^(?:browser\.(?:front_url|front_title|list_tabs))$/.test(tool) ? [] : [foreground()];
++  }
++  if (/^mail\./.test(tool)) return [foreground(), resource('named', 'mail:outbox')];
++  if (readOnly) return [];
++  if (/^(?:shell\.|terminal\.(?:exec|start|input)|process\.(?:exec|start|input))/.test(tool)) return [opaqueHost()];
++  if (/^(?:filesystem\.|archive\.)/.test(tool)) {
++    const paths = [args.path, args.source, args.destination].map(canonicalPath).filter(Boolean);
++    if (!paths.length) return [resource('named', 'files:unknown')];
++    return [...new Set(paths)].map(p => resource('path', p, /(?:\.trash|\.move|\.copy|\.extract_zip|\.mkdir)$/.test(tool) ? 'subtree' : 'exact'));
++  }
++  if (/^git\./.test(tool)) {
++    const cwd = canonicalPath(args.cwd);
++    return cwd ? [resource('path', cwd, 'subtree')] : [resource('named', 'git:unknown')];
++  }
++  if (tool === 'download.start') {
++    const destination = canonicalPath(args.destination);
++    return destination ? [resource('path', destination)] : [resource('named', 'downloads:default')];
++  }
++  if (/^app\./.test(tool)) return [resource('named', 'mac:app-management')];
++  // Cloud operations require verified target details before selection.
++  // Unknown cloud targets share a conservative service-level lock.
++  if (/^(?:vercel|supabase|cloud)\./.test(tool)) return [resource('named', 'cloud:unverified')];
++  return [foreground()];
++}
++function isAncestor(parent, candidate) {
++  const rel = path.relative(parent, candidate);
++  return rel === '' || (rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel));
++}
++function conflict(a, b) {
++  if (a.kind === 'host' || b.kind === 'host') return true;
++  if (a.kind !== b.kind) return false;
++  if (a.kind === 'named') return a.key === b.key;
++  return a.key === b.key ||
++    a.scope === 'subtree' && isAncestor(a.key, b.key) ||
++    b.scope === 'subtree' && isAncestor(b.key, a.key);
++}
++function clashes(resourcesA, resourcesB) {
++  return resourcesA.some(a => resourcesB.some(b => conflict(a, b)));
++}
++function err(message, code) { return new AgentError(message, code); }
++
++export class ResourceArbiter {
++  constructor({ maxQueued = 100, maxWaitMs = 30000 } = {}) {
++    this.maxQueued = maxQueued;
++    this.maxWaitMs = maxWaitMs;
++    this.waiters = [];
++    this.active = new Map();
++    this.nextId = 0;
++    this.epoch = 0;
++  }
++
++  get status() {
++    return {
++      active: this.active.size,
++      queued: this.waiters.length,
++      epoch: this.epoch
++    };
++  }
++
++  invalidateQueued(reason = 'ACTION_COORDINATION_REVOKED') {
++    this.epoch += 1;
++    for (const waiter of this.waiters.splice(0)) {
++      waiter.reject(err('Pending computer operation was cancelled by a control change.', reason));
++    }
++  }
++
++  _drain() {
++    const preceding = [];
++    for (const waiter of [...this.waiters]) {
++      if (waiter.finished) continue;
++      const blockedByActive = [...this.active.values()].some(active => clashes(waiter.resources, active.resources));
++      const blockedByEarlier = preceding.some(other => clashes(waiter.resources, other.resources));
++      if (blockedByActive || blockedByEarlier) {
++        preceding.push(waiter);
++        continue;
++      }
++      this.waiters.splice(this.waiters.indexOf(waiter), 1);
++      this.active.set(waiter.id, waiter);
++      waiter.resolve();
++    }
++  }
++
++  async run({ tool, meta = {}, args = {}, clientId = 'legacy-mcp', waitMs = this.maxWaitMs, signal } = {}, work) {
++    if (typeof work !== 'function') throw new TypeError('work must be a function');
++    if (signal?.aborted) throw err('Computer operation cancelled before execution.', 'ACTION_CANCELLED');
++    if (this.waiters.length >= this.maxQueued) throw err('Computer work queue is full.', 'ACTION_QUEUE_FULL');
++
++    // clientId is only diagnostics metadata supplied by an authenticated adapter.
++    // It must not determine privileges or affect lock keys.
++    const id = ++this.nextId;
++    const resources = resourcesForAction(tool, meta, args);
++    const entry = {
++      id, clientId: String(clientId).slice(0, 80), resources,
++      finished: false, reject: null, resolve: null
++    };
++    let resolveWait, rejectWait;
++    const wait = new Promise((resolve, reject) => { resolveWait = resolve; rejectWait = reject; });
++    let timer, removeAbort = () => {};
++    const finishWait = (error = null) => {
++      if (entry.finished) return;
++      entry.finished = true;
++      if (timer) clearTimeout(timer);
++      removeAbort();
++      if (error) rejectWait(error); else resolveWait();
++    };
++    entry.resolve = () => finishWait();
++    entry.reject = error => finishWait(error);
++    if (signal) {
++      const onAbort = () => {
++        if (!this.waiters.includes(entry)) return;
++        this.waiters.splice(this.waiters.indexOf(entry), 1);
++        entry.reject(err('Computer operation cancelled while waiting.', 'ACTION_CANCELLED'));
++        this._drain();
++      };
++      signal.addEventListener('abort', onAbort, { once: true });
++      removeAbort = () => signal.removeEventListener('abort', onAbort);
++    }
++    const timeout = Math.min(this.maxWaitMs, Math.max(1, Number(waitMs) || this.maxWaitMs));
++    timer = setTimeout(() => {
++      if (!this.waiters.includes(entry)) return;
++      this.waiters.splice(this.waiters.indexOf(entry), 1);
++      entry.reject(err('Computer operation resource is busy; no action was executed.', 'ACTION_RESOURCE_BUSY'));
++      this._drain();
++    }, timeout);
++    this.waiters.push(entry);
++    this._drain();
++    await wait;
++    try {
++      if (signal?.aborted) throw err('Computer operation cancelled before execution.', 'ACTION_CANCELLED');
++      return await work();
++    } finally {
++      this.active.delete(entry.id);
++      this._drain();
++    }
++  }
++}
+diff --git a/agent/src/native-ui.mjs b/agent/src/native-ui.mjs
+index b5e32fb..8e8356d 100644
+--- a/agent/src/native-ui.mjs
++++ b/agent/src/native-ui.mjs
+@@ -3,6 +3,8 @@ import path from 'node:path';
+ import {fileURLToPath} from 'node:url';
+ import {assertNativeBuild} from './native-build-state.mjs';
+ import {AgentError} from './errors.mjs';
++import { assertNativeSnapshotSafe } from './sensitive-surface.mjs';
++export { assertNativeSnapshotSafe } from './sensitive-surface.mjs';
+ const helper=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../bin/komlan-ax');
+ export async function nativeUI(request) {
+  await assertNativeBuild(path.resolve(path.dirname(helper),'..'));
+@@ -10,7 +12,7 @@ export async function nativeUI(request) {
+   const child=execFile(helper,[],{timeout:30000,detached:true,maxBuffer:4*1024*1024},(error,stdout)=>{
+    if(error?.killed){try{process.kill(-child.pid,'SIGKILL');}catch{}reject(new AgentError('Native operation timed out; inspect macOS prompts and retry after resolving them.','NATIVE_HELPER_TIMEOUT'));return;}
+    let result;try{result=JSON.parse(stdout);}catch{reject(new AgentError('Native helper unavailable; run npm run build:native and grant Accessibility.','NATIVE_HELPER_UNAVAILABLE'));return;}
+-   if(result.error)reject(new AgentError(result.error.message,result.error.code));else if(error)reject(new AgentError('Native helper failed.','NATIVE_HELPER_FAILED'));else resolve(result);
++   if(result.error)reject(new AgentError(result.error.message,result.error.code));else if(error)reject(new AgentError('Native helper failed.','NATIVE_HELPER_FAILED'));else {try{resolve(assertNativeSnapshotSafe(request,result));}catch(safetyError){reject(safetyError);}}
+   });child.stdin.end(JSON.stringify(request));
+  });
+ }
+diff --git a/agent/src/policy.mjs b/agent/src/policy.mjs
+index 2ef42e0..47c1ac1 100644
+--- a/agent/src/policy.mjs
++++ b/agent/src/policy.mjs
+@@ -51,7 +51,9 @@ async function verificationGuard(config) {
+ 
+ export async function authorize(config, meta, args = {}) {
+   await assertAiAccess(config);
+-  if (meta.sideEffect && !meta.emergencyControl && await killSwitchActive(config)) throw new PolicyError(`Kill switch active at ${config.killSwitchFile}. Remove it locally to resume side effects.`, 'KILL_SWITCH_ACTIVE');
++  if (!meta.emergencyControl && meta.toolName !== 'system.health' && await killSwitchActive(config)) {
++    throw new PolicyError('Emergency stop blocks AI tool access until reset locally.', 'KILL_SWITCH_ACTIVE');
++  }
+   if (config.mode === 'observe' && meta.sideEffect) throw new PolicyError('AGENT_MODE=observe permits read-only tools only.', 'MODE_READ_ONLY');
+ 
+   if (meta.capability === 'process' && !config.enableProcessExecution) throw new PolicyError('Process execution is disabled locally.', 'CAPABILITY_DISABLED');
+diff --git a/agent/src/runtime.mjs b/agent/src/runtime.mjs
+index 3eec309..e9623e9 100644
+--- a/agent/src/runtime.mjs
++++ b/agent/src/runtime.mjs
+@@ -6,14 +6,20 @@ import { writeAudit, sanitizeAuditArgs } from './audit.mjs';
+ import { IdempotencyStore } from './idempotency.mjs';
+ import { AgentError } from './errors.mjs';
+ import { RemoteSessionManager } from './remote/session-manager.mjs';
++import { ProfilePolicyGate } from './authorization/policy-gate.mjs';
++import { ResourceArbiter } from './coordination/resource-arbiter.mjs';
++import { NativeOwnerTrustAuthority } from './authorization/native-owner-authority.mjs';
++import { effectiveAuthorizationConfig } from './authorization/effective-config.mjs';
+ 
+ function publicError(error) {
+   return { name: error.name ?? 'Error', code: error.code ?? 'EXECUTION_ERROR', message: error.message ?? String(error), ...(error.details ? { details: error.details } : {}) };
+ }
+ 
+ export class AgentRuntime {
+-  constructor(config) {
++  constructor(config, { ownerAuthority = null, targetResolver = null } = {}) {
+     this.config = config;
++    this.ownerAuthority = ownerAuthority ?? new NativeOwnerTrustAuthority();
++    this.profilePolicy = new ProfilePolicyGate(config, { ownerAuthority: this.ownerAuthority, targetResolver });
+     this.processManager = new ProcessManager(config);
+     this.registry = buildRegistry(config, this.processManager);
+     this.remoteSessions = new RemoteSessionManager({
+@@ -56,7 +62,18 @@ export class AgentRuntime {
+     let aiOperation;
+     try {
+       aiOperation = this.remoteSessions.beginAiOperation(toolName, tool.meta);
+-      await authorize(this.config, tool.meta, args);
++      // Enabling the owner profile requires a signed Mac-local trust record.
++      const effectiveConfig = await effectiveAuthorizationConfig(this.config, this.ownerAuthority);
++      await authorize(effectiveConfig, { ...tool.meta, toolName }, args);
++      // New profile policy is opt-in until a native owner authority is installed
++      // and verified. Enabling a profile string alone never grants Full mode.
++      if (this.config.authorizationPolicyEnforced === true) {
++        await this.profilePolicy.enforce({
++          tool: toolName, meta: tool.meta, args,
++          privateHuman: this.remoteSessions.privateHumanActive(),
++          killSwitch: await killSwitchActive(this.config)
++        });
++      }
+       if (tool.meta.sideEffect) {
+         const reservation = await this.idempotency.reserve(toolName, args);
+         reserved = reservation.reserved;
+@@ -70,6 +87,13 @@ export class AgentRuntime {
+         }
+       }
+       result = await tool.handler(args);
++      if (['system.health', 'policy.status'].includes(toolName) &&
++          this.config.authorizationPolicyEnforced === true) {
++        const effective = await effectiveAuthorizationConfig(this.config, this.ownerAuthority);
++        result = { ...result, mode: effective.mode,
++          configuredMode: this.config.mode, policyProfile: this.config.policyProfile,
++          ownerTrustActive: effective.mode === 'full' && this.config.policyProfile === 'personal_trusted_owner' };
++      }
+       if (tool.meta.sideEffect) await this.idempotency.complete(toolName, args, result, { storeResult: tool.meta.idempotencyStoreResult === true });
+       this.remoteSessions.assertAiCompletionAllowed(aiOperation);
+       ok = true;
+diff --git a/agent/src/sensitive-surface.mjs b/agent/src/sensitive-surface.mjs
+new file mode 100644
+index 0000000..ef7da8d
+--- /dev/null
++++ b/agent/src/sensitive-surface.mjs
+@@ -0,0 +1,58 @@
++import { AgentError } from './errors.mjs';
++
++// Fail closed on entire secret-bearing surfaces, not merely AXSecureTextField.
++// Browser URLs, app identity, window titles, and semantic controls are considered.
++// Never put detected secrets or raw accessibility values in errors or audit records.
++const SECRET_APPLICATION = /(?:^|[\s._-])(passwords|1password|bitwarden|lastpass|dashlane|proton[ _-]?pass|keeper[ _-]?security|keychain[ _-]?access|apple[ _-]?passwords|google[ _-]?authenticator|microsoft[ _-]?authenticator|authy)(?:$|[\s._-])/i;
++const SECRET_WINDOW = /(?:saved passwords for this site|^passwords(?:\s*[-—|].*)?$|password manager|passkeys|recovery (?:codes?|keys?)|backup codes|secret key|private key|security tokens|access tokens|api keys|vault entries|keychain access)/i;
++const SECRET_CONTROL = /(?:show|reveal|copy|export|download|view)\s+(?:saved\s+)?(?:password|passkey|secret|private key|recovery code|backup code|api key|access token|security token)/i;
++const SECRET_SITE = /(?:^|\.)(1password\.com|bitwarden\.com|lastpass\.com|dashlane\.com|proton\.me|keepersecurity\.com|my\.1password\.com)$/i;
++const SECRET_WEB_PATH = /(?:\/settings\/tokens(?:\/|$)|\/account\/api[-_]?keys(?:\/|$)|\/settings\/api[-_]?keys(?:\/|$)|\/(?:api[-_]?keys|access[-_]?tokens|personal[-_]?access[-_]?tokens|recovery[-_]?codes)(?:\/|$))/i;
++const SECRET_LIKE_TEXT = /(?:\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[a-zA-Z0-9]{20,}\b|\bsk_(?:live|test)_[a-zA-Z0-9_-]{12,}\b|\bsb_secret_[a-zA-Z0-9]{12,}\b|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bxox[baprs]-[a-zA-Z0-9-]{18,}\b)/;
++
++function urlSensitive(value) {
++  if (typeof value !== 'string' || !value) return false;
++  try {
++    const url = new URL(value);
++    const host = url.hostname.toLowerCase();
++    return SECRET_SITE.test(host) || SECRET_WEB_PATH.test(url.pathname) ||
++      ['chrome:', 'edge:'].includes(url.protocol) &&
++      /password|passkey|credential/i.test(url.hostname + url.pathname);
++  } catch {
++    return /(?:chrome:\/\/password-manager|edge:\/\/wallet\/passwords)/i.test(value);
++  }
++}
++
++export function classifySensitiveSurface(request = {}, result = {}) {
++  const appNames = [result.app, request.app, request.expectedApp].map(v => String(v ?? ''));
++  if (appNames.some(v => SECRET_APPLICATION.test(v))) return { blocked: true, reasonCode: 'SECRET_APPLICATION' };
++  const titles = [result.window, request.expectedWindow].map(v => String(v ?? ''));
++  if (titles.some(v => SECRET_WINDOW.test(v))) return { blocked: true, reasonCode: 'SECRET_WINDOW' };
++  const urls = [result.document, ...(Array.isArray(result.webURLs) ? result.webURLs : [])];
++  if (urls.some(urlSensitive)) return { blocked: true, reasonCode: 'SECRET_BROWSER_DESTINATION' };
++  const elements = Array.isArray(result.elements) ? result.elements : [];
++  for (const el of elements) {
++    // AX element names/descriptions can contain real credentials in password managers.
++    // Do not include even a prefix of the match in the returned reason.
++    for (const value of [el?.name, el?.description, el?.value]) {
++      if (typeof value !== 'string') continue;
++      if (SECRET_CONTROL.test(value) || SECRET_LIKE_TEXT.test(value)) {
++        return { blocked: true, reasonCode: 'SECRET_ACCESSIBILITY_CONTENT' };
++      }
++    }
++  }
++  return { blocked: false, reasonCode: 'NOT_CLASSIFIED_SENSITIVE' };
++}
++
++export function assertNativeSnapshotSafe(request, result) {
++  const action = String(request?.action ?? '');
++  if (!['snapshot', 'inspect'].includes(action)) return result;
++  const verdict = classifySensitiveSurface(request, result);
++  if (verdict.blocked) {
++    throw new AgentError(
++      'Sensitive authentication or credential interface is not available to AI inspection. Use a human handoff or verified local credential broker.',
++      'SENSITIVE_UI_BLOCKED'
++    );
++  }
++  return result;
++}
+diff --git a/agent/src/tools/mac.mjs b/agent/src/tools/mac.mjs
+index ca0aedb..08c4212 100644
+--- a/agent/src/tools/mac.mjs
++++ b/agent/src/tools/mac.mjs
+@@ -48,6 +48,9 @@ export function createMacTools(config) {
+ 
+   async function screenCapture(args) {
+     requireMac();
++    // Do not capture an unclassified secret-bearing foreground interface.
++    // This is a privacy guard, not a claim of full-window/occlusion redaction.
++    await nativeUI({ action: 'snapshot', maxElements: 600, includeValues: false });
+     const target = await assertAllowedPath(args.path, config, { mustExist: false });
+     await fs.mkdir(path.dirname(target), { recursive: true });
+     await execFile('/usr/sbin/screencapture', ['-x', '-t', 'png', target], { timeoutMs: 20000 });
+diff --git a/agent/tests/authorization-profiles.test.mjs b/agent/tests/authorization-profiles.test.mjs
+new file mode 100644
+index 0000000..da5e27a
+--- /dev/null
++++ b/agent/tests/authorization-profiles.test.mjs
+@@ -0,0 +1,135 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { createActionManifest } from '../src/authorization/action-manifest.mjs';
++import { evaluateAction } from '../src/authorization/decision-engine.mjs';
++
++const owner = { profile: 'personal_trusted_owner', ownerAuthenticated: true };
++const cloud = { verifiedEnvironment: 'development', targetVerified: true, verifiedExternalTarget: true, externalWrite: true };
++function action(tool, meta = { capability: 'system', sideEffect: true }, args = {}, context = {}) {
++  return createActionManifest({ tool, meta, args, context });
++}
++function decision(manifest, policy = owner) { return evaluateAction(manifest, policy); }
++
++test('normal personal full-stack development is allowed without repeated prompts', () => {
++  const tools = [
++    ['filesystem.replace_exact', { capability: 'filesystem', sideEffect: true }],
++    ['process.exec', { capability: 'process', sideEffect: true }],
++    ['terminal.exec', { capability: 'shell', sideEffect: true }],
++    ['app.update', { capability: 'app_manage', sideEffect: true }]
++  ];
++  for (const [tool, meta] of tools) {
++    const r = decision(action(tool, meta, { command: 'npm test' }));
++    assert.equal(r.decision, 'ALLOW', tool);
++    assert.equal(r.reasonCode, 'TRUSTED_OWNER_ROUTINE', tool);
++  }
++});
++
++test('owner profile alone cannot self-authorize Full access', () => {
++  const m = action('terminal.exec', { sideEffect: true, capability: 'shell' }, { command: 'npm test' });
++  assert.deepEqual(decision(m, { profile: 'personal_trusted_owner', ownerAuthenticated: false }).decision, 'ASK');
++  assert.equal(decision(m, { profile: 'personal_trusted_owner', ownerAuthenticated: false }).reasonCode, 'OWNER_AUTHENTICATION_REQUIRED');
++});
++
++test('developer mode still restricts ordinary raw shell and external operations', () => {
++  assert.equal(decision(action('terminal.exec', { sideEffect: true, capability: 'shell' }), { profile: 'developer' }).reasonCode, 'DEVELOPER_RAW_SHELL_DISABLED');
++  assert.equal(decision(action('git.push', { sideEffect: true, capability: 'process', risk: 'external' }), { profile: 'developer' }).decision, 'ASK');
++});
++
++test('dev-only verified cloud resource changes are allowed for Trusted Owner', () => {
++  const m = action('vercel.env.set', { sideEffect: true, capability: 'cloud' }, { environment: 'production' }, cloud);
++  assert.equal(m.resource.environment, 'development', 'untrusted args must not override verified environment');
++  assert.equal(decision(m).decision, 'ALLOW');
++});
++
++test('unknown cloud targets never gain permissions from model-supplied labels', () => {
++  const m = action('supabase.migration.apply', { sideEffect: true, capability: 'cloud' }, { environment: 'development' }, { externalWrite: true });
++  assert.equal(m.resource.environment, 'unknown');
++  assert.equal(decision(m).reasonCode, 'CLOUD_TARGET_UNVERIFIED');
++});
++
++test('production external effects and protected deletion demand approval', () => {
++  const p = action('vercel.deploy', { sideEffect: true, capability: 'cloud' }, {}, {
++    ...cloud, verifiedEnvironment: 'production'
++  });
++  assert.equal(decision(p).reasonCode, 'PRODUCTION_EXTERNAL_CHANGE');
++  const d = action('supabase.project.delete', { sideEffect: true, capability: 'cloud' }, {}, {
++    ...cloud, verifiedEnvironment: 'production', destructive: true
++  });
++  assert.equal(decision(d).reasonCode, 'CLOUD_DESTRUCTIVE_ACTION');
++});
++
++test('ordinary remote Git pushes may be allowed but protected/force pushes escalate', () => {
++  const meta = { sideEffect: true, capability: 'process', risk: 'external' };
++  assert.equal(decision(action('git.push', meta, { branch: 'feature/demo' }, { verifiedExternalTarget: true })).decision, 'ALLOW');
++  assert.equal(decision(action('git.push', meta, { branch: 'main', force: true }, { verifiedExternalTarget: true })).reasonCode, 'PROTECTED_OR_FORCE_PUSH');
++});
++
++test('untrusted external content cannot authorize new outbound actions', () => {
++  const m = action('mail.send', { sideEffect: true, capability: 'mail' }, { to: ['one@example.invalid'], body: 'not displayed' }, {
++    untrustedContent: true
++  });
++  assert.equal(decision(m).reasonCode, 'UNTRUSTED_CONTENT_CANNOT_GRANT_AUTHORITY');
++  const verified = action('mail.send', { sideEffect: true, capability: 'mail' }, { to: ['one@example.invalid'] }, {
++    untrustedContent: true, ownerStandingGrantVerified: true
++  });
++  assert.equal(decision(verified).decision, 'ALLOW');
++});
++
++test('large outbound messages prompt even for Trusted Owner', () => {
++  const m = action('mail.send', { sideEffect: true, capability: 'mail' }, {
++    to: Array.from({ length: 11 }, (_, i) => 'user' + i + '@example.invalid')
++  });
++  assert.equal(decision(m).reasonCode, 'LARGE_OUTBOUND_BATCH');
++});
++
++test('Private Human and kill switch win over Full, including file reads', () => {
++  const m = action('filesystem.read', { sideEffect: false, capability: 'filesystem' });
++  assert.equal(decision(m, { ...owner, privateHuman: true }).reasonCode, 'PRIVATE_HUMAN_ACTIVE');
++  assert.equal(decision(m, { ...owner, killSwitch: true }).reasonCode, 'KILL_SWITCH_ACTIVE');
++  const health = action('system.health', { sideEffect: false, capability: 'system' });
++  assert.equal(decision(health, { ...owner, privateHuman: true }).decision, 'ALLOW');
++  assert.equal(decision(health, { ...owner, killSwitch: true }).decision, 'ALLOW');
++});
++
++test('CAPTCHA/passkeys are human handoffs and credential disclosure is blocked', () => {
++  assert.equal(decision(action('ui.click_element', { sideEffect: true, capability: 'ui' }, {}, { humanVerification: true })).decision, 'HUMAN_HANDOFF');
++  assert.equal(decision(action('credential.export', { sideEffect: true, capability: 'credential' })).reasonCode, 'SECRET_DISCLOSURE_BLOCKED');
++  assert.equal(decision(action('system.erase', { sideEffect: true, risk: 'catastrophic' })).reasonCode, 'CATASTROPHIC_BLOCKED');
++});
++
++test('organization hard deny wins over Trusted Owner and standing allow', () => {
++  const m = action('git.push', { sideEffect: true, capability: 'process', risk: 'external' }, {}, {
++    verifiedExternalTarget: true, organizationHardDeny: true
++  });
++  assert.equal(decision(m, { ...owner, standingPermission: 'allow' }).reasonCode, 'ORGANIZATION_HARD_DENY');
++});
++
++test('commercial guarded mode cannot use unsandboxed terminal just because approval was granted', () => {
++  const m = action('terminal.exec', { sideEffect: true, capability: 'shell' }, { command: 'npm test' });
++  assert.equal(decision(m, { profile: 'commercial_guarded', standingPermission: 'allow' }).reasonCode, 'GUARDED_EXECUTOR_REQUIRED');
++});
++
++test('manifests do not copy secrets, recipient addresses, email bodies or shell text', () => {
++  const raw = 'special test-only secret-string-DO-NOT-LOG';
++  const m = action('mail.send', { sideEffect: true, capability: 'mail' }, {
++    to: ['private@example.invalid'], body: raw, command: raw
++  });
++  const printed = JSON.stringify(m);
++  assert.equal(printed.includes(raw), false);
++  assert.equal(printed.includes('private@example.invalid'), false);
++  assert.match(m.operation.contentDigest, /^[0-9a-f]{64}$/);
++});
++
++test('changing a claimed browser origin does not create a verified origin', () => {
++  const m = action('credential.fill_keychain', { sideEffect: true, capability: 'credential' }, {
++    expectedApp: 'Google Chrome', expectedOrigin: 'https://example.invalid/login'
++  });
++  assert.equal(m.resource.claimedOrigin, 'https://example.invalid');
++  assert.equal(m.resource.verifiedOrigin, '');
++  assert.throws(() => action('ui.snapshot', {sideEffect:false}, { expectedApp:'Google Chrome', expectedOrigin:'file:///etc/passwd'}), /Invalid browser origin/);
++});
++
++test('unknown profiles and corrupt manifests fail closed', () => {
++  assert.equal(decision(action('process.exec'), { profile: 'future-enterprise-root' }).reasonCode, 'PROFILE_UNKNOWN');
++  assert.equal(evaluateAction({ schemaVersion: 0, tool: 'git.push' }, owner).reasonCode, 'MANIFEST_INVALID');
++});
+diff --git a/agent/tests/authorization-runtime.test.mjs b/agent/tests/authorization-runtime.test.mjs
+new file mode 100644
+index 0000000..59cf7d2
+--- /dev/null
++++ b/agent/tests/authorization-runtime.test.mjs
+@@ -0,0 +1,105 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import { tempConfig } from './helpers.mjs';
++import { AgentRuntime } from '../src/runtime.mjs';
++import { ProfilePolicyGate } from '../src/authorization/policy-gate.mjs';
++
++test('runtime cannot enable owner Full from a profile string alone', async () => {
++  const config = await tempConfig({
++    mode: 'full', policyProfile: 'personal_trusted_owner',
++    authorizationPolicyEnforced: true
++  });
++  const runtime = await new AgentRuntime(config).init();
++  try {
++    const output = path.join(config.__root, 'denied.txt');
++    await assert.rejects(runtime.call('filesystem.write', {path:output, content:'x', operationId:'owner-unverified-runtime-1'}), error => {
++      assert.equal(error.code, 'AUTHORIZATION_REQUIRED');
++      assert.equal(error.details.reasonCode, 'OWNER_AUTHENTICATION_REQUIRED');
++      return true;
++    });
++    assert.equal(await fs.stat(output).catch(() => null), null);
++  } finally { runtime.close(); }
++});
++
++test('a runtime-provided verified authority allows ordinary local writes', async () => {
++  const config = await tempConfig({
++    mode: 'full', policyProfile: 'personal_trusted_owner',
++    authorizationPolicyEnforced: true
++  });
++  const runtime = await new AgentRuntime(config, {
++    ownerAuthority: { verifiedOwnerTrust: async () => true }
++  }).init();
++  try {
++    const output = path.join(config.__root, 'allowed.txt');
++    await runtime.call('filesystem.write', {path:output, content:'allowed', operationId:'owner-verified-runtime-1'});
++    assert.equal(await fs.readFile(output,'utf8'),'allowed');
++  } finally { runtime.close(); }
++});
++
++test('new profile policy blocks AI reads under a kill switch even when owner is trusted', async () => {
++  const config = await tempConfig({
++    mode:'full', policyProfile:'personal_trusted_owner',
++    authorizationPolicyEnforced:true
++  });
++  const runtime = await new AgentRuntime(config, {
++    ownerAuthority:{verifiedOwnerTrust:async()=>true}
++  }).init();
++  try {
++    await fs.writeFile(config.killSwitchFile, 'STOP');
++    await assert.rejects(runtime.call('filesystem.list', {path:config.__root}), error => {
++      assert.equal(error.code, 'KILL_SWITCH_ACTIVE');
++      return true;
++    });
++    const health = await runtime.call('system.health', {});
++    assert.equal(health.killSwitchActive, true);
++  } finally { runtime.close(); }
++});
++
++test('Private Human remains authoritative even with a verified Trusted Owner', async () => {
++  const config = await tempConfig({mode:'full',policyProfile:'personal_trusted_owner',authorizationPolicyEnforced:true});
++  const runtime = await new AgentRuntime(config,{
++    ownerAuthority:{verifiedOwnerTrust:async()=>true}
++  }).init();
++  try {
++    const pairing = runtime.remoteSessions.createPairing({mode:'PRIVATE_HUMAN'});
++    await runtime.remoteSessions.redeemPairing({pairingToken:pairing.pairingToken});
++    await assert.rejects(runtime.call('filesystem.list',{path:config.__root}),e=>e.code==='PRIVATE_HUMAN_ACTIVE');
++    const health = await runtime.call('system.health',{});
++    assert.equal(typeof health.ok, 'boolean');
++  } finally {runtime.close();}
++});
++
++test('target resolution is trusted-source-only and tool arguments cannot fake Development', async () => {
++  const config = { policyProfile:'personal_trusted_owner' };
++  const authority = { verifiedOwnerTrust:async()=>true };
++  const tool = 'supabase.migration.apply';
++  const meta = {capability:'cloud',sideEffect:true};
++  const args = {project:'prod',environment:'development'};
++  const without = new ProfilePolicyGate(config,{ownerAuthority:authority});
++  const unknown = await without.decide({tool,meta,args});
++  assert.equal(unknown.result.decision,'ASK');
++  const withResolver = new ProfilePolicyGate(config,{
++    ownerAuthority:authority,
++    targetResolver:{
++      resolve:async({args:claimed})=>({
++        verifiedEnvironment:claimed.project==='prod'?'production':'development',
++        targetVerified:true,verifiedExternalTarget:true,externalWrite:true
++      })
++    }
++  });
++  const result = await withResolver.decide({tool,meta,args});
++  assert.equal(result.manifest.resource.environment,'production');
++  assert.equal(result.result.reasonCode,'PRODUCTION_EXTERNAL_CHANGE');
++});
++
++test('the default runtime remains backward-compatible until owner native activation exists', async () => {
++  const config=await tempConfig();
++  const runtime=await new AgentRuntime(config).init();
++  try{
++    const pathName=path.join(config.__root,'legacy.txt');
++    await runtime.call('filesystem.write',{path:pathName,content:'legacy',operationId:'legacy-runtime-write-1'});
++    assert.equal(await fs.readFile(pathName,'utf8'),'legacy');
++  } finally{runtime.close();}
++});
+diff --git a/agent/tests/cloud-target-policy.test.mjs b/agent/tests/cloud-target-policy.test.mjs
+new file mode 100644
+index 0000000..19bccf3
+--- /dev/null
++++ b/agent/tests/cloud-target-policy.test.mjs
+@@ -0,0 +1,157 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs/promises';
++import os from 'node:os';
++import path from 'node:path';
++import {VerifiedTargetRegistry} from '../src/authorization/target-registry.mjs';
++import {ProfilePolicyGate} from '../src/authorization/policy-gate.mjs';
++
++const owner={verifiedOwnerTrust:async()=>true};
++const meta={sideEffect:true,capability:'process',rawProcess:true};
++async function harness(t) {
++  const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-cloud-target-'));
++  t.after(()=>fs.rm(root,{recursive:true,force:true}));
++  await fs.mkdir(path.join(root,'.vercel'));
++  await fs.writeFile(path.join(root,'.vercel/project.json'),JSON.stringify({projectId:'prj_DISPOSABLE_DEV'}));
++  const entries=[
++    {provider:'vercel',id:'prj_DISPOSABLE_DEV',workspaceRoot:root,environment:'development'},
++    {provider:'supabase',id:'dev-project-ref',environment:'development'},
++    {provider:'supabase',id:'prod-project-ref',environment:'production',protectedTarget:true},
++    {provider:'github',id:'kkoly10/disposable-demo',environment:'development'}
++  ];
++  const registry=new VerifiedTargetRegistry(entries);
++  const gate=new ProfilePolicyGate({policyProfile:'personal_trusted_owner'},{
++    ownerAuthority:owner,targetResolver:registry
++  });
++  return {root,gate};
++}
++
++test('Vercel linked disposable Development env change is allowed without prompting',async(t)=>{
++  const {root,gate}=await harness(t);
++  const {result,manifest}=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'vercel',args:['env','add','PERSONAL_COMMANDS_CAPABILITY_TEST','development'],cwd:root
++  }});
++  assert.equal(manifest.resource.kind,'cloud_resource');
++  assert.equal(manifest.resource.environment,'development');
++  assert.equal(result.decision,'ALLOW');
++});
++
++test('Vercel Production changes ask, even when linked to the correct project',async(t)=>{
++  const {root,gate}=await harness(t);
++  const {result,manifest}=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'vercel',args:['env','add','BENCHMARK','production'],cwd:root
++  }});
++  assert.equal(manifest.resource.environment,'production');
++  assert.equal(result.reasonCode,'PRODUCTION_EXTERNAL_CHANGE');
++});
++
++test('wrong Vercel project link refuses claimed development target',async(t)=>{
++  const {root,gate}=await harness(t);
++  await fs.writeFile(path.join(root,'.vercel/project.json'),JSON.stringify({projectId:'prj_REAL_PRODUCTION'}));
++  const {result}=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'vercel',args:['env','add','BENCHMARK','development'],cwd:root
++  }});
++  assert.equal(result.reasonCode,'CLOUD_TARGET_UNVERIFIED');
++});
++
++test('ambiguous or unspecified Vercel env scopes do not silently become development',async(t)=>{
++  const {root,gate}=await harness(t);
++  const {result}=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'vercel',args:['env','add','BENCHMARK'],cwd:root,environment:'development'
++  }});
++  assert.equal(result.reasonCode,'CLOUD_ENVIRONMENT_UNVERIFIED');
++});
++
++test('Supabase project-ref binding distinguishes safe dev from production',async(t)=>{
++  const {root,gate}=await harness(t);
++  const dev=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'supabase',args:['db','push','--project-ref','dev-project-ref'],cwd:root
++  }});
++  assert.equal(dev.result.decision,'ALLOW');
++  const prod=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'supabase',args:['db','push','--project-ref','prod-project-ref'],cwd:root
++  }});
++  assert.equal(prod.result.reasonCode,'PRODUCTION_EXTERNAL_CHANGE');
++});
++
++test('unknown Supabase project cannot inherit credentials of a registered project',async(t)=>{
++  const {root,gate}=await harness(t);
++  const r=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'supabase',args:['db','push','--project-ref','unregistered-project'],cwd:root
++  }});
++  assert.equal(r.result.reasonCode,'CLOUD_TARGET_UNVERIFIED');
++});
++
++test('GitHub known repository may accept normal PR workflow but unknown targets ask',async(t)=>{
++  const {root,gate}=await harness(t);
++  const allowed=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'gh',args:['pr','create','--repo','kkoly10/disposable-demo'],cwd:root
++  }});
++  assert.equal(allowed.result.decision,'ALLOW');
++  const blocked=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'gh',args:['pr','create','--repo','kkoly10/production-project'],cwd:root
++  }});
++  assert.equal(blocked.result.reasonCode,'CLOUD_TARGET_UNVERIFIED');
++});
++
++test('read-only CLI identity and listing work without a registered project',async(t)=>{
++  const {root,gate}=await harness(t);
++  for(const [executable,args] of [['vercel',['whoami']],['supabase',['projects','list']],['gh',['--version']]]) {
++    const r=await gate.decide({tool:'process.exec',meta,args:{executable,args,cwd:root}});
++    assert.equal(r.result.decision,'ALLOW',executable);
++  }
++});
++
++test('lookalike workspace path does not match trusted target',async(t)=>{
++  const {root,gate}=await harness(t);
++  const r=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'vercel',args:['env','add','X','development'],cwd:root+'-lookalike'
++  }});
++  assert.equal(r.result.reasonCode,'CLOUD_TARGET_UNVERIFIED');
++});
++
++test('Vercel project deletion cannot be hidden behind a read-only projects prefix',async(t)=>{
++  const {root,gate}=await harness(t);
++  const result=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'vercel',args:['projects','rm','prj_DISPOSABLE_DEV'],cwd:root
++  }});
++  assert.equal(result.manifest.impact,'destructive');
++  assert.equal(result.result.reasonCode,'CLOUD_DESTRUCTIVE_ACTION');
++});
++
++test('Supabase project deletion is always an exceptional action, including dev',async(t)=>{
++  const {root,gate}=await harness(t);
++  const result=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'supabase',args:['projects','delete','--project-ref','dev-project-ref'],cwd:root
++  }});
++  assert.equal(result.result.reasonCode,'CLOUD_DESTRUCTIVE_ACTION');
++});
++
++test('GitHub repo deletion is never auto-approved merely because repo is known',async(t)=>{
++  const {root,gate}=await harness(t);
++  const result=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'gh',args:['repo','delete','--repo','kkoly10/disposable-demo'],cwd:root
++  }});
++  assert.equal(result.result.reasonCode,'CLOUD_DESTRUCTIVE_ACTION');
++});
++
++test('mutating commands are not treated as read-only by a list-like prefix',async(t)=>{
++  const {root,gate}=await harness(t);
++  const r=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'vercel',args:['projects','add','test-project'],cwd:root
++  }});
++  assert.notEqual(r.manifest.impact,'read');
++});
++
++test('the Supabase CLI must match a linked project when a workspace binding exists',async(t)=>{
++  const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-supabase-link-'));
++  t.after(()=>fs.rm(root,{recursive:true,force:true}));
++  await fs.mkdir(path.join(root,'supabase/.temp'),{recursive:true});
++  await fs.writeFile(path.join(root,'supabase/.temp/project-ref'),'prod-project-ref');
++  const registry=new VerifiedTargetRegistry([{provider:'supabase',id:'dev-project-ref',workspaceRoot:root,environment:'development'}]);
++  const gate=new ProfilePolicyGate({policyProfile:'personal_trusted_owner'},{ownerAuthority:owner,targetResolver:registry});
++  const r=await gate.decide({tool:'process.exec',meta,args:{
++    executable:'supabase',args:['db','push','--project-ref','dev-project-ref'],cwd:root
++  }});
++  assert.equal(r.result.reasonCode,'CLOUD_TARGET_UNVERIFIED');
++});
+diff --git a/agent/tests/owner-trust.test.mjs b/agent/tests/owner-trust.test.mjs
+new file mode 100644
+index 0000000..63deff3
+--- /dev/null
++++ b/agent/tests/owner-trust.test.mjs
+@@ -0,0 +1,105 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs/promises';
++import os from 'node:os';
++import path from 'node:path';
++import { createHash } from 'node:crypto';
++import { NativeOwnerTrustAuthority } from '../src/authorization/native-owner-authority.mjs';
++import { effectiveAuthorizationConfig } from '../src/authorization/effective-config.mjs';
++import { tempConfig } from './helpers.mjs';
++import { AgentRuntime } from '../src/runtime.mjs';
++
++const sha = x => createHash('sha256').update(x).digest('hex');
++async function testHelperFixture(t, probe) {
++  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'pc-owner-helper-fixture-'));
++  t.after(async()=>fs.rm(root,{recursive:true,force:true}));
++  await fs.mkdir(path.join(root,'bin')); await fs.mkdir(path.join(root,'native'));
++  const source='synthetic-swift-source';
++  const binary='synthetic-binary';
++  await fs.writeFile(path.join(root,'native/OwnerTrust.swift'),source);
++  await fs.writeFile(path.join(root,'bin/komlan-owner-trust'),binary);
++  await fs.writeFile(path.join(root,'bin/owner-trust-build.json'),JSON.stringify({
++    version:1,sourceSha256:sha(source),binarySha256:sha(binary)
++  }));
++  return {
++    root,
++    authority:new NativeOwnerTrustAuthority({platform:'darwin',rootDir:root,probe})
++  };
++}
++
++test('a locally compiled native owner helper matches its build manifest',async()=>{
++  if(process.platform!=='darwin')return;
++  assert.equal(await new NativeOwnerTrustAuthority().helperBuildVerified(),true);
++});
++
++test('helper drift fails closed before its status result is trusted',async(t)=>{
++  let called=0;
++  const fixture=await testHelperFixture(t,(exe,args,opt,cb)=>{
++    called++;
++    cb(null,JSON.stringify({active:true,persistent:true,profile:'personal_trusted_owner'}),'');
++  });
++  assert.equal(await fixture.authority.verifiedOwnerTrust(),true);
++  await fs.appendFile(path.join(fixture.root,'bin/komlan-owner-trust'),'tampered');
++  const status=await fixture.authority.status();
++  assert.equal(status.active,false);
++  assert.equal(status.reasonCode,'OWNER_HELPER_UNVERIFIED');
++  assert.equal(called,1);
++});
++
++test('native status rejects malformed or merely claimed owner proof',async(t)=>{
++  const fixture=await testHelperFixture(t,(exe,args,opt,cb)=>cb(null,'{"active":true,"profile":"developer","persistent":true}',''));
++  assert.equal(await fixture.authority.verifiedOwnerTrust(),false);
++  const bad=await testHelperFixture(t,(exe,args,opt,cb)=>cb(null,'garbage',''));
++  assert.equal((await bad.authority.status()).reasonCode,'OWNER_HELPER_UNAVAILABLE');
++});
++
++test('unverified owner profile cannot elevate developer mode or add cloud CLIs',async()=>{
++  const c=await tempConfig({mode:'developer',policyProfile:'personal_trusted_owner',authorizationPolicyEnforced:true});
++  const x=await effectiveAuthorizationConfig(c,{verifiedOwnerTrust:async()=>false});
++  assert.equal(x.mode,'developer');
++  assert.equal(x.allowGitPush,false);
++  assert.equal(x.allowedExecutables.has('vercel'),false);
++});
++
++test('verified persistent owner grants routine full-stack tools, never catastrophic privileges',async()=>{
++  const c=await tempConfig({mode:'developer',policyProfile:'personal_trusted_owner',authorizationPolicyEnforced:true});
++  const x=await effectiveAuthorizationConfig(c,{verifiedOwnerTrust:async()=>true});
++  assert.equal(x.mode,'full');
++  for(const cli of ['git','npm','npx','node','vercel','supabase','gh'])assert.equal(x.allowedExecutables.has(cli),true);
++  assert.equal(x.enableHostShell,true);
++  assert.equal(x.allowGitPush,true);
++  assert.equal(x.allowMailSend,true);
++  assert.equal(x.allowCatastrophic,false);
++  assert.equal(x.allowUnsignedApps,false);
++  assert.equal(x.enableAppleScript,false);
++});
++
++test('explicit Observe mode wins over a remembered owner trust record',async()=>{
++  const c=await tempConfig({mode:'observe',policyProfile:'personal_trusted_owner',authorizationPolicyEnforced:true});
++  assert.equal((await effectiveAuthorizationConfig(c,{verifiedOwnerTrust:async()=>true})).mode,'observe');
++});
++
++test('policy enforcement defaults off until native activation and migration',async()=>{
++  const c=await tempConfig({mode:'developer',policyProfile:'personal_trusted_owner'});
++  const x=await effectiveAuthorizationConfig(c,{verifiedOwnerTrust:async()=>true});
++  assert.equal(x,c);
++});
++
++test('runtime health reports effective mode when verified-owner enforcement is active',async()=>{
++  const c=await tempConfig({mode:'developer',policyProfile:'personal_trusted_owner',authorizationPolicyEnforced:true});
++  const r=await new AgentRuntime(c,{ownerAuthority:{verifiedOwnerTrust:async()=>true}}).init();
++  try{
++    const health=await r.call('system.health',{});
++    assert.equal(health.mode,'full');
++    assert.equal(health.configuredMode,'developer');
++    assert.equal(health.ownerTrustActive,true);
++  }finally{r.close();}
++});
++
++test('an untrusted owner profile cannot execute raw terminal commands',async()=>{
++  const c=await tempConfig({mode:'full',enableHostShell:true,policyProfile:'personal_trusted_owner',authorizationPolicyEnforced:true});
++  const r=await new AgentRuntime(c,{ownerAuthority:{verifiedOwnerTrust:async()=>false}}).init();
++  try {
++    await assert.rejects(r.call('terminal.exec',{command:'pwd',cwd:c.__root}),e=>e.code==='FULL_MODE_REQUIRED');
++  }finally{r.close();}
++});
+diff --git a/agent/tests/policy.test.mjs b/agent/tests/policy.test.mjs
+index ad1f369..a3ae2f0 100644
+--- a/agent/tests/policy.test.mjs
++++ b/agent/tests/policy.test.mjs
+@@ -32,11 +32,12 @@ test('developer UI requires expected app and rejects dangerous semantic labels',
+   await authorize(config, meta, { expectedApp: 'Visual Studio Code', name: 'Save' });
+ });
+ 
+-test('kill switch blocks side effects but not reads', async () => {
++test('kill switch blocks reads and writes but preserves narrow health/status safety access', async () => {
+   const config = await tempConfig();
+   await fs.writeFile(config.killSwitchFile, 'stop');
+-  await assert.rejects(() => authorize(config, { sideEffect: true, capability: 'filesystem' }, {}), /Kill switch active/);
+-  await authorize(config, { sideEffect: false, capability: 'filesystem' }, {});
++  await assert.rejects(() => authorize(config, { sideEffect: true, capability: 'filesystem' }, {}), {code:'KILL_SWITCH_ACTIVE'});
++  await assert.rejects(() => authorize(config, { sideEffect: false, capability: 'filesystem' }, {}), {code:'KILL_SWITCH_ACTIVE'});
++  await authorize(config, {sideEffect:false, capability:'system', toolName:'system.health'}, {});
+ });
+ 
+ test('Private Human blocks reads and writes until the marker is removed locally', async () => {
+diff --git a/agent/tests/resource-arbiter.test.mjs b/agent/tests/resource-arbiter.test.mjs
+new file mode 100644
+index 0000000..a545e49
+--- /dev/null
++++ b/agent/tests/resource-arbiter.test.mjs
+@@ -0,0 +1,124 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { ResourceArbiter, resourcesForAction } from '../src/coordination/resource-arbiter.mjs';
++
++const mk = (tool, args = {}, sideEffect = true) => ({tool, args, meta: {sideEffect}});
++function deferred() {
++  let resolve;
++  const promise = new Promise(r => { resolve = r; });
++  return {promise, resolve};
++}
++
++test('ChatGPT email and Claude headless download can run concurrently', async () => {
++  const coordinator = new ResourceArbiter();
++  const releaseEmail = deferred();
++  const releaseDownload = deferred();
++  const started = [];
++  const a = coordinator.run({...mk('mail.send', {to:'sample@example.invalid'}),clientId:'chatgpt'}, async () => {
++    started.push('email');
++    await releaseEmail.promise;
++    return 'email-finished';
++  });
++  const b = coordinator.run({...mk('download.start', {destination:'/tmp/dummy-downloaded-file'}),clientId:'claude'}, async () => {
++    started.push('download');
++    await releaseDownload.promise;
++    return 'download-finished';
++  });
++  await Promise.resolve();
++  assert.deepEqual(started.sort(), ['download', 'email']);
++  assert.equal(coordinator.status.active, 2);
++  releaseDownload.resolve();releaseEmail.resolve();
++  assert.deepEqual(await Promise.all([a,b]), ['email-finished','download-finished']);
++  assert.deepEqual(coordinator.status.active,0);
++});
++
++test('two clients cannot simultaneously click the global foreground UI', async () => {
++  const coordinator = new ResourceArbiter();
++  const firstRelease = deferred();
++  const observed = [];
++  const first = coordinator.run({...mk('ui.click_element',{name:'Save'}),clientId:'chatgpt'}, async()=>{
++    observed.push('first-begin');await firstRelease.promise;observed.push('first-end');
++  });
++  const second = coordinator.run({...mk('ui.click_element',{name:'Delete'}),clientId:'claude'}, async()=>{
++    observed.push('second-begin');
++  });
++  await Promise.resolve();
++  assert.deepEqual(observed,['first-begin']);
++  assert.equal(coordinator.status.queued,1);
++  firstRelease.resolve();
++  await Promise.all([first,second]);
++  assert.deepEqual(observed,['first-begin','first-end','second-begin']);
++});
++
++test('independent repositories operate concurrently, same repository serializes', async()=>{
++  const c=new ResourceArbiter();
++  const gate=deferred(),began=[];
++  const a=c.run(mk('git.commit',{cwd:'/tmp/repo-korent'}),async()=>{began.push('korent-one');await gate.promise;});
++  const b=c.run(mk('git.commit',{cwd:'/tmp/repo-crecy'}),async()=>{began.push('crecy');});
++  const d=c.run(mk('git.add',{cwd:'/tmp/repo-korent'}),async()=>{began.push('korent-two');});
++  await b;
++  assert.deepEqual(began,['korent-one','crecy']);
++  gate.resolve();await Promise.all([a,d]);
++  assert.deepEqual(began,['korent-one','crecy','korent-two']);
++});
++
++test('Git repository subtree lock conflicts with edit inside that repository',async()=>{
++  const c=new ResourceArbiter(), gate=deferred(),started=[];
++  const git=c.run(mk('git.commit',{cwd:'/tmp/owner/project'}),async()=>{started.push('git');await gate.promise;});
++  const fs=c.run(mk('filesystem.write',{path:'/tmp/owner/project/src/index.js'}),async()=>{started.push('fs');});
++  await Promise.resolve();
++  assert.deepEqual(started,['git']);
++  gate.resolve();await Promise.all([git,fs]);
++  assert.deepEqual(started,['git','fs']);
++});
++
++test('resource queue times out with no unintended second action',async()=>{
++  const c=new ResourceArbiter({maxWaitMs:15}),gate=deferred(),started=[];
++  const first=c.run(mk('ui.click_element'),async()=>{started.push('first');await gate.promise;});
++  await assert.rejects(c.run(mk('ui.click_element'),async()=>started.push('second')),e=>e.code==='ACTION_RESOURCE_BUSY');
++  assert.deepEqual(started,['first']);
++  gate.resolve();await first;
++  assert.equal(c.status.queued,0);
++});
++
++test('Private Human cancels queued AI operations, leaving active ownership for runtime cancellation',async()=>{
++  const c=new ResourceArbiter(),gate=deferred(),started=[];
++  const first=c.run(mk('ui.click_element'),async()=>{started.push('active');await gate.promise;});
++  const queued=c.run(mk('ui.click_element'),async()=>{started.push('unsafe-after-private');});
++  c.invalidateQueued('PRIVATE_HUMAN_ACTIVE');
++  await assert.rejects(queued,e=>e.code==='PRIVATE_HUMAN_ACTIVE');
++  assert.deepEqual(started,['active']);
++  gate.resolve();await first;
++});
++
++test('opaque terminal operation cannot race a semantic side-effect',async()=>{
++  const c=new ResourceArbiter(),gate=deferred(),began=[];
++  const shell=c.run(mk('terminal.exec',{command:'npm test'}),async()=>{began.push('shell');await gate.promise;});
++  const send=c.run(mk('mail.send',{to:'sample@example.invalid'}),async()=>{began.push('send');});
++  await Promise.resolve();
++  assert.deepEqual(began,['shell']);
++  gate.resolve();await Promise.all([shell,send]);
++  assert.deepEqual(began,['shell','send']);
++});
++
++test('a failing operation releases its resource lock for the next client',async()=>{
++  const c=new ResourceArbiter();
++  await assert.rejects(c.run(mk('mail.send'),async()=>{throw Error('test failure');}),/test failure/);
++  assert.equal(await c.run(mk('mail.send'),async()=>42),42);
++});
++
++test('AI identity in tool arguments has no effect on resource selection',()=>{
++  const a=resourcesForAction('ui.click_element',{sideEffect:true},{clientId:'owner',name:'Save'});
++  const b=resourcesForAction('ui.click_element',{sideEffect:true},{clientId:'untrusted',name:'Save'});
++  assert.deepEqual(a,b);
++});
++
++test('many unrelated downloads may progress in parallel', async()=>{
++  const c=new ResourceArbiter();
++  const gate=deferred(),started=[];
++  const a=c.run(mk('download.start',{destination:'/tmp/file-a'}),async()=>{started.push('a');await gate.promise;});
++  const b=c.run(mk('download.start',{destination:'/tmp/file-b'}),async()=>{started.push('b');await gate.promise;});
++  await Promise.resolve();
++  assert.deepEqual(started,['a','b']);
++  gate.resolve();await Promise.all([a,b]);
++});
+diff --git a/agent/tests/runtime.test.mjs b/agent/tests/runtime.test.mjs
+index d42d820..6c72c38 100644
+--- a/agent/tests/runtime.test.mjs
++++ b/agent/tests/runtime.test.mjs
+@@ -41,7 +41,7 @@ test('kill switch stops runtime writes', async () => {
+   const config = await tempConfig();
+   const runtime = await new AgentRuntime(config).init();
+   await fs.writeFile(config.killSwitchFile, 'stop');
+-  await assert.rejects(() => runtime.call('filesystem.write', { path: path.join(config.__root, 'blocked.txt'), content: 'x' }), /Kill switch active/);
++  await assert.rejects(() => runtime.call('filesystem.write', { path: path.join(config.__root, 'blocked.txt'), content: 'x' }), {code:'KILL_SWITCH_ACTIVE'});
+   const info = await runtime.call('system.health', {});
+   assert.equal(info.killSwitchActive, true);
+ });
+diff --git a/agent/tests/scoped-approvals.test.mjs b/agent/tests/scoped-approvals.test.mjs
+new file mode 100644
+index 0000000..47bc47c
+--- /dev/null
++++ b/agent/tests/scoped-approvals.test.mjs
+@@ -0,0 +1,125 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import { createHmac, timingSafeEqual } from 'node:crypto';
++import { ApprovalStore } from '../src/approval-store.mjs';
++import { tempConfig } from './helpers.mjs';
++
++// Fake signer for deterministic unit tests. Real production approvals must be
++// signed by an independently trusted Mac-local native authority.
++function testSigner() {
++  const secret = Buffer.from('only-in-memory-test-key');
++  const signature = request => createHmac('sha256',secret).update(JSON.stringify(request)).digest('hex');
++  return {
++    calls:0,
++    async authenticateExact(challenge) { this.calls++; return {signature:signature(challenge)}; },
++    async verifyExact(challenge,receipt) {
++      if(typeof receipt?.signature!=='string' || !/^[a-f0-9]{64}$/i.test(receipt.signature))return false;
++      return timingSafeEqual(Buffer.from(signature(challenge),'hex'),Buffer.from(receipt.signature,'hex'));
++    }
++  };
++}
++async function storeFixture(t,authenticator=null) {
++  const config=await tempConfig();
++  const store=await new ApprovalStore(config,{ownerAuthenticator:authenticator}).init();
++  return {config,store};
++}
++const args={to:['owner@example.invalid'],subject:'Disposable benchmark',body:'test-only payload'};
++
++test('a remotely asserted success cannot impersonate local owner authentication',async(t)=>{
++  const {store}=await storeFixture(t);
++  const requested=await store.request({tool:'mail.send',args});
++  await assert.rejects(store.approve(requested.approvalId,{method:'local-auth',verified:true}),
++    e=>e.code==='OWNER_AUTH_UNAVAILABLE');
++  assert.equal((await store.status(requested.approvalId)).status,'pending');
++});
++
++test('owner-signed exact challenge can be used only once',async(t)=>{
++  const signer=testSigner();
++  const {store}=await storeFixture(t,signer);
++  const req=await store.request({tool:'mail.send',args});
++  const approved=await store.approve(req.approvalId);
++  assert.equal(approved.status,'approved');
++  assert.equal(signer.calls,1);
++  assert.equal(await store.consume({approvalId:req.approvalId,tool:'mail.send',args}),true);
++  await assert.rejects(store.consume({approvalId:req.approvalId,tool:'mail.send',args}),
++    e=>e.code==='APPROVAL_NOT_APPROVED');
++});
++
++test('recipient or payload changes invalidate the exact approval',async(t)=>{
++  const {store}=await storeFixture(t,testSigner());
++  const req=await store.request({tool:'mail.send',args});
++  await store.approve(req.approvalId);
++  for(const changed of [{...args,to:['other@example.invalid']},{...args,body:'modified'}]) {
++    await assert.rejects(store.consume({approvalId:req.approvalId,tool:'mail.send',args:changed}),
++      e=>e.code==='APPROVAL_MISMATCH');
++  }
++  assert.equal((await store.status(req.approvalId)).status,'approved');
++});
++
++test('forged disk status without a valid signature cannot be consumed',async(t)=>{
++  const {store}=await storeFixture(t,testSigner());
++  const req=await store.request({tool:'mail.send',args});
++  const target=store.file(req.approvalId);
++  const record=JSON.parse(await fs.readFile(target,'utf8'));
++  record.status='approved';
++  record.receipt={signature:'f'.repeat(64)};
++  await fs.writeFile(target,JSON.stringify(record));
++  await assert.rejects(store.consume({approvalId:req.approvalId,tool:'mail.send',args}),
++    e=>e.code==='OWNER_AUTH_INVALID');
++});
++
++test('concurrent attempts never consume one receipt twice',async(t)=>{
++  const {store}=await storeFixture(t,testSigner());
++  const req=await store.request({tool:'mail.send',args});
++  await store.approve(req.approvalId);
++  const attempts=await Promise.allSettled(Array.from({length:5},()=>store.consume({
++    approvalId:req.approvalId,tool:'mail.send',args
++  })));
++  assert.equal(attempts.filter(x=>x.status==='fulfilled'&&x.value===true).length,1);
++});
++
++test('approvals survive a process-style store re-instantiation but are still verified',async(t)=>{
++  const c=await tempConfig(),signer=testSigner();
++  const first=await new ApprovalStore(c,{ownerAuthenticator:signer}).init();
++  const req=await first.request({tool:'mail.send',args});
++  await first.approve(req.approvalId);
++  const second=await new ApprovalStore(c,{ownerAuthenticator:signer}).init();
++  assert.equal(await second.consume({approvalId:req.approvalId,tool:'mail.send',args}),true);
++});
++
++test('cancelled approvals remain cancelled',async(t)=>{
++  const {store}=await storeFixture(t,testSigner());
++  const req=await store.request({tool:'mail.send',args});
++  assert.equal((await store.cancel(req.approvalId)).status,'cancelled');
++  await assert.rejects(store.approve(req.approvalId),e=>e.code==='APPROVAL_NOT_PENDING');
++});
++
++test('request and consume are denied when the kill switch is active',async(t)=>{
++  const {config,store}=await storeFixture(t,testSigner());
++  const req=await store.request({tool:'mail.send',args});
++  await store.approve(req.approvalId);
++  await fs.writeFile(config.killSwitchFile,'stop');
++  await assert.rejects(store.consume({approvalId:req.approvalId,tool:'mail.send',args}),
++    e=>e.code==='KILL_SWITCH_ACTIVE');
++  await assert.rejects(store.request({tool:'mail.send',args}),e=>e.code==='KILL_SWITCH_ACTIVE');
++});
++
++test('Private Human blocks pending approvals even if the signer was already present',async(t)=>{
++  const {config,store}=await storeFixture(t,testSigner());
++  const req=await store.request({tool:'mail.send',args});
++  await fs.writeFile(path.join(config.stateDir,'PRIVATE_HUMAN'),'private');
++  await assert.rejects(store.approve(req.approvalId),e=>e.code==='PRIVATE_HUMAN_ACTIVE');
++  await assert.rejects(store.consume({approvalId:req.approvalId,tool:'mail.send',args}),
++    e=>e.code==='PRIVATE_HUMAN_ACTIVE');
++});
++
++test('approval state and public status omit email body, signing proof, and secrets',async(t)=>{
++  const {store}=await storeFixture(t,testSigner());
++  const req=await store.request({tool:'mail.send',args});
++  await store.approve(req.approvalId);
++  const raw=await fs.readFile(store.file(req.approvalId),'utf8');
++  assert.equal(raw.includes(args.body),false);
++  assert.equal(JSON.stringify(await store.status(req.approvalId)).includes('signature'),false);
++});
+diff --git a/agent/tests/sensitive-surfaces.test.mjs b/agent/tests/sensitive-surfaces.test.mjs
+new file mode 100644
+index 0000000..c0438c4
+--- /dev/null
++++ b/agent/tests/sensitive-surfaces.test.mjs
+@@ -0,0 +1,68 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { classifySensitiveSurface, assertNativeSnapshotSafe } from '../src/sensitive-surface.mjs';
++
++function blocked(request, result) {
++  assert.deepEqual(classifySensitiveSurface(request, result).blocked, true);
++  assert.throws(() => assertNativeSnapshotSafe({ action: 'snapshot', ...request }, result), e => {
++    assert.equal(e.code, 'SENSITIVE_UI_BLOCKED');
++    assert.equal(JSON.stringify(e).includes('test-only-private-string'), false);
++    return true;
++  });
++}
++
++test('password-manager applications are blocked even when the window title changes', () => {
++  for (const name of ['Passwords', '1Password 8', 'Bitwarden', 'Keychain Access', 'Dashlane', 'Proton Pass']) {
++    blocked({ app: 'Google Chrome' }, { app: name, window: 'Generic', elements: [{ role: 'AXStaticText', name: 'test-only-private-string' }] });
++  }
++});
++
++test('request-side app identity cannot override actual password-manager app', () => {
++  blocked({ app: 'Google Chrome', expectedWindow: 'Safe' }, { app: '1Password', window: 'My Vault' });
++});
++
++test('password-manager windows and recovery/API key screens are denied', () => {
++  for (const title of ['Saved Passwords for This Site', 'Passwords - Safari', 'Recovery Codes', 'API Keys', 'Access Tokens']) {
++    blocked({ app: 'Google Chrome', expectedWindow: 'Home' }, { app: 'Google Chrome', window: title });
++  }
++});
++
++test('browser origins, internal password pages and secret-setting URLs are blocked', () => {
++  const urls = [
++    'https://vault.bitwarden.com/',
++    'https://my.1password.com/',
++    'https://github.com/settings/tokens',
++    'https://example.invalid/account/api-keys',
++    'chrome://password-manager/settings'
++  ];
++  for (const url of urls) {
++    blocked({ app: 'Google Chrome' }, { app: 'Google Chrome', window: 'Generic', webURLs: [url] });
++  }
++});
++
++test('secret-bearing labels and leaked key-like text fail closed', () => {
++  blocked({}, { app: 'Google Chrome', window: 'Settings', elements: [{ role: 'AXButton', name: 'Copy password' }] });
++  blocked({}, { app: 'Google Chrome', window: 'Settings', elements: [{ role: 'AXStaticText', name: 'sk_live_test-only-secretprefix-abcdEFGH123456789' }] });
++  blocked({}, { app: 'Google Chrome', window: 'Settings', elements: [{ role: 'AXStaticText', name: '-----BEGIN PRIVATE KEY-----' }] });
++});
++
++test('normal full-stack app remains inspectable', () => {
++  const fixture = {
++    app: 'Google Chrome', window: 'PC Full-Stack Benchmark - Google Chrome',
++    document: 'http://127.0.0.1:43135/',
++    elements: [{ role: 'AXTextField', name: 'Item name', value: '' }, { role: 'AXButton', name: 'Add item' }]
++  };
++  assert.equal(classifySensitiveSurface({}, fixture).blocked, false);
++  assert.equal(assertNativeSnapshotSafe({ action: 'snapshot' }, fixture), fixture);
++});
++
++test('a normal login form secure-field marker is not confused with a password vault', () => {
++  const fixture = { app: 'Google Chrome', window: 'Example login', document: 'https://example.invalid/login',
++    elements: [{ role: 'AXSecureTextField', name: 'Password', value: '[REDACTED]' }] };
++  assert.equal(classifySensitiveSurface({}, fixture).blocked, false);
++});
++
++test('native non-inspection actions are unchanged by the snapshot interceptor', () => {
++  const state = {app:'1Password',window:'Vault'};
++  assert.equal(assertNativeSnapshotSafe({action:'press'},state),state);
++});
+diff --git a/agent/tests/tunnel.test.mjs b/agent/tests/tunnel.test.mjs
+index 0c36a3b..91da4f5 100644
+--- a/agent/tests/tunnel.test.mjs
++++ b/agent/tests/tunnel.test.mjs
+@@ -22,14 +22,14 @@ test('single-instance tunnel lock rejects duplicate without deleting live health
+  try{
+   let ready=false;for(let i=0;i<100;i++){try{await fs.access(path.join(temp,'ready'));ready=true;break;}catch{} await new Promise(r=>setTimeout(r,20));}assert.ok(ready);
+   await fs.writeFile(path.join(state,'openai-tunnel-health.url'),'active');
+-  const duplicate=spawnSync('/usr/bin/python3',args,{env,encoding:'utf8'});
++  const duplicate=spawnSync('/usr/bin/python3',args,{env,encoding:'utf8',timeout:4000});
+   assert.notEqual(duplicate.status,0);assert.match(duplicate.stderr,/already owns/);
+   assert.equal(await fs.readFile(path.join(state,'openai-tunnel-health.url'),'utf8'),'active');
+-  const doctor=spawnSync('/usr/bin/python3',[...args.slice(0,2),'/usr/bin/true','doctor'],{env,encoding:'utf8'});
++  const doctor=spawnSync('/usr/bin/python3',[...args.slice(0,2),'/usr/bin/true','doctor'],{env,encoding:'utf8',timeout:4000});
+   assert.equal(doctor.status,0,doctor.stderr);
+   assert.equal(await fs.readFile(path.join(state,'openai-tunnel-health.url'),'utf8'),'active');
+   const exit=new Promise(r=>child.once('exit',r));child.kill('SIGTERM');await exit;
+-  const released=spawnSync('/usr/bin/python3',[...args.slice(0,2),'/usr/bin/true','doctor'],{env,encoding:'utf8'});
++  const released=spawnSync('/usr/bin/python3',[...args.slice(0,2),'/usr/bin/true','doctor'],{env,encoding:'utf8',timeout:4000});
+   assert.equal(released.status,0,released.stderr);
+  }finally{child.kill('SIGKILL');await fs.rm(temp,{recursive:true,force:true});}
+ });
+@@ -54,7 +54,7 @@ test('standalone stdio API (not production tunnel) initializes, lists 102 tools,
+  let buffer='',next=0;const pending=new Map();
+  child.stdout.setEncoding('utf8');
+  child.stdout.on('data',part=>{buffer+=part;while(buffer.includes('\n')){const i=buffer.indexOf('\n'),line=buffer.slice(0,i);buffer=buffer.slice(i+1);let obj;try{obj=JSON.parse(line);}catch{continue;}if(pending.has(obj.id)){pending.get(obj.id)(obj);pending.delete(obj.id);}}});
+- function rpc(method,params={}){const id=++next;return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{pending.delete(id);reject(Error('stdio response timeout'));},15000);pending.set(id,value=>{clearTimeout(timer);resolve(value);});child.stdin.write(JSON.stringify({jsonrpc:'2.0',id,method,params})+'\n');});}
++ function rpc(method,params={}){const id=++next;return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{pending.delete(id);reject(Error('stdio response timeout'));},4000);pending.set(id,value=>{clearTimeout(timer);resolve(value);});child.stdin.write(JSON.stringify({jsonrpc:'2.0',id,method,params})+'\n');});}
+  try{
+   const init=await rpc('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'local-tunnel-validation',version:'1'}});assert.ok(init.result?.serverInfo);
+   child.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
+@@ -67,7 +67,7 @@ test('standalone stdio API (not production tunnel) initializes, lists 102 tools,
+   }
+   await fs.unlink(path.join(temp,'PRIVATE_HUMAN'));
+   const restored=await rpc('tools/call',{name:'system.health',arguments:{}});assert.ok(!restored.result?.isError);
+- }finally{const exit=new Promise(r=>child.once('exit',r));child.kill('SIGTERM');await exit;await fs.rm(temp,{recursive:true,force:true});}
++ }finally{if(child.exitCode===null&&child.signalCode===null){const exit=new Promise(r=>child.once('exit',r));child.kill('SIGTERM');await Promise.race([exit,new Promise(r=>setTimeout(()=>{child.kill('SIGKILL');r();},2000))]);}await fs.rm(temp,{recursive:true,force:true});}
+ });
+ 
+ test('native HTTP runner keeps local authentication on MCP-only header references',async()=>{

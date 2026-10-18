@@ -1,10 +1,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { PolicyError } from './errors.mjs';
+import {pathIsWithin} from './platform/contracts.mjs';
 
 function within(candidate, root) {
-  const rel = path.relative(root, candidate);
-  return rel === '' || (rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel));
+  return pathIsWithin(candidate,root,process.platform);
 }
 
 function protectedPath(candidate, config) {

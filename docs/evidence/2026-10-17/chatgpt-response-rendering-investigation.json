@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-18T02:40:38.329498+00:00",
+  "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+  "scope": "Read-only provider/browser investigation and harmless text controls; no repeat of side effects, no G2, no live privacy/stop changes",
+  "observations": [
+    {
+      "case": "original actual ChatGPT task/routine conversation",
+      "before": "Saved assistant replies displayed This response couldn\u2019t load, including replies previously visible",
+      "recovery": "Native Chrome Command-Shift-R, then completed page load",
+      "after": "Original and subsequent reports visible in native Accessibility text; successful download/count/status text present; no response-load error in inspected final tree"
+    },
+    {
+      "case": "plain initial control",
+      "pluginSelected": false,
+      "toolCalls": 0,
+      "reply": "PC_RENDER_CONTROL",
+      "initial": "Visible, including immediately after ordinary reload"
+    },
+    {
+      "case": "plugin mention only control",
+      "toolCalls": 0,
+      "reply": "PC_MENTION_CONTROL",
+      "initial": "Visible",
+      "afterOrdinaryReload": "Both replies became unavailable; timing and plugin addition were not independent, so plugin causation is not claimed"
+    },
+    {
+      "case": "independent fresh plain-only control",
+      "pluginSelected": false,
+      "toolCalls": 0,
+      "expected": "PC_PLAIN_ONLY_CONTROL",
+      "initial": "Same response-load failure verified in screenshot",
+      "afterHardReload": "Exact expected text visible in native screenshot and browser Accessibility tree"
+    }
+  ],
+  "browserDiagnostics": {
+    "reactError": {
+      "code": 418,
+      "message": "Minified React error #418",
+      "asset": "https://chatgpt.com/cdn/assets/807489.8e8c14887b.js",
+      "seenOnFailedConversation": true,
+      "seenOnHomeControl": true,
+      "specificCausationProven": false
+    },
+    "cacheWarning": "[Statsig] Caught error in _writeToCache Object",
+    "cacheWarningDetailedCauseAvailable": false,
+    "memoryFreePercent": 33,
+    "memoryMeasurementAloneRulesOutAllMemoryIssues": false,
+    "permanentFixEstablished": false
+  },
+  "mcpEnvelopeChecks": {
+    "at": "2026-10-18T02:35:11.484Z",
+    "ok": true,
+    "checks": [
+      {
+        "name": "system.health",
+        "contentTypes": [
+          "text"
+        ],
+        "utf8Bytes": 852,
+        "validJsonText": true,
+        "isError": false,
+        "hasWidget": false
+      },
+      {
+        "name": "task.status",
+        "contentTypes": [
+          "text"
+        ],
+        "utf8Bytes": 917,
+        "validJsonText": true,
+        "isError": false,
+        "hasWidget": false
+      },
+      {
+        "name": "routine.list",
+        "contentTypes": [
+          "text"
+        ],
+        "utf8Bytes": 83,
+        "validJsonText": true,
+        "isError": false,
+        "hasWidget": false
+      },
+      {
+        "name": "filesystem.read",
+        "contentTypes": [
+          "text"
+        ],
+        "utf8Bytes": 301,
+        "validJsonText": true,
+        "isError": false,
+        "hasWidget": false
+      }
+    ]
+  },
+  "agentHealth": {
+    "ok": true,
+    "mode": "full",
+    "ownerTrustActive": true,
+    "killSwitchActive": false,
+    "safetyHoldActive": false
+  },
+  "conclusions": {
+    "failureReproducedWithoutPersonalCommands": true,
+    "specificMcpToolExecutionRequired": false,
+    "browserLevelRecoveryVerified": true,
+    "exactInternalRootCauseProven": false,
+    "runtimeSourceChanged": false,
+    "noSpeculativePatchCredited": true,
+    "possibleUnresolvedContributors": [
+      "ChatGPT client asset/cache state",
+      "ChatGPT service/response loading issue",
+      "browser extension interaction"
+    ]
+  },
+  "officialGuidance": [
+    "https://developers.openai.com/plugins/deploy/troubleshooting",
+    "https://developers.openai.com/plugins/reference"
+  ],
+  "privacy": "No credentials, raw request headers, browser storage, private conversation URLs or unrelated browsing history included. Diagnostics were not sent externally."
+}

@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-10-17",
+  "changes": [
+    {
+      "id": "SCOPE-001",
+      "title": "Multi-client coordination brought forward",
+      "origin": "Expansion of existing human/AI/automation-client vision",
+      "reason": "User wants ChatGPT and Claude to perform independent tasks without collisions.",
+      "workstreams": [
+        "MULTI-01",
+        "MULTI-02",
+        "MULTI-03",
+        "MULTI-04",
+        "MULTI-05"
+      ],
+      "displaces": [],
+      "status": "PARTIAL_NOT_INSTALLED",
+      "acceptance": "Real separate principals, task-safe concurrency, resource conflict tests, takeover and failure recovery."
+    },
+    {
+      "id": "SCOPE-002",
+      "title": "Deterministic no-AI templates brought forward",
+      "origin": "Original MASTER_PRODUCT_PLAN AI-optional and automation vision; implementation advanced from later phase",
+      "reason": "User wants direct email/download actions even when an AI provider is down.",
+      "workstreams": [
+        "AUTO-01",
+        "AUTO-02",
+        "AUTO-03",
+        "AUTO-04",
+        "JOBS-01"
+      ],
+      "displaces": [],
+      "status": "PARTIAL_NOT_INSTALLED",
+      "acceptance": "Authenticated human controls, real no-AI completion, reliable retries and clear offline/provider limitations."
+    },
+    {
+      "id": "SCOPE-003",
+      "title": "Evidence-first release and serial review ledger",
+      "origin": "User-requested roadmap realignment and review",
+      "reason": "Separate branches and stale handoffs caused readiness ambiguity and hidden incomplete work.",
+      "workstreams": [
+        "GOV-01",
+        "BASE-01",
+        "QA-01"
+      ],
+      "displaces": [],
+      "status": "DOCUMENTARY_VERIFIED",
+      "acceptance": "Original fragments preserved, links validated, findings tracked, public status tied to exact source/evidence."
+    },
+    {
+      "id": "SCOPE-004",
+      "title": "Shared Windows platform boundary brought forward during foundation repair",
+      "origin": "User requested Windows compatibility while authorizing foundation fixes",
+      "reason": "Prevent Mac-specific paths, shell assumptions and native provider calls from contaminating shared authorization and task foundations.",
+      "workstreams": [
+        "EXP-01",
+        "BASE-01",
+        "AUTH-02",
+        "MULTI-03",
+        "JOBS-01"
+      ],
+      "displaces": [],
+      "status": "PARTIAL_LOCAL_ONLY",
+      "acceptance": "Shared core passes on actual Windows CI and native Windows providers pass real end-to-end acceptance; Mac-first utility remains priority.",
+      "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md"
+    },
+    {
+      "id": "SCOPE-005",
+      "title": "Native owner controls and reversible local release rollout",
+      "origin": "Next authorized personal milestone after foundation repairs",
+      "reason": "Close native activation and safe installed upgrade prerequisites without routine approval friction.",
+      "workstreams": [
+        "AUTH-01",
+        "CONN-02",
+        "COMM-02",
+        "BASE-01"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_DEVELOPER_NATIVE_OWNER_HANDOFF_PENDING",
+      "acceptance": "Candidate survives staged preflight and verified installation; local human enrollment produces actual persistent Full; rollback and revocation remain functional.",
+      "report": "docs/TRUSTED-OWNER-ROLLOUT-2026-10-15.md"
+    },
+    {
+      "id": "SCOPE-007",
+      "title": "Replace personal owner enrollment with simple local Full Control preference",
+      "origin": "Owner explicitly rejected complex Trusted Owner Secure Enclave/Xcode provisioning as a standard use prerequisite",
+      "reason": "Personal agent must be usable immediately by its own Mac user; accept disclosed Trusted Host risks rather than multi-hour onboarding.",
+      "workstreams": [
+        "AUTH-01",
+        "PRIV-02",
+        "CONN-02",
+        "BASE-01",
+        "COMM-02"
+      ],
+      "displaces": [],
+      "status": "LIVE_FULL_VERIFIED_OWNER_SELECTED",
+      "acceptance": "Verified local control panel, one-click Full/Restricted, persistence across restart, privacy/stop override, no password/paid team/provisioning, audited live mode and user understanding of broad host permissions.",
+      "report": "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
+      "liveEvidence": "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+    },
+    {
+      "id": "SCOPE-008",
+      "title": "AI launch of Personal Commands control app without AI consent",
+      "origin": "Owner requested removing restriction preventing app open from chat",
+      "reason": "The user should be able to ask an agent to open any app; only human authentication or permission confirmation must remain human.",
+      "workstreams": [
+        "AUTH-01",
+        "PERSONAL-04",
+        "FS-7"
+      ],
+      "displaces": [],
+      "status": "LIVE_AI_OPEN_CONTROL_VERIFIED",
+      "acceptance": "app.open and app.open_path launch verified installed control app through connected agent; human-only consent, privacy/kill, protected roots pass regression.",
+      "report": "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
+      "latestEvidence": "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json"
+    },
+    {
+      "id": "SCOPE-009",
+      "title": "Approved Personal Commands PC logo and shared brand tokens",
+      "origin": "Owner approved second monogram and requested Mac, OpenAI plugin and GitHub repository updates",
+      "reason": "Personal agent needs a professional, pin-to-Dock identity and reusable theme tokens before website/PWA implementation",
+      "workstreams": [
+        "BASE-01",
+        "PERSONAL-04",
+        "COMM-02",
+        "COMM-04"
+      ],
+      "displaces": [],
+      "status": "BRANDED_MAC_LIVE_EXISTING_PRIVATE_PLUGIN_1_0_1_VISIBLE_BRANCH_PUSHED",
+      "acceptance": "Stable Dock-pinnable branded app + unchanged Full preference; 300 tests; shared light/dark tokens in GitHub; valid icon metadata; OpenAI plugin listing changed only after verified publisher action.",
+      "report": "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
+      "installedSourceCommit": "ef0dd3dc7d813a257c3edab2be5eaab1a12ea798",
+      "latestEvidence": "docs/evidence/2026-10-16/branding-live-verification.json",
+      "publicationState": "EXISTING_PRIVATE_CHATGPT_PLUGIN_VERSION_1_0_1_VISIBLE_TO_CONNECTED_OWNER",
+      "remainingGap": "Plugin tool refresh/callability verification; no duplicate created."
+    },
+    {
+      "id": "SCOPE-010",
+      "title": "Owner command functionality first, defer new approval feature work",
+      "origin": "Owner explicit prioritization after phone-first recovery and command testing",
+      "reason": "Registered tools and authorization infrastructure are not evidence of usable commands. Make functionality, observable recovery, and real task qualification the priority.",
+      "workstreams": [
+        "QA-02",
+        "QA-03",
+        "FS-0",
+        "FS-2",
+        "FS-7",
+        "FS-8",
+        "QA-01"
+      ],
+      "displaces": [],
+      "status": "COMMAND_QUALITY_BRANCH_PUSHED_330_TESTS_GREEN_FOUR_CLIENT_DISCOVERY_GAPS",
+      "acceptance": "Use real connected tools and independent postconditions; 100 distinct supported real tasks at >=95%, no unverified completion or user-facing Mac approval dependencies for routine work.",
+      "report": "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+      "latestEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json"
+    },
+    {
+      "id": "SCOPE-011",
+      "title": "Read-only localhost HTTP probe to remove concurrent-server inspection failure",
+      "origin": "Connected Mac QA observed ACTION_RESOURCE_BUSY during API checks while a long-running process held its lease",
+      "reason": "Read-only loopback probes should not contend with a global host shell lock.",
+      "workstreams": [
+        "FS-2",
+        "FS-8",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_SOURCE_LIVE_TESTED_BUT_PLUGIN_TOOL_DISCOVERY_GAP",
+      "acceptance": "Live server remains running while dev.http_probe GET returns exact response without credential or remote redirects; test through callable ChatGPT integration, verify process cleanup.",
+      "report": "docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md",
+      "latestEvidence": "docs/evidence/2026-10-16/serial-final-live-verification.json"
+    },
+    {
+      "id": "SCOPE-012",
+      "title": "Human emergency-stop repair and QA state isolation",
+      "origin": "Explicit owner incident repair and installation request, October 17",
+      "reason": "Automated QA inherited live marker paths and falsely stopped the phone-first agent. Separate real human actions from abnormal state without adding authentication machinery.",
+      "workstreams": [
+        "PRIV-01",
+        "PRIV-02",
+        "QA-01",
+        "FS-8"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_NORMAL_OPERATIONS_VERIFIED_HUMAN_BUTTON_CHECK_DEFERRED_BY_OWNER",
+      "humanButtonAcceptance": "Owner deferred the physical click cycle on October 17; it is not passed or automated.",
+      "acceptance": "Isolated tests, native builds, immutable preflight and rollback, installed UI plus human Stop/Resume and normal tool recovery; never use live stop state as a QA fixture.",
+      "report": "docs/UNEXPECTED-KILL-SWITCH-INCIDENT-2026-10-17.md"
+    },
+    {
+      "id": "SCOPE-013",
+      "title": "G2 completion, transfer-content defects and distinct engineering task qualification",
+      "origin": "Explicit October 17 owner request to finish FS6/FS8/G2/FS9/100-task work and reconcile branches",
+      "reason": "Complete useful installed capabilities with actual independent postconditions and adversarial review rather than repeating completed work or expanding approval infrastructure.",
+      "workstreams": [
+        "FS-5",
+        "FS-6",
+        "FS-8",
+        "FS-9",
+        "QA-01",
+        "QA-02",
+        "QA-03"
+      ],
+      "displaces": [],
+      "status": "FS9_ACCEPTED_G2_PHYSICAL_AND_RELIABILITY_SCOPE_OPEN",
+      "acceptance": "Fix reproducible semantic transfer defects, install and recheck, run independently defined task workflows, prove hosted integration and cleanup; preserve separate phone/reboot/soak requirements and earlier deployment restrictions.",
+      "report": "docs/G2-EXECUTION-2026-10-17.md",
+      "latestEvidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+      "benchmarkEvidence": "docs/evidence/2026-10-17/g2-100-task-execution.json",
+      "qaContinuationB1": {
+        "appEvidence": "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
+        "crashEvidence": "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
+        "agentTests": 441,
+        "appTests": 16,
+        "hostedHandoff": "PENDING"
+      },
+      "qaContinuationB2": {
+        "status": "HOSTED_NATIVE_PASS_PREVIEW_APPROVAL_PENDING_PARENT_GATE_OPEN",
+        "report": "docs/G2-HOSTED-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 23,
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "keychainPermissionNoLongerRequired": true,
+        "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
+        "physicalPhoneRebootAndSoak": "OPEN"
+      },
+      "qaContinuationC1": {
+        "status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OPEN",
+        "report": "docs/G2-PREVIEW-QA-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "validatedSource": "b46a1d7eb57dec82e46498b568c5f81f4915462f",
+        "installedAgent": "c1a4d5edd71a4cdb3ee75da3b94e1d225d674673",
+        "agentTests": 441,
+        "appTests": 28,
+        "nativeTransactions": 17,
+        "preview": "DEPLOYED_VERIFIED_AND_REMOVED",
+        "hostedTlsCrudAndBrowser": "PASS",
+        "cloudQaCleanup": "COMPLETE_INDEPENDENTLY_VERIFIED",
+        "physicalPhoneRebootAndSoak": "OPEN",
+        "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "SCOPE-014",
+      "title": "Shared worktree metadata and queued target revalidation",
+      "origin": "October 17 owner deferred G2 and requested other roadmap tasks",
+      "reason": "Prevent competing Git operations in linked worktrees from racing shared metadata while independent work remains parallel",
+      "workstreams": [
+        "MULTI-02",
+        "MULTI-03"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_LIVE_PARTIAL_PARENT_G3_OPEN",
+      "acceptance": "Failing regressions, actual installed MCP before/after serialization, unrelated progress, retarget denial, native build, immutable preflight and cleanup",
+      "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
+      "latestEvidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json"
+    },
+    {
+      "id": "SCOPE-015",
+      "title": "G3 authenticated clients, durable checkpoints and direct human routines",
+      "origin": "Owner requested Finish G3 on October 17",
+      "reason": "Complete runtime integration and distinguish actual provider and human acceptance from loopback fixtures",
+      "workstreams": [
+        "MULTI-01",
+        "MULTI-02",
+        "MULTI-03",
+        "MULTI-04",
+        "MULTI-05",
+        "JOBS-01",
+        "AUTO-01",
+        "AUTO-02",
+        "PERSONAL-03",
+        "AUTH-06"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_LIVE_PARTIAL_REAL_PROVIDER_AND_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+      "acceptance": "Per-client transport identity and revocation; scoped process/download ownership; process-group lifetime; durable checkpoint replay without repeating uncertain effects; first-party direct routines; actual separately authenticated clients and physical human acceptance where available",
+      "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md",
+      "latestEvidence": "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+      "installedSource": "c5928eb17540a58cd73ee80cdeed2e7610a427fe",
+      "realChatGptFollowup": {
+        "report": "docs/G2-CHATGPT-RECOVERY-2026-10-17.md",
+        "evidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "realChatGpt": true,
+        "distinctProviderAcceptance": false
+      }
+    },
+    {
+      "id": "SCOPE-016",
+      "title": "ChatGPT orchestration binding repair and saved deterministic routines",
+      "origin": "Owner requested all remaining work except G2, then ChatGPT only",
+      "reason": "Make installed durable tasks callable and add useful no-AI schedules/events/conditions using existing policy and authentication",
+      "workstreams": [
+        "JOBS-01",
+        "AUTO-03",
+        "AUTO-02",
+        "MULTI-05"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_LIVE_PARTIAL_CHATGPT_SCENARIO_VERIFIED_PHYSICAL_HUMAN_PENDING",
+      "acceptance": "Real ChatGPT task/replay and refreshed bindings; isolated adversarial scheduling/privacy/restart/ownership tests; immutable installed deterministic routine proof; truthful physical and provider deferrals",
+      "report": "docs/G3-G4-CHATGPT-ROUTINES-2026-10-17.md",
+      "latestEvidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+      "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "agentTests": 508
+    }
+  ]
+}
