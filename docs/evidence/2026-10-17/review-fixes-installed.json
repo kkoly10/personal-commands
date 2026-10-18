@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-18T03:47:53.484Z",
+  "report": "docs/REVIEW-FIXES-2026-10-17.md",
+  "codeSource": "bbee8888cb43cb41eecf73aba9ecd12edd848e34",
+  "installedSource": "bbee8888cb43cb41eecf73aba9ecd12edd848e34",
+  "previousInstalledSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+  "installedTreeDigest": "58bfb48e243d3c6c06744ad5c48f821bf9687fb2243e312ae59f0e9151053798",
+  "sourceBaseline": "4686b38ef5df81acb02b63cfb51085fa0567be91",
+  "verification": {
+    "agentTests": 526,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "jsModules": 208,
+    "nativeBuilds": true,
+    "nativeStopTransactions": 17,
+    "dependencyAuditVulnerabilities": 0,
+    "cleanCheckpointRepeated": true,
+    "steps": [
+      {
+        "name": "dependencies",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ms": 635
+      },
+      {
+        "name": "native",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ms": 4537
+      },
+      {
+        "name": "control",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ms": 4503
+      },
+      {
+        "name": "native-stop",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ms": 920
+      },
+      {
+        "name": "tests",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ms": 6914
+      },
+      {
+        "name": "check",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ms": 7208
+      },
+      {
+        "name": "roadmap",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ms": 160
+      },
+      {
+        "name": "self-test",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ms": 288
+      },
+      {
+        "name": "stage",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ms": 1250
+      },
+      {
+        "name": "preflight",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ms": 409
+      }
+    ],
+    "compiledSwiftRealHttp": {
+      "ipv4CustomPort": true,
+      "ipv6CustomPort": true,
+      "redirectRefused": true
+    },
+    "runtimePlatformGateRegression": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "nativeWindowsLinuxAcceptance": false
+  },
+  "installed": {
+    "health": true,
+    "mode": "full",
+    "ownerTrustActive": true,
+    "killSwitchActive": false,
+    "safetyHoldActive": false,
+    "consentBytesPreserved": true,
+    "mcpTools": 122,
+    "rollout": "verified",
+    "rollbackReleasePreserved": true,
+    "ui": {
+      "exactBinaryPathVerified": true,
+      "fullControlEnabled": true,
+      "running": true,
+      "resumeDisabled": true,
+      "personalRoutinesConnected": true,
+      "mailDownloadPrivateActionsSubmitted": false
+    },
+    "remoteChecks": {
+      "health": true,
+      "filesystemWriteRead": true,
+      "terminalGit": true,
+      "readOnlyHttpProbeStatus": 200,
+      "screenCapture": true,
+      "browserInventory": true,
+      "accessibilitySnapshot": "Chrome New Tab",
+      "controlExpectedAppChecks": "TARGET_MISMATCH correctly refused while Chrome frontmost"
+    }
+  },
+  "cleanup": {
+    "disposableServerExitCode": 0,
+    "canaryRemoved": true,
+    "nativeFixtureStateRemovedByTests": true,
+    "liveStopTested": false,
+    "untrackedMailEvidenceUnchanged": true,
+    "mailEvidenceSha256": "c5a382ecf6ff3f2a40d25eb2a47805cf58b2384ef948fd11a45b254f4f6d28ef"
+  },
+  "scope": {
+    "G2Resumed": false,
+    "gateClosure": false,
+    "productionBusinessDataChanged": false,
+    "vercelDeployment": false,
+    "mainMerge": false
+  },
+  "privateEvidenceDirectory": "~/Documents/PC-Review-Fixes-QA-20261018"
+}

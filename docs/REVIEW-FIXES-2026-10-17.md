@@ -58,11 +58,43 @@ Through the installed Personal Commands process tools:
 
 Private logs: `~/Documents/PC-Review-Fixes-QA-20261018/`.
 
-## Installation and remaining scope
+## Installed acceptance
 
-The previous live release was `a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a`.
-An immutable candidate rollout and post-install checks are the next step; a
-passing source suite alone is not installed acceptance.
+- Code and installed release: `bbee8888cb43cb41eecf73aba9ecd12edd848e34`.
+- Immutable tree digest:
+  `58bfb48e243d3c6c06744ad5c48f821bf9687fb2243e312ae59f0e9151053798`.
+- Clean detached source checkpoint: fresh dependency installation, both native
+  builds, all **526 tests**, source/roadmap checks, self-test, immutable staging
+  and isolated release preflight passed again.
+- Rollback-protected rollout reached `verified`. Prior release
+  `a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a` remains available for rollback.
+  Full Control preference bytes were unchanged; owner trust remained active,
+  emergency stop and abnormal hold remained absent. MCP discovered 122 tools.
+- The exact installed Control binary was reopened and its process path checked.
+  Its real UI showed **Full Control is enabled**, **Running**, and Resume
+  disabled. Opening Personal routines showed **Connected — AI tools permitted
+  by your current settings**. No mail/download/private-mode action was submitted.
+- The installed remote connection passed health, filesystem write/read, terminal
+  Git status, screen capture, browser inventory, and a real `dev.http_probe`
+  against a disposable managed HTTP server. The server exited cleanly with code
+  zero and the canary file was removed after verification.
+- MCP Accessibility snapshot succeeded on the actual frontmost Chrome New Tab.
+  Two calls expecting Control were refused with `TARGET_MISMATCH`, correctly:
+  native Computer Use inspected Control in the background while Chrome remained
+  frontmost. This was not reported as a Control snapshot or a product failure.
+
+Builds/tests/preflight were run through Personal Commands. The detached rollout
+and independent before/after observer used the host terminal so their execution
+would survive the agent restart. No live stop was activated or cleared.
+
+Machine-readable acceptance: [review-fixes-installed.json](evidence/2026-10-17/review-fixes-installed.json).
+
+## Remaining scope
+
+GitHub synchronization is recorded by the follow-up PR. Hosted CI could not
+start on the preceding PR because of account billing/spending limits; hosted
+Windows/Linux acceptance is not inferred from local tests. Its latest outcome
+must be read from the new PR checks.
 
 G2 remains owner-deferred. No live Stop/Resume, reboot/cellular acceptance,
 production business mutation, Vercel deployment, or paid resource is part of

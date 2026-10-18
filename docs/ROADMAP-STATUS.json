@@ -6,6 +6,8 @@
     "scope": "Native configured loopback endpoint and portable HTTP probe gate",
     "sourceTests": 526,
     "nativeStopTransactions": 17,
+    "installedSource": "bbee8888cb43cb41eecf73aba9ecd12edd848e34",
+    "installedAcceptance": "docs/evidence/2026-10-17/review-fixes-installed.json",
     "gateClosure": false,
     "G2Resumed": false
   },
