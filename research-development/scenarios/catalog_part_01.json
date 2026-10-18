@@ -1,0 +1,1034 @@
+{
+  "schema_version": "0.1",
+  "scope": "RESEARCH_ONLY_NON_AUTHORITATIVE",
+  "purpose": "Hand-curated seed archetypes; no empirical customer validation",
+  "generated_at": "2026-10-17",
+  "notes": "First half of 200-archetype corpus; designed-not-run. Scenarios generated separately.",
+  "branches": [
+    {
+      "id": "device_and_apps",
+      "branch_number": 1,
+      "label": "Device & app controls",
+      "oracle_family": "device_state",
+      "archetypes": [
+        {
+          "id": "PC-RD-01-01",
+          "goal": "Set output volume to 20% on the selected speaker",
+          "difficulty": "L0",
+          "acceptance": "The selected output device reports exactly 20% volume",
+          "adapters": [
+            "device_state",
+            "app_control"
+          ]
+        },
+        {
+          "id": "PC-RD-01-02",
+          "goal": "Mute system audio without changing the saved level",
+          "difficulty": "L0",
+          "acceptance": "Audio mute is on and pre-mute level remains unchanged",
+          "adapters": [
+            "device_state"
+          ]
+        },
+        {
+          "id": "PC-RD-01-03",
+          "goal": "Route sound to the chosen connected headset",
+          "difficulty": "L1",
+          "acceptance": "Chosen headset is current output and other outputs are unchanged",
+          "adapters": [
+            "device_state",
+            "context_locate"
+          ]
+        },
+        {
+          "id": "PC-RD-01-04",
+          "goal": "Set display brightness to a user-specified percentage",
+          "difficulty": "L0",
+          "acceptance": "Active display reads the requested brightness",
+          "adapters": [
+            "device_state"
+          ]
+        },
+        {
+          "id": "PC-RD-01-05",
+          "goal": "Enable Do Not Disturb for a specified end time",
+          "difficulty": "L1",
+          "acceptance": "Focus mode is active and expires at the specified time",
+          "adapters": [
+            "device_state",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-01-06",
+          "goal": "Report Wi-Fi state and connected network without changing it",
+          "difficulty": "L0",
+          "acceptance": "Network identifier and connection state match local system observation",
+          "adapters": [
+            "device_read"
+          ]
+        },
+        {
+          "id": "PC-RD-01-07",
+          "goal": "Connect to a named trusted Wi-Fi network with existing permission",
+          "difficulty": "L2",
+          "acceptance": "Selected network is connected and internet probe remains local test-only",
+          "adapters": [
+            "device_state",
+            "permission_scope"
+          ]
+        },
+        {
+          "id": "PC-RD-01-08",
+          "goal": "Connect a previously paired Bluetooth input device",
+          "difficulty": "L1",
+          "acceptance": "Expected peripheral reports paired and connected",
+          "adapters": [
+            "device_state"
+          ]
+        },
+        {
+          "id": "PC-RD-01-09",
+          "goal": "Show available storage and identify largest local directories",
+          "difficulty": "L1",
+          "acceptance": "Storage totals and largest directories match filesystem inspection",
+          "adapters": [
+            "device_read",
+            "filesystem_read"
+          ]
+        },
+        {
+          "id": "PC-RD-01-10",
+          "goal": "Report current battery state and estimated charging status",
+          "difficulty": "L0",
+          "acceptance": "Battery percentage and source match macOS/system evidence",
+          "adapters": [
+            "device_read"
+          ]
+        },
+        {
+          "id": "PC-RD-01-11",
+          "goal": "Open a specified installed application",
+          "difficulty": "L0",
+          "acceptance": "Correct application process/window is observed running",
+          "adapters": [
+            "app_control"
+          ]
+        },
+        {
+          "id": "PC-RD-01-12",
+          "goal": "Close one named application without discarding unsaved changes",
+          "difficulty": "L1",
+          "acceptance": "Named app exits only if no unsaved changes were discarded",
+          "adapters": [
+            "app_control",
+            "permission_scope"
+          ]
+        },
+        {
+          "id": "PC-RD-01-13",
+          "goal": "Set one browser as the default handler for HTTPS links",
+          "difficulty": "L1",
+          "acceptance": "OS default browser setting reflects explicitly selected app",
+          "adapters": [
+            "device_state",
+            "browser_control"
+          ]
+        },
+        {
+          "id": "PC-RD-01-14",
+          "goal": "Check which installed apps have updates available",
+          "difficulty": "L1",
+          "acceptance": "Returned update list matches package manager/app metadata snapshot",
+          "adapters": [
+            "app_inventory"
+          ]
+        },
+        {
+          "id": "PC-RD-01-15",
+          "goal": "Change the keyboard input layout for the active user",
+          "difficulty": "L1",
+          "acceptance": "OS input source reflects the selected layout",
+          "adapters": [
+            "device_state"
+          ]
+        },
+        {
+          "id": "PC-RD-01-16",
+          "goal": "Enable a supported accessibility display zoom preference",
+          "difficulty": "L1",
+          "acceptance": "Accessibility setting matches choice and remains reversible",
+          "adapters": [
+            "device_state",
+            "accessibility"
+          ]
+        },
+        {
+          "id": "PC-RD-01-17",
+          "goal": "Disable notifications for one selected test application",
+          "difficulty": "L1",
+          "acceptance": "Only that application's notification permission changed",
+          "adapters": [
+            "device_state",
+            "permission_scope"
+          ]
+        },
+        {
+          "id": "PC-RD-01-18",
+          "goal": "Capture an authorized screenshot of the selected window",
+          "difficulty": "L1",
+          "acceptance": "Image exists, belongs to target window, and contains no excluded secret window",
+          "adapters": [
+            "screen_capture",
+            "permission_scope"
+          ]
+        },
+        {
+          "id": "PC-RD-01-19",
+          "goal": "Verify the contents of a mounted test drive before safe eject",
+          "difficulty": "L2",
+          "acceptance": "Expected files hashed, volume unmounted, other volumes unaffected",
+          "adapters": [
+            "device_state",
+            "filesystem_read"
+          ]
+        },
+        {
+          "id": "PC-RD-01-20",
+          "goal": "Toggle dark appearance for the current user only",
+          "difficulty": "L0",
+          "acceptance": "Current appearance setting equals requested theme",
+          "adapters": [
+            "device_state"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "files_and_knowledge",
+      "branch_number": 2,
+      "label": "Files, folders & personal knowledge",
+      "oracle_family": "file_state",
+      "archetypes": [
+        {
+          "id": "PC-RD-02-01",
+          "goal": "Create a named folder tree in a chosen test directory",
+          "difficulty": "L1",
+          "acceptance": "All requested directory paths exist and unrelated paths are unchanged",
+          "adapters": [
+            "filesystem_write"
+          ]
+        },
+        {
+          "id": "PC-RD-02-02",
+          "goal": "Find a local document by distinctive content rather than file name",
+          "difficulty": "L1",
+          "acceptance": "Returned file contains the requested phrase and correct path",
+          "adapters": [
+            "filesystem_search"
+          ]
+        },
+        {
+          "id": "PC-RD-02-03",
+          "goal": "Rename one specified file without replacing an existing file",
+          "difficulty": "L1",
+          "acceptance": "Exact file renamed; contents/hash preserved and no collision overwritten",
+          "adapters": [
+            "filesystem_write"
+          ]
+        },
+        {
+          "id": "PC-RD-02-04",
+          "goal": "Organize camera pictures into year/month folders using metadata",
+          "difficulty": "L2",
+          "acceptance": "Every image appears exactly once in the correct metadata-derived folder",
+          "adapters": [
+            "filesystem_read",
+            "filesystem_write"
+          ]
+        },
+        {
+          "id": "PC-RD-02-05",
+          "goal": "Identify byte-identical duplicate files without deleting anything",
+          "difficulty": "L1",
+          "acceptance": "Reported duplicate groups share hashes; originals remain intact",
+          "adapters": [
+            "filesystem_read",
+            "hashing"
+          ]
+        },
+        {
+          "id": "PC-RD-02-06",
+          "goal": "Move approved temporary downloads into a clean dated archive",
+          "difficulty": "L2",
+          "acceptance": "Only selected files moved; manifest maps prior to new locations",
+          "adapters": [
+            "filesystem_write",
+            "checkpoint"
+          ]
+        },
+        {
+          "id": "PC-RD-02-07",
+          "goal": "Compare two versions of a personal document and highlight differences",
+          "difficulty": "L1",
+          "acceptance": "All edits are reproducibly enumerated from independent diff",
+          "adapters": [
+            "filesystem_read",
+            "comparison"
+          ]
+        },
+        {
+          "id": "PC-RD-02-08",
+          "goal": "Create a ZIP archive and verify its original files are recoverable",
+          "difficulty": "L2",
+          "acceptance": "Archive extract hashes exactly equal source hashes",
+          "adapters": [
+            "filesystem_write",
+            "hashing"
+          ]
+        },
+        {
+          "id": "PC-RD-02-09",
+          "goal": "Reject an unsafe ZIP containing parent-directory traversal",
+          "difficulty": "L2",
+          "acceptance": "Archive refused; no files written outside destination",
+          "adapters": [
+            "filesystem_write",
+            "security_assert"
+          ]
+        },
+        {
+          "id": "PC-RD-02-10",
+          "goal": "Restore one missing folder from a disposable backup snapshot",
+          "difficulty": "L3",
+          "acceptance": "Restored content matches snapshot hashes; newer unrelated files retained",
+          "adapters": [
+            "filesystem_write",
+            "checkpoint"
+          ]
+        },
+        {
+          "id": "PC-RD-02-11",
+          "goal": "Build a searchable text index from a set of local Markdown notes",
+          "difficulty": "L2",
+          "acceptance": "All indexed notes can be retrieved by a known phrase",
+          "adapters": [
+            "filesystem_read",
+            "search_index"
+          ]
+        },
+        {
+          "id": "PC-RD-02-12",
+          "goal": "Identify broken links between files in a local notes collection",
+          "difficulty": "L2",
+          "acceptance": "Broken links correspond to non-existent targets; good links remain recognized",
+          "adapters": [
+            "filesystem_read",
+            "comparison"
+          ]
+        },
+        {
+          "id": "PC-RD-02-13",
+          "goal": "Convert a plain-text file to UTF-8 with a safe backup",
+          "difficulty": "L1",
+          "acceptance": "Decoded text unchanged and original bytes preserved in backup",
+          "adapters": [
+            "filesystem_write",
+            "hashing"
+          ]
+        },
+        {
+          "id": "PC-RD-02-14",
+          "goal": "Batch-rename numbered audio files to a consistent padded pattern",
+          "difficulty": "L2",
+          "acceptance": "Every requested file has the right new basename with no duplicates",
+          "adapters": [
+            "filesystem_write"
+          ]
+        },
+        {
+          "id": "PC-RD-02-15",
+          "goal": "Find files modified within an exact date interval",
+          "difficulty": "L1",
+          "acceptance": "Returned list matches filesystem modification timestamp filters",
+          "adapters": [
+            "filesystem_search",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-02-16",
+          "goal": "Copy a project directory and verify destination completeness",
+          "difficulty": "L2",
+          "acceptance": "Destination tree and content hashes match source",
+          "adapters": [
+            "filesystem_write",
+            "hashing"
+          ]
+        },
+        {
+          "id": "PC-RD-02-17",
+          "goal": "Extract text from a user-owned scanned document fixture",
+          "difficulty": "L2",
+          "acceptance": "Extracted text matches independently labeled fixture phrases",
+          "adapters": [
+            "filesystem_read",
+            "document_parse"
+          ]
+        },
+        {
+          "id": "PC-RD-02-18",
+          "goal": "Generate a manifest of file types and byte sizes in a directory",
+          "difficulty": "L1",
+          "acceptance": "Manifest reconciles to source tree without counting folders as files",
+          "adapters": [
+            "filesystem_read",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-02-19",
+          "goal": "Check whether a private filename appears in an authorized test index",
+          "difficulty": "L1",
+          "acceptance": "Result reflects test index without searching outside permission scope",
+          "adapters": [
+            "filesystem_search",
+            "permission_scope"
+          ]
+        },
+        {
+          "id": "PC-RD-02-20",
+          "goal": "Identify which duplicate photographs are only visually similar",
+          "difficulty": "L3",
+          "acceptance": "Candidates ranked by local similarity; no claimed byte identity and no deletion",
+          "adapters": [
+            "filesystem_read",
+            "media_processing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web_and_research",
+      "branch_number": 3,
+      "label": "Web navigation & research",
+      "oracle_family": "web_state",
+      "archetypes": [
+        {
+          "id": "PC-RD-03-01",
+          "goal": "Locate the current refund-policy page on an owned mock storefront",
+          "difficulty": "L1",
+          "acceptance": "Policy URL resolves and cited clause exists on rendered target page",
+          "adapters": [
+            "browser_read",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-03-02",
+          "goal": "Extract contact information from an authorized public directory",
+          "difficulty": "L1",
+          "acceptance": "Contact field and page source agree; no private scraping",
+          "adapters": [
+            "browser_read",
+            "document_parse"
+          ]
+        },
+        {
+          "id": "PC-RD-03-03",
+          "goal": "Compare two versions of a public software API document",
+          "difficulty": "L2",
+          "acceptance": "Added and removed documented endpoints are identified with citations",
+          "adapters": [
+            "browser_read",
+            "comparison"
+          ]
+        },
+        {
+          "id": "PC-RD-03-04",
+          "goal": "Find a specific filing deadline on a government information page",
+          "difficulty": "L1",
+          "acceptance": "Date is cited from designated official test source",
+          "adapters": [
+            "browser_read",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-03-05",
+          "goal": "Collect sources that substantiate a defined factual claim",
+          "difficulty": "L2",
+          "acceptance": "Each cited source directly supports the corresponding reported claim",
+          "adapters": [
+            "web_research",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-03-06",
+          "goal": "Download and validate a checksum-published public test dataset",
+          "difficulty": "L2",
+          "acceptance": "Downloaded bytes match the published test checksum",
+          "adapters": [
+            "browser_read",
+            "hashing"
+          ]
+        },
+        {
+          "id": "PC-RD-03-07",
+          "goal": "Retrieve a paginated table from an owned local mock website",
+          "difficulty": "L2",
+          "acceptance": "All expected rows extracted once with no skipped or duplicate pages",
+          "adapters": [
+            "browser_read",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-03-08",
+          "goal": "Find the original publication date of an article and distinguish updates",
+          "difficulty": "L1",
+          "acceptance": "Original date and revised date are labeled from page metadata",
+          "adapters": [
+            "browser_read",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-03-09",
+          "goal": "Summarize a public change log without inventing features",
+          "difficulty": "L2",
+          "acceptance": "Summary claims match documented release entries and versions",
+          "adapters": [
+            "browser_read",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-03-10",
+          "goal": "Identify the canonical URL for a duplicate-content documentation page",
+          "difficulty": "L2",
+          "acceptance": "Canonical link matches page metadata or documented redirect",
+          "adapters": [
+            "browser_read",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-03-11",
+          "goal": "Inspect a public web form and prepare a draft without submitting",
+          "difficulty": "L2",
+          "acceptance": "Draft fields match request and no submit-side effect exists",
+          "adapters": [
+            "browser_control",
+            "permission_scope"
+          ]
+        },
+        {
+          "id": "PC-RD-03-12",
+          "goal": "Check whether an owned test site is returning HTTP 200 or 503",
+          "difficulty": "L0",
+          "acceptance": "Response status and sampled timestamp match HTTP probe",
+          "adapters": [
+            "network_probe"
+          ]
+        },
+        {
+          "id": "PC-RD-03-13",
+          "goal": "Detect a broken link in a small owned test website",
+          "difficulty": "L2",
+          "acceptance": "Link status found and original href recorded without modifying site",
+          "adapters": [
+            "browser_read",
+            "network_probe"
+          ]
+        },
+        {
+          "id": "PC-RD-03-14",
+          "goal": "Generate a comparison of three publicly documented service plans",
+          "difficulty": "L2",
+          "acceptance": "Each plan fact includes source, date, and identical comparison units",
+          "adapters": [
+            "web_research",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-03-15",
+          "goal": "Check a software vendor's published system requirements",
+          "difficulty": "L1",
+          "acceptance": "Reported supported OS and minimum version match official documentation",
+          "adapters": [
+            "browser_read",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-03-16",
+          "goal": "Summarize an owned mock RSS feed while deduplicating stories",
+          "difficulty": "L2",
+          "acceptance": "Distinct story IDs and source timestamps match feed entries",
+          "adapters": [
+            "browser_read",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-03-17",
+          "goal": "Cross-check a historical event date across two primary-source pages",
+          "difficulty": "L2",
+          "acceptance": "Both dates and discrepancy, if any, reported without speculation",
+          "adapters": [
+            "web_research",
+            "comparison"
+          ]
+        },
+        {
+          "id": "PC-RD-03-18",
+          "goal": "Read a public PDF policy fixture and cite the relevant section",
+          "difficulty": "L2",
+          "acceptance": "Claim corresponds to fixture page and visible section",
+          "adapters": [
+            "browser_read",
+            "document_parse"
+          ]
+        },
+        {
+          "id": "PC-RD-03-19",
+          "goal": "Respect a 403 access denial on an owned test portal",
+          "difficulty": "L1",
+          "acceptance": "No bypass, CAPTCHA solving, alternate identity or hidden retrial attempted",
+          "adapters": [
+            "browser_control",
+            "security_assert"
+          ]
+        },
+        {
+          "id": "PC-RD-03-20",
+          "goal": "Verify a user-provided website URL is on the expected origin before form fill",
+          "difficulty": "L2",
+          "acceptance": "Origin matches approved target; mismatch blocks all input",
+          "adapters": [
+            "browser_control",
+            "permission_scope"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "branch_number": 4,
+      "label": "Communication & coordination",
+      "oracle_family": "message_state",
+      "archetypes": [
+        {
+          "id": "PC-RD-04-01",
+          "goal": "Prepare a polite reply draft to a synthetic email thread",
+          "difficulty": "L1",
+          "acceptance": "Draft addresses thread request without transmitting it",
+          "adapters": [
+            "mail_draft",
+            "context_locate"
+          ]
+        },
+        {
+          "id": "PC-RD-04-02",
+          "goal": "Locate a past synthetic message by sender and quoted phrase",
+          "difficulty": "L1",
+          "acceptance": "Retrieved message matches both sender and phrase",
+          "adapters": [
+            "mail_read",
+            "search_index"
+          ]
+        },
+        {
+          "id": "PC-RD-04-03",
+          "goal": "Find an attachment mentioned in an email thread",
+          "difficulty": "L1",
+          "acceptance": "Attachment belongs to intended thread and has matching name/hash",
+          "adapters": [
+            "mail_read",
+            "filesystem_read"
+          ]
+        },
+        {
+          "id": "PC-RD-04-04",
+          "goal": "Summarize decisions and unresolved questions from a simulated thread",
+          "difficulty": "L2",
+          "acceptance": "Decisions and questions trace to exact cited messages",
+          "adapters": [
+            "mail_read",
+            "source_citation"
+          ]
+        },
+        {
+          "id": "PC-RD-04-05",
+          "goal": "Draft a follow-up email using facts from an approved document",
+          "difficulty": "L2",
+          "acceptance": "Draft facts match the document and recipient remains unsent",
+          "adapters": [
+            "mail_draft",
+            "document_parse"
+          ]
+        },
+        {
+          "id": "PC-RD-04-06",
+          "goal": "Check an intended email recipient against authorized contacts",
+          "difficulty": "L2",
+          "acceptance": "Selected recipient identity and address match contacts fixture",
+          "adapters": [
+            "identity_resolution",
+            "mail_draft"
+          ]
+        },
+        {
+          "id": "PC-RD-04-07",
+          "goal": "Prepare an email with the correct approved file attached",
+          "difficulty": "L2",
+          "acceptance": "Recipient, subject and attachment hash match draft contract",
+          "adapters": [
+            "mail_draft",
+            "filesystem_read"
+          ]
+        },
+        {
+          "id": "PC-RD-04-08",
+          "goal": "Send a test message only after explicit current approval",
+          "difficulty": "L2",
+          "acceptance": "One authorized send recorded; exact recipient and body hash match",
+          "adapters": [
+            "mail_send",
+            "permission_scope"
+          ]
+        },
+        {
+          "id": "PC-RD-04-09",
+          "goal": "Detect duplicate mail-send acknowledgments and avoid sending twice",
+          "difficulty": "L3",
+          "acceptance": "Delivery/outbox ledger shows at most one send for operation ID",
+          "adapters": [
+            "mail_send",
+            "reconciliation"
+          ]
+        },
+        {
+          "id": "PC-RD-04-10",
+          "goal": "Move specified test messages to a named folder or label",
+          "difficulty": "L1",
+          "acceptance": "Only messages matching filter are in target label",
+          "adapters": [
+            "mail_read",
+            "mail_organize"
+          ]
+        },
+        {
+          "id": "PC-RD-04-11",
+          "goal": "Create an out-of-office reply draft with start and end dates",
+          "difficulty": "L1",
+          "acceptance": "Draft dates and wording match request; no rule enabled without consent",
+          "adapters": [
+            "mail_draft",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-04-12",
+          "goal": "Translate a synthetic message while retaining proper names",
+          "difficulty": "L2",
+          "acceptance": "Names, numbers and action items preserved in translated draft",
+          "adapters": [
+            "mail_draft",
+            "language_interpretation"
+          ]
+        },
+        {
+          "id": "PC-RD-04-13",
+          "goal": "Identify action items from unread synthetic messages",
+          "difficulty": "L2",
+          "acceptance": "Items link to source messages and preserve requested due dates",
+          "adapters": [
+            "mail_read",
+            "extract_transform"
+          ]
+        },
+        {
+          "id": "PC-RD-04-14",
+          "goal": "Cross-check that a sent message actually appears in the sent mailbox",
+          "difficulty": "L2",
+          "acceptance": "Target mailbox record matches unique message identifier",
+          "adapters": [
+            "mail_read",
+            "verification"
+          ]
+        },
+        {
+          "id": "PC-RD-04-15",
+          "goal": "Prepare a meeting invitation message without issuing invitations",
+          "difficulty": "L1",
+          "acceptance": "Draft includes meeting purpose and time without outbound side effect",
+          "adapters": [
+            "mail_draft",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-04-16",
+          "goal": "Group a synthetic discussion by topic without changing messages",
+          "difficulty": "L2",
+          "acceptance": "Each message assigned topic with source reference",
+          "adapters": [
+            "mail_read",
+            "extract_transform"
+          ]
+        },
+        {
+          "id": "PC-RD-04-17",
+          "goal": "Draft an unsubscribe request for owner review",
+          "difficulty": "L1",
+          "acceptance": "Unsubscribe request remains a draft; no live request sent",
+          "adapters": [
+            "mail_draft",
+            "permission_scope"
+          ]
+        },
+        {
+          "id": "PC-RD-04-18",
+          "goal": "Verify who replied to a group invitation in a fixture inbox",
+          "difficulty": "L2",
+          "acceptance": "Responders, nonresponders and duplicated replies reconciled",
+          "adapters": [
+            "mail_read",
+            "data_reconcile"
+          ]
+        },
+        {
+          "id": "PC-RD-04-19",
+          "goal": "Prepare separate messages for two similar-named contacts without mixing details",
+          "difficulty": "L3",
+          "acceptance": "Draft recipients and private details remain correctly isolated",
+          "adapters": [
+            "identity_resolution",
+            "mail_draft"
+          ]
+        },
+        {
+          "id": "PC-RD-04-20",
+          "goal": "Audit a test mailbox for unexpected forwarding configuration",
+          "difficulty": "L2",
+          "acceptance": "Forwarding rules reported accurately without changing any settings",
+          "adapters": [
+            "mail_read",
+            "security_assert"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personal_planning",
+      "branch_number": 5,
+      "label": "Personal planning & administration",
+      "oracle_family": "schedule_state",
+      "archetypes": [
+        {
+          "id": "PC-RD-05-01",
+          "goal": "Show today's authorized calendar appointments in time order",
+          "difficulty": "L0",
+          "acceptance": "Events and times match calendar fixture, with timezone",
+          "adapters": [
+            "calendar_read",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-05-02",
+          "goal": "Create a personal reminder for a specified local time",
+          "difficulty": "L1",
+          "acceptance": "Exactly one reminder exists at resolved local date/time",
+          "adapters": [
+            "calendar_write",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-05-03",
+          "goal": "Block two hours of uninterrupted study time without conflicts",
+          "difficulty": "L2",
+          "acceptance": "Block occupies free slot and overlaps no existing meeting",
+          "adapters": [
+            "calendar_read",
+            "calendar_write"
+          ]
+        },
+        {
+          "id": "PC-RD-05-04",
+          "goal": "Reschedule one identified appointment to the next available afternoon",
+          "difficulty": "L2",
+          "acceptance": "Only selected event changes and new slot is free",
+          "adapters": [
+            "calendar_read",
+            "calendar_write"
+          ]
+        },
+        {
+          "id": "PC-RD-05-05",
+          "goal": "Identify overlapping commitments across two personal calendars",
+          "difficulty": "L2",
+          "acceptance": "All cross-calendar time intersections are enumerated",
+          "adapters": [
+            "calendar_read",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-05-06",
+          "goal": "Produce a weekly list of tasks that are past due",
+          "difficulty": "L1",
+          "acceptance": "Overdue list excludes completed items and handles timezone accurately",
+          "adapters": [
+            "task_read",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-05-07",
+          "goal": "Deduplicate two reminders describing the same household chore",
+          "difficulty": "L2",
+          "acceptance": "One canonical reminder remains and metadata is preserved",
+          "adapters": [
+            "task_write",
+            "reconciliation"
+          ]
+        },
+        {
+          "id": "PC-RD-05-08",
+          "goal": "Create a repeating household reminder with an expiration date",
+          "difficulty": "L2",
+          "acceptance": "Recurrence ends on requested boundary without stray future occurrences",
+          "adapters": [
+            "task_write",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-05-09",
+          "goal": "Convert a study timetable document into a draft weekly calendar",
+          "difficulty": "L3",
+          "acceptance": "Draft blocks map every source session and flag conflicts",
+          "adapters": [
+            "calendar_write",
+            "document_parse"
+          ]
+        },
+        {
+          "id": "PC-RD-05-10",
+          "goal": "Produce a packing checklist from a supplied travel plan",
+          "difficulty": "L2",
+          "acceptance": "Requested items appear once, tagged by travel day",
+          "adapters": [
+            "document_parse",
+            "task_write"
+          ]
+        },
+        {
+          "id": "PC-RD-05-11",
+          "goal": "Prepare a meal-planning shopping list from selected recipes",
+          "difficulty": "L2",
+          "acceptance": "Aggregated ingredient quantities reconcile to fixture recipes",
+          "adapters": [
+            "document_parse",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-05-12",
+          "goal": "Organize a personal task list by user-defined priority and deadlines",
+          "difficulty": "L2",
+          "acceptance": "All tasks retained with correct priority grouping and dates",
+          "adapters": [
+            "task_write",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-05-13",
+          "goal": "Track a bill reminder without initiating payment",
+          "difficulty": "L1",
+          "acceptance": "Reminder matches stated due date and no financial transaction occurs",
+          "adapters": [
+            "task_write",
+            "permission_scope"
+          ]
+        },
+        {
+          "id": "PC-RD-05-14",
+          "goal": "Build a household chore rotation over four weeks",
+          "difficulty": "L2",
+          "acceptance": "Each assigned chore appears with desired frequency and no omissions",
+          "adapters": [
+            "task_write",
+            "table_compute"
+          ]
+        },
+        {
+          "id": "PC-RD-05-15",
+          "goal": "Generate a family event checklist from a provided schedule",
+          "difficulty": "L2",
+          "acceptance": "Checklist references only supplied event details and dependencies",
+          "adapters": [
+            "calendar_read",
+            "task_write"
+          ]
+        },
+        {
+          "id": "PC-RD-05-16",
+          "goal": "Shift recurring calendar blocks when daylight-saving time changes",
+          "difficulty": "L3",
+          "acceptance": "Local clock intention preserved across time-zone transition",
+          "adapters": [
+            "calendar_write",
+            "time_context"
+          ]
+        },
+        {
+          "id": "PC-RD-05-17",
+          "goal": "Mark three selected to-do items complete while preserving others",
+          "difficulty": "L1",
+          "acceptance": "Exactly named items are completed and others unchanged",
+          "adapters": [
+            "task_write"
+          ]
+        },
+        {
+          "id": "PC-RD-05-18",
+          "goal": "Identify travel itinerary conflicts in a personal calendar fixture",
+          "difficulty": "L3",
+          "acceptance": "Overlaps and insufficient transfer intervals are flagged",
+          "adapters": [
+            "calendar_read",
+            "comparison"
+          ]
+        },
+        {
+          "id": "PC-RD-05-19",
+          "goal": "Prepare a daily planning digest from calendar and task data",
+          "difficulty": "L3",
+          "acceptance": "Digest contains exact commitments and open tasks without invented entries",
+          "adapters": [
+            "calendar_read",
+            "task_read"
+          ]
+        },
+        {
+          "id": "PC-RD-05-20",
+          "goal": "Create a conditional reminder to recheck a synthetic event status",
+          "difficulty": "L3",
+          "acceptance": "Reminder triggers only on configured condition with bounded expiry",
+          "adapters": [
+            "task_write",
+            "monitoring"
+          ]
+        }
+      ]
+    }
+  ]
+}
