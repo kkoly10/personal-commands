@@ -36,6 +36,14 @@ The independent Node generator ran in an isolated research directory using two a
 
 **Important caution:** Unique goal strings are not proof of semantic uniqueness, nor is an acceptance *description* an implemented independent evaluation harness. Every case remains `DESIGNED_NOT_RUN` for actual agent evaluation.
 
+### Structural mutation audit
+
+The independent [scenario contract audit](scenarios/scenario_contract_audit.mjs) was executed against the full 1,000-row manifest. It passed the structural contract and correctly rejected **7/7 intentionally corrupted versions** of the dataset (duplicate ID, missing scenario, forged `VERIFIED` status, missing oracle, lost permission statement, extra duplicate scenario, and missing/duplicated variation).
+
+The first attempt failed because one negative-control mutation was a no-op; this **test defect was corrected**, and the revised run passed. The report is preserved at [scenario_contract_audit.json](scenarios/generated/scenario_contract_audit.json). Its word-bigram heuristic flagged **0 possible near-duplicate task wordings** above the chosen 0.32 similarity threshold; this is **not evidence of semantic uniqueness**.
+
+**Not established:** These seven deliberate edits do not exhaust schema attacks, and they do not prove case quality, realistic per-task faults, trusted proof sources, or real agent performance.
+
 ### Controlled local fixture lab
 After fixing a weakness in the synthetic recovery procedure, the standalone Node lab produced this **revised** result:
 
