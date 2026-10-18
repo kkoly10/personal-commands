@@ -267,3 +267,14 @@ Final private logs and screenshot:
 `~/Documents/PC-G4-Routines-Final-QA-20261017`.
 The cumulative linked machine evidence includes both candidates, the actual
 pre-fix failure, final verification and the separate real ChatGPT proofs.
+
+## Later response-display investigation
+
+The owner requested a deeper explanation of the physical acceptance and the
+display failure. The [follow-up investigation](CHATGPT-RENDERING-INVESTIGATION-2026-10-17.md)
+reproduced the same error without a plugin or tool call, verified valid
+installed MCP response envelopes, and recovered both a plain-chat control and
+the original reports with a native cache-bypassing reload. This narrows the
+failure to ChatGPT/browser response loading; the exact internal cause remains
+unproven. No runtime source or installed release changed. Physical acceptance
+and G2's deferral remain as recorded above.

@@ -49,9 +49,11 @@ certifying general full-stack reliability.
 - All seven disposable routines were removed; no test schedule remains active.
 
 ChatGPT's first completed response failed to render and its tab became
-unresponsive. Reopening the saved conversation and asking for a plain-text
-summary recovered the report without repeating effects. Its underlying
-website problem is unresolved; the agent stayed healthy. The existing Codex
+unresponsive. A follow-up reproduced the failure in plain ChatGPT with no
+selected plugin or tool calls. A native cache-bypassing reload restored that
+control and the original reports without repeating effects. The underlying
+client/service cause remains unproven; the agent stayed healthy. See the
+[rendering investigation](CHATGPT-RENDERING-INVESTIGATION-2026-10-17.md). The existing Codex
 conversation's cached 110 bindings are distinct from the refreshed ChatGPT
 session and installed 122-tool catalog. Not every advertised tool was retested.
 
