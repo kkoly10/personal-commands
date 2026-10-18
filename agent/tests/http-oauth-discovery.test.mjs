@@ -24,7 +24,7 @@ test('absent OAuth metadata returns 404 without affecting MCP or health authenti
  }
  const source=await fs.readFile(new URL('../apps/mcp-http/src/index.mjs',import.meta.url),'utf8');
  assert.ok(source.indexOf('!validateHost(req, res)')<source.indexOf('if (rejectUnavailableOAuthMetadata'));
- assert.ok(source.indexOf('if (rejectUnavailableOAuthMetadata')<source.indexOf('req.headers.authorization'));
+ assert.ok(source.indexOf('if (rejectUnavailableOAuthMetadata')<source.indexOf('await clientHandler(req,res)'));
 });
 test('Chrome page buttons choose one guarded semantic keyboard activation before generic AXPress',async()=>{
  const source=await fs.readFile(new URL('../native/Accessibility.swift',import.meta.url),'utf8');

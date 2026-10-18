@@ -697,6 +697,38 @@
         "FS-7",
         "SEC-02"
       ]
+    },
+    {
+      "name": "task.run",
+      "workstreams": [
+        "JOBS-01",
+        "MULTI-03"
+      ]
+    },
+    {
+      "name": "task.resume",
+      "workstreams": [
+        "JOBS-01"
+      ]
+    },
+    {
+      "name": "task.status",
+      "workstreams": [
+        "JOBS-01"
+      ]
+    },
+    {
+      "name": "task.cancel",
+      "workstreams": [
+        "JOBS-01"
+      ]
+    },
+    {
+      "name": "workflow.run",
+      "workstreams": [
+        "AUTO-01",
+        "AUTO-02"
+      ]
     }
   ],
   "deterministicWorkflows": [

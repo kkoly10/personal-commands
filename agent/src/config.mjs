@@ -127,6 +127,7 @@ export async function loadConfig() {
     idempotencyFile: path.resolve(expandHome(process.env.IDEMPOTENCY_FILE ?? path.join(stateDir, 'idempotency.jsonl'))),
     humanVerificationGuardFile: path.resolve(expandHome(process.env.HUMAN_VERIFICATION_GUARD_FILE ?? path.join(stateDir, 'HUMAN_VERIFICATION_REQUIRED.json'))),
     idempotencyTtlHours: clampInt(process.env.IDEMPOTENCY_TTL_HOURS, 1, 168, 24),
+    enforceTaskSnapshots:true,
     mcpHost: process.env.MCP_HOST ?? '127.0.0.1',
     mcpPort: clampInt(process.env.MCP_PORT, 1, 65535, 8790),
     localMcpToken: process.env.LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE ? keychainToken(process.env.LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE,process.env.LOCAL_MCP_TOKEN_KEYCHAIN_ACCOUNT ?? os.userInfo().username) : (process.env.LOCAL_MCP_TOKEN ?? '')

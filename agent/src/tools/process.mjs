@@ -20,13 +20,13 @@ export function createProcessTools(config, processManager) {
   }
 
   return {
-    async exec(args) {
+    async exec(args, context={}) {
       const normalized = await normalize(args);
-      return await processManager.exec({ ...normalized, timeoutMs: args.timeoutMs });
+      return await processManager.exec({ ...normalized, timeoutMs: args.timeoutMs, ...context });
     },
-    async start(args) {
+    async start(args, context={}) {
       const normalized = await normalize(args);
-      return processManager.start({ ...normalized, interactive: Boolean(args.interactive) });
+      return processManager.start({ ...normalized, interactive: Boolean(args.interactive), ...context });
     },
     async read(args) { return processManager.read(String(args.sessionId), { offset: Number(args.offset ?? -100), limit: Number(args.limit ?? 200) }); },
     async input(args) { return processManager.input(String(args.sessionId), String(args.text ?? ''), { appendNewline: args.appendNewline !== false }); },

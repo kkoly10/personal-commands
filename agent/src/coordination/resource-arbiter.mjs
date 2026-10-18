@@ -103,7 +103,7 @@ export function resourcesForAction(toolName, meta = {}, args = {}) {
   if (/^mail\./.test(tool)) return [foreground(), resource('named', 'mail:outbox')];
   if (readOnly) return [];
   // Actual ownership is checked in AgentRuntime before these control calls.
-  if(['process.input','process.terminate'].includes(tool))return [];
+  if(['process.input','process.terminate','terminal.input','terminal.terminate'].includes(tool))return [];
   if (/^(?:shell\.|terminal\.(?:exec|start|input)|process\.(?:exec|start|input))/.test(tool)) return [opaqueHost()];
   if (/^(?:filesystem\.|archive\.)/.test(tool)) {
     const paths = [args.path, args.source, args.destination].map(canonicalPath).filter(Boolean);

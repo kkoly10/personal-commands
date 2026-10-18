@@ -103,7 +103,7 @@ test('standalone stdio is usable without an existing device authority and fails 
    }
    assert.ok(init.result?.serverInfo);
    child.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
-   const listed=await rpc('tools/list');assert.equal(listed.result?.tools.length,102);
+   const listed=await rpc('tools/list');assert.equal(listed.result?.tools.length,JSON.parse(await fs.readFile(new URL('../../docs/CAPABILITY-REGISTRY.json',import.meta.url),'utf8')).mcpTools.length);
    const health=await rpc('tools/call',{name:'system.health',arguments:{}});assert.ok(!health.result?.isError);
    await fs.writeFile(path.join(temp,'PRIVATE_HUMAN'),'private');
    for(const name of ['policy.status','agent.capabilities']){

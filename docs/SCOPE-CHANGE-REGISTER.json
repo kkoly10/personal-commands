@@ -258,6 +258,28 @@
       "acceptance": "Failing regressions, actual installed MCP before/after serialization, unrelated progress, retarget denial, native build, immutable preflight and cleanup",
       "report": "docs/G3-CONCURRENCY-CONTINUATION-2026-10-17.md",
       "latestEvidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json"
+    },
+    {
+      "id": "SCOPE-015",
+      "title": "G3 authenticated clients, durable checkpoints and direct human routines",
+      "origin": "Owner requested Finish G3 on October 17",
+      "reason": "Complete runtime integration and distinguish actual provider and human acceptance from loopback fixtures",
+      "workstreams": [
+        "MULTI-01",
+        "MULTI-02",
+        "MULTI-03",
+        "MULTI-04",
+        "MULTI-05",
+        "JOBS-01",
+        "AUTO-01",
+        "AUTO-02",
+        "PERSONAL-03",
+        "AUTH-06"
+      ],
+      "displaces": [],
+      "status": "IMPLEMENTATION_AND_ACCEPTANCE_IN_PROGRESS",
+      "acceptance": "Per-client transport identity and revocation; scoped process/download ownership; process-group lifetime; durable checkpoint replay without repeating uncertain effects; first-party direct routines; actual separately authenticated clients and physical human acceptance where available",
+      "report": "docs/G3-RUNTIME-QUALIFICATION-2026-10-17.md"
     }
   ]
 }

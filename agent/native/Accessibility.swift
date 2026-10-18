@@ -182,7 +182,13 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
         }
         return try dismissStaleChromeSystemDialogs()
     }
-    if action == "frontmost" { let a = try front(); let ax = AXUIElementCreateApplication(a.processIdentifier); return ["app": a.localizedName ?? "", "pid": a.processIdentifier, "window": element(ax, kAXFocusedWindowAttribute).map { text($0,kAXTitleAttribute) } ?? ""] }
+    if action == "frontmost" {
+        let a=try front();let ax=AXUIElementCreateApplication(a.processIdentifier)
+        let window=element(ax,kAXFocusedWindowAttribute)
+        var result:[String:Any]=["app":a.localizedName ?? "","pid":a.processIdentifier,"window":window.map{text($0,kAXTitleAttribute)} ?? ""]
+        if let window=window,let number=attr(window,"AXWindowNumber") as? NSNumber {result["windowNumber"]=number}
+        return result
+    }
     if action == "focus_app" {
         try checkKill(req)
         guard let name=req["app"] as? String,let chosen=NSWorkspace.shared.runningApplications.first(where:{$0.localizedName==name}) else {try fail("APP_NOT_RUNNING","Requested app is not running.")}

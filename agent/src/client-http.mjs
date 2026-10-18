@@ -1,0 +1,49 @@
+import {createMcpHandler} from '@modelcontextprotocol/server';
+import {toNodeHandler} from '@modelcontextprotocol/node';
+import {buildMcpServer} from './mcp-server.mjs';
+import {publicOutput} from './output-boundary.mjs';
+
+async function readJson(req){
+ if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']??''))throw Object.assign(Error('JSON required.'),{code:'INVALID_ARGUMENT'});
+ let text='';for await(const part of req){text+=part;if(Buffer.byteLength(text)>65536)throw Object.assign(Error('Request too large.'),{code:'INVALID_ARGUMENT'});}return JSON.parse(text);
+}
+export function createClientHttpHandler(runtime){
+ const clients=new Map();
+ return async(req,res)=>{
+  const send=(status,value)=>{res.writeHead(status,{'content-type':'application/json','cache-control':'no-store'});res.end(JSON.stringify(publicOutput(value)));};
+  const token=req.headers.authorization?.match(/^Bearer ([^\s]+)$/)?.[1];
+  let principal;
+  try{principal=runtime.clientRegistry.authenticate(token);}catch{return send(401,{error:{code:'CLIENT_AUTHENTICATION_REQUIRED'}});}
+  const key=principal.clientId+':'+principal.generation;
+  let entry=clients.get(key);
+  if(!entry){const client=await runtime.connectClient(token);entry={client,nodeHandler:toNodeHandler(createMcpHandler(()=>buildMcpServer(runtime,{client})))};for(const [id]of clients)if(id.startsWith(principal.clientId+':'))clients.delete(id);clients.set(key,entry);}
+  const pathname=new URL(req.url,'http://localhost').pathname;
+  try{
+   if(pathname==='/health'&&req.method==='GET')return send(200,await entry.client.call('system.health',{}));
+   if(pathname==='/mcp'){
+    // The native human credential has a narrow deterministic command route;
+    // it can never be supplied to an AI MCP session to inherit human authority.
+    if(principal.kind==='human')return send(403,{error:{code:'HUMAN_ROUTE_REQUIRED'}});
+    return await entry.nodeHandler(req,res);
+   }
+   if(pathname==='/personal/status'&&req.method==='GET'){
+    if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});
+    return send(200,{identity:entry.client.identity,privacy:runtime.privacy.refresh(),health:await entry.client.call('system.health',{})});
+   }
+   if(pathname==='/personal/workflow'&&req.method==='POST'){
+    if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});
+    return send(200,await entry.client.workflow(await readJson(req)));
+   }
+   if(pathname==='/personal/download-status'&&req.method==='GET'){
+    if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});
+    return send(200,await entry.client.call('download.status',{id:new URL(req.url,'http://localhost').searchParams.get('id')}));
+   }
+   if(pathname==='/personal/privacy'&&req.method==='POST'){
+    if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});
+    const input=await readJson(req);if(Object.keys(input).length!==1||typeof input.privateHuman!=='boolean')throw Object.assign(Error('Invalid privacy selection.'),{code:'INVALID_ARGUMENT'});
+    return send(200,entry.client.setPrivateHuman(input.privateHuman));
+   }
+   return send(404,{error:{code:'NOT_FOUND'}});
+  }catch(error){if(res.headersSent){res.end();return;}return send(400,{error:{code:error.code??'EXECUTION_ERROR',message:error.message}});}
+ };
+}

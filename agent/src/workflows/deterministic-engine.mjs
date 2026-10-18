@@ -43,7 +43,7 @@ function downloadArgs(input, operationId) {
   return args;
 }
 function mailArgs(input, operationId) {
-  objectInput(input, ['to','subject','body','attachments']);
+  objectInput(input, ['to','subject','body','attachments','from']);
   const recipients = typeof input.to === 'string' ? [input.to] : input.to;
   if (!Array.isArray(recipients) || recipients.length < 1 || recipients.length > 10 ||
       recipients.some(x => typeof x !== 'string' || !EMAIL.test(x) || x.length > 255)) {
@@ -56,7 +56,8 @@ function mailArgs(input, operationId) {
       attachments.some(x=>typeof x!=='string'||x.length>2048||!path.isAbsolute(x))) {
     deny('Email attachments must be absolute permitted paths.');
   }
-  return { to: recipients, subject, body, attachments, operationId };
+  if(input.from!==undefined&&(typeof input.from!=='string'||!EMAIL.test(input.from)||input.from.length>255))deny('Sender address is invalid.');
+  return { to: recipients, subject, body, attachments, operationId,...(input.from?{from:input.from}:{}) };
 }
 const ROUTINES = Object.freeze({
   'email.send': Object.freeze({ tool:'mail.send', prepare:mailArgs }),
@@ -83,7 +84,15 @@ export class DeterministicWorkflowEngine {
         principal.clientId.length<1 || principal.clientId.length>128) {
       deny('A verified local or remote Personal Commands client is required.', 'CLIENT_AUTHENTICATION_REQUIRED');
     }
-    if (!request || typeof request !== 'object' || Array.isArray(request)) deny('Workflow request is invalid.');
+    const {tool,args}=prepareWorkflow(request);
+    // Intentionally no AI dependency or independent bypass around policy,
+    // session privacy, idempotency, and resource coordinator.
+    return await this.invokeTool(tool,args,principal);
+  }
+}
+
+export function prepareWorkflow(request) {
+ if (!request || typeof request !== 'object' || Array.isArray(request)) deny('Workflow request is invalid.');
     const allowed = ['workflow','input','operationId'];
     if (Object.keys(request).some(key=>!allowed.includes(key))) deny('Workflow request contains unsupported fields.');
     if (typeof request.workflow !== 'string' || !Object.hasOwn(ROUTINES, request.workflow)) {
@@ -94,8 +103,5 @@ export class DeterministicWorkflowEngine {
       deny('A stable operation ID is required to prevent duplicate external effects.');
     }
     const args = routine.prepare(request.input, request.operationId);
-    // Intentionally no AI dependency or independent bypass around policy,
-    // session privacy, idempotency, and resource coordinator.
-    return await this.invokeTool(routine.tool,args,{clientId:principal.clientId});
-  }
+ return {tool:routine.tool,args};
 }

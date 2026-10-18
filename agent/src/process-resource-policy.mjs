@@ -35,8 +35,8 @@ export function prepareManagedProcessEnvironment(executable,args=[],requested={}
 
 export function managedProcessTreeUsage(snapshot, rootPid) {
   const rows=String(snapshot).split(/\r?\n/).flatMap(line=>{
-    const m=line.trim().match(/^(\d+)\s+(\d+)\s+(\d+)$/);
-    return m?[{pid:Number(m[1]),ppid:Number(m[2]),rssKiB:Number(m[3])}]:[];
+    const m=line.trim().match(/^(\d+)\s+(\d+)\s+(\d+)(?:\s+(\d+))?$/);
+    return m?[{pid:Number(m[1]),ppid:Number(m[2]),rssKiB:Number(m[3]),pgid:m[4]?Number(m[4]):null}]:[];
   });
   const children=new Map();
   const byPid=new Map();
@@ -45,8 +45,9 @@ export function managedProcessTreeUsage(snapshot, rootPid) {
     if(!children.has(row.ppid))children.set(row.ppid,[]);
     children.get(row.ppid).push(row.pid);
   }
-  if(!byPid.has(rootPid))return {processCount:0,rssMiB:0,rootPresent:false};
-  const queue=[rootPid],seen=new Set();
+  const group=rows.filter(x=>x.pgid===rootPid).map(x=>x.pid);
+  if(!byPid.has(rootPid)&&!group.length)return {processCount:0,rssMiB:0,rootPresent:false};
+  const queue=[...(byPid.has(rootPid)?[rootPid]:[]),...group],seen=new Set();
   let rssKiB=0;
   while(queue.length) {
     const pid=queue.shift();

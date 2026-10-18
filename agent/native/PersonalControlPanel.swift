@@ -1,9 +1,11 @@
 import AppKit
 import Foundation
 import Darwin
+import Security
+import CryptoKit
 
 // Local human-facing Trusted Host permission selector.
-// No LocalAuthentication, Secure Enclave, Keychain item, paid team,
+// No LocalAuthentication, Secure Enclave, paid team,
 // provisioning profile, cloud enrollment or mandatory timeout.
 @MainActor
 final class PersonalControlPanel: NSObject, NSApplicationDelegate {
@@ -16,6 +18,9 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
     private var stopButton: NSButton!
     private var resumeButton: NSButton!
     private var busy = true
+    private var routinesWindow: NSWindow?
+    private var routineStatus: NSTextField?
+    private var lastDownloadID: String?
 
     private enum EmergencyState: Equatable {
         case normal, stoppedByLocalUI, orphanedValidation, unrecognized, unavailable
@@ -68,7 +73,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
            let icon=NSImage(contentsOf:iconURL) {
             NSApp.applicationIconImage=icon
         }
-        window=NSWindow(contentRect:NSRect(x:0,y:0,width:610,height:660),
+        window=NSWindow(contentRect:NSRect(x:0,y:0,width:610,height:710),
             styleMask:[.titled,.closable,.miniaturizable],backing:.buffered,defer:false)
         window.title="Personal Commands — Control"
         window.center()
@@ -128,7 +133,9 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         let note=NSTextField(wrappingLabelWithString:
             "No certificate, developer account, weekly renewal or repeated password is required. This setting stays until you change it.")
         note.font = .systemFont(ofSize:12)
-        let stack=NSStackView(views:[brandHeader,subtitle,statusLabel,buttons,trustGitButton,gitNote,disclosure,privacy,emergencyTitle,emergencyStatusLabel,emergencyButtons,note])
+        let routinesButton=NSButton(title:"Personal routines… (no AI required)",target:self,action:#selector(routinesClicked))
+        routinesButton.bezelStyle = .rounded
+        let stack=NSStackView(views:[brandHeader,subtitle,statusLabel,buttons,trustGitButton,gitNote,disclosure,privacy,emergencyTitle,emergencyStatusLabel,emergencyButtons,routinesButton,note])
         stack.translatesAutoresizingMaskIntoConstraints=false
         stack.orientation = .vertical
         stack.alignment = .leading
@@ -151,6 +158,124 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         refresh()
         Timer.scheduledTimer(withTimeInterval:0.5,repeats:true) { [weak self] _ in
             Task { @MainActor in self?.updateEmergencyUI() }
+        }
+    }
+
+
+    // Human-only enrollment is performed from a physical action in this
+    // protected Control app. No secret enters a URL, shell argument or log.
+    private func routineCredential() throws -> String {
+        let query:[String:Any]=[kSecClass as String:kSecClassGenericPassword,
+            kSecAttrService as String:"com.personalcommands.local-human",
+            kSecAttrAccount as String:NSUserName()]
+        var result:CFTypeRef?
+        var lookup=query;lookup[kSecReturnData as String]=true
+        let status=SecItemCopyMatching(lookup as CFDictionary,&result)
+        var token:String
+        if status==errSecSuccess,let data=result as? Data,let value=String(data:data,encoding:.utf8) {token=value}
+        else if status==errSecItemNotFound {
+            var bytes=[UInt8](repeating:0,count:32)
+            guard SecRandomCopyBytes(kSecRandomDefault,bytes.count,&bytes)==errSecSuccess else {throw NSError(domain:"PersonalRoutines",code:1)}
+            token=Data(bytes).base64EncodedString()
+            var item=query;item[kSecValueData as String]=Data(token.utf8)
+            item[kSecAttrAccessible as String]=kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+            guard SecItemAdd(item as CFDictionary,nil)==errSecSuccess else {throw NSError(domain:"PersonalRoutines",code:2)}
+        } else {throw NSError(domain:"PersonalRoutines",code:Int(status))}
+        let file=stateDir.appendingPathComponent("clients.json")
+        let lock=file.path+".lock"
+        guard Darwin.mkdir(lock,0o700)==0 else {throw NSError(domain:"PersonalRoutines",code:3)}
+        defer {_ = Darwin.rmdir(lock)}
+        let fd=Darwin.open(file.path,O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+        guard fd>=0 else {throw NSError(domain:"PersonalRoutines",code:4)}
+        defer {_ = Darwin.close(fd)}
+        var st=stat();guard Darwin.fstat(fd,&st)==0,(st.st_mode & 0o170000)==0o100000,st.st_size<=65536,st.st_uid==getuid(),(st.st_mode & 0o077)==0 else {throw NSError(domain:"PersonalRoutines",code:5)}
+        var bytes=[UInt8](repeating:0,count:Int(st.st_size)+1)
+        let count=Darwin.read(fd,&bytes,bytes.count)
+        guard count==st.st_size,var doc=try JSONSerialization.jsonObject(with:Data(bytes.prefix(count))) as? [String:Any],doc["version"] as? Int==1,var clients=doc["clients"] as? [[String:Any]] else {throw NSError(domain:"PersonalRoutines",code:6)}
+        let digest=SHA256.hash(data:Data(token.utf8)).map{String(format:"%02x",$0)}.joined()
+        let old=clients.first{($0["clientId"] as? String)=="local-human"}
+        if old?["digest"] as? String != digest || old?["revoked"] as? Bool != false || old?["kind"] as? String != "human" {
+            clients.removeAll{($0["clientId"] as? String)=="local-human"}
+            clients.append(["clientId":"local-human","kind":"human","digest":digest,"generation":(old?["generation"] as? Int ?? 0)+1,"revoked":false])
+            doc["clients"]=clients
+            let temporary=stateDir.appendingPathComponent("clients.json.tmp-"+UUID().uuidString)
+            let data=try JSONSerialization.data(withJSONObject:doc)
+            guard FileManager.default.createFile(atPath:temporary.path,contents:data,attributes:[.posixPermissions:0o600]) else {throw NSError(domain:"PersonalRoutines",code:7)}
+            guard Darwin.rename(temporary.path,file.path)==0 else {try? FileManager.default.removeItem(at:temporary);throw NSError(domain:"PersonalRoutines",code:8)}
+        }
+        return token
+    }
+    private func routineRequest(_ route:String, payload:[String:Any]?=nil, completion:@escaping ([String:Any]?,String?)->Void) {
+        guard isVerifiedRelease else {completion(nil,"Open the installed Control app.");return}
+        do {
+            let token=try routineCredential()
+            // This is loopback only; the human credential is never sent through
+            // the tunnel or given to an MCP session.
+            var request=URLRequest(url:URL(string:"http://127.0.0.1:8790/personal/"+route)!)
+            request.setValue("Bearer "+token,forHTTPHeaderField:"Authorization")
+            request.timeoutInterval=60
+            if let payload=payload {request.httpMethod="POST";request.setValue("application/json",forHTTPHeaderField:"Content-Type");request.httpBody=try JSONSerialization.data(withJSONObject:payload)}
+            URLSession.shared.dataTask(with:request){data,response,error in
+                Task { @MainActor in
+                    guard error==nil,let data=data,let object=try? JSONSerialization.jsonObject(with:data) as? [String:Any] else {completion(nil,"Connection outcome unknown. Check the existing job or Mail before retrying.");return}
+                    if let e=object["error"] as? [String:Any] {completion(nil,e["code"] as? String ?? "Routine failed");return}
+                    completion(object,nil)
+                }
+            }.resume()
+        } catch {completion(nil,"Local routine setup needs attention in Keychain or the agent connection. No action was submitted.")}
+    }
+    @objc private func routinesClicked() {
+        if let w=routinesWindow {w.makeKeyAndOrderFront(nil);refreshRoutines();return}
+        let w=NSWindow(contentRect:NSRect(x:0,y:0,width:570,height:360),styleMask:[.titled,.closable],backing:.buffered,defer:false)
+        w.title="Personal Commands — Personal routines";w.isReleasedWhenClosed=false;w.center();routinesWindow=w
+        let title=NSTextField(labelWithString:"Personal routines")
+        title.font = .systemFont(ofSize:23,weight:.semibold)
+        let note=NSTextField(wrappingLabelWithString:"Send email or download a file directly. These commands use your Mac’s existing permissions and continue to work in Private Human. Emergency Stop still applies.")
+        let state=NSTextField(wrappingLabelWithString:"Reading connection…");routineStatus=state
+        let mail=NSButton(title:"Send email…",target:self,action:#selector(routineMailClicked))
+        let download=NSButton(title:"Download HTTPS file…",target:self,action:#selector(routineDownloadClicked))
+        let enter=NSButton(title:"Enter Private Human",target:self,action:#selector(routinePrivateClicked))
+        let leave=NSButton(title:"Allow AI tools again",target:self,action:#selector(routineHandbackClicked))
+        let refresh=NSButton(title:"Refresh status",target:self,action:#selector(refreshRoutines))
+        let stack=NSStackView(views:[title,note,state,mail,download,enter,leave,refresh]);stack.orientation = .vertical;stack.alignment = .leading;stack.spacing=12;stack.translatesAutoresizingMaskIntoConstraints=false
+        w.contentView?.addSubview(stack)
+        NSLayoutConstraint.activate([stack.topAnchor.constraint(equalTo:w.contentView!.topAnchor,constant:22),stack.leadingAnchor.constraint(equalTo:w.contentView!.leadingAnchor,constant:24),stack.trailingAnchor.constraint(equalTo:w.contentView!.trailingAnchor,constant:-24)])
+        w.makeKeyAndOrderFront(nil);refreshRoutines()
+    }
+    @objc private func refreshRoutines(){
+        if let id=lastDownloadID {routineRequest("download-status?id="+id){[weak self] object,error in
+            self?.routineStatus?.stringValue=error ?? ("Download: "+(object?["status"] as? String ?? "unknown")+" — "+String(object?["bytesReceived"] as? Int ?? 0)+" bytes. Job: "+id)
+        };return}
+        routineRequest("status"){[weak self] object,error in
+        guard let object=object else {self?.routineStatus?.stringValue=error ?? "Unavailable";return}
+        let privacy=object["privacy"] as? [String:Any]
+        self?.routineStatus?.stringValue=(privacy?["privateHuman"] as? Bool == true) ? "Connected — Private Human. AI tools are blocked." : "Connected — AI tools permitted by your current settings."
+    }}
+    @objc private func routinePrivateClicked(){lastDownloadID=nil;routineRequest("privacy",payload:["privateHuman":true]){[weak self] _,error in if let error=error {self?.routineStatus?.stringValue=error}else{self?.refreshRoutines()}}}
+    @objc private func routineHandbackClicked(){lastDownloadID=nil;routineRequest("privacy",payload:["privateHuman":false]){[weak self] _,error in if let error=error {self?.routineStatus?.stringValue=error}else{self?.refreshRoutines()}}}
+    private func routineForm(_ title:String,fields:[(String,String)],submit:String)->[String]? {
+        let alert=NSAlert();alert.messageText=title;alert.addButton(withTitle:submit);alert.addButton(withTitle:"Cancel")
+        let stack=NSStackView();stack.orientation = .vertical;stack.alignment = .leading;stack.spacing=8
+        var inputs=[NSTextField]()
+        for (label,placeholder) in fields {stack.addArrangedSubview(NSTextField(labelWithString:label));let input=NSTextField(string:"");input.placeholderString=placeholder;input.frame.size=NSSize(width:430,height:24);input.widthAnchor.constraint(equalToConstant:430).isActive=true;stack.addArrangedSubview(input);inputs.append(input)}
+        stack.frame=NSRect(x:0,y:0,width:430,height:CGFloat(fields.count)*60);alert.accessoryView=stack
+        guard alert.runModal() == .alertFirstButtonReturn else {return nil};return inputs.map{$0.stringValue}
+    }
+    @objc private func routineMailClicked(){
+        guard let f=routineForm("Send an email",fields:[("From (optional configured account)","you@icloud.com"),("To","name@example.com"),("Subject","Subject"),("Message","Message"),("Attachments (optional, one absolute path)","/Users/…/file.pdf")],submit:"Send email") else {return}
+        var input:[String:Any]=["to":f[1],"subject":f[2],"body":f[3],"attachments":f[4].isEmpty ? [] : [f[4]]];if !f[0].isEmpty {input["from"]=f[0]};submitRoutine("email.send",input:input)
+    }
+    @objc private func routineDownloadClicked(){
+        guard let f=routineForm("Download a file",fields:[("HTTPS URL","https://…"),("Save to absolute path","/Users/…/Downloads/file"),("SHA-256 (optional)","64 hexadecimal characters")],submit:"Download") else {return}
+        var input:[String:Any]=["url":f[0],"destination":f[1]];if !f[2].isEmpty {input["expectedSha256"]=f[2]};submitRoutine("download.https",input:input)
+    }
+    private func submitRoutine(_ name:String,input:[String:Any]) {
+        let operationId=UUID().uuidString
+        routineStatus?.stringValue="Submitting… Reference: "+operationId
+        routineRequest("workflow",payload:["workflow":name,"operationId":operationId,"input":input]){[weak self] object,error in
+            if let error=error {self?.routineStatus?.stringValue=error+" Reference: "+operationId;return}
+            if let id=object?["id"] as? String {self?.lastDownloadID=id;self?.routineStatus?.stringValue="Download started. Use Refresh status to check progress. Job: "+id}
+            else {self?.routineStatus?.stringValue="Mail accepted the send request. Check Sent and the recipient inbox. Reference: "+operationId}
         }
     }
 

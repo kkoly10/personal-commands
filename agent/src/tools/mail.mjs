@@ -75,6 +75,8 @@ export function createMailTools(config,{
     const cc = Array.isArray(args.cc) ? args.cc : [];
     const bcc = Array.isArray(args.bcc) ? args.bcc : [];
     if (!to.length) throw new AgentError('At least one To recipient is required.','INVALID_ARGUMENT');
+    const from=args.from;
+    if(from!==undefined&&(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(from)||from.length>255))throw new AgentError('Sender must be a configured email address.','INVALID_ARGUMENT');
     const attachments=[];
     const budget={bytes:0};
     for (const p of args.attachments ?? []) {
@@ -84,9 +86,11 @@ export function createMailTools(config,{
     }
     const recips=(type, items)=>items.map(x=>`make new ${type} recipient at end of ${type} recipients with properties {address:"${as(x)}"}`).join('\n');
     const attach=attachments.map(p=>`make new attachment with properties {file name:POSIX file "${as(p)}"} at after the last paragraph`).join('\n');
-    const script=`tell application "Mail"\nset m to make new outgoing message with properties {subject:"${as(args.subject??'')}", content:"${as(args.body??'')}" & return & return, visible:true}\ntell m\n${recips('to',to)}\n${recips('cc',cc)}\n${recips('bcc',bcc)}\n${attach}\n${doSend?'if not (send m) then error "Mail did not accept the send request."':''}\nend tell\nactivate\nend tell`;
+    const senderCheck=from?`set senderFound to false\nrepeat with a in every account\nif enabled of a then\nrepeat with e in email addresses of a\nif (e as text) is "${as(from)}" then set senderFound to true\nend repeat\nend if\nend repeat\nif not senderFound then error "Configured sender account not found"\n`:'';
+    const senderProperty=from?`, sender:"${as(from)}"`:'';
+    const script=`tell application "Mail"\n${senderCheck}set m to make new outgoing message with properties {subject:"${as(args.subject??'')}", content:"${as(args.body??'')}" & return & return, visible:true${senderProperty}}\ntell m\n${recips('to',to)}\n${recips('cc',cc)}\n${recips('bcc',bcc)}\n${attach}\n${doSend?'if not (send m) then error "Mail did not accept the send request."':''}\nend tell\nactivate\nend tell`;
     await runScript(script);
-    return { created:true, sent:doSend, deliveryVerified:false, toCount:to.length, ccCount:cc.length, bccCount:bcc.length, attachmentCount:attachments.length, subject:args.subject??'' };
+    return { created:true, sent:doSend, deliveryVerified:false, toCount:to.length, ccCount:cc.length, bccCount:bcc.length, attachmentCount:attachments.length, selectedSender:from??null, subject:args.subject??'' };
   }
 
   async function open(){

@@ -36,16 +36,16 @@ export function createTerminalTools(config, processManager, {
   }
 
   return {
-    async exec(args) {
+    async exec(args, context={}) {
       const cwd = await normalizeCwd(args.cwd);
       const command = String(args.command ?? '').trim();
       if (!command) throw new AgentError('command is required.', 'INVALID_ARGUMENT');
-      return await processManager.exec({ executable: '/bin/zsh', args: ['-lc', command], cwd, timeoutMs: args.timeoutMs ?? config.processTimeoutMs });
+      return await processManager.exec({ executable: '/bin/zsh', args: ['-lc', command], cwd, timeoutMs: args.timeoutMs ?? config.processTimeoutMs, ...context });
     },
 
-    async start(args) {
+    async start(args, context={}) {
       const cwd = await normalizeCwd(args.cwd);
-      return processManager.start({ executable: '/bin/zsh', args: ['-l'], cwd, interactive: true });
+      return processManager.start({ executable: '/bin/zsh', args: ['-l'], cwd, interactive: true, ...context });
     },
 
     async read(args) {

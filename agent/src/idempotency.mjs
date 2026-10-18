@@ -109,6 +109,10 @@ export class IdempotencyStore {
     }
   }
 
+  async receipt(tool,args) {
+    return this._withLock(async()=>{await this._reloadUnlocked();const e=this.entries.get(args.operationId);if(!e)return null;this._validateExisting(e,tool,args);return {status:e.status,resultHash:e.resultHash??null};});
+  }
+
   async reserve(tool, args) {
     const operationId = args?.operationId;
     if (!operationId) return { reserved: false, replay: null };
