@@ -7,6 +7,14 @@
   "previousInstalledSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
   "installedTreeDigest": "58bfb48e243d3c6c06744ad5c48f821bf9687fb2243e312ae59f0e9151053798",
   "sourceBaseline": "4686b38ef5df81acb02b63cfb51085fa0567be91",
+  "github": {
+    "pullRequest": "https://github.com/kkoly10/personal-commands/pull/3",
+    "verifiedRemoteCheckpoint": "1ea61490c256e5393b95336b5180e843a9b0cced",
+    "actionsRuns": [39094927538, 39094927451],
+    "hostedChecks": "NOT_STARTED_ACCOUNT_BILLING_OR_SPENDING_LIMIT",
+    "affectedJobs": ["Portable tests", "macOS native tests", "Windows core"],
+    "mainMerged": false
+  },
   "verification": {
     "agentTests": 526,
     "failed": 0,
@@ -133,6 +141,7 @@
   "cleanup": {
     "disposableServerExitCode": 0,
     "canaryRemoved": true,
+    "disposableCleanBuildWorktreeRemoved": true,
     "nativeFixtureStateRemovedByTests": true,
     "liveStopTested": false,
     "untrackedMailEvidenceUnchanged": true,

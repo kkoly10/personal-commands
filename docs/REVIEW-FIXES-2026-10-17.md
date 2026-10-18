@@ -91,10 +91,16 @@ Machine-readable acceptance: [review-fixes-installed.json](evidence/2026-10-17/r
 
 ## Remaining scope
 
-GitHub synchronization is recorded by the follow-up PR. Hosted CI could not
-start on the preceding PR because of account billing/spending limits; hosted
-Windows/Linux acceptance is not inferred from local tests. Its latest outcome
-must be read from the new PR checks.
+GitHub follow-up: [PR #3](https://github.com/kkoly10/personal-commands/pull/3),
+open for review. Its source/evidence checkpoint
+`1ea61490c256e5393b95336b5180e843a9b0cced` was verified on the remote branch.
+Both Actions runs (39094927538 and 39094927451) were marked failed before any
+test step ran. The Portable, macOS and Windows check annotations explicitly
+report account payment/spending-limit refusal. This is an external runner
+blocker, not a passing CI result or a reproduced code-test failure. Hosted
+Windows/Linux acceptance is not inferred from local tests. Billing and checks
+were not bypassed or disabled. The disposable clean build worktree was removed;
+the immutable installed and previous releases and private QA logs remain.
 
 G2 remains owner-deferred. No live Stop/Resume, reboot/cellular acceptance,
 production business mutation, Vercel deployment, or paid resource is part of
