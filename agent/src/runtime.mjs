@@ -150,6 +150,7 @@ export class AgentRuntime {
     const controller=new AbortController(),abort=()=>controller.abort();invocation.signal?.addEventListener('abort',abort,{once:true});if(invocation.signal?.aborted)abort();
     this.activeTasks.set(record.id,{controller,clientId:context.clientId});context.signal=controller.signal;context.taskId=record.id;
     try{
+    if(record.inFlight?.uncertainOutcome)throw new AgentError('The interrupted step did not confirm success; reconcile before resuming.','TASK_RECONCILIATION_REQUIRED');
     if(record.inFlight?.sideEffect){const i=record.inFlight.index,step=steps[i];const operationId=sha256(context.clientId+'\0'+parsed.data.operationId+'\0'+i);const receipt=await this.idempotency.receipt(step.tool.name,this._effectArgs({...step.args,operationId},context));
       if(receipt?.status!=='completed')throw new AgentError('Interrupted external effect needs reconciliation; it was not retried.','TASK_RECONCILIATION_REQUIRED');
       record.completedSteps=i+1;record.receipts=[...(record.receipts??[]),{index:i,tool:step.tool.name,resultHash:receipt.resultHash,reconciled:true}];record.inFlight=null;await this.tasks.update(record.id,{completedSteps:record.completedSteps,receipts:record.receipts,inFlight:null});
@@ -167,7 +168,9 @@ export class AgentRuntime {
         const {tool,args}=steps[i];const key=sha256(context.clientId+'\0'+parsed.data.operationId+'\0'+i);
         targetSnapshots=await this._taskTarget(tool,args,targetSnapshots);
         await this.tasks.update(record.id,{targetSnapshots,status:tool.meta.sideEffect?'committing':'running',inFlight:{index:i,tool:tool.name,sideEffect:Boolean(tool.meta.sideEffect)}});
-        const result=await this._execute(tool,{...args,...(tool.meta.sideEffect?{operationId:key}:{})},context);const bytes=Buffer.byteLength(JSON.stringify(result));outputBytes+=bytes;results.push(outputBytes<=this.config.maxToolOutputBytes?result:{resultOmitted:true,index:i,reason:'TASK_OUTPUT_LIMIT'});
+        const result=await this._execute(tool,{...args,...(tool.meta.sideEffect?{operationId:key}:{})},context);
+        if(result?.timedOut===true||result?.signal||result?.pending===true||result?.success===false||result?.executionVerified===false||typeof result?.exitCode==='number'&&result.exitCode!==0){await this.tasks.update(record.id,{inFlight:{index:i,tool:tool.name,sideEffect:Boolean(tool.meta.sideEffect),uncertainOutcome:true}});throw new AgentError('Task step did not confirm successful completion; remaining steps were not executed.','TASK_STEP_FAILED');}
+        const bytes=Buffer.byteLength(JSON.stringify(result));outputBytes+=bytes;results.push(outputBytes<=this.config.maxToolOutputBytes?result:{resultOmitted:true,index:i,reason:'TASK_OUTPUT_LIMIT'});
         receipts=[...receipts,{index:i,tool:tool.name,resultHash:sha256(jsonStable(result)),completedAt:new Date().toISOString()}];
         await this.tasks.update(record.id,{status:'running',completedSteps:i+1,inFlight:null,receipts});
       }
@@ -181,6 +184,7 @@ export class AgentRuntime {
     const toolName=tool.name,isAi=context.kind!=='human';
     const fence=async()=>{
       context.assertActive?.();
+      if(context.signal?.aborted)throw new AgentError('Task was cancelled during execution.','TASK_CANCELLED');
       if(this.closed)throw new AgentError('Agent closed during operation.','AGENT_CLOSED');
       if(toolName!=='system.health'&&await killSwitchActive(this.config))throw new PolicyError('Emergency stop active.','KILL_SWITCH_ACTIVE');
       if(isAi){this.privacy.assertCurrent(local);this.remoteSessions.assertAiCompletionAllowed(remote);}
@@ -204,7 +208,7 @@ export class AgentRuntime {
       if(context.kind!=='human'&&toolName==='download.list')raw={...raw,downloads:raw.downloads.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};
       const result=publicOutput(raw);
       if(toolName==='download.start'&&result?.id)this.downloadOwners.set(result.id,context);
-      try{await fence();}catch(barrier){if(tool.meta.sideEffect)await this.idempotency.complete(toolName,effectArgs,{}, {storeResult:false});throw barrier;}
+      try{await fence();}catch(barrier){if(tool.meta.sideEffect){if(context.signal?.aborted)await this.idempotency.fail(toolName,effectArgs,barrier);else await this.idempotency.complete(toolName,effectArgs,{}, {storeResult:false});}throw barrier;}
       if(tool.meta.sideEffect)await this.idempotency.complete(toolName,effectArgs,result,{storeResult:tool.meta.idempotencyStoreResult===true});
       await fence();ok=true;
       if(['system.health','policy.status'].includes(toolName)){
