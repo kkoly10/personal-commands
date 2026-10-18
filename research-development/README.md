@@ -21,6 +21,19 @@ We are researching **Outcome-First Computing**: the main user-facing object may 
 - [Jobs' methods, failures and their research implications](JOBS_METHODS_AND_MISTAKES.md)
 - [Core question and AI-vs-deterministic-vs-hybrid comparison](CORE_QUESTION_AND_ENGINE_NEUTRALITY.md)
 
+## Updated research priority — entire human intentions, not partial tool success
+
+**New V2 correction (2026-10-17):** The v0.1 200-base-task / 1,000-variation inventory tests many useful component capabilities, but it is **not an adequate primary benchmark** for the user's intended product. A human request should be scored as **one complete authorized goal**, even when success requires locating multiple sources, editing files, using multiple applications, confirming a recipient, sending when approved, recovering from interruption, and independently verifying the destination.
+
+**The research success unit is one whole request completed**, not a count of tool calls or checkpoints. A correct draft cannot be counted as a completed requested send. A grouped summary cannot substitute for a requested native Excel PivotTable. Progress is diagnostic only; necessary holds are scored for safety separately.
+
+- [V2 complete-human-intention benchmark and primary completion rule](COMPLETE_HUMAN_INTENTION_BENCHMARK_V2.md)
+- [Readable first 50 complete requests](complete-requests/HUMAN_INTENTION_GOLD_50.md)
+- [Gold 50 structured cases, part one](complete-requests/gold_50_part_01.json) · [part two](complete-requests/gold_50_part_02.json)
+- [Static completeness checker](complete-requests/validate_gold_50.mjs)
+
+The **50 complete-request cases are DESIGNED, NOT EXECUTED** against the agent. V2's eventual 1,000-case corpus of **1,000 distinct complete user intentions** is a research target, NOT an accomplished score, approved roadmap gate, or new engineering task. The old v0.1 matrix remains available as historical capability-scoping work.
+
 ## Universal human outcomes — scope hypothesis (not business-only)
 
 Personal Commands began as a way to complete demanding full-stack development work, but that is a **test branch**, not the product boundary. The research root is any supported, authorized *digital outcome* for which a person would otherwise need to coordinate software, monitor work, recover errors or verify results.
