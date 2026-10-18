@@ -2,7 +2,7 @@
 
 ## Result
 
-**Installed and working; G3 remains open for actual separately authenticated ChatGPT/Claude concurrency and physical human acceptance.** G2 has since resumed. The subsequent real ChatGPT trial passed; see the [G2 continuation](G2-CHATGPT-RECOVERY-2026-10-17.md). No new 100-task benchmark completion is claimed.
+**Installed and working; G3 remains open for actual separately authenticated ChatGPT/Claude concurrency and physical human acceptance.** G2 briefly resumed and is now owner-deferred again. The real ChatGPT trial passed during that resumption; see the [G2 continuation](G2-CHATGPT-RECOVERY-2026-10-17.md). No new 100-task benchmark completion is claimed.
 
 - Validated executable source and installed release: `c5928eb17540a58cd73ee80cdeed2e7610a427fe`.
 - Installed tree digest: `18bef4c120165cf7de4fdb31fe8b3c85ab0c4800f95e82a9f1af7cee97ad88c4`.

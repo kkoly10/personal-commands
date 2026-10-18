@@ -2,6 +2,12 @@
 
 As of October 15, 2026 (America/New_York). This replaces conflicting work-order text, not the original feature commitments.
 
+**Current execution status (October 17):** see [Project status](PROJECT-STATUS.md)
+and the latest entries in [the roadmap ledger](ROADMAP-STATUS.json). G2 is
+owner-deferred again; G3's runtime is installed with final provider/human
+acceptance open. Dated counts and workstream snapshots below preserve earlier
+checkpoints and must not override the current ledger.
+
 ## Product decision
 
 Build a genuinely useful personal assistant first. Persistent owner-authenticated Trusted Host Full, no mandatory timeout and minimal unnecessary approvals remain the intended personal experience. Routine development, Git, browser/app work, ordinary communication, verified credential fill and routine SaaS administration should execute under standing owner authority. ASK is for exceptional risk or unresolved target context. Private Human, emergency stop, hard-danger blocks and provider-owned authentication remain authoritative.
@@ -51,7 +57,7 @@ All original full-stack phases FS-0 through FS-9 remain intact. Remote continuou
 
 The source-plan archives and exact list-fragment traceability retain 1169 fragments across 16 documents. These are requirements, constraints and test steps grouped into 59 workstreams—not 1169 individually built features. Non-list prose is retained in complete source archives.
 
-## Current workstream register
+## Historical workstream register at realignment
 
 | ID | Workstream | Gate | Source implementation / evidence | Open findings |
 | --- | --- | --- | --- | --- |

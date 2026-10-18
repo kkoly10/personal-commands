@@ -24,7 +24,7 @@
       "title": "Original full-stack benchmark FS-0 through FS-9",
       "order": 2,
       "exit": "Revalidate local code/terminal/Git and disposable Vercel/Supabase/environment workflows under the intended owner profile; prove cleanup, correct targets and a complete flagship workflow.",
-      "currentExecutionPriority": "REAL_CHATGPT_AND_CONTROLLED_RECOVERY_PASS_OWNER_AWAY_PHYSICAL_ACCEPTANCE_PENDING",
+      "currentExecutionPriority": "DEFERRED_BY_OWNER_AGAIN_PRESERVE_COMPLETED_EVIDENCE",
       "latest20261017": {
         "status": "OPEN_MEANINGFUL_PROGRESS",
         "evidence": "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
@@ -85,13 +85,16 @@
         "writeOnlyProjectSecretRuntime": "NOT_QUALIFIED"
       },
       "ownerDeferral": {
-        "at": "2026-10-17T23:19:25.016Z",
-        "instruction": "Let’s defer G2. and continue with other tasks",
+        "at": "2026-10-18T01:52:47.873Z",
+        "instruction": "Okay let’s defer G2 again I’m not at the mac.",
+        "reason": "Owner away from the Mac",
         "remainingChecksNotRun": true,
         "closure": false,
-        "resumed": true,
-        "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-        "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
+        "resumed": false,
+        "report": "docs/PROJECT-STATUS.md",
+        "savedEvidence": "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "rebootCheckpoint": "~/Documents/PC-G2-Resume-QA-20261017/CONTINUE_AFTER_LOGIN.md",
+        "resumeRequiresOwnerInstruction": true
       },
       "latestResumption": {
         "status": "READINESS_PASS_PHYSICAL_CHECKS_PENDING",
@@ -115,7 +118,18 @@
         "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
         "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
         "parentG2": "OPEN"
-      }
+      },
+      "ownerDeferralHistory": [
+        {
+          "at": "2026-10-17T23:19:25.016Z",
+          "instruction": "Let’s defer G2. and continue with other tasks",
+          "remainingChecksNotRun": true,
+          "closure": false,
+          "resumed": true,
+          "resumedAt": "2026-10-18T01:31:46.055475+00:00",
+          "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
+        }
+      ]
     },
     {
       "id": "G3",
@@ -3393,5 +3407,6 @@
     "addedRegressions": 10,
     "installedConcurrentLoopbackMcp": true,
     "actualDifferentProviderIdentities": false
-  }
+  },
+  "currentStatusReport": "docs/PROJECT-STATUS.md"
 }

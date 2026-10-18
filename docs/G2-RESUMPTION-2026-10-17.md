@@ -24,3 +24,10 @@ replay passed in the [continuation report](G2-CHATGPT-RECOVERY-2026-10-17.md).
 No reboot was attempted; cellular confirmation and physical login remain
 pending. Actual distinct Claude authentication and physical human G3 acceptance
 are still separate open criteria.
+
+## Latest owner deferral
+
+The owner subsequently said: “Okay let’s defer G2 again I’m not at the mac.”
+G2 is deferred again, with all completed evidence and the reboot checkpoint
+preserved. No further G2 acceptance test or reboot will run until the owner
+resumes it. See [current project status](PROJECT-STATUS.md).
