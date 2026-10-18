@@ -23,6 +23,24 @@ func frameOf(_ e: AXUIElement) -> CGRect? {
     guard AXValueGetValue(p,.cgPoint,&origin),AXValueGetValue(z,.cgSize,&dimensions) else {return nil}
     return CGRect(origin:origin,size:dimensions)
 }
+// Window titles are not identities: two browser windows can have the same
+// title and bounds. CoreGraphics orders on-screen windows front to back.
+// Match the focused AX window's PID and frame, then bind its server window ID.
+func focusedWindowNumber(_ window:AXUIElement,pid:pid_t)->NSNumber? {
+    if let number=attr(window,"AXWindowNumber") as? NSNumber,number.intValue>0 {return number}
+    guard let frame=frameOf(window),let rows=CGWindowListCopyWindowInfo([.optionOnScreenOnly,.excludeDesktopElements],kCGNullWindowID) as? [[String:Any]] else {return nil}
+    for row in rows {
+        guard (row[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value==pid,
+              (row[kCGWindowLayer as String] as? NSNumber)?.intValue==0,
+              let data=row[kCGWindowBounds as String] as? [String:Any],
+              let bounds=CGRect(dictionaryRepresentation:data as CFDictionary),
+              abs(bounds.minX-frame.minX)<2,abs(bounds.minY-frame.minY)<2,
+              abs(bounds.width-frame.width)<2,abs(bounds.height-frame.height)<2,
+              let number=row[kCGWindowNumber as String] as? NSNumber else {continue}
+        return number
+    }
+    return nil
+}
 func isChromeWebButton(_ app: NSRunningApplication, _ control: AXUIElement) -> Bool {
     guard app.bundleIdentifier == "com.google.Chrome", text(control,kAXRoleAttribute) == "AXButton" else { return false }
     var ancestor = element(control,kAXParentAttribute)
@@ -186,7 +204,7 @@ func main(_ req: [String: Any]) throws -> [String: Any] {
         let a=try front();let ax=AXUIElementCreateApplication(a.processIdentifier)
         let window=element(ax,kAXFocusedWindowAttribute)
         var result:[String:Any]=["app":a.localizedName ?? "","pid":a.processIdentifier,"window":window.map{text($0,kAXTitleAttribute)} ?? ""]
-        if let window=window,let number=attr(window,"AXWindowNumber") as? NSNumber {result["windowNumber"]=number}
+        if let window=window,let number=focusedWindowNumber(window,pid:a.processIdentifier) {result["windowNumber"]=number}
         return result
     }
     if action == "focus_app" {

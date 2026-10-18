@@ -161,12 +161,12 @@ export class ResourceArbiter {
     };
   }
 
-  invalidateQueued(reason = 'ACTION_COORDINATION_REVOKED', { foregroundOnly = false } = {}) {
+  invalidateQueued(reason = 'ACTION_COORDINATION_REVOKED', { foregroundOnly = false, nonHumanOnly = false } = {}) {
     this.epoch += 1;
     const pending = this.waiters.splice(0);
     for (const waiter of pending) {
       const foreground = waiter.resources.some(r => r.kind === 'named' && r.key === 'device:foreground');
-      if (foregroundOnly && !foreground) {
+      if (nonHumanOnly && waiter.actorKind==='human' || foregroundOnly && !foreground) {
         this.waiters.push(waiter);
         continue;
       }
@@ -192,7 +192,7 @@ export class ResourceArbiter {
     if(this.active.size===0&&this.waiters.length===0){for(const resolve of this.idleWaiters)resolve();this.idleWaiters.clear();}
   }
 
-  async run({ tool, meta = {}, args = {}, clientId = 'legacy-mcp', waitMs = this.maxWaitMs, signal, resourcesOverride } = {}, work) {
+  async run({ tool, meta = {}, args = {}, clientId = 'legacy-mcp', actorKind='ai', waitMs = this.maxWaitMs, signal, resourcesOverride } = {}, work) {
     if (typeof work !== 'function') throw new TypeError('work must be a function');
     if (signal?.aborted) throw err('Computer operation cancelled before execution.', 'ACTION_CANCELLED');
     if (this.waiters.length >= this.maxQueued) throw err('Computer work queue is full.', 'ACTION_QUEUE_FULL');
@@ -202,7 +202,7 @@ export class ResourceArbiter {
     const id = ++this.nextId;
     const resources = resourcesOverride ?? resourcesForAction(tool, meta, args);
     const entry = {
-      id, clientId: String(clientId).slice(0, 80), resources,
+      id, clientId: String(clientId).slice(0, 80), actorKind, resources,
       finished: false, reject: null, resolve: null
     };
     let resolveWait, rejectWait;

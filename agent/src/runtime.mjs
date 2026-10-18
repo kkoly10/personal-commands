@@ -37,10 +37,10 @@ export class AgentRuntime {
       descriptor.handler=(args,context)=>provider.execute(args,context);this.nativeProviders.add(provider.tool);
     }
     this.schemas=new Map([...this.registry.values()].map(d=>[d.name,z.fromJSONSchema(d.inputSchema)]));
-    this.privacy=new PrivacyState(config,{onChange:s=>{if(s.privateHuman)this.coordinator.invalidateQueued('PRIVATE_HUMAN_ACTIVE');}});
+    this.privacy=new PrivacyState(config,{onChange:s=>{if(s.privateHuman)this.coordinator.invalidateQueued('PRIVATE_HUMAN_ACTIVE',{nonHumanOnly:true});}});
     this.remoteSessions=new RemoteSessionManager({privacyState:this.privacy,
-      onHumanTakeover:()=>this.coordinator.invalidateQueued('REMOTE_CONTROL_LEASE_DENIED',{foregroundOnly:true}),
-      onPrivateBarrier:async()=>{this.coordinator.invalidateQueued('PRIVATE_HUMAN_ACTIVE');for(const s of this.processManager.sessions.values())if(s.status==='running'&&s.actorKind!=='human')this.processManager.terminate(s.sessionId,'SIGKILL');await this._stopDownloads();}
+      onHumanTakeover:()=>this.coordinator.invalidateQueued('REMOTE_CONTROL_LEASE_DENIED',{foregroundOnly:true,nonHumanOnly:true}),
+      onPrivateBarrier:async()=>{this.coordinator.invalidateQueued('PRIVATE_HUMAN_ACTIVE',{nonHumanOnly:true});for(const s of this.processManager.sessions.values())if(s.status==='running'&&s.actorKind!=='human')this.processManager.terminate(s.sessionId,'SIGKILL');await this._stopDownloads();}
     });
     this.idempotency=new IdempotencyStore(config);this.closed=false;this.tasks=new TaskJournal(config);this.downloadOwners=new Map();
   }
@@ -54,7 +54,7 @@ export class AgentRuntime {
         for(const [id,check] of this.liveClients){try{check();}catch{this.revokeClient(id);}}
         const stopped=await killSwitchActive(this.config);if(this.closed)return;const privateNow=this.privacy.refresh().privateHuman;
         if(stopped||privateNow){
-          if(!this.wasStopped)this.coordinator.invalidateQueued(stopped?'KILL_SWITCH_ACTIVE':'PRIVATE_HUMAN_ACTIVE');
+          if(!this.wasStopped)this.coordinator.invalidateQueued(stopped?'KILL_SWITCH_ACTIVE':'PRIVATE_HUMAN_ACTIVE',{nonHumanOnly:!stopped});
           this.wasStopped=true;for(const session of this.processManager.sessions.values())if(session.status==='running'&&(stopped||session.actorKind!=='human'))this.processManager.terminate(session.sessionId,'SIGKILL');await this._stopDownloads({includeHuman:stopped});
         }else this.wasStopped=false;
       }catch{this.coordinator.invalidateQueued('SAFETY_STATE_UNAVAILABLE');this.processManager.stopAll('SIGKILL');}
@@ -108,7 +108,7 @@ export class AgentRuntime {
     if(!parsed.success)throw new AgentError('Arguments do not match the capability schema.','INVALID_ARGUMENT');
     const context=this._context(invocation);if(!this.nativeProviders.has(toolName))assertPlatformCapability(toolName,this.config.platform??process.platform);
     let began=false;
-    try{return await this.coordinator.run({tool:toolName,meta:tool.meta,args:parsed.data,clientId:context.clientId,signal:invocation.signal},async lease=>{
+    try{return await this.coordinator.run({tool:toolName,meta:tool.meta,args:parsed.data,clientId:context.clientId,actorKind:context.kind,signal:invocation.signal},async lease=>{
       began=true;this._context(invocation);
       const result=await this._execute(tool,parsed.data,context);
       if(result?.sessionId){const process=this.processManager.sessions.get(result.sessionId);if(process){process.ownerClientId=context.clientId;process.actorKind=context.kind;lease.retainUntil(this.processManager.waitForExit(result.sessionId),workspaceLease(process.cwd));}}
@@ -125,6 +125,7 @@ export class AgentRuntime {
     if(!app)return snapshots;
     const front=await this.registry.get('ui.frontmost').handler({});
     if(front.app!==app||args.expectedWindow&&!front.window?.includes(args.expectedWindow))throw new AgentError('Task foreground target changed.','TASK_TARGET_CHANGED');
+    if(!Number.isSafeInteger(front.windowNumber)||front.windowNumber<=0)throw new AgentError('A stable window identity could not be verified.','TASK_TARGET_UNVERIFIED');
     let origin=null;
     if(['Safari','Google Chrome','Chromium','Brave Browser','Microsoft Edge'].includes(app)){const result=await this.registry.get('browser.front_url').handler({browser:app});origin=new URL(result.url).origin;}
     if(args.expectedOrigin&&new URL(args.expectedOrigin).origin!==origin)throw new AgentError('Task browser origin changed.','TASK_TARGET_CHANGED');
@@ -158,7 +159,7 @@ export class AgentRuntime {
     const currentResources=()=>steps.flatMap(step=>resourcesForAction(step.tool.name,step.tool.meta,step.args));
     const resources=currentResources();
     const assertResources=()=>{if(jsonStable(currentResources())!==jsonStable(resources))throw new AgentError('Task resources changed; remaining steps were not executed.','ACTION_RESOURCE_CHANGED');};
-    return await this.coordinator.run({tool:'task.run',meta:{sideEffect:true},clientId:context.clientId,signal:controller.signal,resourcesOverride:resources},async()=>{
+    return await this.coordinator.run({tool:'task.run',meta:{sideEffect:true},clientId:context.clientId,actorKind:context.kind,signal:controller.signal,resourcesOverride:resources},async()=>{
       assertResources();
       await this.tasks.update(record.id,{status:'running'});const results=[];let outputBytes=0;let receipts=record.receipts??[];let targetSnapshots=record.targetSnapshots??{};
       for(let i=record.completedSteps??0;i<steps.length;i++){
