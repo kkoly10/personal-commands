@@ -1,13 +1,16 @@
 param([string]$InstallRoot = "$env:USERPROFILE\PersonalCommands\agent")
 $ErrorActionPreference = 'Stop'
 $sourceRoot = Split-Path $PSScriptRoot -Parent
-if (-not (Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\connection.dpapi")) { throw 'Pair this computer first using pair-device.mjs.' }
+if (-not ((Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\connection.dpapi") -or (Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\cloud-connection.dpapi"))) { throw 'Pair this computer first.' }
 if ((Test-Path -LiteralPath $InstallRoot) -and (Get-ChildItem -LiteralPath $InstallRoot -Force | Select-Object -First 1)) { throw 'Install directory already exists; use a new version directory and retain the old version for rollback.' }
 New-Item -ItemType Directory -Path $InstallRoot -Force | Out-Null
 foreach ($item in @('src','native','scripts','protocol','package.json','package-lock.json')) { Copy-Item -LiteralPath (Join-Path $sourceRoot $item) -Destination $InstallRoot -Recurse }
 $nodePath = (Get-Command node.exe).Source
 Push-Location $InstallRoot
 try { & npm.cmd ci --ignore-scripts; if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' } } finally { Pop-Location }
+& (Join-Path $InstallRoot 'scripts\build-windows-native.ps1')
+# Switch only after the new release and its native provider are ready.
+Stop-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction SilentlyContinue
 $taskName = 'Personal Commands Device'
 $launchPath = Join-Path $InstallRoot 'native\windows\launch-device.ps1'
 $taskArguments = '-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $launchPath + '" -NodePath "' + $nodePath + '" -WorkerPath "' + (Join-Path $InstallRoot 'scripts\start-device.mjs') + '"'

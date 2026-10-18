@@ -4,7 +4,8 @@ import * as z from 'zod/v4';
 import {createHash} from 'node:crypto';
 import catalog from '../tool-catalog.json' with {type:'json'};
 
-export function content(value){
+export function content(value,tool){
+ if(tool==='filesystem.read'&&value?.encoding==='utf8'&&typeof value.content==='string'){const {content:text,...rest}=value;value={...rest,text};}
  const {data,...metadata}=value??{};
  const blocks=[{type:'text',text:JSON.stringify(data?{...metadata,imageDataReturnedSeparately:true}:value??null)}];
  if(data&&value.mimeType?.startsWith('image/'))blocks.push({type:'image',data,mimeType:value.mimeType});return blocks;
@@ -13,7 +14,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
  const principal=createHash('sha256').update(ownerToken).digest('hex');
  const build=()=>{
   const server=new McpServer({name:'personal-commands',version:'0.5.0'},{capabilities:{tools:{listChanged:false}},maxToolInputElements:10000});
-  const wrap=fn=>async args=>{try{const result=await fn(args);return {content:content(result),...(result?.error?{isError:true}:{})};}catch(error){return {isError:true,content:content({error:{code:error.code??'CONNECTION_REQUEST_FAILED',message:error.code??'Connection request failed'}})};}};
+  const wrap=(fn,tool)=>async args=>{try{const result=await fn(args);return {content:content(result,tool),...(result?.error?{isError:true}:{})};}catch(error){return {isError:true,content:content({error:{code:error.code??'CONNECTION_REQUEST_FAILED',message:error.code??'Connection request failed'}})};}};
   const resolve=async id=>{const device=(await store.list()).find(d=>d.id===id);if(!device)throw Object.assign(Error('Unknown device'),{code:'DEVICE_UNKNOWN'});return device;};
   const call=async args=>{
    const device=await resolve(args.deviceId);if(device.status!=='online')throw Object.assign(Error('Device offline'),{code:'DEVICE_OFFLINE'});
@@ -23,15 +24,16 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
   const id=z.string().uuid(),read={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
   server.registerTool('devices.list',{description:'List your Personal Commands computers and their current online/offline status.',inputSchema:z.strictObject({}),annotations:read},wrap(async()=>({devices:await store.list(),hub:'cloud',protocolVersion:1})));
   server.registerTool('devices.select',{description:'Select a computer by returning its explicit deviceId. Supply that ID on every devices.call. This never changes another chat or redirects original Mac tools.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>({...await resolve(a.deviceId),instruction:'Pass this deviceId on every devices.call.'})));
-  server.registerTool('devices.capabilities',{description:'Read supported tools and argument schemas for a selected computer.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>{const d=await resolve(a.deviceId);return {device:d,tools:catalog.filter(t=>d.capabilities.includes(t.name))};}));
-  server.registerTool('devices.call',{description:'Execute one tool on an explicit computer. Never falls back to another device or retries an uncertain action. Inspect devices.capabilities first.',inputSchema:z.strictObject({deviceId:id,tool:z.string().min(1).max(100),args:z.record(z.string(),z.unknown()).optional()}),annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:true}},async a=>{
+  server.registerTool('devices.capabilities',{description:'Read the selected computer’s current native tool descriptions and argument schemas.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>{const d=await resolve(a.deviceId),native=await store.describe(a.deviceId);return {device:d,tools:native?.length?native:catalog.filter(t=>d.capabilities.includes(t.name))};}));
+  server.registerTool('devices.call',{description:'Execute one tool on an explicit computer. Inspect devices.capabilities first. Use a stable UUID requestId to reconcile a lost response: within 24 hours an identical replay returns the existing receipt and never executes twice. Never falls back to another device.',inputSchema:z.strictObject({deviceId:id,tool:z.string().min(1).max(100),args:z.record(z.string(),z.unknown()).optional(),requestId:id.optional()}),annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:true}},async a=>{
    const r=await wrap(call)(a);r.content.unshift({type:'text',text:JSON.stringify({deviceId:a.deviceId})});return r;
   });
+  server.registerTool('devices.receipt',{description:'Reconcile a command using its deviceId and requestId after a lost connection. Does not execute or replay the command. Receipts are retained for 24 hours.',inputSchema:z.strictObject({deviceId:id,requestId:id}),annotations:read},wrap(a=>store.receipt(a.deviceId,a.requestId,principal)));
   server.registerTool('devices.add',{description:'Create a one-use, five-minute invitation to add a Mac or Windows computer to Personal Commands. Returns the connection bundle for the installer; no per-command approval is introduced.',inputSchema:z.strictObject({label:z.string().min(1).max(80),platform:z.enum(['win32','darwin'])}),annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:false,openWorldHint:true}},wrap(async a=>({...await store.invite(a),url:process.env.PC_PUBLIC_URL,protocolVersion:1})));
   // Preserve the existing Mac plugin contracts while explicit device tools can
   // address every enrolled computer. There is no mutable global default.
   for(const tool of catalog){
-   server.registerTool(tool.name,{description:tool.description+' [Original connection target: Mac.]',inputSchema:z.fromJSONSchema(tool.inputSchema),annotations:tool.annotations},wrap(args=>call({deviceId:defaultDeviceId,tool:tool.name,args})));
+   server.registerTool(tool.name,{description:tool.description+' [Original connection target: Mac.]',inputSchema:z.fromJSONSchema(tool.inputSchema),annotations:tool.annotations},wrap(args=>call({deviceId:defaultDeviceId,tool:tool.name,args}),tool.name));
   }
   return server;
  };

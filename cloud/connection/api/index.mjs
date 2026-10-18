@@ -17,19 +17,20 @@ export default async function handler(req,res){
   store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT});
   const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
   const owner=!!token&&timingSafeEqual(hash(token),hash(process.env.PC_OWNER_TOKEN));
-  if(pathname==='/enroll'&&req.method==='POST')return send(200,await store.enroll(await json(req,65536)));
+  if(pathname==='/enroll'&&req.method==='POST')return send(200,await store.enroll(await json(req,600000)));
   const match=pathname.match(/^\/devices\/([a-f0-9-]{36})\/(poll|result|announce)$/);
   if(match){
    const [,id,action]=match;if(!token)return send(401,{error:{code:'DEVICE_AUTHENTICATION_REQUIRED'}});
    if(action==='poll'&&req.method==='GET')return send(200,{job:await store.poll(id,token,new URL(req.url,'https://connection.invalid').searchParams.get('session'))});
    if(action==='result'&&req.method==='POST')return send(200,await store.complete(id,token,await json(req)));
-   if(action==='announce'&&req.method==='POST')return send(200,await store.announce(id,token,await json(req,65536)));
+   if(action==='announce'&&req.method==='POST')return send(200,await store.announce(id,token,await json(req,600000)));
   }
   if(!owner)return send(401,{error:{code:'CONNECTION_OWNER_REQUIRED'}});
   if(pathname==='/mcp'){
    mcp??=connectionMcpHandler(store,{defaultDeviceId:process.env.PC_DEFAULT_DEVICE_ID,ownerToken:process.env.PC_OWNER_TOKEN});return await mcp(req,res);
   }
   if(pathname==='/admin/devices'&&req.method==='GET')return send(200,{devices:await store.list()});
+  if(pathname==='/admin/receipt'&&req.method==='POST'){const a=await json(req,65536);return send(200,await store.receipt(a.deviceId,a.requestId,createHash('sha256').update(process.env.PC_OWNER_TOKEN).digest('hex')));}
   if(pathname==='/admin/invite'&&req.method==='POST')return send(200,await store.invite(await json(req,65536)));
   if(pathname==='/admin/revoke'&&req.method==='POST')return send(200,await store.revoke((await json(req,65536)).deviceId));
   if(pathname==='/admin/call'&&req.method==='POST')return send(200,await store.call(await json(req,65536)));

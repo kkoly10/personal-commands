@@ -10,7 +10,7 @@ $label.Location = New-Object Drawing.Point(20,20)
 $label.Size = New-Object Drawing.Size(450,90)
 $form.Controls.Add($label)
 $notice = New-Object Windows.Forms.Label
-$notice.Text = 'The Mac must be online and reachable. Screen capture needs an unlocked desktop. Private mode blocks incoming commands.'
+$notice.Text = 'Connects directly to your cloud service. Your Mac can be offline. Desktop control needs an unlocked Windows session. Private mode pauses incoming commands.'
 $notice.Location = New-Object Drawing.Point(20,160)
 $notice.Size = New-Object Drawing.Size(450,60)
 $form.Controls.Add($notice)

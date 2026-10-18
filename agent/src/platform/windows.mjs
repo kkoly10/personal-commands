@@ -19,7 +19,11 @@ export async function windowsHelper(name,input,args=[]){
 }
 export function windowsProviders(config){
   if(process.platform!=='win32')return [];
-  return [{tool:'screen.capture',platform:'win32',execute:async args=>{
+  const actions={'app.list':'app_list','app.open':'open','app.open_path':'open_path','app.quit':'quit','app.diagnose':'diagnose','ui.frontmost':'frontmost','ui.snapshot':'snapshot','ui.focus_app':'focus_app','ui.click_element':'press','ui.focus_element':'focus','ui.set_text':'set_text','ui.type':'type','ui.key':'key','ui.click_coordinates':'click_coordinates','ui.scroll':'scroll','clipboard.read':'clipboard_read','clipboard.write':'clipboard_write'};
+  return [...Object.entries(actions).map(([tool,action])=>({tool,platform:'win32',description:`Windows native ${tool}. App identities are executable names returned by app.list; semantic targets must be unique. Inspect ui.snapshot before acting.`,execute:async args=>{
+    if(tool==='app.open_path')args={...args,path:await assertAllowedPath(args.path,config,{mustExist:true})};
+    return windowsDesktop({...args,action});
+  }})),{tool:'screen.capture',platform:'win32',execute:async args=>{
     const target=await assertAllowedPath(args.path,config,{mustExist:false});
     await fs.mkdir(path.dirname(target),{recursive:true});
     const size=JSON.parse(await windowsHelper('capture',JSON.stringify({path:target})));
@@ -27,4 +31,17 @@ export function windowsProviders(config){
     if(args.returnBase64){if(st.size>config.maxReadBytes)throw new AgentError('Screenshot too large.','FILE_TOO_LARGE');result.data=(await fs.readFile(target)).toString('base64');}
     return result;
   }}];
+}
+
+export async function windowsDesktop(input,{timeoutMs=20000,spawnImpl=spawn}={}){
+ const exe=fileURLToPath(new URL('../../bin/windows/DesktopAgent.exe',import.meta.url));
+ return new Promise((resolve,reject)=>{
+  const child=spawnImpl(exe,[],{windowsHide:true,stdio:['pipe','pipe','pipe']});let out='',ended=false;
+  const finish=(error,result)=>{if(ended)return;ended=true;clearTimeout(timer);error?reject(error):resolve(result);};
+  const timer=setTimeout(()=>{child.kill();finish(new AgentError('Windows action timed out. Inspect the app before retrying.','WINDOWS_ACTION_OUTCOME_UNCERTAIN'));},timeoutMs);
+  child.stdout.on('data',d=>{out+=d;if(Buffer.byteLength(out)>4*1024*1024){child.kill();finish(new AgentError('Windows output exceeded limit.','WINDOWS_OUTPUT_TOO_LARGE'));}});
+  child.stderr.on('data',()=>{});child.on('error',e=>finish(new AgentError('Build the Windows native provider before starting the agent.',e.code==='ENOENT'?'WINDOWS_PROVIDER_NOT_BUILT':'WINDOWS_PROVIDER_START_FAILED')));
+  child.on('close',code=>{try{const value=JSON.parse(out.trim().replace(/^\uFEFF/,''));if(code!==0||value.error)finish(new AgentError('Windows action failed.',value.error?.code??'WINDOWS_NATIVE_FAILED'));else finish(null,value);}catch{finish(new AgentError('Windows provider returned no valid result.','WINDOWS_NATIVE_FAILED'));}});
+  child.stdin.on('error',()=>{});child.stdin.end(JSON.stringify(input));
+ });
 }

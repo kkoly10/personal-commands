@@ -37,6 +37,7 @@ export class AgentRuntime {
       const descriptor=this.registry.get(provider.tool);
       if(!descriptor||typeof provider.execute!=='function')throw new AgentError('Invalid native capability provider.','PLATFORM_PROVIDER_INVALID');
       descriptor.handler=(args,context)=>provider.execute(args,context);this.nativeProviders.add(provider.tool);
+      if(provider.description)descriptor.description=provider.description;
     }
     this.schemas=new Map([...this.registry.values()].map(d=>[d.name,z.fromJSONSchema(d.inputSchema)]));
     this.privacy=new PrivacyState(config,{onChange:s=>{if(s.privateHuman)this.coordinator.invalidateQueued('PRIVATE_HUMAN_ACTIVE',{nonHumanOnly:true});}});

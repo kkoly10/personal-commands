@@ -2,6 +2,7 @@ import {macExecFile} from './mac-exec.mjs';
 import {randomUUID} from 'node:crypto';
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
+import {shellInvocation} from '../platform/contracts.mjs';
 
 function appleQuote(value) {
   return String(value ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
@@ -40,12 +41,13 @@ export function createTerminalTools(config, processManager, {
       const cwd = await normalizeCwd(args.cwd);
       const command = String(args.command ?? '').trim();
       if (!command) throw new AgentError('command is required.', 'INVALID_ARGUMENT');
-      return await processManager.exec({ executable: '/bin/zsh', args: ['-lc', command], cwd, timeoutMs: args.timeoutMs ?? config.processTimeoutMs, ...context });
+      return await processManager.exec({ ...shellInvocation(command,config.platform??process.platform), cwd, timeoutMs: args.timeoutMs ?? config.processTimeoutMs, ...context });
     },
 
     async start(args, context={}) {
       const cwd = await normalizeCwd(args.cwd);
-      return processManager.start({ executable: '/bin/zsh', args: ['-l'], cwd, interactive: true, ...context });
+      const invocation=(config.platform??process.platform)==='win32'?shellInvocation('-', 'win32'):{executable:'/bin/zsh',args:['-l']};
+      return processManager.start({ ...invocation, cwd, interactive: true, ...context });
     },
 
     async read(args) {

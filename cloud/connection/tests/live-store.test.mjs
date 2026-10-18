@@ -40,3 +40,21 @@ test('live: a durable deadline expires queued work without dispatch', {skip:!ena
  await f.a.rpc('submit',{id,deviceId:f.deviceId,tool:'system.info',args:{},principal,deadline:Date.now()-1});
  const receipt=await f.b.rpc('result',{deviceId:f.deviceId,id});assert.equal(receipt.state,'not_started');assert.equal(receipt.result.error.outcome,'not_started');
 });
+test('live: a replayed request returns the durable effect once and rejects changed arguments',{skip:!enabled},async t=>{
+ const f=await fixture(t),id=randomUUID(),body={id,deviceId:f.deviceId,tool:'system.info',args:{},principal,deadline:Date.now()+10000,fingerprint:'fixture-original'};
+ await f.a.rpc('poll',{deviceId:f.deviceId,tokenHash:f.tokenHash,session:'one'});await f.a.rpc('submit',body);
+ assert.equal((await f.b.rpc('submit',body)).existing,true);
+ assert.equal((await f.a.rpc('poll',{deviceId:f.deviceId,tokenHash:f.tokenHash,session:'one'})).id,id);
+ await f.a.complete(f.deviceId,f.token,{id,session:'one',result:{effectCount:1}});
+ assert.equal((await f.b.rpc('submit',body)).existing,true);
+ assert.equal((await f.b.receipt(f.deviceId,id,principal)).result.effectCount,1);
+ assert.equal(await f.a.rpc('poll',{deviceId:f.deviceId,tokenHash:f.tokenHash,session:'one'}),null);
+ await assert.rejects(f.a.rpc('submit',{...body,fingerprint:'changed'}),{code:'DEVICE_REQUEST_ID_CONFLICT'});
+ await assert.rejects(f.a.receipt(f.deviceId,id,'d'.repeat(64)),{code:'DEVICE_REQUEST_OWNER_MISMATCH'});
+});
+test('live: a worker update publishes its real native catalog without re-enrollment',{skip:!enabled},async t=>{
+ const f=await fixture(t),tools=[{name:'system.info',description:'Windows native test',inputSchema:{type:'object',properties:{},additionalProperties:false}}];
+ await f.a.announce(f.deviceId,f.token,{hostname:'fixture-updated',capabilities:['system.info'],tools});
+ assert.deepEqual(await f.b.describe(f.deviceId),tools);assert.equal((await f.b.list()).find(d=>d.id===f.deviceId).hostname,'fixture-updated');
+ assert.throws(()=>f.a.announce(f.deviceId,f.token,{hostname:'fixture',capabilities:[],tools}),{code:'DEVICE_CATALOG_INVALID'});
+});

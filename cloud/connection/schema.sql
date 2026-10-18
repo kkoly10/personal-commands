@@ -23,6 +23,8 @@ create table if not exists pc_connection.requests (
 );
 create index if not exists pc_connection_request_queue on pc_connection.requests(device_id,created_at) where state='queued';
 create index if not exists pc_connection_request_expiry on pc_connection.requests(deadline);
+alter table pc_connection.devices add column if not exists tool_catalog jsonb not null default '[]';
+alter table pc_connection.requests add column if not exists fingerprint text;
 
 -- This narrow RPC has no authority over the rental application. The cloud
 -- service supplies its own existing transport credential, never a project-wide
@@ -53,6 +55,7 @@ begin
     if not found then raise exception 'PAIRING_INVALID_OR_EXPIRED';end if;
     insert into pc_connection.devices(id,label,platform,hostname,capabilities,token_hash)
       values((p_body->>'deviceId')::uuid,inv.label,inv.platform,p_body->>'hostname',p_body->'capabilities',p_body->>'tokenHash');
+    update pc_connection.devices set tool_catalog=coalesce(p_body->'tools','[]') where id=(p_body->>'deviceId')::uuid;
     return jsonb_build_object('deviceId',p_body->>'deviceId');
   elsif p_action='list' then
     select coalesce(jsonb_agg(jsonb_build_object('id',id,'label',label,'platform',platform,'hostname',hostname,
@@ -73,8 +76,10 @@ begin
     update pc_connection.requests set result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REVOKED','outcome',case when state='dispatched' then 'unknown' else 'not_started' end)),state=case when state='dispatched' then 'unknown' else 'not_started' end,args='{}' where device_id=did and state in ('queued','dispatched');
     return jsonb_build_object('id',did,'revoked',true);
   elsif p_action='announce' then
-    update pc_connection.devices set capabilities=p_body->'capabilities',hostname=p_body->>'hostname' where id=did;
+    update pc_connection.devices set capabilities=p_body->'capabilities',hostname=p_body->>'hostname',tool_catalog=coalesce(p_body->'tools',tool_catalog) where id=did;
     return jsonb_build_object('accepted',true);
+  elsif p_action='describe' then
+    return d.tool_catalog;
   elsif p_action='poll' then
     if d.session is not null and d.session<>p_body->>'session' then
       update pc_connection.requests set result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_RECONNECTED','outcome',case when state='dispatched' then 'unknown' else 'not_started' end)),state=case when state='dispatched' then 'unknown' else 'not_started' end,args='{}' where device_id=did and state in ('queued','dispatched');
@@ -85,11 +90,16 @@ begin
     update pc_connection.requests set state='dispatched',session=p_body->>'session' where id=j.id;
     return jsonb_build_object('id',j.id,'tool',j.tool,'args',j.args,'principal',j.principal,'deadline',extract(epoch from j.deadline)*1000);
   elsif p_action='submit' then
+    select * into j from pc_connection.requests where id=(p_body->>'id')::uuid;
+    if found then
+      if j.device_id<>did or j.principal<>p_body->>'principal' or j.fingerprint is distinct from p_body->>'fingerprint' then raise exception 'DEVICE_REQUEST_ID_CONFLICT';end if;
+      return jsonb_build_object('accepted',true,'existing',true);
+    end if;
     if d.last_seen is null or d.last_seen<clock_now-interval '45 seconds' then raise exception 'DEVICE_OFFLINE';end if;
     if not d.capabilities ? (p_body->>'tool') then raise exception 'DEVICE_CAPABILITY_UNAVAILABLE';end if;
     if (select count(*) from pc_connection.requests where device_id=did and state in ('queued','dispatched'))>=8 then raise exception 'DEVICE_BUSY';end if;
-    insert into pc_connection.requests(id,device_id,principal,tool,args,state,deadline)
-      values((p_body->>'id')::uuid,did,p_body->>'principal',p_body->>'tool',p_body->'args','queued',to_timestamp((p_body->>'deadline')::double precision/1000));
+    insert into pc_connection.requests(id,device_id,principal,tool,args,state,deadline,fingerprint)
+      values((p_body->>'id')::uuid,did,p_body->>'principal',p_body->>'tool',p_body->'args','queued',to_timestamp((p_body->>'deadline')::double precision/1000),p_body->>'fingerprint');
     return jsonb_build_object('accepted',true);
   elsif p_action='complete' then
     update pc_connection.requests set state='completed',result=p_body->'result',args='{}'
@@ -99,7 +109,8 @@ begin
   elsif p_action='result' then
     select * into j from pc_connection.requests where id=(p_body->>'id')::uuid and device_id=did;
     if not found then raise exception 'DEVICE_REQUEST_UNKNOWN';end if;
-    return jsonb_build_object('state',j.state,'result',j.result);
+    if p_body ? 'principal' and j.principal<>p_body->>'principal' then raise exception 'DEVICE_REQUEST_OWNER_MISMATCH';end if;
+    return jsonb_build_object('requestId',j.id,'state',j.state,'result',j.result,'deadline',extract(epoch from j.deadline)*1000);
   elsif p_action='ack' then
     update pc_connection.requests set result=null,args='{}' where id=(p_body->>'id')::uuid and device_id=did and state not in ('queued','dispatched');
     return jsonb_build_object('accepted',true);
