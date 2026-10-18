@@ -76,13 +76,19 @@ begin
     update pc_connection.requests set result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REVOKED','outcome',case when state='dispatched' then 'unknown' else 'not_started' end)),state=case when state='dispatched' then 'unknown' else 'not_started' end,args='{}' where device_id=did and state in ('queued','dispatched');
     return jsonb_build_object('id',did,'revoked',true);
   elsif p_action='announce' then
+    if p_body ? 'session' then
+      if d.session is not null and d.session<>p_body->>'session' then
+        update pc_connection.requests set result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_RECONNECTED','outcome',case when state='dispatched' then 'unknown' else 'not_started' end)),state=case when state='dispatched' then 'unknown' else 'not_started' end,args='{}' where device_id=did and state in ('queued','dispatched');
+      end if;
+      update pc_connection.devices set session=p_body->>'session',last_seen=clock_now where id=did;
+    end if;
     update pc_connection.devices set capabilities=p_body->'capabilities',hostname=p_body->>'hostname',tool_catalog=coalesce(p_body->'tools',tool_catalog) where id=did;
     return jsonb_build_object('accepted',true);
   elsif p_action='describe' then
     return d.tool_catalog;
   elsif p_action='poll' then
     if d.session is not null and d.session<>p_body->>'session' then
-      update pc_connection.requests set result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_RECONNECTED','outcome',case when state='dispatched' then 'unknown' else 'not_started' end)),state=case when state='dispatched' then 'unknown' else 'not_started' end,args='{}' where device_id=did and state in ('queued','dispatched');
+      raise exception 'DEVICE_SESSION_SUPERSEDED';
     end if;
     update pc_connection.devices set session=p_body->>'session',last_seen=clock_now where id=did;
     select * into j from pc_connection.requests where device_id=did and state='queued' and deadline>clock_now order by created_at for update skip locked limit 1;

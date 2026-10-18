@@ -43,7 +43,7 @@ if(action==='enroll'){
  const enrollment=await hubRequest({url,token:'pairing'},'/enroll',{body:{...invitation,platform:process.platform,hostname:os.hostname(),capabilities,tools}});
  await writeConnection({url,...enrollment});console.log(JSON.stringify({enrolled:true,deviceId:enrollment.deviceId,capabilities:capabilities.length}));await runtime.close?.();
 }else if(action==='run'){
- const connection=await readSecret('device');await hubRequest(connection,`/devices/${connection.deviceId}/announce`,{body:{hostname:os.hostname(),capabilities,tools}});
- const worker=new DeviceWorker({config:connection,runtime,stateDir:dir});for(const signal of ['SIGTERM','SIGINT'])process.on(signal,async()=>{worker.stop();await runtime.close?.();process.exit(0);});
+ const connection=await readSecret('device');const worker=new DeviceWorker({config:connection,runtime,stateDir:dir});await hubRequest(connection,`/devices/${connection.deviceId}/announce`,{body:{hostname:os.hostname(),capabilities,tools,session:worker.session}});
+ for(const signal of ['SIGTERM','SIGINT'])process.on(signal,async()=>{worker.stop();await runtime.close?.();process.exit(0);});
  try{await worker.run();}finally{await runtime.close?.();}
 }else throw Error('Use cloud-device.mjs enroll [url] or run');

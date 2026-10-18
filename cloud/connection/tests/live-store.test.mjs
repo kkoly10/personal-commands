@@ -28,7 +28,9 @@ test('live: reconnect preserves uncertain outcome instead of redelivering', {ski
  const f=await fixture(t),id=randomUUID();await f.a.rpc('poll',{deviceId:f.deviceId,tokenHash:f.tokenHash,session:'old'});
  await f.a.rpc('submit',{id,deviceId:f.deviceId,tool:'system.info',args:{},principal,deadline:Date.now()+10000});
  await f.a.rpc('poll',{deviceId:f.deviceId,tokenHash:f.tokenHash,session:'old'});
+ await f.b.announce(f.deviceId,f.token,{hostname:'fixture',capabilities:['system.info'],session:'new'});
  assert.equal(await f.b.rpc('poll',{deviceId:f.deviceId,tokenHash:f.tokenHash,session:'new'}),null);
+ await assert.rejects(f.a.rpc('poll',{deviceId:f.deviceId,tokenHash:f.tokenHash,session:'old'}),{code:'DEVICE_SESSION_SUPERSEDED'});
  const receipt=await f.b.rpc('result',{deviceId:f.deviceId,id});assert.equal(receipt.state,'unknown');assert.equal(receipt.result.error.outcome,'unknown');
 });
 test('live: wrong credentials and revocation do not acquire work', {skip:!enabled},async t=>{

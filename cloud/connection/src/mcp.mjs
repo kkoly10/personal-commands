@@ -17,8 +17,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
   const wrap=(fn,tool)=>async args=>{try{const result=await fn(args);return {content:content(result,tool),...(result?.error?{isError:true}:{})};}catch(error){return {isError:true,content:content({error:{code:error.code??'CONNECTION_REQUEST_FAILED',message:error.code??'Connection request failed'}})};}};
   const resolve=async id=>{const device=(await store.list()).find(d=>d.id===id);if(!device)throw Object.assign(Error('Unknown device'),{code:'DEVICE_UNKNOWN'});return device;};
   const call=async args=>{
-   const device=await resolve(args.deviceId);if(device.status!=='online')throw Object.assign(Error('Device offline'),{code:'DEVICE_OFFLINE'});
-   if(!device.capabilities.includes(args.tool))throw Object.assign(Error('Unavailable capability'),{code:'DEVICE_CAPABILITY_UNAVAILABLE'});
+   await resolve(args.deviceId);
    return store.call({...args,args:args.args??{},principal});
   };
   const id=z.string().uuid(),read={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
