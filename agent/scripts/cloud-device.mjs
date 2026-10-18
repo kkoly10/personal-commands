@@ -31,7 +31,7 @@ if(mac){
  }};
 }else{
  process.env.AGENT_STATE_DIR=path.join(dir,'runtime');process.env.ACCESS_SCOPE='home';process.env.AGENT_MODE='developer';process.env.ENABLE_SCREEN_CAPTURE='true';process.env.MAX_READ_BYTES='2097152';
- const config=await loadConfig();config.protectedRoots.push(dir,fileURLToPath(new URL('../',import.meta.url)));runtime=await new AgentRuntime(config,{capabilityProviders:windowsProviders(config)}).init();capabilities=runtime.listTools().filter(t=>t.availability.supported).map(t=>t.name);
+ const config=await loadConfig();config.protectedRoots.push(dir,fileURLToPath(new URL('../',import.meta.url)));runtime=new AgentRuntime(config,{capabilityProviders:windowsProviders(config)});if(process.argv[2]==='run')await runtime.init();capabilities=runtime.listTools().filter(t=>t.availability.supported).map(t=>t.name);
 }
 const action=process.argv[2];
 if(action==='enroll'){
