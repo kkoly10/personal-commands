@@ -25,7 +25,7 @@ We are researching **Outcome-First Computing**: the main user-facing object may 
 
 Personal Commands began as a way to complete demanding full-stack development work, but that is a **test branch**, not the product boundary. The research root is any supported, authorized *digital outcome* for which a person would otherwise need to coordinate software, monitor work, recover errors or verify results.
 
-[The tree model and proposed 1,000-scenario research program](UNIVERSAL_TREE_AND_1000_SCENARIO_RESEARCH.md) specify ten outcome branches, 200 distinct task archetypes, five meaningful variations each, and separate difficulty/safety/coverage measures. This is **a research plan, not 1,000 completed tests, product capabilities, or a new engineering milestone**. The 12-order example remains a disposable test fixture, not the target audience. Product-market fit and the initial buyer segment remain unknown.
+[The tree model and proposed 1,000-scenario research program](UNIVERSAL_TREE_AND_1000_SCENARIO_RESEARCH.md) specify ten outcome branches, 200 distinct task archetypes, five meaningful variations each, and separate difficulty/safety/coverage measures. The **200 curated task archetypes and 1,000 generated scenario specifications now exist** in this research branch; they are **not 1,000 completed Personal Commands tests, product capabilities, or an engineering milestone**. An initial standalone fixture lab exercised 10 distinct tasks under five variations each, but the deployed Personal Commands agent was not scored. The 12-order example remains a disposable test fixture, not the target audience. Product-market fit and the initial buyer segment remain unknown.
 
 ## Governance and non-interference
 
@@ -56,6 +56,10 @@ The last question cannot be settled without real customer evidence; that evidenc
 | [JOBS_METHODS_AND_MISTAKES.md](JOBS_METHODS_AND_MISTAKES.md) | Historically sourced methods, failures, correction and adversarial product lessons | Research lens, not historical formula |
 | [CORE_QUESTION_AND_ENGINE_NEUTRALITY.md](CORE_QUESTION_AND_ENGINE_NEUTRALITY.md) | One simple question and D/A/H implementation hypotheses with a fair test | Research only; engine choice undecided |
 | [UNIVERSAL_TREE_AND_1000_SCENARIO_RESEARCH.md](UNIVERSAL_TREE_AND_1000_SCENARIO_RESEARCH.md) | Human-outcome tree, broad scope, 1,000-case benchmark plan | Independent scope hypothesis; no implementation authority |
+| [BENCHMARK_BASELINE_1000_2026-10-17.md](BENCHMARK_BASELINE_1000_2026-10-17.md) | Initial benchmark results, 1,000 scenario specifications, 50 lab checks, capability reuse and failure modes | Research-only evidence, not agent benchmark success |
+| [scenarios/generated/scenario_matrix_1000.jsonl](scenarios/generated/scenario_matrix_1000.jsonl) | Machine-readable manifest of 1,000 generated scenario specifications | All status DESIGN_NOT_RUN; not achieved outcomes |
+| [scenarios/build_tree_matrix.mjs](scenarios/build_tree_matrix.mjs) | Reproducible generator and 50 mock-oracle sanity cases | Standalone research tool |
+| [scenarios/lab_10_branch.mjs](scenarios/lab_10_branch.mjs) | Ten-branch local standalone fixture harness | Not native app or agent test |
 | [OUTCOME_FIRST_EXPERIENCE.md](OUTCOME_FIRST_EXPERIENCE.md) | User experience concept, example outcome cards, failure/permission behavior | Concept, not product spec |
 | [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) | Pre-registered comparison and rejection criteria, no-human simulation plan | Protocol proposal |
 | [HYPOTHESIS_REGISTER.json](HYPOTHESIS_REGISTER.json) | Concepts, competitors, evidence status, falsification tests | Hypothesis inventory |
