@@ -28,7 +28,7 @@ export function createClientHttpHandler(runtime){
    }
    if(pathname==='/personal/status'&&req.method==='GET'){
     if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});
-    return send(200,{identity:entry.client.identity,privacy:runtime.privacy.refresh(),health:await entry.client.call('system.health',{})});
+    return send(200,{identity:entry.client.identity,privacy:{...runtime.privacy.refresh(),privateHuman:runtime.privacy.snapshot().privateHuman||runtime.remoteSessions.privateHumanActive()},health:await entry.client.call('system.health',{})});
    }
    if(pathname==='/personal/workflow'&&req.method==='POST'){
     if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});
