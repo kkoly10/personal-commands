@@ -31,6 +31,8 @@ We are researching **Outcome-First Computing**: the main user-facing object may 
 - [Readable first 50 complete requests](complete-requests/HUMAN_INTENTION_GOLD_50.md)
 - [Gold 50 structured cases, part one](complete-requests/gold_50_part_01.json) · [part two](complete-requests/gold_50_part_02.json)
 - [Static completeness checker](complete-requests/validate_gold_50.mjs)
+- [Adversarial audit of V2: five imprecise criteria fixed, agent proof still absent](complete-requests/ADVERSARIAL_AUDIT_V2.md)
+- [Ten full-request controlled pilot candidates](complete-requests/TECHNICAL_PILOT_10.md)
 
 The **50 complete-request cases are DESIGNED, NOT EXECUTED** against the agent. V2's eventual 1,000-case corpus of **1,000 distinct complete user intentions** is a research target, NOT an accomplished score, approved roadmap gate, or new engineering task. The old v0.1 matrix remains available as historical capability-scoping work.
 
