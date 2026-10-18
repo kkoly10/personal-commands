@@ -21,6 +21,12 @@ We are researching **Outcome-First Computing**: the main user-facing object may 
 - [Jobs' methods, failures and their research implications](JOBS_METHODS_AND_MISTAKES.md)
 - [Core question and AI-vs-deterministic-vs-hybrid comparison](CORE_QUESTION_AND_ENGINE_NEUTRALITY.md)
 
+## Universal human outcomes — scope hypothesis (not business-only)
+
+Personal Commands began as a way to complete demanding full-stack development work, but that is a **test branch**, not the product boundary. The research root is any supported, authorized *digital outcome* for which a person would otherwise need to coordinate software, monitor work, recover errors or verify results.
+
+[The tree model and proposed 1,000-scenario research program](UNIVERSAL_TREE_AND_1000_SCENARIO_RESEARCH.md) specify ten outcome branches, 200 distinct task archetypes, five meaningful variations each, and separate difficulty/safety/coverage measures. This is **a research plan, not 1,000 completed tests, product capabilities, or a new engineering milestone**. The 12-order example remains a disposable test fixture, not the target audience. Product-market fit and the initial buyer segment remain unknown.
+
 ## Governance and non-interference
 
 1. **The current Personal Commands roadmap, implementation, security policy, owner instructions, live validation, and other agents' assigned work take precedence over everything in this directory.**
@@ -49,6 +55,7 @@ The last question cannot be settled without real customer evidence; that evidenc
 | [CHARTER.md](CHARTER.md) | Scope, decision rights, psychological design lens, commercialization hypotheses | Research only |
 | [JOBS_METHODS_AND_MISTAKES.md](JOBS_METHODS_AND_MISTAKES.md) | Historically sourced methods, failures, correction and adversarial product lessons | Research lens, not historical formula |
 | [CORE_QUESTION_AND_ENGINE_NEUTRALITY.md](CORE_QUESTION_AND_ENGINE_NEUTRALITY.md) | One simple question and D/A/H implementation hypotheses with a fair test | Research only; engine choice undecided |
+| [UNIVERSAL_TREE_AND_1000_SCENARIO_RESEARCH.md](UNIVERSAL_TREE_AND_1000_SCENARIO_RESEARCH.md) | Human-outcome tree, broad scope, 1,000-case benchmark plan | Independent scope hypothesis; no implementation authority |
 | [OUTCOME_FIRST_EXPERIENCE.md](OUTCOME_FIRST_EXPERIENCE.md) | User experience concept, example outcome cards, failure/permission behavior | Concept, not product spec |
 | [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) | Pre-registered comparison and rejection criteria, no-human simulation plan | Protocol proposal |
 | [HYPOTHESIS_REGISTER.json](HYPOTHESIS_REGISTER.json) | Concepts, competitors, evidence status, falsification tests | Hypothesis inventory |
