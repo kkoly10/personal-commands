@@ -1,6 +1,14 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-10-17",
+  "latestReviewMaintenance": {
+    "report": "docs/REVIEW-FIXES-2026-10-17.md",
+    "scope": "Native configured loopback endpoint and portable HTTP probe gate",
+    "sourceTests": 526,
+    "nativeStopTransactions": 17,
+    "gateClosure": false,
+    "G2Resumed": false
+  },
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",

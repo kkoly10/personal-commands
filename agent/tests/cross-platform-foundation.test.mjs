@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import http from 'node:http';
 import {executableIdentity,pathIsWithin,capabilityAvailability,shellInvocation} from '../src/platform/contracts.mjs';
 import {createActionManifest} from '../src/authorization/action-manifest.mjs';
 import {evaluateAction} from '../src/authorization/decision-engine.mjs';
@@ -43,6 +44,30 @@ test('shell provider selects platform command without pretending Mac tools work 
  assert.equal(capabilityAvailability('credential.fill_keychain','win32').supported,false);
  assert.equal(capabilityAvailability('facetime.start_call','win32').reasonCode,'PLATFORM_FEATURE_UNAVAILABLE');
  assert.equal(capabilityAvailability('filesystem.read','win32').verification,'REQUIRES_NATIVE_PLATFORM_ACCEPTANCE');
+});
+
+for(const platform of ['darwin','win32','linux'])test(`local HTTP probe reaches its portable runtime handler on ${platform}`,async t=>{
+ const server=http.createServer((req,res)=>{
+  res.writeHead(200,{'content-type':'application/json'});
+  res.end(JSON.stringify({path:req.url,method:req.method,cookie:req.headers.cookie??null,authorization:req.headers.authorization??null}));
+ });
+ await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+ t.after(()=>new Promise(resolve=>server.close(resolve)));
+ const c=await tempConfig({platform});
+ const r=await new AgentRuntime(c).init();
+ t.after(async()=>{await r.close();await fs.rm(c.__root,{recursive:true,force:true});});
+ assert.equal(capabilityAvailability('dev.http_probe',platform).supported,true);
+ if(platform!=='darwin'){
+  assert.equal(capabilityAvailability('dev.http_probe',platform).provider,'shared');
+  for(const tool of ['dev.install','dev.unknown','ui.snapshot','filesystem.trash'])assert.equal(capabilityAvailability(tool,platform).supported,false,tool);
+ }
+ const base='http://127.0.0.1:'+server.address().port;
+ const result=await r.call('dev.http_probe',{url:base+'/api/fixture'});
+ assert.equal(result.status,200);
+ assert.deepEqual(JSON.parse(result.text),{path:'/api/fixture',method:'GET',cookie:null,authorization:null});
+ for(const url of ['https://example.invalid/',base+'/?token=fixture',base.replace('127.0.0.1','user:fixture@127.0.0.1')]){
+  await assert.rejects(r.call('dev.http_probe',{url}),e=>e.code==='LOCAL_HTTP_TARGET_DENIED');
+ }
 });
 
 test('all outbound recipients count and explicit standing block precedes read allow',()=>{

@@ -24,6 +24,6 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run roadmap:check
       - name: Shared filesystem, process, policy, protocol and receipt tests
-        run: node --test tests/platform-core-smoke.test.mjs tests/cross-platform-foundation.test.mjs tests/idempotency.test.mjs tests/authorization-profiles.test.mjs tests/scoped-approvals.test.mjs tests/owner-target-repair.test.mjs
+        run: node --import ./tests/isolate-state-env.mjs --test tests/platform-core-smoke.test.mjs tests/cross-platform-foundation.test.mjs tests/local-http-reliability.test.mjs tests/idempotency.test.mjs tests/authorization-profiles.test.mjs tests/scoped-approvals.test.mjs tests/owner-target-repair.test.mjs
       - name: Scope of this job
         run: Write-Output 'Native Windows UI, screen capture, Windows Hello, credential storage, UAC/secure desktop, process-tree Job Objects and installer/reboot acceptance are NOT covered by this job.'
