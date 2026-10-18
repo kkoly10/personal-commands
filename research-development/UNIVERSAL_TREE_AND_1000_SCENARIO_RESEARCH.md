@@ -1,5 +1,7 @@
 # The Personal Commands Tree: universal-scope hypothesis and 1,000-scenario evidence program
 
+> **HISTORICAL V0.1 SCOPE INVENTORY — NOT THE PRIMARY WHOLE-REQUEST BENCHMARK.** After the owner identified primitive-task inflation, [Complete Human Intention Benchmark V2](COMPLETE_HUMAN_INTENTION_BENCHMARK_V2.md) supersedes the *primary success unit*: one entire, independently verified human outcome. This older 200 × 5 inventory remains unchanged for component coverage and reproducibility; **it does not count as 1,000 complete requests**. The first 50 whole requests are now independently documented, but **not agent-executed**.
+
 > **RESEARCH & DEVELOPMENT — INDEPENDENT COMMERCIAL-VIABILITY DISCOVERY**  
 > **NON-AUTHORITATIVE • NOT A ROADMAP CHANGE • NOT AN IMPLEMENTATION MANDATE • NOT A COMMERCIAL CLAIM**  
 > Prepared 2026-10-17. No external human participants under current constraints. Preserve G2/G3/G5 ownership and production systems.
