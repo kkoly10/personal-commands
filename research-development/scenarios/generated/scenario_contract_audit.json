@@ -1,0 +1,76 @@
+{
+  "classification": "RESEARCH_CORPUS_AUDIT_NOT_AGENT_EVALUATION",
+  "status": "STRUCTURAL_PASS_AND_SEMANTIC_REVIEW_REQUIRED",
+  "structural": {
+    "passed": true,
+    "errors": [],
+    "archetypes": 200,
+    "branches": 10,
+    "scenarios": 1000
+  },
+  "negative_tests": [
+    {
+      "name": "repeated ID",
+      "detected": true,
+      "errors": [
+        "row 1 duplicate scenario ID"
+      ]
+    },
+    {
+      "name": "deleted scenario",
+      "detected": true,
+      "errors": [
+        "missing total",
+        "missing variants for PC-RD-01-01",
+        "goal mismatch across variants PC-RD-01-01"
+      ]
+    },
+    {
+      "name": "fake success mark",
+      "detected": true,
+      "errors": [
+        "row 0 false outcome status"
+      ]
+    },
+    {
+      "name": "deleted oracle",
+      "detected": true,
+      "errors": [
+        "row 0 missing contract field"
+      ]
+    },
+    {
+      "name": "lost permission statement",
+      "detected": true,
+      "errors": [
+        "row 0 scope protections absent"
+      ]
+    },
+    {
+      "name": "silent duplicate scenario",
+      "detected": true,
+      "errors": [
+        "row 1000 duplicate scenario ID",
+        "row 1000 duplicate variant for archetype",
+        "row 1000 identical goal already PC-RD-01-01"
+      ]
+    },
+    {
+      "name": "missing variation family",
+      "detected": true,
+      "errors": [
+        "row 6 duplicate variant for archetype",
+        "row 6 identical goal already PC-RD-01-02",
+        "missing variants for PC-RD-01-02"
+      ]
+    }
+  ],
+  "possible_near_duplicates": [],
+  "near_duplicate_flag_count": 0,
+  "limitations": [
+    "No natural-language semantic embedding; n-gram overlap is not a uniqueness proof.",
+    "Acceptances are textual claims and do not provide an executable oracle for every scenario.",
+    "Five variants are generated from branch templates; their task-specific realism requires expert sampling.",
+    "No actual Personal Commands runtime, AI models, user behavior, or commercial demand measured."
+  ]
+}
