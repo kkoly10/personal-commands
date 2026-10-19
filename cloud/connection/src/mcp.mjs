@@ -40,9 +40,12 @@ async function refreshConnectionMetadata(store,defaultDeviceId,args){
 export function content(value,tool){
  if(tool==='filesystem.read'&&value?.encoding==='utf8'&&typeof value.content==='string'){const {content:text,...rest}=value;value={...rest,text};}
  if(/^(task\.|workflow\.)/.test(tool??'')&&Array.isArray(value?.results))value={...value,results:value.results.map(item=>{if(item?.encoding==='utf8'&&typeof item.content==='string'){const {content:text,...rest}=item;return {...rest,text};}return item;})};
+ // Binary file/tool data is not necessarily an image. Removing every `data`
+ // field discarded base64 file reads before any client could receive them.
+ const image=tool==='screen.capture'&&typeof value?.data==='string'&&value.data.length>0&&['image/png','image/jpeg','image/webp','image/gif'].includes(value.mimeType);
  const {data,...metadata}=value??{};
- const blocks=[{type:'text',text:JSON.stringify(data?{...metadata,imageDataReturnedSeparately:true}:value??null)}];
- if(data&&value.mimeType?.startsWith('image/'))blocks.push({type:'image',data,mimeType:value.mimeType});return blocks;
+ const blocks=[{type:'text',text:JSON.stringify(image?{...metadata,imageDataReturnedSeparately:true}:value??null)}];
+ if(image)blocks.push({type:'image',data,mimeType:value.mimeType});return blocks;
 }
 export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
  const principal=createHash('sha256').update(ownerToken).digest('hex');
@@ -59,7 +62,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
   server.registerTool('devices.select',{description:'Select a computer by returning its explicit deviceId. Supply that ID on every devices.call. This never changes another chat or redirects original Mac tools.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>({...await resolve(a.deviceId),instruction:'Pass this deviceId on every devices.call.'})));
   server.registerTool('devices.capabilities',{description:'Read the selected computer’s current native tool descriptions and argument schemas.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>{const d=await resolve(a.deviceId),native=await store.describe(a.deviceId);return {device:d,tools:native?.length?native:catalog.filter(t=>d.capabilities.includes(t.name))};}));
   server.registerTool('devices.call',{description:'Execute one tool on an explicit computer. Inspect devices.capabilities first. Use a stable UUID requestId to reconcile a lost response: within 24 hours an identical replay returns the existing receipt and never executes twice. Never falls back to another device.',inputSchema:z.strictObject({deviceId:id,tool:z.string().min(1).max(100),args:z.record(z.string(),z.unknown()).optional(),requestId:id.optional()}),annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:true}},async a=>{
-   const r=await wrap(call)(a);r.content.unshift({type:'text',text:JSON.stringify({deviceId:a.deviceId})});return r;
+   const r=await wrap(call,a.tool)(a);r.content.unshift({type:'text',text:JSON.stringify({deviceId:a.deviceId})});return r;
   });
   server.registerTool('devices.receipt',{description:'Reconcile a command using its deviceId and requestId after a lost connection or a pending response. A queued/dispatched state means work is still pending; completed contains its result. Does not execute or replay the command. Receipts are retained for 24 hours.',inputSchema:z.strictObject({deviceId:id,requestId:id}),annotations:read},wrap(a=>store.receipt(a.deviceId,a.requestId,principal)));
   server.registerTool('devices.add',{description:'Create a one-use, 24-hour invitation to add a computer. Open setupUrl on that computer. Windows setup installs and reconnects automatically without per-command approvals.',inputSchema:z.strictObject({label:z.string().min(1).max(80),platform:z.enum(['win32','darwin'])}),annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:false,openWorldHint:true}},wrap(async a=>{const invitation=await store.invite(a),url=process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',bundle={...invitation,url,platform:a.platform,protocolVersion:1};return {...bundle,setupUrl:url+'/setup.html#'+Buffer.from(JSON.stringify(bundle)).toString('base64url')};}));

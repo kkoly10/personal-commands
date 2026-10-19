@@ -395,6 +395,25 @@
       "acceptance": "Existing ChatGPT capability tool refreshes current hub metadata with partial-failure reporting and no computer dispatch; no claim of a ChatGPT tool-registry reload; explicit platform limitation.",
       "report": "docs/CONNECTION-REFRESH-2026-10-18.md",
       "latestEvidence": "docs/evidence/2026-10-18/connection-refresh-installed.json"
+    },
+    {
+      "id": "SCOPE-022",
+      "title": "Desktop control root-cause audit and system-dialog cancellation",
+      "origin": "Owner requested investigation and fixes after Installer Cancel failure, 2026-10-19 UTC",
+      "reason": "Repair system-dialog targeting and truthful control diagnostics; audit transport, screenshot and native execution limits without root or new approval features.",
+      "workstreams": [
+        "DIAG-01",
+        "REMOTE-01",
+        "REMOTE-02",
+        "CONN-01",
+        "QA-02",
+        "BASE-01",
+        "EXP-01"
+      ],
+      "displaces": [],
+      "status": "IN_PROGRESS_SERIAL_REVIEW_AND_NATIVE_ACCEPTANCE",
+      "acceptance": "Failing regressions before fixes; independent post-fix attacks; actual connected Windows routing, correctly preserved image/binary results, exact-system-dialog cancellation or truthful OS handoff, baseline-preserving rollout and rollback.",
+      "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
     }
   ]
 }

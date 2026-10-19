@@ -288,7 +288,11 @@
         "docs/evidence/2026-10-16/simple-control-installed-verified.json"
       ],
       "closureEvidence": [],
-      "brandFoundation": "brand/tokens/brand.tokens.json"
+      "brandFoundation": "brand/tokens/brand.tokens.json",
+      "desktopControlAudit20261019": {
+        "status": "IN_PROGRESS_NOT_YET_INSTALLED",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+      }
     },
     {
       "id": "GOV-01",
@@ -384,6 +388,10 @@
         "status": "IN_PROGRESS",
         "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
         "ownerConstraint": "No new approval gates or security-product features"
+      },
+      "desktopControlAudit20261019": {
+        "status": "IN_PROGRESS_NOT_YET_INSTALLED",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
       }
     },
     {
@@ -2296,6 +2304,10 @@
         "status": "IN_PROGRESS",
         "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
         "ownerConstraint": "No new approval gates or security-product features"
+      },
+      "desktopControlAudit20261019": {
+        "status": "IN_PROGRESS_NOT_YET_INSTALLED",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
       }
     },
     {
@@ -2322,7 +2334,11 @@
         "C6",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "desktopControlAudit20261019": {
+        "status": "IN_PROGRESS_NOT_YET_INSTALLED",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+      }
     },
     {
       "id": "REMOTE-03",
@@ -2707,7 +2723,11 @@
       ],
       "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
       "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
-      "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings"
+      "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
+      "desktopControlAudit20261019": {
+        "status": "IN_PROGRESS_NOT_YET_INSTALLED",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+      }
     },
     {
       "id": "QA-01",
@@ -3099,6 +3119,10 @@
         "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
         "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
         "parentG2": "OPEN"
+      },
+      "desktopControlAudit20261019": {
+        "status": "IN_PROGRESS_NOT_YET_INSTALLED",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
       }
     },
     {

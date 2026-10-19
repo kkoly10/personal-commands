@@ -17,6 +17,7 @@ import {publicOutput,redactText} from './output-boundary.mjs';
 import {RoutineStore} from './workflows/routine-store.mjs';
 import {assertAllowedPath} from './path-policy.mjs';
 import {capabilityAvailability,assertPlatformCapability} from './platform/contracts.mjs';
+import {desktopControlLimits} from './desktop-control-limits.mjs';
 import {LocalConsentAuthority} from './authorization/local-consent.mjs';
 import {effectiveAuthorizationConfig} from './authorization/effective-config.mjs';
 import {ProfilePolicyGate} from './authorization/policy-gate.mjs';
@@ -254,7 +255,7 @@ export class AgentRuntime {
       await fence();ok=true;
       if(['system.health','policy.status'].includes(toolName)){
         const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowUnsignedApps','allowCatastrophic'].map(key=>[key,effective[key]])):{};
-        return {...result,...flags,mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',authorizationBasis:this.config.controlBasis??'legacy_configuration',release:this.config.release??null,processId:process.pid};
+        return {...result,...flags,controlLimits:desktopControlLimits(effective),mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',authorizationBasis:this.config.controlBasis??'legacy_configuration',release:this.config.release??null,processId:process.pid};
       }
       return result;
     }catch(e){

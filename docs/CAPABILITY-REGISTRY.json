@@ -821,6 +821,24 @@
         "MULTI-01"
       ],
       "availability": "Cloud connection service; client discovery must be refreshed after upstream migration."
+    },
+    {
+      "name": "ui.system_dialogs",
+      "workstreams": [
+        "DIAG-01",
+        "REMOTE-02",
+        "QA-02"
+      ],
+      "deployment": "SOURCE_AND_ISOLATED_MAC_NATIVE_ACCEPTANCE_INSTALL_PENDING"
+    },
+    {
+      "name": "ui.cancel_system_dialog",
+      "workstreams": [
+        "DIAG-01",
+        "REMOTE-02",
+        "QA-02"
+      ],
+      "deployment": "SOURCE_AND_ISOLATED_MAC_NATIVE_ACCEPTANCE_INSTALL_PENDING"
     }
   ],
   "deterministicWorkflows": [

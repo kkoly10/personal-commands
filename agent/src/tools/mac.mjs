@@ -6,6 +6,7 @@ import { nativeUI } from '../native-ui.mjs';
 import {macExecFile as execFile} from './mac-exec.mjs';
 import {CONTROL_APP_NAME,isPersonalControlAppName,installedControlBundle,exactControlLaunchPath} from '../authorization/control-app-launch.mjs';
 import {diagnoseApplication,assertRecoverableApplication} from '../app-process-diagnostics.mjs';
+import {captureImageResult} from './screen-preview.mjs';
 
 function appleQuote(value) {
   return String(value ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
@@ -52,13 +53,7 @@ export function createMacTools(config) {
     const target = await assertAllowedPath(args.path, config, { mustExist: false });
     await fs.mkdir(path.dirname(target), { recursive: true });
     await execFile('/usr/sbin/screencapture', ['-x', '-t', 'png', target], { timeoutMs: 20000 });
-    const st = await fs.stat(target);
-    const result = { path: target, bytes: st.size, mimeType: 'image/png' };
-    if (args.returnBase64) {
-      if (st.size > config.maxReadBytes) throw new AgentError('Screenshot exceeds MAX_READ_BYTES for base64 return.', 'FILE_TOO_LARGE');
-      result.data = (await fs.readFile(target)).toString('base64');
-    }
-    return result;
+    return captureImageResult(target,{returnBase64:args.returnBase64===true,maxReadBytes:config.maxReadBytes,run:execFile});
   }
 
   async function snapshot(args) {
