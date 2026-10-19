@@ -3592,17 +3592,25 @@
     "macBoundHealth": "DEVICE_OFFLINE",
     "macSourceStartupRepairPushed": true,
     "macInstalledStartupRepairVerified": false,
-    "macPhysicalSleepWakeAcceptance": "OPEN"
+    "macPhysicalSleepWakeAcceptance": "OPEN",
+    "latestCloudHealth": {
+      "observedAt": "2026-10-19T02:32:11.123Z",
+      "windows": "PASS",
+      "mac": "PASS",
+      "macSource": "dfb6ae243866c557463dc23faceac3c0e2b95d40",
+      "macInstalledStartupRepairVerified": false,
+      "physicalMacSleepWake": "OPEN"
+    }
   },
   "windowsParityContinuation": {
     "scope": "SCOPE-019",
-    "status": "IN_PROGRESS_CORE_CANDIDATE_VERIFIED_NATIVE_SIGNING_AND_COMMUNICATIONS_OPEN",
+    "status": "INSTALLED_RUNTIME_SLICE_VERIFIED_NATIVE_SIGNING_AND_COMMUNICATIONS_OPEN",
     "report": "docs/WINDOWS-PARITY-2026-10-18.md",
-    "evidence": "docs/evidence/2026-10-18/windows-parity-source-checkpoint.json",
+    "evidence": "docs/evidence/2026-10-18/windows-parity-installed-runtime.json",
     "focusedTests": {
-      "pass": 48,
+      "pass": 137,
       "fail": 0,
-      "skipped": 0,
+      "skipped": 6,
       "cancelled": 0
     },
     "wholeWindowsSuite": "INTERRUPTED_NOT_GREEN_430_PASS_103_FAIL_REPORTED",
@@ -3610,8 +3618,15 @@
     "signingIdentityAvailable": false,
     "mailProvider": "UNSELECTED_NEW_OUTLOOK_INSTALLED_NO_CLASSIC_PROFILE",
     "phonePairing": "UNVERIFIED",
-    "installedWindowsCapabilities": 87,
+    "installedWindowsCapabilities": 94,
     "commercialCertification": false,
-    "completeParity": false
+    "completeParity": false,
+    "installedSource": "3ddbaac5ea3270aeaa142655ef853da4af8b786f",
+    "automaticWorkerRestartVerified": true,
+    "taskReplayAfterRestartVerified": true,
+    "savedRoutineOwnerAfterRestartVerified": true,
+    "fullNativeAcceptance": false,
+    "chatBindingsRefreshed": false,
+    "ci": "NOT_STARTED_ACCOUNT_BILLING_LIMIT"
   }
 }

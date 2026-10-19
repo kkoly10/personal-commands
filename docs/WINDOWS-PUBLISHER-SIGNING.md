@@ -2,6 +2,8 @@
 
 The existing PC runs the installed native executors but blocks the new utility/fixture binaries with Application Control error 4551. Code Integrity events 3033/3077 identify a signing-policy rejection. This is an existing operating-system requirement, not a new Personal Commands approval flow. The owner has no existing signing certificate or Azure Artifact Signing account. No subscription was created and no fee was incurred.
 
+[Microsoft currently lists Basic at $9.99/month for 5,000 signatures](https://azure.microsoft.com/en-us/products/artifact-signing). [Billing starts when an account is created and the SKU charge is not prorated](https://azure.microsoft.com/en-us/pricing/details/artifact-signing/). Choose **Public Trust** for public distribution and this PC's App Control scenario; [test and private trust profiles are not publicly trusted](https://learn.microsoft.com/en-us/azure/artifact-signing/concept-trust-models). Signing does not by itself prove SmartScreen reputation or this PC's physical acceptance.
+
 ## Prepared release path
 
 1. Obtain a publisher signing identity trusted by this PC. [Azure Artifact Signing](https://learn.microsoft.com/en-us/azure/artifact-signing/overview) requires an Azure account and publisher identity validation; an account cannot be represented by a synthetic local certificate. A suitable installed public-trust Windows code-signing certificate with private key is an alternative.

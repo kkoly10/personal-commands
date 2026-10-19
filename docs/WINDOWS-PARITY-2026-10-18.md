@@ -47,11 +47,29 @@ It also found and repaired real shared-runtime defects on Windows:
 | Shutdown could release device authority before child processes ended | CODE_DEFECT / high / JOBS-01 | Child work could still own files after runtime.close. Await tracked process completion before releasing authority. | Privacy/lifecycle and real Windows descendant ownership cases pass. |
 | Fresh native build blocked by actual OS signing policy | INTEGRATION_GAP / high / EXP-01 | New UtilityAgent launch fails with 4551. Preserve the existing native installation and preflight new releases before activation. | No signing identity exists; current extended native acceptance OPEN. |
 
-The current focused candidate run passes **48 tests, zero failures/skips/cancellations**, covering cloud startup, shared platform core, device hub negatives, task/privacy lifecycle, persistent Windows cloud ownership, state handling, native bundle fallback, preflight and real Windows process ownership/Unicode. `node agent/scripts/check.mjs` validates 254 modules and pinned dependencies. These checks do not replace installed acceptance.
+Three focused candidate batches pass **137 tests, zero failures/cancellations, six explicit platform-related skips**: 48 platform/device/task tests, 54 durable task/routine tests with six skips, and 35 existing idempotency/authorization regression tests. The six skips are two existing Mac Mail script tests, two POSIX mode tests and two file-symlink tests requiring Windows privileges unavailable to this runner. Corrupt-state checks still run on Windows. Synthetic mail/UI providers are explicitly registered in tests rather than relaxing production platform checks. Descendant fixtures now create a persistent Windows child and independently observe its parent's exit, instead of assuming the Windows Job host is the command's root process. The source workspace-lease implementation needed no change. `node agent/scripts/check.mjs` validates 254 modules and pinned dependencies. The latest DesktopAgent source compiles; no claim of current native launch qualification follows from compilation.
 
 The whole-Windows run was interrupted and reported 430 passes and 103 failures before interruption. [The incomplete result](evidence/2026-10-18/windows-parity-whole-suite-incomplete.json) is retained. Those failures include the actual defects above, Mac-specific fixtures and remaining unclassified failures; the suite is **not green**. No tests were silently removed to claim parity.
 
 Native-dependent providers are advertised only when the three native executables match a complete launch-qualified manifest. A runtime-only update preserves the prior native executables and dependency lockfile, checks the preserved executors before switching, records hashes and the previous task definition, uses the existing installation mutex, and restores the prior task on readiness failure. Six new compatible Windows providers plus the shared HTTP probe can be installed independently; this is not a complete native bundle.
+
+## Installed cloud acceptance
+
+Installed runtime source **3ddbaac5ea3270aeaa142655ef853da4af8b786f** now advertises **94 Windows tools**, while the Mac advertises 122. Both preserved native executables match their pre-update SHA-256 hashes. The exact task definition, live process path and immutable source checkpoint were independently checked. See [installed evidence](evidence/2026-10-18/windows-parity-installed-runtime.json).
+
+Actual owner-authenticated cloud calls verified:
+
+- File write/append/read task and identical operation replay; independent local contents show one append.
+- A saved HTTPS download routine completed and its downloaded bytes match an independently fetched SHA-256 digest.
+- Terminating only the verified owned Windows worker caused its existing supervisor to restart it automatically. Cloud health returned a different PID from the same installed release.
+- After that restart, the completed task replayed without another append, the routine retained its owner/history, and the identical occurrence ID returned the same completed receipt without downloading twice.
+- The acceptance routine was removed and its absence independently listed. Owned fixture files/receipts remain as evidence; no real email/message/call was sent.
+- The local HTTP probe reached an owned localhost fixture exactly once. System-volume ejection and an injected/ambiguous package ID were rejected.
+- WinGet update discovery returned exit 0 and Windows Update discovery returned result code 2. No package/OS updates were installed and no reboot was requested.
+
+This is a successful installed runtime slice. Physical installer rollback failure, full native UI/credential acceptance, communication integrations, lid/sleep/wake and the whole Windows suite remain open. The public stable installer is still the prior a96136e package; the new extended native package was not published.
+
+GitHub Actions did not start its Windows, Linux or Mac jobs. GitHub's annotation reports failed account payments or a spending limit. This is not a passing CI run. The already authorized connection refresh also remains unverified: the available browser is signed out of ChatGPT, and this chat still exposes its old Mac-only tool list. Direct cloud routing was tested through the protected owner client, not falsely attributed to refreshed chat bindings.
 
 Windows has new Outlook and Phone Link installed. No classic Outlook profile was found. Mail provider selection and phone pairing remain unverified. After the owner explicitly requested dismissal, Computer Use attempted the permission dialog's No button; the tool rejected the target because PickerHost exposed no targetable window. No click went through. No passkey enumeration was permitted and no real mail, message or call was sent.
 
