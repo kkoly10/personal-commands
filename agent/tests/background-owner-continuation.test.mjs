@@ -51,6 +51,9 @@ test('runtime wires explicit cooperative server mode without accepting client id
   runtime.coordinator.maxWaitMs=40;
   try{
     const server=await owner.call('process.start',{executable:process.execPath,args:['-e','setInterval(()=>{},1000)'],cwd:config.__root,workspaceAccess:'owner_continuation'});
+    await owner.call('process.read',{sessionId:server.sessionId});
+    await owner.call('terminal.read',{sessionId:server.sessionId});
+    assert.equal(runtime.coordinator.status.active,1,'Reading a running job acquired another lifetime lease');
     await owner.call('filesystem.write',{path:path.join(config.__root,'live-edit.txt'),content:'edited while server runs'});
     const checked=await owner.call('terminal.exec',{cwd:config.__root,command:process.platform==='win32'?"Write-Output 'cooperative-shell'":"printf cooperative-shell"});
     assert.equal(checked.exitCode,0);assert.match(checked.rendered,/cooperative-shell/);

@@ -151,8 +151,12 @@ export class AgentRuntime {
     let began=false;
     try{return await this.coordinator.run({tool:toolName,meta:tool.meta,args:parsed.data,clientId:context.clientId,actorKind:context.kind,signal:invocation.signal},async lease=>{
       began=true;this._context(invocation);
+      const existingSessions=new Set(this.processManager.sessions.keys());
       const result=await this._execute(tool,parsed.data,context);
-      if(result?.sessionId){const process=this.processManager.sessions.get(result.sessionId);if(process){process.ownerClientId=context.clientId;process.actorKind=context.kind;lease.retainUntil(this.processManager.waitForExit(result.sessionId),workspaceLease(process.cwd),{allowOwnerContinuation:parsed.data.workspaceAccess==='owner_continuation'});}}
+      // Reads, input, cancellation and cached start receipts refer to an
+      // existing job. They must not acquire another lifetime lease or reset
+      // the original job's cooperative/exclusive mode.
+      if(result?.sessionId&&!existingSessions.has(result.sessionId)){const process=this.processManager.sessions.get(result.sessionId);if(process){process.ownerClientId=context.clientId;process.actorKind=context.kind;lease.retainUntil(this.processManager.waitForExit(result.sessionId),workspaceLease(process.cwd),{allowOwnerContinuation:parsed.data.workspaceAccess==='owner_continuation'});}}
       return result;
     });}catch(error){
       if(!began)await writeAudit(this.config,{tool:toolName,clientId:context.clientId,phase:'coordination',ok:false,error:{code:error.code??'EXECUTION_ERROR'}}).catch(()=>{});
