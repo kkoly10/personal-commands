@@ -28,10 +28,8 @@ try {
  if((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $manifest.sha256){throw 'The application download was incomplete. Run setup again.'}
  Expand-Archive -LiteralPath $archive -DestinationPath $stage
  Write-Host 'Connecting this computer...'
- & "$runtime\node.exe" (Join-Path $stage 'agent\scripts\enroll-cloud-device.mjs') $ConnectionFile
- if($LASTEXITCODE -ne 0){throw 'Enrollment did not complete. Check the connection file and run setup again.'}
  $release=Join-Path $root ('releases\'+$manifest.version+'-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')+'\agent')
- & (Join-Path $stage 'agent\scripts\install-windows-device.ps1') -InstallRoot $release
+ & (Join-Path $stage 'agent\scripts\install-windows-device.ps1') -InstallRoot $release -ConnectionFile $ConnectionFile
  $status=Get-Content -LiteralPath (Join-Path $env:USERPROFILE '.personal-commands-device\connection-status.json') -Raw | ConvertFrom-Json
- if($status.status -eq 'connected'){Write-Host 'Connected. Open Personal Commands from your Desktop to view the connection.' -ForegroundColor Green}else{Write-Host 'Installed and waiting for a connection. Open Personal Commands from your Desktop for status.'}
+ if($status.status -eq 'connected'){Remove-Item -LiteralPath $ConnectionFile;Write-Host 'Connected. Open Personal Commands from your Desktop to view the connection.' -ForegroundColor Green}else{Write-Host 'Installed and waiting for a connection. Open Personal Commands from your Desktop for status.'}
 } catch { Write-Host ('Setup could not finish: '+$_.Exception.Message) -ForegroundColor Red; exit 1 }
