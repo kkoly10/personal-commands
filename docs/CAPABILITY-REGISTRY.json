@@ -803,6 +803,24 @@
         "EXP-01",
         "MULTI-01"
       ]
+    },
+    {
+      "name": "devices.add",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ],
+      "availability": "Cloud connection service; client discovery must be refreshed after upstream migration."
+    },
+    {
+      "name": "devices.receipt",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ],
+      "availability": "Cloud connection service; client discovery must be refreshed after upstream migration."
     }
   ],
   "deterministicWorkflows": [
