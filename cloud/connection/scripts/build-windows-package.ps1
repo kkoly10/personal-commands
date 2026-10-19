@@ -1,6 +1,7 @@
 $ErrorActionPreference='Stop'
 $repo=Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent
 $agent=Join-Path $repo 'agent'
+if(git -C $repo status --porcelain){throw 'Commit the source checkpoint before building an installer.'}
 $output=Join-Path $repo 'cloud\connection\public\setup'
 New-Item -ItemType Directory -Path $output -Force | Out-Null
 $stage=Join-Path $env:TEMP ('pc-package-'+[Guid]::NewGuid().ToString())

@@ -49,9 +49,9 @@ reconnect, wrong credentials, revocation and deadline expiry.
 1. Existing Mac behavior, Full selection and rollback remain healthy.
 2. Device enrollment, explicit routing, offline status, deploy/reconnect and
    crash recovery work through the cloud service on both physical computers.
-3. A Windows-side connection replica and a Mac-side replica both reach the same
-   cloud MCP backend. Stopping either host's connection must leave the other
-   computer reachable. No duplicate host execution is introduced.
+3. Two always-on cloud connector replicas reach the same shared-state cloud
+   MCP backend. Both computer-hosted ingress processes are retired; sleeping
+   computers do not remove cloud discovery. No duplicate host execution occurs.
 4. A normal add-device flow installs into the actual user context, persists
    across sign-in, reports useful diagnostics and supports update/rollback.
 5. Windows native app/window discovery, focus, semantic reads/actions,

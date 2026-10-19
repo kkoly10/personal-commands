@@ -1,5 +1,10 @@
 param([string]$InstallRoot = "$env:USERPROFILE\PersonalCommands\agent",[string]$ConnectionFile)
 $ErrorActionPreference = 'Stop'
+$installMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
+$mutexOwned=$false
+try {
+try{$mutexOwned=$installMutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$mutexOwned=$true}
+if(-not $mutexOwned){throw 'Personal Commands setup is already running. Let it finish before running another setup.'}
 $sourceRoot = Split-Path $PSScriptRoot -Parent
 $activationStarted=[DateTime]::UtcNow
 $previousTask=Get-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction SilentlyContinue
@@ -17,6 +22,7 @@ if($ConnectionFile){
  if($LASTEXITCODE -ne 0){throw 'The connection did not complete. The previous installed version is still active.'}
 }
 # Switch only after the new release and its native provider are ready.
+try {
 Stop-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction SilentlyContinue
 $connectionStatus=Join-Path $env:USERPROFILE '.personal-commands-device\connection-status.json'
 [IO.File]::WriteAllText($connectionStatus,'{"status":"installing"}')
@@ -39,11 +45,19 @@ do {
  } catch { $connection=$null }
 } while (-not $ready -and [DateTime]::UtcNow -lt $readyDeadline)
 $startupError=Join-Path $env:USERPROFILE '.personal-commands-device\startup-error.json'
-if(-not $ready -and $previousXml -and (Test-Path -LiteralPath $startupError) -and (Get-Item -LiteralPath $startupError).LastWriteTimeUtc -ge $activationStarted){
+if(-not $ready -and (Test-Path -LiteralPath $startupError) -and (Get-Item -LiteralPath $startupError).LastWriteTimeUtc -ge $activationStarted){
+ throw 'The new agent did not start; diagnostics are in the local connection folder.'
+}
+} catch {
+ $activationError=$_.Exception.Message
  Stop-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
- Register-ScheduledTask -TaskName $taskName -Xml $previousXml -Force | Out-Null
- Start-ScheduledTask -TaskName $taskName
- throw 'The new agent did not start. The previous installed version has been restored; diagnostics are in the local connection folder.'
+ if($previousXml){
+  try {Register-ScheduledTask -TaskName $taskName -Xml $previousXml -Force | Out-Null;Start-ScheduledTask -TaskName $taskName}
+  catch {throw ('Setup failed and automatic restoration also failed. Open the local connection folder for diagnostics. '+$activationError)}
+  throw ('The previous installed version has been restored. '+$activationError)
+ }
+ Unregister-ScheduledTask -TaskName $taskName -Confirm:$false -ErrorAction SilentlyContinue
+ throw $activationError
 }
 # Packaged desktop clients can virtualize AppData writes. Install into the
 # real user home and put the control shortcut on the shared Desktop instead.
@@ -54,3 +68,4 @@ $shortcut.Arguments = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -F
 $shortcut.WorkingDirectory = $InstallRoot
 $shortcut.Save()
 Write-Output "Personal Commands installed. Connection: $($connection.status). Reconnect is automatic; desktop control requires an unlocked session."
+} finally {if($mutexOwned){$installMutex.ReleaseMutex()};$installMutex.Dispose()}

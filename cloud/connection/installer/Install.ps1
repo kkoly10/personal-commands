@@ -11,13 +11,22 @@ try {
  New-Item -ItemType Directory -Path $stage -Force | Out-Null
  Write-Host 'Preparing Personal Commands for this Windows computer...'
  $runtime=Join-Path $root 'runtime\node-v24.15.0-win-x64'
- if(-not (Test-Path -LiteralPath "$runtime\node.exe")) {
+ if(-not ((Test-Path -LiteralPath "$runtime\node.exe") -and (Test-Path -LiteralPath "$runtime\npm.cmd") -and (Test-Path -LiteralPath "$runtime\node_modules\npm\bin\npm-cli.js"))) {
   Write-Host 'Downloading the supported runtime...'
   $zip=Join-Path $stage 'runtime.zip'
   Invoke-WebRequest -UseBasicParsing -TimeoutSec 120 -Uri 'https://nodejs.org/dist/v24.15.0/node-v24.15.0-win-x64.zip' -OutFile $zip
   if((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'cc5149eabd53779ce1e7bdc5401643622d0c7e6800ade18928a767e940bb0e62'){throw 'The runtime download was incomplete. Run setup again.'}
   Write-Host 'Installing the runtime...'
-  Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $root 'runtime') -Force
+  $runtimeStage=Join-Path $stage 'runtime'
+  Expand-Archive -LiteralPath $zip -DestinationPath $runtimeStage
+  $preparedRuntime=Join-Path $runtimeStage 'node-v24.15.0-win-x64'
+  & (Join-Path $preparedRuntime 'node.exe') --version | Out-Null
+  if($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath "$preparedRuntime\node_modules\npm\bin\npm-cli.js")){throw 'The runtime could not be prepared. Run setup again.'}
+  New-Item -ItemType Directory -Path (Split-Path $runtime -Parent) -Force | Out-Null
+  $runtimePrefix=[IO.Path]::GetFullPath($root).TrimEnd('\')+'\'
+  foreach($candidate in @($runtime,$preparedRuntime)){if(-not [IO.Path]::GetFullPath($candidate).StartsWith($runtimePrefix,[StringComparison]::OrdinalIgnoreCase)){throw 'Runtime preparation path was outside the installation folder.'}}
+  if(Test-Path -LiteralPath $runtime){Move-Item -LiteralPath $runtime -Destination ($runtime+'.incomplete-'+[Guid]::NewGuid().ToString())}
+  Move-Item -LiteralPath $preparedRuntime -Destination $runtime
  }
  $env:Path="$runtime;"+$env:Path
  $manifestText=(Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -Uri ($service.GetLeftPart('Authority')+'/setup/windows-release.json')).Content

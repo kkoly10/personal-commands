@@ -1,100 +1,41 @@
 # Personal Commands: Mac and Windows devices
 
-Owner-requested scope: enroll this Windows PC in Personal Commands, retain the
-working Mac, switch explicitly between devices, and recover connections.
+Current architecture, superseding the earlier LAN prototype. Scope: SCOPE-017 and SCOPE-018. The owner's current Windows PC and existing Mac connect outbound to an independent Vercel/Supabase service. Neither computer hosts the other computer's connection.
 
-## Architecture and limits
+## Connection
 
-The existing OpenAI Secure MCP Tunnel still terminates on the Mac. The new device
-hub is a separate TLS service. Windows makes authenticated outbound long polls
-to that hub and executes through the shared AgentRuntime. Commands and results
-are not stored in the hub registry. Private Human, local stop, path restrictions,
-output filtering, principal-specific process ownership and runtime policy remain
-in the executor; the transport never claims to be a human actor.
+Production: https://personal-commands-connection.vercel.app . Two Vercel Daemon instances run the official pinned OpenAI tunnel client against the same shared-state HTTP MCP backend. The original Mac-hosted tunnel is retired. These are equivalent cloud replicas, never separate computer runtimes sharing a tunnel identity. Vercel Daemons are public beta; this dependency is not a production SLA claim.
 
-This installation uses the owner's private LAN. **The Mac must remain online,
-and Windows must be able to reach its private hostname/address.** This does not
-provide independent worldwide access to Windows when the Mac is asleep or on a
-different network. A private mesh network or separately deployed reachable hub
-is a subsequent transport configuration; no public router port is opened here.
-The TLS CA is explicitly pinned per enrollment; do not disable certificate
-validation to work around changed certificates or names. Renew the hub
-certificate and re-pair devices before its one-year expiry.
+The owner chose Vercel team komlan-kouhikos-projects and existing Supabase rental project gotyqamdmjxadntkvhkk. Personal Commands uses only its dedicated pc_connection schema and prefixed RPC. The 128 existing public rental tables remain unchanged. No rental service-role key is distributed to this application or its installers.
 
-Research: [OpenAI Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels)
-uses an outbound customer-run client; [Node HTTPS](https://nodejs.org/api/https.html)
-provides verified TLS; [Windows ProtectedData](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.protecteddata)
-protects credentials for the signed-in Windows user; [Scheduled Tasks settings](https://learn.microsoft.com/en-us/powershell/module/scheduledtasks/new-scheduledtasksettingsset)
-support restart, logon startup, battery operation and single-instance behavior.
+## Add and update Windows
 
-## Add a Windows computer
+Ask devices.add for a win32 invitation. Open its setupUrl on the computer being added. Download and extract the setup folder, then open Start Personal Commands.cmd. The setup installs a verified official Node runtime, pinned application dependencies and compiled native Windows providers under the actual user home. It creates an interactive user logon task and Desktop control shortcut. No Git checkout, administrator password or per-command approval is required.
 
-1. On the Mac, configure the hub once with `node agent/scripts/setup-device-hub.mjs`
-   and supervise `node agent/scripts/device-hub.mjs` with the supplied LaunchAgent
-   installer. Keep the existing MCP tunnel and Mac runtime.
-2. On Windows, run `node agent/scripts/prepare-device.mjs`. Transfer only
-   `.personal-commands-device/pairing-public.pem` to the Mac.
-3. On the Mac, run `node agent/scripts/invite-device.mjs "Windows PC"
-   https://<private-mac-host>:8791 invitation.pcdevice <recipient-public.pem>`.
-   Transfer the encrypted invitation file back to Windows within five minutes.
-   The invitation can enroll only one Windows device and cannot be replayed.
-4. On Windows, run `node agent/scripts/pair-device.mjs invitation.pcdevice`.
-   The connection credential is sealed with DPAPI CurrentUser. The invitation
-   and temporary pairing private key are removed after successful pairing.
-5. Run `agent/scripts/install-windows-device.ps1`. It creates a per-user,
-   limited-privilege logon task, installs pinned dependencies into a version
-   directory under the real user home, and adds Personal Commands to the Desktop. The control window
-   shows connection state, Private mode and Reconnect. Existing version
-   directories are preserved for rollback. No administrator password is needed.
-   AppData is deliberately avoided because MSIX file virtualization can hide
-   installed files from Task Scheduler. A native Windows job object closes only
-   the worker's process tree when its launcher stops or crashes.
+Invitations last 24 hours and enroll once. Setup keeps the invitation until successful connection, so failed dependency downloads can be retried. An update preserves the existing sealed device identity. New release files and native helpers are prepared before switching the running service. A failed activation restores the previous scheduled task. Old release directories remain available. Concurrent installation attempts are serialized; partially extracted runtimes are rebuilt from a verified download.
 
-To revoke a device, use the authenticated, loopback-only `/admin/revoke` route
-with its exact ID. Revocation persists across hub restarts. It blocks new work
-and result delivery; it cannot undo an action already executed. Remove the
-Windows scheduled task and DPAPI file to unpair locally. Re-enrollment creates
-a new identity and credential. The hub admin credential stays on the Mac.
+Credentials are sealed with DPAPI for the signed-in Windows user. The control shortcut shows connection status, reconnect and Private mode. Files live under ~/PersonalCommands and ~/.personal-commands-device because packaged desktop app AppData virtualization was demonstrated to hide files from Task Scheduler.
 
-## Switch computers in ChatGPT
+The existing Mac is migrated with an immutable device overlay that preserves its installed native executor and Full selection. A new-Mac consumer installer is still incomplete; the setup page reports this instead of pretending a Windows package installs on macOS.
 
-Refresh the Personal Commands plugin's discovered tools after the Mac update.
-Use `devices.list`, then `devices.select` with the desired ID. Use
-`devices.capabilities` for schemas and `devices.call` with that exact ID, tool
-and arguments. Each response identifies the executing computer. Original
-non-device tools retain their Mac target, so no mutable global selection can
-redirect another chat. Selection is an explicit target handle, not a global
-default. Unavailable and offline devices fail without fallback.
+## Switch computers
 
-Windows exposes the shared file, Git, process, download and system tools plus a
-native `screen.capture` provider. Mac-specific UI, Mail, FaceTime, Keychain and
-app-management commands remain unavailable. The Windows agent starts in
-Developer mode: arbitrary host shell and Full activation are not silently
-enabled. Existing allowlisted interpreters still carry the owner's OS authority;
-this is not a sandbox. Screen capture requires an unlocked Default desktop and
-does not promise per-window secret redaction. Private mode blocks AI output.
+Refresh Personal Commands metadata at ChatGPT Plugins after the server update, then start a new chat if the existing chat retains its old tool list. Use devices.list, devices.select and devices.capabilities. Every devices.call includes the explicit deviceId and a tool from that computer's current catalog. Selection returns a handle, never a mutable global default. Offline devices never fall back to a different computer. Original non-device tools retain the fixed Mac target for compatibility.
 
-## Reliability and failure semantics
+The cloud publishes 128 tools, including six device operations. Windows currently announces 80 supported capabilities. It supports native app/window discovery, focus, semantic UI reads and actions, text/keys, pointer clicks/drag/scroll, clipboard, screen capture, process/terminal work, filesystem, Git, downloads and system/application inventory. Mac-only Mail, FaceTime and Keychain operations are not falsely advertised as native Windows features. Browser applications can be operated with generic native UI and host commands; dedicated semantic Windows browser providers remain an acceptance gap.
 
-Long polls refresh presence, expire at 20 seconds and retry with bounded
-exponential backoff and jitter. A logon task restarts failed Windows agents;
-launchd restarts the hub. Only one runtime owns a device's authority mutex.
-Presence becomes offline after 45 seconds without a poll. Calls are bounded to
-55 seconds, eight pending calls per device and 64 overall. Large input/results
-are rejected. No reconnect path replays a delivered command. Timeouts after
-dispatch return `outcome: unknown`; inspect the actual effect before retrying.
-Hub restart drops commands instead of replaying them. Enrolled identities and
-revocations persist atomically; corrupt registry state prevents startup.
+## Recovery and receipts
 
-Network sleep/resume and process restart can recover; a powered-off computer
-cannot execute. Reboot acceptance requires the owner to sign in again. Test
-counts alone do not prove reboot, cross-network or upstream OpenAI availability.
+Device presence is durable and expires after missed heartbeats. Long polls reconnect with bounded exponential backoff and jitter. While a command runs, separate heartbeats keep its presence live. The Windows launcher supervises worker crashes; its job object owns the worker before its first instruction and closes owned descendants on stop. Per-command kernel jobs also contain detached descendants without affecting unrelated applications.
 
-## Acceptance
+Persistent queue claims are atomic. A replacement session invalidates old in-flight delivery and fences old polls. Dispatched commands never return to the queue. A stable UUID requestId reconciles repeated identical submissions for 24 hours; a different payload with that ID conflicts. After about 55 seconds the API returns pending with a request ID while the computer continues. devices.receipt reads completion without executing again. Lost results and worker replacement report uncertainty, not fabricated success.
 
-Focused tests cover real HTTPS enrollment/dispatch, invalid CA/token,
-one-use/expired invitations, device/session-bound result delivery, revocation,
-offline targets, stale presence, queue limits, privacy denial, uncertain upload
-and explicit MCP routing. Live installation evidence is recorded separately.
-The existing suite contains Mac-specific test-path assumptions and cannot be
-reported as fully passing on Windows; run the full suite on the Mac too.
+The queue is bounded to eight requests per device. Queued work expires if not dispatched. Execution deadlines follow requested tool timeouts within the runtime's maximum. Results are bounded for Vercel response limits; completed request arguments are cleared and receipts expire after 24 hours. A powered-off computer cannot execute. Desktop control requires a signed-in, unlocked session.
+
+## Verification and remaining acceptance
+
+See docs/evidence/2026-10-18/cloud-device-live.json and the related receipts. Live checks include actual cloud database concurrency and session fencing, two physical devices, Windows native semantic UI effects, Unicode shell/input, owned descendant cleanup, Mac Full persistence, a downloaded Windows bootstrap/update and a command lasting beyond the API response window. The actual bound Personal Commands tool has succeeded through cloud-hosted tunnel replicas after the Mac ingress was stopped.
+
+The full Mac suite passes with Windows-only cases skipped. The original whole-suite Windows run has Mac-specific failures and is not claimed green. Remaining gates include current-chat metadata refresh, physical reboot/sign-in, cross-network soak, new-Mac consumer installation and dedicated Windows browser acceptance. These are explicit gaps in commercial certification, not new product approval features.
+
+Sources: [OpenAI redundant HTTP ingress](https://github.com/openai/tunnel-client/blob/master/docs/enterprise-customer-onboarding.md), [Vercel Daemons](https://vercel.com/docs/daemons), [ChatGPT metadata refresh](https://developers.openai.com/plugins/deploy/connect-chatgpt).
