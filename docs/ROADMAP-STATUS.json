@@ -3564,5 +3564,17 @@
     "installation": "INSTALLED_G3_WORKTREE_SLICE_VERIFIED_HUMAN_STOP_CHECK_DEFERRED",
     "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
     "sourceTestSuitePassing": 451
+  },
+  "windowsBrowserContinuation": {
+    "scope": "SCOPE-018",
+    "status": "SOURCE_IMPLEMENTED_REAL_BROWSER_FIXTURES_PASSED_INSTALL_PENDING",
+    "report": "docs/WINDOWS-BROWSER-2026-10-18.md",
+    "supportedBrowsers": [
+      "Microsoft Edge",
+      "Google Chrome"
+    ],
+    "browserProviders": 7,
+    "physicalBrowserCasesPassed": 2,
+    "commercialCertification": false
   }
 }

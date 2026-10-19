@@ -100,3 +100,12 @@ test('unimplemented Windows UI reports a missing provider without invoking Mac a
  try{await assert.rejects(r.call('ui.snapshot',{expectedApp:'Fixture'}),e=>e.code==='PLATFORM_PROVIDER_NOT_IMPLEMENTED');assert.equal(calls,0);}
  finally{await r.close();await fs.rm(c.__root,{recursive:true,force:true});}
 });
+
+test('native browser arguments require a stable target before an action reaches its provider',async()=>{
+ const c=await tempConfig({platform:'win32',enableBrowserControl:true});let calls=0;
+ const runtime=await new AgentRuntime(c,{capabilityProviders:[{tool:'browser.navigate',platform:'win32',inputProperties:{tabId:{type:'string',minLength:1}},inputRequired:['tabId'],execute:async()=>{calls++;return {verified:true};}}]}).init();
+ try{
+  await assert.rejects(runtime.call('browser.navigate',{url:'https://fixture.invalid/'}),{code:'INVALID_ARGUMENT'});assert.equal(calls,0);
+  assert.equal((await runtime.call('browser.navigate',{url:'https://fixture.invalid/',tabId:'fixture-tab'})).verified,true);assert.equal(calls,1);
+ }finally{await runtime.close();await fs.rm(c.__root,{recursive:true,force:true});}
+});
