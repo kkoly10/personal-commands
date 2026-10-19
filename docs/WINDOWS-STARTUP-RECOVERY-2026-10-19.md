@@ -90,6 +90,11 @@ sequential run of both browser and all six utility cases passed **8/8** without
 changing OS policy. This does not erase the full-suite failures or prove general
 unsigned distribution reliability.
 
+After push at 408c286, all four GitHub CI jobs were marked failed without
+starting: their fresh annotations cite the account's payments/spending limit.
+Hosted CI therefore does not independently certify this repair. Local results
+above remain the execution evidence; no billing settings were changed.
+
 ## Installed acceptance
 
 Installed root:

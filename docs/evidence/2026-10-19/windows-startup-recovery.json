@@ -340,5 +340,17 @@
     },
     "healthReleaseMetadata": null,
     "healthReleaseNote": "Exact installed source proved by task path, overlay record and source/script hashes; health.release remains null."
+  },
+  "hostedCi": {
+    "checkedCommit": "408c286",
+    "jobsStarted": false,
+    "blockedBy": "GitHub account payments or spending limit",
+    "checkIds": [
+      117905463116,
+      117905463851,
+      117905464087,
+      117905463746
+    ],
+    "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased."
   }
 }
