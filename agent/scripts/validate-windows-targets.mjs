@@ -20,6 +20,9 @@ try{
  const target=w=>({expectedApp:w.app,expectedPid:w.pid,expectedWindowNumber:w.windowNumber});
  const main=await find('main');await call('press',{...target(main),name:'Open small fixture'});
  const small=await find('small');assert(small.bounds.width<500);assert.equal(small.coordinateSpace,'physical_screen_pixels');
+ const mainSnapshot=await call('snapshot',{...target(main),maxElements:100});
+ assert(!mainSnapshot.elements.some(e=>e.name==='Record fixture'),'A different owned window leaked into the selected main window');
+ await assert.rejects(call('press',{...target(main),name:'Record fixture'}),{code:'ELEMENT_NOT_FOUND'});
  await call('focus_app',{app:main.app,expectedPid:main.pid,expectedWindowNumber:main.windowNumber});
  const snapshot=await call('snapshot',{...target(small),includeValues:true,maxElements:100});assert.equal(snapshot.windowNumber,small.windowNumber);
  assert.equal((await call('frontmost')).windowNumber,main.windowNumber,'A background snapshot stole foreground focus');
