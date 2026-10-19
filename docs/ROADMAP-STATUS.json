@@ -3628,5 +3628,22 @@
     "fullNativeAcceptance": false,
     "chatBindingsRefreshed": false,
     "ci": "NOT_STARTED_ACCOUNT_BILLING_LIMIT"
+  },
+  "chatGptDeviceDiscovery": {
+    "scope": "SCOPE-020",
+    "status": "SOURCE_VERIFIED_DEPLOYMENT_PENDING",
+    "report": "docs/CHATGPT-DEVICE-DISCOVERY-2026-10-18.md",
+    "sourceTests": {
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    },
+    "hubDevicesOnline": [
+      "darwin",
+      "win32"
+    ],
+    "hubToolCount": 128,
+    "chatDeviceToolsAvailable": false,
+    "wholeWindowsParity": false
   }
 }

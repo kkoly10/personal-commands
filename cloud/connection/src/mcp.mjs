@@ -4,6 +4,14 @@ import * as z from 'zod/v4';
 import {createHash} from 'node:crypto';
 import catalog from '../tool-catalog.json' with {type:'json'};
 
+const deviceInstructions='Personal Commands is a multi-computer cloud hub. Call devices.list to discover computers, then devices.capabilities and devices.call with an explicit deviceId. Original Mac tools always target the Mac. If devices.* tools are missing in a conversation, refresh this plugin connection in ChatGPT; do not infer that Windows is disconnected. agent.capabilities and system.health include hub discovery for older conversations.';
+async function connectionDiscovery(store,defaultDeviceId){
+ try{
+  const devices=(await store.list()).filter(d=>d.status!=='revoked').map(d=>({deviceId:d.id,label:d.label,platform:d.platform,status:d.status,lastSeen:d.lastSeen,advertisedToolCount:d.capabilities?.length??0}));
+  return {hub:'cloud',discovery:'available',devices,originalToolsDeviceId:defaultDeviceId,routingTool:'devices.call',refreshRequiredIfMissing:['devices.list','devices.capabilities','devices.call'],instruction:deviceInstructions};
+ }catch{return {hub:'cloud',discovery:'unavailable',originalToolsDeviceId:defaultDeviceId,instruction:'Device discovery is temporarily unavailable. This does not establish that Windows is disconnected. Original Mac tools still target the Mac.'};}
+}
+
 export function content(value,tool){
  if(tool==='filesystem.read'&&value?.encoding==='utf8'&&typeof value.content==='string'){const {content:text,...rest}=value;value={...rest,text};}
  if(/^(task\.|workflow\.)/.test(tool??'')&&Array.isArray(value?.results))value={...value,results:value.results.map(item=>{if(item?.encoding==='utf8'&&typeof item.content==='string'){const {content:text,...rest}=item;return {...rest,text};}return item;})};
@@ -14,7 +22,7 @@ export function content(value,tool){
 export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
  const principal=createHash('sha256').update(ownerToken).digest('hex');
  const build=()=>{
-  const server=new McpServer({name:'personal-commands',version:'0.5.0'},{capabilities:{tools:{listChanged:false}},maxToolInputElements:10000});
+  const server=new McpServer({name:'personal-commands',version:'0.5.0'},{capabilities:{tools:{listChanged:false}},maxToolInputElements:10000,instructions:deviceInstructions});
   const wrap=(fn,tool)=>async args=>{try{const result=await fn(args);return {content:content(result,tool),...(result?.error?{isError:true}:{})};}catch(error){return {isError:true,content:content({error:{code:error.code??'CONNECTION_REQUEST_FAILED',message:error.code??'Connection request failed'}})};}};
   const resolve=async id=>{const device=(await store.list()).find(d=>d.id===id);if(!device)throw Object.assign(Error('Unknown device'),{code:'DEVICE_UNKNOWN'});return device;};
   const call=async args=>{
@@ -33,7 +41,14 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
   // Preserve the existing Mac plugin contracts while explicit device tools can
   // address every enrolled computer. There is no mutable global default.
   for(const tool of catalog){
-   server.registerTool(tool.name,{description:tool.description+' [Original connection target: Mac.]',inputSchema:z.fromJSONSchema(tool.inputSchema),annotations:tool.annotations},wrap(args=>call({deviceId:defaultDeviceId,tool:tool.name,args}),tool.name));
+   const legacyCall=async args=>{
+    // Preserve the existing target/schema and device privacy errors. Discovery
+    // is read-only owner hub metadata, never a fallback action on another PC.
+    if(!['agent.capabilities','system.health'].includes(tool.name))return call({deviceId:defaultDeviceId,tool:tool.name,args});
+    let value;try{value=await call({deviceId:defaultDeviceId,tool:tool.name,args});}catch(error){value={error:{code:error.code??'CONNECTION_REQUEST_FAILED',message:error.code??'Connection request failed'}};}
+    return {...value,connection:await connectionDiscovery(store,defaultDeviceId)};
+   };
+   server.registerTool(tool.name,{description:tool.description+' [Original connection target: Mac.]',inputSchema:z.fromJSONSchema(tool.inputSchema),annotations:tool.annotations},wrap(legacyCall,tool.name));
   }
   return server;
  };

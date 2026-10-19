@@ -361,6 +361,22 @@
       "status": "IN_PROGRESS_SOURCE_IMPLEMENTATION_AND_PHYSICAL_ACCEPTANCE",
       "acceptance": "Research primary sources; record design adversarial pass; wire native providers and precise schemas; verify real Windows fixture effects, installed cloud routing, meaningful second-pass negatives and required account/phone integration acceptance.",
       "report": "docs/WINDOWS-PARITY-2026-10-18.md"
+    },
+    {
+      "id": "SCOPE-020",
+      "title": "ChatGPT hub discovery through existing Mac status tools",
+      "origin": "Owner screenshot and missing-Windows report on 2026-10-18",
+      "reason": "The live cloud has both computers and six device tools, but existing conversations retain the earlier Mac-only catalog. Make read-only hub discovery visible without silently redirecting original tool actions.",
+      "workstreams": [
+        "CONN-01",
+        "MULTI-01",
+        "EXP-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "IMPLEMENTED_SOURCE_TESTED_DEPLOYMENT_PENDING",
+      "acceptance": "Existing ChatGPT tool calls show both devices; fresh catalog retains explicit routing; offline/privacy errors and original Mac write targets are preserved; account-side tool refresh remains explicit.",
+      "report": "docs/CHATGPT-DEVICE-DISCOVERY-2026-10-18.md"
     }
   ]
 }
