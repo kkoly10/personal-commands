@@ -438,6 +438,26 @@
       "report": "docs/WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md",
       "installedSource": "bf4e212d0dcd10829813322d713d8879831e6e7c",
       "latestEvidence": "docs/evidence/2026-10-19/windows-fullstack-installed.json"
+    },
+    {
+      "id": "SCOPE-024",
+      "title": "Windows automatic startup and supervisor recovery",
+      "origin": "Owner reboot exposed a stopped task; owner requested a complete reliability repair on 2026-10-19",
+      "reason": "Recover a dead launcher independently, preserve intentional disconnect/privacy/stop, and prove actual scheduler and cloud recovery.",
+      "workstreams": [
+        "CONN-01",
+        "CONN-02",
+        "DIAG-01",
+        "EXP-01",
+        "BASE-01",
+        "FS-0",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_IMPLEMENTED_ACCEPTANCE_IN_PROGRESS_PHYSICAL_REBOOT_OPEN",
+      "acceptance": "Failing regressions, serial design and implementation challenges, real scheduled timer recovery, no duplicate workers, explicit Disconnect and marker preservation, installed cloud commands after worker and launcher failure, preserved qualified native tools.",
+      "report": "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
+      "latestEvidence": "docs/evidence/2026-10-19/windows-startup-recovery.json"
     }
   ]
 }

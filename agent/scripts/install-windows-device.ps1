@@ -6,9 +6,11 @@ try {
 try{$mutexOwned=$installMutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$mutexOwned=$true}
 if(-not $mutexOwned){throw 'Personal Commands setup is already running. Let it finish before running another setup.'}
 $sourceRoot = Split-Path $PSScriptRoot -Parent
+. (Join-Path $sourceRoot 'native\windows\device-lifecycle.ps1')
 $activationStarted=[DateTime]::UtcNow
 $previousTask=Get-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction SilentlyContinue
 $previousXml=if($previousTask){Export-ScheduledTask -TaskName 'Personal Commands Device'}else{$null}
+$keepDisconnected=(Test-Path -LiteralPath (Join-Path (Get-PcDeviceStateDir) 'CONNECTION_PAUSED')) -or ($previousTask -and -not $previousTask.Settings.Enabled)
 if (-not ($ConnectionFile -or (Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\connection.dpapi") -or (Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\cloud-connection.dpapi"))) { throw 'Pair this computer first.' }
 if ((Test-Path -LiteralPath $InstallRoot) -and (Get-ChildItem -LiteralPath $InstallRoot -Force | Select-Object -First 1)) { throw 'Install directory already exists; use a new version directory and retain the old version for rollback.' }
 New-Item -ItemType Directory -Path $InstallRoot -Force | Out-Null
@@ -29,20 +31,19 @@ if($ConnectionFile){
 }
 # Switch only after the new release and its native provider are ready.
 try {
+if($previousTask){Disable-ScheduledTask -TaskName 'Personal Commands Device' | Out-Null}
 Stop-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction SilentlyContinue
 $connectionStatus=Join-Path $env:USERPROFILE '.personal-commands-device\connection-status.json'
 [IO.File]::WriteAllText($connectionStatus,'{"status":"installing"}')
 $taskName = 'Personal Commands Device'
-$launchPath = Join-Path $InstallRoot 'native\windows\launch-device.ps1'
-$taskArguments = '-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $launchPath + '" -NodePath "' + $nodePath + '" -WorkerPath "' + (Join-Path $InstallRoot 'scripts\start-device.mjs') + '"'
-$taskAction = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Argument $taskArguments
-$taskTrigger = New-ScheduledTaskTrigger -AtLogOn -User ([Security.Principal.WindowsIdentity]::GetCurrent().Name)
-$taskPrincipal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
-$taskSettings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
-Register-ScheduledTask -TaskName $taskName -Action $taskAction -Trigger $taskTrigger -Principal $taskPrincipal -Settings $taskSettings -Force | Out-Null
-Start-ScheduledTask -TaskName $taskName
+$taskXml = New-PcDeviceTaskXml -InstallRoot $InstallRoot -NodePath $nodePath
+if($keepDisconnected){$taskDocument=[xml]$taskXml;$taskDocument.Task.Settings.Enabled='false';$taskXml=$taskDocument.OuterXml}
+Register-ScheduledTask -TaskName $taskName -Xml $taskXml -Force | Out-Null
+if(-not $keepDisconnected){Start-ScheduledTask -TaskName $taskName}
 $readyDeadline=[DateTime]::UtcNow.AddSeconds(30)
-$ready=$false
+$ready=$keepDisconnected
+if($keepDisconnected){$connection=@{status='disconnected'}}
+if(-not $keepDisconnected){
 do {
  Start-Sleep -Milliseconds 200
  try {
@@ -50,6 +51,7 @@ do {
   if($connection.status -eq 'connected' -and $connection.processId){$workerProcess=Get-CimInstance Win32_Process -Filter "ProcessId=$($connection.processId)";$ready=$workerProcess.CommandLine -and $workerProcess.CommandLine.IndexOf($InstallRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0}
  } catch { $connection=$null }
 } while (-not $ready -and [DateTime]::UtcNow -lt $readyDeadline)
+}
 $startupError=Join-Path $env:USERPROFILE '.personal-commands-device\startup-error.json'
 if(-not $ready -and (Test-Path -LiteralPath $startupError) -and (Get-Item -LiteralPath $startupError).LastWriteTimeUtc -ge $activationStarted){
  throw 'The new agent did not start; diagnostics are in the local connection folder.'
@@ -59,7 +61,7 @@ if(-not $ready){throw 'The new agent did not reconnect before the startup deadli
  $activationError=$_.Exception.Message
  Stop-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
  if($previousXml){
-  try {Register-ScheduledTask -TaskName $taskName -Xml $previousXml -Force | Out-Null;Start-ScheduledTask -TaskName $taskName}
+  try {Register-ScheduledTask -TaskName $taskName -Xml $previousXml -Force | Out-Null;if(-not $keepDisconnected){Start-ScheduledTask -TaskName $taskName}}
   catch {throw ('Setup failed and automatic restoration also failed. Open the local connection folder for diagnostics. '+$activationError)}
   throw ('The previous installed version has been restored. '+$activationError)
  }

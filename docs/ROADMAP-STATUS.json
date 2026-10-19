@@ -351,7 +351,8 @@
         "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
         "docs/MULTI-DEVICE-2026-10-18.md",
         "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
-        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -434,7 +435,8 @@
       "evidence": [
         "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
         "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
-        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -934,7 +936,8 @@
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -2753,7 +2756,8 @@
         "docs/evidence/2026-10-16/operational-hardening-round.json",
         "docs/evidence/2026-10-16/operational-postinstall-verified.json",
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
-        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -2989,7 +2993,8 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "docs/MULTI-DEVICE-2026-10-18.md",
-        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md"
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -3078,7 +3083,8 @@
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
         "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
-        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -3821,5 +3827,19 @@
       "fail": 0,
       "skip": 13
     }
+  },
+  "windowsStartupRecovery20261019": {
+    "status": "SOURCE_IMPLEMENTED_ACCEPTANCE_IN_PROGRESS",
+    "report": "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
+    "physicalRebootPassed": false,
+    "physicalSleepWakePassed": false,
+    "wholeWindowsSuite": {
+      "tests": 577,
+      "pass": 515,
+      "fail": 46,
+      "skip": 16,
+      "cancelled": 0
+    },
+    "originalTerminationCause": "UNKNOWN_NO_TASK_OPERATIONAL_HISTORY"
   }
 }

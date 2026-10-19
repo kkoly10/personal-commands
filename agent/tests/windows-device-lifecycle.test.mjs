@@ -10,7 +10,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 test('Windows launcher stop closes only its owned worker and descendant', {skip:process.platform!=='win32',timeout:20000},async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-job-test-')),fixture=path.join(dir,'fixture.mjs'),receipt=path.join(dir,'pids.json');
  await fs.writeFile(fixture,`import fs from 'node:fs';import {spawn} from 'node:child_process';const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{windowsHide:true,stdio:'ignore'});fs.writeFileSync(${JSON.stringify(receipt)},JSON.stringify([process.pid,child.pid]));setInterval(()=>{},1000);`);
- const launcher=spawn(path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',fileURLToPath(new URL('../native/windows/launch-device.ps1',import.meta.url)),'-NodePath',process.execPath,'-WorkerPath',fixture],{windowsHide:true,stdio:['ignore','pipe','pipe']});
+ const launcher=spawn(path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',fileURLToPath(new URL('../native/windows/launch-device.ps1',import.meta.url)),'-NodePath',process.execPath,'-WorkerPath',fixture,'-StateDir',dir],{windowsHide:true,stdio:['ignore','pipe','pipe']});
  let stderr='',pids=[];launcher.stderr.on('data',d=>{stderr+=d;});
  const alive=pid=>{try{process.kill(pid,0);return true;}catch{return false;}};
  try{

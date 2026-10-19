@@ -1,0 +1,76 @@
+# Shared by setup, the supervisor and the local connection panel. No credentials
+# or command payloads belong in these diagnostics.
+function Get-PcDeviceStateDir {
+ if($env:PC_DEVICE_STATE){return [IO.Path]::GetFullPath($env:PC_DEVICE_STATE)}
+ return (Join-Path $env:USERPROFILE '.personal-commands-device')
+}
+function Write-PcSupervisorEvent([string]$StateDir,[string]$Event,[hashtable]$Details=@{}) {
+ try {
+  $log=Join-Path $StateDir 'supervisor-events.jsonl'
+  if((Test-Path -LiteralPath $log) -and (Get-Item -LiteralPath $log).Length -gt 262144){Move-Item -LiteralPath $log -Destination ($log+'.1') -Force}
+  $row=@{at=[DateTime]::UtcNow.ToString('o');event=$Event;supervisorPid=$PID}
+  foreach($key in $Details.Keys){$row[$key]=$Details[$key]}
+  [IO.File]::AppendAllText($log,(($row|ConvertTo-Json -Compress)+[Environment]::NewLine),(New-Object Text.UTF8Encoding($false)))
+ }catch{} # A full disk must not disable recovery.
+}
+function Read-PcConnectionStatus([string]$StateDir) {
+ try{return (Get-Content -LiteralPath (Join-Path $StateDir 'connection-status.json') -Raw -ErrorAction Stop|ConvertFrom-Json -ErrorAction Stop)}catch{return $null}
+}
+function Get-PcConnectionView([string]$StateDir,[string]$WorkerPath) {
+ if(Test-Path -LiteralPath (Join-Path $StateDir 'CONNECTION_PAUSED')){return @{status='disconnected';reason='Selected locally';updatedAt=$null;deviceId=$null}}
+ $state=Read-PcConnectionStatus $StateDir
+ $offline=@{status='offline';reason='No current worker heartbeat';updatedAt=$state.updatedAt;deviceId=$state.deviceId}
+ if($null -eq $state){return $offline}
+ if($state.status -in @('revoked_or_invalid','replaced')){return @{status=$state.status;reason='Reconnect or pair this device again';updatedAt=$state.updatedAt;deviceId=$state.deviceId}}
+ try {
+  $updated=[DateTime]::Parse($state.updatedAt).ToUniversalTime();$age=([DateTime]::UtcNow-$updated).TotalSeconds
+  if($age -gt 120 -or $age -lt -30 -or -not $state.processId -or -not $WorkerPath){return $offline}
+  $worker=Get-CimInstance Win32_Process -Filter ('ProcessId='+[int]$state.processId) -ErrorAction Stop
+  if(-not $worker.CommandLine -or $worker.CommandLine.IndexOf(('"'+[IO.Path]::GetFullPath($WorkerPath)+'"'),[StringComparison]::OrdinalIgnoreCase) -lt 0 -or $worker.CreationDate.ToUniversalTime() -gt $updated){return $offline}
+  return @{status=$state.status;reason=$state.reasonCode;updatedAt=$state.updatedAt;deviceId=$state.deviceId;processId=$state.processId}
+ }catch{return $offline}
+}
+function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$Action,[string]$StateDir=(Get-PcDeviceStateDir),[string]$TaskName='Personal Commands Device') {
+ $controlMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
+ $owned=$false
+ try {
+  try{$owned=$controlMutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$owned=$true}
+  if(-not $owned){throw 'Personal Commands setup or connection control is busy. Try again when it finishes.'}
+  New-Item -ItemType Directory -Path $StateDir -Force | Out-Null
+  $marker=Join-Path $StateDir 'CONNECTION_PAUSED'
+  if($Action -eq 'Disconnect'){[IO.File]::WriteAllText($marker,'Selected locally by owner')}
+  Disable-ScheduledTask -TaskName $TaskName | Out-Null
+  Stop-ScheduledTask -TaskName $TaskName
+  if($Action -eq 'Reconnect'){
+   Remove-Item -LiteralPath $marker -Force -ErrorAction SilentlyContinue
+   Remove-Item -LiteralPath (Join-Path $StateDir 'connection-status.json') -Force -ErrorAction SilentlyContinue
+   Enable-ScheduledTask -TaskName $TaskName | Out-Null
+   Start-ScheduledTask -TaskName $TaskName
+  }
+ }finally{if($owned){$controlMutex.ReleaseMutex()};$controlMutex.Dispose()}
+}
+function New-PcDeviceTaskXml([string]$InstallRoot,[string]$NodePath,[string]$StateDir=(Get-PcDeviceStateDir),[string]$UserId=([Security.Principal.WindowsIdentity]::GetCurrent().User.Value),[string]$TaskName='Personal Commands Device',[string]$StartBoundary=([DateTime]::Now.AddSeconds(15).ToString('s'))) {
+ $launch=Join-Path $InstallRoot 'native\windows\launch-device.ps1'
+ $worker=Join-Path $InstallRoot 'scripts\start-device.mjs'
+ $arguments='-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$launch+'" -NodePath "'+$NodePath+'" -WorkerPath "'+$worker+'" -StateDir "'+$StateDir+'"'
+ $exe=[Security.SecurityElement]::Escape("$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe")
+ $argsXml=[Security.SecurityElement]::Escape($arguments);$sid=[Security.SecurityElement]::Escape($UserId);$uri=[Security.SecurityElement]::Escape('\'+$TaskName)
+ # Independent timer covers a dead launcher, clean termination, or missed logon.
+ # No Duration/EndBoundary: recovery does not silently expire. No WakeToRun:
+ # this reconnects an awake signed-in PC; it never wakes or signs into Windows.
+ return @"
+<Task version="1.3" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+ <RegistrationInfo><Description>Personal Commands: recover automatically while signed in. Use Disconnect in Personal Commands to stay disconnected.</Description><URI>$uri</URI></RegistrationInfo>
+ <Triggers>
+  <LogonTrigger><Enabled>true</Enabled><UserId>$sid</UserId><Delay>PT15S</Delay></LogonTrigger>
+  <TimeTrigger><Repetition><Interval>PT1M</Interval><StopAtDurationEnd>false</StopAtDurationEnd></Repetition><StartBoundary>$StartBoundary</StartBoundary><Enabled>true</Enabled></TimeTrigger>
+  <SessionStateChangeTrigger><Enabled>true</Enabled><UserId>$sid</UserId><Delay>PT5S</Delay><StateChange>SessionUnlock</StateChange></SessionStateChangeTrigger>
+  <SessionStateChangeTrigger><Enabled>true</Enabled><UserId>$sid</UserId><Delay>PT5S</Delay><StateChange>ConsoleConnect</StateChange></SessionStateChangeTrigger>
+  <SessionStateChangeTrigger><Enabled>true</Enabled><UserId>$sid</UserId><Delay>PT5S</Delay><StateChange>RemoteConnect</StateChange></SessionStateChangeTrigger>
+ </Triggers>
+ <Principals><Principal id="Author"><UserId>$sid</UserId><LogonType>InteractiveToken</LogonType><RunLevel>LeastPrivilege</RunLevel></Principal></Principals>
+ <Settings><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy><DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries><StopIfGoingOnBatteries>false</StopIfGoingOnBatteries><AllowHardTerminate>true</AllowHardTerminate><StartWhenAvailable>true</StartWhenAvailable><RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable><IdleSettings><StopOnIdleEnd>false</StopOnIdleEnd><RestartOnIdle>false</RestartOnIdle></IdleSettings><AllowStartOnDemand>true</AllowStartOnDemand><Enabled>true</Enabled><Hidden>false</Hidden><RunOnlyIfIdle>false</RunOnlyIfIdle><WakeToRun>false</WakeToRun><ExecutionTimeLimit>PT0S</ExecutionTimeLimit><RestartOnFailure><Interval>PT1M</Interval><Count>999</Count></RestartOnFailure></Settings>
+ <Actions Context="Author"><Exec><Command>$exe</Command><Arguments>$argsXml</Arguments></Exec></Actions>
+</Task>
+"@
+}
