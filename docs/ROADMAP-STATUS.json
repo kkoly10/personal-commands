@@ -261,7 +261,8 @@
         "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
         "docs/evidence/2026-10-16/simple-control-installed-verified.json",
         "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
-        "docs/evidence/2026-10-16/branding-live-verification.json"
+        "docs/evidence/2026-10-16/branding-live-verification.json",
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -285,13 +286,22 @@
       },
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json",
-        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json",
+        "docs/evidence/2026-10-19/desktop-control-installed.json"
       ],
       "closureEvidence": [],
       "brandFoundation": "brand/tokens/brand.tokens.json",
       "desktopControlAudit20261019": {
-        "status": "IN_PROGRESS_NOT_YET_INSTALLED",
-        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+        "status": "INSTALLED_CONNECTED_PARTIAL",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+        "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "macTests": {
+          "pass": 555,
+          "skip": 12,
+          "fail": 0
+        },
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -340,7 +350,8 @@
         "docs/evidence/2026-10-17/g2-tunnel-restart-recovery.json",
         "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
         "docs/MULTI-DEVICE-2026-10-18.md",
-        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md"
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -352,7 +363,8 @@
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
       "liveAcceptanceEvidence": [
-        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
+        "docs/evidence/2026-10-19/desktop-control-installed.json"
       ],
       "latestQualification20261017": {
         "status": "LIVE_PARTIAL",
@@ -390,8 +402,16 @@
         "ownerConstraint": "No new approval gates or security-product features"
       },
       "desktopControlAudit20261019": {
-        "status": "IN_PROGRESS_NOT_YET_INSTALLED",
-        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+        "status": "INSTALLED_CONNECTED_PARTIAL",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+        "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "macTests": {
+          "pass": 555,
+          "skip": 12,
+          "fail": 0
+        },
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -2288,7 +2308,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md"
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2306,9 +2327,20 @@
         "ownerConstraint": "No new approval gates or security-product features"
       },
       "desktopControlAudit20261019": {
-        "status": "IN_PROGRESS_NOT_YET_INSTALLED",
-        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
-      }
+        "status": "INSTALLED_CONNECTED_PARTIAL",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+        "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "macTests": {
+          "pass": 555,
+          "skip": 12,
+          "fail": 0
+        },
+        "parentWorkstreamStillOpen": true
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-19/desktop-control-installed.json"
+      ]
     },
     {
       "id": "REMOTE-02",
@@ -2324,7 +2356,9 @@
       "acceptance": "Implement approved pointer/keyboard/drag/scroll/text composition, Retina/negative origin/rotation mapping and held-key/button release on interruption.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -2336,9 +2370,20 @@
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "desktopControlAudit20261019": {
-        "status": "IN_PROGRESS_NOT_YET_INSTALLED",
-        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
-      }
+        "status": "INSTALLED_CONNECTED_PARTIAL",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+        "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "macTests": {
+          "pass": 555,
+          "skip": 12,
+          "fail": 0
+        },
+        "parentWorkstreamStillOpen": true
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-19/desktop-control-installed.json"
+      ]
     },
     {
       "id": "REMOTE-03",
@@ -2707,7 +2752,8 @@
         "docs/evidence/2026-10-15/baseline-summary.json",
         "docs/evidence/2026-10-16/operational-hardening-round.json",
         "docs/evidence/2026-10-16/operational-postinstall-verified.json",
-        "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -2719,14 +2765,23 @@
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
       "liveAcceptanceEvidence": [
-        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
+        "docs/evidence/2026-10-19/desktop-control-installed.json"
       ],
       "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
       "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
       "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
       "desktopControlAudit20261019": {
-        "status": "IN_PROGRESS_NOT_YET_INSTALLED",
-        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+        "status": "INSTALLED_CONNECTED_PARTIAL",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+        "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "macTests": {
+          "pass": 555,
+          "skip": 12,
+          "fail": 0
+        },
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -3022,7 +3077,8 @@
         "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -3035,7 +3091,8 @@
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "liveAcceptanceEvidence": [
-        "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json"
+        "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
+        "docs/evidence/2026-10-19/desktop-control-installed.json"
       ],
       "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
@@ -3121,8 +3178,16 @@
         "parentG2": "OPEN"
       },
       "desktopControlAudit20261019": {
-        "status": "IN_PROGRESS_NOT_YET_INSTALLED",
-        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+        "status": "INSTALLED_CONNECTED_PARTIAL",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+        "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "macTests": {
+          "pass": 555,
+          "skip": 12,
+          "fail": 0
+        },
+        "parentWorkstreamStillOpen": true
       }
     },
     {

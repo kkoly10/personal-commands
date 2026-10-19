@@ -829,7 +829,8 @@
         "REMOTE-02",
         "QA-02"
       ],
-      "deployment": "SOURCE_AND_ISOLATED_MAC_NATIVE_ACCEPTANCE_INSTALL_PENDING"
+      "deployment": "INSTALLED_MAC_CALLABLE_THROUGH_DEVICES_CALL",
+      "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json"
     },
     {
       "name": "ui.cancel_system_dialog",
@@ -838,7 +839,9 @@
         "REMOTE-02",
         "QA-02"
       ],
-      "deployment": "SOURCE_AND_ISOLATED_MAC_NATIVE_ACCEPTANCE_INSTALL_PENDING"
+      "deployment": "INSTALLED_MAC_CALLABLE_THROUGH_DEVICES_CALL",
+      "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+      "positiveCancellationEffect": "ISOLATED_NATIVE_EXPERIMENT_REGISTERED_TOOL_STALE_REFUSAL_VERIFIED"
     }
   ],
   "deterministicWorkflows": [
@@ -881,7 +884,7 @@
     "evidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
   },
   "installedCatalogCount": 122,
-  "currentCodexConversationCachedCatalogCount": 110,
+  "currentCodexConversationCachedCatalogCount": 128,
   "freshChatGptBindingVerification": {
     "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
     "actuallyExecuted": [
@@ -905,5 +908,12 @@
     "status": "INSTALLED_PHYSICAL_CLOUD_BROWSER_AND_DESKTOP_VERIFIED",
     "evidence": "docs/evidence/2026-10-18/windows-browser-cloud.json",
     "commercialCertification": false
+  },
+  "desktopControlQualification": {
+    "macInstalledSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+    "macAdvertisedToolCount": 124,
+    "windowsAdvertisedToolCount": 94,
+    "allToolsFunctionallyCertified": false,
+    "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json"
   }
 }

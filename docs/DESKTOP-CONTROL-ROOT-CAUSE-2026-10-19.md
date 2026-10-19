@@ -56,3 +56,23 @@ An additional existing Windows test failure was observed in `reliability-qa-fixe
 P1, CODE_DEFECT, BASE-01/CONN-02. First candidate preflight rejected generated registry syntax. The staging script used JavaScript replacement-string semantics on inserted source; the schema pattern ending in `$'` was expanded as replacement context and corrupted the registry. The running service stayed at the original source. A regression reproduced the exact metacharacter expansion, then passed with callback-based literal insertion. Staging now syntax-checks generated modules before writing its verified rollout plan. The failed staged candidate is retained as diagnostic evidence, never activated.
 
 The first full Mac source suite completed with 565 tests: 553 pass, 12 explicit platform skips, zero failures/cancellations. The corrected updater adds two regressions and requires a new candidate and preflight; these counts must not be silently reused for later source changes.
+
+## Installed outcome
+
+Mac overlay `1b2e906ebdbec3761d1dacebd904223792210472` is installed over the preserved `4f50003` executor. The updater verified identical existing desktop-helper and Control-app bytes, retained permission configuration, passed isolated preflight and recorded `phase:verified` after reconnection. Full Control and owner trust persisted. The corrected source suite passed **555 of 567 tests, with 12 explicit platform skips and zero failures/cancellations**; syntax/pinned-dependency checks and the filesystem/process self-test also passed.
+
+The production cloud is READY at `9552baeb8799ed1d59c3763f43bb46abef2c187b`, deployment `dpl_BRGMiC7aCozKotwi88gKRRpVsRsy`; the later updater-only commit does not change cloud code. Twenty focused cloud HTTP/store tests pass. No opt-in live-database fixture tests were run.
+
+Actual calls from this conversation verified:
+
+- Windows binary bytes and Unicode text arrive intact through `devices.call`.
+- Both computers are online; the Mac advertises 124 tools and Windows 94.
+- `ui.system_dialogs` is callable through `devices.call`, reports actual Accessibility/capture access and normal-user execution, and separates 1440×900 logical bounds from 2880×1800 display pixels.
+- The installed `ui.cancel_system_dialog` rejects the retired dialog identity. The positive real cancellation occurred during the isolated native experiment; no new authentication dialog was created merely to repeat it through the newly registered tool.
+- A 2,952,420-byte PNG capture arrived as a 300,912-byte JPEG preview and rendered in this chat. The original PNG remains saved. Replay of the same request returned identical image bytes; its completed receipt retains the result. Visual inspection confirmed the authentication prompt is absent.
+
+DC01 is repaired for the observed SecurityAgent family. DC04/DC05/DC06 are deployed and connected-tested. DC03's misleading availability description and health diagnostics are repaired; the owner's coordinate-click setting stays disabled. DC02's general keyboard limitation remains explicit: delivery alone is not task completion, while the new Cancel action verifies disappearance. DC09's corrected literal insertion and generated-code checks are source-tested and used by the successful installation.
+
+Remaining work: qualify other system-dialog families and protected/login screens, Windows components blocked by App Control, physical sleep/wake/reboot and sustained reliability. Neither a root service nor blanket authentication automation was added. A delayed legacy tool response during cloud replacement was reconciled through current device calls; no continuous-availability guarantee is inferred.
+
+Evidence: [source and native experiment](evidence/2026-10-19/desktop-control-source-and-native.json), [installed connected acceptance](evidence/2026-10-19/desktop-control-installed.json). Screenshot pixels, credentials and private configuration are excluded from committed evidence.
