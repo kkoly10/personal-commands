@@ -1,0 +1,7 @@
+{
+  "name": "personal-commands-fullstack-acceptance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node --test app.test.mjs", "start": "node server.mjs"}
+}

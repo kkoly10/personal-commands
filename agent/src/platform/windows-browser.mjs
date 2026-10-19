@@ -83,7 +83,7 @@ export class WindowsBrowser {
       const executable=await this.executable(name),directory=this.directory(name),profile=path.join(directory,'profile');
       await fs.mkdir(profile,{recursive:true,mode:0o700});
       const activePort=path.join(profile,'DevToolsActivePort');await fs.rm(activePort,{force:true});
-      const child=spawn(executable,['--user-data-dir='+profile,'--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--no-first-run','--no-default-browser-check','about:blank'],{windowsHide:false,stdio:'ignore'});
+      const child=spawn(executable,['--user-data-dir='+profile,'--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--force-renderer-accessibility=complete','--no-first-run','--no-default-browser-check','about:blank'],{windowsHide:false,stdio:'ignore'});
       let launchError;child.once('error',error=>{launchError=error;});child.unref();
       for(let i=0;i<100;i++){
         if(launchError||child.exitCode!==null)throw fail('BROWSER_START_FAILED');

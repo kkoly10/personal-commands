@@ -6,7 +6,7 @@ import {assertAllowedPath,assertNoProtectedDescendants} from '../path-policy.mjs
 import {AgentError} from '../errors.mjs';
 import {windowsBrowserProviders} from './windows-browser.mjs';
 import {windowsExtendedProviders} from './windows-extended.mjs';
-import {nativeBundleReady} from './windows-native-bundle.mjs';
+import {nativeBundleMetadata} from './windows-native-bundle.mjs';
 
 export async function windowsHelper(name,input,args=[]){
   if(process.platform!=='win32')throw new AgentError('Windows required.','WINDOWS_REQUIRED');
@@ -24,15 +24,18 @@ export function windowsProviders(config){
   if(process.platform!=='win32')return [];
   const actions={'app.list':'app_list','app.open':'open','app.open_path':'open_path','app.quit':'quit','app.diagnose':'diagnose','ui.frontmost':'frontmost','ui.snapshot':'snapshot','ui.focus_app':'focus_app','ui.click_element':'press','ui.focus_element':'focus','ui.set_text':'set_text','ui.type':'type','ui.key':'key','ui.click_coordinates':'click_coordinates','ui.scroll':'scroll','clipboard.read':'clipboard_read','clipboard.write':'clipboard_write'};
   const system={'system.processes':'processes','system.storage':'storage','system.resources':'resources','system.battery':'battery','system.volumes':'storage','app.inventory':'inventory','app.inspect_signature':'signature','filesystem.trash':'trash'};
-  const extended=nativeBundleReady();
+  const bundle=nativeBundleMetadata(),extended=bundle!==null;
+  const targeting=bundle?.desktopFeatures?.includes('exact-window-v2')?
+    'Explicit expectedWindowNumber selects that window for a background snapshot and activates it inside input actions. Snapshot/window bounds use physical_screen_pixels; activation preserves maximized size.':
+    'This older native build inspects and acts on the foreground window: call ui.focus_app with an exact PID/window first, then refresh ui.snapshot.';
   const legacyCompatible=new Set(['settings.open','system.update_check','system.eject_volume','app.update_check','app.update','app.update_all']);
   return [...windowsExtendedProviders(config,{desktop:windowsDesktop}).filter(p=>extended||legacyCompatible.has(p.tool)),...windowsBrowserProviders(config,{processIdentity:async pid=>JSON.parse(await windowsHelper('system',JSON.stringify({action:'process_identity',pid})))}),...Object.entries(system).map(([tool,action])=>({tool,platform:'win32',description:`Windows native ${tool}. Reads actual Windows system state; filesystem.trash uses the Recycle Bin.`,execute:async args=>{
     if(args.path){const target=await assertAllowedPath(args.path,config,{mustExist:true});if(action==='trash')assertNoProtectedDescendants(target,config);args={...args,path:target};}
     return JSON.parse(await windowsHelper('system',JSON.stringify({...args,limit:args.limit??100,action})));
-  }})),...Object.entries(actions).map(([tool,action])=>({tool,platform:'win32',...(tool.startsWith('ui.')?{inputProperties:{...(['ui.click_element','ui.focus_element','ui.set_text'].includes(tool)?{elementId:{type:'string',minLength:1,maxLength:500}}:{}),expectedWindow:{type:'string'},expectedPid:{type:'integer',minimum:1},expectedWindowNumber:{type:'integer',minimum:1},...(tool==='ui.click_coordinates'?{button:{type:'string',enum:['left','right','middle']},clickCount:{type:'integer',minimum:1,maximum:2},dragTo:{type:'object',required:['x','y'],properties:{x:{type:'integer'},y:{type:'integer'}},additionalProperties:false}}:{})}}:{}),description:`Windows native ${tool}. App identities are executable names returned by app.list; semantic targets must be unique. Use elementId from ui.snapshot for exact controls, including duplicate labels. Inspect ui.snapshot before acting; pass its expectedPid and expectedWindowNumber to reject replaced windows. Keyboard modifiers: control=Ctrl, command=Windows, option=Alt. Coordinates support left/right/middle, double click and dragTo within the selected window.`,execute:async args=>{
+  }})),...Object.entries(actions).map(([tool,action])=>({tool,platform:'win32',...(tool.startsWith('ui.')?{inputProperties:{...(['ui.click_element','ui.focus_element','ui.set_text'].includes(tool)?{elementId:{type:'string',minLength:1,maxLength:500}}:{}),expectedWindow:{type:'string'},expectedPid:{type:'integer',minimum:1},expectedWindowNumber:{type:'integer',minimum:1},...(tool==='ui.click_coordinates'?{button:{type:'string',enum:['left','right','middle']},clickCount:{type:'integer',minimum:1,maximum:2},dragTo:{type:'object',required:['x','y'],properties:{x:{type:'integer'},y:{type:'integer'}},additionalProperties:false}}:{})}}:{}),description:`Windows native ${tool}. App identities are executable names returned by app.list; semantic targets must be unique. Use elementId from ui.snapshot for exact controls, including duplicate labels. ${targeting} Inspect ui.snapshot before acting; pass its pid as expectedPid and windowNumber as expectedWindowNumber. Reinspect after changes; HWND/PID can eventually be reused. Keyboard modifiers: control=Ctrl, command=Windows, option=Alt. Coordinates support left/right/middle, double click and dragTo within the selected window.`,execute:async args=>{
     if(tool==='app.open_path')args={...args,path:await assertAllowedPath(args.path,config,{mustExist:true})};
     return windowsDesktop({...args,action});
-  }})),{tool:'screen.capture',platform:'win32',execute:async args=>{
+  }})),{tool:'screen.capture',platform:'win32',description:'Capture the visible Windows desktop to a PNG in an allowed root. This is the composited desktop, so overlapping windows may cover the selected app. It does not capture protected desktops.',execute:async args=>{
     const target=await assertAllowedPath(args.path,config,{mustExist:false});
     await fs.mkdir(path.dirname(target),{recursive:true});
     const size=JSON.parse(await windowsHelper('capture',JSON.stringify({path:target})));

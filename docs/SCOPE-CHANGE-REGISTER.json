@@ -416,6 +416,26 @@
       "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
       "latestEvidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
       "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472"
+    },
+    {
+      "id": "SCOPE-023",
+      "title": "Windows exact-window targeting and full-stack acceptance",
+      "origin": "Owner requested Windows follow-through, small and large window targeting, and original full-stack criteria on 2026-10-19 UTC",
+      "reason": "Apply the Mac root-cause and serial adversarial protocol to Windows; qualify installed tools through real development rather than tool count.",
+      "workstreams": [
+        "EXP-01",
+        "REMOTE-01",
+        "REMOTE-02",
+        "FS-1",
+        "FS-2",
+        "FS-3",
+        "FS-8",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "IN_PROGRESS",
+      "acceptance": "Installed cloud calls create and repair a disposable full-stack app, exercise UI/API and persistence, verify Git and process cleanup; exact small/large/duplicate/stale window tests; source versus installed native limitations explicit.",
+      "report": "docs/WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md"
     }
   ]
 }

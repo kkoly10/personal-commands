@@ -3763,5 +3763,44 @@
     "actualChatGptWindowsOnlyRefresh": true,
     "chatGptToolRegistryReloaded": false,
     "computerProcessesRestarted": false
+  },
+  "windowsTargetingAndFullstack": {
+    "scope": "SCOPE-023",
+    "status": "SOURCE_VERIFIED_INSTALLED_ACCEPTANCE_PENDING",
+    "report": "docs/WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md",
+    "originalCriteria": "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+    "retainedPhases": [
+      "FS-0",
+      "FS-1",
+      "FS-2",
+      "FS-3",
+      "FS-4",
+      "FS-5",
+      "FS-6",
+      "FS-7",
+      "FS-8",
+      "FS-9"
+    ],
+    "evidence": [
+      "docs/evidence/2026-10-19/windows-targeting-source.json",
+      "docs/evidence/2026-10-19/windows-fullstack-before-install.json",
+      "docs/evidence/2026-10-19/windows-whole-suite.json"
+    ],
+    "sourceNativeTargeting": "PASS_OWNED_FIXTURE_96_DPI",
+    "focusedRuntimeTests": {
+      "tests": 56,
+      "pass": 52,
+      "fail": 0,
+      "skip": 4
+    },
+    "wholeWindowsSuite": {
+      "tests": 570,
+      "pass": 507,
+      "fail": 47,
+      "skip": 16,
+      "cancelled": 0
+    },
+    "completeParity": false,
+    "commercialCertification": false
   }
 }
