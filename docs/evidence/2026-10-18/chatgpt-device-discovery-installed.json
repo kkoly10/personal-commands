@@ -1,0 +1,108 @@
+{
+  "recordedAt": "2026-10-19T02:50:05.014Z",
+  "status": "DEPLOYED_AND_VERIFIED_THROUGH_CONNECTED_CHATGPT_TOOL",
+  "sourceCommit": "eb090e44652de3a13805075bd6c675a92392717f",
+  "deployment": {
+    "id": "dpl_3mNTmnoCeVu2aH8ohinbTCh5GfP3",
+    "environment": "production",
+    "project": "prj_gHQGcOPRiz9dcxW76TVRDvOJiDdI",
+    "team": "team_A3Dv2lg1siA9CtVB7BKdhkOi",
+    "url": "https://personal-commands-connection.vercel.app",
+    "ready": true,
+    "previousDeployment": "dpl_6ZvUsfoGn6wLvNpgX1AggcrkYngr"
+  },
+  "actualChatGptCalls": {
+    "systemHealth": {
+      "ok": true,
+      "cloudRequestId": "1e2663ae-e825-4154-9853-df2e063c36e2",
+      "requestState": "completed",
+      "macSource": "4f50003c43ea593e33d23748fbcf20216e0626e8",
+      "connection": {
+        "hub": "cloud",
+        "discovery": "available",
+        "devices": [
+          {
+            "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+            "label": "Komlan’s Windows PC",
+            "platform": "win32",
+            "status": "online",
+            "lastSeen": "2026-10-19T02:48:16.485039+00:00",
+            "advertisedToolCount": 94
+          },
+          {
+            "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+            "label": "Komlan’s Mac",
+            "platform": "darwin",
+            "status": "online",
+            "lastSeen": "2026-10-19T02:48:23.114027+00:00",
+            "advertisedToolCount": 122
+          }
+        ],
+        "originalToolsDeviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+        "routingTool": "devices.call",
+        "refreshRequiredIfMissing": [
+          "devices.list",
+          "devices.capabilities",
+          "devices.call"
+        ],
+        "instruction": "Personal Commands is a multi-computer cloud hub. Call devices.list to discover computers, then devices.capabilities and devices.call with an explicit deviceId. Original Mac tools always target the Mac. If devices.* tools are missing in a conversation, refresh this plugin connection in ChatGPT; do not infer that Windows is disconnected. agent.capabilities and system.health include hub discovery for older conversations."
+      }
+    },
+    "agentCapabilities": {
+      "nativeToolCount": 109,
+      "cloudRequestId": "c0661508-fa59-42aa-a0d7-c20782bd3e72",
+      "requestState": "completed",
+      "connection": {
+        "hub": "cloud",
+        "discovery": "available",
+        "devices": [
+          {
+            "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+            "label": "Komlan’s Windows PC",
+            "platform": "win32",
+            "status": "online",
+            "lastSeen": "2026-10-19T02:48:16.485039+00:00",
+            "advertisedToolCount": 94
+          },
+          {
+            "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+            "label": "Komlan’s Mac",
+            "platform": "darwin",
+            "status": "online",
+            "lastSeen": "2026-10-19T02:48:33.487007+00:00",
+            "advertisedToolCount": 122
+          }
+        ],
+        "originalToolsDeviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+        "routingTool": "devices.call",
+        "refreshRequiredIfMissing": [
+          "devices.list",
+          "devices.capabilities",
+          "devices.call"
+        ],
+        "instruction": "Personal Commands is a multi-computer cloud hub. Call devices.list to discover computers, then devices.capabilities and devices.call with an explicit deviceId. Original Mac tools always target the Mac. If devices.* tools are missing in a conversation, refresh this plugin connection in ChatGPT; do not infer that Windows is disconnected. agent.capabilities and system.health include hub discovery for older conversations."
+      }
+    }
+  },
+  "sourceTests": {
+    "httpMcpAndStore": {
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    },
+    "deviceHubAndStartup": {
+      "pass": 13,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "windowsNativeReleaseChanged": false,
+  "macNativeReleaseChanged": false,
+  "chatExplicitDeviceToolsLoaded": false,
+  "accountSideRefresh": {
+    "status": "PENDING_AUTHENTICATED_BROWSER",
+    "observedUrl": "https://chatgpt.com/auth/login?next=%2Fplugins",
+    "authorizationAlreadyGiven": true
+  },
+  "publisherSigningRequiredForDiscovery": false
+}

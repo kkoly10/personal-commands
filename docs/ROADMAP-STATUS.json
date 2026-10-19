@@ -3631,10 +3631,10 @@
   },
   "chatGptDeviceDiscovery": {
     "scope": "SCOPE-020",
-    "status": "SOURCE_VERIFIED_DEPLOYMENT_PENDING",
+    "status": "DEPLOYED_CHATGPT_DISCOVERY_VERIFIED_ROUTING_BINDING_REFRESH_PENDING",
     "report": "docs/CHATGPT-DEVICE-DISCOVERY-2026-10-18.md",
     "sourceTests": {
-      "pass": 9,
+      "pass": 22,
       "fail": 0,
       "skipped": 0
     },
@@ -3644,6 +3644,12 @@
     ],
     "hubToolCount": 128,
     "chatDeviceToolsAvailable": false,
-    "wholeWindowsParity": false
+    "wholeWindowsParity": false,
+    "source": "eb090e44652de3a13805075bd6c675a92392717f",
+    "evidence": "docs/evidence/2026-10-18/chatgpt-device-discovery-installed.json",
+    "connectedChatGptHealthListsWindows": true,
+    "connectedChatGptCapabilitiesListsWindows": true,
+    "explicitWindowsControlInCurrentChat": "PENDING_ACCOUNT_TOOL_REFRESH",
+    "publisherSigningRequiredForDiscovery": false
   }
 }

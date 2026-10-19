@@ -374,9 +374,10 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "IMPLEMENTED_SOURCE_TESTED_DEPLOYMENT_PENDING",
+      "status": "DEPLOYED_CHATGPT_DISCOVERY_VERIFIED_ROUTING_BINDING_REFRESH_PENDING",
       "acceptance": "Existing ChatGPT tool calls show both devices; fresh catalog retains explicit routing; offline/privacy errors and original Mac write targets are preserved; account-side tool refresh remains explicit.",
-      "report": "docs/CHATGPT-DEVICE-DISCOVERY-2026-10-18.md"
+      "report": "docs/CHATGPT-DEVICE-DISCOVERY-2026-10-18.md",
+      "latestEvidence": "docs/evidence/2026-10-18/chatgpt-device-discovery-installed.json"
     }
   ]
 }

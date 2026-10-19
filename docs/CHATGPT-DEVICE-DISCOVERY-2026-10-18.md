@@ -25,4 +25,10 @@ The cloud MCP initialization now explains explicit multi-computer routing. Exist
 
 Six real HTTP MCP regression tests cover fresh initialization/catalog, old capabilities, offline Mac, Private Human refusal, discovery outage, field filtering and unchanged Mac write targeting. Together with the existing three transport/store tests, nine tests pass without skips or failures. No live database write, synthetic device enrollment or real external message is required for these tests.
 
-Deployment and actual connected-ChatGPT response verification remain separate acceptance steps. The available in-app browser was signed out during the earlier refresh attempt. The compatibility response can improve discovery for older chats, but does not claim to refresh ChatGPT's registered tool schemas automatically.
+## Deployed acceptance
+
+Production deployment dpl_3mNTmnoCeVu2aH8ohinbTCh5GfP3 is READY at source eb090e44652de3a13805075bd6c675a92392717f. Previous deployment dpl_6ZvUsfoGn6wLvNpgX1AggcrkYngr is retained for rollback. No database schema, authentication, Windows native release, Mac executor or stable Windows installer was changed.
+
+Calls through the **actual connected ChatGPT Personal Commands tools**, not only the owner CLI, now verify both computers in the new connection block. `system.health` and `agent.capabilities` both return Windows online with 94 advertised tools, Mac online with 122 advertised tools, and completed cloud receipts. Existing native Mac capability output remains 109 tools. [Installed evidence](evidence/2026-10-18/chatgpt-device-discovery-installed.json) records the responses. The 13 device-hub/startup regressions also pass, for 22 focused tests overall.
+
+The remaining boundary is direct Windows execution in conversations retaining the old tool catalog. Six explicit device tools are published by the hub, but they are not loaded into this conversation. The available browser still shows ChatGPT's sign-in page; the owner has already authorized refreshing the connection, and an authenticated session is needed to complete that account action. The compatibility response does not claim to refresh registered tool schemas automatically. Publisher signing is unrelated to this discovery/refresh issue.
