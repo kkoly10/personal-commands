@@ -1,5 +1,6 @@
 param([string]$ConnectionFile=(Join-Path $PSScriptRoot 'connection.pcdevice'))
 $ErrorActionPreference='Stop'
+$ProgressPreference='SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
 try {
  $connection=Get-Content -LiteralPath $ConnectionFile -Raw | ConvertFrom-Json
@@ -13,15 +14,17 @@ try {
  if(-not (Test-Path -LiteralPath "$runtime\node.exe")) {
   Write-Host 'Downloading the supported runtime...'
   $zip=Join-Path $stage 'runtime.zip'
-  Invoke-WebRequest -UseBasicParsing -Uri 'https://nodejs.org/dist/v24.15.0/node-v24.15.0-win-x64.zip' -OutFile $zip
+  Invoke-WebRequest -UseBasicParsing -TimeoutSec 120 -Uri 'https://nodejs.org/dist/v24.15.0/node-v24.15.0-win-x64.zip' -OutFile $zip
   if((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'cc5149eabd53779ce1e7bdc5401643622d0c7e6800ade18928a767e940bb0e62'){throw 'The runtime download was incomplete. Run setup again.'}
+  Write-Host 'Installing the runtime...'
   Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $root 'runtime') -Force
  }
  $env:Path="$runtime;"+$env:Path
- $manifest=Invoke-RestMethod -Uri ($service.GetLeftPart('Authority')+'/setup/windows-release.json')
+ $manifestText=(Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -Uri ($service.GetLeftPart('Authority')+'/setup/windows-release.json')).Content
+ $manifest=$manifestText.TrimStart([char]0xFEFF) | ConvertFrom-Json
  if($manifest.version -notmatch '^[a-f0-9]{12}$' -or $manifest.archive -ne ('personal-commands-windows-'+$manifest.version+'.zip') -or $manifest.sha256 -notmatch '^[a-f0-9]{64}$'){throw 'The application release information is incomplete. Try setup again later.'}
  $archive=Join-Path $stage 'agent.zip'
- Invoke-WebRequest -UseBasicParsing -Uri ($service.GetLeftPart('Authority')+'/setup/'+$manifest.archive) -OutFile $archive
+ Invoke-WebRequest -UseBasicParsing -TimeoutSec 120 -Uri ($service.GetLeftPart('Authority')+'/setup/'+$manifest.archive) -OutFile $archive
  if((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $manifest.sha256){throw 'The application download was incomplete. Run setup again.'}
  Expand-Archive -LiteralPath $archive -DestinationPath $stage
  Write-Host 'Connecting this computer...'

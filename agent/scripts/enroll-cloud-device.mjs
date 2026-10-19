@@ -10,4 +10,3 @@ else{
  const enrolled=await hubRequest({url:invitation.url,token:'pairing'},'/enroll',{body:{invitation:invitation.invitation,hostname:os.hostname(),platform:process.platform,capabilities,tools}});
  const cipher=await windowsHelper('secret',JSON.stringify({url:invitation.url,...enrolled}),['-Action','protect']);await fs.writeFile(target,cipher,{flag:'wx'});console.log(JSON.stringify({enrolled:true,deviceId:enrolled.deviceId,capabilities:capabilities.length}));
 }
-await fs.unlink(file);

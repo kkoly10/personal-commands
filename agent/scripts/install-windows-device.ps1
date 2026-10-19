@@ -1,10 +1,10 @@
-param([string]$InstallRoot = "$env:USERPROFILE\PersonalCommands\agent")
+param([string]$InstallRoot = "$env:USERPROFILE\PersonalCommands\agent",[string]$ConnectionFile)
 $ErrorActionPreference = 'Stop'
 $sourceRoot = Split-Path $PSScriptRoot -Parent
 $activationStarted=[DateTime]::UtcNow
 $previousTask=Get-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction SilentlyContinue
 $previousXml=if($previousTask){Export-ScheduledTask -TaskName 'Personal Commands Device'}else{$null}
-if (-not ((Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\connection.dpapi") -or (Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\cloud-connection.dpapi"))) { throw 'Pair this computer first.' }
+if (-not ($ConnectionFile -or (Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\connection.dpapi") -or (Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\cloud-connection.dpapi"))) { throw 'Pair this computer first.' }
 if ((Test-Path -LiteralPath $InstallRoot) -and (Get-ChildItem -LiteralPath $InstallRoot -Force | Select-Object -First 1)) { throw 'Install directory already exists; use a new version directory and retain the old version for rollback.' }
 New-Item -ItemType Directory -Path $InstallRoot -Force | Out-Null
 foreach ($item in @('src','native','scripts','protocol','package.json','package-lock.json')) { Copy-Item -LiteralPath (Join-Path $sourceRoot $item) -Destination $InstallRoot -Recurse }
@@ -12,6 +12,10 @@ $nodePath = (Get-Command node.exe).Source
 Push-Location $InstallRoot
 try { & npm.cmd ci --ignore-scripts; if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' } } finally { Pop-Location }
 & (Join-Path $InstallRoot 'scripts\build-windows-native.ps1')
+if($ConnectionFile){
+ & $nodePath (Join-Path $InstallRoot 'scripts\enroll-cloud-device.mjs') $ConnectionFile
+ if($LASTEXITCODE -ne 0){throw 'The connection did not complete. The previous installed version is still active.'}
+}
 # Switch only after the new release and its native provider are ready.
 Stop-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction SilentlyContinue
 $connectionStatus=Join-Path $env:USERPROFILE '.personal-commands-device\connection-status.json'

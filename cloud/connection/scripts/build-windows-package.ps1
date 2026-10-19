@@ -11,7 +11,7 @@ try {
  $name="personal-commands-windows-$version.zip"
  Compress-Archive -LiteralPath "$stage\agent" -DestinationPath (Join-Path $output $name) -Force
  $manifest=@{version=$version;archive=$name;sha256=(Get-FileHash -LiteralPath (Join-Path $output $name) -Algorithm SHA256).Hash.ToLowerInvariant();platform='win32';architecture='x64';runtime='24.15.0'}
- $manifest | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $output 'windows-release.json') -Encoding UTF8
+ [IO.File]::WriteAllText((Join-Path $output 'windows-release.json'),($manifest | ConvertTo-Json),(New-Object Text.UTF8Encoding($false)))
  Copy-Item -LiteralPath (Join-Path $repo 'cloud\connection\installer\Install.ps1') -Destination (Join-Path $output 'Install.ps1') -Force
  Write-Output "Windows installer package built: $name"
 } finally {
