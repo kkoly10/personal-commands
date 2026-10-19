@@ -14,6 +14,7 @@ export function dispatchRuntime(runtime,tool,args,invocation){
  return runtime.call(tool,args,invocation);
 }
 export function startRuntimeCloudWorker(runtime){
+ if(typeof runtime?.config?.stateDir!=='string')return Promise.resolve();
  if(running.has(runtime))return running.get(runtime);
  const promise=(async()=>{let failures=0;while(!runtime.closed){try{
   const dir=path.join(runtime.config.stateDir,'devices/cloud');const owner=await fs.readFile(path.join(dir,'owner.json'),'utf8').then(JSON.parse).catch(e=>{if(e.code==='ENOENT')return null;throw e;});if(!owner)return;
