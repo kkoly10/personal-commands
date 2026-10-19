@@ -4,6 +4,7 @@ set -eu
 : "${PC_OPENAI_TUNNEL_ID:?Tunnel ID is not configured}"
 : "${PC_OWNER_TOKEN:?Connection credential is not configured}"
 : "${PC_PUBLIC_URL:?Connection URL is not configured}"
+printf '{"event":"connector_start","runtime":"0.0.16","instance":"%s","backend":"shared-cloud"}\n' "${HOSTNAME:-unknown}"
 # Only connector transport credentials reach the official runtime binary.
 # Rental database and provisioning credentials are not part of its environment.
 exec env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/tmp \
