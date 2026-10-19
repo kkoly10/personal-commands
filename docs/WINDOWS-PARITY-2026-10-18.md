@@ -69,6 +69,8 @@ Actual owner-authenticated cloud calls verified:
 
 This is a successful installed runtime slice. Physical installer rollback failure, full native UI/credential acceptance, communication integrations, lid/sleep/wake and the whole Windows suite remain open. The public stable installer is still the prior a96136e package; the new extended native package was not published.
 
+The final cloud-health check encountered one transient error with numeric code 23. A fresh read-only check with an explicit request ID completed successfully against the same worker in Full mode. The earlier request had no recorded request ID and was not reconciled. This does not establish continuous cloud availability or close outage/soak acceptance.
+
 GitHub Actions did not start its Windows, Linux or Mac jobs. GitHub's annotation reports failed account payments or a spending limit. This is not a passing CI run. The already authorized connection refresh also remains unverified: the available browser is signed out of ChatGPT, and this chat still exposes its old Mac-only tool list. Direct cloud routing was tested through the protected owner client, not falsely attributed to refreshed chat bindings.
 
 Windows has new Outlook and Phone Link installed. No classic Outlook profile was found. Mail provider selection and phone pairing remain unverified. After the owner explicitly requested dismissal, Computer Use attempted the permission dialog's No button; the tool rejected the target because PickerHost exposed no targetable window. No click went through. No passkey enumeration was permitted and no real mail, message or call was sent.

@@ -101,5 +101,20 @@
     "acceptanceRoutineRemoved": true,
     "fixtureDirectoryRetained": "C:\\Users\\Komlan\\PersonalCommands\\acceptance\\windows-runtime-199783ab-9de7-46fe-8c7b-02a5fd61b055",
     "noRealMailMessageOrCall": true
+  },
+  "finalCloudHealth": {
+    "observedAt": "2026-10-19T02:34:40.055Z",
+    "ok": true,
+    "mode": "full",
+    "processId": 18312,
+    "receiptState": "completed",
+    "requestId": "22846adf-dce0-4bb4-8f91-81e7e17e05cf",
+    "precedingReadOnlyCheck": {
+      "ok": false,
+      "errorCode": 23,
+      "reconciled": false
+    },
+    "retryWasReadOnly": true,
+    "noContinuousAvailabilityClaim": true
   }
 }
