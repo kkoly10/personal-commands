@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-17",
+  "asOf": "2026-10-19",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -86,7 +86,7 @@
       },
       "ownerDeferral": {
         "at": "2026-10-18T01:52:47.873Z",
-        "instruction": "Okay let’s defer G2 again I’m not at the mac.",
+        "instruction": "Okay let\u2019s defer G2 again I\u2019m not at the mac.",
         "reason": "Owner away from the Mac",
         "remainingChecksNotRun": true,
         "closure": false,
@@ -122,12 +122,12 @@
       "ownerDeferralHistory": [
         {
           "at": "2026-10-17T23:19:25.016Z",
-          "instruction": "Let’s defer G2. and continue with other tasks",
+          "instruction": "Let\u2019s defer G2. and continue with other tasks",
           "remainingChecksNotRun": true,
           "closure": false,
           "resumed": true,
           "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-          "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
+          "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
         }
       ]
     },
@@ -351,7 +351,8 @@
         "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
         "docs/MULTI-DEVICE-2026-10-18.md",
         "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
-        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1748,7 +1749,8 @@
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
         "docs/MULTI-DEVICE-2026-10-18.md",
-        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md"
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2753,7 +2755,8 @@
         "docs/evidence/2026-10-16/operational-hardening-round.json",
         "docs/evidence/2026-10-16/operational-postinstall-verified.json",
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
-        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -2900,7 +2903,8 @@
       "evidence": [
         "docs/evidence/2026-10-16/simple-control-installed-verified.json",
         "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
-        "docs/evidence/2026-10-16/branding-live-verification.json"
+        "docs/evidence/2026-10-16/branding-live-verification.json",
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2916,7 +2920,13 @@
         "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
       },
       "brandFoundation": "brand/tokens/brand.tokens.json",
-      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
+      "currentExecutionPriority": "OWNER_AUTHORIZED_ISOLATED_INSTALLATION_AND_CALL_SIMPLIFICATION_FOUNDATION_2026_10_19",
+      "latestSourceProgress": {
+        "report": "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+        "status": "LOCAL_RESEARCH_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+        "installed": false,
+        "publicRelease": false
+      }
     },
     {
       "id": "COMM-03",
@@ -3078,7 +3088,8 @@
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
         "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
-        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -3825,5 +3836,20 @@
     "supportApproval": "PENDING_OWNER_REPLY",
     "commercialReliabilityQualified": false,
     "windowsOfflineReason": "Owner reports Windows system died; not assigned to the cloud incident"
+  },
+  "commercialFoundation": {
+    "scope": "SCOPE-027",
+    "status": "LOCAL_RESEARCH_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+    "base": "eab0aa307ae568cc4ea0e7014c90ac618a2512b5",
+    "report": "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+    "evidence": "docs/evidence/2026-10-19/commercial-foundation.json",
+    "installedAgentChanged": false,
+    "cloudDeployed": false,
+    "productionChanged": false,
+    "commercialCertification": false,
+    "publicAccountPairing": false,
+    "signedInstaller": false,
+    "specialistRouting": "OPTIONAL_DEVICE_BOUND_NATIVE_MCP",
+    "allOriginalRequirementsRetained": true
   }
 }

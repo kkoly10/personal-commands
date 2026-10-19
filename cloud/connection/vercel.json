@@ -4,5 +4,5 @@
   "outputDirectory": "public",
   "functions": {"api/index.mjs": {"maxDuration": 120}},
   "daemons": {"connector": {"root":"relay", "entrypoint":"Dockerfile", "instances":{"iad1":2}, "resources":{"requests":{"memory":"1Gi"}}, "terminationGracePeriodSeconds":90}},
-  "rewrites": [{"source": "/health", "destination": "/api/index"},{"source": "/ready", "destination": "/api/index"},{"source": "/mcp", "destination": "/api/index"},{"source": "/enroll", "destination": "/api/index"},{"source": "/admin/:path*", "destination": "/api/index"},{"source": "/devices/:path*", "destination": "/api/index"}]
+  "rewrites": [{"source": "/health", "destination": "/api/index"},{"source": "/ready", "destination": "/api/index"},{"source": "/mcp", "destination": "/api/index"},{"source": "/mcp/:path*", "destination": "/api/index"},{"source": "/enroll", "destination": "/api/index"},{"source": "/admin/:path*", "destination": "/api/index"},{"source": "/devices/:path*", "destination": "/api/index"}]
 }

@@ -48,10 +48,10 @@ export function content(value,tool){
  const blocks=[{type:'text',text:JSON.stringify(image?{...metadata,imageDataReturnedSeparately:true}:value??null)}];
  if(image)blocks.push({type:'image',data,mimeType:value.mimeType});return blocks;
 }
-export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
+export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='legacy'}){
  const principal=createHash('sha256').update(ownerToken).digest('hex');
  const build=()=>{
-  const server=new McpServer({name:'personal-commands',version:'0.5.0'},{capabilities:{tools:{listChanged:false}},maxToolInputElements:10000,instructions:deviceInstructions});
+  const server=new McpServer({name:'personal-commands',version:'0.5.0'},{capabilities:{tools:{listChanged:false}},maxToolInputElements:10000,instructions:surface==='hub'?'Discover computers with devices.list. devices.select returns a fixed native MCP connection URL. A specialist may connect there to call native tools directly, or use devices.call with an explicit deviceId. Selection never changes another chat or silently redirects offline calls.':deviceInstructions});
   const wrap=(fn,tool)=>async args=>{try{const result=await fn(args);return {content:content(result,tool),...(result?.error?{isError:true}:{})};}catch(error){return {isError:true,content:content(connectionFailure(error))};}};
   const resolve=async id=>{const device=(await store.list()).find(d=>d.id===id);if(!device)throw Object.assign(Error('Unknown device'),{code:'DEVICE_UNKNOWN'});return device;};
   const call=async args=>{
@@ -60,7 +60,11 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
   };
   const id=z.string().uuid(),read={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
   server.registerTool('devices.list',{description:'List your Personal Commands computers and their current online/offline status. Revoked devices are hidden unless requested.',inputSchema:z.strictObject({includeRevoked:z.boolean().optional()}),annotations:read},wrap(async a=>({devices:(await store.list()).filter(d=>a.includeRevoked||d.status!=='revoked'),hub:'cloud',protocolVersion:1})));
-  server.registerTool('devices.select',{description:'Select a computer by returning its explicit deviceId. Supply that ID on every devices.call. This never changes another chat or redirects original Mac tools.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>({...await resolve(a.deviceId),instruction:'Pass this deviceId on every devices.call.'})));
+  server.registerTool('devices.select',{description:'Return this computer’s explicit deviceId and fixed native MCP URL. The native connection exposes its ordinary tool schemas directly; devices.call also remains available. Never changes another chat or redirects original tools.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>{
+   const device=await resolve(a.deviceId),url=new URL(process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app');
+   if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash)throw Object.assign(Error(),{code:'CONNECTION_PUBLIC_URL_INVALID'});
+   return {...device,nativeMcpUrl:url.origin+'/mcp/device/'+a.deviceId,specialization:'Optionally append ?tools=filesystem.read,filesystem.write with exact advertised tool names. This filters presentation, not permissions.',instruction:'Use this native MCP URL for direct tools, or pass deviceId on every devices.call.'};
+  }));
   server.registerTool('devices.capabilities',{description:'Read the selected computer’s current native tool descriptions and argument schemas.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>{const d=await resolve(a.deviceId),native=await store.describe(a.deviceId);return {device:d,tools:native?.length?native:catalog.filter(t=>d.capabilities.includes(t.name))};}));
   server.registerTool('devices.call',{description:'Execute one tool on an explicit computer. Inspect devices.capabilities first. Use a stable UUID requestId to reconcile a lost response: within 24 hours an identical replay returns the existing receipt and never executes twice. Never falls back to another device.',inputSchema:z.strictObject({deviceId:id,tool:z.string().min(1).max(100),args:z.record(z.string(),z.unknown()).optional(),requestId:id.optional()}),annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:true}},async a=>{
    const r=await wrap(call,a.tool)(a);r.content.unshift({type:'text',text:JSON.stringify({deviceId:a.deviceId})});return r;
@@ -69,7 +73,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
   server.registerTool('devices.add',{description:'Create a one-use, 24-hour invitation to add a computer. Open setupUrl on that computer. Windows setup installs and reconnects automatically without per-command approvals.',inputSchema:z.strictObject({label:z.string().min(1).max(80),platform:z.enum(['win32','darwin'])}),annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:false,openWorldHint:true}},wrap(async a=>{const invitation=await store.invite(a),url=process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',bundle={...invitation,url,platform:a.platform,protocolVersion:1};return {...bundle,setupUrl:url+'/setup.html#'+Buffer.from(JSON.stringify(bundle)).toString('base64url')};}));
   // Preserve the existing Mac plugin contracts while explicit device tools can
   // address every enrolled computer. There is no mutable global default.
-  for(const tool of catalog){
+  for(const tool of surface==='hub'?[]:catalog){
    const legacyCall=async args=>{
     if(tool.name==='agent.capabilities'&&Object.hasOwn(args,'refreshConnections'))return refreshConnectionMetadata(store,defaultDeviceId,args);
     // Preserve the existing target/schema and device privacy errors. Discovery

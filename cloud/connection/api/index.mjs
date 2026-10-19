@@ -2,8 +2,9 @@ import {createHash,timingSafeEqual} from 'node:crypto';
 import {ConnectionStore} from '../src/store.mjs';
 import {connectionMcpHandler} from '../src/mcp.mjs';
 import {connectionFailure} from '../src/errors.mjs';
+import {boundMcpHandler} from '../src/bound-mcp.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
-let store,mcp;
+let store,mcp,hubMcp;
 async function json(req,max=3*1024*1024){
  if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))throw Object.assign(Error('JSON required'),{code:'JSON_REQUIRED'});
  if(req.body&&typeof req.body==='object'){if(Buffer.byteLength(JSON.stringify(req.body))>max)throw Object.assign(Error('Payload too large'),{code:'CONNECTION_PAYLOAD_TOO_LARGE'});return req.body;}
@@ -45,6 +46,16 @@ export default async function handler(req,res){
   }
   if(pathname==='/mcp'){
    mcp??=connectionMcpHandler(store,{defaultDeviceId:process.env.PC_DEFAULT_DEVICE_ID,ownerToken:process.env.PC_OWNER_TOKEN});return await mcp(req,res);
+  }
+  if(pathname==='/mcp/hub'){
+   hubMcp??=connectionMcpHandler(store,{ownerToken:process.env.PC_OWNER_TOKEN,surface:'hub'});return await hubMcp(req,res);
+  }
+  const bound=pathname.match(/^\/mcp\/device\/([a-f0-9-]{36})$/);
+  if(bound){
+   const query=new URL(req.url,'https://connection.invalid').searchParams;
+   if([...query.keys()].some(k=>k!=='tools')||query.getAll('tools').length>1)throw Object.assign(Error('Invalid tool filter'),{code:'DEVICE_TOOL_FILTER_INVALID'});
+   const handler=await boundMcpHandler(store,{deviceId:bound[1],ownerToken:process.env.PC_OWNER_TOKEN,toolNames:query.has('tools')?query.get('tools').split(','):null});
+   return await handler(req,res);
   }
   if(pathname==='/admin/devices'&&req.method==='GET')return send(200,{devices:await store.list()});
   if(pathname==='/admin/receipt'&&req.method==='POST'){const a=await json(req,65536);return send(200,await store.receipt(a.deviceId,a.requestId,createHash('sha256').update(process.env.PC_OWNER_TOKEN).digest('hex')));}

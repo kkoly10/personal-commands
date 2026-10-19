@@ -470,6 +470,24 @@
       "status": "LIVE_POLL_WRITE_FIX_VERIFIED_HOST_CAUSE_PROVIDER_EVIDENCE_PENDING",
       "acceptance": "Disposable PostgreSQL original red and corrected green; actual write counters and concurrent claims; exact migration, rollback and drift guard; actual live function/grant/business-schema readback and bound Mac health; cited competitor/commercial architecture; no unproven host-cause claim.",
       "report": "docs/CONNECTION-HOST-FOLLOWUP-2026-10-19.md"
+    },
+    {
+      "id": "SCOPE-027",
+      "title": "Simple companion packaging and direct native tool calls for specialist agents",
+      "origin": "Owner requested Desktop Commander-like installation and a commercialization complexity investigation on 2026-10-19",
+      "reason": "Reuse the authenticated runtime while removing recipient build steps, reducing tool-schema/wrapper friction and retaining correct target/effect reconciliation.",
+      "workstreams": [
+        "COMM-02",
+        "MULTI-01",
+        "CONN-01",
+        "DIAG-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "LOCAL_RESEARCH_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+      "acceptance": "Relocatable packaged actual runtime; exact native schemas on an immutable device connection; whole owned HTTPS/PostgreSQL/file outcomes; original red and corrected adversarial evidence; baseline, native and roadmap checks; no commercial or live installation claim.",
+      "report": "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+      "latestEvidence": "docs/evidence/2026-10-19/commercial-foundation.json"
     }
   ]
 }
