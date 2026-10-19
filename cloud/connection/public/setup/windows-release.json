@@ -1,8 +1,8 @@
 {
+  "version": "8315b2191caf",
+  "sha256": "e7a6df65ed364a4590095cd16e917938b6bbde42725cbedcc408b3db3d78635d",
   "platform": "win32",
-  "archive": "personal-commands-windows-dfb6ae243866.zip",
   "runtime": "24.15.0",
-  "sha256": "3e1d3f2ca8be4692ba03626dd24d1b6f25015476610d21cfb73bd9758b212d6a",
-  "architecture": "x64",
-  "version": "dfb6ae243866"
+  "archive": "personal-commands-windows-8315b2191caf.zip",
+  "architecture": "x64"
 }
