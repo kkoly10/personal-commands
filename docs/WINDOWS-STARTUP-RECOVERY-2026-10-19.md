@@ -1,8 +1,8 @@
 # Windows startup recovery — October 19, 2026
 
-Status: source repair and adversarial acceptance in progress. The installed
-candidate and its exact source are recorded separately below after activation.
-No new reboot pass or commercial reliability rating is inferred from source tests.
+Status: installed automatic recovery and actual cloud commands verified at source
+`03c2f9e63547144ad690688bff4df8f8f1ab4e6e`. Physical reboot/login and sleep/wake
+remain open. No commercial reliability rating is inferred from source tests.
 
 ## Observed failure
 
@@ -76,16 +76,51 @@ installed cloud recovery acceptance are recorded in the accompanying evidence.
 The controlled focused rerun passed all 28 tests, with timer recovery in 61,812 ms.
 The additional typed-UTC regression failed before R08's repair and passed after it.
 
-Whole candidate Windows suite: **577 tests, 515 pass, 46 fail, 16 skip, zero
-cancelled**. Failure names are retained in the evidence. Many exercise Mac-only
+Initial whole candidate Windows suite: **577 tests, 515 pass, 46 fail, 16 skip,
+zero cancelled**. Final suite after R08: **577 tests, 513 pass, 48 fail, 16 skip,
+zero cancelled**, including all seven recovery tests passing and timer recovery
+in 60,765 ms. Failure names are retained in the evidence. Many exercise Mac-only
 events/launchers or Windows symlink privileges; this is not a claim that every
 failure is baseline or harmless. The product-wide suite remains non-green.
 
+The two additional whole-suite failures were Edge window ambiguity and a
+temporary menu fixture's `spawn UNKNOWN`. Code Integrity event 3077 independently
+confirmed the latter was blocked by Windows signing policy. A subsequent
+sequential run of both browser and all six utility cases passed **8/8** without
+changing OS policy. This does not erase the full-suite failures or prove general
+unsigned distribution reliability.
+
 ## Installed acceptance
 
-Pending candidate activation. Exact source, preserved native hashes, fresh cloud
-tool results, worker/parent crash timing and final cleanup will be recorded in
-`docs/evidence/2026-10-19/windows-startup-recovery.json`.
+Installed root:
+`C:\Users\Komlan\PersonalCommands\releases\03c2f9e63547-runtime-20261019052416\agent`.
+The original qualified native executables and feature manifest were preserved;
+all three executable hashes still equal the previously installed bf4e212 bundle,
+and all 108 advertised tools remain available. The supervisor, shared lifecycle
+helper and control panel hashes equal their source files. The Desktop shortcut
+targets this release. Full mode remained selected.
+
+Live final-candidate fault injection killed worker 10140: worker 7552 reconnected
+in **4,050 ms** under the same supervisor. Killing that supervisor (7748) also
+terminated its worker; the independent task restored supervisor 13840 / worker
+17656 in **37,310 ms**, with no manual start. Actual ChatGPT `terminal.exec`
+returned `PC_FINAL_REPAIR_CLOUD_OK` with exit zero, and health reported Full mode.
+
+The prior candidate additionally proved a temporary Private Human marker
+survives worker recovery and actual cloud reads return `PRIVATE_HUMAN_ACTIVE`;
+only the owned marker was removed, and a fresh cloud read then succeeded. The
+final candidate was installed while deliberately disconnected: the marker and
+disabled task persisted across the upgrade, then explicit Reconnect restored a
+live worker. The repaired status check was verified from real PowerShell 7.
+
+Exactly one production device worker remained, temporary scheduler fixtures were
+removed, and no test privacy/disconnect state remains. Exact source, native and
+script hashes, task XML, failure timing and cloud request IDs are retained in
+[installed evidence](evidence/2026-10-19/windows-startup-recovery.json) and
+[actual ChatGPT calls](evidence/2026-10-19/windows-startup-cloud.json).
+
+This is an installed repair and draft-branch checkpoint. The public stable
+Windows download was not republished as a commercially qualified release.
 
 Physical reboot/login and lid sleep/wake remain explicit final acceptance gates.
 No reboot is initiated during this repair because it would interrupt the owner's
