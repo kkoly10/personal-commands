@@ -2,6 +2,7 @@ import {McpServer,createMcpHandler} from '@modelcontextprotocol/server';
 import {toNodeHandler} from '@modelcontextprotocol/node';
 import * as z from 'zod/v4';
 import {createHash} from 'node:crypto';
+import {connectionFailure} from './errors.mjs';
 import catalog from '../tool-catalog.json' with {type:'json'};
 
 const deviceInstructions='Personal Commands is a multi-computer cloud hub. Discover with devices.list; inspect devices.capabilities; execute devices.call with an explicit deviceId. Original tools target the Mac. To refresh hub status and capability metadata, call agent.capabilities with {refreshConnections:true}; this read-only action does not reload ChatGPT tool definitions. Missing devices.* bindings require ChatGPT connection Refresh. Never infer that a missing binding means Windows is disconnected.';
@@ -9,7 +10,7 @@ async function connectionDiscovery(store,defaultDeviceId){
  try{
   const devices=(await store.list()).filter(d=>d.status!=='revoked').map(d=>({deviceId:d.id,label:d.label,platform:d.platform,status:d.status,lastSeen:d.lastSeen,advertisedToolCount:d.capabilities?.length??0}));
   return {hub:'cloud',discovery:'available',devices,originalToolsDeviceId:defaultDeviceId,routingTool:'devices.call',refreshRequiredIfMissing:['devices.list','devices.capabilities','devices.call'],refreshAction:{tool:'agent.capabilities',arguments:{refreshConnections:true},scope:'hub_device_metadata',refreshesChatGptToolCatalog:false},instruction:deviceInstructions};
- }catch{return {hub:'cloud',discovery:'unavailable',originalToolsDeviceId:defaultDeviceId,instruction:'Device discovery is temporarily unavailable. This does not establish that Windows is disconnected. Original Mac tools still target the Mac.'};}
+ }catch(error){return {hub:'cloud',discovery:'unavailable',reasonCode:typeof error?.code==='string'&&/^CONNECTION_[A-Z_]+$/.test(error.code)?error.code:'CONNECTION_DISCOVERY_UNAVAILABLE',originalToolsDeviceId:defaultDeviceId,instruction:'Device discovery is temporarily unavailable. This does not establish that either computer is disconnected. Original Mac tools still target the Mac.'};}
 }
 
 async function refreshConnectionMetadata(store,defaultDeviceId,args){
@@ -51,7 +52,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
  const principal=createHash('sha256').update(ownerToken).digest('hex');
  const build=()=>{
   const server=new McpServer({name:'personal-commands',version:'0.5.0'},{capabilities:{tools:{listChanged:false}},maxToolInputElements:10000,instructions:deviceInstructions});
-  const wrap=(fn,tool)=>async args=>{try{const result=await fn(args);return {content:content(result,tool),...(result?.error?{isError:true}:{})};}catch(error){return {isError:true,content:content({error:{code:error.code??'CONNECTION_REQUEST_FAILED',message:error.code??'Connection request failed'}})};}};
+  const wrap=(fn,tool)=>async args=>{try{const result=await fn(args);return {content:content(result,tool),...(result?.error?{isError:true}:{})};}catch(error){return {isError:true,content:content(connectionFailure(error))};}};
   const resolve=async id=>{const device=(await store.list()).find(d=>d.id===id);if(!device)throw Object.assign(Error('Unknown device'),{code:'DEVICE_UNKNOWN'});return device;};
   const call=async args=>{
    await resolve(args.deviceId);
@@ -74,7 +75,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
     // Preserve the existing target/schema and device privacy errors. Discovery
     // is read-only owner hub metadata, never a fallback action on another PC.
     if(!['agent.capabilities','system.health'].includes(tool.name))return call({deviceId:defaultDeviceId,tool:tool.name,args});
-    let value;try{value=await call({deviceId:defaultDeviceId,tool:tool.name,args});}catch(error){value={error:{code:error.code??'CONNECTION_REQUEST_FAILED',message:error.code??'Connection request failed'}};}
+    let value;try{value=await call({deviceId:defaultDeviceId,tool:tool.name,args});}catch(error){value=connectionFailure(error);}
     return {...value,connection:await connectionDiscovery(store,defaultDeviceId)};
    };
    server.registerTool(tool.name,{description:tool.description+' [Original connection target: Mac.]',inputSchema:z.fromJSONSchema(tool.inputSchema),annotations:tool.annotations},wrap(legacyCall,tool.name));

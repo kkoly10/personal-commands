@@ -60,3 +60,10 @@ test('image-like arbitrary tool data is retained and never silently discarded',(
   assert.equal(JSON.parse(blocks[0].text).data,value.data);assert.equal(blocks.length,1);
  }
 });
+
+test('lost database responses preserve a read-only receipt path through the actual MCP protocol',async t=>{
+ const requestId='44444444-4444-4444-8444-444444444444';
+ const f=await fixture(t,{call:async()=>{throw Object.assign(Error('PRIVATE_DATABASE_DETAIL'),{code:'CONNECTION_DATABASE_TIMEOUT',requestId,deviceId:win,effectOutcome:'unknown'});}});
+ const {wire,value}=await f.call('devices.call',{deviceId:win,tool:'filesystem.write',args:{path:'synthetic-owned-file',content:'fixture'},requestId});
+ assert.equal(wire.isError,true);assert.equal(value.requestId,requestId);assert.equal(value.effectOutcome,'unknown');assert.deepEqual(value.reconciliation,{tool:'devices.receipt',arguments:{deviceId:win,requestId}});assert(!JSON.stringify(value).includes('PRIVATE_DATABASE_DETAIL'));
+});

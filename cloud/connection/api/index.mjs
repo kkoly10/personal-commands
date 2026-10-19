@@ -1,6 +1,7 @@
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {ConnectionStore} from '../src/store.mjs';
 import {connectionMcpHandler} from '../src/mcp.mjs';
+import {connectionFailure} from '../src/errors.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
 let store,mcp;
 async function json(req,max=3*1024*1024){
@@ -12,7 +13,9 @@ export default async function handler(req,res){
  const send=(status,value)=>{if(res.headersSent||res.destroyed)return;const data=JSON.stringify(value);if(Buffer.byteLength(data)>4*1024*1024){res.writeHead(413,{'content-type':'application/json'});res.end(JSON.stringify({error:{code:'CONNECTION_OUTPUT_TOO_LARGE'}}));return;}res.writeHead(status,{'content-type':'application/json','cache-control':'no-store'});res.end(data);};
  const pathname=new URL(req.url,'https://connection.invalid').pathname;
  try{
-  if(pathname==='/health')return send(200,{service:'Personal Commands Connection',protocolVersion:1});
+  // Keep public liveness cheap; it must not imply that persistence or devices
+  // are reachable. Readiness uses the existing owner credential below.
+  if(pathname==='/health')return send(200,{service:'Personal Commands Connection',protocolVersion:1,liveness:'alive',readiness:'not_checked'});
   if(!process.env.PC_DB_TRANSPORT||!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
   store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT});
   const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
@@ -31,6 +34,15 @@ export default async function handler(req,res){
    if(action==='heartbeat'&&req.method==='POST')return send(200,await store.heartbeat(id,token,(await json(req,1024)).session));
   }
   if(!owner)return send(401,{error:{code:'CONNECTION_OWNER_REQUIRED'}});
+  if(pathname==='/ready'&&req.method==='GET'){
+   try{
+    if(!Array.isArray(await store.list()))throw Object.assign(Error('Invalid database response'),{code:'CONNECTION_DATABASE_UNAVAILABLE'});
+    return send(200,{ready:true,database:'available',deviceReachability:'not_probed'});
+   }catch(error){
+    const code=typeof error?.code==='string'&&/^CONNECTION_[A-Z_]+$/.test(error.code)?error.code:'CONNECTION_DATABASE_UNAVAILABLE';
+    return send(503,{ready:false,database:'unavailable',error:{code},deviceReachability:'not_probed'});
+   }
+  }
   if(pathname==='/mcp'){
    mcp??=connectionMcpHandler(store,{defaultDeviceId:process.env.PC_DEFAULT_DEVICE_ID,ownerToken:process.env.PC_OWNER_TOKEN});return await mcp(req,res);
   }
@@ -40,5 +52,5 @@ export default async function handler(req,res){
   if(pathname==='/admin/revoke'&&req.method==='POST')return send(200,await store.revoke((await json(req,65536)).deviceId));
   if(pathname==='/admin/call'&&req.method==='POST')return send(200,await store.call(await json(req,65536)));
   send(404,{error:{code:'NOT_FOUND'}});
- }catch(error){console.error(JSON.stringify({event:'connection_error',code:error.code??'CONNECTION_REQUEST_FAILED',route:pathname.replace(/[a-f0-9-]{36}/g,':device')}));send(400,{error:{code:error.code??'CONNECTION_REQUEST_FAILED'}});}
+ }catch(error){const failure=connectionFailure(error);console.error(JSON.stringify({event:'connection_error',code:failure.error.code,route:pathname.replace(/[a-f0-9-]{36}/g,':device')}));send(400,failure);}
 }

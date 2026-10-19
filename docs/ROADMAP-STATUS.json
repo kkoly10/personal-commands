@@ -3802,5 +3802,15 @@
     },
     "completeParity": false,
     "commercialCertification": false
+  },
+  "connectionDatabaseIncident": {
+    "scope": "SCOPE-025",
+    "status": "MAC_REMOTE_RESTORED_LOCAL_PATCH_VERIFIED_NOT_DEPLOYED",
+    "report": "docs/CONNECTION-DATABASE-INCIDENT-2026-10-19.md",
+    "evidence": "docs/evidence/2026-10-19/connection-database-incident.json",
+    "installedMacReleaseChanged": false,
+    "cloudPatchDeployed": false,
+    "initiatingDatabaseHostCause": "UNPROVEN",
+    "commercialReliabilityQualified": false
   }
 }

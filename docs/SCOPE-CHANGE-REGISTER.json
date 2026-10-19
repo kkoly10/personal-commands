@@ -436,6 +436,22 @@
       "status": "IN_PROGRESS",
       "acceptance": "Installed cloud calls create and repair a disposable full-stack app, exercise UI/API and persistence, verify Git and process cleanup; exact small/large/duplicate/stale window tests; source versus installed native limitations explicit.",
       "report": "docs/WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md"
+    },
+    {
+      "id": "SCOPE-025",
+      "title": "Cloud database incident recovery and truthful connection diagnostics",
+      "origin": "Owner supplied ChatGPT connection failure screenshots on 2026-10-19; separately approved fast database reboot and full project restart",
+      "reason": "Distinguish local executor health from cloud persistence outages, replace raw timeout code 23, preserve uncertain request receipt identity, and separate liveness from authenticated readiness.",
+      "workstreams": [
+        "CONN-01",
+        "MULTI-01",
+        "DIAG-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "MAC_REMOTE_RESTORED_LOCAL_PATCH_VERIFIED_NOT_DEPLOYED",
+      "acceptance": "Preserved live failure evidence; no automatic effect retry; actual HTTP lost-ACK reconciliation; normalized error and readiness positive/negative checks; current full regressions; separately verified live recovery without substituting local tests.",
+      "report": "docs/CONNECTION-DATABASE-INCIDENT-2026-10-19.md"
     }
   ]
 }

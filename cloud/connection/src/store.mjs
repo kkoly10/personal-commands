@@ -6,8 +6,17 @@ const stable=v=>Array.isArray(v)?'['+v.map(stable).join(',')+']':v&&typeof v==='
 export class ConnectionStore {
  constructor({url,key,transport,fetchImpl=fetch,wait=delay}){this.url=url;this.key=key;this.transport=transport;this.fetch=fetchImpl;this.wait=wait;}
  async rpc(action,body={}){
-  const r=await this.fetch(this.url+'/rest/v1/rpc/pc_connection_dispatch',{method:'POST',headers:{apikey:this.key,'content-type':'application/json'},body:JSON.stringify({p_transport:this.transport,p_action:action,p_body:body}),signal:AbortSignal.timeout(10000)});
-  const result=await r.json();if(!r.ok)throw fail(/^[A-Z_]+$/.test(result.message)?result.message:'CONNECTION_DATABASE_UNAVAILABLE');return result;
+  let r,result;
+  try{
+   r=await this.fetch(this.url+'/rest/v1/rpc/pc_connection_dispatch',{method:'POST',headers:{apikey:this.key,'content-type':'application/json'},body:JSON.stringify({p_transport:this.transport,p_action:action,p_body:body}),signal:AbortSignal.timeout(10000)});
+   result=await r.json();
+  }catch(error){
+   // DOMException TimeoutError.code is the number 23, not a useful connection
+   // diagnosis. A failed response does not prove a mutation failed to commit.
+   // Do not retry here: callers reconcile the durable request receipt.
+   throw fail(error?.name==='TimeoutError'?'CONNECTION_DATABASE_TIMEOUT':'CONNECTION_DATABASE_UNAVAILABLE');
+  }
+  if(!r.ok)throw fail(typeof result?.message==='string'&&/^[A-Z_]+$/.test(result.message)?result.message:'CONNECTION_DATABASE_UNAVAILABLE');return result;
  }
  list(){return this.rpc('list');}
  async invite({label,platform,ttlMs=86400000}){
@@ -37,16 +46,21 @@ export class ConnectionStore {
   if(typeof principal!=='string'||!/^[a-f0-9]{64}$/.test(principal)||typeof tool!=='string'||tool.length>100||!args||typeof args!=='object'||Array.isArray(args)||Buffer.byteLength(JSON.stringify(args))>65536)throw fail('DEVICE_INPUT_INVALID');
   if(requestId!==undefined&&!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(requestId))throw fail('DEVICE_REQUEST_ID_INVALID');
   const id=requestId??randomUUID(),deadline=Date.now()+55000,executionDeadline=Date.now()+Math.max(55000,Math.min(Number(args.timeoutMs)||120000,1800000)+15000);
-  await this.rpc('submit',{id,deviceId,tool,args,principal,deadline:executionDeadline,dispatchDeadline:deadline,fingerprint:digest(stable({deviceId,tool,args,principal}))});
-  while(Date.now()<deadline+1000){
-   const receipt=await this.rpc('result',{id,deviceId});
-   if(!['queued','dispatched'].includes(receipt.state)){
-    return {...receipt.result,requestId:id,requestState:receipt.state};
+  try{
+   await this.rpc('submit',{id,deviceId,tool,args,principal,deadline:executionDeadline,dispatchDeadline:deadline,fingerprint:digest(stable({deviceId,tool,args,principal}))});
+   while(Date.now()<deadline+1000){
+    const receipt=await this.rpc('result',{id,deviceId});
+    if(!['queued','dispatched'].includes(receipt.state)){
+     return {...receipt.result,requestId:id,requestState:receipt.state};
+    }
+    await this.wait(200);
    }
-   await this.wait(200);
+   const receipt=await this.receipt(deviceId,id,principal);
+   if(['queued','dispatched'].includes(receipt.state))return {requestId:id,requestState:receipt.state,pending:true,instruction:'The computer is still working. Check devices.receipt with this deviceId and requestId. Do not replay the action.'};
+   return {...receipt.result,requestId:id,requestState:receipt.state};
+  }catch(error){
+   if(['CONNECTION_DATABASE_TIMEOUT','CONNECTION_DATABASE_UNAVAILABLE'].includes(error?.code))Object.assign(error,{requestId:id,deviceId,effectOutcome:'unknown'});
+   throw error;
   }
-  const receipt=await this.receipt(deviceId,id,principal);
-  if(['queued','dispatched'].includes(receipt.state))return {requestId:id,requestState:receipt.state,pending:true,instruction:'The computer is still working. Check devices.receipt with this deviceId and requestId. Do not replay the action.'};
-  return {...receipt.result,requestId:id,requestState:receipt.state};
  }
 }
