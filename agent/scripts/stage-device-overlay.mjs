@@ -18,6 +18,7 @@ const originalRelease=await verifyRelease(previous);
 const release=path.join(base,'releases',commit);if(await fs.stat(release).catch(()=>null))fail('RELEASE_ALREADY_STAGED');
 await fs.cp(previous,release,{recursive:true,errorOnExist:true,force:false,verbatimSymlinks:true});
 await fs.cp(path.join(source,'src/devices'),path.join(release,'src/devices'),{recursive:true,force:true});
+await fs.copyFile(path.join(source,'protocol/device-extra-tools.json'),path.join(release,'protocol/device-extra-tools.json'));
 const mcpFile=path.join(release,'src/mcp-server.mjs');let mcp=await fs.readFile(mcpFile,'utf8');
 if(!mcp.includes('registerDeviceTools')){
 if((mcp.match(/  return server;/g)??[]).length!==1)fail('MCP_OVERLAY_TARGET_CHANGED');

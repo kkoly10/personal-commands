@@ -10,9 +10,9 @@ export class ConnectionStore {
   const result=await r.json();if(!r.ok)throw fail(/^[A-Z_]+$/.test(result.message)?result.message:'CONNECTION_DATABASE_UNAVAILABLE');return result;
  }
  list(){return this.rpc('list');}
- async invite({label,platform,ttlMs=300000}){
+ async invite({label,platform,ttlMs=86400000}){
   if(typeof label!=='string'||!label.trim()||label.length>80||!['darwin','win32','linux'].includes(platform))throw fail('PAIRING_INPUT_INVALID');
-  const invitation=randomBytes(32).toString('base64url'),expiresAt=Date.now()+Math.min(300000,Math.max(1000,ttlMs));
+  const invitation=randomBytes(32).toString('base64url'),expiresAt=Date.now()+Math.min(86400000,Math.max(1000,ttlMs));
   await this.rpc('invite',{tokenHash:digest(invitation),label,platform,expiresAt});return {invitation,expiresAt};
  }
  async enroll({invitation,platform,hostname,capabilities,tools=[]}){

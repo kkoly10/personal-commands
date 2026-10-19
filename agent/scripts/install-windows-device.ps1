@@ -1,6 +1,9 @@
 param([string]$InstallRoot = "$env:USERPROFILE\PersonalCommands\agent")
 $ErrorActionPreference = 'Stop'
 $sourceRoot = Split-Path $PSScriptRoot -Parent
+$activationStarted=[DateTime]::UtcNow
+$previousTask=Get-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction SilentlyContinue
+$previousXml=if($previousTask){Export-ScheduledTask -TaskName 'Personal Commands Device'}else{$null}
 if (-not ((Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\connection.dpapi") -or (Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\cloud-connection.dpapi"))) { throw 'Pair this computer first.' }
 if ((Test-Path -LiteralPath $InstallRoot) -and (Get-ChildItem -LiteralPath $InstallRoot -Force | Select-Object -First 1)) { throw 'Install directory already exists; use a new version directory and retain the old version for rollback.' }
 New-Item -ItemType Directory -Path $InstallRoot -Force | Out-Null
@@ -11,6 +14,8 @@ try { & npm.cmd ci --ignore-scripts; if ($LASTEXITCODE -ne 0) { throw 'Dependenc
 & (Join-Path $InstallRoot 'scripts\build-windows-native.ps1')
 # Switch only after the new release and its native provider are ready.
 Stop-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction SilentlyContinue
+$connectionStatus=Join-Path $env:USERPROFILE '.personal-commands-device\connection-status.json'
+[IO.File]::WriteAllText($connectionStatus,'{"status":"installing"}')
 $taskName = 'Personal Commands Device'
 $launchPath = Join-Path $InstallRoot 'native\windows\launch-device.ps1'
 $taskArguments = '-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $launchPath + '" -NodePath "' + $nodePath + '" -WorkerPath "' + (Join-Path $InstallRoot 'scripts\start-device.mjs') + '"'
@@ -20,6 +25,22 @@ $taskPrincipal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.Windows
 $taskSettings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
 Register-ScheduledTask -TaskName $taskName -Action $taskAction -Trigger $taskTrigger -Principal $taskPrincipal -Settings $taskSettings -Force | Out-Null
 Start-ScheduledTask -TaskName $taskName
+$readyDeadline=[DateTime]::UtcNow.AddSeconds(30)
+$ready=$false
+do {
+ Start-Sleep -Milliseconds 200
+ try {
+  $connection=Get-Content -LiteralPath $connectionStatus -Raw | ConvertFrom-Json
+  if($connection.status -eq 'connected' -and $connection.processId){$workerProcess=Get-CimInstance Win32_Process -Filter "ProcessId=$($connection.processId)";$ready=$workerProcess.CommandLine -and $workerProcess.CommandLine.IndexOf($InstallRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0}
+ } catch { $connection=$null }
+} while (-not $ready -and [DateTime]::UtcNow -lt $readyDeadline)
+$startupError=Join-Path $env:USERPROFILE '.personal-commands-device\startup-error.json'
+if(-not $ready -and $previousXml -and (Test-Path -LiteralPath $startupError) -and (Get-Item -LiteralPath $startupError).LastWriteTimeUtc -ge $activationStarted){
+ Stop-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
+ Register-ScheduledTask -TaskName $taskName -Xml $previousXml -Force | Out-Null
+ Start-ScheduledTask -TaskName $taskName
+ throw 'The new agent did not start. The previous installed version has been restored; diagnostics are in the local connection folder.'
+}
 # Packaged desktop clients can virtualize AppData writes. Install into the
 # real user home and put the control shortcut on the shared Desktop instead.
 $shortcutPath = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Personal Commands.lnk'
@@ -28,4 +49,4 @@ $shortcut.TargetPath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershe
 $shortcut.Arguments = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + (Join-Path $InstallRoot 'scripts\device-control.ps1') + '"'
 $shortcut.WorkingDirectory = $InstallRoot
 $shortcut.Save()
-Write-Output 'Personal Commands installed for this signed-in Windows user. Reconnect is automatic; screen access requires an unlocked session.'
+Write-Output "Personal Commands installed. Connection: $($connection.status). Reconnect is automatic; desktop control requires an unlocked session."

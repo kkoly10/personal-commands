@@ -25,7 +25,7 @@ export class DeviceWorker {
     await this.request(this.config,`/devices/${this.config.deviceId}/result`,{body:{id:job.id,session:this.session,result}});
   }
   async run(){
-    await this.status('connecting');
+    await this.status(this.announced?'connected':'connecting');
     while(!this.stopped){try{await this.once();}catch(error){
       this.failures++;await this.status('reconnecting',{reasonCode:error.code??'NETWORK_UNAVAILABLE'});
       if(['DEVICE_AUTHENTICATION_REQUIRED','DEVICE_UNKNOWN_OR_REVOKED','DEVICE_SESSION_SUPERSEDED'].includes(error.code)){await this.status(error.code==='DEVICE_SESSION_SUPERSEDED'?'replaced':'revoked_or_invalid');return;}
