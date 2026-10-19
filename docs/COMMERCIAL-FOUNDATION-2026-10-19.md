@@ -242,3 +242,46 @@ pass. Native Accessibility, system-dialog and Control builds succeed locally;
 source syntax, pinned dependencies and roadmap integrity pass. The latter
 retains 61 workstreams and 1,169 original fragments. None of these counts proves
 that public onboarding, broad Windows parity or the 100-task benchmark is complete.
+
+### Retained code checkpoint and freshly reopened artifact
+
+- Code commit: `bbafc227f17908068b7f042844541b9e8729df17`, parent/base
+  `eab0aa307ae568cc4ea0e7014c90ac618a2512b5`.
+- Branch: `research/commercial-foundation-20261019`; worktree:
+  `/Users/komlankouhikocrecyolympe/Documents/PC-Commercial-Foundation-20261019`.
+- Development archive: `~/Documents/PC-Commercial-Evidence-20261019/PersonalCommands-darwin-arm64-development-bbafc22.tar.gz`
+  (42,355,086 bytes), SHA-256:
+  `ac2a2c847684ecfaef55bd202852e0aea1b2bbcbf839775602b76e326b9ac05a`.
+- Exact clean-source build; package tree digest:
+  `0b6b75d4e6f272a5e1b0d3f3bf858f69dd0c761f87878c7f8645e94314b03e38`.
+- Independent Python archive observer checked **1,498 regular file hashes**,
+  matched **99 shipped source files directly to Git**, compared bundled Node,
+  license and native helpers to their inputs, then reopened help/doctor/config
+  with only system tools on PATH.
+- The extracted package's actual authenticated runtime appended a frozen nonce
+  to an owned file. It restarted and replayed the task journal. An outside
+  observer read the actual file and found the nonce **once**. This is observed
+  behavior of that fixture, not a universal exactly-once guarantee. This package
+  test uses an owned announce stub; the separate whole HTTPS/PostgreSQL path
+  supplies transport/queue acceptance.
+- Twenty-one logged owned fixture/state/extraction paths were independently absent
+  after cleanup. No disposable extraction directories remain. The retained
+  development archive, unpacked development directory and red/green evidence are
+  deliberately preserved for review.
+
+The artifact observer's initial Python-version mismatch and its inconsistent
+`/var` versus `/private/var` fixture target are retained as red observer logs.
+The latter correctly failed the existing lexical root boundary. Its target was
+aligned to the independently declared canonical fixture directory; no runtime
+path restriction was weakened. General custom-root alias acceptance was not
+qualified by this experiment.
+
+Any following evidence commit changes only documentation. The artifact remains
+bound to the code checkpoint above. Existing-installation migration, including
+legacy task/routine principal namespaces, remains unqualified; this archive does
+not migrate or replace the installed service.
+
+Final read-only installed observation at `2026-10-19T17:29:14.822Z`: healthy,
+Full Control, no active stop/safety hold, same PID `63070` and original release
+`1b2e906ebdbec3761d1dacebd904223792210472`. This verifies preservation of that
+installation, not installation of the new research checkpoint.

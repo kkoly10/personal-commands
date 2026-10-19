@@ -484,10 +484,11 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "LOCAL_RESEARCH_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+      "status": "LOCAL_ARTIFACT_VERIFIED_INDEPENDENT_REVIEW_PENDING",
       "acceptance": "Relocatable packaged actual runtime; exact native schemas on an immutable device connection; whole owned HTTPS/PostgreSQL/file outcomes; original red and corrected adversarial evidence; baseline, native and roadmap checks; no commercial or live installation claim.",
       "report": "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
-      "latestEvidence": "docs/evidence/2026-10-19/commercial-foundation.json"
+      "latestEvidence": "docs/evidence/2026-10-19/commercial-foundation.json",
+      "codeCommit": "bbafc227f17908068b7f042844541b9e8729df17"
     }
   ]
 }
