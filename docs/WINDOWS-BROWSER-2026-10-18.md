@@ -22,3 +22,9 @@ Two physical browser integration cases pass on this PC, with actual Chrome and E
 Remaining acceptance: publish/install the candidate, run the browser workflow through the actual cloud MCP, then record resulting capabilities and source. Physical reboot/sign-in and longer outage soak remain open. Browser tabs and unsaved page state are not guaranteed to survive a worker crash; the persistent profile can be reopened, and the agent must rediscover current tab IDs.
 
 Sources: [Chrome profile requirement](https://developer.chrome.com/blog/remote-debugging-port), [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/).
+
+## Native form bridge follow-up
+
+Actual browser form tests found and repaired three additional native integration weaknesses: background window activation needed temporary input-queue coordination and a verified foreground result; ui.focus_app ignored caller-supplied PID/window IDs; and repeated labels in a dynamic UI tree needed exact element IDs rather than name-only matching. The provider now filters the actual requested window, exposes elementId in snapshots, accepts that selector in semantic actions, deduplicates repeated runtime IDs, and verifies asynchronous value updates before reporting success. Focused child elements are checked against the selected window ancestry, allowing browser renderer controls without accepting another window.
+
+The owned native desktop fixture rejects a mismatched PID, rejects ambiguous labels without an exact selector, and independently verifies the selected duplicate button effect. Browser bridge tests on Chrome and Edge independently confirm submitted Unicode text plus native keyboard input. These passed with the source native helper while browser operations used the installed cloud route (nativeDesktopRoute: source_local); installation and a wholly installed-cloud run follow before live closure. No execution approvals were added.

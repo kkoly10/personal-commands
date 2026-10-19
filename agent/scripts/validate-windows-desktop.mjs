@@ -16,8 +16,11 @@ const fixture=spawn(exe,[saved],{windowsHide:false,stdio:['ignore','pipe','pipe'
 try{
  for(let i=0;i<30;i++){if(fixture.exitCode!==null)throw Error('Fixture exited: '+fixture.exitCode+' '+fixtureError);if((await desktop({action:'app_list'})).apps.some(w=>w.pid===fixture.pid))break;await delay(100);}
  const focus=await desktop({action:'focus_app',app:target.expectedApp,expectedWindow:target.expectedWindow});assert.equal(focus.pid,fixture.pid);
+ await assert.rejects(desktop({action:'focus_app',app:target.expectedApp,expectedPid:fixture.pid+1000000}),{code:'TARGET_REPLACED'});
  const snap=await desktop({action:'snapshot',...target,includeValues:true});assert(snap.elements.some(e=>e.name==='Acceptance text'));assert(!JSON.stringify(snap).includes('fixture-secret-never-return'));
  await assert.rejects(desktop({action:'press',...target,name:'Duplicate'}),{code:'ELEMENT_AMBIGUOUS'});
+ const duplicate=snap.elements.find(e=>e.automationId==='duplicateSecond');assert(duplicate?.elementId);
+ await desktop({action:'press',...target,name:'Duplicate',role:'Button',elementId:duplicate.elementId});assert.equal(await fs.readFile(saved,'utf8'),'duplicate-second');
  await assert.rejects(desktop({action:'set_text',...target,expectedWindow:'wrong-window',name:'Acceptance text',text:'wrong'}),{code:'TARGET_MISMATCH'});
  await assert.rejects(desktop({action:'set_text',...target,name:'Protected fixture',text:'wrong'}),{code:'PASSWORD_CONTROL_UNAVAILABLE'});
  const value='Windows native acceptance — café 🧪';const written=await desktop({action:'set_text',...target,name:'Acceptance text',text:value});assert.equal(written.verified,true);
