@@ -3593,5 +3593,25 @@
     "macSourceStartupRepairPushed": true,
     "macInstalledStartupRepairVerified": false,
     "macPhysicalSleepWakeAcceptance": "OPEN"
+  },
+  "windowsParityContinuation": {
+    "scope": "SCOPE-019",
+    "status": "IN_PROGRESS_CORE_CANDIDATE_VERIFIED_NATIVE_SIGNING_AND_COMMUNICATIONS_OPEN",
+    "report": "docs/WINDOWS-PARITY-2026-10-18.md",
+    "evidence": "docs/evidence/2026-10-18/windows-parity-source-checkpoint.json",
+    "focusedTests": {
+      "pass": 48,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "wholeWindowsSuite": "INTERRUPTED_NOT_GREEN_430_PASS_103_FAIL_REPORTED",
+    "nativeExtendedAcceptance": "BLOCKED_BY_EXISTING_OS_APP_CONTROL_4551",
+    "signingIdentityAvailable": false,
+    "mailProvider": "UNSELECTED_NEW_OUTLOOK_INSTALLED_NO_CLASSIC_PROFILE",
+    "phonePairing": "UNVERIFIED",
+    "installedWindowsCapabilities": 87,
+    "commercialCertification": false,
+    "completeParity": false
   }
 }

@@ -9,4 +9,6 @@ $compileArgs=@('/nologo','/target:exe','/platform:x64',"/out:$output\DesktopAgen
 if($LASTEXITCODE -ne 0){throw 'Windows provider compilation failed.'}
 & "$framework\csc.exe" /nologo /target:exe /platform:x64 "/out:$output\ProcessHost.exe" /reference:System.dll /reference:System.Core.dll /reference:System.Web.Extensions.dll "$agentRoot\native\windows\ProcessHost.cs"
 if($LASTEXITCODE -ne 0){throw 'Windows process host compilation failed.'}
+& "$framework\csc.exe" /nologo /target:exe /platform:x64 "/out:$output\UtilityAgent.exe" /reference:System.dll /reference:System.Core.dll /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll "$agentRoot\native\windows\UtilityAgent.cs"
+if($LASTEXITCODE -ne 0){throw 'Windows utility provider compilation failed.'}
 Write-Output 'Windows native provider built.'

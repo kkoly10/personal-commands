@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {ownerModeMatches} from '../state-file-platform.mjs';
 
 // Personal Trusted Host profile: this is a local-user preference, not a
 // cryptographic proof against malicious code already running as that user.
@@ -27,7 +28,7 @@ export async function readLocalControl(stateDir) {
   try {
     const st=await fs.lstat(file);
     // Symlinks, permissive state and oversized/unknown records cannot enable Full.
-    if(!st.isFile()||st.isSymbolicLink()||st.size>2048|| (st.mode & 0o022)!==0 ||
+    if(!st.isFile()||st.isSymbolicLink()||st.size>2048|| !ownerModeMatches(st,0o022) ||
         (process.platform!=='win32' && typeof process.getuid==='function' && st.uid!==process.getuid())) {
       return {enabled:false,reasonCode:'LOCAL_CONTROL_UNTRUSTED_FILE'};
     }

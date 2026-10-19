@@ -36,7 +36,7 @@ export class AgentRuntime {
       if(provider.platform!==(config.platform??process.platform))continue;
       const descriptor=this.registry.get(provider.tool);
       if(!descriptor||typeof provider.execute!=='function')throw new AgentError('Invalid native capability provider.','PLATFORM_PROVIDER_INVALID');
-      descriptor.handler=(args,context)=>provider.execute(args,context);this.nativeProviders.add(provider.tool);
+      descriptor.handler=(args,context)=>provider.execute(args,{...context,processManager:this.processManager});this.nativeProviders.add(provider.tool);
       if(provider.description)descriptor.description=provider.description;
       if(provider.inputProperties)descriptor.inputSchema={...descriptor.inputSchema,properties:{...descriptor.inputSchema.properties,...provider.inputProperties}};
       if(provider.inputRequired)descriptor.inputSchema={...descriptor.inputSchema,required:[...new Set([...(descriptor.inputSchema.required??[]),...provider.inputRequired])]};
@@ -68,7 +68,7 @@ export class AgentRuntime {
     },100);this.killWatcher.unref();return this;
   }
   async _stopDownloads({includeHuman=false}={}){const jobs=await this.registry.get('download.list')?.handler({}).catch(()=>null);for(const job of jobs?.downloads??[])if(job.status==='running'&&(includeHuman||this.downloadOwners.get(job.id)?.kind!=='human'))await this.registry.get('download.cancel')?.handler({id:job.id}).catch(()=>{});}
-  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);const routinesClosed=this.routines.close();this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');return this.closing=Promise.all([this.coordinator.whenIdle(),routinesClosed]).then(()=>this.authority.release());}
+  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);const routinesClosed=this.routines.close();this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));return this.closing=Promise.all([this.coordinator.whenIdle(),routinesClosed,processesClosed]).then(()=>this.authority.release());}
   async assertAiMetadataAccess(){this.privacy.begin('agent.capabilities');this.remoteSessions.assertAiToolAllowed('agent.capabilities');if(await killSwitchActive(this.config))throw new PolicyError('Kill switch active.','KILL_SWITCH_ACTIVE');}
   listTools(){return [...this.registry.values()].map(({name,description,meta,inputSchema})=>({name,description,annotations:meta.annotations,inputSchema,availability:this.nativeProviders.has(name)?{supported:true,provider:this.config.platform??process.platform,verification:'REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE'}:capabilityAvailability(name,this.config.platform??process.platform)}));}
 

@@ -338,6 +338,29 @@
       "status": "IN_PROGRESS_LIVE_ACCEPTANCE_REQUIRED",
       "acceptance": "Independent cloud-backed two-device routing, failure recovery and Windows native execution with serial adversarial and physical acceptance.",
       "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md"
+    },
+    {
+      "id": "SCOPE-019",
+      "title": "Windows functional parity and native Windows equivalents",
+      "origin": "Direct owner request 2026-10-18: research, adversarial review, implement, adversarial review again",
+      "reason": "Close the explicitly measured 35-provider gap with native Windows implementations and meaningful Windows equivalents; qualify actual effects and provider prerequisites instead of matching counts.",
+      "workstreams": [
+        "EXP-01",
+        "PERSONAL-01",
+        "PERSONAL-03",
+        "PERSONAL-04",
+        "PERSONAL-06",
+        "DIAG-01",
+        "QA-02",
+        "JOBS-01",
+        "AUTO-03",
+        "MULTI-01",
+        "CONN-01"
+      ],
+      "displaces": [],
+      "status": "IN_PROGRESS_SOURCE_IMPLEMENTATION_AND_PHYSICAL_ACCEPTANCE",
+      "acceptance": "Research primary sources; record design adversarial pass; wire native providers and precise schemas; verify real Windows fixture effects, installed cloud routing, meaningful second-pass negatives and required account/phone integration acceptance.",
+      "report": "docs/WINDOWS-PARITY-2026-10-18.md"
     }
   ]
 }

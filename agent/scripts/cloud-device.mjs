@@ -11,6 +11,7 @@ import {DeviceWorker} from '../src/devices/worker.mjs';
 import {windowsOwnerEnvironment} from '../src/platform/windows-profile.mjs';
 import {dispatchRuntime,extraTools} from '../src/devices/runtime-worker.mjs';
 import extraCatalog from '../protocol/device-extra-tools.json' with {type:'json'};
+import {windowsCloudRuntime} from '../src/devices/windows-cloud-runtime.mjs';
 const mac=process.platform==='darwin';
 const dir=process.env.PC_DEVICE_STATE??path.join(os.homedir(),mac?'.komlan-agent/devices/cloud':'.personal-commands-device');
 await fs.mkdir(dir,{recursive:true});
@@ -32,7 +33,10 @@ if(mac){
  }};
 }else{
  Object.assign(process.env,windowsOwnerEnvironment(path.join(dir,'runtime')));
- const config=await loadConfig();config.controlBasis='owner_selected_windows_install';config.protectedRoots.push(dir,fileURLToPath(new URL('../',import.meta.url)));const agent=new AgentRuntime(config,{capabilityProviders:windowsProviders(config)});if(process.argv[2]==='run')await agent.init();runtime={call:(...args)=>dispatchRuntime(agent,...args),close:()=>agent.close()};tools=[...agent.listTools().filter(t=>t.availability.supported),...extraCatalog];capabilities=tools.map(t=>t.name);
+ const config=await loadConfig();config.controlBasis='owner_selected_windows_install';config.protectedRoots.push(dir,fileURLToPath(new URL('../',import.meta.url)));
+ let agent;if(process.argv[2]==='run'){const connection=await readSecret('device');runtime=windowsCloudRuntime(config,{deviceToken:connection.token,capabilityProviders:windowsProviders(config)});agent=runtime.agent;await agent.init();}
+ else{agent=new AgentRuntime(config,{capabilityProviders:windowsProviders(config)});runtime={call:(...args)=>dispatchRuntime(agent,...args),close:()=>agent.close()};}
+ tools=[...agent.listTools().filter(t=>t.availability.supported),...extraCatalog];capabilities=tools.map(t=>t.name);
 }
 const action=process.argv[2];
 if(action==='enroll'){

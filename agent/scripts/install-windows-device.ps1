@@ -16,7 +16,13 @@ foreach ($item in @('src','native','scripts','protocol','package.json','package-
 $nodePath = (Get-Command node.exe).Source
 Push-Location $InstallRoot
 try { & npm.cmd ci --ignore-scripts; if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' } } finally { Pop-Location }
-& (Join-Path $InstallRoot 'scripts\build-windows-native.ps1')
+if(Test-Path -LiteralPath (Join-Path $sourceRoot 'bin\windows\UtilityAgent.exe')) {
+ Copy-Item -LiteralPath (Join-Path $sourceRoot 'bin') -Destination $InstallRoot -Recurse
+} else {
+ & (Join-Path $InstallRoot 'scripts\build-windows-native.ps1')
+}
+& $nodePath (Join-Path $InstallRoot 'scripts\preflight-windows-native.mjs') --record-manifest
+if($LASTEXITCODE -ne 0){throw 'Windows could not start this release. The previous installed version remains active. See the native startup diagnostic above.'}
 if($ConnectionFile){
  & $nodePath (Join-Path $InstallRoot 'scripts\enroll-cloud-device.mjs') $ConnectionFile
  if($LASTEXITCODE -ne 0){throw 'The connection did not complete. The previous installed version is still active.'}
@@ -48,6 +54,7 @@ $startupError=Join-Path $env:USERPROFILE '.personal-commands-device\startup-erro
 if(-not $ready -and (Test-Path -LiteralPath $startupError) -and (Get-Item -LiteralPath $startupError).LastWriteTimeUtc -ge $activationStarted){
  throw 'The new agent did not start; diagnostics are in the local connection folder.'
 }
+if(-not $ready){throw 'The new agent did not reconnect before the startup deadline.'}
 } catch {
  $activationError=$_.Exception.Message
  Stop-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue

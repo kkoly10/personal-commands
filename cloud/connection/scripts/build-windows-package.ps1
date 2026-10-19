@@ -2,12 +2,16 @@ $ErrorActionPreference='Stop'
 $repo=Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent
 $agent=Join-Path $repo 'agent'
 if(git -C $repo status --porcelain){throw 'Commit the source checkpoint before building an installer.'}
+& (Join-Path $agent 'scripts\build-windows-native.ps1')
+if($env:PC_SIGNING_CERT_THUMBPRINT){& (Join-Path $agent 'scripts\sign-windows-native.ps1') -CertificateThumbprint $env:PC_SIGNING_CERT_THUMBPRINT}
+& node.exe (Join-Path $agent 'scripts\preflight-windows-native.mjs') --record-manifest
+if($LASTEXITCODE -ne 0){throw 'The native release failed Windows launch qualification. The published installer has not been replaced.'}
 $output=Join-Path $repo 'cloud\connection\public\setup'
 New-Item -ItemType Directory -Path $output -Force | Out-Null
 $stage=Join-Path $env:TEMP ('pc-package-'+[Guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path "$stage\agent" -Force | Out-Null
 try {
- foreach($item in @('src','native','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $agent $item) -Destination "$stage\agent" -Recurse}
+ foreach($item in @('src','native','scripts','protocol','bin','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $agent $item) -Destination "$stage\agent" -Recurse}
  $version=(git -C $repo rev-parse --short=12 HEAD).Trim()
  $name="personal-commands-windows-$version.zip"
  Compress-Archive -LiteralPath "$stage\agent" -DestinationPath (Join-Path $output $name) -Force

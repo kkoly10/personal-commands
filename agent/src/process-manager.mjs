@@ -135,7 +135,7 @@ export class ProcessManager {
     }
   }
 
-  start({ executable, args = [], cwd, env = {}, interactive = false, ownerClientId, actorKind, taskId, signal }) {
+  start({ executable, args = [], cwd, env = {}, interactive = false, initialInput, visible=false, ownerClientId, actorKind, taskId, signal }) {
     const inherited=this.ownerContext.getStore()??{};ownerClientId??=inherited.ownerClientId;actorKind??=inherited.actorKind;taskId??=inherited.taskId;signal??=inherited.signal;
     if(signal?.aborted)throw new AgentError('Task was cancelled.','TASK_CANCELLED');
     this._pruneSessions();
@@ -149,7 +149,7 @@ export class ProcessManager {
     const windows=process.platform==='win32';
     const launchExecutable=windows?fileURLToPath(new URL('../bin/windows/ProcessHost.exe',import.meta.url)):executable;
     let launchRequestFile;
-    if(windows){const dir=path.join(this.config.stateDir,'process-launch');fs.mkdirSync(dir,{recursive:true,mode:0o700});launchRequestFile=path.join(dir,sessionId+'.json');fs.writeFileSync(launchRequestFile,JSON.stringify({executable,args,memoryLimitMb:this.config.processMemoryLimitMb??2457}),{mode:0o600,flag:'wx'});}
+    if(windows){const dir=path.join(this.config.stateDir,'process-launch');fs.mkdirSync(dir,{recursive:true,mode:0o700});launchRequestFile=path.join(dir,sessionId+'.json');fs.writeFileSync(launchRequestFile,JSON.stringify({executable,args,visible,memoryLimitMb:this.config.processMemoryLimitMb??2457}),{mode:0o600,flag:'wx'});}
     const launchArgs=windows?['--request-file',launchRequestFile]:args;
     const child = spawn(launchExecutable, launchArgs, {
       cwd,
@@ -157,7 +157,7 @@ export class ProcessManager {
       windowsHide: true,
       detached: process.platform !== 'win32',
       env: launch.env,
-      stdio: [interactive ? 'pipe' : 'ignore', 'pipe', 'pipe']
+      stdio: [interactive||initialInput!==undefined ? 'pipe' : 'ignore', 'pipe', 'pipe']
     });
     const session = {
       sessionId, ownerClientId, actorKind, taskId,launchRequestFile,
@@ -181,6 +181,7 @@ export class ProcessManager {
     this.sessions.set(sessionId, session);
     if(signal){const abort=()=>this.terminate(sessionId,'SIGKILL');signal.addEventListener('abort',abort,{once:true});session.abortCleanup=()=>signal.removeEventListener('abort',abort);if(signal.aborted)abort();}
     this._wire(child, session);
+    if(initialInput!==undefined){child.stdin.on('error',()=>{});child.stdin.end(String(initialInput));}
     this._startResourceWatch();
     return this.describe(session);
   }

@@ -1,9 +1,10 @@
 import fs from 'node:fs/promises';
 import {assertNativeBuild} from '../src/native-build-state.mjs';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import { spawnSync } from 'node:child_process';
 
-const root = path.resolve(new URL('..', import.meta.url).pathname);
+const root = fileURLToPath(new URL('..', import.meta.url));
 const packageJson = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8'));
 for (const [name, version] of Object.entries(packageJson.dependencies ?? {})) {
   if (/latest|\*|workspace|github|file:/i.test(version)) throw new Error(`Dependency must be exactly pinned for personal privileged software: ${name}=${version}`);
