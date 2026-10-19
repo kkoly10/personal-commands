@@ -29,5 +29,13 @@
     }
   ],
   "supportedCapabilities": 87,
-  "fullMode": true
+  "fullMode": true,
+  "nativeExecutionSource": "882c11a02901",
+  "installedSchemaSource": "a96136eca875e8c272adae8f12d3a736de5b8e12",
+  "finalSchemaProbe": {
+    "capabilities": 87,
+    "fullMode": true,
+    "healthy": true,
+    "schemasVerified": true
+  }
 }

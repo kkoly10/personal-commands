@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "at": "2026-10-19T01:25:51.831Z",
+  "at": "2026-10-19T01:29:13.076Z",
   "status": "LIVE_CLOUD_TWO_DEVICES_PARTIAL_COMMERCIAL_ACCEPTANCE",
   "service": "https://personal-commands-connection.vercel.app",
   "cloud": {
@@ -25,7 +25,7 @@
       "id": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
       "platform": "win32",
       "hostname": "DESKTOP-GK1O0VJ",
-      "installedSource": "882c11a02901",
+      "installedSource": "a96136eca875e8c272adae8f12d3a736de5b8e12",
       "supportedCapabilities": 87,
       "controlBasis": "owner_selected_windows_install"
     }
@@ -51,7 +51,8 @@
     "explicitOfflineRequestNoFallback": true,
     "windowsRestoredAfterOfflineAcceptance": true,
     "windowsDedicatedBrowserTools": true,
-    "windowsNativeBrowserFormSubmission": true
+    "windowsNativeBrowserFormSubmission": true,
+    "windowsFinalSchemaUpdateConnected": true
   },
   "tests": {
     "fullMac": {
