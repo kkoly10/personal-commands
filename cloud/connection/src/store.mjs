@@ -24,6 +24,7 @@ export class ConnectionStore {
  validateCatalog(tools,capabilities){if(!Array.isArray(capabilities)||capabilities.length>200||capabilities.some(c=>typeof c!=='string'||c.length>100)||!Array.isArray(tools)||tools.length>200||Buffer.byteLength(JSON.stringify(tools))>512000||tools.some(t=>!t||!capabilities.includes(t.name)||!t.inputSchema||typeof t.description!=='string'))throw fail('DEVICE_CATALOG_INVALID');}
  announce(deviceId,token,metadata){this.validateCatalog(metadata.tools??[],metadata.capabilities);return this.rpc('announce',{...metadata,deviceId,tokenHash:digest(token)});}
  describe(deviceId){return this.rpc('describe',{deviceId});}
+ heartbeat(deviceId,token,session){return this.rpc('heartbeat',{deviceId,tokenHash:digest(token),session});}
  receipt(deviceId,id,principal){return this.rpc('result',{deviceId,id,principal});}
  async poll(deviceId,token,session){
   if(typeof session!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(session))throw fail('DEVICE_SESSION_INVALID');
@@ -35,8 +36,8 @@ export class ConnectionStore {
  async call({deviceId,tool,args={},principal,requestId}){
   if(typeof principal!=='string'||!/^[a-f0-9]{64}$/.test(principal)||typeof tool!=='string'||tool.length>100||!args||typeof args!=='object'||Array.isArray(args)||Buffer.byteLength(JSON.stringify(args))>65536)throw fail('DEVICE_INPUT_INVALID');
   if(requestId!==undefined&&!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(requestId))throw fail('DEVICE_REQUEST_ID_INVALID');
-  const id=requestId??randomUUID(),deadline=Date.now()+55000;
-  await this.rpc('submit',{id,deviceId,tool,args,principal,deadline,fingerprint:digest(stable({deviceId,tool,args,principal}))});
+  const id=requestId??randomUUID(),deadline=Date.now()+55000,executionDeadline=Date.now()+Math.max(55000,Math.min(Number(args.timeoutMs)||120000,1800000)+15000);
+  await this.rpc('submit',{id,deviceId,tool,args,principal,deadline:executionDeadline,dispatchDeadline:deadline,fingerprint:digest(stable({deviceId,tool,args,principal}))});
   while(Date.now()<deadline+1000){
    const receipt=await this.rpc('result',{id,deviceId});
    if(!['queued','dispatched'].includes(receipt.state)){
@@ -44,6 +45,8 @@ export class ConnectionStore {
    }
    await this.wait(200);
   }
-  return {requestId:id,error:{code:'DEVICE_REQUEST_TIMEOUT',outcome:'unknown',retrySafe:false}};
+  const receipt=await this.receipt(deviceId,id,principal);
+  if(['queued','dispatched'].includes(receipt.state))return {requestId:id,requestState:receipt.state,pending:true,instruction:'The computer is still working. Check devices.receipt with this deviceId and requestId. Do not replay the action.'};
+  return {...receipt.result,requestId:id,requestState:receipt.state};
  }
 }

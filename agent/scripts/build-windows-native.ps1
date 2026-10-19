@@ -7,4 +7,6 @@ $references=@('System.dll','System.Core.dll','System.Web.Extensions.dll','System
 $compileArgs=@('/nologo','/target:exe','/platform:x64',"/out:$output\DesktopAgent.exe")+($references | ForEach-Object { '/reference:'+$_ })+@("$agentRoot\native\windows\DesktopAgent.cs")
 & "$framework\csc.exe" @compileArgs
 if($LASTEXITCODE -ne 0){throw 'Windows provider compilation failed.'}
+& "$framework\csc.exe" /nologo /target:exe /platform:x64 "/out:$output\ProcessHost.exe" /reference:System.dll /reference:System.Core.dll /reference:System.Web.Extensions.dll "$agentRoot\native\windows\ProcessHost.cs"
+if($LASTEXITCODE -ne 0){throw 'Windows process host compilation failed.'}
 Write-Output 'Windows native provider built.'

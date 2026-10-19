@@ -3,6 +3,7 @@ import {randomUUID} from 'node:crypto';
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
 import {shellInvocation} from '../platform/contracts.mjs';
+import {executeHostShell} from '../platform/shell-exec.mjs';
 
 function appleQuote(value) {
   return String(value ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
@@ -41,7 +42,7 @@ export function createTerminalTools(config, processManager, {
       const cwd = await normalizeCwd(args.cwd);
       const command = String(args.command ?? '').trim();
       if (!command) throw new AgentError('command is required.', 'INVALID_ARGUMENT');
-      return await processManager.exec({ ...shellInvocation(command,config.platform??process.platform), cwd, timeoutMs: args.timeoutMs ?? config.processTimeoutMs, ...context });
+      return await executeHostShell(config,processManager,command,{cwd,timeoutMs:args.timeoutMs??config.processTimeoutMs,...context});
     },
 
     async start(args, context={}) {

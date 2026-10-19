@@ -60,3 +60,12 @@ test('live: a worker update publishes its real native catalog without re-enrollm
  assert.deepEqual(await f.b.describe(f.deviceId),tools);assert.equal((await f.b.list()).find(d=>d.id===f.deviceId).hostname,'fixture-updated');
  assert.throws(()=>f.a.announce(f.deviceId,f.token,{hostname:'fixture',capabilities:[],tools}),{code:'DEVICE_CATALOG_INVALID'});
 });
+test('live: busy-session heartbeats retain presence and stale sessions cannot revive',{skip:!enabled},async t=>{
+ const f=await fixture(t);await f.a.announce(f.deviceId,f.token,{hostname:'fixture',capabilities:['system.info'],session:'current'});
+ assert.equal((await f.b.heartbeat(f.deviceId,f.token,'current')).accepted,true);
+ await assert.rejects(f.b.heartbeat(f.deviceId,f.token,'obsolete'),{code:'DEVICE_SESSION_SUPERSEDED'});
+ assert.equal((await f.a.list()).find(d=>d.id===f.deviceId).status,'online');
+ const id=randomUUID();await f.a.rpc('submit',{id,deviceId:f.deviceId,tool:'system.info',args:{},principal,deadline:Date.now()+60000,dispatchDeadline:Date.now()-1});
+ const receipt=await f.b.receipt(f.deviceId,id,principal);assert.equal(receipt.state,'not_started');assert.equal(receipt.result.error.retrySafe,true);
+ assert.equal(await f.a.rpc('poll',{deviceId:f.deviceId,tokenHash:f.tokenHash,session:'current'}),null);
+});

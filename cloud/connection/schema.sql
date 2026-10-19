@@ -25,6 +25,7 @@ create index if not exists pc_connection_request_queue on pc_connection.requests
 create index if not exists pc_connection_request_expiry on pc_connection.requests(deadline);
 alter table pc_connection.devices add column if not exists tool_catalog jsonb not null default '[]';
 alter table pc_connection.requests add column if not exists fingerprint text;
+alter table pc_connection.requests add column if not exists dispatch_deadline timestamptz;
 
 -- This narrow RPC has no authority over the rental application. The cloud
 -- service supplies its own existing transport credential, never a project-wide
@@ -42,7 +43,7 @@ begin
   update pc_connection.requests set
     result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when state='queued' then 'not_started' else 'unknown' end,'retrySafe',state='queued')),
     state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb
-    where state in ('queued','dispatched') and deadline<clock_now;
+    where (state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now);
   delete from pc_connection.requests where deadline<clock_now-interval '1 day';
   delete from pc_connection.invitations where expires_at<clock_now;
 
@@ -69,7 +70,7 @@ begin
   -- Serialize changes to one device, while other devices continue independently.
   select * into d from pc_connection.devices where id=did for update;
   if not found or d.revoked then raise exception 'DEVICE_UNKNOWN_OR_REVOKED';end if;
-  if p_action in ('poll','complete','announce') and d.token_hash<>p_body->>'tokenHash' then raise exception 'DEVICE_AUTHENTICATION_REQUIRED';end if;
+  if p_action in ('poll','complete','announce','heartbeat') and d.token_hash<>p_body->>'tokenHash' then raise exception 'DEVICE_AUTHENTICATION_REQUIRED';end if;
 
   if p_action='revoke' then
     update pc_connection.devices set revoked=true,last_seen=null where id=did;
@@ -86,6 +87,10 @@ begin
     return jsonb_build_object('accepted',true);
   elsif p_action='describe' then
     return d.tool_catalog;
+  elsif p_action='heartbeat' then
+    if d.session is distinct from p_body->>'session' then raise exception 'DEVICE_SESSION_SUPERSEDED';end if;
+    update pc_connection.devices set last_seen=clock_now where id=did;
+    return jsonb_build_object('accepted',true);
   elsif p_action='poll' then
     if d.session is not null and d.session<>p_body->>'session' then
       raise exception 'DEVICE_SESSION_SUPERSEDED';
@@ -104,8 +109,8 @@ begin
     if d.last_seen is null or d.last_seen<clock_now-interval '45 seconds' then raise exception 'DEVICE_OFFLINE';end if;
     if not d.capabilities ? (p_body->>'tool') then raise exception 'DEVICE_CAPABILITY_UNAVAILABLE';end if;
     if (select count(*) from pc_connection.requests where device_id=did and state in ('queued','dispatched'))>=8 then raise exception 'DEVICE_BUSY';end if;
-    insert into pc_connection.requests(id,device_id,principal,tool,args,state,deadline,fingerprint)
-      values((p_body->>'id')::uuid,did,p_body->>'principal',p_body->>'tool',p_body->'args','queued',to_timestamp((p_body->>'deadline')::double precision/1000),p_body->>'fingerprint');
+    insert into pc_connection.requests(id,device_id,principal,tool,args,state,deadline,fingerprint,dispatch_deadline)
+      values((p_body->>'id')::uuid,did,p_body->>'principal',p_body->>'tool',p_body->'args','queued',to_timestamp((p_body->>'deadline')::double precision/1000),p_body->>'fingerprint',to_timestamp(coalesce((p_body->>'dispatchDeadline')::double precision,(p_body->>'deadline')::double precision)/1000));
     return jsonb_build_object('accepted',true);
   elsif p_action='complete' then
     update pc_connection.requests set state='completed',result=p_body->'result',args='{}'

@@ -3,6 +3,8 @@ import crypto from 'node:crypto';
 import { spawn, execFile } from 'node:child_process';
 import {promisify} from 'node:util';
 import os from 'node:os';
+import {fileURLToPath} from 'node:url';
+import fs from 'node:fs';import path from 'node:path';
 import { AgentError } from './errors.mjs';
 import {prepareManagedProcessEnvironment,recommendedNodeHeapLimitMb,managedProcessTreeUsage} from './process-resource-policy.mjs';
 const runPs=promisify(execFile);
@@ -104,6 +106,7 @@ export class ProcessManager {
 
   _rootClosed(session) {
     if(session.rootExited)return;session.rootExited=true;
+    if(session.launchRequestFile){try{fs.unlinkSync(session.launchRequestFile);}catch{}}
     const finish=()=>{if(session.groupTimer)clearTimeout(session.groupTimer);session.status=session.errorStatus?'error':'exited';session.endedAt=new Date().toISOString();session.abortCleanup?.();session.resolveDone();};
     const check=async()=>{
       if(process.platform==='win32'||!session.pid){finish();return;}
@@ -143,7 +146,12 @@ export class ProcessManager {
     const launch=prepareManagedProcessEnvironment(executable,args,env,process.env,
       this.config.processNodeHeapLimitMb??recommendedNodeHeapLimitMb());
     const sessionId = crypto.randomUUID();
-    const child = spawn(executable, args, {
+    const windows=process.platform==='win32';
+    const launchExecutable=windows?fileURLToPath(new URL('../bin/windows/ProcessHost.exe',import.meta.url)):executable;
+    let launchRequestFile;
+    if(windows){const dir=path.join(this.config.stateDir,'process-launch');fs.mkdirSync(dir,{recursive:true,mode:0o700});launchRequestFile=path.join(dir,sessionId+'.json');fs.writeFileSync(launchRequestFile,JSON.stringify({executable,args,memoryLimitMb:this.config.processMemoryLimitMb??2457}),{mode:0o600,flag:'wx'});}
+    const launchArgs=windows?['--request-file',launchRequestFile]:args;
+    const child = spawn(launchExecutable, launchArgs, {
       cwd,
       shell: false,
       windowsHide: true,
@@ -152,7 +160,7 @@ export class ProcessManager {
       stdio: [interactive ? 'pipe' : 'ignore', 'pipe', 'pipe']
     });
     const session = {
-      sessionId, ownerClientId, actorKind, taskId,
+      sessionId, ownerClientId, actorKind, taskId,launchRequestFile,
       pid: child.pid,
       executable,
       args,
