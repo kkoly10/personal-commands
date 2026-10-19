@@ -86,7 +86,7 @@ try {
    if(([DateTime]::UtcNow-$lastTick).TotalSeconds -gt 30){$progress.Restart()};$lastTick=[DateTime]::UtcNow
    $status=Read-PcConnectionStatus $StateDir
    if($status.processId -eq $childProcess.Id -and $status.updatedAt -ne $lastStamp){
-    try{if([Math]::Abs(([DateTime]::UtcNow-[DateTime]::Parse($status.updatedAt).ToUniversalTime()).TotalSeconds) -lt 120){$progress.Restart();$lastStamp=$status.updatedAt}}catch{}
+    try{if([Math]::Abs(([DateTime]::UtcNow-(ConvertTo-PcUtcTimestamp $status.updatedAt)).TotalSeconds) -lt 120){$progress.Restart();$lastStamp=$status.updatedAt}}catch{}
    }
    if($progress.Elapsed.TotalSeconds -ge $HeartbeatTimeoutSeconds){Write-PcSupervisorEvent $StateDir 'worker_unresponsive' @{workerPid=$childProcess.Id};break}
   }

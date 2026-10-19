@@ -52,6 +52,7 @@ Windows, or promise access while powered off or asleep.
 | R05 | CODE_DEFECT / P1 | Updating an intentionally disconnected/disabled installation must not reconnect it; timer recovery must not erase Private Human or emergency stop. | Persistent Disconnect plus disabled task; serialized local control/setup; update and rollback preserve disabled intent and runtime markers; CONN-02 / PRIV-03. |
 | R06 | CODE_DEFECT / P1 | A live hung worker defeats a process-exists watchdog. | A 180-second progress watchdog closes the owned job before retry; resume after a long sleep gap gets a new grace window; CONN-02. |
 | R07 | GUARANTEE_LIMITATION | Original termination has no retained event history; physical reboot and sleep/wake of the repaired candidate have not been performed. | Preserve the uncertainty, record new bounded supervisor diagnostics, keep physical acceptance open; QA-02 / FS-0. |
+| R08 | CODE_DEFECT / P1 | Post-install checking from PowerShell 7 materialized an ISO timestamp as DateTime; reparsing its culture-formatted string lost UTC and falsely showed offline. The same panel check must work in PS 5 and PS 7. | Preserve typed DateTime/DateTimeOffset values and parse strings with explicit UTC defaults. Failing typed-UTC regression reproduced, then passed; real PS 7 view changed from false offline to connected without restarting the healthy worker; DIAG-01. |
 
 No command payloads, credentials or token-bearing exception messages enter the
 new bounded event log. Existing cloud request/receipt semantics still prevent
@@ -72,6 +73,8 @@ repetition recovered in 61,054 ms, and the full Windows candidate suite's timer
 case recovered in 60,968 ms. The first miss is retained as an unresolved timing
 observation, not silently converted to a pass. A controlled focused rerun and
 installed cloud recovery acceptance are recorded in the accompanying evidence.
+The controlled focused rerun passed all 28 tests, with timer recovery in 61,812 ms.
+The additional typed-UTC regression failed before R08's repair and passed after it.
 
 Whole candidate Windows suite: **577 tests, 515 pass, 46 fail, 16 skip, zero
 cancelled**. Failure names are retained in the evidence. Many exercise Mac-only

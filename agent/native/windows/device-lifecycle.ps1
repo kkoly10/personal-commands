@@ -16,6 +16,13 @@ function Write-PcSupervisorEvent([string]$StateDir,[string]$Event,[hashtable]$De
 function Read-PcConnectionStatus([string]$StateDir) {
  try{return (Get-Content -LiteralPath (Join-Path $StateDir 'connection-status.json') -Raw -ErrorAction Stop|ConvertFrom-Json -ErrorAction Stop)}catch{return $null}
 }
+function ConvertTo-PcUtcTimestamp($Value) {
+ # PS 5 returns ISO JSON timestamps as strings; PS 7 can return DateTime.
+ # Parsing DateTime again via its culture-formatted string discards its Kind.
+ if($Value -is [DateTimeOffset]){return $Value.UtcDateTime}
+ if($Value -is [DateTime]){return $Value.ToUniversalTime()}
+ return [DateTimeOffset]::Parse([string]$Value,[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::AssumeUniversal).UtcDateTime
+}
 function Get-PcConnectionView([string]$StateDir,[string]$WorkerPath) {
  if(Test-Path -LiteralPath (Join-Path $StateDir 'CONNECTION_PAUSED')){return @{status='disconnected';reason='Selected locally';updatedAt=$null;deviceId=$null}}
  $state=Read-PcConnectionStatus $StateDir
@@ -23,7 +30,7 @@ function Get-PcConnectionView([string]$StateDir,[string]$WorkerPath) {
  if($null -eq $state){return $offline}
  if($state.status -in @('revoked_or_invalid','replaced')){return @{status=$state.status;reason='Reconnect or pair this device again';updatedAt=$state.updatedAt;deviceId=$state.deviceId}}
  try {
-  $updated=[DateTime]::Parse($state.updatedAt).ToUniversalTime();$age=([DateTime]::UtcNow-$updated).TotalSeconds
+  $updated=ConvertTo-PcUtcTimestamp $state.updatedAt;$age=([DateTime]::UtcNow-$updated).TotalSeconds
   if($age -gt 120 -or $age -lt -30 -or -not $state.processId -or -not $WorkerPath){return $offline}
   $worker=Get-CimInstance Win32_Process -Filter ('ProcessId='+[int]$state.processId) -ErrorAction Stop
   if(-not $worker.CommandLine -or $worker.CommandLine.IndexOf(('"'+[IO.Path]::GetFullPath($WorkerPath)+'"'),[StringComparison]::OrdinalIgnoreCase) -lt 0 -or $worker.CreationDate.ToUniversalTime() -gt $updated){return $offline}

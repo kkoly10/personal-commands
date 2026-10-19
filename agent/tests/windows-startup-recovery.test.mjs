@@ -44,6 +44,9 @@ test('Windows connection view rejects cached, malformed, future and reused-proce
  const f=await fixture(t,'setInterval(()=>{},1000);');f.start();const pid=await until(async()=>(await f.starts())[0]?.pid,'fixture');
  const view=async value=>{await fs.writeFile(path.join(f.dir,'connection-status.json'),typeof value==='string'?value:JSON.stringify(value));return JSON.parse(await runPs(`. ${quote(lifecycle)}; Get-PcConnectionView -StateDir ${quote(f.dir)} -WorkerPath ${quote(f.worker)} | ConvertTo-Json -Compress`));};
  assert.equal((await view({status:'connected',processId:pid,updatedAt:new Date().toISOString()})).status,'connected');
+ // PowerShell 7 ConvertFrom-Json may materialize an ISO timestamp as DateTime;
+ // Windows PowerShell 5 keeps a string. Both must retain UTC semantics.
+ const typed=JSON.parse(await runPs(`. ${quote(lifecycle)}; function Read-PcConnectionStatus {param($StateDir);return @{status='connected';processId=${pid};updatedAt=[DateTime]::UtcNow}}; Get-PcConnectionView -StateDir ${quote(f.dir)} -WorkerPath ${quote(f.worker)} | ConvertTo-Json -Compress`));assert.equal(typed.status,'connected','typed UTC timestamp lost its timezone');
  assert.equal((await view({status:'connected',processId:pid,updatedAt:new Date(Date.now()-180000).toISOString()})).status,'offline');
  assert.equal((await view({status:'connected',processId:pid,updatedAt:new Date(Date.now()+120000).toISOString()})).status,'offline');
  assert.equal((await view({status:'connected',processId:process.pid,updatedAt:new Date().toISOString()})).status,'offline');
