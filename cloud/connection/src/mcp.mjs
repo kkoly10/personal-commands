@@ -4,12 +4,37 @@ import * as z from 'zod/v4';
 import {createHash} from 'node:crypto';
 import catalog from '../tool-catalog.json' with {type:'json'};
 
-const deviceInstructions='Personal Commands is a multi-computer cloud hub. Call devices.list to discover computers, then devices.capabilities and devices.call with an explicit deviceId. Original Mac tools always target the Mac. If devices.* tools are missing in a conversation, refresh this plugin connection in ChatGPT; do not infer that Windows is disconnected. agent.capabilities and system.health include hub discovery for older conversations.';
+const deviceInstructions='Personal Commands is a multi-computer cloud hub. Discover with devices.list; inspect devices.capabilities; execute devices.call with an explicit deviceId. Original tools target the Mac. To refresh hub status and capability metadata, call agent.capabilities with {refreshConnections:true}; this read-only action does not reload ChatGPT tool definitions. Missing devices.* bindings require ChatGPT connection Refresh. Never infer that a missing binding means Windows is disconnected.';
 async function connectionDiscovery(store,defaultDeviceId){
  try{
   const devices=(await store.list()).filter(d=>d.status!=='revoked').map(d=>({deviceId:d.id,label:d.label,platform:d.platform,status:d.status,lastSeen:d.lastSeen,advertisedToolCount:d.capabilities?.length??0}));
-  return {hub:'cloud',discovery:'available',devices,originalToolsDeviceId:defaultDeviceId,routingTool:'devices.call',refreshRequiredIfMissing:['devices.list','devices.capabilities','devices.call'],instruction:deviceInstructions};
+  return {hub:'cloud',discovery:'available',devices,originalToolsDeviceId:defaultDeviceId,routingTool:'devices.call',refreshRequiredIfMissing:['devices.list','devices.capabilities','devices.call'],refreshAction:{tool:'agent.capabilities',arguments:{refreshConnections:true},scope:'hub_device_metadata',refreshesChatGptToolCatalog:false},instruction:deviceInstructions};
  }catch{return {hub:'cloud',discovery:'unavailable',originalToolsDeviceId:defaultDeviceId,instruction:'Device discovery is temporarily unavailable. This does not establish that Windows is disconnected. Original Mac tools still target the Mac.'};}
+}
+
+async function refreshConnectionMetadata(store,defaultDeviceId,args){
+ if(args.refreshConnections!==true||Object.keys(args).some(k=>!['refreshConnections','deviceId'].includes(k))||args.deviceId!==undefined&&!z.string().uuid().safeParse(args.deviceId).success)throw Object.assign(Error('Invalid refresh arguments'),{code:'INVALID_ARGUMENT'});
+ const startedAt=new Date().toISOString(),connection=await connectionDiscovery(store,defaultDeviceId);
+ const refresh={status:'completed',scope:'hub_device_metadata',startedAt,chatGptToolCatalogRefreshed:false,deviceProcessesRestarted:false,deviceReachabilityProbed:false,refreshedDeviceCount:0};
+ if(connection.discovery!=='available')return {error:{code:'CONNECTION_DISCOVERY_UNAVAILABLE'},connection:{...connection,refresh:{...refresh,status:'unavailable',completedAt:new Date().toISOString()}}};
+ const devices=args.deviceId?connection.devices.filter(d=>d.deviceId===args.deviceId):connection.devices;
+ if(args.deviceId&&!devices.length)throw Object.assign(Error('Unknown device'),{code:'DEVICE_UNKNOWN'});
+ const selected=devices.slice(0,16),catalogs=new Map();
+ // Bound one refresh and backend concurrency. A partial read never claims to
+ // restart a computer, rotate credentials, or reload ChatGPT's tool registry.
+ for(let i=0;i<selected.length;i+=4)await Promise.all(selected.slice(i,i+4).map(async device=>{
+  try{
+   const rows=await store.describe(device.deviceId);
+   if(!Array.isArray(rows)||rows.length>200||Buffer.byteLength(JSON.stringify(rows))>512000||rows.some(t=>!t||typeof t.name!=='string'||!t.name||t.name.length>100||typeof t.description!=='string'||!t.inputSchema||typeof t.inputSchema!=='object'||Array.isArray(t.inputSchema))||new Set(rows.map(t=>t.name)).size!==rows.length)throw Error();
+   if(!rows.length&&device.advertisedToolCount){catalogs.set(device.deviceId,{status:'unavailable'});return;}
+   const tools=rows.map(t=>({name:t.name,description:t.description,inputSchema:t.inputSchema,annotations:t.annotations??null})).sort((a,b)=>a.name.localeCompare(b.name));
+   catalogs.set(device.deviceId,{status:'refreshed',toolNames:tools.map(t=>t.name),digest:createHash('sha256').update(JSON.stringify(tools)).digest('hex')});
+  }catch{catalogs.set(device.deviceId,{status:'unavailable'});}
+ }));
+ refresh.refreshedDeviceCount=[...catalogs.values()].filter(c=>c.status==='refreshed').length;
+ if(refresh.refreshedDeviceCount!==devices.length)refresh.status='partial';
+ refresh.completedAt=new Date().toISOString();
+ return {connection:{...connection,devices:devices.map(d=>({...d,catalog:catalogs.get(d.deviceId)??{status:'not_refreshed'}})),refresh}};
 }
 
 export function content(value,tool){
@@ -42,6 +67,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
   // address every enrolled computer. There is no mutable global default.
   for(const tool of catalog){
    const legacyCall=async args=>{
+    if(tool.name==='agent.capabilities'&&Object.hasOwn(args,'refreshConnections'))return refreshConnectionMetadata(store,defaultDeviceId,args);
     // Preserve the existing target/schema and device privacy errors. Discovery
     // is read-only owner hub metadata, never a fallback action on another PC.
     if(!['agent.capabilities','system.health'].includes(tool.name))return call({deviceId:defaultDeviceId,tool:tool.name,args});

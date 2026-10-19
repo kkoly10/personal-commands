@@ -3651,5 +3651,22 @@
     "connectedChatGptCapabilitiesListsWindows": true,
     "explicitWindowsControlInCurrentChat": "PENDING_ACCOUNT_TOOL_REFRESH",
     "publisherSigningRequiredForDiscovery": false
+  },
+  "hubConnectionRefresh": {
+    "scope": "SCOPE-021",
+    "status": "SOURCE_VERIFIED_DEPLOYMENT_PENDING",
+    "report": "docs/CONNECTION-REFRESH-2026-10-18.md",
+    "tests": {
+      "pass": 29,
+      "fail": 0,
+      "skipped": 0
+    },
+    "chatGptToolRegistryRefreshSupported": false,
+    "tool": "agent.capabilities",
+    "arguments": {
+      "refreshConnections": true
+    },
+    "scopeOfAction": "HUB_DEVICE_METADATA_ONLY",
+    "newToolBindingsRequired": false
   }
 }

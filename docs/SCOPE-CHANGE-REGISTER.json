@@ -378,6 +378,22 @@
       "acceptance": "Existing ChatGPT tool calls show both devices; fresh catalog retains explicit routing; offline/privacy errors and original Mac write targets are preserved; account-side tool refresh remains explicit.",
       "report": "docs/CHATGPT-DEVICE-DISCOVERY-2026-10-18.md",
       "latestEvidence": "docs/evidence/2026-10-18/chatgpt-device-discovery-installed.json"
+    },
+    {
+      "id": "SCOPE-021",
+      "title": "Read-only hub connection refresh through an existing ChatGPT binding",
+      "origin": "Owner requested a connection refresh feature on 2026-10-18",
+      "reason": "Let existing conversations reload Personal Commands device status and capability metadata without bootstrapping another tool; distinguish this from the ChatGPT-managed tool import.",
+      "workstreams": [
+        "CONN-01",
+        "MULTI-01",
+        "EXP-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "IMPLEMENTED_TESTED_DEPLOYMENT_PENDING",
+      "acceptance": "Existing ChatGPT capability tool refreshes current hub metadata with partial-failure reporting and no computer dispatch; no claim of a ChatGPT tool-registry reload; explicit platform limitation.",
+      "report": "docs/CONNECTION-REFRESH-2026-10-18.md"
     }
   ]
 }
