@@ -391,9 +391,10 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "IMPLEMENTED_TESTED_DEPLOYMENT_PENDING",
+      "status": "DEPLOYED_ACTUAL_CHATGPT_HUB_METADATA_REFRESH_VERIFIED",
       "acceptance": "Existing ChatGPT capability tool refreshes current hub metadata with partial-failure reporting and no computer dispatch; no claim of a ChatGPT tool-registry reload; explicit platform limitation.",
-      "report": "docs/CONNECTION-REFRESH-2026-10-18.md"
+      "report": "docs/CONNECTION-REFRESH-2026-10-18.md",
+      "latestEvidence": "docs/evidence/2026-10-18/connection-refresh-installed.json"
     }
   ]
 }

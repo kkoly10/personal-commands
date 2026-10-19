@@ -25,4 +25,12 @@ The result reloads current non-revoked device presence and announced capability 
 
 Six new HTTP tests failed before implementation. The second pass found that malformed or duplicate catalog entries could be marked successfully refreshed; a seventh failing regression drove stricter validation. All **16 cloud HTTP/store tests and 13 device-hub/startup regressions pass**, with no failures or skips. Existing schemas, tool names and risk annotations are preserved. Synthetic stores were used; no actual new computer or account was created.
 
-Deployment and a real `agent.capabilities` call through the connected ChatGPT tool remain required before this feature is described as live.
+The normal cloud `npm test` command also passes: 16 passes and nine explicit opt-in live-database skips. No live database credentials were supplied to that suite. A separate Node 24 cloud-connection job is now wired into GitHub Actions so these HTTP/store regressions run with the production Node version when account-side runner billing allows jobs to start. Local test success does not establish a successful hosted CI run.
+
+## Deployed acceptance
+
+Production deployment dpl_D728Ccj4rRutfjSyqJ9KjA8JPJHd is READY at source cb5a09bc7dd81b609b25aa0816b05377d9836ea1. The preceding dpl_3mNTmnoCeVu2aH8ohinbTCh5GfP3 is retained for rollback.
+
+Two calls through the actual connected ChatGPT `agent.capabilities` tool succeeded without importing a new tool: one refreshed both computers, and one explicitly refreshed only Windows. The first returned completed hub metadata refresh, Windows online with 94 tool descriptions and Mac online with 122; the targeted refresh returned only Windows. Both explicitly report `chatGptToolCatalogRefreshed:false`. No computer reachability probe, process restart, credential rotation, native release update or schema migration occurred. [Installed evidence](evidence/2026-10-18/connection-refresh-installed.json) records the actual requests and results.
+
+The owner can request a Personal Commands device-metadata refresh inside a chat that already has the old capability tool. Missing `devices.call` bindings still require ChatGPT's account-side Refresh step; this implementation does not claim to provide or replace a platform-level refresh API.

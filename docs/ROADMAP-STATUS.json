@@ -3654,7 +3654,7 @@
   },
   "hubConnectionRefresh": {
     "scope": "SCOPE-021",
-    "status": "SOURCE_VERIFIED_DEPLOYMENT_PENDING",
+    "status": "DEPLOYED_ACTUAL_CHATGPT_HUB_METADATA_REFRESH_VERIFIED",
     "report": "docs/CONNECTION-REFRESH-2026-10-18.md",
     "tests": {
       "pass": 29,
@@ -3667,6 +3667,12 @@
       "refreshConnections": true
     },
     "scopeOfAction": "HUB_DEVICE_METADATA_ONLY",
-    "newToolBindingsRequired": false
+    "newToolBindingsRequired": false,
+    "source": "cb5a09bc7dd81b609b25aa0816b05377d9836ea1",
+    "evidence": "docs/evidence/2026-10-18/connection-refresh-installed.json",
+    "actualChatGptAllDevicesRefresh": true,
+    "actualChatGptWindowsOnlyRefresh": true,
+    "chatGptToolRegistryReloaded": false,
+    "computerProcessesRestarted": false
   }
 }
