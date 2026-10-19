@@ -2,6 +2,10 @@
 
 Current architecture, superseding the earlier LAN prototype. Scope: SCOPE-017 and SCOPE-018. The owner's current Windows PC and existing Mac connect outbound to an independent Vercel/Supabase service. Neither computer hosts the other computer's connection.
 
+## Current acceptance state
+
+The Mac restart test exposed a lazy worker-start defect after its old ingress was retired. Its cloud connection is currently offline. The permanent startup fix passes source regression, but needs a local recovery action before installation and physical restart verification. The bound download tool also returned DEVICE_OFFLINE. Windows remains installed and connected. Recovery helper: /setup/Recover%20Mac.command .
+
 ## Connection
 
 Production: https://personal-commands-connection.vercel.app . Two Vercel Daemon instances run the official pinned OpenAI tunnel client against the same shared-state HTTP MCP backend. The original Mac-hosted tunnel is retired. These are equivalent cloud replicas, never separate computer runtimes sharing a tunnel identity. Vercel Daemons are public beta; this dependency is not a production SLA claim.

@@ -39,7 +39,7 @@ test('live: wrong credentials and revocation do not acquire work', {skip:!enable
 });
 test('live: a durable deadline expires queued work without dispatch', {skip:!enabled},async t=>{
  const f=await fixture(t),id=randomUUID();await f.a.rpc('poll',{deviceId:f.deviceId,tokenHash:f.tokenHash,session:'one'});
- await f.a.rpc('submit',{id,deviceId:f.deviceId,tool:'system.info',args:{},principal,deadline:Date.now()-1});
+ await f.a.rpc('submit',{id,deviceId:f.deviceId,tool:'system.info',args:{},principal,deadline:Date.now()-60000});
  const receipt=await f.b.rpc('result',{deviceId:f.deviceId,id});assert.equal(receipt.state,'not_started');assert.equal(receipt.result.error.outcome,'not_started');
 });
 test('live: a replayed request returns the durable effect once and rejects changed arguments',{skip:!enabled},async t=>{
@@ -65,7 +65,13 @@ test('live: busy-session heartbeats retain presence and stale sessions cannot re
  assert.equal((await f.b.heartbeat(f.deviceId,f.token,'current')).accepted,true);
  await assert.rejects(f.b.heartbeat(f.deviceId,f.token,'obsolete'),{code:'DEVICE_SESSION_SUPERSEDED'});
  assert.equal((await f.a.list()).find(d=>d.id===f.deviceId).status,'online');
- const id=randomUUID();await f.a.rpc('submit',{id,deviceId:f.deviceId,tool:'system.info',args:{},principal,deadline:Date.now()+60000,dispatchDeadline:Date.now()-1});
+ const id=randomUUID();await f.a.rpc('submit',{id,deviceId:f.deviceId,tool:'system.info',args:{},principal,deadline:Date.now()+60000,dispatchDeadline:Date.now()-60000});
  const receipt=await f.b.receipt(f.deviceId,id,principal);assert.equal(receipt.state,'not_started');assert.equal(receipt.result.error.retrySafe,true);
  assert.equal(await f.a.rpc('poll',{deviceId:f.deviceId,tokenHash:f.tokenHash,session:'current'}),null);
+});
+
+test('live: internal queue checks cannot extend the last device heartbeat',{skip:!enabled},async t=>{
+ const f=await fixture(t);await f.a.rpc('poll',{deviceId:f.deviceId,tokenHash:f.tokenHash,session:'one',presence:true});
+ const first=(await f.a.list()).find(d=>d.id===f.deviceId).lastSeen;await f.b.rpc('poll',{deviceId:f.deviceId,tokenHash:f.tokenHash,session:'one',presence:false});
+ assert.equal((await f.b.list()).find(d=>d.id===f.deviceId).lastSeen,first);
 });

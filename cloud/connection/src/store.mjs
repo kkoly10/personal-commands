@@ -26,10 +26,10 @@ export class ConnectionStore {
  describe(deviceId){return this.rpc('describe',{deviceId});}
  heartbeat(deviceId,token,session){return this.rpc('heartbeat',{deviceId,tokenHash:digest(token),session});}
  receipt(deviceId,id,principal){return this.rpc('result',{deviceId,id,principal});}
- async poll(deviceId,token,session){
+ async poll(deviceId,token,session,{signal}={}){
   if(typeof session!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(session))throw fail('DEVICE_SESSION_INVALID');
-  const until=Date.now()+20000;
-  do{const job=await this.rpc('poll',{deviceId,tokenHash:digest(token),session});if(job)return job;await this.wait(750);}while(Date.now()<until);
+  const until=Date.now()+20000;let presence=true;
+  do{if(signal?.aborted)return null;const job=await this.rpc('poll',{deviceId,tokenHash:digest(token),session,presence});presence=false;if(job)return job;if(signal?.aborted)return null;try{await this.wait(750,undefined,{signal});}catch(e){if(signal?.aborted)return null;throw e;}}while(Date.now()<until);
   return null;
  }
  complete(deviceId,token,body){return this.rpc('complete',{...body,deviceId,tokenHash:digest(token)});}

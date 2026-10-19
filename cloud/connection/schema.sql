@@ -95,7 +95,9 @@ begin
     if d.session is not null and d.session<>p_body->>'session' then
       raise exception 'DEVICE_SESSION_SUPERSEDED';
     end if;
-    update pc_connection.devices set session=p_body->>'session',last_seen=clock_now where id=did;
+    -- Only an incoming device poll proves presence. Repeated database checks
+    -- inside the same HTTP request must not extend a disconnected device's life.
+    update pc_connection.devices set session=p_body->>'session',last_seen=case when coalesce((p_body->>'presence')::boolean,true) then clock_now else last_seen end where id=did;
     select * into j from pc_connection.requests where device_id=did and state='queued' and deadline>clock_now order by created_at for update skip locked limit 1;
     if not found then return null;end if;
     update pc_connection.requests set state='dispatched',session=p_body->>'session' where id=j.id;

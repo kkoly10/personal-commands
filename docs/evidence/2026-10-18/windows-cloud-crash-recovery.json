@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-19T00:43:43.218Z",
+  "requestId": "989e27fc-a84f-4365-af2f-18646a4f367c",
+  "initial": {
+    "error": {
+      "code": "DEVICE_RECONNECTED",
+      "outcome": "unknown"
+    }
+  },
+  "receipt": {
+    "state": "unknown",
+    "result": {
+      "error": {
+        "code": "DEVICE_RECONNECTED",
+        "outcome": "unknown"
+      }
+    },
+    "deadline": 1792370712486,
+    "requestId": "989e27fc-a84f-4365-af2f-18646a4f367c"
+  },
+  "replay": {
+    "error": {
+      "code": "DEVICE_RECONNECTED",
+      "outcome": "unknown"
+    }
+  },
+  "workerReconnected": true,
+  "effectCount": 1,
+  "finishedEffectAbsent": true
+}

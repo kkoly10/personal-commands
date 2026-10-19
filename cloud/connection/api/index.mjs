@@ -21,7 +21,11 @@ export default async function handler(req,res){
   const match=pathname.match(/^\/devices\/([a-f0-9-]{36})\/(poll|result|announce|heartbeat)$/);
   if(match){
    const [,id,action]=match;if(!token)return send(401,{error:{code:'DEVICE_AUTHENTICATION_REQUIRED'}});
-   if(action==='poll'&&req.method==='GET')return send(200,{job:await store.poll(id,token,new URL(req.url,'https://connection.invalid').searchParams.get('session'))});
+   if(action==='poll'&&req.method==='GET'){
+    const controller=new AbortController(),disconnected=()=>controller.abort();req.once('aborted',disconnected);res.once('close',disconnected);
+    try{return send(200,{job:await store.poll(id,token,new URL(req.url,'https://connection.invalid').searchParams.get('session'),{signal:controller.signal})});}
+    finally{req.removeListener('aborted',disconnected);res.removeListener('close',disconnected);}
+   }
    if(action==='result'&&req.method==='POST')return send(200,await store.complete(id,token,await json(req)));
    if(action==='announce'&&req.method==='POST')return send(200,await store.announce(id,token,await json(req,600000)));
    if(action==='heartbeat'&&req.method==='POST')return send(200,await store.heartbeat(id,token,(await json(req,1024)).session));

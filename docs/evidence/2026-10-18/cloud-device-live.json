@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "at": "2026-10-19T00:34:32.827Z",
+  "at": "2026-10-19T00:47:58.709Z",
   "status": "LIVE_CLOUD_TWO_DEVICES_PARTIAL_COMMERCIAL_ACCEPTANCE",
   "service": "https://personal-commands-connection.vercel.app",
   "cloud": {
@@ -25,7 +25,7 @@
       "id": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
       "platform": "win32",
       "hostname": "DESKTOP-GK1O0VJ",
-      "installedSource": "f21251e1f83d",
+      "installedSource": "dfb6ae243866c557463dc23faceac3c0e2b95d40",
       "supportedCapabilities": 80,
       "controlBasis": "owner_selected_windows_install"
     }
@@ -43,18 +43,21 @@
     "longCommandPendingThenCompleted": true,
     "longCommandDurationMs": 65540,
     "actualFailedTaskRegistrationRestoresPreviousVersion": true,
-    "windowsOwnedDescendantsClosed": true
+    "windowsOwnedDescendantsClosed": true,
+    "windowsCloudCrashRecoveryNoReplay": true,
+    "windowsCloudUiWhileMacOffline": true,
+    "setupSameTabInvitationAndDownload": true
   },
   "tests": {
     "fullMac": {
-      "total": 530,
-      "pass": 527,
+      "total": 531,
+      "pass": 528,
       "fail": 0,
       "skip": 3,
-      "note": "Before current follow-up source checkpoint; updated run recorded separately."
+      "source": "dfb6ae243866c557463dc23faceac3c0e2b95d40"
     },
     "actualCloudDatabase": {
-      "pass": 10,
+      "pass": 12,
       "fail": 0
     },
     "windowsNativeProcessHost": {
@@ -70,11 +73,24 @@
     }
   },
   "openAcceptance": [
+    "Recover Mac connection and install/test eager worker startup fix; Mac is currently offline",
     "Refresh metadata in signed-in ChatGPT browser; available browser is signed out",
     "Physical reboot and interactive sign-in",
     "Cross-network and longer outage soak",
     "Consumer installer for a new Mac",
     "Dedicated Windows browser semantic providers",
     "Cloud dependency remains public beta; no production SLA assertion"
-  ]
+  ],
+  "sourceCheckpoint": "6724b9a1f494f30b9906fe590e650b780a2dfef0",
+  "currentMacState": {
+    "status": "offline_after_restart_acceptance",
+    "lastVerifiedInstalledSource": "2629d345f12685fb9baf62f6fff0970d6ad2ae82",
+    "attemptedOverlay": "dfb6ae243866c557463dc23faceac3c0e2b95d40",
+    "defect": "Cloud worker previously waited for a local MCP request to start.",
+    "sourceFix": "6724b9a1f494f30b9906fe590e650b780a2dfef0",
+    "sourceRegressionPassed": true,
+    "installedFixVerified": false,
+    "recoveryDownloadAttempt": "Bound Personal Commands download.start returned DEVICE_OFFLINE",
+    "requiresLocalRecovery": true
+  }
 }
