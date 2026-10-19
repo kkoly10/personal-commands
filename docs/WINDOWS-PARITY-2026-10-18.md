@@ -1,5 +1,7 @@
 # Windows native parity continuation
 
+> Latest installed result: [Windows targeting and full-stack acceptance](WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md) supersedes the historical signing-block/tool-discovery status below. Source bf4e212 is installed with qualified native targeting and a verified representative full-stack workflow; broader parity and complete Windows-suite qualification remain open.
+
 Scope SCOPE-019 continues SCOPE-018 under the owner's explicit request for research, a design adversarial pass, implementation, and another adversarial pass. No new approval workflow or security-product feature is part of this scope. Existing privacy, stop and actual Windows/provider requirements stay in effect.
 
 ## Research and implementation decisions

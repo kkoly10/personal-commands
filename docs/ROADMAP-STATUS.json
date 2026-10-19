@@ -3693,7 +3693,7 @@
   },
   "windowsParityContinuation": {
     "scope": "SCOPE-019",
-    "status": "INSTALLED_RUNTIME_SLICE_VERIFIED_NATIVE_SIGNING_AND_COMMUNICATIONS_OPEN",
+    "status": "INSTALLED_NATIVE_TARGETING_AND_CORE_FULLSTACK_VERIFIED_BROADER_PARITY_OPEN",
     "report": "docs/WINDOWS-PARITY-2026-10-18.md",
     "evidence": "docs/evidence/2026-10-18/windows-parity-installed-runtime.json",
     "focusedTests": {
@@ -3703,24 +3703,25 @@
       "cancelled": 0
     },
     "wholeWindowsSuite": "INTERRUPTED_NOT_GREEN_430_PASS_103_FAIL_REPORTED",
-    "nativeExtendedAcceptance": "BLOCKED_BY_EXISTING_OS_APP_CONTROL_4551",
+    "nativeExtendedAcceptance": "CURRENT_CANDIDATE_LAUNCH_AND_SELECTED_NATIVE_ACCEPTANCE_PASS",
     "signingIdentityAvailable": false,
     "mailProvider": "UNSELECTED_NEW_OUTLOOK_INSTALLED_NO_CLASSIC_PROFILE",
     "phonePairing": "UNVERIFIED",
-    "installedWindowsCapabilities": 94,
+    "installedWindowsCapabilities": 108,
     "commercialCertification": false,
     "completeParity": false,
-    "installedSource": "3ddbaac5ea3270aeaa142655ef853da4af8b786f",
+    "installedSource": "bf4e212d0dcd10829813322d713d8879831e6e7c",
     "automaticWorkerRestartVerified": true,
     "taskReplayAfterRestartVerified": true,
     "savedRoutineOwnerAfterRestartVerified": true,
     "fullNativeAcceptance": false,
-    "chatBindingsRefreshed": false,
-    "ci": "NOT_STARTED_ACCOUNT_BILLING_LIMIT"
+    "chatBindingsRefreshed": true,
+    "ci": "NOT_STARTED_ACCOUNT_BILLING_LIMIT",
+    "latestEvidence": "docs/evidence/2026-10-19/windows-fullstack-installed.json"
   },
   "chatGptDeviceDiscovery": {
     "scope": "SCOPE-020",
-    "status": "DEPLOYED_CHATGPT_DISCOVERY_VERIFIED_ROUTING_BINDING_REFRESH_PENDING",
+    "status": "DEPLOYED_ACTUAL_CHATGPT_WINDOWS_ROUTING_VERIFIED",
     "report": "docs/CHATGPT-DEVICE-DISCOVERY-2026-10-18.md",
     "sourceTests": {
       "pass": 22,
@@ -3732,14 +3733,15 @@
       "win32"
     ],
     "hubToolCount": 128,
-    "chatDeviceToolsAvailable": false,
+    "chatDeviceToolsAvailable": true,
     "wholeWindowsParity": false,
     "source": "eb090e44652de3a13805075bd6c675a92392717f",
     "evidence": "docs/evidence/2026-10-18/chatgpt-device-discovery-installed.json",
     "connectedChatGptHealthListsWindows": true,
     "connectedChatGptCapabilitiesListsWindows": true,
-    "explicitWindowsControlInCurrentChat": "PENDING_ACCOUNT_TOOL_REFRESH",
-    "publisherSigningRequiredForDiscovery": false
+    "explicitWindowsControlInCurrentChat": "PASS",
+    "publisherSigningRequiredForDiscovery": false,
+    "latestEvidence": "docs/evidence/2026-10-19/windows-fullstack-installed.json"
   },
   "hubConnectionRefresh": {
     "scope": "SCOPE-021",
@@ -3766,7 +3768,7 @@
   },
   "windowsTargetingAndFullstack": {
     "scope": "SCOPE-023",
-    "status": "SOURCE_VERIFIED_INSTALLED_ACCEPTANCE_PENDING",
+    "status": "INSTALLED_TARGETING_AND_REPRESENTATIVE_FS1_VERIFIED_BROADER_ACCEPTANCE_OPEN",
     "report": "docs/WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md",
     "originalCriteria": "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
     "retainedPhases": [
@@ -3784,7 +3786,11 @@
     "evidence": [
       "docs/evidence/2026-10-19/windows-targeting-source.json",
       "docs/evidence/2026-10-19/windows-fullstack-before-install.json",
-      "docs/evidence/2026-10-19/windows-whole-suite.json"
+      "docs/evidence/2026-10-19/windows-whole-suite.json",
+      "docs/evidence/2026-10-19/windows-targeting-installed.json",
+      "docs/evidence/2026-10-19/windows-fullstack-installed.json",
+      "docs/evidence/2026-10-19/windows-installed-bundle.json",
+      "docs/evidence/2026-10-19/windows-shared-mac-regression.json"
     ],
     "sourceNativeTargeting": "PASS_OWNED_FIXTURE_96_DPI",
     "focusedRuntimeTests": {
@@ -3801,6 +3807,19 @@
       "cancelled": 0
     },
     "completeParity": false,
-    "commercialCertification": false
+    "commercialCertification": false,
+    "installedSource": "bf4e212d0dcd10829813322d713d8879831e6e7c",
+    "representativeFS1": "PASS",
+    "installedNativeTargeting": "PASS_32_CLOUD_CALLS_OWNED_FIXTURE_96_DPI",
+    "finalRuntimeTests": {
+      "pass": 46,
+      "fail": 0,
+      "skip": 4
+    },
+    "sharedMacRegression": {
+      "pass": 559,
+      "fail": 0,
+      "skip": 13
+    }
   }
 }

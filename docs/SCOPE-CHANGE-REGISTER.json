@@ -433,9 +433,11 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "IN_PROGRESS",
+      "status": "INSTALLED_TARGETING_AND_REPRESENTATIVE_FS1_VERIFIED_BROADER_ACCEPTANCE_OPEN",
       "acceptance": "Installed cloud calls create and repair a disposable full-stack app, exercise UI/API and persistence, verify Git and process cleanup; exact small/large/duplicate/stale window tests; source versus installed native limitations explicit.",
-      "report": "docs/WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md"
+      "report": "docs/WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md",
+      "installedSource": "bf4e212d0dcd10829813322d713d8879831e6e7c",
+      "latestEvidence": "docs/evidence/2026-10-19/windows-fullstack-installed.json"
     }
   ]
 }
