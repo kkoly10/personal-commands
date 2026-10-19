@@ -1,11 +1,32 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import {spawn} from 'node:child_process';
+import {spawn,execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {verifyRelease,sha256,atomicPrivateWrite,launchAgentPlist,healthMatches,switchWithRollback,expectedModeAcrossUpdate,fail} from '../src/installation/release-kit.mjs';
 import {releaseBase,servicePlist,readPrivateConfig,stopService,startService,preservePrivacyForLegacyRollback} from '../src/installation/service-ops.mjs';
 import {replaceOwnedDesktopShortcut,restoreOwnedDesktopShortcut,retireObsoleteOwnerShortcut} from '../src/installation/desktop-control-shortcut.mjs';
+import {cloudMcp} from './cloud-owner-client.mjs';
+
+async function verifyCloudConnection(stateDir,releaseRoot,sourceCommit){
+  const dir=path.join(stateDir,'devices/cloud');
+  const owner=await fs.readFile(path.join(dir,'owner.json'),'utf8').then(JSON.parse).catch(e=>{if(e.code==='ENOENT')return null;throw e;});
+  if(!owner)return {configured:false};
+  for(let i=0;i<40;i++){
+    try{
+      const status=JSON.parse(await fs.readFile(path.join(dir,'connection-status.json'),'utf8'));
+      if(!['connected','working'].includes(status.status)||!Number.isSafeInteger(status.processId))throw Error();
+      const command=execFileSync('/bin/ps',['-p',String(status.processId),'-o','command='],{encoding:'utf8',timeout:2000});
+      if(!command.includes(path.join(releaseRoot,'apps/mcp-http/src/index.mjs')))throw Error();
+      const device=JSON.parse(await fs.readFile(path.join(dir,'device.json'),'utf8'));
+      const remote=await cloudMcp('devices.call',{deviceId:device.deviceId,tool:'system.health',args:{}},owner);
+      if(remote.ok!==true||(sourceCommit&&remote.release?.sourceCommit!==sourceCommit))throw Error();
+      return {configured:true,verified:true,deviceId:device.deviceId};
+    }catch{}
+    await new Promise(resolve=>setTimeout(resolve,500));
+  }
+  fail('RELEASE_CLOUD_READINESS_FAILED');
+}
 
 const script=fileURLToPath(import.meta.url),command=process.argv[2],release=process.argv[3];
 let lock;
@@ -62,8 +83,9 @@ try {
       verify:async()=>{
         const result=await healthMatches({url,token,sourceCommit:id,mode:expectedMode});
         if(expectedMode==='full'&&result.ownerTrustActive!==true)fail('FULL_CONTROL_PERSISTENCE_MISMATCH');
+        const cloudConnection=await verifyCloudConnection(config.stateDir,release,id);
         const retired=await retireObsoleteOwnerShortcut().catch(()=>({status:'preserved_unmanaged'}));
-        return {...result,desktopShortcut:desktopStatus.status,legacyShortcut:retired.status};
+        return {...result,cloudConnection,desktopShortcut:desktopStatus.status,legacyShortcut:retired.status};
       },
       rollback:async()=>{
         await stopService();
@@ -84,7 +106,13 @@ try {
             const h=await r.json();
             if(r.ok&&h.ok && h.mode===current.mode &&
               (current.mode!=='full'||h.ownerTrustActive===true) &&
-              (priorCommit ? h.release?.sourceCommit===priorCommit : !h.release))return;
+              (priorCommit ? h.release?.sourceCommit===priorCommit : !h.release)){
+              // Older releases lazily start their worker on local MCP traffic.
+              // Bootstrap that compatibility path before declaring rollback healthy.
+              const bootstrap=await fetch(url.replace(/\/health$/,'/mcp'),{method:'POST',headers:{Authorization:'Bearer '+token,'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list',params:{}}),signal:AbortSignal.timeout(5000)});
+              if(!bootstrap.ok)throw Error();await bootstrap.text();
+              await verifyCloudConnection(config.stateDir,priorRoot,priorCommit);return;
+            }
           }catch{}
           await new Promise(resolve=>setTimeout(resolve,400));
         }

@@ -19,3 +19,7 @@ The previously committed LAN evidence is retained as historical and explicitly s
 | PCD-30 | CODE_DEFECT / medium | Stop a device during long polling: the server kept updating lastSeen while checking its database queue, extending presence beyond the real device heartbeat. | Presence is refreshed only at an incoming poll; disconnected polls are aborted. Actual database regression passes. Both-host-offline live re-test follows deployment. |
 
 The live expiry tests originally used deadlines one millisecond before the Windows clock. Cross-host clock differences made those two cases flaky; explicit expired fixture deadlines now use a one-minute margin. All 12 actual database tests pass after the scoped migration. Existing rental public table count remains 128.
+
+| PCD-31 | INTEGRATION_GAP / high | Mac rollout readiness checked only local health, allowing a cloud-disconnected release to be called healthy. | Source now verifies that the cloud worker belongs to the new release and executes a real cloud health call. Rollback bootstraps the older local MCP compatibility path before cloud verification. Syntax and 14 release transaction regressions pass; physical installation acceptance remains OPEN until local Mac recovery. |
+
+Post-fix live acceptance: with both physical executors offline, the shared cloud MCP still advertised all 128 tools. An explicit offline Windows call returned DEVICE_OFFLINE. The Windows task was restarted in a finally block and reconnected. See both-computers-offline.json.

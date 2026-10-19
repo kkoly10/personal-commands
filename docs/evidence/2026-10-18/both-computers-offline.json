@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-19T00:50:24.720Z",
+  "toolDiscoveryOnline": true,
+  "toolCount": 128,
+  "devices": [
+    {
+      "id": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "status": "offline",
+      "lastSeen": "2026-10-19T00:49:29.412261+00:00"
+    },
+    {
+      "id": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "status": "offline",
+      "lastSeen": "2026-10-19T00:38:21.122605+00:00"
+    }
+  ],
+  "bothExecutorsOffline": true,
+  "explicitOfflineCall": {
+    "code": "DEVICE_OFFLINE"
+  }
+}

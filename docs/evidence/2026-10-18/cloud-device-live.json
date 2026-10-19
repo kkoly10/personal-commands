@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "at": "2026-10-19T00:47:58.709Z",
+  "at": "2026-10-19T00:50:59.922Z",
   "status": "LIVE_CLOUD_TWO_DEVICES_PARTIAL_COMMERCIAL_ACCEPTANCE",
   "service": "https://personal-commands-connection.vercel.app",
   "cloud": {
@@ -46,7 +46,10 @@
     "windowsOwnedDescendantsClosed": true,
     "windowsCloudCrashRecoveryNoReplay": true,
     "windowsCloudUiWhileMacOffline": true,
-    "setupSameTabInvitationAndDownload": true
+    "setupSameTabInvitationAndDownload": true,
+    "cloudDiscoveryWhileBothExecutorsOffline": true,
+    "explicitOfflineRequestNoFallback": true,
+    "windowsRestoredAfterOfflineAcceptance": true
   },
   "tests": {
     "fullMac": {
@@ -70,6 +73,14 @@
       "fail": 105,
       "skip": 10,
       "note": "Mac-specific assumptions; not a whole-Windows-suite pass."
+    },
+    "targetedReleaseTransaction": {
+      "pass": 14,
+      "fail": 0
+    },
+    "targetedDeviceStartupAndLifecycle": {
+      "pass": 17,
+      "fail": 0
     }
   },
   "openAcceptance": [
@@ -91,6 +102,7 @@
     "sourceRegressionPassed": true,
     "installedFixVerified": false,
     "recoveryDownloadAttempt": "Bound Personal Commands download.start returned DEVICE_OFFLINE",
-    "requiresLocalRecovery": true
+    "requiresLocalRecovery": true,
+    "cloudReadinessVerificationAddedToRolloutSource": true
   }
 }
