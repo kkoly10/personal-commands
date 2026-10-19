@@ -6,6 +6,7 @@ import catalog from '../tool-catalog.json' with {type:'json'};
 
 export function content(value,tool){
  if(tool==='filesystem.read'&&value?.encoding==='utf8'&&typeof value.content==='string'){const {content:text,...rest}=value;value={...rest,text};}
+ if(/^(task\.|workflow\.)/.test(tool??'')&&Array.isArray(value?.results))value={...value,results:value.results.map(item=>{if(item?.encoding==='utf8'&&typeof item.content==='string'){const {content:text,...rest}=item;return {...rest,text};}return item;})};
  const {data,...metadata}=value??{};
  const blocks=[{type:'text',text:JSON.stringify(data?{...metadata,imageDataReturnedSeparately:true}:value??null)}];
  if(data&&value.mimeType?.startsWith('image/'))blocks.push({type:'image',data,mimeType:value.mimeType});return blocks;
@@ -21,7 +22,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken}){
    return store.call({...args,args:args.args??{},principal});
   };
   const id=z.string().uuid(),read={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
-  server.registerTool('devices.list',{description:'List your Personal Commands computers and their current online/offline status.',inputSchema:z.strictObject({}),annotations:read},wrap(async()=>({devices:await store.list(),hub:'cloud',protocolVersion:1})));
+  server.registerTool('devices.list',{description:'List your Personal Commands computers and their current online/offline status. Revoked devices are hidden unless requested.',inputSchema:z.strictObject({includeRevoked:z.boolean().optional()}),annotations:read},wrap(async a=>({devices:(await store.list()).filter(d=>a.includeRevoked||d.status!=='revoked'),hub:'cloud',protocolVersion:1})));
   server.registerTool('devices.select',{description:'Select a computer by returning its explicit deviceId. Supply that ID on every devices.call. This never changes another chat or redirects original Mac tools.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>({...await resolve(a.deviceId),instruction:'Pass this deviceId on every devices.call.'})));
   server.registerTool('devices.capabilities',{description:'Read the selected computer’s current native tool descriptions and argument schemas.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>{const d=await resolve(a.deviceId),native=await store.describe(a.deviceId);return {device:d,tools:native?.length?native:catalog.filter(t=>d.capabilities.includes(t.name))};}));
   server.registerTool('devices.call',{description:'Execute one tool on an explicit computer. Inspect devices.capabilities first. Use a stable UUID requestId to reconcile a lost response: within 24 hours an identical replay returns the existing receipt and never executes twice. Never falls back to another device.',inputSchema:z.strictObject({deviceId:id,tool:z.string().min(1).max(100),args:z.record(z.string(),z.unknown()).optional(),requestId:id.optional()}),annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:true}},async a=>{
