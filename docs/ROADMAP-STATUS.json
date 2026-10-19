@@ -3812,5 +3812,18 @@
     "cloudPatchDeployed": false,
     "initiatingDatabaseHostCause": "UNPROVEN",
     "commercialReliabilityQualified": false
+  },
+  "connectionHostFollowup": {
+    "scope": "SCOPE-026",
+    "status": "LIVE_POLL_WRITE_FIX_VERIFIED_HOST_CAUSE_PROVIDER_EVIDENCE_PENDING",
+    "report": "docs/CONNECTION-HOST-FOLLOWUP-2026-10-19.md",
+    "evidence": "docs/evidence/2026-10-19/connection-host-followup.json",
+    "databaseFunctionCorrectionApplied": true,
+    "cloudApplicationDeployed": false,
+    "installedAgentChanged": false,
+    "providerRootCause": "UNPROVEN",
+    "supportApproval": "PENDING_OWNER_REPLY",
+    "commercialReliabilityQualified": false,
+    "windowsOfflineReason": "Owner reports Windows system died; not assigned to the cloud incident"
   }
 }

@@ -452,6 +452,24 @@
       "status": "MAC_REMOTE_RESTORED_LOCAL_PATCH_VERIFIED_NOT_DEPLOYED",
       "acceptance": "Preserved live failure evidence; no automatic effect retry; actual HTTP lost-ACK reconciliation; normalized error and readiness positive/negative checks; current full regressions; separately verified live recovery without substituting local tests.",
       "report": "docs/CONNECTION-DATABASE-INCIDENT-2026-10-19.md"
+    },
+    {
+      "id": "SCOPE-026",
+      "title": "Original database-host follow-up, poll-write correction and connection architecture review",
+      "origin": "Owner requested original database resolution and cloud/local/Desktop Commander commercialization comparison on 2026-10-19",
+      "reason": "Follow actual host evidence without assigning an unproven root cause, correct reproducible redundant presence updates, and document appropriate commercial packaging.",
+      "workstreams": [
+        "CONN-01",
+        "MULTI-01",
+        "DIAG-01",
+        "QA-02",
+        "COMM-01",
+        "EXP-01"
+      ],
+      "displaces": [],
+      "status": "LIVE_POLL_WRITE_FIX_VERIFIED_HOST_CAUSE_PROVIDER_EVIDENCE_PENDING",
+      "acceptance": "Disposable PostgreSQL original red and corrected green; actual write counters and concurrent claims; exact migration, rollback and drift guard; actual live function/grant/business-schema readback and bound Mac health; cited competitor/commercial architecture; no unproven host-cause claim.",
+      "report": "docs/CONNECTION-HOST-FOLLOWUP-2026-10-19.md"
     }
   ]
 }
