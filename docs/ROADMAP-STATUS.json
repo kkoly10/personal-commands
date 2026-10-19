@@ -3580,5 +3580,18 @@
     "supportedWindowsCapabilities": 87,
     "nativeFormsIndependentlyVerified": true,
     "focusedDevicePlatformTestsPassed": 34
+  },
+  "latestDeviceConnectionDiagnosis": {
+    "scope": "SCOPE-018",
+    "report": "docs/MAC-CONNECTION-DIAGNOSIS-2026-10-18.md",
+    "evidence": "docs/evidence/2026-10-18/device-parity-and-mac-diagnosis.json",
+    "windowsSupportedTools": 87,
+    "macAdvertisedTools": 122,
+    "windowsParity": false,
+    "macOwnerConfirmedAwake": true,
+    "macBoundHealth": "DEVICE_OFFLINE",
+    "macSourceStartupRepairPushed": true,
+    "macInstalledStartupRepairVerified": false,
+    "macPhysicalSleepWakeAcceptance": "OPEN"
   }
 }
