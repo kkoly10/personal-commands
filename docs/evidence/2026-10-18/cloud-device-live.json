@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "at": "2026-10-19T00:50:59.922Z",
+  "at": "2026-10-19T01:25:51.831Z",
   "status": "LIVE_CLOUD_TWO_DEVICES_PARTIAL_COMMERCIAL_ACCEPTANCE",
   "service": "https://personal-commands-connection.vercel.app",
   "cloud": {
@@ -25,8 +25,8 @@
       "id": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
       "platform": "win32",
       "hostname": "DESKTOP-GK1O0VJ",
-      "installedSource": "dfb6ae243866c557463dc23faceac3c0e2b95d40",
-      "supportedCapabilities": 80,
+      "installedSource": "882c11a02901",
+      "supportedCapabilities": 87,
       "controlBasis": "owner_selected_windows_install"
     }
   ],
@@ -49,7 +49,9 @@
     "setupSameTabInvitationAndDownload": true,
     "cloudDiscoveryWhileBothExecutorsOffline": true,
     "explicitOfflineRequestNoFallback": true,
-    "windowsRestoredAfterOfflineAcceptance": true
+    "windowsRestoredAfterOfflineAcceptance": true,
+    "windowsDedicatedBrowserTools": true,
+    "windowsNativeBrowserFormSubmission": true
   },
   "tests": {
     "fullMac": {
@@ -81,6 +83,14 @@
     "targetedDeviceStartupAndLifecycle": {
       "pass": 17,
       "fail": 0
+    },
+    "focusedDevicePlatformProcess": {
+      "pass": 34,
+      "fail": 0
+    },
+    "realWindowsBrowsers": {
+      "pass": 2,
+      "fail": 0
     }
   },
   "openAcceptance": [
@@ -89,7 +99,6 @@
     "Physical reboot and interactive sign-in",
     "Cross-network and longer outage soak",
     "Consumer installer for a new Mac",
-    "Dedicated Windows browser semantic providers",
     "Cloud dependency remains public beta; no production SLA assertion"
   ],
   "sourceCheckpoint": "6724b9a1f494f30b9906fe590e650b780a2dfef0",
@@ -104,5 +113,6 @@
     "recoveryDownloadAttempt": "Bound Personal Commands download.start returned DEVICE_OFFLINE",
     "requiresLocalRecovery": true,
     "cloudReadinessVerificationAddedToRolloutSource": true
-  }
+  },
+  "windowsBrowserEvidence": "windows-browser-cloud.json"
 }

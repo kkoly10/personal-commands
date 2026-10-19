@@ -168,7 +168,7 @@ export class WindowsBrowser {
         const target=(await this.tabs(connection,state)).find(t=>t.tabId===targetId);if(!target)throw fail('BROWSER_TAB_STALE');
         const result=await this.navigate(connection,target,destination);await connection.send('Target.activateTarget',{targetId});return {browser:name,profile:'Personal Commands',opened:true,...result};
       }
-      if(method==='listTabs'){const tabs=(await this.tabs(connection,state)).slice(0,args.limit??50);return {browser:name,profile:'Personal Commands',count:tabs.length,tabs};}
+      if(method==='listTabs'){const tabs=(await this.tabs(connection,state)).filter(t=>args.windowIndex===undefined||t.windowIndex===args.windowIndex).slice(0,args.limit??50);return {browser:name,profile:'Personal Commands',count:tabs.length,tabs};}
       if(method==='switchTab'){
         const tabs=await this.tabs(connection,state),target=tabs.find(t=>t.tabIndex===args.tabIndex&&t.windowIndex===(args.windowIndex??1));
         if(!target||target.tabId!==args.tabId)throw fail('BROWSER_TAB_STALE');
@@ -197,5 +197,5 @@ export class WindowsBrowser {
 export function windowsBrowserProviders(config,options){
   const browser=new WindowsBrowser(config,options);
   const methods={open_url:'openUrl',front_url:'frontUrl',front_title:'frontTitle',list_tabs:'listTabs',navigate:'navigate',switch_tab:'switchTab',verification_status:'verificationStatus'};
-  return Object.entries(methods).map(([name,method])=>({tool:'browser.'+name,platform:'win32',inputProperties:{tabId:{type:'string',minLength:1,maxLength:100},windowIndex:{type:'integer',minimum:1}},...(['navigate','switchTab'].includes(method)?{inputRequired:['tabId']}:{}),description:`Windows browser ${name} in the persistent Personal Commands browser profile. Microsoft Edge is the default; Google Chrome is also supported. Open a URL first; websites may need an initial sign-in in this profile. Inspect browser.list_tabs and pass its stable tabId for navigation or switching. Tab indices are stable within this browser session.`,execute:args=>browser.call(method,args)}));
+  return Object.entries(methods).map(([name,method])=>({tool:'browser.'+name,platform:'win32',inputProperties:{...(method!=='openUrl'&&method!=='listTabs'?{tabId:{type:'string',minLength:1,maxLength:100}}:{}),...(method!=='openUrl'?{windowIndex:{type:'integer',minimum:1}}:{})},...(['navigate','switchTab'].includes(method)?{inputRequired:['tabId']}:{}),description:`Windows browser ${name} in the persistent Personal Commands browser profile. Microsoft Edge is the default; Google Chrome is also supported. Open a URL first; websites may need an initial sign-in in this profile. Inspect browser.list_tabs and pass its stable tabId for navigation or switching. Tab indices are stable within this browser session.`,execute:args=>browser.call(method,args)}));
 }

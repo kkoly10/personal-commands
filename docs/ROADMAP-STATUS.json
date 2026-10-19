@@ -3567,7 +3567,7 @@
   },
   "windowsBrowserContinuation": {
     "scope": "SCOPE-018",
-    "status": "SOURCE_IMPLEMENTED_REAL_BROWSER_FIXTURES_PASSED_INSTALL_PENDING",
+    "status": "INSTALLED_LIVE_CLOUD_VERIFIED",
     "report": "docs/WINDOWS-BROWSER-2026-10-18.md",
     "supportedBrowsers": [
       "Microsoft Edge",
@@ -3575,6 +3575,10 @@
     ],
     "browserProviders": 7,
     "physicalBrowserCasesPassed": 2,
-    "commercialCertification": false
+    "commercialCertification": false,
+    "evidence": "docs/evidence/2026-10-18/windows-browser-cloud.json",
+    "supportedWindowsCapabilities": 87,
+    "nativeFormsIndependentlyVerified": true,
+    "focusedDevicePlatformTestsPassed": 34
   }
 }

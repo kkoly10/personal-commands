@@ -880,5 +880,12 @@
     ],
     "routine.emit": "Verified through actual installed loopback MCP, not the ChatGPT trial",
     "allCatalogToolsFunctionallyCertified": false
+  },
+  "windowsNativeQualification": {
+    "supportedCapabilities": 87,
+    "mode": "full",
+    "status": "INSTALLED_PHYSICAL_CLOUD_BROWSER_AND_DESKTOP_VERIFIED",
+    "evidence": "docs/evidence/2026-10-18/windows-browser-cloud.json",
+    "commercialCertification": false
   }
 }
