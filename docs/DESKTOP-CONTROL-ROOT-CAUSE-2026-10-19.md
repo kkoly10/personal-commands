@@ -50,3 +50,9 @@ This is a real effect from the isolated candidate, not yet proof that the new to
 Post-implementation source review added an explicit Accessibility element PID check before Cancel. It also corrected Retina geometry to use display-mode pixel dimensions; logical bounds and backing scale remain separate. Adapter tests cover unverified effects, invalid results, missing/stale helper builds, Windows non-support, Restricted mode, privacy and stop. Capture tests cover original preservation, bounded preview attempts and temporary-file cleanup. Cloud tests cover binary results, both screenshot routes, arbitrary data and UTF-8/task normalization.
 
 An additional existing Windows test failure was observed in `reliability-qa-fixes.test.mjs`: the Mac owner-control mutation test receives `PLATFORM_PROVIDER_NOT_IMPLEMENTED` before its expected Mac policy error. The new focused batch passes separately. No claim is made that the whole Windows suite is green.
+
+### DC09 — packaging defect caught before rollout
+
+P1, CODE_DEFECT, BASE-01/CONN-02. First candidate preflight rejected generated registry syntax. The staging script used JavaScript replacement-string semantics on inserted source; the schema pattern ending in `$'` was expanded as replacement context and corrupted the registry. The running service stayed at the original source. A regression reproduced the exact metacharacter expansion, then passed with callback-based literal insertion. Staging now syntax-checks generated modules before writing its verified rollout plan. The failed staged candidate is retained as diagnostic evidence, never activated.
+
+The first full Mac source suite completed with 565 tests: 553 pass, 12 explicit platform skips, zero failures/cancellations. The corrected updater adds two regressions and requires a new candidate and preflight; these counts must not be silently reused for later source changes.

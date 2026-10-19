@@ -7,6 +7,7 @@ import os from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {inventory,sha256,atomicPrivateWrite,verifyRelease,currentManagedInstallRoot,fail} from '../src/installation/release-kit.mjs';
+import {replaceExactlyOnce as replacements} from '../src/installation/source-overlay.mjs';
 if(process.platform!=='darwin')fail('MACOS_REQUIRED');
 const source=fileURLToPath(new URL('../',import.meta.url)),repo=path.dirname(source);
 const git=args=>execFileSync('git',args,{cwd:repo,encoding:'utf8'}).trim();
@@ -18,7 +19,6 @@ const original=await fs.readFile(path.join(home,'Library/LaunchAgents/com.komlan
 const previous=currentManagedInstallRoot(original.toString('utf8'),base,path.join(home,'Library/Application Support/KomlanComputerAgent'));
 const prior=await verifyRelease(previous);if(prior.sourceCommit!==expected)fail('INSTALLED_SOURCE_CHANGED');
 const release=path.join(base,'releases',commit);if(await fs.stat(release).catch(()=>null))fail('RELEASE_ALREADY_STAGED');
-const replacements=(text,needle,value,code)=>{if(text.split(needle).length!==2)fail(code);return text.replace(needle,value);};
 // Validate the patch anchors before staging any candidate.
 const registryFile=path.join(previous,'src/registry.mjs'),macFile=path.join(previous,'src/tools/mac.mjs'),runtimeFile=path.join(previous,'src/runtime.mjs');
 let registry=await fs.readFile(registryFile,'utf8'),mac=await fs.readFile(macFile,'utf8'),runtime=await fs.readFile(runtimeFile,'utf8');
@@ -35,6 +35,7 @@ await fs.cp(previous,release,{recursive:true,errorOnExist:true,force:false,verba
 const added=['src/tools/system-dialogs.mjs','src/tools/screen-preview.mjs','src/desktop-control-limits.mjs','native/SystemDialogs.swift','scripts/build-system-dialogs.mjs'];
 for(const relative of added)await fs.copyFile(path.join(source,relative),path.join(release,relative));
 await fs.writeFile(path.join(release,'src/registry.mjs'),registry);await fs.writeFile(path.join(release,'src/tools/mac.mjs'),mac);await fs.writeFile(path.join(release,'src/runtime.mjs'),runtime);
+for(const relative of ['src/registry.mjs','src/tools/mac.mjs','src/runtime.mjs',...added.filter(p=>p.endsWith('.mjs'))])execFileSync(process.execPath,['--check',path.join(release,relative)],{stdio:'inherit'});
 execFileSync(process.execPath,[path.join(release,'scripts/build-system-dialogs.mjs')],{stdio:'inherit'});
 for(const relative of ['native/Accessibility.swift','bin/komlan-ax','bin/Personal Commands Control.app/Contents/MacOS/PersonalCommandsControl']){
  const before=sha256(await fs.readFile(path.join(previous,relative))),after=sha256(await fs.readFile(path.join(release,relative)));if(before!==after)fail('EXISTING_EXECUTOR_CHANGED');
