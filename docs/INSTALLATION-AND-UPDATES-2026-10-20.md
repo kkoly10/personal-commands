@@ -113,8 +113,91 @@ Raw logs: `~/Documents/PC-Install-Update-Evidence-20261020/`.
   before executing any version-specific path. A regression requires A to finish
   with A's bytes while a new launch observes B. It does not stop either process.
 
-A retained clean-code archive and old-package → new-package → rollback experiment
-will be recorded after the source checkpoint exists, so its provenance can bind
-to an actual clean commit rather than dirty worktree bytes. Public installer,
-automatic delivery, service handoff, state-schema migration and fresh Mac/Windows
-acceptance remain open. The existing all-fifty research scope is unchanged.
+### Final code, archive and complete owned acceptance
+
+- Initial implementation checkpoint: `c6bd4e68e4e48c5cd2703eff672f987140dccd27`,
+  parent `fcfd571c5b3955a7a56a4da52c8abc91a97716d2`.
+- Corrected code checkpoint: **`16be21844af730437575ff7e5b68c7e5133bdd54`**,
+  parent `c6bd4e68e4e48c5cd2703eff672f987140dccd27`, same isolated research branch.
+- Following the immutable-process race fix, the fresh complete source suite is
+  **599 total, 586 pass, 13 Windows-only skips**, zero failures/cancellations.
+  This is 13 added entries relative to the foundation checkpoint: 12 installer
+  transaction/CLI/process entries and one packaged MCP integration subtest.
+  `final-agent-after-race-fix.tap` and `final-check-after-race-fix.log` are final.
+- Clean-source runtime-accepted package: `companion-16be218/`, initial archive
+  `PersonalCommands-darwin-arm64-development-16be218.tar.gz`, in the evidence
+  directory above. Package tree digest:
+  `788821c2e71eb5f9862acc14dffa2d005d244314b26ad7b4506e6b6eaa7783da`.
+  `sourceDirty:false`, Darwin arm64, bundled Node v24.19.0. Development/ad-hoc
+  provenance is explicit; this is not a notarized public download.
+- `upgrade-acceptance.mjs` independently starts actual MCP stdio processes from
+  the retained October 19 `bbafc22` archive, then the clean new package, then
+  rolls back. Each version replays the same durable append against real shared
+  fixture state. A different Python observer reads the final file: the nonce
+  appears **once**. This proves the specific tested state/operation transition,
+  not arbitrary cross-version schema compatibility or universal exactly-once.
+- Two further real MCP stages update and roll back while an isolated synthetic
+  Stop remains active. Both deny new writes with `KILL_SWITCH_ACTIVE`. All five
+  processes report the actual selected release SHA; the synthetic existing Full
+  record remains byte-identical and health reports its expected local-consent
+  basis. No live owner-control action is performed.
+- `observe-upgrade.py` imports no product verifier. It checks old/new inputs and
+  both actual retained installed copies: **1,498 old and 1,499 new inventory
+  entries**, with **99 old and 100 new shipped source files** compared directly
+  to the corresponding Git objects. It reads the real selector, install record,
+  full-selection bytes, stop bytes and actual output. It rejects unlisted bytes
+  and leaves no pending selection. The separate archive check subsequently
+  rejected the manually created compressed deliverable as described below.
+- `fixture-cleanup.json` records absence of every logged owned test fixture;
+  `upgrade-cleanup.json` independently confirms removal of the complete upgrade
+  fixture. Inputs, red/green logs, scripts and receipts remain. The superseded
+  owned `c6bd4e6` intermediate build was removed after retaining its commit,
+  build metadata and red reproduction. No unrelated cleanup was performed.
+- Final live observations at 23:36 UTC: Mac remains on `1b2e906`, PID 63070,
+  Full, Stop inactive. Windows remains healthy, PID 9212, Full, Stop inactive;
+  its health still reports `release:null`, an explicit release-provenance gap.
+  Neither installed executor was replaced or restarted. The temporary plugin
+  inspection tab was closed; the original Chrome tab remains.
+
+Machine summary: [installation-and-updates.json](evidence/2026-10-20/installation-and-updates.json).
+No remote branch, main, OpenAI plugin package, relay deployment or production
+data was changed. Earlier work on GitHub and the private plugin's existing 1.0.1
+version are separate from these new local commits.
+
+### Archival follow-up
+
+The first archive observer used random access inside gzip, causing repeated
+decompression. Only that owned diagnostic Python process was terminated; a
+one-pass streaming observer replaced it. The observer then correctly rejected
+unlisted macOS AppleDouble `._` metadata files in the manually created archive.
+That archive is retained as superseded evidence, not an accepted deliverable.
+`archive-original-red.json` preserves its hash, unexpected-entry samples and
+the diagnostic performance correction.
+
+The builder now supports `--archive /absolute/new-file.tar.gz` using the existing
+release verifier and system tar. It verifies a private snapshot, excludes
+AppleDouble sidecars during construction, leaves source/Gatekeeper attributes
+untouched, and publishes without replacing a concurrent output file. A real
+extended-attribute fixture verifies archive reopen/readback, collision and nested
+output refusals. The complete suite after this correction is **600 total,
+587 pass, 13 Windows-only skips**, zero failures/cancellations. A clean final
+archive and repeated upgrade experiment are recorded in the next evidence update.
+
+### Remaining delivery gaps
+
+The new operation is a **managed development package selector**, not a finished
+automatic updater. Running services are not handed off, stopped or restarted.
+Public installer, verified account pairing/recovery, signed platform delivery,
+stable release publication, automatic update download/coordination, state/protocol
+migration, combined local/cloud consumer service, and fresh Mac/Windows GUI
+acceptance remain open. Native Control UI is still not bundled/qualified in this
+portable archive. CI publication and Node-24-specific package acceptance still
+need dedicated release-job qualification; local tests are not hosted CI evidence.
+
+Mac-only adapters do not become Windows capabilities by copying source. Each
+platform must announce the tools it can actually execute. New machines will need
+their own pairing and required OS grants. Source is preserved in branches;
+qualified work must be reconciled into a release before customers inherit it.
+No part of this checkpoint certifies all-fifty research, native Office support,
+the reliability benchmark, or public commercialization. The separate R&D and
+connection-repair worktrees and main checkout remain clean and preserved.

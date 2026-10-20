@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {buildCompanion,verifyCompanion} from '../src/companion/package.mjs';
+import {buildCompanion,verifyCompanion,archiveCompanion} from '../src/companion/package.mjs';
 import {tempConfig} from './helpers.mjs';
 import {installDevelopmentCompanion,developmentInstallationStatus} from '../src/companion/install.mjs';
 import {withStdioFixture} from './stdio-client-fixture.mjs';
@@ -39,6 +39,14 @@ test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and p
   assert(release.files.every(f=>!/(^|\/)(\.env|\.git|tests|validation-artifacts|owner\.json|device\.json|connection\.pcdevice)(\/|$)/.test(f.path)));assert(!release.files.some(f=>f.path.startsWith('scripts/')));
   const source=await fs.readFile(fileURLToPath(new URL('../src/runtime.mjs',import.meta.url)));const copied=await fs.readFile(path.join(root,'src/runtime.mjs'));assert.deepEqual(copied,source);
   const {loadConfig}=await import(pathToFileURL(path.join(root,'src/config.mjs'))),config=await loadConfig();assert.equal(config.controlBasis,'restricted');assert(config.protectedRoots.includes(await fs.realpath(root)));
+ });
+ await t.test('archive excludes AppleDouble metadata, reopens correctly and preserves output collisions',async()=>{
+  execFileSync('/usr/bin/xattr',['-w','com.personalcommands.archive-fixture','owned non-security test metadata',path.join(root,'personal-commands')]);
+  const archive=path.join(owned,'deliverable.tar.gz'),result=await archiveCompanion({root,output:archive});
+  const names=execFileSync('/usr/bin/tar',['-tzf',archive],{encoding:'utf8'}).split('\n');assert(names.every(name=>!name.split('/').some(part=>part.startsWith('._'))));
+  const reopened=path.join(owned,'reopened');await fs.mkdir(reopened);execFileSync('/usr/bin/tar',['-xzf',archive,'-C',reopened]);assert.equal((await verifyCompanion(path.join(reopened,path.basename(root)))).treeDigest,built.treeDigest);
+  await assert.rejects(archiveCompanion({root,output:archive}),{code:'COMPANION_ARCHIVE_EXISTS'});assert.equal(createHash('sha256').update(await fs.readFile(archive)).digest('hex'),result.sha256);
+  await assert.rejects(archiveCompanion({root,output:path.join(root,'nested.tar.gz')}),{code:'COMPANION_ARCHIVE_INSIDE_PACKAGE'});assert(!(await fs.readdir(owned)).some(name=>name.startsWith('.pc-archive-')));
  });
  await t.test('actual distributed authenticated runtime writes a real owned file, preserving independent readback',async()=>{
   const {createCloudCompanion}=await import(pathToFileURL(path.join(root,'src/companion/connection.mjs')));

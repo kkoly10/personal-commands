@@ -9,6 +9,28 @@ import {verifyDialogBuild} from '../tools/system-dialogs.mjs';
 
 const fail=code=>{throw Object.assign(Error(code),{code});};
 const agentRoot=fileURLToPath(new URL('../../',import.meta.url));
+export async function archiveCompanion({root,output}){
+ const input=await fs.realpath(root),verified=await verifyCompanion(input);
+ if(!path.isAbsolute(output)||/[\x00-\x1f]/.test(output)||!output.endsWith('.tar.gz'))fail('COMPANION_ARCHIVE_PATH_INVALID');
+ const parent=await fs.realpath(path.dirname(output)),target=path.join(parent,path.basename(output)),relative=path.relative(input,target);
+ if(relative===''||!path.isAbsolute(relative)&&relative!=='..'&&!relative.startsWith('..'+path.sep))fail('COMPANION_ARCHIVE_INSIDE_PACKAGE');
+ if(await fs.lstat(target).then(()=>true,e=>{if(e.code==='ENOENT')return false;throw e;}))fail('COMPANION_ARCHIVE_EXISTS');
+ const temporary=await fs.mkdtemp(path.join(parent,'.pc-archive-'));
+ try{
+  const snapshot=path.join(temporary,path.basename(input));
+  await fs.cp(input,snapshot,{recursive:true,verbatimSymlinks:true,errorOnExist:true,force:false});
+  const copied=await verifyCompanion(snapshot);
+  if(copied.sourceCommit!==verified.sourceCommit||copied.treeDigest!==verified.treeDigest)fail('COMPANION_ARCHIVE_COPY_CHANGED');
+  const file=path.join(temporary,'companion.tar.gz');
+  // macOS tar otherwise emits unlisted AppleDouble files for extended
+  // attributes. A cross-platform extractor would retain those as code drift.
+  // This changes archive construction, never Gatekeeper or source attributes.
+  execFileSync('/usr/bin/tar',['-czf',file,'-C',temporary,'--',path.basename(input)],{env:{...process.env,COPYFILE_DISABLE:'1'},timeout:120000,stdio:'pipe'});
+  const data=await fs.readFile(file);
+  await fs.link(file,target); // publish without replacing a concurrent file
+  return {archive:target,bytes:data.length,sha256:sha256(data),sourceCommit:verified.sourceCommit,treeDigest:verified.treeDigest,publisherAuthenticated:false};
+ }finally{await fs.rm(temporary,{recursive:true,force:true});}
+}
 export async function verifyCompanion(root){
  // The release kit intentionally excludes local .env during installed upgrades.
  // A portable distribution must contain no such untracked configuration.

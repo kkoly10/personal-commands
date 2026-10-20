@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "status": "INTERMEDIATE_ARCHIVE_CORRECTION_TESTED_FINAL_BUILD_PENDING",
+  "scope": "SCOPE-027",
+  "priorRuntimeAcceptanceSource": "16be21844af730437575ff7e5b68c7e5133bdd54",
+  "report": "docs/INSTALLATION-AND-UPDATES-2026-10-20.md",
+  "tests": {
+    "agent": {"total": 600, "pass": 587, "fail": 0, "skip": 13},
+    "cloud": {"total": 69, "pass": 60, "fail": 0, "skip": 9}
+  },
+  "priorOwnedUpgradeStages": 5,
+  "initialArchiveAccepted": false,
+  "archiveCorrectionTested": true,
+  "sourcePush": false,
+  "installedAgentChanged": false,
+  "cloudDeployed": false,
+  "pluginPackageChanged": false,
+  "automaticUpdates": false,
+  "publicInstallerQualified": false,
+  "privateRawEvidence": "~/Documents/PC-Install-Update-Evidence-20261020/"
+}

@@ -3855,6 +3855,21 @@
     "codeCommit": "bbafc227f17908068b7f042844541b9e8729df17",
     "artifactVerified": true,
     "consumerInstallAccepted": false,
+    "managedDevelopmentInstall": {
+      "status": "OWNED_ARTIFACT_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+      "sourceCommit": "16be21844af730437575ff7e5b68c7e5133bdd54",
+      "report": "docs/INSTALLATION-AND-UPDATES-2026-10-20.md",
+      "evidence": "docs/evidence/2026-10-20/installation-and-updates.json",
+      "stableLaunchPath": true,
+      "crashReconciliationTested": true,
+      "actualPackageUpgradeRollbackTested": true,
+      "automaticUpdates": false,
+      "runningServiceHandoffQualified": false,
+      "publicSigningQualified": false,
+      "freshWindowsInstallationQualified": false,
+      "installedAgentChanged": false,
+      "remotePush": false
+    },
     "tests": {
       "agent": {
         "exit": 0,
