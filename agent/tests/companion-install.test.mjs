@@ -114,3 +114,14 @@ test('a missing installation package does not incorrectly request cloud pairing'
  });
  assert.deepEqual(await fs.readdir(root),[]);
 });
+
+test('an already-starting process stays bound to its immutable version during an update',{skip:process.platform!=='darwin'},async t=>{
+ const root=await fixture(t),a=await pkg(root,'a'),b=await pkg(root,'b'),destination=path.join(root,'managed'),ready=path.join(root,'ready'),gate=path.join(root,'continue');
+ await fs.writeFile(path.join(a,'personal-commands'),'#!/bin/sh\nset -eu\npc_package_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\n: > "$1"\nwhile [ ! -f "$2" ]; do /bin/sleep 0.02; done\n/bin/cat "$pc_package_root/variant.txt"\n',{mode:0o755});
+ for(const [directory,value]of [[a,'a'],[b,'b']]){await fs.writeFile(path.join(directory,'variant.txt'),value);const old=JSON.parse(await fs.readFile(path.join(directory,'RELEASE.json'),'utf8')),files=await inventory(directory);await fs.writeFile(path.join(directory,'RELEASE.json'),JSON.stringify({...old,files,treeDigest:sha256(JSON.stringify(files))}));}
+ await installDevelopmentCompanion({source:a,destination,...opts});
+ const outcome=run(path.join(destination,'personal-commands'),[ready,gate],{timeout:10000});
+ const until=Date.now()+5000;while(!await fs.stat(ready).catch(()=>false)){assert(Date.now()<until,'owned process started');await new Promise(r=>setTimeout(r,20));}
+ await installDevelopmentCompanion({source:b,destination,...opts});await fs.writeFile(gate,'continue');
+ assert.equal((await outcome).stdout,'a');assert.equal((await run(path.join(destination,'personal-commands'),[])).stdout,'b');
+});

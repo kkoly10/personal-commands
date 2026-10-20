@@ -93,8 +93,8 @@ Raw logs: `~/Documents/PC-Install-Update-Evidence-20261020/`.
   append/readback, restart/replay, stable configuration and synthetic Stop refusal.
 - CLI inspection reproduced misleading pairing advice for a missing package
   path (`cli-diagnostic-red.tap`). The diagnostic is now scoped to its action.
-- Final source suite: **598 total, 585 pass, 13 Windows-only skips**, zero
-  failures/cancellations. Twelve entries were added relative to the 586-entry
+- Initial complete source suite: **598 total, 585 pass, 13 Windows-only skips**, zero
+  failures/cancellations. Twelve entries were initially added relative to the 586-entry
   foundation checkpoint: 11 installer/CLI transaction entries and one actual
   packaged MCP integration subtest. The original suites remain included.
 - Cloud regression: **69 total, 60 pass, 9 hosted-live skips**, zero failures.
@@ -107,6 +107,11 @@ Raw logs: `~/Documents/PC-Install-Update-Evidence-20261020/`.
   a different concurrent selector is preserved and recovery is refused.
 - Candidate copy corruption and startup failure retain the previous selector.
   Rollback changes executable selection only, without restoring runtime state.
+- A subsequent actual-process adversary found a mutable-selector race: the
+  already-starting A process read B's file after an update (`immutable-process-red.tap`).
+  The stable launcher now resolves the physical immutable release directory once
+  before executing any version-specific path. A regression requires A to finish
+  with A's bytes while a new launch observes B. It does not stop either process.
 
 A retained clean-code archive and old-package → new-package → rollback experiment
 will be recorded after the source checkpoint exists, so its provenance can bind

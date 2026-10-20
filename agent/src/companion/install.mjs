@@ -15,11 +15,12 @@ const idOf=v=>v.sourceCommit+'-'+v.treeDigest;
 const releasePath=(root,id)=>path.join(root,'releases',id);
 const launcher=`#!/bin/sh
 set -eu
-pc_install_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+pc_install_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+pc_selected_root=$(CDPATH= cd -- "$pc_install_root/current" && pwd -P)
 if [ "\${1-}" = client-config ]; then
-  exec "$pc_install_root/current/runtime/node" -e 'console.log(JSON.stringify({mcpServers:{"personal-commands":{command:process.argv[1],args:["local"]}}},null,2))' "$pc_install_root/personal-commands"
+  exec "$pc_selected_root/runtime/node" -e 'console.log(JSON.stringify({mcpServers:{"personal-commands":{command:process.argv[1],args:["local"]}}},null,2))' "$pc_install_root/personal-commands"
 fi
-exec "$pc_install_root/current/personal-commands" "$@"
+exec "$pc_selected_root/personal-commands" "$@"
 `;
 
 // Explicit owned directory, never an implicit production installation. This
