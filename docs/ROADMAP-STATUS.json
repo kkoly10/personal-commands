@@ -3857,7 +3857,7 @@
     "consumerInstallAccepted": false,
     "managedDevelopmentInstall": {
       "status": "OWNED_ARTIFACT_VERIFIED_INDEPENDENT_REVIEW_PENDING",
-      "sourceCommit": "16be21844af730437575ff7e5b68c7e5133bdd54",
+      "sourceCommit": "dea0fbfee95a9c1e0f3443871fa947e3d8f5f62c",
       "report": "docs/INSTALLATION-AND-UPDATES-2026-10-20.md",
       "evidence": "docs/evidence/2026-10-20/installation-and-updates.json",
       "stableLaunchPath": true,
@@ -3868,7 +3868,8 @@
       "publicSigningQualified": false,
       "freshWindowsInstallationQualified": false,
       "installedAgentChanged": false,
-      "remotePush": false
+      "remotePush": false,
+      "archiveSha256": "636a5fbac2ea77ff1f556645cdde33dd8ab18214838fac88bbbeddb45a6a45d6"
     },
     "tests": {
       "agent": {

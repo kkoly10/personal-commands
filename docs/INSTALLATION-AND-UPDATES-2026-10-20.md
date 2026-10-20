@@ -180,8 +180,28 @@ AppleDouble sidecars during construction, leaves source/Gatekeeper attributes
 untouched, and publishes without replacing a concurrent output file. A real
 extended-attribute fixture verifies archive reopen/readback, collision and nested
 output refusals. The complete suite after this correction is **600 total,
-587 pass, 13 Windows-only skips**, zero failures/cancellations. A clean final
-archive and repeated upgrade experiment are recorded in the next evidence update.
+587 pass, 13 Windows-only skips**, zero failures/cancellations.
+
+**Final code checkpoint:** `dea0fbfee95a9c1e0f3443871fa947e3d8f5f62c`, parent
+`16be21844af730437575ff7e5b68c7e5133bdd54`. The clean final package is
+`companion-dea0fbf/`, archive `PersonalCommands-darwin-arm64-development-dea0fbf.tar.gz`.
+Archive size: **42,354,850 bytes**; SHA-256:
+`636a5fbac2ea77ff1f556645cdde33dd8ab18214838fac88bbbeddb45a6a45d6`.
+Tree digest: `dcdfbf8038370958ddc85b812493d24c4cebbb7100d46debce3f4d3f90472f80`.
+The one-pass independent archive observer verifies all **1,499 inventory entries**,
+with no extra sidecars. The complete five-stage real MCP upgrade/replay/rollback/
+Stop experiment was rerun from `bbafc22` to this final code and passed the separate
+Python observer. It again checks 100 new shipped source files directly against
+Git, actual retained copies, final output, selector and unchanged fixture controls.
+The prior `16be218` acceptance is preserved under `prior-16be218/`.
+
+**126 logged owned test paths** are independently absent, plus the complete final
+upgrade fixture. The final and historical review inputs/receipts remain explicitly
+retained. Final syntax/native consistency and roadmap checks pass. No native
+rebuild, Windows fresh installation, hosted CI run or production update is claimed.
+Subsequent evidence-only commits change no agent/cloud implementation; this final
+artifact remains bound to `dea0fbf`. New version selection is effective on next
+launch, and the running installed systems remain on their observed prior versions.
 
 ### Remaining delivery gaps
 
