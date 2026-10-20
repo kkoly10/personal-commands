@@ -8,6 +8,8 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {buildCompanion,verifyCompanion} from '../src/companion/package.mjs';
 import {tempConfig} from './helpers.mjs';
+import {installDevelopmentCompanion,developmentInstallationStatus} from '../src/companion/install.mjs';
+import {withStdioFixture} from './stdio-client-fixture.mjs';
 
 test('packaging refuses source-contained output before copying or building',{skip:process.platform!=='darwin'},async t=>{
  const owned=await fs.mkdtemp(path.join(os.tmpdir(),'pc-bundle-path-'));t.after(()=>fs.rm(owned,{recursive:true,force:true}));
@@ -15,8 +17,8 @@ test('packaging refuses source-contained output before copying or building',{ski
  assert.deepEqual(await fs.readdir(owned),[]);
 });
 
-test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and preserves its runtime boundary',{skip:process.platform!=='darwin'||!process.version.startsWith('v24.'),timeout:60000},async t=>{
- const owned=await fs.mkdtemp(path.join(os.tmpdir(),'pc-companion-package-'));t.after(()=>fs.rm(owned,{recursive:true,force:true}));
+test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and preserves its runtime boundary',{skip:process.platform!=='darwin'||!process.version.startsWith('v24.'),timeout:120000},async t=>{
+ const owned=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'pc-companion-package-')));t.after(()=>fs.rm(owned,{recursive:true,force:true}));
  t.diagnostic('Owned package fixture: '+owned);
  const output=path.join(owned,'Original companion'),license=path.join(owned,'synthetic-unit-license.txt');
  // Unit-only synthetic license, removed with this fixture. Retained release
@@ -44,6 +46,26 @@ test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and p
   const request=async(_c,route,{body}={})=>route.includes('/poll')?{job}:route.endsWith('/result')?(result=body,job=null,{ok:true}):{};
   const companion=await createCloudCompanion({config:c,connection:{url:'https://fixture.example.test',deviceId:'11111111-1111-4111-8111-111111111111',token:'synthetic-token-'.repeat(4)},stateDir:path.join(c.stateDir,'connection'),request});
   try{await companion.worker.once();assert(!result.result.error);assert.equal(await fs.readFile(file,'utf8'),'actual relocated package café 🧪');}finally{await companion.close();await fs.rm(c.__root,{recursive:true,force:true});}
+ });
+ await t.test('managed installation launches actual MCP, preserves durable effects on restart and returns stable client config',async()=>{
+  const destination=path.join(owned,'Managed installation café 🧪'),installed=await installDevelopmentCompanion({source:root,destination});
+  assert.equal(installed.current.treeDigest,built.treeDigest);assert.equal(installed.startupProbe.startup,'imports_and_help');assert.equal(installed.startupProbe.runtimeHealth,'not_probed');
+  const launch=installed.stableCommand,client=JSON.parse(execFileSync(launch,['client-config'],{cwd:owned,env,encoding:'utf8'}));assert.equal(client.mcpServers['personal-commands'].command,launch);
+  const state=path.join(owned,'shared-runtime-state'),fixtureHome=path.join(owned,'synthetic-user-home'),file=path.join(owned,'real-mcp-outcome.txt');await fs.mkdir(state);await fs.mkdir(fixtureHome);await fs.writeFile(file,'start\n');
+  // A synthetic user's HOME isolates the existing per-user executor mutex.
+  // Do not weaken it or interrupt the real user's installed running service.
+  const rpcEnv={...env,HOME:fixtureHome,AGENT_STATE_DIR:state,ACCESS_SCOPE:'custom',ALLOWED_ROOTS:owned,AGENT_MODE:'developer',POLICY_PROFILE:'developer',ENFORCE_AUTHORIZATION_PROFILE:'false',LOCAL_MCP_TOKEN:'',LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE:'',KILL_SWITCH_FILE:path.join(state,'KILL_SWITCH'),AUDIT_LOG_FILE:path.join(state,'audit.jsonl'),IDEMPOTENCY_FILE:path.join(state,'idempotency.jsonl'),HUMAN_VERIFICATION_GUARD_FILE:path.join(state,'HUMAN_VERIFICATION_REQUIRED.json')};
+  const operationId='managed-owned-restart-operation';
+  for(let start=0;start<2;start++)await withStdioFixture(launch,{cwd:owned,env:rpcEnv},async call=>{
+   const health=await call('system.health');assert.equal(health.isError,undefined);const h=JSON.parse(health.content[0].text);assert.equal(h.release.sourceCommit,built.sourceCommit);assert.equal(h.killSwitchActive,false);
+   const result=await call('filesystem.append',{path:file,content:'one durable append\n',operationId});assert.notEqual(result.isError,true,JSON.stringify(result));
+  });
+  assert.equal(await fs.readFile(file,'utf8'),'start\none durable append\n');
+  await fs.writeFile(path.join(state,'KILL_SWITCH'),'STOP — synthetic isolated human-stop fixture\n');const stop=await fs.readFile(path.join(state,'KILL_SWITCH'));
+  assert.equal((await developmentInstallationStatus({destination})).current.treeDigest,built.treeDigest);
+  await installDevelopmentCompanion({source:root,destination});assert.deepEqual(await fs.readFile(path.join(state,'KILL_SWITCH')),stop);
+  await withStdioFixture(launch,{cwd:owned,env:rpcEnv},async call=>{const blocked=await call('filesystem.append',{path:file,content:'must not happen\n',operationId:'managed-owned-stop-refusal'});assert.equal(blocked.isError,true);assert.equal(JSON.parse(blocked.content[0].text).error.code,'KILL_SWITCH_ACTIVE');});
+  assert.equal(await fs.readFile(file,'utf8'),'start\none durable append\n');assert.deepEqual(await fs.readFile(path.join(state,'KILL_SWITCH')),stop);
  });
  await t.test('tampered source, unexpected configuration and missing executable bits fail verification',async()=>{
   const source=path.join(root,'src/runtime.mjs'),original=await fs.readFile(source);await fs.appendFile(source,'\n// adversarial corruption\n');await assert.rejects(verifyCompanion(root),{code:'RELEASE_CONTENT_DRIFT'});await fs.writeFile(source,original);
