@@ -40,6 +40,8 @@ export class DownloadManager {
     return {
       id: job.id, ownerClientId:job.ownerClientId??'legacy-mcp', taskId:job.taskId??null, status: job.status, url: safePublicUrl(job.url), destination: job.destination,
       bytesReceived: job.bytesReceived, totalBytes: job.totalBytes,
+      declaredContentLength: job.declaredContentLength ?? null, contentEncoding: job.contentEncoding ?? null,
+      totalBytesBasis: job.totalBytesBasis ?? 'LEGACY_UNSPECIFIED',
       startedAt: job.startedAt, completedAt: job.completedAt ?? null,
       sha256: job.sha256 ?? null, contentType: job.contentType ?? null,
       error: job.error ?? null, quarantineApplied: job.quarantineApplied ?? false
@@ -109,9 +111,14 @@ export class DownloadManager {
       }
       if (!response.ok) throw new AgentError(`HTTP ${response.status} downloading requested resource`, 'DOWNLOAD_HTTP_ERROR');
       const rawLength=response.headers.get('content-length');
-      const len = rawLength===null ? NaN : Number(rawLength);
-      if (Number.isFinite(len) && len > job.maxBytes) throw new AgentError(`Download is ${len} bytes; limit is ${job.maxBytes}.`, 'DOWNLOAD_TOO_LARGE');
-      job.totalBytes = Number.isFinite(len) ? len : null;
+      const len = rawLength!==null && /^\d+$/.test(rawLength) && Number.isSafeInteger(Number(rawLength)) ? Number(rawLength) : null;
+      const encoding=response.headers.get('content-encoding')?.trim().toLowerCase() || null;
+      const identity=encoding===null || encoding==='identity';
+      // Fetch decodes encoded bodies, but Content-Length still describes their
+      // encoded representation. Never compare that header with saved-byte progress.
+      job.declaredContentLength=len;job.contentEncoding=encoding;job.totalBytesBasis='DECODED_BODY_BYTES';
+      if (identity && len!==null && len > job.maxBytes) throw new AgentError(`Download is ${len} bytes; limit is ${job.maxBytes}.`, 'DOWNLOAD_TOO_LARGE');
+      job.totalBytes = identity ? len : null;
       job.contentType = response.headers.get('content-type') || null;
       await this.#persist(job);
       handle = await fs.open(job.tempPath, 'wx', 0o600);
@@ -152,6 +159,7 @@ export class DownloadManager {
       if(job.overwrite) await fs.rename(job.tempPath,job.destination);
       else {await fs.link(job.tempPath,job.destination);await fs.unlink(job.tempPath);}
       await fs.chmod(job.destination, 0o644).catch(() => {});
+      job.totalBytes=job.bytesReceived;
       job.completedAt = new Date().toISOString();
       await this.#persist({...job,status:'completed'});
       job.status = 'completed';
