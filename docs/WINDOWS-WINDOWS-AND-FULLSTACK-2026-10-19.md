@@ -1,6 +1,6 @@
 # Windows targeting and full-stack acceptance
 
-> Current runtime update: [Windows startup recovery](WINDOWS-STARTUP-RECOVERY-2026-10-19.md) records installed source 03c2f9e with the same qualified bf4e212 native executables and all 108 tools. The acceptance checkpoints below remain historical evidence; physical reboot and sleep/wake remain open.
+> Current runtime update: [Windows startup recovery](WINDOWS-STARTUP-RECOVERY-2026-10-19.md) records installed source 03c2f9e with the same qualified bf4e212 native executables and all 108 tools. Reboot/login was verified October 20. The acceptance checkpoints below remain historical evidence; sleep/wake remains open.
 
 Scope SCOPE-023 applies the completed Mac root-cause approach to Windows and resumes the owner's original full-stack acceptance requirement. Starting source: 9dbbc79329eb323ee4d653ecb258cf74515cc3b4. Installed Windows: 3ddbaac5ea3270aeaa142655ef853da4af8b786f with preserved, OS-accepted native executables. Full mode, existing privacy/stop controls and exact device routing are retained. No new approval feature.
 

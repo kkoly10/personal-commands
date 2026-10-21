@@ -1,6 +1,6 @@
 # Windows native parity continuation
 
-> Latest installed runtime: [Windows startup recovery](WINDOWS-STARTUP-RECOVERY-2026-10-19.md) records source 03c2f9e, preserving the bf4e212 qualified native executables. [Windows targeting and full-stack acceptance](WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md) records the verified representative workflow. Broader parity, reboot/sleep and complete Windows-suite qualification remain open.
+> Latest installed runtime: [Windows startup recovery](WINDOWS-STARTUP-RECOVERY-2026-10-19.md) records source 03c2f9e, preserving the bf4e212 qualified native executables. Reboot/login was verified October 20. [Windows targeting and full-stack acceptance](WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md) records the verified representative workflow. Broader parity, sleep/wake and complete Windows-suite qualification remain open.
 
 Scope SCOPE-019 continues SCOPE-018 under the owner's explicit request for research, a design adversarial pass, implementation, and another adversarial pass. No new approval workflow or security-product feature is part of this scope. Existing privacy, stop and actual Windows/provider requirements stay in effect.
 

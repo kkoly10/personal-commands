@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-10-19",
   "sourceBase": "383826e2507866866021d3228a5175c6478c7061",
-  "status": "INSTALLED_CLOUD_RECOVERY_VERIFIED_PHYSICAL_REBOOT_AND_SLEEP_OPEN",
+  "status": "INSTALLED_REBOOT_VERIFIED_PHYSICAL_SLEEP_AND_SOAK_OPEN",
   "preRepair": {
     "lastBoot": "2026-10-19T04:58:37.500Z",
     "taskAttempt": "2026-10-19T04:58:59Z",
@@ -187,7 +187,7 @@
       "realPowerShell7": "Connected after timestamp fix without restarting the healthy worker"
     }
   },
-  "physicalRebootPassed": false,
+  "physicalRebootPassed": true,
   "physicalSleepWakePassed": false,
   "commercialReliabilityCertified": false,
   "installedSource": "03c2f9e63547144ad690688bff4df8f8f1ab4e6e",
@@ -352,5 +352,6 @@
       117905463746
     ],
     "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased."
-  }
+  },
+  "postRebootEvidence": "docs/evidence/2026-10-20/windows-post-reboot.json"
 }

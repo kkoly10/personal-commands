@@ -1,8 +1,9 @@
 # Windows startup recovery — October 19, 2026
 
 Status: installed automatic recovery and actual cloud commands verified at source
-`03c2f9e63547144ad690688bff4df8f8f1ab4e6e`. Physical reboot/login and sleep/wake
-remain open. No commercial reliability rating is inferred from source tests.
+`03c2f9e63547144ad690688bff4df8f8f1ab4e6e`. Physical reboot/login was verified
+October 20; sleep/wake and broader qualification remain open. No commercial
+reliability rating is inferred from source tests.
 
 ## Observed failure
 
@@ -127,6 +128,27 @@ script hashes, task XML, failure timing and cloud request IDs are retained in
 This is an installed repair and draft-branch checkpoint. The public stable
 Windows download was not republished as a commercially qualified release.
 
-Physical reboot/login and lid sleep/wake remain explicit final acceptance gates.
-No reboot is initiated during this repair because it would interrupt the owner's
-computer and the active verification session.
+At the original October 19 checkpoint, physical reboot/login and lid sleep/wake
+were still open. No reboot was initiated during that repair because it would
+interrupt the owner's computer and the active verification session. The owner
+subsequently rebooted; the result follows.
+
+## Physical reboot verification — October 20, 2026 EDT
+
+The owner restarted Windows and requested verification. The OS reports boot at
+18:59:58.500 EDT (22:59:58.500 UTC). The existing scheduled task's supervisor
+6212 launched worker 9212 at 19:00:44.726 EDT: **46.23 seconds after boot**.
+At verification around 20:22 EDT, that same worker was still running with a
+fresh heartbeat, one production worker, all five triggers and the installed
+03c2f9e scripts matching source hashes. No service start/restart or repair action
+was used during this verification.
+
+Actual ChatGPT cloud calls returned Full mode from PID 9212, executed
+`PC_POST_REBOOT_CLOUD_OK` with exit zero and independently reported the same OS
+boot time. A native `app.list` call succeeded with five app windows; window
+titles were omitted from saved evidence. All 108 tools were still advertised.
+
+**Physical reboot/login acceptance: PASS for this observed restart.** This does
+not establish sleep/wake behavior, repeated reboot reliability, or commercial
+qualification. The full-suite failures and hosted CI billing block above remain
+open. See [post-reboot evidence](evidence/2026-10-20/windows-post-reboot.json).

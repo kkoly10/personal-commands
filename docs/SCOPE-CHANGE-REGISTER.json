@@ -454,10 +454,10 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "INSTALLED_CLOUD_RECOVERY_VERIFIED_PHYSICAL_REBOOT_AND_SLEEP_OPEN",
+      "status": "INSTALLED_REBOOT_VERIFIED_PHYSICAL_SLEEP_AND_SOAK_OPEN",
       "acceptance": "Failing regressions, serial design and implementation challenges, real scheduled timer recovery, no duplicate workers, explicit Disconnect and marker preservation, installed cloud commands after worker and launcher failure, preserved qualified native tools.",
       "report": "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
-      "latestEvidence": "docs/evidence/2026-10-19/windows-startup-recovery.json",
+      "latestEvidence": "docs/evidence/2026-10-20/windows-post-reboot.json",
       "installedSource": "03c2f9e63547144ad690688bff4df8f8f1ab4e6e"
     }
   ]

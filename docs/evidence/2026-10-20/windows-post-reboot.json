@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "dateLocal": "2026-10-20",
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "transport": "actual ChatGPT Personal Commands devices.call",
+  "advertisedTools": 108,
+  "cloud": {
+    "health": {
+      "requestId": "2c46fed3-fdfa-4d47-9457-1c7d858f53a6",
+      "ok": true,
+      "mode": "full",
+      "processId": 9212,
+      "timestamp": "2026-10-21T00:22:02.591Z",
+      "killSwitchActive": false,
+      "safetyHoldActive": false,
+      "release": null
+    },
+    "command": {
+      "requestId": "1b7b5a7b-c035-449b-b657-18dd5ab2712e",
+      "exitCode": 0,
+      "status": "exited",
+      "rendered": "[stdout] PC_POST_REBOOT_CLOUD_OK\n[stdout] DESKTOP-GK1O0VJ\n[stdout] 2026-10-20T22:59:58.5000000Z",
+      "startedAt": "2026-10-21T00:22:03.681Z",
+      "endedAt": "2026-10-21T00:22:06.011Z"
+    },
+    "nativeDesktop": {
+      "requestId": "7bfdc20f-24bf-4324-96da-4477f5f7b45e",
+      "appWindowCount": 5,
+      "provider": "windows-uia",
+      "success": true
+    }
+  },
+  "physicalRebootPassed": true,
+  "physicalSleepWakePassed": false,
+  "localObservation": {
+    "verifiedAt": "2026-10-21T00:22:53.7236688Z",
+    "bootAtUtc": "2026-10-20T22:59:58.5000000Z",
+    "bootAtLocal": "2026-10-20T18:59:58.5000000-04:00",
+    "workerStartedAtUtc": "2026-10-20T23:00:44.7263600Z",
+    "secondsFromBootToWorker": 46.22636,
+    "workerPid": 9212,
+    "supervisorPid": 6212,
+    "supervisorStartedAtUtc": "2026-10-20T23:00:32.7997500Z",
+    "workerCommand": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\Komlan\\PersonalCommands\\releases\\03c2f9e63547-runtime-20261019052416\\agent\\scripts\\start-device.mjs\"",
+    "workerCount": 1,
+    "taskState": "Running",
+    "taskEnabled": true,
+    "taskTriggers": 5,
+    "taskLastResult": 2147946720,
+    "taskLastResultNote": "Repeated IgnoreNew starts can be refused while the existing task is Running; live process, heartbeat and cloud execution independently verified.",
+    "installRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\03c2f9e63547-runtime-20261019052416\\agent",
+    "installedSource": "03c2f9e63547144ad690688bff4df8f8f1ab4e6e",
+    "scriptHashes": [
+      {
+        "file": "native\\windows\\launch-device.ps1",
+        "sha256": "A048EEB2BBC19662A4840064ED765FCAF235EEC751D338A70E56455FB4551F6E",
+        "matchesSource": true
+      },
+      {
+        "file": "native\\windows\\device-lifecycle.ps1",
+        "sha256": "27DF08230A0CF20F14F9D563059F892091A5D1CE6B998921C40DC846CFAB2079",
+        "matchesSource": true
+      },
+      {
+        "file": "scripts\\device-control.ps1",
+        "sha256": "02606DAE9CA0E72005CB5C3FB939195A978663420DBAF1A25264E9AD30DFCB96",
+        "matchesSource": true
+      }
+    ],
+    "connection": {
+      "status": "connected",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "processId": 9212,
+      "updatedAt": "2026-10-21T00:22:51.002Z",
+      "failures": 0
+    },
+    "supervisorEvents": [
+      {
+        "supervisorPid": 6212,
+        "event": "supervisor_started",
+        "at": "2026-10-20T23:00:44.2016061Z"
+      },
+      {
+        "supervisorPid": 6212,
+        "workerPid": 9212,
+        "event": "worker_started",
+        "at": "2026-10-20T23:00:44.7295476Z"
+      }
+    ],
+    "manualStartDuringVerification": false,
+    "physicalRebootPassed": true,
+    "physicalSleepWakePassed": false
+  }
+}
