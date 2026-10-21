@@ -9,6 +9,11 @@ test('CAP-05 a creation failure before publication never creates a destination',
  const c=await fixture(t),source=path.join(c.__root,'source'),destination=path.join(c.__root,'output.zip');await fs.writeFile(source,'source');let called=false;
  await assert.rejects(publishArchive(c,{source,destination},'compress',async()=>{called=true;throw Error('controlled no publication');}),/controlled no publication/);assert.equal(called,true);assert.equal(await fs.stat(destination).catch(()=>null),null);
 });
+test('CAP-05 archive publication rejects replacing its own input or writing inside the captured source tree',async t=>{
+ const c=await fixture(t),source=path.join(c.__root,'tree');await fs.mkdir(source);await fs.writeFile(path.join(source,'original'),'keep');let calls=0;
+ for(const destination of [source,path.join(source,'nested.zip')])await assert.rejects(publishArchive(c,{source,destination,overwrite:true},'compress',async(_source,stage)=>{calls++;await fs.writeFile(stage,'generated owned fixture');}),{code:'ARCHIVE_DESTINATION_INSIDE_SOURCE'});
+ assert.equal(calls,0);assert.equal(await fs.readFile(path.join(source,'original'),'utf8'),'keep');assert.deepEqual(await fs.readdir(source),['original']);
+});
 test('CAP-05 real Mac ZIP generation/extraction verifies Unicode, hidden bytes and preserved unrelated output',{skip:process.platform!=='darwin'},async t=>{
  const c=await fixture(t),tools=createExtendedSystemTools(c),source=path.join(c.__root,'bundle'),zip=path.join(c.__root,'owned.zip'),destination=path.join(c.__root,'extracted');await fs.mkdir(source);await fs.writeFile(path.join(source,'Québec.txt'),'Cotonou 🧪');await fs.writeFile(path.join(source,'.hidden'),'owned hidden');await fs.mkdir(destination);await fs.writeFile(path.join(destination,'unrelated'),'retain');
  const made=await tools.compress({source,destination:zip});assert.equal(made.verified,true);const read=JSON.parse(execFileSync('/usr/bin/python3',['-c','import zipfile,json,sys;z=zipfile.ZipFile(sys.argv[1]);print(json.dumps({"unicode":z.read("bundle/Québec.txt").decode(),"hidden":z.read("bundle/.hidden").decode(),"crc":z.testzip()}))',zip],{encoding:'utf8'}));assert.equal(read.unicode,'Cotonou 🧪');assert.equal(read.hidden,'owned hidden');assert.equal(read.crc,null);
