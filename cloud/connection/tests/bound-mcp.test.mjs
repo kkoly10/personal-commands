@@ -79,3 +79,15 @@ test('bound native binary/image results remain intact',async t=>{
  const f=await fixture(t);f.setOutcome({encoding:'base64',data:'aGVsbG8='});assert.equal(value(await f.call(read.name,{path:'owned'})).data,'aGVsbG8=');
  f.rows[1].capabilities.push('screen.capture');f.setCatalog([{...read,name:'screen.capture'}]);f.setOutcome({data:'aGVsbG8=',mimeType:'image/png'});const r=await f.call('screen.capture',{path:'owned'});assert.equal(r.body.result.content.filter(x=>x.type==='image').length,1);
 });
+test('Vercel wildcard rewrite metadata does not invalidate native discovery or its exact filter',async t=>{
+ const f=await fixture(t),p='/mcp/device/'+win+'?path='+encodeURIComponent('device/'+win);
+ const listed=await f.rpc('tools/list',{}, {path:p});assert.equal(listed.status,200);assert(listed.body.result.tools.some(t=>t.name===read.name));
+ const filtered=await f.rpc('tools/list',{}, {path:p+'&tools=filesystem.read'});assert.equal(filtered.status,200);assert.deepEqual(filtered.body.result.tools.map(t=>t.name).sort(),['connection.receipt',read.name]);
+ await f.call(read.name,{path:'owned'},{path:p});assert.equal(f.calls.length,1);assert.equal(f.calls[0].deviceId,win);
+});
+test('rewrite metadata cannot change the bound target, hide duplicate filters or permit arbitrary query keys',async t=>{
+ const f=await fixture(t),p='/mcp/device/'+win;
+ for(const query of ['path='+encodeURIComponent('device/'+mac),'path=device%2F'+win+'&path=device%2F'+win,'path=device%2F'+win+'&tools=filesystem.read&tools=filesystem.write','unexpected=fixture']){
+  const r=await f.call(read.name,{path:'owned'},{path:p+'?'+query});assert.equal(r.status,400);assert.equal(r.body.error.code,'DEVICE_TOOL_FILTER_INVALID');
+ }assert.equal(f.calls.length,0);
+});

@@ -53,7 +53,11 @@ export default async function handler(req,res){
   const bound=pathname.match(/^\/mcp\/device\/([a-f0-9-]{36})$/);
   if(bound){
    const query=new URL(req.url,'https://connection.invalid').searchParams;
-   if([...query.keys()].some(k=>k!=='tools')||query.getAll('tools').length>1)throw Object.assign(Error('Invalid tool filter'),{code:'DEVICE_TOOL_FILTER_INVALID'});
+   // Vercel's /mcp/:path* rewrite supplies its unused capture as a query
+   // parameter. It is routing metadata, not a tool filter or target override.
+   // Accept only the single capture that exactly matches this URL's target.
+   const capture=query.getAll('path');
+   if([...query.keys()].some(k=>k!=='tools'&&k!=='path')||query.getAll('tools').length>1||capture.length>1||(capture.length===1&&capture[0]!=='device/'+bound[1]))throw Object.assign(Error('Invalid tool filter'),{code:'DEVICE_TOOL_FILTER_INVALID'});
    const handler=await boundMcpHandler(store,{deviceId:bound[1],ownerToken:process.env.PC_OWNER_TOKEN,toolNames:query.has('tools')?query.get('tools').split(','):null});
    return await handler(req,res);
   }
