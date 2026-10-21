@@ -6,7 +6,7 @@ import {tempConfig} from './helpers.mjs';
 
 async function runtime(t,overrides={}){const c=await tempConfig(overrides),r=await new AgentRuntime(c).init();t.after(async()=>{await r.close();await fs.rm(c.__root,{recursive:true,force:true});});return r;}
 test('CAP-01 effective policy readiness distinguishes supported but disabled tools',async t=>{
- const r=await runtime(t,{mode:'full',enableAppleScript:false,enableUiAutomation:true,allowCoordinateClicks:false});
+ const r=await runtime(t,{platform:'darwin',mode:'full',enableAppleScript:false,enableUiAutomation:true,allowCoordinateClicks:false});
  const p=await r.call('policy.status',{});assert.equal(p.toolReadiness['automation.applescript'].state,'disabled');assert.equal(p.toolReadiness['ui.click_coordinates'].reasonCode,'COORDINATE_CLICK_DISABLED');assert.equal(p.toolReadiness['filesystem.read'].state,'enabled');assert.equal(p.toolReadiness['filesystem.read'].argumentChecksRequired,true);
 });
 test('CAP-01 observe readiness rejects side effects without pretending OS permission was probed',async t=>{

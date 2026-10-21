@@ -52,3 +52,13 @@ Intermediate failures are preserved. Candidate-02 had five missing QA evidence-d
 ## Pending private rollout
 
 This document records the source candidate, not installation. The final acceptance record must identify actual installed source/native composition, Full/stop state preservation, actual device outcomes, cloud catalog and host binding status, cleanup and rollback checks. No 10/10 or blanket commercial parity claim follows from these tests.
+
+## Physical Windows first pass and narrow corrections
+
+The actual Windows source suite ran through Personal Commands: 698 total, 623 passed, 3 failed, 72 skipped, 0 cancelled. Original log `windows-full-first.tap` is retained locally and on the Windows fixture. Corrections preserve the implementation architecture:
+
+1. Readiness unit fixture expected the Mac-only AppleScript capability to be disabled on Windows; actual state correctly said unsupported. The policy-flag test now explicitly selects the Mac provider, leaving actual Windows unsupported behavior unchanged.
+2. The long-output fixture put its entire 128,000-character expected body into a Windows command argument. It now generates the identical independently frozen body using a short repeat expression and requires exit code zero before testing capture. This avoids the Windows command-line limit without reducing the output-size or Unicode oracle.
+3. Shared archive publication changed Windows existing-destination refusal from DESTINATION_EXISTS to TARGET_EXISTS. The Windows public error contract is restored; explicit overwrite and transactional publication remain.
+
+Mac affected delta: 9/9 passed. The corrected complete Windows suite and final private release acceptance remain pending until recorded below.

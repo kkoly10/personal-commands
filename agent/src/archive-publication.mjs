@@ -7,7 +7,7 @@ import {pathDigest} from './path-digest.mjs';import {createFilesystemTools} from
 // never the extractor's working directory.
 export async function publishArchive(config,args,kind,create,context={}){
  const source=await assertAllowedPath(args.source,config,{mustExist:true}),destination=await assertAllowedPath(args.destination,config,{mustExist:false});assertNoProtectedDescendants(source,config);assertNoProtectedDescendants(destination,config);
- const exists=await fs.lstat(destination).then(()=>true,e=>{if(e.code==='ENOENT')return false;throw e;});if(exists&&!args.overwrite)throw new AgentError('Archive destination exists; explicit overwrite is required.','TARGET_EXISTS');
+ const exists=await fs.lstat(destination).then(()=>true,e=>{if(e.code==='ENOENT')return false;throw e;});if(exists&&!args.overwrite)throw new AgentError('Archive destination exists; explicit overwrite is required.',(config.platform??process.platform)==='win32'?'DESTINATION_EXISTS':'TARGET_EXISTS');
  if(exists&&args.overwrite&&(context.effectiveConfig??config).mode!=='full')throw new AgentError('Replacing archive output requires Full mode.','FULL_MODE_REQUIRED');
  const state=path.join(config.stateDir,'archives');await fs.mkdir(state,{recursive:true,mode:0o700});const root=await fs.mkdtemp(path.join(state,'owned-'));
  try{
