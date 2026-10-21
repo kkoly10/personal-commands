@@ -221,3 +221,7 @@ qualified work must be reconciled into a release before customers inherit it.
 No part of this checkpoint certifies all-fifty research, native Office support,
 the reliability benchmark, or public commercialization. The separate R&D and
 connection-repair worktrees and main checkout remain clean and preserved.
+
+## Subsequent authorized delivery
+
+The completed branch was subsequently pushed, the existing private plugin updated to 1.0.2, the compatible cloud routes tested and promoted, and the verified Mac archive published as a development prerelease. See [PUBLICATION-AND-PLUGIN-2026-10-20.md](PUBLICATION-AND-PLUGIN-2026-10-20.md) for final remote/deployment evidence and the GitHub Actions account billing blocker. This supersedes earlier local-only delivery statements while preserving the qualification limits above.

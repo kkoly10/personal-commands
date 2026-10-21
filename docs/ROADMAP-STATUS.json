@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-19",
+  "asOf": "2026-10-20",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -3892,6 +3892,20 @@
       "newCloudEntries": 17,
       "ownedFullPathExperimentEntries": 8
     },
-    "artifactSha256": "ac2a2c847684ecfaef55bd202852e0aea1b2bbcbf839775602b76e326b9ac05a"
+    "artifactSha256": "ac2a2c847684ecfaef55bd202852e0aea1b2bbcbf839775602b76e326b9ac05a",
+    "publication20261020": {
+      "status": "RESEARCH_BRANCH_PUSHED_PRIVATE_PLUGIN_UPDATED_CLOUD_PROMOTED",
+      "source": "4a6a74771cdf2b040abf88f6c05b5d2c8a4fbca6",
+      "pluginVersion": "1.0.2",
+      "cloudDeployment": "dpl_87XfWp9BLFCiqYA9b4KgGiuhyw2x",
+      "pullRequest": "https://github.com/kkoly10/personal-commands/pull/5",
+      "evidence": "docs/evidence/2026-10-20/publication-and-plugin.json",
+      "developmentPrerelease": "https://github.com/kkoly10/personal-commands/releases/tag/dev-companion-20261020-dea0fbf",
+      "mainMerged": false,
+      "installedRuntimeChanged": false,
+      "automaticUpdaterQualified": false,
+      "commercialCertification": false,
+      "hostedCi": "ACCOUNT_BILLING_BLOCKED_BEFORE_TESTS"
+    }
   }
 }
