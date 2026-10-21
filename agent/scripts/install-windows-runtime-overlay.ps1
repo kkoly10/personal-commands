@@ -63,6 +63,20 @@ try {
  Stop-ScheduledTask -TaskName $pcTask.TaskName -ErrorAction SilentlyContinue
  Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcPreviousXml -Force | Out-Null
  if(-not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcTask.TaskName}
+ if(-not $pcKeepDisconnected){
+  $pcRollbackReady=$false;$pcRollbackDeadline=[DateTime]::UtcNow.AddSeconds(45)
+  do{
+   Start-Sleep -Milliseconds 250
+   try{
+    $pcRestored=Get-Content -LiteralPath $pcStatusPath -Raw | ConvertFrom-Json
+    if($pcRestored.status -eq 'connected' -and $pcRestored.processId){
+     $pcRestoredWorker=Get-CimInstance Win32_Process -Filter "ProcessId=$($pcRestored.processId)"
+     $pcRollbackReady=$pcRestoredWorker.CommandLine -and $pcRestoredWorker.CommandLine.IndexOf($pcPreviousRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0
+    }
+   }catch{}
+  }while(-not $pcRollbackReady -and [DateTime]::UtcNow -lt $pcRollbackDeadline)
+  if(-not $pcRollbackReady){throw ('UPDATE_RECOVERY_REQUIRED: Previous task registration was restored but connection recovery was not verified. '+$pcFailure)}
+ }
  throw ('The previous installation has been restored. '+$pcFailure)
 }
 # Keep the Desktop control panel on the same release as its scheduled worker.
