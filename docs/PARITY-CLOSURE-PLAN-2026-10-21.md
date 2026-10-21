@@ -76,8 +76,12 @@ Windows baseline. Actual document and browser outcomes,
 original failures and remaining gaps are in the
 [execution report](PARITY-CLOSURE-EXECUTION-2026-10-21.md).
 
-Next sequence: independent review of this checkpoint; finish unattended native
-Word and the portable dependency bundle; prepare private immutable update and
-rollback acceptance on both systems; run owner-deferred physical G2 and a daily-use
-soak; then evaluate all-fifty outcomes and public distribution. No full track is
-closed by source counts alone. Existing permissions and public deferral remain.
+The subsequent owner-authorized [private installation](PRIVATE-INSTALL-2026-10-21.md)
+is now applied and verified on both existing computers at implementation SHA
+`17f9cbd46162a5fac3127a1c4778eaae8f2e9748`. Native Word/Excel and LibreOffice
+outcomes, stable dependencies, update handoff, rollback and cleanup were executed.
+Final suites: Mac 641/656, Windows 580/649, cloud 63/72, with explicit skips and
+zero failures. This closes the listed installation/document slices, not whole
+tracks or full parity. Owner-deferred physical G2, signing/fresh public delivery,
+broader Office/all-fifty qualification and a realistic soak remain. Existing
+permissions and public deferral remain.
