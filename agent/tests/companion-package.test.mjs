@@ -35,6 +35,7 @@ test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and p
   const doctor=JSON.parse(execFileSync(launch,['doctor'],{cwd:owned,env,encoding:'utf8'}));assert.equal(doctor.package.treeDigest,built.treeDigest);assert.equal(doctor.runtimeHealth,'not_probed');assert.equal(doctor.packageInstallsBackgroundService,false);assert.equal(doctor.existingBackgroundService,'not_probed');
  });
  await t.test('package omits credentials, QA, source checkout and unnecessary setup scripts',async()=>{
+  const inventory=JSON.parse(await fs.readFile(path.join(root,'RELEASE.json'),'utf8'));assert.ok(!inventory.files.some(f=>/(^|\/)__pycache__(\/|$)|\.py[co]$/i.test(f.path)));
   const release=JSON.parse(await fs.readFile(path.join(root,'RELEASE.json'),'utf8'));
   assert(release.files.every(f=>!/(^|\/)(\.env|\.git|tests|validation-artifacts|owner\.json|device\.json|connection\.pcdevice)(\/|$)/.test(f.path)));assert(!release.files.some(f=>f.path.startsWith('scripts/')));
   const source=await fs.readFile(fileURLToPath(new URL('../src/runtime.mjs',import.meta.url)));const copied=await fs.readFile(path.join(root,'src/runtime.mjs'));assert.deepEqual(copied,source);

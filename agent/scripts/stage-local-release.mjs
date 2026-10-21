@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {inventory,sha256,atomicPrivateWrite,verifyRelease,fail,currentManagedInstallRoot} from '../src/installation/release-kit.mjs';
 import {localControlBuildVerified} from '../src/authorization/local-control-build.mjs';
 import {assertNativeBuild} from '../src/native-build-state.mjs';
+import {isShippingSource} from '../src/installation/shipping-source.mjs';
 
 // Stage only. This command never stops the installed service or enables Full.
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -28,7 +29,7 @@ try {
   // Keep obsolete Secure Enclave enrollment source in Git history, but don't
   // ship it or the old Owner app in the normal personal installer.
   const legacy=/^(?:bin\/(?:komlan-owner-trust|owner-trust-build\.json|Personal Commands Owner\.app(?:\/|$))|native\/Owner(?:Trust|Control|PublicVerifier|PublicVerifierFixture|SigningGateFixture)\.swift$|scripts\/(?:owner-control|build-owner-trust)\.mjs$|src\/authorization\/native-owner-authority\.mjs$)/;
-  const releaseFilter=source=>!legacy.test(path.relative(root,source).split(path.sep).join('/'));
+  const releaseFilter=source=>isShippingSource(path.relative(root,source))&&!legacy.test(path.relative(root,source).split(path.sep).join('/'));
   for(const name of ['apps','src','scripts','native','bin','protocol','node_modules','package.json','package-lock.json']) {
     await fs.cp(path.join(root,name),path.join(candidateRoot,name),{
       recursive:true,force:false,errorOnExist:true,verbatimSymlinks:true,

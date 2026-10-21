@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {isShippingSource} from '../installation/shipping-source.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
@@ -65,7 +66,7 @@ export async function buildCompanion({root=agentRoot,output,node=process.execPat
   // evidence or build tools are distributed. Native source is retained only
   // for the existing source/binary consistency checks, never recipient builds.
   const names=['src','cli','protocol','node_modules','package.json','package-lock.json','native/Accessibility.swift','native/SystemDialogs.swift','bin/komlan-ax','bin/native-build.json','bin/komlan-dialogs','bin/system-dialog-build.json'];
-  const include=source=>!/(^|\/)(tests?|__tests__|coverage|\.github|\.DS_Store)(\/|$)/.test(path.relative(root,source).split(path.sep).join('/'));
+  const include=source=>isShippingSource(path.relative(root,source))&&!/(^|\/)(tests?|__tests__|coverage|\.github|\.DS_Store)(\/|$)/.test(path.relative(root,source).split(path.sep).join('/'));
   for(const name of names){await fs.mkdir(path.dirname(path.join(stage,name)),{recursive:true});await fs.cp(path.join(root,name),path.join(stage,name),{recursive:true,verbatimSymlinks:true,errorOnExist:true,force:false,filter:include});}
   await fs.mkdir(path.join(stage,'runtime'));await fs.copyFile(node,path.join(stage,'runtime/node'));await fs.chmod(path.join(stage,'runtime/node'),0o755);await fs.writeFile(path.join(stage,'runtime/LICENSE'),license);
   await fs.writeFile(path.join(stage,'personal-commands'),'#!/bin/sh\nset -eu\npc_companion_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\nexec "$pc_companion_root/runtime/node" "$pc_companion_root/cli/personal-commands.mjs" "$@"\n',{mode:0o755});
