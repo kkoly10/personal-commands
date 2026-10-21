@@ -463,7 +463,7 @@
     {
       "id": "SCOPE-025",
       "title": "One interactive browser with local and cloud execution and eligible task recovery",
-      "origin": "Owner requested TinyFish research and roadmap inspection on 2026-10-20, then selected one interactive interface, two execution modes, specialized browser work and local-to-cloud task recovery with worldwide multilingual research on 2026-10-21",
+      "origin": "Owner requested TinyFish research and roadmap inspection on 2026-10-20, then selected one interactive interface, two execution modes, specialized browser work and local-to-cloud task recovery with worldwide multilingual research on 2026-10-21; subsequently selected self-hosting and identified the initial audience as mostly US/Canada",
       "reason": "Existing device/browser/MCP tools do not yet provide a complete in-chat interactive session/profile/viewer experience, independent cloud Chromium executor or automatic task recovery. Local browser streaming is feasible and explicitly included.",
       "workstreams": [
         "FS-7",
@@ -487,6 +487,8 @@
       "report": "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md",
       "designReport": "docs/INTERACTIVE-BROWSER-ARCHITECTURE-2026-10-21.md",
       "researchSources": "docs/INTERACTIVE-BROWSER-SOURCES-2026-10-21.md",
+      "selfHostingReport": "docs/SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md",
+      "selfHostingQualification": "Self-hosted cloud browser with real chat/mobile interaction; measured regional latency, session density and traffic; worker/relay failure, drain and profile/task recovery. Hosting research does not satisfy these live acceptance cases.",
       "implementationOpen": true
     }
   ]

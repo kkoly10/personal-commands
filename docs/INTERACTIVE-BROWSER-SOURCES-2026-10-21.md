@@ -7,6 +7,11 @@ conclusions. Search results that led to unrelated consumer streaming pages,
 forum claims or obsolete documentation were not used as technical evidence.
 Sources describe documented capability; none is a Personal Commands live test.
 
+The subsequent owner choice to self-host for a mostly US/Canada audience is
+covered by the [hosting research and capacity supplement](SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md).
+Its additional primary sources and dated public-price evidence extend this
+register; the multilingual survey below remains retained.
+
 ## Multilingual and regional search record
 
 Representative actual queries from this investigation are retained below. A

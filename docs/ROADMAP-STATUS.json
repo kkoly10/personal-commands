@@ -3888,6 +3888,18 @@
     "researchLanguages": ["en", "fr", "de", "es", "pt", "ar", "zh", "ja", "ko", "hi"],
     "regionalSurvey": ["North America", "South America", "Europe", "Africa", "Asia", "Oceania"],
     "surveyIsExhaustive": false,
+    "selfHosting": {
+      "ownerPreference": "SELF_HOSTED",
+      "initialAudience": ["US", "Canada"],
+      "report": "docs/SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md",
+      "priceAndCalculationEvidence": "docs/evidence/2026-10-21/self-hosted-browser-hosting-research.json",
+      "firstPilotCandidate": "Hetzner Ashburn dedicated CPU with n.eko/Chromium and PC session adapter",
+      "alternative": "DigitalOcean for Toronto placement or better measured per-node network fit",
+      "runtimeImplemented": false,
+      "hostingProvisioned": false,
+      "sessionDensityBenchmarked": false,
+      "supersedesManagedProviderPreference": true
+    },
     "localBrowserStreamingFeasible": true,
     "executionModes": ["device", "cloud"],
     "automaticCloudRecoveryRequested": true,
@@ -3957,7 +3969,7 @@
       },
       {
         "id": "BROWSE-05",
-        "title": "Independent cloud browser execution and saved profile continuity",
+        "title": "Independent self-hosted cloud browser execution, worker lifecycle and saved profile continuity",
         "status": "PLANNED",
         "owners": [
           "REMOTE-06",

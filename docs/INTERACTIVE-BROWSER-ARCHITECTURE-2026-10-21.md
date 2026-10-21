@@ -386,9 +386,18 @@ not turn an old operation into a fresh submission.
 
 ## Provider decision
 
-Recommendation for the first managed-cloud candidate: **Browserbase**, then
-benchmark against **Kernel** and **Browserless** if the first candidate fails
-the required interaction/recovery cases. `vercel integration discover browser
+**Current owner decision: self-host the cloud browser.** For the mostly
+US/Canada audience, the recommended pilot is Hetzner Ashburn with n.eko/Chromium
+and the PC session adapter; use DigitalOcean if Toronto placement or measured
+network capacity justifies it. The [hosting and capacity supplement](SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md)
+records regional prices, transfer units, relay costs, concurrency budgets and
+adversarial review. This is a pilot recommendation, not a provisioned fleet
+or an accepted production session limit.
+
+The earlier managed-provider recommendation was **Browserbase**, with
+**Kernel** and **Browserless** as comparison candidates. It is superseded by
+the owner's self-hosting preference; retain the findings below as alternatives.
+`vercel integration discover browser
 --format=json` on the installed CLI returned Browserbase first and Kernel
 second. This is discovery, not an installation or an endorsement of uptime.
 [Browserbase marketplace listing](https://vercel.com/marketplace/browserbase/browserbase).
@@ -403,7 +412,7 @@ second. This is discovery, not an installation or an endorsement of uptime.
 | AWS AgentCore Browser | Managed browser and interactive DCV Live View React component | AWS integration/account, session/profile behavior, mobile/chat embedding, actual per-feature region availability. [Live View](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-dcv-integration.html). |
 | Alibaba Agent Sandbox / AgentBay | Chinese primary guide describes desktop automation and noVNC human interaction | A desktop sandbox is a larger executor scope; region/network/client and browser profile behavior require independent qualification. [Migration/integration guide](https://help.aliyun.com/zh/agent-sandbox/agentbay-linux-desktop-migration-guide). |
 | Steel | Apache-2.0 browser infrastructure source; hosted/self-hosted option | Operating it is not a managed reliability guarantee. Qualify viewer/input, saved state and fleet lifecycle separately. [Source](https://github.com/steel-dev/steel-browser). |
-| n.eko / Selkies | Self-hosted streamed Linux browser/desktop and human input | Useful later fleet/streaming alternatives; neither inspected project is a completed native Mac/Windows server replacement. n.eko is Apache-2.0; Selkies has component-level licensing to inspect before reuse. [n.eko](https://github.com/m1k1o/neko), [Selkies design](https://github.com/selkies-project/selkies/blob/main/docs/design.md). |
+| n.eko / Selkies | Self-hosted streamed Linux browser/desktop and human input | n.eko is now the first cloud streaming candidate; qualify separate sessions/profiles, PC arbitration and real chat/mobile input. Selkies is an alternative benchmark. Neither replaces native Mac/Windows agents. n.eko is Apache-2.0; Selkies has component-level licensing to inspect before reuse. [n.eko](https://github.com/m1k1o/neko), [Selkies design](https://github.com/selkies-project/selkies/blob/main/docs/design.md). |
 | noVNC / Guacamole | Existing browser-based remote-desktop foundations | Need a VNC/RDP server and transport; gateway integration is not a browser-session product. noVNC lists MPL-2.0; Guacamole lists Apache-2.0. [noVNC](https://novnc.com/info.html), [Guacamole](https://guacamole.apache.org/). |
 | Kasm / BrowserBox | Established remote browser/application product approaches | Different product/operating and licensing commitments. Current BrowserBox repository explicitly requires a license even for evaluation; do not treat it as free reusable source from older descriptions. [Kasm](https://docs.kasm.com/docs/guide/browser_isolation), [BrowserBox](https://github.com/BrowserBox/BrowserBox). |
 
@@ -422,11 +431,11 @@ deferred full-stack feature.
 
 | Phase | Deliverable and dependent work | Evidence needed |
 | --- | --- | --- |
-| BROWSE-00 | Thin real integration: one PC panel, one local page and one actual managed cloud page; FS-7, MULTI-05, REMOTE-03/06 | Real ChatGPT/Claude host and phone render/input; a tiny HTML fixture with server-observed actions. Determine direct renderer vs provider iframe before a large UI investment. |
+| BROWSE-00 | Thin real integration: one PC panel, one local page and one actual self-hosted cloud page; FS-7, MULTI-05, REMOTE-03/06 | Real ChatGPT/Claude host and phone render/input; a tiny HTML fixture with server-observed actions. Prove embedding/media negotiation before a large UI investment. |
 | BROWSE-01 | Named sessions/profiles and account binding; PERSONAL-01, QA-03 | Mac and Windows close/reopen/restart reuse; separate cloud binding; expired/wrong-account cases. |
 | BROWSE-02 | Typed page actions, frames, popup targets, files; FS-7/8, EXP-01 | Positive and negative controls for stale DOM, dynamic duplicate buttons, cross-origin frames, upload/download and independently observed results. |
 | BROWSE-03 | Interactive viewer/native window surface and takeover; REMOTE-03/05 | Exact small/large window tests on both OSes; phone keyboard, composition, pointer mapping, reconnect and explicit handback. |
-| BROWSE-05 | First managed cloud adapter and persistence; REMOTE-06, QA-02 | Both laptops offline; actual profile reuse and expiry; leak cleanup; provider outage and absolute session expiry. |
+| BROWSE-05 | First self-hosted cloud adapter, worker lifecycle and persistence; REMOTE-06, QA-02 | Both laptops offline; actual profile reuse and expiry; leak cleanup; worker/relay outage, drain and absolute session expiry. Measure exact US-region session density and transfer costs using the hosting supplement. |
 | BROWSE-06 | Durable runs and optional specialized worker; JOBS-01, FS-8 | Continue after chat closes and worker restarts using real configured worker; cancel verified at executor; no invented API credentials or mock-agent acceptance. |
 | BROWSE-07 | Automatic local-to-cloud recovery; CONN-03, FS-8, JOBS-01 | Partition during reads and just before/after writes; source returns; one active writer; unknown-effect reconciliation and no duplicate provider sessions. |
 | BROWSE-04 | Actual multi-client acceptance; MULTI-01/05 | Distinct real ChatGPT/Claude clients and conflicting operations; same UI contract, exact targeting, no shared-token stand-in for identity evidence. |

@@ -1,0 +1,199 @@
+{
+  "kind": "PUBLIC_HOSTING_RESEARCH_AND_CALCULATIONS_NOT_A_BENCHMARK",
+  "retrievedAtUtc": "2026-10-21T04:33:23.9745909Z",
+  "sourceInspected": "a9d8f280f1674635b5dd5e6b65dc004b2fe5c124",
+  "report": "docs/SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md",
+  "runtimeChanged": false,
+  "serversProvisioned": false,
+  "providerCapacityReserved": false,
+  "hetznerPublicWebsitePriceApi": [
+    {
+      "productId": "CLOUD_116",
+      "source": "https://website-price-api.hetzner.com/api/v1/products/CLOUD_116",
+      "locations": [
+        {
+          "countryCode": "us",
+          "active": true,
+          "datacenter": "ASH1",
+          "prices": {
+            "monthly": {
+              "USD": "102.99",
+              "EUR": "87.49"
+            },
+            "hourly": {
+              "EUR": "0.140200",
+              "USD": "0.165000"
+            }
+          }
+        },
+        {
+          "countryCode": "us",
+          "active": true,
+          "datacenter": "HIL1",
+          "prices": {
+            "monthly": {
+              "EUR": "87.49",
+              "USD": "102.99"
+            },
+            "hourly": {
+              "EUR": "0.140200",
+              "USD": "0.165000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "productId": "CLOUD_117",
+      "source": "https://website-price-api.hetzner.com/api/v1/products/CLOUD_117",
+      "locations": [
+        {
+          "countryCode": "us",
+          "active": true,
+          "datacenter": "HIL1",
+          "prices": {
+            "monthly": {
+              "USD": "165.99",
+              "EUR": "140.99"
+            },
+            "hourly": {
+              "EUR": "0.225900",
+              "USD": "0.266000"
+            }
+          }
+        },
+        {
+          "countryCode": "us",
+          "active": true,
+          "datacenter": "ASH1",
+          "prices": {
+            "monthly": {
+              "USD": "165.99",
+              "EUR": "140.99"
+            },
+            "hourly": {
+              "EUR": "0.225900",
+              "USD": "0.266000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "productId": "CLOUD_21",
+      "source": "https://website-price-api.hetzner.com/api/v1/products/CLOUD_21",
+      "locations": [
+        {
+          "active": true,
+          "datacenter": "ALL",
+          "prices": {
+            "monthly": {
+              "USD": "0.60",
+              "EUR": "0.50"
+            },
+            "hourly": {
+              "EUR": "0.000800",
+              "USD": "0.001000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "productId": "CLOUD_66",
+      "source": "https://website-price-api.hetzner.com/api/v1/products/CLOUD_66",
+      "locations": [
+        {
+          "active": true,
+          "datacenter": "ALL",
+          "prices": {
+            "hourly": {
+              "EUR": "1.000000",
+              "USD": "1.200000"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "productMapping": {
+    "source": "https://www.hetzner.com/cloud/general-purpose/",
+    "CLOUD_116": "CCX23",
+    "CLOUD_117": "CCX33",
+    "CLOUD_21": "Primary IPv4",
+    "CLOUD_66": "Traffic; API hourly field is a volume rate, not time billing"
+  },
+  "digitalOceanBundledGeneralPurpose": {
+    "source": "https://www.digitalocean.com/pricing/droplets",
+    "observationMethod": "Official pricing page table read through web research",
+    "plans": [
+      {
+        "dedicatedVcpu": 4,
+        "memoryGiB": 16,
+        "diskGiB": 50,
+        "transferGiB": 5000,
+        "monthlyUsd": 126
+      },
+      {
+        "dedicatedVcpu": 8,
+        "memoryGiB": 32,
+        "diskGiB": 100,
+        "transferGiB": 6000,
+        "monthlyUsd": 252
+      }
+    ],
+    "excessTransferUsdPerGiB": 0.01,
+    "billingSource": "https://docs.digitalocean.com/platform/billing/bandwidth/"
+  },
+  "assumptions": {
+    "decimalTBBytes": 1000000000000.0,
+    "GiBBytes": 1073741824,
+    "averageVideoMbps": 4,
+    "wireBudgetMultiplier": 1.25,
+    "maximumNetworkUtilization": 0.6,
+    "watchedHoursPerCustomerMonth": 100,
+    "estimatesAreMeasuredResults": false
+  },
+  "bandwidthExamples": [
+    {
+      "simultaneousViewers": 20,
+      "videoPayloadMbps": 80,
+      "wireBudgetMbps": 100.0,
+      "requiredMeasuredAggregateMbps": 166.66666666666669
+    },
+    {
+      "simultaneousViewers": 100,
+      "videoPayloadMbps": 400,
+      "wireBudgetMbps": 500.0,
+      "requiredMeasuredAggregateMbps": 833.3333333333334
+    },
+    {
+      "simultaneousViewers": 1000,
+      "videoPayloadMbps": 4000,
+      "wireBudgetMbps": 5000.0,
+      "requiredMeasuredAggregateMbps": 8333.333333333334
+    }
+  ],
+  "monthlyExamples": [
+    {
+      "customers": 20,
+      "watchedHoursPerCustomer": 100,
+      "decimalTB": 4.5
+    },
+    {
+      "customers": 100,
+      "watchedHoursPerCustomer": 100,
+      "decimalTB": 22.5
+    },
+    {
+      "customers": 1000,
+      "watchedHoursPerCustomer": 100,
+      "decimalTB": 225.0
+    }
+  ],
+  "excessTenDecimalTBUsd": {
+    "hetzner": 12,
+    "digitalOcean": 93.13225746154785,
+    "excludesIncludedAllowanceAndCompute": true
+  }
+}
