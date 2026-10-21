@@ -4,17 +4,21 @@ OOXML numeric patching is used because the bundled artifact codec does not
 preserve native pivot caches. openpyxl is read-only here, never the writer.
 """
 import io,math,posixpath,zipfile,copy,warnings,json
-import xml.etree.ElementTree as E
+from lxml import etree as E
 from openpyxl import load_workbook
 from openpyxl.utils.cell import range_boundaries,get_column_letter
-from office_preservation import package,source_bytes,require
+from office_preservation import package,source_bytes,require,xml
 N='http://schemas.openxmlformats.org/spreadsheetml/2006/main'
 R='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
-def write_parts(z,target,changed):
+def write_parts(z,target,changed,removed=()):
     with zipfile.ZipFile(target,'w') as out:
-        for info in z.infolist():out.writestr(info,changed.get(info.filename,z.read(info.filename)))
+        for info in z.infolist():
+            if info.filename not in removed:out.writestr(info,changed.get(info.filename,z.read(info.filename)))
+def insert_before(parent,node,following):
+    index=next((i for i,c in enumerate(parent) if c.tag in {'{'+N+'}'+n for n in following}),len(parent))
+    parent.insert(index,node)
 def sheet_parts(z):
-    book=E.fromstring(z.read('xl/workbook.xml'));rels={r.get('Id'):r.get('Target') for r in E.fromstring(z.read('xl/_rels/workbook.xml.rels'))}
+    book=xml(z.read('xl/workbook.xml'));rels={r.get('Id'):r.get('Target') for r in xml(z.read('xl/_rels/workbook.xml.rels'))}
     return {s.get('name'):t.lstrip('/') if (t:=rels[s.get('{'+R+'}id')]).startswith('/') else posixpath.normpath('xl/'+t) for s in book.findall('{'+N+'}sheets/{'+N+'}sheet')}
 def canonical(e):return None if e is None else (e.tag,sorted(e.attrib.items()),(e.text or '').strip(),[canonical(c) for c in e])
 def same(a,b):
@@ -47,22 +51,31 @@ def read_source(raw):
 def guard_source(raw):
     z=package(raw);names=z.namelist()
     require(not any('vbaProject' in n or n.startswith('xl/externalLinks/') or n.startswith('xl/slicer') or n.startswith('_xmlsignatures/') for n in names),'XLSX_REFRESH_FEATURE_UNQUALIFIED')
+    # Prefixes used only inside compatibility attributes still need their
+    # declarations. ElementTree discarded those declarations during writes;
+    # lxml retains their namespace context without stripping future extensions.
+    mc='{http://schemas.openxmlformats.org/markup-compatibility/2006}'
+    for name in names:
+        if not name.endswith('.xml'):continue
+        for node in xml(z.read(name)).iter():
+            for key in ['Ignorable','MustUnderstand']:
+                require(all(p=='xml' or p in node.nsmap for p in node.get(mc+key,'').split()),'OFFICE_NAMESPACE_BINDING')
     return z
 def validate_caches(file):
     z=package(file.read_bytes());data=load_workbook(file,data_only=True,read_only=True)
     def rels(part):
         p=posixpath.dirname(part)+'/_rels/'+posixpath.basename(part)+'.rels'
-        return {r.get('Id'):r for r in E.fromstring(z.read(p))} if p in z.namelist() else {}
+        return {r.get('Id'):r for r in xml(z.read(p))} if p in z.namelist() else {}
     def target(part,r):
         require(r.get('TargetMode')!='External','XLSX_CACHE_EXTERNAL');p=r.get('Target');return p.lstrip('/') if p.startswith('/') else posixpath.normpath(posixpath.dirname(part)+'/'+p)
-    book=E.fromstring(z.read('xl/workbook.xml'));relations=rels('xl/workbook.xml')
+    book=xml(z.read('xl/workbook.xml'));relations=rels('xl/workbook.xml')
     for cache in book.findall('{'+N+'}pivotCaches/{'+N+'}pivotCache'):
-        name=target('xl/workbook.xml',relations[cache.get('{'+R+'}id')]);definition=E.fromstring(z.read(name));source=definition.find('{'+N+'}cacheSource/{'+N+'}worksheetSource')
+        name=target('xl/workbook.xml',relations[cache.get('{'+R+'}id')]);definition=xml(z.read(name));source=definition.find('{'+N+'}cacheSource/{'+N+'}worksheetSource')
         require(source is not None and source.get('sheet') in data.sheetnames and source.get('ref'),'XLSX_CACHE_SOURCE')
         require(definition.get('invalid','0') not in ['1','true'] and definition.get('refreshOnLoad','0') not in ['1','true'],'XLSX_CACHE_NOT_REFRESHED')
         fields=definition.findall('{'+N+'}cacheFields/{'+N+'}cacheField');bounds=range_boundaries(source.get('ref'));rows=list(data[source.get('sheet')].iter_rows(min_row=bounds[1],max_row=bounds[3],min_col=bounds[0],max_col=bounds[2],values_only=True))
         require([f.get('name') for f in fields]==list(rows[0]),'XLSX_CACHE_HEADERS');expected=rows[1:];shared=[list(f.find('{'+N+'}sharedItems')) if f.find('{'+N+'}sharedItems') is not None else [] for f in fields]
-        records=[target(name,r) for r in rels(name).values() if r.get('Type','').endswith('/pivotCacheRecords')];require(len(records)==1,'XLSX_CACHE_RECORD_BINDING');records=E.fromstring(z.read(records[0])).findall('{'+N+'}r')
+        records=[target(name,r) for r in rels(name).values() if r.get('Type','').endswith('/pivotCacheRecords')];require(len(records)==1,'XLSX_CACHE_RECORD_BINDING');records=xml(z.read(records[0])).findall('{'+N+'}r')
         require(len(records)==len(expected)==int(definition.get('recordCount','-1')),'XLSX_CACHE_RECORD_COUNT')
         def value(node,col):
             kind=node.tag.rsplit('}',1)[-1];v=node.get('v')
@@ -85,7 +98,7 @@ def prepare(c,root):
         key=(edit['sheet'],edit['address']);require(key not in seen,'XLSX_EDIT_AMBIGUOUS');seen.add(key);require(edit['sheet'] in parts,'XLSX_EDIT_SHEET')
         require(not any(p['sheet']==edit['sheet'] and within(edit['address'],p['range']) for p in protected),'XLSX_EDIT_PIVOT_RESULT')
         name=parts[edit['sheet']]
-        if name not in trees:trees[name]=E.fromstring(z.read(name))
+        if name not in trees:trees[name]=xml(z.read(name))
         cell=next((x for x in trees[name].findall('.//{'+N+'}sheetData/{'+N+'}row/{'+N+'}c') if x.get('r')==edit['address']),None)
         require(cell is not None and cell.find('{'+N+'}f') is None,'XLSX_EDIT_REQUIRES_EXISTING_INPUT')
         require(cell.get('t') in (None,'n') and type(edit['value']) in (int,float) and math.isfinite(edit['value']),'XLSX_EDIT_NUMERIC_INPUT')
@@ -94,7 +107,7 @@ def prepare(c,root):
     # Calc otherwise substitutes 11 pt when a Google font inherits the source
     # Normal font's 10 pt size. Resolve that inheritance in the working copy;
     # the original source and the expected effective font remain unchanged.
-    styles=E.fromstring(z.read('xl/styles.xml'));fonts=styles.find('{'+N+'}fonts')
+    styles=xml(z.read('xl/styles.xml'));fonts=styles.find('{'+N+'}fonts')
     if fonts is not None and len(fonts):
         default=fonts[0].find('{'+N+'}sz')
         if default is not None:
@@ -136,7 +149,7 @@ def render_copy(c,root):
     # A PDF is static. Render just the requested sheets from actual saved
     # values; stripping formulas/pivots is confined to this disposable copy.
     # Hiding nonreport sheets alone does not reliably exclude them in Calc.
-    z=package((root/'workbook.xlsx').read_bytes());book=E.fromstring(z.read('xl/workbook.xml'));selected=c['spec']['pdfSheets'];wb=load_workbook(io.BytesIO((root/'workbook.xlsx').read_bytes()),data_only=False);parts=sheet_parts(z);changed={};styles=E.fromstring(z.read('xl/styles.xml'));xfs=styles.find('{'+N+'}cellXfs');numfmts=styles.find('{'+N+'}numFmts');created={}
+    z=package((root/'workbook.xlsx').read_bytes());book=xml(z.read('xl/workbook.xml'));selected=c['spec']['pdfSheets'];wb=load_workbook(io.BytesIO((root/'workbook.xlsx').read_bytes()),data_only=False);parts=sheet_parts(z);changed={};styles=xml(z.read('xl/styles.xml'));xfs=styles.find('{'+N+'}cellXfs');numfmts=styles.find('{'+N+'}numFmts');created={}
     if numfmts is None:numfmts=E.Element('{'+N+'}numFmts');styles.insert(0,numfmts)
     decimals=c['spec'].get('pdfDecimals');fmt=None
     if decimals is not None:
@@ -154,18 +167,25 @@ def render_copy(c,root):
         return created[key]
     for n in list(book):
         if n.tag in ['{'+N+'}pivotCaches','{'+N+'}definedNames']:book.remove(n)
-    defs=E.SubElement(book,'{'+N+'}definedNames');sheets=book.find('{'+N+'}sheets');removed=set();kept=[]
+    defs=E.Element('{'+N+'}definedNames');insert_before(book,defs,['calcPr','oleSize','customWorkbookViews','pivotCaches','smartTagPr','smartTagTypes','webPublishing','fileRecoveryPr','webPublishObjects','extLst']);sheets=book.find('{'+N+'}sheets');removed=set();kept=[]
     for s in list(sheets):
         if s.get('name') not in selected:removed.add(s.get('{'+R+'}id'));sheets.remove(s)
         else:s.set('state','visible');kept.append(s)
     for view in book.findall('{'+N+'}bookViews/{'+N+'}workbookView'):view.set('activeTab','0');view.set('firstSheet','0')
-    relations=E.fromstring(z.read('xl/_rels/workbook.xml.rels'))
+    relations=xml(z.read('xl/_rels/workbook.xml.rels'));removed_parts=set()
     for relation in list(relations):
-        if relation.get('Id') in removed or relation.get('Type','').endswith('/pivotCacheDefinition'):relations.remove(relation)
+        if relation.get('Type','').endswith('/calcChain'):
+            target=relation.get('Target');removed_parts.add(target.lstrip('/') if target.startswith('/') else posixpath.normpath('xl/'+target));relations.remove(relation)
+        elif relation.get('Id') in removed or relation.get('Type','').endswith('/pivotCacheDefinition'):relations.remove(relation)
     changed['xl/_rels/workbook.xml.rels']=E.tostring(relations)
+    types=xml(z.read('[Content_Types].xml'))
+    for node in list(types):
+        if node.get('PartName','').lstrip('/') in removed_parts:types.remove(node)
+    changed['[Content_Types].xml']=E.tostring(types)
     for index,s in enumerate(kept):
         name=s.get('name');sheet=wb[name];n=E.SubElement(defs,'{'+N+'}definedName',{'name':'_xlnm.Print_Area','localSheetId':str(index)});n.text="'"+name.replace("'","''")+"'!$A$1:$"+get_column_letter(sheet.max_column)+'$'+str(sheet.max_row+(2 if decimals is not None else 0))
-        part=parts[name];tree=E.fromstring(z.read(part))
+        part=parts[name];tree=xml(z.read(part))
+        for pivot_parts in tree.findall('{'+N+'}pivotTableParts'):tree.remove(pivot_parts)
         data=tree.find('{'+N+'}sheetData');oldcols=tree.find('{'+N+'}cols')
         if oldcols is not None:tree.remove(oldcols)
         cols=E.Element('{'+N+'}cols');tree.insert(list(tree).index(data),cols)
@@ -186,19 +206,21 @@ def render_copy(c,root):
         if decimals is not None:
             row=E.SubElement(data,'{'+N+'}row',{'r':str(sheet.max_row+2),'ht':'30','customHeight':'1'});cell=E.SubElement(row,'{'+N+'}c',{'r':'A'+str(sheet.max_row+2),'t':'inlineStr'});text=E.SubElement(E.SubElement(cell,'{'+N+'}is'),'{'+N+'}t');text.text='Displayed amounts use '+str(decimals)+' decimal places. Full precision is retained in the editable workbook.'
             merges=tree.find('{'+N+'}mergeCells')
-            if merges is None:merges=E.SubElement(tree,'{'+N+'}mergeCells')
+            if merges is None:
+                merges=E.Element('{'+N+'}mergeCells');insert_before(tree,merges,['phoneticPr','conditionalFormatting','dataValidations','hyperlinks','printOptions','pageMargins','pageSetup','headerFooter','rowBreaks','colBreaks','customProperties','cellWatches','ignoredErrors','smartTags','drawing','legacyDrawing','legacyDrawingHF','drawingHF','picture','oleObjects','controls','webPublishItems','tableParts','extLst'])
             E.SubElement(merges,'{'+N+'}mergeCell',{'ref':'A'+str(sheet.max_row+2)+':'+get_column_letter(sheet.max_column)+str(sheet.max_row+2)});merges.set('count',str(len(merges)))
         props=tree.find('{'+N+'}sheetPr')
         if props is None:props=E.Element('{'+N+'}sheetPr');tree.insert(0,props)
         fit=props.find('{'+N+'}pageSetUpPr')
         if fit is None:fit=E.SubElement(props,'{'+N+'}pageSetUpPr')
         fit.set('fitToPage','1');setup=tree.find('{'+N+'}pageSetup')
-        if setup is None:setup=E.SubElement(tree,'{'+N+'}pageSetup')
+        if setup is None:
+            setup=E.Element('{'+N+'}pageSetup');insert_before(tree,setup,['headerFooter','rowBreaks','colBreaks','customProperties','cellWatches','ignoredErrors','smartTags','drawing','legacyDrawing','legacyDrawingHF','drawingHF','picture','oleObjects','controls','webPublishItems','tableParts','extLst'])
         setup.attrib.update({'orientation':'landscape','paperSize':'1','fitToWidth':'1','fitToHeight':'0'})
         changed[part]=E.tostring(tree);rp=posixpath.dirname(part)+'/_rels/'+posixpath.basename(part)+'.rels'
         if rp in z.namelist():
-            rels=E.fromstring(z.read(rp))
+            rels=xml(z.read(rp))
             for relation in list(rels):
                 if relation.get('Type','').endswith('/pivotTable'):rels.remove(relation)
             changed[rp]=E.tostring(rels)
-    xfs.set('count',str(len(xfs)));changed['xl/styles.xml']=E.tostring(styles);changed['xl/workbook.xml']=E.tostring(book);target=root/'pdf-input';target.mkdir();write_parts(z,target/'workbook.xlsx',changed);wb.close()
+    xfs.set('count',str(len(xfs)));changed['xl/styles.xml']=E.tostring(styles);changed['xl/workbook.xml']=E.tostring(book);target=root/'pdf-input';target.mkdir();write_parts(z,target/'workbook.xlsx',changed,removed_parts);wb.close()
