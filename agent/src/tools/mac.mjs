@@ -7,6 +7,7 @@ import {macExecFile as execFile} from './mac-exec.mjs';
 import {CONTROL_APP_NAME,isPersonalControlAppName,installedControlBundle,exactControlLaunchPath} from '../authorization/control-app-launch.mjs';
 import {diagnoseApplication,assertRecoverableApplication} from '../app-process-diagnostics.mjs';
 import {captureImageResult} from './screen-preview.mjs';
+import {setVerifiedText} from './verified-text.mjs';
 
 function appleQuote(value) {
   return String(value ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
@@ -83,7 +84,7 @@ export function createMacTools(config) {
 
   async function setText(args) {
     requireMac();
-    return nativeUI({...args, action:'set_text', app:args.expectedApp, role:args.role ?? 'AXTextField', killSwitchFile:config.killSwitchFile});
+    return setVerifiedText({...args,killSwitchFile:config.killSwitchFile},nativeUI);
   }
 
   async function focusElement(args) {
