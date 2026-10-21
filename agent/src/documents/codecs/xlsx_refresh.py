@@ -227,7 +227,7 @@ def render_copy(c,root):
                         field=p.dataFields[(col-left-p.location.firstDataCol)%len(p.dataFields)];number=3 if field.subtotal in ['count','countNums'] else fmt
             cell.set('s',str(style(int(cell.get('s','0')),header,number)))
         if decimals is not None:
-            row=E.SubElement(data,'{'+N+'}row',{'r':str(sheet.max_row+2),'ht':'30','customHeight':'1'});cell=E.SubElement(row,'{'+N+'}c',{'r':'A'+str(sheet.max_row+2),'t':'inlineStr'});text=E.SubElement(E.SubElement(cell,'{'+N+'}is'),'{'+N+'}t');text.text='Displayed amounts use '+str(decimals)+' decimal places. Full precision is retained in the editable workbook.'
+            row=E.SubElement(data,'{'+N+'}row',{'r':str(sheet.max_row+2),'ht':'72','customHeight':'1'});cell=E.SubElement(row,'{'+N+'}c',{'r':'A'+str(sheet.max_row+2),'t':'inlineStr','s':str(style(0,True))});text=E.SubElement(E.SubElement(cell,'{'+N+'}is'),'{'+N+'}t');text.text='Displayed amounts use '+str(decimals)+' decimal places. Full precision is retained in the editable workbook.'
             merges=tree.find('{'+N+'}mergeCells')
             if merges is None:
                 merges=E.Element('{'+N+'}mergeCells');insert_before(tree,merges,['phoneticPr','conditionalFormatting','dataValidations','hyperlinks','printOptions','pageMargins','pageSetup','headerFooter','rowBreaks','colBreaks','customProperties','cellWatches','ignoredErrors','smartTags','drawing','legacyDrawing','legacyDrawingHF','drawingHF','picture','oleObjects','controls','webPublishItems','tableParts','extLst'])

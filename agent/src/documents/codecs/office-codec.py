@@ -190,7 +190,11 @@ def validate(c,root):
         elif s['kind']=='word_edit':
             for edit in s['edits']:
                 if edit['replace'].strip():require(norm(edit['replace']) in text,'WORD_EDIT_PDF_CONTENT_MISSING')
-        elif s['kind']=='workbook_refresh':require(bool(text),'XLSX_REFRESH_PDF_EMPTY')
+        elif s['kind']=='workbook_refresh':
+            require(bool(text),'XLSX_REFRESH_PDF_EMPTY')
+            if s.get('pdfDecimals') is not None:
+                note='Displayed amounts use '+str(s['pdfDecimals'])+' decimal places. Full precision is retained in the editable workbook.'
+                require(''.join(note.split()) in ''.join(text.split()),'XLSX_REFRESH_PDF_NOTE_CLIPPED')
 
 def observe(c):
     out=Path(c['outputRoot']);target=Path(c['path']);require(out.resolve()==out and target.parent==out and target.name=='office-'+c['runId']+'.json','OFFICE_TARGET_SCOPE')

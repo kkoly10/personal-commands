@@ -53,6 +53,8 @@ test('actual native-origin pivot workbook refresh preserves source and independe
  const result=await r.call('documents.generate',args),file=path.join(out,result.files.find(f=>f.name.endsWith('.xlsx')).name);
  const observed=py("from openpyxl import load_workbook;import json,sys;w=load_workbook(sys.argv[1],data_only=True);s=w['Summary'];print(json.dumps({'quantity':w['Data']['B2'].value,'total':s[sys.argv[2]].value,'range':s._pivots[0].location.ref,'pivotCount':len(s._pivots),'amount':w['Data']['D2'].value}));w.close()",file,oracle.totalCell);
  assert.equal(observed.quantity,8);assert.equal(observed.total,oracle.expected);assert.equal(observed.range,oracle.range);assert.equal(observed.pivotCount,1);assert.equal(observed.amount,20);assert.equal(sha(await fs.readFile(source)),before);
+ const pdf=path.join(out,result.files.find(f=>f.name.endsWith('.pdf')).name),pdfRead=py("from pypdf import PdfReader;import json,sys;r=PdfReader(sys.argv[1]);print(json.dumps({'pages':len(r.pages),'text':' '.join(p.extract_text() or '' for p in r.pages)}))",pdf);
+ assert.equal(pdfRead.pages,1);assert.ok(pdfRead.text.includes('67.50'));assert.ok(pdfRead.text.replace(/\s/g,'').includes('Fullprecisionisretainedintheeditableworkbook.'));
  assert.equal((await r.call('documents.verify',{operationKey:args.operationKey})).state,'published');
  await fs.writeFile(path.join(out,'independent-pivot.json'),JSON.stringify({args,result,before,oracle,observed}));
 });

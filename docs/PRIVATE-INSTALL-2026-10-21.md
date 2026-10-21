@@ -45,6 +45,14 @@ AgentRuntime and durable publication; no additional workflow engine or daemon.
    Other layouts retain explicit unqualified coverage diagnostics. A self-consistent
    cache alone does not qualify the displayed output. Tests bind the expected
    total coordinate to pre-run source metadata and tolerate localized captions.
+6. Installed PDF visual inspection exposed a clipped precision note despite a
+   correct pivot total. The static export copy now wraps the note with sufficient
+   row height. Validation requires its full text and retains page-boundary checks;
+   the original clipped PDF and screenshot remain unchanged as red evidence.
+
+Private/package staging also excludes generated Python bytecode, independently
+checking the delivered source files against Git. Document workers already disable
+bytecode writes; inspection-generated caches must not be shipped as source.
 
 The original red artifacts remain under
 `~/Documents/PC-Private-Install-Evidence-20261021`, including
