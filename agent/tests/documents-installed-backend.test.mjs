@@ -48,11 +48,11 @@ test('actual native-origin pivot workbook refresh preserves source and independe
  const {r,out,c}=await fixture(t),source=path.join(c.__root,'native-pivot.xlsx');
  await fs.copyFile(fileURLToPath(new URL('./fixtures/native-excel-mc-pivot-owned.xlsx',import.meta.url)),source);
  const before=sha(await fs.readFile(source));
- const oracle=py("from openpyxl import load_workbook;import json,sys;w=load_workbook(sys.argv[1],data_only=True);s=w['Data'];print(json.dumps({'quantity':s['B2'].value,'expected':sum((8 if i==2 else s.cell(i,2).value)*s.cell(i,3).value for i in range(2,8))}));w.close()",source);
+ const oracle=py("from openpyxl import load_workbook;from openpyxl.utils.cell import range_boundaries,get_column_letter;import json,sys;w=load_workbook(sys.argv[1],data_only=True);s=w['Data'];p=w['Summary']._pivots[0];a,b,x,y=range_boundaries(p.location.ref);assert p.colGrandTotals;print(json.dumps({'quantity':s['B2'].value,'range':p.location.ref,'totalCell':get_column_letter(x)+str(y),'expected':sum((8 if i==2 else s.cell(i,2).value)*s.cell(i,3).value for i in range(2,8))}));w.close()",source);
  const args={operationKey:'native-origin-pivot-'+randomUUID(),outputDirectory:out,spec:{version:1,kind:'workbook_refresh',template:source,edits:[{sheet:'Data',address:'B2',value:8}],pdfSheets:['Summary'],pdfDecimals:2}};
  const result=await r.call('documents.generate',args),file=path.join(out,result.files.find(f=>f.name.endsWith('.xlsx')).name);
- const observed=py("from openpyxl import load_workbook;import json,sys;w=load_workbook(sys.argv[1],data_only=True);s=w['Summary'];totals=[row[1].value for row in s if str(row[0].value).replace(' ','').lower()=='grandtotal'];print(json.dumps({'quantity':w['Data']['B2'].value,'total':totals[0] if len(totals)==1 else None,'pivotCount':len(s._pivots),'amount':w['Data']['D2'].value}));w.close()",file);
- assert.equal(observed.quantity,8);assert.equal(observed.total,oracle.expected);assert.equal(observed.pivotCount,1);assert.equal(observed.amount,20);assert.equal(sha(await fs.readFile(source)),before);
+ const observed=py("from openpyxl import load_workbook;import json,sys;w=load_workbook(sys.argv[1],data_only=True);s=w['Summary'];print(json.dumps({'quantity':w['Data']['B2'].value,'total':s[sys.argv[2]].value,'range':s._pivots[0].location.ref,'pivotCount':len(s._pivots),'amount':w['Data']['D2'].value}));w.close()",file,oracle.totalCell);
+ assert.equal(observed.quantity,8);assert.equal(observed.total,oracle.expected);assert.equal(observed.range,oracle.range);assert.equal(observed.pivotCount,1);assert.equal(observed.amount,20);assert.equal(sha(await fs.readFile(source)),before);
  assert.equal((await r.call('documents.verify',{operationKey:args.operationKey})).state,'published');
  await fs.writeFile(path.join(out,'independent-pivot.json'),JSON.stringify({args,result,before,oracle,observed}));
 });
