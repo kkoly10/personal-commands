@@ -41,3 +41,9 @@ python3 plugins/personal-commands/build-registered-update.py /path/to/downloaded
 ```
 
 Version 1.0.2 adds explicit device selection, receipt reconciliation, final-state verification and accurate update-layer guidance. A plugin upload changes bundled skills/metadata; deploying the cloud service changes routing; installing an agent release changes that computer's capabilities. None of these steps automatically performs the other two.
+
+## Private branding v1.0.3 — visible icon still unresolved
+
+The private app name is now **Personal Commands**, and package 1.0.3 shows the approved tagline and Productivity category. `--apply-branding` selects the repository's approved interface and icons while preserving the exact app binding. It emits consistent root and compatibility manifests. Receipts count actual changed bytes: an already-correct logo is not falsely counted as replaced.
+
+Freshly downloaded 1.0.2 and 1.0.3 both contain the correct PC images. ChatGPT's private page still displays an inline default star after reload; no available private-app icon editor was found. Package validation is not visual branding acceptance. See [the full findings](../../docs/PRIVATE-BRANDING-AND-PARITY-2026-10-20.md). Public installation is deferred by the owner pending capability parity.
