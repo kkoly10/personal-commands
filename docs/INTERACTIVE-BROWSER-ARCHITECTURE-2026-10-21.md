@@ -386,10 +386,12 @@ not turn an old operation into a fresh submission.
 
 ## Provider decision
 
-**Current owner decision: self-host the cloud browser.** For the mostly
-US/Canada audience, the recommended pilot is Hetzner Ashburn with n.eko/Chromium
-and the PC session adapter; use DigitalOcean if Toronto placement or measured
-network capacity justifies it. The [hosting and capacity supplement](SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md)
+**Current owner decision: self-host the cloud browser with development hosting
+under $20/month.** Begin locally, then qualify one Hetzner CX33 in Europe
+($10.59/month including IPv4 before tax/extras) with n.eko/Chromium and the PC
+session adapter. The intended US/Canada market still needs regional latency
+tests before production; Ashburn and DigitalOcean Toronto remain later
+candidates. The [hosting and capacity supplement](SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md)
 records regional prices, transfer units, relay costs, concurrency budgets and
 adversarial review. This is a pilot recommendation, not a provisioned fleet
 or an accepted production session limit.

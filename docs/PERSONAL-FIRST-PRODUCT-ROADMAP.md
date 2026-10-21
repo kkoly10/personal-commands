@@ -11,6 +11,8 @@ Status: **real command functionality first; new approval feature work deferred**
 
 **October 21 hosting preference:** The owner selected self-hosting for a mostly US/Canada audience. [Hetzner versus DigitalOcean and capacity planning](SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md) recommends a Hetzner Ashburn pilot with n.eko/Chromium, with DigitalOcean as the Toronto/network alternative. It records current public prices, watched-hours/peak-concurrency calculations and worker/relay failure qualification. This supersedes the earlier managed-browser preference within SCOPE-025; all browser phases remain planned and no hosting was provisioned.
 
+**October 21 development budget correction:** The owner requires development hosting under $20/month with no customers. The hosting supplement now recommends existing local computers followed by one shared-CPU Hetzner CX33 in Europe at $10.59/month including IPv4 before tax/extras, subject to stock and live testing. This supersedes the Ashburn dedicated-CPU recommendation for development. North American latency and production fleet sizing remain later qualification work; no server was purchased.
+
 **Active command-quality plan:** [Master command roadmap](COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md), [per-tool live matrix](TOOL-QUALIFICATION-MATRIX-2026-10-16.json), [Git branch reconciliation](evidence/2026-10-16/branch-reconciliation.json), and [structured status](ROADMAP-STATUS.json). The installed Full mode already works. Do not create new local attendance requirements or a new permission control plane before verifying that routine tools operate correctly end to end. Keep already-installed safety boundaries.
 
 ## Decision

@@ -488,6 +488,7 @@
       "designReport": "docs/INTERACTIVE-BROWSER-ARCHITECTURE-2026-10-21.md",
       "researchSources": "docs/INTERACTIVE-BROWSER-SOURCES-2026-10-21.md",
       "selfHostingReport": "docs/SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md",
+      "developmentHostingConstraint": "Owner requires development hosting under $20/month with zero clients; start local, then one shared-CPU VM. Production fleet costs are deferred; no purchase/provisioning is authorized by this research request.",
       "selfHostingQualification": "Self-hosted cloud browser with real chat/mobile interaction; measured regional latency, session density and traffic; worker/relay failure, drain and profile/task recovery. Hosting research does not satisfy these live acceptance cases.",
       "implementationOpen": true
     }

@@ -8,11 +8,38 @@ benchmarked, and BROWSE-00..08 remain planned.
 
 ## Decision
 
-Start the feasibility pilot with **Hetzner Cloud, Ashburn, dedicated CPU**.
-Use DigitalOcean as the alternative if Toronto placement or measured per-node
-network performance makes it a better fit. Keep one provider initially; a
-multi-provider fleet adds recovery and operations work before it proves value.
-Choose the production session limit from live measurements, not this price table.
+**Budget revision: development must fit under $20/month in new hosting.**
+The earlier $103.59 dedicated-CPU recommendation was oversized for development
+with no clients. Start with local development on existing computers, then one
+**Hetzner CX33 in Germany or Finland**, subject to stock: 4 shared vCPUs,
+8 GB RAM, 80 GB NVMe and 20 TB transfer, **$9.99 + $0.60 IPv4 = $10.59/month**
+before tax and extras. Target one lightly loaded interactive cloud browser
+session initially; actual capacity and responsiveness remain unmeasured.
+[Cost-optimized specifications](https://www.hetzner.com/cloud/cost-optimized/),
+[public website price feed](https://www.hetzner.com/_resources/app/data/app/live_data_prices.json),
+[dated budget evidence](evidence/2026-10-21/self-hosted-browser-development-budget.json).
+
+Europe is a cost/latency tradeoff for feature development; it does not qualify
+US/Canada response times. The published US CPX11 price is $20.49 before IPv4,
+already over this budget; do not substitute old US pricing from tutorials.
+For a North American alternative, DigitalOcean lists a $12/month Basic VM
+with 1 shared vCPU and 2 GiB RAM. It could host development signaling/relay
+with existing computers doing the heavier work; a full streamed browser on
+that small machine needs separate qualification.
+[US price adjustment](https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/),
+[DigitalOcean Basic pricing](https://www.digitalocean.com/pricing/droplets).
+
+Co-locate the development browser, PC adapter and test relay on the single VM;
+use existing control-plane services rather than purchasing a new database,
+load balancer or Kubernetes cluster. Keep optional recording off, pause
+unwatched encoding and account for model/API use separately. A continuous
+specialized agent's model spend is not included in the hosting figure.
+
+For later US/Canada production qualification, evaluate **Hetzner Ashburn** and
+DigitalOcean if Toronto placement or measured per-node network performance
+makes it a better fit. Dedicated CPU and redundant workers are later capacity
+choices, not prerequisites for building the feature. Keep one provider
+initially; choose production session limits from live measurements.
 
 Ashburn is an initial East/Central North America choice, not a measured winner
 for every customer. Measure routes from US East, Central, West, Toronto,
@@ -66,7 +93,8 @@ overage in 100 MB increments; its generic website rate field is named `hourly`,
 but traffic is a volume charge, not an hourly TB subscription. US CCX plans do
 not inherit Europe's advertised 20+ TB allowance.
 
-Two CCX23 workers with IPv4 have a **$207.18/month compute baseline**; two of
+For later production comparison only, two CCX23 workers with IPv4 have a
+**$207.18/month compute baseline**; two of
 the 4-vCPU DigitalOcean examples cost **$252/month**. Add relay capacity,
 storage/checkpoints, backups, outgoing transfer, existing hub/database, model
 usage and operations. These two-worker examples do not establish a customer
