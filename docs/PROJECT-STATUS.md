@@ -7,11 +7,12 @@ Updated October 21, 2026 (America/New_York).
 The active private product branch is `research/commercial-foundation-20261019`.
 Read the [parity plan](PARITY-CLOSURE-PLAN-2026-10-21.md) and
 [executed checks and remaining gaps](PARITY-CLOSURE-EXECUTION-2026-10-21.md).
-The new document tools, concurrency repair and composition diagnostics are
-source changes. They have not been installed, deployed or published by this
-continuation. Windows signing, unattended native Word automation, full
-installation qualification, physical sleep/reboot acceptance and broad task
-reliability remain open. G2 is still deferred.
+The owner authorized private installation. The [installation record](PRIVATE-INSTALL-2026-10-21.md)
+tracks the current transition and real target readback. Stable document runtimes,
+native Windows Word/Excel outcomes, a detached Windows updater, Mac semantic
+text verification and pivot serialization/refresh corrections are implemented.
+Publisher signing, broad Office-layout qualification, physical Mac sleep/wake
+acceptance and broad task reliability remain open. G2 is still deferred.
 
 The following October 17 checkpoint is retained as historical evidence.
 

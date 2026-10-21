@@ -14,7 +14,7 @@ const deps=process.env.PC_DOCUMENT_TEST_DEPENDENCIES;
 const native={skip:deps?false:'Requires explicitly supplied existing document dependencies; not native Microsoft acceptance.'};
 const hash=b=>createHash('sha256').update(b).digest('hex');
 async function fixture(t,{fault='none',...overrides}={}){
- const config=await tempConfig({mode:'full',localMcpToken:'documents-fixture-'+randomUUID(),documentBackends:deps?{python:deps+'/python/bin/python3',node:deps+'/node/bin/node',soffice:deps+'/bin/override/soffice',workspace:deps+'/node'}:{python:path.join(process.cwd(),'deliberately-missing-python')},allowedExecutables:new Set(['node','python3']),...overrides});
+ const config=await tempConfig({mode:'full',localMcpToken:'documents-fixture-'+randomUUID(),documentBackends:deps?{python:deps+'/python/bin/python3',node:deps+'/node/bin/node',soffice:process.env.PC_DOCUMENT_TEST_RENDERER??deps+'/bin/override/soffice',rendererKind:process.env.PC_DOCUMENT_TEST_RENDERER_KIND??'libreoffice',workspace:deps+'/node'}:{python:path.join(process.cwd(),'deliberately-missing-python')},allowedExecutables:new Set(['node','python3']),...overrides});
  const output=path.join(config.__root,'delivered');await fs.mkdir(output);
  const clients=new ClientRegistry(config).init();
  const runtime=await new AgentRuntime(config,{authenticateClient:token=>clients.authenticate(token),registryFactory:(c,p)=>{

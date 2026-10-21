@@ -92,6 +92,29 @@ def validate_caches(file):
             require(len(record)==len(row),'XLSX_CACHE_RECORD_WIDTH')
             require(all(same(value(cell,i),v) for i,(cell,v) in enumerate(zip(record,row))),'XLSX_CACHE_SOURCE_VALUE')
     data.close()
+def validate_pivot_totals(file):
+    # Independently compare saved displayed grand totals to saved source cells.
+    # A refreshed cache is not proof that the visible pivot was refreshed. This
+    # check covers unfiltered, ungrouped, normal single-measure flat pivots;
+    # preserve explicit coverage diagnostics for other layouts, never infer a
+    # total from its localized caption or an application success acknowledgement.
+    book=load_workbook(file,data_only=True);checked=[];unqualified=[]
+    functions={'sum':sum,'count':len,'countNums':len,'min':min,'max':max,'average':lambda v:sum(v)/len(v)}
+    for sheet in book:
+        for pivot in sheet._pivots:
+            fields=pivot.dataFields or [];source=pivot.cache.cacheSource.worksheetSource
+            eligible=(source is not None and source.sheet in book.sheetnames and source.ref and len(fields)==1 and fields[0].showDataAs=='normal' and fields[0].subtotal in functions and pivot.colGrandTotals and not pivot.colFields and not pivot.pageFields and not pivot.filters and not any(f.fieldGroup is not None for f in pivot.cache.cacheFields) and not any(i.h for f in pivot.pivotFields for i in f.items or []))
+            if not eligible:unqualified.append({'sheet':sheet.title,'name':pivot.name,'reason':'layout-or-filter-not-covered'});continue
+            left,top,right,bottom=range_boundaries(source.ref);field=fields[0];require(0<=field.fld<=right-left,'XLSX_PIVOT_FIELD_BINDING')
+            values=[row[0] for row in book[source.sheet].iter_rows(min_row=top+1,max_row=bottom,min_col=left+field.fld,max_col=left+field.fld,values_only=True)]
+            if any(isinstance(v,str) and v.startswith(('#REF!','#VALUE!','#DIV/0!','#N/A','#NUM!','#NAME?','#NULL!')) for v in values):
+                unqualified.append({'sheet':sheet.title,'name':pivot.name,'reason':'source-error-value'});continue
+            values=[v for v in values if v is not None] if field.subtotal=='count' else [v for v in values if type(v) in (int,float) and math.isfinite(v)]
+            expected=functions[field.subtotal](values) if values or field.subtotal in ['sum','count','countNums'] else 0
+            a,b,x,y=range_boundaries(pivot.location.ref);address=get_column_letter(x)+str(y);actual=sheet[address].value
+            require(type(actual) in (int,float) and same(actual,expected),'XLSX_PIVOT_DISPLAY_STALE')
+            checked.append({'sheet':sheet.title,'name':pivot.name,'address':address,'aggregation':field.subtotal,'expected':expected,'actual':actual})
+    book.close();return {'checked':checked,'unqualified':unqualified}
 def prepare(c,root):
     raw=source_bytes(c);z=guard_source(raw);parts=sheet_parts(z);trees={};seen=set();book,diagnostics=read_source(raw);protected=pivots(book);book.close()
     for edit in c['spec']['edits']:
@@ -143,7 +166,7 @@ def validate(c,root):
         for key,d in old.row_dimensions.items():require(d.hidden==new.row_dimensions[key].hidden and d.outlineLevel==new.row_dimensions[key].outlineLevel,'XLSX_ROW_STATE_CHANGED')
         for key,d in old.column_dimensions.items():require(d.hidden==new.column_dimensions[key].hidden and d.outlineLevel==new.column_dimensions[key].outlineLevel,'XLSX_COLUMN_STATE_CHANGED')
     require(all(s in a.sheetnames for s in c['spec']['pdfSheets']),'XLSX_PDF_SCOPE')
-    a.close();b.close();validate_caches(root/'workbook.xlsx');(root/'preservation.json').write_text(json.dumps({'sourceDiagnostics':diagnostics,'actualCacheReadback':True,'nativeExcelQualified':False}))
+    a.close();b.close();validate_caches(root/'workbook.xlsx');totals=validate_pivot_totals(root/'workbook.xlsx');(root/'preservation.json').write_text(json.dumps({'sourceDiagnostics':diagnostics,'actualCacheReadback':True,'pivotOutputChecks':totals,'nativeExcelQualified':False}))
 
 def render_copy(c,root):
     # A PDF is static. Render just the requested sheets from actual saved

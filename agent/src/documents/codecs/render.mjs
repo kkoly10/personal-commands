@@ -4,6 +4,7 @@ import {pathToFileURL,fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import os from 'node:os';
+import {calcRefresh} from './calc-refresh.mjs';
 
 export async function renderDocument(options,{input,output,action,attempt}){
  let executable,args,env=process.env;
@@ -25,9 +26,13 @@ export async function renderDocument(options,{input,output,action,attempt}){
    env={...process.env,FONTCONFIG_FILE:fontconf};
   }
  }
- const r=spawnSync(executable,args,{encoding:'utf8',timeout:30000,maxBuffer:1024*1024,env});
- await fs.writeFile(path.join(attempt,'render-'+randomUUID()+'.json'),JSON.stringify({action,rendererKind:options.rendererKind??'libreoffice',exit:r.status,error:r.error?.code,stdout:r.stdout,stderr:r.stderr}));
- if(r.error?.code==='ETIMEDOUT')throw Error('OFFICE_RENDER_OUTCOME_UNCERTAIN');
- if(r.status!==0)throw Error('OFFICE_RENDER_FAILED');
- const st=await fs.lstat(output);if(!st.isFile()||st.isSymbolicLink()||st.size===0)throw Error('OFFICE_RENDER_OUTPUT_ABSENT');
+ const run=async(executable,args,{env,phase=action})=>{
+  const r=spawnSync(executable,args,{encoding:'utf8',timeout:30000,maxBuffer:1024*1024,env});
+  await fs.writeFile(path.join(attempt,'render-'+randomUUID()+'.json'),JSON.stringify({action,phase,rendererKind:options.rendererKind??'libreoffice',exit:r.status,error:r.error?.code,stdout:r.stdout,stderr:r.stderr}));
+  if(r.error?.code==='ETIMEDOUT')throw Error('OFFICE_RENDER_OUTCOME_UNCERTAIN');
+  if(r.status!==0)throw Error('OFFICE_RENDER_FAILED');
+ };
+ if(options.rendererKind!=='microsoft'&&action==='recalculate')await calcRefresh(executable,{input,output,attempt,env,run});
+ else await run(executable,args,{env});
+ const st=await fs.lstat(output).catch(e=>{if(e.code==='ENOENT')return null;throw e;});if(!st||!st.isFile()||st.isSymbolicLink()||st.size===0)throw Error('OFFICE_RENDER_OUTPUT_ABSENT');
 }

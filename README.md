@@ -21,6 +21,9 @@ The [parity closure plan](docs/PARITY-CLOSURE-PLAN-2026-10-21.md) and
 [execution report](docs/PARITY-CLOSURE-EXECUTION-2026-10-21.md) distinguish source
 checks, native application observations and installed capabilities. Public
 release remains deferred; source work does not update a desktop or plugin.
+The [private installation record](docs/PRIVATE-INSTALL-2026-10-21.md) tracks the
+authorized Mac/Windows update, real Office outcomes and remaining qualification
+limits separately from the earlier source checkpoint.
 
 ## Historical installed observation — October 16
 

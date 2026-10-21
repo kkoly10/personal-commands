@@ -1,8 +1,12 @@
 # Private parity closure — executed engineering checkpoint
 
-Status: **IN_PROGRESS. Full parity is not accepted.** This continuation changes
-source and owned QA fixtures. It has not changed installed agents, the hosted
+Status: **IN_PROGRESS. Full parity is not accepted.** This initial checkpoint changed
+source and owned QA fixtures. At that checkpoint it had not changed installed agents, the hosted
 relay, plugin metadata, permissions or the public installer. No main merge.
+
+The owner's subsequent authorized installation and additional real-application
+corrections are recorded in [the private installation report](PRIVATE-INSTALL-2026-10-21.md).
+The counts below are retained historical evidence, not the final installed suite.
 
 ## Source and preservation
 

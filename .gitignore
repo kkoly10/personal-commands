@@ -9,3 +9,6 @@ agent/node_modules/
 cloud/connection/node_modules/
 .vercel
 .env*
+# Python document-codec bytecode is local runtime output.
+__pycache__/
+*.pyc
