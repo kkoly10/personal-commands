@@ -20,3 +20,6 @@ test('CAP-13 mutating broad executors and overwrite operations carry truthful ri
  const r=await runtime(t);for(const name of ['filesystem.write','filesystem.copy','archive.compress_zip','archive.extract_zip','process.exec'])assert.equal(r.registry.get(name).meta.annotations.destructiveHint,true,name);
  assert.equal(r.registry.get('process.exec').meta.annotations.openWorldHint,true);
 });
+test('CAP-03 Mac browser schemas declare the actual accepted native application names',async t=>{
+ const r=await runtime(t,{platform:'darwin'});for(const name of ['browser.front_url','browser.front_title','browser.list_tabs','browser.navigate','browser.switch_tab'])assert.deepEqual(r.registry.get(name).inputSchema.properties.browser.enum,['Safari','Google Chrome','Chromium','Brave Browser','Microsoft Edge'],name);
+});

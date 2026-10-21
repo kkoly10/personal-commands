@@ -1,5 +1,6 @@
 // Tool selection metadata and effective feature readiness share the registry.
 // Readiness is not a replacement for argument/policy checks or an OS probe.
+import {SUPPORTED_MAC_BROWSERS} from './tools/browser.mjs';
 const flags={process:['enableProcessExecution'],shell:['enableHostShell'],terminal_app:['enableTerminalApp','enableHostShell'],screen:['enableScreenCapture'],ui:['enableUiAutomation'],clipboard:['enableClipboard'],browser:['enableBrowserControl'],facetime:['enableFaceTime'],download:['enableDownloads'],app_manage:['enableAppManagement'],credential:['enableCredentialBroker'],mail:['enableMailAutomation'],messages:['enableUiAutomation'],applescript:['enableAppleScript']};
 export function policyReadiness(config,meta,availability={supported:true}){
  const base={argumentChecksRequired:true,backend:'NOT_PROBED',policyMode:config.mode};
@@ -19,6 +20,7 @@ export function policyReadiness(config,meta,availability={supported:true}){
 
 export function refineDescriptor(descriptor,config){
  const d=descriptor;
+ if((config.platform??process.platform)==='darwin'&&d.name.startsWith('browser.')&&d.inputSchema.properties?.browser)d.inputSchema={...d.inputSchema,properties:{...d.inputSchema.properties,browser:{...d.inputSchema.properties.browser,enum:[...SUPPORTED_MAC_BROWSERS],description:'Exact native application name; for example Google Chrome, not chrome.'}}};
  if(d.name==='mail.compose_draft'){d.meta.idempotencyStoreResult=true;d.description+=' Returns nativeDraftId and exact payload readback when available. Use mail.draft_status to reconcile that handle; created alone is an application acknowledgment, not verified account persistence or delivery.';}
  if(['process.read','terminal.read'].includes(d.name)){d.inputSchema={...d.inputSchema,properties:{...d.inputSchema.properties,stream:{type:'string',enum:['stdout','stderr']},byteOffset:{type:'integer',minimum:0},byteLength:{type:'integer',minimum:1,maximum:262144},expectedSha256:{type:'string',pattern:'^[a-f0-9]{64}$'}}};d.description+=' Use stream=stdout or stderr with nextByteOffset and expectedSha256 for the original bounded stream capture, including long lines dropped from the line buffer. Inspect captureTruncated; never rerun a mutating command just to recover its output. Captures expire after at most one hour of session retention and are not recovered after restart.';}
  if(d.name==='shell.exec')d.description=`Run a command in ${config.platform==='win32'?'Windows PowerShell':'zsh on macOS'} and return exit status plus bounded output. Requires Full mode and ENABLE_HOST_SHELL=true. Check timedOut, exitCode, outputComplete and continuation before claiming completion.`;

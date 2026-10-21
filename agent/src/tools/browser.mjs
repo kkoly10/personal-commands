@@ -6,7 +6,8 @@ import { AgentError } from '../errors.mjs';
 import {nativeUI} from '../native-ui.mjs';
 
 const HUMAN_VERIFICATION = /\b(hcaptcha|recaptcha|captcha|turnstile|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|i\s*['’]?m\s+not\s+a\s+robot|human\s+verification|checking\s+your\s+browser)\b/i;
-const SUPPORTED = ['Safari', 'Google Chrome', 'Chromium', 'Brave Browser', 'Microsoft Edge'];
+export const SUPPORTED_MAC_BROWSERS=Object.freeze(['Safari', 'Google Chrome', 'Chromium', 'Brave Browser', 'Microsoft Edge']);
+const SUPPORTED=SUPPORTED_MAC_BROWSERS;
 
 async function execFile(executable,args,{timeoutMs=12000}={}){
   try{

@@ -3835,7 +3835,15 @@
       "type": "object",
       "properties": {
         "browser": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "Safari",
+            "Google Chrome",
+            "Chromium",
+            "Brave Browser",
+            "Microsoft Edge"
+          ],
+          "description": "Exact native application name; for example Google Chrome, not chrome."
         }
       },
       "additionalProperties": false
@@ -3855,7 +3863,15 @@
       "type": "object",
       "properties": {
         "browser": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "Safari",
+            "Google Chrome",
+            "Chromium",
+            "Brave Browser",
+            "Microsoft Edge"
+          ],
+          "description": "Exact native application name; for example Google Chrome, not chrome."
         }
       },
       "additionalProperties": false
@@ -3875,7 +3891,15 @@
       "type": "object",
       "properties": {
         "browser": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "Safari",
+            "Google Chrome",
+            "Chromium",
+            "Brave Browser",
+            "Microsoft Edge"
+          ],
+          "description": "Exact native application name; for example Google Chrome, not chrome."
         },
         "limit": {
           "type": "integer",
@@ -3909,7 +3933,15 @@
       "type": "object",
       "properties": {
         "browser": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "Safari",
+            "Google Chrome",
+            "Chromium",
+            "Brave Browser",
+            "Microsoft Edge"
+          ],
+          "description": "Exact native application name; for example Google Chrome, not chrome."
         },
         "url": {
           "type": "string",
@@ -3957,7 +3989,15 @@
       "type": "object",
       "properties": {
         "browser": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "Safari",
+            "Google Chrome",
+            "Chromium",
+            "Brave Browser",
+            "Microsoft Edge"
+          ],
+          "description": "Exact native application name; for example Google Chrome, not chrome."
         },
         "windowIndex": {
           "type": "integer",
@@ -4003,7 +4043,15 @@
       "type": "object",
       "properties": {
         "browser": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "Safari",
+            "Google Chrome",
+            "Chromium",
+            "Brave Browser",
+            "Microsoft Edge"
+          ],
+          "description": "Exact native application name; for example Google Chrome, not chrome."
         },
         "maxElements": {
           "type": "integer",
