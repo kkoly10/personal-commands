@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
+  "date": "2026-10-21",
+  "baseline": "62d034c6ff7be775e804d70f4ddfedca7af1c26d",
+  "sourceCommit": "fe408701016cfae53098571d886709b4716eafdb",
+  "branch": "research/commercial-foundation-20261019",
+  "installed": {
+    "mac": {
+      "sourceCommit": "fe408701016cfae53098571d886709b4716eafdb",
+      "mode": "full",
+      "stop": false,
+      "localReleaseManifestVerified": true,
+      "runtimeProvenance": "unrecorded",
+      "publisherAuthenticated": false,
+      "actualControlUI": "Full Control is enabled; Running; Resume disabled; Stop/Resume not clicked"
+    },
+    "windows": {
+      "sourceCommit": "fe408701016cfae53098571d886709b4716eafdb",
+      "mode": "full",
+      "stop": false,
+      "sourceAndPreservedNativeVerified": true,
+      "nativeFiles": 23,
+      "sourceFiles": 220,
+      "publisherAuthenticated": false,
+      "workerCount": 1,
+      "disposableUpdaterTasks": 0
+    }
+  },
+  "cloud": {
+    "sourceCommit": "81f117e56e861c18d2b7573f2567d3c8dd4497fb",
+    "deploymentId": "dpl_EyR2yaFSLmZKitb4G96R7voZD1ZB",
+    "catalogTools": 139,
+    "readyHttp": 200,
+    "database": "available",
+    "laterChangesCloudDiffEmpty": true
+  },
+  "plugin": {
+    "private": true,
+    "registeredPackage": "1.0.6",
+    "packageSha256": "9220e72703b959ff4f60ad5801a93a204a866cb71c7569406542790458449879",
+    "appBindingAndPermissionsPreserved": true,
+    "providerNormalizedSkillsPath": true,
+    "logoDisplayFixed": false,
+    "freshChatGptUrl": "https://chatgpt.com/c/6ad93413-42dc-83ea-9d4e-1f6486c070bf",
+    "freshHostExactFixtureRead": true,
+    "sixBindingsReportedPresent": true,
+    "notAllSixRuntimeExecuted": true
+  },
+  "tests": {
+    "mac": {
+      "total": 706,
+      "passed": 683,
+      "failed": 0,
+      "skipped": 23,
+      "cancelled": 0,
+      "log": "candidate-final-progress-mac-full-suite.tap"
+    },
+    "windows": {
+      "total": 706,
+      "passed": 634,
+      "failed": 0,
+      "skipped": 72,
+      "cancelled": 0,
+      "log": "windows-retained-fe40870/windows-full-final-progress.tap"
+    },
+    "cloud": {
+      "total": 72,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 9,
+      "hostedDatabaseMutations": false
+    },
+    "syntax": {
+      "modules": 325,
+      "dependenciesExactlyPinned": true
+    },
+    "roadmap": {
+      "workstreams": 61,
+      "gates": 8,
+      "fragments": 1169
+    },
+    "rollback": {
+      "actualMcpStages": 5,
+      "independentObserver": true,
+      "exactlyOneAppend": true,
+      "fullControlBytesPreserved": true,
+      "syntheticStopBytesPreserved": true,
+      "ownedFixtureRemoved": true
+    }
+  },
+  "outcomes": {
+    "scopedMail": "Account configuration discovery and exact unsent native draft readback/removal; no real mail sent. Incoming owned native search/read positive fixture remains unqualified.",
+    "files": "Installed Unicode copy/move/archive/extract and declared final-state task reobservation verified on owned resources.",
+    "process": "84,000 original Unicode bytes independently reconstructed on both devices at d265; same code retained at final fe40870. Tamper/expiry fault checks are source regressions; protected installed-module fault harness was refused, not bypassed.",
+    "documents": "Mac LibreOffice DOCX/XLSX/PDF generation and independent reopen; Windows Microsoft Excel editable formula/chart workbook and PDF generation, native read-only reopen with 27 and 18.5 and unchanged SHA. Current retained artifacts hash-verified.",
+    "browser": "Actual exact-ID owned Mac Chrome navigation plus independent HTTP observation; owned tab/server removed. Windows native Chrome navigation/recovery passed in full suite.",
+    "download": {
+      "bothDevices": "Final installed gzip transfer independently matched frozen saved bytes/hash; header length separately labeled",
+      "bytes": 156926,
+      "declaredEncodedBytes": 24938,
+      "sha256": "4573185d56580da2b890ba34a85a409257640f1c5632eade4300137266194d18"
+    },
+    "cloudBoundaries": "Oversized arguments refused before effect; oversized read-only task result diagnosed as completed_result_unavailable and original task history reconciled without effect replay."
+  },
+  "cleanup": {
+    "macOwnedFilesIndependentlyVerified": 39,
+    "macOwnedEntriesVerified": 41,
+    "macFixtureRemoved": true,
+    "windowsRetainedPayloadFilesVerified": 441,
+    "windowsExecutedSourceFilesBoundToGit": 788,
+    "windowsArchiveSha256": "1607dbc5c913817ad6e3848a428807a0e2a4da900e52b718e030dc4d3f5582b3",
+    "windowsSourceAndTransferChunksRemoved": true,
+    "installedDependenciesPreserved": true,
+    "originalAuditChecksumEntriesUnchanged": 22,
+    "separateResearchWorktreeUnchanged": "9cb27c65fbee79b90d384b6c1e13b4f802befa18"
+  },
+  "qualification": {
+    "allToolsQualified": false,
+    "allFiftyQualified": false,
+    "originalFiftyMapUnchanged": true,
+    "tenOfTen": false,
+    "mainMerged": false,
+    "publicRelease": false,
+    "permissionsChanged": false,
+    "realExternalMessagesSent": false,
+    "nativeSourceChanged": false,
+    "newNativeCompilationClaimed": false
+  },
+  "openGaps": [
+    "Incoming owned native Mail positive fixture; Windows account adapters",
+    "New/general pivot tables, OCR, PPTX, arbitrary document editing, Mac native Microsoft Office and broad layout qualification",
+    "Broader native AX identities, Safari stable tab identity and provider-specific target readiness",
+    "Physical G2, lid/sleep/cellular/wake recovery and long-duration soak",
+    "Fresh clean-machine installs, public signing/authenticated distribution and broader commercial acceptance",
+    "Platform logo display and exact original upstream OpenAI safety-rejection rule remain unresolved"
+  ],
+  "evidenceRoot": "~/Documents/PC-Capability-Repairs-20261021",
+  "report": "docs/CAPABILITY-REPAIRS-2026-10-21.md"
+}

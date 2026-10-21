@@ -3959,7 +3959,7 @@
     }
   },
   "capabilityContractRepair20261021": {
-    "status": "SOURCE_CANDIDATE_ACCEPTANCE_IN_PROGRESS",
+    "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
     "baseline": "62d034c6ff7be775e804d70f4ddfedca7af1c26d",
     "scope": "SCOPE-029",
     "auditEvidence": "~/Documents/PC-Capability-Audit-20261021",
@@ -3967,6 +3967,11 @@
     "publicRelease": false,
     "allToolsQualified": false,
     "allFiftyQualified": false,
-    "permissionsChanged": false
+    "permissionsChanged": false,
+    "sourceCommit": "fe408701016cfae53098571d886709b4716eafdb",
+    "installedMacSource": "fe408701016cfae53098571d886709b4716eafdb",
+    "installedWindowsSource": "fe408701016cfae53098571d886709b4716eafdb",
+    "evidence": "docs/evidence/2026-10-21/capability-repairs-installed.json",
+    "openQualification": "Incoming native Mail; wider Office/AX profiles; physical G2 and soak; public signing/fresh machines; platform logo/upstream rejection rule"
   }
 }

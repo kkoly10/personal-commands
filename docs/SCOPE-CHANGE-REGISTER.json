@@ -522,8 +522,9 @@
         "FS-8"
       ],
       "displaces": [],
-      "status": "SOURCE_CANDIDATE_ACCEPTANCE_IN_PROGRESS",
-      "acceptance": "Retain red cases; fix source; rerun full cross-platform and cloud checks; qualify actual installed owned outcomes, catalog propagation and rollback. Physical G2, vendor restrictions and all-fifty research coverage remain separate."
+      "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
+      "acceptance": "Retain red cases; fix source; rerun full cross-platform and cloud checks; qualify actual installed owned outcomes, catalog propagation and rollback. Physical G2, vendor restrictions and all-fifty research coverage remain separate.",
+      "evidence": "docs/evidence/2026-10-21/capability-repairs-installed.json"
     }
   ]
 }
