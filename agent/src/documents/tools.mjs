@@ -8,7 +8,6 @@ import {authorize} from '../policy.mjs';
 import {AgentError} from '../errors.mjs';
 import {jsonStable} from '../utils.mjs';
 import {officeSpec} from './spec.mjs';
-import {createRequire} from 'node:module';
 
 const fail=(code,message=code)=>{throw new AgentError(message,code);};
 // Existing utils.sha256 serializes nonstrings. Source/codec bindings require
@@ -27,10 +26,11 @@ export const documentGenerateSchema={type:'object',required:['outputDirectory','
 export const documentVerifySchema={type:'object',required:['operationKey'],properties:{operationKey:{type:'string',minLength:8,maxLength:128}},additionalProperties:false};
 
 export function createDocumentTools(config,manager,{workerFault='none'}={}){
- const options={python:config.documentBackends?.python??'python3',soffice:config.documentBackends?.soffice??'soffice',workspace:config.documentBackends?.workspace??path.resolve(fileURLToPath(new URL('../../',import.meta.url))),node:config.documentBackends?.node??process.execPath};
+ const options={python:config.documentBackends?.python??'python3',soffice:config.documentBackends?.soffice??'soffice',rendererKind:config.documentBackends?.rendererKind??'libreoffice',workspace:config.documentBackends?.workspace??path.resolve(fileURLToPath(new URL('../../',import.meta.url))),node:config.documentBackends?.node??process.execPath};
  const stateRoot=path.join(config.stateDir,'documents');
  async function privateDir(dir){await fs.mkdir(dir,{recursive:true,mode:0o700});if((await fs.lstat(dir)).isSymbolicLink()||await fs.realpath(dir)!==dir)fail('DOCUMENT_STATE_SCOPE');}
  async function processResult(executable,args,context,{frame='PC_DOCUMENT_RESULT:',timeoutMs=60000,readOnly=false}={}){
+  if(config.documentBackends?.configurationError)fail(config.documentBackends.configurationError);
   await authorize(context.effectiveConfig??config,{capability:'process',rawProcess:true,sideEffect:!readOnly,toolName:'process.exec'},{executable,args},context);
   const r=await manager.exec({executable,args,cwd:stateRoot,env:{PYTHONDONTWRITEBYTECODE:'1'},timeoutMs,...context});
   const frames=r.lines.filter(x=>x.kind==='stdout'&&x.text.startsWith(frame)).map(x=>x.text.slice(frame.length));
@@ -49,10 +49,12 @@ export function createDocumentTools(config,manager,{workerFault='none'}={}){
  const ownerJob=(key,context)=>path.join(stateRoot,sha256((context.ownerClientId??'legacy-mcp')+'\0'+key));
  async function observation(job,context){
   const raw=await regular(path.join(job,'command.json')),command=JSON.parse(raw),digest=sha256(raw);
-  if(!await absent(path.join(job,'confirmed.json'))){const confirmed=JSON.parse(await regular(path.join(job,'confirmed.json')));if(confirmed.commandSha256!==digest)fail('DOCUMENT_OPERATION_CONFLICT');}
+  let confirmed;
+  if(!await absent(path.join(job,'confirmed.json'))){confirmed=JSON.parse(await regular(path.join(job,'confirmed.json')));if(confirmed.commandSha256!==digest)fail('DOCUMENT_OPERATION_CONFLICT');}
   await assertAllowedPath(command.outputRoot,config,{mustExist:true});
   const actual=await processResult(options.python,[script('codecs/office-codec.py'),'observe',path.join(job,'command.json'),digest],context,{frame:'',readOnly:true});
   if(actual.state==='published'){
+   if(confirmed&&jsonStable(confirmed.artifact)!==jsonStable(actual.artifact))fail('DOCUMENT_TARGET_CHANGED');
    // A readback of a committed manifest is durable knowledge even when the
    // publishing worker died before its ACK. Never forget it and recreate lost files.
    await immutable(path.join(job,'confirmed.json'),Buffer.from(JSON.stringify({commandSha256:digest,artifact:actual.artifact})));
@@ -69,10 +71,11 @@ export function createDocumentTools(config,manager,{workerFault='none'}={}){
     const installed=await processResult(options.python,['-c',probe],context,{readOnly:true});
     const candidates=path.isAbsolute(options.soffice)?[options.soffice]:(process.env.PATH??'').split(path.delimiter).map(p=>path.join(p,options.soffice));
     const rendererFileFound=(await Promise.all(candidates.map(p=>fs.stat(p).then(s=>s.isFile(),()=>false)))).some(Boolean);
-    let spreadsheetCodecFound=false;try{createRequire(path.join(options.workspace,'loader.mjs')).resolve('@oai/artifact-tool');spreadsheetCodecFound=true;}catch{}
-    return {available:true,...installed,profiles:{read:true,pdf_form:true,word:rendererFileFound,word_edit:rendererFileFound,workbook:rendererFileFound&&spreadsheetCodecFound,workbook_refresh:rendererFileFound},rendererFileFound,spreadsheetCodecFound,nativeMicrosoftQualified:false};
+    const workbookRendererFound=options.rendererKind==='microsoft'?process.platform==='win32'&&await fs.stat(path.join(path.dirname(options.soffice),'EXCEL.EXE')).then(s=>s.isFile(),()=>false):rendererFileFound;
+    const spreadsheetCodecFound=Boolean(installed.dependencies.openpyxl);
+    return {available:true,...installed,profiles:{read:true,pdf_form:true,word:rendererFileFound,word_edit:rendererFileFound,workbook:workbookRendererFound&&spreadsheetCodecFound,workbook_refresh:workbookRendererFound},rendererKind:options.rendererKind,rendererFileFound,spreadsheetCodecFound,nativeMicrosoftQualified:false};
    }
-   catch(e){return {available:false,reasonCode:e.code??'DOCUMENT_BACKEND_UNAVAILABLE',requires:['Python with python-docx, openpyxl, pypdf, pdfplumber, lxml','headless renderer for Word/workbook PDF export','artifact spreadsheet codec for new workbooks'],nativeMicrosoftQualified:false};}
+   catch(e){return {available:false,reasonCode:e.code??'DOCUMENT_BACKEND_UNAVAILABLE',requires:['Python with python-docx, openpyxl, pypdf, pdfplumber, lxml','qualified renderer for Word/workbook calculation and PDF export'],nativeMicrosoftQualified:false};}
   },
   async read(args,context={}){
    const source=await capture(args.path),format=path.extname(source.path).slice(1).toLowerCase();if(!['docx','xlsx','pdf'].includes(format))fail('DOCUMENT_FORMAT_UNSUPPORTED');

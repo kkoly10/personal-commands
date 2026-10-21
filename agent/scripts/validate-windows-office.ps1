@@ -74,7 +74,7 @@ try {
  $doc.Paragraphs.Item(1).Range.Font.Bold=-1;$doc.Paragraphs.Item(1).Range.Font.Size=20
  $range=$doc.Range(($doc.Content.End-1),($doc.Content.End-1));$table=$doc.Tables.Add($range,3,2)
  $table.Cell(1,1).Range.Text='Service';$table.Cell(1,2).Range.Text='Slots';$table.Cell(2,1).Range.Text='Collection';$table.Cell(2,2).Range.Text='7';$table.Cell(3,1).Range.Text='Delivery';$table.Cell(3,2).Range.Text='9'
- $docx=Join-Path $output 'delivery-plan.docx';$pdf=Join-Path $output 'delivery-plan.pdf';$doc.SaveAs2($docx,16);Write-Output 'PC_OFFICE_STAGE:word_docx_saved' | Out-Host;$doc.ExportAsFixedFormat($pdf,17);Write-Output 'PC_OFFICE_STAGE:word_pdf_exported' | Out-Host
+ [string]$docx=Join-Path $output 'delivery-plan.docx';[string]$pdf=Join-Path $output 'delivery-plan.pdf';[int]$docxFormat=16;$doc.SaveAs2([ref]$docx,[ref]$docxFormat);Write-Output 'PC_OFFICE_STAGE:word_docx_saved' | Out-Host;$doc.ExportAsFixedFormat($pdf,17);Write-Output 'PC_OFFICE_STAGE:word_pdf_exported' | Out-Host
  $doc.Close(0);[void][Runtime.InteropServices.Marshal]::ReleaseComObject($doc);$doc=$null
  $doc=$app.Documents.Open($docx,$false,$true);$text=[string]$doc.Content.Text
  if(-not $text.Contains($title) -or -not $text.Contains('Collection') -or $doc.Tables.Count -ne 1){throw 'NATIVE_WORD_REOPEN'}

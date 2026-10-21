@@ -2,9 +2,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
-import {createRequire} from 'node:module';
-import {pathToFileURL,fileURLToPath} from 'node:url';
+import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {renderDocument} from './render.mjs';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const [file,expected,settings,fault='none']=process.argv.slice(2),raw=await fs.readFile(file);
 if(hash(raw)!==expected)throw Error('OFFICE_INPUT_CHANGED');
@@ -38,31 +38,16 @@ const readyPath=job+'/ready.json';let ready;
 if(!(await absent(readyPath))){ready=JSON.parse(await regular(readyPath));if(ready.commandSha256!==expected||ready.directory!==path.basename(ready.directory))throw Error('OFFICE_READY_BINDING');}
 else{
  const attempt=path.join(job,'attempt-'+randomUUID());await fs.mkdir(attempt,{mode:0o700});const s=c.spec;
- if(s.kind==='workbook'){
-  const require=createRequire(path.join(options.workspace,'loader.mjs')),{Workbook,SpreadsheetFile}=await import(pathToFileURL(require.resolve('@oai/artifact-tool')).href);
-  const wb=Workbook.create();for(const sheet of s.sheets)wb.worksheets.add(sheet.name);
-  for(const sheet of s.sheets){
-   const target=wb.worksheets.getItem(sheet.name);target.showGridLines=false;target.getRange(sheet.preview).format.font={name:'Helvetica Neue',size:11,color:'#172B4D'};target.getRange(sheet.preview).format.rowHeight=24;
-   for(const cell of sheet.cells){const range=target.getRange(cell.address);if('formula'in cell)range.formulas=[[cell.formula]];else range.values=[[typeof cell.value==='string'&&cell.value.startsWith('=')?"'"+cell.value:cell.value]];if(cell.format)range.setNumberFormat(cell.format);}
-   for(const [i,width]of sheet.widths.entries())target.getRangeByIndexes(0,i,Math.min(5000,Number(sheet.preview.match(/[0-9]+$/)[0])),1).format.columnWidth=width;
-   if(sheet.chart){const chart=target.charts.add('bar',target.getRange(sheet.chart.range));chart.title=sheet.chart.title;chart.setPosition(...sheet.chart.position);chart.titleTextStyle.typeface='Helvetica Neue';}
-  }
-  wb.recalculate();await (await SpreadsheetFile.exportXlsx(wb)).save(attempt+'/workbook.xlsx');
-  for(const [i,sheet]of s.sheets.entries()){const preview=await wb.render({sheetName:sheet.name,range:sheet.preview,scale:1,format:'png'});await fs.writeFile(attempt+'/sheet-'+i+'.png',new Uint8Array(await preview.arrayBuffer()),{flag:'wx'});}
-  run(options.python,[codec,'prepare-xlsx',file,expected,attempt]);
- }else run(options.python,[codec,s.kind,file,expected,attempt]);
- if(s.kind==='workbook_refresh'){
+ run(options.python,[codec,s.kind,file,expected,attempt]);
+ if(s.kind==='workbook_refresh'||s.kind==='workbook'){
   const destination=attempt+'/recalculated';await fs.mkdir(destination);
-  const r=spawnSync(options.soffice,['-env:UserInstallation='+pathToFileURL(attempt+'/refresh-profile').href,'--headless','--convert-to','xlsx:Calc MS Excel 2007 XML','--outdir',destination,attempt+'/workbook.xlsx'],{encoding:'utf8',timeout:22000,maxBuffer:1024*1024});
-  await fs.writeFile(attempt+'/refresh.json',JSON.stringify({exit:r.status,stdout:r.stdout,stderr:r.stderr}));if(r.status!==0)throw Error('OFFICE_REFRESH_FAILED');
-  await fs.rename(destination+'/workbook.xlsx',attempt+'/workbook.xlsx');run(options.python,[codec,'validate-refresh',file,expected,attempt]);run(options.python,[codec,'refresh-render',file,expected,attempt]);
+  await renderDocument(options,{input:attempt+'/workbook.xlsx',output:destination+'/workbook.xlsx',action:'recalculate',attempt});
+  await fs.rename(destination+'/workbook.xlsx',attempt+'/workbook.xlsx');if(s.kind==='workbook_refresh'){run(options.python,[codec,'validate-refresh',file,expected,attempt]);run(options.python,[codec,'refresh-render',file,expected,attempt]);}else run(options.python,[codec,'normalize-literals',file,expected,attempt]);
  }
  if(s.kind!=='pdf_form'){
   if(fault==='render-failure')throw Error('OFFICE_RENDER_FAILED');
-  const input=attempt+'/'+(s.kind.startsWith('word')?'report.docx':s.kind==='workbook_refresh'?'pdf-input/workbook.xlsx':'workbook.xlsx'),fontconf=attempt+'/fonts.conf';
-  await fs.writeFile(fontconf,'<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><dir>/System/Library/Fonts</dir><dir>/System/Library/Fonts/Supplemental</dir><cachedir>'+attempt+'/font-cache</cachedir></fontconfig>');
-  const r=spawnSync(options.soffice,['-env:UserInstallation='+pathToFileURL(attempt+'/lo-profile').href,'--headless','--convert-to','pdf','--outdir',attempt,input],{encoding:'utf8',timeout:22000,maxBuffer:1024*1024,env:{...process.env,FONTCONFIG_FILE:fontconf}});
-  await fs.writeFile(attempt+'/render.json',JSON.stringify({inputSha256:hash(await regular(input)),exit:r.status,stdout:r.stdout,stderr:r.stderr}));if(r.status!==0)throw Error('OFFICE_RENDER_FAILED');
+  const input=attempt+'/'+(s.kind.startsWith('word')?'report.docx':s.kind==='workbook_refresh'?'pdf-input/workbook.xlsx':'workbook.xlsx');
+  await renderDocument(options,{input,output:attempt+'/'+(s.kind.startsWith('word')?'report.pdf':'workbook.pdf'),action:'pdf',attempt});
  }
  run(options.python,[codec,'validate',file,expected,attempt]);
  const names={workbook:['workbook.xlsx','workbook.pdf'],workbook_refresh:['workbook.xlsx','workbook.pdf'],word:['report.docx','report.pdf'],word_edit:['report.docx','report.pdf'],pdf_form:['form.pdf']}[s.kind],files=[];

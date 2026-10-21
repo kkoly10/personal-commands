@@ -9,6 +9,7 @@ import {readLocalControl,controlFile} from './authorization/local-consent.mjs';
 import {fileURLToPath} from 'node:url';
 import {readReleaseInfo} from './installation/release-info.mjs';
 import {readRuntimeProvenance} from './installation/runtime-provenance.mjs';
+import {documentBackends} from './documents/backends.mjs';
 
 async function resolveRoot(raw, { create = false } = {}) {
   const resolved = path.resolve(expandHome(raw));
@@ -81,7 +82,7 @@ export async function loadConfig() {
     platform: process.platform,
     arch: process.arch,
     accessScope,
-    documentBackends:{python:process.env.PC_DOCUMENT_PYTHON??'python3',soffice:process.env.PC_DOCUMENT_RENDERER??'soffice',workspace:process.env.PC_DOCUMENT_MODULE_ROOT??agentRoot,node:process.execPath},
+    documentBackends:await documentBackends(stateDir,agentRoot),
     mode:selectedMode,
     policyProfile:activePolicyProfile,
     authorizationPolicyEnforced:selectedFull || (!explicitlyRestricted && boolValue(process.env.ENFORCE_AUTHORIZATION_PROFILE,false)),

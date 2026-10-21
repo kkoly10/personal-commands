@@ -7,7 +7,7 @@ import xml.etree.ElementTree as E
 import pdfplumber
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
-from openpyxl import load_workbook
+from openpyxl import load_workbook, Workbook
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ContentStream, NameObject
 from office_preservation import make_word_edit,validate_word_edit
@@ -103,6 +103,62 @@ def prepare_xlsx(c,root):
             z.writestr(name,data)
     p.write_bytes(out.getvalue())
 
+def make_workbook(c,root):
+    # Write OOXML with a distributable codec. A real spreadsheet application
+    # calculates formulas afterwards; openpyxl does not evaluate formulas.
+    from openpyxl.styles import Font, Alignment
+    from openpyxl.utils.cell import get_column_letter,range_boundaries
+    from openpyxl.chart import BarChart,Reference
+    from openpyxl.drawing.spreadsheet_drawing import TwoCellAnchor,AnchorMarker
+    w=Workbook();w.remove(w.active)
+    for spec in c['spec']['sheets']:
+        s=w.create_sheet(spec['name']);s.sheet_view.showGridLines=False
+        for entry in spec['cells']:
+            cell=s[entry['address']]
+            if 'formula' in entry:cell.value=entry['formula']
+            else:
+                cell.value=entry['value']
+                if isinstance(entry['value'],str):cell.data_type='s'
+            cell.font=Font(name='Arial',size=11,color='172B4D')
+            cell.alignment=Alignment(vertical='center')
+            if entry.get('format'):cell.number_format=entry['format']
+        for i,width in enumerate(spec['widths'],1):s.column_dimensions[get_column_letter(i)].width=width
+        a,b,x,y=range_boundaries(spec['preview'])
+        require((x-a+1)*(y-b+1)<=100000,'XLSX_PREVIEW_TOO_LARGE')
+        for row in range(b,y+1):s.row_dimensions[row].height=24
+        s.print_area=spec['preview'];s.page_setup.orientation='landscape';s.page_setup.paperSize='1'
+        s.page_setup.fitToWidth=1;s.page_setup.fitToHeight=0;s.sheet_properties.pageSetUpPr.fitToPage=True
+        if spec.get('chart'):
+            chart_spec=spec['chart'];ca,cb,cx,cy=range_boundaries(chart_spec['range'])
+            require(cx>ca and cy>cb,'XLSX_CHART_RANGE')
+            chart=BarChart();chart.title=chart_spec['title']
+            chart.add_data(Reference(s,min_col=ca+1,max_col=cx,min_row=cb,max_row=cy),titles_from_data=True)
+            chart.set_categories(Reference(s,min_col=ca,min_row=cb+1,max_row=cy))
+            start,end=[range_boundaries(p+':'+p)[:2] for p in chart_spec['position']]
+            require(end[0]>start[0] and end[1]>start[1],'XLSX_CHART_POSITION')
+            chart.anchor=TwoCellAnchor(_from=AnchorMarker(col=start[0]-1,row=start[1]-1),to=AnchorMarker(col=end[0]-1,row=end[1]-1))
+            s.add_chart(chart)
+    w.save(root/'workbook.xlsx');w.close()
+
+def normalize_literals(c,root):
+    # Calc serializes literal boolean cells as =FALSE()/=TRUE(). Restore their
+    # literal OOXML type only after checking the actual recalculated value.
+    # Patch the package directly so formula caches/charts are not lost by save.
+    p=root/'workbook.xlsx';raw=regular(p);z=zipfile.ZipFile(io.BytesIO(raw));parts=xlsx_refresh.sheet_parts(z);changed={}
+    formulas=load_workbook(io.BytesIO(raw),data_only=False);values=load_workbook(io.BytesIO(raw),data_only=True)
+    for spec in c['spec']['sheets']:
+        for cell in spec['cells']:
+            if type(cell.get('value')) is not bool:continue
+            name=spec['name'];a=formulas[name][cell['address']];v=values[name][cell['address']]
+            require(type(v.value) is bool and v.value is cell['value'],'XLSX_BOOLEAN_VALUE_CHANGED')
+            if a.data_type=='f':
+                require(a.value==('=TRUE()' if cell['value'] else '=FALSE()'),'XLSX_BOOLEAN_FORMULA_CHANGED')
+                part=parts[name];tree=changed.setdefault(part,E.fromstring(z.read(part)))
+                node=next(n for n in tree.findall('.//{'+xlsx_refresh.N+'}c') if n.get('r')==cell['address'])
+                node.remove(node.find('{'+xlsx_refresh.N+'}f'));node.set('t','b')
+    formulas.close();values.close()
+    if changed:xlsx_refresh.write_parts(z,p,{n:E.tostring(t) for n,t in changed.items()})
+
 def validate(c,root):
     s=c['spec']
     if s['kind']=='workbook':
@@ -113,7 +169,7 @@ def validate(c,root):
                 actual=w[sheet['name']][cell['address']];cached=v[sheet['name']][cell['address']]
                 if 'formula' in cell:
                     require(actual.value==cell['formula'],'XLSX_FORMULA_CHANGED');require(cached.value is not None and cached.data_type!='e','XLSX_FORMULA_UNCALCULATED')
-                else:require(actual.value==cell['value'] or (cell['value']=='' and actual.value is None),'XLSX_VALUE_CHANGED')
+                else:require(xlsx_refresh.same(actual.value,cell['value']) or (cell['value']=='' and actual.value is None),'XLSX_VALUE_CHANGED')
         w.close();v.close()
     elif s['kind']=='workbook_refresh':xlsx_refresh.validate(c,root)
     elif s['kind']=='word_edit':validate_word_edit(c,root)
@@ -165,6 +221,8 @@ if __name__=='__main__':
     root=Path(sys.argv[4]);require(root.resolve().is_relative_to(Path(c['stageRoot'])),'OFFICE_STAGE_SCOPE')
     if mode=='word':make_word(c,root)
     elif mode=='word_edit':make_word_edit(c,root)
+    elif mode=='workbook':make_workbook(c,root)
+    elif mode=='normalize-literals':normalize_literals(c,root)
     elif mode=='workbook_refresh':xlsx_refresh.prepare(c,root)
     elif mode=='validate-refresh':xlsx_refresh.validate(c,root)
     elif mode=='refresh-render':xlsx_refresh.render_copy(c,root)
