@@ -1,9 +1,10 @@
+import {windowsHelper} from '../src/platform/windows.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
-import {tempConfig} from './helpers.mjs';
+import {tempConfig,directoryAlias} from './helpers.mjs';
 import {connectCompanion,readConnection,connectionStatus,createCloudCompanion} from '../src/companion/connection.mjs';
 
 const token='synthetic-device-token-'.repeat(3),principal=createHash('sha256').update('synthetic-owner').digest('hex');
@@ -19,7 +20,8 @@ test('one connection file pairs once, saves private credentials and reuses them 
  const request=async()=>{calls++;return {deviceId,token};};
  const options={file:f.file,stateDir:f.dir,platform:process.platform,tools:[],request};
  const first=await connectCompanion(options);assert.equal(first.deviceId,deviceId);assert(!JSON.stringify(first).includes(token));
- assert.equal((await readConnection(f.dir)).token,token);assert.equal((await fs.stat(path.join(f.dir,'device.json'))).mode&0o777,0o600);
+ assert.equal((await readConnection(f.dir)).token,token);if(process.platform!=='win32')assert.equal((await fs.stat(path.join(f.dir,'device.json'))).mode&0o777,0o600);
+ else assert(!String(await fs.readFile(path.join(f.dir,'cloud-connection.dpapi'),'utf8')).includes(token));
  assert.equal((await connectCompanion(options)).alreadyConnected,true);assert.equal(calls,1);assert.equal(await fs.readFile(f.file,'utf8'),JSON.stringify(f.invitation));
 });
 test('bad, expired, wrong-platform and non-TLS invitations never enroll or touch emergency stop',async t=>{
@@ -42,13 +44,15 @@ test('concurrent pairing has one enrollment and symlinked state is refused',asyn
  const f=await fixture(t);let effects=0;const request=async()=>{effects++;await new Promise(r=>setTimeout(r,50));return {deviceId:randomUUID(),token};};
  const results=await Promise.allSettled([1,2].map(()=>connectCompanion({file:f.file,stateDir:f.dir,platform:process.platform,tools:[],request})));
  assert.equal(effects,1);assert.equal(results.filter(r=>r.status==='fulfilled').length,1);
- const link=path.join(f.config.__root,'linked-state');await fs.symlink(f.dir,link);await assert.rejects(connectCompanion({file:f.file,stateDir:link,platform:process.platform,tools:[],request}));assert.equal(effects,1);
+ const link=path.join(f.config.__root,'linked-state');await directoryAlias(f.dir,link);await assert.rejects(connectCompanion({file:f.file,stateDir:link,platform:process.platform,tools:[],request}));assert.equal(effects,1);
 });
 test('enrollment never overwrites a connection concurrently saved by another existing entry point',async t=>{
  const f=await fixture(t),previous={url:f.invitation.url,deviceId:randomUUID(),token:'existing-synthetic-token-'.repeat(3)},bytes=JSON.stringify(previous);
- const request=async()=>{await fs.writeFile(path.join(f.dir,'device.json'),bytes,{mode:0o600,flag:'wx'});return {deviceId:randomUUID(),token};};
+ const storedFile=path.join(f.dir,process.platform==='win32'?'cloud-connection.dpapi':'device.json');
+ const storedBytes=process.platform==='win32'?await windowsHelper('secret',bytes,['-Action','protect']):bytes;
+ const request=async()=>{await fs.writeFile(storedFile,storedBytes,{mode:0o600,flag:'wx'});return {deviceId:randomUUID(),token};};
  await assert.rejects(connectCompanion({file:f.file,stateDir:f.dir,tools:[],request}),{code:'PAIRING_OUTCOME_UNKNOWN'});
- assert.equal(await fs.readFile(path.join(f.dir,'device.json'),'utf8'),bytes);
+ assert.equal(await fs.readFile(storedFile,'utf8'),storedBytes);assert.equal((await readConnection(f.dir)).deviceId,previous.deviceId);
 });
 test('packaged cloud execution reuses authenticated runtime, policy, stop and durable task outcomes',async t=>{
  const f=await fixture(t),connection={url:'https://fixture.example.test',deviceId:randomUUID(),token},file=path.join(f.config.__root,'result café.txt'),other={clientId:'hub-'+'b'.repeat(64)};

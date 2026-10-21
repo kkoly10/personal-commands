@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "ownerTask": "Close Mac/Windows parity gaps",
+  "installedDeclaredCommit": "03c2f9e63547144ad690688bff4df8f8f1ab4e6e",
+  "originalGitCommitAvailableLocally": false,
+  "preservedArchiveSha256": "dca1baefa05ff1d7670050db929a258a4feaa33beaef14b285f9efbe5b81f84b",
+  "preservedSourceFiles": 201,
+  "filesRecovered": [
+    {
+      "path": "scripts/device-control.ps1",
+      "preservedSha256": "02606dae9ca0e72005cb5c3fb939195a978663420dbaf1a25264e9ad30dfcb96"
+    },
+    {
+      "path": "scripts/install-windows-device.ps1",
+      "preservedSha256": "0deee3cf84e338b4000ba7bc79d78bf2f10c12366d76693d46d7e51ddf5f1691"
+    },
+    {
+      "path": "scripts/install-windows-runtime-overlay.ps1",
+      "preservedSha256": "c9e0def793a542ae60aade4511412e0cc69554fdebd673cb0fba24920b957ee0"
+    },
+    {
+      "path": "native/windows/device-lifecycle.ps1",
+      "preservedSha256": "27df08230a0cf20f14f9d563059f892091a5d1ce6b998921c40dc846cfab2079"
+    },
+    {
+      "path": "native/windows/launch-device.ps1",
+      "preservedSha256": "a048eeb2bbc19662a4840064ed765fcaf235eec751d338a70e56455fb4551f6e"
+    }
+  ],
+  "integrationCorrection": "Runtime overlay retains recovered recovery/disconnect behavior and writes verified diagnostic composition using the new source/native inventory.",
+  "liveInstalledFilesChanged": false
+}

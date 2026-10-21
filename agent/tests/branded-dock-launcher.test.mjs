@@ -1,3 +1,4 @@
+import {directoryAlias} from './helpers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -46,7 +47,8 @@ test('existing unrecognized app is never overwritten',async t=>{
 test('symlink to another app is never overwritten',async t=>{
   const f=await fixture(t);
   await fs.mkdir(f.applications,{recursive:true});
-  await fs.symlink('/Applications/Other.app',path.join(f.applications,'Personal Commands.app'));
+  const other=path.join(f.dir,'Other.app');await fs.mkdir(other);
+  await directoryAlias(other,path.join(f.applications,'Personal Commands.app'));
   await assert.rejects(installStableLauncher({...f,sourceRoot:f.source,verify:async()=>true}),
     e=>e.code==='LAUNCHER_APP_NAME_CONFLICT');
 });

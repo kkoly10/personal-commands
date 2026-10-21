@@ -20,7 +20,7 @@ export function pathIsWithin(candidate,root,platform=process.platform){
  const rel=p.relative(root,candidate);
  return rel===''||(rel!=='..'&&!rel.startsWith('..'+p.sep)&&!p.isAbsolute(rel));
 }
-const portable=new Set(['system.info','system.health','policy.status','audit.tail','download.start','download.status','download.list','download.cancel','download.verify','shell.exec','dev.http_probe']);
+const portable=new Set(['system.info','system.health','policy.status','audit.tail','download.start','download.status','download.list','download.cancel','download.verify','shell.exec','dev.http_probe','documents.status','documents.read','documents.generate','documents.verify']);
 export function capabilityAvailability(tool,platform=process.platform){
  if(platform==='darwin')return {supported:true,provider:'macos',verification:'EXISTING_MAC_IMPLEMENTATION'};
  const portableTool=portable.has(tool)||tool.startsWith('git.')||tool.startsWith('process.')||tool.startsWith('terminal.')&&tool!=='terminal.app_run'||tool.startsWith('filesystem.')&&tool!=='filesystem.trash';

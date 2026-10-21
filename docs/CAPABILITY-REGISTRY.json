@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-18",
+  "asOf": "2026-10-21",
   "source": "Source catalog includes saved deterministic routines. Installed acceptance and actual ChatGPT bindings are recorded separately; do not infer live availability from this list.",
   "mcpTools": [
     {
@@ -842,6 +842,34 @@
       "deployment": "INSTALLED_MAC_CALLABLE_THROUGH_DEVICES_CALL",
       "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
       "positiveCancellationEffect": "ISOLATED_NATIVE_EXPERIMENT_REGISTERED_TOOL_STALE_REFUSAL_VERIFIED"
+    },
+    {
+      "name": "documents.status",
+      "workstreams": [
+        "PERSONAL-05",
+        "QA-02"
+      ]
+    },
+    {
+      "name": "documents.read",
+      "workstreams": [
+        "PERSONAL-05",
+        "QA-02"
+      ]
+    },
+    {
+      "name": "documents.generate",
+      "workstreams": [
+        "PERSONAL-05",
+        "QA-02"
+      ]
+    },
+    {
+      "name": "documents.verify",
+      "workstreams": [
+        "PERSONAL-05",
+        "QA-02"
+      ]
     }
   ],
   "deterministicWorkflows": [

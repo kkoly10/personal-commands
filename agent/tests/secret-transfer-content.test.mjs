@@ -22,7 +22,7 @@ test('Git refuses a generated credential in an innocent filename before staging'
  await assert.rejects(agent.call('git.add',{cwd:repo,paths:['notes.txt'],operationId:'content-stage-negative-01'}),e=>e.code==='SENSITIVE_MATERIAL_DENIED');
  assert.equal(git(repo,'diff','--cached','--name-only'),'');
 });
-test('Mail rejects a credential attachment before creating a composer',async()=>{
+test('Mail rejects a credential attachment before creating a composer',{skip:process.platform==='win32'},async()=>{
  const config=await tempConfig(),file=path.join(config.__root,'.env.production');
  await fs.writeFile(file,'NON_SECRET_PLACEHOLDER=example\n');
  let composers=0;
@@ -83,7 +83,7 @@ test('renamed private keys, JSON credentials, recovery codes and UTF-16 credenti
  for(const body of ['API_KEY=replace-me','API_KEY=your_api_key_here','const apiKey = process.env.API_KEY;','password: "example_password_123"','ordinary README and source'])
   assert.doesNotThrow(()=>assertSafeTransferBytes(Buffer.from(body),{name:'.env.example'}));
 });
-test('Mail content/archive guard is before composer creation, while a safe attachment still works',async()=>{
+test('Mail content/archive guard is before composer creation, while a safe attachment still works',{skip:process.platform==='win32'},async()=>{
  const config=await tempConfig(),file=path.join(config.__root,'document.zip');
  const canary=Buffer.from('sk_test_'+randomBytes(24).toString('hex'));
  await fs.writeFile(file,zip('notes.txt',canary));let calls=0;
@@ -93,7 +93,7 @@ test('Mail content/archive guard is before composer creation, while a safe attac
  await fs.writeFile(file,zip('notes.txt',Buffer.from('safe portfolio notes')));
  assert.equal((await mail.composeDraft({to:['qa@example.invalid'],attachments:[file]})).attachmentCount,1);assert.equal(calls,1);
 });
-test('file scanner does not follow links or block on FIFOs',async()=>{
+test('file scanner does not follow links or block on FIFOs',{skip:process.platform==='win32'},async()=>{
  const config=await tempConfig(),file=path.join(config.__root,'source.txt'),link=path.join(config.__root,'alias.txt');
  await fs.writeFile(file,'safe');await fs.symlink(file,link);
  await assert.rejects(assertSafeTransferFile(link),e=>e.code==='SENSITIVE_INSPECTION_UNAVAILABLE');

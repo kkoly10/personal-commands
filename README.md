@@ -15,7 +15,14 @@ A personal-first computer service for **human control, optional AI clients and d
 - [Scope-change records](docs/SCOPE-CHANGE-REGISTER.json)
 - [Serial adversarial review](docs/SERIAL-ADVERSARIAL-REVIEW-PROTOCOL.md)
 
-## Current reality — October 16
+## Current private engineering — October 21
+
+The [parity closure plan](docs/PARITY-CLOSURE-PLAN-2026-10-21.md) and
+[execution report](docs/PARITY-CLOSURE-EXECUTION-2026-10-21.md) distinguish source
+checks, native application observations and installed capabilities. Public
+release remains deferred; source work does not update a desktop or plugin.
+
+## Historical installed observation — October 16
 
 Personal Commands Mac is installed, reachable from ChatGPT, and runs persistent Full Control under the owner's selected consent. The latest verified installed release is 8327d31, with bounded native command recovery; rollback 344d078 verified. The existing private ChatGPT plugin displays version 1.0.1.
 

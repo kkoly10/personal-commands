@@ -123,18 +123,26 @@ export class WindowsBrowser {
     const {executionContextId}=await connection.send('Page.createIsolatedWorld',{frameId:frameTree.frame.id,worldName:'Personal Commands observation'},session);
     return connection.send('Runtime.evaluate',{expression,contextId:executionContextId,returnByValue:true},session);
   }
-  async active(connection,state,args){
-    const tabs=(await this.tabs(connection,state)).filter(t=>args.windowIndex===undefined||t.windowIndex===args.windowIndex);
-    if(args.tabId){const target=tabs.find(t=>t.tabId===args.tabId);if(!target)throw fail('BROWSER_TAB_STALE');return target;}
-    const visible=[],focused=[];
-    for(const tab of tabs){
-      try{
-        const result=await this.attached(connection,tab,session=>this.observe(connection,session,'({visible:document.visibilityState==="visible",focused:document.hasFocus()})'));
-        if(result.result?.value?.focused)focused.push(tab);if(result.result?.value?.visible)visible.push(tab);
-      }catch{}
+  async active(connection,state,args,expectedTabId){
+    let previous=null,last=null,tabs=[];
+    for(let attempt=0;attempt<20;attempt++){
+      tabs=(await this.tabs(connection,state)).filter(t=>args.windowIndex===undefined||t.windowIndex===args.windowIndex);
+      if(args.tabId){const target=tabs.find(t=>t.tabId===args.tabId);if(!target)throw fail('BROWSER_TAB_STALE');return target;}
+      if(!tabs.length)throw fail('BROWSER_TAB_STALE');
+      const visible=[],focused=[];
+      for(const tab of tabs){
+        try{
+          const result=await this.attached(connection,tab,session=>this.observe(connection,session,'({visible:document.visibilityState==="visible",focused:document.hasFocus()})'));
+          if(result.result?.value?.focused)focused.push(tab);if(result.result?.value?.visible)visible.push(tab);
+        }catch{}
+      }
+      const candidate=focused.length===1&&visible.some(t=>t.tabId===focused[0].tabId)?focused[0]:focused.length===0&&visible.length===1?visible[0]:null;
+      // Activation ACK is not a settled target readback. Read only; never
+      // repeat activation or choose arbitrarily among multiple visible tabs.
+      if(candidate&&candidate.tabId===previous&&(!expectedTabId||candidate.tabId===expectedTabId))return candidate;
+      previous=candidate?.tabId??null;last=candidate;if(attempt<19)await delay(50);
     }
-    if(focused.length===1)return focused[0];if(visible.length===1)return visible[0];
-    throw fail(tabs.length?'BROWSER_WINDOW_AMBIGUOUS':'BROWSER_TAB_STALE');
+    throw fail(expectedTabId&&last?'BROWSER_SWITCH_UNVERIFIED':'BROWSER_WINDOW_AMBIGUOUS');
   }
   async navigate(connection,target,url){
     return this.attached(connection,target,async session=>{
@@ -173,7 +181,7 @@ export class WindowsBrowser {
         const tabs=await this.tabs(connection,state),target=tabs.find(t=>t.tabIndex===args.tabIndex&&t.windowIndex===(args.windowIndex??1));
         if(!target||target.tabId!==args.tabId)throw fail('BROWSER_TAB_STALE');
         await connection.send('Target.activateTarget',{targetId:target.tabId});
-        const selected=await this.active(connection,state,{windowIndex:target.windowIndex});
+        const selected=await this.active(connection,state,{windowIndex:target.windowIndex},target.tabId);
         if(selected.tabId!==target.tabId)throw fail('BROWSER_SWITCH_UNVERIFIED');
         return {...target,browser:name,switched:true,verified:true,activeUrl:selected.url};
       }

@@ -1,0 +1,120 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {randomUUID,createHash} from 'node:crypto';
+import * as z from 'zod/v4';
+import {assertAllowedPath} from '../path-policy.mjs';
+import {authorize} from '../policy.mjs';
+import {AgentError} from '../errors.mjs';
+import {jsonStable} from '../utils.mjs';
+import {officeSpec} from './spec.mjs';
+import {createRequire} from 'node:module';
+
+const fail=(code,message=code)=>{throw new AgentError(message,code);};
+// Existing utils.sha256 serializes nonstrings. Source/codec bindings require
+// the exact file bytes, including UTF-8, not Buffer's JSON representation.
+const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
+const script=name=>fileURLToPath(new URL(name,import.meta.url));
+async function regular(file){const s=await fs.lstat(file);if(!s.isFile()||s.isSymbolicLink())fail('DOCUMENT_FILE_TYPE');return fs.readFile(file);}
+async function absent(file){try{await fs.lstat(file);return false;}catch(e){if(e.code==='ENOENT')return true;throw e;}}
+async function immutable(file,bytes){
+ const tmp=file+'.'+randomUUID()+'.tmp';
+ try{await fs.writeFile(tmp,bytes,{flag:'wx',mode:0o600});try{await fs.link(tmp,file);}catch(e){if(e.code!=='EEXIST')throw e;if(!(await regular(file)).equals(Buffer.from(bytes)))fail('DOCUMENT_OPERATION_CONFLICT');}}
+ finally{await fs.rm(tmp,{force:true});}
+}
+export const documentReadSchema={type:'object',required:['path'],properties:{path:{type:'string'},sheet:{type:'string'},range:{type:'string',pattern:'^[A-Z]+[1-9][0-9]*:[A-Z]+[1-9][0-9]*$'},offset:{type:'integer',minimum:0},length:{type:'integer',minimum:1,maximum:1000}},additionalProperties:false};
+export const documentGenerateSchema={type:'object',required:['outputDirectory','operationKey','spec'],properties:{outputDirectory:{type:'string'},operationKey:{type:'string',minLength:8,maxLength:128},spec:z.toJSONSchema(officeSpec,{target:'draft-7'})},additionalProperties:false};
+export const documentVerifySchema={type:'object',required:['operationKey'],properties:{operationKey:{type:'string',minLength:8,maxLength:128}},additionalProperties:false};
+
+export function createDocumentTools(config,manager,{workerFault='none'}={}){
+ const options={python:config.documentBackends?.python??'python3',soffice:config.documentBackends?.soffice??'soffice',workspace:config.documentBackends?.workspace??path.resolve(fileURLToPath(new URL('../../',import.meta.url))),node:config.documentBackends?.node??process.execPath};
+ const stateRoot=path.join(config.stateDir,'documents');
+ async function privateDir(dir){await fs.mkdir(dir,{recursive:true,mode:0o700});if((await fs.lstat(dir)).isSymbolicLink()||await fs.realpath(dir)!==dir)fail('DOCUMENT_STATE_SCOPE');}
+ async function processResult(executable,args,context,{frame='PC_DOCUMENT_RESULT:',timeoutMs=60000,readOnly=false}={}){
+  await authorize(context.effectiveConfig??config,{capability:'process',rawProcess:true,sideEffect:!readOnly,toolName:'process.exec'},{executable,args},context);
+  const r=await manager.exec({executable,args,cwd:stateRoot,env:{PYTHONDONTWRITEBYTECODE:'1'},timeoutMs,...context});
+  const frames=r.lines.filter(x=>x.kind==='stdout'&&x.text.startsWith(frame)).map(x=>x.text.slice(frame.length));
+  if(r.timedOut||r.signal||r.truncated||r.resourceLimitExceeded)fail('DOCUMENT_OUTCOME_UNCERTAIN','Inspect documents.verify before attempting a new effect.');
+  let value;try{if(frames.length!==1)throw Error();value=JSON.parse(frames[0]);}catch{fail(r.exitCode===0?'DOCUMENT_RESULT_INVALID':'DOCUMENT_BACKEND_FAILED');}
+  if(r.exitCode!==0||value.error)fail(value.error?.code??'DOCUMENT_BACKEND_FAILED');
+  return value;
+ }
+ async function capture(file){
+  const p=await assertAllowedPath(file,config,{mustExist:true}),before=await fs.stat(p);
+  if(before.size>config.maxReadBytes)fail('FILE_TOO_LARGE');
+  const bytes=await regular(p),after=await fs.stat(p);
+  if(before.size!==bytes.length||after.size!==bytes.length||before.mtimeMs!==after.mtimeMs)fail('DOCUMENT_SOURCE_CHANGED');
+  return {path:p,bytes,sha256:sha256(bytes),size:bytes.length,modifiedAt:before.mtime.toISOString()};
+ }
+ const ownerJob=(key,context)=>path.join(stateRoot,sha256((context.ownerClientId??'legacy-mcp')+'\0'+key));
+ async function observation(job,context){
+  const raw=await regular(path.join(job,'command.json')),command=JSON.parse(raw),digest=sha256(raw);
+  if(!await absent(path.join(job,'confirmed.json'))){const confirmed=JSON.parse(await regular(path.join(job,'confirmed.json')));if(confirmed.commandSha256!==digest)fail('DOCUMENT_OPERATION_CONFLICT');}
+  await assertAllowedPath(command.outputRoot,config,{mustExist:true});
+  const actual=await processResult(options.python,[script('codecs/office-codec.py'),'observe',path.join(job,'command.json'),digest],context,{frame:'',readOnly:true});
+  if(actual.state==='published'){
+   // A readback of a committed manifest is durable knowledge even when the
+   // publishing worker died before its ACK. Never forget it and recreate lost files.
+   await immutable(path.join(job,'confirmed.json'),Buffer.from(JSON.stringify({commandSha256:digest,artifact:actual.artifact})));
+   return {...actual,commandSha256:digest};
+  }
+  if(!await absent(path.join(job,'confirmed.json'))||actual.state==='conflicting')fail('DOCUMENT_TARGET_CHANGED');
+  return {...actual,commandSha256:digest};
+ }
+ return {
+  async status(_args={},context={}){
+   await privateDir(stateRoot);
+   const probe="import importlib.metadata as m,json;print('PC_DOCUMENT_RESULT:'+json.dumps({'python':__import__('sys').version.split()[0],'dependencies':{n:m.version(n) for n in ['python-docx','openpyxl','pypdf','pdfplumber','lxml']}}))";
+   try{
+    const installed=await processResult(options.python,['-c',probe],context,{readOnly:true});
+    const candidates=path.isAbsolute(options.soffice)?[options.soffice]:(process.env.PATH??'').split(path.delimiter).map(p=>path.join(p,options.soffice));
+    const rendererFileFound=(await Promise.all(candidates.map(p=>fs.stat(p).then(s=>s.isFile(),()=>false)))).some(Boolean);
+    let spreadsheetCodecFound=false;try{createRequire(path.join(options.workspace,'loader.mjs')).resolve('@oai/artifact-tool');spreadsheetCodecFound=true;}catch{}
+    return {available:true,...installed,profiles:{read:true,pdf_form:true,word:rendererFileFound,word_edit:rendererFileFound,workbook:rendererFileFound&&spreadsheetCodecFound,workbook_refresh:rendererFileFound},rendererFileFound,spreadsheetCodecFound,nativeMicrosoftQualified:false};
+   }
+   catch(e){return {available:false,reasonCode:e.code??'DOCUMENT_BACKEND_UNAVAILABLE',requires:['Python with python-docx, openpyxl, pypdf, pdfplumber, lxml','headless renderer for Word/workbook PDF export','artifact spreadsheet codec for new workbooks'],nativeMicrosoftQualified:false};}
+  },
+  async read(args,context={}){
+   const source=await capture(args.path),format=path.extname(source.path).slice(1).toLowerCase();if(!['docx','xlsx','pdf'].includes(format))fail('DOCUMENT_FORMAT_UNSUPPORTED');
+   await privateDir(stateRoot);const job=await fs.mkdtemp(path.join(stateRoot,'read-'));
+   try{
+    const capturedPath=path.join(job,'source.'+format);await fs.writeFile(capturedPath,source.bytes,{flag:'wx',mode:0o600});
+    const resultPath=path.join(job,'result.json'),request={...args,format,capturedPath,resultPath,sha256:source.sha256};delete request.path;
+    await fs.writeFile(path.join(job,'read.json'),JSON.stringify(request),{flag:'wx',mode:0o600});
+    const receipt=await processResult(options.python,[script('read.py'),path.join(job,'read.json')],context,{readOnly:true});
+    const bytes=await regular(resultPath);if(bytes.length!==receipt.size||sha256(bytes)!==receipt.sha256)fail('DOCUMENT_READBACK_FAILED');
+    if(bytes.length>config.maxToolOutputBytes)fail('DOCUMENT_READ_LIMIT','Request a smaller document page or cell range.');
+    const result=JSON.parse(bytes);
+    const current=await capture(source.path);if(current.sha256!==source.sha256||current.modifiedAt!==source.modifiedAt)fail('DOCUMENT_SOURCE_CHANGED');
+    return {...result,path:source.path,sourceSha256:source.sha256,sourceSize:source.size};
+   }finally{await fs.rm(job,{recursive:true,force:true});}
+  },
+  async verify(args,context={}){
+   await privateDir(stateRoot);const job=ownerJob(args.operationKey,context);
+   if(await absent(path.join(job,'command.json')))fail('DOCUMENT_OPERATION_NOT_FOUND');
+   return observation(job,context);
+  },
+  async generate(args,context={}){
+   const parsed=officeSpec.safeParse(args.spec);if(!parsed.success)fail('DOCUMENT_SPEC_INVALID');const spec=parsed.data;
+   if(spec.kind==='word'&&spec.table&&!spec.table.every(r=>r.length===spec.table[0].length))fail('OFFICE_TABLE_SHAPE');
+   if(spec.kind==='workbook')for(const s of spec.sheets){if(new Set(s.cells.map(c=>c.address)).size!==s.cells.length)fail('OFFICE_CELL_AMBIGUOUS');}
+   if(spec.kind==='workbook'&&new Set(spec.sheets.map(s=>s.name.toLowerCase())).size!==spec.sheets.length)fail('OFFICE_SHEET_AMBIGUOUS');
+   const output=await assertAllowedPath(args.outputDirectory,config,{mustExist:true});if(!(await fs.stat(output)).isDirectory())fail('DOCUMENT_OUTPUT_DIRECTORY');
+   await privateDir(stateRoot);const job=ownerJob(args.operationKey,context);await privateDir(job);await privateDir(path.join(job,'stage'));
+   const request={outputDirectory:output,spec},requestBytes=Buffer.from(jsonStable(request));
+   await immutable(path.join(job,'request.json'),requestBytes);
+   if(!await absent(path.join(job,'command.json'))){const actual=await observation(job,context);if(actual.state==='published')return {...actual.artifact,reconciled:true,evidenceLevel:'CODEC_READBACK_NOT_NATIVE_MICROSOFT'};}
+   else{
+    const sources=[];let sourceRoot=job;
+    if(spec.template){const source=await capture(spec.template);sourceRoot=path.dirname(source.path);spec.template=path.basename(source.path);sources.push({fileId:spec.template,sha256:source.sha256,size:source.size,modifiedAt:source.modifiedAt,bytes:source.bytes.toString('base64')});}
+    const runId=sha256(job).slice(0,32),command={version:1,runId,sourceRoot,outputRoot:output,stageRoot:path.join(job,'stage'),path:path.join(output,'office-'+runId+'.json'),spec,sources,inputSha256:sha256(requestBytes)};
+    await immutable(path.join(job,'command.json'),Buffer.from(JSON.stringify(command)));
+   }
+   const raw=await regular(path.join(job,'command.json')),digest=sha256(raw);
+   const result=await processResult(options.node,[script('codecs/office-worker.mjs'),path.join(job,'command.json'),digest,JSON.stringify(options),workerFault],context,{frame:'PC_OFFICE_RESULT:',timeoutMs:120000});
+   const actual=await observation(job,context);if(actual.state!=='published'||actual.artifact.sha256!==result.sha256)fail('DOCUMENT_READBACK_FAILED');
+   await immutable(path.join(job,'confirmed.json'),Buffer.from(JSON.stringify({commandSha256:digest,artifact:actual.artifact})));
+   return {...actual.artifact,reconciled:true,evidenceLevel:'CODEC_READBACK_NOT_NATIVE_MICROSOFT'};
+  }
+ };
+}

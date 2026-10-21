@@ -86,8 +86,22 @@ export async function killSwitchStatus(config) {
     } catch {}
     return base;
   } catch(error) {
-    if(error?.code==='ENOENT')
-      return {active:false,ownerEmergencyStopActive:false,safetyHoldActive:false,reason:'MARKER_ABSENT'};
+    if(error?.code==='ENOENT') {
+      // Windows also returns ENOENT for file/child rather than ENOTDIR.
+      // Distinguish a truly absent marker from an obstructed configured path.
+      // Missing parents are normal before first startup; do not create them.
+      let parent=path.dirname(config.killSwitchFile);
+      while(true) {
+        try {
+          if(!(await fs.stat(parent)).isDirectory())error={code:'ENOTDIR'};
+          break;
+        } catch(e) {
+          if(e.code!=='ENOENT'){error=e;break;}
+          const next=path.dirname(parent);if(next===parent){error=e;break;}parent=next;
+        }
+      }
+      if(error.code==='ENOENT')return {active:false,ownerEmergencyStopActive:false,safetyHoldActive:false,reason:'MARKER_ABSENT'};
+    }
     const errorCode=['EACCES','EPERM','EIO','ELOOP','ENOTDIR'].includes(error?.code)
       ? error.code : 'UNKNOWN';
     return {active:true,ownerEmergencyStopActive:false,safetyHoldActive:true,

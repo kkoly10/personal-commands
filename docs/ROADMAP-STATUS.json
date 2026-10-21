@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-20",
+  "asOf": "2026-10-21",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -3917,6 +3917,45 @@
       "report": "docs/PRIVATE-BRANDING-AND-PARITY-2026-10-20.md",
       "logoInvestigation": "docs/PRIVATE-LOGO-INVESTIGATION-2026-10-20.md",
       "logoInvestigationEvidence": "docs/evidence/2026-10-20/private-logo-investigation.json"
+    }
+  },
+  "parityClosure": {
+    "scope": "SCOPE-028",
+    "report": "docs/PARITY-CLOSURE-PLAN-2026-10-21.md",
+    "status": "IN_PROGRESS",
+    "sourceIntegratedOfficeTools": 4,
+    "installedOfficeTools": false,
+    "windowsSourceRecovered": true,
+    "fullParityQualified": false,
+    "publicDistributionDeferred": true,
+    "executionReport": "docs/PARITY-CLOSURE-EXECUTION-2026-10-21.md",
+    "macSourceChecks": {
+      "tests": 624,
+      "passed": 609,
+      "failed": 0,
+      "skipped": 15
+    },
+    "windowsSourceChecks": {
+      "tests": 622,
+      "passed": 554,
+      "failed": 0,
+      "skipped": 68
+    },
+    "cloudSourceChecks": {
+      "tests": 72,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 9
+    },
+    "nativeWordAutomationQualified": false,
+    "physicalSleepRebootQualified": false,
+    "customerInstallQualified": false,
+    "evidence": "docs/evidence/2026-10-21/parity-closure.json",
+    "windowsRecoveryDelta": {
+      "passed": 2,
+      "failed": 0,
+      "actualNativeOutcome": true,
+      "completeWindowsRerunAfterDelta": false
     }
   }
 }

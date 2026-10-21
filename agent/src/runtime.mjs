@@ -22,6 +22,7 @@ import {LocalConsentAuthority} from './authorization/local-consent.mjs';
 import {effectiveAuthorizationConfig} from './authorization/effective-config.mjs';
 import {ProfilePolicyGate} from './authorization/policy-gate.mjs';
 import {VerifiedTargetRegistry} from './authorization/target-registry.mjs';
+import {readRuntimeProvenance} from './installation/runtime-provenance.mjs';
 
 export class AgentRuntime {
   #principals=new WeakMap();
@@ -259,7 +260,9 @@ export class AgentRuntime {
       await fence();ok=true;
       if(['system.health','policy.status'].includes(toolName)){
         const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowUnsignedApps','allowCatastrophic'].map(key=>[key,effective[key]])):{};
-        return {...result,...flags,controlLimits:desktopControlLimits(effective),mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',authorizationBasis:this.config.controlBasis??'legacy_configuration',release:this.config.release??null,processId:process.pid};
+        const runtimeProvenance=this.config.runtimeProvenanceRoot?await readRuntimeProvenance(this.config.runtimeProvenanceRoot):this.config.runtimeProvenance??{state:'unrecorded',sourceVerified:false,nativeVerified:false,immutableRelease:false,publisherAuthenticated:false};
+        await fence();
+        return {...result,...flags,controlLimits:desktopControlLimits(effective),mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',authorizationBasis:this.config.controlBasis??'legacy_configuration',release:this.config.release??null,runtimeProvenance,processId:process.pid};
       }
       return result;
     }catch(e){

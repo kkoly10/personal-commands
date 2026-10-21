@@ -102,6 +102,7 @@ export function resourcesForAction(toolName, meta = {}, args = {}) {
   if (/^browser\./.test(tool)) return [foreground()];
   if (/^mail\./.test(tool)) return [foreground(), resource('named', 'mail:outbox')];
   if (readOnly) return [];
+  if(tool==='documents.generate')return [opaqueHost(),...([args.outputDirectory,args.spec?.template].map(canonicalPath).filter(Boolean).map(p=>resource('path',p,'subtree')))];
   // Actual ownership is checked in AgentRuntime before these control calls.
   if(['process.input','process.terminate','terminal.input','terminal.terminate'].includes(tool))return [];
   if (/^(?:shell\.|terminal\.(?:exec|start|input)|process\.(?:exec|start|input))/.test(tool)) return [opaqueHost()];

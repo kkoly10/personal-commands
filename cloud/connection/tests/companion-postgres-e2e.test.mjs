@@ -89,6 +89,22 @@ test('whole local companion path: HTTPS MCP → real PostgreSQL queue → authen
   const filtered=await native(a.connection.deviceId,'tools/list',{},'?tools=filesystem.read,filesystem.append');assert.equal(filtered.body.result.tools.length,3);
   const wrong=await execute(a,'filesystem.read',{path:fileB});assert(wrong.response.body.result.isError);assert.match(values(wrong.response).error.code,/PATH|ROOT|DENIED/);
  });
+ await t.test('real database dispatch completes health while an owned process is still waiting, then observes its file effect once',async()=>{
+  const started=path.join(a.config.__root,'long-started'),release=path.join(a.config.__root,'long-release'),effect=path.join(a.config.__root,'long-effect'),nonce=randomUUID();
+  const script='const fs=require("fs");fs.writeFileSync(process.argv[1],"started");const timer=setInterval(()=>{if(fs.existsSync(process.argv[2])){clearInterval(timer);fs.writeFileSync(process.argv[3],process.argv[4],{flag:"wx"});}},10);';
+  const pending=native(a.connection.deviceId,'tools/call',{name:'process.exec',arguments:{executable:process.execPath,cwd:a.config.__root,args:['-e',script,started,release,effect,nonce],timeoutMs:10000},_meta:{'personalcommands/requestId':randomUUID()}});
+  try{
+   await new Promise(r=>setTimeout(r,25));await a.c.worker.once({background:true});
+   for(let i=0;i<100&&!await fs.access(started).then(()=>true,()=>false);i++)await new Promise(r=>setTimeout(r,10));
+   assert.equal(await fs.readFile(started,'utf8'),'started');
+   const health=native(a.connection.deviceId,'tools/call',{name:'system.health',arguments:{},_meta:{'personalcommands/requestId':randomUUID()}});
+   await new Promise(r=>setTimeout(r,25));await a.c.worker.once({background:true});
+   assert.equal(values(await health).ok,true);
+   await assert.rejects(fs.stat(effect),{code:'ENOENT'},'health must finish before the long effect is released');
+  }finally{await fs.writeFile(release,'release');}
+  const response=await pending;assert(!response.body.result.isError);assert.equal(values(response).exitCode,0);
+  await Promise.all(a.c.worker.activeJobs.values());assert.equal(await fs.readFile(effect,'utf8'),nonce);
+ });
  await t.test('caller loses the actual response; stable submission replays only the receipt and never appends twice',async()=>{
   const nonce=randomUUID(),requestId=randomUUID(),args={path:fileA,content:nonce+'\n'};dropNextCallResponse=true;
   const call=native(a.connection.deviceId,'tools/call',{name:'filesystem.append',arguments:args,_meta:{'personalcommands/requestId':requestId}}).then(()=>false,()=>true);

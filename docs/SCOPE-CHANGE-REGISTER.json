@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-18",
+  "asOf": "2026-10-21",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -489,6 +489,26 @@
       "report": "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
       "latestEvidence": "docs/evidence/2026-10-19/commercial-foundation.json",
       "codeCommit": "bbafc227f17908068b7f042844541b9e8729df17"
+    },
+    {
+      "id": "SCOPE-028",
+      "title": "Mac and Windows product parity closure",
+      "origin": "Owner request on 2026-10-21 to establish a plan and close the practical parity gaps",
+      "reason": "Integrate preserved document capabilities, recover existing Windows source, improve version diagnostics and qualify actual recovery/install/whole-task outcomes.",
+      "workstreams": [
+        "PERSONAL-05",
+        "EXP-01",
+        "CONN-01",
+        "CONN-02",
+        "COMM-02",
+        "QA-01",
+        "QA-02",
+        "DIAG-01"
+      ],
+      "displaces": [],
+      "status": "IN_PROGRESS_SOURCE_AND_OWNED_OUTCOMES",
+      "acceptance": "Six tracks require real outcome evidence; retain the all-fifty request map and all unqualified physical/native/commercial checks. Public distribution remains deferred.",
+      "report": "docs/PARITY-CLOSURE-PLAN-2026-10-21.md"
     }
   ]
 }

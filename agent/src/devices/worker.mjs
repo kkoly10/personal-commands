@@ -6,17 +6,32 @@ import {hubRequest} from './transport.mjs';
 import {publicOutput} from '../output-boundary.mjs';
 
 export class DeviceWorker {
-  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p}){this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;}
+  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4}){
+    if(!Number.isInteger(maxConcurrent)||maxConcurrent<1||maxConcurrent>8)throw Object.assign(Error('DEVICE_CONCURRENCY_INVALID'),{code:'DEVICE_CONCURRENCY_INVALID'});
+    this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();
+  }
   async status(status,extra={}){
     const target=path.join(this.stateDir,'connection-status.json'),temporary=target+'.'+randomUUID()+'.tmp';
-    try{await fs.writeFile(temporary,JSON.stringify({status,deviceId:this.config.deviceId,processId:process.pid,updatedAt:new Date().toISOString(),failures:this.failures,...extra}),{mode:0o600,flag:'wx'});await fs.rename(temporary,target);}finally{await fs.rm(temporary,{force:true}).catch(()=>{});}
+    try{await fs.writeFile(temporary,JSON.stringify({status,deviceId:this.config.deviceId,processId:process.pid,updatedAt:new Date().toISOString(),failures:this.failures,activeCommands:this.activeJobs.size,...(this.lastDeliveryFailure?{lastDeliveryFailure:this.lastDeliveryFailure}:{}),...extra}),{mode:0o600,flag:'wx'});await fs.rename(temporary,target);}finally{await fs.rm(temporary,{force:true}).catch(()=>{});}
   }
-  async once(){
+  async once({background=false}={}){
     const {job}=await this.request(this.config,`/devices/${this.config.deviceId}/poll?session=${this.session}`,{timeoutMs:30000});
     this.failures=0;await this.status('connected');if(!job)return;
+    if(!background)return this.execute(job);
+    if(this.activeJobs.has(job.id))throw Object.assign(Error('DEVICE_DUPLICATE_DISPATCH'),{code:'DEVICE_DUPLICATE_DISPATCH'});
+    const pending=this.execute(job).catch(async error=>{
+      this.failures++;this.lastDeliveryFailure={requestId:job.id,reasonCode:error.code??'NETWORK_UNAVAILABLE',at:new Date().toISOString(),outcome:'delivery_unconfirmed'};
+      // Reporting failure must not become an unhandled background rejection.
+      await this.status('reconnecting',{reasonCode:error.code??'NETWORK_UNAVAILABLE',resultDeliveryUncertain:true}).catch(()=>{});
+      if(['DEVICE_AUTHENTICATION_REQUIRED','DEVICE_UNKNOWN_OR_REVOKED','DEVICE_SESSION_SUPERSEDED'].includes(error.code))this.stop();
+    }).finally(()=>this.activeJobs.delete(job.id));
+    this.activeJobs.set(job.id,pending);
+  }
+  async execute(job){
     let result;let beating=false;const timer=this.heartbeat?setInterval(async()=>{if(beating)return;beating=true;try{await this.heartbeat(this.session);await this.status('working');}catch(e){if(['DEVICE_SESSION_SUPERSEDED','DEVICE_UNKNOWN_OR_REVOKED','DEVICE_AUTHENTICATION_REQUIRED'].includes(e.code))this.stop();}finally{beating=false;}},10000):null;
     try{
-    if(Date.now()>=job.deadline)result={error:{code:'DEVICE_COMMAND_EXPIRED',outcome:'not_started'}};
+    if(this.stopped||this.isStopped())result={error:{code:'DEVICE_WORKER_STOPPED',outcome:'not_started'}};
+    else if(Date.now()>=job.deadline)result={error:{code:'DEVICE_COMMAND_EXPIRED',outcome:'not_started'}};
     else if(typeof job.principal!=='string'||!/^[a-f0-9]{64}$/.test(job.principal))result={error:{code:'DEVICE_PRINCIPAL_INVALID',outcome:'not_started'}};
     else try{
       // Preserve runtime policy, privacy, idempotency and per-client ownership.
@@ -29,11 +44,17 @@ export class DeviceWorker {
   }
   async run(){
     await this.status(this.announced?'connected':'connecting');
-    while(!this.stopped&&!this.isStopped()){try{await this.once();}catch(error){
+    while(!this.stopped&&!this.isStopped()){try{
+      if(this.activeJobs.size>=this.maxConcurrent){await Promise.race(this.activeJobs.values());continue;}
+      // The existing AgentRuntime arbitrates conflicting resources. Dispatch
+      // independent work concurrently instead of making health wait for a shell.
+      await this.once({background:true});
+    }catch(error){
       this.failures++;await this.status('reconnecting',{reasonCode:error.code??'NETWORK_UNAVAILABLE'});
-      if(['DEVICE_AUTHENTICATION_REQUIRED','DEVICE_UNKNOWN_OR_REVOKED','DEVICE_SESSION_SUPERSEDED'].includes(error.code)){await this.status(error.code==='DEVICE_SESSION_SUPERSEDED'?'replaced':'revoked_or_invalid');return;}
+      if(['DEVICE_AUTHENTICATION_REQUIRED','DEVICE_UNKNOWN_OR_REVOKED','DEVICE_SESSION_SUPERSEDED'].includes(error.code)){await this.status(error.code==='DEVICE_SESSION_SUPERSEDED'?'replaced':'revoked_or_invalid');this.stop();break;}
       await delay(Math.min(30000,500*2**Math.min(this.failures,6))+Math.floor(Math.random()*500));
     }}
+    await Promise.all(this.activeJobs.values());
   }
   stop(){this.stopped=true;}
 }

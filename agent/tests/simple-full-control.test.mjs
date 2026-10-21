@@ -112,12 +112,16 @@ test('malformed, forged-flag, oversized, or group-writable preference fails clos
     await fs.chmod(file,0o600);
     assert.equal((await readLocalControl(state)).enabled,false,invalid.slice(0,35));
   }
+});
+
+test('POSIX group-writable Full preference fails closed',{skip:process.platform==='win32'},async t=>{
+  const state=await fixture(t),file=controlFile(state);
   await userSelection(state,'full');
   await fs.chmod(file,0o666);
   assert.equal((await readLocalControl(state)).enabled,false);
 });
 
-test('symlinks to other locations never become an accepted Full preference',async t=>{
+test('symlinks to other locations never become an accepted Full preference',{skip:process.platform==='win32'},async t=>{
   const state=await fixture(t),outside=await fixture(t);
   const attacker=path.join(outside,'fake');await fs.writeFile(attacker,JSON.stringify(mk('full')),{mode:0o600});
   await fs.symlink(attacker,controlFile(state));

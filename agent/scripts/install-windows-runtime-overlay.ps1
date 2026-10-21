@@ -6,11 +6,13 @@ try {
 try{$pcMutexOwned=$pcInstallMutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$pcMutexOwned=$true}
 if(-not $pcMutexOwned){throw 'Personal Commands setup is already running. Let it finish before running another setup.'}
 $pcSourceRoot=Split-Path $PSScriptRoot -Parent
+. (Join-Path $pcSourceRoot 'native\windows\device-lifecycle.ps1')
 $pcRepoRoot=Split-Path $pcSourceRoot -Parent
 if(git -C $pcRepoRoot status --porcelain){throw 'Commit the source checkpoint before staging a runtime update.'}
 $pcCommit=(git -C $pcRepoRoot rev-parse HEAD).Trim()
 $pcTask=Get-ScheduledTask -TaskName 'Personal Commands Device'
 $pcPreviousXml=Export-ScheduledTask -TaskName $pcTask.TaskName
+$pcKeepDisconnected=(Test-Path -LiteralPath (Join-Path (Get-PcDeviceStateDir) 'CONNECTION_PAUSED')) -or -not $pcTask.Settings.Enabled
 $pcArguments=$pcTask.Actions[0].Arguments
 $pcWorkerMatch=[regex]::Match($pcArguments,'-WorkerPath "([^"]+\\scripts\\start-device\.mjs)"')
 $pcNodeMatch=[regex]::Match($pcArguments,'-NodePath "([^"]+)"')
@@ -24,37 +26,51 @@ foreach($pcPath in @($pcPreviousRoot,$pcCandidate)){if(-not $pcPath.StartsWith($
 if(Test-Path -LiteralPath $pcCandidate){throw 'The candidate release folder already exists.'}
 if((Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot 'package-lock.json')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $pcSourceRoot 'package-lock.json')).Hash){throw 'Runtime dependencies changed. A runtime-only update cannot reuse the installed dependencies.'}
 $pcNativeHashes=@{}
-foreach($pcName in @('DesktopAgent.exe','ProcessHost.exe')){$pcNativeHashes[$pcName]=(Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash}
+foreach($pcName in @('DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe')){if(Test-Path -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName))){$pcNativeHashes[$pcName]=(Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash}}
 New-Item -ItemType Directory -Path $pcCandidate -Force | Out-Null
 foreach($pcPart in @('native','bin','node_modules')){Copy-Item -LiteralPath (Join-Path $pcPreviousRoot $pcPart) -Destination $pcCandidate -Recurse}
 foreach($pcPart in @('src','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot $pcPart) -Destination $pcCandidate -Recurse -Force}
+foreach($pcPart in @('launch-device.ps1','device-lifecycle.ps1')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcPart)) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
 foreach($pcName in $pcNativeHashes.Keys){if((Get-FileHash -LiteralPath (Join-Path $pcCandidate ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash -ne $pcNativeHashes[$pcName]){throw 'The existing native executor changed while staging.'}}
-& $pcNode (Join-Path $pcCandidate 'scripts\preflight-windows-native.mjs') --legacy
+$pcExtended=Test-Path -LiteralPath (Join-Path $pcPreviousRoot 'bin\windows\NATIVE-FEATURES.json')
+$pcPreflightArgs=if($pcExtended){@()}else{@('--legacy')}
+& $pcNode (Join-Path $pcCandidate 'scripts\preflight-windows-native.mjs') @pcPreflightArgs
 if($LASTEXITCODE -ne 0){throw 'The preserved native executor failed launch qualification. The existing installation is still active.'}
-$pcRecord=Join-Path $pcCandidate 'RUNTIME-OVERLAY.json'
-@{schemaVersion=1;sourceCommit=$pcCommit;nativeBase=$pcPreviousRoot;nativeSha256=$pcNativeHashes;nativePreserved=$true;extendedNativeQualified=$false;createdAt=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $pcRecord -Encoding UTF8
+& $pcNode (Join-Path $pcCandidate 'scripts\write-runtime-provenance.mjs') $pcCandidate $pcCommit $pcPreviousRoot
+if($LASTEXITCODE -ne 0){throw 'Runtime composition could not be verified. The existing installation is still active.'}
 $pcBackup=Join-Path $pcCandidate 'previous-task.xml'
 [IO.File]::WriteAllText($pcBackup,$pcPreviousXml)
-$pcCandidateXml=$pcPreviousXml.Replace($pcPreviousRoot,$pcCandidate)
-if($pcCandidateXml -eq $pcPreviousXml){throw 'The task did not reference the recognized installation.'}
+$pcCandidateXml=New-PcDeviceTaskXml -InstallRoot $pcCandidate -NodePath $pcNode
+if($pcKeepDisconnected){$pcTaskDocument=[xml]$pcCandidateXml;$pcTaskDocument.Task.Settings.Enabled='false';$pcCandidateXml=$pcTaskDocument.OuterXml}
 $pcStatusPath=Join-Path $env:USERPROFILE '.personal-commands-device\connection-status.json'
 try {
+ Disable-ScheduledTask -TaskName $pcTask.TaskName | Out-Null
  Stop-ScheduledTask -TaskName $pcTask.TaskName
  Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcCandidateXml -Force | Out-Null
- Start-ScheduledTask -TaskName $pcTask.TaskName
- $pcReady=$false
+ if(-not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcTask.TaskName}
+ $pcReady=$pcKeepDisconnected
+ if($pcKeepDisconnected){$pcStatus=@{status='disconnected'}}
  $pcDeadline=[DateTime]::UtcNow.AddSeconds(45)
+ if(-not $pcKeepDisconnected){
  do {
   Start-Sleep -Milliseconds 250
   try {$pcStatus=Get-Content -LiteralPath $pcStatusPath -Raw | ConvertFrom-Json;if($pcStatus.status -eq 'connected' -and $pcStatus.processId){$pcWorker=Get-CimInstance Win32_Process -Filter "ProcessId=$($pcStatus.processId)";$pcReady=$pcWorker.CommandLine -and $pcWorker.CommandLine.IndexOf($pcCandidate,[StringComparison]::OrdinalIgnoreCase) -ge 0}}catch{}
  }while(-not $pcReady -and [DateTime]::UtcNow -lt $pcDeadline)
+ }
  if(-not $pcReady){throw 'The runtime candidate did not reconnect before the deadline.'}
 }catch{
  $pcFailure=$_.Exception.Message
  Stop-ScheduledTask -TaskName $pcTask.TaskName -ErrorAction SilentlyContinue
  Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcPreviousXml -Force | Out-Null
- Start-ScheduledTask -TaskName $pcTask.TaskName
+ if(-not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcTask.TaskName}
  throw ('The previous installation has been restored. '+$pcFailure)
 }
-@{ok=$true;sourceCommit=$pcCommit;installRoot=$pcCandidate;nativePreserved=$true;extendedNativeQualified=$false;connection=$pcStatus.status} | ConvertTo-Json -Compress
+# Keep the Desktop control panel on the same release as its scheduled worker.
+$pcShortcutPath=Join-Path ([Environment]::GetFolderPath('Desktop')) 'Personal Commands.lnk'
+$pcShortcut=(New-Object -ComObject WScript.Shell).CreateShortcut($pcShortcutPath)
+$pcShortcut.TargetPath="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+$pcShortcut.Arguments='-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+(Join-Path $pcCandidate 'scripts\device-control.ps1')+'"'
+$pcShortcut.WorkingDirectory=$pcCandidate
+$pcShortcut.Save()
+@{ok=$true;sourceCommit=$pcCommit;installRoot=$pcCandidate;nativePreserved=$true;extendedNativeQualified=$pcExtended;connection=$pcStatus.status} | ConvertTo-Json -Compress
 } finally {if($pcMutexOwned){$pcInstallMutex.ReleaseMutex()};$pcInstallMutex.Dispose()}

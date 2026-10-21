@@ -1,3 +1,4 @@
+import {directoryAlias} from './helpers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -132,7 +133,7 @@ test('git actions from nested folders and symlink aliases share one real reposit
     const repo=path.join(temp,'repo'), alias=path.join(temp,'alias');
     await fs.mkdir(path.join(repo,'nested'),{recursive:true});
     await fs.mkdir(path.join(repo,'.git'));
-    await fs.symlink(repo,alias);
+    await directoryAlias(repo,alias);
     const a=resourcesForAction('git.commit',{sideEffect:true},{cwd:repo});
     const b=resourcesForAction('git.add',{sideEffect:true},{cwd:path.join(alias,'nested')});
     assert.deepEqual(a,b);

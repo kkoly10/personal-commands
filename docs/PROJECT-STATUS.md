@@ -1,8 +1,21 @@
 # Personal Commands — current project status
 
-Updated October 17, 2026 (America/New_York).
+Updated October 21, 2026 (America/New_York).
 
-## Current position
+## Current continuation
+
+The active private product branch is `research/commercial-foundation-20261019`.
+Read the [parity plan](PARITY-CLOSURE-PLAN-2026-10-21.md) and
+[executed checks and remaining gaps](PARITY-CLOSURE-EXECUTION-2026-10-21.md).
+The new document tools, concurrency repair and composition diagnostics are
+source changes. They have not been installed, deployed or published by this
+continuation. Windows signing, unattended native Word automation, full
+installation qualification, physical sleep/reboot acceptance and broad task
+reliability remain open. G2 is still deferred.
+
+The following October 17 checkpoint is retained as historical evidence.
+
+## Historical position — October 17
 
 The installed Mac agent is healthy, with Full Control and owner trust enabled,
 and no live emergency stop or abnormal hold. Executable source is

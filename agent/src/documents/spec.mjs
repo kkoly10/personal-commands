@@ -1,0 +1,15 @@
+import * as z from 'zod/v4';
+const address=z.string().regex(/^[A-Z]{1,3}[1-9][0-9]{0,6}$/).refine(value=>{const match=value.match(/^([A-Z]+)([0-9]+)$/);if(!match)return false;const [,letters,row]=match;return [...letters].reduce((n,c)=>n*26+c.charCodeAt(0)-64,0)<=16384&&Number(row)<=1048576;});
+const literal=z.union([z.string().max(2000),z.number().finite(),z.boolean(),z.null()]);
+const cell=z.union([
+ z.strictObject({address,value:literal,format:z.string().max(60).optional()}),
+ z.strictObject({address,formula:z.string().startsWith('=').max(600),format:z.string().max(60).optional()})
+]);
+const sheet=z.strictObject({name:z.string().min(1).max(31).regex(/^[^\\/*?:\[\]]+$/),cells:z.array(cell).max(4000),preview:z.string().regex(/^[A-Z]+[1-9][0-9]*:[A-Z]+[1-9][0-9]*$/),widths:z.array(z.number().min(1).max(70)).max(24),chart:z.strictObject({range:z.string(),position:z.tuple([z.string(),z.string()]),title:z.string().max(100)}).optional()});
+export const officeSpec=z.discriminatedUnion('kind',[
+ z.strictObject({version:z.literal(1),kind:z.literal('workbook'),sheets:z.array(sheet).min(1).max(12)}),
+ z.strictObject({version:z.literal(1),kind:z.literal('word'),title:z.string().min(1),sections:z.array(z.strictObject({heading:z.string(),paragraphs:z.array(z.string().min(1)).min(1)})).min(1),table:z.array(z.array(z.string()).min(1)).min(1).optional(),footer:z.string().optional()}),
+ z.strictObject({version:z.literal(1),kind:z.literal('word_edit'),template:z.string().min(1).max(200),edits:z.array(z.strictObject({part:z.string(),find:z.string().min(1),replace:z.string(),occurrences:z.number().int().positive()})).min(1)}),
+ z.strictObject({version:z.literal(1),kind:z.literal('workbook_refresh'),template:z.string().min(1).max(200),edits:z.array(z.strictObject({sheet:z.string(),address,value:z.number().finite()})),pdfSheets:z.array(z.string().min(1)).min(1),pdfDecimals:z.number().int().min(0).max(15).optional()}),
+ z.strictObject({version:z.literal(1),kind:z.literal('pdf_form'),template:z.string().min(1).max(200),values:z.record(z.string(),z.string().max(1000)),flatten:z.boolean().default(false)})
+]);

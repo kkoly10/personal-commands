@@ -8,6 +8,7 @@ import {loadOwnerSettings} from './authorization/owner-settings.mjs';
 import {readLocalControl,controlFile} from './authorization/local-consent.mjs';
 import {fileURLToPath} from 'node:url';
 import {readReleaseInfo} from './installation/release-info.mjs';
+import {readRuntimeProvenance} from './installation/runtime-provenance.mjs';
 
 async function resolveRoot(raw, { create = false } = {}) {
   const resolved = path.resolve(expandHome(raw));
@@ -61,6 +62,7 @@ export async function loadConfig() {
   const localConsent=await readLocalControl(stateDir);
   const agentRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
   const release=await readReleaseInfo(agentRoot);
+  const runtimeProvenance=await readRuntimeProvenance(agentRoot);
   // An installed release starts Restricted until the person uses the local
   // control window. Legacy env flags or malformed preferences are not enough.
   const explicitlyRestricted=localConsent.reasonCode==='LOCAL_USER_RESTRICTED' ||
@@ -69,7 +71,7 @@ export async function loadConfig() {
   const activePolicyProfile=selectedFull?'personal_trusted_owner':explicitlyRestricted?'developer':policyProfile;
   const selectedMode=explicitlyRestricted&&mode!=='observe'?'developer':mode;
   return {
-    trustedTargets:ownerSettings.trustedTargets,standingPermissions:ownerSettings.standingPermissions,release,
+    trustedTargets:ownerSettings.trustedTargets,standingPermissions:ownerSettings.standingPermissions,release,runtimeProvenance,runtimeProvenanceRoot:agentRoot,
     fullControlFile:controlFile(stateDir),
     controlBasis:selectedFull?'local_user_consent':'restricted',
     localConsentStatus:localConsent.reasonCode,
@@ -79,6 +81,7 @@ export async function loadConfig() {
     platform: process.platform,
     arch: process.arch,
     accessScope,
+    documentBackends:{python:process.env.PC_DOCUMENT_PYTHON??'python3',soffice:process.env.PC_DOCUMENT_RENDERER??'soffice',workspace:process.env.PC_DOCUMENT_MODULE_ROOT??agentRoot,node:process.execPath},
     mode:selectedMode,
     policyProfile:activePolicyProfile,
     authorizationPolicyEnforced:selectedFull || (!explicitlyRestricted && boolValue(process.env.ENFORCE_AUTHORIZATION_PROFILE,false)),
