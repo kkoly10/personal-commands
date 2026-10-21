@@ -459,6 +459,30 @@
       "report": "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
       "latestEvidence": "docs/evidence/2026-10-20/windows-post-reboot.json",
       "installedSource": "03c2f9e63547144ad690688bff4df8f8f1ab4e6e"
+    },
+    {
+      "id": "SCOPE-025",
+      "title": "Browser sessions in chat with persistent profiles and optional cloud execution",
+      "origin": "Owner requested TinyFish research, comparable Personal Commands browser functionality and roadmap inspection on 2026-10-20",
+      "reason": "Existing device/browser/MCP tools do not yet provide a complete explicit session/profile/sign-in/viewer experience or independent cloud browser executor.",
+      "workstreams": [
+        "FS-7",
+        "FS-8",
+        "PERSONAL-01",
+        "MULTI-01",
+        "MULTI-05",
+        "REMOTE-03",
+        "REMOTE-05",
+        "REMOTE-06",
+        "JOBS-01",
+        "QA-02",
+        "QA-03",
+        "EXP-01"
+      ],
+      "displaces": [],
+      "status": "RESEARCH_AND_DESIGN_RECORDED_IMPLEMENTATION_OPEN",
+      "acceptance": "Real ChatGPT and Claude session discovery/control; Mac and Windows named-profile reuse; authentication handoff and continuation; frame/document-targeted page actions; independently verified effects and uncertain-result reconciliation; optional cloud execution with both laptops offline; measured task outcomes and cleanup. No new mandatory approval matrix.",
+      "report": "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
     }
   ]
 }

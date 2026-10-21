@@ -5,6 +5,8 @@
 Date: 2026-10-16 (priority refreshed; all original ten capability pillars retained)
 Status: **real command functionality first; new approval feature work deferred**
 
+**October 20 browser-session scope:** [TinyFish research and browser experience](BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md) makes SCOPE-025 explicit: named browser sessions, reusable sign-in profiles, page-native controls, a live sign-in/viewer continuation path, actual ChatGPT/Claude acceptance and optional independent cloud-browser execution. Existing Mac/Windows browser control is the foundation; the new session/cloud experience is planned, not installed. All original pillars and gates remain retained.
+
 **Active command-quality plan:** [Master command roadmap](COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md), [per-tool live matrix](TOOL-QUALIFICATION-MATRIX-2026-10-16.json), [Git branch reconciliation](evidence/2026-10-16/branch-reconciliation.json), and [structured status](ROADMAP-STATUS.json). The installed Full mode already works. Do not create new local attendance requirements or a new permission control plane before verifying that routine tools operate correctly end to end. Keep already-installed safety boundaries.
 
 ## Decision
