@@ -59,7 +59,8 @@ export function createMacTools(config) {
 
   async function snapshot(args) {
     requireMac();
-    return nativeUI({ ...args, action:'snapshot', app:args.expectedApp });
+    const result=await nativeUI({...args,action:'snapshot',app:args.expectedApp}),limit=args.maxElements??300;
+    return {...result,truncated:result.count>=limit,enumeration:{scope:'PROVIDER_ACCESSIBILITY_TREE_FOR_ONE_WINDOW',limit,atLimit:result.count>=limit,completeApplicationData:false}};
   }
 
   async function focusApp(args) {

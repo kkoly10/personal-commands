@@ -6,6 +6,7 @@ import {randomUUID} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 import {AgentError} from '../errors.mjs';
 import {assertAllowedPath,assertNoProtectedDescendants} from '../path-policy.mjs';
+import {publishArchive} from '../archive-publication.mjs';
 
 const fail=code=>new AgentError(code.replaceAll('_',' ')+'.',code);
 const panes={general:'about',appearance:'personalization',accessibility:'easeofaccess',privacy:'privacy',network:'network',wifi:'network-wifi',bluetooth:'bluetooth',display:'display',sound:'sound',battery:'powersleep',keyboard:'keyboard',trackpad:'devices-touchpad',users:'yourinfo',updates:'windowsupdate'};
@@ -40,7 +41,7 @@ export function windowsExtendedProviders(config,{desktop}={}){
   assertNoProtectedDescendants(source,config);assertNoProtectedDescendants(destination,config);
   // Extraction only creates a new directory. The native transaction validates
   // every member before writing and atomically moves that directory into place.
-  return native(action,{source,destination},c,{timeoutMs:600000});
+  return publishArchive(config,{...args,source,destination},tool.endsWith('compress_zip')?'compress':'extract',(captured,artifact)=>native(action,{source:captured,destination:artifact},c,{timeoutMs:600000}),c);
  });
  const winget=path.join(os.homedir(),'AppData/Local/Microsoft/WindowsApps/winget.exe');
  const packageRun=async(args,c)=>{try{await fs.access(winget);}catch{throw fail('WINGET_NOT_INSTALLED');}const r=await c.processManager.exec({executable:winget,args,cwd:os.homedir(),timeoutMs:1800000,signal:c.signal});return {exitCode:r.exitCode,timedOut:r.timedOut,success:r.exitCode===0&&!r.timedOut,output:output(r).slice(-30000),sessionId:r.sessionId};};

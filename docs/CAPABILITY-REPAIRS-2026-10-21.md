@@ -1,0 +1,54 @@
+# Capability contract repairs — private candidate
+
+Owner authorized a coordinated repair after the account-read routing audit. Baseline: `62d034c6ff7be775e804d70f4ddfedca7af1c26d`, existing branch `research/commercial-foundation-20261019`. No main merge, public distribution, permission expansion or real external communications. The separate research worktree and all fifty requirement digests remain unchanged.
+
+## Source repairs and evidence boundaries
+
+| Audit group | Implemented correction | Qualification still required |
+| --- | --- | --- |
+| CAP-01 | Current policy-derived readiness distinct from platform support and backend probes | Fresh installed device readback |
+| CAP-02 | Correct source/cloud catalog; actual deployed catalog proved missing six document/dialog tools | Private server update and fresh host bindings; refresh alone cannot fix an old server |
+| CAP-03 | Windows PowerShell and actual provider schemas/descriptions | Installed contract/readiness comparison |
+| CAP-04 | Scoped Mail accounts/mailboxes/search/read and current draft readback with provenance | Incoming positive owned-mailbox native fixture; Windows account adapters remain unsupported |
+| CAP-05 | Journaled move backup/reconciliation, staged verified copies, private archive creation/extraction and explicit overwrite | Actual installed outcomes; EXDEV preserves both originals but is not a cross-volume move implementation |
+| CAP-06 | Streaming UTF-8, cumulative truncation, bounded original stream captures, raw NUL Git inventory | Installed long-output recovery; captures have bounded retention, no restart recovery |
+| CAP-07 | Source-bound file/list/browser pagination, read_multiple aggregate budgets, skipped-search and PDF extraction diagnostics | Wider native AX identity and document-scale profiles |
+| CAP-08 | Native Chrome window/tab identity and expected URL; Windows tab ID; observed URL readback | Installed target checks; Safari explicitly weaker, no arbitrary application-readiness proof |
+| CAP-09 | Optional read-only final-state predicates, replay reobservation and historical-status labeling | Installed whole outcome; declared predicates are not general semantic understanding |
+| CAP-10 | Atomic download state, corruption/unavailability diagnostics, transfer vs cancellation distinction | Installed owned transfer and recovery |
+| CAP-11 | Explicit backend/feature matrix, source-bound reads and omitted column/empty-PDF diagnostics | New pivot creation, broader filtered/grouped/multiple-measure pivots, OCR, PPTX, arbitrary document editing and Mac native Microsoft Office remain open |
+| CAP-12 | Separate pre-dispatch UTF-8 argument budget and post-execution oversized-result recovery metadata | Installed/cloud boundary acceptance; no claim of unlimited output |
+| CAP-13 | Truthful overwrite/broad-executor effect annotations and narrow private reads | Actual current host catalog propagation |
+| CAP-14 | Separate device, cloud, dispatch, result and final-target evidence | Physical owner-deferred G2, realistic soak, public signing/delivery and full commercial acceptance remain open |
+
+## Protocol and adversarial work actually executed
+
+Original audit is retained unchanged at `~/Documents/PC-Capability-Audit-20261021`. Repair red/green logs and owned artifacts are at `~/Documents/PC-Capability-Repairs-20261021`.
+
+The seven-batch design challenge considered circular readiness, stale catalogs versus host cache, upstream rejection uncertainty, authorization-preserving account reads, transaction races, lost acknowledgments, pagination under edits, and misleading whole-product qualification. Current code reuses AgentRuntime, policy, coordination, task/idempotency journals and codec publication. No workflow framework or new authentication subsystem.
+
+Retained original failures include six initial publication/output/history failures, readiness/contract and pagination cases, missing Mail read registration, task outcome failures, raw Git inventory truncation, oversize cloud diagnostics, and long single-line output recovery. Further actual-code challenges found and corrected:
+
+- Terminal download state was visible before its final journal write: terminal status now follows persisted completion.
+- Failed-copy preservation and directory merge needed independent byte/name checks: stage, freeze, verify and publish, retaining unrelated entries.
+- A real ditto ZIP stored UTF-8 names without the UTF-8 header flag. Independent Python reopen returned a corrupted Unicode name. A narrow fix uses our captured filesystem as the filename oracle and patches only our own produced ZIP headers; payload bytes and CRC are independently reopened. External ambiguous ZIPs are not guessed. Original red ZIP retained.
+- Bounded process lines needed recoverable original output: private, capped per-stream captures now page without rerunning the original command. Existing output protection and client ownership remain authoritative. Capture limits/expiry are explicit.
+- New process captures exposed protected state inside a Git fixture: path authorization now covers every staging/index candidate. The positive 350-file oracle is unchanged and now uses a separate repository; a dedicated protected-root regression reproduces the actual missing refusal.
+- Move reconciliation now verifies frozen payload/tree digests as well as inode metadata and preserves changed backups. Cancellation/stop is checked before move publication and source unlink.
+
+A real source-owned localhost Chrome tab was navigated by native IDs; the independent HTTP server observed the exact request, and the owned tab/server were closed. A real unsent Apple Mail draft with nonce subject and Unicode body passed exact handle/body/recipient readback; only that matching fixture was removed and its absence checked. Nothing was sent. Account discovery read configuration metadata, not private message bodies.
+
+## Newly executed checks (source checkpoint)
+
+- Mac complete agent suite: **698 total, 675 passed, 0 failed, 23 skipped**, 0 cancelled (`candidate-04-mac-suite.tap`). Skips include absent optional fixture integration configuration and platform-specific checks, not hidden failures. Actual installed LibreOffice codecs were exercised by the backend/portable suites.
+- Cloud suite: **72 total, 63 passed, 0 failed, 9 skipped**, 0 cancelled (`cloud-final-suite.tap`). Hosted skips are not current production database acceptance; no business database mutation.
+- Additional cloud/Unicode/history/draft adversarial checks: 12/12 passed (`boundaries-first.tap`). Additional final combined affected set: 29/29 (`adversarial-final-01.tap`). These overlap the full suite and are not added to its count.
+- Source syntax/dependency check: 324 modules, exactly pinned dependencies. Roadmap integrity retains 61 workstreams, 8 gates and 1,169 fragments. Documentary integrity does not close gates.
+- Private registered-package updater tests: 9/9. Portable draft manifest validation passed; neither result claims Platform upload or branding display.
+- Native Swift/C# sources are unchanged. Existing build/signature verification is used; no new native compilation or OS permission grant is claimed.
+
+Intermediate failures are preserved. Candidate-02 had five missing QA evidence-directory errors, corrected by creating the owned evidence directory. Candidate-03 exposed protected-state staging (356 entries versus the intended 350); both the fixture separation and actual protected-path defect were fixed without relaxing the 350-file or credential expectations. Wrong-working-directory command errors are harness failures, not successful checks.
+
+## Pending private rollout
+
+This document records the source candidate, not installation. The final acceptance record must identify actual installed source/native composition, Full/stop state preservation, actual device outcomes, cloud catalog and host binding status, cleanup and rollback checks. No 10/10 or blanket commercial parity claim follows from these tests.

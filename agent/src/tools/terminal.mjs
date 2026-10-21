@@ -52,7 +52,7 @@ export function createTerminalTools(config, processManager, {
     },
 
     async read(args) {
-      return processManager.read(String(args.sessionId), { offset: Number(args.offset ?? -100), limit: Number(args.limit ?? 200) });
+      return processManager.read(String(args.sessionId), { offset: Number(args.offset ?? -100), limit: Number(args.limit ?? 200),...Object.fromEntries(['stream','byteOffset','byteLength','expectedSha256'].filter(k=>args[k]!==undefined).map(k=>[k,args[k]])) });
     },
 
     async input(args) {

@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
-import {randomUUID} from 'node:crypto';
+import {randomUUID,createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 import {AgentError} from '../errors.mjs';
 
@@ -176,10 +176,10 @@ export class WindowsBrowser {
         const target=(await this.tabs(connection,state)).find(t=>t.tabId===targetId);if(!target)throw fail('BROWSER_TAB_STALE');
         const result=await this.navigate(connection,target,destination);await connection.send('Target.activateTarget',{targetId});return {browser:name,profile:'Personal Commands',opened:true,...result};
       }
-      if(method==='listTabs'){const tabs=(await this.tabs(connection,state)).filter(t=>args.windowIndex===undefined||t.windowIndex===args.windowIndex).slice(0,args.limit??50);return {browser:name,profile:'Personal Commands',count:tabs.length,tabs};}
+      if(method==='listTabs'){const all=(await this.tabs(connection,state)).filter(t=>args.windowIndex===undefined||t.windowIndex===args.windowIndex),snapshotSha256=createHash('sha256').update(JSON.stringify(all.map(t=>[t.windowIndex,t.tabId,t.url]))).digest('hex');if(args.expectedSnapshot&&args.expectedSnapshot!==snapshotSha256)throw fail('BROWSER_TAB_STALE');const offset=args.offset??0,tabs=all.slice(offset,offset+(args.limit??50)),next=offset+tabs.length;return {browser:name,profile:'Personal Commands',count:tabs.length,totalTabs:all.length,offset,nextOffset:next<all.length?next:null,moreAvailable:next<all.length,truncated:next<all.length,snapshotSha256,tabs};}
       if(method==='switchTab'){
-        const tabs=await this.tabs(connection,state),target=tabs.find(t=>t.tabIndex===args.tabIndex&&t.windowIndex===(args.windowIndex??1));
-        if(!target||target.tabId!==args.tabId)throw fail('BROWSER_TAB_STALE');
+        const tabs=await this.tabs(connection,state),target=tabs.find(t=>t.tabId===args.tabId);
+        if(!target||args.tabIndex!==undefined&&target.tabIndex!==args.tabIndex||args.windowIndex!==undefined&&target.windowIndex!==args.windowIndex||args.expectedUrl&&target.url!==args.expectedUrl)throw fail('BROWSER_TAB_STALE');
         await connection.send('Target.activateTarget',{targetId:target.tabId});
         const selected=await this.active(connection,state,{windowIndex:target.windowIndex},target.tabId);
         if(selected.tabId!==target.tabId)throw fail('BROWSER_SWITCH_UNVERIFIED');

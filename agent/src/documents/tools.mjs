@@ -21,7 +21,7 @@ async function immutable(file,bytes){
  try{await fs.writeFile(tmp,bytes,{flag:'wx',mode:0o600});try{await fs.link(tmp,file);}catch(e){if(e.code!=='EEXIST')throw e;if(!(await regular(file)).equals(Buffer.from(bytes)))fail('DOCUMENT_OPERATION_CONFLICT');}}
  finally{await fs.rm(tmp,{force:true});}
 }
-export const documentReadSchema={type:'object',required:['path'],properties:{path:{type:'string'},sheet:{type:'string'},range:{type:'string',pattern:'^[A-Z]+[1-9][0-9]*:[A-Z]+[1-9][0-9]*$'},offset:{type:'integer',minimum:0},length:{type:'integer',minimum:1,maximum:1000}},additionalProperties:false};
+export const documentReadSchema={type:'object',required:['path'],properties:{path:{type:'string'},sheet:{type:'string'},range:{type:'string',pattern:'^[A-Z]+[1-9][0-9]*:[A-Z]+[1-9][0-9]*$'},offset:{type:'integer',minimum:0},length:{type:'integer',minimum:1,maximum:1000},expectedSha256:{type:'string',pattern:'^[a-f0-9]{64}$'}},additionalProperties:false};
 export const documentGenerateSchema={type:'object',required:['outputDirectory','operationKey','spec'],properties:{outputDirectory:{type:'string'},operationKey:{type:'string',minLength:8,maxLength:128},spec:z.toJSONSchema(officeSpec,{target:'draft-7'})},additionalProperties:false};
 export const documentVerifySchema={type:'object',required:['operationKey'],properties:{operationKey:{type:'string',minLength:8,maxLength:128}},additionalProperties:false};
 
@@ -73,12 +73,12 @@ export function createDocumentTools(config,manager,{workerFault='none'}={}){
     const rendererFileFound=(await Promise.all(candidates.map(p=>fs.stat(p).then(s=>s.isFile(),()=>false)))).some(Boolean);
     const workbookRendererFound=options.rendererKind==='microsoft'?process.platform==='win32'&&await fs.stat(path.join(path.dirname(options.soffice),'EXCEL.EXE')).then(s=>s.isFile(),()=>false):rendererFileFound;
     const spreadsheetCodecFound=Boolean(installed.dependencies.openpyxl);
-    return {available:true,...installed,profiles:{read:true,pdf_form:true,word:rendererFileFound,word_edit:rendererFileFound,workbook:workbookRendererFound&&spreadsheetCodecFound,workbook_refresh:workbookRendererFound},rendererKind:options.rendererKind,rendererFileFound,spreadsheetCodecFound,nativeMicrosoftQualified:false};
+    return {available:true,...installed,profiles:{read:true,pdf_form:true,word:rendererFileFound,word_edit:rendererFileFound,workbook:workbookRendererFound&&spreadsheetCodecFound,workbook_refresh:workbookRendererFound},features:{readFormats:['docx','xlsx','pdf'],word:{create:true,literalTemplateEdit:true,arbitraryObjectEdit:false},workbook:{create:true,formulas:true,charts:true,existingPivotRefresh:true,newPivotCreation:false,qualifiedPivotProfile:'unfiltered ungrouped normal single-measure row pivot'},pdf:{extractText:true,forms:true,flatten:true,ocr:false},presentations:{pptx:false},qualification:'Profile/backend-specific acceptance; status probes dependencies and renderer files, not licensed application readiness or this document outcome.'},rendererKind:options.rendererKind,rendererFileFound,spreadsheetCodecFound,nativeMicrosoftQualified:false};
    }
    catch(e){return {available:false,reasonCode:e.code??'DOCUMENT_BACKEND_UNAVAILABLE',requires:['Python with python-docx, openpyxl, pypdf, pdfplumber, lxml','qualified renderer for Word/workbook calculation and PDF export'],nativeMicrosoftQualified:false};}
   },
   async read(args,context={}){
-   const source=await capture(args.path),format=path.extname(source.path).slice(1).toLowerCase();if(!['docx','xlsx','pdf'].includes(format))fail('DOCUMENT_FORMAT_UNSUPPORTED');
+   const source=await capture(args.path),format=path.extname(source.path).slice(1).toLowerCase();if(args.expectedSha256&&args.expectedSha256!==source.sha256)fail('DOCUMENT_SOURCE_CHANGED');if(!['docx','xlsx','pdf'].includes(format))fail('DOCUMENT_FORMAT_UNSUPPORTED');
    await privateDir(stateRoot);const job=await fs.mkdtemp(path.join(stateRoot,'read-'));
    try{
     const capturedPath=path.join(job,'source.'+format);await fs.writeFile(capturedPath,source.bytes,{flag:'wx',mode:0o600});

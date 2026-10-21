@@ -1,9 +1,15 @@
-import {randomUUID} from 'node:crypto';
+import {randomUUID,createHash} from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {hubRequest} from './transport.mjs';
 import {publicOutput} from '../output-boundary.mjs';
+
+export function cloudResult(result){
+ const raw=JSON.stringify(result);
+ if(Buffer.byteLength(raw)<=2*1024*1024-4096)return result;
+ return {error:{code:'DEVICE_OUTPUT_TOO_LARGE',message:'The operation returned more data than the cloud response budget. Inspect its existing target/session before another effect.'},effectOutcome:'completed_result_unavailable',retrySafe:false,resultSha256:createHash('sha256').update(raw).digest('hex'),...(typeof result?.sessionId==='string'?{sessionId:result.sessionId,recoveryTool:'process.read'}:{}),...(typeof result?.sourceSha256==='string'?{sourceSha256:result.sourceSha256}:{}),instruction:'Use smaller read-only pages. For a process, read its existing session; do not run its command again to recover output.'};
+}
 
 export class DeviceWorker {
   constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4}){
@@ -39,7 +45,7 @@ export class DeviceWorker {
       result=publicOutput(await this.runtime.call(job.tool,job.args,{clientId:this.clientIdForPrincipal(job.principal)}));
     }catch(e){result={error:{code:e.code??'DEVICE_EXECUTION_FAILED',message:publicOutput(e.message)}};}
     // One attempt only. A lost acknowledgement is uncertain, never redelivery.
-    await this.request(this.config,`/devices/${this.config.deviceId}/result`,{body:{id:job.id,session:this.session,result}});
+    await this.request(this.config,`/devices/${this.config.deviceId}/result`,{body:{id:job.id,session:this.session,result:cloudResult(result)}});
     }finally{clearInterval(timer);}
   }
   async run(){

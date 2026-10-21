@@ -3957,5 +3957,16 @@
       "actualNativeOutcome": true,
       "completeWindowsRerunAfterDelta": false
     }
+  },
+  "capabilityContractRepair20261021": {
+    "status": "SOURCE_CANDIDATE_ACCEPTANCE_IN_PROGRESS",
+    "baseline": "62d034c6ff7be775e804d70f4ddfedca7af1c26d",
+    "scope": "SCOPE-029",
+    "auditEvidence": "~/Documents/PC-Capability-Audit-20261021",
+    "repairEvidence": "~/Documents/PC-Capability-Repairs-20261021",
+    "publicRelease": false,
+    "allToolsQualified": false,
+    "allFiftyQualified": false,
+    "permissionsChanged": false
   }
 }

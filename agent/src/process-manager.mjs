@@ -1,4 +1,5 @@
 import {AsyncLocalStorage} from 'node:async_hooks';
+import {StringDecoder} from 'node:string_decoder';
 import crypto from 'node:crypto';
 import { spawn, execFile } from 'node:child_process';
 import {promisify} from 'node:util';
@@ -64,28 +65,42 @@ export class ProcessManager {
   _trim(session) {
     const max = this.config.processSessionMaxLines;
     let bytes=session.lines.reduce((n,l)=>n+Buffer.byteLength(l.text),0);
-    while(bytes>this.config.maxToolOutputBytes && session.lines.length){const removed=session.lines.shift();bytes-=Buffer.byteLength(removed.text);session.baseLine++;}
+    while(bytes>this.config.maxToolOutputBytes && session.lines.length){const removed=session.lines.shift();bytes-=Buffer.byteLength(removed.text);session.baseLine++;session.sourceTruncated=true;}
     if (session.lines.length > max) {
       const removed = session.lines.length - max;
       session.lines.splice(0, removed);
       session.baseLine += removed;
+      session.sourceTruncated=true;
     }
   }
 
   _wire(child, session) {
     const consume = (stream, kind) => {
-      let remainder = '';
+      const decoder=new StringDecoder('utf8');
+      let remainder = '', omitted=0;
+      const append=line=>{
+        const clipped=truncateUtf8(line,16384);
+        const bytesOmitted=omitted+Buffer.byteLength(line)-Buffer.byteLength(clipped.text);
+        session.lines.push({n:session.nextLine++,kind,text:clipped.text,lineTruncated:bytesOmitted>0,bytesOmitted});
+        if(bytesOmitted)session.sourceTruncated=true;
+        omitted=0;
+      };
       stream?.on('data', (chunk) => {
-        const text = remainder + chunk.toString('utf8');
+        this._capture(session,kind,chunk);
+        const text = remainder + decoder.write(chunk);
         const parts = splitLines(text);
         remainder = parts.pop() ?? '';
-        if(Buffer.byteLength(remainder)>16384){session.lines.push({n:session.nextLine++,kind,text:truncateUtf8(remainder,16384).text,lineTruncated:true});remainder='';}
-        for (const line of parts) session.lines.push({ n: session.nextLine++, kind, text: truncateUtf8(line,16384).text });
+        for (const line of parts)append(line);
+        const clipped=truncateUtf8(remainder,16384);
+        omitted+=Buffer.byteLength(remainder)-Buffer.byteLength(clipped.text);
+        remainder=clipped.text;
+        if(omitted)session.sourceTruncated=true;
         this._trim(session);
       });
       stream?.on('end', () => {
-        if (remainder) {
-          session.lines.push({ n: session.nextLine++, kind, text: remainder });
+        remainder+=decoder.end();
+        if (remainder||omitted) {
+          append(remainder);
           this._trim(session);
         }
       });
@@ -126,13 +141,29 @@ export class ProcessManager {
 
   _pruneSessions() {
     const now = Date.now();
+    const removeCapture=s=>{if(s.outputCapture){for(const row of Object.values(s.outputCapture.streams)){try{fs.unlinkSync(row.file);}catch{}}s.outputCapture.expired=true;}};
     for (const [id, s] of this.sessions) {
-      if (s.status !== 'running' && s.endedAt && now - new Date(s.endedAt).getTime() > 60 * 60 * 1000) this.sessions.delete(id);
+      if (s.status !== 'running' && s.endedAt && now - new Date(s.endedAt).getTime() > 60 * 60 * 1000){removeCapture(s);this.sessions.delete(id);}
     }
     if (this.sessions.size > 250) {
       const removable = [...this.sessions.values()].filter((s) => s.status !== 'running').sort((a, b) => new Date(a.startedAt) - new Date(b.startedAt));
-      for (const s of removable) { if (this.sessions.size <= 200) break; this.sessions.delete(s.sessionId); }
+      for (const s of removable) { if (this.sessions.size <= 200) break;removeCapture(s);this.sessions.delete(s.sessionId); }
     }
+    let bytes=[...this.sessions.values()].reduce((sum,s)=>sum+(!s.outputCapture?.expired?Object.values(s.outputCapture?.streams??{}).reduce((n,r)=>n+r.bytes,0):0),0);
+    for(const s of [...this.sessions.values()].filter(s=>s.status!=='running'&&!s.outputCapture?.expired).sort((a,b)=>a.startedAt.localeCompare(b.startedAt))){if(bytes<=128*1024*1024)break;bytes-=Object.values(s.outputCapture?.streams??{}).reduce((n,r)=>n+r.bytes,0);removeCapture(s);}
+  }
+
+  _prepareCapture(session){
+    try{if(!this.config.stateDir)throw Error();const dir=path.join(this.config.stateDir,'process-output');fs.mkdirSync(dir,{recursive:true,mode:0o700});if(fs.lstatSync(dir).isSymbolicLink())throw Error();const streams={};for(const kind of ['stdout','stderr']){const file=path.join(dir,session.sessionId+'.'+kind);fs.writeFileSync(file,'',{mode:0o600,flag:'wx'});streams[kind]={file,bytes:0,observedBytes:0,truncated:false};}session.outputCapture={streams,maxBytes:Math.max(1024,Math.min(this.config.processTranscriptMaxBytes??8*1024*1024,64*1024*1024)),expired:false};}
+    catch{session.outputCaptureUnavailable=true;}
+  }
+  _capture(session,kind,chunk){const capture=session.outputCapture;if(!capture||capture.expired)return;const row=capture.streams[kind];row.observedBytes+=chunk.length;const remaining=Math.max(0,capture.maxBytes-row.bytes);try{if(remaining){const bytes=chunk.subarray(0,remaining);fs.appendFileSync(row.file,bytes);row.bytes+=bytes.length;}if(chunk.length>remaining)row.truncated=true;}catch{row.truncated=true;row.unavailable=true;}}
+  readTranscript(session,{stream,byteOffset=0,byteLength=32768,expectedSha256}={}){
+    const capture=session.outputCapture,row=capture?.streams[stream];if(!row||capture.expired||row.unavailable)throw new AgentError('Original process output capture is unavailable. Do not rerun a mutating command to retrieve it.','PROCESS_OUTPUT_UNAVAILABLE');
+    const bytes=fs.readFileSync(row.file),sourceSha256=crypto.createHash('sha256').update(bytes).digest('hex');if(expectedSha256&&expectedSha256!==sourceSha256)throw new AgentError('Process output changed; restart its read-only observation.','PROCESS_OUTPUT_CHANGED');
+    const offset=Number(byteOffset),budget=Math.max(16,Math.min(Number(byteLength)||32768,Math.floor((this.config.maxToolOutputBytes-2048)/6)));if(!Number.isSafeInteger(offset)||offset<0||offset>bytes.length||offset<bytes.length&&(bytes[offset]&0xc0)===0x80)throw new AgentError('Process output cursor is invalid.','PROCESS_OUTPUT_CURSOR_INVALID');
+    let end=Math.min(bytes.length,offset+budget);while(end>offset&&end<bytes.length&&(bytes[end]&0xc0)===0x80)end--;const raw=bytes.subarray(offset,end),content=raw.toString('utf8');
+    return {sessionId:session.sessionId,stream,byteOffset:offset,content,decodingLossy:!Buffer.from(content).equals(raw),nextByteOffset:end<bytes.length?end:null,totalCapturedBytes:bytes.length,totalObservedBytes:row.observedBytes,sourceSha256,captureTruncated:row.truncated,outputComplete:!row.truncated&&offset===0&&end===bytes.length&&session.status!=='running',processStatus:session.status,retention:'ONE_HOUR_SESSION_TTL_CHECKED_ON_ACCESS_OR_NEXT_START_NO_RESTART_RECOVERY',redactionMayApply:true};
   }
 
   start({ executable, args = [], cwd, env = {}, interactive = false, initialInput, visible=false, ownerClientId, actorKind, taskId, signal }) {
@@ -178,6 +209,7 @@ export class ProcessManager {
       resourcePolicy:launch.heapLimited?{nodeHeapLimitMb:launch.heapLimitMb}:null
     };
     session.done=new Promise(resolve=>{session.resolveDone=resolve;});
+    this._prepareCapture(session);
     this.sessions.set(sessionId, session);
     if(signal){const abort=()=>this.terminate(sessionId,'SIGKILL');signal.addEventListener('abort',abort,{once:true});session.abortCleanup=()=>signal.removeEventListener('abort',abort);if(signal.aborted)abort();}
     this._wire(child, session);
@@ -204,17 +236,20 @@ export class ProcessManager {
       resourceLimitExceeded: session.resourceLimitExceeded??null,
       availableFromLine: session.baseLine,
       nextLine: session.nextLine
+      ,outputCapture:session.outputCapture?{available:!session.outputCapture.expired,maximumBytesPerStream:session.outputCapture.maxBytes,streams:Object.fromEntries(Object.entries(session.outputCapture.streams).map(([kind,row])=>[kind,{bytes:row.bytes,observedBytes:row.observedBytes,truncated:row.truncated,unavailable:row.unavailable??false}]))}: {available:false}
     };
   }
 
   get(sessionId) {
+    this._pruneSessions();
     const session = this.sessions.get(sessionId);
     if (!session) throw new AgentError(`Unknown process session: ${sessionId}`, 'SESSION_NOT_FOUND');
     return session;
   }
 
-  read(sessionId, { offset = -100, limit = 200 } = {}) {
+  read(sessionId, { offset = -100, limit = 200, ...options } = {}) {
     const session = this.get(sessionId);
+    if(options.stream){if(!['stdout','stderr'].includes(options.stream))throw new AgentError('Unknown process stream.','INVALID_ARGUMENT');return this.readTranscript(session,options);}
     const safeLimit = Math.max(1, Math.min(Number(limit) || 200, 1000));
     let start;
     if (offset < 0) start = Math.max(session.baseLine, session.nextLine + Number(offset));
@@ -225,7 +260,7 @@ export class ProcessManager {
     let outputTruncated = false;
     for (const line of candidates) {
       const clipped = truncateUtf8(line.text, 16_384);
-      const item = { ...line, text: clipped.text, lineTruncated: clipped.truncated };
+      const item = { ...line, text: clipped.text, lineTruncated: Boolean(line.lineTruncated||clipped.truncated) };
       const cost = Buffer.byteLength(JSON.stringify(item), 'utf8');
       if (used + cost > this.config.maxToolOutputBytes) { outputTruncated = true; break; }
       selected.push(item);
@@ -233,12 +268,18 @@ export class ProcessManager {
     }
     const combined = selected.map((l) => `[${l.kind}] ${l.text}`).join('\n');
     const bounded = truncateUtf8(combined, Math.max(1024, Math.floor(this.config.maxToolOutputBytes / 2)));
+    const nextOffset=selected.length?selected.at(-1).n+1:start;
+    const moreAvailable=nextOffset<session.nextLine;
+    const droppedBeforeOffset=offset>=0&&Number(offset)<session.baseLine;
+    const sourceTruncated=Boolean(session.sourceTruncated||selected.some(l=>l.lineTruncated));
+    const truncated=outputTruncated||bounded.truncated||moreAvailable||droppedBeforeOffset||sourceTruncated;
     return {
       ...this.describe(session),
       offset: start,
       lines: selected,
       rendered: bounded.text,
-      truncated: outputTruncated || bounded.truncated || selected.length < candidates.length
+      nextOffset,moreAvailable,droppedBeforeOffset,sourceTruncated,
+      outputComplete:!truncated,truncated
     };
   }
 

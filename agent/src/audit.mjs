@@ -61,6 +61,7 @@ export function sanitizeAuditArgs(tool, args) {
   }
 
   if (tool.startsWith('mail.')) {
+    for(const field of ['from','subjectContains','accountId'])if(typeof cloned[field]==='string')cloned[field]={redacted:true,chars:cloned[field].length,sha256:sha256(cloned[field])};
     for (const field of ['to','cc','bcc']) {
       if (Array.isArray(cloned[field])) cloned[field] = cloned[field].map((v) => ({ redacted: true, chars: String(v).length, sha256: sha256(String(v)) }));
       else if (typeof cloned[field] === 'string') cloned[field] = { redacted: true, chars: cloned[field].length, sha256: sha256(cloned[field]) };

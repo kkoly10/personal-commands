@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import {randomUUID} from 'node:crypto';import {execFileSync} from 'node:child_process';
+import {tempConfig} from './helpers.mjs';import {publishArchive} from '../src/archive-publication.mjs';import {createExtendedSystemTools} from '../src/tools/system-extended.mjs';
+async function fixture(t){const c=await tempConfig({mode:'full'});t.after(async()=>{if(process.env.PC_REPAIR_EVIDENCE)await fs.cp(c.__root,path.join(process.env.PC_REPAIR_EVIDENCE,'archive-'+randomUUID()),{recursive:true});await fs.rm(c.__root,{recursive:true,force:true});});return c;}
+test('CAP-05 failed archive creation leaves existing output byte-for-byte intact',async t=>{
+ const c=await fixture(t),source=path.join(c.__root,'source'),destination=path.join(c.__root,'output.zip');await fs.writeFile(source,'source');await fs.writeFile(destination,'original archive');
+ await assert.rejects(publishArchive(c,{source,destination,overwrite:true},'compress',async(_source,stage)=>{await fs.writeFile(stage,'partial');throw Error('injected worker failure');}),/injected worker failure/);assert.equal(await fs.readFile(destination,'utf8'),'original archive');assert.equal(await fs.readFile(source,'utf8'),'source');assert.deepEqual(await fs.readdir(path.join(c.stateDir,'archives')),[]);
+});
+test('CAP-05 a creation failure before publication never creates a destination',async t=>{
+ const c=await fixture(t),source=path.join(c.__root,'source'),destination=path.join(c.__root,'output.zip');await fs.writeFile(source,'source');let called=false;
+ await assert.rejects(publishArchive(c,{source,destination},'compress',async()=>{called=true;throw Error('controlled no publication');}),/controlled no publication/);assert.equal(called,true);assert.equal(await fs.stat(destination).catch(()=>null),null);
+});
+test('CAP-05 real Mac ZIP generation/extraction verifies Unicode, hidden bytes and preserved unrelated output',{skip:process.platform!=='darwin'},async t=>{
+ const c=await fixture(t),tools=createExtendedSystemTools(c),source=path.join(c.__root,'bundle'),zip=path.join(c.__root,'owned.zip'),destination=path.join(c.__root,'extracted');await fs.mkdir(source);await fs.writeFile(path.join(source,'Québec.txt'),'Cotonou 🧪');await fs.writeFile(path.join(source,'.hidden'),'owned hidden');await fs.mkdir(destination);await fs.writeFile(path.join(destination,'unrelated'),'retain');
+ const made=await tools.compress({source,destination:zip});assert.equal(made.verified,true);const read=JSON.parse(execFileSync('/usr/bin/python3',['-c','import zipfile,json,sys;z=zipfile.ZipFile(sys.argv[1]);print(json.dumps({"unicode":z.read("bundle/Québec.txt").decode(),"hidden":z.read("bundle/.hidden").decode(),"crc":z.testzip()}))',zip],{encoding:'utf8'}));assert.equal(read.unicode,'Cotonou 🧪');assert.equal(read.hidden,'owned hidden');assert.equal(read.crc,null);
+ const unpacked=await tools.extract({source:zip,destination,overwrite:true});assert.equal(unpacked.verified,true);assert.equal(await fs.readFile(path.join(destination,'bundle','Québec.txt'),'utf8'),'Cotonou 🧪');assert.equal(await fs.readFile(path.join(destination,'unrelated'),'utf8'),'retain');
+});

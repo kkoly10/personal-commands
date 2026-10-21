@@ -509,6 +509,21 @@
       "status": "IN_PROGRESS_SOURCE_AND_OWNED_OUTCOMES",
       "acceptance": "Six tracks require real outcome evidence; retain the all-fifty request map and all unqualified physical/native/commercial checks. Public distribution remains deferred.",
       "report": "docs/PARITY-CLOSURE-PLAN-2026-10-21.md"
+    },
+    {
+      "id": "SCOPE-029",
+      "title": "Capability contract and outcome repairs after owner routing audit",
+      "origin": "Owner requested closing all reproduced capability gaps using serial adversarial protocol",
+      "reason": "Descriptors, output completeness, publication and account-read selection could conceal missing or uncertain outcomes.",
+      "workstreams": [
+        "DIAG-01",
+        "QA-01",
+        "PERSONAL-05",
+        "FS-8"
+      ],
+      "displaces": [],
+      "status": "SOURCE_CANDIDATE_ACCEPTANCE_IN_PROGRESS",
+      "acceptance": "Retain red cases; fix source; rerun full cross-platform and cloud checks; qualify actual installed owned outcomes, catalog propagation and rollback. Physical G2, vendor restrictions and all-fifty research coverage remain separate."
     }
   ]
 }

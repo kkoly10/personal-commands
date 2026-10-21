@@ -23,6 +23,8 @@ import {effectiveAuthorizationConfig} from './authorization/effective-config.mjs
 import {ProfilePolicyGate} from './authorization/policy-gate.mjs';
 import {VerifiedTargetRegistry} from './authorization/target-registry.mjs';
 import {readRuntimeProvenance} from './installation/runtime-provenance.mjs';
+import {policyReadiness} from './capability-contracts.mjs';
+import {taskSchema,expectationsMatch} from './tasks/task-schema.mjs';
 
 export class AgentRuntime {
   #principals=new WeakMap();
@@ -73,6 +75,7 @@ export class AgentRuntime {
   close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);const routinesClosed=this.routines.close();this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));return this.closing=Promise.all([this.coordinator.whenIdle(),routinesClosed,processesClosed]).then(()=>this.authority.release());}
   async assertAiMetadataAccess(){this.privacy.begin('agent.capabilities');this.remoteSessions.assertAiToolAllowed('agent.capabilities');if(await killSwitchActive(this.config))throw new PolicyError('Kill switch active.','KILL_SWITCH_ACTIVE');}
   listTools(){return [...this.registry.values()].map(({name,description,meta,inputSchema})=>({name,description,annotations:meta.annotations,inputSchema,availability:this.nativeProviders.has(name)?{supported:true,provider:this.config.platform??process.platform,verification:'REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE'}:capabilityAvailability(name,this.config.platform??process.platform)}));}
+  async describeTools(){const effective=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);return this.listTools().map(t=>({...t,readiness:policyReadiness(effective,this.registry.get(t.name).meta,t.availability)}));}
 
   // Only a trusted transport verifier can construct a human execution context.
   // clientId/kind/verified flags inside MCP arguments or invocation metadata grant nothing.
@@ -107,7 +110,7 @@ export class AgentRuntime {
   workflow(request,invocation={}){const {tool,args}=prepareWorkflow(request);return this.call(tool,args,invocation);}
   revokeClient(clientId){this.liveClients.delete(clientId);this.processManager.stopOwner(clientId);for(const task of this.activeTasks.values())if(task.clientId===clientId)task.controller.abort();for(const [id,owner]of this.downloadOwners)if(owner.clientId===clientId)this.registry.get('download.cancel')?.handler({id}).catch(()=>{});}
   _metadataContext(invocation){const c=this._context(invocation);c.assertActive?.();if(c.kind!=='human'){this.privacy.begin('task.status');this.remoteSessions.assertAiToolAllowed('task.status');}return c;}
-  async taskStatus(operationId,invocation={}){const c=this._metadataContext(invocation),epoch=c.kind!=='human'?this.privacy.begin('task.status'):null;const record=await this.tasks.status({clientId:c.clientId,operationId});c.assertActive?.();if(epoch)this.privacy.assertCurrent(epoch);if(await killSwitchActive(this.config))throw new PolicyError('Emergency stop active.','KILL_SWITCH_ACTIVE');return record;}
+  async taskStatus(operationId,invocation={}){const c=this._metadataContext(invocation),epoch=c.kind!=='human'?this.privacy.begin('task.status'):null;const record=await this.tasks.status({clientId:c.clientId,operationId});c.assertActive?.();if(epoch)this.privacy.assertCurrent(epoch);if(await killSwitchActive(this.config))throw new PolicyError('Emergency stop active.','KILL_SWITCH_ACTIVE');return {...record,observationScope:'HISTORICAL_EXECUTION_RECORD',currentTargetsReobserved:false};}
   async cancelTask(operationId,invocation={}){const c=this._metadataContext(invocation),record=await this.taskStatus(operationId,invocation);const active=this.activeTasks.get(record.id);if(active){active.controller.abort();return {taskId:record.id,cancellationRequested:true};}if(record.status==='completed')return record;return this.tasks.update(record.id,{status:record.status==='committing'||record.inFlight?.sideEffect?'uncertain':'paused',reasonCode:'TASK_CANCELLED'});}
   _effectArgs(args,context){return args.operationId&&context.clientId!=='legacy-mcp'?{...args,operationId:sha256(context.clientId+'\0'+args.operationId)}:args;}
   async _routinePreflight(owner,definition){
@@ -181,18 +184,19 @@ export class AgentRuntime {
   }
   async runTask(request,invocation={}){
     if(this.closed||!this.initialized)throw new AgentError('Runtime inactive.','AGENT_CLOSED');this.authority.assertHeld();
-    const schema=z.strictObject({operationId:z.string().min(8).max(128),steps:z.array(z.strictObject({tool:z.string(),args:z.record(z.string(),z.unknown())})).min(1).max(100)});
+    const schema=taskSchema;
     const parsed=schema.safeParse(request);if(!parsed.success)throw new AgentError('Invalid task request.','INVALID_ARGUMENT');
     const context=this._context(invocation);
     const steps=parsed.data.steps.map(step=>{const tool=this.registry.get(step.tool);if(!tool)throw new AgentError('Unknown task capability.','TOOL_NOT_FOUND');
       if(['process.start','terminal.start','download.start'].includes(step.tool))throw new AgentError('Asynchronous jobs are separate task-lifetime operations.','TASK_ASYNC_STEP_UNSUPPORTED');
       const args=this.schemas.get(step.tool).safeParse(step.args);if(!args.success)throw new AgentError('Invalid task-step input.','INVALID_ARGUMENT');
       if(!this.nativeProviders.has(step.tool))assertPlatformCapability(step.tool,this.config.platform??process.platform);return {tool,args:args.data};});
-    const fingerprint=sha256(jsonStable(parsed.data.steps));
+    const checks=(parsed.data.completionChecks??[]).map(check=>{const tool=this.registry.get(check.tool);if(!tool)throw new AgentError('Unknown outcome observer.','TOOL_NOT_FOUND');if(tool.meta.sideEffect||tool.meta.annotations.readOnlyHint!==true)throw new AgentError('Final-state observers must be declared read-only.','TASK_OBSERVER_MUST_BE_READ_ONLY');const args=this.schemas.get(check.tool).safeParse(check.args);if(!args.success)throw new AgentError('Invalid observer input.','INVALID_ARGUMENT');if(!this.nativeProviders.has(check.tool))assertPlatformCapability(check.tool,this.config.platform??process.platform);return {tool,args:args.data,expect:check.expect};});
+    const fingerprint=sha256(jsonStable(checks.length?{steps:parsed.data.steps,completionChecks:parsed.data.completionChecks}:parsed.data.steps));
     const taskPrivacy=context.kind!=='human'?this.privacy.begin('task.run'):null;
     if(context.kind!=='human')this.remoteSessions.assertAiToolAllowed('task.run');
     const record=await this.tasks.begin({clientId:context.clientId,operationId:parsed.data.operationId,fingerprint,steps:steps.length,resume:invocation.resume===true});
-    if(record.replay){context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {taskId:record.id,status:'completed',idempotentReplay:true,priorResultUnavailable:true};}
+    if(record.replay&&!checks.length){context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {taskId:record.id,status:'completed',completionScope:'TOOL_STEPS',declaredOutcomeVerified:false,idempotentReplay:true,priorResultUnavailable:true};}
     if(this.activeTasks.has(record.id))throw new AgentError('Task is already active.','TASK_ALREADY_RUNNING');
     const controller=new AbortController(),abort=()=>controller.abort();invocation.signal?.addEventListener('abort',abort,{once:true});if(invocation.signal?.aborted)abort();
     this.activeTasks.set(record.id,{controller,clientId:context.clientId});context.signal=controller.signal;context.taskId=record.id;
@@ -202,7 +206,7 @@ export class AgentRuntime {
       if(receipt?.status!=='completed')throw new AgentError('Interrupted external effect needs reconciliation; it was not retried.','TASK_RECONCILIATION_REQUIRED');
       record.completedSteps=i+1;record.receipts=[...(record.receipts??[]),{index:i,tool:step.tool.name,resultHash:receipt.resultHash,reconciled:true}];record.inFlight=null;await this.tasks.update(record.id,{completedSteps:record.completedSteps,receipts:record.receipts,inFlight:null});
     }
-    const currentResources=()=>steps.flatMap(step=>resourcesForAction(step.tool.name,step.tool.meta,step.args));
+    const currentResources=()=>[...steps,...checks].flatMap(step=>resourcesForAction(step.tool.name,step.tool.meta,step.args));
     const resources=currentResources();
     const assertResources=()=>{if(jsonStable(currentResources())!==jsonStable(resources))throw new AgentError('Task resources changed; remaining steps were not executed.','ACTION_RESOURCE_CHANGED');};
     return await this.coordinator.run({tool:'task.run',meta:{sideEffect:true},clientId:context.clientId,actorKind:context.kind,signal:controller.signal,resourcesOverride:resources},async()=>{
@@ -216,12 +220,20 @@ export class AgentRuntime {
         targetSnapshots=await this._taskTarget(tool,args,targetSnapshots);
         await this.tasks.update(record.id,{targetSnapshots,status:tool.meta.sideEffect?'committing':'running',inFlight:{index:i,tool:tool.name,sideEffect:Boolean(tool.meta.sideEffect)}});
         const result=await this._execute(tool,{...args,...(tool.meta.sideEffect?{operationId:key}:{})},context);
-        if(result?.timedOut===true||result?.signal||result?.pending===true||result?.success===false||result?.executionVerified===false||typeof result?.exitCode==='number'&&result.exitCode!==0){await this.tasks.update(record.id,{inFlight:{index:i,tool:tool.name,sideEffect:Boolean(tool.meta.sideEffect),uncertainOutcome:true}});throw new AgentError('Task step did not confirm successful completion; remaining steps were not executed.','TASK_STEP_FAILED');}
+        if(result?.timedOut===true||result?.signal||result?.pending===true||result?.success===false||result?.executionVerified===false||result?.verified===false&&['ui.set_text','filesystem.move','browser.navigate','browser.switch_tab','git.push'].includes(tool.name)||typeof result?.exitCode==='number'&&result.exitCode!==0){await this.tasks.update(record.id,{inFlight:{index:i,tool:tool.name,sideEffect:Boolean(tool.meta.sideEffect),uncertainOutcome:true}});throw new AgentError('Task step did not confirm successful completion; remaining steps were not executed.','TASK_STEP_FAILED');}
         const bytes=Buffer.byteLength(JSON.stringify(result));outputBytes+=bytes;results.push(outputBytes<=this.config.maxToolOutputBytes?result:{resultOmitted:true,index:i,reason:'TASK_OUTPUT_LIMIT'});
         receipts=[...receipts,{index:i,tool:tool.name,resultHash:sha256(jsonStable(result)),completedAt:new Date().toISOString()}];
         await this.tasks.update(record.id,{status:'running',completedSteps:i+1,inFlight:null,receipts});
       }
-      await this.tasks.update(record.id,{status:'completed'});context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {taskId:record.id,status:'completed',results};
+      const observed=[];
+      for(const check of checks){
+        if(controller.signal.aborted)throw new AgentError('Task cancelled.','TASK_CANCELLED');
+        this._context(invocation);assertResources();
+        const actual=await this._execute(check.tool,check.args,context);
+        if(!expectationsMatch(actual,check.expect))throw new AgentError('Fresh target readback did not match the declared final outcome. Previously committed effects were not repeated.','TASK_OUTCOME_UNVERIFIED');
+        observed.push({tool:check.tool.name,verified:true,resultHash:sha256(jsonStable(actual)),expectationsHash:sha256(jsonStable(check.expect))});
+      }
+      await this.tasks.update(record.id,{status:'completed',completionScope:checks.length?'DECLARED_FINAL_STATE_CHECKS':'TOOL_STEPS',verification:observed,verificationObservedAt:new Date().toISOString()});context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {taskId:record.id,status:'completed',completionScope:checks.length?'DECLARED_FINAL_STATE_CHECKS':'TOOL_STEPS',declaredOutcomeVerified:checks.length>0,verification:{checks:observed},...(record.replay?{idempotentReplay:true,priorResultUnavailable:true}:{}),results};
     });}catch(error){const current=await this.tasks.status({clientId:context.clientId,operationId:parsed.data.operationId}).catch(()=>null);await this.tasks.update(record.id,{status:current?.inFlight?.sideEffect?'uncertain':controller.signal.aborted?'paused':'failed',reasonCode:error.code??'TASK_FAILED'}).catch(()=>{});throw error;}
     finally{invocation.signal?.removeEventListener('abort',abort);this.activeTasks.delete(record.id);}
   }
@@ -262,7 +274,7 @@ export class AgentRuntime {
         const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowUnsignedApps','allowCatastrophic'].map(key=>[key,effective[key]])):{};
         const runtimeProvenance=this.config.runtimeProvenanceRoot?await readRuntimeProvenance(this.config.runtimeProvenanceRoot):this.config.runtimeProvenance??{state:'unrecorded',sourceVerified:false,nativeVerified:false,immutableRelease:false,publisherAuthenticated:false};
         await fence();
-        return {...result,...flags,controlLimits:desktopControlLimits(effective),mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',authorizationBasis:this.config.controlBasis??'legacy_configuration',release:this.config.release??null,runtimeProvenance,processId:process.pid};
+        return {...result,...flags,...(toolName==='policy.status'?{toolReadiness:Object.fromEntries(this.listTools().map(t=>[t.name,policyReadiness(effective,this.registry.get(t.name).meta,t.availability)])),transportLimits:{local:{maxReadBytes:this.config.maxReadBytes,maxWriteBytes:this.config.maxWriteBytes,maxToolOutputBytes:this.config.maxToolOutputBytes},cloud:{maximumArgumentsBytes:65536,maximumResponseBytes:4194304,largeTextStrategy:'Write bounded chunks to a new owned staging file, verify its hash, then publish by filesystem.move; do not append blindly after a lost response.'}}}:{}),controlLimits:desktopControlLimits(effective),mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',authorizationBasis:this.config.controlBasis??'legacy_configuration',release:this.config.release??null,runtimeProvenance,processId:process.pid};
       }
       return result;
     }catch(e){

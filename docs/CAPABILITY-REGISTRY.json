@@ -870,6 +870,50 @@
         "PERSONAL-05",
         "QA-02"
       ]
+    },
+    {
+      "name": "mail.accounts",
+      "workstreams": [
+        "PERSONAL-05",
+        "DIAG-01",
+        "QA-01"
+      ],
+      "status": "SOURCE_IMPLEMENTED_ACCEPTANCE_IN_PROGRESS"
+    },
+    {
+      "name": "mail.draft_status",
+      "workstreams": [
+        "PERSONAL-05",
+        "DIAG-01",
+        "QA-01"
+      ]
+    },
+    {
+      "name": "mail.mailboxes",
+      "workstreams": [
+        "PERSONAL-05",
+        "DIAG-01",
+        "QA-01"
+      ],
+      "status": "SOURCE_IMPLEMENTED_ACCEPTANCE_IN_PROGRESS"
+    },
+    {
+      "name": "mail.read",
+      "workstreams": [
+        "PERSONAL-05",
+        "DIAG-01",
+        "QA-01"
+      ],
+      "status": "SOURCE_IMPLEMENTED_ACCEPTANCE_IN_PROGRESS"
+    },
+    {
+      "name": "mail.search",
+      "workstreams": [
+        "PERSONAL-05",
+        "DIAG-01",
+        "QA-01"
+      ],
+      "status": "SOURCE_IMPLEMENTED_ACCEPTANCE_IN_PROGRESS"
     }
   ],
   "deterministicWorkflows": [

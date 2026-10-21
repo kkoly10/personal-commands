@@ -40,7 +40,8 @@ def read(request):
             if start<=end:
                 for row,other in zip(sheet.iter_rows(min_row=start,max_row=end,min_col=left,max_col=right),cached.iter_rows(min_row=start,max_row=end,min_col=left,max_col=right)):
                     rows.append([dict(value=literal(c.value),cachedValue=literal(v.value),formula=c.value if c.data_type=='f' else None)for c,v in zip(row,other)])
-            return dict(format=kind,sheets=w.sheetnames,sheet=name,startRow=start,startColumn=left,totalRows=bottom-top+1,rows=rows,truncated=end<bottom)
+            omitted_columns=not request.get('range') and (sheet.max_column or 1)>right
+            return dict(format=kind,sheets=w.sheetnames,sheet=name,startRow=start,startColumn=left,endColumn=right,totalColumns=sheet.max_column or 1,totalRows=bottom-top+1,rows=rows,truncated=end<bottom or omitted_columns,moreRowsAvailable=end<bottom,truncatedColumns=omitted_columns,nextOffset=end-top+1 if end<bottom else None,continuation='Use an explicit range for omitted columns; cached formula values are not recalculated by a read.')
         finally: w.close();values.close()
     if kind=='pdf':
         from pypdf import PdfReader
@@ -48,7 +49,11 @@ def read(request):
         r=PdfReader(p)
         if r.is_encrypted: raise ValueError('DOCUMENT_ENCRYPTED_UNSUPPORTED')
         fields,widgets=field_tree(r)
-        return dict(format=kind,totalPages=len(r.pages),offset=offset,pages=[dict(index=i,text=r.pages[i].extract_text() or '')for i in range(offset,min(offset+length,len(r.pages)))],truncated=offset+length<len(r.pages),fields=[dict(name=n,type=str(inherited(f,'/FT','')),value=literal(inherited(f,'/V',None)),widgets=len(widgets[n]))for n,f in fields.items()])
+        pages=[]
+        for i in range(offset,min(offset+length,len(r.pages))):
+            text=r.pages[i].extract_text() or ''
+            pages.append(dict(index=i,text=text,extractionStatus='text_extracted' if text.strip() else 'no_extractable_text',ocrPerformed=False))
+        return dict(format=kind,totalPages=len(r.pages),offset=offset,pages=pages,truncated=offset+length<len(r.pages),nextOffset=offset+length if offset+length<len(r.pages) else None,fields=[dict(name=n,type=str(inherited(f,'/FT','')),value=literal(inherited(f,'/V',None)),widgets=len(widgets[n]))for n,f in fields.items()])
     raise ValueError('DOCUMENT_FORMAT_UNSUPPORTED')
 
 if __name__=='__main__':

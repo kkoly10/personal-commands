@@ -100,6 +100,7 @@ export function resourcesForAction(toolName, meta = {}, args = {}) {
     return [foreground()];
   }
   if (/^browser\./.test(tool)) return [foreground()];
+  if (/^mail\.(?:accounts|mailboxes|search|read)$/.test(tool))return [resource('named','mail:read')];
   if (/^mail\./.test(tool)) return [foreground(), resource('named', 'mail:outbox')];
   if (readOnly) return [];
   if(tool==='documents.generate')return [opaqueHost(),...([args.outputDirectory,args.spec?.template].map(canonicalPath).filter(Boolean).map(p=>resource('path',p,'subtree')))];

@@ -10,7 +10,7 @@ export function cloudClientId(owner,principal){
 }
 export const extraTools=['agent.capabilities','task.run','task.resume','task.status','task.cancel','workflow.run',...['save','list','history','run','set_enabled','remove','emit'].map(x=>'routine.'+x)];
 export function dispatchRuntime(runtime,tool,args,invocation){
- if(tool==='agent.capabilities')return runtime.call('system.health',{},invocation).then(async()=>{await runtime.assertAiMetadataAccess();return {tools:runtime.listTools()};});
+ if(tool==='agent.capabilities')return runtime.call('system.health',{},invocation).then(async()=>{await runtime.assertAiMetadataAccess();return {tools:runtime.describeTools?await runtime.describeTools():runtime.listTools()};});
  if(tool==='task.run')return runtime.runTask(args,invocation);
  if(tool==='task.resume')return runtime.resumeTask(args,invocation);
  if(tool==='task.status')return runtime.taskStatus(args.operationId,invocation);

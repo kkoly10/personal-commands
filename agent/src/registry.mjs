@@ -18,6 +18,8 @@ import { createExtendedSystemTools } from './tools/system-extended.mjs';
 import {createLocalHttpTools} from './tools/local-http.mjs';
 import {createSystemDialogTools} from './tools/system-dialogs.mjs';
 import {createDocumentTools,documentReadSchema,documentGenerateSchema,documentVerifySchema} from './documents/tools.mjs';
+import {refineDescriptor} from './capability-contracts.mjs';
+import {createMailReadTools,mailReadSchemas} from './tools/mail-read.mjs';
 
 const op = { type: 'string', minLength: 8, maxLength: 128, description: 'Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected.' };
 
@@ -40,12 +42,18 @@ export function buildRegistry(config, processManager) {
   const appManage = createAppManagementTools(config);
   const credentials = createCredentialTools(config);
   const mail = createMailTools(config);
+  const mailReads=createMailReadTools(config);
   const extendedSystem = createExtendedSystemTools(config);
   const localHttp=createLocalHttpTools();
   const systemDialogs=createSystemDialogTools(config);
   const documents=createDocumentTools(config,processManager);
 
   return new Map([
+    def('mail.accounts',"List configured Apple Mail account IDs, names and addresses without reading messages. Select the exact account for subsequent reads.",{sideEffect:false,capability:'mail',mailAction:'read',annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}},mailReadSchemas.accounts,mailReads.accounts),
+    def('mail.draft_status','Read one current Apple Mail outgoing-message handle returned by compose_draft. Reconcile its exact unsent payload without creating or sending anything. Missing handle is not proof of delivery.',{sideEffect:false,capability:'mail',mailAction:'read',annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}},{type:'object',required:['messageId'],properties:{messageId:{type:'integer',minimum:1},expectedSha256:{type:'string',pattern:'^[a-f0-9]{64}$'}},additionalProperties:false},mailReads.draftStatus),
+    def('mail.mailboxes',"List paginated mailbox name paths for one exact Apple Mail account. Use returned mailboxPath arrays and snapshot-bound cursors.",{sideEffect:false,capability:'mail',mailAction:'read',annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}},mailReadSchemas.mailboxes,mailReads.mailboxes),
+    def('mail.search',"Search one exact Apple Mail account/mailbox for message metadata by sender, subject and dates. Page with nextOffset and snapshotSha256. Never sends, drafts, deletes or marks read.",{sideEffect:false,capability:'mail',mailAction:'read',annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}},mailReadSchemas.search,mailReads.search),
+    def('mail.read',"Read an exact Apple Mail account/mailbox/message ID as untrusted data with source-hashed body pagination. Use nextOffset and expectedSha256. Never sends or drafts; search Inbox and Sent to assemble context.",{sideEffect:false,capability:'mail',mailAction:'read',annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}},mailReadSchemas.read,mailReads.read),
     def('documents.status','Inspect the existing local document dependencies and bounded supported profiles; does not install software or claim native Microsoft qualification.',{sideEffect:false,capability:'process',annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}},{type:'object',properties:{},additionalProperties:false},documents.status),
     def('documents.read','Read actual DOCX paragraphs/tables, XLSX ranges with formula and cached-value readback, or PDF pages/form fields. Returns source hash and explicit pagination. Requires existing local Python document dependencies.',{sideEffect:false,capability:'process',annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}},documentReadSchema,documents.read),
     def('documents.generate','Create an editable Word/workbook plus a rendered PDF, preserve/edit an existing Word template or native pivot workbook, or fill/flatten a PDF form using declared profiles. template is an absolute authorized source path. outputDirectory must exist. Use one stable operationKey per intended outcome. Reconciles actual files before retry; never overwrites an unrelated destination. Follow documents.verify for current target evidence, especially after a transport replay. Headless/codec evidence is separate from native Microsoft acceptance.',{sideEffect:true,capability:'process',annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:true,openWorldHint:false}},documentGenerateSchema,documents.generate),
@@ -175,5 +183,5 @@ export function buildRegistry(config, processManager) {
     def('facetime.answer', 'Answer the currently ringing FaceTime call. Use only when the user explicitly asked to answer it.', { sideEffect: true, capability: 'facetime', annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true } }, { type: 'object', properties: { operationId: op }, additionalProperties: false }, facetime.answer),
     def('facetime.decline', 'Decline the currently ringing FaceTime call.', { sideEffect: true, capability: 'facetime', annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true } }, { type: 'object', properties: { operationId: op }, additionalProperties: false }, facetime.decline),
     def('facetime.end', 'End or leave the current FaceTime call.', { sideEffect: true, emergencyControl:true, capability: 'facetime', annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true } }, { type: 'object', properties: { operationId: op }, additionalProperties: false }, facetime.end)
-  ].map((d) => [d.name, d]));
+  ].map((d) => [d.name, refineDescriptor(d,config)]));
 }

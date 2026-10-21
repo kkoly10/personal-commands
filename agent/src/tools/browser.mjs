@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {randomUUID} from 'node:crypto';
+import {randomUUID,createHash} from 'node:crypto';
 import {macExecFile} from './mac-exec.mjs';
 import { AgentError } from '../errors.mjs';
 import {nativeUI} from '../native-ui.mjs';
@@ -27,6 +27,22 @@ export function parseTabs(raw) {
  const rows=JSON.parse(raw);
  if(!Array.isArray(rows)||rows.some(t=>!Number.isInteger(t.windowIndex)||t.windowIndex<1||!Number.isInteger(t.tabIndex)||t.tabIndex<1||typeof t.title!=='string'||typeof t.url!=='string'))throw new AgentError('Invalid browser tab response.','BROWSER_RESPONSE_INVALID');
  return rows;
+}
+
+export function browserNativeTarget(q){
+ try{
+  var app=Application(q.browser),windows=app.windows(),matches=windows.filter(function(w){return String(w.id())===String(q.windowId);});if(matches.length!==1)return JSON.stringify({error:'BROWSER_TAB_STALE'});
+  var window=matches[0],tabs=window.tabs(),index=-1;
+  if(q.tabId){for(var i=0;i<tabs.length;i++)if(String(tabs[i].id())===String(q.tabId))index=i;}
+  else index=q.tabIndex-1;
+  if(index<0||index>=tabs.length)return JSON.stringify({error:'BROWSER_TAB_STALE'});
+  var tab=tabs[index],before=tab.url();if(q.expectedUrl&&q.expectedUrl!==before)return JSON.stringify({error:'BROWSER_TAB_STALE'});
+  if(q.action==='navigate')tab.url=q.url;
+  else if(q.action==='switch'){if(q.browser==='Safari')window.currentTab=tab;else window.activeTabIndex=index+1;}
+  else if(q.action!=='read')return JSON.stringify({error:'BROWSER_OPERATION_INVALID'});
+  var active=q.browser==='Safari'?window.currentTab.url():window.tabs()[window.activeTabIndex()-1].url();
+  return JSON.stringify({windowId:String(window.id()),tabId:q.tabId||null,tabIndex:index+1,url:tab.url(),activeUrl:active});
+ }catch(e){return JSON.stringify({error:'BROWSER_COMMAND_FAILED'});}
 }
 
 export function createBrowserTools(config,{commandRunner=execFile}={}) {
@@ -70,10 +86,15 @@ export function createBrowserTools(config,{commandRunner=execFile}={}) {
     const limit = Math.max(1, Math.min(Number(args.limit) || 50, 200));
     if(!SUPPORTED.includes(browser))throw new AgentError('Unsupported browser.','BROWSER_UNSUPPORTED');
     const titleProperty=browser==='Safari'?'name':'title';
-    const script=`const app=Application(${JSON.stringify(browser)}); const tabs=[];app.windows().forEach((w,wi)=>w.tabs().forEach((t,ti)=>tabs.push({windowIndex:wi+1,tabIndex:ti+1,title:t.${titleProperty}(),url:t.url()})));JSON.stringify(tabs);`;
+    const offset=Math.max(0,Number(args.offset)||0);
+    const script=`const app=Application(${JSON.stringify(browser)}); const tabs=[],identity=[];let total=0;app.windows().forEach((w,wi)=>w.tabs().forEach((t,ti)=>{const windowId=String(w.id()),tabId=${browser==='Safari'?'null':'String(t.id())'};identity.push([windowId,tabId??ti+1]);if(total>=${offset}&&tabs.length<${limit})tabs.push({windowIndex:wi+1,tabIndex:ti+1,windowId,tabId,title:t.${titleProperty}(),url:t.url()});total++;}));JSON.stringify({tabs,total,identity});`;
     const output=(await commandRunner('/usr/bin/osascript',['-l','JavaScript','-e',script])).stdout;
-    const tabs=parseTabs(output).slice(0,limit);
-    return { browser, count: tabs.length, tabs };
+    const decoded=JSON.parse(output),legacy=Array.isArray(decoded),all=legacy?parseTabs(output):parseTabs(JSON.stringify(decoded.tabs));
+    const total=legacy?all.length:decoded.total;if(!Number.isInteger(total)||total<0)throw new AgentError('Invalid tab count.','BROWSER_RESPONSE_INVALID');
+    const snapshotSha256=createHash('sha256').update(JSON.stringify(legacy?all:decoded.identity)).digest('hex');
+    if(args.expectedSnapshot&&args.expectedSnapshot!==snapshotSha256)throw new AgentError('Browser tab list changed between pages.','BROWSER_TAB_STALE');
+    const tabs=legacy?all.slice(offset,offset+limit):all,moreAvailable=offset+tabs.length<total;
+    return {browser,offset,count:tabs.length,totalTabs:total,nextOffset:moreAvailable?offset+tabs.length:null,moreAvailable,truncated:moreAvailable,snapshotSha256,identityBasis:browser==='Safari'?'WINDOW_ID_INDEX_AND_EXPECTED_URL':'NATIVE_WINDOW_AND_TAB_IDS',tabs};
   }
 
   async function verificationStatus(args) {
@@ -102,13 +123,27 @@ export function createBrowserTools(config,{commandRunner=execFile}={}) {
   async function navigate(args){
     requireMac();const browser=String(args.browser??'Safari');if(!SUPPORTED.includes(browser))throw new AgentError('Unsupported browser.','BROWSER_UNSUPPORTED');
     const url=new URL(args.url);if(!['http:','https:'].includes(url.protocol))throw new AgentError('HTTP(S) only.','URL_SCHEME_DENIED');
+    if(args.windowId)return boundAction({...args,browser,url:url.href},'navigate');
+    if(args.tabId)throw new AgentError('Native tab IDs require their windowId.','BROWSER_TARGET_REQUIRED');
+    if(args.expectedUrl&&(await frontUrl({browser})).url!==args.expectedUrl)throw new AgentError('Observed active tab changed.','BROWSER_TAB_STALE');
     await osa(browser==='Safari'?`tell application "Safari" to set URL of current tab of front window to "${quote(url.href)}"`:`tell application "${quote(browser)}" to set URL of active tab of front window to "${quote(url.href)}"`);
-    return {navigated:true,browser,url:url.href};
+    const observed=(await frontUrl({browser})).url;
+    return {navigated:true,browser,url:url.href,observedUrl:observed,verified:observed===url.href,targetIdentityBound:false,pageReadiness:'NOT_PROBED'};
+  }
+  async function boundAction(args,action){
+    if(!args.tabId&&(!args.tabIndex||!args.expectedUrl))throw new AgentError('Use a native tab ID, or Safari tab index with expectedUrl.','BROWSER_TARGET_REQUIRED');
+    const query=async q=>{const output=(await commandRunner('/usr/bin/osascript',['-l','JavaScript','-e','('+browserNativeTarget.toString()+')('+JSON.stringify(q)+')'])).stdout;const r=JSON.parse(output);if(r.error)throw new AgentError('Exact browser target could not be verified.',r.error);return r;};
+    const q={browser:args.browser,windowId:args.windowId,tabId:args.tabId,tabIndex:args.tabIndex,expectedUrl:args.expectedUrl,url:args.url,action};
+    let r=await query(q);
+    if(action==='navigate')for(let n=0;n<20&&r.url!==args.url;n++){await new Promise(resolve=>setTimeout(resolve,100));r=await query({...q,action:'read',expectedUrl:undefined});}
+    const verified=action==='navigate'?r.url===args.url:r.activeUrl===r.url;
+    return {...r,browser:args.browser,[action==='navigate'?'navigated':'switched']:true,verified,targetIdentityBound:Boolean(args.tabId),identityBasis:args.tabId?'NATIVE_WINDOW_AND_TAB_IDS':'WINDOW_ID_INDEX_AND_EXPECTED_URL',pageReadiness:'NOT_PROBED'};
   }
   async function switchTab(args){
     requireMac();
     const browser=String(args.browser??'Safari');
     if(!SUPPORTED.includes(browser))throw new AgentError('Unsupported browser.','BROWSER_UNSUPPORTED');
+    if(args.windowId)return boundAction({...args,browser},'switch');
     const windowIndex=Number(args.windowIndex??1),tabIndex=Number(args.tabIndex);
     if(!Number.isInteger(windowIndex)||windowIndex<1||!Number.isInteger(tabIndex)||tabIndex<1)
       throw new AgentError('Positive tab/window indices required.','INVALID_ARGUMENT');
@@ -137,6 +172,7 @@ export function createBrowserTools(config,{commandRunner=execFile}={}) {
         throw new AgentError('Requested tab no longer exists. Refresh browser.list_tabs; indices may have shifted.','BROWSER_TAB_STALE');
       }
     }
+    if(args.expectedUrl&&args.expectedUrl!==candidate.url)throw new AgentError('Previously observed tab URL changed.','BROWSER_TAB_STALE');
     await osa(browser==='Safari'?
       'tell application "Safari" to set current tab of window '+windowIndex+' to tab '+tabIndex+' of window '+windowIndex:
       'tell application "'+quote(browser)+'" to set active tab index of window '+windowIndex+' to '+tabIndex);

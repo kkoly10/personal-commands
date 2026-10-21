@@ -3,6 +3,7 @@ import * as z from 'zod/v4';
 import { assertAiAccess } from './policy.mjs';
 import {publicOutput} from './output-boundary.mjs';
 import {registerDeviceTools} from './devices/mcp.mjs';
+import {taskSchema} from './tasks/task-schema.mjs';
 
 export function resultContent(toolName, result) {
   result=publicOutput(result);
@@ -66,14 +67,13 @@ export function buildMcpServer(runtime,{client=runtime}={}) {
     async () => {
       try {
         await client.call('system.health',{});await runtime.assertAiMetadataAccess();
-        return { content: [{ type: 'text', text: JSON.stringify({ tools: runtime.listTools() }, null, 2) }] };
+        return { content: [{ type: 'text', text: JSON.stringify({ tools: await runtime.describeTools() }, null, 2) }] };
       } catch (error) {
         return { isError: true, content: [{type:'text',text:JSON.stringify({error:{code:error.code,message:error.message}})}] };
       }
     }
   );
 
-  const taskSchema=z.strictObject({operationId:z.string().min(8).max(128),steps:z.array(z.strictObject({tool:z.string(),args:z.record(z.string(),z.unknown())})).min(1).max(100)});
   const idSchema=z.strictObject({operationId:z.string().min(8).max(128)});
   const wrap=fn=>async(args)=>{try{return {content:resultContent('task',await fn(args))};}catch(error){return {isError:true,content:resultContent('task',{error:{code:error.code??'EXECUTION_ERROR',message:error.message}})};}};
   const reads={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
