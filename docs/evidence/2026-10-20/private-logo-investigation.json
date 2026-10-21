@@ -1,0 +1,262 @@
+{
+  "date": "2026-10-20",
+  "base": "5ee6bb38f38338927a852ca43a04bd1cbe973208",
+  "branch": "research/commercial-foundation-20261019",
+  "status": "VISIBLE_CUSTOM_LOGO_UNRESOLVED_PRIVATE_PACKAGE_TO_PRESENTATION_ASSOCIATION",
+  "existingPluginId": "plugin_asdk_app_6ad027bc797481919be6c462bdc937bf",
+  "scope": {
+    "privateOnly": true,
+    "publicInstallationDeferred": true,
+    "runtimeChanged": false,
+    "credentialsChanged": false,
+    "permissionsChanged": false,
+    "newConnectionCreated": false,
+    "supportMessageSent": false
+  },
+  "freshReferenceExperiment": {
+    "version": "1.0.4",
+    "preflight": {
+      "experiment": "same approved bytes with fresh content-addressed file paths",
+      "version": "1.0.4",
+      "baseline": "/Users/komlankouhikocrecyolympe/Downloads/plugin (4).zip",
+      "output": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/personal-commands-1.0.4-asset-reference-probe.zip",
+      "sha256": "e1d71a277a78da8012d4e0426ef13907e3fa6a67a6b703cd549d1d184656d9ec",
+      "bindingPreserved": true,
+      "skillsPreserved": true,
+      "paths": {
+        "logo": "./assets/logo-3d225d183694.png",
+        "logoDark": "./assets/logo-dark-a4d1c7bbb3f9.png",
+        "composerIcon": "./assets/composer-icon-86d75c0bce66.png",
+        "composerIconDark": "./assets/composer-icon-dark-06f383eef9fd.png"
+      },
+      "assetBytesUnchanged": true,
+      "runtimeOrPermissionChanges": false
+    },
+    "serverReadback": {
+      "download": "/Users/komlankouhikocrecyolympe/Downloads/plugin (5).zip",
+      "sha256": "649198f169594e0b7e67f31c098965b5f091d16fd6465eba0b1d750f659b0632",
+      "version": "1.0.4",
+      "members": [
+        ".app.json",
+        "plugin.json",
+        ".codex-plugin/plugin.json",
+        "assets/composer-icon-86d75c0bce66.png",
+        "assets/composer-icon-dark-06f383eef9fd.png",
+        "assets/logo-3d225d183694.png",
+        "assets/logo-dark-a4d1c7bbb3f9.png",
+        "skills/desktop/SKILL.md",
+        "skills/setup/SKILL.md"
+      ],
+      "paths": {
+        "composerIcon": "./assets/composer-icon-86d75c0bce66.png",
+        "composerIconDark": "./assets/composer-icon-dark-06f383eef9fd.png",
+        "logo": "./assets/logo-3d225d183694.png",
+        "logoDark": "./assets/logo-dark-a4d1c7bbb3f9.png"
+      },
+      "assets": {
+        "composerIcon": "86d75c0bce667be8b0edce6430920595fa93f4d4de08c7ea8291b5602eea8492",
+        "composerIconDark": "06f383eef9fd1f98b1f9239085aee9f2277e72bd7b118bd8cd23ef64d5b9f785",
+        "logo": "3d225d183694609adf53060bc24411c4786e264f9be7c618ef0cc7c1b7a14308",
+        "logoDark": "a4d1c7bbb3f912363bc9dd6472e917e7d377dba901884af689d0eb4fabed752b"
+      },
+      "bindingUnchanged": true,
+      "skillsUnchanged": true
+    },
+    "pngDecode": [
+      {
+        "role": "logo",
+        "path": "assets/logo-3d225d183694.png",
+        "bytes": 30363,
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          512,
+          512
+        ],
+        "decoded": true
+      },
+      {
+        "role": "logoDark",
+        "path": "assets/logo-dark-a4d1c7bbb3f9.png",
+        "bytes": 27674,
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          512,
+          512
+        ],
+        "decoded": true
+      },
+      {
+        "role": "composerIcon",
+        "path": "assets/composer-icon-86d75c0bce66.png",
+        "bytes": 15153,
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          256,
+          256
+        ],
+        "decoded": true
+      },
+      {
+        "role": "composerIconDark",
+        "path": "assets/composer-icon-dark-06f383eef9fd.png",
+        "bytes": 13729,
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          256,
+          256
+        ],
+        "decoded": true
+      }
+    ],
+    "fullReload": true,
+    "visualAccepted": false,
+    "dom": [
+      {
+        "defaultStar": true,
+        "editable": false,
+        "height": 24,
+        "inlineSvg": true,
+        "loaded": true,
+        "width": 24
+      }
+    ]
+  },
+  "finalCanonicalPackage": {
+    "version": "1.0.5",
+    "serverReadback": {
+      "download": "/Users/komlankouhikocrecyolympe/Downloads/plugin (6).zip",
+      "version": "1.0.5",
+      "sha256": "fd841643f26125df8bb56563e3e9cfe45e1320855ab2c4d15229f75d3c53dbec",
+      "bindingUnchanged": true,
+      "skillsUnchanged": true,
+      "assets": {
+        "assets/composer-icon-dark.png": "06f383eef9fd1f98b1f9239085aee9f2277e72bd7b118bd8cd23ef64d5b9f785",
+        "assets/composer-icon.png": "86d75c0bce667be8b0edce6430920595fa93f4d4de08c7ea8291b5602eea8492",
+        "assets/logo-dark.png": "a4d1c7bbb3f912363bc9dd6472e917e7d377dba901884af689d0eb4fabed752b",
+        "assets/logo.png": "3d225d183694609adf53060bc24411c4786e264f9be7c618ef0cc7c1b7a14308"
+      },
+      "canonicalLayoutRestored": true
+    },
+    "otherManifestMetadataEqualTo103": {
+      "plugin.json": true,
+      ".codex-plugin/plugin.json": true
+    },
+    "visualAccepted": false,
+    "dom": {
+      "header": [
+        {
+          "defaultStar": true,
+          "height": 24,
+          "inlineSvg": true,
+          "loaded": true,
+          "width": 24
+        }
+      ],
+      "sidebar": [
+        {
+          "height": 24,
+          "loaded": true,
+          "urlWithoutQuery": "https://chatgpt.com/cdn/assets/puzzle-light.26ac19b623.svg",
+          "width": 24
+        }
+      ]
+    }
+  },
+  "conclusion": {
+    "proven": "Private uploads retain correct declared image paths and bytes; observed header and sidebar render built-in placeholders. Fresh filenames did not repair rendering. Canonical paths restored.",
+    "inference": "Private branding import, catalog association, or presentation behavior is the likely failing layer.",
+    "unknown": "Exact internal platform cause and supported in-place correction; an internal cache is not excluded.",
+    "notProven": "Custom private logos are universally unsupported or public publication is required."
+  },
+  "newlyExecuted": {
+    "controlledPrivateAssetReferenceProbe": 1,
+    "successfulVersionUploads": 2,
+    "independentServerReadbacks": 2,
+    "decodedPngs": 4,
+    "agentTestSuiteRun": false,
+    "cloudTestSuiteRun": false,
+    "nativeBuildRun": false
+  },
+  "preservation": {
+    "previousArtifactCount": 13,
+    "previousArtifactHashesUnchanged": true,
+    "previousArtifactsChecked": [
+      "branding-dom-evidence.json",
+      "branding-portable-green.log",
+      "personal-commands-1.0.3.zip",
+      "branding-green.log",
+      "personal-commands-1.0.3-verified.zip",
+      "branding-final-green.log",
+      "personal-commands-1.0.3-portable.zip",
+      "timeout-reconciliation.json",
+      "native-cleanup-proof.json",
+      "live-core-probes.json",
+      "branding-red.log",
+      "plugin-readback.json",
+      "private-branding-1.0.3.jpg"
+    ],
+    "originalTrackedEvidenceUnmodified": true
+  },
+  "officialSources": [
+    "https://developers.openai.com/plugins/build/plugins",
+    "https://developers.openai.com/plugins/deploy/submission",
+    "https://developers.openai.com/plugins/deploy/troubleshooting",
+    "https://learn.chatgpt.com/docs/build-plugins"
+  ],
+  "artifacts": {
+    "asset-reference-probe-preflight.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/asset-reference-probe-preflight.json",
+      "sha256": "ca6987fe47d15ee828c64d1d2db477fe8ee7c64587a90945d86ab90413265afd",
+      "bytes": 777
+    },
+    "asset-reference-probe-readback.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/asset-reference-probe-readback.json",
+      "sha256": "3f20986b6b662dbff24cef96e16b99c916ba5dbfef1ba0f27519b96e1517d8f0",
+      "bytes": 1169
+    },
+    "asset-reference-probe-image-decode.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/asset-reference-probe-image-decode.json",
+      "sha256": "89e7efbc5437d94784198427719c5dbc02df83ce10c81ea7717ffbfefc7b14d0",
+      "bytes": 839
+    },
+    "asset-reference-probe-dom.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/asset-reference-probe-dom.json",
+      "sha256": "68685c40e3aec0a8af719b710f0e4bf1814801cd4706df97a032bbdab4de04ea",
+      "bytes": 137
+    },
+    "asset-reference-probe-1.0.4.jpg": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/asset-reference-probe-1.0.4.jpg",
+      "sha256": "64f6afeebe57d7c3951cc2048bebf50dce64c77186d3215033ac387bd1b5080a",
+      "bytes": 67169
+    },
+    "logo-investigation-final-dom.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/logo-investigation-final-dom.json",
+      "sha256": "01c1b1a425db71e36104d97857c38b21dd9ed166dcc46d4bde9ba61e2e3a0f84",
+      "bytes": 325
+    },
+    "logo-investigation-final-1.0.5.jpg": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/logo-investigation-final-1.0.5.jpg",
+      "sha256": "c2c2799ef6389d7fcfd71db8ee3ac7d54f3953bc2e95a71a9a62126e1d5bbf52",
+      "bytes": 71028
+    },
+    "logo-investigation-final-readback.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/logo-investigation-final-readback.json",
+      "sha256": "5ee61e0d0e187dc53380a9c105b4c89bccf43916840295e27a406dfe9574b22f",
+      "bytes": 679
+    },
+    "personal-commands-1.0.4-asset-reference-probe.zip": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/personal-commands-1.0.4-asset-reference-probe.zip",
+      "sha256": "e1d71a277a78da8012d4e0426ef13907e3fa6a67a6b703cd549d1d184656d9ec",
+      "bytes": 90021
+    },
+    "personal-commands-1.0.5-canonical-assets.zip": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/personal-commands-1.0.5-canonical-assets.zip",
+      "sha256": "80fcbd4180779dd2ce19391917109dd7f1774572125c90b300a570da687f5897",
+      "bytes": 89836
+    }
+  }
+}

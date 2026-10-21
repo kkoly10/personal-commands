@@ -4,6 +4,8 @@ Owner direction: defer public installation until Personal Commands is comparable
 
 ## Branding: completed changes and the remaining problem
 
+**Later investigation:** The current private package is 1.0.5. A controlled 1.0.4 update with fresh image filenames still rendered default icons; 1.0.5 restores the canonical filenames. See [the focused logo investigation](PRIVATE-LOGO-INVESTIGATION-2026-10-20.md). The original 1.0.3 observations and evidence below are preserved.
+
 The existing private app is now named **Personal Commands**, covering both computers. Its private package is **1.0.3**, with **Your computer, your command.** and the **Productivity** category. Its app ID and `.app.json` binding are unchanged. A fresh server download matched all four approved images and both skills byte for byte.
 
 The visible logo is **not fixed**. The initial assumption that the previous update had retained the wrong image bytes was disproven: the downloaded 1.0.2 package already contained the approved PC assets. After the explicit 1.0.3 update and a full page reload, ChatGPT still renders a noneditable inline purple/yellow star SVG rather than a request for the PC image. Its available private-app editor exposes name, description and tool refresh, with no icon control. The Platform page exposes the separate public-submission flow; that flow was not used.

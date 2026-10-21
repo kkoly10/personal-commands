@@ -3911,10 +3911,12 @@
       "instruction": "Since it\u2019s private now let\u2019s not make the public installation until the app is comparable to desk to commanders let\u2019s check",
       "status": "PUBLIC_INSTALLATION_DEFERRED_CAPABILITY_PARITY_NOT_YET_QUALIFIED",
       "privateDevelopmentContinues": true,
-      "privatePluginVersion": "1.0.3",
+      "privatePluginVersion": "1.0.5",
       "visibleCustomLogo": "UNRESOLVED_HOST_PLACEHOLDER",
       "evidence": "docs/evidence/2026-10-20/private-branding-and-parity.json",
-      "report": "docs/PRIVATE-BRANDING-AND-PARITY-2026-10-20.md"
+      "report": "docs/PRIVATE-BRANDING-AND-PARITY-2026-10-20.md",
+      "logoInvestigation": "docs/PRIVATE-LOGO-INVESTIGATION-2026-10-20.md",
+      "logoInvestigationEvidence": "docs/evidence/2026-10-20/private-logo-investigation.json"
     }
   }
 }
