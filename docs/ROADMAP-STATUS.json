@@ -3882,6 +3882,15 @@
     "scope": "SCOPE-025",
     "status": "RESEARCH_AND_DESIGN_RECORDED_IMPLEMENTATION_OPEN",
     "report": "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md",
+    "designReport": "docs/INTERACTIVE-BROWSER-ARCHITECTURE-2026-10-21.md",
+    "researchSources": "docs/INTERACTIVE-BROWSER-SOURCES-2026-10-21.md",
+    "designSourceInspected": "4b2156628a1d13d149a7f21b06bccbfb41204b4f",
+    "researchLanguages": ["en", "fr", "de", "es", "pt", "ar", "zh", "ja", "ko", "hi"],
+    "regionalSurvey": ["North America", "South America", "Europe", "Africa", "Asia", "Oceania"],
+    "surveyIsExhaustive": false,
+    "localBrowserStreamingFeasible": true,
+    "executionModes": ["device", "cloud"],
+    "automaticCloudRecoveryRequested": true,
     "sourceInspected": "49a23c7334e9251ba802ce35aba3016eefdf41da",
     "existingWindowsBrowserOperations": 7,
     "existingWindowsPersistentProfile": true,
@@ -3891,6 +3900,9 @@
     "cloudBrowserExecutorImplemented": false,
     "newSessionApiImplemented": false,
     "liveBrowserViewerImplemented": false,
+    "inChatInteractiveBrowserImplemented": false,
+    "automaticCloudRecoveryImplemented": false,
+    "specializedCloudBrowserWorkerImplemented": false,
     "noNewApprovalMatrix": true,
     "architectureContracts": [
       "C4",
@@ -3898,6 +3910,12 @@
       "C6"
     ],
     "phases": [
+      {
+        "id": "BROWSE-00",
+        "title": "Thin real local/cloud browser and interactive chat-host feasibility slice",
+        "status": "PLANNED",
+        "owners": ["FS-7", "MULTI-05", "REMOTE-03", "REMOTE-06"]
+      },
       {
         "id": "BROWSE-01",
         "title": "Named device browser sessions and profile continuity",
@@ -3920,7 +3938,7 @@
       },
       {
         "id": "BROWSE-03",
-        "title": "User sign-in and viewer continuation",
+        "title": "Interactive local/cloud viewer, exact window targeting and user takeover",
         "status": "PLANNED",
         "owners": [
           "PERSONAL-01",
@@ -3939,7 +3957,7 @@
       },
       {
         "id": "BROWSE-05",
-        "title": "Optional cloud browser execution",
+        "title": "Independent cloud browser execution and saved profile continuity",
         "status": "PLANNED",
         "owners": [
           "REMOTE-06",
@@ -3949,15 +3967,27 @@
       },
       {
         "id": "BROWSE-06",
-        "title": "Durable browser tasks and progress",
+        "title": "Durable browser tasks, progress and optional specialized worker",
         "status": "PLANNED",
         "owners": [
           "JOBS-01",
           "FS-8",
           "QA-02"
         ]
+      },
+      {
+        "id": "BROWSE-07",
+        "title": "Automatic eligible local-to-cloud task recovery and effect reconciliation",
+        "status": "PLANNED",
+        "owners": ["CONN-03", "FS-8", "JOBS-01"]
+      },
+      {
+        "id": "BROWSE-08",
+        "title": "Full-stack browser acceptance, phone usability and failure qualification",
+        "status": "PLANNED",
+        "owners": ["FS-7", "FS-8", "FS-9", "QA-02", "QA-03"]
       }
     ],
-    "qualification": "Existing browser foundations are not a completed TinyFish-equivalent product; no new runtime or installed capability is claimed."
+    "qualification": "Expanded owner-approved architecture and multilingual research only. BROWSE-00..08, real chat/mobile streaming/input, cloud execution, specialized worker and automatic task recovery remain unbuilt/unverified; no runtime or installed capability is claimed."
   }
 }

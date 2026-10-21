@@ -4,6 +4,13 @@ Date: October 20, 2026, America/New_York. Source inspected:
 `49a23c7334e9251ba802ce35aba3016eefdf41da`. SCOPE-025. Research and design,
 not an installed browser feature or a cloud-provider subscription.
 
+**October 21 expansion:** The owner selected one interactive interface with
+local and cloud execution plus automatic recovery for eligible tasks. The
+[expanded architecture](INTERACTIVE-BROWSER-ARCHITECTURE-2026-10-21.md) and
+[multilingual source register](INTERACTIVE-BROWSER-SOURCES-2026-10-21.md)
+supersede this document's tentative cloud choice and failover wording. Local
+browser streaming with remote input is feasible; it is not implemented here.
+
 ## What TinyFish supplies
 
 TinyFish exposes web operations through a hosted MCP server, with plugins and
@@ -72,9 +79,11 @@ Personal Commands MCP + session/run records
                 available when laptops are offline, separate saved profile
 ```
 
-Cloud sessions are browser resources, not fake computer IDs. An offline selected
-device must not silently become a different browser, machine, account or cloud
-provider. Existing unqualified Mac tools keep their current target.
+Cloud sessions are browser resources, not fake computer IDs. The October 21
+owner decision authorizes automatic browser-task recovery into a configured
+cloud executor, with a visible mode change, account/target checks and effect
+reconciliation. Existing device calls and unqualified Mac tools keep their
+current target; browser-run recovery is a separate contract.
 
 1. **Named sessions and profiles.** Discover/create/resume/close a browser
    session and report its executor, profile, tabs and current state. Expose an
@@ -118,7 +127,7 @@ ahead of the requested browser utility.
 | BROWSE-02: page-native controls | FS-7, FS-8, EXP-01 | Dynamic forms, duplicates, frames, popups, stale document IDs and downloads; independent server/file effects, not merely delivered clicks. |
 | BROWSE-03: user sign-in/viewer handoff | PERSONAL-01, REMOTE-03, REMOTE-05 | User finishes authentication in the exact session; original task resumes. Test wrong profile, expired viewer, reconnect and return from phone app switching. |
 | BROWSE-04: both chat clients | MULTI-01, MULTI-05 | Actual ChatGPT and Claude calls; exact session targeting, distinct verified client ownership, reconnect and conflicting operations. No pasted shared secret counted as client identity qualification. |
-| BROWSE-05: optional cloud browser | REMOTE-06, FS-7, QA-02 | Browser task completes with both laptops offline; cold-start/latency/cost measurements; profile continuity; no silent switch from an offline device. |
+| BROWSE-05: cloud browser | REMOTE-06, FS-7, QA-02 | Browser task completes with both laptops offline; cold-start/latency/cost measurements; profile continuity. October 21 adds authorized visible task recovery under BROWSE-07. |
 | BROWSE-06: durable browser tasks | JOBS-01, FS-8, QA-02 | Lost response after submit is reconciled without duplicate submission; progress/status survives client disconnect; cancellation and session cleanup independently verified. |
 
 Start with the existing local browser executor, then add cloud execution behind

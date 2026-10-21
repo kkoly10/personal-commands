@@ -462,9 +462,9 @@
     },
     {
       "id": "SCOPE-025",
-      "title": "Browser sessions in chat with persistent profiles and optional cloud execution",
-      "origin": "Owner requested TinyFish research, comparable Personal Commands browser functionality and roadmap inspection on 2026-10-20",
-      "reason": "Existing device/browser/MCP tools do not yet provide a complete explicit session/profile/sign-in/viewer experience or independent cloud browser executor.",
+      "title": "One interactive browser with local and cloud execution and eligible task recovery",
+      "origin": "Owner requested TinyFish research and roadmap inspection on 2026-10-20, then selected one interactive interface, two execution modes, specialized browser work and local-to-cloud task recovery with worldwide multilingual research on 2026-10-21",
+      "reason": "Existing device/browser/MCP tools do not yet provide a complete in-chat interactive session/profile/viewer experience, independent cloud Chromium executor or automatic task recovery. Local browser streaming is feasible and explicitly included.",
       "workstreams": [
         "FS-7",
         "FS-8",
@@ -477,12 +477,17 @@
         "JOBS-01",
         "QA-02",
         "QA-03",
-        "EXP-01"
+        "EXP-01",
+        "CONN-03",
+        "FS-9"
       ],
       "displaces": [],
       "status": "RESEARCH_AND_DESIGN_RECORDED_IMPLEMENTATION_OPEN",
-      "acceptance": "Real ChatGPT and Claude session discovery/control; Mac and Windows named-profile reuse; authentication handoff and continuation; frame/document-targeted page actions; independently verified effects and uncertain-result reconciliation; optional cloud execution with both laptops offline; measured task outcomes and cleanup. No new mandatory approval matrix.",
-      "report": "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
+      "acceptance": "Real ChatGPT/Claude in-chat human mouse/keyboard/mobile interaction and typed agent actions on exact local Mac/Windows and cloud targets; named profile/account continuity; both laptops offline cloud execution; authorized visible recovery with source fencing and unknown-effect reconciliation; specialized worker continuation after chat disconnect; measured full-stack browser task outcomes, restart/sleep/partition/cancel and cleanup. Existing privacy/stop retained; no new mandatory approval matrix. No source-only or provider-demo claim counts as live acceptance.",
+      "report": "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md",
+      "designReport": "docs/INTERACTIVE-BROWSER-ARCHITECTURE-2026-10-21.md",
+      "researchSources": "docs/INTERACTIVE-BROWSER-SOURCES-2026-10-21.md",
+      "implementationOpen": true
     }
   ]
 }
