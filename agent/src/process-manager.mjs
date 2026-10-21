@@ -139,10 +139,13 @@ export class ProcessManager {
 
   stopOwner(clientId,signal='SIGKILL'){for(const s of this.sessions.values())if(s.ownerClientId===clientId&&s.status==='running')this.terminate(s.sessionId,signal);}
 
+  _expireCapture(session){const c=session.outputCapture;if(!c||c.expired)return;for(const row of Object.values(c.streams)){try{const s=fs.lstatSync(row.file);if(s.isFile()&&!s.isSymbolicLink()&&s.dev===row.identity.dev&&s.ino===row.identity.ino)fs.unlinkSync(row.file);}catch{}}c.expired=true;}
+
   _pruneSessions() {
     const now = Date.now();
-    const removeCapture=s=>{if(s.outputCapture){for(const row of Object.values(s.outputCapture.streams)){try{fs.unlinkSync(row.file);}catch{}}s.outputCapture.expired=true;}};
+    const removeCapture=s=>this._expireCapture(s);
     for (const [id, s] of this.sessions) {
+      if(now-Date.parse(s.startedAt)>60*60*1000)removeCapture(s);
       if (s.status !== 'running' && s.endedAt && now - new Date(s.endedAt).getTime() > 60 * 60 * 1000){removeCapture(s);this.sessions.delete(id);}
     }
     if (this.sessions.size > 250) {
@@ -154,13 +157,17 @@ export class ProcessManager {
   }
 
   _prepareCapture(session){
-    try{if(!this.config.stateDir)throw Error();const dir=path.join(this.config.stateDir,'process-output');fs.mkdirSync(dir,{recursive:true,mode:0o700});if(fs.lstatSync(dir).isSymbolicLink())throw Error();const streams={};for(const kind of ['stdout','stderr']){const file=path.join(dir,session.sessionId+'.'+kind);fs.writeFileSync(file,'',{mode:0o600,flag:'wx'});streams[kind]={file,bytes:0,observedBytes:0,truncated:false};}session.outputCapture={streams,maxBytes:Math.max(1024,Math.min(this.config.processTranscriptMaxBytes??8*1024*1024,64*1024*1024)),expired:false};}
+    try{if(!this.config.stateDir)throw Error();const dir=path.join(this.config.stateDir,'process-output');fs.mkdirSync(dir,{recursive:true,mode:0o700});if(fs.lstatSync(dir).isSymbolicLink())throw Error();
+      // Crash leftovers have no recoverable session. Expire only reserved,
+      // regular cache filenames; never sweep arbitrary files or follow links.
+      const cutoff=Date.now()-60*60*1000;for(const entry of fs.readdirSync(dir,{withFileTypes:true})){if(!entry.isFile()||!(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.(stdout|stderr)$/.test(entry.name)))continue;const file=path.join(dir,entry.name),s=fs.lstatSync(file);if(s.isFile()&&!s.isSymbolicLink()&&Math.min(s.mtimeMs,s.birthtimeMs>0?s.birthtimeMs:s.mtimeMs)<cutoff)fs.unlinkSync(file);}
+      const streams={};for(const kind of ['stdout','stderr']){const file=path.join(dir,session.sessionId+'.'+kind);fs.writeFileSync(file,'',{mode:0o600,flag:'wx'});const s=fs.statSync(file);streams[kind]={file,identity:{dev:s.dev,ino:s.ino},digest:crypto.createHash('sha256'),bytes:0,observedBytes:0,truncated:false};}session.outputCapture={streams,maxBytes:Math.max(1024,Math.min(this.config.processTranscriptMaxBytes??8*1024*1024,64*1024*1024)),expired:false};}
     catch{session.outputCaptureUnavailable=true;}
   }
-  _capture(session,kind,chunk){const capture=session.outputCapture;if(!capture||capture.expired)return;const row=capture.streams[kind];row.observedBytes+=chunk.length;const remaining=Math.max(0,capture.maxBytes-row.bytes);try{if(remaining){const bytes=chunk.subarray(0,remaining);fs.appendFileSync(row.file,bytes);row.bytes+=bytes.length;}if(chunk.length>remaining)row.truncated=true;}catch{row.truncated=true;row.unavailable=true;}}
+  _capture(session,kind,chunk){const capture=session.outputCapture;if(!capture||capture.expired)return;if(Date.now()-Date.parse(session.startedAt)>60*60*1000){this._expireCapture(session);return;}const row=capture.streams[kind];row.observedBytes+=chunk.length;if(row.unavailable)return;const remaining=Math.max(0,capture.maxBytes-row.bytes);let fd;try{if(remaining){fd=fs.openSync(row.file,fs.constants.O_WRONLY|fs.constants.O_APPEND|(fs.constants.O_NOFOLLOW??0));const s=fs.fstatSync(fd);if(!s.isFile()||s.dev!==row.identity.dev||s.ino!==row.identity.ino||s.size!==row.bytes)throw Error('capture changed');const bytes=chunk.subarray(0,remaining);let offset=0;while(offset<bytes.length){const n=fs.writeSync(fd,bytes,offset,bytes.length-offset);if(!n)throw Error('capture write failed');row.digest.update(bytes.subarray(offset,offset+n));row.bytes+=n;offset+=n;}}if(chunk.length>remaining)row.truncated=true;}catch{row.truncated=true;row.unavailable=true;}finally{if(fd!==undefined)fs.closeSync(fd);}}
   readTranscript(session,{stream,byteOffset=0,byteLength=32768,expectedSha256}={}){
     const capture=session.outputCapture,row=capture?.streams[stream];if(!row||capture.expired||row.unavailable)throw new AgentError('Original process output capture is unavailable. Do not rerun a mutating command to retrieve it.','PROCESS_OUTPUT_UNAVAILABLE');
-    const bytes=fs.readFileSync(row.file),sourceSha256=crypto.createHash('sha256').update(bytes).digest('hex');if(expectedSha256&&expectedSha256!==sourceSha256)throw new AgentError('Process output changed; restart its read-only observation.','PROCESS_OUTPUT_CHANGED');
+    let bytes,sourceSha256,fd;try{fd=fs.openSync(row.file,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW??0));const s=fs.fstatSync(fd);if(!s.isFile()||s.dev!==row.identity.dev||s.ino!==row.identity.ino||s.size!==row.bytes)throw Error('capture changed');bytes=fs.readFileSync(fd);sourceSha256=crypto.createHash('sha256').update(bytes).digest('hex');if(bytes.length!==row.bytes||sourceSha256!==row.digest.copy().digest('hex'))throw Error('capture changed');}catch{row.unavailable=true;row.truncated=true;throw new AgentError('Original output capture changed or expired. Inspect the existing target instead of rerunning its command.','PROCESS_OUTPUT_UNAVAILABLE');}finally{if(fd!==undefined)fs.closeSync(fd);}if(expectedSha256&&expectedSha256!==sourceSha256)throw new AgentError('Process output changed; restart its read-only observation.','PROCESS_OUTPUT_CHANGED');
     const offset=Number(byteOffset),budget=Math.max(16,Math.min(Number(byteLength)||32768,Math.floor((this.config.maxToolOutputBytes-2048)/6)));if(!Number.isSafeInteger(offset)||offset<0||offset>bytes.length||offset<bytes.length&&(bytes[offset]&0xc0)===0x80)throw new AgentError('Process output cursor is invalid.','PROCESS_OUTPUT_CURSOR_INVALID');
     let end=Math.min(bytes.length,offset+budget);while(end>offset&&end<bytes.length&&(bytes[end]&0xc0)===0x80)end--;const raw=bytes.subarray(offset,end),content=raw.toString('utf8');
     return {sessionId:session.sessionId,stream,byteOffset:offset,content,decodingLossy:!Buffer.from(content).equals(raw),nextByteOffset:end<bytes.length?end:null,totalCapturedBytes:bytes.length,totalObservedBytes:row.observedBytes,sourceSha256,captureTruncated:row.truncated,outputComplete:!row.truncated&&offset===0&&end===bytes.length&&session.status!=='running',processStatus:session.status,retention:'ONE_HOUR_SESSION_TTL_CHECKED_ON_ACCESS_OR_NEXT_START_NO_RESTART_RECOVERY',redactionMayApply:true};
