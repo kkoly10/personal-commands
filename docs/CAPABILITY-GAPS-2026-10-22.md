@@ -1,6 +1,6 @@
 # Search, document editing and terminal capability closure
 
-Status: source implementation and final qualification in progress; not yet installed. Source baseline e754bd04d48b5e0cc5015303f729a81562ffafc6 on research/commercial-foundation-20261019. No inference of live Desktop Commander parity: its account usage limit prevented that benchmark. The three requested feature families remain the completion denominator.
+Status: the three bounded feature profiles are implemented, installed and verified on the owner's private Mac and Windows connection. Installed source: fdb9aec685d867b9a75b579571ba0bda71c440dd. Starting baseline: e754bd04d48b5e0cc5015303f729a81562ffafc6 on research/commercial-foundation-20261019. Live Desktop Commander parity remains unqualified; no fresh rival benchmark was performed in this work. Historical intermediate evidence follows, with final acceptance below.
 
 ## Research and adversarial design pass
 
@@ -57,9 +57,9 @@ All fifty original human requests and narrowed research profiles stay unchanged.
 - Second complete Mac run: 779 tests, 760 pass, 1 fail (stale generated schema), 18 skipped. This is intermediate, not final acceptance.
 - Source checkpoint b28406e41276ae6c4edef12211612ad9015f6e52: frozen complete Mac suite 780 total, 762 pass, 0 fail, 18 skip; cloud 72 total, 63 pass, 0 fail, 9 skip. Its isolated release was staged and passed preflight, without switching the installed agent. Later real-shell correction is a separate checkpoint requiring a fresh full run before installation.
 - Source checkpoint 675156987b2761e241f85d87b29c629410d087fc: complete frozen Mac suite 782 total, 764 pass, 0 fail, 18 skip. Exact fresh GitHub Windows clone: 782 total, 713 pass, 0 fail, 69 skip; actual configured Microsoft backend. Mac installed with preserved Full Control and verified cloud connection; the subsequent composition correction requires another candidate. No claim that the older checkpoint passed the new composition regression.
-- Source checkpoint 4cb9ff1557c6c1d89664c9306e1fde92cf0c80c3: complete frozen Mac suite 783 total, 765 pass, 0 fail, 18 skip. Windows full run is separate and still in progress at this source note. The subsequent source-part metadata correction changes only the read adapter and its regression, not Office rendering/calculation or the connection catalog.
+- Source checkpoint 4cb9ff1557c6c1d89664c9306e1fde92cf0c80c3: complete frozen Mac suite 783 total, 765 pass, 0 fail, 18 skip. Its Windows full run subsequently completed: 783 total, 714 pass, 0 fail, 69 skip. This is historical broad-regression evidence; final-source focused acceptance is separate below.
 - Targeted Mac: 30/30 initially; 11/11 fresh document checks after PDF wrapping; search/terminal set 21/21 including authenticated owner revocation and physical empty-line cases. Additional real-shell/event-order tests are now 11/11 for the terminal set.
-- Windows real Office/PDF/search/terminal: 30/30 initially; subsequent authenticated/layout set also passed before the final source-alias/read metadata refinements. Exact source synchronization and final installed acceptance remain to run.
+- Windows real Office/PDF/search/terminal: 30/30 initially; subsequent authenticated/layout set also passed before the final source-alias/read metadata refinements. These intermediate passes do not replace the final synchronized-source and installed outcomes below.
 - Cloud tests: 72 total, 63 pass, 0 fail, 9 skipped live-database opt-ins. No live database test or business-data modification implied.
 - Source check: 340 JavaScript modules, exact pinned dependencies; roadmap check: 61 workstreams, 8 gates, 1,169 preserved fragments and 142 MCP entry points. Documentary integrity is not capability proof.
 
@@ -70,3 +70,43 @@ No Swift/native helper source changed in this slice. Newly executed native Offic
 Connection deployment dpl_AwQVMf6m3vYs84QXa1KQrg8f5S8g serves the catalog from source 675156987b2761e241f85d87b29c629410d087fc; production source for this service is unchanged by the later Python-only correction. The first staged upload used a folder missing the project's configured cloud/connection nesting and failed without promotion. Corrected packaging was READY and authenticated readiness returned 200/database available. Actual tools/list: 142 entries versus 139 previously.
 
 The initial schema hash check compared JSON property order and then flagged six existing SDK normalizations. Promotion was requested before that normalization check was completely resolved; retain this process mistake and its failed verification receipts. Subsequent pinned-SDK wire comparison found zero mismatches across all 136 native schemas, all six prior wire contracts were unchanged from the previous deployment, and a deliberately altered context bound was rejected. No fields were discarded merely to make the check pass. Readiness and actual installed tool acceptance remain separate checks. Private plugin package branding/version is not changed by a runtime/catalog update.
+
+## Final private installation and actual acceptance
+
+Both devices report healthy Full mode on fdb9aec685d867b9a75b579571ba0bda71c440dd, with no owner emergency stop or safety hold. Mac immutable release inventory digest: 42db3863c164e6033e48812f4a1194d8129b149a34f75db912d5d404221cf09a. The established stage/preflight/rollback rollout verified the real cloud connection and preserved owner selection. Windows uses the established source overlay with 23 preserved native files; its source/native integrity records verify locally. Neither installation is represented as publisher-authenticated. The Mac generic runtimeProvenance field remains unrecorded; its separate immutable release inventory/rollout is the evidence for the installed SHA.
+
+| Newly executed check | Source | Actual result |
+| --- | --- | --- |
+| Complete Mac agent suite, configured LibreOffice/native OCR | fdb9aec | 790 total; 772 pass, 0 fail, 18 skip |
+| Windows focused search/terminal/document/dimension/text-delivery suite, configured Microsoft backend | fdb9aec | 42/42 pass; no skips |
+| Fresh cloud connection suite | fdb9aec, unchanged cloud code | 72 total; 63 pass, 0 fail, 9 live-database opt-ins skipped |
+| Source/dependency check | fdb9aec | 342 JS modules; exact pinned dependencies |
+| Roadmap integrity | final docs | 61 workstreams, 8 gates, 1,169 original fragments; integrity is not capability proof |
+
+The broad Windows run at 4cb9ff1 is 783 total / 714 pass / 69 skip / zero fail. It was not relabeled as a complete fdb9aec run. The final focused 42-test run includes the new read/delivery corrections plus all three requested feature families. No Swift/native helper source changed, so no new native compilation is claimed. Existing native artifacts, Windows native launch preflight, actual Microsoft/LibreOffice calculations and real PDF renders were exercised.
+
+Actual connected-tool outcomes on owned files:
+
+- Mac and Windows: one correct Unicode regex result at line 2, three context lines, actual source hash; a separate pathological regex cancelled with its worker stopped. Excluded file types keep exhaustive=false; completion is not an atomic-tree claim.
+- Mac zsh and Windows PowerShell: the actual unterminated `QA name:` prompt was visible; controlled input produced the exact greeting and exit 0 in the same session. No credential input or automatic answers were involved.
+- Excel copies: actual Mac formula caches are 91 and 20; Windows caches are 187 and 28. Formula identities, literal `=literal`, false, Unicode, correct four-column default reads and unrelated package parts were checked. Sources stayed byte-identical to independently frozen pre-edit hashes.
+- Word copies: exact inserted/replaced paragraphs and target table-cell change; other package parts unchanged. Real source header/footer IDs match existing ZIP parts.
+- PDF composition: correct source-page order, rotations and crop; original streams/text/geometry and independently rendered source-vector pixels match. Word/spreadsheet PDF exports were reopened, text checked, glyph bounds checked and actual rendered pages visually inspected.
+- Previously failing Windows UTF-16 installer log: the same path now returns correctly decoded UTF-16LE text and a byte hash through filesystem.read. Binary reads retain the existing base64 option.
+- Actual Windows command wrote one new owned marker and returned a NUL-containing result. It received a completed DEVICE_RESULT_ENCODING_UNSUPPORTED receipt with executed_result_unavailable and retrySafe=false. Fresh target readback and receipt reconciliation confirmed the effect; it was not rerun.
+
+## Observer corrections retained
+
+The first independent Windows PDF check incorrectly treated rotating already-rasterized glyphs as a pixel oracle for rendering rotated vectors. Source streams/text/geometry were correct, but font rasterization differed. A separate control rendered the frozen source vectors at the declared rotation/crop: both output pages matched exactly. The corrected observer asserts that source-vector comparison, with no loosened pixel threshold; the original failing script, diagnostic images and control results remain unchanged. Its Python JSON output was also made ASCII-safe to avoid the Windows console's unrelated encoding loss in the evidence transcript.
+
+A final QA assertion initially assumed processSessions=0 means no running work. That field counts retained exited sessions too. Actual process.list showed all sessions exited; final snapshots show 6 retained Mac sessions, 23 retained Windows sessions and zero running jobs. No restart or forced termination was used to make a session counter appear empty.
+
+## Cleanup, publication and limits
+
+The final audit verified 129 identified temporary fixture roots absent. Owned evidence, source copies, original red receipts and rollback releases are intentionally retained under ~/Documents/PC-Capability-Gaps-20261022 and the Windows owned QA root. The Windows one-off update jobs are absent; the original Personal Commands Device task remains Running. No live owner-control action, permission change, production business data change or external message was used. The separate R&D worktree remains clean at 9cb27c65fbee79b90d384b6c1e13b4f802befa18; the original all-fifty map is unchanged.
+
+Code is pushed to research/commercial-foundation-20261019; main is unchanged. A final documentation-only checkpoint follows the installed runtime SHA. The private cloud catalog has 142 MCP entries. Existing cached ChatGPT tool definitions may need connection Refresh; devices.call already uses each device's actual schema. Plugin package 1.0.7, branding and public clean-machine installer packaging are separate and unchanged.
+
+The scoped goal does not establish arbitrary Office object editing, exact backend-independent workbook PDF formatting, full-screen PTY support, guaranteed OS stdin-wait detection, restart-resumable/atomic-tree search, public signed clean-machine installation, G2 physical reboot/cellular acceptance, the 100-task reliability benchmark, or live Desktop Commander parity. The Mac static workbook view can show a false value as 0 while Microsoft displays FALSE; the editable boolean remains correctly typed. Native Microsoft Office on the Mac is not qualified by LibreOffice results. All original broader roadmap gates and narrowed research-request profiles retain their prior status.
+
+See [usage](CAPABILITY-GAPS-USAGE.md) and [final qualification evidence](evidence/2026-10-22/capability-gap-final.json). Raw local evidence includes live-mac-FINAL.json, live-windows-FINAL.json, connection-and-windows-FINAL.json, final-live-health-check.json, cleanup-final.json, final-source-hashes.json, final-code.diff and retained-evidence-manifest.json.

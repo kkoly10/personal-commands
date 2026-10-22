@@ -1157,10 +1157,24 @@
         "parentG2": "OPEN"
       },
       "latestCapabilityGapWork20261022": {
-        "status": "SOURCE_IMPLEMENTED_QUALIFICATION_IN_PROGRESS_NOT_INSTALLED",
+        "status": "PRIVATE_MAC_WINDOWS_PROFILE_ACCEPTANCE_PASSED",
         "report": "docs/CAPABILITY-GAPS-2026-10-22.md",
         "scope": "Bounded partial output, prompt candidates, original transcript recovery, existing session ownership",
-        "globalParityClaim": false
+        "globalParityClaim": false,
+        "sourceCommit": "fdb9aec685d867b9a75b579571ba0bda71c440dd",
+        "evidence": "docs/evidence/2026-10-22/capability-gap-final.json",
+        "macAgentSuite": {
+          "total": 790,
+          "pass": 772,
+          "fail": 0,
+          "skip": 18
+        },
+        "windowsFocusedSuite": {
+          "total": 42,
+          "pass": 42,
+          "fail": 0,
+          "skip": 0
+        }
       }
     },
     {
@@ -2674,10 +2688,24 @@
       "currentAuthAcceptance": "One real TikTok logout+login passed; Chrome disclosed breached-password warning, no 2FA challenge. No global 10/10 authentication claim.",
       "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true.",
       "latestCapabilityGapWork20261022": {
-        "status": "SOURCE_IMPLEMENTED_QUALIFICATION_IN_PROGRESS_NOT_INSTALLED",
+        "status": "PRIVATE_MAC_WINDOWS_PROFILE_ACCEPTANCE_PASSED",
         "report": "docs/CAPABILITY-GAPS-2026-10-22.md",
         "scope": "Streaming regex/context search and durable copy-producing Excel/Word/PDF edit profiles",
-        "globalParityClaim": false
+        "globalParityClaim": false,
+        "sourceCommit": "fdb9aec685d867b9a75b579571ba0bda71c440dd",
+        "evidence": "docs/evidence/2026-10-22/capability-gap-final.json",
+        "macAgentSuite": {
+          "total": 790,
+          "pass": 772,
+          "fail": 0,
+          "skip": 18
+        },
+        "windowsFocusedSuite": {
+          "total": 42,
+          "pass": 42,
+          "fail": 0,
+          "skip": 0
+        }
       }
     },
     {
