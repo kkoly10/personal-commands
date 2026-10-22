@@ -64,7 +64,11 @@ export function createFilesystemTools(config,{moveOptions,copyImpl=fs.cp,interna
       const byteOffset=Math.max(0,Number(args.byteOffset)||0),length=Math.max(1,Math.min(Number(args.byteLength)||Number.MAX_SAFE_INTEGER,Math.floor((outputBudget-Math.min(1536,Math.max(768,outputBudget/3)))*3/4))),data=bytes.subarray(byteOffset,byteOffset+length),nextByteOffset=byteOffset+data.length;
       return {path:target,encoding:'base64',size:bytes.length,sourceSha256,byteOffset,bytesReturned:data.length,nextByteOffset:nextByteOffset<bytes.length?nextByteOffset:null,truncated:nextByteOffset<bytes.length,data:data.toString('base64')};
     }
-    const raw = bytes.toString('utf8');
+    const sourceEncoding=bytes[0]===255&&bytes[1]===254?'utf-16le':bytes[0]===254&&bytes[1]===255?'utf-16be':'utf8';
+    let raw,decodingLossy;
+    if(sourceEncoding==='utf8'){raw=bytes.toString('utf8');decodingLossy=!Buffer.from(raw,'utf8').equals(bytes);}
+    else {try{raw=new TextDecoder(sourceEncoding,{fatal:true}).decode(bytes);decodingLossy=false;}catch{raw=new TextDecoder(sourceEncoding).decode(bytes);decodingLossy=true;}}
+    if(raw.includes('\0'))throw new AgentError('This file contains NUL characters. Read it with encoding=base64 to preserve its bytes.','FILESYSTEM_BINARY_TEXT_UNSUPPORTED');
     const sliced = lineSlice(raw, Number(args.offset ?? 0), Number(args.length ?? 1000));
     const characterOffset=Math.max(0,Number(args.characterOffset)||0);
     if(sliced.lines.length&&characterOffset>sliced.lines[0].length)throw new AgentError('Character cursor exceeds its source line.','FILESYSTEM_CURSOR_INVALID');
@@ -76,7 +80,7 @@ export function createFilesystemTools(config,{moveOptions,copyImpl=fs.cp,interna
     const content=text.slice(0,end),partialLine=end<text.length,parts=content.split('\n');
     const lineCount=partialLine?parts.length-1:sliced.lines.length,nextOffset=partialLine?sliced.start+lineCount:sliced.start+sliced.lines.length,nextCharacterOffset=partialLine?(lineCount===0?characterOffset:0)+parts.at(-1).length:0;
     const truncated=partialLine||nextOffset<sliced.total;
-    return {path:target,encoding:'utf8',decodingLossy:!Buffer.from(raw,'utf8').equals(bytes),lineEndingNormalization:'CRLF_TO_LF',sourceSha256,sourceSize:bytes.length,offset:sliced.start,characterOffset,lineCount,totalLines:sliced.total,content,partialLine,nextOffset:truncated?nextOffset:null,nextCharacterOffset:truncated?nextCharacterOffset:null,truncated};
+    return {path:target,encoding:'utf8',sourceEncoding,decodingLossy,lineEndingNormalization:'CRLF_TO_LF',sourceSha256,sourceSize:bytes.length,offset:sliced.start,characterOffset,lineCount,totalLines:sliced.total,content,partialLine,nextOffset:truncated?nextOffset:null,nextCharacterOffset:truncated?nextCharacterOffset:null,truncated};
   }
 
   async function readMultiple(args) {
