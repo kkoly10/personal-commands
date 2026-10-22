@@ -14,6 +14,7 @@ Primary references read for this work:
 - [openpyxl tutorial and existing workbook preservation caveats](https://openpyxl.readthedocs.io/en/stable/tutorial.html).
 - [python-docx paragraph/run editing behavior](https://python-docx.readthedocs.io/en/latest/api/text.html).
 - [pypdf page rotation and cropping; cropping is not redaction](https://pypdf.readthedocs.io/en/stable/user/cropping-and-transforming.html).
+- [Microsoft PowerShell CLI: NonInteractive rejects Read-Host and confirmation prompts](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe?view=powershell-5.1).
 
 ## Evidence retained so far
 
@@ -44,12 +45,14 @@ All fifty original human requests and narrowed research profiles stay unchanged.
 6. Source filename `additional-0.pdf` collided with an internal extra-source ID. The independently asserted BETA page was replaced by an ALPHA page while the original observer agreed with the bad selection. `pdf-source-alias-red.tap` preserves the failure. Internal capture IDs are now allocated without collisions; real merge fixture includes this filename plus inherited/explicit rotation.
 7. Regex `^$` matched phantom lines in an empty file and after a terminal newline: remove non-physical terminal split elements. `search-empty-line-red.json` and positive real-blank-line control retained.
 8. Early broad runs caught stale documentation/generated catalogs after new tools/schema changes. Updated capability registry and regenerated the catalog; these are recorded as failed intermediate runs, not runtime successes.
+9. After initial source checkpoint b28406e41276ae6c4edef12211612ad9015f6e52 passed its frozen 780-test run and isolated release preflight, an actual installed Windows `terminal.start` question failed: it inherited `-NonInteractive`, which explicitly rejects `Read-Host`. A generic Node stdin fixture had not exercised this route. Removing the flag enabled input, but ordinary redirected PowerShell still hid the host prompt. `-File -`, default CLI and `-NoExit` variants did not reliably expose that text either. The managed shell now mirrors Read-Host prompt text to stdout and delegates input/SecureString behavior to the original cmdlet. This is local session instrumentation, not a credential broker or automatic answer. Actual Mac shell and Windows PowerShell question/input/exit checks passed; full console/PTY and other native host UI remain unqualified. Original live-tool red receipts and alternate-mode probes are in windows-shell-red-receipts.json; green is an 11/11 real terminal regression on each OS. A monotonic per-session event counter also prevents same-millisecond input/output timestamps from hiding a new prompt.
 
 ## Current evidence scope
 
 - Original complete Mac run: 778 tests, 758 pass, 2 fail (capability documentation drift), 18 skipped. This preceded final refinements.
 - Second complete Mac run: 779 tests, 760 pass, 1 fail (stale generated schema), 18 skipped. This is intermediate, not final acceptance.
-- Targeted Mac: 30/30 initially; 11/11 fresh document checks after PDF wrapping; latest search/terminal set 21/21 including authenticated owner revocation and physical empty-line cases. Final complete suite is being rerun on the frozen source.
+- Source checkpoint b28406e41276ae6c4edef12211612ad9015f6e52: frozen complete Mac suite 780 total, 762 pass, 0 fail, 18 skip; cloud 72 total, 63 pass, 0 fail, 9 skip. Its isolated release was staged and passed preflight, without switching the installed agent. Later real-shell correction is a separate checkpoint requiring a fresh full run before installation.
+- Targeted Mac: 30/30 initially; 11/11 fresh document checks after PDF wrapping; search/terminal set 21/21 including authenticated owner revocation and physical empty-line cases. Additional real-shell/event-order tests are now 11/11 for the terminal set.
 - Windows real Office/PDF/search/terminal: 30/30 initially; subsequent authenticated/layout set also passed before the final source-alias/read metadata refinements. Exact source synchronization and final installed acceptance remain to run.
 - Cloud tests: 72 total, 63 pass, 0 fail, 9 skipped live-database opt-ins. No live database test or business-data modification implied.
 - Source check: 340 JavaScript modules, exact pinned dependencies; roadmap check: 61 workstreams, 8 gates, 1,169 preserved fragments and 142 MCP entry points. Documentary integrity is not capability proof.

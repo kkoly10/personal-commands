@@ -88,6 +88,7 @@ export class ProcessManager {
       };
       stream?.on('data', (chunk) => {
         session.lastOutputAt=Date.now();
+        session.outputSequence=session.eventSequence=(session.eventSequence??0)+1;
         this._capture(session,kind,chunk);
         const text = remainder + decoder.write(chunk);
         const parts = splitLines(text);
@@ -302,6 +303,7 @@ export class ProcessManager {
     if (session.status !== 'running') throw new AgentError(`Session is not running: ${session.status}`, 'SESSION_NOT_RUNNING');
     session.child.stdin.write(String(text) + (appendNewline ? '\n' : ''));
     session.lastInputAt=Date.now();
+    session.inputSequence=session.eventSequence=(session.eventSequence??0)+1;
     return { sessionId, accepted: true, chars: String(text).length, appendNewline };
   }
 

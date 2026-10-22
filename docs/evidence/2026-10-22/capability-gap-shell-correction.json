@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-22",
+  "base": "b28406e41276ae6c4edef12211612ad9015f6e52",
+  "phase": "REAL_SHELL_REGRESSION_PASSED_FULL_RECHECK_PENDING",
+  "mac": {
+    "terminal": 11,
+    "pass": 11,
+    "fail": 0
+  },
+  "windows": {
+    "terminal": 11,
+    "pass": 11,
+    "fail": 0
+  },
+  "reproduction": {
+    "tool": "terminal.start + terminal.input/read",
+    "error": "Windows PowerShell is in NonInteractive mode. Read and Prompt functionality is not available.",
+    "liveInstalledRelease": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+    "evidence": "~/Documents/PC-Capability-Gaps-20261022/windows-shell-red-receipts.json"
+  },
+  "changes": [
+    {
+      "file": "agent/src/tools/terminal.mjs",
+      "sha256": "387b95718d962395096ddc25172739fd1b28b9a07c0a8d4f47b649b81ecb3d8f"
+    },
+    {
+      "file": "agent/src/process-manager.mjs",
+      "sha256": "51c1995fcbe428dbfebecec81df98d46b735f9062d21c1fc91addb3395d1f505"
+    },
+    {
+      "file": "agent/src/terminal-activity.mjs",
+      "sha256": "8f8cbb6073c2def0bfc801fe5a7777655a01a8d7310e24fe5c249da60a07aeb7"
+    },
+    {
+      "file": "agent/src/registry.mjs",
+      "sha256": "229c2c0090cc87ce62f51c692946dc5b79240d1776bf20fbc0df968aeaa0556a"
+    },
+    {
+      "file": "agent/src/capability-contracts.mjs",
+      "sha256": "9015d3fea6dec348e85bf559e6239778c28225b9ae6575291a288dd90d837384"
+    },
+    {
+      "file": "agent/tests/terminal-intelligence.test.mjs",
+      "sha256": "f38a22d7e1d9a7287eb2ad71060df65e78943f2d376299be74bcf9702d3c6f61"
+    },
+    {
+      "file": "cloud/connection/tool-catalog.json",
+      "sha256": "33ebb1d6c7543e19def470494c119823c55c4e52b2f1dccb4044c0bf5a068636"
+    }
+  ],
+  "boundaries": {
+    "noAutomaticInput": true,
+    "fullPty": false,
+    "otherNativeHostUiUnqualified": true,
+    "permissionsChanged": false,
+    "installedAgentChanged": false
+  }
+}

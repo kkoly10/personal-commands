@@ -6,7 +6,8 @@ export function terminalActivity(session,now=Date.now(),maximumPartialBytes=4096
  const partialOutput=Object.entries(session.partialOutput??{}).filter(([,r])=>r.text).map(([stream,r])=>{const clipped=truncateUtf8(r.text,maximumPartialBytes);return {stream,...r,text:clipped.text,previewTruncated:clipped.truncated};});
  if(session.status!=='running')return {state:'finished',waitingForInput:'not_observed',confidence:'observed_exit',lastOutputAt,lastInputAt,partialOutput};
  const tail=[...(session.lines??[]).slice(-2).map(l=>l.text),...partialOutput.map(r=>r.text)].join('\n').replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'').slice(-4096).trimEnd();
- const fresh=lastOutputAt!==null&&(lastInputAt===null||lastOutputAt>lastInputAt)&&!partialOutput.some(r=>r.lineTruncated||r.previewTruncated);
+ const laterOutput=session.outputSequence!==undefined?session.outputSequence>(session.inputSequence??-1):(lastInputAt===null||lastOutputAt>lastInputAt);
+ const fresh=lastOutputAt!==null&&laterOutput&&!partialOutput.some(r=>r.lineTruncated||r.previewTruncated);
  let promptKind=null;
  if(fresh&&session.interactive){
   if(/(?:password|passphrase|verification code|one.time code|pin)\s*:?$/i.test(tail))promptKind='sensitive';

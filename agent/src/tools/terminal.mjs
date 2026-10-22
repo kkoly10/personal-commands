@@ -14,6 +14,11 @@ function shellQuote(value) {
   return `'${s.replace(/'/g, `'\\''`)}'`;
 }
 
+// Windows PowerShell suppresses host UI prompt text when stdout is a pipe.
+// Mirror Read-Host's prompt to the owned session stream, then delegate input
+// and SecureString behavior to the original cmdlet. No automatic answers.
+export const powershellReadHostBridge="function global:Read-Host { [CmdletBinding()] param([Parameter(Position=0)][object]$Prompt,[switch]$AsSecureString); if($PSBoundParameters.ContainsKey('Prompt')){[Console]::Out.Write([string]$Prompt+': ')}else{[Console]::Out.Write('Input: ')}; [Console]::Out.Flush(); Microsoft.PowerShell.Utility\\Read-Host @PSBoundParameters }";
+
 export function terminalCommandCompletion(contents,marker) {
   if(!/^PC_TERMINAL_[a-z0-9]+__$/.test(marker))
     throw new AgentError('Invalid terminal completion marker.','TERMINAL_MARKER_INVALID');
@@ -47,8 +52,12 @@ export function createTerminalTools(config, processManager, {
 
     async start(args, context={}) {
       const cwd = await normalizeCwd(args.cwd);
-      const invocation=(config.platform??process.platform)==='win32'?shellInvocation('-', 'win32'):{executable:'/bin/zsh',args:['-l']};
-      return processManager.start({ ...invocation, cwd, interactive: true, ...context });
+      const windows=(config.platform??process.platform)==='win32';
+      const invocation=windows?shellInvocation('-', 'win32'):{executable:'/bin/zsh',args:['-l']};
+      if(windows)invocation.args=invocation.args.filter(a=>a!=='-NonInteractive');
+      const session=processManager.start({ ...invocation, cwd, interactive: true, ...context });
+      if(windows)processManager.input(session.sessionId,powershellReadHostBridge);
+      return {...session,inputTransport:'pipes',promptBridge:windows?'READ_HOST_PROMPT_MIRROR_NOT_FULL_CONSOLE':'none'};
     },
 
     async read(args) {

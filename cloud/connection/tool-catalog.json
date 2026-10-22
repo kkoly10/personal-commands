@@ -3633,7 +3633,7 @@
   },
   {
     "name": "shell.exec",
-    "description": "Run a command in zsh on macOS and return exit status plus bounded output. Requires Full mode and ENABLE_HOST_SHELL=true. Check timedOut, exitCode, outputComplete and continuation before claiming completion.",
+    "description": "Run a command in zsh on macOS and return exit status plus bounded output. One-shot noninteractive execution; use terminal.start/input/read for prompting workflows. Requires Full mode and ENABLE_HOST_SHELL=true. Check timedOut, exitCode, outputComplete and continuation before claiming completion.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -3672,7 +3672,7 @@
   },
   {
     "name": "terminal.exec",
-    "description": "Run a command in the host shell (PowerShell on Windows, zsh on macOS) and return bounded output and its exit status. Requires full mode + host shell.",
+    "description": "Run a one-shot noninteractive host command and return bounded output and exit status. Use terminal.start/input/read for a workflow that asks questions. Requires Full mode and host shell.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -3711,7 +3711,7 @@
   },
   {
     "name": "terminal.start",
-    "description": "Start an interactive host shell (PowerShell on Windows, login zsh on macOS). Commands are sent with terminal.input.",
+    "description": "Start an owned pipe-backed host shell (PowerShell on Windows, login zsh on macOS). Use terminal.input/read for questions; activity reports fallible prompt candidates. PowerShell Read-Host prompts are mirrored to stdout; other native console UI/full-screen TUI needs a separately qualified PTY.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
