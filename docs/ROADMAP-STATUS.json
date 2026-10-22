@@ -1635,9 +1635,9 @@
       },
       "latestDocumentRuntimeRepair": {
         "scope": "SCOPE-030",
-        "status": "SOURCE_REGRESSIONS_PASSED_MAC_ACCEPTANCE_PENDING",
+        "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
         "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
-        "evidence": "docs/evidence/2026-10-22/runtime-repair-source.json"
+        "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
       }
     },
     {
@@ -2691,9 +2691,9 @@
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "latestDocumentRuntimeRepair": {
         "scope": "SCOPE-030",
-        "status": "SOURCE_REGRESSIONS_PASSED_MAC_ACCEPTANCE_PENDING",
+        "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
         "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
-        "evidence": "docs/evidence/2026-10-22/runtime-repair-source.json"
+        "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
       }
     },
     {
@@ -2800,9 +2800,9 @@
       },
       "latestDocumentRuntimeRepair": {
         "scope": "SCOPE-030",
-        "status": "SOURCE_REGRESSIONS_PASSED_MAC_ACCEPTANCE_PENDING",
+        "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
         "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
-        "evidence": "docs/evidence/2026-10-22/runtime-repair-source.json"
+        "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
       }
     },
     {
@@ -3221,9 +3221,9 @@
       },
       "latestDocumentRuntimeRepair": {
         "scope": "SCOPE-030",
-        "status": "SOURCE_REGRESSIONS_PASSED_MAC_ACCEPTANCE_PENDING",
+        "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
         "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
-        "evidence": "docs/evidence/2026-10-22/runtime-repair-source.json"
+        "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
       }
     },
     {
