@@ -25,10 +25,11 @@ if(!await fs.lstat(job).then(()=>true,e=>{if(e.code==='ENOENT')return false;thro
 async function regular(p){const st=await fs.lstat(p);if(!st.isFile()||st.isSymbolicLink())throw Error('OFFICE_FILE_TYPE');return fs.readFile(p);}
 async function current(){for(const s of c.sources){const p=s.path??path.resolve(c.sourceRoot,s.fileId);if(!s.path&&path.relative(c.sourceRoot,p)!==s.fileId)throw Error('OFFICE_SOURCE_SCOPE');const st=await fs.lstat(p),b=await regular(p);if(!st.isFile()||b.length!==s.size||hash(b)!==s.sha256||Math.abs(st.mtimeMs-Date.parse(s.modifiedAt))>1.1)throw Error('SOURCE_CHANGED');}}
 function runPython(args){const r=spawnSync(options.python,isolatedPythonArguments(args),{encoding:'utf8',timeout:c.spec.kind==='pdf_ocr'?120000:22000,maxBuffer:1024*1024,env:documentEnvironment()});if(r.status!==0){
- if(c.spec.kind==='pdf_ocr'){
-  const code=String(r.stderr??'').split(/\r?\n/).map(line=>/^ValueError: (DOCUMENT_[A-Z_]+)$/.exec(line)?.[1]).filter(Boolean).at(-1);
-  if(code){console.log('PC_OFFICE_RESULT:'+JSON.stringify({error:{code}}));process.exit(1);}
- }
+ // Return only a bounded constant-shaped codec reason, never document text or
+ // a Python traceback. The caller can select a supported profile or inspect
+ // verify instead of treating every controlled refusal as a connection fault.
+ const code=String(r.stderr??'').split(/\r?\n/).map(line=>/^ValueError: ((?:DOCUMENT|OFFICE|WORD|XLSX|PDF)_[A-Z0-9_]{1,100})$/.exec(line)?.[1]).filter(Boolean).at(-1);
+ if(code){console.log('PC_OFFICE_RESULT:'+JSON.stringify({error:{code}}));process.exit(1);}
  throw Error('OFFICE_CODEC_FAILED:'+JSON.stringify({status:r.status,error:r.error?.code,stderr:r.stderr?.slice(-1200),stdout:r.stdout?.slice(-1200)}));
  }return r.stdout;}
 async function absent(p){return !(await fs.lstat(p).catch(e=>{if(e.code==='ENOENT')return null;throw e;}));}

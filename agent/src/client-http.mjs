@@ -30,6 +30,18 @@ export function createClientHttpHandler(runtime){
     if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});
     return send(200,{identity:entry.client.identity,privacy:{...runtime.privacy.refresh(),privateHuman:runtime.privacy.snapshot().privateHuman||runtime.remoteSessions.privateHumanActive()},health:await entry.client.call('system.health',{})});
    }
+   if(pathname.startsWith('/personal/browser/')){
+    if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});
+    const action=pathname.slice('/personal/browser/'.length);
+    if(['status','frame'].includes(action)&&req.method==='GET'){
+      const args={sessionId:new URL(req.url,'http://localhost').searchParams.get('sessionId')};
+      const value=await entry.client.browser(action==='frame'?'capture':'status',args);
+      if(action==='status')return send(200,value);
+      res.writeHead(200,{'content-type':value.mimeType,'cache-control':'no-store','x-pc-frame':JSON.stringify({pageId:value.pageId,documentGeneration:value.documentGeneration,viewportGeneration:value.viewportGeneration,width:value.width,height:value.height,coordinateSpace:value.coordinateSpace})});res.end(value.bytes);return;
+    }
+    if(['control','input'].includes(action)&&req.method==='POST')return send(200,await entry.client.browser(action,await readJson(req)));
+    return send(404,{error:{code:'NOT_FOUND'}});
+   }
    if(pathname==='/personal/workflow'&&req.method==='POST'){
     if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});
     return send(200,await entry.client.workflow(await readJson(req)));

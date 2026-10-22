@@ -99,6 +99,8 @@ export function resourcesForAction(toolName, meta = {}, args = {}) {
     if (tool === 'system.health') return [];
     return [foreground()];
   }
+  if (/^browser\.session\./.test(tool)) return [...(tool==='browser.session.open'||!readOnly&&!meta.browserIsolatedInput?[foreground()]:[]),resource('named',args.sessionId?'browser:session:'+args.sessionId:'browser:profile:'+String(args.profileId??'default'))];
+  if (['browser.executors','browser.profiles'].includes(tool)) return [];
   if (/^browser\./.test(tool)) return [foreground()];
   if (/^mail\.(?:accounts|mailboxes|search|read)$/.test(tool))return [resource('named','mail:read')];
   if (/^mail\./.test(tool)) return [foreground(), resource('named', 'mail:outbox')];

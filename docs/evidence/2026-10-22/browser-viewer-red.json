@@ -1,0 +1,236 @@
+{
+  "at": "2026-10-22T22:13:37.714Z",
+  "writes": 0,
+  "saved": "",
+  "front": {
+    "sessionId": "fd59bd3b-ca6e-4a85-a7b0-ce93885bc602",
+    "runId": "fd59bd3b-ca6e-4a85-a7b0-ce93885bc602",
+    "execution": "local",
+    "profileId": "front",
+    "state": "ready",
+    "controller": "agent",
+    "leaseEpoch": 1,
+    "pageId": "AEFBBB6B3A6A61F8D8BC01ACF6FD7510",
+    "documentGeneration": 4,
+    "viewportGeneration": 2,
+    "url": "http://127.0.0.1:54097/",
+    "pid": 11088,
+    "capabilities": {
+      "semantic": true,
+      "viewportCapture": true,
+      "localViewer": true,
+      "cloudRecovery": false,
+      "wholeDesktop": false
+    },
+    "pages": [
+      {
+        "pageId": "AEFBBB6B3A6A61F8D8BC01ACF6FD7510",
+        "url": "http://127.0.0.1:54097/"
+      }
+    ],
+    "observationId": "27565d77-ca95-4f27-98f2-3f1fa23e8a0f",
+    "viewport": {
+      "width": 1180,
+      "height": 900,
+      "url": "http://127.0.0.1:54097/",
+      "title": "Personal Commands Browser"
+    },
+    "nodes": [
+      {
+        "ref": "e1",
+        "role": "RootWebArea",
+        "name": "Personal Commands Browser"
+      },
+      {
+        "ref": "e2",
+        "role": "StaticText",
+        "name": "Browser"
+      },
+      {
+        "ref": "e3",
+        "role": "combobox",
+        "name": "Execution",
+        "value": "My computer"
+      },
+      {
+        "ref": "e4",
+        "role": "Canvas",
+        "name": "Live browser view"
+      },
+      {
+        "ref": "e5",
+        "role": "button",
+        "name": "Take control"
+      },
+      {
+        "ref": "e6",
+        "role": "button",
+        "name": "Return to agent"
+      },
+      {
+        "ref": "e7",
+        "role": "textbox",
+        "name": "Type in browser"
+      },
+      {
+        "ref": "e8",
+        "role": "StaticText",
+        "name": "Click the browser view or type below."
+      },
+      {
+        "ref": "e9",
+        "role": "StaticText",
+        "name": "Personal Commands"
+      },
+      {
+        "ref": "e10",
+        "role": "StaticText",
+        "name": "Connected"
+      },
+      {
+        "ref": "e11",
+        "role": "textbox",
+        "name": "Address",
+        "value": "http://127.0.0.1:61269/"
+      },
+      {
+        "ref": "e12",
+        "role": "button",
+        "name": "Go"
+      },
+      {
+        "ref": "e13",
+        "role": "button",
+        "name": "Refresh view"
+      },
+      {
+        "ref": "e14",
+        "role": "StaticText",
+        "name": "Take control"
+      },
+      {
+        "ref": "e15",
+        "role": "StaticText",
+        "name": "Return to agent"
+      },
+      {
+        "ref": "e16",
+        "role": "StaticText",
+        "name": "You have control"
+      },
+      {
+        "ref": "e17",
+        "role": "option",
+        "name": "My computer"
+      },
+      {
+        "ref": "e18",
+        "role": "option",
+        "name": "Cloud · not connected"
+      },
+      {
+        "ref": "e19",
+        "role": "StaticText",
+        "name": "Go"
+      },
+      {
+        "ref": "e20",
+        "role": "StaticText",
+        "name": "Refresh view"
+      },
+      {
+        "ref": "e21",
+        "role": "StaticText",
+        "name": "http://127.0.0.1:61269/"
+      }
+    ],
+    "truncated": false,
+    "contentTrust": "UNTRUSTED_PAGE_DATA",
+    "coordinateSpace": "page_viewport"
+  },
+  "back": {
+    "sessionId": "7da238dc-a5e6-413a-b2f6-4c0c419b416a",
+    "runId": "7da238dc-a5e6-413a-b2f6-4c0c419b416a",
+    "execution": "local",
+    "profileId": "back",
+    "state": "ready",
+    "controller": "human",
+    "leaseEpoch": 2,
+    "pageId": "B40731B036379E14118375699D801E8A",
+    "documentGeneration": 4,
+    "viewportGeneration": 2,
+    "url": "http://127.0.0.1:61269/",
+    "pid": 16240,
+    "capabilities": {
+      "semantic": true,
+      "viewportCapture": true,
+      "localViewer": true,
+      "cloudRecovery": false,
+      "wholeDesktop": false
+    },
+    "pages": [
+      {
+        "pageId": "B40731B036379E14118375699D801E8A",
+        "url": "http://127.0.0.1:61269/"
+      }
+    ],
+    "observationId": "b5be3853-46f3-44c1-a488-163f5b90decb",
+    "viewport": {
+      "width": 1000,
+      "height": 650,
+      "url": "http://127.0.0.1:61269/",
+      "title": ""
+    },
+    "nodes": [
+      {
+        "ref": "e1",
+        "role": "heading",
+        "name": "Your browser workspace"
+      },
+      {
+        "ref": "e2",
+        "role": "button",
+        "name": "Save note"
+      },
+      {
+        "ref": "e3",
+        "role": "StaticText",
+        "name": "Your browser workspace"
+      },
+      {
+        "ref": "e4",
+        "role": "StaticText",
+        "name": "Local session · exact page control"
+      },
+      {
+        "ref": "e5",
+        "role": "StaticText",
+        "name": "Workspace note"
+      },
+      {
+        "ref": "e6",
+        "role": "textbox",
+        "name": "Workspace note",
+        "value": "Interactive café 日本語"
+      },
+      {
+        "ref": "e7",
+        "role": "StaticText",
+        "name": "Save note"
+      },
+      {
+        "ref": "e8",
+        "role": "StaticText",
+        "name": "Ready for your note"
+      },
+      {
+        "ref": "e9",
+        "role": "StaticText",
+        "name": "Interactive café 日本語"
+      }
+    ],
+    "truncated": false,
+    "contentTrust": "UNTRUSTED_PAGE_DATA",
+    "coordinateSpace": "page_viewport"
+  }
+}

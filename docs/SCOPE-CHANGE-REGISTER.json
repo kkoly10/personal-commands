@@ -588,6 +588,33 @@
       "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
       "evidence": "docs/evidence/2026-10-22/browser-recon.json",
       "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md"
+    },
+    {
+      "id": "SCOPE-033",
+      "title": "Implement the local-first browser architecture",
+      "origin": "Owner: Go ahead and carry out the plan, October 22, 2026",
+      "reason": "Turn SCOPE-032 into real managed Chromium actions, event/target binding, retained receipts, viewer/input and explicit DigitalOcean stages without changing owner policy.",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-02",
+        "REMOTE-03",
+        "REMOTE-04",
+        "REMOTE-05",
+        "REMOTE-06",
+        "FS-7",
+        "FS-8",
+        "FS-9",
+        "MULTI-01",
+        "CONN-01",
+        "DIAG-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "LOCAL_WINDOWS_QUALIFIED_MAC_ACTIVATION_PENDING",
+      "acceptance": "Real native small/large Chromium targets, actual website/file effects, duplicate/conflicting/unknown operation cases, takeover and stop/private/revocation, byte-exact transfers, schema compatibility, full candidate source checks, Mac parity and installed exact-source verification. B1-B5 are separate and remain open.",
+      "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+      "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+      "evidence": "docs/evidence/2026-10-22/browser-local-core.json"
     }
   ]
 }

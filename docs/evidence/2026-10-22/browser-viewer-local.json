@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-22T22:37:10.908Z",
+  "kind": "real-Chromium-local-viewer-fixture",
+  "realChatHost": false,
+  "mobileQualified": false,
+  "realHumanAuthenticationQualified": false,
+  "unicode": "Interactive café 日本語",
+  "writes": 1,
+  "controllerReturned": true,
+  "frame": {
+    "width": 1180,
+    "height": 900
+  },
+  "screenshot": "output/playwright/browser-viewer.jpg",
+  "noProductionData": true
+}

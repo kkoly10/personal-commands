@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-22",
+  "base": "675156987b2761e241f85d87b29c629410d087fc",
+  "finding": "Normal aca=false formula metadata produced by the real generator was incorrectly rejected as array/shared.",
+  "originalLiveMac": {
+    "requestId": "a7293df2-4eda-4e51-9300-000000000007",
+    "operationKey": "live-book-edit-a42b1c",
+    "processSession": "ec14c6d5-b6e8-4531-bb8e-ae1a0515369d",
+    "reconcileState": "absent",
+    "sourceUnchanged": true
+  },
+  "correction": "Preserve normal formula metadata, retain true array/shared refusals, return safe specific codec codes.",
+  "regressions": {
+    "macAllDocumentChecks": {
+      "total": 12,
+      "pass": 12,
+      "fail": 0
+    },
+    "windowsComposition": {
+      "total": 1,
+      "pass": 1,
+      "fail": 0,
+      "backend": "microsoft"
+    },
+    "frozenFullSource675": {
+      "mac": {
+        "total": 782,
+        "pass": 764,
+        "fail": 0,
+        "skip": 18
+      },
+      "windows": {
+        "total": 782,
+        "pass": 713,
+        "fail": 0,
+        "skip": 69
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "agent/src/documents/codecs/flexible_edits.py",
+      "sha256": "1569c52b387fda66c8cc98e88ea478bf3c650731423c78f0f561dabfa8f7e996"
+    },
+    {
+      "file": "agent/src/documents/codecs/office-worker.mjs",
+      "sha256": "b3462b120411bba24a1c1019afb0c1bb3b40866ab6a458d0a964316b7e14ce42"
+    },
+    {
+      "file": "agent/tests/flexible-document-edits.test.mjs",
+      "sha256": "a603e80cd3532262311cf72d0449d31342692c9a9cf8188d4a94c2d0632bd2ff"
+    }
+  ],
+  "finalCorrectionInstalled": false,
+  "finalFullRerunPending": true
+}

@@ -82,7 +82,11 @@ def xlsx_plan(c):
                     targets[key]=value
         for name,part in parts.items():
             tree=xml(z.read(part));trees[part]=tree
-            require(not any(f.attrib for f in tree.findall('.//{'+X.N+'}f')),'XLSX_EDIT_ARRAY_SHARED_UNQUALIFIED')
+            # Normal formulas can carry calculation flags (Calc itself writes
+            # aca="false"). Attributes alone do not imply an array/shared
+            # formula. Preserve ordinary metadata while refusing range/shared
+            # structures that this cell patcher cannot safely rewrite.
+            require(all(f.get('t','normal')=='normal' and 'ref' not in f.attrib and 'si' not in f.attrib for f in tree.findall('.//{'+X.N+'}f')),'XLSX_EDIT_ARRAY_SHARED_UNQUALIFIED')
         for (name,address),value in targets.items():
             tree=trees[parts[name]];data=tree.find('{'+X.N+'}sheetData');require(data is not None,'XLSX_EDIT_SHEET_DATA')
             col,row=range_boundaries(address)[:2];r=next((r for r in data if int(r.get('r'))==row),None)

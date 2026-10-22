@@ -66,13 +66,13 @@ export class AgentRuntime {
         if(stopped||privateNow){
           if(!this.wasStopped)this.coordinator.invalidateQueued(stopped?'KILL_SWITCH_ACTIVE':'PRIVATE_HUMAN_ACTIVE',{nonHumanOnly:!stopped});
           this.wasStopped=true;for(const session of this.processManager.sessions.values())if(session.status==='running'&&(stopped||session.actorKind!=='human'))this.processManager.terminate(session.sessionId,'SIGKILL');await this._stopDownloads({includeHuman:stopped});
-        }else this.wasStopped=false;
+        }else{if(this.wasStopped)this.registry.browserSessions?.resumeAfterBarrier();this.wasStopped=false;}
       }catch{this.coordinator.invalidateQueued('SAFETY_STATE_UNAVAILABLE');this.processManager.stopAll('SIGKILL');this.registry.searches?.stop();}
       finally{this.checkingKill=false;}
     },100);this.killWatcher.unref();return this;
   }
-  async _stopDownloads({includeHuman=false}={}){this.registry.searches?.stop({includeHuman});const jobs=await this.registry.get('download.list')?.handler({}).catch(()=>null);for(const job of jobs?.downloads??[])if(job.status==='running'&&(includeHuman||this.downloadOwners.get(job.id)?.kind!=='human'))await this.registry.get('download.cancel')?.handler({id:job.id}).catch(()=>{});}
-  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);const routinesClosed=this.routines.close();const searchesClosed=this.registry.searches?.close();this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));return this.closing=Promise.all([this.coordinator.whenIdle(),routinesClosed,processesClosed,searchesClosed]).then(()=>this.authority.release());}
+  async _stopDownloads({includeHuman=false}={}){this.registry.browserSessions?.suspend({includeHuman});this.registry.searches?.stop({includeHuman});const jobs=await this.registry.get('download.list')?.handler({}).catch(()=>null);for(const job of jobs?.downloads??[])if(job.status==='running'&&(includeHuman||this.downloadOwners.get(job.id)?.kind!=='human'))await this.registry.get('download.cancel')?.handler({id:job.id}).catch(()=>{});}
+  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);const routinesClosed=this.routines.close();const searchesClosed=this.registry.searches?.close();const browsersClosed=this.registry.browserSessions?.shutdown();this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));return this.closing=Promise.all([this.coordinator.whenIdle(),routinesClosed,processesClosed,searchesClosed,browsersClosed]).then(()=>this.authority.release());}
   async assertAiMetadataAccess(){this.privacy.begin('agent.capabilities');this.remoteSessions.assertAiToolAllowed('agent.capabilities');if(await killSwitchActive(this.config))throw new PolicyError('Kill switch active.','KILL_SWITCH_ACTIVE');}
   listTools(){return [...this.registry.values()].map(({name,description,meta,inputSchema})=>({name,description,annotations:meta.annotations,inputSchema,availability:this.nativeProviders.has(name)?{supported:true,provider:this.config.platform??process.platform,verification:'REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE'}:capabilityAvailability(name,this.config.platform??process.platform)}));}
   async describeTools(){const effective=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);return this.listTools().map(t=>({...t,readiness:policyReadiness(effective,this.registry.get(t.name).meta,t.availability)}));}
@@ -95,6 +95,7 @@ export class AgentRuntime {
       cancelTask:operationId=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.cancelTask(operationId,{principalToken:token}),
       workflow:request=>{if(revoked)return Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED'));const {tool,args}=prepareWorkflow(request);return this.call(tool,args,{principalToken:token});},
       routine:(action,args={})=>this.routine(action,args,{principalToken:token}),
+      browser:(action,args={})=>this.humanBrowser(action,args,{principalToken:token}),
       setPrivateHuman:active=>{if(revoked)throw new PolicyError('Client revoked.','CLIENT_REVOKED');const c=this._context({principalToken:token});if(c.kind!=='human')throw new PolicyError('Only the authenticated human path may select privacy.','HUMAN_REQUIRED');this.privacy.setRemote(active);this.remoteSessions.privateLatch=Boolean(active);return this.privacy.snapshot();},
       revoke:()=>{revoked=true;this.#principals.delete(token);this.revokeClient(p.clientId);}
 
@@ -105,6 +106,14 @@ export class AgentRuntime {
     if(proof!==undefined){const p=this.#principals.get(proof);if(!p)throw new PolicyError('Unrecognized client authority.','CLIENT_AUTHENTICATION_REQUIRED');p.assertTransport?.();return {...p,assertActive:()=>{p.assertTransport?.();if(!this.#principals.has(proof))throw new PolicyError('Client revoked during operation.','CLIENT_REVOKED');}};}
     const clientId=typeof invocation?.clientId==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,79}$/.test(invocation.clientId)?invocation.clientId:'legacy-mcp';
     return {kind:'ai',clientId};
+  }
+  async humanBrowser(action,args,invocation){
+    const c=this._context(invocation);if(c.kind!=='human')throw new PolicyError('Human browser route required.','HUMAN_REQUIRED');
+    if(!['status','capture','control','input'].includes(action))throw new AgentError('Unknown browser viewer operation.','INVALID_ARGUMENT');
+    const fence=async()=>{c.assertActive?.();if(this.closed)throw new AgentError('Agent closed.','AGENT_CLOSED');if(await killSwitchActive(this.config))throw new PolicyError('Emergency stop active.','KILL_SWITCH_ACTIVE');};
+    await fence();const effective=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);
+    await authorize(effective,{sideEffect:['control','input'].includes(action),capability:'browser',...(['control','input'].includes(action)?{risk:'full'}:{})},args,{actorKind:'human'});
+    const result=await this.registry.browserSessions[action](args,{ownerClientId:c.clientId,actorKind:'human',assertActive:fence});await fence();return result;
   }
   resumeTask(request,invocation={}){return this.runTask(request,{...invocation,resume:true});}
   workflow(request,invocation={}){const {tool,args}=prepareWorkflow(request);return this.call(tool,args,invocation);}
@@ -258,17 +267,17 @@ export class AgentRuntime {
         privateHuman:isAi&&(this.privacy.refresh().privateHuman||this.remoteSessions.privateHumanActive()),killSwitch:await killSwitchActive(this.config)});
       await fence();
       const effectArgs=this._effectArgs(args,context);
-      if(tool.meta.sideEffect){const reservation=await this.idempotency.reserve(toolName,effectArgs);reserved=reservation.reserved;
+      if(tool.meta.sideEffect&&!tool.meta.browserSessionReceipt){const reservation=await this.idempotency.reserve(toolName,effectArgs);reserved=reservation.reserved;
         if(reservation.replay!=null){await fence();ok=true;return publicOutput({...reservation.replay,idempotentReplay:true});}}
       await fence();
-      const handlerContext={effectiveConfig:effective,actorKind:context.kind,ownerClientId:context.clientId,taskId:context.taskId,signal:context.signal};
+      const handlerContext={effectiveConfig:effective,actorKind:context.kind,ownerClientId:context.clientId,taskId:context.taskId,signal:context.signal,assertActive:fence};
       let raw=await this.processManager.runWithOwner(handlerContext,()=>tool.handler(args,handlerContext));
       if(context.kind!=='human'&&['process.list','terminal.list'].includes(toolName))raw={...raw,sessions:raw.sessions.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};
       if(context.kind!=='human'&&toolName==='download.list')raw={...raw,downloads:raw.downloads.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};
       const result=publicOutput(raw);
       if(toolName==='download.start'&&result?.id)this.downloadOwners.set(result.id,context);
-      try{await fence();}catch(barrier){if(tool.meta.sideEffect){if(context.signal?.aborted)await this.idempotency.fail(toolName,effectArgs,barrier);else await this.idempotency.complete(toolName,effectArgs,{}, {storeResult:false});}throw barrier;}
-      if(tool.meta.sideEffect)await this.idempotency.complete(toolName,effectArgs,result,{storeResult:tool.meta.idempotencyStoreResult===true});
+      try{await fence();}catch(barrier){if(tool.meta.sideEffect&&!tool.meta.browserSessionReceipt){if(context.signal?.aborted)await this.idempotency.fail(toolName,effectArgs,barrier);else await this.idempotency.complete(toolName,effectArgs,{}, {storeResult:false});}throw barrier;}
+      if(tool.meta.sideEffect&&!tool.meta.browserSessionReceipt)await this.idempotency.complete(toolName,effectArgs,result,{storeResult:tool.meta.idempotencyStoreResult===true});
       await fence();ok=true;
       if(['system.health','policy.status'].includes(toolName)){
         const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowUnsignedApps','allowCatastrophic'].map(key=>[key,effective[key]])):{};

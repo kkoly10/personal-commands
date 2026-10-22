@@ -16,7 +16,7 @@ Original installation steps remain in CODEX_IMPLEMENTATION_PROMPT.md as a refere
 
 ## Owner-selected browser track — October 22, 2026
 
-The owner selected local resources plus DigitalOcean and requested reconnaissance and architecture first. Read the [current browser architecture](docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md), [implementation contract](docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md) and [two serial review passes](docs/BROWSER-SERIAL-REVIEW-2026-10-22.md) before implementing SCOPE-032. The new browser, chat viewer and cloud worker are unbuilt; B0 starts with native local Chromium and an owned test host. Preserve existing installed tools, Full/privacy controls and prior work. The historical provider plans are retained unchanged and superseded explicitly by this decision. No other roadmap item is silently closed or displaced.
+The owner selected local resources plus DigitalOcean and authorized implementation after SCOPE-032 reconnaissance. Read the [architecture](docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md), [contract](docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md), [local-core status](docs/BROWSER-LOCAL-CORE-2026-10-22.md) and [implementation review](docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md). B0 has implemented native Chromium tools, local human routes and a development viewer; installed activation is recorded separately. Actual chat media and cloud worker/recovery remain open B1–B5 work. Preserve installed tools, Full/privacy controls and prior work. Historical provider plans are retained unchanged and superseded explicitly. No other roadmap item is silently closed or displaced.
 
 ## Updated activation requirement
 

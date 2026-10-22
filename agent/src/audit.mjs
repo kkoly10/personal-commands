@@ -28,6 +28,8 @@ function redactObject(value, key = '') {
 
 export function sanitizeAuditArgs(tool, args) {
   const cloned = { ...(args ?? {}) };
+  if(tool.startsWith('browser.session.')&&cloned.action){cloned.action={kind:cloned.action.kind,redacted:true,sha256:sha256(JSON.stringify(cloned.action))};}
+  if(tool.startsWith('browser.session.'))for(const field of ['url','expect'])if(cloned[field]!==undefined)cloned[field]={redacted:true,sha256:sha256(JSON.stringify(cloned[field]))};
   if(tool==='documents.generate'&&cloned.spec){const body=JSON.stringify(cloned.spec);cloned.spec={redacted:true,chars:body.length,sha256:sha256(body)};}
   const sensitiveFields = new Set(['text', 'content', 'data', 'stdin', 'body', 'subject', 'oldText','newText']);
   if (['ui.type', 'ui.set_text', 'clipboard.write', 'filesystem.write', 'filesystem.append', 'filesystem.replace_exact', 'process.input', 'terminal.input', 'mail.compose_draft', 'mail.send', 'messages.prepare', 'messages.send'].includes(tool)) {

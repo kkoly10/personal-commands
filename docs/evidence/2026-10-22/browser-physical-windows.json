@@ -1,0 +1,48 @@
+{
+  "at": "2026-10-22T22:29:30.679Z",
+  "platform": "win32",
+  "headless": false,
+  "actualNativeChromeWindows": true,
+  "targets": [
+    {
+      "pageId": "9EAE82B21DE6AC6977D8C2CF30E5372B",
+      "pid": 7112,
+      "windowId": 1113428178,
+      "bounds": {
+        "left": 10,
+        "top": 10,
+        "width": 640,
+        "height": 480,
+        "windowState": "normal"
+      },
+      "viewport": {
+        "width": 624,
+        "height": 329,
+        "url": "http://127.0.0.1:59381/",
+        "title": "Personal Commands owned window qualification"
+      }
+    },
+    {
+      "pageId": "2F026A214B1D7930F331DC28A95CE253",
+      "pid": 17016,
+      "windowId": 957303129,
+      "bounds": {
+        "left": 10,
+        "top": 10,
+        "width": 1200,
+        "height": 850,
+        "windowState": "normal"
+      },
+      "viewport": {
+        "width": 1184,
+        "height": 699,
+        "url": "http://127.0.0.1:59381/",
+        "title": "Personal Commands owned window qualification"
+      }
+    }
+  ],
+  "independentTargetEffect": true,
+  "otherTargetUnchanged": true,
+  "cleanup": "verified-by-manager-shutdown",
+  "scope": "Owned Chromium windows only; no generic OS window or whole-desktop qualification."
+}
