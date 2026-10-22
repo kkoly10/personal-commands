@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-21",
+  "asOf": "2026-10-22",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -1632,6 +1632,12 @@
         "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
         "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
         "parentG2": "OPEN"
+      },
+      "latestDocumentRuntimeRepair": {
+        "scope": "SCOPE-030",
+        "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
+        "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
       }
     },
     {
@@ -2682,7 +2688,13 @@
         "C4",
         "C5"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestDocumentRuntimeRepair": {
+        "scope": "SCOPE-030",
+        "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
+        "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
+      }
     },
     {
       "id": "PERSONAL-06",
@@ -2785,6 +2797,12 @@
           "fail": 0
         },
         "parentWorkstreamStillOpen": true
+      },
+      "latestDocumentRuntimeRepair": {
+        "scope": "SCOPE-030",
+        "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
+        "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
       }
     },
     {
@@ -3200,6 +3218,12 @@
           "fail": 0
         },
         "parentWorkstreamStillOpen": true
+      },
+      "latestDocumentRuntimeRepair": {
+        "scope": "SCOPE-030",
+        "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
+        "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
       }
     },
     {
@@ -3908,7 +3932,7 @@
       "hostedCi": "ACCOUNT_BILLING_BLOCKED_BEFORE_TESTS"
     },
     "ownerPublicInstallationDeferral20261020": {
-      "instruction": "Since it\u2019s private now let\u2019s not make the public installation until the app is comparable to desk to commanders let\u2019s check",
+      "instruction": "Since it’s private now let’s not make the public installation until the app is comparable to desk to commanders let’s check",
       "status": "PUBLIC_INSTALLATION_DEFERRED_CAPABILITY_PARITY_NOT_YET_QUALIFIED",
       "privateDevelopmentContinues": true,
       "privatePluginVersion": "1.0.5",

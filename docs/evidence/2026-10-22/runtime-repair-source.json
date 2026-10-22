@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-22T05:04:53.245Z",
+  "base": "5e12f6cd02ef056b8b205588b23b530700eaeb6e",
+  "installedBefore": "fe408701016cfae53098571d886709b4716eafdb",
+  "originalRed": {
+    "command": "node --test original.test.mjs (current regressions importing exact git-show baseline module)",
+    "exitCode": 1,
+    "evidence": "docs/evidence/2026-10-22/original-backend-red.tap",
+    "dangerousHelperLaunched": false
+  },
+  "windowsFocused": {
+    "command": "node --test tests/document-backends.test.mjs tests/document-runtime.test.mjs",
+    "tests": 13,
+    "pass": 10,
+    "fail": 0,
+    "skipped": 3,
+    "realPythonIsolation": true
+  },
+  "liveMac": {
+    "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
+    "installedSource": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+    "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json",
+    "cloudEvidence": "docs/evidence/2026-10-22/runtime-repair-cloud.json"
+  }
+}

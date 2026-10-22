@@ -1,0 +1,572 @@
+{
+  "kind": "READ_ONLY_MAC_CRASH_INVESTIGATION",
+  "observedAtUtc": "2026-10-22T04:45:00Z",
+  "observationTimeIsApproximate": true,
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "reportScope": "User DiagnosticReports and Retired folders; selected Codex desktop logs. Not a complete system-wide crash inventory.",
+  "softwareOrSettingsChanged": false,
+  "crashingExecutablesRelaunched": false,
+  "findings": [
+    {
+      "id": "LIBREOFFICE_HELPER_LAUNCH",
+      "confidence": "CONFIRMED",
+      "summary": "Two LibreOffice-bundled Python processes were terminated with CODESIGNING / Launch Constraint Violation."
+    },
+    {
+      "id": "MIXED_PYTHON_UNO",
+      "confidence": "CRASH_SITE_CONFIRMED_CAUSAL_EXPLANATION_INFERRED",
+      "summary": "Two Homebrew Python 3.13.16 processes segfaulted in PyInit_pyuno / type_ready / PyDict_New, with both Homebrew and LibreOffice Python libraries loaded. LibreOffice's bundled Python identifies as 3.13.15. Mixed runtimes are the leading explanation; no reproduction was attempted."
+    },
+    {
+      "id": "CRASH_REPORTER",
+      "confidence": "MATCHING_TIMESTAMPS_CONFIRMED_CASCADE_INFERRED",
+      "summary": "Two browser_crashpad_handler crashes match the bundled-Python termination timestamps. These may be secondary crash-reporting failures; exact helper assertion is not established."
+    },
+    {
+      "id": "ACCOUNT_ERROR",
+      "confidence": "LOG_MESSAGES_CONFIRMED_CAUSAL_LINK_TO_PYTHON_NOT_ESTABLISHED",
+      "summary": "Later logs show account-loading failure and token_expired / HTTP 401 for remote control. Latest startup logs show account lookup succeeded and local/durable connection state returned to connected."
+    }
+  ],
+  "reports": [
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Library/Logs/DiagnosticReports/Retired/python3.13-2026-10-21-140826.ips",
+      "sourceSha256": "f85040c3155fcf17657ebe24ad7c2210fd8f235875ea7528ace270fb44bdbc9e",
+      "fullyRead": true,
+      "captureTime": "2026-10-21 14:08:26.0603 -0400",
+      "process": "python3.13",
+      "processPath": "/Applications/LibreOffice.app/Contents/Frameworks/LibreOfficePython.framework/Versions/3.13/bin/python3.13",
+      "parent": "codex",
+      "parentPid": 31412,
+      "responsibleProcess": "ChatGPT",
+      "responsiblePid": 31375,
+      "exception": {
+        "codes": "0x0000000000000000, 0x0000000000000000",
+        "rawCodes": [
+          0,
+          0
+        ],
+        "type": "EXC_CRASH",
+        "signal": "SIGKILL (Code Signature Invalid)"
+      },
+      "termination": {
+        "flags": 66,
+        "code": 4,
+        "namespace": "CODESIGNING",
+        "indicator": "Launch Constraint Violation"
+      },
+      "firstFrames": [],
+      "pythonImages": []
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Library/Logs/DiagnosticReports/Retired/LibreOfficePython-2026-10-21-140802.ips",
+      "sourceSha256": "556fa1da15638cef1ebab176b2373635ccde8d508df012a3f9616a133dbd3bae",
+      "fullyRead": true,
+      "captureTime": "2026-10-21 14:08:01.7150 -0400",
+      "process": "LibreOfficePython",
+      "processPath": "/Applications/LibreOffice.app/Contents/Frameworks/LibreOfficePython.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/LibreOfficePython",
+      "parent": "codex",
+      "parentPid": 31412,
+      "responsibleProcess": "ChatGPT",
+      "responsiblePid": 31375,
+      "exception": {
+        "codes": "0x0000000000000000, 0x0000000000000000",
+        "rawCodes": [
+          0,
+          0
+        ],
+        "type": "EXC_CRASH",
+        "signal": "SIGKILL (Code Signature Invalid)"
+      },
+      "termination": {
+        "flags": 66,
+        "code": 4,
+        "namespace": "CODESIGNING",
+        "indicator": "Launch Constraint Violation"
+      },
+      "firstFrames": [],
+      "pythonImages": []
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Library/Logs/DiagnosticReports/Retired/Python-2026-10-21-140820.ips",
+      "sourceSha256": "ee9a2e346b950dd13beafe6b344b3ebe5cc581007f71ebd9d920881f9c7ba1f9",
+      "fullyRead": true,
+      "captureTime": "2026-10-21 14:08:12.7723 -0400",
+      "process": "Python",
+      "processPath": "/opt/homebrew/*/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
+      "parent": "sed",
+      "parentPid": 70793,
+      "responsibleProcess": "ChatGPT",
+      "responsiblePid": 31375,
+      "exception": {
+        "codes": "0x0000000000000001, 0x0000000000000010",
+        "rawCodes": [
+          1,
+          16
+        ],
+        "type": "EXC_BAD_ACCESS",
+        "signal": "SIGSEGV",
+        "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000010"
+      },
+      "termination": {
+        "flags": 0,
+        "code": 11,
+        "namespace": "SIGNAL",
+        "indicator": "Segmentation fault: 11",
+        "byProc": "exc handler",
+        "byPid": 70798
+      },
+      "firstFrames": [
+        {
+          "symbol": "PyDict_New",
+          "imageIndex": 8
+        },
+        {
+          "symbol": "type_ready",
+          "imageIndex": 8
+        },
+        {
+          "symbol": "PyInit_pyuno",
+          "imageIndex": 3
+        },
+        {
+          "symbol": "PyInit_pyuno",
+          "imageIndex": 2
+        },
+        {
+          "symbol": "_PyImport_RunModInitFunc",
+          "imageIndex": 1
+        },
+        {
+          "symbol": "import_run_extension",
+          "imageIndex": 1
+        }
+      ],
+      "pythonImages": [
+        {
+          "name": "Python",
+          "path": "/opt/homebrew/*/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python"
+        },
+        {
+          "name": "Python",
+          "path": "/opt/homebrew/*/Python.framework/Versions/3.13/Python"
+        },
+        {
+          "name": "pyuno.so",
+          "path": "/Applications/LibreOffice.app/Contents/Frameworks/pyuno.so"
+        },
+        {
+          "name": "libpyuno.dylib",
+          "path": "/Applications/LibreOffice.app/Contents/Frameworks/libpyuno.dylib"
+        },
+        {
+          "name": "LibreOfficePython",
+          "path": "/Applications/LibreOffice.app/Contents/Frameworks/LibreOfficePython.framework/Versions/3.13/LibreOfficePython"
+        }
+      ]
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Library/Logs/DiagnosticReports/Retired/browser_crashpad_handler-2026-10-21-140804.ips",
+      "sourceSha256": "2835b508c822769d482dd82afdcd553c24e5f06cbbfd489edec8c745f2e89f7a",
+      "fullyRead": true,
+      "captureTime": "2026-10-21 14:08:01.7150 -0400",
+      "process": "browser_crashpad_handler",
+      "processPath": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/155.0.8059.40/Helpers/browser_crashpad_handler",
+      "parent": "launchd",
+      "parentPid": 1,
+      "responsibleProcess": "ChatGPT",
+      "responsiblePid": 31375,
+      "exception": {
+        "codes": "0x0000000000000001, 0x000000010440aa14",
+        "rawCodes": [
+          1,
+          4366314004
+        ],
+        "type": "EXC_BREAKPOINT",
+        "signal": "SIGTRAP"
+      },
+      "termination": null,
+      "firstFrames": [
+        {
+          "symbol": "logging$internal$cxxbridge1$199$init_rust_logging",
+          "imageIndex": 0
+        },
+        {
+          "symbol": "logging$internal$cxxbridge1$199$init_rust_logging",
+          "imageIndex": 0
+        },
+        {
+          "symbol": "logging$internal$cxxbridge1$199$init_rust_logging",
+          "imageIndex": 0
+        },
+        {
+          "symbol": "logging$internal$cxxbridge1$199$init_rust_logging",
+          "imageIndex": 0
+        },
+        {
+          "symbol": "CrashpadHandlerMain",
+          "imageIndex": 0
+        },
+        {
+          "symbol": "logging$internal$cxxbridge1$199$init_rust_logging",
+          "imageIndex": 0
+        }
+      ],
+      "pythonImages": []
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Library/Logs/DiagnosticReports/Retired/Python-2026-10-21-140821.ips",
+      "sourceSha256": "774ac7b903191930671326bbad933ea035c0d7beb89782a3ed1520322c08446b",
+      "fullyRead": true,
+      "captureTime": "2026-10-21 14:08:18.8083 -0400",
+      "process": "Python",
+      "processPath": "/opt/homebrew/*/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
+      "parent": "codex",
+      "parentPid": 31412,
+      "responsibleProcess": "ChatGPT",
+      "responsiblePid": 31375,
+      "exception": {
+        "codes": "0x0000000000000001, 0x0000000000000010",
+        "rawCodes": [
+          1,
+          16
+        ],
+        "type": "EXC_BAD_ACCESS",
+        "signal": "SIGSEGV",
+        "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000010"
+      },
+      "termination": {
+        "flags": 0,
+        "code": 11,
+        "namespace": "SIGNAL",
+        "indicator": "Segmentation fault: 11",
+        "byProc": "exc handler",
+        "byPid": 70802
+      },
+      "firstFrames": [
+        {
+          "symbol": "PyDict_New",
+          "imageIndex": 8
+        },
+        {
+          "symbol": "type_ready",
+          "imageIndex": 8
+        },
+        {
+          "symbol": "PyInit_pyuno",
+          "imageIndex": 3
+        },
+        {
+          "symbol": "PyInit_pyuno",
+          "imageIndex": 2
+        },
+        {
+          "symbol": "_PyImport_RunModInitFunc",
+          "imageIndex": 1
+        },
+        {
+          "symbol": "import_run_extension",
+          "imageIndex": 1
+        }
+      ],
+      "pythonImages": [
+        {
+          "name": "Python",
+          "path": "/opt/homebrew/*/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python"
+        },
+        {
+          "name": "Python",
+          "path": "/opt/homebrew/*/Python.framework/Versions/3.13/Python"
+        },
+        {
+          "name": "pyuno.so",
+          "path": "/Applications/LibreOffice.app/Contents/Frameworks/pyuno.so"
+        },
+        {
+          "name": "libpyuno.dylib",
+          "path": "/Applications/LibreOffice.app/Contents/Frameworks/libpyuno.dylib"
+        },
+        {
+          "name": "LibreOfficePython",
+          "path": "/Applications/LibreOffice.app/Contents/Frameworks/LibreOfficePython.framework/Versions/3.13/LibreOfficePython"
+        }
+      ]
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Library/Logs/DiagnosticReports/Retired/browser_crashpad_handler-2026-10-21-140826.000.ips",
+      "sourceSha256": "8a9e33acc10fcbce40b8ab50b351b026a7fa77ed9c5528a5cce4aac640edf4fa",
+      "fullyRead": true,
+      "captureTime": "2026-10-21 14:08:26.0604 -0400",
+      "process": "browser_crashpad_handler",
+      "processPath": "/Applications/ChatGPT.app/Contents/Frameworks/Codex Framework.framework/Versions/155.0.8059.40/Helpers/browser_crashpad_handler",
+      "parent": "launchd",
+      "parentPid": 1,
+      "responsibleProcess": "ChatGPT",
+      "responsiblePid": 31375,
+      "exception": {
+        "codes": "0x0000000000000001, 0x000000010024aa14",
+        "rawCodes": [
+          1,
+          4297370132
+        ],
+        "type": "EXC_BREAKPOINT",
+        "signal": "SIGTRAP"
+      },
+      "termination": null,
+      "firstFrames": [
+        {
+          "symbol": "logging$internal$cxxbridge1$199$init_rust_logging",
+          "imageIndex": 0
+        },
+        {
+          "symbol": "logging$internal$cxxbridge1$199$init_rust_logging",
+          "imageIndex": 0
+        },
+        {
+          "symbol": "logging$internal$cxxbridge1$199$init_rust_logging",
+          "imageIndex": 0
+        },
+        {
+          "symbol": "logging$internal$cxxbridge1$199$init_rust_logging",
+          "imageIndex": 0
+        },
+        {
+          "symbol": "CrashpadHandlerMain",
+          "imageIndex": 0
+        },
+        {
+          "symbol": "logging$internal$cxxbridge1$199$init_rust_logging",
+          "imageIndex": 0
+        }
+      ],
+      "pythonImages": []
+    }
+  ],
+  "logEvidence": [
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Library/Logs/com.openai.codex/2026/10/21/codex-desktop-af001a2b-4755-49b3-bcf1-06f7e3036dce-31375-t0-i1-000027-0.log",
+      "accountFirst": [],
+      "accountLast": [],
+      "transportLast": [
+        {
+          "line": 10651,
+          "time": "2026-10-21T23:48:47.389Z",
+          "text": "2026-10-21T23:48:47.389Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Codex app-server websocket closed (code=1006)\"} nextState=error previousError=null previousState=connected rendererWebContentsId=1 rendererWindowAppearance=primary rendererWindowFocused=false rendererWindowId=1 rendererWindowVisible=true source=host_connection_state_chang"
+        },
+        {
+          "line": 10652,
+          "time": "2026-10-21T23:48:47.390Z",
+          "text": "2026-10-21T23:48:47.390Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Codex app-server websocket closed (code=1006)\"} nextState=error previousError=null previousState=connected rendererWebContentsId=2 rendererWindowAppearance=primary rendererWindowFocused=false rendererWindowId=2 rendererWindowVisible=false source=host_connection_state_chan"
+        },
+        {
+          "line": 10658,
+          "time": "2026-10-21T23:48:48.412Z",
+          "text": "2026-10-21T23:48:48.412Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Codex app-server websocket closed (code=1006)\"} nextState=connecting previousError={\"code\":\"connection-failed\",\"message\":\"Codex app-server websocket closed (code=1006)\"} previousState=error rendererWebContentsId=2 rendererWindowAppearance=primary rendererWindowFocused=fal"
+        },
+        {
+          "line": 10660,
+          "time": "2026-10-21T23:48:48.413Z",
+          "text": "2026-10-21T23:48:48.413Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Codex app-server websocket closed (code=1006)\"} nextState=connecting previousError={\"code\":\"connection-failed\",\"message\":\"Codex app-server websocket closed (code=1006)\"} previousState=error rendererWebContentsId=1 rendererWindowAppearance=primary rendererWindowFocused=fal"
+        },
+        {
+          "line": 10662,
+          "time": "2026-10-21T23:48:48.413Z",
+          "text": "2026-10-21T23:48:48.413Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Codex app-server websocket closed (code=1006)\"} nextState=connecting previousError={\"code\":\"connection-failed\",\"message\":\"Codex app-server websocket closed (code=1006)\"} previousState=error rendererWebContentsId=4 rendererWindowAppearance=avatarOverlay rendererWindowFocus"
+        },
+        {
+          "line": 10668,
+          "time": "2026-10-21T23:48:48.895Z",
+          "text": "remote state changed to connected"
+        },
+        {
+          "line": 10671,
+          "time": "2026-10-21T23:48:48.906Z",
+          "text": "remote state changed to connected"
+        },
+        {
+          "line": 10675,
+          "time": "2026-10-21T23:48:48.917Z",
+          "text": "remote state changed to connected"
+        }
+      ]
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Library/Logs/com.openai.codex/2026/10/22/codex-desktop-af001a2b-4755-49b3-bcf1-06f7e3036dce-31375-t0-i1-000004-0.log",
+      "accountFirst": [
+        {
+          "line": 1953,
+          "time": "2026-10-22T00:02:04.829Z",
+          "status": "account_lookup_failed",
+          "detail": "accountInfoHttpStatus=0 accountsHttpStatus=0 failureType=account_info_request_failed"
+        }
+      ],
+      "accountLast": [
+        {
+          "line": 1953,
+          "time": "2026-10-22T00:02:04.829Z",
+          "status": "account_lookup_failed",
+          "detail": "accountInfoHttpStatus=0 accountsHttpStatus=0 failureType=account_info_request_failed"
+        }
+      ],
+      "transportLast": [
+        {
+          "line": 14173,
+          "time": "2026-10-22T04:38:46.419Z",
+          "text": "2026-10-22T04:38:46.419Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} nextState=connecting previousError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} previousState=error rendererWebContentsId=4 rendererWindowAppearance=avatarOverlay rendererWindowFocus"
+        },
+        {
+          "line": 14175,
+          "time": "2026-10-22T04:38:46.421Z",
+          "text": "2026-10-22T04:38:46.421Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} nextState=error previousError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} previousState=connecting rendererWebContentsId=4 rendererWindowAppearance=avatarOverlay rendererWindowFocus"
+        },
+        {
+          "line": 14184,
+          "time": "2026-10-22T04:39:06.426Z",
+          "text": "2026-10-22T04:39:06.426Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} nextState=connecting previousError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} previousState=error rendererWebContentsId=4 rendererWindowAppearance=avatarOverlay rendererWindowFocus"
+        },
+        {
+          "line": 14186,
+          "time": "2026-10-22T04:39:06.428Z",
+          "text": "2026-10-22T04:39:06.428Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} nextState=error previousError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} previousState=connecting rendererWebContentsId=4 rendererWindowAppearance=avatarOverlay rendererWindowFocus"
+        },
+        {
+          "line": 14195,
+          "time": "2026-10-22T04:39:26.429Z",
+          "text": "2026-10-22T04:39:26.429Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} nextState=connecting previousError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} previousState=error rendererWebContentsId=4 rendererWindowAppearance=avatarOverlay rendererWindowFocus"
+        },
+        {
+          "line": 14197,
+          "time": "2026-10-22T04:39:26.431Z",
+          "text": "2026-10-22T04:39:26.431Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} nextState=error previousError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} previousState=connecting rendererWebContentsId=4 rendererWindowAppearance=avatarOverlay rendererWindowFocus"
+        },
+        {
+          "line": 14206,
+          "time": "2026-10-22T04:39:46.433Z",
+          "text": "2026-10-22T04:39:46.433Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} nextState=connecting previousError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} previousState=error rendererWebContentsId=4 rendererWindowAppearance=avatarOverlay rendererWindowFocus"
+        },
+        {
+          "line": 14208,
+          "time": "2026-10-22T04:39:46.436Z",
+          "text": "2026-10-22T04:39:46.436Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} nextState=error previousError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} previousState=connecting rendererWebContentsId=4 rendererWindowAppearance=avatarOverlay rendererWindowFocus"
+        }
+      ]
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Library/Logs/com.openai.codex/2026/10/22/codex-desktop-1dd2506b-450d-411a-934d-43f936dc49c3-26255-t0-i1-043955-0.log",
+      "accountFirst": [
+        {
+          "line": 211,
+          "time": "2026-10-22T04:40:30.415Z",
+          "status": "account_lookup_succeeded",
+          "detail": "accountInfoHttpStatus=undefined accountsHttpStatus=undefined failureType=undefined"
+        },
+        {
+          "line": 227,
+          "time": "2026-10-22T04:40:31.150Z",
+          "status": "token_expired",
+          "detail": "HTTP 401 Unauthorized"
+        },
+        {
+          "line": 228,
+          "time": "2026-10-22T04:40:31.150Z",
+          "status": "token_expired",
+          "detail": "HTTP 401 Unauthorized"
+        },
+        {
+          "line": 258,
+          "time": "2026-10-22T04:40:31.574Z",
+          "status": "token_expired",
+          "detail": "HTTP 401 Unauthorized"
+        },
+        {
+          "line": 362,
+          "time": "2026-10-22T04:40:35.338Z",
+          "status": "account_lookup_succeeded",
+          "detail": "accountInfoHttpStatus=undefined accountsHttpStatus=undefined failureType=undefined"
+        }
+      ],
+      "accountLast": [
+        {
+          "line": 211,
+          "time": "2026-10-22T04:40:30.415Z",
+          "status": "account_lookup_succeeded",
+          "detail": "accountInfoHttpStatus=undefined accountsHttpStatus=undefined failureType=undefined"
+        },
+        {
+          "line": 227,
+          "time": "2026-10-22T04:40:31.150Z",
+          "status": "token_expired",
+          "detail": "HTTP 401 Unauthorized"
+        },
+        {
+          "line": 228,
+          "time": "2026-10-22T04:40:31.150Z",
+          "status": "token_expired",
+          "detail": "HTTP 401 Unauthorized"
+        },
+        {
+          "line": 258,
+          "time": "2026-10-22T04:40:31.574Z",
+          "status": "token_expired",
+          "detail": "HTTP 401 Unauthorized"
+        },
+        {
+          "line": 362,
+          "time": "2026-10-22T04:40:35.338Z",
+          "status": "account_lookup_succeeded",
+          "detail": "accountInfoHttpStatus=undefined accountsHttpStatus=undefined failureType=undefined"
+        }
+      ],
+      "transportLast": [
+        {
+          "line": 258,
+          "time": "2026-10-22T04:40:31.574Z",
+          "text": "remote state changed to connected"
+        },
+        {
+          "line": 260,
+          "time": "2026-10-22T04:40:31.575Z",
+          "text": "2026-10-22T04:40:31.575Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} nextState=error previousError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} previousState=error rendererWebContentsId=1 rendererWindowAppearance=primary rendererWindowFocused=false re"
+        },
+        {
+          "line": 331,
+          "time": "2026-10-22T04:40:34.040Z",
+          "text": "2026-10-22T04:40:34.040Z info [electron-message-handler] remote_connections.manager_state_set hostId=durable nextError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} nextState=connecting previousError={\"code\":\"connection-failed\",\"message\":\"Sign in to ChatGPT to start a durable thread.\"} previousState=error rendererWebContentsId=1 rendererWindowAppearance=primary rendererWindowFocused=fal"
+        },
+        {
+          "line": 343,
+          "time": "2026-10-22T04:40:34.593Z",
+          "text": "remote state changed to connected"
+        },
+        {
+          "line": 370,
+          "time": "2026-10-22T04:40:36.066Z",
+          "text": "remote state changed to connected"
+        },
+        {
+          "line": 372,
+          "time": "2026-10-22T04:40:36.068Z",
+          "text": "remote state changed to connected"
+        },
+        {
+          "line": 374,
+          "time": "2026-10-22T04:40:36.068Z",
+          "text": "remote state changed to connected"
+        },
+        {
+          "line": 376,
+          "time": "2026-10-22T04:40:36.068Z",
+          "text": "remote state changed to connected"
+        }
+      ]
+    }
+  ],
+  "currentResources": {
+    "ramMiB": 8192,
+    "unusedMiB": 284,
+    "swapUsedMiB": 1219.94,
+    "dataVolumeAvailableBytes": 26312728576,
+    "interpretation": "Current resource sample is not proof of conditions at the earlier crashes; these six reports do not cite memory-pressure termination."
+  },
+  "recommendedNextWork": "Use an isolated compatible document automation backend; do not mix the Homebrew interpreter with LibreOffice's Python library or retry helpers blocked by launch constraints. Qualify the replacement path before reuse. No protections were disabled."
+}
