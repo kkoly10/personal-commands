@@ -1,5 +1,5 @@
 """Format-aware reads on a captured input, using existing Office dependencies."""
-import datetime, hashlib, json, sys
+import datetime, hashlib, io, json, re, sys, zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parent/'codecs'))
 
@@ -42,16 +42,19 @@ def read(request):
             elif node.tag==qn('w:tbl'):
                 table=Table(node,d);items.append(dict(index=index,part='word/document.xml',tableIndex=table_index,type='table',rows=[[c.text for c in row.cells]for row in table.rows]));table_index+=1
         def part_blocks(kind):
-            result=[];seen=set()
-            for section in d.sections:
-                proxy=getattr(section,kind);part=str(proxy.part.partname).lstrip('/')
-                if part in seen:continue
-                seen.add(part);blocks=[];table_index=0
-                for i,node in enumerate(proxy._element):
-                    if node.tag==qn('w:p'):blocks.append(dict(index=i,type='paragraph',text=Paragraph(node,proxy).text))
-                    elif node.tag==qn('w:tbl'):
-                        table=Table(node,proxy);blocks.append(dict(index=i,type='table',tableIndex=table_index,rows=[[c.text for c in row.cells]for row in table.rows]));table_index+=1
-                result.append(dict(part=part,items=blocks))
+            # python-docx lazily creates an absent header/footer definition
+            # when .part/.paragraphs is accessed. Report source ZIP parts,
+            # never IDs of objects manufactured by a read-only observation.
+            from docx.oxml import parse_xml
+            result=[]
+            with zipfile.ZipFile(io.BytesIO(raw)) as source:
+                for part in sorted(n for n in source.namelist() if re.fullmatch(r'word/'+kind+r'\d+\.xml',n)):
+                    blocks=[];table_index=0
+                    for i,node in enumerate(parse_xml(source.read(part))):
+                        if node.tag==qn('w:p'):blocks.append(dict(index=i,type='paragraph',text=Paragraph(node,d).text))
+                        elif node.tag==qn('w:tbl'):
+                            table=Table(node,d);blocks.append(dict(index=i,type='table',tableIndex=table_index,rows=[[c.text for c in row.cells]for row in table.rows]));table_index+=1
+                    result.append(dict(part=part,items=blocks))
             return result
         return dict(format=kind,totalItems=len(items),offset=offset,items=items[offset:offset+length],truncated=offset+length<len(items),headers=[[p.text for p in s.header.paragraphs]for s in d.sections],footers=[[p.text for p in s.footer.paragraphs]for s in d.sections],headerParts=part_blocks('header'),footerParts=part_blocks('footer'),imageCount=len(d.inline_shapes))
     if kind=='xlsx':
