@@ -59,13 +59,36 @@ def read(request):
         return dict(format=kind,totalItems=len(items),offset=offset,items=items[offset:offset+length],truncated=offset+length<len(items),headers=[[p.text for p in s.header.paragraphs]for s in d.sections],footers=[[p.text for p in s.footer.paragraphs]for s in d.sections],headerParts=part_blocks('header'),footerParts=part_blocks('footer'),imageCount=len(d.inline_shapes))
     if kind=='xlsx':
         from openpyxl import load_workbook
-        from openpyxl.utils.cell import range_boundaries
+        from openpyxl.utils.cell import range_boundaries, coordinate_to_tuple
         w=load_workbook(p,data_only=False,read_only=True);values=load_workbook(p,data_only=True,read_only=True)
         try:
             name=request.get('sheet',w.sheetnames[0])
             if name not in w.sheetnames: raise ValueError('DOCUMENT_SHEET_NOT_FOUND')
             sheet=w[name];cached=values[name]
-            bounds=range_boundaries(request['range']) if request.get('range') else (1,1,min(64,sheet.max_column or 1),max(1,sheet.max_row or 1))
+            # OOXML dimensions are optional hints, and some producers leave
+            # stale ones. Inspect physical cell references without expanding
+            # sparse rows/columns or trusting a claimed XFD1048576 rectangle.
+            # _worksheet_path is the selected sheet mapping in pinned openpyxl.
+            from xml.etree.ElementTree import iterparse
+            n='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+            max_column=max_row=1;row_index=column_index=0;stack=[]
+            with zipfile.ZipFile(io.BytesIO(raw)) as source, source.open(sheet._worksheet_path) as stream:
+                for event,node in iterparse(stream,events=('start','end')):
+                    if event=='start':
+                        stack.append(node.tag)
+                        if stack[-2:]==[n+'sheetData',n+'row']:
+                            row_index=int(node.get('r',row_index+1));column_index=0
+                            if not 1<=row_index<=1048576:raise ValueError('DOCUMENT_WORKSHEET_CELL_ADDRESS_INVALID')
+                        elif stack[-3:]==[n+'sheetData',n+'row',n+'c']:
+                            address=node.get('r')
+                            if address is not None:
+                                if not re.fullmatch(r'[A-Z]{1,3}[1-9][0-9]{0,6}',address):raise ValueError('DOCUMENT_WORKSHEET_CELL_ADDRESS_INVALID')
+                                cell_row,column_index=coordinate_to_tuple(address)
+                            else:cell_row=row_index;column_index+=1
+                            if not(1<=cell_row<=1048576 and 1<=column_index<=16384):raise ValueError('DOCUMENT_WORKSHEET_CELL_ADDRESS_INVALID')
+                            max_row=max(max_row,cell_row);max_column=max(max_column,column_index)
+                    else:node.clear();stack.pop()
+            bounds=range_boundaries(request['range']) if request.get('range') else (1,1,min(64,max_column),max_row)
             left,top,right,bottom=bounds
             if not all(type(n)is int for n in bounds) or not(1<=left<=right<=16384 and 1<=top<=bottom<=1048576): raise ValueError('DOCUMENT_RANGE_INVALID')
             if right-left+1>256: raise ValueError('DOCUMENT_RANGE_TOO_WIDE')
@@ -73,8 +96,8 @@ def read(request):
             if start<=end:
                 for row,other in zip(sheet.iter_rows(min_row=start,max_row=end,min_col=left,max_col=right),cached.iter_rows(min_row=start,max_row=end,min_col=left,max_col=right)):
                     rows.append([dict(value=literal(c.value),cachedValue=literal(v.value),formula=c.value if c.data_type=='f' else None)for c,v in zip(row,other)])
-            omitted_columns=not request.get('range') and (sheet.max_column or 1)>right
-            return dict(format=kind,sheets=w.sheetnames,sheet=name,startRow=start,startColumn=left,endColumn=right,totalColumns=sheet.max_column or 1,totalRows=bottom-top+1,rows=rows,truncated=end<bottom or omitted_columns,moreRowsAvailable=end<bottom,truncatedColumns=omitted_columns,nextOffset=end-top+1 if end<bottom else None,continuation='Use an explicit range for omitted columns; cached formula values are not recalculated by a read.')
+            omitted_columns=not request.get('range') and max_column>right
+            return dict(format=kind,sheets=w.sheetnames,sheet=name,startRow=start,startColumn=left,endColumn=right,totalColumns=max_column,totalRows=bottom-top+1,dimensionBasis='PHYSICAL_CELL_REFERENCES',rows=rows,truncated=end<bottom or omitted_columns,moreRowsAvailable=end<bottom,truncatedColumns=omitted_columns,nextOffset=end-top+1 if end<bottom else None,continuation='Use an explicit range for omitted columns; cached formula values are not recalculated by a read.')
         finally: w.close();values.close()
     if kind=='pdf':
         from pypdf import PdfReader
