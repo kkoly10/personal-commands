@@ -9,12 +9,17 @@ import {ClientRegistry} from '../src/client-registry.mjs';
 import {buildRegistry} from '../src/registry.mjs';
 import {createDocumentTools} from '../src/documents/tools.mjs';
 import {tempConfig} from './helpers.mjs';
+import {assertDocumentPython,documentEnvironment,isolatedPythonArguments} from '../src/documents/isolated-runtime.mjs';
 
 const deps=process.env.PC_DOCUMENT_TEST_DEPENDENCIES;
-const native={skip:deps?false:'Requires explicitly supplied existing document dependencies; not native Microsoft acceptance.'};
+const fixturePython=process.env.PC_DOCUMENT_TEST_PYTHON??(deps?deps+'/python/bin/python3':null);
+const fixtureRenderer=process.env.PC_DOCUMENT_TEST_RENDERER??(deps?deps+'/bin/override/soffice':null);
+const configured=Boolean(fixturePython&&fixtureRenderer);
+if(fixturePython)await assertDocumentPython(fixturePython);
+const native={skip:configured?false:'Requires explicitly configured independent Python and document renderer.'};
 const hash=b=>createHash('sha256').update(b).digest('hex');
 async function fixture(t,{fault='none',...overrides}={}){
- const config=await tempConfig({mode:'full',localMcpToken:'documents-fixture-'+randomUUID(),documentBackends:deps?{python:deps+'/python/bin/python3',node:deps+'/node/bin/node',soffice:process.env.PC_DOCUMENT_TEST_RENDERER??deps+'/bin/override/soffice',rendererKind:process.env.PC_DOCUMENT_TEST_RENDERER_KIND??'libreoffice',workspace:deps+'/node'}:{python:path.join(process.cwd(),'deliberately-missing-python')},allowedExecutables:new Set(['node','python3']),...overrides});
+ const config=await tempConfig({mode:'full',localMcpToken:'documents-fixture-'+randomUUID(),documentBackends:configured?{python:fixturePython,node:process.execPath,soffice:fixtureRenderer,rendererKind:process.env.PC_DOCUMENT_TEST_RENDERER_KIND??'libreoffice',...(deps?{workspace:deps+'/node'}:{})}:{python:path.join(process.cwd(),'deliberately-missing-python')},allowedExecutables:new Set(['node','python','python3']),...overrides});
  const output=path.join(config.__root,'delivered');await fs.mkdir(output);
  const clients=new ClientRegistry(config).init();
  const runtime=await new AgentRuntime(config,{authenticateClient:token=>clients.authenticate(token),registryFactory:(c,p)=>{
@@ -25,7 +30,7 @@ async function fixture(t,{fault='none',...overrides}={}){
  const client=await runtime.connectClient(config.localMcpToken);
  return {runtime,client,clients,config,output};
 }
-function python(args){return execFileSync(deps+'/python/bin/python3',args,{encoding:'utf8',timeout:30000});}
+function python(args){return execFileSync(fixturePython,isolatedPythonArguments(args),{env:documentEnvironment(),encoding:'utf8',timeout:30000});}
 const word=()=>({version:1,kind:'word',title:'Delivery plan à Cotonou '+randomUUID().slice(0,8),sections:[{heading:'Operations',paragraphs:['The customer receives a confirmed pickup and delivery record.','Québec and Cotonou remain intact.']}],table:[['Service','Count'],['Local collection','7']],footer:'Owned fixture'});
 async function retained(label,f,request,result){
  if(!process.env.PC_PARITY_EVIDENCE)return;

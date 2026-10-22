@@ -1,8 +1,28 @@
 # Personal Commands — current project status
 
-Updated October 21, 2026 (America/New_York).
+Updated October 22, 2026 (America/New_York).
 
 ## Current continuation
+
+Both existing computers are now privately installed at runtime SHA
+`ee653035fa5e50013cd778b82b3cb588dfe91da5`, with Full mode preserved and no
+active Stop. Read the [Office/OCR/install report](OFFICE-OCR-INSTALLATION-2026-10-22.md)
+and [current installed evidence](evidence/2026-10-22/office-ocr-installed.json).
+New native pivots, local image/scanned/hybrid OCR, document readback and portable
+Windows recipient packaging are implemented. Complete source suites passed:
+Mac 715 passed/23 skipped, Windows 657 passed/74 skipped, cloud 63 passed/9 skipped;
+zero failures. Additional document integration: 7 passed/1 skipped on each OS.
+Fresh installed editable workbook/Word/PDF outcomes passed source-bound checks.
+Windows OCR introduced whitespace inside one exact reference; that strict
+recognition failure is retained and is an explicit accuracy limit.
+
+Private plugin 1.0.7 and the existing cloud endpoint have the new guidance/schemas.
+The correct logo assets survive platform export, but its visible default logo
+remains in human support case 17835085. Clean OS runner jobs remain blocked by
+GitHub account billing; same-host fresh profiles do not satisfy that gate.
+Public installation remains deferred. Physical G2 and reliability soak remain open.
+
+### Prior October 21 checkpoint
 
 The active private product branch is `research/commercial-foundation-20261019`.
 Read the [parity plan](PARITY-CLOSURE-PLAN-2026-10-21.md) and

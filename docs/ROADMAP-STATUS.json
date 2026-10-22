@@ -3408,22 +3408,37 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
-    "treeDigest": "5b210b5ba4305b10027536ee8f43ad1edad80836932c725f37ae4b2a0e2a58ce",
+    "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+    "treeDigest": "2cb3606058e01d498727571f9ecfd3d263d4d981ecc154488e71b40fb12e8266",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "INSTALLED_CHATGPT_TASKS_AND_SAVED_ROUTINES_VERIFIED_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
-    "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
-    "sourceTestSuitePassing": 508,
-    "installedMcpTools": 122
+    "installation": "PRIVATE_OWNED_OFFICE_OCR_PROFILES_VERIFIED_CLEAN_OS_AND_PUBLIC_RELEASE_OPEN",
+    "evidence": "docs/evidence/2026-10-22/office-ocr-installed.json",
+    "sourceTestSuitePassing": 715,
+    "sourceTestSuiteSkipped": 23,
+    "installedMcpTools": 133,
+    "windows": {
+      "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+      "mode": "full",
+      "authorizationBasis": "owner_selected_windows_install",
+      "runtimeCompositionVerified": true,
+      "publisherAuthenticated": false,
+      "nativeTools": 112,
+      "sourceTestsPassed": 657,
+      "sourceTestsSkipped": 74
+    },
+    "cloudMcpTools": 139,
+    "privatePluginVersion": "1.0.7",
+    "physicalG2Qualified": false,
+    "universalOcrAccuracyQualified": false
   },
   "currentQaWorktree": {
-    "branch": "fix/operational-tool-hardening-20261016",
-    "status": "CHATGPT_ONLY_INSTALLED_ACCEPTANCE_PASSED_G2_OWNER_DEFERRED",
-    "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
-    "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
-    "sourceCommitAsOf": "Executable candidate; following documentary commit records installed acceptance"
+    "branch": "research/commercial-foundation-20261019",
+    "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
+    "runtimeSourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+    "evidence": "docs/evidence/2026-10-22/office-ocr-installed.json",
+    "sourceCommitAsOf": "Installed shipping code; following documentary and test-harness commits do not alter that runtime."
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
@@ -4000,9 +4015,9 @@
   },
   "officeOcrInstallation20261022": {
     "scope": "SCOPE-031",
-    "status": "SOURCE_AND_OWNED_QUALIFICATION_IN_PROGRESS",
+    "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
     "report": "docs/OFFICE-OCR-INSTALLATION-2026-10-22.md",
-    "evidence": "docs/evidence/2026-10-22/office-ocr-source.json",
+    "evidence": "docs/evidence/2026-10-22/office-ocr-installed.json",
     "privatePluginVersion": "1.0.7",
     "cloudDeployment": "dpl_qL1FEckfvHTwnFtyzRZFw2MSjzDn",
     "publicRelease": false,
@@ -4010,6 +4025,35 @@
     "visibleCustomLogo": false,
     "permissionsChanged": false,
     "allFiftyQualified": false,
-    "g2Unchanged": true
-  }
+    "g2Unchanged": true,
+    "runtimeSourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+    "sourceEvidence": "docs/evidence/2026-10-22/office-ocr-source.json",
+    "installedMac": true,
+    "installedWindows": true,
+    "fullControlPreserved": true,
+    "strictWindowsOcrReferenceQualified": false
+  },
+  "historicalInstalledReleaseSnapshots": [
+    {
+      "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "treeDigest": "5b210b5ba4305b10027536ee8f43ad1edad80836932c725f37ae4b2a0e2a58ce",
+      "mode": "full",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "installation": "INSTALLED_CHATGPT_TASKS_AND_SAVED_ROUTINES_VERIFIED_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+      "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+      "sourceTestSuitePassing": 508,
+      "installedMcpTools": 122,
+      "historicalRecordPreservedOn": "2026-10-22"
+    }
+  ],
+  "priorQaWorktreeCheckpoints": [
+    {
+      "branch": "fix/operational-tool-hardening-20261016",
+      "status": "CHATGPT_ONLY_INSTALLED_ACCEPTANCE_PASSED_G2_OWNER_DEFERRED",
+      "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+      "sourceCommitAsOf": "Executable candidate; following documentary commit records installed acceptance"
+    }
+  ]
 }

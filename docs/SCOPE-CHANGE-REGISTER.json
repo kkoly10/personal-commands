@@ -556,10 +556,11 @@
         "FS-8"
       ],
       "displaces": [],
-      "status": "SOURCE_AND_OWNED_QUALIFICATION_IN_PROGRESS",
+      "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
       "acceptance": "Independent source-bound native pivot/cache/results and PDF readback; local raster/scanned/hybrid OCR; real portable recipient MCP restart/stop controls; clean OS CI where available; immutable private installation and rollback; exact catalog/plugin/remote readback. Preserve open public signing, branding vendor, physical G2, soak and all-fifty gaps.",
       "report": "docs/OFFICE-OCR-INSTALLATION-2026-10-22.md",
-      "evidence": "docs/evidence/2026-10-22/office-ocr-source.json"
+      "evidence": "docs/evidence/2026-10-22/office-ocr-installed.json",
+      "sourceEvidence": "docs/evidence/2026-10-22/office-ocr-source.json"
     }
   ]
 }
