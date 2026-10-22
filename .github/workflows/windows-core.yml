@@ -38,3 +38,8 @@ jobs:
         run: node --test --test-name-pattern='ZIP|stdin|package' tests/windows-utilities.test.mjs
       - name: Scope of this job
         run: Write-Output 'This job covers shared core, native launch, owned process trees and headless utility fixtures. Foreground UI, screen capture, credential filling, secure desktop and installed/reboot acceptance require separate physical verification. Publisher signing and this PC App Control policy are not qualified by a hosted runner.'
+
+  clean-recipient:
+    uses: ./.github/workflows/clean-companion.yml
+    permissions:
+      contents: read

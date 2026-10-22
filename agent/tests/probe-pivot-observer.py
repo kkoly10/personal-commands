@@ -23,7 +23,10 @@ cases=[]
 cases.append(('incorrect_result',parts[spec['target']['sheet']],cell_patch(original[parts[spec['target']['sheet']]],result_address,99999,True)))
 cases.append(('contradictory_row_label',parts[spec['target']['sheet']],cell_patch(original[parts[spec['target']['sheet']]],label_address,'WRONG OWNED LABEL')))
 cases.append(('contradictory_measure_header',parts[spec['target']['sheet']],cell_patch(original[parts[spec['target']['sheet']]],header_address,'WRONG OWNED MEASURE')))
-if spec.get('columns'):cases.append(('contradictory_column_label',parts[spec['target']['sheet']],cell_patch(original[parts[spec['target']['sheet']]],get_column_letter(a+location.firstDataCol)+str(b),'WRONG COLUMN LABEL')))
+if spec.get('columns'):
+ cases.append(('contradictory_column_label',parts[spec['target']['sheet']],cell_patch(original[parts[spec['target']['sheet']]],get_column_letter(a+location.firstDataCol)+str(b+location.firstHeaderRow),'WRONG COLUMN LABEL')))
+ cases.append(('contradictory_header_offset',table_part,table_patch(lambda t:t.find(N+'location').set('firstHeaderRow',str(location.firstHeaderRow+1)))))
+ cases.append(('negative_header_offset',table_part,table_patch(lambda t:t.find(N+'location').set('firstHeaderRow','-1'))))
 cases.append(('wrong_function',table_part,table_patch(lambda t:t.find(N+'dataFields')[0].set('subtotal','min'))))
 cases.append(('wrong_target',table_part,table_patch(lambda t:t.find(N+'location').set('ref','B3:C6'))))
 cases.append(('missing_pivot',table_part,table_patch(lambda t:t.set('name','UnexpectedOwnedPivot'))))

@@ -542,6 +542,24 @@
       "acceptance": "Original failing regression; canonical alias and foreign environment attacks; full Mac candidate suite; real Word/workbook/PDF readback; preserved instructions/configuration/native identity; compare crash inventory before and after.",
       "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
       "latestEvidence": "docs/evidence/2026-10-22/runtime-repair-source.json"
+    },
+    {
+      "id": "SCOPE-031",
+      "title": "Broader native Office pivots, local OCR, recipient packaging and private platform maintenance",
+      "origin": "Owner requested broader office pivot and OCR support, clean machine installation and platform branding, then Continue",
+      "reason": "Close actual native document generation/readback gaps while preserving the installed runtime isolation repair and truthful commercial qualification.",
+      "workstreams": [
+        "PERSONAL-05",
+        "COMM-02",
+        "DIAG-01",
+        "QA-01",
+        "FS-8"
+      ],
+      "displaces": [],
+      "status": "SOURCE_AND_OWNED_QUALIFICATION_IN_PROGRESS",
+      "acceptance": "Independent source-bound native pivot/cache/results and PDF readback; local raster/scanned/hybrid OCR; real portable recipient MCP restart/stop controls; clean OS CI where available; immutable private installation and rollback; exact catalog/plugin/remote readback. Preserve open public signing, branding vendor, physical G2, soak and all-fifty gaps.",
+      "report": "docs/OFFICE-OCR-INSTALLATION-2026-10-22.md",
+      "evidence": "docs/evidence/2026-10-22/office-ocr-source.json"
     }
   ]
 }

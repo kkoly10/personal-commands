@@ -42,7 +42,12 @@ def validate(c,file):
     if page.item is not None:selected=[shared[col][items[page.item].x]]
     expected=[n for n in f['include'] if any(type(n)is type(v) and n==v for v in shared[col])];require(len(selected)==len(expected) and all(any(same(n,v) for v in expected) for n in selected),'OFFICE_PIVOT_FILTER_CHANGED')
    eligible=[r for r in records if all(any(same(r[headers.index(f['field'])],v) for v in f['include']) for f in s.get('filters',[]))]
-   require(bool(eligible),'OFFICE_PIVOT_FILTER_EMPTY');loc=p.location;left,top,right,bottom=range_boundaries(loc.ref);requested=range_boundaries(s['target']['cell']+':'+s['target']['cell'])[:2];require((left,top)==requested,'OFFICE_PIVOT_TARGET_CHANGED');out=cached[s['target']['sheet']];data_row=top+loc.firstDataRow;data_col=left+loc.firstDataCol
+   require(bool(eligible),'OFFICE_PIVOT_FILTER_EMPTY');loc=p.location;left,top,right,bottom=range_boundaries(loc.ref);requested=range_boundaries(s['target']['cell']+':'+s['target']['cell'])[:2];require((left,top)==requested,'OFFICE_PIVOT_TARGET_CHANGED');out=cached[s['target']['sheet']];data_row=top+loc.firstDataRow;data_col=left+loc.firstDataCol;header_row=top+loc.firstHeaderRow
+   # Excel includes a field-caption row before member labels; Calc may not.
+   # The persisted offset locates labels, while source-derived labels and all
+   # result cells still have to agree. Contradictory offsets cannot self-certify.
+   require(top<=data_row<=bottom and left<data_col<=right,'OFFICE_PIVOT_GRID_BINDING')
+   if s.get('columns'):require(top<=header_row<data_row and header_row+len(s['columns'])<=data_row,'OFFICE_PIVOT_HEADER_BINDING')
    def decode(items,fields):
     previous=[];decoded=[]
     for item in items:
@@ -64,7 +69,7 @@ def validate(c,file):
      if ck is not TOTAL:
       if len(s['values'])>1 or not col_fields:require(out.cell(data_row-1,data_col+ci).value==s['values'][ci%len(s['values'])]['caption'],'OFFICE_PIVOT_MEASURE_HEADER_CHANGED')
       for dimension,expected_label in enumerate(ck):
-       label=out.cell(top+dimension,data_col+ci).value;repeated=label is None and ci>0 and col_keys[ci-1] is not TOTAL and col_keys[ci-1][:dimension+1]==ck[:dimension+1]
+       label=out.cell(header_row+dimension,data_col+ci).value;repeated=label is None and ci>0 and col_keys[ci-1] is not TOTAL and col_keys[ci-1][:dimension+1]==ck[:dimension+1]
        require(same(label,expected_label) or repeated or expected_label is None and (label is None or isinstance(label,str)),'OFFICE_PIVOT_COLUMN_LABEL_CHANGED')
      measure=s['values'][ci%len(s['values'])];subset=[r for r in eligible if (rk is TOTAL or tuple(r[i] for i in row_fields)==rk) and (ck is TOTAL or tuple(r[i] for i in col_fields)==ck)];values=[r[headers.index(measure['field'])] for r in subset];numbers=[v for v in values if type(v)in(int,float) and math.isfinite(v)];function=measure['function'];expected=sum(v is not None and v!='' for v in values) if function=='count' else sum(numbers) if function=='sum' else sum(numbers)/len(numbers) if function=='average' and numbers else min(numbers) if function=='min' and numbers else max(numbers) if function=='max' and numbers else None
      observed=out.cell(data_row+ri,data_col+ci).value

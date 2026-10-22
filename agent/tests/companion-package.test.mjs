@@ -20,10 +20,10 @@ test('packaging refuses source-contained output before copying or building',{ski
 test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and preserves its runtime boundary',{skip:process.platform!=='darwin'||!process.version.startsWith('v24.'),timeout:120000},async t=>{
  const owned=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'pc-companion-package-')));t.after(()=>fs.rm(owned,{recursive:true,force:true}));
  t.diagnostic('Owned package fixture: '+owned);
- const output=path.join(owned,'Original companion'),license=path.join(owned,'synthetic-unit-license.txt');
+ const output=path.join(owned,'Original companion'),license=process.env.PC_NODE_TEST_LICENSE??path.join(owned,'synthetic-unit-license.txt');
  // Unit-only synthetic license, removed with this fixture. Retained release
  // evidence separately uses the matching real Node v24 LICENSE.
- await fs.writeFile(license,'Node.js synthetic unit fixture license\n'.repeat(60));
+ if(!process.env.PC_NODE_TEST_LICENSE)await fs.writeFile(license,'Node.js synthetic unit fixture license\n'.repeat(60));
  const built=await buildCompanion({output,node:process.execPath,nodeLicense:license,sourceCommit:'eab0aa307ae568cc4ea0e7014c90ac618a2512b5',sourceDirty:true});
  assert.equal(built.publisherAuthenticated,false);assert.equal(built.sourceDirty,true);
  const root=path.join(owned,'Moved café 🧪 companion');await fs.rename(output,root);

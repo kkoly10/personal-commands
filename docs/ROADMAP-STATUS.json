@@ -86,7 +86,7 @@
       },
       "ownerDeferral": {
         "at": "2026-10-18T01:52:47.873Z",
-        "instruction": "Okay let\u2019s defer G2 again I\u2019m not at the mac.",
+        "instruction": "Okay let’s defer G2 again I’m not at the mac.",
         "reason": "Owner away from the Mac",
         "remainingChecksNotRun": true,
         "closure": false,
@@ -122,12 +122,12 @@
       "ownerDeferralHistory": [
         {
           "at": "2026-10-17T23:19:25.016Z",
-          "instruction": "Let\u2019s defer G2. and continue with other tasks",
+          "instruction": "Let’s defer G2. and continue with other tasks",
           "remainingChecksNotRun": true,
           "closure": false,
           "resumed": true,
           "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-          "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
+          "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
         }
       ]
     },
@@ -3997,5 +3997,19 @@
     "installedWindowsSource": "fe408701016cfae53098571d886709b4716eafdb",
     "evidence": "docs/evidence/2026-10-21/capability-repairs-installed.json",
     "openQualification": "Incoming native Mail; wider Office/AX profiles; physical G2 and soak; public signing/fresh machines; platform logo/upstream rejection rule"
+  },
+  "officeOcrInstallation20261022": {
+    "scope": "SCOPE-031",
+    "status": "SOURCE_AND_OWNED_QUALIFICATION_IN_PROGRESS",
+    "report": "docs/OFFICE-OCR-INSTALLATION-2026-10-22.md",
+    "evidence": "docs/evidence/2026-10-22/office-ocr-source.json",
+    "privatePluginVersion": "1.0.7",
+    "cloudDeployment": "dpl_qL1FEckfvHTwnFtyzRZFw2MSjzDn",
+    "publicRelease": false,
+    "cleanOsAcceptance": false,
+    "visibleCustomLogo": false,
+    "permissionsChanged": false,
+    "allFiftyQualified": false,
+    "g2Unchanged": true
   }
 }
