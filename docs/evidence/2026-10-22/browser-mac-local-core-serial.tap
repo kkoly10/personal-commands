@@ -1,0 +1,61 @@
+TAP version 13
+# Subtest: CDP notifications are delivered and disconnect fences pending work
+ok 1 - CDP notifications are delivered and disconnect fences pending work
+  ---
+  duration_ms: 1.195458
+  type: 'test'
+  ...
+# Subtest: headed browser effects retain foreground protection; isolated headless actions use exact session locks
+ok 2 - headed browser effects retain foreground protection; isolated headless actions use exact session locks
+  ---
+  duration_ms: 0.495625
+  type: 'test'
+  ...
+# Subtest: two exact windows, takeover during press, durable receipts and second-writer exclusion
+ok 3 - two exact windows, takeover during press, durable receipts and second-writer exclusion
+  ---
+  duration_ms: 1956.81
+  type: 'test'
+  ...
+# Subtest: browser upload and download preserve actual bytes, path scope and owner binding
+not ok 4 - browser upload and download preserve actual bytes, path scope and owner binding
+  ---
+  duration_ms: 686.619416
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Browser-Implementation-20261022/source/agent/tests/managed-browser-files.test.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: 'Symlink escapes ALLOWED_ROOTS: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-browser-files-Rnt9qJ/owned-upload.txt'
+  code: 'SYMLINK_ESCAPE'
+  name: 'PolicyError'
+  stack: |-
+    assertAllowedPath (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Implementation-20261022/source/agent/src/path-policy.mjs:35:72)
+    async BrowserSessions.dispatch (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Implementation-20261022/source/agent/src/browser/sessions.mjs:129:336)
+    async file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Implementation-20261022/source/agent/src/browser/sessions.mjs:112:9
+  ...
+# Subtest: real registry credentials gate HTTP viewer frames, controls, input and revocation
+ok 5 - real registry credentials gate HTTP viewer frames, controls, input and revocation
+  ---
+  duration_ms: 800.696416
+  type: 'test'
+  ...
+# Subtest: managed tools use authenticated runtime, per-effect privacy fences and real human routes
+ok 6 - managed tools use authenticated runtime, per-effect privacy fences and real human routes
+  ---
+  duration_ms: 1085.387291
+  type: 'test'
+  ...
+# Subtest: real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
+ok 7 - real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
+  ---
+  duration_ms: 905.080458
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5967.442541

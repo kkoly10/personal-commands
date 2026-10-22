@@ -1,11 +1,11 @@
 {
-  "at": "2026-10-22T23:22:05.123Z",
+  "at": "2026-10-22T23:43:19.287Z",
   "scope": "SCOPE-033",
-  "state": "WINDOWS_LOCAL_QUALIFIED_MAC_ACTIVATION_PENDING",
+  "state": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
   "sourceBase": "ec91daaa59af1c8fe9a5a766bacdbcd275d22fee",
   "pendingMergeParent": "e6ec66ee6b47c4e5a60fb49f0227df774042ff22",
   "installedWindows": false,
-  "installedMac": false,
+  "installedMac": true,
   "actualChatHostQualified": false,
   "digitalOceanAccountExists": false,
   "digitalOceanProvisioned": false,
@@ -15,9 +15,9 @@
   "physicalWindowEvidence": "docs/evidence/2026-10-22/browser-physical-windows.json",
   "windows": {
     "fullSuite": {
-      "file": "docs/evidence/2026-10-22/browser-agent-release-candidate.tap",
-      "tests": 793,
-      "passed": 661,
+      "file": "docs/evidence/2026-10-22/browser-recovery-full-windows-qualified.tap",
+      "tests": 799,
+      "passed": 667,
       "failed": 0,
       "skipped": 132
     },
@@ -28,7 +28,7 @@
       "failed": 0,
       "skipped": 0
     },
-    "fullSuiteNote": "Complete suite was followed by the nine browser tests after local recovery and takeover-epoch corrections; full updated release suite pending.",
+    "fullSuiteNote": "Complete B0 release suite passed after dismissing an existing Device Setup notification. Subsequent bounded artifact reader and worker-package additions have 13 focused passes and a five-test final re-attack; updated complete suite pending.",
     "nativeExecutors": "Existing installed bytes copied and preflight passed",
     "visibleWindowsVerified": true,
     "realViewerVerified": true,
@@ -93,8 +93,8 @@
     },
     {
       "path": "agent/src/browser/sessions.mjs",
-      "sha256": "361c1f19128c9d722b18bf71d958804c3e946d9f029b1a537c5f0bb92fef7c24",
-      "bytes": 33391
+      "sha256": "3cf4b0acb084d72ae29c462946ad1ed09d3059295314e660cc76f394a13e4c08",
+      "bytes": 33144
     },
     {
       "path": "agent/src/browser/tools.mjs",
@@ -183,8 +183,8 @@
     },
     {
       "path": "agent/tests/managed-browser-files.test.mjs",
-      "sha256": "246cb6336d46ca06eed9b914826aeddc6c054c840db9fe12221436f5051121b0",
-      "bytes": 3603
+      "sha256": "96a97011210e1bf5257e863b7ba8c28e3887eb0061ed2b01b537c1394b238846",
+      "bytes": 5390
     },
     {
       "path": "agent/tests/managed-browser-http.test.mjs",
@@ -210,6 +210,51 @@
       "path": "agent/tests/managed-browser-recovery.test.mjs",
       "sha256": "3bb9c0469861a43ea4f65596d9e3a524d71acf10fe4944c1fae2103faa994952",
       "bytes": 7092
+    },
+    {
+      "path": "agent/src/browser/artifacts.mjs",
+      "sha256": "b38ef6a5623736ed841c62ffe4f88327007b67edb2f19450b481882516abeabc",
+      "bytes": 2307
+    },
+    {
+      "path": "agent/src/browser/cloud-worker.mjs",
+      "sha256": "a9bdb7cacb89680e684566ff810223c8ba62f21784e03846dded6f21d0131aa9",
+      "bytes": 4673
+    },
+    {
+      "path": "agent/src/browser/worker-package.mjs",
+      "sha256": "bca4585d015c691905d57cc03ba7309fe86b81a7a173dcfdc9852ea01aadb693",
+      "bytes": 3478
+    },
+    {
+      "path": "agent/scripts/browser-worker.mjs",
+      "sha256": "55c344e1fe61ef36de759411a7157fca5f99855ac40cc00badfabd4594216cb3",
+      "bytes": 1879
+    },
+    {
+      "path": "agent/scripts/package-browser-worker.mjs",
+      "sha256": "0f1b2f176699b1f9d8b2f62926146ad8faca187a7720dadb1170d95783905867",
+      "bytes": 536
+    },
+    {
+      "path": "agent/tests/browser-cloud-worker.test.mjs",
+      "sha256": "26fbfc9cd59cd5a534074f90eedce2eb90c67cc6ac26520002b4802f184fcf94",
+      "bytes": 3599
+    },
+    {
+      "path": "agent/tests/browser-worker-package.test.mjs",
+      "sha256": "4abfcf1e92ef78d9ce5f15323baaeb2d4673d50e44418114ee3151e511b59980",
+      "bytes": 2917
+    },
+    {
+      "path": ".github/workflows/browser-core.yml",
+      "sha256": "f1df99a00f2efb698aff476c8f9dabb3d55d18e9ec4d14be262347b7026da03f",
+      "bytes": 1869
+    },
+    {
+      "path": "cloud/browser/README.md",
+      "sha256": "99aa7d68ec4ea165d1b220851aae76d0c16fadb46fbf3ee1208a72d85498afce",
+      "bytes": 5645
     }
   ],
   "protocolCopiesMatch": true,
@@ -226,5 +271,40 @@
     "browserLostReturnsBlank": true,
     "noWebsiteOperationReplay": true,
     "cloudMigration": false
+  },
+  "installedMacSource": "2e3ae279726dae2a50ff100a7972f577627ef9e6",
+  "finalArtifactCorrectionInstalled": false,
+  "mac": {
+    "qualifiedSource": "2e3ae279726dae2a50ff100a7972f577627ef9e6",
+    "fullSuite": {
+      "file": "docs/evidence/2026-10-22/browser-mac-complete-suite.tap",
+      "tests": 799,
+      "passed": 718,
+      "failed": 0,
+      "skipped": 81
+    },
+    "browserChecks": {
+      "file": "docs/evidence/2026-10-22/browser-mac-recovery-core.tap",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "realViewer": "docs/evidence/2026-10-22/browser-mac-viewer.json",
+    "physicalWindows": "docs/evidence/2026-10-22/browser-mac-physical-windows.json",
+    "ownerTrustActive": true,
+    "mode": "full",
+    "nativeBytesPreserved": true,
+    "finalArtifactCorrectionPending": true
+  },
+  "workerPreparation": {
+    "sourceOnly": true,
+    "report": "cloud/browser/README.md",
+    "focusedChecks": "docs/evidence/2026-10-22/browser-worker-and-artifact-final.tap",
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "linuxQualified": false,
+    "digitalOceanQualified": false,
+    "interactiveChatQualified": false
   }
 }

@@ -1,0 +1,45 @@
+✔ CDP notifications are delivered and disconnect fences pending work (1.93575ms)
+✔ headed browser effects retain foreground protection; isolated headless actions use exact session locks (0.96075ms)
+
+Interrupted while running:
+
+⚠ agent/tests/managed-browser-adversarial.test.mjs (agent/tests/managed-browser-adversarial.test.mjs:1:1)
+⚠ agent/tests/managed-browser-files.test.mjs (agent/tests/managed-browser-files.test.mjs:1:1)
+⚠ agent/tests/managed-browser-http.test.mjs (agent/tests/managed-browser-http.test.mjs:1:1)
+⚠ agent/tests/managed-browser-runtime.test.mjs (agent/tests/managed-browser-runtime.test.mjs:1:1)
+⚠ agent/tests/managed-browser.test.mjs (agent/tests/managed-browser.test.mjs:1:1)
+✖ agent/tests/managed-browser-adversarial.test.mjs (5155.338584ms)
+✖ agent/tests/managed-browser-files.test.mjs (5156.778667ms)
+✖ agent/tests/managed-browser-http.test.mjs (5159.767583ms)
+✖ agent/tests/managed-browser-runtime.test.mjs (5161.441208ms)
+✖ agent/tests/managed-browser.test.mjs (5160.15125ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 5
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5155.079458
+
+✖ failing tests:
+
+test at agent/tests/managed-browser-adversarial.test.mjs:1:1
+✖ agent/tests/managed-browser-adversarial.test.mjs (5155.338584ms)
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at agent/tests/managed-browser-files.test.mjs:1:1
+✖ agent/tests/managed-browser-files.test.mjs (5156.778667ms)
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at agent/tests/managed-browser-http.test.mjs:1:1
+✖ agent/tests/managed-browser-http.test.mjs (5159.767583ms)
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at agent/tests/managed-browser-runtime.test.mjs:1:1
+✖ agent/tests/managed-browser-runtime.test.mjs (5161.441208ms)
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at agent/tests/managed-browser.test.mjs:1:1
+✖ agent/tests/managed-browser.test.mjs (5160.15125ms)
+  'Promise resolution is still pending but the event loop has already resolved'

@@ -1,6 +1,6 @@
 # Managed browser local core
 
-Status: **B0 Windows source qualification passed; Mac qualification and installed activation pending.** The owner authorized implementation after the architecture review. DigitalOcean account does not yet exist. This report covers the native local implementation; actual chat UI, cloud execution/recovery and whole-desktop streaming remain separate B1–B5 gates.
+Status: **B0 qualified on Mac and Windows; Mac core installed; final artifact correction and Windows activation pending.** The owner authorized implementation after the architecture review. DigitalOcean account does not yet exist. This report covers the native local implementation; actual chat UI, cloud execution/recovery and whole-desktop streaming remain separate B1–B5 gates.
 
 ## Implemented connection
 
@@ -32,6 +32,8 @@ The process prints its local viewer URL. Stop the development host to close its 
 - [Real viewer](evidence/2026-10-22/browser-viewer-local.json): Unicode text saved once on the owned server and control returned. Actual ChatGPT/Claude/iPhone acceptance remains false.
 - [Visible windows](evidence/2026-10-22/browser-physical-windows.json): two actual Chrome windows, exact 640×480 and 1200×850 outer bounds; selected-window text effect, other window unchanged and cleanup.
 - [Native prerequisites](evidence/2026-10-22/browser-native-prerequisites.json): copied the existing installed executor bytes into the test worktree, with identical hashes and successful launch preflight. No native build, signing or permission change.
-- [Windows qualification](evidence/2026-10-22/browser-local-core.json): full suite 661 passed, 132 skipped, zero failed; all nine browser tests passed after the local recovery extension and takeover-epoch correction. Skips include platform-specific and explicit pinned document-runtime requirements; they are not passes. Installed source and Mac acceptance are recorded separately.
+- [Windows qualification](evidence/2026-10-22/browser-local-core.json): complete B0 suite 667 passed, 132 skipped, zero failed; ten browser checks plus three worker/package checks passed after local recovery, controller epochs and bounded artifact reads. Skips include platform-specific and explicit pinned document-runtime requirements; they are not passes. Mac complete B0 suite: 718 passed, 81 skipped, zero failed. Installed source and the subsequent artifact correction are recorded separately.
 
 Main-frame semantics are implemented. Cross-origin frames, browser-native dialogs, arbitrary modifier/drag sequences, mobile IME behavior, autonomous recovery, media bandwidth/CPU limits and long soaks are not qualified. No new cloud database, provider server or MCP App resource was deployed in B0. Original full-stack FS-7/8/9, privacy and whole-computer requirements stay open.
+
+The final review replaced whole-file artifact buffering with a 1 MiB hash buffer and at most 64 KiB response chunks, file-version checks and stop fences. A 40 MiB fixture independently verifies its hash, changed-file rejection and cancellation. A browser-only worker and private source packager are prepared in cloud/browser/README.md; their Linux/DigitalOcean/chat acceptance remains false pending actual execution. No provider resources or production schema were changed.

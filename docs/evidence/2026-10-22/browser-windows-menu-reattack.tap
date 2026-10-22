@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: Windows ZIP transactions preserve Unicode/hidden/empty entries and never overwrite destinations
+ok 1 - Windows ZIP transactions preserve Unicode/hidden/empty entries and never overwrite destinations
+  ---
+  duration_ms: 966.6486
+  type: 'test'
+  ...
+# Subtest: Windows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing
+ok 2 - Windows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing
+  ---
+  duration_ms: 2757.0569
+  type: 'test'
+  ...
+# Subtest: Windows native stdin preserves Unicode and volume no-op preserves mute state
+ok 3 - Windows native stdin preserves Unicode and volume no-op preserves mute state
+  ---
+  duration_ms: 1165.8966
+  type: 'test'
+  ...
+# Subtest: Visible Windows terminal returns the real exit code and independently observed Unicode file effect
+ok 4 - Visible Windows terminal returns the real exit code and independently observed Unicode file effect
+  ---
+  duration_ms: 787.9892
+  type: 'test'
+  ...
+# Subtest: Windows package operations reject non-Windows managers and ambiguous/injected IDs
+ok 5 - Windows package operations reject non-Windows managers and ambiguous/injected IDs
+  ---
+  duration_ms: 4.8286
+  type: 'test'
+  ...
+# Subtest: Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID
+not ok 6 - Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID
+  ---
+  duration_ms: 1603.8459
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-browser-architecture\\agent\\tests\\windows-utilities.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: 'Windows action failed.'
+  code: 'FOREGROUND_NOT_ACQUIRED'
+  name: 'AgentError'
+  stack: |-
+    ChildProcess.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/src/platform/windows.mjs:56:120)
+    ChildProcess.emit (node:events:509:28)
+    maybeClose (node:internal/child_process:1124:16)
+    ChildProcess._handle.onexit (node:internal/child_process:306:5)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9411.1249
