@@ -34,5 +34,5 @@ try{
   assert.equal((await manager.status({sessionId:back.sessionId},agent)).controller,'agent');
   await delay(600);const capture=await manager.capture(binding,frontOwner);const output=path.resolve('output/playwright/browser-viewer.jpg');await fs.mkdir(path.dirname(output),{recursive:true});await fs.writeFile(output,capture.bytes);
   const evidence={at:new Date().toISOString(),kind:'real-Chromium-local-viewer-fixture',realChatHost:false,mobileQualified:false,realHumanAuthenticationQualified:false,unicode:saved,writes,controllerReturned:true,frame:{width:capture.width,height:capture.height},screenshot:'output/playwright/browser-viewer.jpg',noProductionData:true};
-  await fs.writeFile('docs/evidence/2026-10-22/browser-viewer-local.json',JSON.stringify(evidence,null,2)+'\n');console.log(JSON.stringify(evidence));
+  await fs.writeFile((process.env.PC_BROWSER_VIEWER_EVIDENCE??'docs/evidence/2026-10-22/browser-viewer-local.json'),JSON.stringify(evidence,null,2)+'\n');console.log(JSON.stringify(evidence));
 }finally{await viewer?.close();await manager.shutdown();fixture.closeAllConnections();await new Promise(r=>fixture.close(r));await fs.rm(root,{recursive:true,force:true});}

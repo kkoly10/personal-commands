@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-22T23:00:20.880Z",
+  "at": "2026-10-22T23:22:05.123Z",
   "scope": "SCOPE-033",
   "state": "WINDOWS_LOCAL_QUALIFIED_MAC_ACTIVATION_PENDING",
   "sourceBase": "ec91daaa59af1c8fe9a5a766bacdbcd275d22fee",
@@ -22,13 +22,13 @@
       "skipped": 132
     },
     "finalBrowserReattack": {
-      "file": "docs/evidence/2026-10-22/browser-core-release.tap",
-      "tests": 7,
-      "passed": 7,
+      "file": "docs/evidence/2026-10-22/browser-recovery-final.tap",
+      "tests": 9,
+      "passed": 9,
       "failed": 0,
       "skipped": 0
     },
-    "fullSuiteNote": "Complete suite followed by the seven browser tests after the narrowly scoped cached-open-state correction.",
+    "fullSuiteNote": "Complete suite was followed by the nine browser tests after local recovery and takeover-epoch corrections; full updated release suite pending.",
     "nativeExecutors": "Existing installed bytes copied and preflight passed",
     "visibleWindowsVerified": true,
     "realViewerVerified": true,
@@ -39,7 +39,7 @@
       "skipped": 0
     },
     "connectionChecks": {
-      "file": "docs/evidence/2026-10-22/browser-connection-current.tap",
+      "file": "docs/evidence/2026-10-22/browser-recovery-connection.tap",
       "passed": 46,
       "failed": 0,
       "skipped": 0
@@ -63,13 +63,13 @@
     },
     {
       "path": "agent/scripts/qualify-browser-viewer.mjs",
-      "sha256": "130a384bc8b436d4f4e88eeac87ea8443c4ce54090f5ec5409cb486201aa4de6",
-      "bytes": 5394
+      "sha256": "7f08d6a5f7a606820a680561b39708eb8bc3b693a2cbc0a98ee7204e739f5d8c",
+      "bytes": 5436
     },
     {
       "path": "agent/scripts/qualify-browser-windows.mjs",
-      "sha256": "50625c93f21ca69c6f60f1117f7995925ef9e41cdea3a83a99fc958a629fcd36",
-      "bytes": 2657
+      "sha256": "8632dd52fc8fa933831f23fd6e0a70b6f376017fd80e05d24d76fe61f2aafbfa",
+      "bytes": 2899
     },
     {
       "path": "agent/src/audit.mjs",
@@ -78,13 +78,13 @@
     },
     {
       "path": "agent/src/browser/browser-client.mjs",
-      "sha256": "c1feffaf07d9e24d682552f33a37281239d4b78123242eabfd77ff3e4eedc947",
-      "bytes": 3853
+      "sha256": "d4739c628e646324eeac743475c70c872f6025fb89bd3e0fcde9cd5efcb2980f",
+      "bytes": 3943
     },
     {
       "path": "agent/src/browser/chromium.mjs",
-      "sha256": "c328bb85bf8e943603419a3dc239fd0d187f72b42a284a66fc455a983f88ab21",
-      "bytes": 3981
+      "sha256": "5bae6215aefdcfa1e9283bfa6eb9ad686107c4748fdce33f1e1f36c4bfadb23c",
+      "bytes": 5488
     },
     {
       "path": "agent/src/browser/dev-server.mjs",
@@ -93,13 +93,13 @@
     },
     {
       "path": "agent/src/browser/sessions.mjs",
-      "sha256": "c9e69ea5c227af739e1d1ab999eeae0e665a0078f3ff6f0076dcb8ce80125b61",
-      "bytes": 28915
+      "sha256": "361c1f19128c9d722b18bf71d958804c3e946d9f029b1a537c5f0bb92fef7c24",
+      "bytes": 33391
     },
     {
       "path": "agent/src/browser/tools.mjs",
-      "sha256": "942ce17c3fd7d8db79f1f087ecaf7645de66084a6ebc8fa325f5b72b7687e455",
-      "bytes": 5157
+      "sha256": "99658a5bca12ea926b1047cd0f39502228da6d47f1a20ca05587eb61707af6b1",
+      "bytes": 5612
     },
     {
       "path": "agent/src/browser/viewer.html",
@@ -183,8 +183,8 @@
     },
     {
       "path": "agent/tests/managed-browser-files.test.mjs",
-      "sha256": "42e3e07f1534f860e25fab574defba817592b8e0097e0609016c5ade7b875fe1",
-      "bytes": 3584
+      "sha256": "246cb6336d46ca06eed9b914826aeddc6c054c840db9fe12221436f5051121b0",
+      "bytes": 3603
     },
     {
       "path": "agent/tests/managed-browser-http.test.mjs",
@@ -205,6 +205,11 @@
       "path": "shared/protocol/browser-input.v2.schema.json",
       "sha256": "ece4e48444205fff62386c490298e0faa5f1108f94c4d2aa3bdfedf18e2816b6",
       "bytes": 3494
+    },
+    {
+      "path": "agent/tests/managed-browser-recovery.test.mjs",
+      "sha256": "3bb9c0469861a43ea4f65596d9e3a524d71acf10fe4944c1fae2103faa994952",
+      "bytes": 7092
     }
   ],
   "protocolCopiesMatch": true,
@@ -212,5 +217,14 @@
   "actualHumanCredentialHttpPathTested": true,
   "liveUserCredentialsUsedInTests": false,
   "modelCanClaimHuman": false,
-  "preservedUpstreamSource": "99aa347d879b2d48a640c5d24c9c1418fb853e00"
+  "preservedUpstreamSource": "99aa347d879b2d48a640c5d24c9c1418fb853e00",
+  "localRecovery": {
+    "explicit": true,
+    "hardManagerCrash": true,
+    "browserProcessPreserved": true,
+    "humanControllerPreserved": true,
+    "browserLostReturnsBlank": true,
+    "noWebsiteOperationReplay": true,
+    "cloudMigration": false
+  }
 }

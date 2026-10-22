@@ -5196,7 +5196,7 @@
   },
   {
     "name": "browser.session.open",
-    "description": "Open a dedicated native Chromium session on this computer. Stable operationId; separate persistent profile; existing Full/browser policy applies. Restarted sessions report recovery_required without replaying navigation.",
+    "description": "Open a dedicated native Chromium session on this computer. Stable operationId; separate persistent profile; existing Full/browser policy applies. Interrupted sessions require explicit browser.session.recover without replaying navigation.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -5267,6 +5267,38 @@
       },
       "required": [
         "sessionId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.session.recover",
+    "description": "Explicitly reconnect to this owned local browser after interruption, verifying its process/profile identity. Preserve human ownership and uncertain operations; invalidate old targets. If the browser is gone, open blank and report needsNavigation. Never replays a website operation or migrates to cloud.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+        }
+      },
+      "required": [
+        "sessionId",
+        "operationId"
       ],
       "additionalProperties": false
     }

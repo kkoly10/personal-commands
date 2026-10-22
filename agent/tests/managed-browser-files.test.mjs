@@ -9,7 +9,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {BrowserSessions} from '../src/browser/sessions.mjs';
 
 test('browser upload and download preserve actual bytes, path scope and owner binding',{timeout:60000},async t=>{
-  const stateDir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-browser-files-')),upload=path.join(stateDir,'owned-upload.txt'),expected=Buffer.from('Verified download — café 日本語\n');await fs.writeFile(upload,'owned upload bytes');
+  const stateDir=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'pc-browser-files-'))),upload=path.join(stateDir,'owned-upload.txt'),expected=Buffer.from('Verified download — café 日本語\n');await fs.writeFile(upload,'owned upload bytes');
   const server=http.createServer((req,res)=>{if(req.url==='/download'){res.writeHead(200,{'content-type':'application/octet-stream','content-disposition':'attachment; filename="fixture.txt"'});res.end(expected);return;}res.setHeader('content-type','text/html');res.end('<title>Owned transfer fixture</title><input type="file" aria-label="Fixture upload"><a href="/download" download>Download fixture</a>');});await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const sourceConfig={allowedRoots:[stateDir],protectedRoots:[],accessScope:'custom'},manager=new BrowserSessions({stateDir,headless:true,sourceConfig}),owner={ownerClientId:'files-owner',actorKind:'ai'};
   t.after(async()=>{await manager.shutdown();server.closeAllConnections();await new Promise(r=>server.close(r));await fs.rm(stateDir,{recursive:true,force:true});});

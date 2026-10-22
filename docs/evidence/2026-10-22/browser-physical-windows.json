@@ -1,13 +1,13 @@
 {
-  "at": "2026-10-22T22:29:30.679Z",
+  "at": "2026-10-22T23:19:08.374Z",
   "platform": "win32",
   "headless": false,
   "actualNativeChromeWindows": true,
   "targets": [
     {
-      "pageId": "9EAE82B21DE6AC6977D8C2CF30E5372B",
-      "pid": 7112,
-      "windowId": 1113428178,
+      "pageId": "DF43AAFF2B2E0DE83A2D106923A66986",
+      "pid": 4088,
+      "windowId": 1544287046,
       "bounds": {
         "left": 10,
         "top": 10,
@@ -18,14 +18,14 @@
       "viewport": {
         "width": 624,
         "height": 329,
-        "url": "http://127.0.0.1:59381/",
+        "url": "http://127.0.0.1:53711/",
         "title": "Personal Commands owned window qualification"
       }
     },
     {
-      "pageId": "2F026A214B1D7930F331DC28A95CE253",
-      "pid": 17016,
-      "windowId": 957303129,
+      "pageId": "AE88C99040C79B23D361FF5BBE3E3720",
+      "pid": 8664,
+      "windowId": 888366838,
       "bounds": {
         "left": 10,
         "top": 10,
@@ -36,7 +36,7 @@
       "viewport": {
         "width": 1184,
         "height": 699,
-        "url": "http://127.0.0.1:59381/",
+        "url": "http://127.0.0.1:53711/",
         "title": "Personal Commands owned window qualification"
       }
     }
