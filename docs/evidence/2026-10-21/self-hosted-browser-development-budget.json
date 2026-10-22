@@ -1,0 +1,99 @@
+{
+  "kind": "PUBLIC_DEVELOPMENT_HOSTING_PRICE_RESEARCH_NOT_A_BENCHMARK",
+  "retrievedAtUtc": "2026-10-21T16:44:28.7939814Z",
+  "source": "https://www.hetzner.com/_resources/app/data/app/live_data_prices.json",
+  "specsSource": "https://www.hetzner.com/cloud/cost-optimized/",
+  "sourceInspected": "03352067ee2bb3a84bdea314f8fa3a4f55320cd1",
+  "originalCommercialResearchRetained": true,
+  "ownerDevelopmentHostingBudgetUsdPerMonth": 20,
+  "rawSelectedProducts": [
+    {
+      "plan": "CX33",
+      "productId": "CLOUD_133",
+      "locations": [
+        {
+          "countryCode": "fi",
+          "active": true,
+          "datacenter": "HEL1",
+          "prices": {
+            "hourly": {
+              "EUR": "0.013600",
+              "USD": "0.016000"
+            },
+            "monthly": {
+              "EUR": "8.49",
+              "USD": "9.99"
+            }
+          }
+        },
+        {
+          "countryCode": "de",
+          "active": true,
+          "datacenter": "FSN1",
+          "prices": {
+            "monthly": {
+              "USD": "9.99",
+              "EUR": "8.49"
+            },
+            "hourly": {
+              "USD": "0.016000",
+              "EUR": "0.013600"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "plan": "Primary IPv4",
+      "productId": "CLOUD_21",
+      "locations": [
+        {
+          "active": true,
+          "datacenter": "ALL",
+          "prices": {
+            "monthly": {
+              "USD": "0.60",
+              "EUR": "0.50"
+            },
+            "hourly": {
+              "EUR": "0.000800",
+              "USD": "0.001000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "plan": "CPX11 US",
+      "productId": "CLOUD_121",
+      "locations": [
+        {
+          "countryCode": "us",
+          "active": true,
+          "datacenter": "ASH1",
+          "prices": {
+            "monthly": {
+              "USD": "20.49",
+              "EUR": "17.49"
+            },
+            "hourly": {
+              "EUR": "0.028000",
+              "USD": "0.032800"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "cx33MonthlyUsdBeforeTaxAndExtras": 10.59,
+  "excludes": [
+    "tax",
+    "traffic/storage extras",
+    "model/API use",
+    "existing services"
+  ],
+  "runtimeImplemented": false,
+  "hostingProvisioned": false,
+  "liveSessionDensityMeasured": false,
+  "capacityReserved": false
+}

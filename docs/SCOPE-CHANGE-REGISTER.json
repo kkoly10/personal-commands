@@ -561,6 +561,33 @@
       "report": "docs/OFFICE-OCR-INSTALLATION-2026-10-22.md",
       "evidence": "docs/evidence/2026-10-22/office-ocr-installed.json",
       "sourceEvidence": "docs/evidence/2026-10-22/office-ocr-source.json"
+    },
+    {
+      "id": "SCOPE-032",
+      "title": "Local-first interactive browser with DigitalOcean execution: reconnaissance and architecture",
+      "origin": "Owner selected local resources plus DigitalOcean and requested repository/endpoint recon, architecture and the serial adversarial protocol on 2026-10-22",
+      "reason": "Connect the existing device hub, browser adapters, remote ownership and task foundations through one browser interface; correct unsupported hardware, media and recovery assumptions before implementation.",
+      "workstreams": [
+        "CONN-01",
+        "MULTI-01",
+        "REMOTE-01",
+        "REMOTE-02",
+        "REMOTE-03",
+        "REMOTE-04",
+        "REMOTE-05",
+        "REMOTE-06",
+        "FS-7",
+        "FS-8",
+        "FS-9",
+        "DIAG-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+      "acceptance": "Source and live-device provenance; current/proposed endpoint contracts; two serial design passes with corrections; retained original full-stack and whole-computer requirements; source/import/link/roadmap integrity and bounded existing baseline checks. Product gates B0 through B5 remain open.",
+      "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+      "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+      "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md"
     }
   ]
 }

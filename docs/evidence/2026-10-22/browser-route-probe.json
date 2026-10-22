@@ -1,0 +1,57 @@
+{
+  "at": "2026-10-22T21:49:13.796Z",
+  "source": "675156987b2761e241f85d87b29c629410d087fc",
+  "checkout": "675156987b2761e241f85d87b29c629410d087fc",
+  "kind": "synthetic-source-handler-probe",
+  "liveProduction": false,
+  "syntheticCredentials": true,
+  "databaseCalls": 0,
+  "observations": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "authenticated": false,
+      "status": 200,
+      "body": {
+        "service": "Personal Commands Connection",
+        "protocolVersion": 1,
+        "liveness": "alive",
+        "readiness": "not_checked"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/mcp/browser",
+      "authenticated": false,
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "CONNECTION_OWNER_REQUIRED"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/mcp/browser",
+      "authenticated": true,
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/browser/v1/sessions",
+      "authenticated": true,
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND"
+        }
+      }
+    }
+  ],
+  "conclusion": "Owner authentication precedes route matching. Anonymous 401 is not evidence that /mcp/browser is implemented; authenticated source handler returns 404."
+}

@@ -1,0 +1,62 @@
+{
+  "at": "2026-10-22T21:49:18.630Z",
+  "source": "675156987b2761e241f85d87b29c629410d087fc",
+  "checkout": "675156987b2761e241f85d87b29c629410d087fc",
+  "platform": "win32",
+  "node": "v24.15.0",
+  "scope": "Existing portable connection, exact-target, ownership and task receipt contracts; synthetic/local fixtures only. No new browser, media, Mac-native UI or DigitalOcean qualification.",
+  "exclusions": [
+    "CAP-07 browser list pagination has an existing Darwin-only platform skip; recorded as skipped, not passed.",
+    "Mac-only browser-switch-verified tests were not selected on Windows.",
+    "No complete candidate suite required for a documentation-only checkpoint."
+  ],
+  "results": [
+    {
+      "name": "cloud-connection",
+      "cwd": "cloud/connection",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/mcp-discovery.test.mjs",
+        "tests/bound-mcp.test.mjs",
+        "tests/readiness.test.mjs",
+        "tests/connection-failure.test.mjs",
+        "tests/store.test.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "tests": 46,
+      "pass": 46,
+      "fail": 0,
+      "skipped": 0,
+      "log": "cloud-connection-baseline.tap"
+    },
+    {
+      "name": "agent-browser-ownership",
+      "cwd": "agent",
+      "command": [
+        "node",
+        "--import",
+        "./tests/isolate-state-env.mjs",
+        "--test",
+        "--test-reporter=tap",
+        "tests/browser-target-contract-repair.test.mjs",
+        "tests/windows-browser-settling.test.mjs",
+        "tests/remote-session.test.mjs",
+        "tests/remote-session-arbiter.test.mjs",
+        "tests/task-outcome-contract.test.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "tests": 25,
+      "pass": 24,
+      "fail": 0,
+      "skipped": 1,
+      "log": "agent-browser-ownership-baseline.tap"
+    }
+  ],
+  "ok": true
+}
