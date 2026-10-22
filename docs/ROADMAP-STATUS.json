@@ -3408,25 +3408,27 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
-    "treeDigest": "2cb3606058e01d498727571f9ecfd3d263d4d981ecc154488e71b40fb12e8266",
+    "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+    "treeDigest": "f770bd481f72da6dfbd66b255b5c5bf3efd11357e75cacbd51d9fa7cd5977615",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "PRIVATE_OWNED_OFFICE_OCR_PROFILES_VERIFIED_CLEAN_OS_AND_PUBLIC_RELEASE_OPEN",
-    "evidence": "docs/evidence/2026-10-22/office-ocr-installed.json",
-    "sourceTestSuitePassing": 715,
-    "sourceTestSuiteSkipped": 23,
+    "installation": "PRIVATE_SUPPORTED_OCR_SCANS_AND_SEARCHABLE_EXPORT_VERIFIED",
+    "evidence": "docs/evidence/2026-10-22/ocr-completion.json",
+    "sourceTestSuitePassing": 730,
+    "sourceTestSuiteSkipped": 18,
     "installedMcpTools": 133,
     "windows": {
-      "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+      "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
       "mode": "full",
       "authorizationBasis": "owner_selected_windows_install",
       "runtimeCompositionVerified": true,
       "publisherAuthenticated": false,
       "nativeTools": 112,
-      "sourceTestsPassed": 657,
-      "sourceTestsSkipped": 74
+      "sourceTestsPassed": 679,
+      "sourceTestsSkipped": 69,
+      "shippingOcrTestsPassed": 21,
+      "sourceFullSuiteQualificationNote": "Full suite ran before the final platform-independent clipping saturation guard and added assertion. Other shipping runtime code was identical. The exact committed Windows shipping source then passed all 21 focused OCR tests, including that guard; counts are separate reruns, not additive."
     },
     "cloudMcpTools": 139,
     "privatePluginVersion": "1.0.7",
@@ -3436,9 +3438,9 @@
   "currentQaWorktree": {
     "branch": "research/commercial-foundation-20261019",
     "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
-    "runtimeSourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
-    "evidence": "docs/evidence/2026-10-22/office-ocr-installed.json",
-    "sourceCommitAsOf": "Installed shipping code; following documentary and test-harness commits do not alter that runtime."
+    "runtimeSourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+    "evidence": "docs/evidence/2026-10-22/ocr-completion.json",
+    "sourceCommitAsOf": "OCR runtime code; subsequent evidence/roadmap commits do not change installed runtime code."
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
@@ -4045,6 +4047,33 @@
       "sourceTestSuitePassing": 508,
       "installedMcpTools": 122,
       "historicalRecordPreservedOn": "2026-10-22"
+    },
+    {
+      "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+      "treeDigest": "2cb3606058e01d498727571f9ecfd3d263d4d981ecc154488e71b40fb12e8266",
+      "mode": "full",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "installation": "PRIVATE_OWNED_OFFICE_OCR_PROFILES_VERIFIED_CLEAN_OS_AND_PUBLIC_RELEASE_OPEN",
+      "evidence": "docs/evidence/2026-10-22/office-ocr-installed.json",
+      "sourceTestSuitePassing": 715,
+      "sourceTestSuiteSkipped": 23,
+      "installedMcpTools": 133,
+      "windows": {
+        "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+        "mode": "full",
+        "authorizationBasis": "owner_selected_windows_install",
+        "runtimeCompositionVerified": true,
+        "publisherAuthenticated": false,
+        "nativeTools": 112,
+        "sourceTestsPassed": 657,
+        "sourceTestsSkipped": 74
+      },
+      "cloudMcpTools": 139,
+      "privatePluginVersion": "1.0.7",
+      "physicalG2Qualified": false,
+      "universalOcrAccuracyQualified": false,
+      "historicalRecordedOn": "2026-10-22"
     }
   ],
   "priorQaWorktreeCheckpoints": [
@@ -4055,5 +4084,21 @@
       "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
       "sourceCommitAsOf": "Executable candidate; following documentary commit records installed acceptance"
     }
-  ]
+  ],
+  "ocrCompletion20261022": {
+    "scope": "SCOPE-031",
+    "status": "QUALIFIED_PRIVATE_OCR_PROFILES_INSTALLED",
+    "report": "docs/OCR-COMPLETION-2026-10-22.md",
+    "evidence": "docs/evidence/2026-10-22/ocr-completion.json",
+    "runtimeSourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+    "installedMac": true,
+    "installedWindows": true,
+    "searchablePdfExport": true,
+    "transcriptionAccuracyGuaranteed": false,
+    "strictHistoricalWindowsReferenceQualified": false,
+    "permissionsChanged": false,
+    "publicRelease": false,
+    "g2Unchanged": true,
+    "allFiftyQualified": false
+  }
 }
