@@ -1090,7 +1090,8 @@
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/CAPABILITY-GAPS-2026-10-22.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1154,6 +1155,12 @@
         "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
         "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
         "parentG2": "OPEN"
+      },
+      "latestCapabilityGapWork20261022": {
+        "status": "SOURCE_IMPLEMENTED_QUALIFICATION_IN_PROGRESS_NOT_INSTALLED",
+        "report": "docs/CAPABILITY-GAPS-2026-10-22.md",
+        "scope": "Bounded partial output, prompt candidates, original transcript recovery, existing session ownership",
+        "globalParityClaim": false
       }
     },
     {
@@ -2642,7 +2649,8 @@
         "docs/evidence/2026-10-16/terminal-functional-recovery.json",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
         "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
-        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
+        "docs/CAPABILITY-GAPS-2026-10-22.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -2664,7 +2672,13 @@
       "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
       "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
       "currentAuthAcceptance": "One real TikTok logout+login passed; Chrome disclosed breached-password warning, no 2FA challenge. No global 10/10 authentication claim.",
-      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true."
+      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true.",
+      "latestCapabilityGapWork20261022": {
+        "status": "SOURCE_IMPLEMENTED_QUALIFICATION_IN_PROGRESS_NOT_INSTALLED",
+        "report": "docs/CAPABILITY-GAPS-2026-10-22.md",
+        "scope": "Streaming regex/context search and durable copy-producing Excel/Word/PDF edit profiles",
+        "globalParityClaim": false
+      }
     },
     {
       "id": "PERSONAL-05",

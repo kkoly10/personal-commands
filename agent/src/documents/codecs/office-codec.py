@@ -13,6 +13,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ContentStream, NameObject
 from office_preservation import make_word_edit,validate_word_edit
 import xlsx_refresh
+import flexible_edits
 
 def require(value, code):
     if not value: raise ValueError(code)
@@ -176,6 +177,8 @@ def validate(c,root):
         validate_created_pivots(c,root/'workbook.xlsx')
     elif s['kind']=='workbook_refresh':xlsx_refresh.validate(c,root)
     elif s['kind']=='word_edit':validate_word_edit(c,root)
+    elif s['kind'] in ['word_patch','workbook_edit']:flexible_edits.validate(c,root)
+    elif s['kind']=='pdf_pages':flexible_edits.verify_pdf(c,root);return
     elif s['kind']=='word':
         d=Document(io.BytesIO(regular(root/'report.docx')));expected=[s['title']]+[t for section in s['sections'] for t in ([section['heading']] if section['heading'] else [])+section['paragraphs']]
         from docx.oxml.ns import qn
@@ -193,6 +196,21 @@ def validate(c,root):
         text=norm(' '.join(p.extract_text() or '' for p in pdf.pages))
         if s['kind']=='word':
             for item in expected+[x for row in s.get('table',[]) for x in row]+([s['footer']] if s.get('footer') else []):require(norm(item) in text,'PDF_CONTENT_MISSING')
+        elif s['kind']=='word_patch':
+            for op in s['operations']:
+                if op.get('text','').strip():require(norm(op['text']) in text,'WORD_PATCH_PDF_CONTENT_MISSING')
+        elif s['kind']=='workbook_edit':
+            require(bool(text),'XLSX_EDIT_PDF_EMPTY')
+            book=load_workbook(root/'workbook.xlsx',data_only=True)
+            try:
+                selected=s.get('pdfSheets',[sheet.title for sheet in book if sheet.sheet_state=='visible'])
+                for patch in s['ranges']:
+                    if patch['sheet'] not in selected:continue
+                    for row in patch['cells']:
+                        for cell in row:
+                            value=cell.get('value')
+                            if isinstance(value,str) and value.strip():require(norm(value) in text,'XLSX_EDIT_PDF_TEXT_MISSING')
+            finally:book.close()
         elif s['kind']=='word_edit':
             for edit in s['edits']:
                 if edit['replace'].strip():require(norm(edit['replace']) in text,'WORD_EDIT_PDF_CONTENT_MISSING')
@@ -217,7 +235,7 @@ def validate(c,root):
 
 def observe(c):
     out=Path(c['outputRoot']);target=Path(c['path']);require(out.resolve()==out and target.parent==out and target.name=='office-'+c['runId']+'.json','OFFICE_TARGET_SCOPE')
-    names={'workbook':['workbook.xlsx','workbook.pdf'],'workbook_refresh':['workbook.xlsx','workbook.pdf'],'word':['report.docx','report.pdf'],'word_edit':['report.docx','report.pdf'],'pdf_form':['form.pdf'],'pdf_ocr':['searchable.pdf','ocr.json']}[c['spec']['kind']]
+    names={'workbook':['workbook.xlsx','workbook.pdf'],'workbook_refresh':['workbook.xlsx','workbook.pdf'],'word':['report.docx','report.pdf'],'word_edit':['report.docx','report.pdf'],'word_patch':['report.docx','report.pdf'],'workbook_edit':['workbook.xlsx','workbook.pdf'],'pdf_pages':['pages.pdf'],'pdf_form':['form.pdf'],'pdf_ocr':['searchable.pdf','ocr.json']}[c['spec']['kind']]
     try:
         if not target.exists():
             existing=[out/('office-'+c['runId']+'-'+n) for n in names if (out/('office-'+c['runId']+'-'+n)).exists()]
@@ -244,6 +262,9 @@ if __name__=='__main__':
     root=Path(sys.argv[4]);require(root.resolve().is_relative_to(Path(c['stageRoot'])),'OFFICE_STAGE_SCOPE')
     if mode=='word':make_word(c,root)
     elif mode=='word_edit':make_word_edit(c,root)
+    elif mode in ['word_patch','workbook_edit','pdf_pages']:flexible_edits.create(c,root)
+    elif mode=='finalize-range-edit':flexible_edits.finalize_xlsx(c,root)
+    elif mode=='render-range-edit':flexible_edits.render_xlsx(c,root)
     elif mode=='workbook':make_workbook(c,root)
     elif mode=='normalize-literals':normalize_literals(c,root)
     elif mode=='workbook_refresh':xlsx_refresh.prepare(c,root)

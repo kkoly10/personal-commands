@@ -35,12 +35,25 @@ def read(request):
         from docx.oxml.ns import qn
         from docx.text.paragraph import Paragraph
         from docx.table import Table
+        table_index=0
         for index,node in enumerate(d.element.body):
             if node.tag==qn('w:p'):
-                paragraph=Paragraph(node,d);items.append(dict(index=index,type='paragraph',text=paragraph.text,style=paragraph.style.name))
+                paragraph=Paragraph(node,d);items.append(dict(index=index,part='word/document.xml',type='paragraph',text=paragraph.text,style=paragraph.style.name))
             elif node.tag==qn('w:tbl'):
-                table=Table(node,d);items.append(dict(index=index,type='table',rows=[[c.text for c in row.cells]for row in table.rows]))
-        return dict(format=kind,totalItems=len(items),offset=offset,items=items[offset:offset+length],truncated=offset+length<len(items),headers=[[p.text for p in s.header.paragraphs]for s in d.sections],footers=[[p.text for p in s.footer.paragraphs]for s in d.sections],imageCount=len(d.inline_shapes))
+                table=Table(node,d);items.append(dict(index=index,part='word/document.xml',tableIndex=table_index,type='table',rows=[[c.text for c in row.cells]for row in table.rows]));table_index+=1
+        def part_blocks(kind):
+            result=[];seen=set()
+            for section in d.sections:
+                proxy=getattr(section,kind);part=str(proxy.part.partname).lstrip('/')
+                if part in seen:continue
+                seen.add(part);blocks=[];table_index=0
+                for i,node in enumerate(proxy._element):
+                    if node.tag==qn('w:p'):blocks.append(dict(index=i,type='paragraph',text=Paragraph(node,proxy).text))
+                    elif node.tag==qn('w:tbl'):
+                        table=Table(node,proxy);blocks.append(dict(index=i,type='table',tableIndex=table_index,rows=[[c.text for c in row.cells]for row in table.rows]));table_index+=1
+                result.append(dict(part=part,items=blocks))
+            return result
+        return dict(format=kind,totalItems=len(items),offset=offset,items=items[offset:offset+length],truncated=offset+length<len(items),headers=[[p.text for p in s.header.paragraphs]for s in d.sections],footers=[[p.text for p in s.footer.paragraphs]for s in d.sections],headerParts=part_blocks('header'),footerParts=part_blocks('footer'),imageCount=len(d.inline_shapes))
     if kind=='xlsx':
         from openpyxl import load_workbook
         from openpyxl.utils.cell import range_boundaries

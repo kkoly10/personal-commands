@@ -10,6 +10,7 @@ import { AgentError } from './errors.mjs';
 import {prepareManagedProcessEnvironment,recommendedNodeHeapLimitMb,managedProcessTreeUsage} from './process-resource-policy.mjs';
 const runPs=promisify(execFile);
 import { truncateUtf8 } from './utils.mjs';
+import {terminalActivity} from './terminal-activity.mjs';
 
 function splitLines(buffer) {
   return buffer.split(/\r?\n/);
@@ -86,6 +87,7 @@ export class ProcessManager {
         omitted=0;
       };
       stream?.on('data', (chunk) => {
+        session.lastOutputAt=Date.now();
         this._capture(session,kind,chunk);
         const text = remainder + decoder.write(chunk);
         const parts = splitLines(text);
@@ -94,6 +96,7 @@ export class ProcessManager {
         const clipped=truncateUtf8(remainder,16384);
         omitted+=Buffer.byteLength(remainder)-Buffer.byteLength(clipped.text);
         remainder=clipped.text;
+        session.partialOutput??={};session.partialOutput[kind]={text:remainder,bytesOmitted:omitted,lineTruncated:omitted>0};
         if(omitted)session.sourceTruncated=true;
         this._trim(session);
       });
@@ -103,6 +106,7 @@ export class ProcessManager {
           append(remainder);
           this._trim(session);
         }
+        if(session.partialOutput)delete session.partialOutput[kind];
       });
     };
     consume(child.stdout, 'stdout');
@@ -243,6 +247,7 @@ export class ProcessManager {
       resourceLimitExceeded: session.resourceLimitExceeded??null,
       availableFromLine: session.baseLine,
       nextLine: session.nextLine
+      ,activity:terminalActivity(session,Date.now(),Math.max(128,Math.floor(this.config.maxToolOutputBytes/32)))
       ,outputCapture:session.outputCapture?{available:!session.outputCapture.expired,maximumBytesPerStream:session.outputCapture.maxBytes,streams:Object.fromEntries(Object.entries(session.outputCapture.streams).map(([kind,row])=>[kind,{bytes:row.bytes,observedBytes:row.observedBytes,truncated:row.truncated,unavailable:row.unavailable??false}]))}: {available:false}
     };
   }
@@ -261,6 +266,7 @@ export class ProcessManager {
     let start;
     if (offset < 0) start = Math.max(session.baseLine, session.nextLine + Number(offset));
     else start = Math.max(session.baseLine, Number(offset) || 0);
+    const description=this.describe(session),remaining=Math.max(0,this.config.maxToolOutputBytes-Buffer.byteLength(JSON.stringify(description))-1024);
     const candidates = session.lines.filter((l) => l.n >= start).slice(0, safeLimit);
     const selected = [];
     let used = 0;
@@ -269,24 +275,24 @@ export class ProcessManager {
       const clipped = truncateUtf8(line.text, 16_384);
       const item = { ...line, text: clipped.text, lineTruncated: Boolean(line.lineTruncated||clipped.truncated) };
       const cost = Buffer.byteLength(JSON.stringify(item), 'utf8');
-      if (used + cost > this.config.maxToolOutputBytes) { outputTruncated = true; break; }
+      if (used + cost > remaining*.65) { outputTruncated = true; break; }
       selected.push(item);
       used += cost;
     }
     const combined = selected.map((l) => `[${l.kind}] ${l.text}`).join('\n');
-    const bounded = truncateUtf8(combined, Math.max(1024, Math.floor(this.config.maxToolOutputBytes / 2)));
+    const bounded = truncateUtf8(combined, Math.floor(remaining/16));
     const nextOffset=selected.length?selected.at(-1).n+1:start;
     const moreAvailable=nextOffset<session.nextLine;
     const droppedBeforeOffset=offset>=0&&Number(offset)<session.baseLine;
     const sourceTruncated=Boolean(session.sourceTruncated||selected.some(l=>l.lineTruncated));
-    const truncated=outputTruncated||bounded.truncated||moreAvailable||droppedBeforeOffset||sourceTruncated;
+    const truncated=outputTruncated||bounded.truncated||moreAvailable||droppedBeforeOffset||sourceTruncated||description.activity.partialOutput.some(r=>r.previewTruncated||r.lineTruncated);
     return {
-      ...this.describe(session),
+      ...description,
       offset: start,
       lines: selected,
       rendered: bounded.text,
       nextOffset,moreAvailable,droppedBeforeOffset,sourceTruncated,
-      outputComplete:!truncated,truncated
+      outputComplete:!truncated&&session.status!=='running',truncated
     };
   }
 
@@ -295,6 +301,7 @@ export class ProcessManager {
     if (!session.interactive || !session.child.stdin) throw new AgentError('Session was not started as interactive.', 'SESSION_NOT_INTERACTIVE');
     if (session.status !== 'running') throw new AgentError(`Session is not running: ${session.status}`, 'SESSION_NOT_RUNNING');
     session.child.stdin.write(String(text) + (appendNewline ? '\n' : ''));
+    session.lastInputAt=Date.now();
     return { sessionId, accepted: true, chars: String(text).length, appendNewline };
   }
 

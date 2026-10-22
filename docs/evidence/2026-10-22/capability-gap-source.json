@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-22",
+  "phase": "SOURCE_CHECKPOINT_PREFLIGHT_PENDING",
+  "base": "e754bd04d48b5e0cc5015303f729a81562ffafc6",
+  "branch": "research/commercial-foundation-20261019",
+  "report": "docs/CAPABILITY-GAPS-2026-10-22.md",
+  "source": [
+    {
+      "file": "agent/src/capability-contracts.mjs",
+      "sha256": "4590155b09e31d327093e63834e072ffaf8f0ded5a736e9ec922fde864a97206"
+    },
+    {
+      "file": "agent/src/documents/codecs/office-codec.py",
+      "sha256": "a3df2b2a09b6cbeda0343473068e4bc4e05b130cdf87806ef47dec7478123328"
+    },
+    {
+      "file": "agent/src/documents/codecs/office-worker.mjs",
+      "sha256": "7a4c836c1ed9bf97b5cf0ae6d1a80d44d4a832276c50e31640164b2055a7c0f0"
+    },
+    {
+      "file": "agent/src/documents/read.py",
+      "sha256": "f2fe27a46c1bd602b40267946a4a38feefcd139f33411e20aa6e6c19264e01bf"
+    },
+    {
+      "file": "agent/src/documents/spec.mjs",
+      "sha256": "d2552ef0edf51c48d0ca1dc94453b3da21724d88fdd7eacf1c8af72585f74088"
+    },
+    {
+      "file": "agent/src/documents/tools.mjs",
+      "sha256": "450083855ea27808610e091d92a672bdb264e678187c1eedfac38d330690a6c2"
+    },
+    {
+      "file": "agent/src/process-manager.mjs",
+      "sha256": "8b57f4564a5f903a2429fc0a7f8f2a69e5ec0af1ca042864d14c784a463ef536"
+    },
+    {
+      "file": "agent/src/registry.mjs",
+      "sha256": "4dee1a370ef606adc355907410adfa0508a58e135e41e798bf0232de5ac5b15a"
+    },
+    {
+      "file": "agent/src/runtime.mjs",
+      "sha256": "6320ed890ae660c44d10289ffab8be829026f3d4c6c2b95ae95389597462d0bb"
+    },
+    {
+      "file": "agent/src/tools/filesystem.mjs",
+      "sha256": "d1db86ae0371bb1378273cfec808dcba6c0e6773350f88625506f0b371f574ba"
+    },
+    {
+      "file": "cloud/connection/tool-catalog.json",
+      "sha256": "19108b54c00fc57103f983c67cf42d33e4542a2f7e1cdcdfb83193eeaba7eefc"
+    },
+    {
+      "file": "agent/src/documents/codecs/flexible_edits.py",
+      "sha256": "2e021a1514821e616d4915c7de136d6de6aaee95245d0f81e6b438aec75aa1d2"
+    },
+    {
+      "file": "agent/src/search-manager.mjs",
+      "sha256": "c8a043da5053a620ea3c00635bf624073cce6e83359ba3ae280b6fbf34ae0c1c"
+    },
+    {
+      "file": "agent/src/search-worker.mjs",
+      "sha256": "37e7b269a3f5e714891ad81aa76b87aa71f7a5206cd1748448b35ca767d35fad"
+    },
+    {
+      "file": "agent/src/terminal-activity.mjs",
+      "sha256": "e4ee05fd5f323b8f85251ee24c5eabef29afaa0f392e07531afdd7b00990dd09"
+    },
+    {
+      "file": "agent/tests/flexible-document-edits.test.mjs",
+      "sha256": "562fe2a2cadb6b9db7472590ba15a9951512ff074ef2fac35b9f911c3be4300a"
+    },
+    {
+      "file": "agent/tests/search-streaming.test.mjs",
+      "sha256": "384d0b228a95a49146274c863932b74ca9d4cc27d94dd6f7a8944d71273f97d4"
+    },
+    {
+      "file": "agent/tests/terminal-intelligence.test.mjs",
+      "sha256": "d6c3e6fbf2fe6e4cf693fc265ee563e3951057354c4c722f53ccf6095ff053db"
+    }
+  ],
+  "latestBroadMac": {
+    "total": 780,
+    "pass": 762,
+    "fail": 0,
+    "skip": 18,
+    "path": "~/Documents/PC-Capability-Gaps-20261022/mac-full-final.tap",
+    "qualification": "Before final worker-start failure cleanup/consistency label; frozen-checkpoint complete rerun pending"
+  },
+  "macTargeted": {
+    "searchTerminal": 21,
+    "documents": 11
+  },
+  "windows": {
+    "initial": 30,
+    "authenticatedAndLayout": 31,
+    "qualification": "Actual native Excel/Word and PDFium; final read metadata/source-alias/search edge synchronization pending",
+    "qaRoot": "C:/Users/Komlan/PersonalCommands/qa/capability-gaps-20261022-7e398b"
+  },
+  "cloud": {
+    "total": 72,
+    "pass": 63,
+    "fail": 0,
+    "skip": 9
+  },
+  "preservation": {
+    "researchWorktreeClean": true,
+    "originalFiftyMapChanged": false,
+    "permissionsChanged": false,
+    "liveStopActions": false,
+    "installedAgentsChanged": false,
+    "productionBusinessDataChanged": false
+  },
+  "open": [
+    "Final frozen-checkpoint regression",
+    "Safe installation and actual connected tool acceptance",
+    "Live Desktop Commander benchmark unavailable due vendor usage limit",
+    "Profile limits in report; no arbitrary Office object or PTY/OS wait proof"
+  ]
+}

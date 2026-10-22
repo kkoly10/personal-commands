@@ -323,6 +323,24 @@
       ]
     },
     {
+      "name": "filesystem.search_start",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.search_read",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.search_cancel",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
       "name": "filesystem.trash",
       "workstreams": [
         "PERSONAL-04"

@@ -23,7 +23,7 @@ if(!await fs.lstat(job).then(()=>true,e=>{if(e.code==='ENOENT')return false;thro
  if(legacyReady){const state=await fs.lstat(legacy);if(!state.isDirectory()||state.isSymbolicLink())throw Error('OFFICE_STAGE_SCOPE');const ready=JSON.parse(legacyReady);if(ready.commandSha256!==expected||ready.directory!==path.basename(ready.directory))throw Error('OFFICE_READY_BINDING');await fs.rename(legacy,job);}
 }
 async function regular(p){const st=await fs.lstat(p);if(!st.isFile()||st.isSymbolicLink())throw Error('OFFICE_FILE_TYPE');return fs.readFile(p);}
-async function current(){for(const s of c.sources){const p=path.resolve(c.sourceRoot,s.fileId);if(path.relative(c.sourceRoot,p)!==s.fileId)throw Error('OFFICE_SOURCE_SCOPE');const st=await fs.lstat(p),b=await regular(p);if(!st.isFile()||b.length!==s.size||hash(b)!==s.sha256||Math.abs(st.mtimeMs-Date.parse(s.modifiedAt))>1.1)throw Error('SOURCE_CHANGED');}}
+async function current(){for(const s of c.sources){const p=s.path??path.resolve(c.sourceRoot,s.fileId);if(!s.path&&path.relative(c.sourceRoot,p)!==s.fileId)throw Error('OFFICE_SOURCE_SCOPE');const st=await fs.lstat(p),b=await regular(p);if(!st.isFile()||b.length!==s.size||hash(b)!==s.sha256||Math.abs(st.mtimeMs-Date.parse(s.modifiedAt))>1.1)throw Error('SOURCE_CHANGED');}}
 function runPython(args){const r=spawnSync(options.python,isolatedPythonArguments(args),{encoding:'utf8',timeout:c.spec.kind==='pdf_ocr'?120000:22000,maxBuffer:1024*1024,env:documentEnvironment()});if(r.status!==0){
  if(c.spec.kind==='pdf_ocr'){
   const code=String(r.stderr??'').split(/\r?\n/).map(line=>/^ValueError: (DOCUMENT_[A-Z_]+)$/.exec(line)?.[1]).filter(Boolean).at(-1);
@@ -47,22 +47,22 @@ if(!(await absent(readyPath))){ready=JSON.parse(await regular(readyPath));if(rea
 else{
  const attempt=path.join(job,'attempt-'+randomUUID());await fs.mkdir(attempt,{mode:0o700});const s=c.spec;
  runPython([codec,s.kind,file,expected,attempt]);
- if(s.kind==='workbook_refresh'||s.kind==='workbook'){
+ if(['workbook_refresh','workbook','workbook_edit'].includes(s.kind)){
   const destination=attempt+'/recalculated';await fs.mkdir(destination);
   await renderDocument(options,{input:attempt+'/workbook.xlsx',output:destination+'/workbook.xlsx',action:'recalculate',attempt});
-  await fs.rename(destination+'/workbook.xlsx',attempt+'/workbook.xlsx');if(s.kind==='workbook_refresh'){runPython([codec,'validate-refresh',file,expected,attempt]);runPython([codec,'refresh-render',file,expected,attempt]);}else runPython([codec,'normalize-literals',file,expected,attempt]);
+  await fs.rename(destination+'/workbook.xlsx',attempt+'/workbook.xlsx');if(s.kind==='workbook_refresh'){runPython([codec,'validate-refresh',file,expected,attempt]);runPython([codec,'refresh-render',file,expected,attempt]);}else if(s.kind==='workbook_edit'){runPython([codec,'finalize-range-edit',file,expected,attempt]);runPython([codec,'render-range-edit',file,expected,attempt]);}else runPython([codec,'normalize-literals',file,expected,attempt]);
   if(s.kind==='workbook'&&s.pivots?.length){
    const native=options.rendererKind==='microsoft';runPython([codec,native?'validate-pivot-input':'create-pivots',file,expected,attempt]);const pivotDestination=attempt+'/pv';await fs.mkdir(pivotDestination);
    await renderDocument(options,{input:attempt+'/workbook.xlsx',output:pivotDestination+'/workbook.xlsx',action:native?'create-pivots':'recalculate',pivots:native?s.pivots:undefined,attempt});await fs.rename(pivotDestination+'/workbook.xlsx',attempt+'/workbook.xlsx');runPython([codec,'finalize-pivots',file,expected,attempt]);
   }
  }
- if(!['pdf_form','pdf_ocr'].includes(s.kind)){
+ if(!['pdf_form','pdf_ocr','pdf_pages'].includes(s.kind)){
   if(fault==='render-failure')throw Error('OFFICE_RENDER_FAILED');
-  const input=attempt+'/'+(s.kind.startsWith('word')?'report.docx':s.kind==='workbook_refresh'?'pdf-input/workbook.xlsx':'workbook.xlsx');
+  const input=attempt+'/'+(s.kind.startsWith('word')?'report.docx':['workbook_refresh','workbook_edit'].includes(s.kind)?'pdf-input/workbook.xlsx':'workbook.xlsx');
   await renderDocument(options,{input,output:attempt+'/'+(s.kind.startsWith('word')?'report.pdf':'workbook.pdf'),action:'pdf',attempt});
  }
  runPython([codec,'validate',file,expected,attempt]);
- const names={workbook:['workbook.xlsx','workbook.pdf'],workbook_refresh:['workbook.xlsx','workbook.pdf'],word:['report.docx','report.pdf'],word_edit:['report.docx','report.pdf'],pdf_form:['form.pdf'],pdf_ocr:['searchable.pdf','ocr.json']}[s.kind],files=[];
+ const names={workbook:['workbook.xlsx','workbook.pdf'],workbook_refresh:['workbook.xlsx','workbook.pdf'],word:['report.docx','report.pdf'],word_edit:['report.docx','report.pdf'],word_patch:['report.docx','report.pdf'],workbook_edit:['workbook.xlsx','workbook.pdf'],pdf_pages:['pages.pdf'],pdf_form:['form.pdf'],pdf_ocr:['searchable.pdf','ocr.json']}[s.kind],files=[];
  for(const n of names){const b=await regular(attempt+'/'+n);files.push({name:'office-'+c.runId+'-'+n,sha256:hash(b),size:b.length});}
  ready={version:1,commandSha256:expected,directory:path.basename(attempt),files};await fs.writeFile(readyPath,JSON.stringify(ready),{flag:'wx',mode:0o600});
 }

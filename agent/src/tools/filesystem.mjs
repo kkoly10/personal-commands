@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {SearchManager} from '../search-manager.mjs';
 import path from 'node:path';
 import {randomUUID,createHash} from 'node:crypto';
 import { assertAllowedPath, assertNoProtectedDescendants } from '../path-policy.mjs';
@@ -185,49 +186,8 @@ export function createFilesystemTools(config,{moveOptions,copyImpl=fs.cp,interna
     return { path: target, replacements: occurrences, bytes: Buffer.byteLength(updated) };
   }
 
-  async function search(args) {
-    const root = await assertAllowedPath(args.path, config, { mustExist: true });
-    const pattern = String(args.pattern ?? '');
-    if (!pattern) throw new AgentError('pattern is required.', 'INVALID_ARGUMENT');
-    const mode = args.mode === 'name' ? 'name' : 'content';
-    const maxResults = Math.max(1, Math.min(Number(args.maxResults) || 100, 1000));
-    const needle = args.caseSensitive ? pattern : pattern.toLowerCase();
-    const exts = Array.isArray(args.extensions) && args.extensions.length ? new Set(args.extensions.map((e) => e.startsWith('.') ? e.toLowerCase() : `.${e.toLowerCase()}`)) : null;
-    const queue = [root];
-    const results = [];
-    let filesScanned = 0;
-    const skipped={generated:0,protected:0,unreadable:0,oversized:0,binary:0,extension:0};
-    while (queue.length && filesScanned < config.searchMaxFiles && results.length < maxResults) {
-      const current = queue.shift();
-      const entries = await fs.readdir(current, { withFileTypes: true }).catch(() => {skipped.unreadable++;return [];});
-      for (const entry of entries) {
-        if (results.length >= maxResults || filesScanned >= config.searchMaxFiles) break;
-        if ((entry.name.startsWith('.') || ['node_modules', '.git', '.next', 'dist', 'build'].includes(entry.name)) && args.includeGenerated !== true){skipped.generated++;continue;}
-        const full = path.join(current, entry.name);
-        try { await assertAllowedPath(full, config, {mustExist:true}); } catch {skipped.protected++;continue;}
-        if (entry.isDirectory()) { queue.push(full); continue; }
-        if (!entry.isFile()) continue;
-        filesScanned++;
-        if (exts && !exts.has(path.extname(entry.name).toLowerCase())){skipped.extension++;continue;}
-        if (mode === 'name') {
-          const hay = args.caseSensitive ? entry.name : entry.name.toLowerCase();
-          if (hay.includes(needle)) results.push({ path: full, match: entry.name });
-          continue;
-        }
-        const st = await fs.stat(full).catch(() => null);
-        if (!st){skipped.unreadable++;continue;}if(st.size>config.searchMaxFileBytes){skipped.oversized++;continue;}
-        const content = await fs.readFile(full, 'utf8').catch(() => null);
-        if(content==null){skipped.unreadable++;continue;}if(content.includes('\u0000')){skipped.binary++;continue;}
-        const lines = content.split(/\r?\n/);
-        for (let i = 0; i < lines.length && results.length < maxResults; i++) {
-          const hay = args.caseSensitive ? lines[i] : lines[i].toLowerCase();
-          if (hay.includes(needle)) results.push({ path: full, line: i + 1, text: lines[i].slice(0, 500) });
-        }
-      }
-    }
-    const truncated=filesScanned>=config.searchMaxFiles||results.length>=maxResults;
-    return {root,mode,pattern,filesScanned,resultCount:results.length,truncated,skipped,scope:{textOnly:mode==='content',includeGenerated:args.includeGenerated===true,maximumFiles:config.searchMaxFiles,maximumFileBytes:config.searchMaxFileBytes},exhaustive:!truncated&&Object.values(skipped).every(n=>n===0),results};
-  }
+  const searches=new SearchManager(config);
+  const search=(args,context)=>searches.search(args,context);
 
 
   async function trash(args) {
@@ -238,5 +198,5 @@ export function createFilesystemTools(config,{moveOptions,copyImpl=fs.cp,interna
     return { path: target, movedToTrash: true };
   }
 
-  return { list, info, read, readMultiple, write, append, mkdir, move, copy, replaceExact, search, trash };
+  return { list, info, read, readMultiple, write, append, mkdir, move, copy, replaceExact, search, searches, trash };
 }
