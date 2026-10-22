@@ -13,11 +13,13 @@ def read(request):
     if hashlib.sha256(raw).hexdigest()!=request['sha256']: raise ValueError('DOCUMENT_SOURCE_CHANGED')
     offset=request.get('offset',0);length=request.get('length',100);kind=request['format']
     mode=request.get('ocr','auto');language=request.get('ocrLanguage','en-US')
+    if kind not in ('pdf','png','jpg','jpeg','tif','tiff') and request.get('ocrRotation',0):raise ValueError('DOCUMENT_OCR_ROTATION_FORMAT')
     def raster_page(index):
         if mode=='never':return dict(index=index,text='',extractionStatus='no_extractable_text',ocrPerformed=False,ocrComplete=False)
         try:
             from ocr import recognize,pdf_page
-            result=pdf_page(str(p),index,p.parent,language,request.get('ocrDpi',150)) if kind=='pdf' else recognize(p,p.parent,language)
+            rotation=request.get('pageRotations',{}).get(index,request.get('ocrRotation',0))
+            result=pdf_page(str(p),index,p.parent,language,request.get('ocrDpi',150),rotation) if kind=='pdf' else recognize(p,p.parent,language,index,rotation)
             return dict(index=index,**result)
         except Exception as e:
             if mode=='always':raise
@@ -25,9 +27,8 @@ def read(request):
     if kind in ('png','jpg','jpeg','tif','tiff'):
         from PIL import Image
         with Image.open(p) as im:count=getattr(im,'n_frames',1)
-        if count!=1:raise ValueError('DOCUMENT_OCR_MULTIFRAME_UNSUPPORTED')
-        pages=[raster_page(0)] if offset==0 else []
-        return dict(format=kind,totalPages=1,offset=offset,pages=pages,truncated=False,nextOffset=None,completeTextExtraction=offset==0 and bool(pages) and pages[0].get('ocrComplete',False))
+        pages=[raster_page(i) for i in range(offset,min(offset+length,count))]
+        return dict(format=kind,totalPages=count,offset=offset,pages=pages,truncated=offset+length<count,nextOffset=offset+length if offset+length<count else None,completeTextExtraction=offset==0 and len(pages)==count and all(page.get('ocrComplete',False) for page in pages))
     if kind=='docx':
         from docx import Document
         d=Document(p);items=[]

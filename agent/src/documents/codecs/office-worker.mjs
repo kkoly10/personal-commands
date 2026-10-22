@@ -24,7 +24,13 @@ if(!await fs.lstat(job).then(()=>true,e=>{if(e.code==='ENOENT')return false;thro
 }
 async function regular(p){const st=await fs.lstat(p);if(!st.isFile()||st.isSymbolicLink())throw Error('OFFICE_FILE_TYPE');return fs.readFile(p);}
 async function current(){for(const s of c.sources){const p=path.resolve(c.sourceRoot,s.fileId);if(path.relative(c.sourceRoot,p)!==s.fileId)throw Error('OFFICE_SOURCE_SCOPE');const st=await fs.lstat(p),b=await regular(p);if(!st.isFile()||b.length!==s.size||hash(b)!==s.sha256||Math.abs(st.mtimeMs-Date.parse(s.modifiedAt))>1.1)throw Error('SOURCE_CHANGED');}}
-function runPython(args){const r=spawnSync(options.python,isolatedPythonArguments(args),{encoding:'utf8',timeout:22000,maxBuffer:1024*1024,env:documentEnvironment()});if(r.status!==0)throw Error('OFFICE_CODEC_FAILED:'+JSON.stringify({status:r.status,error:r.error?.code,stderr:r.stderr?.slice(-1200),stdout:r.stdout?.slice(-1200)}));return r.stdout;}
+function runPython(args){const r=spawnSync(options.python,isolatedPythonArguments(args),{encoding:'utf8',timeout:c.spec.kind==='pdf_ocr'?120000:22000,maxBuffer:1024*1024,env:documentEnvironment()});if(r.status!==0){
+ if(c.spec.kind==='pdf_ocr'){
+  const code=String(r.stderr??'').split(/\r?\n/).map(line=>/^ValueError: (DOCUMENT_[A-Z_]+)$/.exec(line)?.[1]).filter(Boolean).at(-1);
+  if(code){console.log('PC_OFFICE_RESULT:'+JSON.stringify({error:{code}}));process.exit(1);}
+ }
+ throw Error('OFFICE_CODEC_FAILED:'+JSON.stringify({status:r.status,error:r.error?.code,stderr:r.stderr?.slice(-1200),stdout:r.stdout?.slice(-1200)}));
+ }return r.stdout;}
 async function absent(p){return !(await fs.lstat(p).catch(e=>{if(e.code==='ENOENT')return null;throw e;}));}
 async function publish(destination,bytes){
  // A temporary on the destination volume preserves no-clobber publication
@@ -50,13 +56,13 @@ else{
    await renderDocument(options,{input:attempt+'/workbook.xlsx',output:pivotDestination+'/workbook.xlsx',action:native?'create-pivots':'recalculate',pivots:native?s.pivots:undefined,attempt});await fs.rename(pivotDestination+'/workbook.xlsx',attempt+'/workbook.xlsx');runPython([codec,'finalize-pivots',file,expected,attempt]);
   }
  }
- if(s.kind!=='pdf_form'){
+ if(!['pdf_form','pdf_ocr'].includes(s.kind)){
   if(fault==='render-failure')throw Error('OFFICE_RENDER_FAILED');
   const input=attempt+'/'+(s.kind.startsWith('word')?'report.docx':s.kind==='workbook_refresh'?'pdf-input/workbook.xlsx':'workbook.xlsx');
   await renderDocument(options,{input,output:attempt+'/'+(s.kind.startsWith('word')?'report.pdf':'workbook.pdf'),action:'pdf',attempt});
  }
  runPython([codec,'validate',file,expected,attempt]);
- const names={workbook:['workbook.xlsx','workbook.pdf'],workbook_refresh:['workbook.xlsx','workbook.pdf'],word:['report.docx','report.pdf'],word_edit:['report.docx','report.pdf'],pdf_form:['form.pdf']}[s.kind],files=[];
+ const names={workbook:['workbook.xlsx','workbook.pdf'],workbook_refresh:['workbook.xlsx','workbook.pdf'],word:['report.docx','report.pdf'],word_edit:['report.docx','report.pdf'],pdf_form:['form.pdf'],pdf_ocr:['searchable.pdf','ocr.json']}[s.kind],files=[];
  for(const n of names){const b=await regular(attempt+'/'+n);files.push({name:'office-'+c.runId+'-'+n,sha256:hash(b),size:b.length});}
  ready={version:1,commandSha256:expected,directory:path.basename(attempt),files};await fs.writeFile(readyPath,JSON.stringify(ready),{flag:'wx',mode:0o600});
 }

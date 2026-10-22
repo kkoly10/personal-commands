@@ -182,6 +182,9 @@ def validate(c,root):
         require(not list(d.styles['Title'].element.iter(qn('w:pBdr'))) and not list(d.paragraphs[0]._p.iter(qn('w:pBdr'))),'WORD_TITLE_BORDER')
         require([p.text for p in d.paragraphs]==expected,'DOCX_TEXT_CHANGED')
         require([[[cell.text for cell in row.cells] for row in t.rows] for t in d.tables]==([s['table']] if s.get('table') else []),'DOCX_TABLE_CHANGED')
+    elif s['kind']=='pdf_ocr':
+        from pdf_ocr import verify
+        verify(c,root);return
     else:verify_form(root/'form.pdf',s,form_source(c));return
     with pdfplumber.open(io.BytesIO(regular(root/('workbook.pdf' if s['kind'].startswith('workbook') else 'report.pdf')))) as pdf:
         require(len(pdf.pages)>0,'PDF_EMPTY')
@@ -214,7 +217,7 @@ def validate(c,root):
 
 def observe(c):
     out=Path(c['outputRoot']);target=Path(c['path']);require(out.resolve()==out and target.parent==out and target.name=='office-'+c['runId']+'.json','OFFICE_TARGET_SCOPE')
-    names={'workbook':['workbook.xlsx','workbook.pdf'],'workbook_refresh':['workbook.xlsx','workbook.pdf'],'word':['report.docx','report.pdf'],'word_edit':['report.docx','report.pdf'],'pdf_form':['form.pdf']}[c['spec']['kind']]
+    names={'workbook':['workbook.xlsx','workbook.pdf'],'workbook_refresh':['workbook.xlsx','workbook.pdf'],'word':['report.docx','report.pdf'],'word_edit':['report.docx','report.pdf'],'pdf_form':['form.pdf'],'pdf_ocr':['searchable.pdf','ocr.json']}[c['spec']['kind']]
     try:
         if not target.exists():
             existing=[out/('office-'+c['runId']+'-'+n) for n in names if (out/('office-'+c['runId']+'-'+n)).exists()]
@@ -247,6 +250,9 @@ if __name__=='__main__':
     elif mode=='validate-refresh':xlsx_refresh.validate(c,root)
     elif mode=='refresh-render':xlsx_refresh.render_copy(c,root)
     elif mode=='pdf_form':make_form(c,root)
+    elif mode=='pdf_ocr':
+        from pdf_ocr import create
+        create(c,root)
     elif mode=='prepare-xlsx':prepare_xlsx(c,root)
     elif mode=='create-pivots':
         from pivot_create import create
