@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-22",
+  "scope": "Three bounded private-device feature profiles; no global rival parity claim",
+  "base": "e754bd04d48b5e0cc5015303f729a81562ffafc6",
+  "sourceCommit": "fdb9aec685d867b9a75b579571ba0bda71c440dd",
+  "branch": "research/commercial-foundation-20261019",
+  "mainUnchanged": "4686b38ef5df81acb02b63cfb51085fa0567be91",
+  "installed": {
+    "mac": {
+      "sourceCommit": "fdb9aec685d867b9a75b579571ba0bda71c440dd",
+      "immutableRelease": true,
+      "treeDigest": "42db3863c164e6033e48812f4a1194d8129b149a34f75db912d5d404221cf09a",
+      "mode": "full",
+      "ownerTrustActive": true,
+      "ownerStop": false,
+      "cloudVerified": true,
+      "publisherAuthenticated": false,
+      "genericRuntimeProvenance": "unrecorded; separate release inventory and rollout verified"
+    },
+    "windows": {
+      "sourceCommit": "fdb9aec685d867b9a75b579571ba0bda71c440dd",
+      "composition": "source-overlay-with-preserved-native",
+      "nativeFileCount": 23,
+      "sourceVerified": true,
+      "nativeVerified": true,
+      "mode": "full",
+      "ownerStop": false,
+      "publisherAuthenticated": false
+    }
+  },
+  "tests": {
+    "mac": {
+      "source": "fdb9aec685d867b9a75b579571ba0bda71c440dd",
+      "total": 790,
+      "pass": 772,
+      "fail": 0,
+      "skip": 18
+    },
+    "windowsFocused": {
+      "source": "fdb9aec685d867b9a75b579571ba0bda71c440dd",
+      "total": 42,
+      "pass": 42,
+      "fail": 0,
+      "skip": 0
+    },
+    "windowsHistoricalBroad": {
+      "source": "4cb9ff1557c6c1d89664c9306e1fde92cf0c80c3",
+      "total": 783,
+      "pass": 714,
+      "fail": 0,
+      "skip": 69
+    },
+    "cloud": {
+      "total": 72,
+      "pass": 63,
+      "fail": 0,
+      "skip": 9
+    },
+    "javascriptModules": 342,
+    "nativeCompilationNewlyRun": false,
+    "nativeSourceChanged": false
+  },
+  "liveOutcomes": {
+    "regexContextAndCancellation": {
+      "mac": true,
+      "windows": true,
+      "atomicTreeSnapshot": false
+    },
+    "actualHostPromptInputExit": {
+      "mac": true,
+      "windows": true,
+      "pty": false,
+      "osWaitProof": false
+    },
+    "editableWorkbook": {
+      "mac": {
+        "product": 91,
+        "sum": 20
+      },
+      "windows": {
+        "product": 187,
+        "sum": 28
+      },
+      "literalFormulaString": true,
+      "booleanTypePreserved": true,
+      "defaultFourColumnRead": true
+    },
+    "wordStructuralPatch": {
+      "mac": true,
+      "windows": true,
+      "unrelatedPackagePartsPreserved": true
+    },
+    "pdfPageComposition": {
+      "mac": true,
+      "windows": true,
+      "sourceVectorPixelsVerified": true
+    },
+    "originalSourcesUnchanged": true,
+    "utf16WindowsLogReadFixed": true,
+    "undeliverableExecutedResultReceipt": {
+      "actualWindows": true,
+      "state": "completed",
+      "effectOutcome": "executed_result_unavailable",
+      "retrySafe": false,
+      "receiptOnlyReconciliation": true
+    }
+  },
+  "cloudPublication": {
+    "deployment": "dpl_AwQVMf6m3vYs84QXa1KQrg8f5S8g",
+    "catalogSource": "675156987b2761e241f85d87b29c629410d087fc",
+    "mcpTools": 142,
+    "finalPinnedSdkWireMismatches": 0,
+    "unchangedSdkNormalizations": 6,
+    "promotionBeforeFullNormalizationCheckRecorded": true
+  },
+  "pluginPackage": "1.0.7 unchanged",
+  "evidenceRoot": "~/Documents/PC-Capability-Gaps-20261022",
+  "windowsEvidenceRoot": "C:/Users/Komlan/PersonalCommands/qa/capability-gaps-20261022-7e398b",
+  "files": {
+    "macTests": "mac-final-all-complete.tap",
+    "cloudTests": "cloud-final-complete.tap",
+    "macOutcomes": "live-mac-FINAL.json",
+    "windowsOutcomes": "live-windows-FINAL.json",
+    "connection": "connection-and-windows-FINAL.json",
+    "lastHealth": "final-live-health-check.json",
+    "sourceHashes": "final-source-hashes.json",
+    "diffAtRuntimeCheckpoint": "final-code.diff",
+    "cleanup": "cleanup-final.json",
+    "retainedManifest": "retained-evidence-manifest.json"
+  },
+  "observerCorrections": [
+    "Rotated raster glyphs are not a pixel oracle for rotated vector rendering; frozen source-vector controls matched exactly with no threshold relaxation.",
+    "Python observer evidence uses ASCII-safe JSON to avoid Windows console decoding loss.",
+    "processSessions counts retained exited sessions; actual status readback established zero running jobs."
+  ],
+  "preservation": {
+    "researchWorktree": "9cb27c65fbee79b90d384b6c1e13b4f802befa18 clean",
+    "allFiftyRequestMap": "unchanged",
+    "ownerControls": "unchanged",
+    "permissions": "unchanged",
+    "businessData": "not modified",
+    "externalMessages": 0
+  },
+  "limits": [
+    "Bounded custom edit profiles; arbitrary Office object editing remains unqualified.",
+    "Mac uses LibreOffice; native Microsoft Office on Mac is not qualified.",
+    "Static PDF display conventions can differ by backend, including false as 0 versus FALSE.",
+    "No full-screen PTY, guaranteed OS wait detection or restart-resumable atomic-tree search.",
+    "Physical G2 reboot/cellular, long reliability benchmark, public signed clean-machine installer and live rival parity remain open.",
+    "Private plugin branding/package and public installation archives were not updated by this runtime slice."
+  ],
+  "cleanup": {
+    "identifiedOwnedFixtureRoots": 129,
+    "remainingOwnedFixtureRoots": 0,
+    "processes": {
+      "mac": {
+        "retained": 6,
+        "running": 0
+      },
+      "windows": {
+        "retained": 23,
+        "running": 0
+      }
+    },
+    "windowsUpdateJobsAbsent": true,
+    "originalWindowsDeviceTask": "Running",
+    "retainedEvidenceFiles": 12006,
+    "rollbackAndOriginalRedEvidence": "retained intentionally"
+  },
+  "retainedManifestSha256": "4e7ce5273323ebefb9589b8f670a0f9fda7d159a193b00937c109135bf1a1ffd"
+}

@@ -7,6 +7,12 @@ import {publicOutput} from '../output-boundary.mjs';
 
 export function cloudResult(result){
  const raw=JSON.stringify(result);
+ // PostgreSQL JSONB cannot represent NUL or unpaired surrogate code units.
+ // Preserve the execution/delivery distinction: upload a bounded explicit
+ // failure instead of timing out, corrupting text or replaying the operation.
+ const invalid=text=>text.includes('\0')||/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(text);
+ let unsupported=false;JSON.parse(raw,(key,value)=>{if(invalid(key)||typeof value==='string'&&invalid(value))unsupported=true;return value;});
+ if(unsupported)return {error:{code:'DEVICE_RESULT_ENCODING_UNSUPPORTED',message:'The operation executed, but its result contains text that the cloud receipt store cannot represent.'},effectOutcome:'executed_result_unavailable',retrySafe:false,resultSha256:createHash('sha256').update(raw).digest('hex'),...(typeof result?.sessionId==='string'&&result.sessionId.length<=256&&!invalid(result.sessionId)?{sessionId:result.sessionId,recoveryTool:'process.read'}:{}),...(/^[a-f0-9]{64}$/.test(result?.sourceSha256??'')?{sourceSha256:result.sourceSha256}:{}),instruction:'Inspect the existing target/session with an appropriate encoding. Use filesystem.read encoding=base64 for binary files. Do not rerun an effect to recover its result.'};
  if(Buffer.byteLength(raw)<=2*1024*1024-4096)return result;
  return {error:{code:'DEVICE_OUTPUT_TOO_LARGE',message:'The operation returned more data than the cloud response budget. Inspect its existing target/session before another effect.'},effectOutcome:'completed_result_unavailable',retrySafe:false,resultSha256:createHash('sha256').update(raw).digest('hex'),...(typeof result?.sessionId==='string'?{sessionId:result.sessionId,recoveryTool:'process.read'}:{}),...(typeof result?.sourceSha256==='string'?{sourceSha256:result.sourceSha256}:{}),instruction:'Use smaller read-only pages. For a process, read its existing session; do not run its command again to recover output.'};
 }

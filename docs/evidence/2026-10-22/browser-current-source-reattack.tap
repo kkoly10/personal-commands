@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: file text reads decode real BOM-marked UTF-16 LE/BE with Unicode, pagination and byte-bound hashes
+ok 1 - file text reads decode real BOM-marked UTF-16 LE/BE with Unicode, pagination and byte-bound hashes
+  ---
+  duration_ms: 27.4924
+  type: 'test'
+  ...
+# Subtest: binary NUL text returns an explicit encoding error and existing base64 reads preserve every byte
+ok 2 - binary NUL text returns an explicit encoding error and existing base64 reads preserve every byte
+  ---
+  duration_ms: 9.4353
+  type: 'test'
+  ...
+# Subtest: cloud results reject actual NUL and malformed surrogate values or keys, preserving valid emoji, literal escapes and safe recovery identity
+ok 3 - cloud results reject actual NUL and malformed surrogate values or keys, preserving valid emoji, literal escapes and safe recovery identity
+  ---
+  duration_ms: 1.0737
+  type: 'test'
+  ...
+# Subtest: a real executed process with an undeliverable NUL result receives an explicit receipt, never re-executes the effect
+ok 4 - a real executed process with an undeliverable NUL result receives an explicit receipt, never re-executes the effect
+  ---
+  duration_ms: 417.7903
+  type: 'test'
+  ...
+# Subtest: real registry credentials gate HTTP viewer frames, controls, input and revocation
+ok 5 - real registry credentials gate HTTP viewer frames, controls, input and revocation
+  ---
+  duration_ms: 1674.3982
+  type: 'test'
+  ...
+# Subtest: managed tools use authenticated runtime, per-effect privacy fences and real human routes
+ok 6 - managed tools use authenticated runtime, per-effect privacy fences and real human routes
+  ---
+  duration_ms: 1999.9949
+  type: 'test'
+  ...
+# Subtest: real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
+ok 7 - real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
+  ---
+  duration_ms: 1805.6376
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7283.4776

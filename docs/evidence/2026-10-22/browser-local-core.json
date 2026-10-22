@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-22T22:54:44.073Z",
+  "at": "2026-10-22T23:00:20.880Z",
   "scope": "SCOPE-033",
   "state": "WINDOWS_LOCAL_QUALIFIED_MAC_ACTIVATION_PENDING",
   "sourceBase": "ec91daaa59af1c8fe9a5a766bacdbcd275d22fee",
@@ -31,13 +31,25 @@
     "fullSuiteNote": "Complete suite followed by the seven browser tests after the narrowly scoped cached-open-state correction.",
     "nativeExecutors": "Existing installed bytes copied and preflight passed",
     "visibleWindowsVerified": true,
-    "realViewerVerified": true
+    "realViewerVerified": true,
+    "upstreamReattack": {
+      "file": "docs/evidence/2026-10-22/browser-current-source-reattack.tap",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "connectionChecks": {
+      "file": "docs/evidence/2026-10-22/browser-connection-current.tap",
+      "passed": 46,
+      "failed": 0,
+      "skipped": 0
+    }
   },
   "candidateSourceFiles": [
     {
       "path": "agent/protocol/browser-input.v2.schema.json",
-      "sha256": "67ac1b1f9f693d160c168b1395f240445f42788836e8b67863b5d0d1e22b704b",
-      "bytes": 3495
+      "sha256": "ece4e48444205fff62386c490298e0faa5f1108f94c4d2aa3bdfedf18e2816b6",
+      "bytes": 3494
     },
     {
       "path": "agent/scripts/browser-dev.mjs",
@@ -105,6 +117,11 @@
       "bytes": 13060
     },
     {
+      "path": "agent/src/devices/worker.mjs",
+      "sha256": "ea6a107d6bdd11fa84bfcaef56722ab4d3d30680c445d91ac125b2abac83b394",
+      "bytes": 6951
+    },
+    {
       "path": "agent/src/documents/codecs/flexible_edits.py",
       "sha256": "1569c52b387fda66c8cc98e88ea478bf3c650731423c78f0f561dabfa8f7e996",
       "bytes": 19243
@@ -138,6 +155,16 @@
       "path": "agent/src/runtime.mjs",
       "sha256": "1dfbdeb8aef94b38c38164e8a88f7579d78d8fc743c0a1820968525806824fe6",
       "bytes": 35668
+    },
+    {
+      "path": "agent/src/tools/filesystem.mjs",
+      "sha256": "4dbf5a43fb987cb645300d5564a990ae7ed1345eaa61a6cb6ebcda0002deb1fe",
+      "bytes": 17207
+    },
+    {
+      "path": "agent/tests/capability-text-encoding.test.mjs",
+      "sha256": "70f68bef44d07d77e8d29bae457f76b2128a94236ee4b1b6b412488c6ab590db",
+      "bytes": 4412
     },
     {
       "path": "agent/tests/documents-dimensions.test.mjs",
@@ -176,13 +203,14 @@
     },
     {
       "path": "shared/protocol/browser-input.v2.schema.json",
-      "sha256": "67ac1b1f9f693d160c168b1395f240445f42788836e8b67863b5d0d1e22b704b",
-      "bytes": 3495
+      "sha256": "ece4e48444205fff62386c490298e0faa5f1108f94c4d2aa3bdfedf18e2816b6",
+      "bytes": 3494
     }
   ],
   "protocolCopiesMatch": true,
   "toolCatalogSourceCount": 144,
   "actualHumanCredentialHttpPathTested": true,
   "liveUserCredentialsUsedInTests": false,
-  "modelCanClaimHuman": false
+  "modelCanClaimHuman": false,
+  "preservedUpstreamSource": "99aa347d879b2d48a640c5d24c9c1418fb853e00"
 }
