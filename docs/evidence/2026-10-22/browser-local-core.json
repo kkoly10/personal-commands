@@ -1,10 +1,10 @@
 {
-  "at": "2026-10-22T23:43:19.287Z",
+  "at": "2026-10-22T23:59:41.583Z",
   "scope": "SCOPE-033",
-  "state": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+  "state": "LOCAL_CORE_INSTALLED_SHUTDOWN_CORRECTION_PENDING",
   "sourceBase": "ec91daaa59af1c8fe9a5a766bacdbcd275d22fee",
   "pendingMergeParent": "e6ec66ee6b47c4e5a60fb49f0227df774042ff22",
-  "installedWindows": false,
+  "installedWindows": true,
   "installedMac": true,
   "actualChatHostQualified": false,
   "digitalOceanAccountExists": false,
@@ -83,8 +83,8 @@
     },
     {
       "path": "agent/src/browser/chromium.mjs",
-      "sha256": "5bae6215aefdcfa1e9283bfa6eb9ad686107c4748fdce33f1e1f36c4bfadb23c",
-      "bytes": 5488
+      "sha256": "1f0fb7d794c399415589e422b5958a155b69749102ca5e4333cc21f56165a03c",
+      "bytes": 5716
     },
     {
       "path": "agent/src/browser/dev-server.mjs",
@@ -208,8 +208,8 @@
     },
     {
       "path": "agent/tests/managed-browser-recovery.test.mjs",
-      "sha256": "3bb9c0469861a43ea4f65596d9e3a524d71acf10fe4944c1fae2103faa994952",
-      "bytes": 7092
+      "sha256": "3258868f40c432368e0a9b49ca7a74ea3fb5d78c91575766090166fae5f06b1a",
+      "bytes": 7436
     },
     {
       "path": "agent/src/browser/artifacts.mjs",
@@ -272,8 +272,8 @@
     "noWebsiteOperationReplay": true,
     "cloudMigration": false
   },
-  "installedMacSource": "2e3ae279726dae2a50ff100a7972f577627ef9e6",
-  "finalArtifactCorrectionInstalled": false,
+  "installedMacSource": "3e4a79ef0cbf8aafbda0c9817da4c4f6b11340b3",
+  "finalArtifactCorrectionInstalled": true,
   "mac": {
     "qualifiedSource": "2e3ae279726dae2a50ff100a7972f577627ef9e6",
     "fullSuite": {
@@ -306,5 +306,7 @@
     "linuxQualified": false,
     "digitalOceanQualified": false,
     "interactiveChatQualified": false
-  }
+  },
+  "installedWindowsSource": "3e4a79ef0cbf8aafbda0c9817da4c4f6b11340b3",
+  "pendingShutdownCorrection": true
 }

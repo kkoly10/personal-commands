@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: F08: Private Human remains active after the viewer session expires
+ok 1 - F08: Private Human remains active after the viewer session expires
+  ---
+  duration_ms: 2.560458
+  type: 'test'
+  ...
+# Subtest: F09: result delivery rechecks local privacy even when work started earlier
+ok 2 - F09: result delivery rechecks local privacy even when work started earlier
+  ---
+  duration_ms: 33.875458
+  type: 'test'
+  ...
+# Subtest: F12: uncertain effect is not forgotten when ordinary replay cache expires
+ok 3 - F12: uncertain effect is not forgotten when ordinary replay cache expires
+  ---
+  duration_ms: 21.663417
+  type: 'test'
+  ...
+# Subtest: F13: corrupt journal fails closed rather than treating a send as new
+ok 4 - F13: corrupt journal fails closed rather than treating a send as new
+  ---
+  duration_ms: 16.114083
+  type: 'test'
+  ...
+# Subtest: AF02: direct runtime enforces the same schema as its MCP adapter
+ok 5 - AF02: direct runtime enforces the same schema as its MCP adapter
+  ---
+  duration_ms: 13.915083
+  type: 'test'
+  ...
+# Subtest: AF01: a second runtime cannot become authority for the same state directory
+ok 6 - AF01: a second runtime cannot become authority for the same state directory
+  ---
+  duration_ms: 20.49575
+  type: 'test'
+  ...
+# Subtest: F06: application focus cannot overlap foreground text entry
+ok 7 - F06: application focus cannot overlap foreground text entry
+  ---
+  duration_ms: 0.829041
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 239.93725

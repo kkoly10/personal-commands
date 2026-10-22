@@ -32,9 +32,11 @@ test('hard manager crash preserves the exact browser, unknown effects and human 
   let stderr='';child.stderr.on('data',b=>{stderr+=b.toString();});
   t.after(async()=>{
     if(child.exitCode===null&&child.signalCode===null){child.kill('SIGKILL');await once(child,'exit');}
-    await restarted?.shutdown();
-    if(record){const p=path.join(record.directory,'process.json');if(await fs.stat(p).catch(()=>null)){const remaining=await launchChromium({directory:record.directory,headless:true,resume:true});await remaining.close();}}
-    server.closeAllConnections();await new Promise(r=>server.close(r));await fs.rm(stateDir,{recursive:true,force:true});
+    let cleanupError;
+    try{await restarted?.shutdown();}catch(error){cleanupError=error;await restarted.authority?.release();for(const s of restarted.sessions.values())await s.browser?.detach();}
+    try{if(record){const p=path.join(record.directory,'process.json');if(await fs.stat(p).catch(()=>null)){const remaining=await launchChromium({directory:record.directory,headless:true,resume:true});await remaining.close();}}}
+    finally{server.closeAllConnections();await new Promise(r=>server.close(r));}
+    await fs.rm(stateDir,{recursive:true,force:true});if(cleanupError)throw cleanupError;
   });
   record=await new Promise((resolve,reject)=>{
     let text='';const timeout=setTimeout(()=>reject(Error('Owned child timed out: '+stderr)),20000);
@@ -63,6 +65,8 @@ test('hard manager crash preserves the exact browser, unknown effects and human 
   process.kill(s.browser.pid,'SIGKILL');for(let i=0;i<100&&s.state!=='disconnected';i++)await delay(25);
   const blank=await restarted.recover({...binding,operationId:'recover-browser-gone'},owner);
   assert.equal(blank.url,'about:blank');assert.equal(blank.recovery.needsNavigation,true);assert.equal(blank.recovery.navigationReplayed,false);assert.equal(visits,priorVisits);assert.equal(writes,1);
+  await s.connection.send('Browser.close').catch(()=>{});
+  for(let i=0;i<50&&s.state!=='disconnected';i++)await delay(25);
   await restarted.close(binding,owner);assert.equal((await restarted.status(binding,owner)).state,'closed');
 });
 

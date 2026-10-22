@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: hard manager crash preserves the exact browser, unknown effects and human ownership
+not ok 1 - hard manager crash preserves the exact browser, unknown effects and human ownership
+  ---
+  duration_ms: 2292.7741
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-browser-architecture\\agent\\tests\\managed-browser-recovery.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: 'BROWSER CONNECTION UNAVAILABLE.'
+  code: 'BROWSER_CONNECTION_UNAVAILABLE'
+  name: 'AgentError'
+  stack: |-
+    fail (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/src/platform/windows-browser.mjs:8:18)
+    BrowserConnection.send (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/src/platform/windows-browser.mjs:45:70)
+    verifyConnection (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/src/browser/chromium.mjs:30:33)
+    file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/src/browser/chromium.mjs:76:13
+    Object.close (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/src/browser/chromium.mjs:82:7)
+    BrowserSessions.close (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/src/browser/sessions.mjs:203:320)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/tests/managed-browser-recovery.test.mjs:68:3)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: a substituted browser record cannot close or adopt an unrelated owned test browser
+ok 2 - a substituted browser record cannot close or adopt an unrelated owned test browser
+  ---
+  duration_ms: 2237.6203
+  type: 'test'
+  ...
