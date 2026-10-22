@@ -525,6 +525,23 @@
       "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
       "acceptance": "Retain red cases; fix source; rerun full cross-platform and cloud checks; qualify actual installed owned outcomes, catalog propagation and rollback. Physical G2, vendor restrictions and all-fifty research coverage remain separate.",
       "evidence": "docs/evidence/2026-10-21/capability-repairs-installed.json"
+    },
+    {
+      "id": "SCOPE-030",
+      "title": "Mac Python and LibreOffice crash recurrence repair",
+      "origin": "Owner authorized the appropriate repair and serial adversarial protocol on 2026-10-22",
+      "reason": "Prevent known failing private-helper selections and inherited mixed Python runtimes; preserve Mac WIP and actual owner configuration.",
+      "workstreams": [
+        "PERSONAL-05",
+        "DIAG-01",
+        "QA-02",
+        "FS-8"
+      ],
+      "displaces": [],
+      "status": "SOURCE_REGRESSIONS_PASSED_MAC_ACCEPTANCE_PENDING",
+      "acceptance": "Original failing regression; canonical alias and foreign environment attacks; full Mac candidate suite; real Word/workbook/PDF readback; preserved instructions/configuration/native identity; compare crash inventory before and after.",
+      "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
+      "latestEvidence": "docs/evidence/2026-10-22/runtime-repair-source.json"
     }
   ]
 }

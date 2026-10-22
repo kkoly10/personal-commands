@@ -5,9 +5,10 @@ import {spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import os from 'node:os';
 import {calcRefresh} from './calc-refresh.mjs';
+import {documentEnvironment} from '../isolated-runtime.mjs';
 
 export async function renderDocument(options,{input,output,action,pivots,attempt}){
- let executable,args,env=process.env;
+ let executable,args,env=documentEnvironment();
  if(options.rendererKind==='microsoft'){
   if(process.platform!=='win32')throw Error('MICROSOFT_RENDERER_REQUIRES_WINDOWS');
   const request=path.join(attempt,'native-'+randomUUID()+'.json');
@@ -23,7 +24,7 @@ export async function renderDocument(options,{input,output,action,pivots,attempt
    const xml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
    const fontconf=path.join(attempt,'fonts.conf');
    await fs.writeFile(fontconf,'<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig>'+['/System/Library/Fonts','/System/Library/Fonts/Supplemental','/Library/Fonts',path.join(os.homedir(),'Library/Fonts')].map(p=>'<dir>'+xml(p)+'</dir>').join('')+'<cachedir>'+xml(path.join(attempt,'font-cache'))+'</cachedir></fontconfig>');
-   env={...process.env,FONTCONFIG_FILE:fontconf};
+   env={...env,FONTCONFIG_FILE:fontconf};
   }
  }
  const run=async(executable,args,{env,phase=action})=>{

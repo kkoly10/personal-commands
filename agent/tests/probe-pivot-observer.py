@@ -6,7 +6,7 @@ code=Path(__file__).parents[1]/'src/documents/codecs';sys.path.insert(0,str(code
 from xlsx_refresh import sheet_parts
 from openpyxl import load_workbook
 source,pdf,frozen,destination=map(Path,sys.argv[1:5]);destination.mkdir();c=json.loads(frozen.read_text());spec=c['spec']['pivots'][0];w=load_workbook(source,data_only=False);pivot=w[spec['target']['sheet']]._pivots[0];location=pivot.location;from openpyxl.utils.cell import range_boundaries,get_column_letter
-a,b,x,y=range_boundaries(location.ref);result_address=get_column_letter(a+location.firstDataCol)+str(b+location.firstDataRow);label_address=get_column_letter(a)+str(b+location.firstDataRow);header_address=get_column_letter(a+location.firstDataCol)+str(b+location.firstDataRow-1);w.close();N='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+a,b,x,y=range_boundaries(location.ref);has_aliases=range_boundaries(pivot.cache.cacheSource.worksheetSource.ref)[2]>range_boundaries(spec['source']['range'])[2];result_address=get_column_letter(a+location.firstDataCol)+str(b+location.firstDataRow);label_address=get_column_letter(a)+str(b+location.firstDataRow);header_address=get_column_letter(a+location.firstDataCol)+str(b+location.firstDataRow-1);w.close();N='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 z=zipfile.ZipFile(source);original={n:z.read(n) for n in z.namelist()};parts=sheet_parts(z);table_part=next(n for n in original if n.startswith('xl/pivotTables/') and n.endswith('.xml'));cache_part=next(n for n in original if n.startswith('xl/pivotCache/pivotCacheDefinition') and n.endswith('.xml'))
 def cell_patch(part,address,text,number=False):
  tree=E.fromstring(part);data=tree.find(N+'sheetData');row_number=range_boundaries(address+':'+address)[1];row=next((r for r in data if int(r.get('r'))==row_number),None)
@@ -30,7 +30,7 @@ cases.append(('missing_pivot',table_part,table_patch(lambda t:t.set('name','Unex
 if spec.get('filters'):cases.append(('changed_filter',table_part,table_patch(lambda t:[i.attrib.pop('h',None) for f in t.find(N+'pivotFields') for i in f.findall(N+'items/'+N+'item')])))
 cache=E.fromstring(original[cache_part]);cache.find(N+'cacheSource/'+N+'worksheetSource').set('sheet','Summary');cases.append(('wrong_cache_source',cache_part,E.tostring(cache)))
 cases.append(('changed_original_source',parts[spec['source']['sheet']],cell_patch(original[parts[spec['source']['sheet']]],'D2',777,True)))
-if len(spec['values'])>len(set(v['field'] for v in spec['values'])):
+if has_aliases:
  from openpyxl.utils.cell import range_boundaries
  source_right=range_boundaries(spec['source']['range'])[2]
  cases.append(('contradictory_alias_lineage',parts[spec['source']['sheet']],cell_patch(original[parts[spec['source']['sheet']]],get_column_letter(source_right+1)+'2',12345,True)))

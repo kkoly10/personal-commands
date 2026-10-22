@@ -22,6 +22,7 @@ Use this workflow when the user has connected Personal Commands. Discover the av
 - Prefer browser window/tab IDs from a recent observation. Include the expected URL when working from an earlier observation. Safari has a weaker window/index/URL identity, so do not imply stable tab IDs. URL readback does not prove page or application readiness.
 - `task.run` without completion checks proves only tool-step execution. Use read-only `completionChecks` to verify the requested final state; these predicates verify only what they declare. `task.status` is historical metadata, not a fresh inspection of current targets.
 - `documents.status` reports backend and feature profiles. A codec dependency or renderer file is not evidence of application licensing or full document fidelity. Unsupported pivots, OCR, PowerPoint and arbitrary document edits remain explicit where reported.
+- For document jobs, use `documents.*` with the configured independent Python environment and the supported headless renderer. Do not probe LibreOffice's private `LibreOfficePython` helpers as standalone interpreters or import its `uno`/`pyuno` into Homebrew/other Python: observed Mac launch-constraint failures and mixed-runtime crashes make those invalid fallback paths. The document adapters isolate Python and clear inherited Python/UNO/library variables; arbitrary shell probes do not receive that protection.
 
 ## Execute and verify
 
