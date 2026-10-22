@@ -1,0 +1,198 @@
+{
+  "at": "2026-10-22T21:22:05.614Z",
+  "source": "e754bd04d48b5e0cc5015303f729a81562ffafc6",
+  "originalWindowsPlan": "dca2fe9",
+  "sourceDirtyBeforeChanges": "",
+  "files": [
+    {
+      "path": "agent/src/devices/catalog.mjs",
+      "sha256": "662dd7652955230870110ba1212457e18f0016bf79286286622a8f0a29fb992e",
+      "bytes": 826
+    },
+    {
+      "path": "agent/src/devices/hub-server.mjs",
+      "sha256": "df6a7f4b915f2509f97657df9e93506cd6f5fc9758c003d5ff864464a57ddf5f",
+      "bytes": 2246
+    },
+    {
+      "path": "agent/src/devices/hub.mjs",
+      "sha256": "d5b3f918b477fbfc357514296194d2778697fbe39fb9a5dbe1e994c381b20a50",
+      "bytes": 6632
+    },
+    {
+      "path": "agent/src/devices/mcp.mjs",
+      "sha256": "3297f3505272abe0699436612a3f07394a87f4f39c1b11a6c5b5c2d497f77de4",
+      "bytes": 4838
+    },
+    {
+      "path": "agent/src/devices/runtime-worker.mjs",
+      "sha256": "073479d7fdcc811d4ec3f5d132552fdea45a1140c9fc08ed22e40852bd1b82ce",
+      "bytes": 3774
+    },
+    {
+      "path": "agent/src/devices/transport.mjs",
+      "sha256": "a79f38a2cd5ad52c138d80a40e0343ff28502cb470ee58e97ec6e965fbda9b3b",
+      "bytes": 2158
+    },
+    {
+      "path": "agent/src/devices/windows-cloud-runtime.mjs",
+      "sha256": "4f49a9c9673f836991ba426ccbbab7bda439709904a03012fdeef2c0b43e78d6",
+      "bytes": 2114
+    },
+    {
+      "path": "agent/src/devices/worker.mjs",
+      "sha256": "dcd0aaa31f362575bd0de4c37280842bac7a9daf7c9d7172c1e32f9abaa76be3",
+      "bytes": 5715
+    },
+    {
+      "path": "agent/src/platform/contracts.mjs",
+      "sha256": "da65cb00ba2c7de3433100c58923a65490e8fa93543ac15be92b56eed326cbef",
+      "bytes": 2852
+    },
+    {
+      "path": "agent/src/platform/shell-exec.mjs",
+      "sha256": "795f513b62f42808280b64e37d6ac30b7f5623f38c7088a77c3600d70ff68ccb",
+      "bytes": 1564
+    },
+    {
+      "path": "agent/src/platform/windows-browser.mjs",
+      "sha256": "bc367c7fac75c6ff0cfed9ce4b539126cee9b88abf8a292eddbe68a1e5788c2a",
+      "bytes": 16070
+    },
+    {
+      "path": "agent/src/platform/windows-extended.mjs",
+      "sha256": "6602724d36f0b80220d2fac96afde10e8ddf507bca1a05d9d3a627bfca3e21f4",
+      "bytes": 12559
+    },
+    {
+      "path": "agent/src/platform/windows-native-bundle.mjs",
+      "sha256": "e08682fdabed04fbcb1f52425422f24e29ffea88634f8093babb03a7b3f6a8b8",
+      "bytes": 780
+    },
+    {
+      "path": "agent/src/platform/windows-profile.mjs",
+      "sha256": "fc2b87488aeca257b3eeb4f307fe4c9f4041725c0c77214a01434cdf543a6df0",
+      "bytes": 685
+    },
+    {
+      "path": "agent/src/platform/windows.mjs",
+      "sha256": "c55013eae70405d6dbb6076c7e9f220d91ba9c4227060fc43fddb47cd12a8f3b",
+      "bytes": 7666
+    },
+    {
+      "path": "agent/src/remote/session-manager.mjs",
+      "sha256": "4ca4f1378df44213d566133dac285d43b607e287697fc4ec3f553d92bd12cbf6",
+      "bytes": 12729
+    },
+    {
+      "path": "agent/src/remote/session-protocol.mjs",
+      "sha256": "36de85a3ed789ffd936e8ffec3c0fda39beb09e6572040a4bd76eb661f84e6e0",
+      "bytes": 928
+    },
+    {
+      "path": "agent/src/tasks/task-journal.mjs",
+      "sha256": "e35b7ca3c315a7f10f0ec4dd21ba5a08045ae1a5d5491f6728e5ae4409add530",
+      "bytes": 3976
+    },
+    {
+      "path": "agent/src/tasks/task-schema.mjs",
+      "sha256": "8801f1c24b5921bffee18b877292790623278d0cb312055754d17c343f11c56c",
+      "bytes": 847
+    },
+    {
+      "path": "agent/src/coordination/resource-arbiter.mjs",
+      "sha256": "c6b4e290af10fa6eab9d42d5e859b07eb50a6ba87a9d9517d432d768558e0102",
+      "bytes": 12724
+    },
+    {
+      "path": "agent/apps/mcp-http/src/index.mjs",
+      "sha256": "68cb20be9f551c7f7190f560ce765d4a214b3f987861a551b1b630dc72b6a874",
+      "bytes": 1759
+    },
+    {
+      "path": "cloud/connection/src/bound-mcp.mjs",
+      "sha256": "8679224fc84a97d18bc2d0709650a43a830dbe411611f4d4bda2d145eb2449a5",
+      "bytes": 5040
+    },
+    {
+      "path": "cloud/connection/src/errors.mjs",
+      "sha256": "8c8d40681135ae667a29ab2bee701e978f28d503e961504a0795ca15ef12f16b",
+      "bytes": 1353
+    },
+    {
+      "path": "cloud/connection/src/mcp.mjs",
+      "sha256": "8917974068487408125e4513bd093f63c61df393f2c57167de6591025a54a28b",
+      "bytes": 11594
+    },
+    {
+      "path": "cloud/connection/src/store.mjs",
+      "sha256": "fe97ac08ca1148ff2aec9e1b45c7777f1c1efc1d90a08e91a81286149025cfe1",
+      "bytes": 5865
+    },
+    {
+      "path": "cloud/connection/api/index.mjs",
+      "sha256": "ad4b2450f8bef31aa962e091f92e0bc0a9c6f6c7dd114d0993a6906453c0f0bf",
+      "bytes": 6117
+    },
+    {
+      "path": "shared/protocol/input-events.schema.json",
+      "sha256": "29449362585ea1d0f22106e29787e3dfaa4777616aa95898ae2b5f4429c061ed",
+      "bytes": 3296
+    },
+    {
+      "path": "shared/protocol/session.schema.json",
+      "sha256": "40253c90363a8493ae366666da6422c98ebc88d2c34a830f041569e999230fd9",
+      "bytes": 1416
+    },
+    {
+      "path": "viewer/README.md",
+      "sha256": "871f5a97d927dbbdc2638eaa803df02aa377f74af33022b26d3dfe9ab6fb8f01",
+      "bytes": 2181
+    },
+    {
+      "path": "cloud/connection/vercel.json",
+      "sha256": "e481a56cc0e3e30e2e93c2918aed9eb0696eb7458065a026ff8e6a56ade185e9",
+      "bytes": 693
+    },
+    {
+      "path": "cloud/connection/schema.sql",
+      "sha256": "e9bd5b3ad8667c132f4617cad5bf80e56097dfb157e9e79a898e86d992cf1ed3",
+      "bytes": 10789
+    },
+    {
+      "path": "agent/src/mcp-server.mjs",
+      "sha256": "b5af08efbfd7c9499ad74b55b2c6478ff9ee095137a9197fb910ccb01a36d4de",
+      "bytes": 7841
+    },
+    {
+      "path": "agent/src/client-http.mjs",
+      "sha256": "3e6594236b0f0474e1f2d404646bd1f3471bb61a49b31d06d182c704115f65a1",
+      "bytes": 3836
+    },
+    {
+      "path": "agent/src/runtime.mjs",
+      "sha256": "ed0d16d0838f56b428f0e6cbe8cadda0bc9f33acaf03b60dea968b66b281a35a",
+      "bytes": 34067
+    },
+    {
+      "path": "agent/src/registry.mjs",
+      "sha256": "c59505e80769ac95b07220bcca0b8c949b4da5396dedf2f82e2a2d4392dd3383",
+      "bytes": 59270
+    },
+    {
+      "path": "agent/src/tools/browser.mjs",
+      "sha256": "2330b402b20a2d9530690e6f306fa88bf1b7012165da60b49a19153e0519de34",
+      "bytes": 14573
+    },
+    {
+      "path": "agent/src/capability-contracts.mjs",
+      "sha256": "bacfd214325ed26122160ed2a5b845221cde8b126f6a0e420bba53147bb30c1b",
+      "bytes": 6427
+    },
+    {
+      "path": "agent/src/config.mjs",
+      "sha256": "9b53fab55f2f94f7408d797ca82822e1a10c96ea7f90ef9de706fcce06b09882",
+      "bytes": 8933
+    }
+  ]
+}

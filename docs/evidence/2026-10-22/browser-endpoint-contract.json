@@ -1,0 +1,800 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-10-22",
+  "reviewedSource": "675156987b2761e241f85d87b29c629410d087fc",
+  "scope": "Recon and proposed browser interfaces; not installed feature claims",
+  "current": {
+    "origin": "https://personal-commands-connection.vercel.app",
+    "exactDeployedSource": "UNVERIFIED_CLI_DEPLOYMENT_WITHOUT_GIT_SHA",
+    "routes": [
+      {
+        "id": "C01",
+        "surface": "production-control",
+        "method": "ANY",
+        "path": "/health",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "public",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "pathname==='/health'",
+        "note": "Liveness only; source has no method guard."
+      },
+      {
+        "id": "C02",
+        "surface": "production-control",
+        "method": "GET",
+        "path": "/ready",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-owner",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "pathname==='/ready'",
+        "note": "Queries database listing; does not probe devices."
+      },
+      {
+        "id": "C03",
+        "surface": "production-control",
+        "method": "MCP_TRANSPORT",
+        "path": "/mcp",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-owner",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "pathname==='/mcp'",
+        "note": "Legacy default Mac tools; no browser UI resource."
+      },
+      {
+        "id": "C04",
+        "surface": "production-control",
+        "method": "MCP_TRANSPORT",
+        "path": "/mcp/hub",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-owner",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "pathname==='/mcp/hub'",
+        "note": "Explicit device hub tools."
+      },
+      {
+        "id": "C05",
+        "surface": "production-control",
+        "method": "MCP_TRANSPORT",
+        "path": "/mcp/device/{uuid}",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-owner",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "const bound=pathname.match",
+        "note": "Fixed device; optional tool presentation filter and validated rewrite capture."
+      },
+      {
+        "id": "C06",
+        "surface": "production-control",
+        "method": "POST",
+        "path": "/enroll",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-one-use-invitation",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "pathname==='/enroll'",
+        "note": ""
+      },
+      {
+        "id": "C07",
+        "surface": "production-control",
+        "method": "GET",
+        "path": "/devices/{uuid}/poll",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-device-bearer",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "action==='poll'",
+        "note": "Requires transport session query; long-poll bounded, no media."
+      },
+      {
+        "id": "C08",
+        "surface": "production-control",
+        "method": "POST",
+        "path": "/devices/{uuid}/result",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-device-bearer",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "action==='result'",
+        "note": ""
+      },
+      {
+        "id": "C09",
+        "surface": "production-control",
+        "method": "POST",
+        "path": "/devices/{uuid}/announce",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-device-bearer",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "action==='announce'",
+        "note": ""
+      },
+      {
+        "id": "C10",
+        "surface": "production-control",
+        "method": "POST",
+        "path": "/devices/{uuid}/heartbeat",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-device-bearer",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "action==='heartbeat'",
+        "note": ""
+      },
+      {
+        "id": "C11",
+        "surface": "production-control",
+        "method": "GET",
+        "path": "/admin/devices",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-owner",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "pathname==='/admin/devices'",
+        "note": ""
+      },
+      {
+        "id": "C12",
+        "surface": "production-control",
+        "method": "POST",
+        "path": "/admin/receipt",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-owner",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "pathname==='/admin/receipt'",
+        "note": ""
+      },
+      {
+        "id": "C13",
+        "surface": "production-control",
+        "method": "POST",
+        "path": "/admin/invite",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-owner",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "pathname==='/admin/invite'",
+        "note": ""
+      },
+      {
+        "id": "C14",
+        "surface": "production-control",
+        "method": "POST",
+        "path": "/admin/revoke",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-owner",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "pathname==='/admin/revoke'",
+        "note": ""
+      },
+      {
+        "id": "C15",
+        "surface": "production-control",
+        "method": "POST",
+        "path": "/admin/call",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-owner",
+        "source": "cloud/connection/api/index.mjs",
+        "anchor": "pathname==='/admin/call'",
+        "note": ""
+      },
+      {
+        "id": "D01",
+        "surface": "supabase-private-connection",
+        "method": "POST",
+        "path": "/rest/v1/rpc/pc_connection_dispatch",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-publishable-api-key-plus-dedicated-p_transport",
+        "source": "cloud/connection/src/store.mjs",
+        "anchor": "/rest/v1/rpc/pc_connection_dispatch",
+        "note": "Private schema, narrow dispatch; no rental business table authority."
+      },
+      {
+        "id": "L01",
+        "surface": "optional-Mac-CLI-loopback-HTTP",
+        "method": "GET",
+        "path": "/health",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-registered-client",
+        "source": "agent/src/client-http.mjs",
+        "anchor": "pathname==='/health'",
+        "note": "Implementation default 8790; installed Windows listener not established."
+      },
+      {
+        "id": "L02",
+        "surface": "optional-Mac-CLI-loopback-HTTP",
+        "method": "MCP_TRANSPORT",
+        "path": "/mcp",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-AI-client-human-credential-rejected",
+        "source": "agent/src/client-http.mjs",
+        "anchor": "pathname==='/mcp'",
+        "note": "Implementation default 8790; installed Windows listener not established."
+      },
+      {
+        "id": "L03",
+        "surface": "optional-Mac-CLI-loopback-HTTP",
+        "method": "GET",
+        "path": "/personal/status",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-human-client",
+        "source": "agent/src/client-http.mjs",
+        "anchor": "pathname==='/personal/status'",
+        "note": "Implementation default 8790; installed Windows listener not established."
+      },
+      {
+        "id": "L04",
+        "surface": "optional-Mac-CLI-loopback-HTTP",
+        "method": "POST",
+        "path": "/personal/workflow",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-human-client",
+        "source": "agent/src/client-http.mjs",
+        "anchor": "pathname==='/personal/workflow'",
+        "note": "Implementation default 8790; installed Windows listener not established."
+      },
+      {
+        "id": "L05",
+        "surface": "optional-Mac-CLI-loopback-HTTP",
+        "method": "POST",
+        "path": "/personal/routines",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-human-client",
+        "source": "agent/src/client-http.mjs",
+        "anchor": "pathname==='/personal/routines'",
+        "note": "Implementation default 8790; installed Windows listener not established."
+      },
+      {
+        "id": "L06",
+        "surface": "optional-Mac-CLI-loopback-HTTP",
+        "method": "GET",
+        "path": "/personal/download-status",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-human-client",
+        "source": "agent/src/client-http.mjs",
+        "anchor": "pathname==='/personal/download-status'",
+        "note": "Implementation default 8790; installed Windows listener not established."
+      },
+      {
+        "id": "L07",
+        "surface": "optional-Mac-CLI-loopback-HTTP",
+        "method": "POST",
+        "path": "/personal/privacy",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "existing-human-client",
+        "source": "agent/src/client-http.mjs",
+        "anchor": "pathname==='/personal/privacy'",
+        "note": "Implementation default 8790; installed Windows listener not established."
+      },
+      {
+        "id": "H01",
+        "surface": "older-Mac-hosted-HTTPS-hub",
+        "method": "GET",
+        "path": "/admin/devices",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "loopback-admin-no-browser-Origin",
+        "source": "agent/src/devices/hub-server.mjs",
+        "anchor": "url.pathname==='/admin/devices'",
+        "note": "Distinct predecessor transport; not independent production hub."
+      },
+      {
+        "id": "H02",
+        "surface": "older-Mac-hosted-HTTPS-hub",
+        "method": "POST",
+        "path": "/admin/invite",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "loopback-admin-no-browser-Origin",
+        "source": "agent/src/devices/hub-server.mjs",
+        "anchor": "url.pathname==='/admin/invite'",
+        "note": "Distinct predecessor transport; not independent production hub."
+      },
+      {
+        "id": "H03",
+        "surface": "older-Mac-hosted-HTTPS-hub",
+        "method": "POST",
+        "path": "/admin/revoke",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "loopback-admin-no-browser-Origin",
+        "source": "agent/src/devices/hub-server.mjs",
+        "anchor": "url.pathname==='/admin/revoke'",
+        "note": "Distinct predecessor transport; not independent production hub."
+      },
+      {
+        "id": "H04",
+        "surface": "older-Mac-hosted-HTTPS-hub",
+        "method": "POST",
+        "path": "/admin/call",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "loopback-admin-no-browser-Origin",
+        "source": "agent/src/devices/hub-server.mjs",
+        "anchor": "url.pathname==='/admin/call'",
+        "note": "Distinct predecessor transport; not independent production hub."
+      },
+      {
+        "id": "H05",
+        "surface": "older-Mac-hosted-HTTPS-hub",
+        "method": "POST",
+        "path": "/enroll",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "invitation-no-browser-Origin",
+        "source": "agent/src/devices/hub-server.mjs",
+        "anchor": "url.pathname==='/enroll'",
+        "note": "Distinct predecessor transport; not independent production hub."
+      },
+      {
+        "id": "H06",
+        "surface": "older-Mac-hosted-HTTPS-hub",
+        "method": "GET",
+        "path": "/devices/{id}/poll",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "device-token-no-browser-Origin",
+        "source": "agent/src/devices/hub-server.mjs",
+        "anchor": "action==='poll'",
+        "note": "Distinct predecessor transport; not independent production hub."
+      },
+      {
+        "id": "H07",
+        "surface": "older-Mac-hosted-HTTPS-hub",
+        "method": "POST",
+        "path": "/devices/{id}/result",
+        "status": "SOURCE_IMPLEMENTED",
+        "deployedRouteIndependentlyQualified": false,
+        "auth": "device-token-no-browser-Origin",
+        "source": "agent/src/devices/hub-server.mjs",
+        "anchor": "action==='result'",
+        "note": "Distinct predecessor transport; not independent production hub."
+      }
+    ],
+    "rewrites": {
+      "source": "cloud/connection/vercel.json",
+      "browserRewriteCurrentlyPresent": false,
+      "mcpWildcardDoesNotImplementUnknownHandlers": true
+    },
+    "localHttp": {
+      "source": "agent/src/config.mjs",
+      "sourceAnchor": "mcpPort: clampInt(process.env.MCP_PORT, 1, 65535, 8790)",
+      "defaultPort": 8790,
+      "macCliImplementation": true,
+      "windowsInstalledListenerVerified": false
+    },
+    "internalCDP": {
+      "source": "agent/src/platform/windows-browser.mjs",
+      "scope": "managed-browser loopback only",
+      "eventsSupported": false,
+      "publicToolNames": [
+        "browser.open_url",
+        "browser.front_url",
+        "browser.front_title",
+        "browser.list_tabs",
+        "browser.navigate",
+        "browser.switch_tab",
+        "browser.verification_status"
+      ]
+    },
+    "database": {
+      "privateSchema": "pc_connection",
+      "tables": [
+        "config",
+        "devices",
+        "invitations",
+        "requests"
+      ],
+      "browserSchemaPresent": false,
+      "metadataOnly": true
+    },
+    "probeEvidence": [
+      "docs/evidence/2026-10-22/browser-recon.json",
+      "docs/evidence/2026-10-22/browser-route-probe.json"
+    ]
+  },
+  "proposed": {
+    "implemented": false,
+    "routes": [
+      {
+        "id": "P01",
+        "method": "GET",
+        "path": "/browser/v1/executors",
+        "stage": "B0",
+        "auth": "existing-owner",
+        "outcome": "Logical executors and real readiness/capabilities.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P02",
+        "method": "GET",
+        "path": "/browser/v1/profiles",
+        "stage": "B0",
+        "auth": "existing-owner",
+        "outcome": "Prepared profile metadata.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P03",
+        "method": "POST",
+        "path": "/browser/v1/sessions",
+        "stage": "B0",
+        "auth": "existing-owner",
+        "outcome": "Stable operationId; async opening before worker cold start.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P04",
+        "method": "GET",
+        "path": "/browser/v1/sessions/{sessionId}",
+        "stage": "B0",
+        "auth": "existing-owner",
+        "outcome": "Durable session/run/generation and state.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P05",
+        "method": "POST",
+        "path": "/browser/v1/sessions/{sessionId}/observations",
+        "stage": "B0",
+        "auth": "existing-owner",
+        "outcome": "Read-only body; fresh bounded target observation.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P06",
+        "method": "POST",
+        "path": "/browser/v1/sessions/{sessionId}/operations",
+        "stage": "B0",
+        "auth": "existing-owner",
+        "outcome": "Typed action; logical operationId; outcome separate from delivery.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P07",
+        "method": "GET",
+        "path": "/browser/v1/sessions/{sessionId}/operations/{operationId}",
+        "stage": "B0",
+        "auth": "existing-owner",
+        "outcome": "Receipt/reconciliation; never executes again.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P08",
+        "method": "POST",
+        "path": "/browser/v1/sessions/{sessionId}/recover",
+        "stage": "B2",
+        "auth": "existing-owner",
+        "outcome": "Policy-bound generation compare-and-set; uncertain writes reconciled.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P09",
+        "method": "DELETE",
+        "path": "/browser/v1/sessions/{sessionId}",
+        "stage": "B0",
+        "auth": "existing-owner",
+        "outcome": "Idempotent close; no profile deletion.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P10",
+        "method": "GET",
+        "path": "/browser/v1/artifacts/{artifactId}",
+        "stage": "B0",
+        "auth": "existing-owner",
+        "outcome": "Bounded owner/run-bound metadata/chunks/digest.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P11",
+        "method": "POST",
+        "path": "/browser/v1/viewers",
+        "stage": "B1",
+        "auth": "existing-owner-or-paired-viewer",
+        "outcome": "Viewer proof in UI-only channel; actor not caller-assigned.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P12",
+        "method": "POST",
+        "path": "/browser/v1/viewers/{viewerId}/signal",
+        "stage": "B1",
+        "auth": "viewer-proof",
+        "outcome": "Bounded signaling; media separate.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P13",
+        "method": "POST",
+        "path": "/browser/v1/viewers/{viewerId}/input",
+        "stage": "B1",
+        "auth": "viewer-proof-plus-current-lease",
+        "outcome": "v2 target, coordinates, generation, sequence, deadline.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P14",
+        "method": "POST",
+        "path": "/browser/v1/viewers/{viewerId}/control",
+        "stage": "B1",
+        "auth": "viewer-proof-plus-current-lease",
+        "outcome": "Take control / Return to agent after quiescence.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P15",
+        "method": "POST",
+        "path": "/browser/v1/workers/register",
+        "stage": "B1",
+        "auth": "already-enrolled-worker",
+        "outcome": "One recorded provision intent, logical executor, concrete generation.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P16",
+        "method": "POST",
+        "path": "/browser/v1/workers/{workerId}/heartbeat",
+        "stage": "B1",
+        "auth": "existing-worker-proof",
+        "outcome": "Lease/progress; not website outcome.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P17",
+        "method": "GET",
+        "path": "/healthz",
+        "stage": "B0",
+        "auth": "worker-private",
+        "outcome": "Supervisor liveness.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "worker-private"
+      },
+      {
+        "id": "P18",
+        "method": "GET",
+        "path": "/readyz",
+        "stage": "B0",
+        "auth": "worker-private",
+        "outcome": "Browser/profile/capture/input readiness.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "worker-private"
+      },
+      {
+        "id": "P19",
+        "method": "WSS",
+        "path": "/browser/v1/media/{viewerId}",
+        "stage": "B1",
+        "auth": "viewer-proof-plus-generation",
+        "outcome": "Direct worker HTTPS-443 fallback; latest-frame buffers, no SQL media.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "browser-worker-media"
+      },
+      {
+        "id": "P20",
+        "method": "MCP_TRANSPORT",
+        "path": "/mcp/browser",
+        "stage": "B1",
+        "auth": "existing-owner",
+        "outcome": "Optional lean tools/resources registrar; currently absent.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      },
+      {
+        "id": "P21",
+        "method": "POST",
+        "path": "/browser/v1/internal/reconcile",
+        "stage": "B2",
+        "auth": "existing-operator-or-service-authority",
+        "outcome": "Bounded durable provision/provider lifecycle sweep independent of chat; scheduling cadence must be qualified.",
+        "status": "PROPOSED_NOT_IMPLEMENTED",
+        "implemented": false,
+        "surface": "cloud-browser-service"
+      }
+    ],
+    "provider": [
+      {
+        "id": "DO01",
+        "method": "GET",
+        "path": "/v2/droplets",
+        "purpose": "Find recorded intents/resources; reconcile uncertain create.",
+        "status": "EXTERNAL_API_PROPOSED_INTEGRATION",
+        "localIntegrationImplemented": false,
+        "source": "https://github.com/digitalocean/openapi",
+        "auth": "provider-token-stays-in-lifecycle-adapter"
+      },
+      {
+        "id": "DO02",
+        "method": "POST",
+        "path": "/v2/droplets",
+        "purpose": "Create one tagged development worker; persist intent before call.",
+        "status": "EXTERNAL_API_PROPOSED_INTEGRATION",
+        "localIntegrationImplemented": false,
+        "source": "https://github.com/digitalocean/openapi",
+        "auth": "provider-token-stays-in-lifecycle-adapter"
+      },
+      {
+        "id": "DO03",
+        "method": "GET",
+        "path": "/v2/droplets/{id}",
+        "purpose": "Confirm concrete resource and status.",
+        "status": "EXTERNAL_API_PROPOSED_INTEGRATION",
+        "localIntegrationImplemented": false,
+        "source": "https://github.com/digitalocean/openapi",
+        "auth": "provider-token-stays-in-lifecycle-adapter"
+      },
+      {
+        "id": "DO04",
+        "method": "DELETE",
+        "path": "/v2/droplets/{id}",
+        "purpose": "After quiescence and durable profile verification; reconcile ACK loss.",
+        "status": "EXTERNAL_API_PROPOSED_INTEGRATION",
+        "localIntegrationImplemented": false,
+        "source": "https://github.com/digitalocean/openapi",
+        "auth": "provider-token-stays-in-lifecycle-adapter"
+      },
+      {
+        "id": "DO05",
+        "method": "GET",
+        "path": "/v2/actions/{id}",
+        "purpose": "Reconcile returned lifecycle action.",
+        "status": "EXTERNAL_API_PROPOSED_INTEGRATION",
+        "localIntegrationImplemented": false,
+        "source": "https://github.com/digitalocean/openapi",
+        "auth": "provider-token-stays-in-lifecycle-adapter"
+      },
+      {
+        "id": "DO06",
+        "method": "GET",
+        "path": "/v2/volumes",
+        "purpose": "Find the retained regional profile volume.",
+        "status": "EXTERNAL_API_PROPOSED_INTEGRATION",
+        "localIntegrationImplemented": false,
+        "source": "https://github.com/digitalocean/openapi",
+        "auth": "provider-token-stays-in-lifecycle-adapter"
+      },
+      {
+        "id": "DO07",
+        "method": "POST",
+        "path": "/v2/volumes",
+        "purpose": "Explicit retained storage creation only as needed.",
+        "status": "EXTERNAL_API_PROPOSED_INTEGRATION",
+        "localIntegrationImplemented": false,
+        "source": "https://github.com/digitalocean/openapi",
+        "auth": "provider-token-stays-in-lifecycle-adapter"
+      },
+      {
+        "id": "DO08",
+        "method": "POST",
+        "path": "/v2/volumes/{id}/actions",
+        "purpose": "Attach/detach per current provider API; save result ID.",
+        "status": "EXTERNAL_API_PROPOSED_INTEGRATION",
+        "localIntegrationImplemented": false,
+        "source": "https://github.com/digitalocean/openapi",
+        "auth": "provider-token-stays-in-lifecycle-adapter"
+      }
+    ],
+    "modelTools": [
+      "browser.executors",
+      "browser.profiles",
+      "browser.session.open",
+      "browser.session.status",
+      "browser.session.observe",
+      "browser.session.act",
+      "browser.session.recover",
+      "browser.session.close",
+      "browser.artifact.read"
+    ],
+    "uiOnlyTools": [
+      "browser.viewer.connect",
+      "browser.viewer.signal",
+      "browser.viewer.input",
+      "browser.viewer.control"
+    ],
+    "resource": {
+      "uri": "ui://personal-commands/browser/v1.html",
+      "mimeType": "text/html;profile=mcp-app",
+      "toolMetadataKey": "_meta.ui.resourceUri",
+      "registrars": [
+        "/mcp",
+        "/mcp/hub",
+        "/mcp/browser"
+      ],
+      "registeredNow": false
+    },
+    "privateSchema": "pc_browser_dev",
+    "inputProtocol": {
+      "existingVersion": 1,
+      "newBrowserVersion": 2,
+      "retainV1Compatibility": true,
+      "spaces": [
+        "page_viewport",
+        "virtual_display"
+      ],
+      "binding": [
+        "sessionId",
+        "runId",
+        "executionGeneration",
+        "pageId",
+        "documentGeneration",
+        "viewportGeneration",
+        "observationId",
+        "leaseEpoch",
+        "sequence",
+        "deadline"
+      ]
+    },
+    "media": {
+      "sqlQueueFrames": false,
+      "zeroCostLocalTestHost": true,
+      "firstRealChatMedia": "short-lived-DigitalOcean-worker",
+      "nekoCanWatch": true,
+      "nekoCanHost": false,
+      "continuousRecording": false
+    },
+    "lifecycle": {
+      "asyncColdStart": true,
+      "profileOneWriter": true,
+      "operationIdentitySeparateFromRequestUUID": true,
+      "unknownWebsiteWriteReplay": false,
+      "computeEnd": "destroy-confirmed-not-poweroff",
+      "resourceOrAccountProvisionedThisTurn": false,
+      "scheduledReconcilerQualified": false,
+      "initialCloudTests": "explicit-CLI-create-test-destroy-and-provider-inventory",
+      "hardSpendCapGuaranteed": false
+    }
+  }
+}

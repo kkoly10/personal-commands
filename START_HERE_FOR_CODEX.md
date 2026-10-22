@@ -14,6 +14,10 @@ Do not rebuild the project, discard WIP, install a prototype or resume an obsole
 
 Original installation steps remain in CODEX_IMPLEMENTATION_PROMPT.md as a reference, not authority to overwrite the running service. The [archived prior handoff](docs/roadmap-history/2026-10-15/START_HERE_FOR_CODEX.md) is retained for traceability.
 
+## Owner-selected browser track — October 22, 2026
+
+The owner selected local resources plus DigitalOcean and requested reconnaissance and architecture first. Read the [current browser architecture](docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md), [implementation contract](docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md) and [two serial review passes](docs/BROWSER-SERIAL-REVIEW-2026-10-22.md) before implementing SCOPE-032. The new browser, chat viewer and cloud worker are unbuilt; B0 starts with native local Chromium and an owned test host. Preserve existing installed tools, Full/privacy controls and prior work. The historical provider plans are retained unchanged and superseded explicitly by this decision. No other roadmap item is silently closed or displaced.
+
 ## Updated activation requirement
 
 Do not resume the complex Secure Enclave enrollment, Xcode certificates or privileged owner broker as a blocker. User chose a local Full Control/Restricted interface with explicit risk acknowledgement, persistent preference, and separate optional commercial containment. See [simple control](docs/SIMPLE-FULL-CONTROL-2026-10-16.md). Use current installed release and latest worktree evidence rather than historical planning pages.
