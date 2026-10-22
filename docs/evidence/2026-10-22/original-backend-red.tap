@@ -1,0 +1,36 @@
+✔ absent backend selection preserves optional document dependencies (9.556ms)
+✔ local backend paths survive versioned releases without changing control state (10.9804ms)
+✔ malformed, unknown, relative and injected backend selections fail locally without blocking core health (9.5689ms)
+﹣ backend selection rejects aliases rather than silently following mutable metadata (3.498ms) # File symlink creation requires a separate Windows privilege; malformed record controls still run.
+✖ LibreOffice private Python helpers are rejected before any dependency probe, including environment overrides (5.9449ms)
+﹣ an innocently named symlink cannot select the same unsupported LibreOffice helper (14.3181ms) # Windows symlink privilege unavailable; real alias coverage runs on Mac.
+✔ normal Homebrew framework Python and a separate virtual environment remain valid choices (1.9822ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 170.2772
+
+✖ failing tests:
+
+test at ..\..\..\AppData\Local\Temp\pc-original-runtime-red-5BF3n1\original.test.mjs:30:1
+✖ LibreOffice private Python helpers are rejected before any dependency probe, including environment overrides (5.9449ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'DOCUMENT_PYTHON_HELPER_UNSUPPORTED'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/AppData/Local/Temp/pc-original-runtime-red-5BF3n1/original.test.mjs:37:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'DOCUMENT_PYTHON_HELPER_UNSUPPORTED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

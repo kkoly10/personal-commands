@@ -8,6 +8,7 @@ import {authorize} from '../policy.mjs';
 import {AgentError} from '../errors.mjs';
 import {jsonStable} from '../utils.mjs';
 import {officeSpec} from './spec.mjs';
+import {assertDocumentPython,isolatedPythonArguments,documentEnvironmentOverrides} from './isolated-runtime.mjs';
 
 const fail=(code,message=code)=>{throw new AgentError(message,code);};
 // Existing utils.sha256 serializes nonstrings. Source/codec bindings require
@@ -31,8 +32,9 @@ export function createDocumentTools(config,manager,{workerFault='none'}={}){
  async function privateDir(dir){await fs.mkdir(dir,{recursive:true,mode:0o700});if((await fs.lstat(dir)).isSymbolicLink()||await fs.realpath(dir)!==dir)fail('DOCUMENT_STATE_SCOPE');}
  async function processResult(executable,args,context,{frame='PC_DOCUMENT_RESULT:',timeoutMs=60000,readOnly=false}={}){
   if(config.documentBackends?.configurationError)fail(config.documentBackends.configurationError);
+  if(executable===options.python){await assertDocumentPython(executable,{cwd:stateRoot});args=isolatedPythonArguments(args);}
   await authorize(context.effectiveConfig??config,{capability:'process',rawProcess:true,sideEffect:!readOnly,toolName:'process.exec'},{executable,args},context);
-  const r=await manager.exec({executable,args,cwd:stateRoot,env:{PYTHONDONTWRITEBYTECODE:'1'},timeoutMs,...context});
+  const r=await manager.exec({executable,args,cwd:stateRoot,env:documentEnvironmentOverrides(),timeoutMs,...context});
   const frames=r.lines.filter(x=>x.kind==='stdout'&&x.text.startsWith(frame)).map(x=>x.text.slice(frame.length));
   if(r.timedOut||r.signal||r.truncated||r.resourceLimitExceeded)fail('DOCUMENT_OUTCOME_UNCERTAIN','Inspect documents.verify before attempting a new effect.');
   let value;try{if(frames.length!==1)throw Error();value=JSON.parse(frames[0]);}catch{fail(r.exitCode===0?'DOCUMENT_RESULT_INVALID':'DOCUMENT_BACKEND_FAILED');}
