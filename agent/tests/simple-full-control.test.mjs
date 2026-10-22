@@ -134,10 +134,11 @@ test('revocation takes effect on the very next capability, before agent restart'
   const runtime=await new AgentRuntime(config).init();
   try {
     assert.equal((await runtime.call('system.health',{})).mode,'full');
+    assert.equal((await runtime.call('terminal.exec',{command:'pwd',cwd:os.homedir()})).exitCode,0);
     await userSelection(state,'restricted');
     assert.equal((await runtime.call('system.health',{})).mode,'developer');
     await assert.rejects(runtime.call('terminal.exec',{command:'pwd',cwd:state}),
-      e=>['FULL_MODE_REQUIRED','AUTHORIZATION_REQUIRED'].includes(e.code));
+      e=>['CAPABILITY_DISABLED','FULL_MODE_REQUIRED','AUTHORIZATION_REQUIRED'].includes(e.code));
   }finally{await runtime.close();}
 });
 

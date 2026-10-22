@@ -6,12 +6,12 @@ import {randomUUID} from 'node:crypto';
 import os from 'node:os';
 import {calcRefresh} from './calc-refresh.mjs';
 
-export async function renderDocument(options,{input,output,action,attempt}){
+export async function renderDocument(options,{input,output,action,pivots,attempt}){
  let executable,args,env=process.env;
  if(options.rendererKind==='microsoft'){
   if(process.platform!=='win32')throw Error('MICROSOFT_RENDERER_REQUIRES_WINDOWS');
   const request=path.join(attempt,'native-'+randomUUID()+'.json');
-  await fs.writeFile(request,JSON.stringify({input,output,action}),{flag:'wx'});
+  await fs.writeFile(request,JSON.stringify({input,output,action,...(pivots?{pivots}:{})}),{flag:'wx'});
   executable=path.join(process.env.SystemRoot??'C:\\Windows','System32/WindowsPowerShell/v1.0/powershell.exe');
   args=['-NoProfile','-STA','-NonInteractive','-ExecutionPolicy','Bypass','-File',fileURLToPath(new URL('./native-office.ps1',import.meta.url)),'-Request',request];
  }else{

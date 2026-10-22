@@ -2,8 +2,8 @@ import {spawn} from 'node:child_process';
 
 // Real newline-delimited MCP transport for owned integration fixtures. This is
 // a client only: expected file bytes and installed SHAs are checked by callers.
-export async function withStdioFixture(command,{cwd,env},fn){
- const child=spawn(command,['local'],{cwd,env,stdio:['pipe','pipe','pipe']});
+export async function withStdioFixture(command,{cwd,env,args=['local']},fn){
+ const child=spawn(command,args,{cwd,env,stdio:['pipe','pipe','pipe']});
  let next=0,buffer='',stderr='';const pending=new Map();
  child.stderr.on('data',data=>{stderr=(stderr+data.toString()).slice(-8000);});
  const rejectAll=error=>{for(const p of pending.values())p.reject(error);pending.clear();};

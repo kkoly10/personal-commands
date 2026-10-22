@@ -61,7 +61,7 @@ def guard_source(raw):
             for key in ['Ignorable','MustUnderstand']:
                 require(all(p=='xml' or p in node.nsmap for p in node.get(mc+key,'').split()),'OFFICE_NAMESPACE_BINDING')
     return z
-def validate_caches(file):
+def validate_caches(file,blank_formula_aliases=()):
     z=package(file.read_bytes());data=load_workbook(file,data_only=True,read_only=True)
     def rels(part):
         p=posixpath.dirname(part)+'/_rels/'+posixpath.basename(part)+'.rels'
@@ -88,9 +88,9 @@ def validate_caches(file):
                 from datetime import datetime
                 return datetime.fromisoformat(v)
             raise ValueError('XLSX_CACHE_TYPE_UNQUALIFIED')
-        for record,row in zip(records,expected):
+        for row_index,(record,row) in enumerate(zip(records,expected),bounds[1]+1):
             require(len(record)==len(row),'XLSX_CACHE_RECORD_WIDTH')
-            require(all(same(value(cell,i),v) for i,(cell,v) in enumerate(zip(record,row))),'XLSX_CACHE_SOURCE_VALUE')
+            require(all(same(value(cell,i),v) or v is None and value(cell,i)=='' and (source.get('sheet'),get_column_letter(bounds[0]+i)+str(row_index)) in blank_formula_aliases for i,(cell,v) in enumerate(zip(record,row))),'XLSX_CACHE_SOURCE_VALUE')
     data.close()
 def validate_pivot_totals(file):
     # Independently compare saved displayed grand totals to saved source cells.

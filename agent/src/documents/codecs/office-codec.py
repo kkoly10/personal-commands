@@ -8,6 +8,7 @@ import pdfplumber
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
 from openpyxl import load_workbook, Workbook
+from openpyxl.utils.cell import range_boundaries
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ContentStream, NameObject
 from office_preservation import make_word_edit,validate_word_edit
@@ -171,6 +172,8 @@ def validate(c,root):
                     require(actual.value==cell['formula'],'XLSX_FORMULA_CHANGED');require(cached.value is not None and cached.data_type!='e','XLSX_FORMULA_UNCALCULATED')
                 else:require(xlsx_refresh.same(actual.value,cell['value']) or (cell['value']=='' and actual.value is None),'XLSX_VALUE_CHANGED')
         w.close();v.close()
+        from pivot_verify import validate as validate_created_pivots
+        validate_created_pivots(c,root/'workbook.xlsx')
     elif s['kind']=='workbook_refresh':xlsx_refresh.validate(c,root)
     elif s['kind']=='word_edit':validate_word_edit(c,root)
     elif s['kind']=='word':
@@ -195,6 +198,19 @@ def validate(c,root):
             if s.get('pdfDecimals') is not None:
                 note='Displayed amounts use '+str(s['pdfDecimals'])+' decimal places. Full precision is retained in the editable workbook.'
                 require(''.join(note.split()) in ''.join(text.split()),'XLSX_REFRESH_PDF_NOTE_CLIPPED')
+        elif s['kind']=='workbook' and s.get('pivots'):
+            book=load_workbook(root/'workbook.xlsx',data_only=True)
+            try:
+                for wanted in s['pivots']:
+                    sheet=book[wanted['target']['sheet']];pivot=next(p for p in sheet._pivots if p.name==wanted['name'])
+                    a,b,x,y=range_boundaries(pivot.location.ref)
+                    # Include every nonblank native text header/label, including
+                    # generated grand-total captions outside the old preview.
+                    compact=''.join(text.split())
+                    for row in sheet.iter_rows(min_row=b,max_row=y,min_col=a,max_col=x):
+                        for cell in row:
+                            if isinstance(cell.value,str) and cell.value.strip():require(''.join(norm(cell.value).split()) in compact,'OFFICE_PIVOT_PDF_CONTENT_MISSING')
+            finally:book.close()
 
 def observe(c):
     out=Path(c['outputRoot']);target=Path(c['path']);require(out.resolve()==out and target.parent==out and target.name=='office-'+c['runId']+'.json','OFFICE_TARGET_SCOPE')
@@ -232,6 +248,15 @@ if __name__=='__main__':
     elif mode=='refresh-render':xlsx_refresh.render_copy(c,root)
     elif mode=='pdf_form':make_form(c,root)
     elif mode=='prepare-xlsx':prepare_xlsx(c,root)
+    elif mode=='create-pivots':
+        from pivot_create import create
+        create(c,root)
+    elif mode=='validate-pivot-input':
+        from pivot_create import create
+        create(c,root,commit=False,direct_fields=True)
+    elif mode=='finalize-pivots':
+        from pivot_layout import finalize
+        finalize(c,root)
     elif mode=='validate':validate(c,root)
     else:raise ValueError('OFFICE_CODEC_MODE')
     print(json.dumps({'version':1,'valid':True}))

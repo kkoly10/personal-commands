@@ -11,6 +11,7 @@ import {connectCompanion,readConnection,connectionStatus,createCloudCompanion,co
 import {verifyCompanion} from '../src/companion/package.mjs';
 import {installDevelopmentCompanion,rollbackDevelopmentCompanion,recoverDevelopmentInstallation,developmentInstallationStatus} from '../src/companion/install.mjs';
 import {expandHome} from '../src/utils.mjs';
+import {windowsProviders} from '../src/platform/windows.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const help=`Personal Commands companion (development distribution)
@@ -53,18 +54,18 @@ try{
   else if(action==='install-status')print(await developmentInstallationStatus({destination:args[0]}));
   else if(action==='rollback-local')print(await rollbackDevelopmentCompanion({destination:args[0]}));
   else if(action==='recover-install')print(await recoverDevelopmentInstallation({destination:args[0]}));
-  else if(action==='client-config')print({mcpServers:{'personal-commands':packaged?{command:path.join(root,'personal-commands'),args:['local']}:{command:process.execPath,args:[fileURLToPath(import.meta.url),'local']}}});
+  else if(action==='client-config')print({mcpServers:{'personal-commands':packaged?(process.platform==='win32'?{command:path.join(root,'runtime/node.exe'),args:[fileURLToPath(import.meta.url),'local']}:{command:path.join(root,'personal-commands'),args:['local']}):{command:process.execPath,args:[fileURLToPath(import.meta.url),'local']}}});
   else if(action==='doctor')print({package:verification,connection:await connectionStatus(dir),osPermissions:'not_probed',runtimeHealth:'not_probed',packageInstallsBackgroundService:false,existingBackgroundService:'not_probed'});
   else if(action==='status')print(await connectionStatus(dir));
   else{
    const config=await loadConfig();
    if(action==='local'){
-    const runtime=await new AgentRuntime(config).init();close=()=>runtime.close();serveStdio(()=>buildMcpServer(runtime));
+    const runtime=await new AgentRuntime(config,{capabilityProviders:config.platform==='win32'?windowsProviders(config):[]}).init();close=()=>runtime.close();serveStdio(()=>buildMcpServer(runtime));
     process.stdin.once('end',()=>{void close().finally(()=>process.exit(0));});
     for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{void close().finally(()=>process.exit(0));});
    }else{
     if(args[0]){
-     const descriptor=new AgentRuntime(config);
+     const descriptor=new AgentRuntime(config,{capabilityProviders:config.platform==='win32'?windowsProviders(config):[]});
      const paired=await connectCompanion({file:args[0],stateDir:dir,tools:companionTools(descriptor)});
      if(action==='connect'){print(paired);process.exitCode=0;}
     }

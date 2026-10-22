@@ -12,6 +12,22 @@ def read(request):
     p=Path(request['capturedPath']);raw=p.read_bytes()
     if hashlib.sha256(raw).hexdigest()!=request['sha256']: raise ValueError('DOCUMENT_SOURCE_CHANGED')
     offset=request.get('offset',0);length=request.get('length',100);kind=request['format']
+    mode=request.get('ocr','auto');language=request.get('ocrLanguage','en-US')
+    def raster_page(index):
+        if mode=='never':return dict(index=index,text='',extractionStatus='no_extractable_text',ocrPerformed=False,ocrComplete=False)
+        try:
+            from ocr import recognize,pdf_page
+            result=pdf_page(str(p),index,p.parent,language,request.get('ocrDpi',150)) if kind=='pdf' else recognize(p,p.parent,language)
+            return dict(index=index,**result)
+        except Exception as e:
+            if mode=='always':raise
+            return dict(index=index,text='',extractionStatus='ocr_failed',ocrPerformed=False,ocrComplete=False,error={'code':str(e) if str(e).startswith('DOCUMENT_') else 'DOCUMENT_OCR_FAILED'})
+    if kind in ('png','jpg','jpeg','tif','tiff'):
+        from PIL import Image
+        with Image.open(p) as im:count=getattr(im,'n_frames',1)
+        if count!=1:raise ValueError('DOCUMENT_OCR_MULTIFRAME_UNSUPPORTED')
+        pages=[raster_page(0)] if offset==0 else []
+        return dict(format=kind,totalPages=1,offset=offset,pages=pages,truncated=False,nextOffset=None,completeTextExtraction=offset==0 and bool(pages) and pages[0].get('ocrComplete',False))
     if kind=='docx':
         from docx import Document
         d=Document(p);items=[]
@@ -45,15 +61,42 @@ def read(request):
         finally: w.close();values.close()
     if kind=='pdf':
         from pypdf import PdfReader
+        from pypdf.generic import ContentStream
         from pdf_fields import field_tree,inherited
         r=PdfReader(p)
         if r.is_encrypted: raise ValueError('DOCUMENT_ENCRYPTED_UNSUPPORTED')
         fields,widgets=field_tree(r)
+        def raster_content(page):
+            # Inspect resource/operation metadata, never decode image pixels to
+            # discover an image. Native rendering retains the pixel budget.
+            pending=[page];seen=set()
+            while pending:
+                node=pending.pop();identity=id(node)
+                if identity in seen:continue
+                seen.add(identity)
+                if len(seen)>1024:raise ValueError('DOCUMENT_PDF_GRAPH_LIMIT')
+                stream=node.get_contents() if hasattr(node,'get_contents') else ContentStream(node,r)
+                if stream is not None and any(operator==b'INLINE IMAGE' for _,operator in stream.operations):return True
+                resources=node.get('/Resources',{}).get_object() if hasattr(node.get('/Resources',{}),'get_object') else node.get('/Resources',{})
+                objects=resources.get('/XObject',{})
+                if hasattr(objects,'get_object'):objects=objects.get_object()
+                for ref in objects.values():
+                    obj=ref.get_object()
+                    if obj.get('/Subtype')=='/Image':return True
+                    if obj.get('/Subtype')=='/Form':pending.append(obj)
+            return False
         pages=[]
         for i in range(offset,min(offset+length,len(r.pages))):
-            text=r.pages[i].extract_text() or ''
-            pages.append(dict(index=i,text=text,extractionStatus='text_extracted' if text.strip() else 'no_extractable_text',ocrPerformed=False))
-        return dict(format=kind,totalPages=len(r.pages),offset=offset,pages=pages,truncated=offset+length<len(r.pages),nextOffset=offset+length if offset+length<len(r.pages) else None,fields=[dict(name=n,type=str(inherited(f,'/FT','')),value=literal(inherited(f,'/V',None)),widgets=len(widgets[n]))for n,f in fields.items()])
+            text=r.pages[i].extract_text() or '';image=raster_content(r.pages[i])
+            if mode=='always' or mode=='auto' and (not text.strip() or image):
+                page=raster_page(i);page['imageContentPresent']=image
+                if text.strip():
+                    page['digitalText']=text;page['ocrText']=page['text'];page['text']=text.rstrip()+'\n'+page['text'];page['textMayContainDuplicateLines']=bool(page.get('ocrPerformed'))
+                    if page.get('ocrPerformed'):page['extractionStatus']='digital_and_ocr_text_extracted'
+                pages.append(page)
+            else:pages.append(dict(index=i,text=text,imageContentPresent=image,extractionStatus='digital_text_only_raster_unread' if image and text.strip() else 'text_extracted' if text.strip() else 'no_extractable_text',ocrPerformed=False))
+        complete=offset==0 and offset+length>=len(r.pages) and all(p['extractionStatus'] in ('text_extracted','digital_and_ocr_text_extracted','ocr_text_extracted','ocr_no_text') and (not p['ocrPerformed'] or p.get('ocrComplete',False)) for p in pages)
+        return dict(format=kind,totalPages=len(r.pages),offset=offset,pages=pages,truncated=offset+length<len(r.pages),nextOffset=offset+length if offset+length<len(r.pages) else None,completeTextExtraction=complete,fields=[dict(name=n,type=str(inherited(f,'/FT','')),value=literal(inherited(f,'/V',None)),widgets=len(widgets[n]))for n,f in fields.items()])
     raise ValueError('DOCUMENT_FORMAT_UNSUPPORTED')
 
 if __name__=='__main__':

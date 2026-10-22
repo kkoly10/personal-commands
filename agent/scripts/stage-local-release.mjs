@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {inventory,sha256,atomicPrivateWrite,verifyRelease,fail,currentManagedInstallRoot} from '../src/installation/release-kit.mjs';
 import {localControlBuildVerified} from '../src/authorization/local-control-build.mjs';
 import {assertNativeBuild} from '../src/native-build-state.mjs';
+import {verifyOcrBuild} from '../src/documents/ocr-build.mjs';
 import {isShippingSource} from '../src/installation/shipping-source.mjs';
 
 // Stage only. This command never stops the installed service or enables Full.
@@ -20,6 +21,7 @@ try {
   if(git(['status','--porcelain']))fail('SOURCE_CHECKPOINT_REQUIRED');
   const sourceCommit=git(['rev-parse','HEAD']);
   await assertNativeBuild(root);
+  await verifyOcrBuild(root);
   if(!await localControlBuildVerified(root))fail('LOCAL_CONTROL_BUILD_UNVERIFIED');
   const releaseRoot=path.join(base,'releases',sourceCommit);
   await fs.mkdir(path.dirname(releaseRoot),{recursive:true,mode:0o700});

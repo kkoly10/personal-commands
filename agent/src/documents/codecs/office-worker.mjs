@@ -43,6 +43,10 @@ else{
   const destination=attempt+'/recalculated';await fs.mkdir(destination);
   await renderDocument(options,{input:attempt+'/workbook.xlsx',output:destination+'/workbook.xlsx',action:'recalculate',attempt});
   await fs.rename(destination+'/workbook.xlsx',attempt+'/workbook.xlsx');if(s.kind==='workbook_refresh'){run(options.python,[codec,'validate-refresh',file,expected,attempt]);run(options.python,[codec,'refresh-render',file,expected,attempt]);}else run(options.python,[codec,'normalize-literals',file,expected,attempt]);
+  if(s.kind==='workbook'&&s.pivots?.length){
+   const native=options.rendererKind==='microsoft';run(options.python,[codec,native?'validate-pivot-input':'create-pivots',file,expected,attempt]);const pivotDestination=attempt+'/pv';await fs.mkdir(pivotDestination);
+   await renderDocument(options,{input:attempt+'/workbook.xlsx',output:pivotDestination+'/workbook.xlsx',action:native?'create-pivots':'recalculate',pivots:native?s.pivots:undefined,attempt});await fs.rename(pivotDestination+'/workbook.xlsx',attempt+'/workbook.xlsx');run(options.python,[codec,'finalize-pivots',file,expected,attempt]);
+  }
  }
  if(s.kind!=='pdf_form'){
   if(fault==='render-failure')throw Error('OFFICE_RENDER_FAILED');
