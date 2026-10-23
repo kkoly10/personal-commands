@@ -4,6 +4,73 @@ import Darwin
 import Security
 import CryptoKit
 
+// BEGIN LOCAL CONTROL CONNECTION
+// Pure connection parsing, also compiled by the disposable native regression.
+// Read the same installed .env as the service; never enroll/read a credential
+// until the destination has been checked as loopback.
+enum PersonalControlConnection {
+    enum ConnectionError: Error {case invalidConfiguration}
+    private final class NoRedirect: NSObject, URLSessionTaskDelegate {
+        func urlSession(_ session:URLSession,task:URLSessionTask,
+                        willPerformHTTPRedirection response:HTTPURLResponse,newRequest request:URLRequest,
+                        completionHandler:@escaping @Sendable (URLRequest?)->Void) {
+            // An authenticated human request must stay at the checked address.
+            completionHandler(nil)
+        }
+    }
+    static let session:URLSession = {
+        let configuration=URLSessionConfiguration.ephemeral
+        configuration.httpCookieStorage=nil
+        configuration.urlCredentialStorage=nil
+        return URLSession(configuration:configuration,delegate:NoRedirect(),delegateQueue:nil)
+    }()
+
+    static func settings(_ text:String) -> [String:String] {
+        var values=[String:String]()
+        for line in text.components(separatedBy:"\n") {
+            let trimmed=line.trimmingCharacters(in:.whitespacesAndNewlines)
+            guard !trimmed.hasPrefix("#"),let eq=trimmed.firstIndex(of:"=") else {continue}
+            let key=trimmed[..<eq].trimmingCharacters(in:.whitespacesAndNewlines)
+            guard !key.isEmpty,values[key]==nil else {continue}
+            var value=String(trimmed[trimmed.index(after:eq)...]).trimmingCharacters(in:.whitespacesAndNewlines)
+            if value.count>=2 && ((value.first=="\"" && value.last=="\"") || (value.first=="'" && value.last=="'")) {value=String(value.dropFirst().dropLast())}
+            values[key]=value
+        }
+        return values
+    }
+
+    static func port(_ raw:String?) -> Int {
+        // Match config.mjs clampInt: decimal parseInt prefix, fallback, clamp.
+        let value=(raw ?? "").trimmingCharacters(in:.whitespacesAndNewlines)
+        guard let range=value.range(of:"^[+-]?[0-9]+",options:.regularExpression),
+              let number=Double(value[range]),number.isFinite else {return 8790}
+        return Int(max(1,min(65535,number)))
+    }
+
+    static func routineURL(releaseRoot:URL,route:String,queryItems:[URLQueryItem]=[]) throws -> URL {
+        // A missing/unreadable installed config is not permission to contact
+        // a different agent at the default address.
+        let text=try String(contentsOf:releaseRoot.appendingPathComponent(".env"),encoding:.utf8)
+        return try routineURL(settings:settings(text),route:route,queryItems:queryItems)
+    }
+
+    static func routineURL(settings:[String:String],route:String,queryItems:[URLQueryItem]=[]) throws -> URL {
+        let host=settings["MCP_HOST"] ?? "127.0.0.1"
+        guard ["127.0.0.1","localhost","::1"].contains(host),!route.isEmpty,
+              route.unicodeScalars.allSatisfy({CharacterSet(charactersIn:"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-").contains($0)})
+        else {throw ConnectionError.invalidConfiguration}
+        var components=URLComponents()
+        components.scheme="http"
+        components.host=host=="::1" ? "[::1]" : host
+        components.port=port(settings["MCP_PORT"])
+        components.path="/personal/"+route
+        components.queryItems=queryItems.isEmpty ? nil : queryItems
+        guard let url=components.url else {throw ConnectionError.invalidConfiguration}
+        return url
+    }
+}
+// END LOCAL CONTROL CONNECTION
+
 // Local human-facing Trusted Host permission selector.
 // No LocalAuthentication, Secure Enclave, paid team,
 // provisioning profile, cloud enrollment or mandatory timeout.
@@ -209,19 +276,20 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         }
         return token
     }
-    private func routineRequest(_ route:String, payload:[String:Any]?=nil, completion:@escaping ([String:Any]?,String?)->Void) {
+    private func routineRequest(_ route:String, queryItems:[URLQueryItem]=[], payload:[String:Any]?=nil, completion:@escaping ([String:Any]?,String?)->Void) {
         guard isVerifiedRelease else {completion(nil,"Open the installed Control app.");return}
         do {
+            let url=try PersonalControlConnection.routineURL(releaseRoot:releaseRoot,route:route,queryItems:queryItems)
             let token=try routineCredential()
             // This is loopback only; the human credential is never sent through
             // the tunnel or given to an MCP session.
-            var request=URLRequest(url:URL(string:"http://127.0.0.1:8790/personal/"+route)!)
+            var request=URLRequest(url:url)
             request.setValue("Bearer "+token,forHTTPHeaderField:"Authorization")
             request.timeoutInterval=60
             if let payload=payload {request.httpMethod="POST";request.setValue("application/json",forHTTPHeaderField:"Content-Type");request.httpBody=try JSONSerialization.data(withJSONObject:payload)}
-            URLSession.shared.dataTask(with:request){data,response,error in
+            PersonalControlConnection.session.dataTask(with:request){data,response,error in
                 Task { @MainActor in
-                    guard error==nil,let data=data,let object=try? JSONSerialization.jsonObject(with:data) as? [String:Any] else {completion(nil,"Connection outcome unknown. Check the existing job or Mail before retrying.");return}
+                    guard error==nil,let http=response as? HTTPURLResponse,(200..<300).contains(http.statusCode),let data=data,let object=try? JSONSerialization.jsonObject(with:data) as? [String:Any] else {completion(nil,"Connection outcome unknown. Check the existing job or Mail before retrying.");return}
                     if let e=object["error"] as? [String:Any] {completion(nil,e["code"] as? String ?? "Routine failed");return}
                     completion(object,nil)
                 }
@@ -250,7 +318,7 @@ final class PersonalControlPanel: NSObject, NSApplicationDelegate {
         w.makeKeyAndOrderFront(nil);refreshRoutines()
     }
     @objc private func refreshRoutines(){
-        if let id=lastDownloadID {routineRequest("download-status?id="+id){[weak self] object,error in
+        if let id=lastDownloadID {routineRequest("download-status",queryItems:[URLQueryItem(name:"id",value:id)]){[weak self] object,error in
             self?.routineStatus?.stringValue=error ?? ("Download: "+(object?["status"] as? String ?? "unknown")+" — "+String(object?["bytesReceived"] as? Int ?? 0)+" bytes. Job: "+id)
         };return}
         routineRequest("status"){[weak self] object,error in

@@ -57,9 +57,9 @@ The following October 17 checkpoint is retained as historical evidence.
 
 The installed Mac agent is healthy, with Full Control and owner trust enabled,
 and no live emergency stop or abnormal hold. Executable source is
-`a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a`; the installed catalog contains 122
-tools. The development branch is `fix/operational-tool-hardening-20261016`.
-Following documentation commits record evidence without changing that release.
+`bbee8888cb43cb41eecf73aba9ecd12edd848e34`; the installed catalog contains 122
+tools. The maintenance branch is `fix/control-endpoint-and-portable-probe-20261017`.
+Post-install documentation commits record evidence without changing that release.
 
 The owner directed **“Just do ChatGPT.”** Real ChatGPT task replay, workflow
 download and saved-routine execution/removal passed. The former missing
@@ -87,6 +87,17 @@ fragments. FS-9's representative closure remains distinct from closing G2 or
 certifying general full-stack reliability.
 
 ## Latest completed verification
+
+- Both post-merge review findings repaired and installed: native configured
+  loopback connection and portable `dev.http_probe` availability.
+- **526 tests passed**, 208 modules checked, both native builds and 17 isolated
+  Stop/Resume checks passed; repeated from the clean release checkpoint.
+- Immutable staging, preflight and rollback-protected rollout verified.
+- Installed Control and Personal routines connection verified; Full Control
+  preference unchanged. Live MCP/HTTP/filesystem/terminal/Git/browser/screen
+  checks passed. See [review corrections](REVIEW-FIXES-2026-10-17.md).
+
+## Earlier roadmap acceptance
 
 - Clean candidate: **508 tests passed**, zero failed/cancelled/skipped.
 - 206 JavaScript modules and exact dependency pins checked.
@@ -123,8 +134,10 @@ session and installed 122-tool catalog. Not every advertised tool was retested.
 
 The unrelated untracked Mail evidence is preserved and excluded from commits.
 Private build logs, UI captures and test receipts remain in
-`~/Documents/PC-G4-Routines-QA-20261017`. No business deployment, production data
-change, paid resource or main merge was made in this continuation.
+`~/Documents/PC-G4-Routines-QA-20261017` and
+`~/Documents/PC-Review-Fixes-QA-20261018`. PR #2 was merged before this maintenance
+follow-up. No business deployment, production data change, paid resource or
+additional main merge was made in this continuation.
 
 ## Latest cleanup
 

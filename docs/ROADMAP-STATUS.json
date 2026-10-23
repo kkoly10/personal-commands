@@ -5047,5 +5047,13 @@
         "implementationOpen": true
       }
     ]
+  },
+  "reconciledControlConnectionCheckpoint20261017": {
+    "branch": "fix/control-endpoint-and-portable-probe-20261017",
+    "head": "ae7b3c9912ec1478604e308be23026bcacd082ae",
+    "historicalOnly": true,
+    "report": "docs/REVIEW-FIXES-2026-10-17.md",
+    "evidence": "docs/evidence/2026-10-17/review-fixes-installed.json",
+    "meaning": "Restore the independently reviewed native configured-loopback helper and its tests; retain newer platform capability declarations and CI coverage. No new native installation is performed by the web work."
   }
 }
