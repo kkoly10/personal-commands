@@ -1,0 +1,41 @@
+{
+  "at": "2026-10-23T20:17:51.989Z",
+  "pullRequest": "https://github.com/kkoly10/personal-commands/pull/9",
+  "state": "MERGED",
+  "base": "main",
+  "originalMain": "4686b38ef5df81acb02b63cfb51085fa0567be91",
+  "head": "2a904d7c074a8625a450b1071739e6f330a14c5b",
+  "mergeCommit": "a28e48575015a515519e1e8ad1a7c0a798210e25",
+  "mergedAt": "2026-10-23T20:13:35Z",
+  "mergedTreeMatchesVerifiedFeature": true,
+  "githubContentsReadback": {
+    "ref": "main",
+    "ui": {
+      "path": "cloud/connection/public/app/index.html",
+      "blob": "58ff7e0ba400f8fd4e013bd291d054ef569290e1"
+    },
+    "readme": {
+      "path": "README.md",
+      "blobAtMergeBeforeReceiptUpdate": "6ab7caaa3d07c746a4be6ff8e6ac282a9c1793c0"
+    }
+  },
+  "production": {
+    "deploymentId": "dpl_48y8mdTRbC45N7citRvYekgzaMT2",
+    "source": "a28e48575015a515519e1e8ad1a7c0a798210e25",
+    "state": "READY",
+    "trigger": "Existing Git integration after main merge",
+    "publicUrl": "https://personal-commands-connection.vercel.app/",
+    "workspaceUrl": "https://personal-commands-connection.vercel.app/app/",
+    "publicChecksPassed": 5,
+    "realDeviceJourneyChecksPassed": 12,
+    "reports": [
+      "production-public/public-acceptance.json",
+      "production-journey/journey.json"
+    ],
+    "localDriverSource": "2a904d7c074a8625a450b1071739e6f330a14c5b"
+  },
+  "localVerificationPolicy": "Applicable verification runs locally on Windows and Mac; GitHub-hosted CI is not a prerequisite.",
+  "nativeInstallChanged": false,
+  "fullNativeSuiteQualified": false,
+  "remainingNativeIssue": "See validation.json and UI-MERGE-2026-10-23.md for the retained intermittent legacy Edge ambiguity; no production target checks were weakened."
+}

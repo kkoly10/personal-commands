@@ -8,9 +8,9 @@ Personal Commands includes a responsive web app/PWA. Open the public page, then 
 
 ![Personal Commands web workspace with connected Mac and Windows computers](cloud/connection/public/media/workspace.jpg)
 
-- [View the verified website preview](https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app/)
-- [Open the workspace preview](https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app/app/)
-- [Watch the real product walkthrough](https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app/media/files-walkthrough.mp4)
+- [Open the website](https://personal-commands-connection.vercel.app/)
+- [Open the workspace](https://personal-commands-connection.vercel.app/app/)
+- [Watch the real product walkthrough](https://personal-commands-connection.vercel.app/media/files-walkthrough.mp4)
 - [UI source](cloud/connection/public/app/) · [Public page](cloud/connection/public/index.html) · [Setup and development](cloud/connection/README.md)
 
 The interface connects to the existing personal owner workspace. New-customer signup and a fresh Mac installer remain unfinished. The video uses real application captures, encoded on the Mac. Current implementation and acceptance: [usability report](docs/WEBAPP-USABILITY-2026-10-23.md).

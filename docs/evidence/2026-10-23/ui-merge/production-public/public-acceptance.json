@@ -1,0 +1,90 @@
+{
+  "at": "2026-10-23T20:14:57.585Z",
+  "origin": "https://personal-commands-connection.vercel.app",
+  "checks": [
+    {
+      "name": "explicit public promise, actual images and desktop layout",
+      "passed": true
+    },
+    {
+      "name": "actual MP4 and caption delivery, byte ranges and Mac-to-browser hash",
+      "passed": true
+    },
+    {
+      "name": "real Chromium MP4 decode, time advancement and seek near the end",
+      "passed": true
+    },
+    {
+      "name": "390 x 844 public page, actual video playback and no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "actual public Get started link opens the existing-workspace guide",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-public-desktop.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "6230bf4025ad9b982f0fe524394f93586479b3f2a77245948a99db29979bb381"
+    },
+    {
+      "file": "02-public-video-playing.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "bf3cf70fe98f8a785d383cf2d53f2a4362092077efdde56386c0a9fa724c41fb"
+    },
+    {
+      "file": "03-public-video-seek.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "0d3e0489ed6e461b0dc4ad159f3a54a0b601a0dea325701d22f9bfca9a243e98"
+    },
+    {
+      "file": "04-public-mobile.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "afc7feb48ceaa20b6ccb617b626b8499e92f1c0904e0f95bb32bacfa47fb3e1e"
+    },
+    {
+      "file": "05-public-mobile-showcase.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "0a5ec8824c611b00f6d52ff6f9d6a8e493e726e05315f957d7ca2248c9f11f50"
+    },
+    {
+      "file": "06-public-to-guide.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "bbe97d6b43dfb92b78dba6931527a47700e8b7c72e326da7d93aa04a90f90a0d"
+    }
+  ],
+  "cleanup": {
+    "ownedBrowserClosed": true,
+    "testProfileRemoved": true
+  },
+  "limits": [
+    "Chromium desktop/mobile viewport tests; not physical iPhone or Safari qualification."
+  ],
+  "playerSettings": {
+    "autoplay": false,
+    "controls": true,
+    "playsInline": true,
+    "preload": "none",
+    "caption": "https://personal-commands-connection.vercel.app/media/files-walkthrough.vtt",
+    "transcript": true
+  },
+  "media": {
+    "bytes": 535149,
+    "sha256": "4dd10a345cbfbc10354018b3aa7289a1b12671d82d4c300a1eadddec8a5b57f0",
+    "rangeStatus": 206
+  },
+  "playback": {
+    "duration": 14.8858,
+    "width": 1280,
+    "height": 800,
+    "readyState": 4
+  }
+}

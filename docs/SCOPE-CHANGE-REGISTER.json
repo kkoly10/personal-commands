@@ -737,10 +737,16 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SCOPED_LOCAL_UI_VERIFIED_MAIN_MERGE_PENDING_NATIVE_EDGE_LIMIT_RETAINED",
+      "status": "MERGED_MAIN_PRODUCTION_UI_VERIFIED_NATIVE_EDGE_LIMIT_RETAINED",
       "acceptance": "Preserve both source heads and evidence, resolve duplicate scope IDs, run appropriate local checks without GitHub CI, merge to default main and verify remote UI source and documentation.",
       "report": "docs/UI-MERGE-2026-10-23.md",
-      "evidence": "docs/evidence/2026-10-23/ui-merge/validation.json"
+      "evidence": "docs/evidence/2026-10-23/ui-merge/validation.json",
+      "mergeCommit": "a28e48575015a515519e1e8ad1a7c0a798210e25",
+      "mergedAt": "2026-10-23T20:13:35Z",
+      "publicationEvidence": "docs/evidence/2026-10-23/ui-merge/main-merge.json",
+      "productionUrl": "https://personal-commands-connection.vercel.app/",
+      "workspaceUrl": "https://personal-commands-connection.vercel.app/app/",
+      "productionDeploymentId": "dpl_48y8mdTRbC45N7citRvYekgzaMT2"
     }
   ]
 }

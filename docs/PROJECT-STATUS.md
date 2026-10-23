@@ -2,7 +2,13 @@
 
 Updated October 23, 2026 (America/New_York).
 
-## Current continuation — October 23
+## Current source and web workspace
+
+[PR #9](https://github.com/kkoly10/personal-commands/pull/9) is merged into default `main` at `a28e485`. The [website](https://personal-commands-connection.vercel.app/) and [dashboard](https://personal-commands-connection.vercel.app/app/) are live through the existing Git deployment. The root README displays the real interface and links to the UI source. Local Windows-browser verification passed all five public/media and 12 real Mac/Windows journey checks against the permanent address.
+
+The owner requires local verification, recorded in AGENTS.md and continuation guidance. Cloud 87/11-skip, Mac Swift 10/0-skip and focused Windows native 16/0-skip checks passed. The complete Windows run retained one intermittent legacy Edge ambiguity failure (752 pass, 155 skip); the exact profile/window cause remains unproven. Source publication does not claim full native/commercial acceptance. [Local evidence and scope](UI-MERGE-2026-10-23.md), [merge receipt](evidence/2026-10-23/ui-merge/main-merge.json).
+
+## Installed desktop checkpoint — October 23
 
 Both private computers run **f6ed05ca04ed94df37879e2525d634ef79934a6c**. Fresh actual
 ChatGPT calls and matching agent audit entries verify both connections, Full mode,

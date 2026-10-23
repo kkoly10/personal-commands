@@ -5285,7 +5285,7 @@
   },
   "githubUiMerge20261023": {
     "scope": "SCOPE-039",
-    "status": "SCOPED_LOCAL_UI_VERIFIED_MAIN_MERGE_PENDING_NATIVE_EDGE_LIMIT_RETAINED",
+    "status": "MERGED_MAIN_PRODUCTION_UI_VERIFIED_NATIVE_EDGE_LIMIT_RETAINED",
     "report": "docs/UI-MERGE-2026-10-23.md",
     "uiSource": "583207edd5abdea534c7fca063c34e66019ffb56",
     "maintenanceHead": "9b8ccb6",
@@ -5296,6 +5296,12 @@
     "nativeInstallPerformed": false,
     "localEvidence": "docs/evidence/2026-10-23/ui-merge/validation.json",
     "nativeWindowsFullSuiteGreen": false,
-    "uiVerificationPassed": true
+    "uiVerificationPassed": true,
+    "mergeCommit": "a28e48575015a515519e1e8ad1a7c0a798210e25",
+    "mergedAt": "2026-10-23T20:13:35Z",
+    "publicationEvidence": "docs/evidence/2026-10-23/ui-merge/main-merge.json",
+    "productionUrl": "https://personal-commands-connection.vercel.app/",
+    "workspaceUrl": "https://personal-commands-connection.vercel.app/app/",
+    "productionDeploymentId": "dpl_48y8mdTRbC45N7citRvYekgzaMT2"
   }
 }
