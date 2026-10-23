@@ -22,6 +22,9 @@ test('native snapshot retains controls after optional geometry failure, excludes
  assert(r.elements.some(e=>e.value==='owned public value'));assert(r.elements.some(e=>e.password===true));assert(!raw.includes('PC_QA_SECRET_NEVER_RETURN'));
  const protectedControl=r.elements.find(e=>e.password);assert.equal(protectedControl.name,'[password control]');assert.equal(protectedControl.automationId,'');assert.equal(protectedControl.value,undefined);
  const withoutValues=execFileSync(helper,[],{input:JSON.stringify({...args,includeValues:false}),encoding:'utf8'});assert(!withoutValues.includes('PC_QA_SECRET_NEVER_RETURN'));assert(!JSON.parse(withoutValues).elements.some(e=>'value' in e));
+ const {includeValues,maxElements,...target}=args;
+ const focused=JSON.parse(execFileSync(helper,[],{input:JSON.stringify({...target,action:'focus',name:protectedControl.name,role:protectedControl.role,elementId:protectedControl.elementId}),encoding:'utf8'}));assert.equal(focused.focused,true);
+ let refused;try{execFileSync(helper,[],{input:JSON.stringify({...target,action:'set_text',name:protectedControl.name,role:protectedControl.role,elementId:protectedControl.elementId,text:'must not write'}),encoding:'utf8',stdio:['pipe','pipe','pipe']});}catch(e){refused=JSON.parse(e.stdout);}assert.equal(refused?.error?.code,'PASSWORD_CONTROL_UNAVAILABLE');
  let failed;try{execFileSync(helper,[],{input:JSON.stringify({...args,expectedPid:child.pid+1}),encoding:'utf8',stdio:['pipe','pipe','pipe']});}catch(e){failed=JSON.parse(e.stdout);}
  assert.equal(failed?.error?.code,'TARGET_REPLACED');
 });
