@@ -19,10 +19,11 @@ function httpUrl(value){const url=new URL(value);if(!['http:','https:'].includes
 // protocol commands or arbitrary page scripts through the model tool surface.
 export class BrowserConnection {
   constructor(socket){
-    this.socket=socket;this.next=1;this.pending=new Map();
+    this.socket=socket;this.next=1;this.pending=new Map();this.listeners=new Map();this.disconnected=false;
     socket.addEventListener('message',event=>{
       if(typeof event.data!=='string'||Buffer.byteLength(event.data)>2*1024*1024){this.close();return;}
       let message;try{message=JSON.parse(event.data);}catch{this.close();return;}
+      if(message.method){for(const listener of this.listeners.get(message.method)??[])try{listener(message.params??{},message.sessionId);}catch{}return;}
       const request=this.pending.get(message.id);if(!request)return;
       this.pending.delete(message.id);clearTimeout(request.timer);
       message.error?request.reject(fail('BROWSER_PROTOCOL_FAILED')):request.resolve(message.result);
@@ -30,6 +31,7 @@ export class BrowserConnection {
     socket.addEventListener('close',()=>this.rejectPending());
     socket.addEventListener('error',()=>this.rejectPending());
   }
+  on(method,listener){if(!this.listeners.has(method))this.listeners.set(method,new Set());this.listeners.get(method).add(listener);return()=>this.listeners.get(method)?.delete(listener);}
   static async open(endpoint){
     const socket=new WebSocket(endpoint),connection=new BrowserConnection(socket);
     await new Promise((resolve,reject)=>{
@@ -48,7 +50,7 @@ export class BrowserConnection {
       this.socket.send(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})}));
     });
   }
-  rejectPending(){for(const request of this.pending.values()){clearTimeout(request.timer);request.reject(fail('BROWSER_CONNECTION_LOST'));}this.pending.clear();}
+  rejectPending(){for(const request of this.pending.values()){clearTimeout(request.timer);request.reject(fail('BROWSER_CONNECTION_LOST'));}this.pending.clear();if(!this.disconnected){this.disconnected=true;for(const listener of this.listeners.get('disconnected')??[])try{listener();}catch{}}}
   close(){this.rejectPending();this.socket.close();}
 }
 

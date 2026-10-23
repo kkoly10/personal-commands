@@ -1,5 +1,7 @@
 # Human Remote Viewer — v0.5
 
+October 22 browser implementation: the canonical [browser viewer](../agent/src/browser/viewer.html) and [client](../agent/src/browser/browser-client.mjs) ship inside agent/src so private installers retain their assets. Run the isolated local development host with `node agent/scripts/browser-dev.mjs --url http://your-owned-app`. Real local Chromium interaction and the existing authenticated human routes are separately tested; this does not qualify in-chat networking, phone input or the whole-desktop requirements below. See [implementation review](../docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md).
+
 The first client is a responsive browser application. PWA installation comes after LAN usability is proven.
 
 ## Primary screen

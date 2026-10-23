@@ -1,0 +1,37 @@
+name: Managed browser worker qualification
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: browser-core-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  linux-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.15.0'
+          cache: npm
+          cache-dependency-path: agent/package-lock.json
+      - run: npm ci --ignore-scripts
+        working-directory: agent
+      - name: Record actual runner and Chromium
+        run: |
+          mkdir -p output/browser-ci
+          node -e 'const fs=require("node:fs"),os=require("node:os"),cp=require("node:child_process");const chrome=cp.execFileSync("/usr/bin/google-chrome",["--version"],{encoding:"utf8"}).trim();fs.writeFileSync("output/browser-ci/environment.json",JSON.stringify({node:process.version,platform:process.platform,release:os.release(),chrome,source:process.env.GITHUB_SHA},null,2)+"\n");'
+      - run: node agent/scripts/check-roadmap.mjs
+      - name: Real Chromium, crashes, ownership, HTTP boundary and worker dispatch
+        run: node --test --test-reporter=tap --test-concurrency=1 agent/tests/managed-browser*.test.mjs agent/tests/browser-cloud-worker.test.mjs agent/tests/browser-worker-package.test.mjs > output/browser-ci/results.tap 2>&1
+      - name: Build committed private worker package
+        run: node agent/scripts/package-browser-worker.mjs output/browser-ci/worker.tar.gz > output/browser-ci/package.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: browser-linux-${{ github.sha }}
+          path: output/browser-ci
+          retention-days: 7

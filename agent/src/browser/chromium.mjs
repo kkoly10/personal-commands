@@ -1,0 +1,93 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {spawn} from 'node:child_process';
+import {setTimeout as delay} from 'node:timers/promises';
+import {BrowserConnection} from '../platform/windows-browser.mjs';
+import {DeviceAuthority} from '../device-authority.mjs';
+import {AgentError} from '../errors.mjs';
+
+export const browserError=code=>new AgentError(code.replaceAll('_',' ')+'.',code);
+
+export async function chromiumExecutable(explicit){
+  const candidates=explicit?[explicit]:process.platform==='win32'?[
+    path.join(process.env.ProgramFiles??'','Google/Chrome/Application/chrome.exe'),
+    path.join(process.env['ProgramFiles(x86)']??'','Microsoft/Edge/Application/msedge.exe'),
+    path.join(process.env.LOCALAPPDATA??'','Google/Chrome/Application/chrome.exe')
+  ]:process.platform==='darwin'?['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge','/Applications/Chromium.app/Contents/MacOS/Chromium']:['/usr/bin/chromium','/usr/bin/chromium-browser','/usr/bin/google-chrome'];
+  for(const candidate of candidates)if(await fs.stat(candidate).then(x=>x.isFile(),()=>false))return fs.realpath(candidate);
+  throw browserError('BROWSER_NOT_INSTALLED');
+}
+
+function isAlive(pid){
+  if(!Number.isSafeInteger(pid)||pid<1)throw browserError('BROWSER_PROCESS_RECORD_INVALID');
+  try{process.kill(pid,0);return true;}catch(error){
+    if(error.code==='ESRCH')return false;
+    throw browserError('BROWSER_PROCESS_UNVERIFIED');
+  }
+}
+
+async function verifyConnection(connection,profile,pid){
+  const actual=await connection.send('Browser.getBrowserCommandLine');
+  const {processInfo}=await connection.send('SystemInfo.getProcessInfo');
+  if(!actual.arguments.includes('--user-data-dir='+profile)||
+    !processInfo.some(p=>p.type==='browser'&&p.id===pid))throw browserError('BROWSER_PROCESS_REPLACED');
+}
+
+function endpointFromRecord(record){
+  let endpoint;try{endpoint=new URL(record.endpoint);}catch{throw browserError('BROWSER_PROCESS_RECORD_INVALID');}
+  if(endpoint.protocol!=='ws:'||endpoint.hostname!=='127.0.0.1'||!endpoint.port||
+    endpoint.username||endpoint.password||endpoint.search||endpoint.hash||
+    !/^\/devtools\/browser\/[\w-]+$/.test(endpoint.pathname))throw browserError('BROWSER_PROCESS_RECORD_INVALID');
+  return endpoint.href;
+}
+
+export async function launchChromium({directory,executable,headless=false,width=1200,height=800,resume=false}){
+  await fs.mkdir(directory,{recursive:true,mode:0o700});
+  const authority=new DeviceAuthority({stateDir:directory});await authority.acquire();
+  const recordPath=path.join(directory,'process.json'),profile=path.join(directory,'profile');
+  let child,connection,pid,endpoint,reconnected=false;
+  try{
+    const old=JSON.parse(await fs.readFile(recordPath,'utf8').catch(error=>{if(error.code==='ENOENT')return 'null';throw error;}));
+    if(old&&isAlive(old.pid)){
+      if(!resume)throw browserError('BROWSER_PROFILE_BUSY');
+      endpoint=endpointFromRecord(old);pid=old.pid;
+      connection=await BrowserConnection.open(endpoint);
+      await verifyConnection(connection,profile,pid);
+      reconnected=true;
+    }else{
+      await fs.mkdir(profile,{recursive:true,mode:0o700});
+      const portFile=path.join(profile,'DevToolsActivePort');await fs.rm(portFile,{force:true});
+      const args=['--user-data-dir='+profile,'--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--enable-automation','--force-renderer-accessibility=complete','--no-first-run','--no-default-browser-check','--window-size='+width+','+height,...(headless?['--headless=new']:[]),'about:blank'];
+      child=spawn(await chromiumExecutable(executable),args,{detached:true,windowsHide:true,stdio:'ignore'});pid=child.pid;
+      let launchError;child.once('error',error=>{launchError=error;});
+      for(let attempt=0;attempt<150;attempt++){
+        if(launchError||child.exitCode!==null)throw browserError('BROWSER_START_FAILED');
+        try{const [port,target]=(await fs.readFile(portFile,'utf8')).trim().split(/\r?\n/);if(!/^\d+$/.test(port)||+port<1||+port>65535||!/^\/devtools\/browser\/[\w-]+$/.test(target))throw Error();endpoint='ws://127.0.0.1:'+port+target;break;}catch{await delay(100);}
+      }
+      if(!endpoint)throw browserError('BROWSER_START_TIMEOUT');
+      connection=await BrowserConnection.open(endpoint);
+      await verifyConnection(connection,profile,pid);
+      await fs.writeFile(recordPath,JSON.stringify({pid,endpoint}),{mode:0o600});
+    }
+    let closing,detached=false;
+    const detach=async()=>{if(detached)return;detached=true;connection.close();child?.unref();await authority.release();};
+    const close=()=>closing??=(async()=>{
+      // Reverify before closing an adopted process. Never signal a PID from disk.
+      const gone=()=>child?child.exitCode!==null||child.signalCode!==null:!isAlive(pid);
+      if(!gone()){
+        if(connection.disconnected){
+          for(let i=0;i<50&&!gone();i++)await delay(50);
+        }else{
+          await verifyConnection(connection,profile,pid);
+          await connection.send('Browser.close').catch(()=>{});connection.close();
+          for(let i=0;i<50&&!gone();i++)await delay(50);
+          if(child&&!gone()){child.kill();for(let i=0;i<20&&!gone();i++)await delay(50);}
+        }
+      }
+      if(!gone())throw browserError('BROWSER_CLEANUP_UNCONFIRMED');
+      connection.close();
+      await fs.rm(recordPath,{force:true});await authority.release();
+    })().catch(error=>{closing=undefined;throw error;});
+    return {connection,close,detach,pid,profile,authority,reconnected};
+  }catch(error){connection?.close();child?.kill();await authority.release();throw error;}
+}

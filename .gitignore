@@ -12,3 +12,6 @@ cloud/connection/node_modules/
 # Python document-codec bytecode is local runtime output.
 __pycache__/
 *.pyc
+
+# Local browser profiles, viewer captures and developer runtime output.
+/output/

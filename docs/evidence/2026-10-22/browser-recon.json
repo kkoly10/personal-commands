@@ -1,0 +1,1505 @@
+{
+  "schemaVersion": 1,
+  "kind": "READ_ONLY_RECON_AND_DESIGN_NOT_BROWSER_ACCEPTANCE",
+  "at": "2026-10-22T21:36:02.024Z",
+  "source": "e754bd04d48b5e0cc5015303f729a81562ffafc6",
+  "earlierBrowserPlanningSource": "dca2fe9",
+  "snapshot": "docs/evidence/2026-10-22/browser-source-snapshot.json",
+  "scope": {
+    "productionWrites": 0,
+    "paidResourcesCreated": 0,
+    "businessRowsRead": 0,
+    "sql": "Metadata-only SELECT for pc_connection and browser schema presence.",
+    "runtimeImplementation": "NONE"
+  },
+  "devices": [
+    {
+      "device": {
+        "id": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+        "label": "Komlan’s Windows PC",
+        "platform": "win32"
+      },
+      "health": {
+        "ok": true,
+        "mode": "full",
+        "release": null,
+        "processId": 18508,
+        "timestamp": "2026-10-22T21:17:07.614Z",
+        "killSwitch": {
+          "active": false,
+          "reason": "MARKER_ABSENT",
+          "safetyHoldActive": false,
+          "ownerEmergencyStopActive": false
+        },
+        "controlLimits": {
+          "keyboard": {
+            "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+          },
+          "mouseFallback": {
+            "enabled": true,
+            "reasonCode": "ENABLED"
+          },
+          "screenCapture": {
+            "enabled": true,
+            "osPermission": "NOT_PROBED_BY_HEALTH",
+            "maximumInlineBytes": 2097152
+          },
+          "systemDialogs": {
+            "cancelTool": null,
+            "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+            "discoveryTool": null,
+            "authentication": "HUMAN_REQUIRED",
+            "allSystemScreensSupported": false
+          }
+        },
+        "policyProfile": "developer",
+        "configuredMode": "full",
+        "processSessions": 9,
+        "killSwitchActive": false,
+        "ownerTrustActive": false,
+        "safetyHoldActive": false,
+        "runtimeProvenance": {
+          "state": "verified",
+          "createdAt": "2026-10-22T14:15:13.933Z",
+          "composition": "source-overlay-with-preserved-native",
+          "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+          "integrityBasis": "local_install_record",
+          "nativeVerified": true,
+          "sourceVerified": true,
+          "nativeFileCount": 23,
+          "sourceFileCount": 227,
+          "immutableRelease": false,
+          "publisherAuthenticated": false
+        },
+        "authorizationBasis": "owner_selected_windows_install",
+        "ownerEmergencyStopActive": false,
+        "requestId": "19ea2b24-a88b-48d5-b56b-c876b35ac3b0",
+        "requestState": "completed"
+      },
+      "policy": {
+        "mode": "full",
+        "configuredMode": "full",
+        "policyProfile": "developer",
+        "enableBrowserControl": true,
+        "enableScreenCapture": true,
+        "enableUiAutomation": true,
+        "enableProcessExecution": true,
+        "enableHostShell": true,
+        "allowCoordinateClicks": true,
+        "transportLimits": {
+          "cloud": {
+            "largeTextStrategy": "Write bounded chunks to a new owned staging file, verify its hash, then publish by filesystem.move; do not append blindly after a lost response.",
+            "maximumResponseBytes": 4194304,
+            "maximumArgumentsBytes": 65536
+          },
+          "local": {
+            "maxReadBytes": 2097152,
+            "maxWriteBytes": 4194304,
+            "maxToolOutputBytes": 2097152
+          }
+        }
+      },
+      "advertisedToolCount": 112,
+      "advertisedNames": [
+        "agent.capabilities",
+        "app.check_for_updates_ui",
+        "app.diagnose",
+        "app.inspect_signature",
+        "app.install_file",
+        "app.inventory",
+        "app.list",
+        "app.open",
+        "app.open_path",
+        "app.quit",
+        "app.recover",
+        "app.reveal",
+        "app.update",
+        "app.update_all",
+        "app.update_check",
+        "archive.compress_zip",
+        "archive.extract_zip",
+        "audit.tail",
+        "browser.front_title",
+        "browser.front_url",
+        "browser.list_tabs",
+        "browser.navigate",
+        "browser.open_url",
+        "browser.switch_tab",
+        "browser.verification_status",
+        "clipboard.read",
+        "clipboard.write",
+        "credential.fill_keychain",
+        "dev.http_probe",
+        "documents.generate",
+        "documents.read",
+        "documents.status",
+        "documents.verify",
+        "download.cancel",
+        "download.list",
+        "download.start",
+        "download.status",
+        "download.verify",
+        "filesystem.append",
+        "filesystem.copy",
+        "filesystem.info",
+        "filesystem.list",
+        "filesystem.mkdir",
+        "filesystem.move",
+        "filesystem.read",
+        "filesystem.read_multiple",
+        "filesystem.replace_exact",
+        "filesystem.search",
+        "filesystem.trash",
+        "filesystem.write",
+        "finder.open_downloads",
+        "finder.reveal",
+        "git.add",
+        "git.branch",
+        "git.commit",
+        "git.diff",
+        "git.log",
+        "git.push",
+        "git.status",
+        "git.switch_branch",
+        "policy.status",
+        "process.exec",
+        "process.input",
+        "process.list",
+        "process.read",
+        "process.start",
+        "process.terminate",
+        "routine.emit",
+        "routine.history",
+        "routine.list",
+        "routine.remove",
+        "routine.run",
+        "routine.save",
+        "routine.set_enabled",
+        "screen.capture",
+        "settings.open",
+        "shell.exec",
+        "system.battery",
+        "system.eject_volume",
+        "system.health",
+        "system.info",
+        "system.notify",
+        "system.processes",
+        "system.resources",
+        "system.set_volume",
+        "system.storage",
+        "system.update_check",
+        "system.volume",
+        "system.volumes",
+        "task.cancel",
+        "task.resume",
+        "task.run",
+        "task.status",
+        "terminal.app_run",
+        "terminal.exec",
+        "terminal.input",
+        "terminal.list",
+        "terminal.read",
+        "terminal.start",
+        "terminal.terminate",
+        "ui.click_coordinates",
+        "ui.click_element",
+        "ui.focus_app",
+        "ui.focus_element",
+        "ui.frontmost",
+        "ui.key",
+        "ui.menu_click",
+        "ui.scroll",
+        "ui.set_text",
+        "ui.snapshot",
+        "ui.type",
+        "workflow.run"
+      ],
+      "browserContracts": [
+        {
+          "name": "browser.open_url",
+          "annotations": {
+            "readOnlyHint": false,
+            "openWorldHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Windows browser open_url in the persistent Personal Commands browser profile. Microsoft Edge is the default; Google Chrome is also supported. Open a URL first; websites may need an initial sign-in in this profile. Inspect browser.list_tabs and pass its stable tabId for navigation or switching. Tab indices are stable within this browser session.",
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "app": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "operationId": {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 8,
+                "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.front_url",
+          "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Windows browser front_url in the persistent Personal Commands browser profile. Microsoft Edge is the default; Google Chrome is also supported. Open a URL first; websites may need an initial sign-in in this profile. Inspect browser.list_tabs and pass its stable tabId for navigation or switching. Tab indices are stable within this browser session.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tabId": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              "browser": {
+                "type": "string"
+              },
+              "windowIndex": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.front_title",
+          "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Windows browser front_title in the persistent Personal Commands browser profile. Microsoft Edge is the default; Google Chrome is also supported. Open a URL first; websites may need an initial sign-in in this profile. Inspect browser.list_tabs and pass its stable tabId for navigation or switching. Tab indices are stable within this browser session.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tabId": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              "browser": {
+                "type": "string"
+              },
+              "windowIndex": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.list_tabs",
+          "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Windows browser list_tabs in the persistent Personal Commands browser profile. Microsoft Edge is the default; Google Chrome is also supported. Open a URL first; websites may need an initial sign-in in this profile. Inspect browser.list_tabs and pass its stable tabId for navigation or switching. Tab indices are stable within this browser session.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "maximum": 200,
+                "minimum": 1
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "browser": {
+                "type": "string"
+              },
+              "windowIndex": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "expectedSnapshot": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.navigate",
+          "annotations": {
+            "readOnlyHint": false,
+            "openWorldHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Windows browser navigate in the persistent Personal Commands browser profile. Microsoft Edge is the default; Google Chrome is also supported. Open a URL first; websites may need an initial sign-in in this profile. Inspect browser.list_tabs and pass its stable tabId for navigation or switching. Tab indices are stable within this browser session.",
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "url",
+              "tabId"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "tabId": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              "browser": {
+                "type": "string"
+              },
+              "tabIndex": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "windowId": {
+                "type": "string"
+              },
+              "expectedUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "operationId": {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 8,
+                "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+              },
+              "windowIndex": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.switch_tab",
+          "annotations": {
+            "readOnlyHint": false,
+            "openWorldHint": false,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Windows browser switch_tab in the persistent Personal Commands browser profile. Microsoft Edge is the default; Google Chrome is also supported. Open a URL first; websites may need an initial sign-in in this profile. Inspect browser.list_tabs and pass its stable tabId for navigation or switching. Tab indices are stable within this browser session.",
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "tabId"
+            ],
+            "properties": {
+              "tabId": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              "browser": {
+                "type": "string"
+              },
+              "tabIndex": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "windowId": {
+                "type": "string"
+              },
+              "expectedUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "operationId": {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 8,
+                "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+              },
+              "windowIndex": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.verification_status",
+          "annotations": {
+            "readOnlyHint": false,
+            "openWorldHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Windows browser verification_status in the persistent Personal Commands browser profile. Microsoft Edge is the default; Google Chrome is also supported. Open a URL first; websites may need an initial sign-in in this profile. Inspect browser.list_tabs and pass its stable tabId for navigation or switching. Tab indices are stable within this browser session.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tabId": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              "browser": {
+                "type": "string"
+              },
+              "maxElements": {
+                "type": "integer",
+                "maximum": 700,
+                "minimum": 1
+              },
+              "windowIndex": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        }
+      ]
+    },
+    {
+      "device": {
+        "id": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+        "label": "Komlan’s Mac",
+        "platform": "darwin"
+      },
+      "health": {
+        "ok": true,
+        "mode": "full",
+        "release": {
+          "createdAt": "2026-10-22T14:00:54.436Z",
+          "treeDigest": "f770bd481f72da6dfbd66b255b5c5bf3efd11357e75cacbd51d9fa7cd5977615",
+          "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960"
+        },
+        "processId": 56861,
+        "timestamp": "2026-10-22T21:17:09.636Z",
+        "killSwitch": {
+          "active": false,
+          "reason": "MARKER_ABSENT",
+          "safetyHoldActive": false,
+          "ownerEmergencyStopActive": false
+        },
+        "controlLimits": {
+          "keyboard": {
+            "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+          },
+          "mouseFallback": {
+            "enabled": false,
+            "reasonCode": "COORDINATE_CLICK_DISABLED"
+          },
+          "screenCapture": {
+            "enabled": true,
+            "osPermission": "NOT_PROBED_BY_HEALTH",
+            "maximumInlineBytes": 2097152
+          },
+          "systemDialogs": {
+            "cancelTool": "ui.cancel_system_dialog",
+            "osPermission": "CHECK_WITH_DISCOVERY_TOOL",
+            "discoveryTool": "ui.system_dialogs",
+            "authentication": "HUMAN_REQUIRED",
+            "allSystemScreensSupported": false
+          }
+        },
+        "policyProfile": "personal_trusted_owner",
+        "configuredMode": "developer",
+        "processSessions": 10,
+        "killSwitchActive": false,
+        "ownerTrustActive": true,
+        "safetyHoldActive": false,
+        "runtimeProvenance": {
+          "state": "unrecorded",
+          "nativeVerified": false,
+          "sourceVerified": false,
+          "immutableRelease": false,
+          "publisherAuthenticated": false
+        },
+        "authorizationBasis": "local_user_consent",
+        "ownerEmergencyStopActive": false,
+        "requestId": "989aa4bc-cfd0-4a0f-986f-e4162240d4b9",
+        "requestState": "completed"
+      },
+      "policy": {
+        "mode": "full",
+        "configuredMode": "developer",
+        "policyProfile": "personal_trusted_owner",
+        "enableBrowserControl": true,
+        "enableScreenCapture": true,
+        "enableUiAutomation": true,
+        "enableProcessExecution": true,
+        "enableHostShell": true,
+        "allowCoordinateClicks": false,
+        "transportLimits": {
+          "cloud": {
+            "largeTextStrategy": "Write bounded chunks to a new owned staging file, verify its hash, then publish by filesystem.move; do not append blindly after a lost response.",
+            "maximumResponseBytes": 4194304,
+            "maximumArgumentsBytes": 65536
+          },
+          "local": {
+            "maxReadBytes": 2097152,
+            "maxWriteBytes": 4194304,
+            "maxToolOutputBytes": 2097152
+          }
+        }
+      },
+      "advertisedToolCount": 133,
+      "advertisedNames": [
+        "agent.capabilities",
+        "app.check_for_updates_ui",
+        "app.diagnose",
+        "app.inspect_signature",
+        "app.install_file",
+        "app.inventory",
+        "app.list",
+        "app.open",
+        "app.open_path",
+        "app.quit",
+        "app.recover",
+        "app.reveal",
+        "app.update",
+        "app.update_all",
+        "app.update_check",
+        "archive.compress_zip",
+        "archive.extract_zip",
+        "audit.tail",
+        "automation.applescript",
+        "browser.front_title",
+        "browser.front_url",
+        "browser.list_tabs",
+        "browser.navigate",
+        "browser.open_url",
+        "browser.switch_tab",
+        "browser.verification_status",
+        "clipboard.read",
+        "clipboard.write",
+        "credential.fill_keychain",
+        "dev.http_probe",
+        "documents.generate",
+        "documents.read",
+        "documents.status",
+        "documents.verify",
+        "download.cancel",
+        "download.list",
+        "download.start",
+        "download.status",
+        "download.verify",
+        "facetime.answer",
+        "facetime.confirm_call",
+        "facetime.decline",
+        "facetime.end",
+        "facetime.prepare_call",
+        "facetime.status",
+        "filesystem.append",
+        "filesystem.copy",
+        "filesystem.info",
+        "filesystem.list",
+        "filesystem.mkdir",
+        "filesystem.move",
+        "filesystem.read",
+        "filesystem.read_multiple",
+        "filesystem.replace_exact",
+        "filesystem.search",
+        "filesystem.trash",
+        "filesystem.write",
+        "finder.open_downloads",
+        "finder.reveal",
+        "git.add",
+        "git.branch",
+        "git.commit",
+        "git.diff",
+        "git.log",
+        "git.push",
+        "git.status",
+        "git.switch_branch",
+        "mail.accounts",
+        "mail.compose_draft",
+        "mail.draft_status",
+        "mail.mailboxes",
+        "mail.open",
+        "mail.read",
+        "mail.search",
+        "mail.send",
+        "messages.open",
+        "messages.prepare",
+        "messages.send",
+        "messages.status",
+        "policy.status",
+        "process.exec",
+        "process.input",
+        "process.list",
+        "process.read",
+        "process.start",
+        "process.terminate",
+        "routine.emit",
+        "routine.history",
+        "routine.list",
+        "routine.remove",
+        "routine.run",
+        "routine.save",
+        "routine.set_enabled",
+        "screen.capture",
+        "settings.open",
+        "shell.exec",
+        "system.battery",
+        "system.eject_volume",
+        "system.health",
+        "system.info",
+        "system.notify",
+        "system.processes",
+        "system.resources",
+        "system.set_volume",
+        "system.storage",
+        "system.update_check",
+        "system.volume",
+        "system.volumes",
+        "task.cancel",
+        "task.resume",
+        "task.run",
+        "task.status",
+        "terminal.app_run",
+        "terminal.exec",
+        "terminal.input",
+        "terminal.list",
+        "terminal.read",
+        "terminal.start",
+        "terminal.terminate",
+        "ui.cancel_system_dialog",
+        "ui.click_coordinates",
+        "ui.click_element",
+        "ui.focus_app",
+        "ui.focus_element",
+        "ui.frontmost",
+        "ui.key",
+        "ui.menu_click",
+        "ui.scroll",
+        "ui.set_text",
+        "ui.snapshot",
+        "ui.system_dialogs",
+        "ui.type",
+        "workflow.run"
+      ],
+      "browserContracts": [
+        {
+          "name": "browser.open_url",
+          "annotations": {
+            "readOnlyHint": false,
+            "openWorldHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Open an http/https URL in the default or named macOS browser.",
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "app": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "operationId": {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 8,
+                "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.front_url",
+          "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Read the URL of the active browser tab using Apple Events.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "browser": {
+                "enum": [
+                  "Safari",
+                  "Google Chrome",
+                  "Chromium",
+                  "Brave Browser",
+                  "Microsoft Edge"
+                ],
+                "type": "string",
+                "description": "Exact native application name; for example Google Chrome, not chrome."
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.front_title",
+          "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Read the title of the active browser tab using Apple Events.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "browser": {
+                "enum": [
+                  "Safari",
+                  "Google Chrome",
+                  "Chromium",
+                  "Brave Browser",
+                  "Microsoft Edge"
+                ],
+                "type": "string",
+                "description": "Exact native application name; for example Google Chrome, not chrome."
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.list_tabs",
+          "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "List browser tab titles and URLs using Apple Events.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "maximum": 200,
+                "minimum": 1
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "browser": {
+                "enum": [
+                  "Safari",
+                  "Google Chrome",
+                  "Chromium",
+                  "Brave Browser",
+                  "Microsoft Edge"
+                ],
+                "type": "string",
+                "description": "Exact native application name; for example Google Chrome, not chrome."
+              },
+              "expectedSnapshot": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.navigate",
+          "annotations": {
+            "readOnlyHint": false,
+            "openWorldHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Navigate the active tab to HTTP(S) without executing page scripts. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately.",
+          "inputSchema": {
+            "type": "object",
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "tabId": {
+                "type": "string"
+              },
+              "browser": {
+                "enum": [
+                  "Safari",
+                  "Google Chrome",
+                  "Chromium",
+                  "Brave Browser",
+                  "Microsoft Edge"
+                ],
+                "type": "string",
+                "description": "Exact native application name; for example Google Chrome, not chrome."
+              },
+              "tabIndex": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "windowId": {
+                "type": "string"
+              },
+              "expectedUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "operationId": {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 8,
+                "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.switch_tab",
+          "annotations": {
+            "readOnlyHint": false,
+            "openWorldHint": false,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Switch browser tabs by current one-based window/tab indices and independently verify the exact selected tab. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately.",
+          "inputSchema": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "tabId": {
+                "type": "string"
+              },
+              "browser": {
+                "enum": [
+                  "Safari",
+                  "Google Chrome",
+                  "Chromium",
+                  "Brave Browser",
+                  "Microsoft Edge"
+                ],
+                "type": "string",
+                "description": "Exact native application name; for example Google Chrome, not chrome."
+              },
+              "tabIndex": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "windowId": {
+                "type": "string"
+              },
+              "expectedUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "operationId": {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 8,
+                "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+              },
+              "windowIndex": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.verification_status",
+          "annotations": {
+            "readOnlyHint": false,
+            "openWorldHint": true,
+            "idempotentHint": true,
+            "destructiveHint": false
+          },
+          "description": "Detect CAPTCHA/hCaptcha/reCAPTCHA/Turnstile or similar human-verification UI. If detected, browser automation is paused and the challenge is handed to the human; this tool never solves or bypasses it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "browser": {
+                "enum": [
+                  "Safari",
+                  "Google Chrome",
+                  "Chromium",
+                  "Brave Browser",
+                  "Microsoft Edge"
+                ],
+                "type": "string",
+                "description": "Exact native application name; for example Google Chrome, not chrome."
+              },
+              "maxElements": {
+                "type": "integer",
+                "maximum": 700,
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        }
+      ]
+    }
+  ],
+  "windowsSystem": {
+    "arch": "x64",
+    "cpus": 8,
+    "home": "C:\\Users\\Komlan",
+    "name": "Komlan Computer Agent — Personal",
+    "node": "v24.15.0",
+    "version": "0.4.0",
+    "hostname": "DESKTOP-GK1O0VJ",
+    "platform": "win32",
+    "uptimeSeconds": 166851,
+    "freeMemoryBytes": 2028929024,
+    "totalMemoryBytes": 8483565568,
+    "requestId": "b4561d7f-15fe-4b25-8263-0edd020e0238",
+    "requestState": "completed"
+  },
+  "windowsResources": {
+    "processes": [
+      {
+        "pid": 14724,
+        "name": "ChatGPT",
+        "workingSetBytes": 377114624
+      },
+      {
+        "pid": 10192,
+        "name": "ChatGPT",
+        "workingSetBytes": 335126528
+      },
+      {
+        "pid": 14928,
+        "name": "codex",
+        "workingSetBytes": 310149120
+      },
+      {
+        "pid": 4412,
+        "name": "MsMpEng",
+        "workingSetBytes": 234704896
+      },
+      {
+        "pid": 3028,
+        "name": "Memory Compression",
+        "workingSetBytes": 229044224
+      },
+      {
+        "pid": 14228,
+        "name": "ChatGPT",
+        "workingSetBytes": 217767936
+      },
+      {
+        "pid": 19160,
+        "name": "msedge",
+        "workingSetBytes": 181211136
+      },
+      {
+        "pid": 15984,
+        "name": "ChatGPT",
+        "workingSetBytes": 169549824
+      },
+      {
+        "pid": 6180,
+        "name": "msedge",
+        "workingSetBytes": 158494720
+      },
+      {
+        "pid": 8292,
+        "name": "explorer",
+        "workingSetBytes": 143253504
+      },
+      {
+        "pid": 4764,
+        "name": "ChatGPT Classic",
+        "workingSetBytes": 121528320
+      },
+      {
+        "pid": 6968,
+        "name": "StartMenuExperienceHost",
+        "workingSetBytes": 118734848
+      }
+    ],
+    "accounting": "Working set can include shared pages; do not sum it as physical RAM.",
+    "ramTotalMiB": 8091,
+    "ramUnusedMiB": 1879,
+    "requestId": "d92303a4-56a7-4dd1-87a8-5658f86c070b",
+    "requestState": "completed"
+  },
+  "localCommandProbe": {
+    "output": "\r\nName     Source\r\n----     ------\r\nwsl.exe  C:\\WINDOWS\\system32\\wsl.exe\r\nssh.exe  C:\\WINDOWS\\System32\\OpenSSH\\ssh.exe\r\nnode.exe C:\\Program Files\\nodejs\\node.exe\r\n{\"TotalVisibleMemorySize\":8284732,\"FreePhysicalMemory\":1870592}\r\n{\"Name\":\"C\",\"Used\":155579813888,\"Free\":843577843712}\r\nThe Windows Subsystem for Linux is not installed. You can install by running 'wsl.exe --install'.\r\r\nFor more information please visit https://aka.ms/wslinstall\r\r\n\r\n",
+    "exitCode": 1,
+    "interpretation": "WSL reports not installed; docker, podman and doctl absent from PATH. Other installation locations not exhaustively searched."
+  },
+  "cloud": {
+    "origin": "https://personal-commands-connection.vercel.app",
+    "projectId": "prj_gHQGcOPRiz9dcxW76TVRDvOJiDdI",
+    "teamId": "team_A3Dv2lg1siA9CtVB7BKdhkOi",
+    "deployment": {
+      "id": "dpl_BZ18X89N5wpawQrMHAutk4W4ZTAc",
+      "name": "personal-commands-connection",
+      "url": "personal-commands-connection-mcf5c8z8s-komlan-kouhikos-projects.vercel.app",
+      "type": "LAMBDAS",
+      "state": "READY",
+      "createdAt": 1792677655151,
+      "creator": {
+        "uid": "IuCe8YehPZVLJcYXWkqLrWU3",
+        "username": "kkoly10"
+      },
+      "project": {
+        "id": "prj_gHQGcOPRiz9dcxW76TVRDvOJiDdI",
+        "name": "personal-commands-connection",
+        "framework": null
+      },
+      "meta": {},
+      "alias": [
+        "personal-commands-connection-komlan-kouhikos-projects.vercel.app"
+      ],
+      "target": "production",
+      "regions": [
+        "iad1"
+      ],
+      "buildingAt": 1792677656277,
+      "ready": 1792677674782,
+      "readyState": "READY",
+      "source": "cli",
+      "aliasError": null
+    },
+    "deployedGitSha": "UNVERIFIED_NOT_RETURNED",
+    "unauthenticatedHttp": {
+      "at": "2026-10-22T21:21:18.196Z",
+      "authenticated": false,
+      "probes": [
+        {
+          "route": "/health",
+          "method": "GET",
+          "status": 200,
+          "body": "{\"service\":\"Personal Commands Connection\",\"protocolVersion\":1,\"liveness\":\"alive\",\"readiness\":\"not_checked\"}"
+        },
+        {
+          "route": "/ready",
+          "method": "GET",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"CONNECTION_OWNER_REQUIRED\"}}"
+        },
+        {
+          "route": "/mcp",
+          "method": "GET",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"CONNECTION_OWNER_REQUIRED\"}}"
+        },
+        {
+          "route": "/mcp/hub",
+          "method": "GET",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"CONNECTION_OWNER_REQUIRED\"}}"
+        },
+        {
+          "route": "/mcp/browser",
+          "method": "GET",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"CONNECTION_OWNER_REQUIRED\"}}"
+        },
+        {
+          "route": "/browser/v1/sessions",
+          "method": "GET",
+          "status": 404,
+          "body": "The page could not be found\n\nNOT_FOUND\n\niad1::mj6pn-1792704078193-3651df7a5ead\n"
+        }
+      ]
+    }
+  },
+  "database": {
+    "projectId": "gotyqamdmjxadntkvhkk",
+    "projectName": "rental-software",
+    "region": "us-east-1",
+    "metadata": {
+      "rpc": [
+        {
+          "args": "p_transport text, p_action text, p_body jsonb",
+          "name": "pc_connection_dispatch",
+          "schema": "public",
+          "definitionMd5": "954501e4ec29421d156a229d303a8f50"
+        }
+      ],
+      "tables": [
+        "config",
+        "devices",
+        "invitations",
+        "requests"
+      ],
+      "columns": [
+        {
+          "type": "boolean",
+          "table": "config",
+          "column": "singleton"
+        },
+        {
+          "type": "text",
+          "table": "config",
+          "column": "transport_hash"
+        },
+        {
+          "type": "uuid",
+          "table": "devices",
+          "column": "id"
+        },
+        {
+          "type": "text",
+          "table": "devices",
+          "column": "label"
+        },
+        {
+          "type": "text",
+          "table": "devices",
+          "column": "platform"
+        },
+        {
+          "type": "text",
+          "table": "devices",
+          "column": "hostname"
+        },
+        {
+          "type": "jsonb",
+          "table": "devices",
+          "column": "capabilities"
+        },
+        {
+          "type": "text",
+          "table": "devices",
+          "column": "token_hash"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "devices",
+          "column": "created_at"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "devices",
+          "column": "last_seen"
+        },
+        {
+          "type": "text",
+          "table": "devices",
+          "column": "session"
+        },
+        {
+          "type": "boolean",
+          "table": "devices",
+          "column": "revoked"
+        },
+        {
+          "type": "jsonb",
+          "table": "devices",
+          "column": "tool_catalog"
+        },
+        {
+          "type": "text",
+          "table": "invitations",
+          "column": "token_hash"
+        },
+        {
+          "type": "text",
+          "table": "invitations",
+          "column": "label"
+        },
+        {
+          "type": "text",
+          "table": "invitations",
+          "column": "platform"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "invitations",
+          "column": "expires_at"
+        },
+        {
+          "type": "uuid",
+          "table": "requests",
+          "column": "id"
+        },
+        {
+          "type": "uuid",
+          "table": "requests",
+          "column": "device_id"
+        },
+        {
+          "type": "text",
+          "table": "requests",
+          "column": "principal"
+        },
+        {
+          "type": "text",
+          "table": "requests",
+          "column": "tool"
+        },
+        {
+          "type": "jsonb",
+          "table": "requests",
+          "column": "args"
+        },
+        {
+          "type": "text",
+          "table": "requests",
+          "column": "state"
+        },
+        {
+          "type": "text",
+          "table": "requests",
+          "column": "session"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "requests",
+          "column": "deadline"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "requests",
+          "column": "created_at"
+        },
+        {
+          "type": "jsonb",
+          "table": "requests",
+          "column": "result"
+        },
+        {
+          "type": "text",
+          "table": "requests",
+          "column": "fingerprint"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "requests",
+          "column": "dispatch_deadline"
+        }
+      ],
+      "browserSchemas": null
+    }
+  },
+  "remainingUnverified": [
+    "New browser tools/resources do not exist yet",
+    "DO account authentication, region/size availability and worker origin not queried",
+    "No live browser interaction or stream exercised in this recon",
+    "No physical sleep/offline/phone failure test performed",
+    "No domain ownership established from availability research"
+  ],
+  "researchFetches": [
+    {
+      "name": "supabase-changelog",
+      "url": "https://supabase.com/changelog.md",
+      "status": 200,
+      "sha256": "15b3d0d1a7dc3b3f2c0af4788e49acfdf2d2edbd2613f22de0705fa43b1cf58b",
+      "hits": [
+        {
+          "line": 5,
+          "text": "2026-10-14 · New Feature · supabase-dotnet · [supabase.com/changelog/dotnet-opentelemetry-support](https://supabase.com/changelog/dotnet-opentelemetry-support)"
+        },
+        {
+          "line": 7,
+          "text": "The .NET SDK now emits traces and metrics for Auth, Postgrest, Storage, and Functions. Collect them with OpenTelemetry and export to any observability backend."
+        },
+        {
+          "line": 13,
+          "text": "2026-10-12 · Breaking Change · Auth, Data APIs, Storage, Realtime, Edge Functions · [supabase.com/changelog/cbc-tls-ciphers-deprecated](https://supabase.com/changelog/cbc-tls-ciphers-deprecated)"
+        },
+        {
+          "line": 21,
+          "text": "2026-10-12 · New Feature · supabase-dotnet · [supabase.com/changelog/dotnet-dependency-injection-extension](https://supabase.com/changelog/dotnet-dependency-injection-extension)"
+        },
+        {
+          "line": 29,
+          "text": "2026-10-09 · New Feature · supabase-dotnet · [supabase.com/changelog/supabase-dotnet-official-support](https://supabase.com/changelog/supabase-dotnet-official-support)"
+        },
+        {
+          "line": 37,
+          "text": "2026-10-08 · Improvement · Website · [supabase.com/changelog/status-page-migration](https://supabase.com/changelog/status-page-migration)"
+        },
+        {
+          "line": 45,
+          "text": "2026-10-06 · New Feature · Platform, Security, CLI, AI · [supabase.com/changelog/scoped-personal-access-tokens-ga](https://supabase.com/changelog/scoped-personal-access-tokens-ga)"
+        },
+        {
+          "line": 53,
+          "text": "2026-10-05 · Improvement · Platform, Studio, Security · [supabase.com/changelog/no-access-org-role](https://supabase.com/changelog/no-access-org-role)"
+        },
+        {
+          "line": 61,
+          "text": "2026-10-05 · New Feature · supabase-go · [supabase.com/changelog/supabase-go-public-alpha](https://supabase.com/changelog/supabase-go-public-alpha)"
+        },
+        {
+          "line": 69,
+          "text": "2026-10-05 · Deprecation · supabase-server · [supabase.com/changelog/supabase-server-adapters-deprecated](https://supabase.com/changelog/supabase-server-adapters-deprecated)"
+        },
+        {
+          "line": 75,
+          "text": "## [Private Alpha] Multigres: operating system for Postgres"
+        },
+        {
+          "line": 77,
+          "text": "2026-10-01 · New Feature · Database, Multigres · [supabase.com/changelog/multigres-private-alpha](https://supabase.com/changelog/multigres-private-alpha)"
+        },
+        {
+          "line": 85,
+          "text": "2026-10-01 · Policy · Database, Studio, CLI, Auth, Storage, Realtime, Edge Functions · [supabase.com/changelog/orioledb-public-beta](https://supabase.com/changelog/orioledb-public-beta)"
+        },
+        {
+          "line": 87,
+          "text": "OrioleDB is now in Public Beta. Create OrioleDB projects on Free, Pro, Team, and Enterprise plans, with paid features and standard Postgres pricing. Existing alpha projects don't change."
+        }
+      ]
+    },
+    {
+      "name": "chat-panel",
+      "url": "https://developers.openai.com/plugins/guides/security-privacy.md",
+      "status": 200,
+      "sha256": "2354bba4b09c87d348058b63496d0ee1043adabbc950405462ec57106c010ba6",
+      "hits": [
+        {
+          "line": 10,
+          "text": "- **Least privilege:** Only request the scopes, storage access, and network permissions you need."
+        },
+        {
+          "line": 34,
+          "text": "Widgets run inside an isolated iframe with a strict Content Security Policy."
+        },
+        {
+          "line": 36,
+          "text": "`window.prompt`, `window.confirm`, or `navigator.clipboard`. The CSP controls"
+        },
+        {
+          "line": 38,
+          "text": "specific origins in resource CSP metadata such as"
+        },
+        {
+          "line": 39,
+          "text": "`_meta.ui.csp.frameDomains`. Plugins can embed pages from their MCP server's"
+        },
+        {
+          "line": 41,
+          "text": "the [iframe policy](https://developers.openai.com/plugins/plugin-guidelines#iframes-and-embedded-pages) for"
+        },
+        {
+          "line": 44,
+          "text": "The widget CSP restricts which iframe destinations can load. An embedded"
+        },
+        {
+          "line": 45,
+          "text": "page uses its own CSP; the widget `connectDomains` and `resourceDomains`"
+        },
+        {
+          "line": 46,
+          "text": "allowlists do not restrict network requests made inside that page. Keep iframe"
+        }
+      ]
+    },
+    {
+      "name": "chrome-cdp",
+      "url": "https://developer.chrome.com/blog/remote-debugging-port",
+      "status": 200,
+      "sha256": "e00e57f50f055c5d3c60cfb8d64e7d687fef597605f504b0f2e4851f4699dc1e",
+      "hits": [
+        {
+          "line": 2792,
+          "text": "  style=\"font-size: 90%; border-bottom: 1px solid var(--devsite-ref-palette--grey200);color: var(--devsite-ref-palette--blue-grey700)\"> Gepubliceerd: 17 maart 2025</p></p><p> Vorig jaar hebben we verbeterde beveiliging voor cookies en inloggegevens aangekondigd met <a href=\"https://security.googleblog.com/2024/07/improving-security-of-chrome-cookies-on.html\">App-Bound Encryption voor Chrome</a> .</p><p> Hoewel we hebben vastgesteld dat deze nieuwe bescherming heeft geresulteerd in een aanzienlijke vermindering van dit soort accountkapingen, blijven aanvallers zeer gemotiveerd om zich aan te passen aan deze nieuwe verdedigingsmechanismen en blijven we de technieken en het gedrag van infostealers in de gaten houden.</p><p> Sinds app-gebonden versleuteling is ingeschakeld, hebben we een toename gezien van het aantal aanvallers dat Chrome Remote Debugging gebruikt om cookies te extraheren. H"
+        },
+        {
+          "line": 3264,
+          "text": "    'https://www.gstatic.com/devrel-devsite/prod/v9ce9cb5b22b62a465ff52c45061a0a6a2d86a80b685e9aa8a182b203fdfbf420/chrome/js/app_loader.js', '[53,\"nl\",null,\"/js/devsite_app_module.js\",\"https://www.gstatic.com/devrel-devsite/prod/v9ce9cb5b22b62a465ff52c45061a0a6a2d86a80b685e9aa8a182b203fdfbf420\",\"https://www.gstatic.com/devrel-devsite/prod/v9ce9cb5b22b62a465ff52c45061a0a6a2d86a80b685e9aa8a182b203fdfbf420/chrome\",\"https://chrome-dot-devsite-v2-prod-3p.appspot.com\",1,null,[\"/_pwa/chrome/manifest.json\",\"https://www.gstatic.com/devrel-devsite/prod/v9ce9cb5b22b62a465ff52c45061a0a6a2d86a80b685e9aa8a182b203fdfbf420/images/video-placeholder.svg\",\"https://www.gstatic.com/devrel-devsite/prod/v9ce9cb5b22b62a465ff52c45061a0a6a2d86a80b685e9aa8a182b203fdfbf420/chrome/images/favicon.png\",\"https://www.gstatic.com/devrel-devsite/prod/v9ce9cb5b22b62a465ff52c45061a0a6a2d86a80b685e9aa8a182b203fdfbf420/chrome"
+        }
+      ]
+    }
+  ]
+}

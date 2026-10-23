@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-21",
+  "asOf": "2026-10-22",
   "source": "Source catalog includes saved deterministic routines. Installed acceptance and actual ChatGPT bindings are recorded separately; do not infer live availability from this list.",
   "mcpTools": [
     {
@@ -932,6 +932,86 @@
         "QA-01"
       ],
       "status": "SOURCE_IMPLEMENTED_ACCEPTANCE_IN_PROGRESS"
+    },
+    {
+      "name": "browser.artifact.read",
+      "workstreams": [
+        "REMOTE-01",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.executors",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.profiles",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.act",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.recover",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.close",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.observe",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.open",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.status",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
     }
   ],
   "deterministicWorkflows": [

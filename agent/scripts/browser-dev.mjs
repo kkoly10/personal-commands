@@ -1,0 +1,14 @@
+import path from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {BrowserSessions} from '../src/browser/sessions.mjs';
+import {createBrowserDevelopmentServer} from '../src/browser/dev-server.mjs';
+const option=name=>{const i=process.argv.indexOf(name);return i<0?undefined:process.argv[i+1];};
+const url=option('--url');if(!url)throw Error('Usage: node agent/scripts/browser-dev.mjs --url http://your-owned-app [--state-dir path]');
+const stateDir=path.resolve(option('--state-dir')??'output/browser-development');
+const manager=new BrowserSessions({stateDir,headless:true});
+const agent={ownerClientId:'development-agent',actorKind:'ai'};
+const opened=await manager.open({profileId:'development',url,operationId:randomUUID()},agent);
+const server=await createBrowserDevelopmentServer(manager,{sessionId:opened.sessionId},{agent});
+console.log(JSON.stringify({viewer:server.url,sessionId:opened.sessionId,stateDir,scope:'isolated-local-development-host; not installed personal authentication or in-chat acceptance'}));
+let closing=false;
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,async()=>{if(closing)return;closing=true;try{await server.close();await manager.shutdown();process.exitCode=0;}catch(error){console.error(error.code??'BROWSER_CLEANUP_UNCONFIRMED');process.exitCode=1;}});

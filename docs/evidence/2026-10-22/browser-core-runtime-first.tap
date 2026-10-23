@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: managed tools use authenticated runtime, per-effect privacy fences and real human routes
+ok 1 - managed tools use authenticated runtime, per-effect privacy fences and real human routes
+  ---
+  duration_ms: 2495.667
+  type: 'test'
+  ...
+# Subtest: real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
+ok 2 - real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
+  ---
+  duration_ms: 2329.5339
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2961.0894

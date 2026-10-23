@@ -1,0 +1,4823 @@
+TAP version 13
+# Subtest: recursive search/list cannot expose protected descendants; copy/move/trash parent denied
+ok 1 - recursive search/list cannot expose protected descendants; copy/move/trash parent denied
+  ---
+  duration_ms: 75.874584
+  type: 'test'
+  ...
+# Subtest: dangerous menu items and full-mode coordinate override fail policy
+ok 2 - dangerous menu items and full-mode coordinate override fail policy
+  ---
+  duration_ms: 1.225375
+  type: 'test'
+  ...
+# Subtest: ZIP traversal and symlinks denied before extraction
+ok 3 - ZIP traversal and symlinks denied before extraction
+  ---
+  duration_ms: 113.60875
+  type: 'test'
+  ...
+# Subtest: failed duplicate reservation does not poison completed replay
+ok 4 - failed duplicate reservation does not poison completed replay
+  ---
+  duration_ms: 34.15075
+  type: 'test'
+  ...
+# Subtest: kill switch terminates already running processes
+ok 5 - kill switch terminates already running processes
+  ---
+  duration_ms: 374.161458
+  type: 'test'
+  ...
+# Subtest: download replies omit signed query; redirects cannot downgrade HTTPS
+ok 6 - download replies omit signed query; redirects cannot downgrade HTTPS
+  ---
+  duration_ms: 148.309416
+  type: 'test'
+  ...
+# Subtest: old destination cannot be misreported as recovered interrupted download
+ok 7 - old destination cannot be misreported as recovered interrupted download
+  ---
+  duration_ms: 6.945959
+  type: 'test'
+  ...
+# Subtest: unterminated process output stays bounded
+ok 8 - unterminated process output stays bounded
+  ---
+  duration_ms: 117.172084
+  type: 'test'
+  ...
+# Subtest: failed assessment restores disposable existing bundle on Mac filesystem
+ok 9 - failed assessment restores disposable existing bundle on Mac filesystem
+  ---
+  duration_ms: 43.356208
+  type: 'test'
+  ...
+# Subtest: single-file archive preserves basename
+ok 10 - single-file archive preserves basename
+  ---
+  duration_ms: 138.917542
+  type: 'test'
+  ...
+# Subtest: tool invocation audit records transport-derived client identity without logging URL secrets
+ok 11 - tool invocation audit records transport-derived client identity without logging URL secrets
+  ---
+  duration_ms: 46.97275
+  type: 'test'
+  ...
+# Subtest: untrusted tool args do not impersonate another actor in top-level audit identity
+ok 12 - untrusted tool args do not impersonate another actor in top-level audit identity
+  ---
+  duration_ms: 15.073875
+  type: 'test'
+  ...
+# Subtest: queue timeout is visible in audit with no accidental second send
+ok 13 - queue timeout is visible in audit with no accidental second send
+  ---
+  duration_ms: 36.622958
+  type: 'test'
+  ...
+# Subtest: malformed client identity cannot be embedded in the audit log
+ok 14 - malformed client identity cannot be embedded in the audit log
+  ---
+  duration_ms: 22.80425
+  type: 'test'
+  ...
+# Subtest: the requested Personal Commands app is a known target, not an accidental substring match
+ok 15 - the requested Personal Commands app is a known target, not an accidental substring match
+  ---
+  duration_ms: 0.715542
+  type: 'test'
+  ...
+# Subtest: an AI can launch, focus, and read-only inspect the settings window
+ok 16 - an AI can launch, focus, and read-only inspect the settings window
+  ---
+  duration_ms: 4.508167
+  type: 'test'
+  ...
+# Subtest: an AI cannot select Full Control or manipulate settings even after opening
+ok 17 - an AI cannot select Full Control or manipulate settings even after opening
+  ---
+  duration_ms: 1.170584
+  type: 'test'
+  ...
+# Subtest: Private Human and emergency stop still prevent app launch when active
+ok 18 - Private Human and emergency stop still prevent app launch when active
+  ---
+  duration_ms: 2.948041
+  type: 'test'
+  ...
+# Subtest: installed control launch uses exact versioned release, not an arbitrary app path
+ok 19 - installed control launch uses exact versioned release, not an arbitrary app path
+  ---
+  duration_ms: 3.692334
+  type: 'test'
+  ...
+# Subtest: a safe launch exception never grants general filesystem access to release files
+ok 20 - a safe launch exception never grants general filesystem access to release files
+  ---
+  duration_ms: 1.8095
+  type: 'test'
+  ...
+# Subtest: unrelated app launch retains ordinary policy behavior
+ok 21 - unrelated app launch retains ordinary policy behavior
+  ---
+  duration_ms: 0.973917
+  type: 'test'
+  ...
+# Subtest: an Apple-signed built-in .app is a valid app installer source even outside ordinary project roots
+ok 22 - an Apple-signed built-in .app is a valid app installer source even outside ordinary project roots
+  ---
+  duration_ms: 2.137167
+  type: 'test'
+  ...
+# Subtest: ZIP/DMG/PKG outside ordinary filesystem roots do not inherit the signed-app exception
+ok 23 - ZIP/DMG/PKG outside ordinary filesystem roots do not inherit the signed-app exception
+  ---
+  duration_ms: 0.977417
+  type: 'test'
+  ...
+# Subtest: symlinks in allowed roots cannot use an .app extension to escape to system app data
+ok 24 - symlinks in allowed roots cannot use an .app extension to escape to system app data
+  ---
+  duration_ms: 0.803958
+  type: 'test'
+  ...
+# Subtest: existing local package files inside the fixture root remain valid candidates
+ok 25 - existing local package files inside the fixture root remain valid candidates
+  ---
+  duration_ms: 1.2895
+  type: 'test'
+  ...
+# Subtest: all roadmap workstreams have architectural dependency coverage
+ok 26 - all roadmap workstreams have architectural dependency coverage
+  ---
+  duration_ms: 30.744041
+  type: 'test'
+  ...
+# Subtest: missing architectural ownership cannot silently pass roadmap validation
+ok 27 - missing architectural ownership cannot silently pass roadmap validation
+  ---
+  duration_ms: 20.632125
+  type: 'test'
+  ...
+# Subtest: unimplemented or misspelled contract identities cannot enter the map unnoticed
+ok 28 - unimplemented or misspelled contract identities cannot enter the map unnoticed
+  ---
+  duration_ms: 19.084959
+  type: 'test'
+  ...
+# Subtest: CAP-05 failed archive creation leaves existing output byte-for-byte intact
+ok 29 - CAP-05 failed archive creation leaves existing output byte-for-byte intact
+  ---
+  duration_ms: 9.420583
+  type: 'test'
+  ...
+# Subtest: CAP-05 a creation failure before publication never creates a destination
+ok 30 - CAP-05 a creation failure before publication never creates a destination
+  ---
+  duration_ms: 3.494417
+  type: 'test'
+  ...
+# Subtest: CAP-05 archive publication rejects replacing its own input or writing inside the captured source tree
+ok 31 - CAP-05 archive publication rejects replacing its own input or writing inside the captured source tree
+  ---
+  duration_ms: 2.027791
+  type: 'test'
+  ...
+# Subtest: CAP-05 real Mac ZIP generation/extraction verifies Unicode, hidden bytes and preserved unrelated output
+ok 32 - CAP-05 real Mac ZIP generation/extraction verifies Unicode, hidden bytes and preserved unrelated output
+  ---
+  duration_ms: 198.655458
+  type: 'test'
+  ...
+# Subtest: typed text is hashed and never recorded verbatim
+ok 33 - typed text is hashed and never recorded verbatim
+  ---
+  duration_ms: 2.215209
+  type: 'test'
+  ...
+# Subtest: common token patterns and secret keys are redacted
+ok 34 - common token patterns and secret keys are redacted
+  ---
+  duration_ms: 0.28825
+  type: 'test'
+  ...
+# Subtest: raw shell command body is hashed instead of logged
+ok 35 - raw shell command body is hashed instead of logged
+  ---
+  duration_ms: 0.407375
+  type: 'test'
+  ...
+# Subtest: process token flag values are redacted
+ok 36 - process token flag values are redacted
+  ---
+  duration_ms: 0.097166
+  type: 'test'
+  ...
+# Subtest: normal personal full-stack development is allowed without repeated prompts
+ok 37 - normal personal full-stack development is allowed without repeated prompts
+  ---
+  duration_ms: 1.619458
+  type: 'test'
+  ...
+# Subtest: owner profile alone cannot self-authorize Full access
+ok 38 - owner profile alone cannot self-authorize Full access
+  ---
+  duration_ms: 0.223791
+  type: 'test'
+  ...
+# Subtest: developer mode still restricts ordinary raw shell and external operations
+ok 39 - developer mode still restricts ordinary raw shell and external operations
+  ---
+  duration_ms: 0.097667
+  type: 'test'
+  ...
+# Subtest: dev-only verified cloud resource changes are allowed for Trusted Owner
+ok 40 - dev-only verified cloud resource changes are allowed for Trusted Owner
+  ---
+  duration_ms: 0.074666
+  type: 'test'
+  ...
+# Subtest: unknown cloud targets never gain permissions from model-supplied labels
+ok 41 - unknown cloud targets never gain permissions from model-supplied labels
+  ---
+  duration_ms: 0.080833
+  type: 'test'
+  ...
+# Subtest: production external effects and protected deletion demand approval
+ok 42 - production external effects and protected deletion demand approval
+  ---
+  duration_ms: 0.111125
+  type: 'test'
+  ...
+# Subtest: ordinary remote Git pushes may be allowed but protected/force pushes escalate
+ok 43 - ordinary remote Git pushes may be allowed but protected/force pushes escalate
+  ---
+  duration_ms: 0.09075
+  type: 'test'
+  ...
+# Subtest: untrusted external content cannot authorize new outbound actions
+ok 44 - untrusted external content cannot authorize new outbound actions
+  ---
+  duration_ms: 0.117083
+  type: 'test'
+  ...
+# Subtest: large outbound messages prompt even for Trusted Owner
+ok 45 - large outbound messages prompt even for Trusted Owner
+  ---
+  duration_ms: 0.084833
+  type: 'test'
+  ...
+# Subtest: Private Human and kill switch win over Full, including file reads
+ok 46 - Private Human and kill switch win over Full, including file reads
+  ---
+  duration_ms: 0.113708
+  type: 'test'
+  ...
+# Subtest: CAPTCHA/passkeys are human handoffs and credential disclosure is blocked
+ok 47 - CAPTCHA/passkeys are human handoffs and credential disclosure is blocked
+  ---
+  duration_ms: 0.07775
+  type: 'test'
+  ...
+# Subtest: organization hard deny wins over Trusted Owner and standing allow
+ok 48 - organization hard deny wins over Trusted Owner and standing allow
+  ---
+  duration_ms: 0.056416
+  type: 'test'
+  ...
+# Subtest: commercial guarded mode cannot use unsandboxed terminal just because approval was granted
+ok 49 - commercial guarded mode cannot use unsandboxed terminal just because approval was granted
+  ---
+  duration_ms: 0.061292
+  type: 'test'
+  ...
+# Subtest: manifests do not copy secrets, recipient addresses, email bodies or shell text
+ok 50 - manifests do not copy secrets, recipient addresses, email bodies or shell text
+  ---
+  duration_ms: 0.121916
+  type: 'test'
+  ...
+# Subtest: changing a claimed browser origin does not create a verified origin
+ok 51 - changing a claimed browser origin does not create a verified origin
+  ---
+  duration_ms: 0.247542
+  type: 'test'
+  ...
+# Subtest: unknown profiles and corrupt manifests fail closed
+ok 52 - unknown profiles and corrupt manifests fail closed
+  ---
+  duration_ms: 0.06175
+  type: 'test'
+  ...
+# Subtest: runtime cannot enable owner Full from a profile string alone
+ok 53 - runtime cannot enable owner Full from a profile string alone
+  ---
+  duration_ms: 35.15
+  type: 'test'
+  ...
+# Subtest: a runtime-provided verified authority allows ordinary local writes
+ok 54 - a runtime-provided verified authority allows ordinary local writes
+  ---
+  duration_ms: 27.95925
+  type: 'test'
+  ...
+# Subtest: new profile policy blocks AI reads under a kill switch even when owner is trusted
+ok 55 - new profile policy blocks AI reads under a kill switch even when owner is trusted
+  ---
+  duration_ms: 15.798333
+  type: 'test'
+  ...
+# Subtest: Private Human remains authoritative even with a verified Trusted Owner
+ok 56 - Private Human remains authoritative even with a verified Trusted Owner
+  ---
+  duration_ms: 17.413834
+  type: 'test'
+  ...
+# Subtest: target resolution is trusted-source-only and tool arguments cannot fake Development
+ok 57 - target resolution is trusted-source-only and tool arguments cannot fake Development
+  ---
+  duration_ms: 0.254916
+  type: 'test'
+  ...
+# Subtest: the default runtime remains backward-compatible until owner native activation exists
+ok 58 - the default runtime remains backward-compatible until owner native activation exists
+  ---
+  duration_ms: 23.594208
+  type: 'test'
+  ...
+# Subtest: background job owner can continue development; another client cannot borrow that ownership
+ok 59 - background job owner can continue development; another client cannot borrow that ownership
+  ---
+  duration_ms: 65.827459
+  type: 'test'
+  ...
+# Subtest: owner continuation makes progress behind a waiter blocked by its own background job
+ok 60 - owner continuation makes progress behind a waiter blocked by its own background job
+  ---
+  duration_ms: 0.972667
+  type: 'test'
+  ...
+# Subtest: ordinary same-owner foreground calls remain serialized and retained leases default to exclusive
+ok 61 - ordinary same-owner foreground calls remain serialized and retained leases default to exclusive
+  ---
+  duration_ms: 54.601084
+  type: 'test'
+  ...
+# Subtest: runtime wires explicit cooperative server mode without accepting client identity in arguments
+ok 62 - runtime wires explicit cooperative server mode without accepting client identity in arguments
+  ---
+  duration_ms: 124.88675
+  type: 'test'
+  ...
+# Subtest: new brand release preserves human-selected Full without asking again
+ok 63 - new brand release preserves human-selected Full without asking again
+  ---
+  duration_ms: 0.452375
+  type: 'test'
+  ...
+# Subtest: ordinary restricted deployment stays restricted
+ok 64 - ordinary restricted deployment stays restricted
+  ---
+  duration_ms: 0.064291
+  type: 'test'
+  ...
+# Subtest: update refuses to silently elevate a restricted user
+ok 65 - update refuses to silently elevate a restricted user
+  ---
+  duration_ms: 0.21075
+  type: 'test'
+  ...
+# Subtest: update refuses to silently disable selected Full
+ok 66 - update refuses to silently disable selected Full
+  ---
+  duration_ms: 0.390125
+  type: 'test'
+  ...
+# Subtest: a forged config profile cannot stand in for actual verified local choice
+ok 67 - a forged config profile cannot stand in for actual verified local choice
+  ---
+  duration_ms: 0.089333
+  type: 'test'
+  ...
+# Subtest: candidate mode cannot start already elevated in its base configuration
+ok 68 - candidate mode cannot start already elevated in its base configuration
+  ---
+  duration_ms: 0.060708
+  type: 'test'
+  ...
+# Subtest: branded, stable Applications location is installed without altering owner settings
+ok 69 - branded, stable Applications location is installed without altering owner settings
+  ---
+  duration_ms: 8.943208
+  type: 'test'
+  ...
+# Subtest: updating Dock launcher leaves previous signed app in backup
+ok 70 - updating Dock launcher leaves previous signed app in backup
+  ---
+  duration_ms: 7.520041
+  type: 'test'
+  ...
+# Subtest: existing unrecognized app is never overwritten
+ok 71 - existing unrecognized app is never overwritten
+  ---
+  duration_ms: 2.804083
+  type: 'test'
+  ...
+# Subtest: symlink to another app is never overwritten
+ok 72 - symlink to another app is never overwritten
+  ---
+  duration_ms: 2.622708
+  type: 'test'
+  ...
+# Subtest: a release with a corrupted launcher build manifest does not install
+ok 73 - a release with a corrupted launcher build manifest does not install
+  ---
+  duration_ms: 2.056167
+  type: 'test'
+  ...
+# Subtest: native builder has a bundled macOS Dock icon, no Apple developer enrollment
+ok 74 - native builder has a bundled macOS Dock icon, no Apple developer enrollment
+  ---
+  duration_ms: 0.572125
+  type: 'test'
+  ...
+# Subtest: owner app builder includes icon and source-mark hashes
+ok 75 - owner app builder includes icon and source-mark hashes
+  ---
+  duration_ms: 0.648916
+  type: 'test'
+  ...
+# Subtest: browser fixture uses unique page titles and filenames and requires a session cookie
+ok 76 - browser fixture uses unique page titles and filenames and requires a session cookie
+  ---
+  duration_ms: 21.847875
+  type: 'test'
+  ...
+# Subtest: switching an existing Chrome tab verifies window, index, and exact destination URL
+ok 77 - switching an existing Chrome tab verifies window, index, and exact destination URL
+  ---
+  duration_ms: 1.169583
+  type: 'test'
+  ...
+# Subtest: stale indices fail before activation instead of switching to another tab
+ok 78 - stale indices fail before activation instead of switching to another tab
+  ---
+  duration_ms: 0.339667
+  type: 'test'
+  ...
+# Subtest: browser changing or redirecting selected tab must not yield verified success
+ok 79 - browser changing or redirecting selected tab must not yield verified success
+  ---
+  duration_ms: 0.145334
+  type: 'test'
+  ...
+# Subtest: a successful Apple Events set command without a changed active index fails verification
+ok 80 - a successful Apple Events set command without a changed active index fails verification
+  ---
+  duration_ms: 0.12275
+  type: 'test'
+  ...
+# Subtest: invalid browser tab indices are rejected before running OS events
+ok 81 - invalid browser tab indices are rejected before running OS events
+  ---
+  duration_ms: 0.083875
+  type: 'test'
+  ...
+# Subtest: targeted lookup supports a valid tab outside the 200-row enumeration limit
+ok 82 - targeted lookup supports a valid tab outside the 200-row enumeration limit
+  ---
+  duration_ms: 0.153
+  type: 'test'
+  ...
+# Subtest: browser tab lookup preserves timeout and permission errors instead of misreporting stale indices
+ok 83 - browser tab lookup preserves timeout and permission errors instead of misreporting stale indices
+  ---
+  duration_ms: 0.189375
+  type: 'test'
+  ...
+# Subtest: CAP-08 stable Chrome tab identity survives unrelated index reorder
+ok 84 - CAP-08 stable Chrome tab identity survives unrelated index reorder
+  ---
+  duration_ms: 1.550875
+  type: 'test'
+  ...
+# Subtest: CAP-08 changed URL or wrong native ID is refused before any mutation
+ok 85 - CAP-08 changed URL or wrong native ID is refused before any mutation
+  ---
+  duration_ms: 1.040334
+  type: 'test'
+  ...
+# Subtest: CAP-07 browser list pages expose total, continuation and stable snapshot
+ok 86 - CAP-07 browser list pages expose total, continuation and stable snapshot
+  ---
+  duration_ms: 0.868291
+  type: 'test'
+  ...
+# Subtest: Calc refresh initializes a fresh owned profile then refreshes actual pivots with document macros/updates disabled
+ok 87 - Calc refresh initializes a fresh owned profile then refreshes actual pivots with document macros/updates disabled
+  ---
+  duration_ms: 6.3555
+  type: 'test'
+  ...
+# Subtest: Calc macro failure cannot be accepted because the process returned exit zero
+ok 88 - Calc macro failure cannot be accepted because the process returned exit zero
+  ---
+  duration_ms: 2.733291
+  type: 'test'
+  ...
+# Subtest: Calc initialization failure never proceeds to application effects
+ok 89 - Calc initialization failure never proceeds to application effects
+  ---
+  duration_ms: 0.823083
+  type: 'test'
+  ...
+# Subtest: CAP-01 effective policy readiness distinguishes supported but disabled tools
+ok 90 - CAP-01 effective policy readiness distinguishes supported but disabled tools
+  ---
+  duration_ms: 34.670208
+  type: 'test'
+  ...
+# Subtest: CAP-01 observe readiness rejects side effects without pretending OS permission was probed
+ok 91 - CAP-01 observe readiness rejects side effects without pretending OS permission was probed
+  ---
+  duration_ms: 14.673
+  type: 'test'
+  ...
+# Subtest: CAP-03 Windows shell description matches the actual PowerShell contract
+ok 92 - CAP-03 Windows shell description matches the actual PowerShell contract
+  ---
+  duration_ms: 14.482792
+  type: 'test'
+  ...
+# Subtest: CAP-13 mutating broad executors and overwrite operations carry truthful risk hints
+ok 93 - CAP-13 mutating broad executors and overwrite operations carry truthful risk hints
+  ---
+  duration_ms: 9.860792
+  type: 'test'
+  ...
+# Subtest: CAP-03 Mac browser schemas declare the actual accepted native application names
+ok 94 - CAP-03 Mac browser schemas declare the actual accepted native application names
+  ---
+  duration_ms: 13.83925
+  type: 'test'
+  ...
+# Subtest: CAP-07 a long Unicode line is resumed at the actual delivered character
+ok 95 - CAP-07 a long Unicode line is resumed at the actual delivered character
+  ---
+  duration_ms: 10.5735
+  type: 'test'
+  ...
+# Subtest: CAP-07 stale file continuation fails against an independent source hash
+ok 96 - CAP-07 stale file continuation fails against an independent source hash
+  ---
+  duration_ms: 2.171708
+  type: 'test'
+  ...
+# Subtest: CAP-07 listing exposes all pages and rejects a changed snapshot
+ok 97 - CAP-07 listing exposes all pages and rejects a changed snapshot
+  ---
+  duration_ms: 6.030084
+  type: 'test'
+  ...
+# Subtest: CAP-12 read_multiple obeys an aggregate JSON byte budget and discloses remaining files
+ok 98 - CAP-12 read_multiple obeys an aggregate JSON byte budget and discloses remaining files
+  ---
+  duration_ms: 1.712458
+  type: 'test'
+  ...
+# Subtest: CAP-05 same-path overwrite is a verified no-op and preserves bytes
+ok 99 - CAP-05 same-path overwrite is a verified no-op and preserves bytes
+  ---
+  duration_ms: 5.298291
+  type: 'test'
+  ...
+# Subtest: CAP-05 replacing an ancestor never deletes the source
+ok 100 - CAP-05 replacing an ancestor never deletes the source
+  ---
+  duration_ms: 2.66625
+  type: 'test'
+  ...
+# Subtest: CAP-06 completed long lines retain the irreversible truncation warning
+ok 101 - CAP-06 completed long lines retain the irreversible truncation warning
+  ---
+  duration_ms: 2.483833
+  type: 'test'
+  ...
+# Subtest: CAP-06 existing truncation flags survive managed readback
+ok 102 - CAP-06 existing truncation flags survive managed readback
+  ---
+  duration_ms: 0.84725
+  type: 'test'
+  ...
+# Subtest: CAP-06 split UTF-8 stream chunks decode without replacement or corruption
+ok 103 - CAP-06 split UTF-8 stream chunks decode without replacement or corruption
+  ---
+  duration_ms: 1.162041
+  type: 'test'
+  ...
+# Subtest: CAP-10 corrupt persisted download history is distinct from an unknown ID
+ok 104 - CAP-10 corrupt persisted download history is distinct from an unknown ID
+  ---
+  duration_ms: 1.662875
+  type: 'test'
+  ...
+# Subtest: CAP-05 failed cross-device publication restores the original destination
+ok 105 - CAP-05 failed cross-device publication restores the original destination
+  ---
+  duration_ms: 45.593
+  type: 'test'
+  ...
+# Subtest: CAP-05 a concurrently created destination is never overwritten by file publication
+ok 106 - CAP-05 a concurrently created destination is never overwritten by file publication
+  ---
+  duration_ms: 18.168584
+  type: 'test'
+  ...
+# Subtest: CAP-05 post-publication ACK loss reconciles actual target without moving twice
+ok 107 - CAP-05 post-publication ACK loss reconciles actual target without moving twice
+  ---
+  duration_ms: 24.411666
+  type: 'test'
+  ...
+# Subtest: CAP-05 crash after exclusive link resumes without duplicating the effect
+ok 108 - CAP-05 crash after exclusive link resumes without duplicating the effect
+  ---
+  duration_ms: 19.438625
+  type: 'test'
+  ...
+# Subtest: CAP-05 directory move rollback preserves both complete trees
+ok 109 - CAP-05 directory move rollback preserves both complete trees
+  ---
+  duration_ms: 25.105708
+  type: 'test'
+  ...
+# Subtest: CAP-06 a bounded process page exposes continuation and ring-buffer loss
+ok 110 - CAP-06 a bounded process page exposes continuation and ring-buffer loss
+  ---
+  duration_ms: 1.333167
+  type: 'test'
+  ...
+# Subtest: CAP-10 oversize is a transfer failure, not an owner cancellation
+ok 111 - CAP-10 oversize is a transfer failure, not an owner cancellation
+  ---
+  duration_ms: 54.131833
+  type: 'test'
+  ...
+# Subtest: CAP-05 staged directory overwrite preserves unrelated destination entries
+ok 112 - CAP-05 staged directory overwrite preserves unrelated destination entries
+  ---
+  duration_ms: 41.04825
+  type: 'test'
+  ...
+# Subtest: CAP-05 partial staged-copy failure never changes the original destination
+ok 113 - CAP-05 partial staged-copy failure never changes the original destination
+  ---
+  duration_ms: 3.648291
+  type: 'test'
+  ...
+# Subtest: file text reads decode real BOM-marked UTF-16 LE/BE with Unicode, pagination and byte-bound hashes
+ok 114 - file text reads decode real BOM-marked UTF-16 LE/BE with Unicode, pagination and byte-bound hashes
+  ---
+  duration_ms: 10.795709
+  type: 'test'
+  ...
+# Subtest: binary NUL text returns an explicit encoding error and existing base64 reads preserve every byte
+ok 115 - binary NUL text returns an explicit encoding error and existing base64 reads preserve every byte
+  ---
+  duration_ms: 1.95425
+  type: 'test'
+  ...
+# Subtest: cloud results reject actual NUL and malformed surrogate values or keys, preserving valid emoji, literal escapes and safe recovery identity
+ok 116 - cloud results reject actual NUL and malformed surrogate values or keys, preserving valid emoji, literal escapes and safe recovery identity
+  ---
+  duration_ms: 0.480833
+  type: 'test'
+  ...
+# Subtest: a real executed process with an undeliverable NUL result receives an explicit receipt, never re-executes the effect
+ok 117 - a real executed process with an undeliverable NUL result receives an explicit receipt, never re-executes the effect
+  ---
+  duration_ms: 84.998583
+  type: 'test'
+  ...
+# Subtest: explicit Mac owner migration preserves legacy task and routine ownership without creating a human actor
+ok 118 - explicit Mac owner migration preserves legacy task and routine ownership without creating a human actor
+  ---
+  duration_ms: 0.638083
+  type: 'test'
+  ...
+# Subtest: cloud executor announces after runtime startup without any local MCP request
+ok 119 - cloud executor announces after runtime startup without any local MCP request
+  ---
+  duration_ms: 158.2825
+  type: 'test'
+  ...
+# Subtest: Vercel linked disposable Development env change is allowed without prompting
+ok 120 - Vercel linked disposable Development env change is allowed without prompting
+  ---
+  duration_ms: 5.043334
+  type: 'test'
+  ...
+# Subtest: Vercel Production changes ask, even when linked to the correct project
+ok 121 - Vercel Production changes ask, even when linked to the correct project
+  ---
+  duration_ms: 1.455208
+  type: 'test'
+  ...
+# Subtest: wrong Vercel project link refuses claimed development target
+ok 122 - wrong Vercel project link refuses claimed development target
+  ---
+  duration_ms: 1.542208
+  type: 'test'
+  ...
+# Subtest: ambiguous or unspecified Vercel env scopes do not silently become development
+ok 123 - ambiguous or unspecified Vercel env scopes do not silently become development
+  ---
+  duration_ms: 1.269959
+  type: 'test'
+  ...
+# Subtest: Supabase project-ref binding distinguishes safe dev from production
+ok 124 - Supabase project-ref binding distinguishes safe dev from production
+  ---
+  duration_ms: 1.216666
+  type: 'test'
+  ...
+# Subtest: unknown Supabase project cannot inherit credentials of a registered project
+ok 125 - unknown Supabase project cannot inherit credentials of a registered project
+  ---
+  duration_ms: 1.086917
+  type: 'test'
+  ...
+# Subtest: GitHub known repository may accept normal PR workflow but unknown targets ask
+ok 126 - GitHub known repository may accept normal PR workflow but unknown targets ask
+  ---
+  duration_ms: 1.631166
+  type: 'test'
+  ...
+# Subtest: read-only CLI identity and listing work without a registered project
+ok 127 - read-only CLI identity and listing work without a registered project
+  ---
+  duration_ms: 1.20075
+  type: 'test'
+  ...
+# Subtest: lookalike workspace path does not match trusted target
+ok 128 - lookalike workspace path does not match trusted target
+  ---
+  duration_ms: 1.151709
+  type: 'test'
+  ...
+# Subtest: Vercel project deletion cannot be hidden behind a read-only projects prefix
+ok 129 - Vercel project deletion cannot be hidden behind a read-only projects prefix
+  ---
+  duration_ms: 1.171
+  type: 'test'
+  ...
+# Subtest: Supabase project deletion is always an exceptional action, including dev
+ok 130 - Supabase project deletion is always an exceptional action, including dev
+  ---
+  duration_ms: 0.90175
+  type: 'test'
+  ...
+# Subtest: GitHub repo deletion is never auto-approved merely because repo is known
+ok 131 - GitHub repo deletion is never auto-approved merely because repo is known
+  ---
+  duration_ms: 0.753166
+  type: 'test'
+  ...
+# Subtest: mutating commands are not treated as read-only by a list-like prefix
+ok 132 - mutating commands are not treated as read-only by a list-like prefix
+  ---
+  duration_ms: 0.97425
+  type: 'test'
+  ...
+# Subtest: the Supabase CLI must match a linked project when a workspace binding exists
+ok 133 - the Supabase CLI must match a linked project when a workspace binding exists
+  ---
+  duration_ms: 1.214958
+  type: 'test'
+  ...
+# Subtest: new install, update and rollback use actual retained bytes and one stable launcher
+ok 134 - new install, update and rollback use actual retained bytes and one stable launcher
+  ---
+  duration_ms: 752.210291
+  type: 'test'
+  ...
+# Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-AyeOgh
+# Subtest: corrupt candidate and failed startup preserve the current selection
+ok 135 - corrupt candidate and failed startup preserve the current selection
+  ---
+  duration_ms: 372.395959
+  type: 'test'
+  ...
+# Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-tIq16J
+# Subtest: unmanaged data, nested output, symlink roots and unknown selectors are preserved
+ok 136 - unmanaged data, nested output, symlink roots and unknown selectors are preserved
+  ---
+  duration_ms: 69.820916
+  type: 'test'
+  ...
+# Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-TihCP9
+# Subtest: idempotent install and competing installers never overwrite a different selection
+ok 137 - idempotent install and competing installers never overwrite a different selection
+  ---
+  duration_ms: 119.247625
+  type: 'test'
+  ...
+# Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-s0KrXK
+# Subtest: failure after selector commit rolls back executable selection without restoring runtime state
+ok 138 - failure after selector commit rolls back executable selection without restoring runtime state
+  ---
+  duration_ms: 442.836
+  type: 'test'
+  ...
+# Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-lAsShz
+# Subtest: recovery observes a prepared transition instead of guessing or running a task
+ok 139 - recovery observes a prepared transition instead of guessing or running a task
+  ---
+  duration_ms: 135.059875
+  type: 'test'
+  ...
+# Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-l61cF4
+# Subtest: an interrupted initial layout can finish without deleting or replacing owned files
+ok 140 - an interrupted initial layout can finish without deleting or replacing owned files
+  ---
+  duration_ms: 380.714958
+  type: 'test'
+  ...
+# Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-RuPOAY
+# Subtest: a concurrent unexpected valid selector is preserved, not overwritten by rollback
+ok 141 - a concurrent unexpected valid selector is preserved, not overwritten by rollback
+  ---
+  duration_ms: 412.486958
+  type: 'test'
+  ...
+# Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-Gq2k5r
+# Subtest: crashes before and after selector publication reconcile the actual files and release the mutex
+ok 142 - crashes before and after selector publication reconcile the actual files and release the mutex
+  ---
+  duration_ms: 1021.539666
+  type: 'test'
+  ...
+# Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-q31UOU
+# Subtest: copied bytes must match the independent source identity before selector publication
+ok 143 - copied bytes must match the independent source identity before selector publication
+  ---
+  duration_ms: 342.2415
+  type: 'test'
+  ...
+# Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-wnWsS4
+# Subtest: a missing installation package does not incorrectly request cloud pairing
+ok 144 - a missing installation package does not incorrectly request cloud pairing
+  ---
+  duration_ms: 165.455875
+  type: 'test'
+  ...
+# Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-7wpxCY
+# Subtest: an already-starting process stays bound to its immutable version during an update
+ok 145 - an already-starting process stays bound to its immutable version during an update
+  ---
+  duration_ms: 615.004541
+  type: 'test'
+  ...
+# Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-zWK6Yl
+# Subtest: packaging refuses source-contained output before copying or building
+ok 146 - packaging refuses source-contained output before copying or building
+  ---
+  duration_ms: 2.857375
+  type: 'test'
+  ...
+# Subtest: actual relocatable Mac package needs no recipient Node/npm/Git/Swift and preserves its runtime boundary
+ok 147 - actual relocatable Mac package needs no recipient Node/npm/Git/Swift and preserves its runtime boundary # SKIP
+  ---
+  duration_ms: 0.140167
+  type: 'test'
+  ...
+# Subtest: actual Windows companion relocates and runs MCP without recipient developer PATH
+ok 148 - actual Windows companion relocates and runs MCP without recipient developer PATH # SKIP Requires Windows Node 24 and its real license.
+  ---
+  duration_ms: 0.387667
+  type: 'test'
+  ...
+# Subtest: one connection file pairs once, saves private credentials and reuses them without another enrollment
+ok 149 - one connection file pairs once, saves private credentials and reuses them without another enrollment
+  ---
+  duration_ms: 26.111
+  type: 'test'
+  ...
+# Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-wsuhKI
+# Subtest: bad, expired, wrong-platform and non-TLS invitations never enroll or touch emergency stop
+ok 150 - bad, expired, wrong-platform and non-TLS invitations never enroll or touch emergency stop
+  ---
+  duration_ms: 3.308084
+  type: 'test'
+  ...
+# Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-becIx9
+# Subtest: a lost pairing ACK remains uncertain across restart and is never blindly repeated
+ok 151 - a lost pairing ACK remains uncertain across restart and is never blindly repeated
+  ---
+  duration_ms: 9.074625
+  type: 'test'
+  ...
+# Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-xFqUd3
+# Subtest: status separates cached connection observations from current reachability
+ok 152 - status separates cached connection observations from current reachability
+  ---
+  duration_ms: 14.169125
+  type: 'test'
+  ...
+# Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-5rGxEZ
+# Subtest: concurrent pairing has one enrollment and symlinked state is refused
+ok 153 - concurrent pairing has one enrollment and symlinked state is refused
+  ---
+  duration_ms: 64.082166
+  type: 'test'
+  ...
+# Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-hVVxsI
+# Subtest: enrollment never overwrites a connection concurrently saved by another existing entry point
+ok 154 - enrollment never overwrites a connection concurrently saved by another existing entry point
+  ---
+  duration_ms: 15.791709
+  type: 'test'
+  ...
+# Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-3M0YXV
+# Subtest: packaged cloud execution reuses authenticated runtime, policy, stop and durable task outcomes
+ok 155 - packaged cloud execution reuses authenticated runtime, policy, stop and durable task outcomes
+  ---
+  duration_ms: 180.1555
+  type: 'test'
+  ...
+# Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-GONAIa
+# Subtest: real runtime coordinates mocked mail and download tool handlers independently
+ok 156 - real runtime coordinates mocked mail and download tool handlers independently
+  ---
+  duration_ms: 39.2815
+  type: 'test'
+  ...
+# Subtest: two concurrent browser-controller calls never run their mocked handlers together
+ok 157 - two concurrent browser-controller calls never run their mocked handlers together
+  ---
+  duration_ms: 20.63775
+  type: 'test'
+  ...
+# Subtest: switching to PRIVATE_HUMAN cancels queued AI work and suppresses in-flight result
+ok 158 - switching to PRIVATE_HUMAN cancels queued AI work and suppresses in-flight result
+  ---
+  duration_ms: 31.0745
+  type: 'test'
+  ...
+# Subtest: client-selected identity in tool args does not bypass common UI resource lock
+ok 159 - client-selected identity in tool args does not bypass common UI resource lock
+  ---
+  duration_ms: 37.999834
+  type: 'test'
+  ...
+# Subtest: POSIX/Windows CLI aliases have identical policy identities
+ok 160 - POSIX/Windows CLI aliases have identical policy identities
+  ---
+  duration_ms: 1.188875
+  type: 'test'
+  ...
+# Subtest: Windows drive, case and sibling boundaries are handled explicitly
+ok 161 - Windows drive, case and sibling boundaries are handled explicitly
+  ---
+  duration_ms: 0.316166
+  type: 'test'
+  ...
+# Subtest: Windows device paths, ADS, reserved devices and ambiguous names are rejected
+ok 162 - Windows device paths, ADS, reserved devices and ambiguous names are rejected
+  ---
+  duration_ms: 0.135458
+  type: 'test'
+  ...
+# Subtest: shell provider selects platform command without pretending Mac tools work on Windows
+ok 163 - shell provider selects platform command without pretending Mac tools work on Windows
+  ---
+  duration_ms: 0.489708
+  type: 'test'
+  ...
+# Subtest: all outbound recipients count and explicit standing block precedes read allow
+ok 164 - all outbound recipients count and explicit standing block precedes read allow
+  ---
+  duration_ms: 0.305375
+  type: 'test'
+  ...
+# Subtest: ordinary Proton inbox is available while the password vault remains blocked
+ok 165 - ordinary Proton inbox is available while the password vault remains blocked
+  ---
+  duration_ms: 1.066458
+  type: 'test'
+  ...
+# Subtest: session wire adapter conforms without returning internal credentials
+ok 166 - session wire adapter conforms without returning internal credentials
+  ---
+  duration_ms: 7.5635
+  type: 'test'
+  ...
+# Subtest: synthetic process output and errors cross the shared redaction boundary
+ok 167 - synthetic process output and errors cross the shared redaction boundary
+  ---
+  duration_ms: 84.618958
+  type: 'test'
+  ...
+# Subtest: restoring only an approved file cannot restore consumed authority
+ok 168 - restoring only an approved file cannot restore consumed authority
+  ---
+  duration_ms: 11.296
+  type: 'test'
+  ...
+# Subtest: a trusted Windows provider uses the common validation and privacy boundary
+ok 169 - a trusted Windows provider uses the common validation and privacy boundary
+  ---
+  duration_ms: 15.670417
+  type: 'test'
+  ...
+# Subtest: unimplemented Windows UI reports a missing provider without invoking Mac automation
+ok 170 - unimplemented Windows UI reports a missing provider without invoking Mac automation
+  ---
+  duration_ms: 14.007959
+  type: 'test'
+  ...
+# Subtest: native browser arguments require a stable target before an action reaches its provider
+ok 171 - native browser arguments require a stable target before an action reaches its provider
+  ---
+  duration_ms: 10.136292
+  type: 'test'
+  ...
+# Subtest: upgrade replaces only the owned Desktop shortcut, leaving app bundles untouched
+ok 172 - upgrade replaces only the owned Desktop shortcut, leaving app bundles untouched
+  ---
+  duration_ms: 5.230875
+  type: 'test'
+  ...
+# Subtest: rollback restores the previous app shortcut
+ok 173 - rollback restores the previous app shortcut
+  ---
+  duration_ms: 2.863792
+  type: 'test'
+  ...
+# Subtest: a nonmanaged Desktop item is never overwritten or deleted
+ok 174 - a nonmanaged Desktop item is never overwritten or deleted
+  ---
+  duration_ms: 2.368792
+  type: 'test'
+  ...
+# Subtest: first installation creates a shortcut, and rollback removes only that new shortcut if no prior app exists
+ok 175 - first installation creates a shortcut, and rollback removes only that new shortcut if no prior app exists
+  ---
+  duration_ms: 2.687417
+  type: 'test'
+  ...
+# Subtest: the exact legacy Owner app shortcut can be retired without deleting its target
+ok 176 - the exact legacy Owner app shortcut can be retired without deleting its target
+  ---
+  duration_ms: 2.160166
+  type: 'test'
+  ...
+# Subtest: a legacy-named shortcut pointing anywhere else is preserved
+ok 177 - a legacy-named shortcut pointing anywhere else is preserved
+  ---
+  duration_ms: 1.803667
+  type: 'test'
+  ...
+# Subtest: PWA can invoke a deterministic email action with no AI model involved
+ok 178 - PWA can invoke a deterministic email action with no AI model involved
+  ---
+  duration_ms: 1.037833
+  type: 'test'
+  ...
+# Subtest: routine credentials must be verified independently of form input
+ok 179 - routine credentials must be verified independently of form input
+  ---
+  duration_ms: 0.258916
+  type: 'test'
+  ...
+# Subtest: only locally registered deterministic workflows are executable
+ok 180 - only locally registered deterministic workflows are executable
+  ---
+  duration_ms: 0.141458
+  type: 'test'
+  ...
+# Subtest: unknown form fields cannot bypass the deterministic routine template
+ok 181 - unknown form fields cannot bypass the deterministic routine template
+  ---
+  duration_ms: 0.132834
+  type: 'test'
+  ...
+# Subtest: email recipient count, malformed recipients, and attachments are bounded
+ok 182 - email recipient count, malformed recipients, and attachments are bounded
+  ---
+  duration_ms: 0.232583
+  type: 'test'
+  ...
+# Subtest: deterministic downloads reject HTTP, relative paths, and bad digests
+ok 183 - deterministic downloads reject HTTP, relative paths, and bad digests
+  ---
+  duration_ms: 0.217375
+  type: 'test'
+  ...
+# Subtest: download workflow calls the same download.start tool with a fixed idempotency key
+ok 184 - download workflow calls the same download.start tool with a fixed idempotency key
+  ---
+  duration_ms: 0.071625
+  type: 'test'
+  ...
+# Subtest: external side effects require a stable operation identifier
+ok 185 - external side effects require a stable operation identifier
+  ---
+  duration_ms: 0.100958
+  type: 'test'
+  ...
+# Subtest: real agent idempotency prevents repeating a deterministic send after completion
+ok 186 - real agent idempotency prevents repeating a deterministic send after completion
+  ---
+  duration_ms: 48.406709
+  type: 'test'
+  ...
+# Subtest: an unauthorized PWA cannot send via the same engine in Developer mode
+ok 187 - an unauthorized PWA cannot send via the same engine in Developer mode
+  ---
+  duration_ms: 14.28425
+  type: 'test'
+  ...
+# Subtest: generated device catalog preserves every actual native MCP entry point and schema
+ok 188 - generated device catalog preserves every actual native MCP entry point and schema
+  ---
+  duration_ms: 88.426833
+  type: 'test'
+  ...
+# Subtest: catalog generation refuses duplicate runtime and extra entry points
+ok 189 - catalog generation refuses duplicate runtime and extra entry points
+  ---
+  duration_ms: 0.301917
+  type: 'test'
+  ...
+# Subtest: one-use invitations and hashed credentials survive hub restart
+ok 190 - one-use invitations and hashed credentials survive hub restart
+  ---
+  duration_ms: 6.232541
+  type: 'test'
+  ...
+# Subtest: expired or wrong-platform invitations never enroll
+ok 191 - expired or wrong-platform invitations never enroll
+  ---
+  duration_ms: 1.343
+  type: 'test'
+  ...
+# Subtest: wrong tokens cannot poll, return results or impersonate another device
+ok 192 - wrong tokens cannot poll, return results or impersonate another device
+  ---
+  duration_ms: 1.184625
+  type: 'test'
+  ...
+# Subtest: explicit offline targets never fall back
+ok 193 - explicit offline targets never fall back
+  ---
+  duration_ms: 1.203709
+  type: 'test'
+  ...
+# Subtest: only the dispatched device and session can complete one request
+ok 194 - only the dispatched device and session can complete one request
+  ---
+  duration_ms: 1.485875
+  type: 'test'
+  ...
+# Subtest: disconnect after delivery reports unknown and never requeues
+ok 195 - disconnect after delivery reports unknown and never requeues
+  ---
+  duration_ms: 28.461292
+  type: 'test'
+  ...
+# Subtest: reconnecting a worker invalidates its old in-flight command
+ok 196 - reconnecting a worker invalidates its old in-flight command
+  ---
+  duration_ms: 1.764834
+  type: 'test'
+  ...
+# Subtest: revocation terminates polling and pending work and persists
+ok 197 - revocation terminates polling and pending work and persists
+  ---
+  duration_ms: 1.560334
+  type: 'test'
+  ...
+# Subtest: unsupported tools and bounded queues fail explicitly
+ok 198 - unsupported tools and bounded queues fail explicitly
+  ---
+  duration_ms: 1.110917
+  type: 'test'
+  ...
+# Subtest: worker preserves caller identity and runtime privacy denial
+ok 199 - worker preserves caller identity and runtime privacy denial
+  ---
+  duration_ms: 3.237875
+  type: 'test'
+  ...
+# Subtest: worker never retries an uncertain result upload
+ok 200 - worker never retries an uncertain result upload
+  ---
+  duration_ms: 1.395334
+  type: 'test'
+  ...
+# Subtest: stale presence expires without deleting the enrolled device
+ok 201 - stale presence expires without deleting the enrolled device
+  ---
+  duration_ms: 0.909625
+  type: 'test'
+  ...
+# Subtest: real TLS enrollment, dispatch, completion, invalid trust and revocation
+ok 202 - real TLS enrollment, dispatch, completion, invalid trust and revocation
+  ---
+  duration_ms: 56.366042
+  type: 'test'
+  ...
+# Subtest: device MCP tools keep explicit targets and original tool policy
+ok 203 - device MCP tools keep explicit targets and original tool policy
+  ---
+  duration_ms: 5.141416
+  type: 'test'
+  ...
+# Subtest: a real managed process does not prevent independent cloud health from completing
+ok 204 - a real managed process does not prevent independent cloud health from completing
+  ---
+  duration_ms: 490.1115
+  type: 'test'
+  ...
+# Subtest: dispatch concurrency is bounded and every completion is uploaded once
+ok 205 - dispatch concurrency is bounded and every completion is uploaded once
+  ---
+  duration_ms: 86.339959
+  type: 'test'
+  ...
+# Subtest: a stop arriving during a poll prevents new runtime execution
+ok 206 - a stop arriving during a poll prevents new runtime execution
+  ---
+  duration_ms: 7.109334
+  type: 'test'
+  ...
+# Subtest: a lost result ACK is retained as uncertain, never repeats an effect, and does not starve another command
+ok 207 - a lost result ACK is retained as uncertain, never repeats an effect, and does not starve another command
+  ---
+  duration_ms: 17.69475
+  type: 'test'
+  ...
+# Subtest: absent backend selection preserves optional document dependencies
+ok 208 - absent backend selection preserves optional document dependencies
+  ---
+  duration_ms: 2.774875
+  type: 'test'
+  ...
+# Subtest: local backend paths survive versioned releases without changing control state
+ok 209 - local backend paths survive versioned releases without changing control state
+  ---
+  duration_ms: 2.909417
+  type: 'test'
+  ...
+# Subtest: malformed, unknown, relative and injected backend selections fail locally without blocking core health
+ok 210 - malformed, unknown, relative and injected backend selections fail locally without blocking core health
+  ---
+  duration_ms: 1.714166
+  type: 'test'
+  ...
+# Subtest: backend selection rejects aliases rather than silently following mutable metadata
+ok 211 - backend selection rejects aliases rather than silently following mutable metadata
+  ---
+  duration_ms: 0.83525
+  type: 'test'
+  ...
+# Subtest: LibreOffice private Python helpers are rejected before any dependency probe, including environment overrides
+ok 212 - LibreOffice private Python helpers are rejected before any dependency probe, including environment overrides
+  ---
+  duration_ms: 1.860375
+  type: 'test'
+  ...
+# Subtest: an innocently named symlink cannot select the same unsupported LibreOffice helper
+ok 213 - an innocently named symlink cannot select the same unsupported LibreOffice helper
+  ---
+  duration_ms: 2.4935
+  type: 'test'
+  ...
+# Subtest: normal Homebrew framework Python and a separate virtual environment remain valid choices
+ok 214 - normal Homebrew framework Python and a separate virtual environment remain valid choices
+  ---
+  duration_ms: 0.580292
+  type: 'test'
+  ...
+# Subtest: OCR build binding rejects missing, stale source, stale binary and wrong manifest version
+ok 215 - OCR build binding rejects missing, stale source, stale binary and wrong manifest version
+  ---
+  duration_ms: 6.857917
+  type: 'test'
+  ...
+# Subtest: document environment removes foreign runtimes without changing the caller or ordinary settings
+ok 216 - document environment removes foreign runtimes without changing the caller or ordinary settings
+  ---
+  duration_ms: 0.685
+  type: 'test'
+  ...
+# Subtest: ProcessManager merge cannot reintroduce stripped document environment variables
+ok 217 - ProcessManager merge cannot reintroduce stripped document environment variables
+  ---
+  duration_ms: 36.872708
+  type: 'test'
+  ...
+# Subtest: isolated invocation preserves direct-code arguments and rejects ambiguous script paths
+ok 218 - isolated invocation preserves direct-code arguments and rejects ambiguous script paths
+  ---
+  duration_ms: 0.310541
+  type: 'test'
+  ...
+# Subtest: configuration refuses a private helper before dependency execution or file creation
+ok 219 - configuration refuses a private helper before dependency execution or file creation
+  ---
+  duration_ms: 42.529167
+  type: 'test'
+  ...
+# Subtest: PATH lookup follows the executable helper alias after a non-executable decoy
+ok 220 - PATH lookup follows the executable helper alias after a non-executable decoy
+  ---
+  duration_ms: 4.012542
+  type: 'test'
+  ...
+# Subtest: real isolated Python ignores a poisoned cwd and PYTHONPATH while trusted codec siblings and Unicode argv work
+ok 221 - real isolated Python ignores a poisoned cwd and PYTHONPATH while trusted codec siblings and Unicode argv work # SKIP Supply PC_DOCUMENT_TEST_PYTHON for real interpreter acceptance
+  ---
+  duration_ms: 0.08125
+  type: 'test'
+  ...
+# Subtest: worksheet reads derive real bounds when dimensions are missing, undersized or oversized, including an empty sheet
+ok 222 - worksheet reads derive real bounds when dimensions are missing, undersized or oversized, including an empty sheet # SKIP Requires the configured independent document Python.
+  ---
+  duration_ms: 0.3695
+  type: 'test'
+  ...
+# Subtest: real wide worksheet bounds preserve default truncation and explicit range continuation without trusting dimension hints
+ok 223 - real wide worksheet bounds preserve default truncation and explicit range continuation without trusting dimension hints # SKIP Requires the configured independent document Python.
+  ---
+  duration_ms: 0.049792
+  type: 'test'
+  ...
+# Subtest: worksheet bounds handle implicit coordinates and sparse rows, while invalid physical addresses fail without modifying the source
+ok 224 - worksheet bounds handle implicit coordinates and sparse rows, while invalid physical addresses fail without modifying the source # SKIP Requires the configured independent document Python.
+  ---
+  duration_ms: 0.043
+  type: 'test'
+  ...
+# Subtest: installed distributable Word backend exports, reopens and reconciles actual Unicode document/PDF
+ok 225 - installed distributable Word backend exports, reopens and reconciles actual Unicode document/PDF # SKIP Requires explicit real installed document backend paths.
+  ---
+  duration_ms: 0.377875
+  type: 'test'
+  ...
+# Subtest: installed distributable workbook backend calculates varied formulas and preserves editable charts/literals
+ok 226 - installed distributable workbook backend calculates varied formulas and preserves editable charts/literals # SKIP Requires explicit real installed document backend paths.
+  ---
+  duration_ms: 0.052209
+  type: 'test'
+  ...
+# Subtest: actual native-origin pivot workbook refresh preserves source and independently calculated totals through the selected application
+ok 227 - actual native-origin pivot workbook refresh preserves source and independently calculated totals through the selected application # SKIP Requires explicit real installed document backend paths.
+  ---
+  duration_ms: 0.045209
+  type: 'test'
+  ...
+# Subtest: document tools are registered on Mac and Windows; missing dependencies are explicit and permissions remain enforced
+ok 228 - document tools are registered on Mac and Windows; missing dependencies are explicit and permissions remain enforced
+  ---
+  duration_ms: 129.839834
+  type: 'test'
+  ...
+# Subtest: real Word/PDF generation, format-aware reads, independent content readback and tamper reconciliation
+ok 229 - real Word/PDF generation, format-aware reads, independent content readback and tamper reconciliation # SKIP Requires explicitly configured independent Python and document renderer.
+  ---
+  duration_ms: 0.119125
+  type: 'test'
+  ...
+# Subtest: real workbook formulas recalculate and range pagination handles more than one process-output line
+ok 230 - real workbook formulas recalculate and range pagination handles more than one process-output line # SKIP Requires explicitly configured independent Python and document renderer.
+  ---
+  duration_ms: 0.039083
+  type: 'test'
+  ...
+# Subtest: existing Word edits preserve source bytes and historical outputs remain verifiable after source edits
+ok 231 - existing Word edits preserve source bytes and historical outputs remain verifiable after source edits # SKIP Requires explicitly configured independent Python and document renderer.
+  ---
+  duration_ms: 0.033125
+  type: 'test'
+  ...
+# Subtest: committed output survives a real worker ACK-loss exit and is reconciled without rewriting
+ok 232 - committed output survives a real worker ACK-loss exit and is reconciled without rewriting # SKIP Requires explicitly configured independent Python and document renderer.
+  ---
+  duration_ms: 0.045125
+  type: 'test'
+  ...
+# Subtest: real PDF form fill and flatten preserve source bytes and expose actual page/field readback
+ok 233 - real PDF form fill and flatten preserve source bytes and expose actual page/field readback # SKIP Requires explicitly configured independent Python and document renderer.
+  ---
+  duration_ms: 0.05375
+  type: 'test'
+  ...
+# Subtest: native XLSX pivot refresh uses actual cache/source readback through the registered runtime tool
+ok 234 - native XLSX pivot refresh uses actual cache/source readback through the registered runtime tool # SKIP Requires explicitly configured independent Python and document renderer.
+  ---
+  duration_ms: 0.040458
+  type: 'test'
+  ...
+# Subtest: document sources and targets respect existing path boundaries and client-owned operation records
+ok 235 - document sources and targets respect existing path boundaries and client-owned operation records # SKIP Requires explicitly configured independent Python and document renderer.
+  ---
+  duration_ms: 0.028208
+  type: 'test'
+  ...
+# Subtest: OCR returns raw text, word evidence, explicit accuracy status and bounded geometry
+ok 236 - OCR returns raw text, word evidence, explicit accuracy status and bounded geometry # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.485917
+  type: 'test'
+  ...
+# Subtest: multi-page TIFF pagination binds every page to the unchanged source and reports blank/no-OCR pages honestly
+ok 237 - multi-page TIFF pagination binds every page to the unchanged source and reports blank/no-OCR pages honestly # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.051625
+  type: 'test'
+  ...
+# Subtest: explicit clockwise OCR rotation reads sideways scans without modifying their source
+ok 238 - explicit clockwise OCR rotation reads sideways scans without modifying their source # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.044375
+  type: 'test'
+  ...
+# Subtest: source-preserving searchable PDF export reopens, keeps page appearance and reconciles retry and historical source edits
+ok 239 - source-preserving searchable PDF export reopens, keeps page appearance and reconciles retry and historical source edits # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.037792
+  type: 'test'
+  ...
+# Subtest: searchable export retains every original image/frame: scan.png
+ok 240 - searchable export retains every original image/frame: scan.png # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.047417
+  type: 'test'
+  ...
+# Subtest: searchable export retains every original image/frame: pages.tiff
+ok 241 - searchable export retains every original image/frame: pages.tiff # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.048042
+  type: 'test'
+  ...
+# Subtest: OCR export reconciles actual artifacts after before-publish
+ok 242 - OCR export reconciles actual artifacts after before-publish # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.046083
+  type: 'test'
+  ...
+# Subtest: OCR export reconciles actual artifacts after partial-publish
+ok 243 - OCR export reconciles actual artifacts after partial-publish # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.036416
+  type: 'test'
+  ...
+# Subtest: OCR export reconciles actual artifacts after after-publish
+ok 244 - OCR export reconciles actual artifacts after after-publish # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.052833
+  type: 'test'
+  ...
+# Subtest: PDF crop, stored rotation and an upside-down page retain appearance with explicit per-page OCR orientation
+ok 245 - PDF crop, stored rotation and an upside-down page retain appearance with explicit per-page OCR orientation # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.078333
+  type: 'test'
+  ...
+# Subtest: OCR native result validator rejects omitted, contradictory, nonfinite and malformed evidence
+ok 246 - OCR native result validator rejects omitted, contradictory, nonfinite and malformed evidence # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.045208
+  type: 'test'
+  ...
+# Subtest: export readback rejects corrupted clones and accepts harmless JSON serialization
+ok 247 - export readback rejects corrupted clones and accepts harmless JSON serialization # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.042875
+  type: 'test'
+  ...
+# Subtest: encrypted and unsupported export inputs fail specifically without publishing any destination
+ok 248 - encrypted and unsupported export inputs fail specifically without publishing any destination # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.031292
+  type: 'test'
+  ...
+# Subtest: independent readback rejects a searchable but incorrectly positioned invisible text layer
+ok 249 - independent readback rejects a searchable but incorrectly positioned invisible text layer # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.029667
+  type: 'test'
+  ...
+# Subtest: EXIF orientation and transparent scans normalize privately and preserve the original byte hashes
+ok 250 - EXIF orientation and transparent scans normalize privately and preserve the original byte hashes # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.028125
+  type: 'test'
+  ...
+# Subtest: language readiness, supported Unicode glyphs and unsupported export scripts are explicit
+ok 251 - language readiness, supported Unicode glyphs and unsupported export scripts are explicit # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.026583
+  type: 'test'
+  ...
+# Subtest: WinRT recognition-plane boxes rotate into independently frozen source-image coordinates
+ok 252 - WinRT recognition-plane boxes rotate into independently frozen source-image coordinates # SKIP Requires explicit independent Python and native OCR.
+  ---
+  duration_ms: 0.040458
+  type: 'test'
+  ...
+# Subtest: native OCR reads an owned raster and returns source-bound text and real line geometry
+ok 253 - native OCR reads an owned raster and returns source-bound text and real line geometry # SKIP Requires the explicit pinned Python runtime and a native OCR platform.
+  ---
+  duration_ms: 0.375917
+  type: 'test'
+  ...
+# Subtest: mixed PDF keeps digital text and OCRs only the scanned page, with pagination and explicit no-OCR control
+ok 254 - mixed PDF keeps digital text and OCRs only the scanned page, with pagination and explicit no-OCR control # SKIP Requires the explicit pinned Python runtime and a native OCR platform.
+  ---
+  duration_ms: 0.051875
+  type: 'test'
+  ...
+# Subtest: OCR pixel bounds, blank pages, malformed images and multi-frame reads retain honest results
+ok 255 - OCR pixel bounds, blank pages, malformed images and multi-frame reads retain honest results # SKIP Requires the explicit pinned Python runtime and a native OCR platform.
+  ---
+  duration_ms: 0.047709
+  type: 'test'
+  ...
+# Subtest: hybrid PDF auto mode preserves digital text and also recognizes raster text on the same page
+ok 256 - hybrid PDF auto mode preserves digital text and also recognizes raster text on the same page # SKIP Requires the explicit pinned Python runtime and a native OCR platform.
+  ---
+  duration_ms: 0.041416
+  type: 'test'
+  ...
+# Subtest: new native pivot: filters, measures and column groups []
+ok 257 - new native pivot: filters, measures and column groups [] # SKIP Requires the explicit pinned Python and real spreadsheet application.
+  ---
+  duration_ms: 0.436792
+  type: 'test'
+  ...
+# Subtest: new native pivot: filters, measures and column groups ["Channel"]
+ok 258 - new native pivot: filters, measures and column groups ["Channel"] # SKIP Requires the explicit pinned Python and real spreadsheet application.
+  ---
+  duration_ms: 0.050333
+  type: 'test'
+  ...
+# Subtest: broader native pivot: two row dimensions
+ok 259 - broader native pivot: two row dimensions # SKIP Requires the explicit pinned Python and real spreadsheet application.
+  ---
+  duration_ms: 0.040833
+  type: 'test'
+  ...
+# Subtest: broader native pivot: one measure and column groups
+ok 260 - broader native pivot: one measure and column groups # SKIP Requires the explicit pinned Python and real spreadsheet application.
+  ---
+  duration_ms: 0.041958
+  type: 'test'
+  ...
+# Subtest: broader native pivot: multiple selected page members and minimum
+ok 261 - broader native pivot: multiple selected page members and minimum # SKIP Requires the explicit pinned Python and real spreadsheet application.
+  ---
+  duration_ms: 0.043583
+  type: 'test'
+  ...
+# Subtest: broader native pivot: repeated count with blank and zero
+ok 262 - broader native pivot: repeated count with blank and zero # SKIP Requires the explicit pinned Python and real spreadsheet application.
+  ---
+  duration_ms: 0.038208
+  type: 'test'
+  ...
+# Subtest: broader native pivot: two column dimensions
+ok 263 - broader native pivot: two column dimensions # SKIP Requires the explicit pinned Python and real spreadsheet application.
+  ---
+  duration_ms: 0.038708
+  type: 'test'
+  ...
+# Subtest: new pivot durable recovery: before-publish
+ok 264 - new pivot durable recovery: before-publish # SKIP Requires the explicit pinned Python and real spreadsheet application.
+  ---
+  duration_ms: 0.031167
+  type: 'test'
+  ...
+# Subtest: new pivot durable recovery: partial-publish
+ok 265 - new pivot durable recovery: partial-publish # SKIP Requires the explicit pinned Python and real spreadsheet application.
+  ---
+  duration_ms: 0.052042
+  type: 'test'
+  ...
+# Subtest: new pivot durable recovery: after-publish
+ok 266 - new pivot durable recovery: after-publish # SKIP Requires the explicit pinned Python and real spreadsheet application.
+  ---
+  duration_ms: 0.082208
+  type: 'test'
+  ...
+# Subtest: portable authenticated DOCX/XLSX/PDF reads preserve Unicode, formula identity, dates and pagination
+ok 267 - portable authenticated DOCX/XLSX/PDF reads preserve Unicode, formula identity, dates and pagination # SKIP Supply PC_DOCUMENT_TEST_PYTHON with the existing pinned document codecs.
+  ---
+  duration_ms: 0.375209
+  type: 'test'
+  ...
+# Subtest: portable PDF fill/flatten publishes real outputs once and independently rejects damaged output
+ok 268 - portable PDF fill/flatten publishes real outputs once and independently rejects damaged output # SKIP Supply PC_DOCUMENT_TEST_PYTHON with the existing pinned document codecs.
+  ---
+  duration_ms: 0.051625
+  type: 'test'
+  ...
+# Subtest: portable document validation rejects wrong ranges and sheets without altering the source
+ok 269 - portable document validation rejects wrong ranges and sheets without altering the source # SKIP Supply PC_DOCUMENT_TEST_PYTHON with the existing pinned document codecs.
+  ---
+  duration_ms: 0.048958
+  type: 'test'
+  ...
+# Subtest: portable publication reconciles a crash after the actual output but before its manifest
+ok 270 - portable publication reconciles a crash after the actual output but before its manifest # SKIP Supply PC_DOCUMENT_TEST_PYTHON with the existing pinned document codecs.
+  ---
+  duration_ms: 0.043667
+  type: 'test'
+  ...
+# Subtest: download size describes saved bytes: gzip
+ok 271 - download size describes saved bytes: gzip
+  ---
+  duration_ms: 76.172666
+  type: 'test'
+  ...
+# Subtest: download size describes saved bytes: identity
+ok 272 - download size describes saved bytes: identity
+  ---
+  duration_ms: 45.816834
+  type: 'test'
+  ...
+# Subtest: download size describes saved bytes: gzip-over-limit
+ok 273 - download size describes saved bytes: gzip-over-limit
+  ---
+  duration_ms: 32.44625
+  type: 'test'
+  ...
+# Subtest: preparing an unsent FaceTime recipient is allowed under Full even when calls are disabled
+ok 274 - preparing an unsent FaceTime recipient is allowed under Full even when calls are disabled
+  ---
+  duration_ms: 3.302917
+  type: 'test'
+  ...
+# Subtest: preparation still respects FaceTime disabled and no-Full settings
+ok 275 - preparation still respects FaceTime disabled and no-Full settings
+  ---
+  duration_ms: 2.971542
+  type: 'test'
+  ...
+# Subtest: placing or answering a FaceTime call still requires separate call authorization
+ok 276 - placing or answering a FaceTime call still requires separate call authorization
+  ---
+  duration_ms: 1.17275
+  type: 'test'
+  ...
+# Subtest: only fixed registry preparation metadata can identify the non-calling action
+ok 277 - only fixed registry preparation metadata can identify the non-calling action
+  ---
+  duration_ms: 2.707833
+  type: 'test'
+  ...
+# Subtest: FaceTime requires exact sole recipient, not substring or four digits
+ok 278 - FaceTime requires exact sole recipient, not substring or four digits
+  ---
+  duration_ms: 0.616208
+  type: 'test'
+  ...
+# Subtest: FaceTime confirm without prepare cannot call
+ok 279 - FaceTime confirm without prepare cannot call
+  ---
+  duration_ms: 0.658334
+  type: 'test'
+  ...
+# Subtest: FaceTime missing live controls fail closed
+ok 280 - FaceTime missing live controls fail closed
+  ---
+  duration_ms: 0.174709
+  type: 'test'
+  ...
+# Subtest: FaceTime changed recipient blocks confirm after preparation
+ok 281 - FaceTime changed recipient blocks confirm after preparation
+  ---
+  duration_ms: 0.282959
+  type: 'test'
+  ...
+# Subtest: FaceTime phone chip duplicate representations and call-options menu preserve exact identity
+ok 282 - FaceTime phone chip duplicate representations and call-options menu preserve exact identity
+  ---
+  duration_ms: 0.254041
+  type: 'test'
+  ...
+# Subtest: concurrent FaceTime confirmations consume preparation once
+ok 283 - concurrent FaceTime confirmations consume preparation once
+  ---
+  duration_ms: 67.511875
+  type: 'test'
+  ...
+# Subtest: new edit schemas require typed values and explicit targets
+ok 284 - new edit schemas require typed values and explicit targets
+  ---
+  duration_ms: 3.801875
+  type: 'test'
+  ...
+# Subtest: actual rectangular Excel edits calculate formulas and preserve source, literal types, comments and structure
+ok 285 - actual rectangular Excel edits calculate formulas and preserve source, literal types, comments and structure # SKIP Requires configured independent Python and supported renderer.
+  ---
+  duration_ms: 0.057916
+  type: 'test'
+  ...
+# Subtest: Excel edits compose with the actual workbook generator and preserve normal formula calculation metadata
+ok 286 - Excel edits compose with the actual workbook generator and preserve normal formula calculation metadata # SKIP Requires configured independent Python and supported renderer.
+  ---
+  duration_ms: 0.044625
+  type: 'test'
+  ...
+# Subtest: real Word structural edits use frozen indices and preserve unrelated header/package parts
+ok 287 - real Word structural edits use frozen indices and preserve unrelated header/package parts # SKIP Requires configured independent Python and supported renderer.
+  ---
+  duration_ms: 0.047125
+  type: 'test'
+  ...
+# Subtest: actual PDF merge/reorder/duplicate/rotate/crop reads back geometry and preserved pixels
+ok 288 - actual PDF merge/reorder/duplicate/rotate/crop reads back geometry and preserved pixels # SKIP Requires configured independent Python and supported renderer.
+  ---
+  duration_ms: 0.04925
+  type: 'test'
+  ...
+# Subtest: Word wrong text, conflicting targets and complex protected content fail before publishing
+ok 289 - Word wrong text, conflicting targets and complex protected content fail before publishing # SKIP Requires configured independent Python and supported renderer.
+  ---
+  duration_ms: 0.03775
+  type: 'test'
+  ...
+# Subtest: Excel wrong shape, overlapping ranges, invalid formula and merged cells refuse publication
+ok 290 - Excel wrong shape, overlapping ranges, invalid formula and merged cells refuse publication # SKIP Requires configured independent Python and supported renderer.
+  ---
+  duration_ms: 0.036958
+  type: 'test'
+  ...
+# Subtest: PDF invalid page/source/crop never publishes an incorrect copy
+ok 291 - PDF invalid page/source/crop never publishes an incorrect copy # SKIP Requires configured independent Python and supported renderer.
+  ---
+  duration_ms: 0.041709
+  type: 'test'
+  ...
+# Subtest: independent codec probes reject a fabricated formula cache, changed Word block, PDF font/resource and wrong crop
+ok 292 - independent codec probes reject a fabricated formula cache, changed Word block, PDF font/resource and wrong crop # SKIP Requires configured independent Python and supported renderer.
+  ---
+  duration_ms: 0.066791
+  type: 'test'
+  ...
+# Subtest: word_patch reconciles actual commit after lost ACK without republishing, and detects disappeared output
+ok 293 - word_patch reconciles actual commit after lost ACK without republishing, and detects disappeared output # SKIP Requires configured independent Python and supported renderer.
+  ---
+  duration_ms: 0.087583
+  type: 'test'
+  ...
+# Subtest: workbook_edit reconciles actual commit after lost ACK without republishing, and detects disappeared output
+ok 294 - workbook_edit reconciles actual commit after lost ACK without republishing, and detects disappeared output # SKIP Requires configured independent Python and supported renderer.
+  ---
+  duration_ms: 0.045084
+  type: 'test'
+  ...
+# Subtest: pdf_pages reconciles actual commit after lost ACK without republishing, and detects disappeared output
+ok 295 - pdf_pages reconciles actual commit after lost ACK without republishing, and detects disappeared output # SKIP Requires configured independent Python and supported renderer.
+  ---
+  duration_ms: 0.035083
+  type: 'test'
+  ...
+# Subtest: F08: Private Human remains active after the viewer session expires
+ok 296 - F08: Private Human remains active after the viewer session expires
+  ---
+  duration_ms: 2.135791
+  type: 'test'
+  ...
+# Subtest: F09: result delivery rechecks local privacy even when work started earlier
+ok 297 - F09: result delivery rechecks local privacy even when work started earlier
+  ---
+  duration_ms: 33.527708
+  type: 'test'
+  ...
+# Subtest: F12: uncertain effect is not forgotten when ordinary replay cache expires
+ok 298 - F12: uncertain effect is not forgotten when ordinary replay cache expires
+  ---
+  duration_ms: 15.791875
+  type: 'test'
+  ...
+# Subtest: F13: corrupt journal fails closed rather than treating a send as new
+ok 299 - F13: corrupt journal fails closed rather than treating a send as new
+  ---
+  duration_ms: 14.920708
+  type: 'test'
+  ...
+# Subtest: AF02: direct runtime enforces the same schema as its MCP adapter
+ok 300 - AF02: direct runtime enforces the same schema as its MCP adapter
+  ---
+  duration_ms: 13.682584
+  type: 'test'
+  ...
+# Subtest: AF01: a second runtime cannot become authority for the same state directory
+ok 301 - AF01: a second runtime cannot become authority for the same state directory
+  ---
+  duration_ms: 20.044542
+  type: 'test'
+  ...
+# Subtest: F06: application focus cannot overlap foreground text entry
+ok 302 - F06: application focus cannot overlap foreground text entry
+  ---
+  duration_ms: 0.871875
+  type: 'test'
+  ...
+# Subtest: agent state directory stays protected even when parent home/root is allowed
+ok 303 - agent state directory stays protected even when parent home/root is allowed
+  ---
+  duration_ms: 3.279542
+  type: 'test'
+  ...
+# Subtest: human-verification UI clicks are blocked, but merely searching code for captcha is not
+ok 304 - human-verification UI clicks are blocked, but merely searching code for captcha is not
+  ---
+  duration_ms: 3.597709
+  type: 'test'
+  ...
+# Subtest: FaceTime side effects require both full mode and explicit local enablement
+ok 305 - FaceTime side effects require both full mode and explicit local enablement
+  ---
+  duration_ms: 2.446625
+  type: 'test'
+  ...
+# Subtest: new full-laptop tool families are registered
+ok 306 - new full-laptop tool families are registered
+  ---
+  duration_ms: 2.724708
+  type: 'test'
+  ...
+# Subtest: new sensitive arguments are redacted from audit records
+ok 307 - new sensitive arguments are redacted from audit records
+  ---
+  duration_ms: 1.715958
+  type: 'test'
+  ...
+# Subtest: visible Terminal.app cannot bypass the host-shell kill switch
+ok 308 - visible Terminal.app cannot bypass the host-shell kill switch
+  ---
+  duration_ms: 0.719959
+  type: 'test'
+  ...
+# Subtest: generic AppleScript cannot use do shell script to bypass shell restrictions
+ok 309 - generic AppleScript cannot use do shell script to bypass shell restrictions
+  ---
+  duration_ms: 1.189792
+  type: 'test'
+  ...
+# Subtest: G2 catalog counts distinct task requests rather than tool calls or substeps
+ok 310 - G2 catalog counts distinct task requests rather than tool calls or substeps
+  ---
+  duration_ms: 1.323125
+  type: 'test'
+  ...
+# Subtest: every task program is syntactically runnable before any live benchmark operation
+ok 311 - every task program is syntactically runnable before any live benchmark operation
+  ---
+  duration_ms: 3258.536
+  type: 'test'
+  ...
+# Subtest: catalog creation performs no live operation and does not depend on owner state paths
+ok 312 - catalog creation performs no live operation and does not depend on owner state paths
+  ---
+  duration_ms: 0.242959
+  type: 'test'
+  ...
+# Subtest: Vercel project inspection adapter accepts successful identity details on stderr
+ok 313 - Vercel project inspection adapter accepts successful identity details on stderr
+  ---
+  duration_ms: 254.486417
+  type: 'test'
+  ...
+# Subtest: transport credentials select immutable identities, not proof object fields
+ok 314 - transport credentials select immutable identities, not proof object fields
+  ---
+  duration_ms: 73.694167
+  type: 'test'
+  ...
+# Subtest: registry loss cannot silently reenroll a revoked legacy credential
+ok 315 - registry loss cannot silently reenroll a revoked legacy credential
+  ---
+  duration_ms: 62.884
+  type: 'test'
+  ...
+# Subtest: registry corruption denies identity
+ok 316 - registry corruption denies identity
+  ---
+  duration_ms: 48.199
+  type: 'test'
+  ...
+# Subtest: POSIX unsafe registry mode denies identity
+ok 317 - POSIX unsafe registry mode denies identity
+  ---
+  duration_ms: 52.201041
+  type: 'test'
+  ...
+# Subtest: registry symlinks deny identity
+ok 318 - registry symlinks deny identity
+  ---
+  duration_ms: 59.444792
+  type: 'test'
+  ...
+# Subtest: operation IDs are isolated by authenticated client with legacy replay preserved
+ok 319 - operation IDs are isolated by authenticated client with legacy replay preserved
+  ---
+  duration_ms: 100.410333
+  type: 'test'
+  ...
+# Subtest: process and terminal read/list/cancel enforce ownership
+ok 320 - process and terminal read/list/cancel enforce ownership
+  ---
+  duration_ms: 65.015541
+  type: 'test'
+  ...
+# Subtest: credential revocation kills only that client’s process group
+ok 321 - credential revocation kills only that client’s process group
+  ---
+  duration_ms: 180.200417
+  type: 'test'
+  ...
+# Subtest: root exit retains the workspace lease until unref-ed descendants exit
+ok 322 - root exit retains the workspace lease until unref-ed descendants exit
+  ---
+  duration_ms: 1609.397166
+  type: 'test'
+  ...
+# Subtest: revocation can terminate an orphaned descendant after its root exited
+ok 323 - revocation can terminate an orphaned descendant after its root exited
+  ---
+  duration_ms: 269.516125
+  type: 'test'
+  ...
+# Subtest: safe resume skips completed effects and retries only the interrupted read
+ok 324 - safe resume skips completed effects and retries only the interrupted read
+  ---
+  duration_ms: 191.334333
+  type: 'test'
+  ...
+# Subtest: unknown in-flight side effects remain uncertain on deliberate resume
+ok 325 - unknown in-flight side effects remain uncertain on deliberate resume
+  ---
+  duration_ms: 119.975667
+  type: 'test'
+  ...
+# Subtest: a committed receipt repairs a checkpoint lost immediately after the effect
+ok 326 - a committed receipt repairs a checkpoint lost immediately after the effect
+  ---
+  duration_ms: 165.163541
+  type: 'test'
+  ...
+# Subtest: task status and cancellation are client-owned and private-state gated
+ok 327 - task status and cancellation are client-owned and private-state gated
+  ---
+  duration_ms: 144.746208
+  type: 'test'
+  ...
+# Subtest: direct authenticated human workflow retains its principal in Private Human
+ok 328 - direct authenticated human workflow retains its principal in Private Human
+  ---
+  duration_ms: 104.625667
+  type: 'test'
+  ...
+# Subtest: HTTP binds identity and denies AI access to the human-only command route
+ok 329 - HTTP binds identity and denies AI access to the human-only command route
+  ---
+  duration_ms: 154.249292
+  type: 'test'
+  ...
+# Subtest: download verification remains a path-based read and does not require a job ID
+ok 330 - download verification remains a path-based read and does not require a job ID
+  ---
+  duration_ms: 51.28975
+  type: 'test'
+  ...
+# Subtest: interactive terminal input does not deadlock against its own workspace lease
+ok 331 - interactive terminal input does not deadlock against its own workspace lease
+  ---
+  duration_ms: 81.440708
+  type: 'test'
+  ...
+# Subtest: completed-step counters outside journal bounds are refused before effects
+ok 332 - completed-step counters outside journal bounds are refused before effects
+  ---
+  duration_ms: 104.066041
+  type: 'test'
+  ...
+# Subtest: duplicate credential enrollment is rejected without corrupting the old registry
+ok 333 - duplicate credential enrollment is rejected without corrupting the old registry
+  ---
+  duration_ms: 64.769625
+  type: 'test'
+  ...
+# Subtest: download ownership persists through manager restart and prevents cross-client control
+ok 334 - download ownership persists through manager restart and prevents cross-client control
+  ---
+  duration_ms: 57.879542
+  type: 'test'
+  ...
+# Subtest: task cancellation kills the owned managed process and leaves unknown external effects uncertain
+ok 335 - task cancellation kills the owned managed process and leaves unknown external effects uncertain
+  ---
+  duration_ms: 146.445583
+  type: 'test'
+  ...
+# Subtest: configured email sender is validated before Mail creates the outgoing message
+ok 336 - configured email sender is validated before Mail creates the outgoing message
+  ---
+  duration_ms: 3.38825
+  type: 'test'
+  ...
+# Subtest: task snapshot detects a same-title app replacement before the next effect
+ok 337 - task snapshot detects a same-title app replacement before the next effect
+  ---
+  duration_ms: 128.793125
+  type: 'test'
+  ...
+# Subtest: task browser origin changes are denied even when the window title is unchanged
+ok 338 - task browser origin changes are denied even when the window title is unchanged
+  ---
+  duration_ms: 131.787042
+  type: 'test'
+  ...
+# Subtest: orphaned process-group memory remains attributed after root reparenting
+ok 339 - orphaned process-group memory remains attributed after root reparenting
+  ---
+  duration_ms: 0.930458
+  type: 'test'
+  ...
+# Subtest: a failed command never advances a task or resumes past the failed prerequisite
+ok 340 - a failed command never advances a task or resumes past the failed prerequisite
+  ---
+  duration_ms: 216.857583
+  type: 'test'
+  ...
+# Subtest: cancelled process effects remain uncertain and cannot be silently skipped on resume
+ok 341 - cancelled process effects remain uncertain and cannot be silently skipped on resume
+  ---
+  duration_ms: 156.427417
+  type: 'test'
+  ...
+# Subtest: draft attachments are created inside the outgoing rich-text content
+ok 342 - draft attachments are created inside the outgoing rich-text content
+  ---
+  duration_ms: 4.146417
+  type: 'test'
+  ...
+# Subtest: same-title same-process window replacement is detected by stable window ID
+ok 343 - same-title same-process window replacement is detected by stable window ID
+  ---
+  duration_ms: 119.582709
+  type: 'test'
+  ...
+# Subtest: task UI actions refuse an unverified window identity before any effect
+ok 344 - task UI actions refuse an unverified window identity before any effect
+  ---
+  duration_ms: 93.950625
+  type: 'test'
+  ...
+# Subtest: entering Private Human preserves queued authenticated human work while cancelling queued AI
+ok 345 - entering Private Human preserves queued authenticated human work while cancelling queued AI
+  ---
+  duration_ms: 99.760833
+  type: 'test'
+  ...
+# Subtest: local human status reflects a still-private remote human session
+ok 346 - local human status reflects a still-private remote human session
+  ---
+  duration_ms: 91.508
+  type: 'test'
+  ...
+# Subtest: client enrollment grants the designated Keychain reader and sends secret only on stdin
+ok 347 - client enrollment grants the designated Keychain reader and sends secret only on stdin
+  ---
+  duration_ms: 0.827167
+  type: 'test'
+  ...
+# Subtest: repeating enrollment with the active credential does not revoke its running principal
+ok 348 - repeating enrollment with the active credential does not revoke its running principal
+  ---
+  duration_ms: 67.034542
+  type: 'test'
+  ...
+# Subtest: CAP-06 large NUL path inventories remain usable and inspect the final credential candidate
+ok 349 - CAP-06 large NUL path inventories remain usable and inspect the final credential candidate
+  ---
+  duration_ms: 568.349916
+  type: 'test'
+  ...
+# Subtest: Git staging preserves configured protected roots even inside the selected repository
+ok 350 - Git staging preserves configured protected roots even inside the selected repository
+  ---
+  duration_ms: 74.680833
+  type: 'test'
+  ...
+# Subtest: Git push independently verifies the exact remote branch SHA using a bare remote
+ok 351 - Git push independently verifies the exact remote branch SHA using a bare remote
+  ---
+  duration_ms: 243.3985
+  type: 'test'
+  ...
+# Subtest: A changed remote readback cannot be mistaken for successful verified push
+ok 352 - A changed remote readback cannot be mistaken for successful verified push
+  ---
+  duration_ms: 203.99125
+  type: 'test'
+  ...
+# Subtest: A remote readback exception is reported uncertain without retrying push
+ok 353 - A remote readback exception is reported uncertain without retrying push
+  ---
+  duration_ms: 196.240375
+  type: 'test'
+  ...
+# Subtest: No explicit target does not falsely claim an independently verified remote
+ok 354 - No explicit target does not falsely claim an independently verified remote
+  ---
+  duration_ms: 200.6465
+  type: 'test'
+  ...
+# Subtest: Wrong, missing, or option-like branch is rejected before pushing anything
+ok 355 - Wrong, missing, or option-like branch is rejected before pushing anything
+  ---
+  duration_ms: 133.204292
+  type: 'test'
+  ...
+# Subtest: Nonzero Git push is not reported as verified success
+ok 356 - Nonzero Git push is not reported as verified success
+  ---
+  duration_ms: 408.558375
+  type: 'test'
+  ...
+# Subtest: common credential-bearing file names are guarded without blocking templates
+ok 357 - common credential-bearing file names are guarded without blocking templates
+  ---
+  duration_ms: 0.679666
+  type: 'test'
+  ...
+# Subtest: candidate filename inventory never accepts truncated or incomplete output
+ok 358 - candidate filename inventory never accepts truncated or incomplete output
+  ---
+  duration_ms: 0.595792
+  type: 'test'
+  ...
+# Subtest: Personal Commands git.add rejects fake secrets before staging and accepts normal files
+ok 359 - Personal Commands git.add rejects fake secrets before staging and accepts normal files
+  ---
+  duration_ms: 892.673458
+  type: 'test'
+  ...
+# Subtest: actual linked Git worktrees share metadata ownership while unrelated repositories progress
+ok 360 - actual linked Git worktrees share metadata ownership while unrelated repositories progress
+  ---
+  duration_ms: 96.990875
+  type: 'test'
+  ...
+# Subtest: linked-worktree aliases resolve the same common metadata and preserve distinct workspace locks
+ok 361 - linked-worktree aliases resolve the same common metadata and preserve distinct workspace locks
+  ---
+  duration_ms: 88.354416
+  type: 'test'
+  ...
+# Subtest: an alias pointing into a nested worktree directory still finds the real repository root
+ok 362 - an alias pointing into a nested worktree directory still finds the real repository root
+  ---
+  duration_ms: 100.950792
+  type: 'test'
+  ...
+# Subtest: relative gitdir and absolute commondir resolve the actual shared repository
+ok 363 - relative gitdir and absolute commondir resolve the actual shared repository
+  ---
+  duration_ms: 111.926042
+  type: 'test'
+  ...
+# Subtest: malformed or oversized Git pointer metadata cannot create an under-scoped Git lock
+ok 364 - malformed or oversized Git pointer metadata cannot create an under-scoped Git lock
+  ---
+  duration_ms: 89.199333
+  type: 'test'
+  ...
+# Subtest: ordinary file edits in separate worktrees remain independent
+ok 365 - ordinary file edits in separate worktrees remain independent
+  ---
+  duration_ms: 88.109917
+  type: 'test'
+  ...
+# Subtest: a queued Git action refuses a changed repository pointer before invoking its handler
+ok 366 - a queued Git action refuses a changed repository pointer before invoking its handler
+  ---
+  duration_ms: 88.525542
+  type: 'test'
+  ...
+# Subtest: invalid shared-metadata pointers are bounded and conservatively coordinated
+ok 367 - invalid shared-metadata pointers are bounded and conservatively coordinated
+  ---
+  duration_ms: 99.9785
+  type: 'test'
+  ...
+# Subtest: a FIFO substituted for common metadata cannot hang resource selection
+ok 368 - a FIFO substituted for common metadata cannot hang resource selection
+  ---
+  duration_ms: 139.606666
+  type: 'test'
+  ...
+# Subtest: a task revalidates repository metadata between Git steps
+ok 369 - a task revalidates repository metadata between Git steps
+  ---
+  duration_ms: 181.90875
+  type: 'test'
+  ...
+# Subtest: semantic git status/diff/commit work locally while push remains denied
+ok 370 - semantic git status/diff/commit work locally while push remains denied
+  ---
+  duration_ms: 399.246542
+  type: 'test'
+  ...
+# Subtest: semantic git refuses a repository whose top-level escapes ALLOWED_ROOTS
+ok 371 - semantic git refuses a repository whose top-level escapes ALLOWED_ROOTS
+  ---
+  duration_ms: 43.946334
+  type: 'test'
+  ...
+# Subtest: authenticated health handles Private Human denial without rejecting or exposing internal errors
+ok 372 - authenticated health handles Private Human denial without rejecting or exposing internal errors
+  ---
+  duration_ms: 0.878167
+  type: 'test'
+  ...
+# Subtest: absent OAuth metadata returns 404 without affecting MCP or health authentication
+ok 373 - absent OAuth metadata returns 404 without affecting MCP or health authentication
+  ---
+  duration_ms: 2.053583
+  type: 'test'
+  ...
+# Subtest: Chrome page buttons choose one guarded semantic keyboard activation before generic AXPress
+ok 374 - Chrome page buttons choose one guarded semantic keyboard activation before generic AXPress
+  ---
+  duration_ms: 1.013458
+  type: 'test'
+  ...
+# Subtest: unnamed Chrome login inputs can be selected by visible placeholder without disclosing a secure field
+ok 375 - unnamed Chrome login inputs can be selected by visible placeholder without disclosing a secure field
+  ---
+  duration_ms: 0.332958
+  type: 'test'
+  ...
+# Subtest: same operation id and arguments replays stored safe result
+ok 376 - same operation id and arguments replays stored safe result
+  ---
+  duration_ms: 19.51575
+  type: 'test'
+  ...
+# Subtest: completed marker prevents replay without persisting potentially sensitive result
+ok 377 - completed marker prevents replay without persisting potentially sensitive result
+  ---
+  duration_ms: 13.762209
+  type: 'test'
+  ...
+# Subtest: operation id cannot be reused for different arguments
+ok 378 - operation id cannot be reused for different arguments
+  ---
+  duration_ms: 13.689791
+  type: 'test'
+  ...
+# Subtest: reserved/uncertain operation refuses automatic re-execution after interruption
+ok 379 - reserved/uncertain operation refuses automatic re-execution after interruption
+  ---
+  duration_ms: 6.246875
+  type: 'test'
+  ...
+# Subtest: download publication cannot overwrite a destination created while streaming
+ok 380 - download publication cannot overwrite a destination created while streaming
+  ---
+  duration_ms: 57.401667
+  type: 'test'
+  ...
+# Subtest: interrupted download cancellation removes only its validated partial file
+ok 381 - interrupted download cancellation removes only its validated partial file
+  ---
+  duration_ms: 11.16
+  type: 'test'
+  ...
+# Subtest: credential insertion is paused by the browser human-verification guard
+ok 382 - credential insertion is paused by the browser human-verification guard
+  ---
+  duration_ms: 1.934167
+  type: 'test'
+  ...
+# Subtest: expired idempotency entries do not replay stale actions
+ok 383 - expired idempotency entries do not replay stale actions
+  ---
+  duration_ms: 14.090083
+  type: 'test'
+  ...
+# Subtest: interpreter payload and replacement content stay out of audit
+ok 384 - interpreter payload and replacement content stay out of audit
+  ---
+  duration_ms: 1.956167
+  type: 'test'
+  ...
+# Subtest: formatted full phone recipient can be confirmed; suffix alone cannot
+ok 385 - formatted full phone recipient can be confirmed; suffix alone cannot
+  ---
+  duration_ms: 1.122833
+  type: 'test'
+  ...
+# Subtest: installed native keyboard and credential actions refuse the wrong foreground app
+ok 386 - installed native keyboard and credential actions refuse the wrong foreground app
+  ---
+  duration_ms: 247.673542
+  type: 'test'
+  ...
+# Subtest: malformed human verification state fails closed for browser side effects
+ok 387 - malformed human verification state fails closed for browser side effects
+  ---
+  duration_ms: 1.439041
+  type: 'test'
+  ...
+# Subtest: browser tab metadata uses structured JSON and preserves tabs/newlines in titles
+ok 388 - browser tab metadata uses structured JSON and preserves tabs/newlines in titles
+  ---
+  duration_ms: 0.353417
+  type: 'test'
+  ...
+# Subtest: concurrent filesystem writes without overwrite publish exactly one complete file
+ok 389 - concurrent filesystem writes without overwrite publish exactly one complete file
+  ---
+  duration_ms: 7.099125
+  type: 'test'
+  ...
+# Subtest: config rejects a symlinked state directory and canonicalizes its parent
+ok 390 - config rejects a symlinked state directory and canonicalizes its parent
+  ---
+  duration_ms: 3.129584
+  type: 'test'
+  ...
+# Subtest: live validation reports failures through a nonzero command exit code
+ok 391 - live validation reports failures through a nonzero command exit code
+  ---
+  duration_ms: 0.139458
+  type: 'test'
+  ...
+# Subtest: filtered live validators remove only the Keychain item they created
+ok 392 - filtered live validators remove only the Keychain item they created
+  ---
+  duration_ms: 0.154209
+  type: 'test'
+  ...
+# Subtest: a failed validation Keychain creation does not authorize deletion
+ok 393 - a failed validation Keychain creation does not authorize deletion
+  ---
+  duration_ms: 0.102583
+  type: 'test'
+  ...
+# Subtest: notification acceptance does not claim visible delivery
+ok 394 - notification acceptance does not claim visible delivery
+  ---
+  duration_ms: 0.236875
+  type: 'test'
+  ...
+# Subtest: native source and binary drift are rejected instead of testing a stale helper
+ok 395 - native source and binary drift are rejected instead of testing a stale helper
+  ---
+  duration_ms: 3.500417
+  type: 'test'
+  ...
+# Subtest: independent idempotency stores synchronize through the shared on-disk lock
+ok 396 - independent idempotency stores synchronize through the shared on-disk lock
+  ---
+  duration_ms: 16.826042
+  type: 'test'
+  ...
+# Subtest: absent emergency marker means the owner stop was never triggered
+ok 397 - absent emergency marker means the owner stop was never triggered
+  ---
+  duration_ms: 8.840041
+  type: 'test'
+  ...
+# Subtest: valid local-Control-UI record alone is reported as owner stop
+ok 398 - valid local-Control-UI record alone is reported as owner stop
+  ---
+  duration_ms: 3.173792
+  type: 'test'
+  ...
+# Subtest: orphaned QA marker is abnormal safety hold, NEVER a human activation
+ok 399 - orphaned QA marker is abnormal safety hold, NEVER a human activation
+  ---
+  duration_ms: 1.817834
+  type: 'test'
+  ...
+# Subtest: old empty shell marker remains a SAFETY HOLD rather than false owner stop
+ok 400 - old empty shell marker remains a SAFETY HOLD rather than false owner stop
+  ---
+  duration_ms: 0.943083
+  type: 'test'
+  ...
+# Subtest: forged or malformed UI records do not establish a human stop
+ok 401 - forged or malformed UI records do not establish a human stop
+  ---
+  duration_ms: 1.878209
+  type: 'test'
+  ...
+# Subtest: symlinks are abnormal markers on POSIX
+ok 402 - symlinks are abnormal markers on POSIX
+  ---
+  duration_ms: 0.74925
+  type: 'test'
+  ...
+# Subtest: unexpectedly large markers and unreadable states fail closed
+ok 403 - unexpectedly large markers and unreadable states fail closed
+  ---
+  duration_ms: 1.170416
+  type: 'test'
+  ...
+# Subtest: missing marker parents are normal but a file obstructing an ancestor is abnormal
+ok 404 - missing marker parents are normal but a file obstructing an ancestor is abnormal
+  ---
+  duration_ms: 1.074375
+  type: 'test'
+  ...
+# Subtest: automated live-validation and legacy CLI scripts cannot toggle owner marker
+ok 405 - automated live-validation and legacy CLI scripts cannot toggle owner marker
+  ---
+  duration_ms: 1.040708
+  type: 'test'
+  ...
+# Subtest: first-party control UI is the only implemented normal stop trigger
+ok 406 - first-party control UI is the only implemented normal stop trigger
+  ---
+  duration_ms: 0.62
+  type: 'test'
+  ...
+# Subtest: startup, restart, stop, managed cancellation and resume preserve independent Full selection
+ok 407 - startup, restart, stop, managed cancellation and resume preserve independent Full selection
+  ---
+  duration_ms: 173.66625
+  type: 'test'
+  ...
+# Subtest: live validator follows MCP text presentation and preserves Full target-verification denial
+ok 408 - live validator follows MCP text presentation and preserves Full target-verification denial
+  ---
+  duration_ms: 0.337041
+  type: 'test'
+  ...
+# Subtest: native stop diagnostics use bounded no-follow reads and optional audit cannot block on FIFO
+ok 409 - native stop diagnostics use bounded no-follow reads and optional audit cannot block on FIFO
+  ---
+  duration_ms: 0.322459
+  type: 'test'
+  ...
+# Subtest: read-only local GET returns bounded API response without cookies
+ok 410 - read-only local GET returns bounded API response without cookies
+  ---
+  duration_ms: 20.473834
+  type: 'test'
+  ...
+# Subtest: local HTTP probe refuses nonlocal targets and URL credentials
+ok 411 - local HTTP probe refuses nonlocal targets and URL credentials
+  ---
+  duration_ms: 0.519833
+  type: 'test'
+  ...
+# Subtest: local HTTP redirect is not followed and oversized reply fails closed
+ok 412 - local HTTP redirect is not followed and oversized reply fails closed
+  ---
+  duration_ms: 6.744917
+  type: 'test'
+  ...
+# Subtest: long-running managed server does not block independent localhost read-only probe
+ok 413 - long-running managed server does not block independent localhost read-only probe
+  ---
+  duration_ms: 55.073792
+  type: 'test'
+  ...
+# Subtest: native command returns bounded normal output and preserves the caller status
+ok 414 - native command returns bounded normal output and preserves the caller status
+  ---
+  duration_ms: 37.386708
+  type: 'test'
+  ...
+# Subtest: native command timeout terminates an unresponsive helper and returns a specific reason
+ok 415 - native command timeout terminates an unresponsive helper and returns a specific reason
+  ---
+  duration_ms: 580.903959
+  type: 'test'
+  ...
+# Subtest: huge subprocess output is bounded instead of accumulating in agent memory
+ok 416 - huge subprocess output is bounded instead of accumulating in agent memory
+  ---
+  duration_ms: 71.367958
+  type: 'test'
+  ...
+# Subtest: nonzero app helper exit returns MAC_COMMAND_FAILED, not a false success
+ok 417 - nonzero app helper exit returns MAC_COMMAND_FAILED, not a false success
+  ---
+  duration_ms: 37.40075
+  type: 'test'
+  ...
+# Subtest: stdin rejection from a process that exits early never crashes the agent
+ok 418 - stdin rejection from a process that exits early never crashes the agent
+  ---
+  duration_ms: 34.474375
+  type: 'test'
+  ...
+# Subtest: bounded helper can report expected nonzero exits without treating them as successful commands
+ok 419 - bounded helper can report expected nonzero exits without treating them as successful commands
+  ---
+  duration_ms: 36.324417
+  type: 'test'
+  ...
+# Subtest: bounded helper passes only explicit environment variables to its child
+ok 420 - bounded helper passes only explicit environment variables to its child
+  ---
+  duration_ms: 36.087959
+  type: 'test'
+  ...
+# Subtest: system and app-management readers still operate using bounded process runner
+ok 421 - system and app-management readers still operate using bounded process runner
+  ---
+  duration_ms: 206.586917
+  type: 'test'
+  ...
+# Subtest: CAP-04 scoped Mail reads are actually registered as private read-only operations
+ok 422 - CAP-04 scoped Mail reads are actually registered as private read-only operations
+  ---
+  duration_ms: 22.476625
+  type: 'test'
+  ...
+# Subtest: CAP-04 owned message body is paged intact and bound to immutable source evidence
+ok 423 - CAP-04 owned message body is paged intact and bound to immutable source evidence
+  ---
+  duration_ms: 3.16875
+  type: 'test'
+  ...
+# Subtest: CAP-04 wrong account, mailbox or message identity cannot supply a plausible body
+ok 424 - CAP-04 wrong account, mailbox or message identity cannot supply a plausible body
+  ---
+  duration_ms: 1.106708
+  type: 'test'
+  ...
+# Subtest: CAP-04 search excludes display-name spoofing and advances over examined candidates
+ok 425 - CAP-04 search excludes display-name spoofing and advances over examined candidates
+  ---
+  duration_ms: 1.375083
+  type: 'test'
+  ...
+# Subtest: CAP-04 Mail policy and human stop are enforced before the read handler
+ok 426 - CAP-04 Mail policy and human stop are enforced before the read handler
+  ---
+  duration_ms: 25.662167
+  type: 'test'
+  ...
+# Subtest: CAP-04 fixed native reader contains no Mail send/delete/make/set operation
+ok 427 - CAP-04 fixed native reader contains no Mail send/delete/make/set operation
+  ---
+  duration_ms: 0.339042
+  type: 'test'
+  ...
+# Subtest: Mail open verifies an existing actionable window without creating another
+ok 428 - Mail open verifies an existing actionable window without creating another
+  ---
+  duration_ms: 0.63125
+  type: 'test'
+  ...
+# Subtest: Mail open waits for a late startup window and does not duplicate it
+ok 429 - Mail open waits for a late startup window and does not duplicate it
+  ---
+  duration_ms: 0.102875
+  type: 'test'
+  ...
+# Subtest: Mail open invokes New Viewer Window once when activation leaves no window
+ok 430 - Mail open invokes New Viewer Window once when activation leaves no window
+  ---
+  duration_ms: 0.153833
+  type: 'test'
+  ...
+# Subtest: Mail open rejects a permanently blank window after one viewer attempt
+ok 431 - Mail open rejects a permanently blank window after one viewer attempt
+  ---
+  duration_ms: 0.39225
+  type: 'test'
+  ...
+# Subtest: Mail open refuses to interact with the wrong foreground application
+ok 432 - Mail open refuses to interact with the wrong foreground application
+  ---
+  duration_ms: 0.174334
+  type: 'test'
+  ...
+# Subtest: Mail open does not retry an uncertain viewer click
+ok 433 - Mail open does not retry an uncertain viewer click
+  ---
+  duration_ms: 0.19575
+  type: 'test'
+  ...
+# Subtest: Mail open does not report success when activation throws
+ok 434 - Mail open does not report success when activation throws
+  ---
+  duration_ms: 0.106916
+  type: 'test'
+  ...
+# Subtest: Mail open rejects a generic alert window containing normal buttons
+ok 435 - Mail open rejects a generic alert window containing normal buttons
+  ---
+  duration_ms: 0.196084
+  type: 'test'
+  ...
+# Subtest: Mail open accepts a real mail message-list control
+ok 436 - Mail open accepts a real mail message-list control
+  ---
+  duration_ms: 0.074958
+  type: 'test'
+  ...
+# Subtest: Mail open recognizes a live composer by a Mail-specific subject field
+ok 437 - Mail open recognizes a live composer by a Mail-specific subject field
+  ---
+  duration_ms: 0.103292
+  type: 'test'
+  ...
+# Subtest: CDP notifications are delivered and disconnect fences pending work
+ok 438 - CDP notifications are delivered and disconnect fences pending work
+  ---
+  duration_ms: 1.197125
+  type: 'test'
+  ...
+# Subtest: headed browser effects retain foreground protection; isolated headless actions use exact session locks
+ok 439 - headed browser effects retain foreground protection; isolated headless actions use exact session locks
+  ---
+  duration_ms: 0.495583
+  type: 'test'
+  ...
+# Subtest: two exact windows, takeover during press, durable receipts and second-writer exclusion
+ok 440 - two exact windows, takeover during press, durable receipts and second-writer exclusion
+  ---
+  duration_ms: 1870.4435
+  type: 'test'
+  ...
+# Subtest: browser upload and download preserve actual bytes, path scope and owner binding
+ok 441 - browser upload and download preserve actual bytes, path scope and owner binding
+  ---
+  duration_ms: 796.081
+  type: 'test'
+  ...
+# Subtest: real registry credentials gate HTTP viewer frames, controls, input and revocation
+ok 442 - real registry credentials gate HTTP viewer frames, controls, input and revocation
+  ---
+  duration_ms: 796.352583
+  type: 'test'
+  ...
+# Subtest: hard manager crash preserves the exact browser, unknown effects and human ownership
+ok 443 - hard manager crash preserves the exact browser, unknown effects and human ownership
+  ---
+  duration_ms: 1575.025042
+  type: 'test'
+  ...
+# Subtest: a substituted browser record cannot close or adopt an unrelated owned test browser
+ok 444 - a substituted browser record cannot close or adopt an unrelated owned test browser
+  ---
+  duration_ms: 1312.14525
+  type: 'test'
+  ...
+# Subtest: managed tools use authenticated runtime, per-effect privacy fences and real human routes
+ok 445 - managed tools use authenticated runtime, per-effect privacy fences and real human routes
+  ---
+  duration_ms: 1138.965042
+  type: 'test'
+  ...
+# Subtest: real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
+ok 446 - real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
+  ---
+  duration_ms: 1072.9
+  type: 'test'
+  ...
+# Subtest: SDK wire preserves Unicode, HTML-looking text and JSON delimiters as inert UTF-8 data
+ok 447 - SDK wire preserves Unicode, HTML-looking text and JSON delimiters as inert UTF-8 data
+  ---
+  duration_ms: 12.958708
+  type: 'test'
+  ...
+# Subtest: SDK wire treats nested content and widget-looking JSON keys as ordinary text data
+ok 448 - SDK wire treats nested content and widget-looking JSON keys as ordinary text data
+  ---
+  duration_ms: 1.3855
+  type: 'test'
+  ...
+# Subtest: SDK task handler preserves read metadata and text without changing its source receipt
+ok 449 - SDK task handler preserves read metadata and text without changing its source receipt
+  ---
+  duration_ms: 2.568958
+  type: 'test'
+  ...
+# Subtest: SDK wire separates screen image data from JSON text without adding a widget
+ok 450 - SDK wire separates screen image data from JSON text without adding a widget
+  ---
+  duration_ms: 1.226292
+  type: 'test'
+  ...
+# Subtest: SDK wire reports execution errors as valid redacted text results
+ok 451 - SDK wire reports execution errors as valid redacted text results
+  ---
+  duration_ms: 0.86225
+  type: 'test'
+  ...
+# Subtest: Messages tool rejects ambiguous, multi-recipient and malformed identities
+ok 452 - Messages tool rejects ambiguous, multi-recipient and malformed identities
+  ---
+  duration_ms: 0.835083
+  type: 'test'
+  ...
+# Subtest: Messages status does not expose chat body or recipients
+ok 453 - Messages status does not expose chat body or recipients
+  ---
+  duration_ms: 0.3005
+  type: 'test'
+  ...
+# Subtest: Messages prepare verifies exact recipient, iMessage channel and text without sending
+ok 454 - Messages prepare verifies exact recipient, iMessage channel and text without sending
+  ---
+  duration_ms: 0.733958
+  type: 'test'
+  ...
+# Subtest: Messages send actually activates compose, submits once and observes conversation/delivery
+ok 455 - Messages send actually activates compose, submits once and observes conversation/delivery
+  ---
+  duration_ms: 0.413458
+  type: 'test'
+  ...
+# Subtest: Messages refuses SMS or a mismatched sole recipient before sending anything
+ok 456 - Messages refuses SMS or a mismatched sole recipient before sending anything
+  ---
+  duration_ms: 0.367625
+  type: 'test'
+  ...
+# Subtest: a send UI error must not automatically send twice
+ok 457 - a send UI error must not automatically send twice
+  ---
+  duration_ms: 0.203166
+  type: 'test'
+  ...
+# Subtest: a send with no confirmed bubble is accurately unverified, never retried
+ok 458 - a send with no confirmed bubble is accurately unverified, never retried
+  ---
+  duration_ms: 0.247542
+  type: 'test'
+  ...
+# Subtest: Messages audit redacts recipient and text and policy classifies send as one external communication
+ok 459 - Messages audit redacts recipient and text and policy classifies send as one external communication
+  ---
+  duration_ms: 5.979667
+  type: 'test'
+  ...
+# Subtest: registry includes dedicated Messages tools with no new local approval enrollment
+ok 460 - registry includes dedicated Messages tools with no new local approval enrollment
+  ---
+  duration_ms: 4.636583
+  type: 'test'
+  ...
+# Subtest: iMessage Delivered indicator immediately preceding the outgoing bubble is recognized
+ok 461 - iMessage Delivered indicator immediately preceding the outgoing bubble is recognized
+  ---
+  duration_ms: 0.172541
+  type: 'test'
+  ...
+# Subtest: unrelated old Delivered indicator is not attributed to a newly observed message
+ok 462 - unrelated old Delivered indicator is not attributed to a newly observed message
+  ---
+  duration_ms: 0.065375
+  type: 'test'
+  ...
+# Subtest: unsent text still in message input does not count as delivered
+ok 463 - unsent text still in message input does not count as delivered
+  ---
+  duration_ms: 0.043125
+  type: 'test'
+  ...
+# Subtest: Messages.open retries transient missing windows then verifies actual GUI readiness
+ok 464 - Messages.open retries transient missing windows then verifies actual GUI readiness
+  ---
+  duration_ms: 0.141916
+  type: 'test'
+  ...
+# Subtest: Messages.open reports a genuine persistent startup failure without falsely claiming success
+ok 465 - Messages.open reports a genuine persistent startup failure without falsely claiming success
+  ---
+  duration_ms: 0.239541
+  type: 'test'
+  ...
+# Subtest: Messages.open does not take action on a different foreground app
+ok 466 - Messages.open does not take action on a different foreground app
+  ---
+  duration_ms: 0.12575
+  type: 'test'
+  ...
+# Subtest: Messages.open waits until an actual compose control appears in a blank window
+ok 467 - Messages.open waits until an actual compose control appears in a blank window
+  ---
+  duration_ms: 0.083666
+  type: 'test'
+  ...
+# Subtest: Messages.open refuses to claim success for a persistently blank AX window
+ok 468 - Messages.open refuses to claim success for a persistently blank AX window
+  ---
+  duration_ms: 0.115292
+  type: 'test'
+  ...
+# Subtest: old identical text does not falsely prove that a new send occurred
+ok 469 - old identical text does not falsely prove that a new send occurred
+  ---
+  duration_ms: 0.180042
+  type: 'test'
+  ...
+# Subtest: a new identical bubble beyond the old matching message proves a new send
+ok 470 - a new identical bubble beyond the old matching message proves a new send
+  ---
+  duration_ms: 0.100333
+  type: 'test'
+  ...
+# Subtest: fresh Chrome page accessibility requests the exact application role without toggling permissions
+ok 471 - fresh Chrome page accessibility requests the exact application role without toggling permissions
+  ---
+  duration_ms: 2.690917
+  type: 'test'
+  ...
+# Subtest: semantic native actions can locate deep SQL editors after result panes render
+ok 472 - semantic native actions can locate deep SQL editors after result panes render
+  ---
+  duration_ms: 0.509625
+  type: 'test'
+  ...
+# Subtest: semantic deep-tree traversal does not relax exact role/name matching or ambiguous-target refusal
+ok 473 - semantic deep-tree traversal does not relax exact role/name matching or ambiguous-target refusal
+  ---
+  duration_ms: 0.766417
+  type: 'test'
+  ...
+# Subtest: audio-state parser rejects incomplete or misleading Apple Events data
+ok 474 - audio-state parser rejects incomplete or misleading Apple Events data
+  ---
+  duration_ms: 1.053542
+  type: 'test'
+  ...
+# Subtest: volume adjustment preserves existing mute despite AppleScript automatically unmuting
+ok 475 - volume adjustment preserves existing mute despite AppleScript automatically unmuting
+  ---
+  duration_ms: 0.33475
+  type: 'test'
+  ...
+# Subtest: unmuted systems stay unmuted and achieve the new requested output volume
+ok 476 - unmuted systems stay unmuted and achieve the new requested output volume
+  ---
+  duration_ms: 0.114666
+  type: 'test'
+  ...
+# Subtest: tool refuses false-success when audio level change did not take effect and restores state
+ok 477 - tool refuses false-success when audio level change did not take effect and restores state
+  ---
+  duration_ms: 0.163708
+  type: 'test'
+  ...
+# Subtest: invalid percentages are rejected without sending Apple Events
+ok 478 - invalid percentages are rejected without sending Apple Events
+  ---
+  duration_ms: 0.129875
+  type: 'test'
+  ...
+# Subtest: a no-op volume request leaves mute untouched without unnecessary writes
+ok 479 - a no-op volume request leaves mute untouched without unnecessary writes
+  ---
+  duration_ms: 0.096709
+  type: 'test'
+  ...
+# Subtest: FaceTime status distinguishes app not running from an app without a ready window
+ok 480 - FaceTime status distinguishes app not running from an app without a ready window
+  ---
+  duration_ms: 0.612917
+  type: 'test'
+  ...
+# Subtest: FaceTime call preparation tolerates transient no-window startup without placing a call
+ok 481 - FaceTime call preparation tolerates transient no-window startup without placing a call
+  ---
+  duration_ms: 209.098833
+  type: 'test'
+  ...
+# Subtest: Mail uses the bounded runner without including message contents in errors
+ok 482 - Mail uses the bounded runner without including message contents in errors
+  ---
+  duration_ms: 2.581791
+  type: 'test'
+  ...
+# Subtest: Cancel outside the tool immediately invalidates FaceTime preparation and prevents confirmation
+ok 483 - Cancel outside the tool immediately invalidates FaceTime preparation and prevents confirmation
+  ---
+  duration_ms: 1.393042
+  type: 'test'
+  ...
+# Subtest: v0.4 operations tool families are registered
+ok 484 - v0.4 operations tool families are registered
+  ---
+  duration_ms: 5.044167
+  type: 'test'
+  ...
+# Subtest: app updates and installs are policy-gated
+ok 485 - app updates and installs are policy-gated
+  ---
+  duration_ms: 3.828708
+  type: 'test'
+  ...
+# Subtest: mail send and Keychain filling are policy-gated
+ok 486 - mail send and Keychain filling are policy-gated
+  ---
+  duration_ms: 1.179458
+  type: 'test'
+  ...
+# Subtest: sensitive v0.4 audit fields are redacted
+ok 487 - sensitive v0.4 audit fields are redacted
+  ---
+  duration_ms: 1.9535
+  type: 'test'
+  ...
+# Subtest: download verify computes SHA-256 inside allowed scope
+ok 488 - download verify computes SHA-256 inside allowed scope
+  ---
+  duration_ms: 1.575458
+  type: 'test'
+  ...
+# Subtest: direct download refuses insecure HTTP by default before network access
+ok 489 - direct download refuses insecure HTTP by default before network access
+  ---
+  duration_ms: 0.475208
+  type: 'test'
+  ...
+# Subtest: Swift verification accepts genuine local signature and rejects tampering without Keychain
+ok 490 - Swift verification accepts genuine local signature and rejects tampering without Keychain
+  ---
+  duration_ms: 1789.83775
+  type: 'test'
+  ...
+# Subtest: Silent owner status needs a public verification anchor, not a noninteractive private-key login
+ok 491 - Silent owner status needs a public verification anchor, not a noninteractive private-key login
+  ---
+  duration_ms: 2.462417
+  type: 'test'
+  ...
+# Subtest: A failed silent native status returns a stable, sanitized diagnostic reason
+ok 492 - A failed silent native status returns a stable, sanitized diagnostic reason
+  ---
+  duration_ms: 4.204458
+  type: 'test'
+  ...
+# Subtest: The native UI can finish a previously authenticated record without repeating the password dialog
+ok 493 - The native UI can finish a previously authenticated record without repeating the password dialog
+  ---
+  duration_ms: 1.097625
+  type: 'test'
+  ...
+# Subtest: upgrades preserve the active managed installation as configuration source
+ok 494 - upgrades preserve the active managed installation as configuration source
+  ---
+  duration_ms: 0.648709
+  type: 'test'
+  ...
+# Subtest: registered ordinary Git target is allowed but changed remote is denied without a real push
+ok 495 - registered ordinary Git target is allowed but changed remote is denied without a real push
+  ---
+  duration_ms: 166.3335
+  type: 'test'
+  ...
+# Subtest: unverified CLI routing override cannot inherit a workspace standing grant
+ok 496 - unverified CLI routing override cannot inherit a workspace standing grant
+  ---
+  duration_ms: 2.271291
+  type: 'test'
+  ...
+# Subtest: owner settings validate locally and malformed authority data fails closed
+ok 497 - owner settings validate locally and malformed authority data fails closed
+  ---
+  duration_ms: 2.090459
+  type: 'test'
+  ...
+# Subtest: revoking an authenticated client suppresses its already pending result
+ok 498 - revoking an authenticated client suppresses its already pending result
+  ---
+  duration_ms: 19.172625
+  type: 'test'
+  ...
+# Subtest: verified owner effective mode reaches filesystem move handler without a global mode mutation
+ok 499 - verified owner effective mode reaches filesystem move handler without a global mode mutation
+  ---
+  duration_ms: 67.767708
+  type: 'test'
+  ...
+# Subtest: the simple local control panel matches its locally built manifest
+ok 500 - the simple local control panel matches its locally built manifest
+  ---
+  duration_ms: 7.9885
+  type: 'test'
+  ...
+# Subtest: helper drift fails closed before its status result is trusted
+ok 501 - helper drift fails closed before its status result is trusted
+  ---
+  duration_ms: 3.492542
+  type: 'test'
+  ...
+# Subtest: native status rejects malformed or merely claimed owner proof
+ok 502 - native status rejects malformed or merely claimed owner proof
+  ---
+  duration_ms: 2.989375
+  type: 'test'
+  ...
+# Subtest: unverified owner profile cannot elevate developer mode or add cloud CLIs
+ok 503 - unverified owner profile cannot elevate developer mode or add cloud CLIs
+  ---
+  duration_ms: 0.487875
+  type: 'test'
+  ...
+# Subtest: verified persistent owner grants routine full-stack tools, never catastrophic privileges
+ok 504 - verified persistent owner grants routine full-stack tools, never catastrophic privileges
+  ---
+  duration_ms: 0.313541
+  type: 'test'
+  ...
+# Subtest: explicit Observe mode wins over a remembered owner trust record
+ok 505 - explicit Observe mode wins over a remembered owner trust record
+  ---
+  duration_ms: 0.29925
+  type: 'test'
+  ...
+# Subtest: policy enforcement defaults off until native activation and migration
+ok 506 - policy enforcement defaults off until native activation and migration
+  ---
+  duration_ms: 0.317084
+  type: 'test'
+  ...
+# Subtest: runtime health reports effective mode when verified-owner enforcement is active
+ok 507 - runtime health reports effective mode when verified-owner enforcement is active
+  ---
+  duration_ms: 26.221333
+  type: 'test'
+  ...
+# Subtest: an untrusted owner profile cannot execute raw terminal commands
+ok 508 - an untrusted owner profile cannot execute raw terminal commands
+  ---
+  duration_ms: 15.078042
+  type: 'test'
+  ...
+# Subtest: allowed path stays in configured root
+ok 509 - allowed path stays in configured root
+  ---
+  duration_ms: 2.335792
+  type: 'test'
+  ...
+# Subtest: parent traversal is rejected
+ok 510 - parent traversal is rejected
+  ---
+  duration_ms: 0.800417
+  type: 'test'
+  ...
+# Subtest: symlink escape is rejected
+ok 511 - symlink escape is rejected
+  ---
+  duration_ms: 1.247083
+  type: 'test'
+  ...
+# Subtest: phone app inventory uses native NSWorkspace without Apple Events
+ok 512 - phone app inventory uses native NSWorkspace without Apple Events
+  ---
+  duration_ms: 14.640667
+  type: 'test'
+  ...
+# Subtest: Control GUI is not required for native phone app inventory
+ok 513 - Control GUI is not required for native phone app inventory
+  ---
+  duration_ms: 11.236708
+  type: 'test'
+  ...
+# Subtest: phone-first owner GitHub verification requires the exact authenticated account and repo
+ok 514 - phone-first owner GitHub verification requires the exact authenticated account and repo
+  ---
+  duration_ms: 3.764041
+  type: 'test'
+  ...
+# Subtest: no owner approval is inferred from a lookalike URL or a spoofed Github login
+ok 515 - no owner approval is inferred from a lookalike URL or a spoofed Github login
+  ---
+  duration_ms: 1.476708
+  type: 'test'
+  ...
+# Subtest: remote branch protection, archived repo, missing push rights and API failure fail closed
+ok 516 - remote branch protection, archived repo, missing push rights and API failure fail closed
+  ---
+  duration_ms: 2.285417
+  type: 'test'
+  ...
+# Subtest: a branch change or non-origin remote cannot inherit owner grant
+ok 517 - a branch change or non-origin remote cannot inherit owner grant
+  ---
+  duration_ms: 1.020417
+  type: 'test'
+  ...
+# Subtest: explicit workspace grants cannot be widened by automatic verification
+ok 518 - explicit workspace grants cannot be widened by automatic verification
+  ---
+  duration_ms: 34.011583
+  type: 'test'
+  ...
+# Subtest: shared core really writes, reads, edits, and runs Node on the executing OS
+ok 519 - shared core really writes, reads, edits, and runs Node on the executing OS
+  ---
+  duration_ms: 124.549667
+  type: 'test'
+  ...
+# Subtest: an independent Node process cannot take the same device authority
+ok 520 - an independent Node process cannot take the same device authority
+  ---
+  duration_ms: 57.442625
+  type: 'test'
+  ...
+# Subtest: native shell provider smoke uses the executing OS rather than a hardcoded Mac shell
+ok 521 - native shell provider smoke uses the executing OS rather than a hardcoded Mac shell
+  ---
+  duration_ms: 43.947083
+  type: 'test'
+  ...
+# Subtest: command classifier catches catastrophic, privileged, network and remote write patterns
+ok 522 - command classifier catches catastrophic, privileged, network and remote write patterns
+  ---
+  duration_ms: 1.362958
+  type: 'test'
+  ...
+# Subtest: developer mode denies raw host shell
+ok 523 - developer mode denies raw host shell
+  ---
+  duration_ms: 3.3625
+  type: 'test'
+  ...
+# Subtest: full shell still blocks network commands and catastrophic commands by default
+ok 524 - full shell still blocks network commands and catastrophic commands by default
+  ---
+  duration_ms: 1.054083
+  type: 'test'
+  ...
+# Subtest: developer UI requires expected app and rejects dangerous semantic labels
+ok 525 - developer UI requires expected app and rejects dangerous semantic labels
+  ---
+  duration_ms: 1.619416
+  type: 'test'
+  ...
+# Subtest: kill switch blocks reads and writes except narrow health
+ok 526 - kill switch blocks reads and writes except narrow health
+  ---
+  duration_ms: 2.33475
+  type: 'test'
+  ...
+# Subtest: Private Human blocks reads and writes until the marker is removed locally
+ok 527 - Private Human blocks reads and writes until the marker is removed locally
+  ---
+  duration_ms: 1.053292
+  type: 'test'
+  ...
+# Subtest: filename-less watcher event without state change does not falsely suppress an AI result
+ok 528 - filename-less watcher event without state change does not falsely suppress an AI result
+  ---
+  duration_ms: 4.64775
+  type: 'test'
+  ...
+# Subtest: real privacy activation fences an in-flight result even when filename is missing
+ok 529 - real privacy activation fences an in-flight result even when filename is missing
+  ---
+  duration_ms: 1.618209
+  type: 'test'
+  ...
+# Subtest: duplicate named marker notifications without a real state change do not block work
+ok 530 - duplicate named marker notifications without a real state change do not block work
+  ---
+  duration_ms: 1.05325
+  type: 'test'
+  ...
+# Subtest: a real named marker change still blocks an in-flight result
+ok 531 - a real named marker change still blocks an in-flight result
+  ---
+  duration_ms: 1.239666
+  type: 'test'
+  ...
+# Subtest: known unrelated audit and task filenames do not introduce a privacy transition
+ok 532 - known unrelated audit and task filenames do not introduce a privacy transition
+  ---
+  duration_ms: 0.908791
+  type: 'test'
+  ...
+# Subtest: long single-line output is recoverable exactly from its original session without rerunning the command
+ok 533 - long single-line output is recoverable exactly from its original session without rerunning the command
+  ---
+  duration_ms: 82.8365
+  type: 'test'
+  ...
+# Subtest: capture limits remain explicit and session pruning removes only owned transcripts
+ok 534 - capture limits remain explicit and session pruning removes only owned transcripts
+  ---
+  duration_ms: 56.462875
+  type: 'test'
+  ...
+# Subtest: altered capture bytes never become a complete original process transcript
+ok 535 - altered capture bytes never become a complete original process transcript
+  ---
+  duration_ms: 57.848625
+  type: 'test'
+  ...
+# Subtest: next start removes only expired named capture artifacts after a prior runtime exits
+ok 536 - next start removes only expired named capture artifacts after a prior runtime exits
+  ---
+  duration_ms: 57.206083
+  type: 'test'
+  ...
+# Subtest: capture expiry never terminates the still-running managed process
+ok 537 - capture expiry never terminates the still-running managed process
+  ---
+  duration_ms: 2.31175
+  type: 'test'
+  ...
+# Subtest: release verification detects changed source bytes
+ok 538 - release verification detects changed source bytes
+  ---
+  duration_ms: 13.8025
+  type: 'test'
+  ...
+# Subtest: release verification rejects an unlisted new file
+ok 539 - release verification rejects an unlisted new file
+  ---
+  duration_ms: 1.936209
+  type: 'test'
+  ...
+# Subtest: profile selection preserves unrelated options and still requires verified owner authority
+ok 540 - profile selection preserves unrelated options and still requires verified owner authority
+  ---
+  duration_ms: 0.471167
+  type: 'test'
+  ...
+# Subtest: readiness rejects the old release and requires three matching responses
+ok 541 - readiness rejects the old release and requires three matching responses
+  ---
+  duration_ms: 0.265166
+  type: 'test'
+  ...
+# Subtest: a healthy but incorrect release does not pass readiness
+ok 542 - a healthy but incorrect release does not pass readiness
+  ---
+  duration_ms: 0.11875
+  type: 'test'
+  ...
+# Subtest: failed verification invokes rollback and records recovery
+ok 543 - failed verification invokes rollback and records recovery
+  ---
+  duration_ms: 0.541375
+  type: 'test'
+  ...
+# Subtest: failure during rollback is reported as requiring recovery
+ok 544 - failure during rollback is reported as requiring recovery
+  ---
+  duration_ms: 0.127916
+  type: 'test'
+  ...
+# Subtest: successful switch never calls rollback
+ok 545 - successful switch never calls rollback
+  ---
+  duration_ms: 0.102542
+  type: 'test'
+  ...
+# Subtest: source checkouts do not pretend to be installed releases
+ok 546 - source checkouts do not pretend to be installed releases
+  ---
+  duration_ms: 2.021167
+  type: 'test'
+  ...
+# Subtest: Finder metadata does not masquerade as application code drift
+ok 547 - Finder metadata does not masquerade as application code drift
+  ---
+  duration_ms: 1.612792
+  type: 'test'
+  ...
+# Subtest: the native status code disables interaction and verifies with only the public key
+ok 548 - the native status code disables interaction and verifies with only the public key
+  ---
+  duration_ms: 0.399541
+  type: 'test'
+  ...
+# Subtest: AI interaction cannot press native owner-control buttons
+ok 549 - AI interaction cannot press native owner-control buttons
+  ---
+  duration_ms: 1.796291
+  type: 'test'
+  ...
+# Subtest: transient bootstrap I/O failure gets only bounded same-operation retries
+ok 550 - transient bootstrap I/O failure gets only bounded same-operation retries
+  ---
+  duration_ms: 0.977958
+  type: 'test'
+  ...
+# Subtest: bootstrap permission failure is not retried or converted to an elevation
+ok 551 - bootstrap permission failure is not retried or converted to an elevation
+  ---
+  duration_ms: 0.095375
+  type: 'test'
+  ...
+# Subtest: MCP single UTF-8 file read preserves the established text presentation
+ok 552 - MCP single UTF-8 file read preserves the established text presentation
+  ---
+  duration_ms: 1.611209
+  type: 'test'
+  ...
+# Subtest: read multiple keeps its current files array and encoded reads keep data
+ok 553 - read multiple keeps its current files array and encoded reads keep data
+  ---
+  duration_ms: 0.109375
+  type: 'test'
+  ...
+# Subtest: disk accounting uses exact Data volume and refuses misleading mount
+ok 554 - disk accounting uses exact Data volume and refuses misleading mount
+  ---
+  duration_ms: 0.480667
+  type: 'test'
+  ...
+# Subtest: Stripe version is owner-allowed but provider writes cannot inherit approval
+ok 555 - Stripe version is owner-allowed but provider writes cannot inherit approval
+  ---
+  duration_ms: 3.182334
+  type: 'test'
+  ...
+# Subtest: menu actions bind the verified front PID and recheck focus instead of selecting another same-name app
+ok 556 - menu actions bind the verified front PID and recheck focus instead of selecting another same-name app
+  ---
+  duration_ms: 0.238708
+  type: 'test'
+  ...
+# Subtest: app diagnostic targets only the exact main app and detects SIGSTOP/T
+ok 557 - app diagnostic targets only the exact main app and detects SIGSTOP/T
+  ---
+  duration_ms: 0.428833
+  type: 'test'
+  ...
+# Subtest: explicit force quit is a protected destructive action before any PID signal
+ok 558 - explicit force quit is a protected destructive action before any PID signal
+  ---
+  duration_ms: 0.158834
+  type: 'test'
+  ...
+# Subtest: explicit PID signal recovery can identify one Chrome profile without authorizing a name-based quit
+ok 559 - explicit PID signal recovery can identify one Chrome profile without authorizing a name-based quit
+  ---
+  duration_ms: 0.13775
+  type: 'test'
+  ...
+# Subtest: node heap cap applies to managed sessions and rejects larger direct overrides
+ok 560 - node heap cap applies to managed sessions and rejects larger direct overrides
+  ---
+  duration_ms: 0.322041
+  type: 'test'
+  ...
+# Subtest: process concurrency limit and managed heap are enforced before spawning additional work
+ok 561 - process concurrency limit and managed heap are enforced before spawning additional work
+  ---
+  duration_ms: 5.413209
+  type: 'test'
+  ...
+# Subtest: new diagnostics and recovery tools are registered without owner setting mutation
+ok 562 - new diagnostics and recovery tools are registered without owner setting mutation
+  ---
+  duration_ms: 23.835209
+  type: 'test'
+  ...
+# Subtest: RSS watcher considers only agent-owned child tree, never an unrelated heavy process
+ok 563 - RSS watcher considers only agent-owned child tree, never an unrelated heavy process
+  ---
+  duration_ms: 0.444375
+  type: 'test'
+  ...
+# Subtest: resource snapshot parsers distinguish swap from top reported memory
+ok 564 - resource snapshot parsers distinguish swap from top reported memory
+  ---
+  duration_ms: 0.662333
+  type: 'test'
+  ...
+# Subtest: macOS storage and resource snapshots use the user Data mount on an actual Mac
+ok 565 - macOS storage and resource snapshots use the user Data mount on an actual Mac
+  ---
+  duration_ms: 323.399375
+  type: 'test'
+  ...
+# Subtest: owner-approved Git target is exact to workspace, push URL and branch
+ok 566 - owner-approved Git target is exact to workspace, push URL and branch
+  ---
+  duration_ms: 95.02725
+  type: 'test'
+  ...
+# Subtest: AI cannot click the owner-only Git trust button inside Personal Commands Control
+ok 567 - AI cannot click the owner-only Git trust button inside Personal Commands Control
+  ---
+  duration_ms: 15.567458
+  type: 'test'
+  ...
+# Subtest: human remote session without AI scope does not silently grant filesystem access
+ok 568 - human remote session without AI scope does not silently grant filesystem access
+  ---
+  duration_ms: 2.294917
+  type: 'test'
+  ...
+# Subtest: human has foreground control by default; AI needs both scope and explicit input lease
+ok 569 - human has foreground control by default; AI needs both scope and explicit input lease
+  ---
+  duration_ms: 0.429167
+  type: 'test'
+  ...
+# Subtest: human takeover invalidates a previously authorized AI foreground result
+ok 570 - human takeover invalidates a previously authorized AI foreground result
+  ---
+  duration_ms: 0.226209
+  type: 'test'
+  ...
+# Subtest: invalid scope update does not mutate session state or input-lease epoch
+ok 571 - invalid scope update does not mutate session state or input-lease epoch
+  ---
+  duration_ms: 0.584833
+  type: 'test'
+  ...
+# Subtest: human retains foreground while an authorized background download can proceed
+ok 572 - human retains foreground while an authorized background download can proceed
+  ---
+  duration_ms: 0.309875
+  type: 'test'
+  ...
+# Subtest: pairing a new human viewer invalidates an already running AI foreground lease
+ok 573 - pairing a new human viewer invalidates an already running AI foreground lease
+  ---
+  duration_ms: 0.132417
+  type: 'test'
+  ...
+# Subtest: human remote session cannot change client privilege through a malicious future scope
+ok 574 - human remote session cannot change client privilege through a malicious future scope
+  ---
+  duration_ms: 0.152916
+  type: 'test'
+  ...
+# Subtest: human takeover hook runs on pairing and on explicit AI-to-human handback
+ok 575 - human takeover hook runs on pairing and on explicit AI-to-human handback
+  ---
+  duration_ms: 0.163208
+  type: 'test'
+  ...
+# Subtest: pairing token is single-use and credentials are required
+ok 576 - pairing token is single-use and credentials are required
+  ---
+  duration_ms: 2.187542
+  type: 'test'
+  ...
+# Subtest: human takeover invalidates stale AI input leases
+ok 577 - human takeover invalidates stale AI input leases
+  ---
+  duration_ms: 0.769292
+  type: 'test'
+  ...
+# Subtest: Private Human is an AI access barrier and invokes cleanup
+ok 578 - Private Human is an AI access barrier and invokes cleanup
+  ---
+  duration_ms: 0.322458
+  type: 'test'
+  ...
+# Subtest: expired pairing tokens fail closed
+ok 579 - expired pairing tokens fail closed
+  ---
+  duration_ms: 0.130292
+  type: 'test'
+  ...
+# Subtest: AI results that cross into Private Human mode are suppressed
+ok 580 - AI results that cross into Private Human mode are suppressed
+  ---
+  duration_ms: 0.294125
+  type: 'test'
+  ...
+# Subtest: non-sensitive system status may finish across a privacy transition
+ok 581 - non-sensitive system status may finish across a privacy transition
+  ---
+  duration_ms: 0.132958
+  type: 'test'
+  ...
+# Subtest: unknown AI scopes are rejected before they can become future permissions
+ok 582 - unknown AI scopes are rejected before they can become future permissions
+  ---
+  duration_ms: 0.130541
+  type: 'test'
+  ...
+# Subtest: cloud input UTF-8 budget rejects before any queue mutation and distinguishes invalid arguments
+ok 583 - cloud input UTF-8 budget rejects before any queue mutation and distinguishes invalid arguments
+  ---
+  duration_ms: 1.864833
+  type: 'test'
+  ...
+# Subtest: oversized committed result retains recovery identity without a retry invitation
+ok 584 - oversized committed result retains recovery identity without a retry invitation
+  ---
+  duration_ms: 24.035042
+  type: 'test'
+  ...
+# Subtest: corrupt download records are reported rather than silently omitted
+ok 585 - corrupt download records are reported rather than silently omitted
+  ---
+  duration_ms: 2.668417
+  type: 'test'
+  ...
+# Subtest: file cursors reject split code points and report lossy UTF-8 instead of pretending exact text
+ok 586 - file cursors reject split code points and report lossy UTF-8 instead of pretending exact text
+  ---
+  duration_ms: 2.364416
+  type: 'test'
+  ...
+# Subtest: draft reconciliation rejects another handle and changing payload versions
+ok 587 - draft reconciliation rejects another handle and changing payload versions
+  ---
+  duration_ms: 0.879708
+  type: 'test'
+  ...
+# Subtest: draft creation independently checks exact recipients, body and handle; it never sends
+ok 588 - draft creation independently checks exact recipients, body and handle; it never sends
+  ---
+  duration_ms: 1.393791
+  type: 'test'
+  ...
+# Subtest: ChatGPT email and Claude headless download can run concurrently
+ok 589 - ChatGPT email and Claude headless download can run concurrently
+  ---
+  duration_ms: 1.584333
+  type: 'test'
+  ...
+# Subtest: two clients cannot simultaneously click the global foreground UI
+ok 590 - two clients cannot simultaneously click the global foreground UI
+  ---
+  duration_ms: 0.196625
+  type: 'test'
+  ...
+# Subtest: independent repositories operate concurrently, same repository serializes
+ok 591 - independent repositories operate concurrently, same repository serializes
+  ---
+  duration_ms: 0.775958
+  type: 'test'
+  ...
+# Subtest: Git repository subtree lock conflicts with edit inside that repository
+ok 592 - Git repository subtree lock conflicts with edit inside that repository
+  ---
+  duration_ms: 0.461542
+  type: 'test'
+  ...
+# Subtest: resource queue times out with no unintended second action
+ok 593 - resource queue times out with no unintended second action
+  ---
+  duration_ms: 16.253208
+  type: 'test'
+  ...
+# Subtest: Private Human cancels queued AI operations, leaving active ownership for runtime cancellation
+ok 594 - Private Human cancels queued AI operations, leaving active ownership for runtime cancellation
+  ---
+  duration_ms: 0.204209
+  type: 'test'
+  ...
+# Subtest: opaque terminal operation cannot race a semantic side-effect
+ok 595 - opaque terminal operation cannot race a semantic side-effect
+  ---
+  duration_ms: 0.134
+  type: 'test'
+  ...
+# Subtest: a failing operation releases its resource lock for the next client
+ok 596 - a failing operation releases its resource lock for the next client
+  ---
+  duration_ms: 0.126084
+  type: 'test'
+  ...
+# Subtest: AI identity in tool arguments has no effect on resource selection
+ok 597 - AI identity in tool arguments has no effect on resource selection
+  ---
+  duration_ms: 0.087542
+  type: 'test'
+  ...
+# Subtest: many unrelated downloads may progress in parallel
+ok 598 - many unrelated downloads may progress in parallel
+  ---
+  duration_ms: 0.245041
+  type: 'test'
+  ...
+# Subtest: git actions from nested folders and symlink aliases share one real repository lock
+ok 599 - git actions from nested folders and symlink aliases share one real repository lock
+  ---
+  duration_ms: 2.462583
+  type: 'test'
+  ...
+# Subtest: browser tab metadata waits for a competing agent foreground UI change
+ok 600 - browser tab metadata waits for a competing agent foreground UI change
+  ---
+  duration_ms: 0.173959
+  type: 'test'
+  ...
+# Subtest: stress: many competing UI operations execute exactly once without overlapping
+ok 601 - stress: many competing UI operations execute exactly once without overlapping
+  ---
+  duration_ms: 116.0855
+  type: 'test'
+  ...
+# Subtest: aborted queued request never invokes its target handler
+ok 602 - aborted queued request never invokes its target handler
+  ---
+  duration_ms: 0.479333
+  type: 'test'
+  ...
+# Subtest: human takeover cancels queued foreground work without cancelling headless downloads
+ok 603 - human takeover cancels queued foreground work without cancelling headless downloads
+  ---
+  duration_ms: 0.567208
+  type: 'test'
+  ...
+# Subtest: realigned roadmap preserves all archived requirements, workstreams and evidence
+ok 604 - realigned roadmap preserves all archived requirements, workstreams and evidence
+  ---
+  duration_ms: 30.810541
+  type: 'test'
+  ...
+# Subtest: deleting an original full-stack phase fails the roadmap gate
+ok 605 - deleting an original full-stack phase fails the roadmap gate
+  ---
+  duration_ms: 19.020375
+  type: 'test'
+  ...
+# Subtest: dropping a retained source requirement fails traceability
+ok 606 - dropping a retained source requirement fails traceability
+  ---
+  duration_ms: 22.862042
+  type: 'test'
+  ...
+# Subtest: unsupported installed or completed claims are rejected
+ok 607 - unsupported installed or completed claims are rejected
+  ---
+  duration_ms: 20.867625
+  type: 'test'
+  ...
+# Subtest: new functionality cannot bypass the scope-change register
+ok 608 - new functionality cannot bypass the scope-change register
+  ---
+  duration_ms: 20.21825
+  type: 'test'
+  ...
+# Subtest: a finding cannot be closed merely because a report exists
+ok 609 - a finding cannot be closed merely because a report exists
+  ---
+  duration_ms: 18.402042
+  type: 'test'
+  ...
+# Subtest: personal low-friction and no-timeout decisions cannot silently change
+ok 610 - personal low-friction and no-timeout decisions cannot silently change
+  ---
+  duration_ms: 17.764542
+  type: 'test'
+  ...
+# Subtest: displacing older work requires explicit decision evidence
+ok 611 - displacing older work requires explicit decision evidence
+  ---
+  duration_ms: 19.848375
+  type: 'test'
+  ...
+# Subtest: missing evidence cannot substantiate a completed feature
+ok 612 - missing evidence cannot substantiate a completed feature
+  ---
+  duration_ms: 20.307541
+  type: 'test'
+  ...
+# Subtest: a tool missing from the documented inventory fails capability tracking
+ok 613 - a tool missing from the documented inventory fails capability tracking
+  ---
+  duration_ms: 19.345917
+  type: 'test'
+  ...
+# Subtest: a deterministic workflow must have a roadmap owner
+ok 614 - a deterministic workflow must have a roadmap owner
+  ---
+  duration_ms: 21.289584
+  type: 'test'
+  ...
+# Subtest: prototype property names are invalid triggers with a stable input error
+ok 615 - prototype property names are invalid triggers with a stable input error
+  ---
+  duration_ms: 1.03825
+  type: 'test'
+  ...
+# Subtest: MCP task read results preserve text presentation without mutating runtime data
+ok 616 - MCP task read results preserve text presentation without mutating runtime data
+  ---
+  duration_ms: 1.182291
+  type: 'test'
+  ...
+# Subtest: routine definitions reject executable templates, short intervals and owner spoofing
+ok 617 - routine definitions reject executable templates, short intervals and owner spoofing
+  ---
+  duration_ms: 0.192375
+  type: 'test'
+  ...
+# Subtest: save replay, client ownership and metadata omit saved private inputs
+ok 618 - save replay, client ownership and metadata omit saved private inputs
+  ---
+  duration_ms: 47.586375
+  type: 'test'
+  ...
+# Subtest: manual run is durable and same operation ID never repeats an effect
+ok 619 - manual run is durable and same operation ID never repeats an effect
+  ---
+  duration_ms: 50.366667
+  type: 'test'
+  ...
+# Subtest: one-time and missed interval triggers coalesce without catchup storms
+ok 620 - one-time and missed interval triggers coalesce without catchup storms
+  ---
+  duration_ms: 81.730333
+  type: 'test'
+  ...
+# Subtest: file-change trigger and file-exists condition run only after actual matching changes
+ok 621 - file-change trigger and file-exists condition run only after actual matching changes
+  ---
+  duration_ms: 76.288333
+  type: 'test'
+  ...
+# Subtest: authenticated events isolate clients and duplicate event IDs do not repeat effects
+ok 622 - authenticated events isolate clients and duplicate event IDs do not repeat effects
+  ---
+  duration_ms: 77.734875
+  type: 'test'
+  ...
+# Subtest: paused routine does not schedule; removing it cancels its queued occurrence
+ok 623 - paused routine does not schedule; removing it cancels its queued occurrence
+  ---
+  duration_ms: 55.551792
+  type: 'test'
+  ...
+# Subtest: pending routine survives restart without model inference
+ok 624 - pending routine survives restart without model inference
+  ---
+  duration_ms: 70.259334
+  type: 'test'
+  ...
+# Subtest: crashed running effect becomes uncertain and never automatically retries
+ok 625 - crashed running effect becomes uncertain and never automatically retries
+  ---
+  duration_ms: 52.806458
+  type: 'test'
+  ...
+# Subtest: unknown execution errors pause future sends without persisting private error text
+ok 626 - unknown execution errors pause future sends without persisting private error text
+  ---
+  duration_ms: 55.173334
+  type: 'test'
+  ...
+# Subtest: queue capacity and retained occurrence receipts prevent replay eviction
+ok 627 - queue capacity and retained occurrence receipts prevent replay eviction
+  ---
+  duration_ms: 95.201834
+  type: 'test'
+  ...
+# Subtest: corrupt saved state stops only the routine runner
+ok 628 - corrupt saved state stops only the routine runner
+  ---
+  duration_ms: 14.932042
+  type: 'test'
+  ...
+# Subtest: POSIX unsafe saved state stops only the routine runner
+ok 629 - POSIX unsafe saved state stops only the routine runner
+  ---
+  duration_ms: 13.788709
+  type: 'test'
+  ...
+# Subtest: state symlinks cannot redirect routine reads or replace another file
+ok 630 - state symlinks cannot redirect routine reads or replace another file
+  ---
+  duration_ms: 2.979417
+  type: 'test'
+  ...
+# Subtest: pause cancels pending work and removal during awaited preflight cannot resurrect it
+ok 631 - pause cancels pending work and removal during awaited preflight cannot resurrect it
+  ---
+  duration_ms: 73.951667
+  type: 'test'
+  ...
+# Subtest: closing while preflight waits prevents an effect from starting afterward
+ok 632 - closing while preflight waits prevents an effect from starting afterward
+  ---
+  duration_ms: 37.8165
+  type: 'test'
+  ...
+# Subtest: downloads remain submitted until actual completion and do not overlap the next run
+ok 633 - downloads remain submitted until actual completion and do not overlap the next run
+  ---
+  duration_ms: 110.963083
+  type: 'test'
+  ...
+# Subtest: file-exists conditions exclude directories
+ok 634 - file-exists conditions exclude directories
+  ---
+  duration_ms: 29.592083
+  type: 'test'
+  ...
+# Subtest: a missing submitted download receipt becomes uncertain without blind retry or permanent submitted status
+ok 635 - a missing submitted download receipt becomes uncertain without blind retry or permanent submitted status
+  ---
+  duration_ms: 65.249125
+  type: 'test'
+  ...
+# Subtest: installed-style runtime refuses owner spoofing and restores only exact credential generations
+ok 636 - installed-style runtime refuses owner spoofing and restores only exact credential generations
+  ---
+  duration_ms: 159.068625
+  type: 'test'
+  ...
+# Subtest: Private Human blocks AI scheduled work while authenticated human routine still executes
+ok 637 - Private Human blocks AI scheduled work while authenticated human routine still executes
+  ---
+  duration_ms: 188.203167
+  type: 'test'
+  ...
+# Subtest: emergency stop blocks all scheduled effects and never changes Full selection or marker
+ok 638 - emergency stop blocks all scheduled effects and never changes Full selection or marker
+  ---
+  duration_ms: 195.135417
+  type: 'test'
+  ...
+# Subtest: HTTP personal routines reject AI credentials and forged owner fields
+ok 639 - HTTP personal routines reject AI credentials and forged owner fields
+  ---
+  duration_ms: 115.251
+  type: 'test'
+  ...
+# Subtest: unrecorded and legacy composed runtimes are never falsely called verified releases
+ok 640 - unrecorded and legacy composed runtimes are never falsely called verified releases
+  ---
+  duration_ms: 9.024875
+  type: 'test'
+  ...
+# Subtest: recorded composition checks the actual source and native bytes, including added/deleted files
+ok 641 - recorded composition checks the actual source and native bytes, including added/deleted files
+  ---
+  duration_ms: 23.592791
+  type: 'test'
+  ...
+# Subtest: metadata wrong types, missing bindings, duplicates, symlinks and contradictory hashes remain abnormal
+ok 642 - metadata wrong types, missing bindings, duplicates, symlinks and contradictory hashes remain abnormal
+  ---
+  duration_ms: 11.461125
+  type: 'test'
+  ...
+# Subtest: a provenance record cannot replace a concurrent record or alter any consent state
+ok 643 - a provenance record cannot replace a concurrent record or alter any consent state
+  ---
+  duration_ms: 7.982375
+  type: 'test'
+  ...
+# Subtest: actual runtime health rereads drift and preserves existing Full mode and emergency-stop selection
+ok 644 - actual runtime health rereads drift and preserves existing Full mode and emergency-stop selection
+  ---
+  duration_ms: 36.284083
+  type: 'test'
+  ...
+# Subtest: filesystem write/read/edit/search work end-to-end
+ok 645 - filesystem write/read/edit/search work end-to-end
+  ---
+  duration_ms: 96.45375
+  type: 'test'
+  ...
+# Subtest: idempotent replay does not execute a write twice
+ok 646 - idempotent replay does not execute a write twice
+  ---
+  duration_ms: 25.316792
+  type: 'test'
+  ...
+# Subtest: process exec runs allowed executable and blocks non-allowlisted executable
+ok 647 - process exec runs allowed executable and blocks non-allowlisted executable
+  ---
+  duration_ms: 84.379083
+  type: 'test'
+  ...
+# Subtest: kill switch stops runtime writes
+ok 648 - kill switch stops runtime writes
+  ---
+  duration_ms: 10.608834
+  type: 'test'
+  ...
+# Subtest: registry carries MCP risk annotations
+ok 649 - registry carries MCP risk annotations
+  ---
+  duration_ms: 10.940667
+  type: 'test'
+  ...
+# Subtest: a remotely asserted success cannot impersonate local owner authentication
+ok 650 - a remotely asserted success cannot impersonate local owner authentication
+  ---
+  duration_ms: 5.653791
+  type: 'test'
+  ...
+# Subtest: owner-signed exact challenge can be used only once
+ok 651 - owner-signed exact challenge can be used only once
+  ---
+  duration_ms: 9.84175
+  type: 'test'
+  ...
+# Subtest: recipient or payload changes invalidate the exact approval
+ok 652 - recipient or payload changes invalidate the exact approval
+  ---
+  duration_ms: 2.952458
+  type: 'test'
+  ...
+# Subtest: forged disk status without a valid signature cannot be consumed
+ok 653 - forged disk status without a valid signature cannot be consumed
+  ---
+  duration_ms: 1.4295
+  type: 'test'
+  ...
+# Subtest: concurrent attempts never consume one receipt twice
+ok 654 - concurrent attempts never consume one receipt twice
+  ---
+  duration_ms: 6.006625
+  type: 'test'
+  ...
+# Subtest: approvals survive a process-style store re-instantiation but are still verified
+ok 655 - approvals survive a process-style store re-instantiation but are still verified
+  ---
+  duration_ms: 7.526042
+  type: 'test'
+  ...
+# Subtest: cancelled approvals remain cancelled
+ok 656 - cancelled approvals remain cancelled
+  ---
+  duration_ms: 1.852875
+  type: 'test'
+  ...
+# Subtest: request and consume are denied when the kill switch is active
+ok 657 - request and consume are denied when the kill switch is active
+  ---
+  duration_ms: 1.75025
+  type: 'test'
+  ...
+# Subtest: Private Human blocks pending approvals even if the signer was already present
+ok 658 - Private Human blocks pending approvals even if the signer was already present
+  ---
+  duration_ms: 1.220834
+  type: 'test'
+  ...
+# Subtest: approval state and public status omit email body, signing proof, and secrets
+ok 659 - approval state and public status omit email body, signing proof, and secrets
+  ---
+  duration_ms: 1.713458
+  type: 'test'
+  ...
+# Subtest: oversized Retina capture returns bounded preview and preserves the original file
+ok 660 - oversized Retina capture returns bounded preview and preserves the original file
+  ---
+  duration_ms: 4.968
+  type: 'test'
+  ...
+# Subtest: small image and path-only capture do not invoke conversions
+ok 661 - small image and path-only capture do not invoke conversions
+  ---
+  duration_ms: 1.283
+  type: 'test'
+  ...
+# Subtest: preview attempts and failures stay bounded and remove only their temporary file
+ok 662 - preview attempts and failures stay bounded and remove only their temporary file
+  ---
+  duration_ms: 1.985875
+  type: 'test'
+  ...
+# Subtest: Full mode diagnostics truthfully retain disabled controls and unprobed OS permissions
+ok 663 - Full mode diagnostics truthfully retain disabled controls and unprobed OS permissions
+  ---
+  duration_ms: 0.144292
+  type: 'test'
+  ...
+# Subtest: regex and Unicode context are source-hashed with exact lines
+ok 664 - regex and Unicode context are source-hashed with exact lines
+  ---
+  duration_ms: 27.964792
+  type: 'test'
+  ...
+# Subtest: literal mode does not reinterpret metacharacters
+ok 665 - literal mode does not reinterpret metacharacters
+  ---
+  duration_ms: 20.373084
+  type: 'test'
+  ...
+# Subtest: regex lines exclude phantom lines from empty files and trailing terminators
+ok 666 - regex lines exclude phantom lines from empty files and trailing terminators
+  ---
+  duration_ms: 21.076666
+  type: 'test'
+  ...
+# Subtest: stream pages are stable, non-destructive and accumulate before completion
+ok 667 - stream pages are stable, non-destructive and accumulate before completion
+  ---
+  duration_ms: 21.550625
+  type: 'test'
+  ...
+# Subtest: invalid regex is rejected without a live worker
+ok 668 - invalid regex is rejected without a live worker
+  ---
+  duration_ms: 1.479583
+  type: 'test'
+  ...
+# Subtest: catastrophic regex times out without blocking agent event loop
+ok 669 - catastrophic regex times out without blocking agent event loop
+  ---
+  duration_ms: 154.248583
+  type: 'test'
+  ...
+# Subtest: cancellation terminates regex work and retains observed results
+ok 670 - cancellation terminates regex work and retains observed results
+  ---
+  duration_ms: 4.738542
+  type: 'test'
+  ...
+# Subtest: searches cannot be read or cancelled by another client
+ok 671 - searches cannot be read or cancelled by another client
+  ---
+  duration_ms: 4.03675
+  type: 'test'
+  ...
+# Subtest: generated, binary, oversized, protected and symlink inputs are reported skipped
+ok 672 - generated, binary, oversized, protected and symlink inputs are reported skipped
+  ---
+  duration_ms: 20.776458
+  type: 'test'
+  ...
+# Subtest: result limit is explicit and single-file roots are rejected honestly
+ok 673 - result limit is explicit and single-file roots are rejected honestly
+  ---
+  duration_ms: 19.986625
+  type: 'test'
+  ...
+# Subtest: runtime exposes schema, authenticated ownership, and stops active search on close
+ok 674 - runtime exposes schema, authenticated ownership, and stops active search on close
+  ---
+  duration_ms: 26.161417
+  type: 'test'
+  ...
+# Subtest: authenticated search ownership and revoke retain existing policy boundaries
+ok 675 - authenticated search ownership and revoke retain existing policy boundaries
+  ---
+  duration_ms: 51.667792
+  type: 'test'
+  ...
+# Subtest: Git refuses a generated credential in an innocent filename before staging
+ok 676 - Git refuses a generated credential in an innocent filename before staging
+  ---
+  duration_ms: 124.606709
+  type: 'test'
+  ...
+# Subtest: Mail rejects a credential attachment before creating a composer
+ok 677 - Mail rejects a credential attachment before creating a composer
+  ---
+  duration_ms: 1.035292
+  type: 'test'
+  ...
+# Subtest: Git commit scans staged bytes rather than a sanitized working copy, including from a subdirectory
+ok 678 - Git commit scans staged bytes rather than a sanitized working copy, including from a subdirectory
+  ---
+  duration_ms: 164.107125
+  type: 'test'
+  ...
+# Subtest: credential cleanup by deleting an already tracked file is permitted
+ok 679 - credential cleanup by deleting an already tracked file is permitted
+  ---
+  duration_ms: 334.17325
+  type: 'test'
+  ...
+# Subtest: archive inspection finds renamed credentials, nested ZIPs, gzip and credential member names
+ok 680 - archive inspection finds renamed credentials, nested ZIPs, gzip and credential member names
+  ---
+  duration_ms: 2.829875
+  type: 'test'
+  ...
+# Subtest: bounded archive inspection refuses corrupt, unsupported, encrypted and oversized material without leaking bytes
+ok 681 - bounded archive inspection refuses corrupt, unsupported, encrypted and oversized material without leaking bytes
+  ---
+  duration_ms: 0.334583
+  type: 'test'
+  ...
+# Subtest: renamed private keys, JSON credentials, recovery codes and UTF-16 credentials are detected; references remain usable
+ok 682 - renamed private keys, JSON credentials, recovery codes and UTF-16 credentials are detected; references remain usable
+  ---
+  duration_ms: 0.4755
+  type: 'test'
+  ...
+# Subtest: Mail content/archive guard is before composer creation, while a safe attachment still works
+ok 683 - Mail content/archive guard is before composer creation, while a safe attachment still works
+  ---
+  duration_ms: 3.426458
+  type: 'test'
+  ...
+# Subtest: file scanner does not follow links or block on FIFOs
+ok 684 - file scanner does not follow links or block on FIFOs
+  ---
+  duration_ms: 5.426583
+  type: 'test'
+  ...
+# Subtest: database URL credentials are refused while password placeholders and publishable JWTs remain usable
+ok 685 - database URL credentials are refused while password placeholders and publishable JWTs remain usable
+  ---
+  duration_ms: 0.653875
+  type: 'test'
+  ...
+# Subtest: model output redacts database passwords, quoted credential assignments and recovery-code fields
+ok 686 - model output redacts database passwords, quoted credential assignments and recovery-code fields
+  ---
+  duration_ms: 0.136333
+  type: 'test'
+  ...
+# Subtest: output redaction covers credential header formats and hyphenated structured field names
+ok 687 - output redaction covers credential header formats and hyphenated structured field names
+  ---
+  duration_ms: 0.097833
+  type: 'test'
+  ...
+# Subtest: content guard permits source credential generators and references while still rejecting inline credentials
+ok 688 - content guard permits source credential generators and references while still rejecting inline credentials
+  ---
+  duration_ms: 0.1555
+  type: 'test'
+  ...
+# Subtest: Markdown generator examples are allowed without allowing quoted or env-style credential literals
+ok 689 - Markdown generator examples are allowed without allowing quoted or env-style credential literals
+  ---
+  duration_ms: 0.100166
+  type: 'test'
+  ...
+# Subtest: password-manager applications are blocked even when the window title changes
+ok 690 - password-manager applications are blocked even when the window title changes
+  ---
+  duration_ms: 1.338042
+  type: 'test'
+  ...
+# Subtest: request-side app identity cannot override actual password-manager app
+ok 691 - request-side app identity cannot override actual password-manager app
+  ---
+  duration_ms: 0.073417
+  type: 'test'
+  ...
+# Subtest: password-manager windows and recovery/API key screens are denied
+ok 692 - password-manager windows and recovery/API key screens are denied
+  ---
+  duration_ms: 0.359708
+  type: 'test'
+  ...
+# Subtest: browser origins, internal password pages and secret-setting URLs are blocked
+ok 693 - browser origins, internal password pages and secret-setting URLs are blocked
+  ---
+  duration_ms: 0.54
+  type: 'test'
+  ...
+# Subtest: secret-bearing labels and leaked key-like text fail closed
+ok 694 - secret-bearing labels and leaked key-like text fail closed
+  ---
+  duration_ms: 0.428292
+  type: 'test'
+  ...
+# Subtest: normal full-stack app remains inspectable
+ok 695 - normal full-stack app remains inspectable
+  ---
+  duration_ms: 0.082708
+  type: 'test'
+  ...
+# Subtest: a normal login form secure-field marker is not confused with a password vault
+ok 696 - a normal login form secure-field marker is not confused with a password vault
+  ---
+  duration_ms: 0.055084
+  type: 'test'
+  ...
+# Subtest: native non-inspection actions are unchanged by the snapshot interceptor
+ok 697 - native non-inspection actions are unchanged by the snapshot interceptor
+  ---
+  duration_ms: 0.045708
+  type: 'test'
+  ...
+# Subtest: release copying excludes generated Python bytecode on both path styles
+ok 698 - release copying excludes generated Python bytecode on both path styles
+  ---
+  duration_ms: 0.4845
+  type: 'test'
+  ...
+# Subtest: no consent yields Restricted by default with no Keychain or Secure Enclave dependency
+ok 699 - no consent yields Restricted by default with no Keychain or Secure Enclave dependency
+  ---
+  duration_ms: 6.651666
+  type: 'test'
+  ...
+# Subtest: one persistent on-device Full selection activates the existing profile automatically at startup
+ok 700 - one persistent on-device Full selection activates the existing profile automatically at startup
+  ---
+  duration_ms: 29.180083
+  type: 'test'
+  ...
+# Subtest: Restricted is durable and wins over manually configured Full until user changes selection
+ok 701 - Restricted is durable and wins over manually configured Full until user changes selection
+  ---
+  duration_ms: 1.528916
+  type: 'test'
+  ...
+# Subtest: Observe remains an override even when a user has previously chosen Full
+ok 702 - Observe remains an override even when a user has previously chosen Full
+  ---
+  duration_ms: 14.432375
+  type: 'test'
+  ...
+# Subtest: malformed, forged-flag, oversized, or group-writable preference fails closed
+ok 703 - malformed, forged-flag, oversized, or group-writable preference fails closed
+  ---
+  duration_ms: 1.819417
+  type: 'test'
+  ...
+# Subtest: POSIX group-writable Full preference fails closed
+ok 704 - POSIX group-writable Full preference fails closed
+  ---
+  duration_ms: 0.705083
+  type: 'test'
+  ...
+# Subtest: symlinks to other locations never become an accepted Full preference
+ok 705 - symlinks to other locations never become an accepted Full preference
+  ---
+  duration_ms: 1.106417
+  type: 'test'
+  ...
+# Subtest: revocation takes effect on the very next capability, before agent restart
+ok 706 - revocation takes effect on the very next capability, before agent restart
+  ---
+  duration_ms: 49.396625
+  type: 'test'
+  ...
+# Subtest: private human and emergency stop override Full as before
+ok 707 - private human and emergency stop override Full as before
+  ---
+  duration_ms: 21.594291
+  type: 'test'
+  ...
+# Subtest: AI cannot use normal UI tools to press local Full Control settings
+ok 708 - AI cannot use normal UI tools to press local Full Control settings
+  ---
+  duration_ms: 0.209667
+  type: 'test'
+  ...
+# Subtest: no timed expiration or developer-profile requirement in the active selector
+ok 709 - no timed expiration or developer-profile requirement in the active selector
+  ---
+  duration_ms: 0.639833
+  type: 'test'
+  ...
+# Subtest: updater inserts literal code containing replacement metacharacters without corrupting schemas
+ok 710 - updater inserts literal code containing replacement metacharacters without corrupting schemas
+  ---
+  duration_ms: 36.267167
+  type: 'test'
+  ...
+# Subtest: changed, duplicated or empty updater anchors fail before a candidate is changed
+ok 711 - changed, duplicated or empty updater anchors fail before a candidate is changed
+  ---
+  duration_ms: 0.417792
+  type: 'test'
+  ...
+# Subtest: state platform handling preserves POSIX owner checks without mistaking Windows mode bits for ACLs
+ok 712 - state platform handling preserves POSIX owner checks without mistaking Windows mode bits for ACLs
+  ---
+  duration_ms: 0.45375
+  type: 'test'
+  ...
+# Subtest: client records persist revocation and fail on corrupt state rather than reseeding an owner
+ok 713 - client records persist revocation and fail on corrupt state rather than reseeding an owner
+  ---
+  duration_ms: 36.073166
+  type: 'test'
+  ...
+# Subtest: actual compiled system-dialog helper reports permissions and geometry without changing UI
+ok 714 - actual compiled system-dialog helper reports permissions and geometry without changing UI
+  ---
+  duration_ms: 247.859625
+  type: 'test'
+  ...
+# Subtest: actual native helper rejects unsupported actions and honors disposable stop/privacy markers
+ok 715 - actual native helper rejects unsupported actions and honors disposable stop/privacy markers
+  ---
+  duration_ms: 24.833375
+  type: 'test'
+  ...
+# Subtest: dialog cancellation passes only the exact inspected identity and existing stop/privacy markers
+ok 716 - dialog cancellation passes only the exact inspected identity and existing stop/privacy markers
+  ---
+  duration_ms: 5.120083
+  type: 'test'
+  ...
+# Subtest: invalid targets and unsupported platforms never invoke native input
+ok 717 - invalid targets and unsupported platforms never invoke native input
+  ---
+  duration_ms: 1.353584
+  type: 'test'
+  ...
+# Subtest: accepted events without disappearance remain unverified and native refusal stays explicit
+ok 718 - accepted events without disappearance remain unverified and native refusal stays explicit
+  ---
+  duration_ms: 0.886666
+  type: 'test'
+  ...
+# Subtest: separate helper consistency refuses missing, changed source and changed binary
+ok 719 - separate helper consistency refuses missing, changed source and changed binary
+  ---
+  duration_ms: 3.892583
+  type: 'test'
+  ...
+# Subtest: new dialog actions use the normal runtime full-mode, privacy and stop checks
+ok 720 - new dialog actions use the normal runtime full-mode, privacy and stop checks
+  ---
+  duration_ms: 39.429959
+  type: 'test'
+  ...
+# Subtest: Restricted mode rejects cancellation and unsupported Windows dialog tools are not advertised as native
+ok 721 - Restricted mode rejects cancellation and unsupported Windows dialog tools are not advertised as native
+  ---
+  duration_ms: 24.856125
+  type: 'test'
+  ...
+# Subtest: CAP-09 a completed tool sequence states its actual verification scope
+ok 722 - CAP-09 a completed tool sequence states its actual verification scope
+  ---
+  duration_ms: 87.474083
+  type: 'test'
+  ...
+# Subtest: CAP-09 complete owned file outcome is verified from a fresh actual read
+ok 723 - CAP-09 complete owned file outcome is verified from a fresh actual read
+  ---
+  duration_ms: 104.814625
+  type: 'test'
+  ...
+# Subtest: CAP-09 wrong final data cannot complete and resume does not repeat the committed write
+ok 724 - CAP-09 wrong final data cannot complete and resume does not repeat the committed write
+  ---
+  duration_ms: 177.744708
+  type: 'test'
+  ...
+# Subtest: CAP-09 a completion observer cannot sneak in a mutating tool
+ok 725 - CAP-09 a completion observer cannot sneak in a mutating tool
+  ---
+  duration_ms: 10.301792
+  type: 'test'
+  ...
+# Subtest: verified human can use a direct non-AI action in Private Human while AI is denied
+ok 726 - verified human can use a direct non-AI action in Private Human while AI is denied
+  ---
+  duration_ms: 60.2
+  type: 'test'
+  ...
+# Subtest: private state remains latched across a runtime restart and a fresh nonprivate pairing
+ok 727 - private state remains latched across a runtime restart and a fresh nonprivate pairing
+  ---
+  duration_ms: 50.365291
+  type: 'test'
+  ...
+# Subtest: removing a persisted privacy file is not treated as a handback
+ok 728 - removing a persisted privacy file is not treated as a handback
+  ---
+  duration_ms: 17.3155
+  type: 'test'
+  ...
+# Subtest: a whole task keeps foreground ownership between fill and submit
+ok 729 - a whole task keeps foreground ownership between fill and submit
+  ---
+  duration_ms: 103.946667
+  type: 'test'
+  ...
+# Subtest: task completion metadata prevents duplicate execution after a runtime restart
+ok 730 - task completion metadata prevents duplicate execution after a runtime restart
+  ---
+  duration_ms: 93.0485
+  type: 'test'
+  ...
+# Subtest: uncertain task does not blindly repeat completed earlier steps
+ok 731 - uncertain task does not blindly repeat completed earlier steps
+  ---
+  duration_ms: 108.950292
+  type: 'test'
+  ...
+# Subtest: long-running process retains workspace while unrelated work and stop can proceed
+ok 732 - long-running process retains workspace while unrelated work and stop can proceed
+  ---
+  duration_ms: 54.875083
+  type: 'test'
+  ...
+# Subtest: another authenticated client cannot terminate an owned process
+ok 733 - another authenticated client cannot terminate an owned process
+  ---
+  duration_ms: 13.274333
+  type: 'test'
+  ...
+# Subtest: private in-flight result is not later disclosed through the replay cache
+ok 734 - private in-flight result is not later disclosed through the replay cache
+  ---
+  duration_ms: 45.827833
+  type: 'test'
+  ...
+# Subtest: shutdown does not release device authority while a tracked action remains in flight
+ok 735 - shutdown does not release device authority while a tracked action remains in flight
+  ---
+  duration_ms: 32.3355
+  type: 'test'
+  ...
+# Subtest: completion marker is not confused with input echo containing %d
+ok 736 - completion marker is not confused with input echo containing %d
+  ---
+  duration_ms: 0.797916
+  type: 'test'
+  ...
+# Subtest: healthy Terminal executes user command once and confirms actual shell exit code
+ok 737 - healthy Terminal executes user command once and confirms actual shell exit code
+  ---
+  duration_ms: 2.766167
+  type: 'test'
+  ...
+# Subtest: stale GUI triggers a new normal Terminal instance and executes the command after recovery
+ok 738 - stale GUI triggers a new normal Terminal instance and executes the command after recovery
+  ---
+  duration_ms: 1.020625
+  type: 'test'
+  ...
+# Subtest: failure to create a new working Terminal window does not submit any command
+ok 739 - failure to create a new working Terminal window does not submit any command
+  ---
+  duration_ms: 0.613583
+  type: 'test'
+  ...
+# Subtest: Terminal new instance launched but not ready is not falsely reported as operational
+ok 740 - Terminal new instance launched but not ready is not falsely reported as operational
+  ---
+  duration_ms: 0.525625
+  type: 'test'
+  ...
+# Subtest: submission-timeout uncertainty never causes blind duplicate command execution
+ok 741 - submission-timeout uncertainty never causes blind duplicate command execution
+  ---
+  duration_ms: 0.485
+  type: 'test'
+  ...
+# Subtest: long-running commands report pending rather than falsely complete
+ok 742 - long-running commands report pending rather than falsely complete
+  ---
+  duration_ms: 0.567375
+  type: 'test'
+  ...
+# Subtest: nonzero shell exit is verified as an actual failure, not a successful app_run task
+ok 743 - nonzero shell exit is verified as an actual failure, not a successful app_run task
+  ---
+  duration_ms: 0.46075
+  type: 'test'
+  ...
+# Subtest: empty commands are rejected before opening a Terminal instance
+ok 744 - empty commands are rejected before opening a Terminal instance
+  ---
+  duration_ms: 0.432917
+  type: 'test'
+  ...
+# Subtest: unterminated real prompt is visible; input clears candidate; exit verifies outcome
+ok 745 - unterminated real prompt is visible; input clears candidate; exit verifies outcome
+  ---
+  duration_ms: 54.946708
+  type: 'test'
+  ...
+# Subtest: bounded prompt grammar "Password: "
+ok 746 - bounded prompt grammar "Password: "
+  ---
+  duration_ms: 0.185875
+  type: 'test'
+  ...
+# Subtest: bounded prompt grammar "Continue? [Y/n] "
+ok 747 - bounded prompt grammar "Continue? [Y/n] "
+  ---
+  duration_ms: 0.106916
+  type: 'test'
+  ...
+# Subtest: bounded prompt grammar "user@host % "
+ok 748 - bounded prompt grammar "user@host % "
+  ---
+  duration_ms: 0.096792
+  type: 'test'
+  ...
+# Subtest: bounded prompt grammar "Choose item: "
+ok 749 - bounded prompt grammar "Choose item: "
+  ---
+  duration_ms: 0.114625
+  type: 'test'
+  ...
+# Subtest: bounded prompt grammar "working... "
+ok 750 - bounded prompt grammar "working... "
+  ---
+  duration_ms: 0.0625
+  type: 'test'
+  ...
+# Subtest: quiet process is never proof of waiting; stale and non-interactive prompts do not qualify
+ok 751 - quiet process is never proof of waiting; stale and non-interactive prompts do not qualify
+  ---
+  duration_ms: 0.104708
+  type: 'test'
+  ...
+# Subtest: ANSI color does not hide a split prompt; output is always a fallible candidate
+ok 752 - ANSI color does not hide a split prompt; output is always a fallible candidate
+  ---
+  duration_ms: 0.086459
+  type: 'test'
+  ...
+# Subtest: event ordering handles input and a new prompt within the same millisecond
+ok 753 - event ordering handles input and a new prompt within the same millisecond
+  ---
+  duration_ms: 0.11225
+  type: 'test'
+  ...
+# Subtest: actual host terminal question/input/exit works through terminal.start, not just a generic Node child
+ok 754 - actual host terminal question/input/exit works through terminal.start, not just a generic Node child
+  ---
+  duration_ms: 88.513167
+  type: 'test'
+  ...
+# Subtest: two long partial streams respect the complete tool output budget and remain recoverable
+ok 755 - two long partial streams respect the complete tool output budget and remain recoverable
+  ---
+  duration_ms: 69.916583
+  type: 'test'
+  ...
+# Subtest: Windows complete suite preserves isolation and serializes the physical foreground desktop
+ok 756 - Windows complete suite preserves isolation and serializes the physical foreground desktop
+  ---
+  duration_ms: 1.062333
+  type: 'test'
+  ...
+# Subtest: other platforms retain parallel isolated test files
+ok 757 - other platforms retain parallel isolated test files
+  ---
+  duration_ms: 0.073167
+  type: 'test'
+  ...
+# Subtest: entire consent suite survives installed-style inherited owner paths without touching them
+ok 758 - entire consent suite survives installed-style inherited owner paths without touching them
+  ---
+  duration_ms: 284.865
+  type: 'test'
+  ...
+# Subtest: retired experimental stdio wrapper cannot start a parallel runtime or proxy
+ok 759 - retired experimental stdio wrapper cannot start a parallel runtime or proxy
+  ---
+  duration_ms: 5.057208
+  type: 'test'
+  ...
+# Subtest: single-instance tunnel lock rejects duplicate without deleting live health and releases after exit
+ok 760 - single-instance tunnel lock rejects duplicate without deleting live health and releases after exit
+  ---
+  duration_ms: 459.126833
+  type: 'test'
+  ...
+# Subtest: tunnel LaunchAgent uses explicit zsh and secret store never passes key in argv
+ok 761 - tunnel LaunchAgent uses explicit zsh and secret store never passes key in argv
+  ---
+  duration_ms: 1.360417
+  type: 'test'
+  ...
+# Subtest: standalone stdio is usable without an existing device authority and fails closed otherwise
+ok 762 - standalone stdio is usable without an existing device authority and fails closed otherwise
+  ---
+  duration_ms: 141.968958
+  type: 'test'
+  ...
+# Subtest: native HTTP runner keeps local authentication on MCP-only header references
+ok 763 - native HTTP runner keeps local authentication on MCP-only header references
+  ---
+  duration_ms: 594.835542
+  type: 'test'
+  ...
+# Subtest: semantic text focuses once before one write and returns actual field readback
+ok 764 - semantic text focuses once before one write and returns actual field readback
+  ---
+  duration_ms: 1.410292
+  type: 'test'
+  ...
+# Subtest: an ACK without an actual value is uncertain, never a successful edit or blind retry
+ok 765 - an ACK without an actual value is uncertain, never a successful edit or blind retry
+  ---
+  duration_ms: 0.472542
+  type: 'test'
+  ...
+# Subtest: a changed target before the write emits no write
+ok 766 - a changed target before the write emits no write
+  ---
+  duration_ms: 0.116917
+  type: 'test'
+  ...
+# Subtest: a later wrong window with a matching value is not proof of this edit
+ok 767 - a later wrong window with a matching value is not proof of this edit
+  ---
+  duration_ms: 0.105458
+  type: 'test'
+  ...
+# Subtest: ambiguous fields are rejected before focus or mutation
+ok 768 - ambiguous fields are rejected before focus or mutation
+  ---
+  duration_ms: 0.096417
+  type: 'test'
+  ...
+# Subtest: readback can settle without repeating the write; harmless title change keeps a stable window identity
+ok 769 - readback can settle without repeating the write; harmless title change keeps a stable window identity
+  ---
+  duration_ms: 0.108792
+  type: 'test'
+  ...
+# Subtest: browser readback waits through transient ambiguity and confirms two matching exact-target observations
+ok 770 - browser readback waits through transient ambiguity and confirms two matching exact-target observations
+  ---
+  duration_ms: 104.446834
+  type: 'test'
+  ...
+# Subtest: permanent ambiguity and a stable wrong selection never become verified activation
+ok 771 - permanent ambiguity and a stable wrong selection never become verified activation
+  ---
+  duration_ms: 1978.415083
+  type: 'test'
+  ...
+# Subtest: a stable explicitly scoped tab does not need a fabricated foreground claim and stale IDs are refused
+ok 772 - a stable explicitly scoped tab does not need a fabricated foreground claim and stale IDs are refused
+  ---
+  duration_ms: 0.7995
+  type: 'test'
+  ...
+# Subtest: Windows Google Chrome: native tab navigation, stable targets and recovery
+ok 773 - Windows Google Chrome: native tab navigation, stable targets and recovery # SKIP
+  ---
+  duration_ms: 0.430083
+  type: 'test'
+  ...
+# Subtest: Windows Microsoft Edge: native tab navigation, stable targets and recovery
+ok 774 - Windows Microsoft Edge: native tab navigation, stable targets and recovery # SKIP
+  ---
+  duration_ms: 0.064709
+  type: 'test'
+  ...
+# Subtest: Windows cloud principal supports persistent task receipts and owner-isolated replay after restart
+ok 775 - Windows cloud principal supports persistent task receipts and owner-isolated replay after restart
+  ---
+  duration_ms: 147.139625
+  type: 'test'
+  ...
+# Subtest: Windows cloud routines recover their actual owner after restart and never reenroll a revoked principal
+ok 776 - Windows cloud routines recover their actual owner after restart and never reenroll a revoked principal
+  ---
+  duration_ms: 123.656375
+  type: 'test'
+  ...
+# Subtest: Windows generic credential reaches only the focused fixture password field without entering results or clipboard
+ok 777 - Windows generic credential reaches only the focused fixture password field without entering results or clipboard # SKIP
+  ---
+  duration_ms: 0.402417
+  type: 'test'
+  ...
+# Subtest: Windows launcher stop closes only its owned worker and descendant
+ok 778 - Windows launcher stop closes only its owned worker and descendant # SKIP
+  ---
+  duration_ms: 0.764375
+  type: 'test'
+  ...
+# Subtest: extended native providers require every qualified binary to match the recorded bundle
+ok 779 - extended native providers require every qualified binary to match the recorded bundle
+  ---
+  duration_ms: 4.948167
+  type: 'test'
+  ...
+# Subtest: native release preflight requires both component contracts and an owned process launch
+ok 780 - native release preflight requires both component contracts and an owned process launch
+  ---
+  duration_ms: 3.662417
+  type: 'test'
+  ...
+# Subtest: a blocked native component stops qualification before process activation
+ok 781 - a blocked native component stops qualification before process activation
+  ---
+  duration_ms: 0.392167
+  type: 'test'
+  ...
+# Subtest: runtime-only preflight never attempts to execute an unqualified extended native component
+ok 782 - runtime-only preflight never attempts to execute an unqualified extended native component
+  ---
+  duration_ms: 0.985042
+  type: 'test'
+  ...
+# Subtest: Windows command ownership retains descendants and cancellation spares unrelated work
+ok 783 - Windows command ownership retains descendants and cancellation spares unrelated work # SKIP
+  ---
+  duration_ms: 0.364042
+  type: 'test'
+  ...
+# Subtest: Windows terminal executes long Unicode scripts and accepts interactive input
+ok 784 - Windows terminal executes long Unicode scripts and accepts interactive input # SKIP
+  ---
+  duration_ms: 0.055125
+  type: 'test'
+  ...
+# Subtest: Windows recovery accepts inventory executable identities without changing exact PID or requested action
+ok 785 - Windows recovery accepts inventory executable identities without changing exact PID or requested action
+  ---
+  duration_ms: 0.932333
+  type: 'test'
+  ...
+# Subtest: Windows native recovery terminates the exact owned executable-name target and spares another process
+ok 786 - Windows native recovery terminates the exact owned executable-name target and spares another process # SKIP
+  ---
+  duration_ms: 0.101666
+  type: 'test'
+  ...
+# Subtest: Windows shell reports actual command failure and preserves later recovery
+ok 787 - Windows shell reports actual command failure and preserves later recovery # SKIP
+  ---
+  duration_ms: 0.34825
+  type: 'test'
+  ...
+# Subtest: Windows private updater survives agent retirement without creating a privileged permanent service
+ok 788 - Windows private updater survives agent retirement without creating a privileged permanent service
+  ---
+  duration_ms: 2.536708
+  type: 'test'
+  ...
+# Subtest: Windows updater scripts parse on Windows before handoff
+ok 789 - Windows updater scripts parse on Windows before handoff # SKIP
+  ---
+  duration_ms: 0.117583
+  type: 'test'
+  ...
+# Subtest: Windows ZIP transactions preserve Unicode/hidden/empty entries and never overwrite destinations
+ok 790 - Windows ZIP transactions preserve Unicode/hidden/empty entries and never overwrite destinations # SKIP
+  ---
+  duration_ms: 0.428708
+  type: 'test'
+  ...
+# Subtest: Windows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing
+ok 791 - Windows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing # SKIP
+  ---
+  duration_ms: 0.062542
+  type: 'test'
+  ...
+# Subtest: Windows native stdin preserves Unicode and volume no-op preserves mute state
+ok 792 - Windows native stdin preserves Unicode and volume no-op preserves mute state # SKIP
+  ---
+  duration_ms: 0.051833
+  type: 'test'
+  ...
+# Subtest: Visible Windows terminal returns the real exit code and independently observed Unicode file effect
+ok 793 - Visible Windows terminal returns the real exit code and independently observed Unicode file effect # SKIP
+  ---
+  duration_ms: 0.047167
+  type: 'test'
+  ...
+# Subtest: Windows package operations reject non-Windows managers and ambiguous/injected IDs
+ok 794 - Windows package operations reject non-Windows managers and ambiguous/injected IDs # SKIP
+  ---
+  duration_ms: 0.054083
+  type: 'test'
+  ...
+# Subtest: Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID
+ok 795 - Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID # SKIP
+  ---
+  duration_ms: 0.054291
+  type: 'test'
+  ...
+# Subtest: native Excel numeric patch preserves QName-only namespace declarations and unrelated package bytes
+ok 796 - native Excel numeric patch preserves QName-only namespace declarations and unrelated package bytes # SKIP Requires the explicit pinned Python document runtime.
+  ---
+  duration_ms: 0.76525
+  type: 'test'
+  ...
+# Subtest: PDF projection preserves namespaces and schema order without changing the editable workbook
+ok 797 - PDF projection preserves namespaces and schema order without changing the editable workbook # SKIP Requires the explicit pinned Python document runtime.
+  ---
+  duration_ms: 0.061042
+  type: 'test'
+  ...
+# Subtest: malformed ignorable prefixes are rejected while valid future namespace declarations remain allowed
+ok 798 - malformed ignorable prefixes are rejected while valid future namespace declarations remain allowed # SKIP Requires the explicit pinned Python document runtime.
+  ---
+  duration_ms: 0.047833
+  type: 'test'
+  ...
+# Subtest: independent displayed pivot check rejects stale output even when the cache and input remain valid
+ok 799 - independent displayed pivot check rejects stale output even when the cache and input remain valid # SKIP Requires the explicit pinned Python document runtime.
+  ---
+  duration_ms: 0.044042
+  type: 'test'
+  ...
+1..799
+# tests 799
+# suites 0
+# pass 718
+# fail 0
+# cancelled 0
+# skipped 81
+# todo 0
+# duration_ms 55132.477917

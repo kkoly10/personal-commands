@@ -1,0 +1,62 @@
+{
+  "recordedAtUtc": "2026-10-23T03:53:59Z",
+  "localDate": "2026-10-22",
+  "scope": "SCOPE-033",
+  "sourceBeforeCheckpoint": "a024ada9b5a7ec2c71d2af9ea2fec86d26fd4550",
+  "sourceWasClean": true,
+  "userAuthorization": "Owner reported account creation and requested sign-in with their specified Google account.",
+  "surface": {
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "browser": "Google Chrome",
+    "requestedGoogleAccountSelected": true,
+    "dashboardObserved": "https://cloud.digitalocean.com/dashboard",
+    "billingObserved": "https://cloud.digitalocean.com/account/billing",
+    "teamLabel": "My Team",
+    "observationMethod": "Personal Commands native Accessibility snapshot and exact semantic control actions",
+    "dashboardReceipt": "fefb427e-aa8e-4b65-83ed-e3924b5da5e8",
+    "billingReceipt": "11f3889a-aefa-41fb-ace1-33a98aa7336a"
+  },
+  "observedState": {
+    "signedIn": true,
+    "savedPaymentMethods": false,
+    "resourceActivationRequired": true,
+    "paymentStatusText": "You currently do not have any saved payment methods.",
+    "activationText": "Add a payment method to seamlessly spin up your first resource.",
+    "creditLabel": "Inference Cloud Trial",
+    "creditAmountUsd": 5,
+    "dropletCreditAssumed": false,
+    "currentPeriodCostText": "No costs to display for this billing period.",
+    "billingPageLeftOpenForOwner": true
+  },
+  "developmentQuote": {
+    "source": "https://www.digitalocean.com/pricing/droplets",
+    "verifiedLocalDate": "2026-10-22",
+    "plan": "Basic Regular",
+    "vcpus": 2,
+    "ramGiB": 4,
+    "ssdGiB": 80,
+    "hourlyUsd": 0.03571,
+    "monthlyMaximumUsd": 24,
+    "hundredHoursComputeUsd": 3.571,
+    "scope": "Public listed compute quote; not an account-specific availability, tax, bandwidth or storage quote, and not a purchase.",
+    "budgetApproach": "Short create/test/destroy sessions under the owner-selected development budget; no always-on server.",
+    "paymentRequirementSource": "https://docs.digitalocean.com/platform/billing/manage-payment-methods/"
+  },
+  "changesByThisFlow": {
+    "paymentDetailsEntered": false,
+    "paymentMade": false,
+    "apiCredentialCreated": false,
+    "resourceCreated": false,
+    "accountSettingsChanged": false,
+    "installedDeviceSourceChanged": false,
+    "productionConnectionChanged": false,
+    "browserDatabaseChanged": false
+  },
+  "qualification": {
+    "cloudExecutionQualified": false,
+    "linuxQualified": false,
+    "actualChatHostQualified": false,
+    "commercialCapacityQualified": false
+  },
+  "next": "Owner adds a payment method directly in DigitalOcean. Reinspect actual readiness, region/image availability and the final quote before temporary worker provisioning. Account login does not close B1-B5."
+}

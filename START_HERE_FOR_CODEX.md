@@ -14,6 +14,12 @@ Do not rebuild the project, discard WIP, install a prototype or resume an obsole
 
 Original installation steps remain in CODEX_IMPLEMENTATION_PROMPT.md as a reference, not authority to overwrite the running service. The [archived prior handoff](docs/roadmap-history/2026-10-15/START_HERE_FOR_CODEX.md) is retained for traceability.
 
+## Owner-selected browser track — October 22, 2026
+
+The owner selected local resources plus DigitalOcean and authorized implementation after SCOPE-032 reconnaissance. Read the [architecture](docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md), [contract](docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md), [local-core status](docs/BROWSER-LOCAL-CORE-2026-10-22.md) and [implementation review](docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md). B0 is installed and locally qualified on Mac and Windows at a89d73432646bb9030208c80bdfefcd7702905d5, with Full and native binaries preserved. PR #8 contains the implementation/evidence; its Linux CI could not start because of GitHub billing. A private browser-only worker archive is prepared under output/browser-worker; actual DigitalOcean, chat media, distributed recovery and commercial capacity remain unqualified. Actual chat media and cloud worker/recovery remain open B1–B5 work. Preserve installed tools, Full/privacy controls and prior work. Historical provider plans are retained unchanged and superseded explicitly. No other roadmap item is silently closed or displaced.
+
 ## Updated activation requirement
+
+DigitalOcean account update: the owner created the account and authorized Google sign-in. The real dashboard and Billing were inspected; the team has no saved payment method and requires billing activation before resource creation. The Billing page is open on the Mac for the owner. [Account checkpoint](docs/evidence/2026-10-22/browser-digitalocean-account.json). Resume from billing readiness, not account signup. Preserve the short create/test/destroy budget; no server was ordered by this flow.
 
 Do not resume the complex Secure Enclave enrollment, Xcode certificates or privileged owner broker as a blocker. User chose a local Full Control/Restricted interface with explicit risk acknowledgement, persistent preference, and separate optional commercial containment. See [simple control](docs/SIMPLE-FULL-CONTROL-2026-10-16.md). Use current installed release and latest worktree evidence rather than historical planning pages.

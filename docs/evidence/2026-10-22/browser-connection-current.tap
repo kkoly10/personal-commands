@@ -1,0 +1,62 @@
+✔ device-bound discovery exposes current exact native schemas without Mac-only tools or dispatch wrapper (420.9582ms)
+✔ a normal native call binds Windows, validates native arguments and retains receipt identity (69.8678ms)
+✔ compact hub removes legacy schema load while preserving the old endpoint (146.4802ms)
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+✔ exact-name specialization is small, rejects unknown filters and prevents out-of-filter dispatch (30.5665ms)
+{"event":"connection_error","code":"DEVICE_UNKNOWN","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_UNKNOWN","route":"/mcp/device/:device"}
+✔ authentication, unknown/revoked targets and malformed catalogs cause zero execution (56.8815ms)
+✔ catalog changes are re-read and offline/privacy failures never route to the Mac (31.6394ms)
+✔ uncertain effects preserve read-only bound reconciliation; invalid retry metadata never submits (29.6079ms)
+✔ a broken native catalog cannot strand the receipt of an already attempted effect (13.5469ms)
+✔ bound native binary/image results remain intact (18.8931ms)
+✔ Vercel wildcard rewrite metadata does not invalidate native discovery or its exact filter (29.3838ms)
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+✔ rewrite metadata cannot change the bound target, hide duplicate filters or permit arbitrary query keys (18.3489ms)
+✔ boundary errors never forward raw numeric codes, messages or arbitrary backend fields (2.3169ms)
+✔ receipt guidance requires a valid exact request and device, with unknown outcome (0.5215ms)
+✔ actual HTTP loss after an owned effect is reconciled by readback without a second write (236.8203ms)
+ℹ Owned receipt fixture: C:\Users\Komlan\AppData\Local\Temp\pc-connection-receipt-2D58dD
+✔ hub initialization and fresh tool listing explain explicit multi-computer routing (307.3046ms)
+✔ old capability calls retain native tools and reveal Windows without exposing device credentials (77.4934ms)
+✔ Mac offline remains an error but does not hide independently online Windows (40.9924ms)
+✔ Mac privacy refusal remains a refusal; hub discovery reveals no Mac screen or native tool data (47.4582ms)
+✔ a discovery outage does not turn successful Mac health into a missing-Windows claim (38.6399ms)
+✔ legacy write calls preserve their Mac target and never choose Windows implicitly (36.8453ms)
+✔ existing capability binding refreshes hub metadata without calling a computer or claiming ChatGPT reload (54.9414ms)
+✔ a later refresh sees a new device and changed schemas through the same registered binding (77.4556ms)
+✔ refresh reports per-device catalog failures as partial without leaking backend errors (33.2386ms)
+✔ refresh discovery failure is an error and never claims it refreshed ChatGPT (25.4757ms)
+✔ refresh rejects execution fields and revoked/unknown targets before computer dispatch (115.7282ms)
+✔ large refreshes bound catalog reads and support an explicit remaining device (41.6714ms)
+✔ malformed or duplicate catalog entries never produce a successful refresh (66.4195ms)
+✔ binary file reads survive the cloud without being mislabeled as images (38.4906ms)
+✔ legacy and explicitly routed screenshots preserve real MCP image blocks (47.9101ms)
+✔ device dispatch normalizes UTF-8 files and task results using the selected native tool (67.8732ms)
+✔ image-like arbitrary tool data is retained and never silently discarded (0.251ms)
+✔ lost database responses preserve a read-only receipt path through the actual MCP protocol (23.1318ms)
+✔ public health explicitly reports liveness only and performs no database query (336.6063ms)
+✔ authenticated readiness checks the database without returning device metadata (19.4503ms)
+✔ database outage is unavailable readiness, never healthy or raw exception data (13.5728ms)
+✔ readiness uses existing owner authentication and unauthenticated calls perform zero queries (15.665ms)
+✔ malformed successful data cannot falsely certify database readiness (15.3567ms)
+✔ persistence readiness makes no device reachability claim, including an empty device set (17.438ms)
+✔ database transport failures are returned without automatically resubmitting an effect (3.2798ms)
+✔ database error responses do not disclose server details (1.5712ms)
+✔ a native database timeout has a meaningful string code and no automatic retry (0.7183ms)
+✔ network failures are normalized without disclosing messages or encouraging replay (0.5221ms)
+✔ malformed or null database error bodies remain safe and actionable (0.6568ms)
+✔ a defined database refusal stays a refusal rather than an outage (0.454ms)
+✔ a possibly committed submission retains its receipt identity and is never blindly retried (1.5161ms)
+✔ server queue checks do not repeatedly refresh physical-device presence (2.6216ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1677.4095

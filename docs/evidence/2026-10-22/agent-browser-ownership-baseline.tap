@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: CAP-08 stable Chrome tab identity survives unrelated index reorder
+ok 1 - CAP-08 stable Chrome tab identity survives unrelated index reorder
+  ---
+  duration_ms: 3.7571
+  type: 'test'
+  ...
+# Subtest: CAP-08 changed URL or wrong native ID is refused before any mutation
+ok 2 - CAP-08 changed URL or wrong native ID is refused before any mutation
+  ---
+  duration_ms: 4.2929
+  type: 'test'
+  ...
+# Subtest: CAP-07 browser list pages expose total, continuation and stable snapshot
+ok 3 - CAP-07 browser list pages expose total, continuation and stable snapshot # SKIP
+  ---
+  duration_ms: 0.1885
+  type: 'test'
+  ...
+# Subtest: human remote session without AI scope does not silently grant filesystem access
+ok 4 - human remote session without AI scope does not silently grant filesystem access
+  ---
+  duration_ms: 6.3527
+  type: 'test'
+  ...
+# Subtest: human has foreground control by default; AI needs both scope and explicit input lease
+ok 5 - human has foreground control by default; AI needs both scope and explicit input lease
+  ---
+  duration_ms: 1.245
+  type: 'test'
+  ...
+# Subtest: human takeover invalidates a previously authorized AI foreground result
+ok 6 - human takeover invalidates a previously authorized AI foreground result
+  ---
+  duration_ms: 0.7749
+  type: 'test'
+  ...
+# Subtest: invalid scope update does not mutate session state or input-lease epoch
+ok 7 - invalid scope update does not mutate session state or input-lease epoch
+  ---
+  duration_ms: 1.8419
+  type: 'test'
+  ...
+# Subtest: human retains foreground while an authorized background download can proceed
+ok 8 - human retains foreground while an authorized background download can proceed
+  ---
+  duration_ms: 1.1396
+  type: 'test'
+  ...
+# Subtest: pairing a new human viewer invalidates an already running AI foreground lease
+ok 9 - pairing a new human viewer invalidates an already running AI foreground lease
+  ---
+  duration_ms: 0.5321
+  type: 'test'
+  ...
+# Subtest: human remote session cannot change client privilege through a malicious future scope
+ok 10 - human remote session cannot change client privilege through a malicious future scope
+  ---
+  duration_ms: 2.3291
+  type: 'test'
+  ...
+# Subtest: human takeover hook runs on pairing and on explicit AI-to-human handback
+ok 11 - human takeover hook runs on pairing and on explicit AI-to-human handback
+  ---
+  duration_ms: 0.5911
+  type: 'test'
+  ...
+# Subtest: pairing token is single-use and credentials are required
+ok 12 - pairing token is single-use and credentials are required
+  ---
+  duration_ms: 5.1953
+  type: 'test'
+  ...
+# Subtest: human takeover invalidates stale AI input leases
+ok 13 - human takeover invalidates stale AI input leases
+  ---
+  duration_ms: 2.9033
+  type: 'test'
+  ...
+# Subtest: Private Human is an AI access barrier and invokes cleanup
+ok 14 - Private Human is an AI access barrier and invokes cleanup
+  ---
+  duration_ms: 1.0856
+  type: 'test'
+  ...
+# Subtest: expired pairing tokens fail closed
+ok 15 - expired pairing tokens fail closed
+  ---
+  duration_ms: 0.4207
+  type: 'test'
+  ...
+# Subtest: AI results that cross into Private Human mode are suppressed
+ok 16 - AI results that cross into Private Human mode are suppressed
+  ---
+  duration_ms: 0.987
+  type: 'test'
+  ...
+# Subtest: non-sensitive system status may finish across a privacy transition
+ok 17 - non-sensitive system status may finish across a privacy transition
+  ---
+  duration_ms: 0.8923
+  type: 'test'
+  ...
+# Subtest: unknown AI scopes are rejected before they can become future permissions
+ok 18 - unknown AI scopes are rejected before they can become future permissions
+  ---
+  duration_ms: 3.2829
+  type: 'test'
+  ...
+# Subtest: CAP-09 a completed tool sequence states its actual verification scope
+ok 19 - CAP-09 a completed tool sequence states its actual verification scope
+  ---
+  duration_ms: 195.366
+  type: 'test'
+  ...
+# Subtest: CAP-09 complete owned file outcome is verified from a fresh actual read
+ok 20 - CAP-09 complete owned file outcome is verified from a fresh actual read
+  ---
+  duration_ms: 222.4415
+  type: 'test'
+  ...
+# Subtest: CAP-09 wrong final data cannot complete and resume does not repeat the committed write
+ok 21 - CAP-09 wrong final data cannot complete and resume does not repeat the committed write
+  ---
+  duration_ms: 208.4768
+  type: 'test'
+  ...
+# Subtest: CAP-09 a completion observer cannot sneak in a mutating tool
+ok 22 - CAP-09 a completion observer cannot sneak in a mutating tool
+  ---
+  duration_ms: 32.7293
+  type: 'test'
+  ...
+# Subtest: browser readback waits through transient ambiguity and confirms two matching exact-target observations
+ok 23 - browser readback waits through transient ambiguity and confirms two matching exact-target observations
+  ---
+  duration_ms: 114.1855
+  type: 'test'
+  ...
+# Subtest: permanent ambiguity and a stable wrong selection never become verified activation
+ok 24 - permanent ambiguity and a stable wrong selection never become verified activation
+  ---
+  duration_ms: 2387.2602
+  type: 'test'
+  ...
+# Subtest: a stable explicitly scoped tab does not need a fabricated foreground claim and stale IDs are refused
+ok 25 - a stable explicitly scoped tab does not need a fabricated foreground claim and stale IDs are refused
+  ---
+  duration_ms: 0.7888
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 2714.9528
