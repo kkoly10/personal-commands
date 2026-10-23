@@ -1,0 +1,32 @@
+✔ a delayed catalog cannot retarget the selected computer or populate its actions (3.3471ms)
+✔ selection changes, offline devices and incomplete catalogs disable dispatch (0.4004ms)
+✔ disconnect and reconnect discard delayed device metadata from the previous browser session (0.6499ms)
+✔ form arguments preserve Unicode, zero, explicit false, nested input and one operation identity (0.793ms)
+✔ pending restoration contains receipt metadata only, excludes stale, malformed and future records (0.5637ms)
+✔ native and page content is escaped before insertion into the workspace (0.5999ms)
+✔ service worker never intercepts API, mutations, query secrets or other origins (39.7076ms)
+✔ offline fallback serves only the generic shell and never queues an action (2.3854ms)
+✔ one cached release never fetches a different server module into its cohort (2.5046ms)
+✔ every precached asset exists and cache activation preserves unrelated apps (10.2218ms)
+✔ browser session is signed, expires, rejects tampering, duplicates and owner-key rotation (3.0564ms)
+✔ unauthenticated private endpoints never query devices or dispatch work (72.193ms)
+✔ owner login sets an HttpOnly bounded session without returning the connection key (16.0573ms)
+✔ cross-origin mutations fail before login, dispatch or invitation creation (14.604ms)
+✔ device listing strips credentials, retains exact identities and never fabricates online status (14.32ms)
+✔ fresh native schema and explicit device/principal bind a Unicode write (12.6029ms)
+✔ forged principal, actor, malformed native arguments and unavailable tools are never dispatched (16.8425ms)
+✔ offline, revoked and unknown targets never fall back to another computer (9.8526ms)
+✔ missing, malformed or stale native catalogs are unavailable rather than guessed (14.7292ms)
+✔ lost dispatch replies preserve the same request ID and a receipt route without replay (7.9902ms)
+✔ pending commands return pending and native privacy/Stop refusals remain refusals (9.8763ms)
+✔ request sizes and rewrite captures are bounded without performing effects (11.8272ms)
+✔ device setup reuses the existing invitation, expires and keeps its secret in the fragment (6.6338ms)
+✔ connection metadata does not pretend chat refresh, cloud streaming or human authority exists (4.6898ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 517.6985

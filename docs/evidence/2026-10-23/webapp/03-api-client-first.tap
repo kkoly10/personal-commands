@@ -1,0 +1,187 @@
+TAP version 13
+# Subtest: a delayed catalog cannot retarget the selected computer or populate its actions
+ok 1 - a delayed catalog cannot retarget the selected computer or populate its actions
+  ---
+  duration_ms: 2.7866
+  type: 'test'
+  ...
+# Subtest: selection changes, offline devices and incomplete catalogs disable dispatch
+ok 2 - selection changes, offline devices and incomplete catalogs disable dispatch
+  ---
+  duration_ms: 3.1085
+  type: 'test'
+  ...
+# Subtest: form arguments preserve Unicode, zero, explicit false, nested input and one operation identity
+ok 3 - form arguments preserve Unicode, zero, explicit false, nested input and one operation identity
+  ---
+  duration_ms: 1.7132
+  type: 'test'
+  ...
+# Subtest: pending restoration contains receipt metadata only, excludes stale, malformed and future records
+not ok 4 - pending restoration contains receipt metadata only, excludes stale, malformed and future records
+  ---
+  duration_ms: 2.3999
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-webapp\\cloud\\connection\\tests\\web-app-client.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   {
+    +     deviceId: '------------------------------------',
+    +     requestId: '22222222-2222-4222-8222-222222222222',
+    +     startedAt: 1792772654287,
+    +     tool: 'filesystem.write'
+    +   },
+    +   {
+    +     deviceId: '11111111-1111-4111-8111-111111111111',
+    +     requestId: '22222222-2222-4222-8222-222222222222',
+    +     startedAt: 1792772774287,
+    +     tool: 'filesystem.write'
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      deviceId: '------------------------------------'
+      requestId: '22222222-2222-4222-8222-222222222222'
+      tool: 'filesystem.write'
+      startedAt: 1792772654287
+    1:
+      deviceId: '11111111-1111-4111-8111-111111111111'
+      requestId: '22222222-2222-4222-8222-222222222222'
+      tool: 'filesystem.write'
+      startedAt: 1792772774287
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-webapp/cloud/connection/tests/web-app-client.test.mjs:26:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+    Test.postRun (node:internal/test_runner/test:1330:19)
+    Test.run (node:internal/test_runner/test:1258:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: native and page content is escaped before insertion into the workspace
+ok 5 - native and page content is escaped before insertion into the workspace
+  ---
+  duration_ms: 0.6526
+  type: 'test'
+  ...
+# Subtest: service worker never intercepts API, mutations, query secrets or other origins
+ok 6 - service worker never intercepts API, mutations, query secrets or other origins
+  ---
+  duration_ms: 60.8862
+  type: 'test'
+  ...
+# Subtest: offline fallback serves only the generic shell and never queues an action
+ok 7 - offline fallback serves only the generic shell and never queues an action
+  ---
+  duration_ms: 3.4434
+  type: 'test'
+  ...
+# Subtest: every precached asset exists and cache activation preserves unrelated apps
+ok 8 - every precached asset exists and cache activation preserves unrelated apps
+  ---
+  duration_ms: 12.7984
+  type: 'test'
+  ...
+# Subtest: browser session is signed, expires, rejects tampering, duplicates and owner-key rotation
+ok 9 - browser session is signed, expires, rejects tampering, duplicates and owner-key rotation
+  ---
+  duration_ms: 3.5476
+  type: 'test'
+  ...
+# Subtest: unauthenticated private endpoints never query devices or dispatch work
+ok 10 - unauthenticated private endpoints never query devices or dispatch work
+  ---
+  duration_ms: 102.1175
+  type: 'test'
+  ...
+# Subtest: owner login sets an HttpOnly bounded session without returning the connection key
+ok 11 - owner login sets an HttpOnly bounded session without returning the connection key
+  ---
+  duration_ms: 33.2062
+  type: 'test'
+  ...
+# Subtest: cross-origin mutations fail before login, dispatch or invitation creation
+ok 12 - cross-origin mutations fail before login, dispatch or invitation creation
+  ---
+  duration_ms: 27.1878
+  type: 'test'
+  ...
+# Subtest: device listing strips credentials, retains exact identities and never fabricates online status
+ok 13 - device listing strips credentials, retains exact identities and never fabricates online status
+  ---
+  duration_ms: 14.5745
+  type: 'test'
+  ...
+# Subtest: fresh native schema and explicit device/principal bind a Unicode write
+ok 14 - fresh native schema and explicit device/principal bind a Unicode write
+  ---
+  duration_ms: 22.0302
+  type: 'test'
+  ...
+# Subtest: forged principal, actor, malformed native arguments and unavailable tools are never dispatched
+ok 15 - forged principal, actor, malformed native arguments and unavailable tools are never dispatched
+  ---
+  duration_ms: 31.5298
+  type: 'test'
+  ...
+# Subtest: offline, revoked and unknown targets never fall back to another computer
+ok 16 - offline, revoked and unknown targets never fall back to another computer
+  ---
+  duration_ms: 17.1786
+  type: 'test'
+  ...
+# Subtest: missing, malformed or stale native catalogs are unavailable rather than guessed
+ok 17 - missing, malformed or stale native catalogs are unavailable rather than guessed
+  ---
+  duration_ms: 28.8471
+  type: 'test'
+  ...
+# Subtest: lost dispatch replies preserve the same request ID and a receipt route without replay
+ok 18 - lost dispatch replies preserve the same request ID and a receipt route without replay
+  ---
+  duration_ms: 13.1351
+  type: 'test'
+  ...
+# Subtest: pending commands return pending and native privacy/Stop refusals remain refusals
+ok 19 - pending commands return pending and native privacy/Stop refusals remain refusals
+  ---
+  duration_ms: 18.2366
+  type: 'test'
+  ...
+# Subtest: request sizes and rewrite captures are bounded without performing effects
+ok 20 - request sizes and rewrite captures are bounded without performing effects
+  ---
+  duration_ms: 19.6913
+  type: 'test'
+  ...
+# Subtest: device setup reuses the existing invitation, expires and keeps its secret in the fragment
+ok 21 - device setup reuses the existing invitation, expires and keeps its secret in the fragment
+  ---
+  duration_ms: 8.7625
+  type: 'test'
+  ...
+# Subtest: connection metadata does not pretend chat refresh, cloud streaming or human authority exists
+ok 22 - connection metadata does not pretend chat refresh, cloud streaming or human authority exists
+  ---
+  duration_ms: 10.1323
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 21
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 768.4371

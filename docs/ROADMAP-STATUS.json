@@ -4648,5 +4648,15 @@
     "historicalRestartCause": "UNPROVEN",
     "chatGptHostMetadataAndRenderer": "HOST_OWNED_LIMITATION_RETEST_PASSED_NOT_PERMANENTLY_FIXED",
     "mainMerge": false
+  },
+  "standaloneWebApp20261023": {
+    "scope": "SCOPE-036",
+    "status": "RECONCILED_DESIGN_REVIEWED_IMPLEMENTATION_IN_PROGRESS",
+    "report": "docs/STANDALONE-WEBAPP-2026-10-23.md",
+    "runtimeSourceObserved": "52f017affd685132af98f1de408d1640ef46e2c2",
+    "sourceReconciliation": "2e96f2e",
+    "physicalIphoneQualified": false,
+    "cloudExecutionQualified": false,
+    "wholeDesktopStreamingQualified": false
   }
 }

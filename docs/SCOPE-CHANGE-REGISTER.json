@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-21",
+  "asOf": "2026-10-23",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -649,6 +649,27 @@
       "status": "SOURCE_QUALIFICATION_IN_PROGRESS",
       "acceptance": "Preserved red cases; actual Windows file-sharing lock, ordinary and terminal worker exit controls; bounded authenticated diagnostics with protected paths still denied; actual ChatGPT display/metadata regression; complete configured-backend suites and private installed verification. No causal claim for historical restart without matching evidence.",
       "report": "docs/CONNECTION-RECOVERY-2026-10-23.md"
+    },
+    {
+      "id": "SCOPE-036",
+      "title": "Reconcile current source and build the standalone web workspace and PWA foundation",
+      "origin": "Owner: compare Remote Desktop Commander and begin no-chat web/PWA use, October 23, 2026",
+      "reason": "Unify device discovery and current native abilities in a real web app while retaining installed repairs, browser evidence and existing owner policy.",
+      "workstreams": [
+        "PERSONAL-05",
+        "CONN-01",
+        "DIAG-01",
+        "REMOTE-01",
+        "REMOTE-05",
+        "REMOTE-06",
+        "FS-7",
+        "FS-8",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "RECONCILED_DESIGN_REVIEWED_IMPLEMENTATION_IN_PROGRESS",
+      "acceptance": "Fresh source/GitHub/deployed/device reconciliation; captured reference review; serial adversarial passes; authenticated device-bound web commands and retained receipts; real browser/API/device readback; installable generic offline shell without cached private data or deferred writes. Physical iPhone, live media and commercial readiness remain separate.",
+      "report": "docs/STANDALONE-WEBAPP-2026-10-23.md"
     }
   ]
 }

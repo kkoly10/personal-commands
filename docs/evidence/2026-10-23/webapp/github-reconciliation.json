@@ -1,0 +1,73 @@
+{
+  "observedAt": "2026-10-23T16:51:48.823Z",
+  "workspace": "2e96f2e2c0954e9f6496269d9fcb29fda4765702",
+  "latestRepairBranch": "088757398554b25fe7c13ca42617d5d6bedf1db6",
+  "prs": [
+    {
+      "baseRefName": "research/commercial-foundation-20261019",
+      "headRefName": "feat/browser-local-core-20261022",
+      "headRefOid": "39a962bb4887a6af0a11a87afdb93f1f2da6a592",
+      "isDraft": true,
+      "number": 8,
+      "title": "Add managed browser sessions, local viewer and reliable recovery",
+      "url": "https://github.com/kkoly10/personal-commands/pull/8",
+      "ancestorOfWorkspace": true,
+      "uniqueCommits": 0
+    },
+    {
+      "baseRefName": "research/commercial-foundation-20261019",
+      "headRefName": "research/browser-local-digitalocean-20261022",
+      "headRefOid": "ec91daaa59af1c8fe9a5a766bacdbcd275d22fee",
+      "isDraft": false,
+      "number": 7,
+      "title": "Design local and DigitalOcean browser sessions from endpoint recon",
+      "url": "https://github.com/kkoly10/personal-commands/pull/7",
+      "ancestorOfWorkspace": true,
+      "uniqueCommits": 0
+    },
+    {
+      "baseRefName": "research/commercial-foundation-20261019",
+      "headRefName": "fix/mac-document-runtime-20261022",
+      "headRefOid": "1810235358e0eb42c97138ca8e599ca4cac5cb49",
+      "isDraft": false,
+      "number": 6,
+      "title": "Fix document runtime selection and isolation after Mac crashes",
+      "url": "https://github.com/kkoly10/personal-commands/pull/6",
+      "ancestorOfWorkspace": false,
+      "uniqueCommits": 1
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "research/commercial-foundation-20261019",
+      "headRefOid": "99aa347d879b2d48a640c5d24c9c1418fb853e00",
+      "isDraft": false,
+      "number": 5,
+      "title": "Publish commercial installation foundation and private plugin update",
+      "url": "https://github.com/kkoly10/personal-commands/pull/5",
+      "ancestorOfWorkspace": true,
+      "uniqueCommits": 0
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/multi-device-windows-20261018",
+      "headRefOid": "dca2fe9a698fe8d5e2349828718256a8eb743b21",
+      "isDraft": true,
+      "number": 4,
+      "title": "Add multi-device routing and verified desktop control on Mac and Windows",
+      "url": "https://github.com/kkoly10/personal-commands/pull/4",
+      "ancestorOfWorkspace": false,
+      "uniqueCommits": 11
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "fix/control-endpoint-and-portable-probe-20261017",
+      "headRefOid": "ae7b3c9912ec1478604e308be23026bcacd082ae",
+      "isDraft": false,
+      "number": 3,
+      "title": "Fix Control connection settings and portable HTTP probe availability",
+      "url": "https://github.com/kkoly10/personal-commands/pull/3",
+      "ancestorOfWorkspace": false,
+      "uniqueCommits": 3
+    }
+  ]
+}

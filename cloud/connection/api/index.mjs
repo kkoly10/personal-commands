@@ -3,6 +3,7 @@ import {ConnectionStore} from '../src/store.mjs';
 import {connectionMcpHandler} from '../src/mcp.mjs';
 import {connectionFailure} from '../src/errors.mjs';
 import {boundMcpHandler} from '../src/bound-mcp.mjs';
+import {handleWebApp} from '../src/web-app.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
 let store,mcp,hubMcp;
 async function json(req,max=3*1024*1024){
@@ -19,6 +20,7 @@ export default async function handler(req,res){
   if(pathname==='/health')return send(200,{service:'Personal Commands Connection',protocolVersion:1,liveness:'alive',readiness:'not_checked'});
   if(!process.env.PC_DB_TRANSPORT||!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
   store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT});
+  if(pathname.startsWith('/app/api/'))return await handleWebApp(req,res,{store,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',origin:'https://'+req.headers.host});
   const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
   const owner=!!token&&timingSafeEqual(hash(token),hash(process.env.PC_OWNER_TOKEN));
   if(pathname==='/enroll'&&req.method==='POST')return send(200,await store.enroll(await json(req,600000)));

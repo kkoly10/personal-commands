@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {WorkspaceModel, readArguments, pendingRecords, escapeHtml, groups} from '../public/app/model.mjs';
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+
+const win='11111111-1111-4111-8111-111111111111',mac='22222222-2222-4222-8222-222222222222';
+test('a delayed catalog cannot retarget the selected computer or populate its actions',()=>{
+ const m=new WorkspaceModel();m.devices=[{id:win,status:'online'},{id:mac,status:'online'}];const first=m.select(win),second=m.select(mac);
+ assert.equal(m.acceptCatalog({device:{id:win},tools:[{name:'windows.only'}]},first),false);assert.deepEqual(m.tools,[]);
+ assert.equal(m.acceptCatalog({device:{id:win},tools:[{name:'wrong.target'}]},second),false);
+ assert.equal(m.acceptCatalog({device:{id:mac},tools:[{name:'mac.only'}]},second),true);assert.equal(m.canSend(win,true),false);assert.equal(m.canSend(mac,true),true);assert.equal(m.canSend(mac,false),false);
+});
+test('selection changes, offline devices and incomplete catalogs disable dispatch',()=>{
+ const m=new WorkspaceModel();m.devices=[{id:win,status:'offline'}];const generation=m.select(win);assert.equal(m.canSend(win,true),false);m.acceptCatalog({device:{id:win},tools:[]},generation);assert.equal(m.canSend(win,true),false);assert.throws(()=>m.acceptCatalog({device:{id:win}},generation));
+});
+test('disconnect and reconnect discard delayed device metadata from the previous browser session',async()=>{
+ const model=new WorkspaceModel();model.devices=[{id:win,status:'online'}];const catalog=model.select(win),session=model.sessionGeneration;
+ let finish;const delayed=new Promise(resolve=>{finish=resolve;}).then(value=>{if(model.acceptsSession(session))model.acceptCatalog(value,catalog);});
+ model.resetSession();model.devices=[{id:mac,status:'online'}];const next=model.select(mac);model.acceptCatalog({device:{id:mac},tools:[{name:'current-only'}]},next);
+ finish({device:{id:win},tools:[{name:'PRIVATE_OLD_SESSION'}]});await delayed;
+ assert.equal(model.selectedId,mac);assert.deepEqual(model.tools,[{name:'current-only'}]);assert.equal(model.acceptsSession(session),false);
+ model.resetSession();assert.deepEqual(model.devices,[]);assert.deepEqual(model.tools,[]);assert.equal(model.selectedId,'');
+});
+test('form arguments preserve Unicode, zero, explicit false, nested input and one operation identity',()=>{
+ const schema={properties:{path:{type:'string'},count:{type:'integer'},enabled:{type:'boolean'},options:{type:'object'},args:{type:'array'},operationId:{type:'string'},defaultValue:{type:'string'}}};
+ const result=readArguments(new Map([['path','café 日本語'],['count','0'],['enabled','false'],['options','{"mode":"exact"}'],['args','["a b"]'],['defaultValue','']]),schema,mac);
+ assert.deepEqual(result,{path:'café 日本語',count:0,enabled:false,options:{mode:'exact'},args:['a b'],operationId:mac});
+ assert.throws(()=>readArguments(new Map([['options','{bad']]),schema,mac),/valid JSON/);
+});
+test('pending restoration contains receipt metadata only, excludes stale, malformed and future records',()=>{
+ const now=Date.now(),valid={deviceId:win,requestId:mac,tool:'filesystem.write',startedAt:now,args:{content:'PRIVATE'},key:'PRIVATE',result:'PRIVATE'};
+ assert.deepEqual(pendingRecords([valid],now),[{deviceId:win,requestId:mac,tool:'filesystem.write',startedAt:now}]);
+ assert.deepEqual(pendingRecords([{...valid,startedAt:now-86400001},{...valid,deviceId:'-'.repeat(36)},{...valid,startedAt:now+120000}],now),[]);
+});
+test('native and page content is escaped before insertion into the workspace',()=>{
+ const escaped=escapeHtml('<img src=x onerror="alert(1)">&\'');assert(!escaped.includes('<img'));assert.match(escaped,/&lt;img/);assert.match(escaped,/&quot;/);assert.equal(groups.filter(g=>g.pattern.test('documents.read')).length,1);
+});
+async function workerFixture(){
+ const handlers={},puts=[],adds=[],deleted=[],cached={kind:'generic-shell'},opened=[];
+ const context={URL,Set,Promise,Response,self:{location:{origin:'https://workspace.invalid'},clients:{claim:async()=>{}},addEventListener:(event,handler)=>handlers[event]=handler},fetch:async()=>({ok:true,type:'basic',clone:()=>({generic:true})}),caches:{open:async name=>{opened.push(name);return {addAll:async values=>adds.push(...values),put:async(...args)=>puts.push(args),match:async()=>cached};},keys:async()=>['pc-workspace-shell-old','another-app-cache'],delete:async key=>deleted.push(key)}};
+ vm.runInNewContext(await fs.readFile(new URL('../public/app/sw.js',import.meta.url),'utf8'),context);
+ return {context,handlers,puts,adds,deleted,cached,opened};
+}
+test('service worker never intercepts API, mutations, query secrets or other origins',async()=>{
+ const f=await workerFixture();
+ for(const [url,method]of [['https://workspace.invalid/app/api/devices','GET'],['https://workspace.invalid/app/api/call','POST'],['https://workspace.invalid/app/','POST'],['https://workspace.invalid/app/?key=PRIVATE','GET'],['https://other.invalid/app/','GET']]){let intercepted=false;f.handlers.fetch({request:{url,method,mode:'cors'},respondWith:()=>{intercepted=true;}});assert.equal(intercepted,false);}
+ assert.equal(f.puts.length,0);
+});
+test('offline fallback serves only the generic shell and never queues an action',async()=>{
+ const f=await workerFixture();f.context.fetch=async()=>{throw Error('OFFLINE');};let response;
+ f.handlers.fetch({request:{url:'https://workspace.invalid/app/',method:'GET',mode:'navigate'},respondWith:p=>{response=p;},waitUntil:()=>{}});
+ assert.equal(await response,f.cached);assert.equal(f.puts.length,0);
+});
+test('one cached release never fetches a different server module into its cohort',async()=>{
+ const f=await workerFixture();let fetched=false,response;f.context.fetch=async()=>{fetched=true;return {kind:'different-build'};};
+ f.handlers.fetch({request:{url:'https://workspace.invalid/app/app.mjs',method:'GET',mode:'cors'},respondWith:p=>{response=p;}});
+ assert.equal(await response,f.cached);assert.equal(fetched,false);assert.equal(f.opened.length,1);assert.match(f.opened[0],/^pc-workspace-shell-[a-f0-9]{20}$/);
+});
+test('every precached asset exists and cache activation preserves unrelated apps',async()=>{
+ const f=await workerFixture();let installed;f.handlers.install({waitUntil:p=>{installed=p;}});await installed;
+ assert(!f.adds.some(path=>path.includes('/api/')||path.includes('?')));
+ for(const pathname of f.adds){const local=pathname==='/app/'?'app/index.html':pathname.slice(1);assert((await fs.stat(new URL('../public/'+local,import.meta.url))).isFile(),pathname);}
+ let activated;f.handlers.activate({waitUntil:p=>{activated=p;}});await activated;assert.deepEqual(f.deleted,['pc-workspace-shell-old']);
+});

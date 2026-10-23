@@ -1,0 +1,67 @@
+{
+  "at": "2026-10-23T16:37:23.958Z",
+  "origin": "http://127.0.0.1:4319",
+  "source": "uncommitted-web-candidate",
+  "boundaries": [
+    {
+      "name": "browser login -> app API -> existing live hub inventory",
+      "passed": true
+    },
+    {
+      "name": "browser form -> web API -> live Windows worker -> independently read file",
+      "passed": true,
+      "requestId": "abc74fa5-e6d1-4c94-913e-4a27bd295c10",
+      "path": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-webapp\\output\\webapp-live\\browser-owned-5f5039fd-5550-423e-9b19-07b0002168f3.txt",
+      "sha256": "2fc2a47eb716894fa079c71073e2cc92eb0346f87122bbecc0e3bf2c540dfa7d"
+    },
+    {
+      "name": "same browser -> selected Mac -> Unicode write -> independent native read",
+      "passed": true,
+      "requestId": "0e695b63-ac16-4909-bd96-16d0af21f4b9",
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-WebApp-Acceptance-20261023/browser-owned-5f5039fd-5550-423e-9b19-07b0002168f3.txt",
+      "sha256": "2fc2a47eb716894fa079c71073e2cc92eb0346f87122bbecc0e3bf2c540dfa7d"
+    },
+    {
+      "name": "390 x 844 responsive layout without horizontal overflow",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "06-desktop-overview.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "4b5441b2d4672bb9283764dc9d415b053e90c85299c0461aa133ec9ccac7fc2c"
+    },
+    {
+      "file": "07-windows-action.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "de86b141146e75975584dc0407205d480762b53222f50c72b10ef200ccadddbd"
+    },
+    {
+      "file": "08-mac-action.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "ce2b6a61ed7c0c74f415293809495f3079dc570e8f542737f2ad785c3130d59b"
+    },
+    {
+      "file": "09-mobile-overview.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "217c5acaba758d677c9352fb76ff1f21f523d4f08b4834c54ab154e5cb40b18e"
+    }
+  ],
+  "limitations": [
+    "Headless Chromium responsive test, not physical iPhone/cellular qualification.",
+    "Existing hub execution identity; no human-actor override or live desktop stream."
+  ],
+  "cleanup": {
+    "ownedBrowserClosed": true,
+    "testProfileRemoved": true
+  },
+  "failure": {
+    "code": null,
+    "message": "Cannot read properties of undefined (reading 'length')"
+  }
+}
