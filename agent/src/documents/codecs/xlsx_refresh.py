@@ -166,7 +166,16 @@ def validate(c,root):
         for key,d in old.row_dimensions.items():require(d.hidden==new.row_dimensions[key].hidden and d.outlineLevel==new.row_dimensions[key].outlineLevel,'XLSX_ROW_STATE_CHANGED')
         for key,d in old.column_dimensions.items():require(d.hidden==new.column_dimensions[key].hidden and d.outlineLevel==new.column_dimensions[key].outlineLevel,'XLSX_COLUMN_STATE_CHANGED')
     require(all(s in a.sheetnames for s in c['spec']['pdfSheets']),'XLSX_PDF_SCOPE')
-    a.close();b.close();validate_caches(root/'workbook.xlsx');totals=validate_pivot_totals(root/'workbook.xlsx');(root/'preservation.json').write_text(json.dumps({'sourceDiagnostics':diagnostics,'actualCacheReadback':True,'pivotOutputChecks':totals,'nativeExcelQualified':False}))
+    a.close();b.close()
+    from pivot_refresh_verify import validate as verify_refreshed_pivots
+    totals=verify_refreshed_pivots(raw,root/'workbook.xlsx')
+    if not totals['checked']:
+        # Preserve historical ordinary-pivot coverage for original packages
+        # outside the broader flat layout grammar. Never upgrade an explicit
+        # unqualified profile to a complete outcome.
+        validate_caches(root/'workbook.xlsx');totals=validate_pivot_totals(root/'workbook.xlsx')
+    totals['allPivotResultsVerified']=not totals['unqualified']
+    (root/'preservation.json').write_text(json.dumps({'sourceDiagnostics':diagnostics,'actualCacheReadback':True,'pivotOutputChecks':totals,'nativeExcelQualified':False}))
 
 def render_copy(c,root):
     # A PDF is static. Render just the requested sheets from actual saved
