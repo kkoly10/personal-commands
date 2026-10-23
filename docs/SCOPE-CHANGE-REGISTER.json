@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-21",
+  "asOf": "2026-10-23",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -648,6 +648,25 @@
       "status": "PRIVATE_FIXES_INSTALLED_WITH_RECORDED_GAPS",
       "acceptance": "Preserved red cases; actual Windows file-sharing lock, ordinary and terminal worker exit controls; bounded authenticated diagnostics with protected paths still denied; actual ChatGPT display/metadata regression; complete configured-backend suites and private installed verification. No causal claim for historical restart without matching evidence.",
       "report": "docs/CONNECTION-RECOVERY-2026-10-23.md"
+    },
+    {
+      "id": "SCOPE-036",
+      "title": "Close reproduced Office, capture, locale, QA and visible Windows browser gaps with installed acceptance",
+      "origin": "Owner: Do everything that is still open, October 23, 2026",
+      "reason": "Complete the outstanding safely actionable repair/qualification work while retaining native signing, physical, hosted and broader product gaps.",
+      "workstreams": [
+        "DIAG-01",
+        "PERSONAL-05",
+        "FS-2",
+        "FS-8",
+        "QA-02",
+        "REMOTE-01",
+        "CONN-01"
+      ],
+      "displaces": [],
+      "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+      "acceptance": "Preserved original red cases; independent original-bound pivot/capture/browser outcomes; complete Mac 903, Windows 903 and cloud 74 suites without omitted native tests; private rollback-protected/preserved-native installs and actual ChatGPT read-only final verification. Publisher signing, clean OS, physical G2, host renderer/branding, broad Office/browser and reliability acceptance remain open.",
+      "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md"
     }
   ]
 }

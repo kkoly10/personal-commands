@@ -1,6 +1,6 @@
 # Managed browser local core
 
-Status: **B0 qualified on Mac and Windows; Mac core installed; final artifact correction and Windows activation pending.** The owner authorized implementation after the architecture review. DigitalOcean account does not yet exist. This report covers the native local implementation; actual chat UI, cloud execution/recovery and whole-desktop streaming remain separate B1–B5 gates.
+Status: **Local B0 privately installed on Mac and Windows; broader B1–B5 remain open.** Latest [October 23 installed repair and acceptance](OPEN-GAPS-REPAIR-2026-10-23.md) supersedes the activation-pending history below and qualifies a real cold visible-Windows input correction. The owner authorized implementation after the architecture review. DigitalOcean account does not yet exist. This report covers the native local implementation; actual chat UI, cloud execution/recovery and whole-desktop streaming remain separate B1–B5 gates.
 
 ## Implemented connection
 

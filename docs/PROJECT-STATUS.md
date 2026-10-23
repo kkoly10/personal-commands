@@ -1,8 +1,26 @@
 # Personal Commands — current project status
 
-Updated October 22, 2026 (America/New_York).
+Updated October 23, 2026 (America/New_York).
 
-## Current continuation
+## Current continuation — October 23
+
+Both private computers run **f6ed05ca04ed94df37879e2525d634ef79934a6c**. Fresh actual
+ChatGPT calls and matching agent audit entries verify both connections, Full mode,
+no Stop/hold, and source-bound workbook/PDF outcomes. Final complete suites:
+Mac **878 pass / 25 skip**, Windows **829 pass / 74 skip**, cloud **65 pass / 9 skip**;
+zero failures. The previously omitted native Windows snapshot test is included.
+Same-host Node 24 package checks pass 21/21.
+
+Pivot verification/export, large capture byte continuation, GUI locale, QA process
+budget/fixture and visible Windows browser defects are corrected and privately
+installed. Read the [full report](OPEN-GAPS-REPAIR-2026-10-23.md) and
+[actual results](evidence/2026-10-23/open-gaps/results.json). Fresh unsigned Windows
+helper publication is blocked by Code Integrity; qualified native executors are
+preserved. Historical crash cause, publisher/clean OS, physical G2, host branding/
+render/cache, broader Office/OCR/browser and sustained reliability gates remain open.
+Main, production, permissions and public distribution are unchanged.
+
+### Earlier October 22 chat-scope checkpoint
 
 Chat-scope repair is privately installed on both existing computers at runtime
 SHA `c82d1c60cb715c8db1666a9338e737e48e5718db`. Full mode is preserved. The final full

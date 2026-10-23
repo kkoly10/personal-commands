@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-23T18:55:07.389Z",
+  "scope": "SCOPE-036",
+  "status": "SCOPED_REPAIRS_PRIVATELY_INSTALLED_REMAINING_GAPS_OPEN",
+  "baseCommit": "088757398554b25fe7c13ca42617d5d6bedf1db6",
+  "runtimeCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+  "branch": "fix/chat-scope-findings-20261022",
+  "worktree": "/Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source",
+  "tests": {
+    "mac": {
+      "total": 903,
+      "pass": 878,
+      "fail": 0,
+      "skip": 25,
+      "node": "v26.7.0",
+      "logSha256": "5fc173cc29708ea1ca67ca563a52f80087433e1d4f841a3a4242483e00a18c44"
+    },
+    "windows": {
+      "mode": "full",
+      "node": "v24.15.0",
+      "platform": "win32",
+      "sourceBefore": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+      "sourceAfter": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+      "sourceDirtyAfter": "",
+      "startedAt": "2026-10-23T18:26:39.804Z",
+      "endedAt": "2026-10-23T18:44:13.286Z",
+      "code": 0,
+      "signal": null,
+      "log": "C:\\Users\\Komlan\\PersonalCommands\\qa\\open-gaps-native-20261023\\final\\win32-full-f6ed05c.tap",
+      "logBytes": 202478,
+      "logSha256": "1ab71c2d5a84fa67efb23cec2c14399877d839cb9e81f88b5101332b7aa5a0ba",
+      "summary": [
+        "# tests 903",
+        "# pass 829",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 74",
+        "# todo 0",
+        "# duration_ms 1053183.8776"
+      ],
+      "total": 903,
+      "pass": 829,
+      "fail": 0,
+      "skip": 74,
+      "nativeSnapshotTestIncluded": true
+    },
+    "cloud": {
+      "total": 74,
+      "pass": 65,
+      "fail": 0,
+      "skip": 9,
+      "logSha256": "d3ce028473d96c6465aea239eecc07b0823a4902445a4e7986a7263501b5793e"
+    },
+    "macNode24Package": {
+      "total": 21,
+      "pass": 21,
+      "fail": 0,
+      "skip": 0,
+      "node": "v24.19.0",
+      "logSha256": "69a67c5a74f86f7d9d350c8b31b4563b78d4185dfe8fcbb1844569bb1e39c6c8",
+      "cleanOS": false
+    },
+    "syntax": {
+      "modules": 381,
+      "dependenciesPinned": true
+    }
+  },
+  "installed": {
+    "mac": {
+      "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+      "pid": 14349,
+      "mode": "full",
+      "ownerTrustActive": true,
+      "stop": false,
+      "safetyHold": false,
+      "treeDigest": "ea11174b38209a43f91165a3a7c874e2ac15c98ba384aa3a1c295a61da29c821",
+      "fileCount": 1867,
+      "failedWrites": 0,
+      "nativeFilesUnchanged": 13,
+      "configurationPreserved": true,
+      "localUI": {
+        "fullControlEnabled": true,
+        "running": true,
+        "resumeDisabled": true,
+        "elements": 22,
+        "liveStopTestPerformed": false
+      },
+      "publisherAuthenticated": false
+    },
+    "windows": {
+      "state": "verified",
+      "createdAt": "2026-10-23T18:44:50.911Z",
+      "composition": "source-overlay-with-preserved-native",
+      "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+      "integrityBasis": "local_install_record",
+      "nativeVerified": true,
+      "sourceVerified": true,
+      "nativeFileCount": 23,
+      "sourceFileCount": 253,
+      "immutableRelease": false,
+      "publisherAuthenticated": false,
+      "pid": 17072,
+      "mode": "full",
+      "authorizationBasis": "owner_selected_windows_install",
+      "ownerTrustActive": false,
+      "stop": false,
+      "safetyHold": false,
+      "failedWrites": 0,
+      "nativeTools": 124,
+      "updateStatus": "verified",
+      "updateTaskPresent": false,
+      "directPostInstallNativePreflight": "DENIED_PATH_PROTECTED_NOT_RETRIED"
+    }
+  },
+  "actualOutcomes": {
+    "macOffice": {
+      "state": "published",
+      "files": [
+        {
+          "name": "office-739d9f8bb364a45ee442e746064b197f-workbook.xlsx",
+          "size": 12436,
+          "sha256": "c3fdc86a3b8870bf38e69ec12540d60e030fb901c2a72ea680dab5f0f1fc95b0"
+        },
+        {
+          "name": "office-739d9f8bb364a45ee442e746064b197f-workbook.pdf",
+          "size": 32967,
+          "sha256": "2ecf7a66750e975b96eb8b99efbdfd8ac7e74dc138bf1c868e040f80a6295ce6"
+        }
+      ],
+      "coverage": {
+        "checked": [
+          {
+            "name": "OwnedSales",
+            "sourceRows": 5,
+            "filteredRows": 4,
+            "sourceBoundCacheVerified": true,
+            "actualResultCellsVerified": 27
+          }
+        ],
+        "unqualified": [],
+        "expectationSource": "immutable_original_workbook",
+        "allPivotResultsVerified": true
+      }
+    },
+    "windowsOffice": {
+      "state": "published",
+      "files": [
+        {
+          "name": "office-5f8ea7d9ecb50d028549481be92c859d-workbook.xlsx",
+          "size": 13779,
+          "sha256": "6511fcf28cc3f31fb18912e8c5d8fbee1499b439edb0b65f71b869d4c2692e1f"
+        },
+        {
+          "name": "office-5f8ea7d9ecb50d028549481be92c859d-workbook.pdf",
+          "size": 108326,
+          "sha256": "2bc53fae2b76918862f182cbadce492a62a2c302c605b614794988423d8b35a1"
+        }
+      ],
+      "coverage": {
+        "checked": [
+          {
+            "name": "OwnedSales",
+            "sourceRows": 5,
+            "filteredRows": 4,
+            "sourceBoundCacheVerified": true,
+            "actualResultCellsVerified": 27
+          }
+        ],
+        "unqualified": [],
+        "expectationSource": "immutable_original_workbook",
+        "allPivotResultsVerified": true
+      },
+      "independentRenderedPdfSha256": "2bc53fae2b76918862f182cbadce492a62a2c302c605b614794988423d8b35a1",
+      "visuallyChecked": true
+    },
+    "windowsBrowser": {
+      "originalInstalledResult": "NO_SERVER_EFFECT_UNKNOWN",
+      "fixedInstalledResult": "OBSERVED_AND_INDEPENDENT_FILE_READBACK",
+      "value": "Cotonou café — installed f6ed05c",
+      "countAfterReplay": 1,
+      "effectSha256": "668e5d085cc4f164beaea757ccc31497571be8b2dff35c7da6e9f7ea84292721",
+      "ownedBrowserAndServerAbsent": true,
+      "screenshotBeforeClick": false
+    },
+    "largeWindowsCapture": {
+      "bytes": 5587805,
+      "sha256": "217456cf9fe83a74633345e007faa4b9326fae4b3011cfd31876666d460ffc79",
+      "captureSucceeded": true,
+      "inlineAvailable": false,
+      "sourceBoundFirstAndFinalChunksVerified": true,
+      "completeInlineImage": false
+    },
+    "macTerminal": {
+      "exitCode": 0,
+      "sourceSha256": "be8366ea804728ba9a5bc6ba64992388a1631f5446bb0e4c621905788b9d4cdf",
+      "locale": "en_US.UTF-8",
+      "gitStatusClean": true
+    },
+    "chatGPT": {
+      "freshHealthAndDocumentCalls": 4,
+      "rendered": true,
+      "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+      "macPID": 14349,
+      "windowsPID": 17072,
+      "auditCorrelations": {
+        "mac": [
+          {
+            "ok": true,
+            "ts": "2026-10-23T18:47:35.420Z",
+            "args": {},
+            "tool": "system.health",
+            "clientId": "legacy-mcp",
+            "actorKind": "ai",
+            "durationMs": 12
+          },
+          {
+            "ok": true,
+            "ts": "2026-10-23T18:47:46.735Z",
+            "args": {
+              "operationKey": "open-gaps-live-mac-refresh-e3c487a"
+            },
+            "tool": "documents.verify",
+            "clientId": "legacy-mcp",
+            "actorKind": "ai",
+            "durationMs": 511
+          }
+        ],
+        "windows": [
+          {
+            "ok": true,
+            "ts": "2026-10-23T18:47:38.721Z",
+            "args": {},
+            "tool": "system.health",
+            "clientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+            "actorKind": "ai",
+            "durationMs": 714
+          },
+          {
+            "ok": true,
+            "ts": "2026-10-23T18:47:51.148Z",
+            "args": {
+              "operationKey": "open-gaps-win-native-refresh-041e2ee"
+            },
+            "tool": "documents.verify",
+            "clientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+            "actorKind": "ai",
+            "durationMs": 1015
+          }
+        ]
+      },
+      "screenshotSha256": "02fa8ead96be7c57a480153f8e7a712dffe632897ddc05d421ab8f2ffc795d30",
+      "earlierRenderFailurePreserved": true,
+      "vendorRendererPermanentlyFixed": false
+    }
+  },
+  "adversarial": {
+    "visibleBrowser": {
+      "red": {
+        "pass": 0,
+        "fail": 4,
+        "logSha256": "0189582c55e5b718cefd27124b7b28198dfa73e2c5a07717f76ba1a9518c9fe4"
+      },
+      "green": {
+        "pass": 4,
+        "fail": 0,
+        "logSha256": "9b0955304abe1a661da68036e6f157cc0a03026803ab5a17e10c91f28f1788d1"
+      }
+    },
+    "retainedOriginals": true,
+    "expectedOutcomesWeakened": false,
+    "liveStopFixturesUsed": false
+  },
+  "nativeBuildBoundary": {
+    "rebuiltCandidate": "041e2eea8a65ee0b006ac5e45371aba4de9d8ca0-all",
+    "component": "DesktopAgent.exe",
+    "preflightCode": "WINDOWS_NATIVE_LAUNCH_DENIED",
+    "osCode": "UNKNOWN",
+    "osError": -4094,
+    "independentlyMatchedCodeIntegrityEvents": [
+      3077,
+      3033
+    ],
+    "signature": "NotSigned",
+    "policyChanged": false,
+    "alternateLoaderUsed": false,
+    "historicalC0000409RootCause": "UNPROVEN"
+  },
+  "preservation": {
+    "originalManifestFiles": [
+      277,
+      1342
+    ],
+    "originalManifestsUnchanged": true,
+    "unrelatedWorktreesReset": false,
+    "permissionsChanged": false,
+    "productionChanged": false,
+    "externalMessagesSent": false,
+    "mainMerged": false,
+    "publicPluginUpdated": false,
+    "cloudDeployed": false
+  },
+  "cleanup": {
+    "ownedBrowserProcessesGone": true,
+    "ownedWindowsServerGone": true,
+    "oneTimeUpdateTaskGone": true,
+    "originalEvidenceAndRollbackRetained": true,
+    "controlPanelRetained": "app.quit refused LOCAL_OWNER_CONSENT_REQUIRED; no alternate close attempted"
+  },
+  "remaining": [
+    "Physical G2 reboot/login and phone-cellular acceptance; owner presence required",
+    "New native Windows signing/Code Integrity and genuine clean OS installation; hosted runners blocked by account billing gate",
+    "Historical Windows 0xC0000409 subcode/stack not captured",
+    "Windows resized inline preview and ordinary document/OCR source limits; no withdrawn preview helper reintroduced",
+    "Arbitrary native Office/PPTX fidelity, OCR accuracy, full MMC/semantic coverage",
+    "Browser B1-B5 actual chat/media/mobile/cloud execution/migration and broader frame/dialog controls",
+    "Host-owned rendering/cache/branding case 17835085; exact earlier OpenAI rejection rule undisclosed",
+    "Sustained daily-use reliability/100-task acceptance; original unqualified research requests remain open"
+  ]
+}
