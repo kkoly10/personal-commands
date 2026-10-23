@@ -79,10 +79,16 @@ test('EOF retains authenticated session ownership and replay never submits the p
  const final=await owner.call('process.read',{sessionId:session.sessionId,offset:0});assert.equal(final.exitCode,0);assert.ok(final.rendered.includes('RESULT:"one answer\\n"'));assert.equal(final.stdin.writableFinished,true);
  await assert.rejects(owner.call('process.input',{...args,text:'different answer'}),{code:'IDEMPOTENCY_CONFLICT'});
 });
-test('a child closing fd zero reports pipe failure without an unhandled EPIPE or loss of later operations',async t=>{
+test('POSIX closed-pipe and Windows injected stream errors remain observable without crashing later operations',async t=>{
  const {c,m}=await owned(t);const s=m.start({executable:process.execPath,cwd:c.__root,interactive:true,args:['-e',"require('fs').closeSync(0);console.log('INPUT_CLOSED');setInterval(()=>{},1000)"]});
  for(let i=0;i<100&&!m.read(s.sessionId,{offset:0}).rendered.includes('INPUT_CLOSED');i++)await wait(10);
- m.input(s.sessionId,'owned text');for(let i=0;i<100&&!m.read(s.sessionId).stdin.errorCode;i++)await wait(10);
+ m.input(s.sessionId,'owned text');
+ // Windows' job host retains its own inherited read handle while the child
+ // runs. Closing only the inner child's fd 0 therefore does not close every
+ // reader. Exercise the listener boundary with an explicit injected error;
+ // the separate native EOF test still requires real flush, file and exit.
+ if(process.platform==='win32'){assert.equal(m.read(s.sessionId).stdin.errorCode,null);m.get(s.sessionId).child.stdin.emit('error',Object.assign(new Error('Owned injected pipe error'),{code:'EPIPE'}));}
+ for(let i=0;i<100&&!m.read(s.sessionId).stdin.errorCode;i++)await wait(10);
  assert.equal(m.read(s.sessionId).stdin.errorCode,'EPIPE');assert.throws(()=>m.input(s.sessionId,'again'),{code:'SESSION_INPUT_CLOSED'});const later=await m.exec({executable:process.execPath,cwd:c.__root,args:['-e',"console.log('STILL_WORKING')"]});assert.equal(later.exitCode,0);assert.match(later.rendered,/STILL_WORKING/);
 });
 test('XLSX metadata remains selected-range scoped and accepts multiple ordinary window views',native,async t=>{
@@ -99,8 +105,9 @@ test('unknown or character-only Word styles fail before publication; explicit st
  assert.deepEqual(await fs.readdir(out),before);
  const r=await call('documents.generate',{operationKey:'normal-style-'+randomUUID(),outputDirectory:out,spec:{...spec,operations:[{...op,styleId:'Normal'}]}}),file=path.join(out,r.files.find(f=>f.name.endsWith('.docx')).name);
  const actual=JSON.parse(py("from docx import Document;import sys,json;d=Document(sys.argv[1]);print(json.dumps({'anchorIndent':d.paragraphs[0].paragraph_format.left_indent.inches,'bodyIndent':d.paragraphs[1].paragraph_format.left_indent,'style':d.paragraphs[1].style.style_id}))",[file]));assert.deepEqual(actual,{anchorIndent:1,bodyIndent:null,style:'Normal'});
- const jobs=await fs.readdir(path.join(c.stateDir,'documents'));let command;
- for(const job of jobs){const p=path.join(c.stateDir,'documents',job,'command.json');const v=JSON.parse(await fs.readFile(p,'utf8'));if(v.spec.operations[0].styleId==='Normal')command=p;}
+ const jobs=await fs.readdir(path.join(c.stateDir,'documents')),validCommands=[];
+ for(const job of jobs){const p=path.join(c.stateDir,'documents',job,'command.json');const v=JSON.parse(await fs.readFile(p,'utf8'));if(v.spec.operations[0].styleId==='Normal'&&!v.spec.operations[0].inheritStyle)validCommands.push(p);}
+ assert.equal(validCommands.length,1,'Select the unique valid published control, never a rejected Normal+inheritStyle job');const command=validCommands[0];
  const target=path.join(c.__root,'mutated');await fs.mkdir(target);
  const result=JSON.parse(py("import sys,json,pathlib,zipfile;from lxml import etree as E;sys.path.insert(0,sys.argv[1]);import flexible_edits as f;c=json.loads(pathlib.Path(sys.argv[2]).read_bytes());z=zipfile.ZipFile(sys.argv[3]);tree=E.fromstring(z.read('word/document.xml'));p=tree.find('w:body',f.NS)[1];p.find('w:pPr/w:pStyle',f.NS).set('{'+f.W+'}val','Title');f.X.write_parts(z,pathlib.Path(sys.argv[4])/'report.docx',{'word/document.xml':E.tostring(tree)});\ntry:\n f.validate(c,pathlib.Path(sys.argv[4]));r={'rejected':False}\nexcept Exception as e:r={'rejected':True,'code':str(e)}\nprint(json.dumps(r))",[fileURLToPath(new URL('../src/documents/codecs',import.meta.url)),command,file,target]));assert.deepEqual(result,{rejected:true,code:'WORD_PATCH_PRESERVATION'});
 });
