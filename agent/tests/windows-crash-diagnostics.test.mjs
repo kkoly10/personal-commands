@@ -25,6 +25,13 @@ test('overlapping crash windows cannot duplicate one event, and excessive native
  const q=supervisedCrashQueries(diagnostics),r=sanitizeCrashDiagnostics({state:'observed',events:[row,row,...Array.from({length:100},(_,i)=>({...row,recordId:i+40}))]},q);
  assert.equal(r.events.filter(e=>e.recordId===31).length,1);assert(r.events.length<=64);assert.equal(r.limited,true);
 });
+test('concurrent health reads coalesce native work and briefly cache failures without hiding a clock reversal',async()=>{
+ let reads=0;const read=async()=>{reads++;await new Promise(r=>setTimeout(r,10));throw Error('owned unavailable service');};
+ const results=await Promise.all(Array.from({length:12},()=>windowsCrashDiagnostics(diagnostics,{read,now:100000})));assert.equal(reads,1);assert(results.every(r=>r.state==='unavailable'));
+ await windowsCrashDiagnostics(diagnostics,{read,now:100100});assert.equal(reads,1);
+ await windowsCrashDiagnostics(diagnostics,{read,now:160001});assert.equal(reads,2);
+ await windowsCrashDiagnostics(diagnostics,{read,now:159000});assert.equal(reads,3);
+});
 test('native Windows crash reader can query Application without arbitrary query arguments or elevation',{skip:process.platform!=='win32',timeout:20000},async()=>{
  const {windowsHelper}=await import('../src/platform/windows.mjs');
  const r=JSON.parse(await windowsHelper('system',JSON.stringify({action:'connection_crashes',failures:[{pid:2147483647,at:new Date().toISOString(),exitCode:4}]})));

@@ -29,16 +29,22 @@ export function sanitizeCrashDiagnostics(value,queries){
  return present({state:'observed',log:'Application',queryCount:queries.length,events,limited:value.limited===true||(Array.isArray(value.events)&&value.events.length>64),scannedEvents:integer(value.scannedEvents),nodeCandidates:integer(value.nodeCandidates),pidMismatches:integer(value.pidMismatches),
   interpretation:'Application Error PID/time matches identify a supervised process. WER application/time-only candidates are not proof of that process or a root cause. Exception codes alone do not identify a fail-fast subcode or stack.'});
 }
-const cache=new Map();
+const caches=new WeakMap();
+const nativeRead=async input=>{const {windowsHelper}=await import('../platform/windows.mjs');return JSON.parse(await windowsHelper('system',JSON.stringify({action:'connection_crashes',failures:input})));};
 export async function windowsCrashDiagnostics(diagnostics,{read,now=Date.now()}={}){
  const queries=supervisedCrashQueries(diagnostics);
  if(!queries.length)return {state:'no_supervised_crash_in_retained_history'};
- const key=JSON.stringify(queries),prior=cache.get(key);
- if(!read&&prior&&now-prior.at<60000)return prior.value;
- try{
-  const reader=read??(async input=>{const {windowsHelper}=await import('../platform/windows.mjs');return JSON.parse(await windowsHelper('system',JSON.stringify({action:'connection_crashes',failures:input})));});
-  const result=sanitizeCrashDiagnostics(await reader(queries),queries);
-  if(!read){cache.clear();cache.set(key,{at:now,value:result});}
-  return result;
- }catch{return {state:'unavailable',reason:'WINDOWS_EVENT_LOG_HELPER_FAILED'};}
+ const reader=read??nativeRead,key=JSON.stringify(queries);
+ if(!caches.has(reader))caches.set(reader,{cache:new Map(),pending:new Map()});
+ const {cache,pending}=caches.get(reader),prior=cache.get(key);
+ if(prior&&now-prior.at>=0&&now-prior.at<60000)return prior.value;
+ if(pending.has(key))return pending.get(key);
+ const task=(async()=>{
+  let result;
+  try{result=sanitizeCrashDiagnostics(await reader(queries),queries);}
+  catch{result={state:'unavailable',reason:'WINDOWS_EVENT_LOG_HELPER_FAILED'};}
+  cache.clear();cache.set(key,{at:now,value:result});return result;
+ })();
+ pending.set(key,task);
+ try{return await task;}finally{if(pending.get(key)===task)pending.delete(key);}
 }
