@@ -20,4 +20,6 @@ The owner selected local resources plus DigitalOcean and authorized implementati
 
 ## Updated activation requirement
 
+DigitalOcean account update: the owner created the account and authorized Google sign-in. The real dashboard and Billing were inspected; the team has no saved payment method and requires billing activation before resource creation. The Billing page is open on the Mac for the owner. [Account checkpoint](docs/evidence/2026-10-22/browser-digitalocean-account.json). Resume from billing readiness, not account signup. Preserve the short create/test/destroy budget; no server was ordered by this flow.
+
 Do not resume the complex Secure Enclave enrollment, Xcode certificates or privileged owner broker as a blocker. User chose a local Full Control/Restricted interface with explicit risk acknowledgement, persistent preference, and separate optional commercial containment. See [simple control](docs/SIMPLE-FULL-CONTROL-2026-10-16.md). Use current installed release and latest worktree evidence rather than historical planning pages.

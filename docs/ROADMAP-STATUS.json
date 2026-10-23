@@ -4558,6 +4558,8 @@
     "paidResourcesProvisioned": false,
     "permissionsChanged": false,
     "cloudWorkerPackagePrepared": true,
+    "digitalOceanAccountState": "SIGNED_IN_PAYMENT_METHOD_REQUIRED",
+    "digitalOceanAccountCheckpoint": "docs/evidence/2026-10-22/browser-digitalocean-account.json",
     "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
     "installedMac": true,
     "installedWindows": true,
