@@ -1,0 +1,132 @@
+{
+  "classification": "INCOMPLETE_INITIAL_PROBE",
+  "explanation": "The first probe used a fixed 650 ms wait and failed an aggregate playback assertion without reporting individual values. The diagnostic repeat passed. The accepted probe instead waits for observed time advancement within ten seconds. This evidence does not establish a product codec failure or its root cause.",
+  "result": {
+    "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Product-Media-20261023",
+    "pid": 16460,
+    "args": [
+      "verify-hosted-media-mac.mjs"
+    ],
+    "lines": [
+      {
+        "n": 0,
+        "kind": "stderr",
+        "text": "file:///Users/komlankouhikocrecyolympe/Documents/PC-Product-Media-20261023/verify-hosted-media-mac.mjs:26",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 1,
+        "kind": "stderr",
+        "text": " const playback=r.result.value;if(!playback||playback.width!==1280||playback.height!==800||playback.advanced<=0||playback.seekTime<14)throw Error('Actual hosted playback was incomplete');",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 2,
+        "kind": "stderr",
+        "text": "                                                                                                                                            ^",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 3,
+        "kind": "stderr",
+        "text": "",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 4,
+        "kind": "stderr",
+        "text": "Error: Actual hosted playback was incomplete",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 5,
+        "kind": "stderr",
+        "text": "    at file:///Users/komlankouhikocrecyolympe/Documents/PC-Product-Media-20261023/verify-hosted-media-mac.mjs:26:141",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 6,
+        "kind": "stderr",
+        "text": "",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 7,
+        "kind": "stderr",
+        "text": "Node.js v26.7.0",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      }
+    ],
+    "stdin": {
+      "closed": false,
+      "available": false,
+      "errorCode": null,
+      "eofRequested": false,
+      "writableEnded": false,
+      "writableFinished": false
+    },
+    "offset": 0,
+    "signal": null,
+    "status": "exited",
+    "taskId": null,
+    "endedAt": "2026-10-23T19:36:28.867Z",
+    "activity": {
+      "state": "finished",
+      "confidence": "observed_exit",
+      "lastInputAt": null,
+      "lastOutputAt": 1792784188864,
+      "partialOutput": [],
+      "waitingForInput": "not_observed"
+    },
+    "exitCode": 1,
+    "nextLine": 8,
+    "rendered": "[stderr] file:///Users/komlankouhikocrecyolympe/Documents/PC-Product-Media-20261023/verify-hosted-media-mac.mjs:26\n[stderr]  const playback=r.result.value;if(!playback||playback.width!==1280||playback.height!==800||playback.advanced<=0||playback.seekTime<14)throw Error('Actual hosted playback was incomplete');\n[stderr]                                                                                                                                             ^\n[stderr] \n[stderr] Error: Actual hosted playback was incomplete\n[stderr]     at file:///Users/komlankouhikocrecyolympe/Documents/PC-Product-Media-20261023/verify-hosted-media-mac.mjs:26:141\n[stderr] \n[stderr] Node.js v26.7.0",
+    "timedOut": false,
+    "sessionId": "6935a2b5-e8fa-442b-bab4-c93c3ede998e",
+    "startedAt": "2026-10-23T19:36:25.627Z",
+    "truncated": false,
+    "durationMs": 3250,
+    "executable": "node",
+    "nextOffset": 8,
+    "rootExited": true,
+    "interactive": false,
+    "moreAvailable": false,
+    "outputCapture": {
+      "streams": {
+        "stderr": {
+          "bytes": 616,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 616
+        },
+        "stdout": {
+          "bytes": 0,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 0
+        }
+      },
+      "available": true,
+      "maximumBytesPerStream": 8388608
+    },
+    "ownerClientId": "legacy-mcp",
+    "outputComplete": true,
+    "resourcePolicy": {
+      "nodeHeapLimitMb": 1024
+    },
+    "sourceTruncated": false,
+    "availableFromLine": 0,
+    "droppedBeforeOffset": false,
+    "resourceLimitExceeded": null,
+    "requestId": "09ab2163-10c2-4517-813b-733259f08275",
+    "requestState": "completed"
+  }
+}

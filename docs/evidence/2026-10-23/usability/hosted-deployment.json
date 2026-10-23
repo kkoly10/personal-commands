@@ -1,0 +1,60 @@
+{
+  "sourceCommit": "741d1b1b67b322791c5305cac0cce6ba09b3abc6",
+  "deploymentId": "dpl_6kRaYDQkkgVUNBS7Uzq7zkLgknJx",
+  "state": "READY",
+  "previewUrl": "https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app",
+  "target": null,
+  "productionPromoted": false,
+  "workerCohort": "pc-workspace-shell-83daf67d4f200439bb72",
+  "acceptance": {
+    "public": {
+      "passed": 5,
+      "report": "hosted-public/public-acceptance.json"
+    },
+    "journey": {
+      "passed": 12,
+      "report": "hosted-journey/journey.json",
+      "syntheticResponseCases": 2
+    },
+    "regression": {
+      "passed": 6,
+      "report": "hosted-regression/live-acceptance.json"
+    },
+    "macHostedVideo": {
+      "passed": true,
+      "report": "hosted-media-mac.json"
+    }
+  },
+  "reconnect": {
+    "nativeActionPostsBefore": 4,
+    "nativeActionPostsAfter": 4,
+    "ownedFileModifiedAgain": false
+  },
+  "media": {
+    "sha256": "4dd10a345cbfbc10354018b3aa7289a1b12671d82d4c300a1eadddec8a5b57f0",
+    "bytes": 535149,
+    "duration": 14.8858,
+    "dimensions": "1280x800",
+    "encodedOnMac": true,
+    "continuousDesktopRecording": false
+  },
+  "github": {
+    "pullRequest": "https://github.com/kkoly10/personal-commands/pull/9",
+    "candidateChecks": {
+      "Vercel": "pass",
+      "Vercel Preview Comments": "pass"
+    },
+    "latestActionsAttemptSource": "c7159e2eabab9c8bbf4f56f936067f0bc71ea57f",
+    "latestActionsRun": "https://github.com/kkoly10/personal-commands/actions/runs/40000272394",
+    "actionsAnnotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "fullNativeCiQualified": false
+  },
+  "remaining": [
+    "Customer account provisioning",
+    "Fresh Mac installer",
+    "Physical iPhone/cellular and Safari qualification",
+    "Cloud browser fallback",
+    "Continuous desktop media",
+    "Original full-stack and commercial gates"
+  ]
+}

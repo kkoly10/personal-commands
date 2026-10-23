@@ -4,30 +4,46 @@ Updated October 23, 2026 (America/New_York).
 
 ## Current continuation
 
-The standalone web workspace/PWA foundation is implemented on
-`feat/standalone-pwa-20261023`. The branch reconciles every open PR head #3–#8
-and the latest recovery report `0887573`, retaining newer native/runtime repairs
-when older branches overlap. Both installed devices still report `52f017a`;
-this web task does not install a native update. Read the [web report](STANDALONE-WEBAPP-2026-10-23.md)
-for the actual endpoint map, source reconciliation, serial findings and evidence.
+The improved standalone workspace and authentic product media are implemented
+and pushed on `feat/standalone-pwa-20261023`, [PR #9](https://github.com/kkoly10/personal-commands/pull/9).
+The [updated public page](https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app/)
+and [workspace](https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app/app/)
+are verified at source `741d1b1`, READY deployment `dpl_6kRaYDQkkgVUNBS7Uzq7zkLgknJx`.
+Read the [usability and real-media report](WEBAPP-USABILITY-2026-10-23.md).
 
-The UI reaches real Mac/Windows catalogs and direct actions without chat.
-Actual browser form writes/readbacks, switching, responsive layout and offline
-reload passed. Current cloud tests: 89 total, 78 passed, 11 explicit environment
-skips, zero failed. Restored native Swift connection checks passed 10/10 on the
-Mac. The isolated Windows worktree initially lacked its ignored native process
-host; with the unchanged installed binary supplied, the affected portable suite
-passed 15/15. Windows scheduled recovery scenarios passed, including an owned
-launcher-kill recovery after 60,919 ms. These scoped checks do not certify every
-native action, physical phone, live media, clean installation or commercialization.
-PR #9 is pushed. The [hosted workspace](https://personal-commands-connection-l8ztgjuug-komlan-kouhikos-projects.vercel.app/app/)
-passed the same six browser/API/device boundaries at source `ecb764d`. Preview-only,
-branch-scoped Secret settings were saved through the already signed-in Vercel
-dashboard; no CLI authorization or database credential copy was needed. Four
-native action posts remained four after offline recovery/reconnect, and the
-owned file was not modified again. The production hub still lists both devices
-online. GitHub Actions jobs could not start because of account billing/spending
-limits; local suites and the actual hosted acceptance are recorded separately.
+The public page explains the actual Mac/Windows workflow and shows genuine
+product screenshots plus a captioned 15-second MP4. The Mac encoded the video
+using its existing Chrome; both Mac and Windows played and sought the hosted
+copy. It is edited from real application captures with sample data, rather
+than a continuous desktop recording. No paid media service or native update
+was needed. The workspace now guides the existing owner connection and first
+task, prioritizes common tasks, browses real folders, renders readable file
+and command results, and keeps optional native controls in Advanced.
+
+The serial design and implementation adversarial passes corrected stale
+device results, partial-read continuations, late dialog replies and misleading
+empty-command copy. Cloud suite: 98 cases, 87 passed, 11 explicit environment
+skips, zero failed. Hosted acceptance: 12 journey, six browser/API/device
+regression and five public/media checks passed. Actual Unicode writes matched
+independent readbacks on both computers. Offline/reconnect kept native action
+posts at four and did not modify the owned file again. The worker caches 49
+generic assets and no private responses or queued actions. Accepted screenshots
+were opened and reviewed. [Final deployment evidence](evidence/2026-10-23/usability/hosted-deployment.json).
+
+Vercel checks pass. The latest attempted GitHub Actions jobs at earlier source
+`c7159e2` have no executed steps because GitHub reports account billing/spending
+limits; full native CI is not represented as green. Customer account creation,
+fresh Mac installation, physical iPhone/Safari, cloud browser, continuous desktop
+media and original full-stack/commercial gates remain open. Production was not
+promoted. Later evidence-only commits retain the verified application code.
+
+The earlier [foundation report](STANDALONE-WEBAPP-2026-10-23.md) retains the
+endpoint map, reconciliation of all six PR heads #3–#8 and recovery `0887573`,
+plus the initial preview at `ecb764d`. Its restored native checks passed Swift
+10/10, the affected Windows portable suite 15/15 with the unchanged installed
+binary, and scheduled launcher recovery in 60,919 ms. The Windows native source
+remains `52f017a`; the Mac separately reported `163c909` during this follow-up.
+This web task installed neither release, and main/other worktrees are preserved.
 
 ### Earlier chat-scope checkpoint
 

@@ -2501,6 +2501,15 @@
         "C6"
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestStandaloneUsability": {
+        "scope": "SCOPE-037",
+        "status": "HOSTED_USABILITY_AND_MAC_MEDIA_VERIFIED_REMAINING_GATES_OPEN",
+        "report": "docs/WEBAPP-USABILITY-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/usability/hosted-deployment.json",
+        "deploymentId": "dpl_6kRaYDQkkgVUNBS7Uzq7zkLgknJx",
+        "sourceCommit": "741d1b1b67b322791c5305cac0cce6ba09b3abc6",
+        "qualification": "Existing-owner guide, actual Mac/Windows folder and command journeys, 23 hosted checks and real Mac-encoded media; customer accounts, fresh Mac installer and original commercial gates remain open."
+      },
       "latestStandaloneWorkspace": {
         "scope": "SCOPE-036",
         "status": "PRIVATE_PREVIEW_FOUNDATION_VERIFIED_REMAINING_GATES_OPEN",
@@ -4730,7 +4739,7 @@
   },
   "standaloneUsability20261023": {
     "scope": "SCOPE-037",
-    "status": "LOCAL_JOURNEY_AND_MEDIA_VERIFIED_HOSTED_PENDING",
+    "status": "HOSTED_USABILITY_AND_MAC_MEDIA_VERIFIED_REMAINING_GATES_OPEN",
     "report": "docs/WEBAPP-USABILITY-2026-10-23.md",
     "baseSource": "c7159e2eabab9c8bbf4f56f936067f0bc71ea57f",
     "physicalIphoneQualified": false,
@@ -4738,9 +4747,18 @@
     "newMacInstallerQualified": false,
     "localEvidence": "docs/evidence/2026-10-23/usability/final-journey/journey.json",
     "publicEvidence": "docs/evidence/2026-10-23/usability/public-local-final/public-acceptance.json",
+    "hostedEvidence": "docs/evidence/2026-10-23/usability/hosted-deployment.json",
+    "hostedJourneyEvidence": "docs/evidence/2026-10-23/usability/hosted-journey/journey.json",
+    "hostedPublicEvidence": "docs/evidence/2026-10-23/usability/hosted-public/public-acceptance.json",
+    "hostedRegressionEvidence": "docs/evidence/2026-10-23/usability/hosted-regression/live-acceptance.json",
+    "sourceCommit": "741d1b1b67b322791c5305cac0cce6ba09b3abc6",
+    "deploymentId": "dpl_6kRaYDQkkgVUNBS7Uzq7zkLgknJx",
+    "previewUrl": "https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app/",
     "cloudTests": {"total": 98, "passed": 87, "failed": 0, "skipped": 11},
     "realBrowserJourneyChecks": 12,
+    "hostedChecks": {"journey": 12, "regression": 6, "public": 5},
     "mediaEncodedOnMac": true,
+    "hostedMacPlaybackEvidence": "docs/evidence/2026-10-23/usability/hosted-media-mac.json",
     "mediaSha256": "4dd10a345cbfbc10354018b3aa7289a1b12671d82d4c300a1eadddec8a5b57f0"
   },
   "standaloneWebApp20261023": {
