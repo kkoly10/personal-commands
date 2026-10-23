@@ -26,8 +26,8 @@ export function sanitizeCrashDiagnostics(value,queries){
    applicationVersion:version(r.applicationVersion),module:basename(r.module),moduleVersion:version(r.moduleVersion),exceptionCode:hex(r.exceptionCode),faultOffset:hex(r.faultOffset,16),reportId:guid(r.reportId),
    matchedWorkerPid:query.pid,matchedWorkerExitAt:query.at,correlation:r.eventId===1000?'application_pid_and_time':'application_and_time_only_not_proven_same_process'}));
  }
- return {state:'observed',log:'Application',queryCount:queries.length,events,limited:value.limited===true,
-  interpretation:'Application Error PID/time matches identify a supervised process. WER application/time-only candidates are not proof of that process or a root cause. Exception codes alone do not identify a fail-fast subcode or stack.'};
+ return present({state:'observed',log:'Application',queryCount:queries.length,events,limited:value.limited===true,scannedEvents:integer(value.scannedEvents),nodeCandidates:integer(value.nodeCandidates),pidMismatches:integer(value.pidMismatches),
+  interpretation:'Application Error PID/time matches identify a supervised process. WER application/time-only candidates are not proof of that process or a root cause. Exception codes alone do not identify a fail-fast subcode or stack.'});
 }
 const cache=new Map();
 export async function windowsCrashDiagnostics(diagnostics,{read,now=Date.now()}={}){
