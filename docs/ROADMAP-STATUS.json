@@ -2499,7 +2499,7 @@
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "latestStandaloneWorkspace": {
         "scope": "SCOPE-036",
-        "status": "LOCAL_BROWSER_API_DEVICE_VERIFIED_PREVIEW_PENDING",
+        "status": "LOCAL_VERIFIED_HOSTED_CONFIGURATION_PENDING",
         "report": "docs/STANDALONE-WEBAPP-2026-10-23.md",
         "evidence": "docs/evidence/2026-10-23/webapp/live-acceptance.json",
         "qualification": "Owner-key direct-action forms and generic offline app shell only; distinct human-actor email/download flows, full history and physical mobile remain open."
@@ -4724,7 +4724,7 @@
   },
   "standaloneWebApp20261023": {
     "scope": "SCOPE-036",
-    "status": "LOCAL_BROWSER_API_DEVICE_VERIFIED_PREVIEW_PENDING",
+    "status": "LOCAL_VERIFIED_HOSTED_CONFIGURATION_PENDING",
     "report": "docs/STANDALONE-WEBAPP-2026-10-23.md",
     "runtimeSourceObserved": "52f017affd685132af98f1de408d1640ef46e2c2",
     "sourceReconciliation": "2e96f2e",
@@ -4732,8 +4732,8 @@
     "cloudExecutionQualified": false,
     "wholeDesktopStreamingQualified": false,
     "cloudTests": {
-      "total": 84,
-      "passed": 73,
+      "total": 89,
+      "passed": 78,
       "failed": 0,
       "skipped": 11
     },
@@ -4744,7 +4744,9 @@
       6,
       7,
       8
-    ]
+    ],
+    "pullRequest": "https://github.com/kkoly10/personal-commands/pull/9",
+    "hostedDeviceControlQualified": false
   },
   "reconciledHistoricalBranch20261019": {
     "branch": "feat/multi-device-windows-20261018",

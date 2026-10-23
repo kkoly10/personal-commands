@@ -10,6 +10,13 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {BrowserSessions} from '../../../agent/src/browser/sessions.mjs';
 import {windowsHelper} from '../../../agent/src/platform/windows.mjs';
+import {BrowserConnection} from '../../../agent/src/platform/windows-browser.mjs';
+
+const sendProtocol = BrowserConnection.prototype.send;
+BrowserConnection.prototype.send = async function(method, ...args) {
+  try { return await sendProtocol.call(this, method, ...args); }
+  catch (error) { error.browserCommand ??= method; throw error; }
+};
 
 if (!process.argv.includes('--live')) throw Error('Use --live for the explicitly owned acceptance fixture.');
 const root=fileURLToPath(new URL('../../../',import.meta.url));
@@ -93,7 +100,7 @@ try{
  const manifest=await session.send('Page.getAppManifest');assert(manifest.url.endsWith('/app/manifest.webmanifest'));assert.equal(manifest.errors.filter(x=>x.critical).length,0);report.manifest={criticalErrors:0};
  await control('button','Disconnect this browser');await until(v=>v.text.includes('Connect your workspace'),'sign out');report.boundaries.push({name:'browser disconnect clears private UI and native controls',passed:true});
  report.cleanup.sessionDisconnected=true;
-}catch(error){report.failure={code:error.code??null,message:error.message};throw error;}
+}catch(error){report.failure={code:error.code??null,message:error.message,browserCommand:error.browserCommand??null};throw error;}
 finally{
  key=null;try{await manager.shutdown();report.cleanup.ownedBrowserClosed=true;}catch(error){report.cleanup.browserError=error.code??'UNCONFIRMED';}
  // Only remove the exact newly created test runtime inside the OS temp root.

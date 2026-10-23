@@ -4,8 +4,9 @@ import {connectionMcpHandler} from '../src/mcp.mjs';
 import {connectionFailure} from '../src/errors.mjs';
 import {boundMcpHandler} from '../src/bound-mcp.mjs';
 import {handleWebApp} from '../src/web-app.mjs';
+import {WebHubStore} from '../src/web-hub-store.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
-let store,mcp,hubMcp;
+let store,mcp,hubMcp,webHubStore;
 async function json(req,max=3*1024*1024){
  if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))throw Object.assign(Error('JSON required'),{code:'JSON_REQUIRED'});
  if(req.body&&typeof req.body==='object'){if(Buffer.byteLength(JSON.stringify(req.body))>max)throw Object.assign(Error('Payload too large'),{code:'CONNECTION_PAYLOAD_TOO_LARGE'});return req.body;}
@@ -18,6 +19,11 @@ export default async function handler(req,res){
   // Keep public liveness cheap; it must not imply that persistence or devices
   // are reachable. Readiness uses the existing owner credential below.
   if(pathname==='/health')return send(200,{service:'Personal Commands Connection',protocolVersion:1,liveness:'alive',readiness:'not_checked'});
+  if(pathname.startsWith('/app/api/')&&process.env.PC_WEB_UPSTREAM_URL){
+   if(!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
+   webHubStore??=new WebHubStore({url:process.env.PC_WEB_UPSTREAM_URL,ownerToken:process.env.PC_OWNER_TOKEN});
+   return await handleWebApp(req,res,{store:webHubStore,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??process.env.PC_WEB_UPSTREAM_URL,origin:'https://'+req.headers.host});
+  }
   if(!process.env.PC_DB_TRANSPORT||!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
   store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT});
   if(pathname.startsWith('/app/api/'))return await handleWebApp(req,res,{store,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',origin:'https://'+req.headers.host});

@@ -3,8 +3,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {randomUUID} from 'node:crypto';
 import {handleWebApp} from '../src/web-app.mjs';
+import {WebHubStore} from '../src/web-hub-store.mjs';
 
 const root = fileURLToPath(new URL('../public', import.meta.url));
 const publicUrl = process.env.PC_PUBLIC_URL ?? 'https://personal-commands-connection.vercel.app';
@@ -19,25 +19,7 @@ if (!ownerToken && process.argv.includes('--live') && process.platform === 'win3
   ownerToken = value.owner;
 }
 if (typeof ownerToken !== 'string' || ownerToken.length < 24) throw Error('Existing PC_OWNER_TOKEN or --live with the existing Windows owner vault is required.');
-async function upstream(route, {body, timeout = 65000} = {}) {
-  const response = await fetch(target.origin + route, {method:body?'POST':'GET', headers:{authorization:'Bearer '+ownerToken, ...(body?{'content-type':'application/json',accept:'application/json, text/event-stream'}:{})}, ...(body?{body:JSON.stringify(body)}:{}), signal:AbortSignal.timeout(timeout)});
-  const raw = await response.text(); let value;
-  try {value=JSON.parse(raw.includes('\ndata:')||raw.startsWith('data:')?raw.split('\n').findLast(s=>s.startsWith('data:')).slice(5):raw);} catch {throw Object.assign(Error('Hub response unavailable'),{code:'CONNECTION_DATABASE_UNAVAILABLE'});}
-  if(!response.ok)throw Object.assign(Error('Hub request failed'),{code:value.error?.code??'CONNECTION_DATABASE_UNAVAILABLE'});
-  return value;
-}
-const store = {
-  async list(){return (await upstream('/admin/devices')).devices;},
-  async describe(deviceId){
-    const result=await upstream('/mcp/hub',{body:{jsonrpc:'2.0',id:randomUUID(),method:'tools/call',params:{name:'devices.capabilities',arguments:{deviceId}}}});
-    if(result.error||result.result?.isError)throw Object.assign(Error('Catalog unavailable'),{code:'DEVICE_CATALOG_UNAVAILABLE'});
-    const text=result.result?.content?.filter(c=>c.type==='text').at(-1)?.text;
-    try{return JSON.parse(text).tools;}catch{throw Object.assign(Error('Catalog unavailable'),{code:'DEVICE_CATALOG_UNAVAILABLE'});}
-  },
-  async call(args){try{return await upstream('/admin/call',{body:args});}catch(error){throw Object.assign(error,{requestId:args.requestId,deviceId:args.deviceId,effectOutcome:'unknown'});}},
-  receipt(deviceId,requestId){return upstream('/admin/receipt',{body:{deviceId,requestId}});},
-  invite(body){return upstream('/admin/invite',{body});}
-};
+const store = new WebHubStore({url:target.origin,ownerToken});
 let origin;
 const types={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
 const server=http.createServer(async(req,res)=>{

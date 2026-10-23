@@ -668,7 +668,7 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "LOCAL_BROWSER_API_DEVICE_VERIFIED_PREVIEW_PENDING",
+      "status": "LOCAL_VERIFIED_HOSTED_CONFIGURATION_PENDING",
       "acceptance": "Fresh source/GitHub/deployed/device reconciliation; captured reference review; serial adversarial passes; authenticated device-bound web commands and retained receipts; real browser/API/device readback; installable generic offline shell without cached private data or deferred writes. Physical iPhone, live media and commercial readiness remain separate.",
       "report": "docs/STANDALONE-WEBAPP-2026-10-23.md"
     }

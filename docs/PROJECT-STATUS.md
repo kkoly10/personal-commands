@@ -13,13 +13,18 @@ for the actual endpoint map, source reconciliation, serial findings and evidence
 
 The UI reaches real Mac/Windows catalogs and direct actions without chat.
 Actual browser form writes/readbacks, switching, responsive layout and offline
-reload passed. Current cloud tests: 84 total, 73 passed, 11 explicit environment
+reload passed. Current cloud tests: 89 total, 78 passed, 11 explicit environment
 skips, zero failed. Restored native Swift connection checks passed 10/10 on the
 Mac. The isolated Windows worktree initially lacked its ignored native process
 host; with the unchanged installed binary supplied, the affected portable suite
 passed 15/15. Windows scheduled recovery scenarios passed, including an owned
 launcher-kill recovery after 60,919 ms. These scoped checks do not certify every
 native action, physical phone, live media, clean installation or commercialization.
+PR #9 is pushed. The Vercel preview serves the public UI; its branch connection
+configuration is pending Vercel CLI authorization, so hosted device control is
+not yet accepted. The new fixed-hub adapter avoids copying database credentials
+to the preview. See the web report for the exact external 403 and disabled
+authorization-page observations.
 
 ### Earlier chat-scope checkpoint
 
