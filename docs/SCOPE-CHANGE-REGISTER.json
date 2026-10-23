@@ -629,7 +629,7 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SOURCE_QUALIFIED_INSTALLED_ACCEPTANCE_PENDING",
+      "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
       "acceptance": "Retained red reproductions; serial design/code adversarial passes; source-hashed structural reads and exact Word style controls; explicit owner-bound stdin EOF; older host schema recovery through actual MCP; full regressions, immutable private rollout and fresh real ChatGPT final outcomes. Host cache invalidation remains a vendor-owned limitation, not an automatic guarantee.",
       "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
     }

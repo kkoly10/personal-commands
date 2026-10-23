@@ -1,0 +1,7 @@
+{
+  "oneProcessStart": true,
+  "threeSameSessionInputs": true,
+  "noTermination": true,
+  "threeDocumentGenerations": true,
+  "originalFailedDriverContinuedWithoutRepeatingEffects": true
+}

@@ -1,0 +1,71 @@
+{
+  "readyResponse": 200,
+  "ready": {
+    "ready": true,
+    "database": "available",
+    "deviceReachability": "not_probed"
+  },
+  "sourceCommit": "b7055332c90cedf2ca976b31f9993bde31d20951",
+  "search": {
+    "mode": "content",
+    "root": "/Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/live-39dca9/search",
+    "error": null,
+    "regex": false,
+    "scope": {
+      "textOnly": true,
+      "consistency": "PER_FILE_BYTE_HASHES_NOT_ATOMIC_TREE_SNAPSHOT",
+      "contextLines": 0,
+      "maximumFiles": 5000,
+      "regexDialect": "ECMASCRIPT_UNICODE_PER_LINE",
+      "includeGenerated": false,
+      "maximumFileBytes": 1048576
+    },
+    "offset": 0,
+    "reason": null,
+    "status": "completed",
+    "pattern": "INV-(101|202)",
+    "results": [],
+    "skipped": {
+      "binary": 0,
+      "changed": 0,
+      "symlink": 0,
+      "extension": 1,
+      "generated": 0,
+      "oversized": 0,
+      "protected": 0,
+      "unreadable": 0
+    },
+    "searchId": "5ddefb3a-bdfd-49a5-a9a9-0d0771bb7bf5",
+    "discovery": {
+      "tool": "agent.capabilities",
+      "instruction": "Check the returned regex flag against the requested intent. If regex, context or streaming is missing from your bound schema, use the advertised device catalog and devices.call on this exact computer. Native streaming uses real searchId/offset cursors; formatted shell output is not cursor paging. No permission change or agent restart is needed for discovery.",
+      "streamingTools": [
+        "filesystem.search_start",
+        "filesystem.search_read",
+        "filesystem.search_cancel"
+      ],
+      "regexRequiresExplicitFlag": true,
+      "capabilities": {
+        "tool": "devices.capabilities",
+        "arguments": {
+          "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+        }
+      },
+      "execution": {
+        "tool": "devices.call",
+        "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+      }
+    },
+    "retention": "UP_TO_TEN_MINUTES_OR_32_SESSIONS_NO_RESTART_RECOVERY",
+    "truncated": false,
+    "exhaustive": false,
+    "nextOffset": 0,
+    "resultCount": 0,
+    "filesScanned": 3,
+    "moreAvailable": false,
+    "workerStopped": true,
+    "terminationFailed": false,
+    "requestId": "4b838673-b45c-4b4b-9ac7-1ec0d3eed4f6",
+    "requestState": "completed"
+  }
+}

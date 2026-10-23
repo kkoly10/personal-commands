@@ -4,6 +4,20 @@ Updated October 22, 2026 (America/New_York).
 
 ## Current continuation
 
+Chat-scope repair is privately installed on both existing computers at runtime
+SHA `c82d1c60cb715c8db1666a9338e737e48e5718db`. Full mode is preserved. The final full
+Mac/Windows/cloud suites passed 802/750/65 cases, with 18/70/9 explicit skips
+and zero failures. Source tests total 820/820/74 respectively. Private plugin
+1.0.8 and 151 cloud tool entries are live. Fresh actual ChatGPT search,
+document readback, body styling, EOF and cancellation checks passed their
+scoped outcomes; independent file/render checks passed on both platforms.
+Read the [repair report](CHAT-SCOPE-REPAIR-2026-10-22.md) and
+[installed evidence](evidence/2026-10-22/chat-scope-repair/installed-results.json).
+Host-owned metadata/display reliability and broad commercialization gates
+remain open. Main is unchanged.
+
+### Earlier October 22 Office/OCR checkpoint
+
 Both existing computers are now privately installed at runtime SHA
 `ee653035fa5e50013cd778b82b3cb588dfe91da5`, with Full mode preserved and no
 active Stop. Read the [Office/OCR/install report](OFFICE-OCR-INSTALLATION-2026-10-22.md)

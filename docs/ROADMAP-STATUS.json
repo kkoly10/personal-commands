@@ -1205,8 +1205,9 @@
       },
       "latestChatScopeRepair": {
         "scope": "SCOPE-034",
-        "status": "SOURCE_CORRECTION_VALIDATION_IN_PROGRESS",
-        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
+        "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
       }
     },
     {
@@ -1747,8 +1748,9 @@
       },
       "latestChatScopeRepair": {
         "scope": "SCOPE-034",
-        "status": "SOURCE_CORRECTION_VALIDATION_IN_PROGRESS",
-        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
+        "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
       }
     },
     {
@@ -3039,8 +3041,9 @@
       },
       "latestChatScopeRepair": {
         "scope": "SCOPE-034",
-        "status": "SOURCE_CORRECTION_VALIDATION_IN_PROGRESS",
-        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
+        "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
       }
     },
     {
@@ -3180,8 +3183,9 @@
       },
       "latestChatScopeRepair": {
         "scope": "SCOPE-034",
-        "status": "SOURCE_CORRECTION_VALIDATION_IN_PROGRESS",
-        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
+        "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
       }
     },
     {
@@ -3633,8 +3637,9 @@
       },
       "latestChatScopeRepair": {
         "scope": "SCOPE-034",
-        "status": "SOURCE_CORRECTION_VALIDATION_IN_PROGRESS",
-        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
+        "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
       }
     },
     {
@@ -3819,39 +3824,37 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
-    "treeDigest": "f770bd481f72da6dfbd66b255b5c5bf3efd11357e75cacbd51d9fa7cd5977615",
+    "sourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+    "treeDigest": "70e7295b8c52c5d675a9dacb80595d44b4b2f4740bb3b2b517d4fdc18c2077fe",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "PRIVATE_SUPPORTED_OCR_SCANS_AND_SEARCHABLE_EXPORT_VERIFIED",
-    "evidence": "docs/evidence/2026-10-22/ocr-completion.json",
-    "sourceTestSuitePassing": 730,
+    "installation": "PRIVATE_CHAT_SCOPE_CORRECTIONS_VERIFIED",
+    "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json",
+    "sourceTestSuitePassing": 802,
     "sourceTestSuiteSkipped": 18,
-    "installedMcpTools": 133,
+    "installedMcpTools": 145,
     "windows": {
-      "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+      "sourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
       "mode": "full",
       "authorizationBasis": "owner_selected_windows_install",
       "runtimeCompositionVerified": true,
       "publisherAuthenticated": false,
-      "nativeTools": 112,
-      "sourceTestsPassed": 679,
-      "sourceTestsSkipped": 69,
-      "shippingOcrTestsPassed": 21,
-      "sourceFullSuiteQualificationNote": "Full suite ran before the final platform-independent clipping saturation guard and added assertion. Other shipping runtime code was identical. The exact committed Windows shipping source then passed all 21 focused OCR tests, including that guard; counts are separate reruns, not additive."
+      "nativeTools": 124,
+      "sourceTestsPassed": 750,
+      "sourceTestsSkipped": 70
     },
-    "cloudMcpTools": 139,
-    "privatePluginVersion": "1.0.7",
+    "cloudMcpTools": 151,
+    "privatePluginVersion": "1.0.8",
     "physicalG2Qualified": false,
     "universalOcrAccuracyQualified": false
   },
   "currentQaWorktree": {
-    "branch": "research/commercial-foundation-20261019",
-    "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
-    "runtimeSourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
-    "evidence": "docs/evidence/2026-10-22/ocr-completion.json",
-    "sourceCommitAsOf": "OCR runtime code; subsequent evidence/roadmap commits do not change installed runtime code."
+    "branch": "fix/chat-scope-findings-20261022",
+    "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+    "runtimeSourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+    "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json",
+    "sourceCommitAsOf": "Shipping runtime c82d1c6; subsequent evidence/roadmap commit does not change installed product code."
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
@@ -4485,6 +4488,35 @@
       "physicalG2Qualified": false,
       "universalOcrAccuracyQualified": false,
       "historicalRecordedOn": "2026-10-22"
+    },
+    {
+      "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+      "treeDigest": "f770bd481f72da6dfbd66b255b5c5bf3efd11357e75cacbd51d9fa7cd5977615",
+      "mode": "full",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "installation": "PRIVATE_SUPPORTED_OCR_SCANS_AND_SEARCHABLE_EXPORT_VERIFIED",
+      "evidence": "docs/evidence/2026-10-22/ocr-completion.json",
+      "sourceTestSuitePassing": 730,
+      "sourceTestSuiteSkipped": 18,
+      "installedMcpTools": 133,
+      "windows": {
+        "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+        "mode": "full",
+        "authorizationBasis": "owner_selected_windows_install",
+        "runtimeCompositionVerified": true,
+        "publisherAuthenticated": false,
+        "nativeTools": 112,
+        "sourceTestsPassed": 679,
+        "sourceTestsSkipped": 69,
+        "shippingOcrTestsPassed": 21,
+        "sourceFullSuiteQualificationNote": "Full suite ran before the final platform-independent clipping saturation guard and added assertion. Other shipping runtime code was identical. The exact committed Windows shipping source then passed all 21 focused OCR tests, including that guard; counts are separate reruns, not additive."
+      },
+      "cloudMcpTools": 139,
+      "privatePluginVersion": "1.0.7",
+      "physicalG2Qualified": false,
+      "universalOcrAccuracyQualified": false,
+      "archivedByScope": "SCOPE-034"
     }
   ],
   "priorQaWorktreeCheckpoints": [
@@ -4540,8 +4572,13 @@
   },
   "chatScopeRepair20261022": {
     "scope": "SCOPE-034",
-    "status": "SOURCE_QUALIFIED_INSTALLED_ACCEPTANCE_PENDING",
+    "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
     "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
-    "sourceEvidence": "docs/evidence/2026-10-22/chat-scope-repair/source-results.json"
+    "sourceEvidence": "docs/evidence/2026-10-22/chat-scope-repair/source-results.json",
+    "runtimeSource": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+    "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json",
+    "allFourScopedCorrections": true,
+    "hostAutomaticMetadataRefreshQualified": false,
+    "universalReliabilityQualified": false
   }
 }

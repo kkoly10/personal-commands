@@ -1,0 +1,125 @@
+{
+  "retainedCompletedSessions": 17,
+  "running": [],
+  "rows": [
+    {
+      "sessionId": "f12c8d25-3a19-4176-b376-63367952b15a",
+      "pid": 13148,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "f44eab68-22e4-4f50-9e12-64afb0dd2b61",
+      "pid": 19348,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "40a92256-e0b6-4c58-988f-d83e87164982",
+      "pid": 4780,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "542664ce-cea7-476b-8617-c000d039947f",
+      "pid": 6484,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "296e7cea-dc3f-4a7c-a810-71f1e695795b",
+      "pid": 7580,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "d936fdb5-1ec0-42c9-91a9-595fe39dcc4a",
+      "pid": 14060,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "3cb2481d-0100-4f19-bd55-47256feddf1c",
+      "pid": 17180,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "0c48b48e-ee63-4558-82d5-9953c6e913ca",
+      "pid": 18080,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "a3d64c99-e6bc-438e-ba1e-6229c2564e5e",
+      "pid": 4592,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "3617d491-a770-4022-9cef-a680a2a6becf",
+      "pid": 17836,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "9837c07d-0e31-4b93-9b1b-30a7e3220193",
+      "pid": 4676,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "092ab80c-d432-4815-ba18-cfe9347f00c8",
+      "pid": 8824,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "32c1640d-f525-40a9-8f5e-618ac18668d3",
+      "pid": 14480,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "48b967ed-362b-4bb3-bbcc-56522a212053",
+      "pid": 8664,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "4b2b68f5-aad8-4360-bb1e-682c6012da1d",
+      "pid": 12256,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "e1cc0b71-1358-4b1d-b68e-34f160f3728e",
+      "pid": 17312,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    },
+    {
+      "sessionId": "3070fe2b-ceda-4106-b81b-ada9df926dd0",
+      "pid": 2768,
+      "status": "exited",
+      "exitCode": 0,
+      "rootExited": true
+    }
+  ]
+}

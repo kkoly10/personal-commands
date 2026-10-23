@@ -1,0 +1,90 @@
+{
+  "cwd": "C:\\",
+  "pid": 4676,
+  "args": [
+    "-NoLogo",
+    "-NoProfile",
+    "-NonInteractive",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\0f509a54-1e6e-43c4-b22f-596e52425125.ps1"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "{\"at\":\"2026-10-23T01:03:47.6463137Z\",\"phase\":\"verified\",\"reason\":\"\",\"sourceCommit\":\"c82d1c60cb715c8db1666a9338e737e48e5718db\",\"taskName\":\"PersonalCommands.PrivateUpdate.c82d1c60cb71\",\"schemaVersion\":1,\"installRoot\":\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\releases\\\\c82d1c60cb71-private\\\\agent\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "DISPOSABLE_UPDATE_TASK_REMAINS=False",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-23T01:05:36.530Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1792717536426,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 0,
+  "nextLine": 2,
+  "rendered": "[stdout] {\"at\":\"2026-10-23T01:03:47.6463137Z\",\"phase\":\"verified\",\"reason\":\"\",\"sourceCommit\":\"c82d1c60cb715c8db1666a9338e737e48e5718db\",\"taskName\":\"PersonalCommands.PrivateUpdate.c82d1c60cb71\",\"schemaVersion\":1,\"installRoot\":\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\releases\\\\c82d1c60cb71-private\\\\agent\"}\n[stdout] DISPOSABLE_UPDATE_TASK_REMAINS=False",
+  "timedOut": false,
+  "sessionId": "9837c07d-0e31-4b93-9b1b-30a7e3220193",
+  "startedAt": "2026-10-23T01:05:35.049Z",
+  "truncated": false,
+  "durationMs": 1495,
+  "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "nextOffset": 2,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 332,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 332
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+  "outputComplete": true,
+  "resourcePolicy": null,
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "a6ebbfba-546e-4d9d-b802-bb241738a46d",
+  "requestState": "completed"
+}
