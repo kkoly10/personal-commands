@@ -4,11 +4,13 @@ Updated October 23, 2026 (America/New_York).
 
 ## Current source integration — October 23
 
-The standalone PWA checkpoint `583207e` and newer runtime repair checkpoint
-`9b8ccb6` are reconciled on `fix/pwa-runtime-repair-integration-20261023`.
-The session handling PR #9 retains ownership of the PWA-to-main merge. Read the
-[integration and handoff report](PWA-REPAIR-INTEGRATION-2026-10-23.md) for current
-source checks and the explicit parallel-scope mapping. This source integration
+The other session merged the standalone PWA and newer runtime repairs through
+PR #9 as main `a28e485`. All seven repair commits through `9b8ccb6` are ancestors.
+The independently prepared integration has identical agent/cloud/plugin/shared
+code; duplicate PR #10 is closed. Its repeat Mac suite passes 899 with 31 skips,
+and cloud passes 104 with nine skips; zero failures. Read the
+[integration report](PWA-REPAIR-INTEGRATION-2026-10-23.md) for retained red/green
+logs, source checks and explicit parallel-scope mapping. This source integration
 does not install a runtime or update the older downloadable setup archive.
 
 ## Latest recorded installed qualification — October 23

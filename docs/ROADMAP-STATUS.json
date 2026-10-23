@@ -5282,13 +5282,31 @@
   },
   "pwaRepairIntegration20261023": {
     "scope": "SCOPE-038",
-    "status": "SOURCE_INTEGRATION_VALIDATION_IN_PROGRESS",
+    "status": "SUPERSEDED_BY_VERIFIED_CONCURRENT_MAIN_MERGE",
     "branch": "fix/pwa-runtime-repair-integration-20261023",
     "pwaParent": "583207edd5abdea534c7fca063c34e66019ffb56",
     "repairParent": "9b8ccb6dbfb86b1f4c59a49fb38718321b3840d4",
     "report": "docs/PWA-REPAIR-INTEGRATION-2026-10-23.md",
     "mainMergeOwnedByOtherSession": true,
     "newInstallationPerformed": false,
-    "downloadableReleaseUpdated": false
+    "downloadableReleaseUpdated": false,
+    "mainCommit": "a28e48575015a515519e1e8ad1a7c0a798210e25",
+    "allSevenRepairsOnMain": true,
+    "sourceTreesIdentical": true,
+    "duplicatePr": 10,
+    "duplicatePrState": "CLOSED",
+    "evidence": "docs/evidence/2026-10-23/pwa-repair-integration/results.json",
+    "agent": {
+      "total": 930,
+      "pass": 899,
+      "fail": 0,
+      "skip": 31
+    },
+    "cloud": {
+      "total": 113,
+      "pass": 104,
+      "fail": 0,
+      "skip": 9
+    }
   }
 }

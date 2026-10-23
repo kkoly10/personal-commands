@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "verificationSource": "f672fa29c1e0b29b0fd35147fce01b16c8cb48e2",
+  "sourceRuntimeIdenticalToMain": "a28e48575015a515519e1e8ad1a7c0a798210e25",
+  "agentFirst": {
+    "tests": 930,
+    "pass": 898,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 31,
+    "duration_ms": 557437.549958,
+    "log": "agent-full-first.tap",
+    "sha256": "38fbb2815b28467b9c9b2b9264b2138cddb07470611bbed94ff558e7b29501ae"
+  },
+  "nativeControlRecovery": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 224.977958,
+    "log": "owner-trust-green.tap",
+    "sha256": "df769034f49f7e8b139d336e22bb82afe351a3ee7ccf281973e3affd732d2b23"
+  },
+  "agent": {
+    "tests": 930,
+    "pass": 899,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 31,
+    "duration_ms": 552442.869416,
+    "log": "agent-full-final.tap",
+    "sha256": "101677f0ed730cce378290b676b4309d2b81eb78c7688f0bf552d6cc4354e310"
+  },
+  "cloud": {
+    "tests": 113,
+    "pass": 104,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 9,
+    "duration_ms": 5578.96825,
+    "log": "cloud-full.tap",
+    "sha256": "c2e033676ae2bed24b53b3857f6561296e7f739e4bceb59320c1165fd6ce3f29"
+  },
+  "preservation": {
+    "repairedCode": {
+      "files": 22,
+      "mismatches": []
+    },
+    "pwaAndEvidence": {
+      "files": 236,
+      "mismatches": []
+    },
+    "retainedRepairEvidence": {
+      "files": 5,
+      "mismatches": []
+    },
+    "duplicateScopeIds": []
+  },
+  "mainMerge": {
+    "main": "a28e48575015a515519e1e8ad1a7c0a798210e25",
+    "pwa": "2a904d7c074a8625a450b1071739e6f330a14c5b",
+    "repair": "9b8ccb6dbfb86b1f4c59a49fb38718321b3840d4",
+    "integration": "f672fa29c1e0b29b0fd35147fce01b16c8cb48e2",
+    "allRepairCommitsAreAncestors": true,
+    "sourceTrees": {
+      "agent": {
+        "main": "6b772bfefeade57cc36c24f2c11ad658fa5e11e9",
+        "integration": "6b772bfefeade57cc36c24f2c11ad658fa5e11e9",
+        "identical": true
+      },
+      "cloud": {
+        "main": "8c93de8622ca494b2600d11a8d2aad5a5311f789",
+        "integration": "8c93de8622ca494b2600d11a8d2aad5a5311f789",
+        "identical": true
+      },
+      "plugins": {
+        "main": "e7498a111368c8d5529912fc7612c7b49060e4af",
+        "integration": "e7498a111368c8d5529912fc7612c7b49060e4af",
+        "identical": true
+      },
+      "shared": {
+        "main": "459f78262a8c364131802b50cd04002341e1b196",
+        "integration": "459f78262a8c364131802b50cd04002341e1b196",
+        "identical": true
+      }
+    },
+    "pr9": {
+      "state": "MERGED",
+      "mergeCommit": "a28e48575015a515519e1e8ad1a7c0a798210e25"
+    },
+    "pr10": {
+      "state": "CLOSED",
+      "reason": "Concurrent PR #9 already included all repairs; no duplicate code merge required."
+    }
+  },
+  "cloudFixtureCleanup": {
+    "ownedCloudFixturesChecked": 4,
+    "fixtures": [
+      {
+        "path": "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-companion-e2e-N3V665",
+        "present": false
+      },
+      {
+        "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-Hr8ZDj",
+        "present": false
+      },
+      {
+        "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-zw8SRk",
+        "present": false
+      },
+      {
+        "path": "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-connection-receipt-LYUb3I",
+        "present": false
+      }
+    ]
+  },
+  "nativeBuild": {
+    "newlyCompiled": "Mac Control app in isolated ignored test directory; never launched or installed",
+    "reusedVerifiedHelpers": [
+      "accessibility",
+      "dialogs",
+      "ocr"
+    ],
+    "log": "native-control-build.log",
+    "sha256": "83eaf8d64226966440f43ddbca0ca688edbdd05454f2d7701040d2a824370c4d"
+  },
+  "sourceCheck": {
+    "modules": 383,
+    "node": "v24.19.0",
+    "log": "source-check-node24.log",
+    "sha256": "76aaa5274e5de847690aac07046d78444aacbd89cb44524edfa77a724d4c83ee"
+  },
+  "roadmap": {
+    "ok": true,
+    "errors": [],
+    "counts": {
+      "workstreams": 61,
+      "gates": 8,
+      "sourceDocuments": 16,
+      "preservedFragments": 1169,
+      "findings": 19,
+      "linksChecked": 101,
+      "ownerSourceFiles": 107,
+      "mcpTools": 151,
+      "workflowTemplates": 2
+    },
+    "notes": [
+      "Documentary integrity only; does not mark open product defects fixed or validate installed capability.",
+      "Traceability is source-fragment-to-workstream grouping; it preserves intent but is not an implementation proof."
+    ]
+  },
+  "webAssetCheck": {
+    "passed": true,
+    "log": "web-assets-check.log",
+    "sha256": "9d55009cb77c0c3058474b428a8d13428ca0afe54ff1c32729e35e2bb6bff047"
+  },
+  "newWindowsFullRun": false,
+  "newInstalledAcceptance": false,
+  "limitations": [
+    "The original first-run missing Control-app prerequisite failure and preservation-observer ENOBUFS are retained.",
+    "Other-session Windows Edge ambiguity remains recorded in main docs/UI-MERGE-2026-10-23.md; no claim of full native parity.",
+    "Older download archive, fresh Windows 10/Mac installer, publisher signing and installation qualification remain separate work."
+  ],
+  "cleanup": {
+    "loggedOwnedFixturesChecked": 47,
+    "stillPresent": 0
+  }
+}
