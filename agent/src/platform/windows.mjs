@@ -7,6 +7,7 @@ import {AgentError} from '../errors.mjs';
 import {windowsBrowserProviders} from './windows-browser.mjs';
 import {windowsExtendedProviders} from './windows-extended.mjs';
 import {nativeBundleMetadata} from './windows-native-bundle.mjs';
+import {savedCaptureResult} from '../tools/saved-capture-result.mjs';
 
 export async function windowsHelper(name,input,args=[]){
   if(process.platform!=='win32')throw new AgentError('Windows required.','WINDOWS_REQUIRED');
@@ -35,13 +36,11 @@ export function windowsProviders(config){
   }})),...Object.entries(actions).map(([tool,action])=>({tool,platform:'win32',...(tool.startsWith('ui.')?{inputProperties:{...(['ui.click_element','ui.focus_element','ui.set_text'].includes(tool)?{elementId:{type:'string',minLength:1,maxLength:500}}:{}),expectedWindow:{type:'string'},expectedPid:{type:'integer',minimum:1},expectedWindowNumber:{type:'integer',minimum:1},...(tool==='ui.click_coordinates'?{button:{type:'string',enum:['left','right','middle']},clickCount:{type:'integer',minimum:1,maximum:2},dragTo:{type:'object',required:['x','y'],properties:{x:{type:'integer'},y:{type:'integer'}},additionalProperties:false}}:{})}}:{}),description:tool.startsWith('ui.')?`Windows ${tool}. Inspect ui.snapshot before input; bind expectedPid and expectedWindowNumber. ${['ui.click_element','ui.focus_element','ui.set_text'].includes(tool)?'Use its elementId to select the exact control.':''} ${targeting} Snapshot partial/providerIssues identify unreadable controls or properties; missing geometry is not an input coordinate. Snapshot secureInput is a boolean control-type flag; protected contents are excluded. Reinspect after changes. Keyboard modifiers: control=Ctrl, command=Windows, option=Alt. Input acknowledgement alone does not verify the application outcome.`:tool.startsWith('clipboard.')?`Windows ${tool} for plain text. This tool accepts only its declared schema fields; it does not take UI target identifiers.`:`Windows ${tool}. App identities are executable names from app.list; use only the identifiers supported by this tool schema. Opening an app is not proof that its document is ready.`,execute:async args=>{
     if(tool==='app.open_path')args={...args,path:await assertAllowedPath(args.path,config,{mustExist:true})};
     return windowsDesktop({...args,action});
-  }})),{tool:'screen.capture',platform:'win32',description:'Capture the visible Windows desktop to a PNG in an allowed root. This is the composited desktop, so overlapping windows may cover the selected app. It does not capture protected desktops.',execute:async args=>{
+  }})),{tool:'screen.capture',platform:'win32',description:'Capture the visible Windows desktop to an original PNG in an allowed root. Returns its digest and physical-pixel geometry. If returnBase64 requests an oversized image, capture still succeeds with inlineAvailable:false and a digest-bound filesystem.read continuation; no resized inline preview is promised. This is the composited desktop, so overlapping windows may cover the selected app. It does not capture protected desktops.',execute:async args=>{
     const target=await assertAllowedPath(args.path,config,{mustExist:false});
     await fs.mkdir(path.dirname(target),{recursive:true});
     const size=JSON.parse(await windowsHelper('capture',JSON.stringify({path:target})));
-    const st=await fs.stat(target);const result={path:target,bytes:st.size,mimeType:'image/png',...size};
-    if(args.returnBase64){if(st.size>config.maxReadBytes)throw new AgentError('Screenshot too large.','FILE_TOO_LARGE');result.data=(await fs.readFile(target)).toString('base64');}
-    return result;
+    return savedCaptureResult(target,{returnBase64:args.returnBase64===true,maxReadBytes:config.maxReadBytes,...size});
   }}];
 }
 

@@ -15,18 +15,21 @@ def value(node):
  if kind=='b':return v=='1'
  if kind=='s':return v or ''
  raise ValueError('OFFICE_PIVOT_CACHE_TYPE_UNQUALIFIED')
-def validate(c,file):
+def validate(c,file,*,selected_only=False,blank_formula_aliases=()):
  wanted=c['spec'].get('pivots',[]);w=load_workbook(file,data_only=False);cached=load_workbook(file,data_only=True)
  try:
-  observed=[(sheet.title,p) for sheet in w for p in sheet._pivots];actual={(name,p.name):p for name,p in observed};require(len(observed)==len(actual)==len(wanted) and set(actual)=={(s['target']['sheet'],s['name']) for s in wanted},'OFFICE_PIVOT_SET_CHANGED')
+  observed=[(sheet.title,p) for sheet in w for p in sheet._pivots];actual={(name,p.name):p for name,p in observed};wanted_keys={(s['target']['sheet'],s['name']) for s in wanted}
+  require(len(observed)==len(actual) and len(wanted_keys)==len(wanted) and (wanted_keys<=set(actual) if selected_only else len(actual)==len(wanted) and set(actual)==wanted_keys),'OFFICE_PIVOT_SET_CHANGED')
   if not wanted:return []
-  z=zipfile.ZipFile(file);book=E.fromstring(z.read('xl/workbook.xml'));rels={r.get('Id'):r.get('Target') for r in E.fromstring(z.read('xl/_rels/workbook.xml.rels'))};caches={p.get('cacheId'):rels[p.get('{'+R+'}id')] for p in book.findall('{'+N+'}pivotCaches/{'+N+'}pivotCache')};receipts=[];blank_aliases=set()
+  z=zipfile.ZipFile(file);book=E.fromstring(z.read('xl/workbook.xml'));rels={r.get('Id'):r.get('Target') for r in E.fromstring(z.read('xl/_rels/workbook.xml.rels'))};caches={p.get('cacheId'):rels[p.get('{'+R+'}id')] for p in book.findall('{'+N+'}pivotCaches/{'+N+'}pivotCache')};receipts=[];blank_aliases=set(blank_formula_aliases)
   require(set(caches)=={str(p.cacheId) for _,p in observed},'OFFICE_PIVOT_CACHE_SET_CHANGED');view_widths={};expected_ends={}
   for s in wanted:
    source=s['source'];a,b,x,y=range_boundaries(source['range']);view=(source['sheet'],source['range']);view_widths[view]=view_widths.get(view,0)+len(s['values'])-len({v['field'] for v in s['values']});expected_ends[(s['target']['sheet'],s['name'])]=x+view_widths[view]
   for s in wanted:
    p=actual[(s['target']['sheet'],s['name'])];src=s['source'];ws=p.cache.cacheSource.worksheetSource;require(ws.sheet==src['sheet'],'OFFICE_PIVOT_SOURCE_CHANGED');a,b,x,y=range_boundaries(src['range']);aa,bb,xx,yy=range_boundaries(ws.ref.replace('$',''));require((aa,bb,yy)==(a,b,y) and xx in (x,expected_ends[(s['target']['sheet'],s['name'])]),'OFFICE_PIVOT_SOURCE_CHANGED');sheet=cached[src['sheet']];headers=[sheet.cell(b,col).value for col in range(a,x+1)];records=[tuple(sheet.cell(row,col).value for col in range(a,x+1)) for row in range(b+1,y+1)]
    require([f.x for f in p.rowFields or []]==[headers.index(f) for f in s['rows']],'OFFICE_PIVOT_ROWS_CHANGED');require([f.x for f in p.colFields or []]==[headers.index(f) for f in s.get('columns',[])]+([-2] if len(s['values'])>1 else []),'OFFICE_PIVOT_COLUMNS_CHANGED');require(not p.dataOnRows,'OFFICE_PIVOT_LAYOUT_CHANGED');require(bool(p.rowGrandTotals) and bool(p.colGrandTotals),'OFFICE_PIVOT_TOTALS_MISSING')
+   require(not p.filters and not any(f.fieldGroup is not None or getattr(f,'formula',None) for f in p.cache.cacheFields),'OFFICE_PIVOT_GROUPING_CHANGED')
+   require(all(not item.h for name in s['rows']+s.get('columns',[]) for item in p.pivotFields[headers.index(name)].items or []),'OFFICE_PIVOT_MEMBER_FILTER_CHANGED')
    require(len(p.dataFields)==len(s['values']),'OFFICE_PIVOT_MEASURES_CHANGED')
    for f,expected in zip(p.dataFields,s['values']):
     require(f.name==expected['caption'] and f.subtotal==expected['function'] and f.showDataAs=='normal','OFFICE_PIVOT_MEASURES_CHANGED');original=headers.index(expected['field']);require(0<=f.fld<=xx-a,'OFFICE_PIVOT_MEASURE_SOURCE_CHANGED')

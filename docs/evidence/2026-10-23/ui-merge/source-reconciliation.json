@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-23T20:11:39.046Z",
+  "uiAndWebApiMatchVerifiedSource": "741d1b1b67b322791c5305cac0cce6ba09b3abc6",
+  "agentRuntimeMatchesCurrentMaintenance": "9b8ccb6dbfb86b1f4c59a49fb38718321b3840d4",
+  "allPriorPrHeadsRetained": {
+    "3": "ae7b3c9912ec1478604e308be23026bcacd082ae",
+    "4": "dca2fe9a698fe8d5e2349828718256a8eb743b21",
+    "5": "99aa347d879b2d48a640c5d24c9c1418fb853e00",
+    "6": "1810235358e0eb42c97138ca8e599ca4cac5cb49",
+    "7": "ec91daaa59af1c8fe9a5a766bacdbcd275d22fee",
+    "8": "39a962bb4887a6af0a11a87afdb93f1f2da6a592"
+  },
+  "mergeParent": "9b8ccb6dbfb86b1f4c59a49fb38718321b3840d4",
+  "readmeHasScreenshotAndUiLinks": true,
+  "sourceSha256": {
+    "agent/native/PersonalControlPanel.swift": "cce77621cb2458b93e443a1d5a47cb7966fdd80cfb951b6cf2cd9ce5686935d2",
+    "agent/src/utils.mjs": "812184f497beed855f2ebae43e1008525d28a250988631b1aaa2785a124ce17b",
+    "agent/tests/control-connection.test.mjs": "3e746a5109477568aa9cf44cba542abf87efe1245370deb32dc14ac1c256b7dc",
+    "README.md": "80e0c5e78b1d6860589d9aa920347dfea9717222ca8f1936bd9b6af6c33e0845",
+    "AGENTS.md": "8af991ce123d87d0dd404c7c518f7b2b7ab52731d717698454174f65511961d1",
+    "START_HERE_FOR_CODEX.md": "88d0f2ae42ef011511eb51d77b144f605a137e2e90360b75935ea64658aba0ed"
+  },
+  "scopeCollision": {
+    "canonicalImportedScope": "SCOPE-038",
+    "originalEvidenceScope": "SCOPE-036",
+    "recordedIn": "docs/SCOPE-CHANGE-REGISTER.json"
+  }
+}

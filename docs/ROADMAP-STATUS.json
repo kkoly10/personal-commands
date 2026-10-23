@@ -325,7 +325,14 @@
       "architectureContracts": [
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
+      }
     },
     {
       "id": "CONN-01",
@@ -444,6 +451,13 @@
         "installedMac": true,
         "installedWindows": true,
         "linuxQualified": false
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -1215,6 +1229,13 @@
         "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
         "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -1768,6 +1789,13 @@
         "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
         "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -2597,6 +2625,13 @@
         "installedMac": true,
         "installedWindows": true,
         "linuxQualified": false
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -3128,6 +3163,13 @@
         "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
         "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -3275,6 +3317,13 @@
         "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
         "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -3737,6 +3786,13 @@
         "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
         "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -3922,25 +3978,29 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
-    "treeDigest": "70e7295b8c52c5d675a9dacb80595d44b4b2f4740bb3b2b517d4fdc18c2077fe",
+    "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+    "treeDigest": "ea11174b38209a43f91165a3a7c874e2ac15c98ba384aa3a1c295a61da29c821",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "PRIVATE_CHAT_SCOPE_CORRECTIONS_VERIFIED",
-    "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json",
-    "sourceTestSuitePassing": 802,
-    "sourceTestSuiteSkipped": 18,
+    "installation": "PRIVATE_OPEN_GAPS_REPAIR_VERIFIED_WITH_REMAINING_QUALIFICATION",
+    "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+    "sourceTestSuiteTotal": 903,
+    "sourceTestSuitePassing": 878,
+    "sourceTestSuiteSkipped": 25,
+    "sourceTestSuiteFailed": 0,
     "installedMcpTools": 145,
     "windows": {
-      "sourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+      "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
       "mode": "full",
       "authorizationBasis": "owner_selected_windows_install",
       "runtimeCompositionVerified": true,
       "publisherAuthenticated": false,
       "nativeTools": 124,
-      "sourceTestsPassed": 750,
-      "sourceTestsSkipped": 70
+      "sourceTestsTotal": 903,
+      "sourceTestsPassed": 829,
+      "sourceTestsSkipped": 74,
+      "sourceTestsFailed": 0
     },
     "cloudMcpTools": 151,
     "privatePluginVersion": "1.0.8",
@@ -3949,10 +4009,10 @@
   },
   "currentQaWorktree": {
     "branch": "fix/chat-scope-findings-20261022",
-    "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
-    "runtimeSourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
-    "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json",
-    "sourceCommitAsOf": "Shipping runtime c82d1c6; subsequent evidence/roadmap commit does not change installed product code."
+    "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+    "runtimeSourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+    "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+    "sourceCommitAsOf": "Final shipping/runtime source f6ed05c; later report-only commit is the branch tip. No main merge."
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
@@ -4208,7 +4268,7 @@
     "installedConcurrentLoopbackMcp": true,
     "actualDifferentProviderIdentities": false
   },
-  "currentStatusReport": "docs/PROJECT-STATUS.md",
+  "currentStatusReport": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
   "previousInstalledReleaseCheckpoint": {
     "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
     "treeDigest": "2a5dc28e157218063079400f9e567e86a66ab098955d0e0e94c9f44cc6f9fe46",
@@ -4615,6 +4675,33 @@
       "physicalG2Qualified": false,
       "universalOcrAccuracyQualified": false,
       "archivedByScope": "SCOPE-034"
+    },
+    {
+      "sourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+      "treeDigest": "70e7295b8c52c5d675a9dacb80595d44b4b2f4740bb3b2b517d4fdc18c2077fe",
+      "mode": "full",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "installation": "PRIVATE_CHAT_SCOPE_CORRECTIONS_VERIFIED",
+      "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json",
+      "sourceTestSuitePassing": 802,
+      "sourceTestSuiteSkipped": 18,
+      "installedMcpTools": 145,
+      "windows": {
+        "sourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+        "mode": "full",
+        "authorizationBasis": "owner_selected_windows_install",
+        "runtimeCompositionVerified": true,
+        "publisherAuthenticated": false,
+        "nativeTools": 124,
+        "sourceTestsPassed": 750,
+        "sourceTestsSkipped": 70
+      },
+      "cloudMcpTools": 151,
+      "privatePluginVersion": "1.0.8",
+      "physicalG2Qualified": false,
+      "universalOcrAccuracyQualified": false,
+      "supersededBy": "f6ed05ca04ed94df37879e2525d634ef79934a6c"
     }
   ],
   "priorQaWorktreeCheckpoints": [
@@ -4624,6 +4711,13 @@
       "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
       "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
       "sourceCommitAsOf": "Executable candidate; following documentary commit records installed acceptance"
+    },
+    {
+      "branch": "fix/chat-scope-findings-20261022",
+      "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+      "runtimeSourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+      "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json",
+      "sourceCommitAsOf": "Shipping runtime c82d1c6; subsequent evidence/roadmap commit does not change installed product code."
     }
   ],
   "ocrCompletion20261022": {
@@ -4754,9 +4848,18 @@
     "sourceCommit": "741d1b1b67b322791c5305cac0cce6ba09b3abc6",
     "deploymentId": "dpl_6kRaYDQkkgVUNBS7Uzq7zkLgknJx",
     "previewUrl": "https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app/",
-    "cloudTests": {"total": 98, "passed": 87, "failed": 0, "skipped": 11},
+    "cloudTests": {
+      "total": 98,
+      "passed": 87,
+      "failed": 0,
+      "skipped": 11
+    },
     "realBrowserJourneyChecks": 12,
-    "hostedChecks": {"journey": 12, "regression": 6, "public": 5},
+    "hostedChecks": {
+      "journey": 12,
+      "regression": 6,
+      "public": 5
+    },
     "mediaEncodedOnMac": true,
     "hostedMacPlaybackEvidence": "docs/evidence/2026-10-23/usability/hosted-media-mac.json",
     "mediaSha256": "4dd10a345cbfbc10354018b3aa7289a1b12671d82d4c300a1eadddec8a5b57f0"
@@ -5128,5 +5231,71 @@
     "report": "docs/REVIEW-FIXES-2026-10-17.md",
     "evidence": "docs/evidence/2026-10-17/review-fixes-installed.json",
     "meaning": "Restore the independently reviewed native configured-loopback helper and its tests; retain newer platform capability declarations and CI coverage. No new native installation is performed by the web work."
+  },
+  "openGapsContinuation": {
+    "scope": "SCOPE-038",
+    "status": "SCOPED_REPAIRS_PRIVATELY_INSTALLED_REMAINING_GAPS_OPEN",
+    "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+    "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+    "installedSource": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+    "actualChatGPTFreshCalls": 4,
+    "macSuite": {
+      "total": 903,
+      "pass": 878,
+      "fail": 0,
+      "skip": 25,
+      "node": "v26.7.0",
+      "logSha256": "5fc173cc29708ea1ca67ca563a52f80087433e1d4f841a3a4242483e00a18c44"
+    },
+    "windowsSuite": {
+      "total": 903,
+      "pass": 829,
+      "fail": 0,
+      "skip": 74,
+      "nativeSnapshotTestIncluded": true
+    },
+    "cloudSuite": {
+      "total": 74,
+      "pass": 65,
+      "fail": 0,
+      "skip": 9,
+      "logSha256": "d3ce028473d96c6465aea239eecc07b0823a4902445a4e7986a7263501b5793e"
+    },
+    "liveStopUsedAsFixture": false,
+    "permissionsChanged": false,
+    "productionChanged": false,
+    "remaining": [
+      "Physical G2 reboot/login and phone-cellular acceptance; owner presence required",
+      "New native Windows signing/Code Integrity and genuine clean OS installation; hosted runners blocked by account billing gate",
+      "Historical Windows 0xC0000409 subcode/stack not captured",
+      "Windows resized inline preview and ordinary document/OCR source limits; no withdrawn preview helper reintroduced",
+      "Arbitrary native Office/PPTX fidelity, OCR accuracy, full MMC/semantic coverage",
+      "Browser B1-B5 actual chat/media/mobile/cloud execution/migration and broader frame/dialog controls",
+      "Host-owned rendering/cache/branding case 17835085; exact earlier OpenAI rejection rule undisclosed",
+      "Sustained daily-use reliability/100-task acceptance; original unqualified research requests remain open"
+    ]
+  },
+  "ownerVerificationPolicy": {
+    "date": "2026-10-23",
+    "authority": "Owner: never rely on native GitHub CI; always do it locally",
+    "execution": "Local Windows and Mac resources",
+    "githubHostedCiRequired": false,
+    "waitForGithubCi": false,
+    "evidence": "Record source, platform, actual local results and explicit skips"
+  },
+  "githubUiMerge20261023": {
+    "scope": "SCOPE-039",
+    "status": "SCOPED_LOCAL_UI_VERIFIED_MAIN_MERGE_PENDING_NATIVE_EDGE_LIMIT_RETAINED",
+    "report": "docs/UI-MERGE-2026-10-23.md",
+    "uiSource": "583207edd5abdea534c7fca063c34e66019ffb56",
+    "maintenanceHead": "9b8ccb6",
+    "originalMain": "4686b38",
+    "pullRequest": "https://github.com/kkoly10/personal-commands/pull/9",
+    "canonicalImportedRepairScope": "SCOPE-038",
+    "originalImportedEvidenceScope": "SCOPE-036",
+    "nativeInstallPerformed": false,
+    "localEvidence": "docs/evidence/2026-10-23/ui-merge/validation.json",
+    "nativeWindowsFullSuiteGreen": false,
+    "uiVerificationPassed": true
   }
 }

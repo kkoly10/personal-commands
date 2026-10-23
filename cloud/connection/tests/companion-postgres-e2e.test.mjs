@@ -30,7 +30,8 @@ test('whole local companion path: HTTPS MCP → real PostgreSQL queue → authen
   for(const c of configs)await fs.rm(c.__root,{recursive:true,force:true});await fs.rm(root,{recursive:true,force:true});
  });
  execFileSync(path.join(pg,'initdb'),['-D',cluster,'--auth=trust','--no-locale','--encoding=UTF8','--no-instructions'],{env,stdio:'pipe',timeout:30000});
- execFileSync(path.join(pg,'pg_ctl'),['-D',cluster,'-l',path.join(root,'postgres.log'),'-o',`-k ${socket} -h '' -p 5432 -c shared_buffers=16MB -c max_connections=10`,'-w','start'],{env,stdio:'pipe',timeout:15000});
+ try{execFileSync(path.join(pg,'pg_ctl'),['-D',cluster,'-l',path.join(root,'postgres.log'),'-o',`-k ${socket} -h '' -p 5432 -c shared_buffers=16MB -c max_connections=10`,'-w','start'],{env,stdio:'pipe',timeout:15000});}
+ catch(error){t.diagnostic('Owned PostgreSQL startup log: '+(await fs.readFile(path.join(root,'postgres.log'),'utf8').catch(()=>'unavailable')).slice(-8192));throw error;}
  const sql=s=>execFileSync(path.join(pg,'psql'),['-X','-v','ON_ERROR_STOP=1','-h',socket,'-d','postgres','-U',os.userInfo().username,'-tA','-q'],{input:s,env,encoding:'utf8',stdio:['pipe','pipe','pipe'],timeout:10000}).trim();
  sql('create role anon; create role authenticated; create role service_role;');sql(await fs.readFile(new URL('../schema.sql',import.meta.url),'utf8'));
  sql(`insert into pc_connection.config values(true,${literal(sha('synthetic-transport'))});`);

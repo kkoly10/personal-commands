@@ -1,6 +1,6 @@
 # Managed browser local core
 
-Status: **B0 installed and locally qualified on Mac and Windows.** Both run source `a89d73432646bb9030208c80bdfefcd7702905d5`, with their existing Full preference, native executables and privacy/stop controls preserved. [Implementation PR #8](https://github.com/kkoly10/personal-commands/pull/8). The interactive chat viewer, DigitalOcean execution and distributed recovery remain open B1–B5 stages; this is not commercial certification.
+Status: **Local B0 privately installed on Mac and Windows; broader B1–B5 remain open.** [Implementation PR #8](https://github.com/kkoly10/personal-commands/pull/8) established the installed `a89d734` baseline. The latest [October 23 installed repair and acceptance](OPEN-GAPS-REPAIR-2026-10-23.md) supersedes that native version with `f6ed05c` and qualifies a real cold visible-Windows input correction, preserving Full and existing native/privacy/stop behavior. The owner has created the DigitalOcean account; billing activation remains unfinished and no cloud worker was provisioned. Interactive chat viewing, cloud execution/recovery and whole-desktop streaming remain separate B1–B5 gates.
 
 ## Native capabilities
 

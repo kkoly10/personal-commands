@@ -166,7 +166,49 @@ def validate(c,root):
         for key,d in old.row_dimensions.items():require(d.hidden==new.row_dimensions[key].hidden and d.outlineLevel==new.row_dimensions[key].outlineLevel,'XLSX_ROW_STATE_CHANGED')
         for key,d in old.column_dimensions.items():require(d.hidden==new.column_dimensions[key].hidden and d.outlineLevel==new.column_dimensions[key].outlineLevel,'XLSX_COLUMN_STATE_CHANGED')
     require(all(s in a.sheetnames for s in c['spec']['pdfSheets']),'XLSX_PDF_SCOPE')
-    a.close();b.close();validate_caches(root/'workbook.xlsx');totals=validate_pivot_totals(root/'workbook.xlsx');(root/'preservation.json').write_text(json.dumps({'sourceDiagnostics':diagnostics,'actualCacheReadback':True,'pivotOutputChecks':totals,'nativeExcelQualified':False}))
+    a.close();b.close()
+    from pivot_refresh_verify import validate as verify_refreshed_pivots
+    totals=verify_refreshed_pivots(raw,root/'workbook.xlsx')
+    if not totals['checked']:
+        # Preserve historical ordinary-pivot coverage for original packages
+        # outside the broader flat layout grammar. Never upgrade an explicit
+        # unqualified profile to a complete outcome.
+        validate_caches(root/'workbook.xlsx');totals=validate_pivot_totals(root/'workbook.xlsx')
+    totals['allPivotResultsVerified']=not totals['unqualified']
+    (root/'preservation.json').write_text(json.dumps({'sourceDiagnostics':diagnostics,'actualCacheReadback':True,'pivotOutputChecks':totals,'nativeExcelQualified':False}))
+
+def static_row(data,number):
+    # Excel persists styled, empty rows beyond openpyxl's value-based max_row.
+    # Reuse an existing footer row, or insert it in order, instead of appending
+    # a duplicate/lower row number at the end of the native sheetData.
+    rows=list(data);numbers=[int(row.get('r')) for row in rows]
+    require(numbers==sorted(set(numbers)),'XLSX_RENDER_ROW_ORDER')
+    if number in numbers:return rows[numbers.index(number)]
+    row=E.Element('{'+N+'}row',{'r':str(number)})
+    data.insert(next((i for i,n in enumerate(numbers) if n>number),len(rows)),row)
+    return row
+
+def strip_static_pivots(z,changed,removed):
+    # A static PDF input has no pivot objects. Leaving native orphan pivot
+    # tables/cache parts after removing the workbook's pivotCaches retains
+    # contradictory, unused provenance. Do this only to the
+    # disposable render copy; preserve the editable workbook and its caches.
+    removed.update(n for n in z.namelist() if n.lower().startswith(('xl/pivottables/','xl/pivotcache/')))
+    for name in z.namelist():
+        if name in removed:continue
+        if name.endswith('.rels'):
+            tree=xml(changed.get(name,z.read(name)));altered=False
+            for item in list(tree):
+                if item.get('Type','').lower().endswith(('/pivottable','/pivotcachedefinition','/pivotcacherecords')):tree.remove(item);altered=True
+            if altered:changed[name]=E.tostring(tree)
+        elif name.startswith('xl/worksheets/') and name.endswith('.xml'):
+            tree=xml(changed.get(name,z.read(name)));nodes=tree.findall('{'+N+'}pivotTableParts')
+            for node in nodes:tree.remove(node)
+            if nodes:changed[name]=E.tostring(tree)
+    types=xml(changed.get('[Content_Types].xml',z.read('[Content_Types].xml')))
+    for node in list(types):
+        if node.get('PartName','').lstrip('/') in removed:types.remove(node)
+    changed['[Content_Types].xml']=E.tostring(types)
 
 def render_copy(c,root):
     # A PDF is static. Render just the requested sheets from actual saved
@@ -227,7 +269,7 @@ def render_copy(c,root):
                         field=p.dataFields[(col-left-p.location.firstDataCol)%len(p.dataFields)];number=3 if field.subtotal in ['count','countNums'] else fmt
             cell.set('s',str(style(int(cell.get('s','0')),header,number)))
         if decimals is not None:
-            row=E.SubElement(data,'{'+N+'}row',{'r':str(sheet.max_row+2),'ht':'72','customHeight':'1'});cell=E.SubElement(row,'{'+N+'}c',{'r':'A'+str(sheet.max_row+2),'t':'inlineStr','s':str(style(0,True))});text=E.SubElement(E.SubElement(cell,'{'+N+'}is'),'{'+N+'}t');text.text='Displayed amounts use '+str(decimals)+' decimal places. Full precision is retained in the editable workbook.'
+            row=static_row(data,sheet.max_row+2);require(not any(cell.find('{'+N+'}'+tag) is not None for cell in row for tag in ['v','f','is']),'XLSX_RENDER_NOTE_COLLISION');row.attrib.update({'ht':'72','customHeight':'1'});cell=E.SubElement(row,'{'+N+'}c',{'r':'A'+str(sheet.max_row+2),'t':'inlineStr','s':str(style(0,True))});text=E.SubElement(E.SubElement(cell,'{'+N+'}is'),'{'+N+'}t');text.text='Displayed amounts use '+str(decimals)+' decimal places. Full precision is retained in the editable workbook.'
             merges=tree.find('{'+N+'}mergeCells')
             if merges is None:
                 merges=E.Element('{'+N+'}mergeCells');insert_before(tree,merges,['phoneticPr','conditionalFormatting','dataValidations','hyperlinks','printOptions','pageMargins','pageSetup','headerFooter','rowBreaks','colBreaks','customProperties','cellWatches','ignoredErrors','smartTags','drawing','legacyDrawing','legacyDrawingHF','drawingHF','picture','oleObjects','controls','webPublishItems','tableParts','extLst'])
@@ -246,4 +288,4 @@ def render_copy(c,root):
             for relation in list(rels):
                 if relation.get('Type','').endswith('/pivotTable'):rels.remove(relation)
             changed[rp]=E.tostring(rels)
-    xfs.set('count',str(len(xfs)));changed['xl/styles.xml']=E.tostring(styles);changed['xl/workbook.xml']=E.tostring(book);target=root/'pdf-input';target.mkdir();write_parts(z,target/'workbook.xlsx',changed,removed_parts);wb.close()
+    xfs.set('count',str(len(xfs)));changed['xl/styles.xml']=E.tostring(styles);changed['xl/workbook.xml']=E.tostring(book);strip_static_pivots(z,changed,removed_parts);target=root/'pdf-input';target.mkdir();write_parts(z,target/'workbook.xlsx',changed,removed_parts);wb.close()

@@ -2,7 +2,25 @@
 
 Updated October 23, 2026 (America/New_York).
 
-## Current continuation
+## Current continuation — October 23
+
+Both private computers run **f6ed05ca04ed94df37879e2525d634ef79934a6c**. Fresh actual
+ChatGPT calls and matching agent audit entries verify both connections, Full mode,
+no Stop/hold, and source-bound workbook/PDF outcomes. Final complete suites:
+Mac **878 pass / 25 skip**, Windows **829 pass / 74 skip**, cloud **65 pass / 9 skip**;
+zero failures. The previously omitted native Windows snapshot test is included.
+Same-host Node 24 package checks pass 21/21.
+
+Pivot verification/export, large capture byte continuation, GUI locale, QA process
+budget/fixture and visible Windows browser defects are corrected and privately
+installed. Read the [full report](OPEN-GAPS-REPAIR-2026-10-23.md) and
+[actual results](evidence/2026-10-23/open-gaps/results.json). Fresh unsigned Windows
+helper publication is blocked by Code Integrity; qualified native executors are
+preserved. Historical crash cause, publisher/clean OS, physical G2, host branding/
+render/cache, broader Office/OCR/browser and sustained reliability gates remain open.
+That installed checkpoint did not alter main, production, permissions or public distribution. The owner's later UI publication and local verification policy are tracked in the [main-merge report](UI-MERGE-2026-10-23.md); do not use historical GitHub runner failures as a merge prerequisite.
+
+### Standalone web workspace and product media — October 23
 
 The improved standalone workspace and authentic product media are implemented
 and pushed on `feat/standalone-pwa-20261023`, [PR #9](https://github.com/kkoly10/personal-commands/pull/9).
@@ -41,9 +59,11 @@ The earlier [foundation report](STANDALONE-WEBAPP-2026-10-23.md) retains the
 endpoint map, reconciliation of all six PR heads #3–#8 and recovery `0887573`,
 plus the initial preview at `ecb764d`. Its restored native checks passed Swift
 10/10, the affected Windows portable suite 15/15 with the unchanged installed
-binary, and scheduled launcher recovery in 60,919 ms. The Windows native source
-remains `52f017a`; the Mac separately reported `163c909` during this follow-up.
-This web task installed neither release, and main/other worktrees are preserved.
+binary, and scheduled launcher recovery in 60,919 ms. The foundation observed
+`52f017a`, then the usability work observed Mac `163c909`; the later installed
+repair above supersedes both with `f6ed05c`. This web task installs no native
+release. The owner now requests merging the UI to GitHub's default `main` branch
+and requires local verification, without depending on GitHub-hosted CI.
 
 ### Earlier chat-scope checkpoint
 

@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-23T20:12:38.586Z",
+  "readiness": "SCOPED_WEB_UI_PUBLICATION_WITH_RECORDED_NATIVE_EDGE_LIMIT",
+  "verificationLocalOnly": true,
+  "githubCiRequired": false,
+  "cloud": {
+    "tests": 98,
+    "pass": 87,
+    "fail": 0,
+    "skipped": 11
+  },
+  "windowsFull": {
+    "tests": 908,
+    "pass": 752,
+    "fail": 1,
+    "skipped": 155
+  },
+  "windowsAll150TestFilesMatchActualFullRun": true,
+  "focusedNative": {
+    "tests": 16,
+    "pass": 16,
+    "fail": 0,
+    "skipped": 0
+  },
+  "independentEdgeDiagnostic": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "skipped": 0
+  },
+  "macControlFixture": {
+    "pass": 10,
+    "fail": 0,
+    "skip": 0
+  },
+  "liveLocalBrowserJourney": {
+    "pass": 12,
+    "fail": 0
+  },
+  "uiSourceMatches": "741d1b1",
+  "nativeRuntimeMatches": "9b8ccb6",
+  "candidateFilesScanned": 818,
+  "ownerAndTransportLiteralMatches": 0,
+  "scopeCollisionResolved": true,
+  "remainingNativeIssue": "Intermittent BROWSER_WINDOW_AMBIGUOUS in fresh Edge profile; owned window reported disabled in a native foreground probe. Exact cause remains unproven; native runtime/target checks unchanged."
+}

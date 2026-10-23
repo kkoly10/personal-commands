@@ -1,4 +1,4 @@
-param([ValidateSet('launch','run','status')][string]$Action='launch',[string]$SourceCommit,[ValidateSet('preserve','DesktopAgent')][string]$NativeComponent='preserve')
+param([ValidateSet('launch','run','status')][string]$Action='launch',[string]$SourceCommit,[ValidateSet('preserve','DesktopAgent','all')][string]$NativeComponent='preserve')
 $ErrorActionPreference='Stop'
 $sourceRoot=Split-Path $PSScriptRoot -Parent
 $repo=Split-Path $sourceRoot -Parent
@@ -41,7 +41,8 @@ try{
  if((Test-Path -LiteralPath (Join-Path $state 'KILL_SWITCH')) -or (Test-Path -LiteralPath (Join-Path $state 'PRIVATE_HUMAN'))){throw 'OWNER_STOP_OR_PRIVACY_ACTIVE'}
  Save-UpdateStatus 'applying'
  $installOptions=@{InstallRoot=$candidate}
- if($NativeComponent -ne 'preserve'){$installOptions.NativeComponents=@($NativeComponent)}
+ if($NativeComponent -eq 'all'){$installOptions.NativeComponents=@('DesktopAgent','ProcessHost','UtilityAgent')}
+ elseif($NativeComponent -ne 'preserve'){$installOptions.NativeComponents=@($NativeComponent)}
  $result=& (Join-Path $PSScriptRoot 'install-windows-runtime-overlay.ps1') @installOptions
  [IO.File]::WriteAllText($logPath,($result|Out-String),(New-Object Text.UTF8Encoding($false)))
  Save-UpdateStatus 'verified'

@@ -1,6 +1,8 @@
 # Connection recovery continuation — October 23, 2026
 
-## Final installed checkpoint
+Latest continuation: [open gaps repair and final installed acceptance](OPEN-GAPS-REPAIR-2026-10-23.md). Both private runtimes now run f6ed05c; the complete Windows suite includes the previously omitted native test. The checkpoint below is preserved historical evidence.
+
+## Historical installed checkpoint
 
 Both computers are privately installed on **`52f017affd685132af98f1de408d1640ef46e2c2`**.
 The repair branch is pushed; main and the public plugin/cloud deployment are
