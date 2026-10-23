@@ -100,3 +100,148 @@ ScriptContainedMaliciousContent. That change is withdrawn; rejection and native
 red logs are retained in connection-recovery-evidence-47814c9. The previous
 working capture code is restored. Oversized inline capture remains unqualified.
 No antivirus, ACL or permission change was attempted.
+
+## October 23 final code checkpoint
+
+Runtime code checkpoint: `91c03b9440b7b488d0d81d23e95262842a6a4ee1`.
+The code stays on `fix/chat-scope-findings-20261022`; main is unchanged.
+New local evidence is under `~/Documents/PC-Connection-Recovery-20261022/`.
+The original 1,342-file chat-scope evidence manifest was reverified unchanged.
+
+### Additional defects reproduced and corrected
+
+- Event Viewer's Win32 UIA proxy throws on optional BoundingRectangle. The
+  native reader now retains readable controls with explicit partial/provider
+  diagnostics, while identity/target revalidation still refuses replacements.
+- A real owned unlabelled password textbox exposed its contents through UIA
+  Name, even with Value excluded. Password Name and AutomationId are now
+  sanitized; exact runtime ID remains available for permitted targeting.
+  Focus success requires actual focused-element readback.
+- Generic output masking changed the native `password:false` metadata into a
+  truthy string. Only `ui.snapshot` now projects typed control metadata to
+  `secureInput`; generic secret fields remain masked for every value type.
+  Malformed or absent flags never become a false “safe” flag. Pure and actual
+  AgentRuntime tests exercise this boundary, including forged input metadata.
+- Under load, a launched owned Chrome could ignore graceful cleanup; CDP can
+  also disappear during close verification. Only the held original ChildProcess
+  may receive TERM then bounded KILL, with actual exit required. Adopted or
+  identity-mismatched targets are never signal fallbacks.
+- An unrelated local TCP listener reproduced false DEVICE_AUTHORITY_BUSY for
+  an isolated helper. Mac unkeyed state now uses descriptor-held BSD flock;
+  Windows uses a full-hash named pipe. Alias exclusion, concurrent acquisition,
+  killed-owner release and abnormal-artifact preservation were tested. Explicit
+  legacy owner-service keys retain their old TCP guard for interoperability.
+- An actual installed HTML form saved successfully but navigation invalidated
+  the verification context. Only readback may now retry; the effect never does.
+  Permanent loss, wrong text, sensitive destinations and takeover still refuse
+  verification. Original unknown receipts stay unknown.
+- Concurrent health reads coalesce the fixed Windows crash query and briefly
+  cache typed failures. Queries remain paused during Stop or Private Human.
+  Windows native preflight preserves exact component and typed OS errors;
+  selective rebuild avoids replacing unchanged native executors.
+
+### Historical Windows crash: confirmed exit, unproven cause
+
+Retained installed supervisor evidence identifies worker PID 16912 exiting at
+`2026-10-23T00:51:06.830Z` (October 22, 8:51:06 PM EDT), signed exit value
+`-1073740791`, unsigned `0xC0000409`. The supervisor started PID 13652 about one
+second later. This supports a native fail-fast exit, not an identified subcode,
+faulting module or stack. There was no matching retained watchdog event.
+
+The fixed first-party Application Error/WER reader successfully queried the
+log, but found zero records in the retained crash's bounded correlation window.
+Missing records do not disprove the crash or establish a permissions failure.
+The status-write defect is independently reproduced; it is not proven to have
+caused this historical native exit. A known upstream Node Windows shutdown
+issue is only a hypothesis: the 30-child owned reproduction on Node 24.15
+passed. No global Node update, event-log permission change or crash-dump policy
+change was made.
+
+Research references: Microsoft's [fast-fail contract](https://learn.microsoft.com/en-us/cpp/intrinsics/fastfail)
+distinguishes the exception code from the first-parameter failure reason;
+[UIA geometry documentation](https://learn.microsoft.com/en-us/dotnet/api/system.windows.automation.automationelement.automationelementinformation.boundingrectangle)
+describes an observation, not guaranteed input readiness; and
+[Smart App Control diagnostics](https://learn.microsoft.com/en-us/windows/apps/develop/smart-app-control/test-your-app-with-smart-app-control)
+describe signing/enforcement evidence. These references informed the design;
+they do not prove the cause of either historical or current unknown launch
+errors. No policy/evaluation-mode change from those guides was performed.
+
+### Newly executed verification
+
+| Checkpoint/check | Actual result |
+| --- | --- |
+| Mac 91c03b9 complete configured-backend suite | 868 total: 845 pass, 0 fail, 23 platform skips |
+| Cloud 91c03b9 documented `npm test` | 74 total: 65 pass, 0 fail, 9 skips |
+| Windows 741f598 complete suite | 866 total: 793 pass, 0 fail, 73 skips |
+| Windows 91c03b9 focused partition | 11 total: 10 pass, 1 native test-helper launch failure |
+| Source syntax/dependency check | 374 modules; pinned dependencies |
+| Roadmap integrity check | 61 workstreams, 8 gates, 151 hub tools; open gates unchanged |
+
+The remaining Windows 91c03b9 partition ran 857 tests: 784 pass, zero fail and
+73 platform skips. Combined with the disjoint focused partition, all 868 tests
+were attempted: 794 pass, one failure and 73 skips. The failed focused test compiled an instrumented
+DesktopAgent.exe in an owned temporary directory; Windows returned UNKNOWN,
+errno -4094 before it started. This is retained as a failure, not counted as a
+pass or silently skipped. The preceding whole Windows suite passed that same
+native regression. No alternate loader or protection change was used to force
+the failed helper to execute.
+
+### Windows overlay argument correction found during real installation
+
+Windows 91c03b9 reconnected in Full mode with the correct new DesktopAgent C#
+source and binary, but actual readback caught a second installer defect: a
+singleton array assigned through PowerShell `if` became a scalar string, so
+splatting forwarded the characters of `--record-manifest` / `--rebuilt-native`
+as separate arguments. The contracts ran, but capability manifest regeneration
+and the rebuilt-native composition flag were silently lost. An isolated actual
+argv probe preserved the red. This source checkpoint is not claimed as complete
+Windows native-capability acceptance.
+
+Correction c7f1b4a types both argument vectors as string arrays, requalifies a
+preserved extended native bundle before regenerating its manifest, and rejects
+malformed CLI flags instead of silently ignoring them. New tests execute the
+actual PowerShell assignment lines and inspect Node argv for zero/singleton
+and legacy/rebuilt/preserved branches; actual CLI tests independently check
+the new records and absence of publication on bad flags. Final qualification
+and installed readback are pending; no C# source changed in this correction.
+
+The first cloud launch used an overly broad `node --test` from `cloud/` and
+accidentally discovered a Windows-only maintenance script. Its missing-DPAPI
+file failure is retained separately; the documented cloud command above is a
+fresh run, not a changed expected result.
+
+### Verified installed Mac
+
+Mac release 91c03b9 is privately installed and verified through actual MCP and
+the real ChatGPT conversation. PID 79194 reports Full mode, existing owner
+trust, no Stop/safety hold and zero failed status writes. The immutable release
+inventory independently verifies 1,865 files, tree digest
+`4c6e7a2e9ddbd31031ec0dba0953380ce42f6b8a200f19e462aabf97f03c61c0`.
+All 13 native/control files and configuration are byte-identical to the previous
+release. Swift is unchanged and was not unnecessarily rebuilt. Health's
+overlay-only provenance field remains `unrecorded` on Mac; the separate release
+record and independent inventory, not that field, support this result. Publisher
+signing is not claimed.
+
+Fresh installed form acceptance used a new loopback server/profile. Semantic
+type and click returned observed expected page text. An independent actual file
+read and HTTP counter after stable-operation replay confirmed one request,
+one publication and exact Unicode text. File SHA-256:
+`596fe175a8a99b00dec3f3cfd600e072d24573b0e30b582edf3d7609977baba3`.
+Only the owned browser/server were closed; both PIDs were independently absent
+and the server's final session readback was exited 0. Actual Git status and
+filesystem/process calls also passed. Evidence: `live-final-91c03b9/`.
+
+The real ChatGPT response displayed the current SHA and diagnostics correctly.
+This is one fresh successful display/connection regression, not proof that an
+intermittent closed-source host renderer/cache issue is permanently fixed.
+
+### Remaining boundaries
+
+Historical native crash root cause, the final instrumented-helper launch
+failure, oversized Windows inline screenshots, vendor-owned ChatGPT display
+and metadata behavior, publisher-signed clean-machine installation, physical
+G2, broader Office qualification, browser B1–B5 and the long-run benchmark remain
+open. No all-fifty research qualification is inferred from these suites. No
+live owner Stop, real credentials, permissions, production data, messages,
+main merge, cloud deployment or public plugin release was changed.
