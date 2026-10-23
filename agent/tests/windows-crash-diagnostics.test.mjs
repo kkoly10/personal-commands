@@ -23,7 +23,7 @@ test('absent history avoids native reads; OS denial and malformed output remain 
 });
 test('overlapping crash windows cannot duplicate one event, and excessive native output stays bounded',()=>{
  const q=supervisedCrashQueries(diagnostics),r=sanitizeCrashDiagnostics({state:'observed',events:[row,row,...Array.from({length:100},(_,i)=>({...row,recordId:i+40}))]},q);
- assert.equal(r.events.filter(e=>e.recordId===31).length,1);assert(r.events.length<=64);
+ assert.equal(r.events.filter(e=>e.recordId===31).length,1);assert(r.events.length<=64);assert.equal(r.limited,true);
 });
 test('native Windows crash reader can query Application without arbitrary query arguments or elevation',{skip:process.platform!=='win32',timeout:20000},async()=>{
  const {windowsHelper}=await import('../src/platform/windows.mjs');
