@@ -146,9 +146,24 @@ export class BrowserSessions{
         record.state='dispatched';await this.save(s);await guard();
         s.currentOperationId=args.operationId;
         await this.dispatch(s,args.action,observation,guard,c);
-        let observed=false;if(args.expect?.text){for(let i=0;i<40;i++){await guard();observed=await this.evaluate(s,'document.body.innerText.includes('+JSON.stringify(args.expect.text)+')');if(observed)break;await delay(50);}}
+        let observed=false,verificationReadRetries=0,lastVerificationReadError;
+        if(args.expect?.text){for(let i=0;i<40;i++){
+          await guard();
+          try{
+            // A real form can replace its execution context after input ACK.
+            // Refresh/read the same page only; never dispatch the action again.
+            // Reuse normal observation so a sensitive destination remains denied.
+            await this.observe({sessionId:s.id},c);await guard();const generation=s.documentGeneration;
+            observed=await this.evaluate(s,'document.body.innerText.includes('+JSON.stringify(args.expect.text)+')');await guard();
+            if(generation!==s.documentGeneration){observed=false;verificationReadRetries++;lastVerificationReadError='BROWSER_OBSERVATION_STALE';}
+          }catch(error){
+            if(!['BROWSER_PROTOCOL_FAILED','BROWSER_OBSERVATION_FAILED','BROWSER_OBSERVATION_STALE'].includes(error.code))throw error;
+            verificationReadRetries++;lastVerificationReadError=error.code;observed=false;
+          }
+          if(observed)break;await delay(50);
+        }}
         else observed=['navigate','resize','window_resize'].includes(args.action.kind);
-        record.state=observed?'observed':'unknown';record.result={sessionId:s.id,operationId:args.operationId,effectOutcome:observed?'observed':'unknown',delivery:'completed',verificationScope:args.expect?.text?'DECLARED_PAGE_TEXT_ONLY':observed?'BROWSER_STATE_READBACK':'INPUT_DELIVERY_ONLY',artifacts:[...s.downloads.values()].filter(d=>d.operationId===args.operationId).map(d=>({artifactId:d.artifactId,state:d.state})),documentGeneration:s.documentGeneration,viewportGeneration:s.viewportGeneration};await this.save(s);return record.result;
+        record.state=observed?'observed':'unknown';record.result={sessionId:s.id,operationId:args.operationId,effectOutcome:observed?'observed':'unknown',delivery:'completed',verificationScope:args.expect?.text?'DECLARED_PAGE_TEXT_ONLY':observed?'BROWSER_STATE_READBACK':'INPUT_DELIVERY_ONLY',...(verificationReadRetries?{verificationReadRetries,lastVerificationReadError}:{}),artifacts:[...s.downloads.values()].filter(d=>d.operationId===args.operationId).map(d=>({artifactId:d.artifactId,state:d.state})),documentGeneration:s.documentGeneration,viewportGeneration:s.viewportGeneration};await this.save(s);return record.result;
       }catch(error){record.state=record.state==='not_started'?'not_started':'unknown';record.result={operationId:args.operationId,effectOutcome:record.state,error:{code:error.code??'BROWSER_ACTION_FAILED'}};await this.save(s).catch(()=>{});throw error;}
       finally{delete record.promise;s.currentOperationId=null;await this.releaseInputs(s);}
     });return record.promise;
