@@ -26,7 +26,9 @@ test('Windows generic credential reaches only the focused fixture password field
   const clipboard=await windowsDesktop({action:'clipboard_read'}),request={...target,action:'fill_credential',kind:'generic',service,account:'synthetic-test-user'};
   await windowsDesktop({...target,action:'focus',name:'Acceptance text'});
   await assert.rejects(windowsDesktop(request),{code:'PASSWORD_FOCUS_REQUIRED'});
-  await windowsDesktop({...target,action:'focus',name:'Protected fixture'});
+  const observed=await windowsDesktop({...target,action:'snapshot',includeValues:true,maxElements:100});
+  const protectedField=observed.elements.find(e=>e.password&&e.role==='Edit');assert(protectedField);
+  await windowsDesktop({...target,action:'focus',name:protectedField.name,role:protectedField.role,elementId:protectedField.elementId});
   await assert.rejects(windowsDesktop({...request,account:'other'}),{code:'CREDENTIAL_ACCOUNT_MISMATCH'});
   await assert.rejects(windowsDesktop({...request,expectedPid:ui.child.pid+1000000}),e=>/TARGET/.test(e.code));
   const result=await windowsDesktop(request);assert.equal(result.filled,true);assert(!JSON.stringify(result).includes(secret));

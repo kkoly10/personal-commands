@@ -142,7 +142,11 @@ public static class DesktopAgent {
  if(action=="fill_credential")return FillCredential(target,a);
  if(action=="menu_click"){string[] steps=String.IsNullOrEmpty(S(a,"subitem"))?new[]{S(a,"menu"),S(a,"item")}:new[]{S(a,"menu"),S(a,"item"),S(a,"subitem")};for(int i=0;i<steps.Length;i++){Still(target,a);var e=MenuItem(target,steps[i]);MenuInvoke(e,i<steps.Length-1);if(i<steps.Length-1)System.Threading.Thread.Sleep(120);}return new {invoked=true,menu=S(a,"menu"),item=S(a,"item"),target=Window(target),effectVerified=false};}
  if(action=="press"||action=="focus"||action=="set_text"){var e=Find(target,a);Still(target,a);if(!e.Current.IsEnabled)throw Fail("ELEMENT_DISABLED");object pattern;
-  if(action=="focus"){e.SetFocus();return new {focused=e.Current.HasKeyboardFocus,target=Window(target)};}
+  if(action=="focus"){
+   string identity=String.Join(".",e.GetRuntimeId());e.SetFocus();bool focused=false;
+   for(int i=0;i<20;i++){Still(target,a);var current=AutomationElement.FocusedElement;if(current!=null&&FocusWithin(current,target)&&String.Join(".",current.GetRuntimeId())==identity){focused=true;break;}System.Threading.Thread.Sleep(25);}
+   if(!focused)throw Fail("FOCUS_OUTCOME_UNVERIFIED");return new {focused=true,target=Window(target)};
+  }
   if(action=="set_text"){if(e.Current.IsPassword)throw Fail("PASSWORD_CONTROL_UNAVAILABLE");if(!e.TryGetCurrentPattern(ValuePattern.Pattern,out pattern))throw Fail("VALUE_PATTERN_UNAVAILABLE");var v=(ValuePattern)pattern;if(v.Current.IsReadOnly)throw Fail("ELEMENT_READ_ONLY");v.SetValue(S(a,"text"));bool verified=false;for(int i=0;i<20;i++){Still(target,a);if(v.Current.Value==S(a,"text")){verified=true;break;}System.Threading.Thread.Sleep(50);}return new {written=true,verified=verified,target=Window(target)};}
   if(e.TryGetCurrentPattern(InvokePattern.Pattern,out pattern)){((InvokePattern)pattern).Invoke();return new {invoked=true,method="InvokePattern"};}
   if(e.TryGetCurrentPattern(SelectionItemPattern.Pattern,out pattern)){((SelectionItemPattern)pattern).Select();return new {selected=true,method="SelectionItemPattern"};}
