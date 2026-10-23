@@ -1,0 +1,109 @@
+{
+  "at": "2026-10-23T19:35:05.791Z",
+  "origin": "https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app",
+  "source": "741d1b1b67b322791c5305cac0cce6ba09b3abc6",
+  "boundaries": [
+    {
+      "name": "browser login -> app API -> existing live hub inventory",
+      "passed": true
+    },
+    {
+      "name": "browser form -> web API -> live Windows worker -> independently read file",
+      "passed": true,
+      "requestId": "dcd017bf-3be0-44bc-9c38-a826e657fcde",
+      "path": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-webapp\\output\\webapp-live\\browser-owned-b405b854-209a-4bdc-b63d-5f9c52b4210e.txt",
+      "sha256": "7d3aee831ad8948c5719f7f336e272feb2312d6cb52a07210a8d6eabe8f63beb"
+    },
+    {
+      "name": "same browser -> selected Mac -> Unicode write -> independent native read",
+      "passed": true,
+      "requestId": "f6c62733-45b1-40db-80ad-324f93eb97cb",
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-WebApp-Acceptance-20261023/browser-owned-b405b854-209a-4bdc-b63d-5f9c52b4210e.txt",
+      "sha256": "7d3aee831ad8948c5719f7f336e272feb2312d6cb52a07210a8d6eabe8f63beb"
+    },
+    {
+      "name": "390 x 844 responsive layout without horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "actual Chromium offline reload serves generic shell without private results or queued actions",
+      "passed": true
+    },
+    {
+      "name": "browser disconnect clears private UI and native controls",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "06-desktop-overview.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "f6ee1a1c407ee4f41cf7e050f0ddda4061d6ddfdbf189fb62288c0115d7d0e3e"
+    },
+    {
+      "file": "07-windows-action.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "dc418a5bb502bbd77a9213fe5aa809b98823fecc175eb2a79fe45c3fd8592d22"
+    },
+    {
+      "file": "08-mac-action.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "fda0ef16beadc9393a6d0b0abcb7950c593c29146d26301f65b5e1b0abc77ede"
+    },
+    {
+      "file": "09-mobile-overview.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "32ba1f306261c90c2c9d9478782773d8ca2968f75931cb7076ad42847bb54f24"
+    },
+    {
+      "file": "10-offline-shell.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "f2e868e3e69dbdfc77303bd5fb65d7ddade761120d69581f87a48aeaa4f7f6c1"
+    },
+    {
+      "file": "11-dark-overview.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "bff40bb77ca57af33cafbced051d006004bdd9e03e2c608c3e901243421b7e75"
+    },
+    {
+      "file": "12-connections.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "66cf84dfbacf5a1b536dc245d6a5032305a18e0ea05e7a7f5996388f1d7c7f86"
+    },
+    {
+      "file": "13-add-computer.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "09de47636f66c1c6b1c5aacf1933eaf9faf1365a398e0a8395191fcfccf88340"
+    }
+  ],
+  "limitations": [
+    "Headless Chromium responsive test, not physical iPhone/cellular qualification.",
+    "Existing hub execution identity; no human-actor override or live desktop stream."
+  ],
+  "cleanup": {
+    "sessionDisconnected": true,
+    "ownedBrowserClosed": true,
+    "testProfileRemoved": true
+  },
+  "cache": {
+    "controlled": true,
+    "assetCount": 49,
+    "privateResponsesCached": false
+  },
+  "reconnect": {
+    "nativeActionPostsBefore": 4,
+    "nativeActionPostsAfter": 4,
+    "ownedFileModifiedAgain": false
+  },
+  "manifest": {
+    "criticalErrors": 0
+  }
+}

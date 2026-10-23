@@ -4,6 +4,7 @@ import { AgentError } from '../errors.mjs';
 import { createMacTools } from './mac.mjs';
 import { nativeUI } from '../native-ui.mjs';
 import {assertSafeTransferFile} from '../sensitive-material.mjs';
+import {createMailReadTools} from './mail-read.mjs';
 
 export async function runOsa(script,timeoutMs=20000,{runner=macExecFile}={}){
   try{
@@ -65,7 +66,7 @@ export async function ensureMailWindow({activate,frontmost,snapshot,openViewer,
 
 export function createMailTools(config,{
   mac=createMacTools(config),snapshotNative=nativeUI,
-  wait=ms=>new Promise(resolve=>setTimeout(resolve,ms)),runScript=runOsa
+  wait=ms=>new Promise(resolve=>setTimeout(resolve,ms)),runScript=runOsa,readDraft=createMailReadTools(config).draftStatus
 }={}) {
   function requireMac(){ if(process.platform!=='darwin') throw new AgentError('Mail.app automation currently requires macOS.','MACOS_REQUIRED'); }
 
@@ -88,9 +89,12 @@ export function createMailTools(config,{
     const attach=attachments.map(p=>`make new attachment with properties {file name:POSIX file "${as(p)}"} at after the last paragraph`).join('\n');
     const senderCheck=from?`set senderFound to false\nrepeat with a in every account\nif enabled of a then\nset senderAddresses to get email addresses of a\nif senderAddresses contains "${as(from)}" then set senderFound to true\nend if\nend repeat\nif not senderFound then error "Configured sender account not found"\n`:'';
     const senderProperty=from?`, sender:"${as(from)}"`:'';
-    const script=`tell application "Mail"\n${senderCheck}set m to make new outgoing message with properties {subject:"${as(args.subject??'')}", content:"${as(args.body??'')}" & return & return, visible:true${senderProperty}}\ntell m\n${recips('to',to)}\n${recips('cc',cc)}\n${recips('bcc',bcc)}\n${attachments.length?'tell content\n'+attach+'\nend tell':''}\n${doSend?'if not (send m) then error "Mail did not accept the send request."':''}\nend tell\nactivate\nend tell`;
-    await runScript(script);
-    return { created:true, sent:doSend, deliveryVerified:false, toCount:to.length, ccCount:cc.length, bccCount:bcc.length, attachmentCount:attachments.length, selectedSender:from??null, subject:args.subject??'' };
+    const script=`tell application "Mail"\n${senderCheck}set m to make new outgoing message with properties {subject:"${as(args.subject??'')}", content:"${as(args.body??'')}" & return & return, visible:true${senderProperty}}\nset nativeDraftId to id of m\ntell m\n${recips('to',to)}\n${recips('cc',cc)}\n${recips('bcc',bcc)}\n${attachments.length?'tell content\n'+attach+'\nend tell':''}\n${doSend?'if not (send m) then error "Mail did not accept the send request."':''}\nend tell\nactivate\nreturn nativeDraftId as text\nend tell`;
+    const raw=String(await runScript(script)??'').trim(),nativeDraftId=/^[1-9][0-9]*$/.test(raw)&&Number.isSafeInteger(Number(raw))?Number(raw):null;
+    const result={created:true,sent:doSend,submissionAccepted:doSend,deliveryVerified:false,nativeDraftId,draftObserved:false,draftPayloadVerified:false,attachmentsVerified:attachments.length===0,toCount:to.length,ccCount:cc.length,bccCount:bcc.length,attachmentCount:attachments.length,selectedSender:from??null,subject:args.subject??''};
+    if(!doSend&&nativeDraftId){try{const actual=await readDraft({messageId:nativeDraftId});const norm=s=>String(s).replace(/\r\n?/g,'\n'),addresses=xs=>JSON.stringify(xs.map(x=>x.trim().toLowerCase()).sort());const body=norm(args.body??''),observed=norm(actual.body);result.draftObserved=actual.messageId===nativeDraftId;result.draftPayloadVerified=result.draftObserved&&actual.subject===(args.subject??'')&&(observed===body||observed===body+'\n\n')&&addresses(actual.to)===addresses(to)&&addresses(actual.cc)===addresses(cc)&&addresses(actual.bcc)===addresses(bcc)&&(!from||String(actual.sender).toLowerCase().includes('<'+from.toLowerCase()+'>')||String(actual.sender).toLowerCase()===from.toLowerCase());result.draftSha256=actual.sourceSha256;result.verificationReason=result.draftPayloadVerified?'EXACT_DRAFT_PAYLOAD_OBSERVED':'DRAFT_PAYLOAD_MISMATCH';}catch(error){result.verificationReason=error.code??'MAIL_DRAFT_READBACK_FAILED';}}
+    else if(!doSend)result.verificationReason='MAIL_DRAFT_HANDLE_UNAVAILABLE';
+    return result;
   }
 
   async function open(){

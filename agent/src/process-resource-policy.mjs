@@ -9,8 +9,13 @@ export function recommendedNodeHeapLimitMb(totalMemoryBytes=os.totalmem()) {
   return totalMemoryBytes<=12*1024**3 ? 1024 : 2048;
 }
 
-export function prepareManagedProcessEnvironment(executable,args=[],requested={},inherited=process.env,limitMb=recommendedNodeHeapLimitMb()) {
+export function prepareManagedProcessEnvironment(executable,args=[],requested={},inherited=process.env,limitMb=recommendedNodeHeapLimitMb(),platform=process.platform) {
   const env={...inherited,...requested};
+  // A LaunchAgent has no Terminal locale by default. On macOS, libintl may
+  // consult CoreFoundation and start threads while a fork-based CLI such as
+  // PostgreSQL initializes. Supply a supported UTF-8 fallback for CLI children
+  // only; preserve owner/caller LANG, LC_ALL and category-specific preferences.
+  if(platform==='darwin'&&!String(env.LANG??'').trim()&&!String(env.LC_ALL??'').trim()&&!Object.hasOwn(requested,'LANG'))env.LANG='en_US.UTF-8';
   const name=path.basename(String(executable)).replace(/\.(cmd|exe)$/i,'').toLowerCase();
   if(!nodeLaunchers.has(name)) return {env,heapLimited:false};
   if(!Number.isInteger(limitMb)||limitMb<256||limitMb>4096)

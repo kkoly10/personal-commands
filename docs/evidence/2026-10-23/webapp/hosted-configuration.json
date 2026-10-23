@@ -1,0 +1,92 @@
+{
+  "observedAt": "2026-10-23T18:03:05.792Z",
+  "status": "PRIVATE_PREVIEW_FOUNDATION_VERIFIED_REMAINING_GATES_OPEN",
+  "sourceCommit": "ecb764deab72f1b3159614d37310857692e53f2b",
+  "project": {
+    "id": "prj_gHQGcOPRiz9dcxW76TVRDvOJiDdI",
+    "name": "personal-commands-connection",
+    "teamId": "team_A3Dv2lg1siA9CtVB7BKdhkOi"
+  },
+  "deployment": {
+    "id": "dpl_3zXMzWsoD5GqAMKUrBzka2a8xqao",
+    "state": "READY",
+    "target": "staging",
+    "url": "https://personal-commands-connection-l8ztgjuug-komlan-kouhikos-projects.vercel.app",
+    "branch": "feat/standalone-pwa-20261023"
+  },
+  "environment": {
+    "savedThrough": "existing signed-in Vercel dashboard .env import",
+    "scope": "Preview",
+    "gitBranch": "feat/standalone-pwa-20261023",
+    "variables": [
+      {
+        "key": "PC_OWNER_TOKEN",
+        "type": "Secret"
+      },
+      {
+        "key": "PC_WEB_UPSTREAM_URL",
+        "type": "Secret"
+      }
+    ],
+    "valuesRecorded": false,
+    "scopeAndTypeReselectedAndVerifiedBeforeSave": true,
+    "productionSettingsChanged": false,
+    "databaseCredentialsCopied": false,
+    "temporaryCredentialFileRemoved": true,
+    "temporaryCredentialFileAbsenceRechecked": true,
+    "metadataCapture": "21-vercel-branch-settings.png"
+  },
+  "acceptance": {
+    "report": "vercel-preview/live-acceptance.json",
+    "passedBoundaries": 6,
+    "privateResponsesCached": false,
+    "nativeActionPostsBeforeReconnect": 4,
+    "nativeActionPostsAfterReconnect": 4,
+    "ownedFileModifiedAgain": false,
+    "manifestCriticalErrors": 0
+  },
+  "independentMacRead": {
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "path": "/Users/komlankouhikocrecyolympe/Documents/PC-WebApp-Acceptance-20261023/browser-owned-2d80406c-1357-44d9-90c7-9434a250b766.txt",
+    "offset": 0,
+    "encoding": "utf8",
+    "lineCount": 1,
+    "truncated": false,
+    "nextOffset": null,
+    "sourceSize": 70,
+    "totalLines": 1,
+    "partialLine": false,
+    "sourceSha256": "8d355b31a46c4596eb3f2bd1085d6e8c1c7cdd01427f36ea18bf815d1cab4888",
+    "decodingLossy": false,
+    "sourceEncoding": "utf8",
+    "characterOffset": 0,
+    "nextCharacterOffset": null,
+    "lineEndingNormalization": "CRLF_TO_LF",
+    "requestId": "567f9b30-a017-42bd-909c-57c97de4bea6",
+    "requestState": "completed",
+    "text": "Web workspace — café 日本語 2d80406c-1357-44d9-90c7-9434a250b766"
+  },
+  "productPage": {
+    "capture": "22-hosted-product-home.png",
+    "openedInOwnersChrome": true,
+    "visuallyInspected": true,
+    "sha256": "73824b463f54d9bd06f54642c99404c76dc75ddb7f36bf0f1bbd28b20986abf1"
+  },
+  "earlierFailures": {
+    "connectorEnvironmentAccess": "403",
+    "cliDeviceAuthorization": "Allow Access remained disabled; no token issued; login processes ended",
+    "retainedReport": "vercel-preview/preconfiguration-failure.json",
+    "resolvedThrough": "existing signed-in dashboard"
+  },
+  "githubActions": {
+    "workflowRun": 39994136169,
+    "checkRun": 120553147331,
+    "status": "JOBS_NOT_STARTED",
+    "reason": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+  },
+  "limitations": [
+    "Scoped owner preview, not commercial or full native certification.",
+    "Physical iPhone/cellular, customer onboarding, durable global activity, human-actor bridge, cloud browser worker and live desktop/browser streaming remain open.",
+    "Intended CSP header was absent on the /app/ HTML folder route in probes; complete header-hardening qualification is not claimed."
+  ]
+}

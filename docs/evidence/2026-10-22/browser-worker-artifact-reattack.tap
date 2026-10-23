@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch
+ok 1 - browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch
+  ---
+  duration_ms: 3264.1455
+  type: 'test'
+  ...
+# Subtest: failed actual browser startup does not announce ready or leave the runtime mutex held
+ok 2 - failed actual browser startup does not announce ready or leave the runtime mutex held
+  ---
+  duration_ms: 1775.9405
+  type: 'test'
+  ...
+# Subtest: relocated browser package retains UI/protocol/source hashes and excludes private local state
+ok 3 - relocated browser package retains UI/protocol/source hashes and excludes private local state
+  ---
+  duration_ms: 1572.3954
+  type: 'test'
+  ...
+# Subtest: browser upload and download preserve actual bytes, path scope and owner binding
+ok 4 - browser upload and download preserve actual bytes, path scope and owner binding
+  ---
+  duration_ms: 1948.0463
+  type: 'test'
+  ...
+# Subtest: large artifact chunks have an independent full-file hash and detect modification between chunks
+ok 5 - large artifact chunks have an independent full-file hash and detect modification between chunks
+  ---
+  duration_ms: 399.2023
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9804.0727

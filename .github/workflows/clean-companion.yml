@@ -1,0 +1,51 @@
+name: Clean recipient development companion
+on:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  clean-recipient:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: agent
+    env:
+      PC_PARITY_EVIDENCE: ${{ github.workspace }}/clean-recipient-evidence
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: agent/package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: Prepare owned evidence and matching Node license
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path $env:PC_PARITY_EVIDENCE -Force | Out-Null
+          $version=(node -p process.version).Trim()
+          $license=Join-Path $env:PC_PARITY_EVIDENCE 'Node-LICENSE'
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/nodejs/node/$version/LICENSE" -OutFile $license
+          "PC_NODE_TEST_LICENSE=$license" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Build Mac helpers on build host
+        if: runner.os == 'macOS'
+        run: npm run build:native
+      - name: Build Windows helpers on build host
+        if: runner.os == 'Windows'
+        run: ./scripts/build-windows-native.ps1
+      - name: Qualify Windows native launch before packaging
+        if: runner.os == 'Windows'
+        run: node scripts/preflight-windows-native.mjs --record-manifest
+      - name: Actual relocated package, MCP, durable restart and stop boundary
+        run: node --import ./tests/isolate-state-env.mjs --test tests/companion-package.test.mjs tests/companion-windows-package.test.mjs tests/companion-install.test.mjs tests/document-ocr-build.test.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: clean-recipient-${{ runner.os }}
+          path: clean-recipient-evidence
+          if-no-files-found: warn

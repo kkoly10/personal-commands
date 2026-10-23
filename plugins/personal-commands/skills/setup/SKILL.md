@@ -5,8 +5,10 @@ description: Verify the user's existing Personal Commands connection and learn t
 
 # Personal Commands setup
 
-1. Locate an already-installed and connected Personal Commands Mac/Windows integration. Do not invent a server URL, API token or cloud endpoint.
-2. Ask the connected agent for a read-only health or policy status. If access is unavailable, explain that connection is required rather than claiming a successful install.
-3. If the user wants Full Control, ask them to use the local Mac/Windows Personal Commands control panel; the AI can open that window but cannot approve its own Full permission.
-4. Only after confirmed connection offer basic non-destructive tool tests (open an app, inspect a disposable project). Respect privacy and the kill switch.
-5. Do not claim the local marketplace itself installs the Mac agent or connects the existing MCP server. A plugin package is a workflow layer.
+1. Locate the existing Personal Commands integration. Read its health and, when available, `devices.list`. Do not invent endpoint URLs, credentials or successful installation results.
+2. For a requested Mac or Windows computer, select that exact device and inspect its advertised capabilities. The legacy connection's original tools target the Mac; Windows operations require explicit device routing. A bound-device connection already selects its computer.
+3. Report connection, device availability, effective mode and installed release separately. If a device is offline, retain its identity and diagnose that path; do not silently substitute another computer.
+4. When hub metadata is stale, use the advertised `agent.capabilities` refresh action. When ChatGPT tool definitions are stale, use connection Refresh in ChatGPT settings. These actions do not install an agent release.
+5. Respect existing Full/Restricted mode, privacy and the human emergency stop. Full Control is selected in the local control panel by the owner. Do not create another approval step for routine operations already authorized by the active policy.
+
+A private plugin update distributes its bundled skills/metadata. Cloud deployment updates the shared connection service. Computer capabilities come from each installed runtime; another computer inherits them only when it installs that release. Development companion archives are not a signed public installer or an automatic update channel.

@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: Windows Microsoft Edge: native tab navigation, stable targets and recovery
+ok 1 - Windows Microsoft Edge: native tab navigation, stable targets and recovery
+  ---
+  duration_ms: 12055.4182
+  type: 'test'
+  ...
+# {"failure":"BROWSER_TAB_STALE","args":{"browser":"Microsoft Edge","tabId":"9191B0A2B8AA24022730C0DE938C0B11","url":"http://127.0.0.1:49992/two"},"observations":[{"tabId":"5E896A41C90C52553531C3EE6F380515","windowIndex":1,"tabIndex":1,"title":"about:blank","url":"about:blank","observation":{"visible":"hidden","focused":false,"url":"about:blank"}},{"tabId":"AFD3CDC47F84BA2954B906F0BABB25DA","windowIndex":1,"tabIndex":3,"title":"Fixture Two","url":"http://127.0.0.1:49992/two","observation":{"visible":"visible","focused":true,"url":"http://127.0.0.1:49992/two"}}]}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12230.0266

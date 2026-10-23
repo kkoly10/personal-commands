@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-19T03:52:24.000Z",
+  "mac": {
+    "installed": {
+      "createdAt": "2026-10-19T03:48:14.502Z",
+      "treeDigest": "a802b57ddec4db97fce175a06d03e8a4c4fa4094a173c4a601e60b5d7fcafe3b",
+      "sourceCommit": "1b2e906ebdbec3761d1dacebd904223792210472"
+    },
+    "mode": "full",
+    "ownerTrustActive": true,
+    "composition": {
+      "baseInstalledSource": "4f50003c43ea593e33d23748fbcf20216e0626e8",
+      "overlaySource": "1b2e906ebdbec3761d1dacebd904223792210472",
+      "existingDesktopHelperAndControlPreserved": true,
+      "permissionConfigurationChanged": false
+    },
+    "rollout": {
+      "sourceCommit": "1b2e906ebdbec3761d1dacebd904223792210472",
+      "at": "2026-10-19T03:49:33.467Z",
+      "phase": "verified",
+      "result": {
+        "ok": true,
+        "mode": "full",
+        "sourceCommit": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "ownerTrustActive": true,
+        "cloudConnection": {
+          "configured": true,
+          "verified": true,
+          "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+        },
+        "desktopShortcut": "updated",
+        "legacyShortcut": "already_absent"
+      },
+      "history": [
+        {
+          "at": "2026-10-19T03:49:30.409Z",
+          "phase": "applying"
+        },
+        {
+          "at": "2026-10-19T03:49:33.467Z",
+          "phase": "verified",
+          "result": {
+            "ok": true,
+            "mode": "full",
+            "sourceCommit": "1b2e906ebdbec3761d1dacebd904223792210472",
+            "ownerTrustActive": true,
+            "cloudConnection": {
+              "configured": true,
+              "verified": true,
+              "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+            },
+            "desktopShortcut": "updated",
+            "legacyShortcut": "already_absent"
+          }
+        }
+      ]
+    },
+    "dialogStatus": [
+      {
+        "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+      },
+      {
+        "count": 0,
+        "dialogs": [],
+        "displays": [
+          {
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "width": 1440,
+              "height": 900
+            },
+            "displayId": 1,
+            "pixelWidth": 2880,
+            "pixelHeight": 1800,
+            "backingScaleFactor": 2
+          }
+        ],
+        "runsAsRoot": false,
+        "inspectionScope": "known_apple_authentication_process",
+        "accessibilityTrusted": true,
+        "screenRecordingGranted": true,
+        "otherSystemDialogsQualified": false,
+        "requestId": "383b2ba8-5ef9-431e-af64-c6622c9217fc",
+        "requestState": "completed"
+      }
+    ],
+    "staleCancelRefusal": [
+      {
+        "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+      },
+      {
+        "error": {
+          "code": "SYSTEM_DIALOG_CHANGED",
+          "message": "The inspected dialog is gone or changed; inspect again."
+        },
+        "requestId": "c3b34d81-322c-4d70-bd65-631961fe29c4",
+        "requestState": "completed"
+      }
+    ],
+    "positiveCancellationViaRegisteredNewTool": "NOT_REPEATED_NO_NEW_AUTHENTICATION_DIALOG_CREATED; isolated actual positive effect recorded in companion evidence"
+  },
+  "screenshot": {
+    "metadata": [
+      {
+        "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+      },
+      {
+        "path": "/Users/komlankouhikocrecyolympe/Documents/PC-DesktopControlAudit-20261019/installed-screen.png",
+        "bytes": 2952420,
+        "preview": true,
+        "mimeType": "image/jpeg",
+        "imageBytes": 300912,
+        "captureMimeType": "image/png",
+        "coordinateSpace": "preview_pixels_not_desktop_points",
+        "displayGeometryTool": "ui.system_dialogs",
+        "previewMaximumDimension": 1800,
+        "requestId": "1e6e21f6-6337-43ac-8a96-99c59a48895e",
+        "requestState": "completed",
+        "imageDataReturnedSeparately": true
+      }
+    ],
+    "replay": {
+      "requestId": "1e6e21f6-6337-43ac-8a96-99c59a48895e",
+      "sameImageBytes": true,
+      "imageReturned": true,
+      "isError": false
+    },
+    "receiptState": "completed",
+    "bytesReturnedByReceipt": 300912,
+    "visualInspection": "ChatGPT Plugins page visible; authentication dialog absent; no screenshot pixels committed"
+  },
+  "windows": {
+    "binaryRead": [
+      {
+        "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf"
+      },
+      {
+        "data": "AP8BAAcTgA==",
+        "path": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands\\.audit-snapshots\\cloud-binary-fixture.bin",
+        "size": 7,
+        "encoding": "base64",
+        "requestId": "4a76c186-530d-40aa-8df1-044169de303f",
+        "requestState": "completed"
+      }
+    ],
+    "textRead": [
+      {
+        "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf"
+      },
+      {
+        "path": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands\\.audit-snapshots\\cloud-utf8-fixture.txt",
+        "offset": 0,
+        "encoding": "utf8",
+        "lineCount": 1,
+        "truncated": false,
+        "totalLines": 1,
+        "requestId": "d27c4ce2-9110-438b-9c3a-b022229f0799",
+        "requestState": "completed",
+        "text": "café 🧪 Windows"
+      }
+    ]
+  },
+  "devices": [
+    {
+      "id": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "label": "Komlan’s Windows PC",
+      "status": "online",
+      "platform": "win32",
+      "lastSeen": "2026-10-19T03:51:37.28194+00:00",
+      "toolCount": 94
+    },
+    {
+      "id": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "label": "Komlan’s Mac",
+      "status": "online",
+      "platform": "darwin",
+      "lastSeen": "2026-10-19T03:51:41.397493+00:00",
+      "toolCount": 124
+    }
+  ],
+  "cloud": {
+    "id": "dpl_BRGMiC7aCozKotwi88gKRRpVsRsy",
+    "readyState": "READY",
+    "source": "9552baeb8799ed1d59c3763f43bb46abef2c187b"
+  },
+  "limitations": [
+    "Only the observed SecurityAgent authentication dialog family is qualified; other system/protected screens remain open.",
+    "Existing coordinate policy is unchanged and reported as disabled.",
+    "Windows extended native components remain blocked by App Control; no signing or OS-policy bypass.",
+    "No physical sleep/wake/reboot/soak acceptance performed by this repair.",
+    "No commercial readiness or 10/10 certification."
+  ]
+}

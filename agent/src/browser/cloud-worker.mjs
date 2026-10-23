@@ -1,0 +1,55 @@
+import fs from 'node:fs/promises';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {registerBrowserTools} from './tools.mjs';
+import {BrowserSessions} from './sessions.mjs';
+import {DeviceWorker} from '../devices/worker.mjs';
+import {hubRequest} from '../devices/transport.mjs';
+// This existing authenticated transport adapter is OS-independent; its original
+// export name is retained for installed Windows compatibility.
+import {windowsCloudRuntime as authenticatedDeviceRuntime} from '../devices/windows-cloud-runtime.mjs';
+import {browserError} from './chromium.mjs';
+
+export async function probeBrowserWorker({executable}={}){
+  const stateDir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-browser-worker-probe-'));
+  const manager=new BrowserSessions({stateDir,executable,headless:true});
+  const app=http.createServer((_req,res)=>{res.setHeader('content-type','text/html; charset=utf-8');res.end('<title>Personal Commands worker readiness</title><label>Probe <input></label>');});
+  try{
+    await new Promise((resolve,reject)=>{app.once('error',reject);app.listen(0,'127.0.0.1',resolve);});
+    const owner={ownerClientId:'worker-probe',actorKind:'ai'};
+    const s=await manager.open({profileId:'startup',operationId:'startup-'+randomUUID(),url:'http://127.0.0.1:'+app.address().port},owner);
+    const binding={sessionId:s.sessionId},observation=await manager.observe(binding,owner);
+    const input=observation.nodes.find(n=>n.role==='textbox');if(!input)throw browserError('BROWSER_WORKER_PROBE_FAILED');
+    const marker='Worker café 日本語';
+    await manager.act({...binding,operationId:'probe-'+randomUUID(),observationId:observation.observationId,action:{kind:'type',ref:input.ref,text:marker}},owner);
+    const actual=await manager.observe(binding,owner),frame=await manager.capture(binding,owner);
+    if(actual.nodes.find(n=>n.role==='textbox')?.value!==marker||frame.bytes.length<1000)throw browserError('BROWSER_WORKER_PROBE_FAILED');
+    const version=await manager.sessions.get(s.sessionId).connection.send('Browser.getVersion');
+    return {at:new Date().toISOString(),platform:process.platform,node:process.version,chromium:version.product,semanticInput:true,viewportCapture:true,frameRecorded:false,cloudMediaQualified:false};
+  }finally{
+    await manager.shutdown();app.closeAllConnections();await new Promise(resolve=>app.close(resolve));await fs.rm(stateDir,{recursive:true,force:true});
+  }
+}
+
+export async function createBrowserCloudWorker({config,connection,stateDir,request=hubRequest,probe=probeBrowserWorker,hostname=os.hostname()}){
+  if(config.mode!=='full'||config.enableBrowserControl!==true||config.managedBrowserHeadless!==true)throw browserError('BROWSER_WORKER_CONFIGURATION_INVALID');
+  await fs.mkdir(stateDir,{recursive:true,mode:0o700});
+  let readiness;
+  const registryFactory=cfg=>{
+    const registry=new Map();registry.browserSessions=registerBrowserTools(registry,cfg);
+    registry.set('system.health',{name:'system.health',description:'Browser-only worker liveness and actual startup canary. Cloud media and distributed recovery are separate.',meta:{sideEffect:false,capability:'system',annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}},inputSchema:{type:'object',properties:{},additionalProperties:false},handler:async()=>({ok:true,role:'browser-only-worker',readiness,cloudMediaQualified:false,cloudRecoveryQualified:false})});
+    return registry;
+  };
+  const transport=authenticatedDeviceRuntime(config,{deviceToken:connection.token,registryFactory});
+  let worker;
+  try{
+    await transport.agent.init();readiness=await probe({executable:config.managedBrowserExecutable});
+    const tools=transport.agent.listTools(),allowed=new Set(tools.map(t=>t.name));
+    const runtime={call:(tool,args,invocation)=>{if(!allowed.has(tool))throw browserError('BROWSER_WORKER_TOOL_UNAVAILABLE');return transport.call(tool,args,invocation);}};
+    worker=new DeviceWorker({config:connection,runtime,stateDir,request,maxConcurrent:2,isStopped:()=>transport.agent.closed,heartbeat:session=>request(connection,'/devices/'+connection.deviceId+'/heartbeat',{body:{session}})});
+    const announce=async()=>{await request(connection,'/devices/'+connection.deviceId+'/announce',{body:{hostname,platform:process.platform,capabilities:[...allowed],tools,session:worker.session}});worker.announced=true;};
+    return {worker,agent:transport.agent,readiness,tools,announce,close:async()=>{worker.stop();await transport.close();}};
+  }catch(error){worker?.stop();await transport.close();throw error;}
+}

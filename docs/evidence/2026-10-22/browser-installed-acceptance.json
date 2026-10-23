@@ -1,0 +1,134 @@
+{
+  "at": "2026-10-23T00:09:54.953Z",
+  "scope": "SCOPE-033",
+  "kind": "actual-installed-native-tools-through-cloud-hub",
+  "interactiveChatQualified": false,
+  "cloudBrowserQualified": false,
+  "effectTestSource": "3e4a79ef0cbf8aafbda0c9817da4c4f6b11340b3",
+  "finalShutdownCorrectionSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+  "devices": [
+    {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "platform": "mac",
+      "mode": "full",
+      "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+      "healthBasis": "staged-release-manifest-and-rollout-preflight",
+      "browserSessionId": "919077b7-87ad-47fa-9cc6-4580e18ed086",
+      "browserPid": 98271,
+      "pageId": "37FCD1460345A161B81ED8C2CC1CC660",
+      "windowId": 496972190,
+      "initialOuterBounds": {
+        "top": 52,
+        "left": 22,
+        "width": 900,
+        "height": 650,
+        "windowState": "normal"
+      },
+      "finalOuterBounds": {
+        "top": 52,
+        "left": 22,
+        "width": 640,
+        "height": 480,
+        "windowState": "normal"
+      },
+      "pageViewport": {
+        "url": "http://127.0.0.1:52437/",
+        "title": "Personal Commands installed browser check",
+        "width": 640,
+        "height": 337
+      },
+      "unicodeSaved": true,
+      "pageOutcome": "observed",
+      "independentServerFile": {
+        "writes": 1,
+        "value": "Installed café 日本語 – mac",
+        "sourceSha256": "88f4c978d9349f5154092097ee2c45c346e94119f021ca1431372a2bf2467d91"
+      },
+      "duplicateReplayed": true,
+      "staleActionRefused": "BROWSER_OBSERVATION_STALE",
+      "closedState": "closed",
+      "serverStatus": "exited",
+      "serverRootExited": true,
+      "cleanupVerified": true,
+      "nativeToolsPresent": [
+        "browser.executors",
+        "browser.profiles",
+        "browser.session.open",
+        "browser.session.status",
+        "browser.session.recover",
+        "browser.session.observe",
+        "browser.session.act",
+        "browser.session.close",
+        "browser.artifact.read"
+      ]
+    },
+    {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "platform": "windows",
+      "mode": "full",
+      "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+      "healthBasis": "verified-runtime-source-and-native-inventory",
+      "browserSessionId": "24637177-9e1c-459d-a4f1-4192be5cac2c",
+      "browserPid": 5324,
+      "pageId": "3B89FE924A03F087E1ECB18BC8FBE019",
+      "windowId": 2071024285,
+      "initialOuterBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 900,
+        "height": 650,
+        "windowState": "normal"
+      },
+      "finalOuterBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 640,
+        "height": 480,
+        "windowState": "normal"
+      },
+      "pageViewport": {
+        "url": "http://127.0.0.1:55992/",
+        "title": "Personal Commands installed browser check",
+        "width": 624,
+        "height": 329
+      },
+      "unicodeSaved": true,
+      "pageOutcome": "observed",
+      "independentServerFile": {
+        "writes": 1,
+        "value": "Installed café 日本語 – windows",
+        "sourceSha256": "ef278608344c710ba79d741a3f0ba8a3f30cd6448897fde75a67da0afdb43604"
+      },
+      "duplicateReplayed": true,
+      "staleActionRefused": "BROWSER_OBSERVATION_STALE",
+      "closedState": "closed",
+      "serverStatus": "exited",
+      "serverRootExited": true,
+      "cleanupVerified": true,
+      "nativeToolsPresent": [
+        "browser.executors",
+        "browser.profiles",
+        "browser.session.open",
+        "browser.session.status",
+        "browser.session.recover",
+        "browser.session.observe",
+        "browser.session.act",
+        "browser.session.close",
+        "browser.artifact.read"
+      ]
+    }
+  ],
+  "finalSourceVerifiedOnBoth": "a89d73432646bb9030208c80bdfefcd7702905d5",
+  "finalFullSuites": {
+    "windows": {
+      "passed": 671,
+      "failed": 0,
+      "skipped": 132
+    },
+    "mac": {
+      "passed": 722,
+      "failed": 0,
+      "skipped": 81
+    }
+  }
+}

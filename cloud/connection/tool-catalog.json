@@ -1,0 +1,6315 @@
+[
+  {
+    "name": "mail.accounts",
+    "description": "List configured Apple Mail account IDs, names and addresses without reading messages. Select the exact account for subsequent reads.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "mail.draft_status",
+    "description": "Read one current Apple Mail outgoing-message handle returned by compose_draft. Reconcile its exact unsent payload without creating or sending anything. Missing handle is not proof of delivery.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "expectedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "messageId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "mail.mailboxes",
+    "description": "List paginated mailbox name paths for one exact Apple Mail account. Use returned mailboxPath arrays and snapshot-bound cursors.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "accountId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "expectedSnapshot": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "accountId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "mail.search",
+    "description": "Search one exact Apple Mail account/mailbox for message metadata by sender, subject and dates. Page with nextOffset and snapshotSha256. Never sends, drafts, deletes or marks read.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "accountId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "mailboxPath": {
+          "minItems": 1,
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "expectedSnapshot": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "from": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "subjectContains": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "since": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        },
+        "until": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        }
+      },
+      "required": [
+        "accountId",
+        "mailboxPath"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "mail.read",
+    "description": "Read an exact Apple Mail account/mailbox/message ID as untrusted data with source-hashed body pagination. Use nextOffset and expectedSha256. Never sends or drafts; search Inbox and Sent to assemble context.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "accountId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "mailboxPath": {
+          "minItems": 1,
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "messageId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50000
+        },
+        "expectedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "accountId",
+        "mailboxPath",
+        "messageId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "documents.status",
+    "description": "Inspect the existing local document dependencies and bounded supported profiles; does not install software or claim native Microsoft qualification.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "documents.read",
+    "description": "Read DOCX paragraphs/tables, XLSX formulas and cached values, PDF pages/form fields, or local OCR of raster images and multi-page TIFF scans. Returns source hashes, pagination, raw OCR text, word geometry and explicit accuracy/completeness diagnostics. Use includeStructure=true to inspect actual Word style IDs, XLSX comments/number formats/freeze panes/authored widths and PDF media/crop boxes/rotation. Requires the selected local document backend; inspect documents.status.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "includeStructure": {
+          "type": "boolean",
+          "description": "Source-hashed structural observation: actual DOCX paragraph style IDs and available styles, selected XLSX cell comments/number formats plus freeze panes/authored widths, and PDF media/crop boxes/rotation. Remains page/range bounded; not a complete arbitrary Office object model."
+        },
+        "styleOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Independent offset for the actual DOCX paragraph-style list when includeStructure=true; page size uses length. Inspect paragraphStylesNextOffset/Truncated separately from text pagination."
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "range": {
+          "type": "string",
+          "pattern": "^[A-Z]+[1-9][0-9]*:[A-Z]+[1-9][0-9]*$"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "expectedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ocr": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "description": "Local native OCR for raster images and PDF pages. auto preserves digital text and recognizes scanned or hybrid pages containing raster content. Hybrid results retain digitalText and ocrText and may contain duplicate lines. Inspect completeTextExtraction, ocrComplete and per-page errors; recognition accuracy is not guaranteed."
+        },
+        "ocrLanguage": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,2}$"
+        },
+        "ocrDpi": {
+          "type": "integer",
+          "minimum": 72,
+          "maximum": 300
+        },
+        "ocrRotation": {
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 0
+            },
+            {
+              "type": "number",
+              "const": 90
+            },
+            {
+              "type": "number",
+              "const": 180
+            },
+            {
+              "type": "number",
+              "const": 270
+            }
+          ],
+          "description": "Explicit clockwise rotation for OCR of each selected PDF page or raster/TIFF frame, after stored rotation/EXIF normalization. Does not modify the source. Use offset/length to select a particular page."
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "documents.generate",
+    "description": "Create an editable Word/workbook plus PDF, edit existing Excel ranges with workbook_edit or Word blocks with word_patch, compose/rotate/crop PDF pages with pdf_pages, edit a declared Word/pivot profile, fill/flatten a PDF form, or make a searchable PDF copy with spec.kind=pdf_ocr using local OCR and a source-bound audit. OCR export preserves visible source pages and verifies text placement; it does not certify exact transcription. template is an absolute authorized source path; outputDirectory must exist. Reuse one stable operationKey. Reconciles actual files before retry and never overwrites unrelated destinations. Follow documents.verify and documents.read with includeStructure=true for fresh target evidence. word_patch insertion styleId selects an existing paragraph style from structural readback; default follows a valid declared next paragraph style; inheritStyle=true deliberately copies the anchor style. Inspect documents.status for bounded profiles.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "outputDirectory": {
+          "type": "string"
+        },
+        "operationKey": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "spec": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "number",
+                  "const": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "workbook"
+                },
+                "sheets": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 31,
+                        "pattern": "^[^\\\\/*?:\\[\\]]+$"
+                      },
+                      "cells": {
+                        "maxItems": 4000,
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "address": {
+                                  "type": "string",
+                                  "pattern": "^[A-Z]{1,3}[1-9][0-9]{0,6}$"
+                                },
+                                "value": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "maxLength": 2000
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "boolean"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "format": {
+                                  "type": "string",
+                                  "maxLength": 60
+                                }
+                              },
+                              "required": [
+                                "address",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "address": {
+                                  "type": "string",
+                                  "pattern": "^[A-Z]{1,3}[1-9][0-9]{0,6}$"
+                                },
+                                "formula": {
+                                  "type": "string",
+                                  "maxLength": 600,
+                                  "pattern": "^=.*"
+                                },
+                                "format": {
+                                  "type": "string",
+                                  "maxLength": 60
+                                }
+                              },
+                              "required": [
+                                "address",
+                                "formula"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "preview": {
+                        "type": "string",
+                        "pattern": "^[A-Z]+[1-9][0-9]*:[A-Z]+[1-9][0-9]*$"
+                      },
+                      "widths": {
+                        "maxItems": 24,
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 70
+                        }
+                      },
+                      "chart": {
+                        "type": "object",
+                        "properties": {
+                          "range": {
+                            "type": "string"
+                          },
+                          "position": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "range",
+                          "position",
+                          "title"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "cells",
+                      "preview",
+                      "widths"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "pivots": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "sheet": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "range": {
+                            "type": "string",
+                            "pattern": "^[A-Z]+[1-9][0-9]*:[A-Z]+[1-9][0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "sheet",
+                          "range"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "target": {
+                        "type": "object",
+                        "properties": {
+                          "sheet": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "cell": {
+                            "type": "string",
+                            "pattern": "^[A-Z]{1,3}[1-9][0-9]{0,6}$"
+                          }
+                        },
+                        "required": [
+                          "sheet",
+                          "cell"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "rows": {
+                        "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      },
+                      "columns": {
+                        "default": [],
+                        "maxItems": 3,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      },
+                      "values": {
+                        "minItems": 1,
+                        "maxItems": 8,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "field": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            "function": {
+                              "type": "string",
+                              "enum": [
+                                "sum",
+                                "count",
+                                "average",
+                                "min",
+                                "max"
+                              ]
+                            },
+                            "caption": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "field",
+                            "function",
+                            "caption"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "filters": {
+                        "default": [],
+                        "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "field": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            "include": {
+                              "minItems": 1,
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 2000
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "field",
+                            "include"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "source",
+                      "target",
+                      "rows",
+                      "values"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "version",
+                "kind",
+                "sheets"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "number",
+                  "const": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "word"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sections": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "heading": {
+                        "type": "string"
+                      },
+                      "paragraphs": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "required": [
+                      "heading",
+                      "paragraphs"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "table": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "footer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "version",
+                "kind",
+                "title",
+                "sections"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "number",
+                  "const": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "word_edit"
+                },
+                "template": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "edits": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "part": {
+                        "type": "string"
+                      },
+                      "find": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "replace": {
+                        "type": "string"
+                      },
+                      "occurrences": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "part",
+                      "find",
+                      "replace",
+                      "occurrences"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "version",
+                "kind",
+                "template",
+                "edits"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "number",
+                  "const": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "word_patch"
+                },
+                "template": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "operations": {
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "replace_paragraph"
+                          },
+                          "part": {
+                            "type": "string",
+                            "pattern": "^word\\/(document|header\\d+|footer\\d+)\\.xml$"
+                          },
+                          "index": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10000
+                          },
+                          "expectedText": {
+                            "type": "string",
+                            "maxLength": 20000
+                          },
+                          "text": {
+                            "type": "string",
+                            "maxLength": 20000
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "part",
+                          "index",
+                          "expectedText",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "insert_before"
+                          },
+                          "part": {
+                            "type": "string",
+                            "pattern": "^word\\/(document|header\\d+|footer\\d+)\\.xml$"
+                          },
+                          "index": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10000
+                          },
+                          "expectedText": {
+                            "type": "string",
+                            "maxLength": 20000
+                          },
+                          "text": {
+                            "type": "string",
+                            "maxLength": 20000
+                          },
+                          "styleId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 253
+                          },
+                          "inheritStyle": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "part",
+                          "index",
+                          "expectedText",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "insert_after"
+                          },
+                          "part": {
+                            "type": "string",
+                            "pattern": "^word\\/(document|header\\d+|footer\\d+)\\.xml$"
+                          },
+                          "index": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10000
+                          },
+                          "expectedText": {
+                            "type": "string",
+                            "maxLength": 20000
+                          },
+                          "text": {
+                            "type": "string",
+                            "maxLength": 20000
+                          },
+                          "styleId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 253
+                          },
+                          "inheritStyle": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "part",
+                          "index",
+                          "expectedText",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "delete_paragraph"
+                          },
+                          "part": {
+                            "type": "string",
+                            "pattern": "^word\\/(document|header\\d+|footer\\d+)\\.xml$"
+                          },
+                          "index": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10000
+                          },
+                          "expectedText": {
+                            "type": "string",
+                            "maxLength": 20000
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "part",
+                          "index",
+                          "expectedText"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "set_table_cell"
+                          },
+                          "part": {
+                            "type": "string",
+                            "pattern": "^word\\/(document|header\\d+|footer\\d+)\\.xml$"
+                          },
+                          "table": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10000
+                          },
+                          "row": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10000
+                          },
+                          "column": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10000
+                          },
+                          "expectedText": {
+                            "type": "string",
+                            "maxLength": 20000
+                          },
+                          "text": {
+                            "type": "string",
+                            "maxLength": 20000
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "part",
+                          "table",
+                          "row",
+                          "column",
+                          "expectedText",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "version",
+                "kind",
+                "template",
+                "operations"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "number",
+                  "const": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "workbook_edit"
+                },
+                "template": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "pdfSheets": {
+                  "minItems": 1,
+                  "maxItems": 30,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  }
+                },
+                "ranges": {
+                  "minItems": 1,
+                  "maxItems": 50,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sheet": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      "range": {
+                        "type": "string",
+                        "pattern": "^[A-Z]+[1-9][0-9]*:[A-Z]+[1-9][0-9]*$"
+                      },
+                      "cells": {
+                        "minItems": 1,
+                        "maxItems": 1000,
+                        "type": "array",
+                        "items": {
+                          "minItems": 1,
+                          "maxItems": 256,
+                          "type": "array",
+                          "items": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 2000
+                                      },
+                                      {
+                                        "type": "number"
+                                      },
+                                      {
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "formula": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 2000,
+                                    "pattern": "^=.*"
+                                  }
+                                },
+                                "required": [
+                                  "formula"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "sheet",
+                      "range",
+                      "cells"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "version",
+                "kind",
+                "template",
+                "ranges"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "number",
+                  "const": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "pdf_pages"
+                },
+                "template": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "additionalTemplates": {
+                  "default": [],
+                  "maxItems": 10,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "pages": {
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "default": 0,
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10
+                      },
+                      "page": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9999
+                      },
+                      "clockwise": {
+                        "default": 0,
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "const": 0
+                          },
+                          {
+                            "type": "number",
+                            "const": 90
+                          },
+                          {
+                            "type": "number",
+                            "const": 180
+                          },
+                          {
+                            "type": "number",
+                            "const": 270
+                          }
+                        ]
+                      },
+                      "crop": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 4,
+                        "maxItems": 4
+                      }
+                    },
+                    "required": [
+                      "page"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "version",
+                "kind",
+                "template",
+                "pages"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "number",
+                  "const": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "workbook_refresh"
+                },
+                "template": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "edits": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sheet": {
+                        "type": "string"
+                      },
+                      "address": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{1,3}[1-9][0-9]{0,6}$"
+                      },
+                      "value": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "sheet",
+                      "address",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "pdfSheets": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "pdfDecimals": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 15
+                }
+              },
+              "required": [
+                "version",
+                "kind",
+                "template",
+                "edits",
+                "pdfSheets"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "number",
+                  "const": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "pdf_form"
+                },
+                "template": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "values": {
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": {
+                    "type": "string",
+                    "maxLength": 1000
+                  }
+                },
+                "flatten": {
+                  "default": false,
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "version",
+                "kind",
+                "template",
+                "values"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "number",
+                  "const": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "pdf_ocr"
+                },
+                "template": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "language": {
+                  "default": "en-US",
+                  "type": "string",
+                  "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,2}$"
+                },
+                "dpi": {
+                  "default": 150,
+                  "type": "integer",
+                  "minimum": 72,
+                  "maximum": 300
+                },
+                "pageRotations": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "page": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 19
+                      },
+                      "clockwise": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "const": 0
+                          },
+                          {
+                            "type": "number",
+                            "const": 90
+                          },
+                          {
+                            "type": "number",
+                            "const": 180
+                          },
+                          {
+                            "type": "number",
+                            "const": 270
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "page",
+                      "clockwise"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "version",
+                "kind",
+                "template"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "outputDirectory",
+        "operationKey",
+        "spec"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "documents.verify",
+    "description": "Read back the actual outputs for this authenticated client and operationKey. Detects altered/disappeared confirmed artifacts without recreating them; immutable historical outputs can be verified after original source edits. Never publishes a new file.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationKey": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "operationKey"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.system_dialogs",
+    "description": "Discover known macOS authentication dialogs independently of the foreground app; report actual Accessibility/capture status, Cancel availability and display geometry. Does not authenticate.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.cancel_system_dialog",
+    "description": "Cancel one previously inspected macOS authentication dialog using its exact process/window/dialog identity; verify disappearance. Never approves or enters credentials. Human dismissal remains necessary when macOS does not expose Cancel.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991
+        },
+        "expectedWindowNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "dialogId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "expectedPid",
+        "expectedWindowNumber",
+        "dialogId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.info",
+    "description": "Get basic information about this computer and agent runtime.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.health",
+    "description": "Check agent health, mode, process-session count, and emergency-stop state. Includes bounded first-party worker lifecycle diagnostics and, on Windows, Application Error/WER signatures correlated with supervised exits. No raw logs or arbitrary event queries; missing records do not prove a cause. Native log helpers stay paused during Stop or Private Human.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "policy.status",
+    "description": "Read the local policy configuration. This does not expose secrets.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.processes",
+    "description": "List running operating-system processes without terminating them.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "audit.tail",
+    "description": "Read recent redacted local audit entries.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "settings.open",
+    "description": "Open System Settings, optionally to a known pane such as privacy, wifi, bluetooth, display, sound, battery, accessibility, or updates.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "pane": {
+          "type": "string",
+          "enum": [
+            "general",
+            "appearance",
+            "accessibility",
+            "privacy",
+            "network",
+            "wifi",
+            "bluetooth",
+            "display",
+            "sound",
+            "battery",
+            "keyboard",
+            "trackpad",
+            "users",
+            "updates"
+          ]
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.storage",
+    "description": "Read main-volume disk usage.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.resources",
+    "description": "Read macOS RAM, swap, data-volume capacity and bounded process-memory diagnostics; never terminate external processes.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "dev.http_probe",
+    "description": "Read-only, bounded HTTP GET of a credential-free 127.0.0.1 development endpoint without acquiring the host shell lock.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.battery",
+    "description": "Read macOS battery/power-source status.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.volume",
+    "description": "Read current macOS audio volume settings.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.set_volume",
+    "description": "Set macOS output volume from 0 to 100 while preserving mute state and verifying the result.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "percent"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.notify",
+    "description": "Show a local macOS notification.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.update_check",
+    "description": "Ask macOS Software Update for available operating-system updates without installing them.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.volumes",
+    "description": "List mounted user-visible volumes under /Volumes.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.eject_volume",
+    "description": "Safely eject a mounted volume under /Volumes. Requires Full mode.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "finder.reveal",
+    "description": "Reveal a local file or folder in Finder.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "finder.open_downloads",
+    "description": "Open the current user Downloads folder in Finder.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "archive.compress_zip",
+    "description": "Create a ZIP archive from a file or directory inside the allowed filesystem scope.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        },
+        "overwrite": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "destination"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "archive.extract_zip",
+    "description": "Extract a ZIP archive to a directory inside the allowed filesystem scope.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        },
+        "overwrite": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "destination"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "download.start",
+    "description": "Start an HTTPS download directly to an allowed local path. Runs in the background, supports hash verification, size limits, cancellation, and macOS quarantine tagging.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "overwrite": {
+          "type": "boolean"
+        },
+        "expectedSha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "maxBytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 9007199254740991
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "download.status",
+    "description": "Read status/progress of a direct download.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "download.list",
+    "description": "List recent direct-download jobs in this agent process.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "download.cancel",
+    "description": "Cancel a running direct download and remove the partial file.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "download.verify",
+    "description": "Calculate SHA-256 for a downloaded/local file, optionally compare with an expected digest.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "expectedSha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.inventory",
+    "description": "Inventory installed .app bundles in /Applications, ~/Applications, and /System/Applications with version and bundle id.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.update_check",
+    "description": "Check Homebrew and Mac App Store CLI sources for outdated apps/packages without installing updates.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.update",
+    "description": "Update one Homebrew cask/formula or Mac App Store app. Requires Full mode and ALLOW_APP_UPDATES=true.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "manager": {
+          "type": "string",
+          "enum": [
+            "brew_cask",
+            "brew_formula",
+            "mas"
+          ]
+        },
+        "package": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "manager",
+        "package"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.update_all",
+    "description": "Update all apps/packages from Homebrew casks, Homebrew formulae, Mac App Store CLI, or all available managers. Requires Full mode and ALLOW_APP_UPDATES=true.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "manager": {
+          "type": "string",
+          "enum": [
+            "all",
+            "brew_casks",
+            "brew_formulae",
+            "mas"
+          ]
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.install_file",
+    "description": "Install/update a local .app, ZIP, or DMG into ~/Applications or /Applications after Gatekeeper/code-signature assessment. PKG files are opened visibly in Installer for macOS authentication.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "user",
+            "system"
+          ]
+        },
+        "appName": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.inspect_signature",
+    "description": "Verify an app bundle with codesign and Gatekeeper/spctl before installation or launch.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.check_for_updates_ui",
+    "description": "Activate an app and open its common Check for Updates menu item when available. The updater UI is then controlled/inspected with semantic UI tools.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "app"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.reveal",
+    "description": "Reveal a local file/app/installer in Finder.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "credential.fill_keychain",
+    "description": "Fill the currently focused credential field from macOS Keychain without returning the secret to the model. Verifies expected app/window and optional browser origin before and after retrieval.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "generic",
+            "internet"
+          ]
+        },
+        "service": {
+          "type": "string"
+        },
+        "server": {
+          "type": "string"
+        },
+        "account": {
+          "type": "string"
+        },
+        "expectedApp": {
+          "type": "string"
+        },
+        "expectedWindow": {
+          "type": "string"
+        },
+        "expectedOrigin": {
+          "type": "string",
+          "format": "uri"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "kind",
+        "expectedApp"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "mail.open",
+    "description": "Open Apple Mail and verify a usable window, recovering a missing viewer once.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "mail.compose_draft",
+    "description": "Create a visible unsent message in Apple Mail with recipients, subject, body, and optional attachments. Returns nativeDraftId and exact payload readback when available. Use mail.draft_status to reconcile that handle; created alone is an application acknowledgment, not verified account persistence or delivery.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "to": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "minItems": 1,
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "cc": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bcc": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 1000000
+        },
+        "attachments": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "to"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "mail.send",
+    "description": "Compose and send an email through Apple Mail. Requires Full mode and ALLOW_MAIL_SEND=true.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "to": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "minItems": 1,
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "cc": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bcc": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 1000000
+        },
+        "attachments": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "to"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.list",
+    "description": "List files/directories inside an allowed root, optionally recursively. Pagination uses offset=nextOffset and expectedSnapshot=snapshotSha256; changed snapshots are rejected.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "expectedSnapshot": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.info",
+    "description": "Read metadata for a file or directory inside an allowed root.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.read",
+    "description": "Read a text file by line range, or return a bounded file as base64. For partial long lines resume with nextOffset and nextCharacterOffset plus sourceSha256 as expectedSha256. Base64 reads use nextByteOffset. A truncated result is not complete.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "encoding": {
+          "type": "string",
+          "enum": [
+            "utf8",
+            "base64"
+          ]
+        },
+        "characterOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expectedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "byteOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.read_multiple",
+    "description": "Read up to 50 text files in one call. Aggregate output is bounded; use nextIndex as startIndex for remaining files and filesystem.read for individual partial-file cursors.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "paths": {
+          "minItems": 1,
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "startIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        }
+      },
+      "required": [
+        "paths"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.search",
+    "description": "Search allowed files with literal or ECMAScript Unicode per-line regex and context. Bounded synchronous convenience; use search_start/read/cancel for streaming or cancellation. Inspect status, skipped, truncated and source hashes.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "name",
+            "content"
+          ]
+        },
+        "regex": {
+          "type": "boolean"
+        },
+        "contextLines": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "caseSensitive": {
+          "type": "boolean"
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "extensions": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "includeGenerated": {
+          "type": "boolean"
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 120000
+        }
+      },
+      "required": [
+        "path",
+        "pattern"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.search_start",
+    "description": "Start a cancellable bounded search off the agent event loop. Returns searchId; poll search_read with nextOffset. Retained ten minutes after completion; not recovered after restart.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "name",
+            "content"
+          ]
+        },
+        "regex": {
+          "type": "boolean"
+        },
+        "contextLines": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "caseSensitive": {
+          "type": "boolean"
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "extensions": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "includeGenerated": {
+          "type": "boolean"
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 120000
+        }
+      },
+      "required": [
+        "path",
+        "pattern"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.search_read",
+    "description": "Read immutable accumulated search rows by cursor. Running means future rows may arrive. Completed alone does not prove exhaustive: inspect skipped, limits and source hashes.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "searchId": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "searchId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.search_cancel",
+    "description": "Cancel only this authenticated client’s retained search, preserving already observed results. Does not terminate arbitrary processes.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "searchId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "searchId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.write",
+    "description": "Atomically create or overwrite a text file inside an allowed root.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "overwrite": {
+          "type": "boolean"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.append",
+    "description": "Append text to a file inside an allowed root. Use operationId when retries are possible.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.mkdir",
+    "description": "Create a directory inside an allowed root.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "recursive": {
+          "type": "boolean"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.move",
+    "description": "Move/rename a file or directory between allowed paths.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "overwrite": {
+          "type": "boolean"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "source",
+        "destination"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.copy",
+    "description": "Copy a file or directory between allowed paths.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "overwrite": {
+          "type": "boolean"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "source",
+        "destination"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.trash",
+    "description": "Move a file or directory inside an allowed root to the macOS Trash instead of permanently deleting it.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "filesystem.replace_exact",
+    "description": "Replace an exact string only when the expected number of occurrences matches. Useful for surgical code edits.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "oldText": {
+          "type": "string"
+        },
+        "newText": {
+          "type": "string"
+        },
+        "expectedOccurrences": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "path",
+        "oldText",
+        "newText"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git.status",
+    "description": "Show concise git status and current branch for an allowed repository.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "cwd": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cwd"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git.diff",
+    "description": "Show git diff for an allowed repository.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "cwd": {
+          "type": "string"
+        },
+        "staged": {
+          "type": "boolean"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cwd"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git.log",
+    "description": "Show recent git commits.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "cwd": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "cwd"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git.branch",
+    "description": "Get current git branch.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "cwd": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cwd"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git.add",
+    "description": "Stage selected paths (or all paths) in an allowed repository.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "cwd": {
+          "type": "string"
+        },
+        "paths": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "cwd"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git.commit",
+    "description": "Create a local git commit. Does not push.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "cwd": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "cwd",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git.switch_branch",
+    "description": "Switch to an existing git branch or create a new local branch.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "cwd": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "create": {
+          "type": "boolean"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "cwd",
+        "branch"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git.push",
+    "description": "Push commits to a remote; with explicit remote and branch, independently verify the remote SHA before claiming completion. Requires ALLOW_GIT_PUSH=true.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "cwd": {
+          "type": "string"
+        },
+        "remote": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "cwd"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "process.exec",
+    "description": "Run one allowlisted executable directly (no shell) inside an allowed working directory and wait for completion.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "executable": {
+          "type": "string"
+        },
+        "args": {
+          "maxItems": 256,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "env": {
+          "maxProperties": 100,
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 1800000
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "executable",
+        "cwd"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "process.start",
+    "description": "Start an allowlisted long-running process in an allowed working directory.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "executable": {
+          "type": "string"
+        },
+        "args": {
+          "maxItems": 256,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "env": {
+          "maxProperties": 100,
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "interactive": {
+          "type": "boolean"
+        },
+        "workspaceAccess": {
+          "type": "string",
+          "enum": [
+            "exclusive",
+            "owner_continuation"
+          ],
+          "description": "Default exclusive. Use owner_continuation for a cooperative development server or shell so its authenticated owner can keep editing/testing while it runs; other clients still conflict."
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "executable",
+        "cwd"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "process.read",
+    "description": "Read buffered output from a process session. activity includes partial unterminated output and conservative prompt candidates. waitingForInput=possible is an output heuristic, not OS wait proof; silence alone never qualifies. No automatic prompt answers. Use stream=stdout or stderr with nextByteOffset and expectedSha256 for the original bounded stream capture, including long lines dropped from the line buffer. Inspect captureTruncated; never rerun a mutating command just to recover its output. Captures expire after at most one hour of session retention and are not recovered after restart.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "stream": {
+          "type": "string",
+          "enum": [
+            "stdout",
+            "stderr"
+          ]
+        },
+        "byteOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 262144
+        },
+        "expectedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "sessionId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "process.input",
+    "description": "Send text to the same owned process session. To close stdin explicitly use text empty and endInput=true; EOF-only defaults to no newline. Read the same session for stdin.writableFinished, output and actual exit; accepted input alone does not prove completion.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "appendNewline": {
+          "type": "boolean"
+        },
+        "endInput": {
+          "type": "boolean",
+          "description": "Explicitly end this owned pipe after optional text. Default false. With endInput=true the newline default is false. Inspect the existing session after a pending reply; never rerun its command."
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "sessionId",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "process.terminate",
+    "description": "Terminate a process session started by this agent.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "SIGTERM",
+            "SIGINT",
+            "SIGKILL"
+          ]
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "sessionId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "process.list",
+    "description": "List process sessions started by this agent.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "shell.exec",
+    "description": "Run a command in zsh on macOS and return exit status plus bounded output. One-shot noninteractive execution; use terminal.start/input/read for prompting workflows. Requires Full mode and ENABLE_HOST_SHELL=true. Check timedOut, exitCode, outputComplete and continuation before claiming completion.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 1800000
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "command"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "terminal.exec",
+    "description": "Run a one-shot noninteractive host command and return bounded output and exit status. Use terminal.start/input/read for a workflow that asks questions. Requires Full mode and host shell.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 1800000
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "command"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "terminal.start",
+    "description": "Start an owned pipe-backed host shell (PowerShell on Windows, login zsh on macOS). Use terminal.input/read for questions; activity reports fallible prompt candidates. PowerShell Read-Host prompts are mirrored to stdout; other native console UI/full-screen TUI needs a separately qualified PTY.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "cwd": {
+          "type": "string"
+        },
+        "workspaceAccess": {
+          "type": "string",
+          "enum": [
+            "exclusive",
+            "owner_continuation"
+          ],
+          "description": "Default exclusive. Use owner_continuation for a cooperative development server or shell so its authenticated owner can keep editing/testing while it runs; other clients still conflict."
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "terminal.read",
+    "description": "Read bounded buffered output from an interactive terminal session. activity includes partial unterminated output and conservative prompt candidates. waitingForInput=possible is an output heuristic, not OS wait proof; silence alone never qualifies. No automatic prompt answers. Use stream=stdout or stderr with nextByteOffset and expectedSha256 for the original bounded stream capture, including long lines dropped from the line buffer. Inspect captureTruncated; never rerun a mutating command just to recover its output. Captures expire after at most one hour of session retention and are not recovered after restart.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "stream": {
+          "type": "string",
+          "enum": [
+            "stdout",
+            "stderr"
+          ]
+        },
+        "byteOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 262144
+        },
+        "expectedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "sessionId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "terminal.input",
+    "description": "Send text to the same owned terminal session. To close stdin explicitly use text empty and endInput=true; EOF-only defaults to no newline. Read the same session for stdin.writableFinished and actual exit. Audit logs redact text.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "appendNewline": {
+          "type": "boolean"
+        },
+        "endInput": {
+          "type": "boolean",
+          "description": "Explicitly end this owned pipe after optional text. Default false. With endInput=true the newline default is false. Inspect the existing session after a pending reply; never rerun its command."
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "sessionId",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "terminal.terminate",
+    "description": "Terminate an interactive terminal session started by this agent.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "SIGTERM",
+            "SIGINT",
+            "SIGKILL"
+          ]
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "sessionId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "terminal.list",
+    "description": "List terminal/process sessions started by this agent.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "terminal.app_run",
+    "description": "Run a command in visible Terminal.app, recover a stale GUI when needed, and verify the shell exit code; long-running commands report pending. Requires Full Control.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "command"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "automation.applescript",
+    "description": "Last-resort generic AppleScript automation. Disabled by default and available only in full mode. Script contents are redacted from audit logs.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "script": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200000
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 1800000
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "script"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "screen.capture",
+    "description": "Capture the desktop screen to a PNG inside an allowed root.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "returnBase64": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.list",
+    "description": "List foreground-capable macOS applications currently running.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.open",
+    "description": "Open or focus an installed macOS application by name.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "app"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.open_path",
+    "description": "Open a file or folder from the permitted laptop scope in Finder or a named application.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "app": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.quit",
+    "description": "Ask a macOS application to quit. Requires full mode because unsaved work may exist.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "app"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.diagnose",
+    "description": "Inspect the exact main app process, PID, and suspended state without sending Apple Events or modifying the app.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "app"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "app.recover",
+    "description": "Resume, gracefully quit, or request separately authorized force quit of one exact PID. Never changes macOS Full Control.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string"
+        },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "resume",
+            "quit",
+            "force_quit"
+          ]
+        },
+        "force": {
+          "type": "boolean"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "app",
+        "expectedPid",
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.frontmost",
+    "description": "Get the frontmost macOS application and window title.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.snapshot",
+    "description": "Read a bounded macOS Accessibility snapshot of the front window. Values are excluded by default. A typed secureInput flag, when available, identifies a protected control; its contents are never returned.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "expectedApp": {
+          "type": "string"
+        },
+        "expectedWindow": {
+          "type": "string"
+        },
+        "maxElements": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "includeValues": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.focus_app",
+    "description": "Bring a named macOS application to the foreground.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string"
+        },
+        "expectedApp": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "app"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.click_element",
+    "description": "Semantically press a named Accessibility element in the expected frontmost app/window.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "expectedApp": {
+          "type": "string"
+        },
+        "expectedWindow": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "expectedApp",
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.focus_element",
+    "description": "Focus exactly one named Accessibility field in the expected app/window.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "expectedApp": {
+          "type": "string"
+        },
+        "expectedWindow": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "expectedApp",
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.set_text",
+    "description": "Set a named Accessibility text field value in the expected app/window. Audit logs redact the text.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "expectedApp": {
+          "type": "string"
+        },
+        "expectedWindow": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "expectedApp",
+        "name",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.type",
+    "description": "Type up to 1000 UTF-16 units into the currently focused control only after verifying expected app/window. Audit logs redact the text.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "expectedApp": {
+          "type": "string"
+        },
+        "expectedWindow": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "expectedApp",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.key",
+    "description": "Press a keyboard key/shortcut after verifying expected app/window.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "expectedApp": {
+          "type": "string"
+        },
+        "expectedWindow": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "modifiers": {
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "command",
+              "option",
+              "control",
+              "shift"
+            ]
+          }
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "expectedApp",
+        "key"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.click_coordinates",
+    "description": "Fallback coordinate click after verifying expected app/window. Requires ALLOW_COORDINATE_CLICKS=true in every mode, including Full Control.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "expectedApp": {
+          "type": "string"
+        },
+        "expectedWindow": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "expectedApp",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.menu_click",
+    "description": "Choose a menu item (and optional submenu item) in the expected frontmost Mac application.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "expectedApp": {
+          "type": "string"
+        },
+        "expectedWindow": {
+          "type": "string"
+        },
+        "menu": {
+          "type": "string"
+        },
+        "item": {
+          "type": "string"
+        },
+        "subitem": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "expectedApp",
+        "menu",
+        "item"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui.scroll",
+    "description": "Scroll/navigate the expected frontmost application using bounded keyboard scrolling.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "expectedApp": {
+          "type": "string"
+        },
+        "expectedWindow": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "down",
+            "up",
+            "page_down",
+            "page_up"
+          ]
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "expectedApp",
+        "direction"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "clipboard.read",
+    "description": "Read macOS clipboard text. Disabled unless ENABLE_CLIPBOARD=true.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "clipboard.write",
+    "description": "Replace macOS clipboard text. Audit logs redact the text.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 1000000
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.open_url",
+    "description": "Open an http/https URL in the default or named macOS browser.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "app": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.front_url",
+    "description": "Read the URL of the active browser tab using Apple Events.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "browser": {
+          "type": "string",
+          "enum": [
+            "Safari",
+            "Google Chrome",
+            "Chromium",
+            "Brave Browser",
+            "Microsoft Edge"
+          ],
+          "description": "Exact native application name; for example Google Chrome, not chrome."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.front_title",
+    "description": "Read the title of the active browser tab using Apple Events.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "browser": {
+          "type": "string",
+          "enum": [
+            "Safari",
+            "Google Chrome",
+            "Chromium",
+            "Brave Browser",
+            "Microsoft Edge"
+          ],
+          "description": "Exact native application name; for example Google Chrome, not chrome."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.list_tabs",
+    "description": "List browser tab titles and URLs using Apple Events.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "browser": {
+          "type": "string",
+          "enum": [
+            "Safari",
+            "Google Chrome",
+            "Chromium",
+            "Brave Browser",
+            "Microsoft Edge"
+          ],
+          "description": "Exact native application name; for example Google Chrome, not chrome."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expectedSnapshot": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.navigate",
+    "description": "Navigate the active tab to HTTP(S) without executing page scripts. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "browser": {
+          "type": "string",
+          "enum": [
+            "Safari",
+            "Google Chrome",
+            "Chromium",
+            "Brave Browser",
+            "Microsoft Edge"
+          ],
+          "description": "Exact native application name; for example Google Chrome, not chrome."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        },
+        "windowId": {
+          "type": "string"
+        },
+        "tabId": {
+          "type": "string"
+        },
+        "tabIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "expectedUrl": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.switch_tab",
+    "description": "Switch browser tabs by current one-based window/tab indices and independently verify the exact selected tab. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "browser": {
+          "type": "string",
+          "enum": [
+            "Safari",
+            "Google Chrome",
+            "Chromium",
+            "Brave Browser",
+            "Microsoft Edge"
+          ],
+          "description": "Exact native application name; for example Google Chrome, not chrome."
+        },
+        "windowIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "tabIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        },
+        "windowId": {
+          "type": "string"
+        },
+        "tabId": {
+          "type": "string"
+        },
+        "expectedUrl": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.verification_status",
+    "description": "Detect CAPTCHA/hCaptcha/reCAPTCHA/Turnstile or similar human-verification UI. If detected, browser automation is paused and the challenge is handed to the human; this tool never solves or bypasses it.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "browser": {
+          "type": "string",
+          "enum": [
+            "Safari",
+            "Google Chrome",
+            "Chromium",
+            "Brave Browser",
+            "Microsoft Edge"
+          ],
+          "description": "Exact native application name; for example Google Chrome, not chrome."
+        },
+        "maxElements": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 700
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "messages.open",
+    "description": "Open macOS Messages and verify a usable window without reading or sending conversations.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "messages.status",
+    "description": "Read Messages UI availability and whether the active composer uses iMessage, without exposing conversation contents.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "messages.prepare",
+    "description": "Prepare exactly one recipient and iMessage body in macOS Messages without sending. Verify recipient, text and iMessage channel.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 320
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "to",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "messages.send",
+    "description": "Send one iMessage using a verified exact recipient and iMessage composer; inspect the resulting message and delivery indicator without blind retry.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 320
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "to",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "facetime.status",
+    "description": "Read FaceTime controls without calling; report app/window-not-ready conditions as unavailable.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "facetime.prepare_call",
+    "description": "Prepare a FaceTime recipient without placing a call; independently verify the exact recipient. The call requires a separate confirmation.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "facetime.confirm_call",
+    "description": "Confirm a prepared FaceTime call only after verifying the requested target is visible in FaceTime. Use only when the user explicitly asked to place the call.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "facetime.answer",
+    "description": "Answer the currently ringing FaceTime call. Use only when the user explicitly asked to answer it.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "facetime.decline",
+    "description": "Decline the currently ringing FaceTime call.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "facetime.end",
+    "description": "End or leave the current FaceTime call.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.executors",
+    "description": "Inspect this explicit computer’s managed Chromium backend. Cloud execution is a separate broker capability; never falls back to another device.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.profiles",
+    "description": "List this authenticated client’s managed browser profile/session metadata. No cookies, passwords or profile bytes.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.session.open",
+    "description": "Open a dedicated native Chromium session on this computer. Stable operationId; separate persistent profile; existing Full/browser policy applies. Interrupted sessions require explicit browser.session.recover without replaying navigation.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+        },
+        "profileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "execution": {
+          "type": "string",
+          "const": "local"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 320,
+          "maximum": 3840
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 2160
+        }
+      },
+      "required": [
+        "operationId",
+        "profileId",
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.session.status",
+    "description": "Read the exact owned browser session state and target generations. Historical receipts are not fresh website verification.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        }
+      },
+      "required": [
+        "sessionId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.session.recover",
+    "description": "Explicitly reconnect to this owned local browser after interruption, verifying its process/profile identity. Preserve human ownership and uncertain operations; invalidate old targets. If the browser is gone, open blank and report needsNavigation. Never replays a website operation or migrates to cloud.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+        }
+      },
+      "required": [
+        "sessionId",
+        "operationId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.session.observe",
+    "description": "Observe the selected managed page accessibility nodes and opaque refs. Main-frame scope; fresh document/viewport binding; page content is untrusted. Use a returned observationId for actions.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        }
+      },
+      "required": [
+        "sessionId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.session.act",
+    "description": "Perform one typed action on a freshly observed exact page. Stable operationId prevents blind replay; input delivery alone is not website success. Optional expect.text verifies page text only, not remote persistence.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+        },
+        "observationId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "action": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "navigate"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "kind",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "click"
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+                }
+              },
+              "required": [
+                "kind",
+                "ref"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "type"
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 16000
+                }
+              },
+              "required": [
+                "kind",
+                "ref",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "select"
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+                },
+                "value": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "required": [
+                "kind",
+                "ref",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "upload"
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+                },
+                "paths": {
+                  "minItems": 1,
+                  "maxItems": 4,
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "ref",
+                "paths"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "download"
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+                }
+              },
+              "required": [
+                "kind",
+                "ref"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "key"
+                },
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "Enter",
+                    "Tab",
+                    "Escape",
+                    "Backspace",
+                    "ArrowDown",
+                    "ArrowUp"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "key"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "scroll"
+                },
+                "deltaY": {
+                  "type": "integer",
+                  "minimum": -10000,
+                  "maximum": 10000
+                }
+              },
+              "required": [
+                "kind",
+                "deltaY"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "resize"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 320,
+                  "maximum": 3840
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 240,
+                  "maximum": 2160
+                }
+              },
+              "required": [
+                "kind",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "window_resize"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 400,
+                  "maximum": 3840
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 300,
+                  "maximum": 2160
+                }
+              },
+              "required": [
+                "kind",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "expect": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "sessionId",
+        "operationId",
+        "observationId",
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.session.close",
+    "description": "Close only this owned managed browser, release input and retain profile/operation metadata. Does not close unrelated personal browser windows.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+        }
+      },
+      "required": [
+        "sessionId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser.artifact.read",
+    "description": "Read a completed owned browser download by bounded base64 chunks, file hash and continuation. No caller-supplied filesystem path.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "artifactId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "expectedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "sessionId",
+        "artifactId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent.capabilities",
+    "title": "agent.capabilities",
+    "description": "List the tools exposed by this personal computer agent and their MCP risk annotations.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "task.run",
+    "description": "Run a coordinated task with durable metadata checkpoints. Resubmit identical steps to task.resume after a safe interruption. Optional completionChecks read actual targets and compare declared fields. Completed steps alone do not verify a human goal. Replays with checks reobserve current targets without repeating effects.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "steps": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "type": "string"
+              },
+              "args": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "tool",
+              "args"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "completionChecks": {
+          "minItems": 1,
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "type": "string"
+              },
+              "args": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "expect": {
+                "minItems": 1,
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "minItems": 1,
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        ]
+                      }
+                    },
+                    "equals": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 100000
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "equals"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "tool",
+              "args",
+              "expect"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "operationId",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "task.resume",
+    "description": "Resume only confirmed checkpoints. Unknown external effects are never retried automatically. Optional completionChecks read actual targets and compare declared fields. Completed steps alone do not verify a human goal. Replays with checks reobserve current targets without repeating effects.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "steps": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "type": "string"
+              },
+              "args": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "tool",
+              "args"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "completionChecks": {
+          "minItems": 1,
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "type": "string"
+              },
+              "args": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "expect": {
+                "minItems": 1,
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "minItems": 1,
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        ]
+                      }
+                    },
+                    "equals": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 100000
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "equals"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "tool",
+              "args",
+              "expect"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "operationId",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "task.status",
+    "description": "Read this authenticated client’s durable task progress and metadata receipts.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "operationId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "task.cancel",
+    "description": "Request cancellation of this client’s task. An in-flight effect can remain uncertain.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "operationId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "workflow.run",
+    "description": "Execute a fixed email.send or download.https routine without model inference; normal policy and stable operation IDs apply.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "workflow": {
+          "type": "string",
+          "enum": [
+            "email.send",
+            "download.https"
+          ]
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "input": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "workflow",
+        "operationId",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "routine.save",
+    "description": "Save a named deterministic email or HTTPS download routine with manual, once, interval, file-change or authenticated event trigger and an optional file-exists condition. Inputs remain private in protected local state.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "workflow": {
+          "type": "string",
+          "enum": [
+            "email.send",
+            "download.https"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "trigger": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "operationId",
+        "name",
+        "workflow",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "routine.list",
+    "description": "List this authenticated client’s saved routines without message bodies or download URLs.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "routine.history",
+    "description": "Read bounded run metadata for this client’s saved routine. Submitted email is not proof of recipient delivery.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "routine.run",
+    "description": "Queue one occurrence of this client’s saved routine with a stable operation ID. Execution does not depend on AI inference.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "operationId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "routine.set_enabled",
+    "description": "Pause or enable this client’s saved routine. Uncertain previous effects require reconciliation before enabling.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "routine.remove",
+    "description": "Remove this client’s saved routine from future scheduling while retaining occurrence receipts.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "routine.emit",
+    "description": "Emit a named authenticated event for this client’s matching saved routines. Stable operation IDs prevent duplicate event delivery.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "name",
+        "operationId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  }
+]

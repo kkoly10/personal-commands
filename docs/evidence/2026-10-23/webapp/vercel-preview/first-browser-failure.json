@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-23T17:06:09.483Z",
+  "origin": "https://personal-commands-connection-72ov974gj-komlan-kouhikos-projects.vercel.app",
+  "source": "6527646fcc51817697546070c1b42c1698b57595",
+  "boundaries": [],
+  "screenshots": [],
+  "limitations": [
+    "Headless Chromium responsive test, not physical iPhone/cellular qualification.",
+    "Existing hub execution identity; no human-actor override or live desktop stream."
+  ],
+  "cleanup": {
+    "ownedBrowserClosed": true,
+    "testProfileRemoved": true
+  },
+  "failure": {
+    "code": "BROWSER_PROTOCOL_FAILED",
+    "message": "BROWSER PROTOCOL FAILED."
+  }
+}

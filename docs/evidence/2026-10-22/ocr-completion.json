@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-031",
+  "date": "2026-10-22",
+  "status": "QUALIFIED_PRIVATE_OCR_PROFILES_INSTALLED",
+  "baseCommit": "3b30b591285dc7a405bdf9e6401758b9a4e21c4f",
+  "runtimeSourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+  "branch": "research/commercial-foundation-20261019",
+  "worktree": "/Users/komlankouhikocrecyolympe/Documents/PC-Commercial-Foundation-20261019",
+  "report": "docs/OCR-COMPLETION-2026-10-22.md",
+  "localEvidence": "~/Documents/PC-OCR-Finish-20261022",
+  "windowsEvidence": "C:\\Users\\Komlan\\PersonalCommands\\qa\\ocr-finish-20261022-a6c5d244",
+  "tests": {
+    "mac": {
+      "total": 748,
+      "passed": 730,
+      "failed": 0,
+      "skipped": 18,
+      "log": "mac-shipping-final.tap",
+      "shippingCode": true
+    },
+    "windowsFull": {
+      "total": 748,
+      "passed": 679,
+      "failed": 0,
+      "skipped": 69,
+      "receipt": "windows-full-receipt.json",
+      "note": "Full suite ran before the final platform-independent clipping saturation guard and added assertion. Other shipping runtime code was identical. The exact committed Windows shipping source then passed all 21 focused OCR tests, including that guard; counts are separate reruns, not additive."
+    },
+    "windowsShipping": {
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "windows-final-install-evidence.json",
+      "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960"
+    },
+    "cloud": {
+      "total": 72,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 9,
+      "note": "Live database opt-in regressions skipped; authenticated readiness and real-device outcomes checked separately.",
+      "log": "cloud-shipping-final.tap"
+    },
+    "nativePayloadMutationsRejected": 13,
+    "corruptedExportClonesRejected": 8,
+    "misplacedTextOriginalRed": "placement-adversarial-red.tap",
+    "misplacedTextCorrected": "page-rotation-mac.tap",
+    "nativeSwift": "Actual OCR helper rebuilt and executed. Source/binary binding is recorded by agent/bin/document-ocr-build.json; native helper passed its build verification.",
+    "sourceCheck": "334 JavaScript modules; exactly pinned dependencies",
+    "roadmap": {
+      "workstreams": 61,
+      "gates": 8,
+      "preservedFragments": 1169
+    }
+  },
+  "installation": {
+    "mac": {
+      "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+      "treeDigest": "f770bd481f72da6dfbd66b255b5c5bf3efd11357e75cacbd51d9fa7cd5977615",
+      "mode": "full",
+      "ownerTrustActive": true,
+      "killSwitchActive": false,
+      "preflight": true,
+      "rollbackProtectedRollout": "verified",
+      "immutableInventoryReverified": true,
+      "commonProvenance": "unrecorded",
+      "publisherAuthenticated": false
+    },
+    "windows": {
+      "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+      "mode": "full",
+      "killSwitchActive": false,
+      "composition": "source-overlay-with-preserved-native",
+      "sourceVerified": true,
+      "nativeVerified": true,
+      "immutableRelease": false,
+      "publisherAuthenticated": false,
+      "installer": [
+        {
+          "ok": true,
+          "nativeComponents": 3,
+          "processLaunchVerified": true,
+          "profile": "extended"
+        },
+        {
+          "immutableRelease": false,
+          "publisherAuthenticated": false,
+          "state": "verified",
+          "composition": "source-overlay-with-preserved-native",
+          "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+          "createdAt": "2026-10-22T14:15:13.933Z",
+          "sourceVerified": true,
+          "nativeVerified": true,
+          "sourceFileCount": 227,
+          "nativeFileCount": 23,
+          "integrityBasis": "local_install_record"
+        },
+        {
+          "extendedNativeQualified": true,
+          "nativePreserved": true,
+          "ok": true,
+          "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+          "connection": "connected",
+          "installRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\dfb8c49b4587-private\\agent"
+        }
+      ],
+      "installCompletedAt": "2026-10-22T14:15:17.9128993Z"
+    },
+    "cloud": {
+      "deployment": "dpl_BZ18X89N5wpawQrMHAutk4W4ZTAc",
+      "url": "https://personal-commands-connection.vercel.app",
+      "readiness": 200,
+      "toolCount": 139,
+      "newOcrSchemasVerified": true,
+      "privatePluginVersionUnchanged": "1.0.7",
+      "note": "The cloud/native MCP schemas and installed runtimes carry the capability update. No new OpenAI plugin package, public installer or branding change was made."
+    }
+  },
+  "liveOutcomes": {
+    "execution": "Actual installed documents.read/generate/verify through Personal Commands devices.call; separate pypdf/PDFium readback against pre-run nonce-owned source expectations.",
+    "mac": {
+      "evidence": "mac-installed-outcome.json",
+      "independent": "mac-installed-independent.json",
+      "tiffFrames": 3,
+      "pdfPages": 2,
+      "sourceHashes": {
+        "scan.png": "7f1aef186f2b8b99cf849460b0ddfcc0571f3e47de4b6b70c5f4d5be5dca7cb6",
+        "receipt.png": "6052e092a972e318305fb9ca885886afef9f77e9199106e62ffb17424355e8cd",
+        "pages.tiff": "4da0711fec531d63491a98e67b1e7a8776a7e89fe2f5b149ac4af85094a8a826",
+        "source.pdf": "b611d79fd8819946f77c8ca59fa609ad963ce756a2b4e59175662a7a0ae7e62f"
+      },
+      "expected": {
+        "invoice": "Invoice 8761",
+        "total": "TOTAL 75.12",
+        "receipt": "Receipt 7911"
+      },
+      "files": [
+        {
+          "name": "office-97aa0760d2ba90bef99a565b10b66b6f-searchable.pdf",
+          "size": 72720,
+          "sha256": "36397a097d7f25df563a8ead6bb3ab240d8e9fa2d2a72ec585b228e741cb1c52"
+        },
+        {
+          "name": "office-97aa0760d2ba90bef99a565b10b66b6f-ocr.json",
+          "size": 6086,
+          "sha256": "366841217cc9583f58dc23ad6bdec383c24a82cea5633e0e969ca83b5b3f19b5"
+        }
+      ],
+      "actualInvertedPageText": "Receipt 7911",
+      "verification": "published",
+      "replayUnchanged": true
+    },
+    "windows": {
+      "evidence": "windows-installed-outcome.json",
+      "independent": "windows-installed-independent.json",
+      "tiffFrames": 3,
+      "pdfPages": 2,
+      "sourceHashes": {
+        "scan.png": "2e9128e3453c0a239dbe16ced020710a52fe3bce43892e44ae03381273f7b563",
+        "receipt.png": "0b7d274f7c9516fcad94ff6711e420d73c08f942f8eeb4b3703eec23a1b46040",
+        "pages.tiff": "6c28526f4a3523c150fdba424ddb20e987ae9dd6ac9aec874ba381bbbe6749aa",
+        "source.pdf": "857df4bf01fbbc6dfcff6b8556b79705458f553ef4a2518d3ac1af3ac1475e93"
+      },
+      "expected": {
+        "invoice": "Invoice 4500",
+        "total": "TOTAL 76.25",
+        "receipt": "Receipt 2915"
+      },
+      "files": [
+        {
+          "name": "office-306d492f7fef9465e9776437fa2ac071-searchable.pdf",
+          "size": 75186,
+          "sha256": "b4f40964c5d5a32ae944a9e9d1d6caf01ec564b4c38a721781fdacdbae0959ea"
+        },
+        {
+          "name": "office-306d492f7fef9465e9776437fa2ac071-ocr.json",
+          "size": 5704,
+          "sha256": "fee45e0f21acd039b0a11af262ba7e3afe1636c62d66b8b34747b67cbd5864e2"
+        }
+      ],
+      "actualInvertedPageText": "Receipt 2915",
+      "verification": "published",
+      "replayUnchanged": true
+    },
+    "visualReadback": {
+      "sourceAndOutputPixelsIdenticalOnBothPagesOnBothPlatforms": true,
+      "macRenderedPreviewInspected": true,
+      "windowsRenderedPreviewInspected": true
+    },
+    "sourcesUnchanged": true
+  },
+  "cleanup": {
+    "ownedFixtureTeardown": "Source tests remove their unique state/resources; the new test fixture explicitly asserts absence after teardown. Retained copies are evidence, not live jobs.",
+    "reviewArtifactsRetained": true,
+    "ownerStopOrPermissionsChanged": false,
+    "oneOffWindowsUpdaterRemoved": true,
+    "oneOffRemovalEvidence": "Native schtasks.exe query returned file-not-found for the exact owned update task, while the original Personal Commands Device task query succeeded and reported Running.",
+    "administrativeProbeLimitation": "PowerShell Get-ScheduledTask inventory queries timed out at 10s and 30s after installation; native Scheduler readback succeeded. No Task Scheduler/WMI service restart or OS permission change was attempted.",
+    "windowsInstallerLog": "UTF-16LE log decoded explicitly in windows-final-install-evidence.json; original bytes preserved.",
+    "nativeMacStageAndRolloutLocks": {
+      "pendingStages": [],
+      "rolloutLockPresent": false
+    },
+    "unrelatedResearchWorktree": "Preserved clean at 9cb27c65fbee79b90d384b6c1e13b4f802befa18",
+    "windowsSchedulerNativeReadback": {
+      "oneOffTask": "Personal Commands OCR Update dfb8c49",
+      "oneOffQueryExit": 1,
+      "oneOffError": "The system cannot find the file specified.",
+      "originalDeviceTask": "Personal Commands Device",
+      "originalDeviceTaskQueryExit": 0,
+      "originalDeviceTaskState": "Running"
+    }
+  },
+  "originalFailuresPreserved": [
+    "initial desired-outcome reds",
+    "compressed-equivalent TIFF reproducer",
+    "blank-frame export failure",
+    "misplaced invisible-layer acceptance",
+    "Windows raw array-shaped flags/count",
+    "upside-down Windows recognition",
+    "fresh-checkout missing native helper and EOL-only differences",
+    "truncated/oversized source-transfer attempts",
+    "Mac live fixture TIFF encoder-state error, corrected using fresh image copies without changing frozen expected text",
+    "administrative PowerShell inventory timeouts"
+  ],
+  "limits": {
+    "accuracyGuaranteed": false,
+    "strictHistoricalWindowsReferenceQualified": false,
+    "maxSearchableExportPages": 20,
+    "pixelsPerPage": 16000000,
+    "exportGlyphs": "Existing distributable font's actual coverage is checked; unsupported glyphs fail explicitly.",
+    "automaticUpsideDownDetectionUniversal": false,
+    "handwritingQualified": false,
+    "encryptedOrSignedTransformationQualified": false,
+    "searchablePdfAQualified": false,
+    "allFiftyRequestsQualified": false,
+    "physicalG2Qualified": false,
+    "cleanOsInstallationQualified": false,
+    "publicRelease": false,
+    "externalMessagesSent": false,
+    "productionBusinessDataChanged": false
+  },
+  "sourceHashes": [
+    {
+      "file": "agent/native/DocumentOCR.swift",
+      "size": 3554,
+      "sha256": "bdf05a07ec990bc3909adebea2aebd15e705d5cc9927033670439125e02415c1"
+    },
+    {
+      "file": "agent/src/documents/ocr.py",
+      "size": 8005,
+      "sha256": "1b43d8dd8c9dac6942d76d6ccd9ded8140d6735b0ff7b3ce41feb138f4f99f90"
+    },
+    {
+      "file": "agent/src/documents/ocr-windows.ps1",
+      "size": 4329,
+      "sha256": "17c1a159e20f58553e40f66ce4db811206b16eb484708c2e79f973483a10c337"
+    },
+    {
+      "file": "agent/src/documents/read.py",
+      "size": 8628,
+      "sha256": "f142efae143fed8b9b9a343ef5cd3a8db6551bcd15dad4f70606d94fcf3eed2f"
+    },
+    {
+      "file": "agent/src/documents/codecs/pdf_ocr.py",
+      "size": 13872,
+      "sha256": "3e9d0adfb007f0ef50c786512d6af0c6e6ff3da1954aee2865109392788c462d"
+    },
+    {
+      "file": "agent/tests/documents-ocr-completion.test.mjs",
+      "size": 21255,
+      "sha256": "34078e5c495bffbd65800293328d58482174e57a9854d6d6743d5a352ff667be"
+    },
+    {
+      "file": "cloud/connection/tool-catalog.json",
+      "size": 151728,
+      "sha256": "400792c2c07bcaf051f3ceaa29123e0b63494245da8f5e29481b3bfad9c1148d"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "file": "original-red.tap",
+      "size": 4547,
+      "sha256": "486ade49ad1bacbce84ec35a48e37606941f4acd78991ff1558190b3afe8e70d"
+    },
+    {
+      "file": "corrected-fixture-red.tap",
+      "size": 4593,
+      "sha256": "fa18a1567f59e03627c238d9d9413f5b42ddd39a2e88831b7999c6ebb860272a"
+    },
+    {
+      "file": "adversarial-first.tap",
+      "size": 3531,
+      "sha256": "854683274bfdaa03ec8b053c445929f61c5155f13dbe1bbf6f1549c1ce989348"
+    },
+    {
+      "file": "placement-adversarial-red.tap",
+      "size": 955,
+      "sha256": "7b84f20435cf7df3f2e49d5eaf3e0025cdcf26b259067ad8a3b8ec2c214e1428"
+    },
+    {
+      "file": "geometry-correction-first.tap",
+      "size": 2010,
+      "sha256": "7f34b9118cdd38553045d6b978ea6728fc06740ecae2cb3d7f28a3f6b8a1f1c7"
+    },
+    {
+      "file": "page-rotation-mac.tap",
+      "size": 2332,
+      "sha256": "fc87a18d88fce4b8f44bc34b609504bc0778ca5a4828824d64e99c139d56dde1"
+    },
+    {
+      "file": "mac-shipping-final.tap",
+      "size": 71387,
+      "sha256": "b99a4de5658ef3c7b8f12b639cb5d12c960042f790b8d50ddee9fc869485f108"
+    },
+    {
+      "file": "cloud-tests-final.tap",
+      "size": 9141,
+      "sha256": "e18741ff1f94a0f20385bb803fb1c29d74cb5dc20efbb245c298ada9f70aa3d1"
+    },
+    {
+      "file": "mac-stage.json",
+      "size": 418,
+      "sha256": "407172fcb807b0c011b0aa06e6e9936a92f88796eae6d19120e1506864886eae"
+    },
+    {
+      "file": "mac-preflight.json",
+      "size": 500,
+      "sha256": "0949808ee289432dd737a4c2bb3067ffa9092cb69c0038540c07ed5a42456f8d"
+    },
+    {
+      "file": "mac-installed-outcome.json",
+      "size": 22334,
+      "sha256": "54dd345b752a70630f2efd50858794d004bad26d43eb6955cfe3d939235de306"
+    },
+    {
+      "file": "mac-installed-independent.json",
+      "size": 502,
+      "sha256": "df544a0b0cdd7993035425fca336c817b47bd9b9823f586cf4888bc7e367d4aa"
+    },
+    {
+      "file": "windows-installed-outcome.json",
+      "size": 22152,
+      "sha256": "d7d879bbb177575bcc56f5c067b819d840940104c111dd8335c3449c011b4891"
+    },
+    {
+      "file": "windows-installed-independent.json",
+      "size": 503,
+      "sha256": "a0c6c64144870f64819fb1a7f9037aa9c29e0e72793598e83eeba4da127d1d4b"
+    },
+    {
+      "file": "windows-full-receipt.json",
+      "size": 242496,
+      "sha256": "08b7a057b05971a765490343ccc077aa995efc4d5042bf2047b9c8f340328e9c"
+    },
+    {
+      "file": "cloud-live-verification.json",
+      "size": 250,
+      "sha256": "29cb6ff57dbc3c13736b66103cbf8b22657080647801e5b8d09420032da1ebe5"
+    },
+    {
+      "file": "cloud-shipping-final.tap",
+      "size": 9127,
+      "sha256": "8cf3967520f2d9e05464593eaf074af2b513ad72a9c7675298ad67a2a99adebd"
+    },
+    {
+      "file": "mac-final-cleanup.json",
+      "size": 47,
+      "sha256": "6332a1694a21bc373a3ea2de91c91e120438f3cf9f6479a0c3bb0aea91ca4b12"
+    },
+    {
+      "file": "windows-final-install-evidence.json",
+      "size": 1761,
+      "sha256": "bfcfc17b8952c3200c4f7d7c1054f1c41b5dcd5b32d325d72ba4df629dc1dc7e"
+    }
+  ]
+}

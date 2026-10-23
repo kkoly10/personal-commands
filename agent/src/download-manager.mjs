@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {syncDirectory} from './state-file-platform.mjs';
 import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
@@ -39,6 +40,8 @@ export class DownloadManager {
     return {
       id: job.id, ownerClientId:job.ownerClientId??'legacy-mcp', taskId:job.taskId??null, status: job.status, url: safePublicUrl(job.url), destination: job.destination,
       bytesReceived: job.bytesReceived, totalBytes: job.totalBytes,
+      declaredContentLength: job.declaredContentLength ?? null, contentEncoding: job.contentEncoding ?? null,
+      totalBytesBasis: job.totalBytesBasis ?? 'LEGACY_UNSPECIFIED',
       startedAt: job.startedAt, completedAt: job.completedAt ?? null,
       sha256: job.sha256 ?? null, contentType: job.contentType ?? null,
       error: job.error ?? null, quarantineApplied: job.quarantineApplied ?? false
@@ -48,11 +51,17 @@ export class DownloadManager {
   async #persist(job) {
     await fs.mkdir(this.downloadStateDir, { recursive: true, mode: 0o700 });
     const state = { ...this.#public(job), sessionId: job.sessionId, tempPath: job.tempPath, expectedSha256: job.expectedSha256 };
-    await fs.writeFile(path.join(this.downloadStateDir, `${job.id}.json`), JSON.stringify(state, null, 2), { encoding: 'utf8', mode: 0o600 });
+    const file=path.join(this.downloadStateDir,`${job.id}.json`),temporary=file+'.tmp-'+randomUUID();
+    let handle;try{handle=await fs.open(temporary,'wx',0o600);await handle.writeFile(JSON.stringify(state,null,2));await handle.sync();await handle.close();handle=null;await fs.rename(temporary,file);await syncDirectory(this.downloadStateDir);}
+    finally{await handle?.close();await fs.rm(temporary,{force:true}).catch(()=>{});}
   }
 
   async #loadPersisted(id) {
-    try { return JSON.parse(await fs.readFile(path.join(this.downloadStateDir, `${validateId(id)}.json`), 'utf8')); } catch { return null; }
+    const file=path.join(this.downloadStateDir,`${validateId(id)}.json`);
+    let raw;try{const st=await fs.lstat(file);if(!st.isFile()||st.isSymbolicLink()||st.size>128*1024)throw new AgentError('Invalid download history.','DOWNLOAD_STATE_CORRUPT');raw=await fs.readFile(file,'utf8');}
+    catch(e){if(e.code==='ENOENT')return null;if(e.code==='DOWNLOAD_STATE_CORRUPT')throw e;throw new AgentError('Download history cannot be read.','DOWNLOAD_STATE_UNAVAILABLE');}
+    try{const value=JSON.parse(raw);if(value.id!==id||!['running','completed','failed','cancelled','interrupted'].includes(value.status)||typeof value.destination!=='string'||value.bytesReceived!==undefined&&(!Number.isFinite(value.bytesReceived)||value.bytesReceived<0))throw Error();return value.bytesReceived===undefined?{...value,bytesReceived:null,progressMetadataUnavailable:true}:value;}
+    catch{throw new AgentError('Download history is corrupt; reconcile its destination before starting another transfer.','DOWNLOAD_STATE_CORRUPT');}
   }
 
   async start(args, context={}) {
@@ -102,9 +111,14 @@ export class DownloadManager {
       }
       if (!response.ok) throw new AgentError(`HTTP ${response.status} downloading requested resource`, 'DOWNLOAD_HTTP_ERROR');
       const rawLength=response.headers.get('content-length');
-      const len = rawLength===null ? NaN : Number(rawLength);
-      if (Number.isFinite(len) && len > job.maxBytes) throw new AgentError(`Download is ${len} bytes; limit is ${job.maxBytes}.`, 'DOWNLOAD_TOO_LARGE');
-      job.totalBytes = Number.isFinite(len) ? len : null;
+      const len = rawLength!==null && /^\d+$/.test(rawLength) && Number.isSafeInteger(Number(rawLength)) ? Number(rawLength) : null;
+      const encoding=response.headers.get('content-encoding')?.trim().toLowerCase() || null;
+      const identity=encoding===null || encoding==='identity';
+      // Fetch decodes encoded bodies, but Content-Length still describes their
+      // encoded representation. Never compare that header with saved-byte progress.
+      job.declaredContentLength=len;job.contentEncoding=encoding;job.totalBytesBasis='DECODED_BODY_BYTES';
+      if (identity && len!==null && len > job.maxBytes) throw new AgentError(`Download is ${len} bytes; limit is ${job.maxBytes}.`, 'DOWNLOAD_TOO_LARGE');
+      job.totalBytes = identity ? len : null;
       job.contentType = response.headers.get('content-type') || null;
       await this.#persist(job);
       handle = await fs.open(job.tempPath, 'wx', 0o600);
@@ -145,16 +159,18 @@ export class DownloadManager {
       if(job.overwrite) await fs.rename(job.tempPath,job.destination);
       else {await fs.link(job.tempPath,job.destination);await fs.unlink(job.tempPath);}
       await fs.chmod(job.destination, 0o644).catch(() => {});
-      job.status = 'completed';
+      job.totalBytes=job.bytesReceived;
       job.completedAt = new Date().toISOString();
-      await this.#persist(job);
+      await this.#persist({...job,status:'completed'});
+      job.status = 'completed';
     } catch (error) {
       if (handle) await handle.close().catch(() => {});
       await fs.rm(job.tempPath, { force: true }).catch(() => {});
-      job.status = job.controller.signal.aborted ? 'cancelled' : 'failed';
+      const terminalStatus = job.cancelRequested ? 'cancelled' : 'failed';
       job.error = { code: error.code ?? 'DOWNLOAD_FAILED', message: 'Download failed or was cancelled; no signed URL is included.' };
       job.completedAt = new Date().toISOString();
-      await this.#persist(job).catch(() => {});
+      try{await this.#persist({...job,status:terminalStatus});job.status=terminalStatus;}
+      catch{job.status='failed';job.error={code:'DOWNLOAD_STATE_UNAVAILABLE',message:'Inspect the actual destination; final history could not be persisted.'};}
     }
   }
 
@@ -173,14 +189,14 @@ export class DownloadManager {
   async list(args = {}) {
     const limit = Math.max(1, Math.min(Number(args.limit) || 100, 500));
     await fs.mkdir(this.downloadStateDir, { recursive: true, mode: 0o700 }).catch(() => {});
-    let names = []; try { names = await fs.readdir(this.downloadStateDir); } catch {}
-    const rows = [];
-    for (const name of names.filter((n) => n.endsWith('.json')).slice(-limit * 2)) {
-      try { rows.push(await this.status({id:name.slice(0,-5)})); } catch {}
+    let names;try{names=(await fs.readdir(this.downloadStateDir)).filter(n=>n.endsWith('.json')).sort();}catch{throw new AgentError('Download history is unavailable.','DOWNLOAD_STATE_UNAVAILABLE');}
+    const rows = [],skipped=[];const candidates=names.slice(-limit*2);
+    for (const name of candidates) {
+      try { rows.push(await this.status({id:name.slice(0,-5)})); } catch(error){skipped.push({id:name.slice(0,-5),reasonCode:error.code??'DOWNLOAD_STATE_UNAVAILABLE'});}
     }
     for (const job of this.jobs.values()) { const pub = this.#public(job); const i = rows.findIndex((r) => r.id === pub.id); if (i >= 0) rows[i] = pub; else rows.push(pub); }
     rows.sort((a,b) => String(b.startedAt).localeCompare(String(a.startedAt)));
-    return { downloads: rows.slice(0, limit) };
+    return {downloads:rows.slice(0,limit),skipped,recordsExamined:candidates.length,totalPersistedRecords:names.length,truncated:names.length>candidates.length||rows.length>limit,historyComplete:skipped.length===0&&names.length<=candidates.length&&rows.length<=limit};
   }
 
   async cancel(args) {
@@ -199,7 +215,7 @@ export class DownloadManager {
       return this.#public(persisted);
     }
     if (job.status !== 'running') return this.#public(job);
-    job.controller.abort();
+    job.cancelRequested=true;job.controller.abort();
     await this.#persist(job).catch(() => {});
     return { ...this.#public(job), cancelRequested: true };
   }

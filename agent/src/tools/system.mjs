@@ -2,6 +2,8 @@ import os from 'node:os';
 import fs from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { policySummary, killSwitchStatus } from '../policy.mjs';
+import {connectionDiagnostics} from '../devices/connection-diagnostics.mjs';
+import {windowsCrashDiagnostics} from '../devices/windows-crash-diagnostics.mjs';
 
 async function listSystemProcesses(limit = 200) {
   const output = await new Promise((resolve, reject) => {
@@ -25,9 +27,13 @@ export function createSystemTools(config, processManager) {
     async info() {
       return { name: config.name, version: config.version, hostname: os.hostname(), platform: process.platform, arch: process.arch, node: process.version, uptimeSeconds: Math.round(os.uptime()), totalMemoryBytes: os.totalmem(), freeMemoryBytes: os.freemem(), cpus: os.cpus().length, home: os.homedir() };
     },
-    async health() {
+    async health(_args,context={}) {
       const killSwitch=await killSwitchStatus(config);
-      return { ok: true, timestamp: new Date().toISOString(),
+      const diagnostics=await connectionDiagnostics(config);
+      if(process.platform==='win32')diagnostics.nativeCrashes=killSwitch.active||context.canRunDiagnostics?.()===false?
+        {state:'not_queried_while_stopped_or_private'}:await windowsCrashDiagnostics(diagnostics);
+      return { ok: true, timestamp: new Date().toISOString(), processUptimeSeconds:Math.floor(process.uptime()),
+        connectionDiagnostics:diagnostics,
         killSwitchActive: killSwitch.active, ownerEmergencyStopActive: killSwitch.ownerEmergencyStopActive,
         safetyHoldActive: killSwitch.safetyHoldActive, killSwitch,
         processSessions: processManager.list().length, mode: config.mode };

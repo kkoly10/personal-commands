@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "at": "2026-10-19T01:29:13.076Z",
+  "status": "LIVE_CLOUD_TWO_DEVICES_PARTIAL_COMMERCIAL_ACCEPTANCE",
+  "service": "https://personal-commands-connection.vercel.app",
+  "cloud": {
+    "provider": "Vercel",
+    "connectorReplicas": 2,
+    "connectorRuntime": "openai/tunnel-client v0.0.16",
+    "hostingDependency": "Vercel Daemons public beta",
+    "databaseProject": "gotyqamdmjxadntkvhkk",
+    "schema": "pc_connection",
+    "rentalPublicTablesUnchanged": 128
+  },
+  "devices": [
+    {
+      "id": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "platform": "darwin",
+      "hostname": "komlans-MacBook-Air.local",
+      "nativeExecutorBase": "bbee8888cb43cb41eecf73aba9ecd12edd848e34",
+      "deviceOverlay": "2629d345f12685fb9baf62f6fff0970d6ad2ae82",
+      "mode": "full"
+    },
+    {
+      "id": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "platform": "win32",
+      "hostname": "DESKTOP-GK1O0VJ",
+      "installedSource": "a96136eca875e8c272adae8f12d3a736de5b8e12",
+      "supportedCapabilities": 87,
+      "controlBasis": "owner_selected_windows_install"
+    }
+  ],
+  "verified": {
+    "boundPersonalCommandsMacHealthThroughCloudIngress": true,
+    "macHostedIngressRetired": true,
+    "macStandaloneCloudWorkerRetired": true,
+    "windowsCloudNativeUiFixtureEffects": true,
+    "windowsDownloadedBootstrapUpdate": true,
+    "windowsIdentityPreserved": true,
+    "portableRuntimeInstalled": true,
+    "actualScheduledTaskConnected": true,
+    "macFullPreserved": true,
+    "longCommandPendingThenCompleted": true,
+    "longCommandDurationMs": 65540,
+    "actualFailedTaskRegistrationRestoresPreviousVersion": true,
+    "windowsOwnedDescendantsClosed": true,
+    "windowsCloudCrashRecoveryNoReplay": true,
+    "windowsCloudUiWhileMacOffline": true,
+    "setupSameTabInvitationAndDownload": true,
+    "cloudDiscoveryWhileBothExecutorsOffline": true,
+    "explicitOfflineRequestNoFallback": true,
+    "windowsRestoredAfterOfflineAcceptance": true,
+    "windowsDedicatedBrowserTools": true,
+    "windowsNativeBrowserFormSubmission": true,
+    "windowsFinalSchemaUpdateConnected": true
+  },
+  "tests": {
+    "fullMac": {
+      "total": 531,
+      "pass": 528,
+      "fail": 0,
+      "skip": 3,
+      "source": "dfb6ae243866c557463dc23faceac3c0e2b95d40"
+    },
+    "actualCloudDatabase": {
+      "pass": 12,
+      "fail": 0
+    },
+    "windowsNativeProcessHost": {
+      "pass": 2,
+      "fail": 0
+    },
+    "initialWholeWindowsSuite": {
+      "total": 523,
+      "pass": 408,
+      "fail": 105,
+      "skip": 10,
+      "note": "Mac-specific assumptions; not a whole-Windows-suite pass."
+    },
+    "targetedReleaseTransaction": {
+      "pass": 14,
+      "fail": 0
+    },
+    "targetedDeviceStartupAndLifecycle": {
+      "pass": 17,
+      "fail": 0
+    },
+    "focusedDevicePlatformProcess": {
+      "pass": 34,
+      "fail": 0
+    },
+    "realWindowsBrowsers": {
+      "pass": 2,
+      "fail": 0
+    }
+  },
+  "openAcceptance": [
+    "Recover Mac connection and install/test eager worker startup fix; Mac is currently offline",
+    "Refresh metadata in signed-in ChatGPT browser; available browser is signed out",
+    "Physical reboot and interactive sign-in",
+    "Cross-network and longer outage soak",
+    "Consumer installer for a new Mac",
+    "Cloud dependency remains public beta; no production SLA assertion"
+  ],
+  "sourceCheckpoint": "6724b9a1f494f30b9906fe590e650b780a2dfef0",
+  "currentMacState": {
+    "status": "offline_after_restart_acceptance",
+    "lastVerifiedInstalledSource": "2629d345f12685fb9baf62f6fff0970d6ad2ae82",
+    "attemptedOverlay": "dfb6ae243866c557463dc23faceac3c0e2b95d40",
+    "defect": "Cloud worker previously waited for a local MCP request to start.",
+    "sourceFix": "6724b9a1f494f30b9906fe590e650b780a2dfef0",
+    "sourceRegressionPassed": true,
+    "installedFixVerified": false,
+    "recoveryDownloadAttempt": "Bound Personal Commands download.start returned DEVICE_OFFLINE",
+    "requiresLocalRecovery": true,
+    "cloudReadinessVerificationAddedToRolloutSource": true
+  },
+  "windowsBrowserEvidence": "windows-browser-cloud.json"
+}

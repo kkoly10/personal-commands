@@ -1,0 +1,20 @@
+{
+  "version": "1.0.8",
+  "appBindingByteEqual": true,
+  "skillsByteEqual": true,
+  "allAssetsByteEqual": true,
+  "differences": {
+    ".codex-plugin/plugin.json": {
+      "skills": {
+        "upload": "./skills/",
+        "export": "./skills"
+      },
+      "keywords": {
+        "upload": null,
+        "export": []
+      }
+    }
+  },
+  "sameMembers": true,
+  "exportSha256": "5616b32956e4f598bc03d9654d496dd25424e727c3b21b521c73c8cd11eac4f5"
+}

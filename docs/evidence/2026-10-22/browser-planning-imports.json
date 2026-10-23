@@ -1,0 +1,42 @@
+{
+  "at": "2026-10-22T21:27:49.608Z",
+  "purpose": "Retained unchanged historical planning; 2026-10-22 architecture supersedes provider/runtime assumptions.",
+  "files": [
+    {
+      "path": "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md",
+      "source": "dca2fe9",
+      "sha256": "100cfbd9fd4f735a4104d85f25ecc59ab68b18308518a08ba8167af08363239c",
+      "bytes": 12359
+    },
+    {
+      "path": "docs/INTERACTIVE-BROWSER-ARCHITECTURE-2026-10-21.md",
+      "source": "dca2fe9",
+      "sha256": "ee1dbd26e4e1fd81520e10bf9217478122715a90cb54909a366d188123ff957f",
+      "bytes": 42712
+    },
+    {
+      "path": "docs/INTERACTIVE-BROWSER-SOURCES-2026-10-21.md",
+      "source": "dca2fe9",
+      "sha256": "e9369a865d09c134b09fbbbc2ff48bb5f031aba6390ccacb15631e3c9360c2dd",
+      "bytes": 17486
+    },
+    {
+      "path": "docs/SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md",
+      "source": "dca2fe9",
+      "sha256": "0e4826efecb5583d43ecce20391993175fbd1ffeddc81dbe6acfd148d8e94664",
+      "bytes": 16572
+    },
+    {
+      "path": "docs/evidence/2026-10-21/self-hosted-browser-development-budget.json",
+      "source": "dca2fe9",
+      "sha256": "200d3fec364c4c1c8cb057feb971fc8de6852f6e8d8e2e8fa5e2407f9589caaa",
+      "bytes": 2393
+    },
+    {
+      "path": "docs/evidence/2026-10-21/self-hosted-browser-hosting-research.json",
+      "source": "dca2fe9",
+      "sha256": "7c0c17b648acb7a3e69ea5f42b0a8fb6fb8b15482bd43531ea894699d20016b0",
+      "bytes": 5071
+    }
+  ]
+}

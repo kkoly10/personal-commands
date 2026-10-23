@@ -1,0 +1,349 @@
+{
+  "at": "2026-10-23T00:09:54.941Z",
+  "scope": "SCOPE-033",
+  "state": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+  "sourceBase": "ec91daaa59af1c8fe9a5a766bacdbcd275d22fee",
+  "installedWindows": true,
+  "installedMac": true,
+  "actualChatHostQualified": false,
+  "digitalOceanAccountExists": false,
+  "digitalOceanProvisioned": false,
+  "cloudDatabaseChanged": false,
+  "ownerPolicyChanged": false,
+  "realViewerEvidence": "docs/evidence/2026-10-22/browser-viewer-local.json",
+  "physicalWindowEvidence": "docs/evidence/2026-10-22/browser-physical-windows.json",
+  "windows": {
+    "fullSuite": {
+      "file": "docs/evidence/2026-10-22/browser-shutdown-final-windows.tap",
+      "sourceCommit": "a89d73432646bb9030208c80bdfefcd7702905d5",
+      "tests": 803,
+      "passed": 671,
+      "failed": 0,
+      "skipped": 132
+    },
+    "finalBrowserReattack": {
+      "file": "docs/evidence/2026-10-22/browser-close-gone-green.tap",
+      "scope": "10 managed-browser cases plus 3 worker/package cases",
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    "fullSuiteNote": "Complete final release including artifact, worker/package and already-exited-browser cleanup. Platform/document-runtime skips remain explicit.",
+    "nativeExecutors": "Existing installed bytes copied and preflight passed",
+    "visibleWindowsVerified": true,
+    "realViewerVerified": true,
+    "upstreamReattack": {
+      "file": "docs/evidence/2026-10-22/browser-current-source-reattack.tap",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "connectionChecks": {
+      "file": "docs/evidence/2026-10-22/browser-recovery-connection.tap",
+      "passed": 46,
+      "failed": 0,
+      "skipped": 0
+    },
+    "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+    "mode": "full",
+    "runtimeProvenance": "verified_source_and_native_inventory",
+    "permissionsChanged": false
+  },
+  "candidateSourceFiles": [
+    {
+      "path": "agent/protocol/browser-input.v2.schema.json",
+      "sha256": "ece4e48444205fff62386c490298e0faa5f1108f94c4d2aa3bdfedf18e2816b6",
+      "bytes": 3494
+    },
+    {
+      "path": "agent/scripts/browser-dev.mjs",
+      "sha256": "39f72156f9cb9cbc9b84e7af93a9151d1bcfcfed399180ba6da12feb2db374cf",
+      "bytes": 1314
+    },
+    {
+      "path": "agent/scripts/check-roadmap.mjs",
+      "sha256": "1a696b33e44fa63576d3add27d97ee3ef42189f3235673ed91207598afccb863",
+      "bytes": 11486
+    },
+    {
+      "path": "agent/scripts/qualify-browser-viewer.mjs",
+      "sha256": "7f08d6a5f7a606820a680561b39708eb8bc3b693a2cbc0a98ee7204e739f5d8c",
+      "bytes": 5436
+    },
+    {
+      "path": "agent/scripts/qualify-browser-windows.mjs",
+      "sha256": "8632dd52fc8fa933831f23fd6e0a70b6f376017fd80e05d24d76fe61f2aafbfa",
+      "bytes": 2899
+    },
+    {
+      "path": "agent/src/audit.mjs",
+      "sha256": "7f975b5aa33740ce040f45eab01ed1e4b2ebe03d3ef85cc9472d8f716141db70",
+      "bytes": 5440
+    },
+    {
+      "path": "agent/src/browser/browser-client.mjs",
+      "sha256": "d4739c628e646324eeac743475c70c872f6025fb89bd3e0fcde9cd5efcb2980f",
+      "bytes": 3943
+    },
+    {
+      "path": "agent/src/browser/chromium.mjs",
+      "sha256": "1f0fb7d794c399415589e422b5958a155b69749102ca5e4333cc21f56165a03c",
+      "bytes": 5716
+    },
+    {
+      "path": "agent/src/browser/dev-server.mjs",
+      "sha256": "1f9c3ae31bd85ca78d301bcff9310fc55a72b90c960dcacf8ce355fa99bb85ea",
+      "bytes": 2585
+    },
+    {
+      "path": "agent/src/browser/sessions.mjs",
+      "sha256": "3cf4b0acb084d72ae29c462946ad1ed09d3059295314e660cc76f394a13e4c08",
+      "bytes": 33144
+    },
+    {
+      "path": "agent/src/browser/tools.mjs",
+      "sha256": "99658a5bca12ea926b1047cd0f39502228da6d47f1a20ca05587eb61707af6b1",
+      "bytes": 5612
+    },
+    {
+      "path": "agent/src/browser/viewer.html",
+      "sha256": "f9107012f9877c125259777eedd4495505a350da8b39dd6ff1663d722e559677",
+      "bytes": 2650
+    },
+    {
+      "path": "agent/src/client-http.mjs",
+      "sha256": "b206a9d6ebf4bf37c573b07b462216773480410de4b8596bfde0c757cb7420aa",
+      "bytes": 4856
+    },
+    {
+      "path": "agent/src/coordination/resource-arbiter.mjs",
+      "sha256": "a0d00d36ca81deec7881ed4b1a963483430df7496434dc973b74711df6f2c041",
+      "bytes": 13060
+    },
+    {
+      "path": "agent/src/devices/worker.mjs",
+      "sha256": "ea6a107d6bdd11fa84bfcaef56722ab4d3d30680c445d91ac125b2abac83b394",
+      "bytes": 6951
+    },
+    {
+      "path": "agent/src/documents/codecs/flexible_edits.py",
+      "sha256": "1569c52b387fda66c8cc98e88ea478bf3c650731423c78f0f561dabfa8f7e996",
+      "bytes": 19243
+    },
+    {
+      "path": "agent/src/documents/codecs/office-worker.mjs",
+      "sha256": "b3462b120411bba24a1c1019afb0c1bb3b40866ab6a458d0a964316b7e14ce42",
+      "bytes": 8442
+    },
+    {
+      "path": "agent/src/documents/read.py",
+      "sha256": "bea6113c19e762c2059a4114837dbf1c3995dfd8bad940bb2f7e6fd8b48f7c87",
+      "bytes": 11706
+    },
+    {
+      "path": "agent/src/platform/contracts.mjs",
+      "sha256": "ec50c1883f892b122087e711fe99813281dea8bab8c7a02aa86a320f0e5d95fa",
+      "bytes": 2970
+    },
+    {
+      "path": "agent/src/platform/windows-browser.mjs",
+      "sha256": "47c924b640f6d161db88e3ea70667b87b4d0efbee002b7ba2e042171649ca20d",
+      "bytes": 16592
+    },
+    {
+      "path": "agent/src/registry.mjs",
+      "sha256": "70d0456913d0ca81b23f6bc13ca27e3d18057a466a5fe980db02fac47fc3dece",
+      "bytes": 61160
+    },
+    {
+      "path": "agent/src/runtime.mjs",
+      "sha256": "1dfbdeb8aef94b38c38164e8a88f7579d78d8fc743c0a1820968525806824fe6",
+      "bytes": 35668
+    },
+    {
+      "path": "agent/src/tools/filesystem.mjs",
+      "sha256": "4dbf5a43fb987cb645300d5564a990ae7ed1345eaa61a6cb6ebcda0002deb1fe",
+      "bytes": 17207
+    },
+    {
+      "path": "agent/tests/capability-text-encoding.test.mjs",
+      "sha256": "70f68bef44d07d77e8d29bae457f76b2128a94236ee4b1b6b412488c6ab590db",
+      "bytes": 4412
+    },
+    {
+      "path": "agent/tests/documents-dimensions.test.mjs",
+      "sha256": "205bbbf7ab5f8523475e4083fa92416de50dd311b1dc37845c52de9108a19e7f",
+      "bytes": 5124
+    },
+    {
+      "path": "agent/tests/flexible-document-edits.test.mjs",
+      "sha256": "67f49e3c6cc4bc6211b9458592c8806c74653575c111d1578e36f0f583044e57",
+      "bytes": 19570
+    },
+    {
+      "path": "agent/tests/managed-browser-adversarial.test.mjs",
+      "sha256": "f7fab4edd0744d94ac220034c5fc97ab1fb716ebef6c3351db198664638031dd",
+      "bytes": 5324
+    },
+    {
+      "path": "agent/tests/managed-browser-files.test.mjs",
+      "sha256": "96a97011210e1bf5257e863b7ba8c28e3887eb0061ed2b01b537c1394b238846",
+      "bytes": 5390
+    },
+    {
+      "path": "agent/tests/managed-browser-http.test.mjs",
+      "sha256": "e61890d0bf2e696e7f03681eba85406430d45c48f956460b946976dcc275bdc7",
+      "bytes": 3720
+    },
+    {
+      "path": "agent/tests/managed-browser-runtime.test.mjs",
+      "sha256": "22b6953345c6312ca755c04df1eb0dc0f1dd4b033daf96e6dbb9b7c7ba2c8aba",
+      "bytes": 3722
+    },
+    {
+      "path": "agent/tests/managed-browser.test.mjs",
+      "sha256": "ef5b49e8f7f009c0b7adf52dbb1cbb232638f666b9c31e4e9dfc9e0aed0e2547",
+      "bytes": 5736
+    },
+    {
+      "path": "shared/protocol/browser-input.v2.schema.json",
+      "sha256": "ece4e48444205fff62386c490298e0faa5f1108f94c4d2aa3bdfedf18e2816b6",
+      "bytes": 3494
+    },
+    {
+      "path": "agent/tests/managed-browser-recovery.test.mjs",
+      "sha256": "3258868f40c432368e0a9b49ca7a74ea3fb5d78c91575766090166fae5f06b1a",
+      "bytes": 7436
+    },
+    {
+      "path": "agent/src/browser/artifacts.mjs",
+      "sha256": "b38ef6a5623736ed841c62ffe4f88327007b67edb2f19450b481882516abeabc",
+      "bytes": 2307
+    },
+    {
+      "path": "agent/src/browser/cloud-worker.mjs",
+      "sha256": "a9bdb7cacb89680e684566ff810223c8ba62f21784e03846dded6f21d0131aa9",
+      "bytes": 4673
+    },
+    {
+      "path": "agent/src/browser/worker-package.mjs",
+      "sha256": "bca4585d015c691905d57cc03ba7309fe86b81a7a173dcfdc9852ea01aadb693",
+      "bytes": 3478
+    },
+    {
+      "path": "agent/scripts/browser-worker.mjs",
+      "sha256": "55c344e1fe61ef36de759411a7157fca5f99855ac40cc00badfabd4594216cb3",
+      "bytes": 1879
+    },
+    {
+      "path": "agent/scripts/package-browser-worker.mjs",
+      "sha256": "0f1b2f176699b1f9d8b2f62926146ad8faca187a7720dadb1170d95783905867",
+      "bytes": 536
+    },
+    {
+      "path": "agent/tests/browser-cloud-worker.test.mjs",
+      "sha256": "26fbfc9cd59cd5a534074f90eedce2eb90c67cc6ac26520002b4802f184fcf94",
+      "bytes": 3599
+    },
+    {
+      "path": "agent/tests/browser-worker-package.test.mjs",
+      "sha256": "4abfcf1e92ef78d9ce5f15323baaeb2d4673d50e44418114ee3151e511b59980",
+      "bytes": 2917
+    },
+    {
+      "path": ".github/workflows/browser-core.yml",
+      "sha256": "f1df99a00f2efb698aff476c8f9dabb3d55d18e9ec4d14be262347b7026da03f",
+      "bytes": 1869
+    },
+    {
+      "path": "cloud/browser/README.md",
+      "sha256": "99aa7d68ec4ea165d1b220851aae76d0c16fadb46fbf3ee1208a72d85498afce",
+      "bytes": 5645
+    }
+  ],
+  "protocolCopiesMatch": true,
+  "toolCatalogSourceCount": 144,
+  "actualHumanCredentialHttpPathTested": true,
+  "liveUserCredentialsUsedInTests": false,
+  "modelCanClaimHuman": false,
+  "preservedUpstreamSource": "99aa347d879b2d48a640c5d24c9c1418fb853e00",
+  "localRecovery": {
+    "explicit": true,
+    "hardManagerCrash": true,
+    "browserProcessPreserved": true,
+    "humanControllerPreserved": true,
+    "browserLostReturnsBlank": true,
+    "noWebsiteOperationReplay": true,
+    "cloudMigration": false
+  },
+  "installedMacSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+  "finalArtifactCorrectionInstalled": true,
+  "mac": {
+    "qualifiedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+    "fullSuite": {
+      "file": "docs/evidence/2026-10-22/browser-shutdown-final-mac.tap",
+      "sourceCommit": "a89d73432646bb9030208c80bdfefcd7702905d5",
+      "tests": 803,
+      "passed": 722,
+      "failed": 0,
+      "skipped": 81
+    },
+    "browserChecks": {
+      "file": "docs/evidence/2026-10-22/browser-mac-recovery-core.tap",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "realViewer": "docs/evidence/2026-10-22/browser-mac-viewer.json",
+    "physicalWindows": "docs/evidence/2026-10-22/browser-mac-physical-windows.json",
+    "ownerTrustActive": true,
+    "mode": "full",
+    "nativeBytesPreserved": true,
+    "finalArtifactCorrectionPending": false,
+    "finalShutdownCorrectionInstalled": true,
+    "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+    "permissionsChanged": false
+  },
+  "workerPreparation": {
+    "sourceOnly": true,
+    "report": "cloud/browser/README.md",
+    "focusedChecks": "docs/evidence/2026-10-22/browser-close-gone-green.tap",
+    "sourceCommit": "a89d73432646bb9030208c80bdfefcd7702905d5",
+    "package": {
+      "path": "output/browser-worker/personal-commands-browser-a89d734.tar.gz",
+      "bytes": 274170,
+      "files": 145,
+      "sha256": "de6830b5d0a379f839b1a7c661c59a8ff28bbf791413f55cea6af01bcc1c1a94",
+      "manifestSha256": "ba39a8807c12c646d416596c4525c9b3c88c3a2e1172c9830071649107c42f0f"
+    },
+    "linuxQualified": false,
+    "digitalOceanQualified": false,
+    "interactiveChatQualified": false,
+    "ci": {
+      "state": "NOT_STARTED_ACCOUNT_BILLING",
+      "evidence": "docs/evidence/2026-10-22/browser-linux-ci-blocked.json",
+      "run": "https://github.com/kkoly10/personal-commands/actions/runs/39873698476"
+    }
+  },
+  "installedWindowsSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+  "pendingShutdownCorrection": false,
+  "qualifiedCodeCommit": "a89d73432646bb9030208c80bdfefcd7702905d5",
+  "finalShutdownCorrectionInstalled": true,
+  "nativeToolsAdded": 9,
+  "preservedMergeParents": [
+    "e6ec66ee6b47c4e5a60fb49f0227df774042ff22"
+  ],
+  "installedAcceptance": "docs/evidence/2026-10-22/browser-installed-acceptance.json",
+  "cloudExecutionQualified": false,
+  "linuxQualified": false,
+  "paidResourcesProvisioned": false,
+  "stages": {
+    "B0": "INSTALLED_LOCAL_QUALIFIED",
+    "B1": "WORKER_PACKAGE_PREPARED_CHAT_MEDIA_PROVIDER_PENDING",
+    "B2": "PENDING",
+    "B3": "PENDING",
+    "B4": "PENDING_ORIGINAL_FULL_STACK_ACCEPTANCE",
+    "B5": "PENDING_WHOLE_DESKTOP"
+  }
+}

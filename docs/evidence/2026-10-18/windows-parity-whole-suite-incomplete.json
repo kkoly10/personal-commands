@@ -1,0 +1,523 @@
+{
+  "status": "INTERRUPTED_NOT_GREEN",
+  "passReported": 430,
+  "failReported": 103,
+  "conclusion": "No whole-Windows-suite pass; classify each failure before changing or excluding tests.",
+  "failures": [
+    {
+      "name": "installed control launch uses exact versioned release, not an arbitrary app path",
+      "file": "ai-open-control-app.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-control-launch-yyViVL\\\\PersonalCommandsReleases\\\\releases\\\\bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\\\bin\\\\Personal Commands Control.app' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-control-launch-yyViVL\\\\Desktop\\\\Personal Commands.app'\""
+    },
+    {
+      "name": "symlink to another app is never overwritten",
+      "file": "branded-dock-launcher.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Applications\\\\Other.app' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-branded-launcher-ui4Y4V\\\\Applications\\\\Personal Commands.app'\""
+    },
+    {
+      "name": "switching an existing Chrome tab verifies window, index, and exact destination URL",
+      "file": "browser-switch-verified.test.mjs",
+      "error": "'Browser Apple Events currently require macOS.'"
+    },
+    {
+      "name": "stale indices fail before activation instead of switching to another tab",
+      "file": "browser-switch-verified.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "browser changing or redirecting selected tab must not yield verified success",
+      "file": "browser-switch-verified.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "a successful Apple Events set command without a changed active index fails verification",
+      "file": "browser-switch-verified.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "invalid browser tab indices are rejected before running OS events",
+      "file": "browser-switch-verified.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "targeted lookup supports a valid tab outside the 200-row enumeration limit",
+      "file": "browser-switch-verified.test.mjs",
+      "error": "'Browser Apple Events currently require macOS.'"
+    },
+    {
+      "name": "browser tab lookup preserves timeout and permission errors instead of misreporting stale indices",
+      "file": "browser-switch-verified.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "upgrade replaces only the owned Desktop shortcut, leaving app bundles untouched",
+      "file": "desktop-control-shortcut.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-shortcut-test-27J296\\\\releases\\\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\\bin\\\\Personal Commands Control.app' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-shortcut-test-27J296\\\\Desktop\\\\Personal Commands.app'\""
+    },
+    {
+      "name": "rollback restores the previous app shortcut",
+      "file": "desktop-control-shortcut.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-shortcut-test-bcSnNy\\\\releases\\\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\\bin\\\\Personal Commands Control.app' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-shortcut-test-bcSnNy\\\\Desktop\\\\Personal Commands.app'\""
+    },
+    {
+      "name": "first installation creates a shortcut, and rollback removes only that new shortcut if no prior app exists",
+      "file": "desktop-control-shortcut.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-shortcut-test-jRjuD4\\\\releases\\\\bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\\\bin\\\\Personal Commands Control.app' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-shortcut-test-jRjuD4\\\\Desktop\\\\.personal-commands-shortcut-77a33a6b-f397-43cf-b641-bc705eda66d2'\""
+    },
+    {
+      "name": "the exact legacy Owner app shortcut can be retired without deleting its target",
+      "file": "desktop-control-shortcut.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-shortcut-test-rbS3Gl\\\\releases\\\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\\bin\\\\Personal Commands Owner.app' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-shortcut-test-rbS3Gl\\\\Desktop\\\\Personal Commands Owner.app'\""
+    },
+    {
+      "name": "a legacy-named shortcut pointing anywhere else is preserved",
+      "file": "desktop-control-shortcut.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-shortcut-test-f635HU\\\\releases\\\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\\bin\\\\Personal Commands Control.app' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-shortcut-test-f635HU\\\\Desktop\\\\Personal Commands Owner.app'\""
+    },
+    {
+      "name": "transport credentials select immutable identities, not proof object fields",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "registry loss cannot silently reenroll a revoked legacy credential",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "registry corruption, unsafe mode and symlinks deny identity",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "operation IDs are isolated by authenticated client with legacy replay preserved",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "process and terminal read/list/cancel enforce ownership",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "credential revocation kills only that client’s process group",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "root exit retains the workspace lease until unref-ed descendants exit",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "revocation can terminate an orphaned descendant after its root exited",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "safe resume skips completed effects and retries only the interrupted read",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "unknown in-flight side effects remain uncertain on deliberate resume",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "a committed receipt repairs a checkpoint lost immediately after the effect",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "task status and cancellation are client-owned and private-state gated",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "direct authenticated human workflow retains its principal in Private Human",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "HTTP binds identity and denies AI access to the human-only command route",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "download verification remains a path-based read and does not require a job ID",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "interactive terminal input does not deadlock against its own workspace lease",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "completed-step counters outside journal bounds are refused before effects",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "duplicate credential enrollment is rejected without corrupting the old registry",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "download ownership persists through manager restart and prevents cross-client control",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "task cancellation kills the owned managed process and leaves unknown external effects uncertain",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "task snapshot detects a same-title app replacement before the next effect",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "task browser origin changes are denied even when the window title is unchanged",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "a failed command never advances a task or resumes past the failed prerequisite",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "cancelled process effects remain uncertain and cannot be silently skipped on resume",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "same-title same-process window replacement is detected by stable window ID",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "task UI actions refuse an unverified window identity before any effect",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "entering Private Human preserves queued authenticated human work while cancelling queued AI",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "local human status reflects a still-private remote human session",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "repeating enrollment with the active credential does not revoke its running principal",
+      "file": "g3-runtime.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "actual linked Git worktrees share metadata ownership while unrelated repositories progress",
+      "file": "git-worktree-coordination.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-aZt5Ql\\\\linked' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-aZt5Ql\\\\alias'\""
+    },
+    {
+      "name": "linked-worktree aliases resolve the same common metadata and preserve distinct workspace locks",
+      "file": "git-worktree-coordination.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-qGK1UP\\\\linked' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-qGK1UP\\\\alias'\""
+    },
+    {
+      "name": "an alias pointing into a nested worktree directory still finds the real repository root",
+      "file": "git-worktree-coordination.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-FL1Oqb\\\\linked' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-FL1Oqb\\\\alias'\""
+    },
+    {
+      "name": "relative gitdir and absolute commondir resolve the actual shared repository",
+      "file": "git-worktree-coordination.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-AqFWni\\\\linked' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-AqFWni\\\\alias'\""
+    },
+    {
+      "name": "malformed or oversized Git pointer metadata cannot create an under-scoped Git lock",
+      "file": "git-worktree-coordination.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-otuSKZ\\\\linked' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-otuSKZ\\\\alias'\""
+    },
+    {
+      "name": "ordinary file edits in separate worktrees remain independent",
+      "file": "git-worktree-coordination.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-Illexe\\\\linked' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-Illexe\\\\alias'\""
+    },
+    {
+      "name": "a queued Git action refuses a changed repository pointer before invoking its handler",
+      "file": "git-worktree-coordination.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-tF0rbb\\\\linked' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-tF0rbb\\\\alias'\""
+    },
+    {
+      "name": "invalid shared-metadata pointers are bounded and conservatively coordinated",
+      "file": "git-worktree-coordination.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-K5uaPs\\\\linked' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-K5uaPs\\\\alias'\""
+    },
+    {
+      "name": "a task revalidates repository metadata between Git steps",
+      "file": "git-worktree-coordination.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-9TXUXA\\\\linked' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-worktree-lock-9TXUXA\\\\alias'\""
+    },
+    {
+      "name": "config rejects a symlinked state directory and canonicalizes its parent",
+      "file": "installed-regressions.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-Qmd3oc\\\\.state' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-Qmd3oc\\\\state-link'\""
+    },
+    {
+      "name": "valid local-Control-UI record alone is reported as owner stop",
+      "file": "kill-switch-diagnostic.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "orphaned QA marker is abnormal safety hold, NEVER a human activation",
+      "file": "kill-switch-diagnostic.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "symlinks, unexpectedly large markers and unreadable states fail closed",
+      "file": "kill-switch-diagnostic.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'missing-marker' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-g1Njom\\\\.state\\\\KILL_SWITCH'\""
+    },
+    {
+      "name": "startup, restart, stop, managed cancellation and resume preserve independent Full selection",
+      "file": "kill-switch-diagnostic.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "upgrades preserve the active managed installation as configuration source",
+      "file": "owner-active-config.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "AI cannot click the owner-only Git trust button inside Personal Commands Control",
+      "file": "reliability-qa-fixes.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "git actions from nested folders and symlink aliases share one real repository lock",
+      "file": "resource-arbiter.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-arbiter-t8qxpg\\\\repo' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-arbiter-t8qxpg\\\\alias'\""
+    },
+    {
+      "name": "save replay, client ownership and metadata omit saved private inputs",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "manual run is durable and same operation ID never repeats an effect",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "one-time and missed interval triggers coalesce without catchup storms",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "file-change trigger and file-exists condition run only after actual matching changes",
+      "file": "routines.test.mjs",
+      "error": "'Outside test root'"
+    },
+    {
+      "name": "authenticated events isolate clients and duplicate event IDs do not repeat effects",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "paused routine does not schedule; removing it cancels its queued occurrence",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "pending routine survives restart without model inference",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "crashed running effect becomes uncertain and never automatically retries",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "unknown execution errors pause future sends without persisting private error text",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "queue capacity and retained occurrence receipts prevent replay eviction",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "unsafe or corrupt saved state stops only the routine runner",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "state symlinks cannot redirect routine reads or replace another file",
+      "file": "routines.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-Hhk6EG\\\\sentinel' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-Hhk6EG\\\\.state\\\\routines.json'\""
+    },
+    {
+      "name": "pause cancels pending work and removal during awaited preflight cannot resurrect it",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "closing while preflight waits prevents an effect from starting afterward",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "downloads remain submitted until actual completion and do not overlap the next run",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "file-exists conditions exclude directories",
+      "file": "routines.test.mjs",
+      "error": "'Outside test root'"
+    },
+    {
+      "name": "a missing submitted download receipt becomes uncertain without blind retry or permanent submitted status",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "installed-style runtime refuses owner spoofing and restores only exact credential generations",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "Private Human blocks AI scheduled work while authenticated human routine still executes",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "emergency stop blocks all scheduled effects and never changes Full selection or marker",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "HTTP personal routines reject AI credentials and forged owner fields",
+      "file": "routines.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "Mail rejects a credential attachment before creating a composer",
+      "file": "secret-transfer-content.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "Mail content/archive guard is before composer creation, while a safe attachment still works",
+      "file": "secret-transfer-content.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "file scanner does not follow links or block on FIFOs",
+      "file": "secret-transfer-content.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-p39Gdt\\\\source.txt' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-p39Gdt\\\\alias.txt'\""
+    },
+    {
+      "name": "one persistent on-device Full selection activates the existing profile automatically at startup",
+      "file": "simple-full-control.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "Restricted is durable and wins over manually configured Full until user changes selection",
+      "file": "simple-full-control.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "symlinks to other locations never become an accepted Full preference",
+      "file": "simple-full-control.test.mjs",
+      "error": "\"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-simple-full-v5QpXf\\\\fake' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-simple-full-F3GDAi\\\\full-control.json'\""
+    },
+    {
+      "name": "revocation takes effect on the very next capability, before agent restart",
+      "file": "simple-full-control.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "a whole task keeps foreground ownership between fill and submit",
+      "file": "task-privacy-lifecycle.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "task completion metadata prevents duplicate execution after a runtime restart",
+      "file": "task-privacy-lifecycle.test.mjs",
+      "error": "'EPERM: operation not permitted, fsync'"
+    },
+    {
+      "name": "uncertain task does not blindly repeat completed earlier steps",
+      "file": "task-privacy-lifecycle.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "healthy Terminal executes user command once and confirms actual shell exit code",
+      "file": "terminal-app-readiness.test.mjs",
+      "error": "'Visible Terminal.app control currently requires macOS.'"
+    },
+    {
+      "name": "stale GUI triggers a new normal Terminal instance and executes the command after recovery",
+      "file": "terminal-app-readiness.test.mjs",
+      "error": "'Visible Terminal.app control currently requires macOS.'"
+    },
+    {
+      "name": "failure to create a new working Terminal window does not submit any command",
+      "file": "terminal-app-readiness.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "Terminal new instance launched but not ready is not falsely reported as operational",
+      "file": "terminal-app-readiness.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "submission-timeout uncertainty never causes blind duplicate command execution",
+      "file": "terminal-app-readiness.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "long-running commands report pending rather than falsely complete",
+      "file": "terminal-app-readiness.test.mjs",
+      "error": "'Visible Terminal.app control currently requires macOS.'"
+    },
+    {
+      "name": "nonzero shell exit is verified as an actual failure, not a successful app_run task",
+      "file": "terminal-app-readiness.test.mjs",
+      "error": "'Visible Terminal.app control currently requires macOS.'"
+    },
+    {
+      "name": "empty commands are rejected before opening a Terminal instance",
+      "file": "terminal-app-readiness.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "entire consent suite survives installed-style inherited owner paths without touching them",
+      "file": "test-state-isolation.test.mjs",
+      "error": "'spawn C:\\\\Program Files\\\\nodejs\\\\node.exe ENOENT'"
+    },
+    {
+      "name": "retired experimental stdio wrapper cannot start a parallel runtime or proxy",
+      "file": "tunnel.test.mjs",
+      "error": "|-"
+    },
+    {
+      "name": "single-instance tunnel lock rejects duplicate without deleting live health and releases after exit",
+      "file": "tunnel.test.mjs",
+      "error": "'spawn /usr/bin/python3 ENOENT'"
+    },
+    {
+      "name": "tunnel LaunchAgent uses explicit zsh and secret store never passes key in argv",
+      "file": "tunnel.test.mjs",
+      "error": "\"ENOENT: no such file or directory, open 'C:\\\\C:\\\\Users\\\\Komlan\\\\Documents\\\\New%20project\\\\personal-commands\\\\agent\\\\scripts\\\\install-tunnel-launchagent.sh'\""
+    }
+  ]
+}

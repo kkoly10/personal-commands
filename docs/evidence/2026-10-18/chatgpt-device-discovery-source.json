@@ -1,0 +1,37 @@
+{
+  "recordedAt": "2026-10-19T02:47:23.865Z",
+  "base": "da502a28f2c6ac9b14106c82d867f60048e00c46",
+  "sourceSha256": {
+    "cloud/connection/src/mcp.mjs": "42e95030762ffd859a52b4a81b248ec5106975b1518d0e1ac1687c679b77f3e9",
+    "cloud/connection/tests/mcp-discovery.test.mjs": "ad1891066437d4f577b40e74b7bb717d2db1775ce99e5b06ebbda2dc022dce88"
+  },
+  "before": {
+    "cloudDevicePlatforms": [
+      "darwin",
+      "win32"
+    ],
+    "cloudToolCount": 128,
+    "hubDeviceTools": [
+      "devices.list",
+      "devices.select",
+      "devices.capabilities",
+      "devices.call",
+      "devices.receipt",
+      "devices.add"
+    ],
+    "currentChatDeviceTools": [],
+    "connectedChatMacHealthHadCloudReceipt": true,
+    "cloudWindowsSystemInfoReturnedWin32": true,
+    "localWindowsHardware": {
+      "manufacturer": "ASUSTeK COMPUTER INC.",
+      "model": "GL752VW"
+    },
+    "macReportedSource": "4f50003c43ea593e33d23748fbcf20216e0626e8"
+  },
+  "tests": {
+    "pass": 9,
+    "fail": 0,
+    "skip": 0
+  },
+  "deployed": false
+}

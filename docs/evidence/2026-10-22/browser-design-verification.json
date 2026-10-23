@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-22T21:49:19.535Z",
+  "reviewedSource": "675156987b2761e241f85d87b29c629410d087fc",
+  "kind": "documentary-and-existing-contract-verification",
+  "ok": true,
+  "counts": {
+    "sourceHashes": 44,
+    "historicalImports": 6,
+    "routeAnchors": 30,
+    "relativeLinks": 47,
+    "ledgerWorkstreams": 13,
+    "baselinePassed": 70,
+    "baselineSkipped": 1
+  },
+  "errors": [],
+  "newBrowserOrMediaQualified": false,
+  "liveDigitalOceanTested": false
+}

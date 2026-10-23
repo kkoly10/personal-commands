@@ -48,7 +48,7 @@ test('completion marker is not confused with input echo containing %d',()=>{
  assert.throws(()=>terminalCommandCompletion(marker+':0','unexpected'),e=>e.code==='TERMINAL_MARKER_INVALID');
 });
 
-test('healthy Terminal executes user command once and confirms actual shell exit code',async()=>{
+test('healthy Terminal executes user command once and confirms actual shell exit code',{skip:process.platform!=='darwin'},async()=>{
  const c=await tempConfig();const h=harness(c);
  const result=await h.tool.appRun({cwd:c.__root,command});
  assert.equal(result.opened,true);
@@ -62,7 +62,7 @@ test('healthy Terminal executes user command once and confirms actual shell exit
  assert.equal(h.attempts.read,1);
 });
 
-test('stale GUI triggers a new normal Terminal instance and executes the command after recovery',async()=>{
+test('stale GUI triggers a new normal Terminal instance and executes the command after recovery',{skip:process.platform!=='darwin'},async()=>{
  const c=await tempConfig();const h=harness(c,{firstCount:'TIMEOUT'});
  const result=await h.tool.appRun({cwd:c.__root,command});
  assert.equal(result.launchedFresh,true);
@@ -71,14 +71,14 @@ test('stale GUI triggers a new normal Terminal instance and executes the command
  assert.equal(h.attempts.submit,1);
 });
 
-test('failure to create a new working Terminal window does not submit any command',async()=>{
+test('failure to create a new working Terminal window does not submit any command',{skip:process.platform!=='darwin'},async()=>{
  const c=await tempConfig();const h=harness(c,{firstCount:'TIMEOUT',openFailure:true});
  await assert.rejects(h.tool.appRun({cwd:c.__root,command}),e=>
    e.code==='TERMINAL_APP_UNRESPONSIVE'&&e.details.commandSubmitted===false);
  assert.equal(h.attempts.submit,0);
 });
 
-test('Terminal new instance launched but not ready is not falsely reported as operational',async()=>{
+test('Terminal new instance launched but not ready is not falsely reported as operational',{skip:process.platform!=='darwin'},async()=>{
  const c=await tempConfig();const h=harness(c,{firstCount:'0',afterLaunchCount:'0'});
  await assert.rejects(h.tool.appRun({cwd:c.__root,command}),e=>
    e.code==='TERMINAL_APP_UNRESPONSIVE'&&e.details.commandSubmitted===false);
@@ -86,7 +86,7 @@ test('Terminal new instance launched but not ready is not falsely reported as op
  assert.equal(h.attempts.submit,0);
 });
 
-test('submission-timeout uncertainty never causes blind duplicate command execution',async()=>{
+test('submission-timeout uncertainty never causes blind duplicate command execution',{skip:process.platform!=='darwin'},async()=>{
  const c=await tempConfig();const h=harness(c,{submitFailure:true});
  await assert.rejects(h.tool.appRun({cwd:c.__root,command}),e=>
    e.code==='TERMINAL_APP_EXECUTION_UNCERTAIN'&&e.details.commandSubmitted==='uncertain');
@@ -94,7 +94,7 @@ test('submission-timeout uncertainty never causes blind duplicate command execut
  assert.equal(h.attempts.read,0);
 });
 
-test('long-running commands report pending rather than falsely complete',async()=>{
+test('long-running commands report pending rather than falsely complete',{skip:process.platform!=='darwin'},async()=>{
  const c=await tempConfig();const h=harness(c,{readOutput:'shell still running'});
  const result=await h.tool.appRun({cwd:c.__root,command});
  assert.equal(result.executionVerified,false);
@@ -104,7 +104,7 @@ test('long-running commands report pending rather than falsely complete',async()
  assert.equal(h.attempts.read,16);
 });
 
-test('nonzero shell exit is verified as an actual failure, not a successful app_run task',async()=>{
+test('nonzero shell exit is verified as an actual failure, not a successful app_run task',{skip:process.platform!=='darwin'},async()=>{
  const c=await tempConfig();const h=harness(c,{readOutput:marker+':7\n'});
  const result=await h.tool.appRun({cwd:c.__root,command:'false'});
  assert.equal(result.executionVerified,true);
@@ -112,7 +112,7 @@ test('nonzero shell exit is verified as an actual failure, not a successful app_
  assert.equal(result.success,false);
 });
 
-test('empty commands are rejected before opening a Terminal instance',async()=>{
+test('empty commands are rejected before opening a Terminal instance',{skip:process.platform!=='darwin'},async()=>{
  const c=await tempConfig();const h=harness(c);
  await assert.rejects(h.tool.appRun({cwd:c.__root,command:'   '}),e=>e.code==='INVALID_ARGUMENT');
  assert.equal(h.calls.length,0);

@@ -5,6 +5,7 @@ import {randomUUID,createHash} from 'node:crypto';
 import {AgentError} from '../errors.mjs';
 import {jsonStable} from '../utils.mjs';
 import {prepareWorkflow} from './deterministic-engine.mjs';
+import {ownerModeMatches,syncDirectory} from '../state-file-platform.mjs';
 
 const digest=x=>createHash('sha256').update(x).digest('hex');
 const operation=/^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/;
@@ -39,7 +40,7 @@ export class RoutineStore{
  }
  async init({start=true}={}){
   try{
-   let handle;try{handle=await fs.open(this.file,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);const st=await handle.stat();if(!st.isFile()||st.size>4*1024**2||(st.mode&0o077)!==0||st.uid!==process.getuid?.())throw Error();const s=JSON.parse(await handle.readFile('utf8'));this._validate(s);this.state=s;}finally{await handle?.close();}
+   let handle;try{const before=await fs.lstat(this.file);if(before.isSymbolicLink()||!before.isFile())throw Error();handle=await fs.open(this.file,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);const st=await handle.stat();if(!st.isFile()||st.size>4*1024**2||!ownerModeMatches(st)||st.ino!==before.ino||st.dev!==before.dev)throw Error();const s=JSON.parse(await handle.readFile('utf8'));this._validate(s);this.state=s;}finally{await handle?.close();}
    await this._mutate(s=>{for(const run of s.runs)if(run.status==='running'){run.status='uncertain';run.reason='RESTART_DURING_RUN';const routine=s.routines.find(x=>x.id===run.routineId);if(routine){routine.enabled=false;routine.reason=run.reason;}}});
   }catch(e){if(e.code!=='ENOENT')this.fault='ROUTINE_STATE_CORRUPT';}
   if(start){this.timer=setInterval(()=>this.tick().catch(()=>{this.fault='ROUTINE_RUNNER_FAULT';}),1000);this.timer.unref();}return this;
@@ -49,7 +50,7 @@ export class RoutineStore{
   const ids=new Set();for(const r of s.routines){if(!/^[a-f0-9]{64}$/.test(r.id)||ids.has(r.id)||!r.owner||!/^[A-Za-z0-9][A-Za-z0-9:_-]{0,79}$/.test(r.owner.clientId)||!['ai','human','automation'].includes(r.owner.kind)||!Number.isSafeInteger(r.owner.generation)||r.owner.generation<1||typeof r.deleted!=='boolean'||typeof r.enabled!=='boolean'||!Number.isSafeInteger(r.sequence)||r.sequence<0||!Number.isFinite(r.nextAt)&&r.nextAt!==null)throw Error();ids.add(r.id);prepareRoutine({...r.definition,operationId:r.operationId},Number.NEGATIVE_INFINITY);if(!/^[a-f0-9]{64}$/.test(r.fingerprint)||digest(jsonStable(r.definition))!==r.fingerprint)throw Error();}
   const runs=new Set();for(const r of s.runs){if(!/^[a-f0-9]{64}$/.test(r.id)||runs.has(r.id)||!ids.has(r.routineId)||!statuses.has(r.status)||!Number.isSafeInteger(r.sequence)||r.sequence<1||typeof r.operationId!=='string')throw Error();runs.add(r.id);}
  }
- async _mutate(fn){const next=this.serial.catch(()=>{}).then(async()=>{if(this.fault)fail('Saved routines need local state recovery.',this.fault);const s=structuredClone(this.state),result=await fn(s);const text=JSON.stringify(s);if(Buffer.byteLength(text)>4*1024**2)fail('Saved routine storage is full.','ROUTINE_CAPACITY');const tmp=this.file+'.tmp-'+randomUUID();let h;try{h=await fs.open(tmp,'wx',0o600);await h.writeFile(text);await h.sync();await h.close();h=null;await fs.rename(tmp,this.file);const dir=await fs.open(path.dirname(this.file),'r');try{await dir.sync();}finally{await dir.close();}this.state=s;return result;}finally{await h?.close();await fs.rm(tmp,{force:true}).catch(()=>{});}});this.serial=next;return next;}
+ async _mutate(fn){const next=this.serial.catch(()=>{}).then(async()=>{if(this.fault)fail('Saved routines need local state recovery.',this.fault);const s=structuredClone(this.state),result=await fn(s);const text=JSON.stringify(s);if(Buffer.byteLength(text)>4*1024**2)fail('Saved routine storage is full.','ROUTINE_CAPACITY');const tmp=this.file+'.tmp-'+randomUUID();let h;try{h=await fs.open(tmp,'wx',0o600);await h.writeFile(text);await h.sync();await h.close();h=null;await fs.rename(tmp,this.file);await syncDirectory(path.dirname(this.file));this.state=s;return result;}finally{await h?.close();await fs.rm(tmp,{force:true}).catch(()=>{});}});this.serial=next;return next;}
  _public(r){return {id:r.id,name:r.definition.name,workflow:r.definition.workflow,trigger:r.definition.trigger,condition:r.definition.condition,enabled:r.enabled,deleted:r.deleted,nextAt:r.nextAt===null?null:new Date(r.nextAt).toISOString(),reason:r.reason??null,ownerClientId:r.owner.clientId};}
  _owned(s,id,owner){const r=s.routines.find(x=>x.id===id&&!x.deleted&&x.owner.clientId===owner.clientId);if(!r)fail('Routine unavailable.','ROUTINE_NOT_FOUND');return r;}
  _busy(s,r){return s.runs.some(x=>x.routineId===r.id&&(['queued','running','uncertain'].includes(x.status)||x.status==='submitted'&&x.result?.downloadId));}

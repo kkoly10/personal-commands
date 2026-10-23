@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-23T18:52:06.636Z",
+  "origin": "http://127.0.0.1:4319",
+  "source": "c7159e2eabab9c8bbf4f56f936067f0bc71ea57f",
+  "boundaries": [],
+  "screenshots": [],
+  "limitations": [
+    "Headless Chromium responsive test, not physical iPhone/cellular qualification.",
+    "Existing hub execution identity; no human-actor override or live desktop stream."
+  ],
+  "cleanup": {
+    "ownedBrowserClosed": true,
+    "testProfileRemoved": true
+  },
+  "failure": {
+    "code": "BROWSER_NAVIGATION_FAILED",
+    "message": "BROWSER NAVIGATION FAILED.",
+    "browserCommand": null
+  }
+}

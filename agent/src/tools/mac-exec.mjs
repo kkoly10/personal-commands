@@ -1,5 +1,6 @@
 import {spawn} from 'node:child_process';
 import {AgentError} from '../errors.mjs';
+import {StringDecoder} from 'node:string_decoder';
 
 // All Apple Events and small native CLI operations must settle even if a
 // paused macOS helper ignores SIGTERM. Never terminate unrelated PIDs.
@@ -32,8 +33,11 @@ export function macExecFile(executable,args,{input=null,timeoutMs=15000,
     }
     timeout=setTimeout(()=>cancel('timeout'),timeoutMs);
     function receive(key){
+      const decoder=new StringDecoder('utf8');
+      const stream=key==='stdout'?child.stdout:child.stderr;
+      stream?.on('end',()=>{const tail=decoder.end();if(!settled&&!overLimit&&!timedOut){if(key==='stdout')stdout+=tail;else stderr+=tail;}});
       return chunk=>{
-        const part=chunk.toString(),bytes=Buffer.byteLength(part);
+        const part=decoder.write(chunk),bytes=chunk.length;
         total+=bytes;
         if(total>maxOutputBytes) {
           if(!overLimit&&!timedOut)cancel('output');

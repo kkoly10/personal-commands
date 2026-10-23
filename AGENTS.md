@@ -1,0 +1,7 @@
+# Repository instructions
+
+- The owner requires local verification. Run applicable builds and tests on the available Windows and Mac computers. Never rely on or wait for GitHub-hosted CI to establish correctness or merge readiness.
+- Preserve source-bound local evidence, actual native/device checks and explicit skips. Existing CI files and historical records are supplemental; hosted runner availability or billing is not a prerequisite.
+- Read `START_HERE_FOR_CODEX.md` for the current product scope and serial adversarial protocol. Preserve other worktrees and newer native repairs when reconciling branches.
+- Run `node agent/scripts/check-roadmap.mjs` before each commit. Keep credentials out of source, logs, screenshots and URLs.
+- The web interface is `cloud/connection/public/`; its development and local verification commands are in `cloud/connection/README.md`. A source merge does not update installed desktop agents.

@@ -6,18 +6,23 @@ import os from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {ResourceArbiter,resourcesForAction} from '../src/coordination/resource-arbiter.mjs';
 import {AgentRuntime} from '../src/runtime.mjs';
-import {tempConfig} from './helpers.mjs';
+import {tempConfig,directoryAlias} from './helpers.mjs';
 
 const git=(cwd,...args)=>execFileSync('git',args,{cwd,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const action=cwd=>({tool:'git.commit',args:{cwd},meta:{sideEffect:true}});
 const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};};
+async function rewritePointer(file,content){
+ // Git for Windows marks .git hidden. Opening an existing hidden file with
+ // CREATE_ALWAYS ('w') fails; replace only our owned fixture pointer via 'r+'.
+ const h=await fs.open(file,'r+');try{await h.truncate(0);await h.writeFile(content);}finally{await h.close();}
+}
 async function fixture(work){
  const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'pc-worktree-lock-')));
  try{
   const main=path.join(root,'main'),linked=path.join(root,'linked'),other=path.join(root,'other');
   await fs.mkdir(main);git(main,'init','-b','main');git(main,'-c','user.name=QA','-c','user.email=qa@example.invalid','commit','--allow-empty','-m','fixture');git(main,'worktree','add','-b','qa-linked',linked);
   await fs.mkdir(other);git(other,'init','-b','main');
-  await fs.mkdir(path.join(linked,'nested'));await fs.symlink(linked,path.join(root,'alias'));
+  await fs.mkdir(path.join(linked,'nested'));await directoryAlias(linked,path.join(root,'alias'));
   return await work({root,main,linked,other});
  }finally{await fs.rm(root,{recursive:true,force:true});}
 }
@@ -42,23 +47,23 @@ test('linked-worktree aliases resolve the same common metadata and preserve dist
 }));
 
 test('an alias pointing into a nested worktree directory still finds the real repository root',()=>fixture(async({root,linked})=>{
- const alias=path.join(root,'nested-alias');await fs.symlink(path.join(linked,'nested'),alias);
- assert.equal(git(alias,'rev-parse','--show-toplevel'),linked);
+ const alias=path.join(root,'nested-alias');await directoryAlias(path.join(linked,'nested'),alias);
+ assert.equal(path.normalize(git(alias,'rev-parse','--show-toplevel')),linked);
  assert.deepEqual(resourcesForAction('git.add',{sideEffect:true},{cwd:alias}),resourcesForAction('git.add',{sideEffect:true},{cwd:linked}));
 }));
 
 test('relative gitdir and absolute commondir resolve the actual shared repository',()=>fixture(async({main,linked})=>{
  const gitDir=git(linked,'rev-parse','--absolute-git-dir');
- await fs.writeFile(path.join(linked,'.git'),'gitdir: '+path.relative(linked,gitDir)+'\n');
+ await rewritePointer(path.join(linked,'.git'),'gitdir: '+path.relative(linked,gitDir).split(path.sep).join('/')+'\n');
  await fs.writeFile(path.join(gitDir,'commondir'),path.join(main,'.git')+'\n');
- assert.equal(git(linked,'rev-parse','--git-common-dir'),path.join(main,'.git'));
+ assert.equal(path.normalize(git(linked,'rev-parse','--git-common-dir')),path.join(main,'.git'));
  const a=resourcesForAction('git.add',{sideEffect:true},{cwd:main}),b=resourcesForAction('git.add',{sideEffect:true},{cwd:linked});
  assert.ok(a.some(x=>b.some(y=>x.key===y.key)));
 }));
 
 test('malformed or oversized Git pointer metadata cannot create an under-scoped Git lock',()=>fixture(async({linked})=>{
  for(const value of ['not a Git pointer\n','gitdir: \n','gitdir: /missing/pc-qa-metadata\n','x'.repeat(9000)]){
-  await fs.writeFile(path.join(linked,'.git'),value);
+  await rewritePointer(path.join(linked,'.git'),value);
   const resources=resourcesForAction('git.add',{sideEffect:true},{cwd:linked});
   assert.ok(resources.some(r=>r.kind==='host'),'unresolvable Git metadata requires conservative conflict coverage');
  }
@@ -77,7 +82,7 @@ test('a queued Git action refuses a changed repository pointer before invoking i
  const first=c.run(action(main),async()=>gate.promise);
  const second=c.run(action(linked),async()=>{ran=true;});
  const refused=assert.rejects(second,e=>e.code==='ACTION_RESOURCE_CHANGED');
- try{await fs.writeFile(path.join(linked,'.git'),'gitdir: '+path.join(other,'.git')+'\n');}
+ try{await rewritePointer(path.join(linked,'.git'),'gitdir: '+path.join(other,'.git')+'\n');}
  finally{gate.resolve();await first;}
  await refused;assert.equal(ran,false);assert.equal(c.status.active,0);
 }));
@@ -101,7 +106,7 @@ test('a FIFO substituted for common metadata cannot hang resource selection',{sk
 
 test('a task revalidates repository metadata between Git steps',()=>fixture(async({root,linked,other})=>{
  const config=await tempConfig({mode:'full',allowedRoots:[root]});const runtime=await new AgentRuntime(config).init();let calls=0;
- runtime.registry.get('git.add').handler=async()=>{calls++;await fs.writeFile(path.join(linked,'.git'),'gitdir: '+path.join(other,'.git')+'\n');return {fixtureOnly:true};};
+ runtime.registry.get('git.add').handler=async()=>{calls++;await rewritePointer(path.join(linked,'.git'),'gitdir: '+path.join(other,'.git')+'\n');return {fixtureOnly:true};};
  try{
   const steps=[1,2].map(()=>({tool:'git.add',args:{cwd:linked,paths:['feature.txt']}}));
   await assert.rejects(runtime.runTask({operationId:'qa-g3-worktree-retarget',steps}),e=>e.code==='ACTION_RESOURCE_CHANGED');

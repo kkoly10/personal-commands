@@ -1,0 +1,375 @@
+{
+  "date": "2026-10-20",
+  "scope": "Authorized source publication, existing private plugin update and compatible cloud deployment",
+  "source": {
+    "branch": "research/commercial-foundation-20261019",
+    "runtimeArtifactCommit": "dea0fbfee95a9c1e0f3443871fa947e3d8f5f62c",
+    "pluginCommit": "cd26738f63aa49243e3216302d1642db4827643a",
+    "cloudCommit": "4a6a74771cdf2b040abf88f6c05b5d2c8a4fbca6",
+    "pullRequest": "https://github.com/kkoly10/personal-commands/pull/5",
+    "mainMerged": false
+  },
+  "plugin": {
+    "version": "1.0.2",
+    "status": "PRIVATE_DEVELOPMENT_UPDATED_IN_PLACE",
+    "skills": 2,
+    "appBindingPreserved": true,
+    "assetsPreserved": 4,
+    "uploadedZipSha256": "1ae4336f75644d594eb10a51661fd277dd4122384cb97feac43808bd04b371b6",
+    "serverReadback": {
+      "downloaded": "/Users/komlankouhikocrecyolympe/Downloads/plugin (2).zip",
+      "version": "1.0.2",
+      "checks": {
+        ".app.json": true,
+        "assets/logo.png": true,
+        "assets/logo-dark.png": true,
+        "assets/composer-icon.png": true,
+        "assets/composer-icon-dark.png": true,
+        "skills/desktop/SKILL.md": true,
+        "skills/setup/SKILL.md": true
+      },
+      "downloadSha256": "4a0aa4497c3e249601b8ddac0e7c95c777a15ef3e3d43a5f7edf489c99b1cf83"
+    },
+    "metadataDescriptionUpdated": true,
+    "refresh": {
+      "firstAttempt": "UI_COULD_NOT_UPDATE_APP",
+      "secondAttempt": "RETURNED_TO_ENABLED_CONTROL_WITHOUT_ERROR",
+      "liveMcpHealthAndDiscoveryAfterUpdate": true,
+      "windowsExplicitDeviceMcpHealth": {
+        "requestId": "05f33b92-12b7-4073-a41f-7e37d571a4be",
+        "processId": 9212,
+        "ok": true,
+        "mode": "full",
+        "requestState": "completed"
+      }
+    },
+    "publicDirectoryPublished": false
+  },
+  "cloud": {
+    "origin": "https://personal-commands-connection.vercel.app",
+    "deployment": "dpl_87XfWp9BLFCiqYA9b4KgGiuhyw2x",
+    "deploymentUrl": "https://personal-commands-connection-l6sg3a85v-komlan-kouhikos-projects.vercel.app",
+    "previousProductionRollback": "dpl_BRGMiC7aCozKotwi88gKRRpVsRsy",
+    "promoted": true,
+    "newSchemaMigration": false,
+    "canonicalChecks": {
+      "base": "https://personal-commands-connection.vercel.app",
+      "at": "2026-10-21T00:36:19.327Z",
+      "checks": [
+        {
+          "name": "liveness",
+          "status": 200,
+          "data": {
+            "service": "Personal Commands Connection",
+            "protocolVersion": 1,
+            "liveness": "alive",
+            "readiness": "not_checked"
+          }
+        },
+        {
+          "name": "database-readiness",
+          "status": 200,
+          "data": {
+            "ready": true,
+            "database": "available",
+            "deviceReachability": "not_probed"
+          }
+        },
+        {
+          "name": "legacy-catalog",
+          "count": 128,
+          "digest": "99e1feee472942f78f4cd409c062400ca207f2a74b6232cbc789bd7715181cc9"
+        },
+        {
+          "name": "hub-catalog",
+          "count": 6
+        },
+        {
+          "name": "native-catalog",
+          "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+          "count": 125,
+          "digest": "4d629ecb7dd825baf35143b95a403ed106e91478c0b0e596ed2550d1d28827eb"
+        },
+        {
+          "name": "native-health",
+          "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+          "requestId": "f0c5a909-4a09-4194-b2c0-cf4deb4daebf",
+          "value": {
+            "ok": true,
+            "mode": "full",
+            "release": {
+              "createdAt": "2026-10-19T03:48:14.502Z",
+              "treeDigest": "a802b57ddec4db97fce175a06d03e8a4c4fa4094a173c4a601e60b5d7fcafe3b",
+              "sourceCommit": "1b2e906ebdbec3761d1dacebd904223792210472"
+            },
+            "processId": 63070,
+            "timestamp": "2026-10-21T00:36:21.408Z",
+            "killSwitch": {
+              "active": false,
+              "reason": "MARKER_ABSENT",
+              "safetyHoldActive": false,
+              "ownerEmergencyStopActive": false
+            },
+            "controlLimits": {
+              "keyboard": {
+                "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+              },
+              "mouseFallback": {
+                "enabled": false,
+                "reasonCode": "COORDINATE_CLICK_DISABLED"
+              },
+              "screenCapture": {
+                "enabled": true,
+                "osPermission": "NOT_PROBED_BY_HEALTH",
+                "maximumInlineBytes": 2097152
+              },
+              "systemDialogs": {
+                "cancelTool": "ui.cancel_system_dialog",
+                "osPermission": "CHECK_WITH_DISCOVERY_TOOL",
+                "discoveryTool": "ui.system_dialogs",
+                "authentication": "HUMAN_REQUIRED",
+                "allSystemScreensSupported": false
+              }
+            },
+            "policyProfile": "personal_trusted_owner",
+            "configuredMode": "developer",
+            "processSessions": 10,
+            "killSwitchActive": false,
+            "ownerTrustActive": true,
+            "safetyHoldActive": false,
+            "authorizationBasis": "local_user_consent",
+            "ownerEmergencyStopActive": false,
+            "requestId": "f0c5a909-4a09-4194-b2c0-cf4deb4daebf",
+            "requestState": "completed",
+            "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+          }
+        },
+        {
+          "name": "exact-presentation-filter",
+          "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+          "count": 2
+        },
+        {
+          "name": "native-catalog",
+          "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+          "count": 109,
+          "digest": "bfe17ddf71d1a2a0f23c96012b1e2e44c9100423278fabd2721b88daf33fa19b"
+        },
+        {
+          "name": "native-health",
+          "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+          "requestId": "68b0dbe7-2c0a-4acd-98bd-acc85708bd0e",
+          "value": {
+            "ok": true,
+            "mode": "full",
+            "release": null,
+            "processId": 9212,
+            "timestamp": "2026-10-21T00:36:22.264Z",
+            "killSwitch": {
+              "active": false,
+              "reason": "MARKER_ABSENT",
+              "safetyHoldActive": false,
+              "ownerEmergencyStopActive": false
+            },
+            "controlLimits": {
+              "keyboard": {
+                "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+              },
+              "mouseFallback": {
+                "enabled": true,
+                "reasonCode": "ENABLED"
+              },
+              "screenCapture": {
+                "enabled": true,
+                "osPermission": "NOT_PROBED_BY_HEALTH",
+                "maximumInlineBytes": 2097152
+              },
+              "systemDialogs": {
+                "cancelTool": null,
+                "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+                "discoveryTool": null,
+                "authentication": "HUMAN_REQUIRED",
+                "allSystemScreensSupported": false
+              }
+            },
+            "policyProfile": "developer",
+            "configuredMode": "full",
+            "processSessions": 1,
+            "killSwitchActive": false,
+            "ownerTrustActive": false,
+            "safetyHoldActive": false,
+            "authorizationBasis": "owner_selected_windows_install",
+            "ownerEmergencyStopActive": false,
+            "requestId": "68b0dbe7-2c0a-4acd-98bd-acc85708bd0e",
+            "requestState": "completed",
+            "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf"
+          }
+        },
+        {
+          "name": "exact-presentation-filter",
+          "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+          "count": 2
+        },
+        {
+          "name": "unauthenticated-refused",
+          "status": 401
+        },
+        {
+          "name": "unknown-device-no-fallback",
+          "code": "DEVICE_UNKNOWN"
+        },
+        {
+          "name": "duplicate-filter-refused",
+          "code": "DEVICE_TOOL_FILTER_INVALID"
+        }
+      ],
+      "ok": true
+    },
+    "rejectedStage": "dpl_92pkmQAeoCZqxur2teizEmSznVf9"
+  },
+  "findings": [
+    {
+      "id": "RELEASE-ROUTE-01",
+      "red": "Actual staged Mac and Windows bound tools/list returned DEVICE_TOOL_FILTER_INVALID. A new regression reproduced HTTP 400 for Vercel wildcard capture metadata.",
+      "cause": "The strict query filter rejected the unused :path* capture supplied by the Vercel rewrite.",
+      "fix": "Accept one path capture only when it exactly matches the bound URL device; preserve owner auth, native schemas, unknown-key and duplicate-filter refusal.",
+      "green": "62 cloud tests passed; both hosted native catalogs and exact-device health passed on corrected stage and canonical production.",
+      "adversarial": "Wrong-device capture, duplicate capture, duplicate tools and arbitrary query keys execute zero operations; unauthenticated and unknown-device hosted controls pass."
+    }
+  ],
+  "freshChecks": {
+    "agent": {
+      "total": 600,
+      "passed": 587,
+      "skippedWindowsOnly": 13,
+      "failed": 0
+    },
+    "cloud": {
+      "total": 71,
+      "passed": 62,
+      "skippedHostedLive": 9,
+      "failed": 0
+    },
+    "packageBuilder": {
+      "passed": 5,
+      "failed": 0
+    },
+    "skillsSchema": {
+      "passed": 2,
+      "checkerDependency": "PyYAML in isolated evidence venv; initial default-Python attempt lacked yaml"
+    },
+    "stageOutcomeChecks": 13,
+    "productionOutcomeChecks": 13,
+    "sourceConsistency": {
+      "javascriptModules": 279,
+      "dependenciesExactlyPinned": true
+    },
+    "roadmap": {
+      "workstreams": 61,
+      "originalFragmentsPreserved": 1169,
+      "errors": 0
+    }
+  },
+  "githubActions": {
+    "status": "ACCOUNT_BILLING_BLOCKED_BEFORE_TESTS",
+    "observedMessage": "The job was not started because recent account payments have failed or your spending limit needs to be increased.",
+    "localPassesAreNotHostedCiPasses": true
+  },
+  "release": {
+    "url": "https://github.com/kkoly10/personal-commands/releases/tag/dev-companion-20261020-dea0fbf",
+    "prerelease": true,
+    "latestStable": false,
+    "sha256": "636a5fbac2ea77ff1f556645cdde33dd8ab18214838fac88bbbeddb45a6a45d6",
+    "githubAssetDigestMatches": true,
+    "publicInstallerQualified": false
+  },
+  "installed": {
+    "runtimeChangedThisDelivery": false,
+    "macSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+    "macProcessId": 63070,
+    "macMode": "full",
+    "humanStopActive": false,
+    "windowsReleaseProvenance": null,
+    "bothDevicesOnlineAndExactDeviceHealthPassed": true
+  },
+  "remaining": [
+    "GitHub account billing/spending-limit resolution to run hosted Actions",
+    "Signed/notarized public installer and fresh-machine GUI acceptance",
+    "Verified account pairing and recovery UX",
+    "Automatic version download, migration and running-service handoff",
+    "Windows installed-release provenance",
+    "Native Office and full research requirement qualification remain separate and open"
+  ],
+  "artifacts": {
+    "agent-regression.log": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/agent-regression.log",
+      "sha256": "bb5ea67eb06390e77d188a455a4e0faffdf860c575681fe60a2bc06ca30dd1ec",
+      "bytes": 57008
+    },
+    "cloud-regression.log": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/cloud-regression.log",
+      "sha256": "cb30625891fd55cb34d4952f4ca298cdd6a4e961769b7116d9f37f6fbe4f3f6e",
+      "bytes": 8317
+    },
+    "bound-rewrite-red.log": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/bound-rewrite-red.log",
+      "sha256": "d40f731ba2b041448b468216e8a7ad0153c0ef1c665ce872b05dfba2370884fc",
+      "bytes": 2792
+    },
+    "cloud-rewrite-green.log": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/cloud-rewrite-green.log",
+      "sha256": "e0a869338f3ccacc262df95447e55022f765e66e68ec6a47b1237f0bb44dc346",
+      "bytes": 8929
+    },
+    "staged-cloud-validation.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/staged-cloud-validation.json",
+      "sha256": "aa2dcbb348214e22c7516a0b556d787c4e2fc5515986b55d31013ec73a846b08",
+      "bytes": 936
+    },
+    "corrected-staged-validation.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/corrected-staged-validation.json",
+      "sha256": "4d64a9da9f427855613b1359e5174824835697920e03844d64be81418c94602c",
+      "bytes": 5394
+    },
+    "production-validation.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/production-validation.json",
+      "sha256": "a8822b99f5a6b066eef98e6e2a705486e4a4fb4a5fce61ca88c272e41c2ab3b4",
+      "bytes": 5359
+    },
+    "plugin-server-readback.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/plugin-server-readback.json",
+      "sha256": "331a82af6a93012660b8e7b63f741ca91c52bba1a70d552aba6fc898acccbd85",
+      "bytes": 446
+    },
+    "github-actions-blocker.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/github-actions-blocker.json",
+      "sha256": "7e922e71735115be524c0cf81f602f59eca770335fda18264edad2a2f3cbd199",
+      "bytes": 391
+    },
+    "promotion.log": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/promotion.log",
+      "sha256": "cdd4c9bad35ed6c30cf86cbe17511714b07f37ffd63cb1c6c32eb66d31c4a669",
+      "bytes": 620
+    },
+    "verify-cloud.mjs": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/verify-cloud.mjs",
+      "sha256": "5d3c3c520a98202f76b86794cbe729f53e4dad5942a8c1cede30f7ca59a73d74",
+      "bytes": 4089
+    },
+    "outgoing-secret-scan.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/outgoing-secret-scan.json",
+      "sha256": "45107fa371d013622ea6b50569d7efc1198e7bd9881e109716743c57ce7da027",
+      "bytes": 297
+    },
+    "plugin-1.0.2-final.jpg": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Publish-Evidence-20261020/plugin-1.0.2-final.jpg",
+      "sha256": "25033a2186c65edffc95391e10fa8e8ba40d4f729dc4143ffc1ca53143837b2a",
+      "bytes": 69056
+    }
+  },
+  "cleanup": {
+    "taskCreatedVercelEnvRemoved": true,
+    "ownedPackageBuilderFixturesRemovedByTemporaryDirectory": true,
+    "unrelatedWorkPreserved": true
+  }
+}

@@ -99,9 +99,13 @@ export function resourcesForAction(toolName, meta = {}, args = {}) {
     if (tool === 'system.health') return [];
     return [foreground()];
   }
+  if (/^browser\.session\./.test(tool)) return [...(tool==='browser.session.open'||!readOnly&&!meta.browserIsolatedInput?[foreground()]:[]),resource('named',args.sessionId?'browser:session:'+args.sessionId:'browser:profile:'+String(args.profileId??'default'))];
+  if (['browser.executors','browser.profiles'].includes(tool)) return [];
   if (/^browser\./.test(tool)) return [foreground()];
+  if (/^mail\.(?:accounts|mailboxes|search|read)$/.test(tool))return [resource('named','mail:read')];
   if (/^mail\./.test(tool)) return [foreground(), resource('named', 'mail:outbox')];
   if (readOnly) return [];
+  if(tool==='documents.generate')return [opaqueHost(),...([args.outputDirectory,args.spec?.template].map(canonicalPath).filter(Boolean).map(p=>resource('path',p,'subtree')))];
   // Actual ownership is checked in AgentRuntime before these control calls.
   if(['process.input','process.terminate','terminal.input','terminal.terminate'].includes(tool))return [];
   if (/^(?:shell\.|terminal\.(?:exec|start|input)|process\.(?:exec|start|input))/.test(tool)) return [opaqueHost()];
@@ -179,8 +183,12 @@ export class ResourceArbiter {
     const preceding = [];
     for (const waiter of [...this.waiters]) {
       if (waiter.finished) continue;
-      const blockedByActive = [...this.active.values()].some(active => clashes(waiter.resources, active.resources));
-      const blockedByEarlier = preceding.some(other => clashes(waiter.resources, other.resources));
+      const ownsContinuation=active=>active.allowOwnerContinuation===true&&active.clientId===waiter.clientId&&active.actorKind===waiter.actorKind;
+      const blockedByActive = [...this.active.values()].some(active => !ownsContinuation(active)&&clashes(waiter.resources, active.resources));
+      // A client waiting for this owner's background job must not deadlock the
+      // owner's continuation behind that waiter. Ordinary FIFO conflicts stay.
+      const blockedByEarlier = preceding.some(other => clashes(waiter.resources, other.resources)&&
+        ![...this.active.values()].some(active=>ownsContinuation(active)&&clashes(other.resources,active.resources)));
       if (blockedByActive || blockedByEarlier) {
         preceding.push(waiter);
         continue;
@@ -197,12 +205,12 @@ export class ResourceArbiter {
     if (signal?.aborted) throw err('Computer operation cancelled before execution.', 'ACTION_CANCELLED');
     if (this.waiters.length >= this.maxQueued) throw err('Computer work queue is full.', 'ACTION_QUEUE_FULL');
 
-    // clientId is only diagnostics metadata supplied by an authenticated adapter.
-    // It must not determine privileges or affect lock keys.
+    // The runtime supplies the authenticated owner, never tool arguments. It
+    // affects only explicit background continuation, never normal lock keys.
     const id = ++this.nextId;
     const resources = resourcesOverride ?? resourcesForAction(tool, meta, args);
     const entry = {
-      id, clientId: String(clientId).slice(0, 80), actorKind, resources,
+      id, clientId: String(clientId), actorKind, resources,
       finished: false, reject: null, resolve: null
     };
     let resolveWait, rejectWait;
@@ -239,7 +247,7 @@ export class ResourceArbiter {
     await wait;
     let retained;
     const release=()=>{this.active.delete(entry.id);this._drain();};
-    const lease=Object.freeze({retainUntil:(completion,nextResources)=>{entry.resources=nextResources??entry.resources;retained=Promise.resolve(completion).catch(()=>{});this._drain();}});
+    const lease=Object.freeze({retainUntil:(completion,nextResources,{allowOwnerContinuation=false}={})=>{entry.resources=nextResources??entry.resources;entry.allowOwnerContinuation=allowOwnerContinuation===true;retained=Promise.resolve(completion).catch(()=>{});this._drain();}});
     try {
       if (signal?.aborted) throw err('Computer operation cancelled before execution.', 'ACTION_CANCELLED');
       if(!resourcesOverride&&/^git\./.test(tool)&&JSON.stringify(resourcesForAction(tool,meta,args))!==JSON.stringify(resources))

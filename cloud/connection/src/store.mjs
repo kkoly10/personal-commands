@@ -1,0 +1,68 @@
+import {randomBytes,randomUUID,createHash} from 'node:crypto';
+import {setTimeout as delay} from 'node:timers/promises';
+const digest=x=>createHash('sha256').update(String(x)).digest('hex');
+const fail=code=>Object.assign(Error(code),{code});
+const stable=v=>Array.isArray(v)?'['+v.map(stable).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}':JSON.stringify(v);
+export class ConnectionStore {
+ constructor({url,key,transport,fetchImpl=fetch,wait=delay}){this.url=url;this.key=key;this.transport=transport;this.fetch=fetchImpl;this.wait=wait;}
+ async rpc(action,body={}){
+  let r,result;
+  try{
+   r=await this.fetch(this.url+'/rest/v1/rpc/pc_connection_dispatch',{method:'POST',headers:{apikey:this.key,'content-type':'application/json'},body:JSON.stringify({p_transport:this.transport,p_action:action,p_body:body}),signal:AbortSignal.timeout(10000)});
+   result=await r.json();
+  }catch(error){
+   // DOMException TimeoutError.code is the number 23, not a useful connection
+   // diagnosis. A failed response does not prove a mutation failed to commit.
+   // Do not retry here: callers reconcile the durable request receipt.
+   throw fail(error?.name==='TimeoutError'?'CONNECTION_DATABASE_TIMEOUT':'CONNECTION_DATABASE_UNAVAILABLE');
+  }
+  if(!r.ok)throw fail(typeof result?.message==='string'&&/^[A-Z_]+$/.test(result.message)?result.message:'CONNECTION_DATABASE_UNAVAILABLE');return result;
+ }
+ list(){return this.rpc('list');}
+ async invite({label,platform,ttlMs=86400000}){
+  if(typeof label!=='string'||!label.trim()||label.length>80||!['darwin','win32','linux'].includes(platform))throw fail('PAIRING_INPUT_INVALID');
+  const invitation=randomBytes(32).toString('base64url'),expiresAt=Date.now()+Math.min(86400000,Math.max(1000,ttlMs));
+  await this.rpc('invite',{tokenHash:digest(invitation),label,platform,expiresAt});return {invitation,expiresAt};
+ }
+ async enroll({invitation,platform,hostname,capabilities,tools=[]}){
+  if(typeof invitation!=='string'||invitation.length<32||typeof hostname!=='string'||hostname.length>120||!Array.isArray(capabilities)||capabilities.length>200||capabilities.some(c=>typeof c!=='string'||c.length>100))throw fail('DEVICE_METADATA_INVALID');
+  const deviceId=randomUUID(),token=randomBytes(32).toString('base64url');
+  this.validateCatalog(tools,capabilities);await this.rpc('enroll',{invitationHash:digest(invitation),platform,hostname,capabilities,tools,deviceId,tokenHash:digest(token)});return {deviceId,token};
+ }
+ revoke(deviceId){return this.rpc('revoke',{deviceId});}
+ validateCatalog(tools,capabilities){if(!Array.isArray(capabilities)||capabilities.length>200||capabilities.some(c=>typeof c!=='string'||c.length>100)||!Array.isArray(tools)||tools.length>200||Buffer.byteLength(JSON.stringify(tools))>512000||tools.some(t=>!t||!capabilities.includes(t.name)||!t.inputSchema||typeof t.description!=='string'))throw fail('DEVICE_CATALOG_INVALID');}
+ announce(deviceId,token,metadata){this.validateCatalog(metadata.tools??[],metadata.capabilities);return this.rpc('announce',{...metadata,deviceId,tokenHash:digest(token)});}
+ describe(deviceId){return this.rpc('describe',{deviceId});}
+ heartbeat(deviceId,token,session){return this.rpc('heartbeat',{deviceId,tokenHash:digest(token),session});}
+ receipt(deviceId,id,principal){return this.rpc('result',{deviceId,id,principal});}
+ async poll(deviceId,token,session,{signal}={}){
+  if(typeof session!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(session))throw fail('DEVICE_SESSION_INVALID');
+  const until=Date.now()+20000;let presence=true;
+  do{if(signal?.aborted)return null;const job=await this.rpc('poll',{deviceId,tokenHash:digest(token),session,presence});presence=false;if(job)return job;if(signal?.aborted)return null;try{await this.wait(750,undefined,{signal});}catch(e){if(signal?.aborted)return null;throw e;}}while(Date.now()<until);
+  return null;
+ }
+ complete(deviceId,token,body){return this.rpc('complete',{...body,deviceId,tokenHash:digest(token)});}
+ async call({deviceId,tool,args={},principal,requestId}){
+  if(typeof principal!=='string'||!/^[a-f0-9]{64}$/.test(principal)||typeof tool!=='string'||tool.length>100||!args||typeof args!=='object'||Array.isArray(args))throw fail('DEVICE_INPUT_INVALID');
+  const argumentsBytes=Buffer.byteLength(JSON.stringify(args));
+  if(argumentsBytes>65536)throw Object.assign(fail('DEVICE_INPUT_TOO_LARGE'),{maximumArgumentsBytes:65536,actualArgumentsBytes:argumentsBytes,effectOutcome:'not_started'});
+  if(requestId!==undefined&&!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(requestId))throw fail('DEVICE_REQUEST_ID_INVALID');
+  const id=requestId??randomUUID(),deadline=Date.now()+55000,executionDeadline=Date.now()+Math.max(55000,Math.min(Number(args.timeoutMs)||120000,1800000)+15000);
+  try{
+   await this.rpc('submit',{id,deviceId,tool,args,principal,deadline:executionDeadline,dispatchDeadline:deadline,fingerprint:digest(stable({deviceId,tool,args,principal}))});
+   while(Date.now()<deadline+1000){
+    const receipt=await this.rpc('result',{id,deviceId});
+    if(!['queued','dispatched'].includes(receipt.state)){
+     return {...receipt.result,requestId:id,requestState:receipt.state};
+    }
+    await this.wait(200);
+   }
+   const receipt=await this.receipt(deviceId,id,principal);
+   if(['queued','dispatched'].includes(receipt.state))return {requestId:id,requestState:receipt.state,pending:true,instruction:'The computer is still working. Check devices.receipt with this deviceId and requestId. Do not replay the action.'};
+   return {...receipt.result,requestId:id,requestState:receipt.state};
+  }catch(error){
+   if(['CONNECTION_DATABASE_TIMEOUT','CONNECTION_DATABASE_UNAVAILABLE'].includes(error?.code))Object.assign(error,{requestId:id,deviceId,effectOutcome:'unknown'});
+   throw error;
+  }
+ }
+}

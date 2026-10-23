@@ -20,3 +20,9 @@ export async function tempConfig(overrides = {}) {
     __root: root
   };
 }
+
+// Windows directory junctions exercise real reparse-point aliases without
+// requiring Developer Mode or an elevated symlink privilege.
+export async function directoryAlias(target, link) {
+  return fs.symlink(target, link, process.platform === 'win32' ? 'junction' : 'dir');
+}

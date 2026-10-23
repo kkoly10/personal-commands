@@ -1,0 +1,121 @@
+✖ legacy literal search advertises live regex/streaming discovery without changing literal semantics (31.544583ms)
+✖ cancel receipt distinguishes requested stop from observed worker termination (7.561959ms)
+✖ interactive input can explicitly end stdin, flush once and let the actual process exit naturally (1809.941417ms)
+✖ Word insertion supports an explicit source paragraph style (5.073708ms)
+✖ actual XLSX structural read exposes comments, number formats, freeze panes and authored widths (400.565625ms)
+✖ actual PDF structural read returns inherited geometry without changing its pages (168.317792ms)
+✖ real Word insert after a Title can be Normal while an omitted style deliberately inherits (109.574125ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2664.893083
+
+✖ failing tests:
+
+test at agent/tests/chat-scope-repair.test.mjs:25:1
+✖ legacy literal search advertises live regex/streaming discovery without changing literal semantics (31.544583ms)
+  TypeError: Cannot read properties of undefined (reading 'tool')
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/tests/chat-scope-repair.test.mjs:29:27)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at agent/tests/chat-scope-repair.test.mjs:31:1
+✖ cancel receipt distinguishes requested stop from observed worker termination (7.561959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/tests/chat-scope-repair.test.mjs:33:126)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent/tests/chat-scope-repair.test.mjs:35:1
+✖ interactive input can explicitly end stdin, flush once and let the actual process exit naturally (1809.941417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'running'
+  - 'exited'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/tests/chat-scope-repair.test.mjs:40:58)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'running',
+    expected: 'exited',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent/tests/chat-scope-repair.test.mjs:43:1
+✖ Word insertion supports an explicit source paragraph style (5.073708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/tests/chat-scope-repair.test.mjs:44:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent/tests/chat-scope-repair.test.mjs:46:1
+✖ actual XLSX structural read exposes comments, number formats, freeze panes and authored widths (400.565625ms)
+  Error [AgentError]: Arguments do not match the capability schema.
+      at AgentRuntime.call (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/src/runtime.mjs:162:30)
+      at call (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/tests/chat-scope-repair.test.mjs:23:38)
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/tests/chat-scope-repair.test.mjs:48:49)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    code: 'INVALID_ARGUMENT',
+    details: undefined
+  }
+
+test at agent/tests/chat-scope-repair.test.mjs:51:1
+✖ actual PDF structural read returns inherited geometry without changing its pages (168.317792ms)
+  Error [AgentError]: Arguments do not match the capability schema.
+      at AgentRuntime.call (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/src/runtime.mjs:162:30)
+      at call (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/tests/chat-scope-repair.test.mjs:23:38)
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/tests/chat-scope-repair.test.mjs:53:49)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    code: 'INVALID_ARGUMENT',
+    details: undefined
+  }
+
+test at agent/tests/chat-scope-repair.test.mjs:55:1
+✖ real Word insert after a Title can be Normal while an omitted style deliberately inherits (109.574125ms)
+  Error [AgentError]: Arguments do not match the capability schema.
+      at AgentRuntime.call (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/src/runtime.mjs:162:30)
+      at call (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/tests/chat-scope-repair.test.mjs:23:38)
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/tests/chat-scope-repair.test.mjs:58:19)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    code: 'INVALID_ARGUMENT',
+    details: undefined
+  }

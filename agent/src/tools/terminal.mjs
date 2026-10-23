@@ -2,6 +2,8 @@ import {macExecFile} from './mac-exec.mjs';
 import {randomUUID} from 'node:crypto';
 import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
+import {shellInvocation} from '../platform/contracts.mjs';
+import {executeHostShell} from '../platform/shell-exec.mjs';
 
 function appleQuote(value) {
   return String(value ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
@@ -11,6 +13,11 @@ function shellQuote(value) {
   const s = String(value ?? '');
   return `'${s.replace(/'/g, `'\\''`)}'`;
 }
+
+// Windows PowerShell suppresses host UI prompt text when stdout is a pipe.
+// Mirror Read-Host's prompt to the owned session stream, then delegate input
+// and SecureString behavior to the original cmdlet. No automatic answers.
+export const powershellReadHostBridge="function global:Read-Host { [CmdletBinding()] param([Parameter(Position=0)][object]$Prompt,[switch]$AsSecureString); if($PSBoundParameters.ContainsKey('Prompt')){[Console]::Out.Write([string]$Prompt+': ')}else{[Console]::Out.Write('Input: ')}; [Console]::Out.Flush(); Microsoft.PowerShell.Utility\\Read-Host @PSBoundParameters }";
 
 export function terminalCommandCompletion(contents,marker) {
   if(!/^PC_TERMINAL_[a-z0-9]+__$/.test(marker))
@@ -40,20 +47,25 @@ export function createTerminalTools(config, processManager, {
       const cwd = await normalizeCwd(args.cwd);
       const command = String(args.command ?? '').trim();
       if (!command) throw new AgentError('command is required.', 'INVALID_ARGUMENT');
-      return await processManager.exec({ executable: '/bin/zsh', args: ['-lc', command], cwd, timeoutMs: args.timeoutMs ?? config.processTimeoutMs, ...context });
+      return await executeHostShell(config,processManager,command,{cwd,timeoutMs:args.timeoutMs??config.processTimeoutMs,...context});
     },
 
     async start(args, context={}) {
       const cwd = await normalizeCwd(args.cwd);
-      return processManager.start({ executable: '/bin/zsh', args: ['-l'], cwd, interactive: true, ...context });
+      const windows=(config.platform??process.platform)==='win32';
+      const invocation=windows?shellInvocation('-', 'win32'):{executable:'/bin/zsh',args:['-l']};
+      if(windows)invocation.args=invocation.args.filter(a=>a!=='-NonInteractive');
+      const session=processManager.start({ ...invocation, cwd, interactive: true, ...context });
+      if(windows)processManager.input(session.sessionId,powershellReadHostBridge);
+      return {...session,inputTransport:'pipes',promptBridge:windows?'READ_HOST_PROMPT_MIRROR_NOT_FULL_CONSOLE':'none'};
     },
 
     async read(args) {
-      return processManager.read(String(args.sessionId), { offset: Number(args.offset ?? -100), limit: Number(args.limit ?? 200) });
+      return processManager.read(String(args.sessionId), { offset: Number(args.offset ?? -100), limit: Number(args.limit ?? 200),...Object.fromEntries(['stream','byteOffset','byteLength','expectedSha256'].filter(k=>args[k]!==undefined).map(k=>[k,args[k]])) });
     },
 
     async input(args) {
-      return processManager.input(String(args.sessionId), String(args.text ?? ''), { appendNewline: args.appendNewline !== false });
+      return processManager.input(String(args.sessionId), String(args.text ?? ''), { appendNewline: args.appendNewline, endInput: args.endInput === true });
     },
 
     async terminate(args) {

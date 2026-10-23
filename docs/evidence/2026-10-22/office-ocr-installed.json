@@ -1,0 +1,1000 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-22T06:07:34.659Z",
+  "scope": "SCOPE-031",
+  "runtimeSourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+  "branch": "research/commercial-foundation-20261019",
+  "report": "docs/OFFICE-OCR-INSTALLATION-2026-10-22.md",
+  "sourceEvidence": "docs/evidence/2026-10-22/office-ocr-source.json",
+  "shippingRuntimeDiffAfterInstallation": [],
+  "tests": {
+    "macComplete": {
+      "total": 738,
+      "pass": 715,
+      "fail": 0,
+      "skip": 23
+    },
+    "windowsComplete": {
+      "total": 731,
+      "pass": 657,
+      "fail": 0,
+      "skip": 74
+    },
+    "cloud": {
+      "total": 72,
+      "pass": 63,
+      "fail": 0,
+      "skip": 9,
+      "liveDatabaseOptInsRun": false
+    },
+    "additionalMacDocuments": {
+      "total": 8,
+      "pass": 7,
+      "fail": 0,
+      "skip": 1
+    },
+    "additionalWindowsDocuments": {
+      "original": {
+        "pass": 1,
+        "fail": 6,
+        "skip": 1,
+        "reason": "Synthetic fixture omitted Windows python executable name"
+      },
+      "corrected": {
+        "total": 8,
+        "pass": 7,
+        "fail": 0,
+        "skip": 1
+      }
+    },
+    "pluginUpdate": {
+      "pass": 9,
+      "fail": 0
+    },
+    "sourceCheck": {
+      "modules": 333,
+      "pass": true
+    },
+    "nativeSwiftOcr": {
+      "typecheckExit": 0,
+      "compiler": "Apple Swift 6.3.2",
+      "sourceBoundNativeExecution": true
+    },
+    "countsAreNotUniqueAcrossSeparateReruns": true
+  },
+  "installed": {
+    "mac": {
+      "health": {
+        "ok": true,
+        "mode": "full",
+        "release": {
+          "createdAt": "2026-10-22T05:42:46.949Z",
+          "treeDigest": "2cb3606058e01d498727571f9ecfd3d263d4d981ecc154488e71b40fb12e8266",
+          "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5"
+        },
+        "processId": 41943,
+        "timestamp": "2026-10-22T05:49:15.089Z",
+        "killSwitch": {
+          "active": false,
+          "reason": "MARKER_ABSENT",
+          "safetyHoldActive": false,
+          "ownerEmergencyStopActive": false
+        },
+        "controlLimits": {
+          "keyboard": {
+            "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+          },
+          "mouseFallback": {
+            "enabled": false,
+            "reasonCode": "COORDINATE_CLICK_DISABLED"
+          },
+          "screenCapture": {
+            "enabled": true,
+            "osPermission": "NOT_PROBED_BY_HEALTH",
+            "maximumInlineBytes": 2097152
+          },
+          "systemDialogs": {
+            "cancelTool": "ui.cancel_system_dialog",
+            "osPermission": "CHECK_WITH_DISCOVERY_TOOL",
+            "discoveryTool": "ui.system_dialogs",
+            "authentication": "HUMAN_REQUIRED",
+            "allSystemScreensSupported": false
+          }
+        },
+        "policyProfile": "personal_trusted_owner",
+        "configuredMode": "developer",
+        "processSessions": 13,
+        "killSwitchActive": false,
+        "ownerTrustActive": true,
+        "safetyHoldActive": false,
+        "runtimeProvenance": {
+          "state": "unrecorded",
+          "nativeVerified": false,
+          "sourceVerified": false,
+          "immutableRelease": false,
+          "publisherAuthenticated": false
+        },
+        "authorizationBasis": "local_user_consent",
+        "ownerEmergencyStopActive": false,
+        "requestId": "ce5d2dfa-9bfd-4b47-961f-1216328dee98",
+        "requestState": "completed"
+      },
+      "releaseInventory": {
+        "at": "2026-10-22T06:01:26.817Z",
+        "release": {
+          "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+          "treeDigest": "2cb3606058e01d498727571f9ecfd3d263d4d981ecc154488e71b40fb12e8266",
+          "createdAt": "2026-10-22T05:42:46.949Z",
+          "fileCount": 1842
+        },
+        "composition": {
+          "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+          "baseInstalledSource": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+          "accessibilityPreserved": true,
+          "configurationPreserved": true,
+          "permissionsChanged": false
+        },
+        "temporaryStagesForThisRelease": [],
+        "rolloutLockPresent": false
+      },
+      "controlUiReadback": {
+        "fullControl": true,
+        "running": true,
+        "noStopOrHold": true,
+        "stopNotPressed": true
+      },
+      "nativeCatalogTools": 133
+    },
+    "windows": {
+      "health": {
+        "ok": true,
+        "mode": "full",
+        "release": null,
+        "processId": 18228,
+        "timestamp": "2026-10-22T05:52:43.032Z",
+        "killSwitch": {
+          "active": false,
+          "reason": "MARKER_ABSENT",
+          "safetyHoldActive": false,
+          "ownerEmergencyStopActive": false
+        },
+        "controlLimits": {
+          "keyboard": {
+            "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+          },
+          "mouseFallback": {
+            "enabled": true,
+            "reasonCode": "ENABLED"
+          },
+          "screenCapture": {
+            "enabled": true,
+            "osPermission": "NOT_PROBED_BY_HEALTH",
+            "maximumInlineBytes": 2097152
+          },
+          "systemDialogs": {
+            "cancelTool": null,
+            "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+            "discoveryTool": null,
+            "authentication": "HUMAN_REQUIRED",
+            "allSystemScreensSupported": false
+          }
+        },
+        "policyProfile": "developer",
+        "configuredMode": "full",
+        "processSessions": 16,
+        "killSwitchActive": false,
+        "ownerTrustActive": false,
+        "safetyHoldActive": false,
+        "runtimeProvenance": {
+          "state": "verified",
+          "createdAt": "2026-10-22T05:45:04.834Z",
+          "composition": "source-overlay-with-preserved-native",
+          "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+          "integrityBasis": "local_install_record",
+          "nativeVerified": true,
+          "sourceVerified": true,
+          "nativeFileCount": 23,
+          "sourceFileCount": 226,
+          "immutableRelease": false,
+          "publisherAuthenticated": false
+        },
+        "authorizationBasis": "owner_selected_windows_install",
+        "ownerEmergencyStopActive": false,
+        "requestId": "f2c8e7b4-53de-431a-95dd-b2071667340c",
+        "requestState": "completed"
+      },
+      "nativeCatalogTools": 112,
+      "disposableUpdateTaskRemoved": true,
+      "existingWorkerTaskPresent": true
+    }
+  },
+  "outcomes": [
+    {
+      "target": "mac",
+      "root": "/Users/komlankouhikocrecyolympe/Documents/PC-Office-Install-Brand-20261021/installed-final-2a1d2cce",
+      "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+      "workbookAndWordVerified": true,
+      "sourceHashesUnchanged": true,
+      "stableOperationReplay": true,
+      "independent": {
+        "originalRowsEqual": true,
+        "nativePivot": "OwnedSales",
+        "cacheRange": "A1:G7",
+        "pivotRange": "A3:M7",
+        "actualRows": [
+          [
+            "Status",
+            "Paid",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "Online",
+            null,
+            null,
+            null,
+            "Retail",
+            null,
+            null,
+            null,
+            "Total Amount total",
+            "Total Units count",
+            "Total Amount average",
+            "Total Amount maximum"
+          ],
+          [
+            "Region",
+            "Amount total",
+            "Units count",
+            "Amount average",
+            "Amount maximum",
+            "Amount total",
+            "Units count",
+            "Amount average",
+            "Amount maximum",
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "North",
+            12.5,
+            1,
+            6.25,
+            12.5,
+            -2.5,
+            1,
+            -2.5,
+            -2.5,
+            10,
+            2,
+            3.33333333333333,
+            12.5
+          ],
+          [
+            "South",
+            13,
+            1,
+            13,
+            13,
+            7,
+            1,
+            7,
+            7,
+            20,
+            2,
+            10,
+            13
+          ],
+          [
+            "Total Result",
+            25.5,
+            2,
+            8.5,
+            13,
+            4.5,
+            2,
+            2.25,
+            7,
+            30,
+            4,
+            6,
+            13
+          ]
+        ],
+        "fullIndependentPivotValidation": true,
+        "pdfPages": [
+          {
+            "width": 1190.55118110236,
+            "height": 841.889763779528,
+            "characters": 319,
+            "noOverflow": true
+          },
+          {
+            "width": 792,
+            "height": 612,
+            "characters": 142,
+            "noOverflow": true
+          }
+        ],
+        "wordReopened": true,
+        "wordPdfTextVerified": true,
+        "frozenSha256": "12536d13a141b3e258aa1e1a35ba3f7a48d14801e09f813f206fe6b3f1fe5ba8",
+        "inputHashes": {
+          "scan.png": "08d858fdd4bc829622e0fcfdb8c0bb778bbe3ff5335a4e9e5bc39759d15b9d63",
+          "hybrid.pdf": "0d5267fbe2d0a4cbb357a77a4405bec35e08e207e87260f89d1d544f0e2f3294"
+        },
+        "outputs": [
+          {
+            "name": "office-5c8ede833c0d9b8da31d7c8cfb84c43e-workbook.xlsx",
+            "bytes": 12423,
+            "sha256": "1900cf32f5ac3cd1d60a013a46a41d12718f6ac24a47b5b49e6df3866c6eecf7"
+          },
+          {
+            "name": "office-5c8ede833c0d9b8da31d7c8cfb84c43e-workbook.pdf",
+            "bytes": 65350,
+            "sha256": "70adb888cb3560986eac7b93cb5386bd5bd85d872806568e3348e8f79bd21315"
+          },
+          {
+            "name": "office-659604102cca7bcf44bb46663cfb7077-report.docx",
+            "bytes": 37518,
+            "sha256": "f6518dfc4aacfe3b07a6a0cbbece2bd11acc7e14445590aa68c8c94eff05ea5d"
+          },
+          {
+            "name": "office-659604102cca7bcf44bb46663cfb7077-report.pdf",
+            "bytes": 31288,
+            "sha256": "c88f5c6bdde05f51e4912acdf40e633a6c35031e66ab7c4a999c7009867075cf"
+          }
+        ]
+      },
+      "ocr": {
+        "engine": "apple-vision",
+        "amountRecognized": true,
+        "hybridDigitalAndRasterTextPresent": true,
+        "rawReferenceExact": true,
+        "whitespaceOnlyContinuation": false,
+        "strictAllPlatformTranscriptionAcceptance": true
+      }
+    },
+    {
+      "target": "windows",
+      "root": "C:\\Users\\Komlan\\PersonalCommands\\qa\\office-install-59c33b11\\installed-final-2a1d2cce",
+      "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+      "workbookAndWordVerified": true,
+      "sourceHashesUnchanged": true,
+      "stableOperationReplay": true,
+      "independent": {
+        "originalRowsEqual": true,
+        "nativePivot": "OwnedSales",
+        "cacheRange": "A1:E7",
+        "pivotRange": "A3:M8",
+        "actualRows": [
+          [
+            "Status",
+            "Paid",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "Channel",
+            "Values",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "Online",
+            null,
+            null,
+            null,
+            "Retail",
+            null,
+            null,
+            null,
+            "Total Amount total",
+            "Total Units count",
+            "Total Amount average",
+            "Total Amount maximum"
+          ],
+          [
+            "Region",
+            "Amount total",
+            "Units count",
+            "Amount average",
+            "Amount maximum",
+            "Amount total",
+            "Units count",
+            "Amount average",
+            "Amount maximum",
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "North",
+            12.5,
+            1,
+            6.25,
+            12.5,
+            -2.5,
+            1,
+            -2.5,
+            -2.5,
+            10,
+            2,
+            3.3333333333333335,
+            12.5
+          ],
+          [
+            "South",
+            13,
+            1,
+            13,
+            13,
+            7,
+            1,
+            7,
+            7,
+            20,
+            2,
+            10,
+            13
+          ],
+          [
+            "Grand Total",
+            25.5,
+            2,
+            8.5,
+            13,
+            4.5,
+            2,
+            2.25,
+            7,
+            30,
+            4,
+            6,
+            13
+          ]
+        ],
+        "fullIndependentPivotValidation": true,
+        "pdfPages": [
+          {
+            "width": 1190.52,
+            "height": 841.92,
+            "characters": 326,
+            "noOverflow": true
+          },
+          {
+            "width": 792,
+            "height": 612,
+            "characters": 142,
+            "noOverflow": true
+          }
+        ],
+        "wordReopened": true,
+        "wordPdfTextVerified": true,
+        "frozenSha256": "12536d13a141b3e258aa1e1a35ba3f7a48d14801e09f813f206fe6b3f1fe5ba8",
+        "inputHashes": {
+          "scan.png": "77d437408296be8b5058b336c926919d021fbb04cb4b8fafd3556748790bd586",
+          "hybrid.pdf": "e9546e4a5c85080ddb1619273f99f7428e10c4d49b9e89135b62fa389f5473d2"
+        },
+        "outputs": [
+          {
+            "name": "office-53c02d5e02c5f35f3a1cebc10723f6bb-workbook.xlsx",
+            "bytes": 11341,
+            "sha256": "4f738edaa48eb0e6c7392ced4d25ea589fb9ceb62b5bd9fd5bf56f133fd10c91"
+          },
+          {
+            "name": "office-53c02d5e02c5f35f3a1cebc10723f6bb-workbook.pdf",
+            "bytes": 222782,
+            "sha256": "c14de62de74ce12ff5ed9b80de1424279a9eacae3795851d9f7f39c709ed7c65"
+          },
+          {
+            "name": "office-ae5086f47c2a4105e337767c876f8a76-report.docx",
+            "bytes": 37518,
+            "sha256": "b4bf842e0c409a6188023676afe29f7f108e0f46f7aa236b1d0f87d48d3f7fb5"
+          },
+          {
+            "name": "office-ae5086f47c2a4105e337767c876f8a76-report.pdf",
+            "bytes": 213368,
+            "sha256": "ce7c79d09b833c3ee860ce6f32b07a1358396413cba374a10057e5f3b44bcb20"
+          }
+        ]
+      },
+      "ocr": {
+        "engine": "windows-media-ocr",
+        "amountRecognized": true,
+        "hybridDigitalAndRasterTextPresent": true,
+        "rawReferenceExact": false,
+        "whitespaceOnlyContinuation": true,
+        "strictAllPlatformTranscriptionAcceptance": false
+      }
+    }
+  ],
+  "ocrLimitation": {
+    "strictWindowsReferenceTestPassed": false,
+    "expected": "Invoice 2a1d2cce",
+    "observed": "Invoice 2a1 d2cce",
+    "nativeTextRewritten": false,
+    "originalFailureRetained": true,
+    "extractCompletenessIsNotRecognitionAccuracy": true
+  },
+  "packages": {
+    "mac": {
+      "output": "/Users/komlankouhikocrecyolympe/Documents/PC-Office-Install-Brand-20261021/companion-ee65303-macos",
+      "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+      "treeDigest": "2da4f5993698dc245da28e9b86235725d52c606a80642f054a5929e5bb4b6749",
+      "createdAt": "2026-10-22T05:45:27.557Z",
+      "fileCount": 1534,
+      "distribution": "development",
+      "publisherAuthenticated": false,
+      "sourceDirty": false,
+      "platform": "darwin",
+      "arch": "arm64",
+      "nodeVersion": "v24.19.0",
+      "distributionArchive": {
+        "archive": "/Users/komlankouhikocrecyolympe/Documents/PC-Office-Install-Brand-20261021/PersonalCommands-ee65303-macos-arm64.tar.gz",
+        "bytes": 42451264,
+        "sha256": "d0abc2df63f0763ea4bc9e6b67c59818fc9eb5c88c62498e34524a4a3167b32f",
+        "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+        "treeDigest": "2da4f5993698dc245da28e9b86235725d52c606a80642f054a5929e5bb4b6749",
+        "publisherAuthenticated": false
+      }
+    },
+    "windows": {
+      "output": "C:\\Users\\Komlan\\PersonalCommands\\qa\\office-install-59c33b11\\companion-ee65303-windows",
+      "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+      "treeDigest": "64be979688ce3d1f0d55020c6642522472a87e9038b5ee99f340ee6ca5756ceb",
+      "createdAt": "2026-10-22T05:49:35.790Z",
+      "fileCount": 1540,
+      "distribution": "development",
+      "publisherAuthenticated": false,
+      "sourceDirty": false,
+      "platform": "win32",
+      "arch": "x64",
+      "nodeVersion": "v24.15.0",
+      "distributionArchive": {
+        "archive": "C:\\Users\\Komlan\\PersonalCommands\\qa\\office-install-59c33b11\\PersonalCommands-ee65303-windows-x64.tar.gz",
+        "bytes": 37391538,
+        "sha256": "a3cf9abfaeab065957eae9feffcd4411032b14cab537bb3a3fe017c0c6aaeeda",
+        "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+        "treeDigest": "64be979688ce3d1f0d55020c6642522472a87e9038b5ee99f340ee6ca5756ceb",
+        "publisherAuthenticated": false
+      }
+    },
+    "publiclyReleased": false,
+    "freshOsQualified": false,
+    "actualFinalPackageDoctor": {
+      "mac": {
+        "exit": 0,
+        "developerPathAbsent": true,
+        "existingAccountPairingNotAttempted": true
+      },
+      "windows": {
+        "exit": 0,
+        "developerPathAbsent": true,
+        "existingAccountPairingNotAttempted": true
+      }
+    }
+  },
+  "platform": {
+    "cloud": {
+      "url": "https://personal-commands-connection.vercel.app",
+      "deploymentId": "dpl_qL1FEckfvHTwnFtyzRZFw2MSjzDn",
+      "readiness": {
+        "httpStatus": 200,
+        "body": {
+          "ready": true,
+          "database": "available",
+          "deviceReachability": "not_probed"
+        }
+      },
+      "mcpStatus": 200,
+      "toolCount": 139,
+      "pivotSchema": true,
+      "ocrSchema": true
+    },
+    "pluginVersion": "1.0.7",
+    "pluginExport": {
+      "version": "1.0.7",
+      "mappingByteEqual": true,
+      "assetsByteEqual": true,
+      "skillsByteEqual": true,
+      "sameFileSet": true,
+      "platformExportSha256": "cb95dcd93e1eba93b425af7ed54e7e61e77f23270a3b89376c8a72f1fe817c6d",
+      "payloadDifferences": [
+        ".codex-plugin/plugin.json"
+      ]
+    },
+    "brandingManifestPreserved": true,
+    "visibleCustomLogo": false,
+    "humanSupportCase": "17835085",
+    "engineeringHandoffConfirmed": false
+  },
+  "cleanOs": {
+    "qualified": false,
+    "run": "https://github.com/kkoly10/personal-commands/actions/runs/39729608924",
+    "reason": "ACCOUNT_BILLING_BLOCKED_BOTH_RUNNERS_BEFORE_STEPS"
+  },
+  "preservation": {
+    "originalArtifacts": [
+      {
+        "path": "pivot-original-red.tap",
+        "unchanged": true
+      },
+      {
+        "path": "ocr-original-red.tap",
+        "unchanged": true
+      },
+      {
+        "path": "pivot-broader-original.tap",
+        "unchanged": true
+      },
+      {
+        "path": "pivot-grader-label-original-red.log",
+        "unchanged": true
+      },
+      {
+        "path": "pivot-grader-fixed-green.log",
+        "unchanged": true
+      },
+      {
+        "path": "pivot-pdf-original-red.json",
+        "unchanged": true
+      },
+      {
+        "path": "pivot-expanded-print-green.tap",
+        "unchanged": true
+      },
+      {
+        "path": "hybrid-ocr-original-red.tap",
+        "unchanged": true
+      },
+      {
+        "path": "hybrid-ocr-fixed-green.tap",
+        "unchanged": true
+      },
+      {
+        "path": "windows-full-suite-original.log",
+        "unchanged": true
+      },
+      {
+        "path": "windows-pivot-layout-extended-path.json",
+        "unchanged": true
+      },
+      {
+        "path": "mac-pivot-header-offset-green.tap",
+        "unchanged": true
+      },
+      {
+        "path": "mac-candidate-final-full.log",
+        "unchanged": true
+      },
+      {
+        "path": "mac-real-license-verified-package.tap",
+        "unchanged": true
+      },
+      {
+        "path": "windows-native-pivot-first.json",
+        "unchanged": true
+      },
+      {
+        "path": "windows-ocr-tool-original.json",
+        "unchanged": true
+      },
+      {
+        "path": "windows-package-original-tool.json",
+        "unchanged": true
+      },
+      {
+        "path": "clean-runner-billing-blocker.json",
+        "unchanged": true
+      },
+      {
+        "path": "cloud-final-suite.log",
+        "unchanged": true
+      },
+      {
+        "path": "cloud-staged-readiness.json",
+        "unchanged": true
+      },
+      {
+        "path": "cloud-promoted-readback.json",
+        "unchanged": true
+      },
+      {
+        "path": "final-source-check.log",
+        "unchanged": true
+      },
+      {
+        "path": "final-self-test.json",
+        "unchanged": true
+      },
+      {
+        "path": "self-test-cleanup.json",
+        "unchanged": true
+      },
+      {
+        "path": "personal-commands-private-1.0.7.zip.json",
+        "unchanged": true
+      },
+      {
+        "path": "private-plugin-1.0.7-visible-branding.png",
+        "unchanged": true
+      },
+      {
+        "path": "support-case-17835085-followup.png",
+        "unchanged": true
+      }
+    ],
+    "researchWorktree": "/Users/komlankouhikocrecyolympe/Documents/PC-RD-S0S1-20261018",
+    "researchSha": "9cb27c65fbee79b90d384b6c1e13b4f802befa18",
+    "researchClean": true,
+    "completeRequestDigests": [
+      {
+        "path": "gold_50_part_01.json",
+        "sha256": "217cf82b4ba06bc9583e6f4c829405d3963c8c0bcdec0da18e03d1e156ebdda4"
+      },
+      {
+        "path": "gold_50_part_02.json",
+        "sha256": "cde523395c9ad0a14f3b8d50dc6a880199a78bc0d5a13271712eb6c6306d3b3d"
+      },
+      {
+        "path": "HUMAN_INTENTION_GOLD_50.md",
+        "sha256": "984939bf552629589cc5a692fcbb39adef580aa3633edbb843487d08f9ddd0b4"
+      }
+    ],
+    "workstreams": 61,
+    "gates": 8,
+    "originalFragments": 1169,
+    "allFiftyQualified": false
+  },
+  "cleanup": {
+    "selfTestOwnedFixtureRemoved": true,
+    "macStagingAndRolloutLockAbsent": true,
+    "windowsDisposableUpdateTaskAbsent": true,
+    "ownedChromeTabsClosed": 2,
+    "userNewTabPreserved": true,
+    "ownedEvidenceAndFinalArtifactsRetained": true,
+    "unrelatedCleanup": false,
+    "liveReconciliationJournalsPreserved": true
+  },
+  "permissionsChanged": false,
+  "realStopPressedOrCleared": false,
+  "mainMerged": false,
+  "publicRelease": false,
+  "businessProductionDataChanged": false,
+  "externalCommunications": [
+    "Authorized follow-up to existing OpenAI support case 17835085"
+  ],
+  "artifacts": {
+    "root": "/Users/komlankouhikocrecyolympe/Documents/PC-Office-Install-Brand-20261021",
+    "files": [
+      {
+        "path": "windows-final-full-suite.log",
+        "bytes": 68244,
+        "sha256": "461191e0d3a32f1f2435f9302d318c838431ba88e3e0cccbecdd9686cb83987f"
+      },
+      {
+        "path": "windows-full-suite-read-metadata.json",
+        "bytes": 576,
+        "sha256": "830d463e380bb800446389c0a9b5020e380daaaf85cda8624bbbe5b84c2d31df"
+      },
+      {
+        "path": "mac-additional-document-integration-final.log",
+        "bytes": 1116,
+        "sha256": "fdeb7ad530c9e189a741f215d0c367408e70c74743f0966a883bf3415df8fab6"
+      },
+      {
+        "path": "windows-additional-document-integration-original-red.log",
+        "bytes": 10199,
+        "sha256": "1eeda626bd006eae6d1569db687b8fbc336323d45b8d92f043691b0602851b81"
+      },
+      {
+        "path": "windows-additional-document-integration-green.log",
+        "bytes": 1100,
+        "sha256": "e13c7b1971e4342957f6cb33ebe64fd1306405fada1f13613ee5067e6eea73c1"
+      },
+      {
+        "path": "final-source-check-after-integration.log",
+        "bytes": 62,
+        "sha256": "142e17e460b4625799e3cac48541911a51275e8439877bd4b768b8fa79a7932e"
+      },
+      {
+        "path": "native-ocr-typecheck.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "mac-installed-health-ee65303.json",
+        "bytes": 1628,
+        "sha256": "6b3fd056082ff84a33a8806b3a3efff5e25bb85da31b95f0e1d8ce5a25868d73"
+      },
+      {
+        "path": "windows-installed-health-ee65303.json",
+        "bytes": 1653,
+        "sha256": "440d7b0166c932d0da259bb04cf9beaeb87f14795f71366cf97acdbe3105456b"
+      },
+      {
+        "path": "mac-installed-documents-status.json",
+        "bytes": 2410,
+        "sha256": "5bb1d61d90db70f5dd880f8bef6d5730281905278c478d9bb10897bc73bb6e9c"
+      },
+      {
+        "path": "windows-installed-documents-status.json",
+        "bytes": 1973,
+        "sha256": "b3a7a89d68bcaaf81694733c5932f1539f701837dd7b8735c0e75652ea61dfd4"
+      },
+      {
+        "path": "mac-installed-inventory-and-cleanup.json",
+        "bytes": 608,
+        "sha256": "4c6e0ee1848ed35a3bb1699b739e9a4240765a6a2c0e87401d0604328c407b18"
+      },
+      {
+        "path": "mac-installed-control-ui.json",
+        "bytes": 7364,
+        "sha256": "68857986d944ea1c1a7eba57b94acc7e767c82ee40c39f1ed930fe59ee56c8ed"
+      },
+      {
+        "path": "mac-installed-control-ui.png",
+        "bytes": 3165926,
+        "sha256": "d9c354f785419f7a9073477e34faf7e5f4dc0e6f0e47f056348c60d7d8699d8c"
+      },
+      {
+        "path": "installed-final-plan.json",
+        "bytes": 6674,
+        "sha256": "f2eed947857c862353a0edebb7d0d7cada2df1a4bebfb30f502204e490030c61"
+      },
+      {
+        "path": "installed-mac-complete-outcome.json",
+        "bytes": 13356,
+        "sha256": "f83353103192906ae4d65cfb27a60ae4d27a7f4f629bed2efa6690cb2b5f80e5"
+      },
+      {
+        "path": "installed-windows-complete-outcome.json",
+        "bytes": 13568,
+        "sha256": "b10fcb65c80663069bcd5006dac1f0e55b903f335fa2d3feafa3af61d887fa8b"
+      },
+      {
+        "path": "installed-outcomes.log",
+        "bytes": 1499,
+        "sha256": "17ffdb80dd6c47fd7be0ba12de3654b07b392eb94a383a8ddbd8497726ee79ac"
+      },
+      {
+        "path": "installed-windows-continuation.log",
+        "bytes": 264,
+        "sha256": "8291bef7cb0875db2a0303f26e9a28de520849bc796d38b667c6704a479cf958"
+      },
+      {
+        "path": "installed-outcomes-summary.json",
+        "bytes": 8578,
+        "sha256": "f175230e593b7a6794e001de7e00e7fedd4b4b66f2183907c4f2aa8b9143dcb4"
+      },
+      {
+        "path": "mac-package-ee65303.json",
+        "bytes": 951,
+        "sha256": "fcb803080d1594b264147d36bac66ba31f5090cad77688761553591efd01075e"
+      },
+      {
+        "path": "windows-package-ee65303.json",
+        "bytes": 932,
+        "sha256": "b180aab5bbdb3ff865c8a9e83768ae85bf0b734d1ec268943887ff6ac64e5851"
+      },
+      {
+        "path": "plugin-platform-export-readback.json",
+        "bytes": 263,
+        "sha256": "2890924b42a7c702caef1e3de70f0355aa2f08f2a307e293a4a73750e4b7d0c5"
+      },
+      {
+        "path": "plugin-manifest-semantic-readback.json",
+        "bytes": 1323,
+        "sha256": "99660a6e70a3d02c4c5151b6e7d545da7d86a2274faa252ee620e2baf626f4ef"
+      },
+      {
+        "path": "clean-ci-fresh-run.json",
+        "bytes": 1037,
+        "sha256": "42978edcdf934713e20ef8323ff970e2773bd0d560dd701c9fea1a65d1bc006b"
+      },
+      {
+        "path": "clean-ci-mac-billing-fresh.json",
+        "bytes": 807,
+        "sha256": "db6e4f9ec026a9d0211a05d15552fcd75e1efbaaa5ad0cdf1630a51d62c47dc3"
+      },
+      {
+        "path": "clean-ci-windows-billing-fresh.json",
+        "bytes": 442,
+        "sha256": "50357824e9cf5b92b3a994cfc1206adffd244d2765df68e1061b959f45c26abc"
+      },
+      {
+        "path": "mac-pivot-installed-preview.png",
+        "bytes": 28317,
+        "sha256": "c8fced7b3db3acd73bc517103af9cff0110ada37203d7a30f34ab7cfc1a7546e"
+      },
+      {
+        "path": "windows-pivot-installed-preview.png",
+        "bytes": 22285,
+        "sha256": "f14b45ffd991b37dfdc166add4366ebdd3878813f11d92dffe45589e4902108f"
+      },
+      {
+        "path": "mac-final-package-doctor.json",
+        "bytes": 847,
+        "sha256": "9ac8636ad26f257ad0906a383917f27a137cce43bb6b69aeea94fbae10cadab4"
+      },
+      {
+        "path": "windows-final-package-doctor.json",
+        "bytes": 844,
+        "sha256": "b773d0feed6239ea8c8bc0959735ef6cbd79d860dbe1414018d073260ad3cd2b"
+      },
+      {
+        "path": "windows-disposable-updater-cleanup.json",
+        "bytes": 1847,
+        "sha256": "3777f2d4f2da16080b3db8c846cb82f9b81780d336fa4b570c7f14a46094135e"
+      },
+      {
+        "path": "roadmap-installed-final.log",
+        "bytes": 517,
+        "sha256": "041ca296e2c61aff40830a57516432a47aa5d325d592247ef19ca2b7ef03b494"
+      }
+    ]
+  }
+}

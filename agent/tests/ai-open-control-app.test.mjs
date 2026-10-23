@@ -9,7 +9,7 @@ import {
 } from '../src/authorization/control-app-launch.mjs';
 import {authorize} from '../src/policy.mjs';
 import {assertAllowedPath} from '../src/path-policy.mjs';
-import {tempConfig} from './helpers.mjs';
+import {tempConfig,directoryAlias} from './helpers.mjs';
 
 async function fixture(t){
  const c=await tempConfig({mode:'developer',enableUiAutomation:true,enableCredentialBroker:true});
@@ -99,15 +99,15 @@ test('installed control launch uses exact versioned release, not an arbitrary ap
  const desktop=path.join(sandbox,'Desktop');
  await fs.mkdir(desktop);
  const shortcut=path.join(desktop,'Personal Commands.app');
- await fs.symlink(bundle,shortcut);
+ await directoryAlias(bundle,shortcut);
  assert.equal(await exactControlLaunchPath(shortcut,bundle,{desktop}),true);
  assert.equal(await exactControlLaunchPath(bundle,bundle,{desktop}),true);
  assert.equal(await exactControlLaunchPath(path.join(root,'.env'),bundle,{desktop}),false);
  const wrong=path.join(desktop,'Other.app');
- await fs.symlink(bundle,wrong);
+ await directoryAlias(bundle,wrong);
  assert.equal(await exactControlLaunchPath(wrong,bundle,{desktop}),false);
  await fs.rm(shortcut);
- await fs.symlink(root,shortcut);
+ await directoryAlias(root,shortcut);
  assert.equal(await exactControlLaunchPath(shortcut,bundle,{desktop}),false);
 });
 

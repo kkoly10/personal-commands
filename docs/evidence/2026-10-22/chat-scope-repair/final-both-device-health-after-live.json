@@ -1,0 +1,155 @@
+{
+  "at": "2026-10-23T01:07:54.518Z",
+  "mac": {
+    "ok": true,
+    "mode": "full",
+    "release": {
+      "createdAt": "2026-10-23T00:56:47.635Z",
+      "treeDigest": "70e7295b8c52c5d675a9dacb80595d44b4b2f4740bb3b2b517d4fdc18c2077fe",
+      "sourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db"
+    },
+    "processId": 12016,
+    "timestamp": "2026-10-23T01:07:55.508Z",
+    "killSwitch": {
+      "active": false,
+      "reason": "MARKER_ABSENT",
+      "safetyHoldActive": false,
+      "ownerEmergencyStopActive": false
+    },
+    "controlLimits": {
+      "keyboard": {
+        "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+      },
+      "mouseFallback": {
+        "enabled": false,
+        "reasonCode": "COORDINATE_CLICK_DISABLED"
+      },
+      "screenCapture": {
+        "enabled": true,
+        "osPermission": "NOT_PROBED_BY_HEALTH",
+        "maximumInlineBytes": 2097152
+      },
+      "systemDialogs": {
+        "cancelTool": "ui.cancel_system_dialog",
+        "osPermission": "CHECK_WITH_DISCOVERY_TOOL",
+        "discoveryTool": "ui.system_dialogs",
+        "authentication": "HUMAN_REQUIRED",
+        "allSystemScreensSupported": false
+      }
+    },
+    "policyProfile": "personal_trusted_owner",
+    "configuredMode": "developer",
+    "processSessions": 0,
+    "killSwitchActive": false,
+    "ownerTrustActive": true,
+    "safetyHoldActive": false,
+    "runtimeProvenance": {
+      "state": "unrecorded",
+      "nativeVerified": false,
+      "sourceVerified": false,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "authorizationBasis": "local_user_consent",
+    "ownerEmergencyStopActive": false,
+    "requestId": "837798cc-39d9-49b1-9cc3-8b1a99bf7455",
+    "requestState": "completed",
+    "connection": {
+      "hub": "cloud",
+      "discovery": "available",
+      "devices": [
+        {
+          "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+          "label": "Komlan’s Windows PC",
+          "platform": "win32",
+          "status": "online",
+          "lastSeen": "2026-10-23T01:07:46.64714+00:00",
+          "advertisedToolCount": 124
+        },
+        {
+          "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+          "label": "Komlan’s Mac",
+          "platform": "darwin",
+          "status": "online",
+          "lastSeen": "2026-10-23T01:07:55.602369+00:00",
+          "advertisedToolCount": 145
+        }
+      ],
+      "originalToolsDeviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "routingTool": "devices.call",
+      "connectionCatalogSha256": "e20f25bf2b5400027e27c4602fd65a49485dad0ea43092047c033b31ed97b1b1",
+      "hostToolDefinitions": "HOST_OWNED_METADATA_REFRESH_NOT_DEVICE_RESTART",
+      "refreshRequiredIfMissing": [
+        "devices.list",
+        "devices.capabilities",
+        "devices.call"
+      ],
+      "refreshAction": {
+        "tool": "agent.capabilities",
+        "arguments": {
+          "refreshConnections": true
+        },
+        "scope": "hub_device_metadata",
+        "refreshesChatGptToolCatalog": false
+      },
+      "instruction": "Personal Commands is a multi-computer cloud hub. Discover with devices.list; inspect devices.capabilities; execute devices.call with an explicit deviceId. Original tools target the Mac. If a requested feature or argument is missing from a directly bound schema, inspect the current device catalog and call its native tool via devices.call; do not abandon the supported narrow route or ask the owner to teach tool names. To refresh hub status and capability metadata, call agent.capabilities with {refreshConnections:true}; this read-only action does not reload ChatGPT tool definitions. Missing devices.* bindings require ChatGPT connection Refresh. Never infer that a missing binding means Windows is disconnected."
+    }
+  },
+  "windows": {
+    "ok": true,
+    "mode": "full",
+    "release": null,
+    "processId": 17316,
+    "timestamp": "2026-10-23T01:07:56.243Z",
+    "killSwitch": {
+      "active": false,
+      "reason": "MARKER_ABSENT",
+      "safetyHoldActive": false,
+      "ownerEmergencyStopActive": false
+    },
+    "controlLimits": {
+      "keyboard": {
+        "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+      },
+      "mouseFallback": {
+        "enabled": true,
+        "reasonCode": "ENABLED"
+      },
+      "screenCapture": {
+        "enabled": true,
+        "osPermission": "NOT_PROBED_BY_HEALTH",
+        "maximumInlineBytes": 2097152
+      },
+      "systemDialogs": {
+        "cancelTool": null,
+        "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+        "discoveryTool": null,
+        "authentication": "HUMAN_REQUIRED",
+        "allSystemScreensSupported": false
+      }
+    },
+    "policyProfile": "developer",
+    "configuredMode": "full",
+    "processSessions": 17,
+    "killSwitchActive": false,
+    "ownerTrustActive": false,
+    "safetyHoldActive": false,
+    "runtimeProvenance": {
+      "state": "verified",
+      "createdAt": "2026-10-23T01:03:29.532Z",
+      "composition": "source-overlay-with-preserved-native",
+      "sourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+      "integrityBasis": "local_install_record",
+      "nativeVerified": true,
+      "sourceVerified": true,
+      "nativeFileCount": 23,
+      "sourceFileCount": 249,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "authorizationBasis": "owner_selected_windows_install",
+    "ownerEmergencyStopActive": false,
+    "requestId": "88ec55b9-2cab-40cb-8e25-7a6d0fec454f",
+    "requestState": "completed"
+  }
+}

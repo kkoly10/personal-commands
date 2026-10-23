@@ -1,0 +1,176 @@
+{
+  "runtimeSourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+  "baseCommit": "088757398554b25fe7c13ca42617d5d6bedf1db6",
+  "files": [
+    {
+      "path": "agent/scripts/launch-windows-runtime-update.ps1",
+      "bytes": 4534,
+      "sha256": "c5a61ab204862ee08cbe79c263587f00aa87a0cb6b719e905803b2c6ed7803c1"
+    },
+    {
+      "path": "agent/scripts/run-tests.mjs",
+      "bytes": 1115,
+      "sha256": "4347fce9c815f350ba2b4253d22d9c60294ec1053686318b9914e22d6b6c1619"
+    },
+    {
+      "path": "agent/src/browser/sessions.mjs",
+      "bytes": 34478,
+      "sha256": "89e954b67611281a157dcb28f38db63d1f0ed1a015cee708a3a9f3893d8b087e"
+    },
+    {
+      "path": "agent/src/documents/codecs/office-codec.py",
+      "bytes": 18775,
+      "sha256": "6824a893042d85d2e58cbc847999963173bb40625c030f60d03abfac95b8b16d"
+    },
+    {
+      "path": "agent/src/documents/codecs/pivot_refresh_verify.py",
+      "bytes": 6164,
+      "sha256": "b0462db8350f8a1004ee800383cb036734cc59b7efc4da12004d072ac1d26709"
+    },
+    {
+      "path": "agent/src/documents/codecs/pivot_verify.py",
+      "bytes": 10033,
+      "sha256": "7f69b431b81e16dec4b08d722ade4099f4b573d395a75158e3cff7d6cfaa5605"
+    },
+    {
+      "path": "agent/src/documents/codecs/xlsx_refresh.py",
+      "bytes": 24707,
+      "sha256": "8f722c463235dc577b67fe11565abcda844feb98073637c878cb01443f7f54e5"
+    },
+    {
+      "path": "agent/src/documents/tools.mjs",
+      "bytes": 17534,
+      "sha256": "253cd8ee1b49b7036c48abd037667339398dba6823c89a43e9014cdc32108fff"
+    },
+    {
+      "path": "agent/src/platform/windows.mjs",
+      "bytes": 7998,
+      "sha256": "5404ae02c664e33ced99288e5ec86aaef329fe15af0af8a926b56492d9cd90f5"
+    },
+    {
+      "path": "agent/src/process-resource-policy.mjs",
+      "bytes": 3350,
+      "sha256": "b21194fccb47bb2e1e6d5c58aac5c04064099ca571b4286d85b1a42fc4fe8dc0"
+    },
+    {
+      "path": "agent/src/tools/filesystem.mjs",
+      "bytes": 20227,
+      "sha256": "326bdd864618df6b8d873ed84dcc0653feacf37e77704cf65198982082f6d19b"
+    },
+    {
+      "path": "agent/src/tools/saved-capture-result.mjs",
+      "bytes": 2402,
+      "sha256": "7f32497a99305fedae441b29118fff6438541bcf1b5ffdb604ba6d35ab3c89e7"
+    },
+    {
+      "path": "agent/tests/documents-pivot-refresh-broad.test.mjs",
+      "bytes": 10956,
+      "sha256": "f4899667c167960fc70f202609f810b6341c8a71dfa38928a475e63905f3f6ee"
+    },
+    {
+      "path": "agent/tests/managed-browser-visible.test.mjs",
+      "bytes": 4590,
+      "sha256": "18ae5f9d00c45ac10bc910a62c481322cfd958de3adb53323d7eff1b9f14768d"
+    },
+    {
+      "path": "agent/tests/process-locale.test.mjs",
+      "bytes": 4803,
+      "sha256": "eaf92d002a26772666178973f252a117988950403c100b041025bd63c9d309de"
+    },
+    {
+      "path": "agent/tests/simple-full-control.test.mjs",
+      "bytes": 9963,
+      "sha256": "5838d239a268ad0df0da57c687ac56052d562d6707580f52d16aa8f0a545adc2"
+    },
+    {
+      "path": "agent/tests/static-pivot-render-package.test.mjs",
+      "bytes": 7797,
+      "sha256": "65801fedf95542e44c9681edc34338eb5131ec0dc8970b57b56b9f3b1ae6e84e"
+    },
+    {
+      "path": "agent/tests/test-runner.test.mjs",
+      "bytes": 770,
+      "sha256": "ee6733a83f49370dcb2ac4860bcb7312aa705911e242a2edfb8a60a5d13adee0"
+    },
+    {
+      "path": "agent/tests/windows-capture-result.test.mjs",
+      "bytes": 7214,
+      "sha256": "866ff8ec393474bd773cf969b385f16f508d580de45eca32d047a4fa63f82250"
+    },
+    {
+      "path": "agent/tests/windows-overlay-arguments.test.mjs",
+      "bytes": 4482,
+      "sha256": "2fa7e1dc0a7626384271aa774f820e024d87d3df290082c4d79a1a9995095f56"
+    },
+    {
+      "path": "cloud/connection/tests/companion-postgres-e2e.test.mjs",
+      "bytes": 15570,
+      "sha256": "473371d3b5865dac8d92115c9ae32889d78555bcd773661fbd514c766200f79c"
+    },
+    {
+      "path": "cloud/connection/tests/postgres-poll-writes.test.mjs",
+      "bytes": 7841,
+      "sha256": "0d15d753f9c7050f6c97b765ff5933b4a98a5b9a85c96a2d68acb898f468a0a2"
+    }
+  ],
+  "finalLogs": {
+    "mac": {
+      "total": 903,
+      "pass": 878,
+      "fail": 0,
+      "skip": 25,
+      "node": "v26.7.0",
+      "logSha256": "5fc173cc29708ea1ca67ca563a52f80087433e1d4f841a3a4242483e00a18c44"
+    },
+    "windows": {
+      "mode": "full",
+      "node": "v24.15.0",
+      "platform": "win32",
+      "sourceBefore": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+      "sourceAfter": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+      "sourceDirtyAfter": "",
+      "startedAt": "2026-10-23T18:26:39.804Z",
+      "endedAt": "2026-10-23T18:44:13.286Z",
+      "code": 0,
+      "signal": null,
+      "log": "C:\\Users\\Komlan\\PersonalCommands\\qa\\open-gaps-native-20261023\\final\\win32-full-f6ed05c.tap",
+      "logBytes": 202478,
+      "logSha256": "1ab71c2d5a84fa67efb23cec2c14399877d839cb9e81f88b5101332b7aa5a0ba",
+      "summary": [
+        "# tests 903",
+        "# pass 829",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 74",
+        "# todo 0",
+        "# duration_ms 1053183.8776"
+      ],
+      "total": 903,
+      "pass": 829,
+      "fail": 0,
+      "skip": 74,
+      "nativeSnapshotTestIncluded": true
+    },
+    "cloud": {
+      "total": 74,
+      "pass": 65,
+      "fail": 0,
+      "skip": 9,
+      "logSha256": "d3ce028473d96c6465aea239eecc07b0823a4902445a4e7986a7263501b5793e"
+    },
+    "macNode24Package": {
+      "total": 21,
+      "pass": 21,
+      "fail": 0,
+      "skip": 0,
+      "node": "v24.19.0",
+      "logSha256": "69a67c5a74f86f7d9d350c8b31b4563b78d4185dfe8fcbb1844569bb1e39c6c8",
+      "cleanOS": false
+    },
+    "syntax": {
+      "modules": 381,
+      "dependenciesPinned": true
+    }
+  },
+  "productBytesMatchTestedCommit": true
+}

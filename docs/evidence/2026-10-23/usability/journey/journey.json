@@ -1,0 +1,65 @@
+{
+  "at": "2026-10-23T18:55:16.534Z",
+  "origin": "http://127.0.0.1:4319",
+  "checks": [
+    {
+      "name": "existing workspace -> chosen exact Mac -> verified catalog and first task",
+      "passed": true
+    },
+    {
+      "name": "actual Mac directory rows -> file selection -> readable Unicode preview",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-connection-entry.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "2a826bb2634ac5371b50364e17a596f7df53497013aac2dc40463eadabf7a193"
+    },
+    {
+      "file": "02-connection-verified.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "b46e2b170e0cc3d55bc61b7918f1f6c58fbfe567b110ac95287e9787e3a0ce35"
+    },
+    {
+      "file": "03-workspace.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "ff74264300e39e03b51151e15e1b8f3b33a4a3bfaca3e823634169c6341de5bf"
+    },
+    {
+      "file": "04-mac-folder.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "968c39b743b1e7ef5bab21e3312cbb25affa18959bf70517a188e9ea097dacec"
+    },
+    {
+      "file": "05-mac-file-preview.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "3a8faf73b598a309feed2027da405c89797bfb0c59646f8acee327def1413266"
+    },
+    {
+      "file": "unaccepted-failure.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "3a8faf73b598a309feed2027da405c89797bfb0c59646f8acee327def1413266"
+    }
+  ],
+  "cleanup": {
+    "ownedBrowserClosed": true,
+    "testProfileRemoved": true
+  },
+  "limits": [
+    "Existing personal workspace; no customer account or new-Mac-installer qualification.",
+    "Native reads and one owned command; invitation-race responses are synthetic and never create a real invitation."
+  ],
+  "macSourceHash": "1c261f5aec1d566eef2798d1b644a530ccf16f689f32a3f4405f782c55e15238",
+  "failure": {
+    "code": null,
+    "message": "Timed out: held Mac read"
+  }
+}

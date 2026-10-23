@@ -13,6 +13,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  cloud-connection:
+    name: Cloud device discovery and refresh
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloud/connection
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: cloud/connection/package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: HTTP MCP and transport fixtures (live database tests remain opt-in)
+        run: npm test
+
   portable:
     name: Portable tests
     runs-on: ubuntu-latest

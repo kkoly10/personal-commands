@@ -20,10 +20,10 @@ export function pathIsWithin(candidate,root,platform=process.platform){
  const rel=p.relative(root,candidate);
  return rel===''||(rel!=='..'&&!rel.startsWith('..'+p.sep)&&!p.isAbsolute(rel));
 }
-const portable=new Set(['system.info','system.health','policy.status','audit.tail','download.start','download.status','download.list','download.cancel','download.verify','shell.exec']);
+const portable=new Set(['system.info','system.health','policy.status','audit.tail','download.start','download.status','download.list','download.cancel','download.verify','shell.exec','dev.http_probe','documents.status','documents.read','documents.generate','documents.verify']);
 export function capabilityAvailability(tool,platform=process.platform){
  if(platform==='darwin')return {supported:true,provider:'macos',verification:'EXISTING_MAC_IMPLEMENTATION'};
- const portableTool=portable.has(tool)||tool.startsWith('git.')||tool.startsWith('process.')||tool.startsWith('filesystem.')&&tool!=='filesystem.trash';
+ const portableTool=portable.has(tool)||tool.startsWith('browser.session.')||['browser.executors','browser.profiles','browser.artifact.read'].includes(tool)||tool.startsWith('git.')||tool.startsWith('process.')||tool.startsWith('terminal.')&&tool!=='terminal.app_run'||tool.startsWith('filesystem.')&&tool!=='filesystem.trash';
  return portableTool?{supported:true,provider:'shared',verification:'REQUIRES_NATIVE_PLATFORM_ACCEPTANCE'}:
  {supported:false,provider:platform,reasonCode:tool.startsWith('facetime.')?'PLATFORM_FEATURE_UNAVAILABLE':'PLATFORM_PROVIDER_NOT_IMPLEMENTED'};
 }

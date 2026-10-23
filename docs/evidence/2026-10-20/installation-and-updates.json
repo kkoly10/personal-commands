@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "status": "OWNED_DEVELOPMENT_INSTALLATION_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+  "scope": "SCOPE-027",
+  "startingCheckpoint": "fcfd571c5b3955a7a56a4da52c8abc91a97716d2",
+  "sourceCommit": "dea0fbfee95a9c1e0f3443871fa947e3d8f5f62c",
+  "codeCommits": [
+    "c6bd4e68e4e48c5cd2703eff672f987140dccd27",
+    "16be21844af730437575ff7e5b68c7e5133bdd54",
+    "dea0fbfee95a9c1e0f3443871fa947e3d8f5f62c"
+  ],
+  "branch": "research/commercial-foundation-20261019",
+  "tests": {
+    "agent": {
+      "tests": 600,
+      "pass": 587,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 13
+    },
+    "cloud": {
+      "tests": 69,
+      "pass": 60,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9
+    },
+    "newEntriesSinceFoundation": 14,
+    "syntaxModules": 279,
+    "nativeBuildsNewlyRun": false,
+    "nativeBuildConsistencyChecked": true
+  },
+  "artifact": {
+    "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Install-Update-Evidence-20261020/PersonalCommands-darwin-arm64-development-dea0fbf.tar.gz",
+    "sha256": "636a5fbac2ea77ff1f556645cdde33dd8ab18214838fac88bbbeddb45a6a45d6",
+    "bytes": 42354850,
+    "sourceCommit": "dea0fbfee95a9c1e0f3443871fa947e3d8f5f62c",
+    "treeDigest": "dcdfbf8038370958ddc85b812493d24c4cebbb7100d46debce3f4d3f90472f80",
+    "archiveInventoryEntriesVerified": 1499,
+    "publisherAuthenticated": false
+  },
+  "ownedUpgrade": {
+    "stages": 5,
+    "oldSourceCommit": "bbafc227f17908068b7f042844541b9e8729df17",
+    "newSourceCommit": "dea0fbfee95a9c1e0f3443871fa947e3d8f5f62c",
+    "newInventoryEntriesChecked": 1499,
+    "newShippedSourceFilesCheckedDirectlyAgainstGit": 100,
+    "actualFileExactlyOneAppend": true,
+    "fullSelectionBytesPreserved": true,
+    "syntheticStopBytesPreserved": true,
+    "noPendingSelection": true,
+    "nativeOwnerUIQualified": false,
+    "generalCrossVersionMigrationQualified": false
+  },
+  "cleanup": {
+    "loggedOwnedFixturesAbsent": 126,
+    "completeUpgradeFixtureAbsent": true,
+    "supersededInitialPackageRemoved": true,
+    "redLogsAndPriorAcceptancePreserved": true
+  },
+  "installed": {
+    "mac": {
+      "sourceCommit": "1b2e906ebdbec3761d1dacebd904223792210472",
+      "pid": 63070,
+      "mode": "full",
+      "stopActive": false
+    },
+    "windows": {
+      "sourceCommit": null,
+      "pid": 9212,
+      "mode": "full",
+      "stopActive": false,
+      "releaseProvenanceGap": true
+    },
+    "privatePluginVersionObserved": "1.0.1"
+  },
+  "delivery": {
+    "remoteMainObserved": "4686b38ef5df81acb02b63cfb51085fa0567be91",
+    "researchBranchPushed": false,
+    "publishedGitHubReleases": 0,
+    "installedAgentChanged": false,
+    "cloudDeployed": false,
+    "pluginPackageChanged": false,
+    "automaticUpdates": false,
+    "publisherAuthenticated": false,
+    "publicInstallerQualified": false,
+    "freshWindowsInstallQualified": false
+  },
+  "rawEvidence": "~/Documents/PC-Install-Update-Evidence-20261020/",
+  "evidenceHashes": {
+    "original-red.tap": "65d9cb27262505d6a98b332bb736e5e657b15f889d406b24cad945b07ecc3daf",
+    "adversarial-red.tap": "9b1d973325f9bf9b86d9e39f3e3380126c865f8d5c5157c2ce92379b87ba5db5",
+    "adversarial-green.tap": "7fa33c62908938a00747b012d290a4bf0164c5f5b44242a5ebc84a9974fdb55c",
+    "second-adversarial-green.tap": "2a70ebabf9f5a58e135e137479ee7eca563349019e862ef903ed271d406dd4b0",
+    "real-package-first.tap": "f8d18b94f6f4a08adba64f1e15c4b123be86e0a23c4fa63f52dba5d59bca71bf",
+    "real-package-green-attempt.tap": "142934244733b034c858e20894a243eb22080d22f207a33095389b52c586d19e",
+    "cli-diagnostic-red.tap": "b7f9eab83c3151d7a5e2cd55a1afc5ccf2e9b70fc0daed0a6bfe22d8d351877e",
+    "immutable-process-red.tap": "e1c00a29dd1926263f10d1fd52a3a1acd8d63e86d7ca7776ab966df2abec8eec",
+    "archive-original-red.json": "441aea045c920340188b816273f66ab92cc54d5db0680f71fcf25a6d47832c12",
+    "final-agent-after-archive-fix.tap": "7c6d2bde43170afc4af627ea8ddc0e772bf6fde1b9717590b7483ab7e76100d9",
+    "final-cloud.tap": "9683830b62657bf7afffbbe9eb5b880c456bc4fc7c848672cccf85c3d5e4d7df",
+    "final-source-check.log": "a338336f2b1de4dcfb8b2322c2c9c6cbf905610d59d205766cc2c6da7ecbeae7",
+    "final-roadmap.log": "e13928bac0a96e7f6d8c0ec0f9432b0f8efdad0cfccda35b93f2251207f38e36",
+    "frozen-upgrade-oracle.json": "7702fbcd1140f44b8e0dcdf7236f1de7abcf2a1d0653b2faa335017b818cb9d0",
+    "actual-upgrade-receipts.json": "3d66af24dc364ff92c107906cdc8892eda62975f317387ee8ef50bb75f2642ca",
+    "independent-upgrade-observer.json": "6e89b884f600de5f0f2267c27c610fc0d795a5d17b1630f85a250cf685228b0e",
+    "archive-observer.json": "11e42ca65e29844a9b277b186fb0fbc71b55a6359cccf8a3b7a594332af7bf7b",
+    "fixture-cleanup.json": "54ea61b36239f1834cff4aee5d1876db214b042990c502669a4363979b89bfbe",
+    "implementation.diff": "bea753e02f6efd08e99ae6a4245deaca1ae44a144023e014b575e8f45efc23b3",
+    "upgrade-acceptance.mjs": "1d188e0e739ac4e7176c215896db31d1218eccc80cca6ce0a74bd55a02eda42c",
+    "observe-upgrade.py": "64abc616b59308c354ae1a1caf3535e7f3fa56e31caad6b12278d586ecdb9603",
+    "verify-archive.py": "54bb5ee7e8c994a510608e7e970953412f8ce01f831036f42e861c1b6b829c44",
+    "final-live-health.json": "303ebdaf30de57a2b48c72ee8a05c3de50e41e66bb3330f88fb8b9bc3421ebb3",
+    "final-roadmap-after-evidence.log": "e13928bac0a96e7f6d8c0ec0f9432b0f8efdad0cfccda35b93f2251207f38e36"
+  }
+}

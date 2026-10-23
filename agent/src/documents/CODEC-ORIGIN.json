@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "9cb27c65fbee79b90d384b6c1e13b4f802befa18",
+  "sourceDirectory": "research-development/implementation-lab/custom-workflows/operations",
+  "files": [
+    {
+      "path": "office-codec.py",
+      "sha256": "e28cc1b90ac08a8d28b4461ee4f90dede9a731170b3daa19155618a3b43111e8"
+    },
+    {
+      "path": "office_preservation.py",
+      "sha256": "5cb624d97f4c37364de451f38cf88e7fb26110d7987f7ad5f690b928d08f1f15"
+    },
+    {
+      "path": "pdf_fields.py",
+      "sha256": "728683f2f984bb5abd91a28193d292608ade0b16e6a802f87115a05e0203b037"
+    },
+    {
+      "path": "xlsx_refresh.py",
+      "sha256": "c5b2ad59a5d5e3e30ee1d5cfaac975185f9828c7edd8d9aef4e1562e4f03ac3b"
+    },
+    {
+      "path": "xlsx-capabilities.py",
+      "sha256": "ce761fbe7c6c915e47046afa8b7561430ae8edaa2dbd40f21b8b9f4ba008c392"
+    },
+    {
+      "path": "office-worker.mjs",
+      "sha256": "dc66787bbb9dda1670014f5b12995a09c1bd5478f655bb79626684d7ecec346a"
+    }
+  ],
+  "notes": "Original research worktree and evidence remain unchanged. Codec integration modifications are recorded in the new diff."
+}

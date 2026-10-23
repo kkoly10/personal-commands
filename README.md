@@ -1,6 +1,34 @@
 # Personal Commands
 
-A personal-first computer service for **human control, optional AI clients and deterministic automation**. Core Mac implementation is in agent/.
+A personal-first workspace for **Mac and Windows, direct human control, optional AI clients and deterministic automation**.
+
+## Web interface
+
+Personal Commands includes a responsive web app/PWA. Open the public page, then **Open workspace** to select a computer, browse folders, preview files, run commands or use its current native tools without an AI chat.
+
+![Personal Commands web workspace with connected Mac and Windows computers](cloud/connection/public/media/workspace.jpg)
+
+- [View the verified website preview](https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app/)
+- [Open the workspace preview](https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app/app/)
+- [Watch the real product walkthrough](https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app/media/files-walkthrough.mp4)
+- [UI source](cloud/connection/public/app/) · [Public page](cloud/connection/public/index.html) · [Setup and development](cloud/connection/README.md)
+
+The interface connects to the existing personal owner workspace. New-customer signup and a fresh Mac installer remain unfinished. The video uses real application captures, encoded on the Mac. Current implementation and acceptance: [usability report](docs/WEBAPP-USABILITY-2026-10-23.md).
+
+Run locally from the repository root on the enrolled Windows computer:
+
+```powershell
+npm ci --ignore-scripts --prefix cloud/connection
+npm run build --prefix cloud/connection
+npm test --prefix cloud/connection
+node cloud/connection/scripts/web-dev.mjs --live
+```
+
+Open `http://127.0.0.1:4319/app/`. The live developer server reads the existing enrolled connection in memory; follow the setup guide for other computers. The web application is in `cloud/connection/`; desktop implementations are in `agent/` and `mac-helper/`.
+
+## Verification policy
+
+Run applicable builds, tests and native acceptance **locally on Windows and Mac**. The owner explicitly requires local verification; never depend on or wait for GitHub-hosted CI to establish readiness. Record the source, platform, actual results and explicit skips. Existing workflow files and historical CI records do not replace local evidence.
 
 ## Continue here
 
@@ -15,7 +43,17 @@ A personal-first computer service for **human control, optional AI clients and d
 - [Scope-change records](docs/SCOPE-CHANGE-REGISTER.json)
 - [Serial adversarial review](docs/SERIAL-ADVERSARIAL-REVIEW-PROTOCOL.md)
 
-## Current reality — October 16
+## Current private engineering — October 21
+
+The [parity closure plan](docs/PARITY-CLOSURE-PLAN-2026-10-21.md) and
+[execution report](docs/PARITY-CLOSURE-EXECUTION-2026-10-21.md) distinguish source
+checks, native application observations and installed capabilities. Public
+release remains deferred; source work does not update a desktop or plugin.
+The [private installation record](docs/PRIVATE-INSTALL-2026-10-21.md) tracks the
+authorized Mac/Windows update, real Office outcomes and remaining qualification
+limits separately from the earlier source checkpoint.
+
+## Historical installed observation — October 16
 
 Personal Commands Mac is installed, reachable from ChatGPT, and runs persistent Full Control under the owner's selected consent. The latest verified installed release is 8327d31, with bounded native command recovery; rollback 344d078 verified. The existing private ChatGPT plugin displays version 1.0.1.
 

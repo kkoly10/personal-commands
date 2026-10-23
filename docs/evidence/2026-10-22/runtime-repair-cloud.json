@@ -1,0 +1,489 @@
+{
+  "at": "2026-10-22T05:16:08.960Z",
+  "health": {
+    "ok": true,
+    "mode": "full",
+    "release": {
+      "createdAt": "2026-10-22T05:09:17.913Z",
+      "treeDigest": "0263e4c4c7c06dd1ce1e09a3be45c8d0cf46a1bc04aa8657e13e5740d7e4b70c",
+      "sourceCommit": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d"
+    },
+    "processId": 36020,
+    "timestamp": "2026-10-22T05:16:08.655Z",
+    "killSwitch": {
+      "active": false,
+      "reason": "MARKER_ABSENT",
+      "safetyHoldActive": false,
+      "ownerEmergencyStopActive": false
+    },
+    "controlLimits": {
+      "keyboard": {
+        "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+      },
+      "mouseFallback": {
+        "enabled": false,
+        "reasonCode": "COORDINATE_CLICK_DISABLED"
+      },
+      "screenCapture": {
+        "enabled": true,
+        "osPermission": "NOT_PROBED_BY_HEALTH",
+        "maximumInlineBytes": 2097152
+      },
+      "systemDialogs": {
+        "cancelTool": "ui.cancel_system_dialog",
+        "osPermission": "CHECK_WITH_DISCOVERY_TOOL",
+        "discoveryTool": "ui.system_dialogs",
+        "authentication": "HUMAN_REQUIRED",
+        "allSystemScreensSupported": false
+      }
+    },
+    "policyProfile": "personal_trusted_owner",
+    "configuredMode": "developer",
+    "processSessions": 15,
+    "killSwitchActive": false,
+    "ownerTrustActive": true,
+    "safetyHoldActive": false,
+    "runtimeProvenance": {
+      "state": "unrecorded",
+      "nativeVerified": false,
+      "sourceVerified": false,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "authorizationBasis": "local_user_consent",
+    "ownerEmergencyStopActive": false,
+    "requestId": "311c0ab9-21eb-4391-8dca-b0c9ad53e112",
+    "requestState": "completed"
+  },
+  "documentStatus": {
+    "python": "3.13.16",
+    "features": {
+      "pdf": {
+        "ocr": false,
+        "forms": true,
+        "flatten": true,
+        "extractText": true
+      },
+      "word": {
+        "create": true,
+        "arbitraryObjectEdit": false,
+        "literalTemplateEdit": true
+      },
+      "workbook": {
+        "charts": true,
+        "create": true,
+        "formulas": true,
+        "newPivotCreation": false,
+        "existingPivotRefresh": true,
+        "qualifiedPivotProfile": "unfiltered ungrouped normal single-measure row pivot"
+      },
+      "readFormats": [
+        "docx",
+        "xlsx",
+        "pdf"
+      ],
+      "presentations": {
+        "pptx": false
+      },
+      "qualification": "Profile/backend-specific acceptance; status probes dependencies and renderer files, not licensed application readiness or this document outcome."
+    },
+    "profiles": {
+      "read": true,
+      "word": true,
+      "pdf_form": true,
+      "workbook": true,
+      "word_edit": true,
+      "workbook_refresh": true
+    },
+    "available": true,
+    "dependencies": {
+      "lxml": "6.1.1",
+      "pypdf": "6.10.0",
+      "openpyxl": "3.1.5",
+      "pdfplumber": "0.11.9",
+      "python-docx": "1.2.0"
+    },
+    "rendererKind": "libreoffice",
+    "rendererFileFound": true,
+    "spreadsheetCodecFound": true,
+    "nativeMicrosoftQualified": false,
+    "requestId": "af4b04e2-6673-4a56-b51b-df39641c141d",
+    "requestState": "completed"
+  },
+  "word": {
+    "args": {
+      "outputDirectory": "/Users/komlankouhikocrecyolympe/Documents/PC-Document-Runtime-Repair-20261022/cloud-outcomes",
+      "operationKey": "runtime-repair-word-20261022-96cad13",
+      "spec": {
+        "version": 1,
+        "kind": "word",
+        "title": "Document runtime repair — Québec and Cotonou",
+        "sections": [
+          {
+            "heading": "Verified outcome",
+            "paragraphs": [
+              "This disposable document verifies the repaired Mac document runtime through its cloud connection."
+            ]
+          }
+        ],
+        "table": [
+          [
+            "Check",
+            "Expected"
+          ],
+          [
+            "Runtime",
+            "Independent Python 3.13"
+          ],
+          [
+            "Renderer",
+            "LibreOffice headless"
+          ]
+        ],
+        "footer": "Personal Commands repair acceptance"
+      }
+    },
+    "result": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Document-Runtime-Repair-20261022/cloud-outcomes/office-2bb98ed23d49bd96daf2f72defdbe581.json",
+      "files": [
+        {
+          "name": "office-2bb98ed23d49bd96daf2f72defdbe581-report.docx",
+          "size": 37561,
+          "sha256": "208aeb7d0765893713448e64f4be1bc8803f965fb011ce36f03a2437555dbd88"
+        },
+        {
+          "name": "office-2bb98ed23d49bd96daf2f72defdbe581-report.pdf",
+          "size": 32475,
+          "sha256": "a75761833e28f0d00a12f94cbf566d25b824c2611cf8ec37b5299e5c6b15afe3"
+        }
+      ],
+      "sha256": "8c4f2f6bce88c5c9b47d6a558e535e193630e04e97281e7aa8555fb16ca9223d",
+      "version": 1,
+      "reconciled": true,
+      "inputSha256": "748a37a6ac0c0518c6b873d0614690342636853edc027f7f28f757d0edf207a1",
+      "evidenceLevel": "CODEC_READBACK_NOT_NATIVE_MICROSOFT",
+      "requestId": "357c2647-fe1f-4905-ac18-4e1de53a7cf6",
+      "requestState": "completed"
+    },
+    "replay": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Document-Runtime-Repair-20261022/cloud-outcomes/office-2bb98ed23d49bd96daf2f72defdbe581.json",
+      "files": [
+        {
+          "name": "office-2bb98ed23d49bd96daf2f72defdbe581-report.docx",
+          "size": 37561,
+          "sha256": "208aeb7d0765893713448e64f4be1bc8803f965fb011ce36f03a2437555dbd88"
+        },
+        {
+          "name": "office-2bb98ed23d49bd96daf2f72defdbe581-report.pdf",
+          "size": 32475,
+          "sha256": "a75761833e28f0d00a12f94cbf566d25b824c2611cf8ec37b5299e5c6b15afe3"
+        }
+      ],
+      "sha256": "8c4f2f6bce88c5c9b47d6a558e535e193630e04e97281e7aa8555fb16ca9223d",
+      "version": 1,
+      "reconciled": true,
+      "inputSha256": "748a37a6ac0c0518c6b873d0614690342636853edc027f7f28f757d0edf207a1",
+      "evidenceLevel": "CODEC_READBACK_NOT_NATIVE_MICROSOFT",
+      "requestId": "bf5ceec2-b634-4dda-b1f6-1d8b3eb33368",
+      "requestState": "completed"
+    }
+  },
+  "workbook": {
+    "args": {
+      "outputDirectory": "/Users/komlankouhikocrecyolympe/Documents/PC-Document-Runtime-Repair-20261022/cloud-outcomes",
+      "operationKey": "runtime-repair-workbook-20261022-96cad13",
+      "spec": {
+        "version": 1,
+        "kind": "workbook",
+        "sheets": [
+          {
+            "name": "Données",
+            "preview": "A1:H15",
+            "widths": [
+              24,
+              18,
+              24,
+              20
+            ],
+            "cells": [
+              {
+                "address": "A1",
+                "value": "Location"
+              },
+              {
+                "address": "B1",
+                "value": "Amount"
+              },
+              {
+                "address": "C1",
+                "value": "Computed"
+              },
+              {
+                "address": "A2",
+                "value": "Québec"
+              },
+              {
+                "address": "B2",
+                "value": 17.5
+              },
+              {
+                "address": "A3",
+                "value": "Cotonou"
+              },
+              {
+                "address": "B3",
+                "value": -2.25
+              },
+              {
+                "address": "C2",
+                "formula": "=SUM(B2:B3)"
+              },
+              {
+                "address": "C3",
+                "formula": "=IF(B3<0,ABS(B3),0)"
+              },
+              {
+                "address": "D2",
+                "value": "=literal text"
+              }
+            ],
+            "chart": {
+              "range": "A1:B3",
+              "position": [
+                "E2",
+                "H12"
+              ],
+              "title": "Repair acceptance"
+            }
+          }
+        ]
+      }
+    },
+    "result": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Document-Runtime-Repair-20261022/cloud-outcomes/office-f37233522bfe41cf50c859d4af756488.json",
+      "files": [
+        {
+          "name": "office-f37233522bfe41cf50c859d4af756488-workbook.xlsx",
+          "size": 11218,
+          "sha256": "5932b8bc2ec2e32b87b2774ab2feda618f2042f15e84cf12f7a03058335980ec"
+        },
+        {
+          "name": "office-f37233522bfe41cf50c859d4af756488-workbook.pdf",
+          "size": 40448,
+          "sha256": "1a907cc96ae99f86c8b7b94c0ab81018bdba2d6414619d57d60f74248df5bd15"
+        }
+      ],
+      "sha256": "f329699cefedced587dea4587a5c554b96ca224bbb370e89a06142e7293aa969",
+      "version": 1,
+      "reconciled": true,
+      "inputSha256": "ff5bb6efa931488183967d2c9e75bf982c18951127ef2a59aec657aec1e7317d",
+      "evidenceLevel": "CODEC_READBACK_NOT_NATIVE_MICROSOFT",
+      "requestId": "27d8229a-26ca-40da-b314-9334d167a964",
+      "requestState": "completed"
+    }
+  },
+  "readback": [
+    {
+      "state": "published",
+      "version": 1,
+      "artifact": {
+        "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Document-Runtime-Repair-20261022/cloud-outcomes/office-2bb98ed23d49bd96daf2f72defdbe581.json",
+        "files": [
+          {
+            "name": "office-2bb98ed23d49bd96daf2f72defdbe581-report.docx",
+            "size": 37561,
+            "sha256": "208aeb7d0765893713448e64f4be1bc8803f965fb011ce36f03a2437555dbd88"
+          },
+          {
+            "name": "office-2bb98ed23d49bd96daf2f72defdbe581-report.pdf",
+            "size": 32475,
+            "sha256": "a75761833e28f0d00a12f94cbf566d25b824c2611cf8ec37b5299e5c6b15afe3"
+          }
+        ],
+        "sha256": "8c4f2f6bce88c5c9b47d6a558e535e193630e04e97281e7aa8555fb16ca9223d",
+        "version": 1,
+        "reconciled": true,
+        "inputSha256": "748a37a6ac0c0518c6b873d0614690342636853edc027f7f28f757d0edf207a1"
+      },
+      "commandSha256": "9d54d63952e649257aaa72c861751efaa4e95f5a36e8e83f905bebb7da54b65d",
+      "requestId": "ab12578b-c099-424f-b88d-0e0e8fdbe4f5",
+      "requestState": "completed"
+    },
+    {
+      "state": "published",
+      "version": 1,
+      "artifact": {
+        "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Document-Runtime-Repair-20261022/cloud-outcomes/office-f37233522bfe41cf50c859d4af756488.json",
+        "files": [
+          {
+            "name": "office-f37233522bfe41cf50c859d4af756488-workbook.xlsx",
+            "size": 11218,
+            "sha256": "5932b8bc2ec2e32b87b2774ab2feda618f2042f15e84cf12f7a03058335980ec"
+          },
+          {
+            "name": "office-f37233522bfe41cf50c859d4af756488-workbook.pdf",
+            "size": 40448,
+            "sha256": "1a907cc96ae99f86c8b7b94c0ab81018bdba2d6414619d57d60f74248df5bd15"
+          }
+        ],
+        "sha256": "f329699cefedced587dea4587a5c554b96ca224bbb370e89a06142e7293aa969",
+        "version": 1,
+        "reconciled": true,
+        "inputSha256": "ff5bb6efa931488183967d2c9e75bf982c18951127ef2a59aec657aec1e7317d"
+      },
+      "commandSha256": "50efaa37fde67d1557d0b25cd78e86ff09aca2f16b7588ae047ac48a60537ec9",
+      "requestId": "dd1073e8-cf4f-40fd-be9f-d66e22d4df5e",
+      "requestState": "completed"
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Document-Runtime-Repair-20261022/cloud-outcomes/office-2bb98ed23d49bd96daf2f72defdbe581-report.docx",
+      "items": [
+        {
+          "text": "Document runtime repair — Québec and Cotonou",
+          "type": "paragraph",
+          "index": 0,
+          "style": "Title"
+        },
+        {
+          "text": "Verified outcome",
+          "type": "paragraph",
+          "index": 1,
+          "style": "Heading 1"
+        },
+        {
+          "text": "This disposable document verifies the repaired Mac document runtime through its cloud connection.",
+          "type": "paragraph",
+          "index": 2,
+          "style": "Normal"
+        },
+        {
+          "rows": [
+            [
+              "Check",
+              "Expected"
+            ],
+            [
+              "Runtime",
+              "Independent Python 3.13"
+            ],
+            [
+              "Renderer",
+              "LibreOffice headless"
+            ]
+          ],
+          "type": "table",
+          "index": 3
+        }
+      ],
+      "format": "docx",
+      "offset": 0,
+      "footers": [
+        [
+          "Personal Commands repair acceptance"
+        ]
+      ],
+      "headers": [
+        [
+          ""
+        ]
+      ],
+      "truncated": false,
+      "imageCount": 0,
+      "sourceSize": 37561,
+      "totalItems": 4,
+      "sourceSha256": "208aeb7d0765893713448e64f4be1bc8803f965fb011ce36f03a2437555dbd88",
+      "requestId": "34caca29-23e6-444e-bf05-c402fb0ba528",
+      "requestState": "completed"
+    },
+    {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Document-Runtime-Repair-20261022/cloud-outcomes/office-f37233522bfe41cf50c859d4af756488-workbook.xlsx",
+      "rows": [
+        [
+          {
+            "value": "Location",
+            "formula": null,
+            "cachedValue": "Location"
+          },
+          {
+            "value": "Amount",
+            "formula": null,
+            "cachedValue": "Amount"
+          },
+          {
+            "value": "Computed",
+            "formula": null,
+            "cachedValue": "Computed"
+          },
+          {
+            "value": null,
+            "formula": null,
+            "cachedValue": null
+          }
+        ],
+        [
+          {
+            "value": "Québec",
+            "formula": null,
+            "cachedValue": "Québec"
+          },
+          {
+            "value": 17.5,
+            "formula": null,
+            "cachedValue": 17.5
+          },
+          {
+            "value": "=SUM(B2:B3)",
+            "formula": "=SUM(B2:B3)",
+            "cachedValue": 15.25
+          },
+          {
+            "value": "=literal text",
+            "formula": null,
+            "cachedValue": "=literal text"
+          }
+        ],
+        [
+          {
+            "value": "Cotonou",
+            "formula": null,
+            "cachedValue": "Cotonou"
+          },
+          {
+            "value": -2.25,
+            "formula": null,
+            "cachedValue": -2.25
+          },
+          {
+            "value": "=IF(B3<0,ABS(B3),0)",
+            "formula": "=IF(B3<0,ABS(B3),0)",
+            "cachedValue": 2.25
+          },
+          {
+            "value": null,
+            "formula": null,
+            "cachedValue": null
+          }
+        ]
+      ],
+      "sheet": "Données",
+      "format": "xlsx",
+      "sheets": [
+        "Données"
+      ],
+      "startRow": 1,
+      "endColumn": 4,
+      "totalRows": 3,
+      "truncated": false,
+      "nextOffset": null,
+      "sourceSize": 11218,
+      "startColumn": 1,
+      "continuation": "Use an explicit range for omitted columns; cached formula values are not recalculated by a read.",
+      "sourceSha256": "5932b8bc2ec2e32b87b2774ab2feda618f2042f15e84cf12f7a03058335980ec",
+      "totalColumns": 4,
+      "truncatedColumns": false,
+      "moreRowsAvailable": false,
+      "requestId": "eb75d637-8de8-4b82-9670-4665a3f9cc52",
+      "requestState": "completed"
+    }
+  ]
+}

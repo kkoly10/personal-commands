@@ -3,6 +3,7 @@ import {constants} from 'node:fs';
 import path from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 import {AgentError} from '../errors.mjs';
+import {ownerModeMatches,syncDirectory} from '../state-file-platform.mjs';
 const keyOf=(client,id)=>createHash('sha256').update(client+'\0'+id).digest('hex');
 const states=new Set(['queued','running','committing','completed','failed','paused','uncertain']);
 // Durable execution metadata and effect tombstones, not plaintext task inputs.
@@ -12,12 +13,12 @@ export class TaskJournal {
  async init(){await fs.mkdir(this.dir,{recursive:true,mode:0o700});}
  async _serial(key,fn){const previous=this.queue.get(key)??Promise.resolve();const next=previous.catch(()=>{}).then(fn);this.queue.set(key,next);try{return await next;}finally{if(this.queue.get(key)===next)this.queue.delete(key);}}
  async _read(key){
-  let handle;try{const file=path.join(this.dir,key+'.json');handle=await fs.open(file,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);const st=await handle.stat();if(!st.isFile()||st.size>65536||(st.mode&0o077)!==0)throw Error('Invalid journal file');
+  let handle;try{const file=path.join(this.dir,key+'.json');const before=await fs.lstat(file);if(before.isSymbolicLink()||!before.isFile())throw Error('Invalid journal file');handle=await fs.open(file,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);const st=await handle.stat();if(!st.isFile()||st.size>65536||!ownerModeMatches(st)||st.ino!==before.ino||st.dev!==before.dev)throw Error('Invalid journal file');
    const r=JSON.parse(await handle.readFile('utf8'));if(r.version!==1||r.id!==key||!states.has(r.status)||typeof r.fingerprint!=='string')throw Error('Invalid journal');
    if(!Number.isInteger(r.steps)||r.steps<1||r.steps>100||!Number.isInteger(r.completedSteps)||r.completedSteps<0||r.completedSteps>r.steps||r.status==='completed'&&r.completedSteps!==r.steps||r.inFlight&&(!Number.isInteger(r.inFlight.index)||r.inFlight.index!==r.completedSteps||r.inFlight.index>=r.steps||typeof r.inFlight.tool!=='string'||typeof r.inFlight.sideEffect!=='boolean')||r.receipts&&(!Array.isArray(r.receipts)||r.receipts.length>100))throw Error('Invalid checkpoint');return r;
   }catch(e){if(e.code==='ENOENT')return null;throw new AgentError('Task history is corrupt; recovery required.','TASK_HISTORY_CORRUPT');}finally{await handle?.close();}
  }
- async _write(record){const file=path.join(this.dir,record.id+'.json'),tmp=file+'.tmp-'+randomUUID();const h=await fs.open(tmp,'wx',0o600);try{await h.writeFile(JSON.stringify(record));await h.sync();}finally{await h.close();}try{await fs.rename(tmp,file);const dir=await fs.open(this.dir,'r');try{await dir.sync();}finally{await dir.close();}}finally{await fs.rm(tmp,{force:true}).catch(()=>{});}}
+ async _write(record){const file=path.join(this.dir,record.id+'.json'),tmp=file+'.tmp-'+randomUUID();const h=await fs.open(tmp,'wx',0o600);try{await h.writeFile(JSON.stringify(record));await h.sync();}finally{await h.close();}try{await fs.rename(tmp,file);await syncDirectory(this.dir);}finally{await fs.rm(tmp,{force:true}).catch(()=>{});}}
  async begin({clientId,operationId,fingerprint,steps,resume=false}){
   const key=keyOf(clientId,operationId);
   return this._serial(key,async()=>{

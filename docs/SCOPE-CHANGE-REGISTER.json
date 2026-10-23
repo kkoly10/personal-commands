@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-17",
+  "asOf": "2026-10-23",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -307,6 +307,440 @@
       "latestEvidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
       "installedSource": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
       "agentTests": 508
+    },
+    {
+      "id": "SCOPE-017",
+      "title": "Personal Windows enrollment and explicit multi-device routing",
+      "origin": "Direct owner request on 2026-10-18",
+      "reason": "Connect this Windows computer through Personal Commands alongside the Mac, with reliable reconnect and future device enrollment.",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ],
+      "displaces": [],
+      "status": "IMPLEMENTED_LIVE_ACCEPTANCE_PENDING",
+      "acceptance": "Real two-computer routing, privacy/stop, certificate trust, one-use enrollment, revocation, offline and restart acceptance; independently reachable cross-network hosting remains explicit.",
+      "report": "docs/MULTI-DEVICE-2026-10-18.md"
+    },
+    {
+      "id": "SCOPE-018",
+      "title": "Commercial-quality device connection and full Windows execution",
+      "origin": "Direct owner request 2026-10-18",
+      "reason": "Independent cloud connection, reliable adding/recovery, and specialized-agent Windows operation with Mac-equivalent practical breadth; no new approval or security-product work.",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "REMOTE-01",
+        "MULTI-01"
+      ],
+      "displaces": [],
+      "status": "IN_PROGRESS_LIVE_ACCEPTANCE_REQUIRED",
+      "acceptance": "Independent cloud-backed two-device routing, failure recovery and Windows native execution with serial adversarial and physical acceptance.",
+      "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md"
+    },
+    {
+      "id": "SCOPE-019",
+      "title": "Windows functional parity and native Windows equivalents",
+      "origin": "Direct owner request 2026-10-18: research, adversarial review, implement, adversarial review again",
+      "reason": "Close the explicitly measured 35-provider gap with native Windows implementations and meaningful Windows equivalents; qualify actual effects and provider prerequisites instead of matching counts.",
+      "workstreams": [
+        "EXP-01",
+        "PERSONAL-01",
+        "PERSONAL-03",
+        "PERSONAL-04",
+        "PERSONAL-06",
+        "DIAG-01",
+        "QA-02",
+        "JOBS-01",
+        "AUTO-03",
+        "MULTI-01",
+        "CONN-01"
+      ],
+      "displaces": [],
+      "status": "IN_PROGRESS_SOURCE_IMPLEMENTATION_AND_PHYSICAL_ACCEPTANCE",
+      "acceptance": "Research primary sources; record design adversarial pass; wire native providers and precise schemas; verify real Windows fixture effects, installed cloud routing, meaningful second-pass negatives and required account/phone integration acceptance.",
+      "report": "docs/WINDOWS-PARITY-2026-10-18.md"
+    },
+    {
+      "id": "SCOPE-020",
+      "title": "ChatGPT hub discovery through existing Mac status tools",
+      "origin": "Owner screenshot and missing-Windows report on 2026-10-18",
+      "reason": "The live cloud has both computers and six device tools, but existing conversations retain the earlier Mac-only catalog. Make read-only hub discovery visible without silently redirecting original tool actions.",
+      "workstreams": [
+        "CONN-01",
+        "MULTI-01",
+        "EXP-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "DEPLOYED_ACTUAL_CHATGPT_WINDOWS_ROUTING_VERIFIED",
+      "acceptance": "Existing ChatGPT tool calls show both devices; fresh catalog retains explicit routing; offline/privacy errors and original Mac write targets are preserved; account-side tool refresh remains explicit.",
+      "report": "docs/CHATGPT-DEVICE-DISCOVERY-2026-10-18.md",
+      "latestEvidence": "docs/evidence/2026-10-19/desktop-control-installed.json"
+    },
+    {
+      "id": "SCOPE-021",
+      "title": "Read-only hub connection refresh through an existing ChatGPT binding",
+      "origin": "Owner requested a connection refresh feature on 2026-10-18",
+      "reason": "Let existing conversations reload Personal Commands device status and capability metadata without bootstrapping another tool; distinguish this from the ChatGPT-managed tool import.",
+      "workstreams": [
+        "CONN-01",
+        "MULTI-01",
+        "EXP-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "DEPLOYED_ACTUAL_CHATGPT_HUB_METADATA_REFRESH_VERIFIED",
+      "acceptance": "Existing ChatGPT capability tool refreshes current hub metadata with partial-failure reporting and no computer dispatch; no claim of a ChatGPT tool-registry reload; explicit platform limitation.",
+      "report": "docs/CONNECTION-REFRESH-2026-10-18.md",
+      "latestEvidence": "docs/evidence/2026-10-18/connection-refresh-installed.json"
+    },
+    {
+      "id": "SCOPE-022",
+      "title": "Desktop control root-cause audit and system-dialog cancellation",
+      "origin": "Owner requested investigation and fixes after Installer Cancel failure, 2026-10-19 UTC",
+      "reason": "Repair system-dialog targeting and truthful control diagnostics; audit transport, screenshot and native execution limits without root or new approval features.",
+      "workstreams": [
+        "DIAG-01",
+        "REMOTE-01",
+        "REMOTE-02",
+        "CONN-01",
+        "QA-02",
+        "BASE-01",
+        "EXP-01"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_CONNECTED_ACCEPTANCE_WITH_REMAINING_PLATFORM_LIMITS",
+      "acceptance": "Failing regressions before fixes; independent post-fix attacks; actual connected Windows routing, correctly preserved image/binary results, exact-system-dialog cancellation or truthful OS handoff, baseline-preserving rollout and rollback.",
+      "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+      "latestEvidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+      "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472"
+    },
+    {
+      "id": "SCOPE-023",
+      "title": "Windows exact-window targeting and full-stack acceptance",
+      "origin": "Owner requested Windows follow-through, small and large window targeting, and original full-stack criteria on 2026-10-19 UTC",
+      "reason": "Apply the Mac root-cause and serial adversarial protocol to Windows; qualify installed tools through real development rather than tool count.",
+      "workstreams": [
+        "EXP-01",
+        "REMOTE-01",
+        "REMOTE-02",
+        "FS-1",
+        "FS-2",
+        "FS-3",
+        "FS-8",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "IN_PROGRESS",
+      "acceptance": "Installed cloud calls create and repair a disposable full-stack app, exercise UI/API and persistence, verify Git and process cleanup; exact small/large/duplicate/stale window tests; source versus installed native limitations explicit.",
+      "report": "docs/WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md"
+    },
+    {
+      "id": "SCOPE-025",
+      "title": "Cloud database incident recovery and truthful connection diagnostics",
+      "origin": "Owner supplied ChatGPT connection failure screenshots on 2026-10-19; separately approved fast database reboot and full project restart",
+      "reason": "Distinguish local executor health from cloud persistence outages, replace raw timeout code 23, preserve uncertain request receipt identity, and separate liveness from authenticated readiness.",
+      "workstreams": [
+        "CONN-01",
+        "MULTI-01",
+        "DIAG-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "MAC_REMOTE_RESTORED_LOCAL_PATCH_VERIFIED_NOT_DEPLOYED",
+      "acceptance": "Preserved live failure evidence; no automatic effect retry; actual HTTP lost-ACK reconciliation; normalized error and readiness positive/negative checks; current full regressions; separately verified live recovery without substituting local tests.",
+      "report": "docs/CONNECTION-DATABASE-INCIDENT-2026-10-19.md"
+    },
+    {
+      "id": "SCOPE-026",
+      "title": "Original database-host follow-up, poll-write correction and connection architecture review",
+      "origin": "Owner requested original database resolution and cloud/local/Desktop Commander commercialization comparison on 2026-10-19",
+      "reason": "Follow actual host evidence without assigning an unproven root cause, correct reproducible redundant presence updates, and document appropriate commercial packaging.",
+      "workstreams": [
+        "CONN-01",
+        "MULTI-01",
+        "DIAG-01",
+        "QA-02",
+        "COMM-01",
+        "EXP-01"
+      ],
+      "displaces": [],
+      "status": "LIVE_POLL_WRITE_FIX_VERIFIED_HOST_CAUSE_PROVIDER_EVIDENCE_PENDING",
+      "acceptance": "Disposable PostgreSQL original red and corrected green; actual write counters and concurrent claims; exact migration, rollback and drift guard; actual live function/grant/business-schema readback and bound Mac health; cited competitor/commercial architecture; no unproven host-cause claim.",
+      "report": "docs/CONNECTION-HOST-FOLLOWUP-2026-10-19.md"
+    },
+    {
+      "id": "SCOPE-027",
+      "title": "Simple companion packaging and direct native tool calls for specialist agents",
+      "origin": "Owner requested Desktop Commander-like installation and a commercialization complexity investigation on 2026-10-19",
+      "reason": "Reuse the authenticated runtime while removing recipient build steps, reducing tool-schema/wrapper friction and retaining correct target/effect reconciliation.",
+      "workstreams": [
+        "COMM-02",
+        "MULTI-01",
+        "CONN-01",
+        "DIAG-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "LOCAL_ARTIFACT_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+      "acceptance": "Relocatable packaged actual runtime; exact native schemas on an immutable device connection; whole owned HTTPS/PostgreSQL/file outcomes; original red and corrected adversarial evidence; baseline, native and roadmap checks; no commercial or live installation claim.",
+      "report": "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+      "latestEvidence": "docs/evidence/2026-10-19/commercial-foundation.json",
+      "codeCommit": "bbafc227f17908068b7f042844541b9e8729df17"
+    },
+    {
+      "id": "SCOPE-028",
+      "title": "Mac and Windows product parity closure",
+      "origin": "Owner request on 2026-10-21 to establish a plan and close the practical parity gaps",
+      "reason": "Integrate preserved document capabilities, recover existing Windows source, improve version diagnostics and qualify actual recovery/install/whole-task outcomes.",
+      "workstreams": [
+        "PERSONAL-05",
+        "EXP-01",
+        "CONN-01",
+        "CONN-02",
+        "COMM-02",
+        "QA-01",
+        "QA-02",
+        "DIAG-01"
+      ],
+      "displaces": [],
+      "status": "IN_PROGRESS_SOURCE_AND_OWNED_OUTCOMES",
+      "acceptance": "Six tracks require real outcome evidence; retain the all-fifty request map and all unqualified physical/native/commercial checks. Public distribution remains deferred.",
+      "report": "docs/PARITY-CLOSURE-PLAN-2026-10-21.md"
+    },
+    {
+      "id": "SCOPE-029",
+      "title": "Capability contract and outcome repairs after owner routing audit",
+      "origin": "Owner requested closing all reproduced capability gaps using serial adversarial protocol",
+      "reason": "Descriptors, output completeness, publication and account-read selection could conceal missing or uncertain outcomes.",
+      "workstreams": [
+        "DIAG-01",
+        "QA-01",
+        "PERSONAL-05",
+        "FS-8"
+      ],
+      "displaces": [],
+      "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
+      "acceptance": "Retain red cases; fix source; rerun full cross-platform and cloud checks; qualify actual installed owned outcomes, catalog propagation and rollback. Physical G2, vendor restrictions and all-fifty research coverage remain separate.",
+      "evidence": "docs/evidence/2026-10-21/capability-repairs-installed.json"
+    },
+    {
+      "id": "SCOPE-030",
+      "title": "Mac Python and LibreOffice crash recurrence repair",
+      "origin": "Owner authorized the appropriate repair and serial adversarial protocol on 2026-10-22",
+      "reason": "Prevent known failing private-helper selections and inherited mixed Python runtimes; preserve Mac WIP and actual owner configuration.",
+      "workstreams": [
+        "PERSONAL-05",
+        "DIAG-01",
+        "QA-02",
+        "FS-8"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
+      "acceptance": "Original failing regression; canonical alias and foreign environment attacks; full Mac candidate suite; real Word/workbook/PDF readback; preserved instructions/configuration/native identity; compare crash inventory before and after.",
+      "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
+      "latestEvidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
+    },
+    {
+      "id": "SCOPE-031",
+      "title": "Broader native Office pivots, local OCR, recipient packaging and private platform maintenance",
+      "origin": "Owner requested broader office pivot and OCR support, clean machine installation and platform branding, then Continue",
+      "reason": "Close actual native document generation/readback gaps while preserving the installed runtime isolation repair and truthful commercial qualification.",
+      "workstreams": [
+        "PERSONAL-05",
+        "COMM-02",
+        "DIAG-01",
+        "QA-01",
+        "FS-8"
+      ],
+      "displaces": [],
+      "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
+      "acceptance": "Independent source-bound native pivot/cache/results and PDF readback; local raster/scanned/hybrid OCR; real portable recipient MCP restart/stop controls; clean OS CI where available; immutable private installation and rollback; exact catalog/plugin/remote readback. Preserve open public signing, branding vendor, physical G2, soak and all-fifty gaps.",
+      "report": "docs/OFFICE-OCR-INSTALLATION-2026-10-22.md",
+      "evidence": "docs/evidence/2026-10-22/office-ocr-installed.json",
+      "sourceEvidence": "docs/evidence/2026-10-22/office-ocr-source.json"
+    },
+    {
+      "id": "SCOPE-032",
+      "title": "Local-first interactive browser with DigitalOcean execution: reconnaissance and architecture",
+      "origin": "Owner selected local resources plus DigitalOcean and requested repository/endpoint recon, architecture and the serial adversarial protocol on 2026-10-22",
+      "reason": "Connect the existing device hub, browser adapters, remote ownership and task foundations through one browser interface; correct unsupported hardware, media and recovery assumptions before implementation.",
+      "workstreams": [
+        "CONN-01",
+        "MULTI-01",
+        "REMOTE-01",
+        "REMOTE-02",
+        "REMOTE-03",
+        "REMOTE-04",
+        "REMOTE-05",
+        "REMOTE-06",
+        "FS-7",
+        "FS-8",
+        "FS-9",
+        "DIAG-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+      "acceptance": "Source and live-device provenance; current/proposed endpoint contracts; two serial design passes with corrections; retained original full-stack and whole-computer requirements; source/import/link/roadmap integrity and bounded existing baseline checks. Product gates B0 through B5 remain open.",
+      "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+      "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+      "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md"
+    },
+    {
+      "id": "SCOPE-033",
+      "title": "Implement the local-first browser architecture",
+      "origin": "Owner: Go ahead and carry out the plan, October 22, 2026",
+      "reason": "Turn SCOPE-032 into real managed Chromium actions, event/target binding, retained receipts, viewer/input and explicit DigitalOcean stages without changing owner policy.",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-02",
+        "REMOTE-03",
+        "REMOTE-04",
+        "REMOTE-05",
+        "REMOTE-06",
+        "FS-7",
+        "FS-8",
+        "FS-9",
+        "MULTI-01",
+        "CONN-01",
+        "DIAG-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+      "acceptance": "B0 installed on Mac/Windows with actual hub effects, independent exactly-once fixture writes, native target/resize/stale-reference checks, human/stop/privacy/revocation and hard-crash/unknown-effect/cleanup cases. Final code a89d734 has complete Windows 671 passed/132 skipped and Mac 722 passed/81 skipped, zero failed. Browser-only worker package prepared; Linux CI blocked by GitHub billing. Subsequent DigitalOcean Google sign-in verified; its team still needs a payment method. Actual DigitalOcean execution, chat/media and B2-B5 remain open.",
+      "accountCheckpoint": "docs/evidence/2026-10-22/browser-digitalocean-account.json",
+      "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+      "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+      "evidence": "docs/evidence/2026-10-22/browser-local-core.json"
+    },
+    {
+      "id": "SCOPE-034",
+      "title": "Repair actual ChatGPT scope-trial discovery, document inspection, Word style and terminal EOF findings",
+      "origin": "Owner: Fix all your findings, October 22, 2026",
+      "reason": "Close observed fresh-chat usability and lifecycle gaps without overwriting browser work or changing owner permissions.",
+      "workstreams": [
+        "DIAG-01",
+        "PERSONAL-05",
+        "FS-2",
+        "FS-8",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+      "acceptance": "Retained red reproductions; serial design/code adversarial passes; source-hashed structural reads and exact Word style controls; explicit owner-bound stdin EOF; older host schema recovery through actual MCP; full regressions, immutable private rollout and fresh real ChatGPT final outcomes. Host cache invalidation remains a vendor-owned limitation, not an automatic guarantee.",
+      "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
+    },
+    {
+      "id": "SCOPE-035",
+      "title": "Finish chat-scope connection recovery and diagnose Windows worker restarts",
+      "origin": "Owner: Fix what is still open then test it, October 22–23, 2026",
+      "reason": "Repair reproduced status-publication, terminal worker and disconnected-browser cleanup defects while keeping host-owned metadata/display limits explicit.",
+      "workstreams": [
+        "CONN-01",
+        "DIAG-01",
+        "QA-02",
+        "REMOTE-01"
+      ],
+      "displaces": [],
+      "status": "PRIVATE_FIXES_INSTALLED_WITH_RECORDED_GAPS",
+      "acceptance": "Preserved red cases; actual Windows file-sharing lock, ordinary and terminal worker exit controls; bounded authenticated diagnostics with protected paths still denied; actual ChatGPT display/metadata regression; complete configured-backend suites and private installed verification. No causal claim for historical restart without matching evidence.",
+      "report": "docs/CONNECTION-RECOVERY-2026-10-23.md"
+    },
+    {
+      "id": "SCOPE-036",
+      "title": "Reconcile current source and build the standalone web workspace and PWA foundation",
+      "origin": "Owner: compare Remote Desktop Commander and begin no-chat web/PWA use, October 23, 2026",
+      "reason": "Unify device discovery and current native abilities in a real web app while retaining installed repairs, browser evidence and existing owner policy.",
+      "workstreams": [
+        "AUTO-04",
+        "PERSONAL-05",
+        "CONN-01",
+        "DIAG-01",
+        "REMOTE-01",
+        "REMOTE-05",
+        "REMOTE-06",
+        "FS-7",
+        "FS-8",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "PRIVATE_PREVIEW_FOUNDATION_VERIFIED_REMAINING_GATES_OPEN",
+      "acceptance": "Fresh source/GitHub/deployed/device reconciliation; captured reference review; serial adversarial passes; authenticated device-bound web commands and retained receipts; real browser/API/device readback; installable generic offline shell without cached private data or deferred writes. Physical iPhone, live media and commercial readiness remain separate.",
+      "report": "docs/STANDALONE-WEBAPP-2026-10-23.md",
+      "evidence": "docs/evidence/2026-10-23/webapp/vercel-preview/live-acceptance.json",
+      "deploymentId": "dpl_3zXMzWsoD5GqAMKUrBzka2a8xqao"
+    },
+    {
+      "id": "SCOPE-037",
+      "title": "Apply the observed standalone UX recommendations and capture authentic product media",
+      "origin": "Owner: follow the protocol to apply recommendations and use Mac resources for video/images, October 23, 2026",
+      "reason": "Improve the public-to-first-task journey, existing-workspace connection guidance and ordinary task forms while preserving native capabilities and honest installation limits.",
+      "workstreams": [
+        "AUTO-04",
+        "CONN-01",
+        "PERSONAL-05",
+        "REMOTE-05",
+        "FS-7",
+        "FS-8",
+        "PRIV-01",
+        "SEC-01",
+        "COMM-02",
+        "COMM-04",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "HOSTED_USABILITY_AND_MAC_MEDIA_VERIFIED_REMAINING_GATES_OPEN",
+      "acceptance": "Serial design and implementation adversarial passes; actual browser public/connection/device/file journey; exact-device and stale-result fencing; readable results and advanced options; authentic inspected media, playback and privacy checks; scoped hosted verification. No fabricated new-account or new-Mac-installer acceptance.",
+      "report": "docs/WEBAPP-USABILITY-2026-10-23.md",
+      "evidence": "docs/evidence/2026-10-23/usability/hosted-deployment.json",
+      "deploymentId": "dpl_6kRaYDQkkgVUNBS7Uzq7zkLgknJx",
+      "sourceCommit": "741d1b1b67b322791c5305cac0cce6ba09b3abc6"
+    },
+    {
+      "id": "SCOPE-038",
+      "title": "Close reproduced Office, capture, locale, QA and visible Windows browser gaps with installed acceptance",
+      "origin": "Owner: Do everything that is still open, October 23, 2026",
+      "reason": "Complete the outstanding safely actionable repair/qualification work while retaining native signing, physical, hosted and broader product gaps.",
+      "workstreams": [
+        "DIAG-01",
+        "PERSONAL-05",
+        "FS-2",
+        "FS-8",
+        "QA-02",
+        "REMOTE-01",
+        "CONN-01"
+      ],
+      "displaces": [],
+      "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+      "acceptance": "Preserved original red cases; independent original-bound pivot/capture/browser outcomes; complete Mac 903, Windows 903 and cloud 74 suites without omitted native tests; private rollback-protected/preserved-native installs and actual ChatGPT read-only final verification. Publisher signing, clean OS, physical G2, host renderer/branding, broad Office/browser and reliability acceptance remain open.",
+      "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+      "importedFrom": {
+        "scopeId": "SCOPE-036",
+        "branch": "fix/chat-scope-findings-20261022",
+        "commit": "9b8ccb6dbfb86b1f4c59a49fb38718321b3840d4",
+        "reason": "Concurrent scope ID collided with standalone workspace SCOPE-036. Original evidence retains its source ID."
+      }
+    },
+    {
+      "id": "SCOPE-039",
+      "title": "Publish the reconciled web UI on GitHub main with local verification",
+      "origin": "Owner: always test locally and merge the completed UI to GitHub, October 23, 2026",
+      "reason": "The UI existed only on a feature branch while the default branch remained old; preserve newer native repairs and make the actual UI entry visible.",
+      "workstreams": [
+        "GOV-01",
+        "AUTO-04",
+        "CONN-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SCOPED_LOCAL_UI_VERIFIED_MAIN_MERGE_PENDING_NATIVE_EDGE_LIMIT_RETAINED",
+      "acceptance": "Preserve both source heads and evidence, resolve duplicate scope IDs, run appropriate local checks without GitHub CI, merge to default main and verify remote UI source and documentation.",
+      "report": "docs/UI-MERGE-2026-10-23.md",
+      "evidence": "docs/evidence/2026-10-23/ui-merge/validation.json"
     }
   ]
 }

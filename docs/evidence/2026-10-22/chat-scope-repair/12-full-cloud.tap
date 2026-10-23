@@ -1,0 +1,97 @@
+✔ device-bound discovery exposes current exact native schemas without Mac-only tools or dispatch wrapper (240.722834ms)
+✔ a normal native call binds Windows, validates native arguments and retains receipt identity (66.931625ms)
+✔ compact hub removes legacy schema load while preserving the old endpoint (115.559542ms)
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+✔ exact-name specialization is small, rejects unknown filters and prevents out-of-filter dispatch (20.543625ms)
+{"event":"connection_error","code":"DEVICE_UNKNOWN","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_UNKNOWN","route":"/mcp/device/:device"}
+✔ authentication, unknown/revoked targets and malformed catalogs cause zero execution (45.63475ms)
+✔ catalog changes are re-read and offline/privacy failures never route to the Mac (28.286583ms)
+✔ uncertain effects preserve read-only bound reconciliation; invalid retry metadata never submits (18.372708ms)
+✔ a broken native catalog cannot strand the receipt of an already attempted effect (7.307542ms)
+✔ bound native binary/image results remain intact (13.536292ms)
+✔ Vercel wildcard rewrite metadata does not invalidate native discovery or its exact filter (20.516875ms)
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+✔ rewrite metadata cannot change the bound target, hide duplicate filters or permit arbitrary query keys (10.85275ms)
+▶ whole local companion path: HTTPS MCP → real PostgreSQL queue → authenticated AgentRuntime → independently read owned files
+  ✔ two independently targeted specialist connections produce only their actual owned outcomes (717.442666ms)
+  ✔ real database dispatch completes health while an owned process is still waiting, then observes its file effect once (499.881583ms)
+  ✔ caller loses the actual response; stable submission replays only the receipt and never appends twice (409.559ms)
+  ✔ worker result ACK loss after database commit preserves the confirmed receipt and effect once (325.405042ms)
+  ✔ durable invocation identifiers conflict on changed payload instead of creating another effect (327.732209ms)
+  ✔ process loss after the local effect but before result submission remains uncertain after reconnect and cannot rerun (423.940959ms)
+  ✔ disposable Private Human blocks native calls while another authorized fixture remains usable (568.74625ms)
+  ✔ only disposable human Stop is honored through this new interface with no fallback (284.664583ms)
+✔ whole local companion path: HTTPS MCP → real PostgreSQL queue → authenticated AgentRuntime → independently read owned files (5369.674666ms)
+ℹ Owned full-path fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-companion-e2e-tB94Pt
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-sYAUux
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-FZIb9D
+ℹ {"actualQueuedRequests":12,"files":[{"sha256":"ddbd91e0109ae318b41d70664e8b281f8a18d5d15d4d1d0ecc8472a4d461c559","bytes":145},{"sha256":"cab87a492e49ab3cc92a71198a46a14a21b86f2ae9a10ca9523a32381306e45a","bytes":82}],"provider":"owned local PostgreSQL transport bridge; no hosted service touched","nativeGui":"not exercised"}
+✔ boundary errors never forward raw numeric codes, messages or arbitrary backend fields (0.876417ms)
+✔ receipt guidance requires a valid exact request and device, with unknown outcome (0.131875ms)
+✔ actual HTTP loss after an owned effect is reconciled by readback without a second write (204.193084ms)
+ℹ Owned receipt fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-connection-receipt-ErfMtE
+﹣ live: one-use pairing survives separate service instances (0.483792ms) # SKIP
+﹣ live: concurrent dispatchers cannot claim the same action twice (0.06475ms) # SKIP
+﹣ live: reconnect preserves uncertain outcome instead of redelivering (0.048792ms) # SKIP
+﹣ live: wrong credentials and revocation do not acquire work (0.047833ms) # SKIP
+﹣ live: a durable deadline expires queued work without dispatch (0.051292ms) # SKIP
+﹣ live: a replayed request returns the durable effect once and rejects changed arguments (0.039ms) # SKIP
+﹣ live: a worker update publishes its real native catalog without re-enrollment (0.041375ms) # SKIP
+﹣ live: busy-session heartbeats retain presence and stale sessions cannot revive (0.490375ms) # SKIP
+﹣ live: internal queue checks cannot extend the last device heartbeat (0.077125ms) # SKIP
+✔ hub initialization and fresh tool listing explain explicit multi-computer routing (256.142125ms)
+✔ old capability calls retain native tools and reveal Windows without exposing device credentials (72.961292ms)
+✔ Mac offline remains an error but does not hide independently online Windows (17.235333ms)
+✔ Mac privacy refusal remains a refusal; hub discovery reveals no Mac screen or native tool data (32.894666ms)
+✔ a discovery outage does not turn successful Mac health into a missing-Windows claim (23.624541ms)
+✔ legacy write calls preserve their Mac target and never choose Windows implicitly (35.644333ms)
+✔ existing capability binding refreshes hub metadata without calling a computer or claiming ChatGPT reload (17.159834ms)
+✔ a later refresh sees a new device and changed schemas through the same registered binding (50.255167ms)
+✔ refresh reports per-device catalog failures as partial without leaking backend errors (13.921625ms)
+✔ refresh discovery failure is an error and never claims it refreshed ChatGPT (12.374709ms)
+✔ refresh rejects execution fields and revoked/unknown targets before computer dispatch (69.020917ms)
+✔ large refreshes bound catalog reads and support an explicit remaining device (34.039167ms)
+✔ malformed or duplicate catalog entries never produce a successful refresh (40.939458ms)
+✔ binary file reads survive the cloud without being mislabeled as images (25.176417ms)
+✔ legacy and explicitly routed screenshots preserve real MCP image blocks (30.481917ms)
+✔ device dispatch normalizes UTF-8 files and task results using the selected native tool (35.12175ms)
+✔ image-like arbitrary tool data is retained and never silently discarded (0.132542ms)
+✔ lost database responses preserve a read-only receipt path through the actual MCP protocol (14.222459ms)
+✔ an old host search schema receives a same-device recovery route to real native cursor results (171.249709ms)
+✔ legacy search privacy refusal stays a refusal without a recovery hint or other-device dispatch (14.292667ms)
+▶ actual disposable PostgreSQL preserves polling behavior without empty presence writes
+  ✔ same-session internal checks produce zero actual row updates (202.718834ms)
+  ✔ real and legacy device polls still update presence (133.973416ms)
+  ✔ first session binding remains possible without inventing fresh presence (51.46225ms)
+  ✔ an unchanged presence check still dispatches queued work once (78.022583ms)
+  ✔ wrong credentials and superseded sessions leave owned rows untouched (73.682375ms)
+  ✔ concurrent internal checks cannot dispatch the same queued request twice (66.868417ms)
+  ✔ exact forward migration, idempotent replay and rollback preserve the dispatcher (211.732791ms)
+✔ actual disposable PostgreSQL preserves polling behavior without empty presence writes (2429.927375ms)
+ℹ Owned PostgreSQL fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-poll-QTCMQn
+✔ public health explicitly reports liveness only and performs no database query (206.861209ms)
+✔ authenticated readiness checks the database without returning device metadata (12.477292ms)
+✔ database outage is unavailable readiness, never healthy or raw exception data (8.469667ms)
+✔ readiness uses existing owner authentication and unauthenticated calls perform zero queries (3.7555ms)
+✔ malformed successful data cannot falsely certify database readiness (3.516041ms)
+✔ persistence readiness makes no device reachability claim, including an empty device set (4.448209ms)
+✔ database transport failures are returned without automatically resubmitting an effect (2.135875ms)
+✔ database error responses do not disclose server details (0.994167ms)
+✔ a native database timeout has a meaningful string code and no automatic retry (0.459959ms)
+✔ network failures are normalized without disclosing messages or encouraging replay (0.376416ms)
+✔ malformed or null database error bodies remain safe and actionable (0.882208ms)
+✔ a defined database refusal stays a refusal rather than an outage (0.198417ms)
+✔ a possibly committed submission retains its receipt identity and is never blindly retried (0.827583ms)
+✔ server queue checks do not repeatedly refresh physical-device presence (1.605709ms)
+ℹ tests 74
+ℹ suites 0
+ℹ pass 65
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 9
+ℹ todo 0
+ℹ duration_ms 5666.515292

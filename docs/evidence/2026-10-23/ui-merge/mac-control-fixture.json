@@ -1,0 +1,576 @@
+{
+  "platform": "darwin",
+  "test": "Exact merged PersonalControlPanel.swift connection helper, copied to a dedicated Documents test workspace; 10 tests passed and no production settings were used",
+  "nativeInstallChanged": false,
+  "result": {
+    "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-WebUI-Merge-20261023",
+    "pid": 17065,
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "agent/tests/control-connection.test.mjs"
+    ],
+    "lines": [
+      {
+        "n": 0,
+        "kind": "stdout",
+        "text": "TAP version 13",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 1,
+        "kind": "stdout",
+        "text": "# Subtest: native Control uses installed loopback configuration without touching owner state",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 2,
+        "kind": "stdout",
+        "text": "    # Subtest: defaults, quoted settings, first assignment and all existing routes",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 3,
+        "kind": "stdout",
+        "text": "    ok 1 - defaults, quoted settings, first assignment and all existing routes",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 4,
+        "kind": "stdout",
+        "text": "      ---",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 5,
+        "kind": "stdout",
+        "text": "      duration_ms: 419.044708",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 6,
+        "kind": "stdout",
+        "text": "      type: 'test'",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 7,
+        "kind": "stdout",
+        "text": "      ...",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 8,
+        "kind": "stdout",
+        "text": "    # Subtest: port parsing agrees with the actual Node configuration clamp",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 9,
+        "kind": "stdout",
+        "text": "    ok 2 - port parsing agrees with the actual Node configuration clamp",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 10,
+        "kind": "stdout",
+        "text": "      ---",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 11,
+        "kind": "stdout",
+        "text": "      duration_ms: 46.0535",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 12,
+        "kind": "stdout",
+        "text": "      type: 'test'",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 13,
+        "kind": "stdout",
+        "text": "      ...",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 14,
+        "kind": "stdout",
+        "text": "    # Subtest: download query remains a query and cannot change the destination",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 15,
+        "kind": "stdout",
+        "text": "    ok 3 - download query remains a query and cannot change the destination",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 16,
+        "kind": "stdout",
+        "text": "      ---",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 17,
+        "kind": "stdout",
+        "text": "      duration_ms: 7.537416",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 18,
+        "kind": "stdout",
+        "text": "      type: 'test'",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 19,
+        "kind": "stdout",
+        "text": "      ...",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 20,
+        "kind": "stdout",
+        "text": "    # Subtest: remote hosts, URL injection, and malformed routes fail closed",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 21,
+        "kind": "stdout",
+        "text": "    ok 4 - remote hosts, URL injection, and malformed routes fail closed",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 22,
+        "kind": "stdout",
+        "text": "      ---",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 23,
+        "kind": "stdout",
+        "text": "      duration_ms: 57.45175",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 24,
+        "kind": "stdout",
+        "text": "      type: 'test'",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 25,
+        "kind": "stdout",
+        "text": "      ...",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 26,
+        "kind": "stdout",
+        "text": "    # Subtest: settings come from the supplied release, and unreadable config cannot fall back to another agent",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 27,
+        "kind": "stdout",
+        "text": "    ok 5 - settings come from the supplied release, and unreadable config cannot fall back to another agent",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 28,
+        "kind": "stdout",
+        "text": "      ---",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 29,
+        "kind": "stdout",
+        "text": "      duration_ms: 10.352875",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 30,
+        "kind": "stdout",
+        "text": "      type: 'test'",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 31,
+        "kind": "stdout",
+        "text": "      ...",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 32,
+        "kind": "stdout",
+        "text": "    # Subtest: production request validates config before credential enrollment",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 33,
+        "kind": "stdout",
+        "text": "    ok 6 - production request validates config before credential enrollment",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 34,
+        "kind": "stdout",
+        "text": "      ---",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 35,
+        "kind": "stdout",
+        "text": "      duration_ms: 0.401666",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 36,
+        "kind": "stdout",
+        "text": "      type: 'test'",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 37,
+        "kind": "stdout",
+        "text": "      ...",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 38,
+        "kind": "stdout",
+        "text": "    # Subtest: compiled Swift sends real HTTP to custom 127.0.0.1 port",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 39,
+        "kind": "stdout",
+        "text": "    ok 7 - compiled Swift sends real HTTP to custom 127.0.0.1 port",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 40,
+        "kind": "stdout",
+        "text": "      ---",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 41,
+        "kind": "stdout",
+        "text": "      duration_ms: 47.175625",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 42,
+        "kind": "stdout",
+        "text": "      type: 'test'",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 43,
+        "kind": "stdout",
+        "text": "      ...",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 44,
+        "kind": "stdout",
+        "text": "    # Subtest: compiled Swift sends real HTTP to custom ::1 port",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 45,
+        "kind": "stdout",
+        "text": "    ok 8 - compiled Swift sends real HTTP to custom ::1 port",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 46,
+        "kind": "stdout",
+        "text": "      ---",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 47,
+        "kind": "stdout",
+        "text": "      duration_ms: 15.094834",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 48,
+        "kind": "stdout",
+        "text": "      type: 'test'",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 49,
+        "kind": "stdout",
+        "text": "      ...",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 50,
+        "kind": "stdout",
+        "text": "    # Subtest: a redirect cannot forward a human credential to another listener",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 51,
+        "kind": "stdout",
+        "text": "    ok 9 - a redirect cannot forward a human credential to another listener",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 52,
+        "kind": "stdout",
+        "text": "      ---",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 53,
+        "kind": "stdout",
+        "text": "      duration_ms: 15.123583",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 54,
+        "kind": "stdout",
+        "text": "      type: 'test'",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 55,
+        "kind": "stdout",
+        "text": "      ...",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 56,
+        "kind": "stdout",
+        "text": "    1..9",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 57,
+        "kind": "stdout",
+        "text": "ok 1 - native Control uses installed loopback configuration without touching owner state",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 58,
+        "kind": "stdout",
+        "text": "  ---",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 59,
+        "kind": "stdout",
+        "text": "  duration_ms: 1972.998875",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 60,
+        "kind": "stdout",
+        "text": "  type: 'test'",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 61,
+        "kind": "stdout",
+        "text": "  ...",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 62,
+        "kind": "stdout",
+        "text": "1..1",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 63,
+        "kind": "stdout",
+        "text": "# tests 10",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 64,
+        "kind": "stdout",
+        "text": "# suites 0",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 65,
+        "kind": "stdout",
+        "text": "# pass 10",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 66,
+        "kind": "stdout",
+        "text": "# fail 0",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 67,
+        "kind": "stdout",
+        "text": "# cancelled 0",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 68,
+        "kind": "stdout",
+        "text": "# skipped 0",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 69,
+        "kind": "stdout",
+        "text": "# todo 0",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 70,
+        "kind": "stdout",
+        "text": "# duration_ms 2049.153125",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      }
+    ],
+    "stdin": {
+      "closed": false,
+      "available": false,
+      "errorCode": null,
+      "eofRequested": false,
+      "writableEnded": false,
+      "writableFinished": false
+    },
+    "offset": 0,
+    "signal": null,
+    "status": "exited",
+    "taskId": null,
+    "endedAt": "2026-10-23T19:52:41.464Z",
+    "activity": {
+      "state": "finished",
+      "confidence": "observed_exit",
+      "lastInputAt": null,
+      "lastOutputAt": 1792785161462,
+      "partialOutput": [],
+      "waitingForInput": "not_observed"
+    },
+    "exitCode": 0,
+    "nextLine": 71,
+    "rendered": "[stdout] TAP version 13\n[stdout] # Subtest: native Control uses installed loopback configuration without touching owner state\n[stdout]     # Subtest: defaults, quoted settings, first assignment and all existing routes\n[stdout]     ok 1 - defaults, quoted settings, first assignment and all existing routes\n[stdout]       ---\n[stdout]       duration_ms: 419.044708\n[stdout]       type: 'test'\n[stdout]       ...\n[stdout]     # Subtest: port parsing agrees with the actual Node configuration clamp\n[stdout]     ok 2 - port parsing agrees with the actual Node configuration clamp\n[stdout]       ---\n[stdout]       duration_ms: 46.0535\n[stdout]       type: 'test'\n[stdout]       ...\n[stdout]     # Subtest: download query remains a query and cannot change the destination\n[stdout]     ok 3 - download query remains a query and cannot change the destination\n[stdout]       ---\n[stdout]       duration_ms: 7.537416\n[stdout]       type: 'test'\n[stdout]       ...\n[stdout]     # Subtest: remote hosts, URL injection, and malformed routes fail closed\n[stdout]     ok 4 - remote hosts, URL injection, and malformed routes fail closed\n[stdout]       ---\n[stdout]       duration_ms: 57.45175\n[stdout]       type: 'test'\n[stdout]       ...\n[stdout]     # Subtest: settings come from the supplied release, and unreadable config cannot fall back to another agent\n[stdout]     ok 5 - settings come from the supplied release, and unreadable config cannot fall back to another agent\n[stdout]       ---\n[stdout]       duration_ms: 10.352875\n[stdout]       type: 'test'\n[stdout]       ...\n[stdout]     # Subtest: production request validates config before credential enrollment\n[stdout]     ok 6 - production request validates config before credential enrollment\n[stdout]       ---\n[stdout]       duration_ms: 0.401666\n[stdout]       type: 'test'\n[stdout]       ...\n[stdout]     # Subtest: compiled Swift sends real HTTP to custom 127.0.0.1 port\n[stdout]     ok 7 - compiled Swift sends real HTTP to custom 127.0.0.1 port\n[stdout]       ---\n[stdout]       duration_ms: 47.175625\n[stdout]       type: 'test'\n[stdout]       ...\n[stdout]     # Subtest: compiled Swift sends real HTTP to custom ::1 port\n[stdout]     ok 8 - compiled Swift sends real HTTP to custom ::1 port\n[stdout]       ---\n[stdout]       duration_ms: 15.094834\n[stdout]       type: 'test'\n[stdout]       ...\n[stdout]     # Subtest: a redirect cannot forward a human credential to another listener\n[stdout]     ok 9 - a redirect cannot forward a human credential to another listener\n[stdout]       ---\n[stdout]       duration_ms: 15.123583\n[stdout]       type: 'test'\n[stdout]       ...\n[stdout]     1..9\n[stdout] ok 1 - native Control uses installed loopback configuration without touching owner state\n[stdout]   ---\n[stdout]   duration_ms: 1972.998875\n[stdout]   type: 'test'\n[stdout]   ...\n[stdout] 1..1\n[stdout] # tests 10\n[stdout] # suites 0\n[stdout] # pass 10\n[stdout] # fail 0\n[stdout] # cancelled 0\n[stdout] # skipped 0\n[stdout] # todo 0\n[stdout] # duration_ms 2049.153125",
+    "timedOut": false,
+    "sessionId": "9ebd923a-a76b-4e7f-97cc-ed9b997c43bf",
+    "startedAt": "2026-10-23T19:52:39.256Z",
+    "truncated": false,
+    "durationMs": 2232,
+    "executable": "node",
+    "nextOffset": 71,
+    "rootExited": true,
+    "interactive": false,
+    "moreAvailable": false,
+    "outputCapture": {
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 0
+        },
+        "stdout": {
+          "bytes": 2387,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 2387
+        }
+      },
+      "available": true,
+      "maximumBytesPerStream": 8388608
+    },
+    "ownerClientId": "legacy-mcp",
+    "outputComplete": true,
+    "resourcePolicy": {
+      "nodeHeapLimitMb": 1024
+    },
+    "sourceTruncated": false,
+    "availableFromLine": 0,
+    "droppedBeforeOffset": false,
+    "resourceLimitExceeded": null,
+    "requestId": "5569d66d-9e39-4644-86c6-a12679a39cc7",
+    "requestState": "completed"
+  }
+}

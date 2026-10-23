@@ -24,6 +24,22 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run roadmap:check
       - name: Shared filesystem, process, policy, protocol and receipt tests
-        run: node --test tests/platform-core-smoke.test.mjs tests/cross-platform-foundation.test.mjs tests/idempotency.test.mjs tests/authorization-profiles.test.mjs tests/scoped-approvals.test.mjs tests/owner-target-repair.test.mjs
+        run: node --import ./tests/isolate-state-env.mjs --test tests/platform-core-smoke.test.mjs tests/cross-platform-foundation.test.mjs tests/local-http-reliability.test.mjs tests/idempotency.test.mjs tests/authorization-profiles.test.mjs tests/scoped-approvals.test.mjs tests/owner-target-repair.test.mjs tests/windows-cloud-runtime.test.mjs tests/state-file-platform.test.mjs tests/windows-native-bundle.test.mjs
+      - name: Build native Windows components
+        run: ./scripts/build-windows-native.ps1
+      - name: Durable task, privacy, authenticated routine and restart fixtures
+        run: node --import ./tests/isolate-state-env.mjs --test tests/g3-runtime.test.mjs tests/routines.test.mjs tests/task-privacy-lifecycle.test.mjs
+      - name: Native launch and process ownership
+        run: |
+          node scripts/preflight-windows-native.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --test tests/windows-native-preflight.test.mjs tests/windows-process-host.test.mjs
+      - name: Headless native utility effects and malformed ZIP cases
+        run: node --test --test-name-pattern='ZIP|stdin|package' tests/windows-utilities.test.mjs
       - name: Scope of this job
-        run: Write-Output 'Native Windows UI, screen capture, Windows Hello, credential storage, UAC/secure desktop, process-tree Job Objects and installer/reboot acceptance are NOT covered by this job.'
+        run: Write-Output 'This job covers shared core, native launch, owned process trees and headless utility fixtures. Foreground UI, screen capture, credential filling, secure desktop and installed/reboot acceptance require separate physical verification. Publisher signing and this PC App Control policy are not qualified by a hosted runner.'
+
+  clean-recipient:
+    uses: ./.github/workflows/clean-companion.yml
+    permissions:
+      contents: read

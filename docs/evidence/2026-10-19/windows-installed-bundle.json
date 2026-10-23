@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "bf4e212d0dcd10829813322d713d8879831e6e7c",
+  "taskArguments": "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\Komlan\\PersonalCommands\\releases\\bf4e212-qualified-202610190425\\agent\\native\\windows\\launch-device.ps1\" -NodePath \"C:\\Program Files\\nodejs\\node.exe\" -WorkerPath \"C:\\Users\\Komlan\\PersonalCommands\\releases\\bf4e212-qualified-202610190425\\agent\\scripts\\start-device.mjs\"",
+  "sourceRuntimeSha256": "DD6C81D8FC9695D6B1581A294933995F0D5DFA2C584EDD29717A23293E3785CB",
+  "previousReleaseRetained": true,
+  "observedAt": "2026-10-19T04:30:47.8399727Z",
+  "installRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\bf4e212-qualified-202610190425\\agent",
+  "native": {
+    "schemaVersion": 1,
+    "profile": "extended",
+    "sha256": {
+      "DesktopAgent.exe": "14c34320b3da4525e96b266a9c257b675c93f633348e42810f1d2b337782283d",
+      "ProcessHost.exe": "c6f8c3fd8c5b9e9fd18eebb46d7d9db7213b72267fe5ca9572ce29c9ad84e259",
+      "UtilityAgent.exe": "99f66d283041006362ab80efa9f6b08f5b2af1bf9f03d7bfc2b657c503aa39b8"
+    },
+    "desktopFeatures": [
+      "menu",
+      "recover",
+      "credential",
+      "exact-window-v2"
+    ]
+  },
+  "runtimeSha256": "DD6C81D8FC9695D6B1581A294933995F0D5DFA2C584EDD29717A23293E3785CB",
+  "worker": [
+    {
+      "ProcessId": 15784,
+      "ExecutablePath": "C:\\Program Files\\nodejs\\node.exe",
+      "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\Komlan\\PersonalCommands\\releases\\bf4e212-qualified-202610190425\\agent\\scripts\\start-device.mjs\""
+    }
+  ]
+}

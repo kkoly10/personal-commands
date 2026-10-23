@@ -1,0 +1,67 @@
+{
+  "at": "2026-10-23T16:48:12.792Z",
+  "origin": "http://127.0.0.1:4319",
+  "source": "uncommitted-web-candidate",
+  "boundaries": [
+    {
+      "name": "browser login -> app API -> existing live hub inventory",
+      "passed": true
+    },
+    {
+      "name": "browser form -> web API -> live Windows worker -> independently read file",
+      "passed": true,
+      "requestId": "251b3a7e-d26c-4a04-9643-8bc0cc994d60",
+      "path": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-webapp\\output\\webapp-live\\browser-owned-e02f4351-f0d0-4b84-a55b-4bed35d65832.txt",
+      "sha256": "cf53abccbafaa86c914b8b118fe7e238347428031695d4c24d9d8be7e5a27f8f"
+    },
+    {
+      "name": "same browser -> selected Mac -> Unicode write -> independent native read",
+      "passed": true,
+      "requestId": "d4bdbfc0-ee06-4781-a945-d6fda64b2a3a",
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-WebApp-Acceptance-20261023/browser-owned-e02f4351-f0d0-4b84-a55b-4bed35d65832.txt",
+      "sha256": "cf53abccbafaa86c914b8b118fe7e238347428031695d4c24d9d8be7e5a27f8f"
+    },
+    {
+      "name": "390 x 844 responsive layout without horizontal overflow",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "06-desktop-overview.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "4b5441b2d4672bb9283764dc9d415b053e90c85299c0461aa133ec9ccac7fc2c"
+    },
+    {
+      "file": "07-windows-action.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "7141beb81821746780a093103b02c649d82ee866540390f097473c8437fb6f9b"
+    },
+    {
+      "file": "08-mac-action.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "ab71d028a5bbacc1485647557e1fa0410e79132682d9c309b20d1f7522521fe8"
+    },
+    {
+      "file": "09-mobile-overview.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "217c5acaba758d677c9352fb76ff1f21f523d4f08b4834c54ab154e5cb40b18e"
+    }
+  ],
+  "limitations": [
+    "Headless Chromium responsive test, not physical iPhone/cellular qualification.",
+    "Existing hub execution identity; no human-actor override or live desktop stream."
+  ],
+  "cleanup": {
+    "ownedBrowserClosed": true,
+    "testProfileRemoved": true
+  },
+  "failure": {
+    "code": "BROWSER_COMMAND_OUTCOME_UNCERTAIN",
+    "message": "BROWSER COMMAND OUTCOME UNCERTAIN."
+  }
+}

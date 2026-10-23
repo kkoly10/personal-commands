@@ -1,0 +1,28 @@
+✖ default Word insertion follows a declared next paragraph style instead of repeating a title (6062.776208ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6173.82
+
+✖ failing tests:
+
+test at agent/tests/chat-scope-repair.test.mjs:111:1
+✖ default Word insertion follows a declared next paragraph style instead of repeating a title (6062.776208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'Title' !== 'Normal'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source/agent/tests/chat-scope-repair.test.mjs:114:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Title',
+    expected: 'Normal',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,54 @@
+﹣ native Control uses installed loopback configuration without touching owner state (0.9165ms) # SKIP
+✔ POSIX/Windows CLI aliases have identical policy identities (2.6531ms)
+✔ Windows drive, case and sibling boundaries are handled explicitly (0.6791ms)
+✔ Windows device paths, ADS, reserved devices and ambiguous names are rejected (0.3346ms)
+✔ shell provider selects platform command without pretending Mac tools work on Windows (0.9961ms)
+✔ local HTTP probe reaches its portable runtime handler on darwin (178.9609ms)
+✔ local HTTP probe reaches its portable runtime handler on win32 (85.2532ms)
+✔ local HTTP probe reaches its portable runtime handler on linux (74.9578ms)
+✔ all outbound recipients count and explicit standing block precedes read allow (1.3029ms)
+✔ ordinary Proton inbox is available while the password vault remains blocked (2.7729ms)
+✔ session wire adapter conforms without returning internal credentials (9.0389ms)
+✖ synthetic process output and errors cross the shared redaction boundary (97.5143ms)
+✔ restoring only an approved file cannot restore consumed authority (32.8253ms)
+✔ a trusted Windows provider uses the common validation and privacy boundary (60.6952ms)
+✔ unimplemented Windows UI reports a missing provider without invoking Mac automation (47.6717ms)
+✔ native browser arguments require a stable target before an action reaches its provider (51.1896ms)
+✔ Windows launcher stop closes only its owned worker and descendant (1345.2488ms)
+✔ Windows supervisor stops retrying terminal worker exits even if telemetry is unavailable (1873.6872ms)
+✔ Windows supervisor recovers ordinary clean and failed worker exits with fresh owned PIDs (4036.1567ms)
+✔ Windows task has independent indefinite recovery plus owner session triggers (421.3611ms)
+✔ Windows supervisor recovers both clean and failed worker exits, avoids duplicates, and preserves privacy (5874.3657ms)
+✔ Windows persistent disconnect blocks timer/manual starts until explicit resume (3259.4586ms)
+✔ Windows connection view rejects cached, malformed, future and reused-process status (5175.5339ms)
+✔ Windows revoked or superseded worker stops automatic retry without erasing enrollment (1951.7401ms)
+✔ Windows supervisor recovers an unresponsive worker and caps its local event log (17562.4284ms)
+✔ Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly (77050.7882ms)
+ℹ Independent timer recovery after launcher kill: 60919ms
+ℹ tests 26
+ℹ suites 0
+ℹ pass 24
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 120022.2694
+
+✖ failing tests:
+
+test at agent\tests\cross-platform-foundation.test.mjs:94:1
+✖ synthetic process output and errors cross the shared redaction boundary (97.5143ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /REDACTED/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-webapp/agent/tests/cross-platform-foundation.test.mjs:98:70)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /REDACTED/,
+    operator: 'match',
+    diff: 'simple'
+  }

@@ -3,6 +3,7 @@ import {constants as fsConstants} from 'node:fs';
 import path from 'node:path';
 import { PolicyError } from './errors.mjs';
 import {executableIdentity} from './platform/contracts.mjs';
+import {ownerModeMatches} from './state-file-platform.mjs';
 import {targetsOwnerPermissionUI,isOwnerControlNavigation} from './authorization/control-app-launch.mjs';
 
 const DANGEROUS_UI = /\b(send|submit|purchase|buy|pay|checkout|delete|remove|erase|deploy|publish|merge|approve|confirm|transfer|wire|withdraw|close account)\b/i;
@@ -46,7 +47,7 @@ export async function killSwitchStatus(config) {
     const base={active:true,ownerEmergencyStopActive:false,safetyHoldActive:true,
       reason:'UNRECOGNIZED_STOP_MARKER',markerType,modifiedAt};
     if(markerType!=='regular_file' || marker.size>2048 ||
-       (marker.mode & 0o022)!==0 ||
+       !ownerModeMatches(marker,0o022) ||
        (process.platform!=='win32' && typeof process.getuid==='function' &&
         marker.uid!==process.getuid()))return base;
     let content, handle;
@@ -56,7 +57,7 @@ export async function killSwitchStatus(config) {
       handle=await fs.open(config.killSwitchFile,fsConstants.O_RDONLY|(fsConstants.O_NOFOLLOW??0));
       const checked=await handle.stat();
       if(!checked.isFile()||checked.dev!==marker.dev||checked.ino!==marker.ino||
-         checked.size>2048||checked.uid!==marker.uid||(checked.mode & 0o022)!==0)
+         checked.size>2048||checked.uid!==marker.uid||!ownerModeMatches(checked,0o022))
         return {...base,reason:'MARKER_CHANGED_DURING_INSPECTION'};
       content=await handle.readFile({encoding:'utf8'});
     } catch {
@@ -85,8 +86,22 @@ export async function killSwitchStatus(config) {
     } catch {}
     return base;
   } catch(error) {
-    if(error?.code==='ENOENT')
-      return {active:false,ownerEmergencyStopActive:false,safetyHoldActive:false,reason:'MARKER_ABSENT'};
+    if(error?.code==='ENOENT') {
+      // Windows also returns ENOENT for file/child rather than ENOTDIR.
+      // Distinguish a truly absent marker from an obstructed configured path.
+      // Missing parents are normal before first startup; do not create them.
+      let parent=path.dirname(config.killSwitchFile);
+      while(true) {
+        try {
+          if(!(await fs.stat(parent)).isDirectory())error={code:'ENOTDIR'};
+          break;
+        } catch(e) {
+          if(e.code!=='ENOENT'){error=e;break;}
+          const next=path.dirname(parent);if(next===parent){error=e;break;}parent=next;
+        }
+      }
+      if(error.code==='ENOENT')return {active:false,ownerEmergencyStopActive:false,safetyHoldActive:false,reason:'MARKER_ABSENT'};
+    }
     const errorCode=['EACCES','EPERM','EIO','ELOOP','ENOTDIR'].includes(error?.code)
       ? error.code : 'UNKNOWN';
     return {active:true,ownerEmergencyStopActive:false,safetyHoldActive:true,

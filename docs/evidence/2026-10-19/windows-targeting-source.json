@@ -1,0 +1,1402 @@
+{
+  "ok": true,
+  "cloud": false,
+  "smallAndLarge": true,
+  "backgroundInspection": true,
+  "activateWithinAction": true,
+  "duplicateIdVerified": true,
+  "wrongPidRejected": true,
+  "maximizedGeometryPreserved": true,
+  "modalOwnerBlocked": true,
+  "modalCancelVerified": true,
+  "staleWindowRejected": true,
+  "calls": [
+    {
+      "action": "app_list",
+      "args": {},
+      "requestId": "8777ace2-6e3a-49b8-9502-b400df00ec03",
+      "result": {
+        "apps": [
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance main",
+            "windowNumber": 7604136,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": 156,
+              "y": 156,
+              "width": 500,
+              "height": 250
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": false,
+            "enabled": true,
+            "ownerWindowNumber": 0
+          }
+        ],
+        "provider": "windows-uia"
+      }
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7604136,
+        "name": "Open small fixture"
+      },
+      "requestId": "beaec646-d733-4e8d-9591-e1ccdab0fe6f",
+      "result": {
+        "invoked": true,
+        "method": "InvokePattern"
+      }
+    },
+    {
+      "action": "app_list",
+      "args": {},
+      "requestId": "f0cd23be-a6cc-486a-991a-d435dbda9fd7",
+      "result": {
+        "apps": [
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance small",
+            "windowNumber": 7145316,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": 775,
+              "y": 386,
+              "width": 370,
+              "height": 260
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": false,
+            "enabled": true,
+            "ownerWindowNumber": 7604136
+          },
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance main",
+            "windowNumber": 7604136,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": 156,
+              "y": 156,
+              "width": 500,
+              "height": 250
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": false,
+            "enabled": true,
+            "ownerWindowNumber": 0
+          }
+        ],
+        "provider": "windows-uia"
+      }
+    },
+    {
+      "action": "focus_app",
+      "args": {
+        "app": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7604136
+      },
+      "requestId": "bc1540a1-73ca-4539-9568-1983708d6c85",
+      "result": {
+        "app": "PCWindowFixture.exe",
+        "pid": 10096,
+        "window": "PC Window acceptance main",
+        "windowNumber": 7604136,
+        "provider": "windows-uia",
+        "coordinateSpace": "physical_screen_pixels",
+        "bounds": {
+          "x": 156,
+          "y": 156,
+          "width": 500,
+          "height": 250
+        },
+        "dpi": 96,
+        "minimized": false,
+        "maximized": false,
+        "enabled": true,
+        "ownerWindowNumber": 0
+      }
+    },
+    {
+      "action": "snapshot",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7145316,
+        "includeValues": true,
+        "maxElements": 100
+      },
+      "requestId": "db1d0e38-6e46-48d3-8b9a-34db752f6206",
+      "result": {
+        "app": "PCWindowFixture.exe",
+        "pid": 10096,
+        "window": "PC Window acceptance small",
+        "windowNumber": 7145316,
+        "provider": "windows-uia",
+        "coordinateSpace": "physical_screen_pixels",
+        "bounds": {
+          "x": 775,
+          "y": 386,
+          "width": 370,
+          "height": 260
+        },
+        "dpi": 96,
+        "minimized": false,
+        "maximized": false,
+        "enabled": true,
+        "ownerWindowNumber": 7604136,
+        "elements": [
+          {
+            "name": "PC Window acceptance small",
+            "role": "Window",
+            "automationId": "",
+            "runtimeId": "42.7145316",
+            "elementId": "42.7145316",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 775,
+              "y": 386,
+              "width": 370,
+              "height": 260
+            }
+          },
+          {
+            "name": "Fixture title",
+            "role": "Edit",
+            "automationId": "fixtureTitle",
+            "runtimeId": "42.70190902",
+            "elementId": "42.70190902",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 803,
+              "y": 437,
+              "width": 240,
+              "height": 20
+            },
+            "value": ""
+          },
+          {
+            "name": "Record fixture",
+            "role": "Button",
+            "automationId": "Record fixture",
+            "runtimeId": "42.984868",
+            "elementId": "42.984868",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 803,
+              "y": 482,
+              "width": 150,
+              "height": 32
+            }
+          },
+          {
+            "name": "Duplicate",
+            "role": "Button",
+            "automationId": "duplicateA",
+            "runtimeId": "42.7407354",
+            "elementId": "42.7407354",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 803,
+              "y": 527,
+              "width": 150,
+              "height": 32
+            }
+          },
+          {
+            "name": "Duplicate",
+            "role": "Button",
+            "automationId": "duplicateB",
+            "runtimeId": "42.6423844",
+            "elementId": "42.6423844",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 963,
+              "y": 527,
+              "width": 150,
+              "height": 32
+            }
+          },
+          {
+            "name": "Maximize fixture",
+            "role": "Button",
+            "automationId": "Maximize fixture",
+            "runtimeId": "42.40109030",
+            "elementId": "42.40109030",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 803,
+              "y": 572,
+              "width": 150,
+              "height": 32
+            }
+          },
+          {
+            "name": "PC Window acceptance small",
+            "role": "TitleBar",
+            "automationId": "TitleBar",
+            "runtimeId": "4.7145316.0",
+            "elementId": "4.7145316.0",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 783,
+              "y": 394,
+              "width": 354,
+              "height": 23
+            }
+          },
+          {
+            "name": "System Menu Bar",
+            "role": "MenuBar",
+            "automationId": "",
+            "runtimeId": "1.7145316.81527863",
+            "elementId": "1.7145316.81527863",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 783,
+              "y": 394,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "name": "Minimize",
+            "role": "Button",
+            "automationId": "Minimize",
+            "runtimeId": "4.7145316.0.2",
+            "elementId": "4.7145316.0.2",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 998,
+              "y": 387,
+              "width": 47,
+              "height": 30
+            }
+          },
+          {
+            "name": "Maximize",
+            "role": "Button",
+            "automationId": "Maximize",
+            "runtimeId": "4.7145316.0.3",
+            "elementId": "4.7145316.0.3",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 1045,
+              "y": 387,
+              "width": 46,
+              "height": 30
+            }
+          },
+          {
+            "name": "Close",
+            "role": "Button",
+            "automationId": "Close",
+            "runtimeId": "4.7145316.0.5",
+            "elementId": "4.7145316.0.5",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 1091,
+              "y": 387,
+              "width": 47,
+              "height": 30
+            }
+          },
+          {
+            "name": "System",
+            "role": "MenuItem",
+            "automationId": "Item 1",
+            "runtimeId": "1.7145316.81527863.0",
+            "elementId": "1.7145316.81527863.0",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 783,
+              "y": 394,
+              "width": 22,
+              "height": 22
+            }
+          }
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "action": "frontmost",
+      "args": {},
+      "requestId": "e7f359ff-5029-4795-a1da-c6352ea8e342",
+      "result": {
+        "app": "PCWindowFixture.exe",
+        "pid": 10096,
+        "window": "PC Window acceptance main",
+        "windowNumber": 7604136,
+        "provider": "windows-uia",
+        "coordinateSpace": "physical_screen_pixels",
+        "bounds": {
+          "x": 156,
+          "y": 156,
+          "width": 500,
+          "height": 250
+        },
+        "dpi": 96,
+        "minimized": false,
+        "maximized": false,
+        "enabled": true,
+        "ownerWindowNumber": 0
+      }
+    },
+    {
+      "action": "set_text",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7145316,
+        "name": "Fixture title",
+        "text": "café 🧪"
+      },
+      "requestId": "d9a27c43-1626-423d-a3d1-a5dee03e6d22",
+      "result": {
+        "written": true,
+        "verified": true,
+        "target": {
+          "app": "PCWindowFixture.exe",
+          "pid": 10096,
+          "window": "PC Window acceptance small",
+          "windowNumber": 7145316,
+          "provider": "windows-uia",
+          "coordinateSpace": "physical_screen_pixels",
+          "bounds": {
+            "x": 775,
+            "y": 386,
+            "width": 370,
+            "height": 260
+          },
+          "dpi": 96,
+          "minimized": false,
+          "maximized": false,
+          "enabled": true,
+          "ownerWindowNumber": 7604136
+        }
+      }
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7145316,
+        "name": "Record fixture"
+      },
+      "requestId": "65d928cc-0e9b-4c1d-8d83-6fe06e3ca0e4",
+      "result": {
+        "invoked": true,
+        "method": "InvokePattern"
+      }
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7145316,
+        "name": "Duplicate"
+      },
+      "requestId": "f3775371-2230-454f-ab67-699baaaf97c0",
+      "error": "ELEMENT_AMBIGUOUS"
+    },
+    {
+      "action": "snapshot",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7145316,
+        "maxElements": 100
+      },
+      "requestId": "1c1575b5-0c5e-494a-99c0-e01ba9c707c8",
+      "result": {
+        "app": "PCWindowFixture.exe",
+        "pid": 10096,
+        "window": "PC Window acceptance small",
+        "windowNumber": 7145316,
+        "provider": "windows-uia",
+        "coordinateSpace": "physical_screen_pixels",
+        "bounds": {
+          "x": 775,
+          "y": 386,
+          "width": 370,
+          "height": 260
+        },
+        "dpi": 96,
+        "minimized": false,
+        "maximized": false,
+        "enabled": true,
+        "ownerWindowNumber": 7604136,
+        "elements": [
+          {
+            "name": "PC Window acceptance small",
+            "role": "Window",
+            "automationId": "",
+            "runtimeId": "42.7145316",
+            "elementId": "42.7145316",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 775,
+              "y": 386,
+              "width": 370,
+              "height": 260
+            }
+          },
+          {
+            "name": "Fixture title",
+            "role": "Edit",
+            "automationId": "fixtureTitle",
+            "runtimeId": "42.70190902",
+            "elementId": "42.70190902",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 803,
+              "y": 437,
+              "width": 240,
+              "height": 20
+            }
+          },
+          {
+            "name": "Record fixture",
+            "role": "Button",
+            "automationId": "Record fixture",
+            "runtimeId": "42.984868",
+            "elementId": "42.984868",
+            "enabled": true,
+            "focused": true,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 803,
+              "y": 482,
+              "width": 150,
+              "height": 32
+            }
+          },
+          {
+            "name": "Duplicate",
+            "role": "Button",
+            "automationId": "duplicateA",
+            "runtimeId": "42.7407354",
+            "elementId": "42.7407354",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 803,
+              "y": 527,
+              "width": 150,
+              "height": 32
+            }
+          },
+          {
+            "name": "Duplicate",
+            "role": "Button",
+            "automationId": "duplicateB",
+            "runtimeId": "42.6423844",
+            "elementId": "42.6423844",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 963,
+              "y": 527,
+              "width": 150,
+              "height": 32
+            }
+          },
+          {
+            "name": "Maximize fixture",
+            "role": "Button",
+            "automationId": "Maximize fixture",
+            "runtimeId": "42.40109030",
+            "elementId": "42.40109030",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 803,
+              "y": 572,
+              "width": 150,
+              "height": 32
+            }
+          },
+          {
+            "name": "PC Window acceptance small",
+            "role": "TitleBar",
+            "automationId": "TitleBar",
+            "runtimeId": "4.7145316.0",
+            "elementId": "4.7145316.0",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 783,
+              "y": 394,
+              "width": 354,
+              "height": 23
+            }
+          },
+          {
+            "name": "System Menu Bar",
+            "role": "MenuBar",
+            "automationId": "",
+            "runtimeId": "1.7145316.81527863",
+            "elementId": "1.7145316.81527863",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 783,
+              "y": 394,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "name": "Minimize",
+            "role": "Button",
+            "automationId": "Minimize",
+            "runtimeId": "4.7145316.0.2",
+            "elementId": "4.7145316.0.2",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 998,
+              "y": 387,
+              "width": 47,
+              "height": 30
+            }
+          },
+          {
+            "name": "Maximize",
+            "role": "Button",
+            "automationId": "Maximize",
+            "runtimeId": "4.7145316.0.3",
+            "elementId": "4.7145316.0.3",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 1045,
+              "y": 387,
+              "width": 46,
+              "height": 30
+            }
+          },
+          {
+            "name": "Close",
+            "role": "Button",
+            "automationId": "Close",
+            "runtimeId": "4.7145316.0.5",
+            "elementId": "4.7145316.0.5",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 1091,
+              "y": 387,
+              "width": 47,
+              "height": 30
+            }
+          },
+          {
+            "name": "System",
+            "role": "MenuItem",
+            "automationId": "Item 1",
+            "runtimeId": "1.7145316.81527863.0",
+            "elementId": "1.7145316.81527863.0",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 783,
+              "y": 394,
+              "width": 22,
+              "height": 22
+            }
+          }
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7145316,
+        "name": "Duplicate",
+        "elementId": "42.6423844"
+      },
+      "requestId": "202f4265-5bd3-4752-add8-6f18388bc614",
+      "result": {
+        "invoked": true,
+        "method": "InvokePattern"
+      }
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 1010096,
+        "expectedWindowNumber": 7145316,
+        "name": "Record fixture"
+      },
+      "requestId": "4654f5dc-a32b-4db3-b7dc-a54f15611340",
+      "error": "TARGET_REPLACED"
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "not-the-fixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7145316,
+        "name": "Record fixture"
+      },
+      "requestId": "c2e79cda-fb82-4833-8c39-65770dcace72",
+      "error": "TARGET_MISMATCH"
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7145316,
+        "expectedWindow": "wrong title",
+        "name": "Record fixture"
+      },
+      "requestId": "4cd59a48-e349-43c1-9d37-2016579c644b",
+      "error": "TARGET_MISMATCH"
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7145316,
+        "name": "Duplicate",
+        "elementId": "stale-element"
+      },
+      "requestId": "03f0e00f-faad-4d72-a3e6-0546aac75deb",
+      "error": "ELEMENT_NOT_FOUND"
+    },
+    {
+      "action": "click_coordinates",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7145316,
+        "x": -100000,
+        "y": -100000
+      },
+      "requestId": "b9f93470-f091-457b-8540-72bc34767114",
+      "error": "COORDINATES_OUTSIDE_DESKTOP"
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7604136,
+        "name": "Open large fixture"
+      },
+      "requestId": "16f060ae-2e93-488d-914c-0631f945d5e6",
+      "result": {
+        "invoked": true,
+        "method": "InvokePattern"
+      }
+    },
+    {
+      "action": "app_list",
+      "args": {},
+      "requestId": "a96f883a-be86-48f1-affe-7509e2d5db96",
+      "result": {
+        "apps": [
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance large",
+            "windowNumber": 18940856,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": 370,
+              "y": 126,
+              "width": 1180,
+              "height": 780
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": false,
+            "enabled": true,
+            "ownerWindowNumber": 7604136
+          },
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance small",
+            "windowNumber": 7145316,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": 775,
+              "y": 386,
+              "width": 370,
+              "height": 260
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": false,
+            "enabled": true,
+            "ownerWindowNumber": 7604136
+          },
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance main",
+            "windowNumber": 7604136,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": 156,
+              "y": 156,
+              "width": 500,
+              "height": 250
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": false,
+            "enabled": true,
+            "ownerWindowNumber": 0
+          }
+        ],
+        "provider": "windows-uia"
+      }
+    },
+    {
+      "action": "set_text",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 18940856,
+        "name": "Fixture title",
+        "text": "large exact target"
+      },
+      "requestId": "3f8d2608-6a54-4776-b77d-2ef3c5a32edc",
+      "result": {
+        "written": true,
+        "verified": true,
+        "target": {
+          "app": "PCWindowFixture.exe",
+          "pid": 10096,
+          "window": "PC Window acceptance large",
+          "windowNumber": 18940856,
+          "provider": "windows-uia",
+          "coordinateSpace": "physical_screen_pixels",
+          "bounds": {
+            "x": 370,
+            "y": 126,
+            "width": 1180,
+            "height": 780
+          },
+          "dpi": 96,
+          "minimized": false,
+          "maximized": false,
+          "enabled": true,
+          "ownerWindowNumber": 7604136
+        }
+      }
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 18940856,
+        "name": "Record fixture"
+      },
+      "requestId": "62c20996-1296-44a5-841a-e92c841a12f1",
+      "result": {
+        "invoked": true,
+        "method": "InvokePattern"
+      }
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 18940856,
+        "name": "Maximize fixture"
+      },
+      "requestId": "c7492a33-c40b-4c23-87b1-ea95b626d9de",
+      "result": {
+        "invoked": true,
+        "method": "InvokePattern"
+      }
+    },
+    {
+      "action": "snapshot",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 18940856,
+        "maxElements": 30
+      },
+      "requestId": "b5a3a1a3-4612-4e0b-943e-6c4243b051b8",
+      "result": {
+        "app": "PCWindowFixture.exe",
+        "pid": 10096,
+        "window": "PC Window acceptance large",
+        "windowNumber": 18940856,
+        "provider": "windows-uia",
+        "coordinateSpace": "physical_screen_pixels",
+        "bounds": {
+          "x": -8,
+          "y": -8,
+          "width": 1936,
+          "height": 1048
+        },
+        "dpi": 96,
+        "minimized": false,
+        "maximized": true,
+        "enabled": true,
+        "ownerWindowNumber": 7604136,
+        "elements": [
+          {
+            "name": "PC Window acceptance large",
+            "role": "Window",
+            "automationId": "",
+            "runtimeId": "42.18940856",
+            "elementId": "42.18940856",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": -8,
+              "y": -8,
+              "width": 1936,
+              "height": 1048
+            }
+          },
+          {
+            "name": "Fixture title",
+            "role": "Edit",
+            "automationId": "fixtureTitle",
+            "runtimeId": "42.3409884",
+            "elementId": "42.3409884",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 20,
+              "y": 43,
+              "width": 240,
+              "height": 20
+            }
+          },
+          {
+            "name": "Record fixture",
+            "role": "Button",
+            "automationId": "Record fixture",
+            "runtimeId": "42.7668400",
+            "elementId": "42.7668400",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 20,
+              "y": 88,
+              "width": 150,
+              "height": 32
+            }
+          },
+          {
+            "name": "Duplicate",
+            "role": "Button",
+            "automationId": "duplicateA",
+            "runtimeId": "42.8783804",
+            "elementId": "42.8783804",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 20,
+              "y": 133,
+              "width": 150,
+              "height": 32
+            }
+          },
+          {
+            "name": "Duplicate",
+            "role": "Button",
+            "automationId": "duplicateB",
+            "runtimeId": "42.7800770",
+            "elementId": "42.7800770",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 180,
+              "y": 133,
+              "width": 150,
+              "height": 32
+            }
+          },
+          {
+            "name": "Maximize fixture",
+            "role": "Button",
+            "automationId": "Maximize fixture",
+            "runtimeId": "42.7276464",
+            "elementId": "42.7276464",
+            "enabled": true,
+            "focused": true,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 20,
+              "y": 178,
+              "width": 150,
+              "height": 32
+            }
+          },
+          {
+            "name": "PC Window acceptance large",
+            "role": "TitleBar",
+            "automationId": "TitleBar",
+            "runtimeId": "4.18940856.0",
+            "elementId": "4.18940856.0",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "width": 1920,
+              "height": 23
+            }
+          },
+          {
+            "name": "System Menu Bar",
+            "role": "MenuBar",
+            "automationId": "",
+            "runtimeId": "1.18940856.47907747",
+            "elementId": "1.18940856.47907747",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "name": "Minimize",
+            "role": "Button",
+            "automationId": "Minimize",
+            "runtimeId": "4.18940856.0.2",
+            "elementId": "4.18940856.0.2",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 1779,
+              "y": 0,
+              "width": 47,
+              "height": 22
+            }
+          },
+          {
+            "name": "Restore",
+            "role": "Button",
+            "automationId": "Restore",
+            "runtimeId": "4.18940856.0.3",
+            "elementId": "4.18940856.0.3",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 1826,
+              "y": 0,
+              "width": 46,
+              "height": 22
+            }
+          },
+          {
+            "name": "Close",
+            "role": "Button",
+            "automationId": "Close",
+            "runtimeId": "4.18940856.0.5",
+            "elementId": "4.18940856.0.5",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 1872,
+              "y": 0,
+              "width": 48,
+              "height": 22
+            }
+          },
+          {
+            "name": "System",
+            "role": "MenuItem",
+            "automationId": "Item 1",
+            "runtimeId": "1.18940856.47907747.0",
+            "elementId": "1.18940856.47907747.0",
+            "enabled": true,
+            "focused": false,
+            "offscreen": false,
+            "password": false,
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "width": 22,
+              "height": 22
+            }
+          }
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "action": "focus_app",
+      "args": {
+        "app": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7145316
+      },
+      "requestId": "300428fb-34c3-4305-8169-85440ed9280b",
+      "result": {
+        "app": "PCWindowFixture.exe",
+        "pid": 10096,
+        "window": "PC Window acceptance small",
+        "windowNumber": 7145316,
+        "provider": "windows-uia",
+        "coordinateSpace": "physical_screen_pixels",
+        "bounds": {
+          "x": 775,
+          "y": 386,
+          "width": 370,
+          "height": 260
+        },
+        "dpi": 96,
+        "minimized": false,
+        "maximized": false,
+        "enabled": true,
+        "ownerWindowNumber": 7604136
+      }
+    },
+    {
+      "action": "focus_app",
+      "args": {
+        "app": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 18940856
+      },
+      "requestId": "3a91e068-09a9-4c6b-b54f-7645ec88afe9",
+      "result": {
+        "app": "PCWindowFixture.exe",
+        "pid": 10096,
+        "window": "PC Window acceptance large",
+        "windowNumber": 18940856,
+        "provider": "windows-uia",
+        "coordinateSpace": "physical_screen_pixels",
+        "bounds": {
+          "x": -8,
+          "y": -8,
+          "width": 1936,
+          "height": 1048
+        },
+        "dpi": 96,
+        "minimized": false,
+        "maximized": true,
+        "enabled": true,
+        "ownerWindowNumber": 7604136
+      }
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7604136,
+        "name": "Open modal fixture"
+      },
+      "requestId": "641d70f8-a1ca-4aed-99d4-1d17dd210384",
+      "result": {
+        "invoked": true,
+        "method": "InvokePattern"
+      }
+    },
+    {
+      "action": "app_list",
+      "args": {},
+      "requestId": "23b5542d-9c3a-48dc-9358-a0d0254a734e",
+      "result": {
+        "apps": [
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance modal",
+            "windowNumber": 3737596,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": 241,
+              "y": 196,
+              "width": 330,
+              "height": 170
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": false,
+            "enabled": true,
+            "ownerWindowNumber": 7604136
+          },
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance large",
+            "windowNumber": 18940856,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": -8,
+              "y": -8,
+              "width": 1936,
+              "height": 1048
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": true,
+            "enabled": false,
+            "ownerWindowNumber": 7604136
+          },
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance small",
+            "windowNumber": 7145316,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": 775,
+              "y": 386,
+              "width": 370,
+              "height": 260
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": false,
+            "enabled": false,
+            "ownerWindowNumber": 7604136
+          },
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance main",
+            "windowNumber": 7604136,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": 156,
+              "y": 156,
+              "width": 500,
+              "height": 250
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": false,
+            "enabled": false,
+            "ownerWindowNumber": 0
+          }
+        ],
+        "provider": "windows-uia"
+      }
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 7604136,
+        "name": "Open large fixture"
+      },
+      "requestId": "7dd57e3f-466b-4b2d-9aed-1a573a6ec6ed",
+      "error": "WINDOW_BLOCKED_BY_MODAL"
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 3737596,
+        "name": "Cancel fixture"
+      },
+      "requestId": "82619eea-35b9-4bc5-a2b8-5ec5fd8041af",
+      "result": {
+        "invoked": true,
+        "method": "InvokePattern"
+      }
+    },
+    {
+      "action": "app_list",
+      "args": {},
+      "requestId": "afcc89fc-7b52-483c-a35a-918868c7e351",
+      "result": {
+        "apps": [
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance large",
+            "windowNumber": 18940856,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": -8,
+              "y": -8,
+              "width": 1936,
+              "height": 1048
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": true,
+            "enabled": true,
+            "ownerWindowNumber": 7604136
+          },
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance small",
+            "windowNumber": 7145316,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": 775,
+              "y": 386,
+              "width": 370,
+              "height": 260
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": false,
+            "enabled": true,
+            "ownerWindowNumber": 7604136
+          },
+          {
+            "app": "PCWindowFixture.exe",
+            "pid": 10096,
+            "window": "PC Window acceptance main",
+            "windowNumber": 7604136,
+            "provider": "windows-uia",
+            "coordinateSpace": "physical_screen_pixels",
+            "bounds": {
+              "x": 156,
+              "y": 156,
+              "width": 500,
+              "height": 250
+            },
+            "dpi": 96,
+            "minimized": false,
+            "maximized": false,
+            "enabled": true,
+            "ownerWindowNumber": 0
+          }
+        ],
+        "provider": "windows-uia"
+      }
+    },
+    {
+      "action": "press",
+      "args": {
+        "expectedApp": "PCWindowFixture.exe",
+        "expectedPid": 10096,
+        "expectedWindowNumber": 3737596,
+        "name": "Cancel fixture"
+      },
+      "requestId": "107f898a-6b3e-45eb-9e04-8084f57ec454",
+      "error": "TARGET_REPLACED"
+    }
+  ]
+}

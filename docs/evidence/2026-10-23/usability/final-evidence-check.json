@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-23T19:41:24.301Z",
+  "sourceCommit": "741d1b1b67b322791c5305cac0cce6ba09b3abc6",
+  "hostedChecksPassed": 23,
+  "macHostedPlaybackPassed": true,
+  "sourceFilesMatchHostedAcceptance": true,
+  "applicationCodeUnchanged": true,
+  "mediaHashMatchesMac": true,
+  "reconnectActionCount": "4 -> 4",
+  "candidateFilesScanned": 40,
+  "ownerAndTransportLiteralMatches": 0,
+  "candidateJsonParsed": true
+}

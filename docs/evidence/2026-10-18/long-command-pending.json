@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-19T00:30:20.311Z",
+  "id": "8e9b3d91-5bbd-4fb7-ba3e-3fa2e7a9efb9",
+  "elapsedMs": 56871,
+  "result": {
+    "requestId": "8e9b3d91-5bbd-4fb7-ba3e-3fa2e7a9efb9",
+    "requestState": "dispatched",
+    "pending": true,
+    "instruction": "The computer is still working. Check devices.receipt with this deviceId and requestId. Do not replay the action."
+  }
+}

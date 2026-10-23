@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: CDP notifications are delivered and disconnect fences pending work
+ok 1 - CDP notifications are delivered and disconnect fences pending work
+  ---
+  duration_ms: 2.6691
+  type: 'test'
+  ...
+# Subtest: headed browser effects retain foreground protection; isolated headless actions use exact session locks
+ok 2 - headed browser effects retain foreground protection; isolated headless actions use exact session locks
+  ---
+  duration_ms: 1.016
+  type: 'test'
+  ...
+# Subtest: two exact windows, takeover during press, durable receipts and second-writer exclusion
+ok 3 - two exact windows, takeover during press, durable receipts and second-writer exclusion
+  ---
+  duration_ms: 3144.8625
+  type: 'test'
+  ...
+# Subtest: browser upload and download preserve actual bytes, path scope and owner binding
+ok 4 - browser upload and download preserve actual bytes, path scope and owner binding
+  ---
+  duration_ms: 1696.7286
+  type: 'test'
+  ...
+# Subtest: real registry credentials gate HTTP viewer frames, controls, input and revocation
+ok 5 - real registry credentials gate HTTP viewer frames, controls, input and revocation
+  ---
+  duration_ms: 1708.0169
+  type: 'test'
+  ...
+# Subtest: managed tools use authenticated runtime, per-effect privacy fences and real human routes
+ok 6 - managed tools use authenticated runtime, per-effect privacy fences and real human routes
+  ---
+  duration_ms: 2002.2623
+  type: 'test'
+  ...
+# Subtest: real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
+ok 7 - real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
+  ---
+  duration_ms: 1805.676
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11958.5427

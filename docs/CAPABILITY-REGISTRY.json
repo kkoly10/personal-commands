@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-17",
+  "asOf": "2026-10-22",
   "source": "Source catalog includes saved deterministic routines. Installed acceptance and actual ChatGPT bindings are recorded separately; do not infer live availability from this list.",
   "mcpTools": [
     {
@@ -318,6 +318,24 @@
     },
     {
       "name": "filesystem.search",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.search_start",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.search_read",
+      "workstreams": [
+        "PERSONAL-04"
+      ]
+    },
+    {
+      "name": "filesystem.search_cancel",
       "workstreams": [
         "PERSONAL-04"
       ]
@@ -771,6 +789,229 @@
       "workstreams": [
         "AUTO-03"
       ]
+    },
+    {
+      "name": "devices.list",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ]
+    },
+    {
+      "name": "devices.select",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ]
+    },
+    {
+      "name": "devices.capabilities",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ]
+    },
+    {
+      "name": "devices.call",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ]
+    },
+    {
+      "name": "devices.add",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ],
+      "availability": "Cloud connection service; client discovery must be refreshed after upstream migration."
+    },
+    {
+      "name": "devices.receipt",
+      "workstreams": [
+        "CONN-01",
+        "EXP-01",
+        "MULTI-01"
+      ],
+      "availability": "Cloud connection service; client discovery must be refreshed after upstream migration."
+    },
+    {
+      "name": "ui.system_dialogs",
+      "workstreams": [
+        "DIAG-01",
+        "REMOTE-02",
+        "QA-02"
+      ],
+      "deployment": "INSTALLED_MAC_CALLABLE_THROUGH_DEVICES_CALL",
+      "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json"
+    },
+    {
+      "name": "ui.cancel_system_dialog",
+      "workstreams": [
+        "DIAG-01",
+        "REMOTE-02",
+        "QA-02"
+      ],
+      "deployment": "INSTALLED_MAC_CALLABLE_THROUGH_DEVICES_CALL",
+      "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+      "positiveCancellationEffect": "ISOLATED_NATIVE_EXPERIMENT_REGISTERED_TOOL_STALE_REFUSAL_VERIFIED"
+    },
+    {
+      "name": "documents.status",
+      "workstreams": [
+        "PERSONAL-05",
+        "QA-02"
+      ]
+    },
+    {
+      "name": "documents.read",
+      "workstreams": [
+        "PERSONAL-05",
+        "QA-02"
+      ]
+    },
+    {
+      "name": "documents.generate",
+      "workstreams": [
+        "PERSONAL-05",
+        "QA-02"
+      ]
+    },
+    {
+      "name": "documents.verify",
+      "workstreams": [
+        "PERSONAL-05",
+        "QA-02"
+      ]
+    },
+    {
+      "name": "mail.accounts",
+      "workstreams": [
+        "PERSONAL-05",
+        "DIAG-01",
+        "QA-01"
+      ],
+      "status": "SOURCE_IMPLEMENTED_ACCEPTANCE_IN_PROGRESS"
+    },
+    {
+      "name": "mail.draft_status",
+      "workstreams": [
+        "PERSONAL-05",
+        "DIAG-01",
+        "QA-01"
+      ]
+    },
+    {
+      "name": "mail.mailboxes",
+      "workstreams": [
+        "PERSONAL-05",
+        "DIAG-01",
+        "QA-01"
+      ],
+      "status": "SOURCE_IMPLEMENTED_ACCEPTANCE_IN_PROGRESS"
+    },
+    {
+      "name": "mail.read",
+      "workstreams": [
+        "PERSONAL-05",
+        "DIAG-01",
+        "QA-01"
+      ],
+      "status": "SOURCE_IMPLEMENTED_ACCEPTANCE_IN_PROGRESS"
+    },
+    {
+      "name": "mail.search",
+      "workstreams": [
+        "PERSONAL-05",
+        "DIAG-01",
+        "QA-01"
+      ],
+      "status": "SOURCE_IMPLEMENTED_ACCEPTANCE_IN_PROGRESS"
+    },
+    {
+      "name": "browser.artifact.read",
+      "workstreams": [
+        "REMOTE-01",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.executors",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.profiles",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.act",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.recover",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.close",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.observe",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.open",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.status",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
     }
   ],
   "deterministicWorkflows": [
@@ -813,7 +1054,7 @@
     "evidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
   },
   "installedCatalogCount": 122,
-  "currentCodexConversationCachedCatalogCount": 110,
+  "currentCodexConversationCachedCatalogCount": 128,
   "freshChatGptBindingVerification": {
     "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
     "actuallyExecuted": [
@@ -830,5 +1071,19 @@
     ],
     "routine.emit": "Verified through actual installed loopback MCP, not the ChatGPT trial",
     "allCatalogToolsFunctionallyCertified": false
+  },
+  "windowsNativeQualification": {
+    "supportedCapabilities": 87,
+    "mode": "full",
+    "status": "INSTALLED_PHYSICAL_CLOUD_BROWSER_AND_DESKTOP_VERIFIED",
+    "evidence": "docs/evidence/2026-10-18/windows-browser-cloud.json",
+    "commercialCertification": false
+  },
+  "desktopControlQualification": {
+    "macInstalledSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+    "macAdvertisedToolCount": 124,
+    "windowsAdvertisedToolCount": 94,
+    "allToolsFunctionallyCertified": false,
+    "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json"
   }
 }

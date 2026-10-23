@@ -21,7 +21,7 @@ async function fixture(t) {
   return {root,releases,prior,next,desktop,link:path.join(desktop,'Personal Commands.app')};
 }
 
-test('upgrade replaces only the owned Desktop shortcut, leaving app bundles untouched',async t=>{
+test('upgrade replaces only the owned Desktop shortcut, leaving app bundles untouched',{skip:process.platform!=='darwin'},async t=>{
  const f=await fixture(t);
  await fs.symlink(controlBundle(f.prior),f.link);
  const result=await replaceOwnedDesktopShortcut({
@@ -35,7 +35,7 @@ test('upgrade replaces only the owned Desktop shortcut, leaving app bundles unto
  assert.equal(again.status,'already_current');
 });
 
-test('rollback restores the previous app shortcut',async t=>{
+test('rollback restores the previous app shortcut',{skip:process.platform!=='darwin'},async t=>{
  const f=await fixture(t);
  await fs.symlink(controlBundle(f.prior),f.link);
  await replaceOwnedDesktopShortcut({previousRoot:f.prior,releaseRoot:f.next,desktop:f.desktop});
@@ -46,7 +46,7 @@ test('rollback restores the previous app shortcut',async t=>{
  assert.equal(await fs.readlink(f.link),controlBundle(f.prior));
 });
 
-test('a nonmanaged Desktop item is never overwritten or deleted',async t=>{
+test('a nonmanaged Desktop item is never overwritten or deleted',{skip:process.platform!=='darwin'},async t=>{
  const f=await fixture(t);
  await fs.writeFile(f.link,"private user's document",{mode:0o600});
  const result=await replaceOwnedDesktopShortcut({previousRoot:f.prior,releaseRoot:f.next,desktop:f.desktop});
@@ -54,7 +54,7 @@ test('a nonmanaged Desktop item is never overwritten or deleted',async t=>{
  assert.equal(await fs.readFile(f.link,'utf8'),"private user's document");
 });
 
-test('first installation creates a shortcut, and rollback removes only that new shortcut if no prior app exists',async t=>{
+test('first installation creates a shortcut, and rollback removes only that new shortcut if no prior app exists',{skip:process.platform!=='darwin'},async t=>{
  const f=await fixture(t);
  await fs.rm(controlBundle(f.prior),{recursive:true});
  const result=await replaceOwnedDesktopShortcut({previousRoot:f.prior,releaseRoot:f.next,desktop:f.desktop});
@@ -64,7 +64,7 @@ test('first installation creates a shortcut, and rollback removes only that new 
  await assert.rejects(fs.lstat(f.link),e=>e.code==='ENOENT');
 });
 
-test('the exact legacy Owner app shortcut can be retired without deleting its target',async t=>{
+test('the exact legacy Owner app shortcut can be retired without deleting its target',{skip:process.platform!=='darwin'},async t=>{
  const f=await fixture(t);
  const old=path.join(f.prior,'bin/Personal Commands Owner.app');
  await fs.mkdir(old,{recursive:true});
@@ -76,7 +76,7 @@ test('the exact legacy Owner app shortcut can be retired without deleting its ta
  assert.ok((await fs.lstat(old)).isDirectory());
 });
 
-test('a legacy-named shortcut pointing anywhere else is preserved',async t=>{
+test('a legacy-named shortcut pointing anywhere else is preserved',{skip:process.platform!=='darwin'},async t=>{
  const f=await fixture(t);
  const link=path.join(f.desktop,'Personal Commands Owner.app');
  await fs.symlink(controlBundle(f.prior),link);

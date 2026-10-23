@@ -1,0 +1,21 @@
+{
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "path": "/Users/komlankouhikocrecyolympe/Documents/Personal Commands Demo 20261023/Project notes.txt",
+  "offset": 0,
+  "encoding": "utf8",
+  "lineCount": 11,
+  "truncated": false,
+  "nextOffset": null,
+  "sourceSize": 235,
+  "totalLines": 11,
+  "partialLine": false,
+  "sourceSha256": "1c261f5aec1d566eef2798d1b644a530ccf16f689f32a3f4405f782c55e15238",
+  "decodingLossy": false,
+  "sourceEncoding": "utf8",
+  "characterOffset": 0,
+  "nextCharacterOffset": null,
+  "lineEndingNormalization": "CRLF_TO_LF",
+  "requestId": "230f0193-5fc8-4a6e-a9b9-351495045984",
+  "requestState": "completed",
+  "text": "Personal Commands — project notes\n\nA real file on this computer.\n\nToday\n• Review the project files\n• Run a command and read its output\n• Switch computers from one workspace\n\nSample content created for this product walkthrough.\n"
+}

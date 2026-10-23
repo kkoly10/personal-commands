@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-22",
+  "base": "4cb9ff1557c6c1d89664c9306e1fde92cf0c80c3",
+  "finding": "Read advertised header/footer IDs absent from the source ZIP because python-docx lazy proxies created them only in memory.",
+  "correction": "Read existing package parts using the typed OOXML parser; preserve actual text and do not modify source.",
+  "evidence": {
+    "red": "~/Documents/PC-Capability-Gaps-20261022/word-part-metadata-red.json",
+    "mac": "~/Documents/PC-Capability-Gaps-20261022/word-part-metadata-final.tap",
+    "windows": "C:/Users/Komlan/PersonalCommands/qa/capability-gaps-20261022-7e398b/evidence/word-part-metadata-final-windows.json"
+  },
+  "checks": {
+    "presentHeaderTextVerified": true,
+    "absentPartsEmpty": true,
+    "sourceUnchanged": true,
+    "macRegressionPass": 1,
+    "windowsPresentAbsentControlsPass": 2
+  },
+  "files": [
+    {
+      "file": "agent/src/documents/read.py",
+      "sha256": "35d6fb571d7ef13ba689d1df95713cf22b169e9f861a1ac43fe1134ab3e13d9a"
+    },
+    {
+      "file": "agent/tests/flexible-document-edits.test.mjs",
+      "sha256": "783dad90e987f8ceca48657a3e3f81f4794c8158b70ecc51f455cc8273ccc4cd"
+    }
+  ],
+  "finalInstalledAcceptancePending": true
+}

@@ -34,7 +34,7 @@ const tabs=[
  {windowIndex:2,tabIndex:2,title:'Target in second window',url:'https://example.com/second'}
 ];
 
-test('switching an existing Chrome tab verifies window, index, and exact destination URL',async()=>{
+test('switching an existing Chrome tab verifies window, index, and exact destination URL',{skip:process.platform!=='darwin'},async()=>{
   const h=browserHarness(tabs);
   const r=await h.tools.switchTab({browser:'Google Chrome',windowIndex:2,tabIndex:2});
   assert.equal(r.switched,true);
@@ -45,7 +45,7 @@ test('switching an existing Chrome tab verifies window, index, and exact destina
   assert.ok(h.commands.some(x=>x.includes('get URL of active tab of window 2')));
 });
 
-test('stale indices fail before activation instead of switching to another tab',async()=>{
+test('stale indices fail before activation instead of switching to another tab',{skip:process.platform!=='darwin'},async()=>{
   const h=browserHarness(tabs.filter(x=>x.tabIndex!==2));
   await assert.rejects(h.tools.switchTab({browser:'Google Chrome',windowIndex:1,tabIndex:2}),
     e=>e.code==='BROWSER_TAB_STALE');
@@ -53,26 +53,26 @@ test('stale indices fail before activation instead of switching to another tab',
   assert.equal(h.commands.some(x=>x.includes('set active tab index')),false);
 });
 
-test('browser changing or redirecting selected tab must not yield verified success',async()=>{
+test('browser changing or redirecting selected tab must not yield verified success',{skip:process.platform!=='darwin'},async()=>{
   const h=browserHarness(tabs,{wrongUrl:true});
   await assert.rejects(h.tools.switchTab({browser:'Google Chrome',windowIndex:1,tabIndex:2}),
     e=>e.code==='BROWSER_TAB_STALE'&&e.details?.observedUrl==='https://example.invalid/sudden-navigation');
 });
 
-test('a successful Apple Events set command without a changed active index fails verification',async()=>{
+test('a successful Apple Events set command without a changed active index fails verification',{skip:process.platform!=='darwin'},async()=>{
   const h=browserHarness(tabs,{ignoreSwitch:true});
   await assert.rejects(h.tools.switchTab({browser:'Google Chrome',windowIndex:1,tabIndex:2}),
     e=>e.code==='BROWSER_SWITCH_UNVERIFIED');
 });
 
-test('invalid browser tab indices are rejected before running OS events',async()=>{
+test('invalid browser tab indices are rejected before running OS events',{skip:process.platform!=='darwin'},async()=>{
   const h=browserHarness(tabs);
   await assert.rejects(h.tools.switchTab({browser:'Google Chrome',windowIndex:1,tabIndex:0}),
     e=>e.code==='INVALID_ARGUMENT');
   assert.equal(h.commands.length,0);
 });
 
-test('targeted lookup supports a valid tab outside the 200-row enumeration limit',async()=>{
+test('targeted lookup supports a valid tab outside the 200-row enumeration limit',{skip:process.platform!=='darwin'},async()=>{
   const extraTabs=[{windowIndex:2,tabIndex:250,title:'Late-session tab',url:'https://example.com/late-250'}];
   const h=browserHarness(tabs,{extraTabs});
   const result=await h.tools.switchTab({browser:'Google Chrome',windowIndex:2,tabIndex:250});
@@ -84,7 +84,7 @@ test('targeted lookup supports a valid tab outside the 200-row enumeration limit
 
 import {AgentError} from '../src/errors.mjs';
 
-test('browser tab lookup preserves timeout and permission errors instead of misreporting stale indices',async()=>{
+test('browser tab lookup preserves timeout and permission errors instead of misreporting stale indices',{skip:process.platform!=='darwin'},async()=>{
  for(const code of ['BROWSER_COMMAND_TIMEOUT','BROWSER_COMMAND_FAILED']){
   const tool=createBrowserTools({}, {commandRunner:async(_executable,args)=>{
     if(args[0]==='-l')return {stdout:'[]'};

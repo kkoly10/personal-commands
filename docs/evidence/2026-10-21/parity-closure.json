@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "status": "PRIVATE_SOURCE_CHECKPOINT_NOT_INSTALLED",
+  "sourceParent": "25921647ce6ce9947b6dade06f2224f77c2e5a69",
+  "freshMain": "4686b38ef5df81acb02b63cfb51085fa0567be91",
+  "branch": "research/commercial-foundation-20261019",
+  "suites": {
+    "mac": {
+      "tests": 624,
+      "pass": 609,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 15,
+      "logSha256": "4187c23c635a0c3a5b72accc2d0250cf2c9c5b95787cea3672d7d18e4053f33d"
+    },
+    "windows": {
+      "tests": 622,
+      "pass": 554,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 68,
+      "logSha256": "ef8fd703173963deb46e4d65e8d643e36b4899377be2d02a6c38d5d4694a0506",
+      "scope": "Complete source baseline before the final one-handler recovery adapter correction"
+    },
+    "cloud": {
+      "tests": 72,
+      "pass": 63,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9,
+      "logSha256": "4bbf4bc1a22365f2c02dd0e0afd4ca9ec2558cd26c15b90b18e45702edc1bcd1"
+    }
+  },
+  "nativeObservations": {
+    "excel": {
+      "actualMicrosoftVersion": "16.0",
+      "initialTotal": 52.5,
+      "changedAndReopenedTotal": 60,
+      "nativePivotCount": 1,
+      "generalNativeQualified": false
+    },
+    "word": {
+      "actualMicrosoftUiExport": true,
+      "pdfSha256": "1d64f4bd6926e4fa302423e2df66fa830c5ecda671b85a8be05cb09bb0ee1407",
+      "unattendedComTrial": "TIMED_OUT_AFTER_CONTENT_WRITE",
+      "generalNativeQualified": false
+    }
+  },
+  "windowsRetainedArchive": {
+    "sha256": "562e93357f136cb2ef7be37443a2924c7e8bbe251202ade2b8a50570570b8484",
+    "filesVerified": 91
+  },
+  "executedWindowsAgentSourceFilesCompared": 371,
+  "executedWindowsAgentSourceMismatches": 0,
+  "sourceChecks": {
+    "javascriptModules": 292,
+    "pinnedNpmDependencies": true,
+    "macNativeIntegrityChecked": true,
+    "newSwiftOrCSharpBuildClaimed": false,
+    "swiftAndCSharpSourceChanged": false
+  },
+  "installedChanged": false,
+  "pluginChanged": false,
+  "cloudDeploymentChanged": false,
+  "permissionsChanged": false,
+  "mainMerged": false,
+  "publicDistributionDeferred": true,
+  "originalFiftyRequests": {
+    "mapped": 50,
+    "historicalNarrowedProfiles": 9,
+    "notRun": 41,
+    "promotedThisContinuation": 0
+  },
+  "g2PhysicalDeferred": true,
+  "windowsSigningStable": false,
+  "evidenceDirectory": "~/Documents/PC-Parity-Closure-Evidence-20261021",
+  "report": "docs/PARITY-CLOSURE-EXECUTION-2026-10-21.md",
+  "windowsRecoveryDelta": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "actualNativeOwnedProcess": true,
+    "unrelatedProcessPreserved": true,
+    "fullWindowsSuiteRepeatedAfterDelta": false,
+    "sourceSha256": "18ef5f6b540f7ef83a73d3a3cdbe439a2192a90bd8354fd2e1ce0fbd88c9911b",
+    "testSha256": "b337f6bc4c954371e31c4731bffd117608b9d79ae11f4e2e8bbd3cc45f541670"
+  },
+  "cleanup": {
+    "ownedMainQaBytesRemoved": 160177341,
+    "qaSourceAndPythonRemoved": true,
+    "nativeExamplesAndEvidenceIntentionallyRetained": true,
+    "ownedOrphanWordPid": 14976,
+    "orphanExitConfirmed": true,
+    "ownedRecoveryDeltaBytesRemoved": 16426143,
+    "totalOwnedQaBytesRemoved": 176603484
+  }
+}

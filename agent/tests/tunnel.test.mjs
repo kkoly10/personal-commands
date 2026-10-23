@@ -1,17 +1,18 @@
+import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {spawn,spawnSync} from 'node:child_process';
-const root=path.resolve(new URL('..',import.meta.url).pathname);
+const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
 
-test('retired experimental stdio wrapper cannot start a parallel runtime or proxy',()=>{
+test('retired experimental stdio wrapper cannot start a parallel runtime or proxy',{skip:process.platform!=='darwin'},()=>{
  const r=spawnSync('/bin/zsh',[path.join(root,'scripts/tunnel-mcp-stdio.sh')],{encoding:'utf8'});
  assert.equal(r.status,64);assert.match(r.stderr,/retired/);assert.equal(r.stdout,'');
 });
 
-test('single-instance tunnel lock rejects duplicate without deleting live health and releases after exit',async()=>{
+test('single-instance tunnel lock rejects duplicate without deleting live health and releases after exit',{skip:process.platform!=='darwin'},async()=>{
  const temp=await fs.mkdtemp(path.join(os.tmpdir(),'tunnel-lock-'));
  const state=path.join(temp,'.komlan-agent');await fs.mkdir(state);
  const fake=path.join(temp,'fake-client');
@@ -126,7 +127,7 @@ test('standalone stdio is usable without an existing device authority and fails 
  }
 });
 
-test('native HTTP runner keeps local authentication on MCP-only header references',async()=>{
+test('native HTTP runner keeps local authentication on MCP-only header references',{skip:process.platform!=='darwin'},async()=>{
  const temp=await fs.mkdtemp(path.join(os.tmpdir(),'tunnel HTTP fixture '));
  try{
   const scripts=path.join(temp,'scripts');await fs.mkdir(scripts);

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-19T03:49:30Z",
+  "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+  "source": "1b2e906ebdbec3761d1dacebd904223792210472",
+  "cloud": {
+    "deployment": "dpl_BRGMiC7aCozKotwi88gKRRpVsRsy",
+    "source": "9552baeb8799ed1d59c3763f43bb46abef2c187b",
+    "state": "READY",
+    "rollbackDeployment": "dpl_D728Ccj4rRutfjSyqJ9KjA8JPJHd"
+  },
+  "nativeCancellation": {
+    "installedSourceAtExperiment": "4f50003c43ea593e33d23748fbcf20216e0626e8",
+    "isolatedExperimentalHelper": true,
+    "requestId": "a2e04d6b-6d38-4777-a775-24e3ac7957e6",
+    "exitCode": 0,
+    "endedAt": "2026-10-19T03:37:29.115Z",
+    "observations": [
+      {
+        "negative": [
+          {
+            "error": {
+              "code": "SYSTEM_DIALOG_CHANGED",
+              "message": "The inspected dialog is gone or changed; inspect again."
+            }
+          },
+          {
+            "error": {
+              "message": "The inspected dialog is gone or changed; inspect again.",
+              "code": "SYSTEM_DIALOG_CHANGED"
+            }
+          },
+          {
+            "error": {
+              "message": "The inspected dialog is gone or changed; inspect again.",
+              "code": "SYSTEM_DIALOG_CHANGED"
+            }
+          }
+        ],
+        "stillVisible": 1
+      },
+      {
+        "cancellation": {
+          "authenticationGranted": false,
+          "dismissalVerified": true,
+          "expectedPid": 53790,
+          "expectedWindowNumber": 19062,
+          "status": "dismissed"
+        }
+      },
+      {
+        "after": {
+          "accessibilityTrusted": true,
+          "count": 0,
+          "dialogs": [],
+          "displays": [
+            {
+              "backingScaleFactor": 2,
+              "bounds": {
+                "height": 900,
+                "width": 1440,
+                "x": 0,
+                "y": 0
+              },
+              "displayId": 1,
+              "pixelHeight": 900,
+              "pixelWidth": 1440
+            }
+          ],
+          "inspectionScope": "known_apple_authentication_process",
+          "otherSystemDialogsQualified": false,
+          "runsAsRoot": false,
+          "screenRecordingGranted": true
+        }
+      },
+      {
+        "staleReplay": {
+          "error": {
+            "code": "SYSTEM_DIALOG_CHANGED",
+            "message": "The inspected dialog is gone or changed; inspect again."
+          }
+        }
+      }
+    ]
+  },
+  "macSourceTests": {
+    "source": "1b2e906ebdbec3761d1dacebd904223792210472",
+    "processSession": "6515a330-ec09-4a4c-8d05-f7c074ef9052",
+    "exitCode": 0,
+    "counts": {
+      "tests": 567,
+      "pass": 555,
+      "fail": 0,
+      "skip": 12,
+      "cancelled": 0
+    },
+    "tail": [
+      {
+        "n": 571,
+        "kind": "stdout",
+        "text": "ℹ tests 567",
+        "lineTruncated": false
+      },
+      {
+        "n": 572,
+        "kind": "stdout",
+        "text": "ℹ suites 0",
+        "lineTruncated": false
+      },
+      {
+        "n": 573,
+        "kind": "stdout",
+        "text": "ℹ pass 555",
+        "lineTruncated": false
+      },
+      {
+        "n": 574,
+        "kind": "stdout",
+        "text": "ℹ fail 0",
+        "lineTruncated": false
+      },
+      {
+        "n": 575,
+        "kind": "stdout",
+        "text": "ℹ cancelled 0",
+        "lineTruncated": false
+      },
+      {
+        "n": 576,
+        "kind": "stdout",
+        "text": "ℹ skipped 12",
+        "lineTruncated": false
+      },
+      {
+        "n": 577,
+        "kind": "stdout",
+        "text": "ℹ todo 0",
+        "lineTruncated": false
+      },
+      {
+        "n": 578,
+        "kind": "stdout",
+        "text": "ℹ duration_ms 7389.14675",
+        "lineTruncated": false
+      }
+    ]
+  },
+  "macSourceSyntax": {
+    "exitCode": 0,
+    "tail": [
+      {
+        "n": 4,
+        "kind": "stdout",
+        "text": "check ok: 264 JavaScript modules; dependencies exactly pinned",
+        "lineTruncated": false
+      }
+    ]
+  },
+  "windowsActualConnectedBinaryRead": {
+    "requestId": "4a76c186-530d-40aa-8df1-044169de303f",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+        },
+        {
+          "type": "text",
+          "text": "{\"data\":\"AP8BAAcTgA==\",\"path\":\"C:\\\\Users\\\\Komlan\\\\Documents\\\\New project\\\\personal-commands\\\\.audit-snapshots\\\\cloud-binary-fixture.bin\",\"size\":7,\"encoding\":\"base64\",\"requestId\":\"4a76c186-530d-40aa-8df1-044169de303f\",\"requestState\":\"completed\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "cloudTests": {
+    "tests": 20,
+    "pass": 20,
+    "fail": 0,
+    "skip": 0,
+    "liveDatabaseTestsRun": false
+  },
+  "knownLimitations": [
+    "Whole Windows suite is not green; one existing Mac-specific policy test fails at platform gating.",
+    "Windows extended native components remain blocked by App Control; no signing account or policy bypass.",
+    "Other system dialogs, login/FileVault, secure desktop and unattended administrator operations are not qualified.",
+    "Source tests are not commercial certification."
+  ],
+  "macRollout": "VERIFIED_SEE_DESKTOP_CONTROL_INSTALLED_EVIDENCE"
+}

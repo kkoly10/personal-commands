@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-10-19T03:09:49.501Z",
+  "base": "4d92cf2526c1fd719f04cd1fb0b5f35d3ccc7d25",
+  "files": {
+    "cloud/connection/src/mcp.mjs": "ae6c51fe09ff616227076b78409c350b6d0d365dbc5834ba3862b7be42589507",
+    "cloud/connection/tests/mcp-discovery.test.mjs": "89e0c35a12a838cdf2df39e3c31faec1660f87ee3fff07aa6c9c2d7e44a48f3d"
+  },
+  "baselineNewRefreshTests": {
+    "pass": 0,
+    "fail": 6
+  },
+  "secondPassMalformedCatalogRegression": {
+    "failedBeforeFix": true,
+    "passedAfterFix": true
+  },
+  "finalFocusedTests": {
+    "pass": 29,
+    "fail": 0,
+    "skipped": 0
+  },
+  "deployed": false,
+  "chatGptToolRegistryRefreshSupported": false
+}

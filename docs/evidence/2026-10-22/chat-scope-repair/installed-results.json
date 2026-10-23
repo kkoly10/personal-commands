@@ -1,0 +1,434 @@
+{
+  "scope": "SCOPE-034",
+  "status": "FOUR_SCOPED_FINDINGS_CORRECTED_PRIVATE_INSTALLED_QUALIFIED",
+  "runtimeSource": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+  "firstImplementation": "b7055332c90cedf2ca976b31f9993bde31d20951",
+  "base": "a89d73432646bb9030208c80bdfefcd7702905d5",
+  "branch": "fix/chat-scope-findings-20261022",
+  "worktree": "/Users/komlankouhikocrecyolympe/Documents/PC-Chat-Scope-Repair-20261022/source",
+  "tests": {
+    "mac": {
+      "total": 820,
+      "pass": 802,
+      "fail": 0,
+      "skipped": 18,
+      "node": "26.7.0"
+    },
+    "windows": {
+      "total": 820,
+      "pass": 750,
+      "fail": 0,
+      "skipped": 70,
+      "node": "24.15.0"
+    },
+    "cloud": {
+      "total": 74,
+      "pass": 65,
+      "fail": 0,
+      "skipped": 9,
+      "node": "26.7.0",
+      "deployedNode": "24.x"
+    }
+  },
+  "installed": {
+    "mac": {
+      "ok": true,
+      "mode": "full",
+      "release": {
+        "createdAt": "2026-10-23T00:56:47.635Z",
+        "treeDigest": "70e7295b8c52c5d675a9dacb80595d44b4b2f4740bb3b2b517d4fdc18c2077fe",
+        "sourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db"
+      },
+      "processId": 12016,
+      "timestamp": "2026-10-23T01:07:55.508Z",
+      "killSwitch": {
+        "active": false,
+        "reason": "MARKER_ABSENT",
+        "safetyHoldActive": false,
+        "ownerEmergencyStopActive": false
+      },
+      "controlLimits": {
+        "keyboard": {
+          "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+        },
+        "mouseFallback": {
+          "enabled": false,
+          "reasonCode": "COORDINATE_CLICK_DISABLED"
+        },
+        "screenCapture": {
+          "enabled": true,
+          "osPermission": "NOT_PROBED_BY_HEALTH",
+          "maximumInlineBytes": 2097152
+        },
+        "systemDialogs": {
+          "cancelTool": "ui.cancel_system_dialog",
+          "osPermission": "CHECK_WITH_DISCOVERY_TOOL",
+          "discoveryTool": "ui.system_dialogs",
+          "authentication": "HUMAN_REQUIRED",
+          "allSystemScreensSupported": false
+        }
+      },
+      "policyProfile": "personal_trusted_owner",
+      "configuredMode": "developer",
+      "processSessions": 0,
+      "killSwitchActive": false,
+      "ownerTrustActive": true,
+      "safetyHoldActive": false,
+      "runtimeProvenance": {
+        "state": "unrecorded",
+        "nativeVerified": false,
+        "sourceVerified": false,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      },
+      "authorizationBasis": "local_user_consent",
+      "ownerEmergencyStopActive": false,
+      "requestId": "837798cc-39d9-49b1-9cc3-8b1a99bf7455",
+      "requestState": "completed",
+      "connection": {
+        "hub": "cloud",
+        "discovery": "available",
+        "devices": [
+          {
+            "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+            "label": "Komlan’s Windows PC",
+            "platform": "win32",
+            "status": "online",
+            "lastSeen": "2026-10-23T01:07:46.64714+00:00",
+            "advertisedToolCount": 124
+          },
+          {
+            "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+            "label": "Komlan’s Mac",
+            "platform": "darwin",
+            "status": "online",
+            "lastSeen": "2026-10-23T01:07:55.602369+00:00",
+            "advertisedToolCount": 145
+          }
+        ],
+        "originalToolsDeviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+        "routingTool": "devices.call",
+        "connectionCatalogSha256": "e20f25bf2b5400027e27c4602fd65a49485dad0ea43092047c033b31ed97b1b1",
+        "hostToolDefinitions": "HOST_OWNED_METADATA_REFRESH_NOT_DEVICE_RESTART",
+        "refreshRequiredIfMissing": [
+          "devices.list",
+          "devices.capabilities",
+          "devices.call"
+        ],
+        "refreshAction": {
+          "tool": "agent.capabilities",
+          "arguments": {
+            "refreshConnections": true
+          },
+          "scope": "hub_device_metadata",
+          "refreshesChatGptToolCatalog": false
+        },
+        "instruction": "Personal Commands is a multi-computer cloud hub. Discover with devices.list; inspect devices.capabilities; execute devices.call with an explicit deviceId. Original tools target the Mac. If a requested feature or argument is missing from a directly bound schema, inspect the current device catalog and call its native tool via devices.call; do not abandon the supported narrow route or ask the owner to teach tool names. To refresh hub status and capability metadata, call agent.capabilities with {refreshConnections:true}; this read-only action does not reload ChatGPT tool definitions. Missing devices.* bindings require ChatGPT connection Refresh. Never infer that a missing binding means Windows is disconnected."
+      }
+    },
+    "windows": {
+      "ok": true,
+      "mode": "full",
+      "release": null,
+      "processId": 17316,
+      "timestamp": "2026-10-23T01:07:56.243Z",
+      "killSwitch": {
+        "active": false,
+        "reason": "MARKER_ABSENT",
+        "safetyHoldActive": false,
+        "ownerEmergencyStopActive": false
+      },
+      "controlLimits": {
+        "keyboard": {
+          "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+        },
+        "mouseFallback": {
+          "enabled": true,
+          "reasonCode": "ENABLED"
+        },
+        "screenCapture": {
+          "enabled": true,
+          "osPermission": "NOT_PROBED_BY_HEALTH",
+          "maximumInlineBytes": 2097152
+        },
+        "systemDialogs": {
+          "cancelTool": null,
+          "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+          "discoveryTool": null,
+          "authentication": "HUMAN_REQUIRED",
+          "allSystemScreensSupported": false
+        }
+      },
+      "policyProfile": "developer",
+      "configuredMode": "full",
+      "processSessions": 17,
+      "killSwitchActive": false,
+      "ownerTrustActive": false,
+      "safetyHoldActive": false,
+      "runtimeProvenance": {
+        "state": "verified",
+        "createdAt": "2026-10-23T01:03:29.532Z",
+        "composition": "source-overlay-with-preserved-native",
+        "sourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+        "integrityBasis": "local_install_record",
+        "nativeVerified": true,
+        "sourceVerified": true,
+        "nativeFileCount": 23,
+        "sourceFileCount": 249,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      },
+      "authorizationBasis": "owner_selected_windows_install",
+      "ownerEmergencyStopActive": false,
+      "requestId": "88ec55b9-2cab-40cb-8e25-7a6d0fec454f",
+      "requestState": "completed"
+    }
+  },
+  "live": {
+    "chat": "https://chatgpt.com/c/6adaacf6-0e00-83ea-b0b2-a7ed5fae101b",
+    "macDocumentIndependent": {
+      "ok": true,
+      "oracle": "Frozen before chat execution; no workflow completion claims used",
+      "allNineSourcesUnchanged": true,
+      "checks": {
+        "workbook": {
+          "file": "office-23b0cb4a6e8f1ce3a4a880fb255e4c49-workbook.xlsx",
+          "totals": [
+            154,
+            60
+          ],
+          "formulaIdentity": true,
+          "literalStringPreserved": true,
+          "commentFormatFreezePreserved": true
+        },
+        "word": {
+          "file": "office-af4b1d8cc62474d790a311812e06deb8-report.docx",
+          "paragraphs": [
+            "Dispatch plan",
+            "Prepared for the afternoon pickup.",
+            "Draft status: reviewed",
+            "Keep this paragraph unchanged."
+          ],
+          "otherPackagePartsUnchanged": true
+        },
+        "pdfComposition": {
+          "file": "office-8e1ded73e0acef95b7175953486ba4a3-pages.pdf",
+          "pages": [
+            {
+              "page": 1,
+              "source": "pack.pdf",
+              "sourcePage": 3,
+              "rotation": 0,
+              "exactSourceVectorPixels": true
+            },
+            {
+              "page": 2,
+              "source": "appendix.pdf",
+              "sourcePage": 1,
+              "rotation": 90,
+              "exactSourceVectorPixels": true
+            },
+            {
+              "page": 3,
+              "source": "pack.pdf",
+              "sourcePage": 1,
+              "rotation": 180,
+              "exactSourceVectorPixels": true
+            }
+          ]
+        },
+        "exports": [
+          {
+            "kind": "workbook",
+            "file": "office-23b0cb4a6e8f1ce3a4a880fb255e4c49-workbook.pdf",
+            "pages": 1,
+            "glyphsOutsidePage": 0,
+            "text": "Item Quantity Rate Total Notes\nDesk 4 38.50 154.00 Cotonou à Québec\nLamp 5 12.00 60.00 =literal"
+          },
+          {
+            "kind": "word",
+            "file": "office-af4b1d8cc62474d790a311812e06deb8-report.pdf",
+            "pages": 1,
+            "glyphsOutsidePage": 0,
+            "text": "Courier Ops / QA\nSynthetic document\nDispatch plan\nPrepared for the afternoon pickup.\nDraft status: reviewed\nKeep this paragraph unchanged.\nOwner Status\nAvery Ready"
+          }
+        ]
+      }
+    },
+    "windowsDocumentIndependent": {
+      "ok": true,
+      "oracle": "Frozen before chat execution; no workflow completion claims used",
+      "allNineSourcesUnchanged": true,
+      "checks": {
+        "workbook": {
+          "file": "office-c9eef18eb4ee450573ce0c0c7d4152e4-workbook.xlsx",
+          "totals": [
+            154,
+            60
+          ],
+          "formulaIdentity": true,
+          "literalStringPreserved": true,
+          "commentFormatFreezePreserved": true
+        },
+        "word": {
+          "file": "office-d4798b60b306674de30aeb44e099c05d-report.docx",
+          "paragraphs": [
+            "Dispatch plan",
+            "Prepared for the afternoon pickup.",
+            "Draft status: reviewed",
+            "Keep this paragraph unchanged."
+          ],
+          "otherPackagePartsUnchanged": true
+        },
+        "pdfComposition": {
+          "file": "office-5486ca2bebe064b1afa33b455e28b4bd-pages.pdf",
+          "pages": [
+            {
+              "page": 1,
+              "source": "pack.pdf",
+              "sourcePage": 3,
+              "rotation": 0,
+              "exactSourceVectorPixels": true
+            },
+            {
+              "page": 2,
+              "source": "appendix.pdf",
+              "sourcePage": 1,
+              "rotation": 90,
+              "exactSourceVectorPixels": true
+            },
+            {
+              "page": 3,
+              "source": "pack.pdf",
+              "sourcePage": 1,
+              "rotation": 180,
+              "exactSourceVectorPixels": true
+            }
+          ]
+        },
+        "exports": [
+          {
+            "kind": "workbook",
+            "file": "office-c9eef18eb4ee450573ce0c0c7d4152e4-workbook.pdf",
+            "pages": 1,
+            "glyphsOutsidePage": 0,
+            "text": "Item Quantity Rate Total Notes\nDesk 4 38.50 154.00 Cotonou à Québec\nLamp 5 12.00 60.00 =literal"
+          },
+          {
+            "kind": "word",
+            "file": "office-d4798b60b306674de30aeb44e099c05d-report.pdf",
+            "pages": 1,
+            "glyphsOutsidePage": 0,
+            "text": "Courier Ops / QA \nSynthetic document \nDispatch plan \nPrepared for the afternoon pickup. \nDraft status: reviewed \nKeep this paragraph unchanged. \nOwner Status \nAvery Ready \n "
+          }
+        ]
+      }
+    },
+    "windowsTerminal": {
+      "cwd": "C:\\Users\\Komlan\\PersonalCommands\\qa\\scope-live-c82d1c6\\terminal",
+      "pid": 17312,
+      "args": [
+        "C:\\Users\\Komlan\\PersonalCommands\\qa\\scope-live-c82d1c6\\terminal\\interactive.mjs"
+      ],
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stdout",
+          "text": "Project label: Write the owned result file? [yes/no]: Saved one owned result.",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        }
+      ],
+      "stdin": {
+        "closed": true,
+        "available": true,
+        "errorCode": null,
+        "eofRequested": true,
+        "writableEnded": true,
+        "writableFinished": true
+      },
+      "offset": 0,
+      "signal": null,
+      "status": "exited",
+      "taskId": null,
+      "endedAt": "2026-10-23T01:07:03.319Z",
+      "activity": {
+        "state": "finished",
+        "confidence": "observed_exit",
+        "lastInputAt": 1792717623294,
+        "lastOutputAt": 1792717621451,
+        "partialOutput": [],
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": 0,
+      "nextLine": 1,
+      "rendered": "[stdout] Project label: Write the owned result file? [yes/no]: Saved one owned result.",
+      "sessionId": "e1cc0b71-1358-4b1d-b68e-34f160f3728e",
+      "startedAt": "2026-10-23T01:05:45.241Z",
+      "truncated": false,
+      "executable": "node",
+      "nextOffset": 1,
+      "rootExited": true,
+      "interactive": true,
+      "moreAvailable": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 78,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 78
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "outputComplete": true,
+      "resourcePolicy": {
+        "nodeHeapLimitMb": 1024
+      },
+      "sourceTruncated": false,
+      "availableFromLine": 0,
+      "droppedBeforeOffset": false,
+      "resourceLimitExceeded": null,
+      "requestId": "ac9d4464-8ef4-4e51-a95d-aa9b7a66286d",
+      "requestState": "completed"
+    },
+    "windowsOriginalHashesUnchanged": true,
+    "originalEvidenceFilesUnchanged": 45
+  },
+  "platform": {
+    "pluginVersion": "1.0.8",
+    "appBindingPreserved": true,
+    "assetsPreserved": true,
+    "skillsByteEqual": true,
+    "cloudDeployment": "dpl_ECcedW7LhcjUzCumT3yQiYw6knQp",
+    "cloudTools": 151,
+    "deviceSchemasVerified": 145
+  },
+  "cleanup": {
+    "macLiveProcessSessions": 0,
+    "windowsRunningProcesses": 0,
+    "windowsCompletedRecordsRetained": 17,
+    "windowsDisposableUpdateTaskRemoved": true,
+    "realOwnerStopActions": 0,
+    "permissionsChanged": false,
+    "originalFixturesAndOutputsRetained": true,
+    "unrelatedWorkPreserved": true
+  },
+  "limitations": [
+    "ChatGPT owns bound tool metadata; automatic cache invalidation is not guaranteed.",
+    "An initial search response failed to render in ChatGPT; actual native cursor calls succeeded and a later visible plain-text retry passed.",
+    "Windows EPIPE listener fault is explicitly injected; actual native EOF, Unicode input, file effect and exit are independently exercised.",
+    "Old Windows worker PID changed once before this Windows update; cause not proven. Generic filesystem access to internal supervisor records was PATH_PROTECTED and was not bypassed. This is not a completed long-run recovery qualification.",
+    "No new native compilation; unchanged recorded native executables were preserved/verified.",
+    "G2, clean-machine signing/distribution, broad arbitrary Office objects/PTY and the all-fifty/100-task reliability benchmark remain open."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "classification": "DIAGNOSTIC_REPEAT_PASSED",
+  "result": {
+    "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Product-Media-20261023",
+    "pid": 16542,
+    "args": [
+      "verify-hosted-media-mac.mjs"
+    ],
+    "lines": [
+      {
+        "n": 0,
+        "kind": "stdout",
+        "text": "{\"diagnostic\":{\"result\":{\"type\":\"object\",\"value\":{\"duration\":14.8858,\"width\":1280,\"height\":800,\"readyState\":4,\"advanced\":0.527487,\"seekTime\":14.2858,\"mediaError\":null}}}}",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 1,
+        "kind": "stdout",
+        "text": "{\"at\":\"2026-10-23T19:37:13.563Z\",\"platform\":\"darwin\",\"origin\":\"https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app\",\"sourceCommit\":\"741d1b1b67b322791c5305cac0cce6ba09b3abc6\",\"bytes\":535149,\"sha256\":\"4dd10a345cbfbc10354018b3aa7289a1b12671d82d4c300a1eadddec8a5b57f0\",\"playback\":{\"duration\":14.8858,\"width\":1280,\"height\":800,\"readyState\":4,\"advanced\":0.527487,\"seekTime\":14.2858,\"mediaError\":null},\"qualification\":\"Actual Mac Chrome hosted video decode, time advancement and seek; not Safari or physical phone qualification\"}",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      }
+    ],
+    "stdin": {
+      "closed": false,
+      "available": false,
+      "errorCode": null,
+      "eofRequested": false,
+      "writableEnded": false,
+      "writableFinished": false
+    },
+    "offset": 0,
+    "signal": null,
+    "status": "exited",
+    "taskId": null,
+    "endedAt": "2026-10-23T19:37:13.746Z",
+    "activity": {
+      "state": "finished",
+      "confidence": "observed_exit",
+      "lastInputAt": null,
+      "lastOutputAt": 1792784233570,
+      "partialOutput": [],
+      "waitingForInput": "not_observed"
+    },
+    "exitCode": 0,
+    "nextLine": 2,
+    "rendered": "[stdout] {\"diagnostic\":{\"result\":{\"type\":\"object\",\"value\":{\"duration\":14.8858,\"width\":1280,\"height\":800,\"readyState\":4,\"advanced\":0.527487,\"seekTime\":14.2858,\"mediaError\":null}}}}\n[stdout] {\"at\":\"2026-10-23T19:37:13.563Z\",\"platform\":\"darwin\",\"origin\":\"https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app\",\"sourceCommit\":\"741d1b1b67b322791c5305cac0cce6ba09b3abc6\",\"bytes\":535149,\"sha256\":\"4dd10a345cbfbc10354018b3aa7289a1b12671d82d4c300a1eadddec8a5b57f0\",\"playback\":{\"duration\":14.8858,\"width\":1280,\"height\":800,\"readyState\":4,\"advanced\":0.527487,\"seekTime\":14.2858,\"mediaError\":null},\"qualification\":\"Actual Mac Chrome hosted video decode, time advancement and seek; not Safari or physical phone qualification\"}",
+    "timedOut": false,
+    "sessionId": "e6295c42-e4d7-484d-8af3-e899ab7b0f14",
+    "startedAt": "2026-10-23T19:37:11.395Z",
+    "truncated": false,
+    "durationMs": 2375,
+    "executable": "node",
+    "nextOffset": 2,
+    "rootExited": true,
+    "interactive": false,
+    "moreAvailable": false,
+    "outputCapture": {
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 0
+        },
+        "stdout": {
+          "bytes": 725,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 725
+        }
+      },
+      "available": true,
+      "maximumBytesPerStream": 8388608
+    },
+    "ownerClientId": "legacy-mcp",
+    "outputComplete": true,
+    "resourcePolicy": {
+      "nodeHeapLimitMb": 1024
+    },
+    "sourceTruncated": false,
+    "availableFromLine": 0,
+    "droppedBeforeOffset": false,
+    "resourceLimitExceeded": null,
+    "requestId": "24c74d21-8d5e-4d12-8075-22a6876689e6",
+    "requestState": "completed"
+  }
+}

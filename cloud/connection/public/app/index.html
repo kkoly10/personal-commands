@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0F2D46">
+  <meta name="description" content="One workspace for your computers. Use Personal Commands directly, or connect your AI assistant.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Workspace · Personal Commands</title>
+  <link rel="icon" href="/app/assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app/assets/icon-180.png">
+  <link rel="manifest" href="/app/manifest.webmanifest">
+  <link rel="stylesheet" href="/app/assets/theme.css">
+  <link rel="stylesheet" href="/app/styles.css">
+  <script type="module" src="/app/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="/app/" aria-label="Personal Commands home"><img src="/app/assets/logo.svg" alt="Personal Commands" class="logo-light"><img src="/app/assets/logo-dark.svg" alt="Personal Commands" class="logo-dark"></a>
+    <div class="workspace-label">PERSONAL WORKSPACE <span class="small-label">Beta</span></div>
+    <nav id="navigation"></nav>
+    <div class="sidebar-bottom"><div class="sidebar-note"><img src="/app/assets/icons/plug.svg" alt="" class="icon"><strong>Your tools. Your choice.</strong><p>Work here or in the AI assistant you already use.</p><a href="#connections">Connect an assistant <span aria-hidden="true">↗</span></a></div><a class="help-link" href="#help"><img src="/app/assets/icons/circle-help.svg" alt="" class="icon">Help & getting started</a><div class="account-line"><span class="avatar">PC</span><div><strong>Personal workspace</strong><span id="account-status">Connect your computers</span></div><button id="theme-button" class="icon-button" aria-label="Switch color theme"><img src="/app/assets/icons/moon.svg" alt="" class="icon"></button></div></div>
+  </aside>
+  <div class="app-frame">
+    <header class="topbar"><div class="topbar-left"><button id="menu-button" class="icon-button mobile-only" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><img src="/app/assets/icons/menu.svg" alt="" class="icon"></button><span class="breadcrumb">Workspace</span><span class="crumb-divider">/</span><span id="page-title">Overview</span></div><div class="topbar-actions"><span id="network-status" class="network-status"><span class="status-dot"></span> Online</span><button id="install-button" class="button button-small button-outline" hidden><img src="/app/assets/icons/download.svg" alt="" class="icon">Install app</button><button id="refresh-button" class="icon-button" aria-label="Refresh devices"><img src="/app/assets/icons/refresh-cw.svg" alt="" class="icon"></button></div></header>
+    <div id="offline-banner" class="offline-banner" role="status" hidden>You're offline. Your workspace is available to view. Reconnect before running actions; nothing will be sent automatically.</div>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <main id="main" tabindex="-1"></main>
+    <footer class="app-footer"><span>Personal Commands <span class="footer-dot">·</span> Your computer is where the work happens.</span><button id="signout-button" class="text-button" hidden>Disconnect this browser</button></footer>
+  </div>
+  <dialog id="device-dialog" aria-labelledby="device-dialog-title"><form id="add-device-form"><div class="dialog-heading"><div><span class="eyebrow">YOUR COMPUTERS</span><h2 id="device-dialog-title">Add a computer</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close"><img src="/app/assets/icons/x.svg" class="icon" alt=""></button></div><ol class="setup-progress compact"><li aria-current="step"><span>1</span>Prepare</li><li><span>2</span>Run setup</li><li><span>3</span>Verify</li></ol><label>Computer name<input name="label" required maxlength="80" placeholder="e.g. Work laptop" autocomplete="off"></label><label>Operating system<select name="platform"><option value="win32">Windows</option><option value="darwin">macOS (existing agent)</option></select></label><p id="setup-platform-note" class="muted">Download the Windows setup on the computer you are adding, then return to verify its connection.</p><button class="button" type="submit">Create setup link <img class="icon icon-white" src="/app/assets/icons/arrow-right.svg" alt=""></button><div id="invite-result" class="invite-result" role="status"></div><p class="fine-print">A setup link is used once and expires after 24 hours. Already installed? <a href="#get-started" data-close-guide>Choose an existing computer</a>.</p></form></dialog>
+  <noscript>This workspace needs JavaScript to communicate with your computers. Enable JavaScript and reload this page.</noscript>
+</body>
+</html>

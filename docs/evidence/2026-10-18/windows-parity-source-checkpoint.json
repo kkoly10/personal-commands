@@ -1,0 +1,71 @@
+{
+  "recordedAt": "2026-10-19T02:19:29.559Z",
+  "baseCommit": "013367ad304c2ed7adb913b9edf4f6de5a06a523",
+  "status": "SOURCE_CANDIDATE_NOT_FULL_NATIVE_QUALIFICATION",
+  "sourceHashes": {
+    "agent/native/windows/AcceptanceFixture.cs": "bea9db5626d24fac64a875db1180c09efe2153a0f30894eac2c25ac8979367e5",
+    "agent/native/windows/DesktopAgent.cs": "008dc51c964fc3464769482c28c749b945f4579f28bd07d53449c779d1ee7bc8",
+    "agent/native/windows/ProcessHost.cs": "93cc07e40385b2dc7491c16c70de4b6f70bfdc22349f453a50dce02c97da0357",
+    "agent/scripts/build-windows-native.ps1": "90e05b0d69f0508fc98d580dd8d2752d76d8680abb9abc74ecbb684184a04216",
+    "agent/scripts/check.mjs": "7d328b4b2e374e986cbdc54e5647ef8d17644d3d8acd8184d838c2bda3d4a55d",
+    "agent/scripts/cloud-device.mjs": "2e0da410b3e5d7b283539b485e24999d5a3dbb561d46e2c1b6b94ec3c11d5fc7",
+    "agent/scripts/install-windows-device.ps1": "3eda604084e6e54e472a91efde260df2daaaa9f9005f93a9912dcf475cf39416",
+    "agent/src/authorization/local-consent.mjs": "4dc8a488058a2f09f7a5367732b433fa251425a453285705e7938fd2b45066da",
+    "agent/src/client-registry.mjs": "e4e7d2113a7f8cc781ff5c0ce627f79b0129ca5f01d0537271afbc3cef788eb5",
+    "agent/src/platform/contracts.mjs": "1194c6e865b346569dc2d8c0345f33ba7ea29ade2c987b9c3dece6b31f4322a1",
+    "agent/src/platform/windows-profile.mjs": "fc2b87488aeca257b3eeb4f307fe4c9f4041725c0c77214a01434cdf543a6df0",
+    "agent/src/platform/windows.mjs": "df541d8abf165ed913f0d72c8f44eca062aeb18a1fcb9b9ea772992ba13631d7",
+    "agent/src/policy.mjs": "674394b1803ea2039c09080eff5426190d2d45ba5572d3b2afbdb44134f613e1",
+    "agent/src/process-manager.mjs": "09242f674a3ab98a199ab408ebb673cb391bfe5a2808e6141bdb0c9483e42941",
+    "agent/src/runtime.mjs": "2dbc643749ae4345f56f531bccf8dca2e7a2672a3d8e0b2c74a213f12bf506bd",
+    "agent/src/tasks/task-journal.mjs": "e35b7ca3c315a7f10f0ec4dd21ba5a08045ae1a5d5491f6728e5ae4409add530",
+    "agent/src/workflows/routine-store.mjs": "d8c17e66d45bd4b6f0eab72d29bf93009b6f6230ed687e2812f2d1be4c52aa04",
+    "cloud/connection/scripts/build-windows-package.ps1": "8bd1423490e832375caf69ac44e60d0d08120c3cd035bab411989bdd656ae278",
+    "agent/native/windows/CredentialFixture.cs": "c3d3042fbd37f3f88564362e986d2e5b9e9f41ffb60c8f7f75e7364c7e8bfb3e",
+    "agent/native/windows/UtilityAgent.cs": "ca7be2fa1e412dcf50930de15537b0565113e2a9585bbf4891ca200e7e5e9f2f",
+    "agent/scripts/install-windows-runtime-overlay.ps1": "8104a32c8abe151d5dfc6fe4467315041d54aceefadc7c201bab9d7c8441851e",
+    "agent/scripts/preflight-windows-native.mjs": "508d4dbf1af9e7560afdc739bae45f638a80053e8d87e4506459bc7a7bcaa534",
+    "agent/scripts/sign-windows-native.ps1": "240f10dceffa43b56da88f6650d32299065e35da1f58f9bb7a77355913dd2111",
+    "agent/src/devices/windows-cloud-runtime.mjs": "73906717c8dd2c29b758595a7feed2da73cf7348a6d0e4f248af3de5185e7823",
+    "agent/src/platform/windows-extended.mjs": "923d83e5f0b578caa6d85b66c27667f3f0dbafad0ab568485ad0568fd45dae24",
+    "agent/src/platform/windows-native-bundle.mjs": "2140885edbd664c84dc8c9d1ba0be0739604b600cfa96e54a782f02613ed3313",
+    "agent/src/state-file-platform.mjs": "3d029089e4a82f721aaa777256af25a9971f74ecfaec989846139a766e0c5f00",
+    "agent/tests/state-file-platform.test.mjs": "cb84fc8ae98fd450dd54245b9555b07fa71769e4e2397e4279b247e3abecac69",
+    "agent/tests/windows-cloud-runtime.test.mjs": "2f4bb653805a3b946c5324cca69e3f5b5d7dc4931972a1027cc3c685a38148b4",
+    "agent/tests/windows-credential.test.mjs": "647e567a77dad928b0a32597944b6c2371e6caf7345f8febda9cbb48027d6761",
+    "agent/tests/windows-native-bundle.test.mjs": "4a056f69d284042f81b12b39eb555abdff27d787e6054e5aeb793876da3a9731",
+    "agent/tests/windows-native-preflight.test.mjs": "dd2545d1de389512d7f8a50271d11f549cfbf5e8a955470bd600b538c8b4b0c7",
+    "agent/tests/windows-utilities.test.mjs": "5feb4d03f655b8b8fd41c127daba0d28b68f83003a15a456e1f0217e7a751bf7"
+  },
+  "focusedTests": {
+    "pass": 48,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "wholeWindowsSuite": "INTERRUPTED_NOT_GREEN",
+  "nativeBlock": {
+    "win32Error": 4551,
+    "codeIntegrityEvents": [
+      3033,
+      3077
+    ],
+    "signingPolicy": "0283ac0f-fff1-49ae-ada1-8a933130cad6",
+    "signingIdentityAvailable": false,
+    "bypassed": false
+  },
+  "installedBefore": {
+    "windowsCapabilities": 87,
+    "nativeBase": "a96136eca875"
+  },
+  "cloudHealthBefore": {
+    "windows": "PASS",
+    "mac": "PASS",
+    "macSource": "dfb6ae243866c557463dc23faceac3c0e2b95d40"
+  },
+  "claims": {
+    "fullWindowsParity": false,
+    "commercialCertification": false,
+    "nativeCredentialFill": false
+  }
+}

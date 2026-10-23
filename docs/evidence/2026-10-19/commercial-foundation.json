@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-027",
+  "status": "LOCAL_ARTIFACT_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+  "base": "eab0aa307ae568cc4ea0e7014c90ac618a2512b5",
+  "branch": "research/commercial-foundation-20261019",
+  "worktree": "/Users/komlankouhikocrecyolympe/Documents/PC-Commercial-Foundation-20261019",
+  "installed": false,
+  "deployed": false,
+  "productionBusinessDataChanged": false,
+  "commercialCertification": false,
+  "tests": {
+    "agent": {
+      "exit": 0,
+      "tests": 586,
+      "pass": 573,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 13
+    },
+    "cloud": {
+      "exit": 0,
+      "tests": 69,
+      "pass": 60,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9
+    },
+    "newAgentEntries": 14,
+    "newCloudEntries": 17,
+    "ownedFullPathExperimentEntries": 8
+  },
+  "nativeBuilds": {
+    "accessibility": "PASS_AD_HOC_LOCAL_ONLY",
+    "systemDialogs": "PASS_AD_HOC_LOCAL_ONLY",
+    "control": "PASS_AD_HOC_LOCAL_ONLY"
+  },
+  "sourceAndTestSha256": {
+    "agent/cli/personal-commands.mjs": "7f651d9fbdf478bfa66b2a8b7cd03a0e6e80f676750111f406bc98160054550f",
+    "agent/src/companion/connection.mjs": "d4a36daf475f68b03905ef07b80032dfdba4cd196fe1efbc3f82e00677a814ef",
+    "agent/src/companion/package.mjs": "8a5d6ae02c4cb7fb71045f49cad6613825b4cddf3118add5f74df8a731c4a92e",
+    "agent/scripts/build-companion.mjs": "a30a82a0e3cfe34f06bbe19971ae0f1d6e68ae2d20fdd743d08840c3f8950893",
+    "agent/tests/companion.test.mjs": "76be3fe2ef2b5c58551ea458975da135760e4a0fa41ebe4b71082fa971f5ee57",
+    "agent/tests/companion-package.test.mjs": "87a4832cd548640baac5257e66ca181173e0ba754e79115fbaff579404c205e3",
+    "cloud/connection/src/bound-mcp.mjs": "8679224fc84a97d18bc2d0709650a43a830dbe411611f4d4bda2d145eb2449a5",
+    "cloud/connection/src/mcp.mjs": "8917974068487408125e4513bd093f63c61df393f2c57167de6591025a54a28b",
+    "cloud/connection/api/index.mjs": "49dd1ab3dbc33bed71d19ac1cbcb9afcbebcd2dd1d751033252966ea27324a5c",
+    "cloud/connection/vercel.json": "e481a56cc0e3e30e2e93c2918aed9eb0696eb7458065a026ff8e6a56ade185e9",
+    "cloud/connection/tests/bound-mcp.test.mjs": "1ec82766e6e3aa3b53590c7e5af071a71ae99184a056badd5c72aef8b39216ad",
+    "cloud/connection/tests/companion-postgres-e2e.test.mjs": "b2524cfdb8ac9f27973a13ea4884b98a43d6b5650f336406017c166f08f6ee2f",
+    "cloud/connection/scripts/measure-interface.mjs": "2fa656e52599e6ecb1b8c80747c87362577e08f815eace63673a6c4c6cdde560"
+  },
+  "lockfilesUnchanged": {
+    "agent/package-lock.json": true,
+    "cloud/connection/package-lock.json": true
+  },
+  "interfaceMeasurement": {
+    "fixture": "source MCP metadata; not deployed/client/model acceptance",
+    "surfaces": {
+      "legacy": {
+        "tools": 128,
+        "toolDefinitionJsonBytes": 82223
+      },
+      "hub": {
+        "tools": 6,
+        "toolDefinitionJsonBytes": 4589
+      },
+      "native": {
+        "tools": 123,
+        "toolDefinitionJsonBytes": 74054
+      },
+      "specialist": {
+        "tools": 5,
+        "toolDefinitionJsonBytes": 3169
+      }
+    },
+    "callArguments": {
+      "wrappedJsonBytes": 113,
+      "nativeJsonBytes": 29
+    },
+    "nativeConnectionSetup": "Select/bind once per connection; each operation uses native tool arguments. Optional stable retry UUID is transport metadata."
+  },
+  "cleanup": [
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-0glmW5",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-5eZxPF",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-APlR0n",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-D6MSIE",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-EsZWtd",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-FQ427h",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-FYzouY",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-SnUrvS",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-ubIjiu",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-uylsB6",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-companion-e2e-c407mx",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-companion-e2e-m2XTom",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-companion-package-I3KwHH",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-companion-package-OalyVo",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-companion-package-ppuUD3",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-poll-5deRHj",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-poll-N8TvWl",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-commercial-reopen-49rz76gr",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-RqNTPH",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-commercial-reopen-84qk2no4",
+      "absent": true
+    },
+    {
+      "path": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-ImpdRr",
+      "absent": true
+    }
+  ],
+  "preservation": {
+    "operationalPrior": {
+      "head": "eab0aa307ae568cc4ea0e7014c90ac618a2512b5",
+      "status": ""
+    },
+    "researchOffice": {
+      "head": "9cb27c65fbee79b90d384b6c1e13b4f802befa18",
+      "status": ""
+    },
+    "main": {
+      "head": "43a8d430b20c99d565d9c9d77d4f513918f5934a",
+      "status": ""
+    }
+  },
+  "installedObservation": {
+    "via": "actual bound Personal Commands system.health",
+    "timestamp": "2026-10-19T17:11:00.667Z",
+    "sourceCommit": "1b2e906ebdbec3761d1dacebd904223792210472",
+    "processId": 63070,
+    "mode": "full",
+    "stopActive": false,
+    "safetyHold": false,
+    "requestId": "8965de44-f4d6-4a02-8aa8-70adf0e3cb94"
+  },
+  "redEvidence": {
+    "adversarial-round-two-red.log": "d6e6bee4569028be660fa6f8648fbfacab359d59f70eb8f404eb8da742d668f2",
+    "full-agent-path-alias-red-summary.json": "603738598162e1651620f80ef4abca044ad881f6a57e979dc7ac7ed971adcdd0",
+    "catalog-receipt-red.log": "2238240ecbc2483dc527db7a11267a61881cf0b1a9e814f7a6ba2ccff24a911f",
+    "artifact-observer-python-version-red.log": "4debab7a5f6932a825069a51b85eece097159e91c7ba1973baf8fe2f2bb64682",
+    "package-vendor-tests-red.log": "b26a71aa07178d6e3cb5604e7ba5943eed10c8fa624e4054ecf6d451e7e0251a",
+    "bound-original-red.log": "638661f294c6a9f08af86aaf4d0d0eeb0f42351df98c6f822cccc15e4529ec5f",
+    "companion-original-red.log": "acbc75319ccb87f916145bb25bc3270223ead6828bb9ca0f62fdf3a3f85b727e",
+    "client-config-red.log": "631e584df33e8df632765730d100051a5fa47e42c61a978408843e6b013caea3",
+    "full-agent-path-alias-red.tap": "188b78e97e5da735a24b2e2849a09ccd21a0740ce18d89fa864b44a21a91fe70",
+    "reopened-runtime-path-alias-red.log": "e41ef37387d862d98901cd83f010db92859b6a3e30c853f119d71456a70516ca"
+  },
+  "rawEvidenceDirectory": "/Users/komlankouhikocrecyolympe/Documents/PC-Commercial-Evidence-20261019",
+  "unqualified": [
+    "Public account pairing/OAuth and multi-user ownership",
+    "Signed/notarized installer and publisher-authenticated automatic updates",
+    "First-party native controls in new consumer package",
+    "Unified local/cloud companion transport lifecycle",
+    "Hosted scale/independent database and physical sleep/network/new-machine/Windows acceptance",
+    "Commercial security qualification and original personal reliability gates"
+  ],
+  "codeCommit": "bbafc227f17908068b7f042844541b9e8729df17",
+  "artifact": {
+    "sourceCommit": "bbafc227f17908068b7f042844541b9e8729df17",
+    "archive": "/Users/komlankouhikocrecyolympe/Documents/PC-Commercial-Evidence-20261019/PersonalCommands-darwin-arm64-development-bbafc22.tar.gz",
+    "archiveBytes": 42355086,
+    "archiveSha256": "ac2a2c847684ecfaef55bd202852e0aea1b2bbcbf839775602b76e326b9ac05a",
+    "treeDigest": "0b6b75d4e6f272a5e1b0d3f3bf858f69dd0c761f87878c7f8645e94314b03e38",
+    "sourceDirty": false,
+    "manifestRegularFilesVerified": 1498,
+    "independentGitSourceFilesVerified": 99,
+    "archiveSourceInventoryMatches": true,
+    "bundledNodeAndLicenseMatch": true,
+    "nativeHelpersMatch": true,
+    "reopenedWithNoRecipientNodeOnPath": true,
+    "doctor": {
+      "package": {
+        "sourceCommit": "bbafc227f17908068b7f042844541b9e8729df17",
+        "treeDigest": "0b6b75d4e6f272a5e1b0d3f3bf858f69dd0c761f87878c7f8645e94314b03e38",
+        "createdAt": "2026-10-19T17:21:25.124Z",
+        "fileCount": 1498,
+        "distribution": "development",
+        "publisherAuthenticated": false,
+        "sourceDirty": false,
+        "platform": "darwin",
+        "arch": "arm64",
+        "nodeVersion": "v24.19.0"
+      },
+      "connection": {
+        "configured": false,
+        "pairing": "not_attempted",
+        "reachability": "not_probed",
+        "cachedObservation": null,
+        "observationAgeMs": null,
+        "observationStale": true,
+        "workerProcessAlive": false,
+        "processIdentityVerified": false
+      },
+      "osPermissions": "not_probed",
+      "runtimeHealth": "not_probed",
+      "packageInstallsBackgroundService": false,
+      "existingBackgroundService": "not_probed"
+    },
+    "actualPackageTaskReplay": {
+      "taskCompleted": true,
+      "restarted": true,
+      "idempotentReplay": true,
+      "status": "completed",
+      "ownedState": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-ImpdRr",
+      "transport": "owned announce stub; no remote request",
+      "effects": "actual package AgentRuntime filesystem and task journal"
+    },
+    "independentlyReadFileSha256": "9ee7a90afc6d510bb9c2b2a7b20abda9d7f333e6721d0a2d2ad77dee1a967c92",
+    "effectCount": 1,
+    "transportQualification": "Actual extracted package runtime with owned announce stub; separate HTTPS/PostgreSQL complete path passed in cloud suite",
+    "temporaryExtractRoot": "/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-commercial-reopen-84qk2no4",
+    "temporaryExtractAbsent": true
+  },
+  "finalChecks": [
+    {
+      "check": "syntax-native-deps",
+      "exit": 0,
+      "output": "check ok: 276 JavaScript modules; dependencies exactly pinned\n"
+    },
+    {
+      "check": "roadmap",
+      "exit": 0,
+      "output": "{\n  \"ok\": true,\n  \"errors\": [],\n  \"counts\": {\n    \"workstreams\": 61,\n    \"gates\": 8,\n    \"sourceDocuments\": 16,\n    \"preservedFragments\": 1169,\n    \"findings\": 19,\n    \"linksChecked\": 87,\n    \"ownerSourceFiles\": 107,\n    \"mcpTools\": 130,\n    \"workflowTemplates\": 2\n  },\n  \"notes\": [\n    \"Documentary integrity only; does not mark open product defects fixed or validate installed capability.\",\n    \"Traceability is source-fragment-to-workstream grouping; it preserves intent but is not an implementation proof.\"\n  ]\n}\n"
+    },
+    {
+      "check": "cloud-measure-syntax",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "check": "diff-whitespace",
+      "exit": 0,
+      "output": ""
+    }
+  ],
+  "consumerInstallAccepted": false,
+  "publicPluginPublished": false,
+  "observerExtractPrefixRemaining": 0,
+  "independentOracle": {
+    "file": "~/Documents/PC-Commercial-Evidence-20261019/frozen-artifact-oracle.json",
+    "sha256": "dd559763814e907fd38ab5c2102583a9e35b31bf8c26b5a05f04dd5de91d940c",
+    "origin": "Git-selected immutable code SHA and supplied runtime inputs, frozen before the final fresh-nonce artifact run",
+    "packageClaimsNotUsedAsExpectedSource": true
+  },
+  "installedFinalObservation": {
+    "ok": true,
+    "sourceCommit": "1b2e906ebdbec3761d1dacebd904223792210472",
+    "processId": 63070,
+    "mode": "full",
+    "killSwitchActive": false,
+    "safetyHoldActive": false,
+    "timestamp": "2026-10-19T17:29:14.822Z",
+    "requestId": "9464d977-ac9b-4604-ae41-376566c73d95"
+  }
+}

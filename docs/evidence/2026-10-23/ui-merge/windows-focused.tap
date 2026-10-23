@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: read-only local GET returns bounded API response without cookies
+ok 1 - read-only local GET returns bounded API response without cookies
+  ---
+  duration_ms: 57.8942
+  type: 'test'
+  ...
+# Subtest: local HTTP probe refuses nonlocal targets and URL credentials
+ok 2 - local HTTP probe refuses nonlocal targets and URL credentials
+  ---
+  duration_ms: 1.1387
+  type: 'test'
+  ...
+# Subtest: local HTTP redirect is not followed and oversized reply fails closed
+ok 3 - local HTTP redirect is not followed and oversized reply fails closed
+  ---
+  duration_ms: 16.8906
+  type: 'test'
+  ...
+# Subtest: long-running managed server does not block independent localhost read-only probe
+ok 4 - long-running managed server does not block independent localhost read-only probe
+  ---
+  duration_ms: 260.0528
+  type: 'test'
+  ...
+# Subtest: Windows Google Chrome: native tab navigation, stable targets and recovery
+ok 5 - Windows Google Chrome: native tab navigation, stable targets and recovery
+  ---
+  duration_ms: 11474.5022
+  type: 'test'
+  ...
+# Subtest: Windows Microsoft Edge: native tab navigation, stable targets and recovery
+ok 6 - Windows Microsoft Edge: native tab navigation, stable targets and recovery
+  ---
+  duration_ms: 12097.2124
+  type: 'test'
+  ...
+# Subtest: Windows generic credential reaches only the focused fixture password field without entering results or clipboard
+ok 7 - Windows generic credential reaches only the focused fixture password field without entering results or clipboard
+  ---
+  duration_ms: 7624.844
+  type: 'test'
+  ...
+# Subtest: Windows recovery accepts inventory executable identities without changing exact PID or requested action
+ok 8 - Windows recovery accepts inventory executable identities without changing exact PID or requested action
+  ---
+  duration_ms: 1.9571
+  type: 'test'
+  ...
+# Subtest: Windows native recovery terminates the exact owned executable-name target and spares another process
+ok 9 - Windows native recovery terminates the exact owned executable-name target and spares another process
+  ---
+  duration_ms: 456.1006
+  type: 'test'
+  ...
+# Subtest: native snapshot retains controls after optional geometry failure, excludes passwords, and rejects changed targets
+ok 10 - native snapshot retains controls after optional geometry failure, excludes passwords, and rejects changed targets
+  ---
+  duration_ms: 6182.3308
+  type: 'test'
+  ...
+# Subtest: Windows ZIP transactions preserve Unicode/hidden/empty entries and never overwrite destinations
+ok 11 - Windows ZIP transactions preserve Unicode/hidden/empty entries and never overwrite destinations
+  ---
+  duration_ms: 1094.7205
+  type: 'test'
+  ...
+# Subtest: Windows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing
+ok 12 - Windows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing
+  ---
+  duration_ms: 2795.288
+  type: 'test'
+  ...
+# Subtest: Windows native stdin preserves Unicode and volume no-op preserves mute state
+ok 13 - Windows native stdin preserves Unicode and volume no-op preserves mute state
+  ---
+  duration_ms: 1174.2937
+  type: 'test'
+  ...
+# Subtest: Visible Windows terminal returns the real exit code and independently observed Unicode file effect
+ok 14 - Visible Windows terminal returns the real exit code and independently observed Unicode file effect
+  ---
+  duration_ms: 900.9625
+  type: 'test'
+  ...
+# Subtest: Windows package operations reject non-Windows managers and ambiguous/injected IDs
+ok 15 - Windows package operations reject non-Windows managers and ambiguous/injected IDs
+  ---
+  duration_ms: 5.7835
+  type: 'test'
+  ...
+# Subtest: Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID
+ok 16 - Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID
+  ---
+  duration_ms: 7164.1406
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58248.121

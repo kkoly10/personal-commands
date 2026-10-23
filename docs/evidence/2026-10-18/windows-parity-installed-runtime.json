@@ -1,0 +1,120 @@
+{
+  "recordedAt": "2026-10-19T02:32:11.123Z",
+  "status": "INSTALLED_RUNTIME_SLICE_VERIFIED_FULL_PARITY_OPEN",
+  "installed": {
+    "nativeSha256": {
+      "ProcessHost.exe": "B3CCE86503804F49ABBD13124BA603E6820BABD28B69886BB4018A69F86CB85E",
+      "DesktopAgent.exe": "78DC41002009A6201B23669C449E86EA4C76631C8BC5E6467AFABA7023F2DA08"
+    },
+    "observedAt": "2026-10-19T02:29:09.0766480Z",
+    "installRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\3ddbaac5ea32-runtime-20261019022033\\agent",
+    "taskState": "Running",
+    "sourceCommit": "3ddbaac5ea3270aeaa142655ef853da4af8b786f",
+    "extendedNativeQualified": false,
+    "processId": 18312,
+    "nativePreserved": true
+  },
+  "devices": [
+    {
+      "id": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "platform": "win32",
+      "status": "online",
+      "toolCount": 94
+    },
+    {
+      "id": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "platform": "darwin",
+      "status": "online",
+      "toolCount": 122
+    }
+  ],
+  "acceptance": {
+    "automaticWorkerRecovery": true,
+    "taskReplayAfterRestart": true,
+    "routineOwnerAfterRestart": true,
+    "routineDuplicateOccurrenceSuppressed": true,
+    "downloadSha256IndependentlyVerified": true,
+    "routineCleanupConfirmed": true,
+    "localHttpProbe": true,
+    "system.eject_volumeNegative": true,
+    "app.updateNegative": true,
+    "taskStatus": "completed",
+    "workerPidBefore": 17192,
+    "workerPidAfter": 18312,
+    "downloadSha256": "9a304722135273cacb259ac104925f27b750f184efa5b2d4a1908c5959c07140",
+    "winGet": {
+      "exitCode": 0,
+      "success": true,
+      "timedOut": false
+    },
+    "windowsUpdate": {
+      "resultCode": 2,
+      "updateCount": 6
+    },
+    "updatesInstalled": false,
+    "systemRebootRequested": false
+  },
+  "sourceTestBatches": [
+    {
+      "tests": 48,
+      "pass": 48,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    {
+      "tests": 60,
+      "pass": 54,
+      "fail": 0,
+      "skipped": 6,
+      "cancelled": 0,
+      "skips": [
+        "Mac Mail sender validation",
+        "Mac Mail draft attachments",
+        "POSIX registry mode",
+        "POSIX routine mode",
+        "Unprivileged Windows registry file symlink fixture",
+        "Unprivileged Windows routine file symlink fixture"
+      ]
+    },
+    {
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    }
+  ],
+  "nativeExtendedQualified": false,
+  "fullParity": false,
+  "commercialCertification": false,
+  "ci": {
+    "status": "NOT_STARTED",
+    "reason": "GitHub reports recent account payment failures or spending limit; no job steps ran"
+  },
+  "chatBindings": {
+    "status": "UNREFRESHED_MAC_ONLY",
+    "reason": "Available IAB is signed out of ChatGPT; refresh authorized but not completed"
+  },
+  "publicWindowsInstaller": "a96136e_UNCHANGED",
+  "cleanup": {
+    "acceptanceRoutineRemoved": true,
+    "fixtureDirectoryRetained": "C:\\Users\\Komlan\\PersonalCommands\\acceptance\\windows-runtime-199783ab-9de7-46fe-8c7b-02a5fd61b055",
+    "noRealMailMessageOrCall": true
+  },
+  "finalCloudHealth": {
+    "observedAt": "2026-10-19T02:34:40.055Z",
+    "ok": true,
+    "mode": "full",
+    "processId": 18312,
+    "receiptState": "completed",
+    "requestId": "22846adf-dce0-4bb4-8f91-81e7e17e05cf",
+    "precedingReadOnlyCheck": {
+      "ok": false,
+      "errorCode": 23,
+      "reconciled": false
+    },
+    "retryWasReadOnly": true,
+    "noContinuousAvailabilityClaim": true
+  }
+}

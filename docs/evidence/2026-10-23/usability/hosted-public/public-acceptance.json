@@ -1,0 +1,90 @@
+{
+  "at": "2026-10-23T19:31:36.982Z",
+  "origin": "https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app",
+  "checks": [
+    {
+      "name": "explicit public promise, actual images and desktop layout",
+      "passed": true
+    },
+    {
+      "name": "actual MP4 and caption delivery, byte ranges and Mac-to-browser hash",
+      "passed": true
+    },
+    {
+      "name": "real Chromium MP4 decode, time advancement and seek near the end",
+      "passed": true
+    },
+    {
+      "name": "390 x 844 public page, actual video playback and no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "actual public Get started link opens the existing-workspace guide",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-public-desktop.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "272b6c8870928dd80f14327d0c4783e30e11d94e1e5f0fadbc29f29081a5ed66"
+    },
+    {
+      "file": "02-public-video-playing.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "c9e620aa1187e7ce2288d5d8fb9401046fbfd184be60e9647ad274370d8a7ca0"
+    },
+    {
+      "file": "03-public-video-seek.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "0d3e0489ed6e461b0dc4ad159f3a54a0b601a0dea325701d22f9bfca9a243e98"
+    },
+    {
+      "file": "04-public-mobile.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "a750ee2bf5e15470af8b27ff8b9efefcf7f47134db9c84d790a30ad0bed838ef"
+    },
+    {
+      "file": "05-public-mobile-showcase.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "18351ae856f482bb80ae3352f9ee9b7b61ace737efff51e234e46a3be10a3744"
+    },
+    {
+      "file": "06-public-to-guide.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "26530db7926b6e88496d9f2a7b4498dc5022a4fbb799e2e91c3572adc3ae5a88"
+    }
+  ],
+  "cleanup": {
+    "ownedBrowserClosed": true,
+    "testProfileRemoved": true
+  },
+  "limits": [
+    "Chromium desktop/mobile viewport tests; not physical iPhone or Safari qualification."
+  ],
+  "playerSettings": {
+    "autoplay": false,
+    "controls": true,
+    "playsInline": true,
+    "preload": "none",
+    "caption": "https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app/media/files-walkthrough.vtt",
+    "transcript": true
+  },
+  "media": {
+    "bytes": 535149,
+    "sha256": "4dd10a345cbfbc10354018b3aa7289a1b12671d82d4c300a1eadddec8a5b57f0",
+    "rangeStatus": 206
+  },
+  "playback": {
+    "duration": 14.8858,
+    "width": 1280,
+    "height": 800,
+    "readyState": 4
+  }
+}

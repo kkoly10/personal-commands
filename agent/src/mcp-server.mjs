@@ -2,6 +2,8 @@ import { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { assertAiAccess } from './policy.mjs';
 import {publicOutput} from './output-boundary.mjs';
+import {registerDeviceTools} from './devices/mcp.mjs';
+import {taskSchema} from './tasks/task-schema.mjs';
 
 export function resultContent(toolName, result) {
   result=publicOutput(result);
@@ -65,14 +67,13 @@ export function buildMcpServer(runtime,{client=runtime}={}) {
     async () => {
       try {
         await client.call('system.health',{});await runtime.assertAiMetadataAccess();
-        return { content: [{ type: 'text', text: JSON.stringify({ tools: runtime.listTools() }, null, 2) }] };
+        return { content: [{ type: 'text', text: JSON.stringify({ tools: await runtime.describeTools() }, null, 2) }] };
       } catch (error) {
         return { isError: true, content: [{type:'text',text:JSON.stringify({error:{code:error.code,message:error.message}})}] };
       }
     }
   );
 
-  const taskSchema=z.strictObject({operationId:z.string().min(8).max(128),steps:z.array(z.strictObject({tool:z.string(),args:z.record(z.string(),z.unknown())})).min(1).max(100)});
   const idSchema=z.strictObject({operationId:z.string().min(8).max(128)});
   const wrap=fn=>async(args)=>{try{return {content:resultContent('task',await fn(args))};}catch(error){return {isError:true,content:resultContent('task',{error:{code:error.code??'EXECUTION_ERROR',message:error.message}})};}};
   const reads={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
@@ -92,5 +93,6 @@ export function buildMcpServer(runtime,{client=runtime}={}) {
   server.registerTool('routine.set_enabled',{description:'Pause or enable this client’s saved routine. Uncertain previous effects require reconciliation before enabling.',inputSchema:z.strictObject({id:z.string().regex(/^[a-f0-9]{64}$/),enabled:z.boolean()}),annotations:writes},wrap(args=>client.routine('set_enabled',args)));
   server.registerTool('routine.remove',{description:'Remove this client’s saved routine from future scheduling while retaining occurrence receipts.',inputSchema:routineId,annotations:writes},wrap(args=>client.routine('remove',args)));
   server.registerTool('routine.emit',{description:'Emit a named authenticated event for this client’s matching saved routines. Stable operation IDs prevent duplicate event delivery.',inputSchema:z.strictObject({name:z.string().min(1).max(80),operationId:z.string().min(8).max(128)}),annotations:writes},wrap(args=>client.routine('emit',args)));
+  registerDeviceTools(server,runtime,client,resultContent);
   return server;
 }

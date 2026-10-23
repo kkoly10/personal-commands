@@ -24,6 +24,7 @@ export function createGitTools(config, processManager) {
   async function ensureRepo(dir) {
     const probe = await processManager.exec({ executable: 'git', args: ['rev-parse', '--show-toplevel'], cwd: dir, timeoutMs: 30000 });
     if (probe.exitCode !== 0) throw new AgentError(probe.rendered || 'Not a git repository.', 'GIT_ERROR');
+    if(probe.truncated||probe.timedOut||probe.signal)throw new AgentError('Git repository identity was not observed completely.','GIT_STAGING_PREFLIGHT_UNAVAILABLE');
     const top = probe.rendered.replace(/^\[stdout\] /gm, '').trim().split(/\r?\n/).pop();
     const repoRoot = await assertAllowedPath(top, config, { mustExist: true });
     return repoRoot;
@@ -33,7 +34,7 @@ export function createGitTools(config, processManager) {
     await ensureRepo(dir);
     const result = await processManager.exec({ executable: 'git', args: gitArgs, cwd: dir, timeoutMs });
     if (result.exitCode !== 0) throw new AgentError(result.rendered || `git exited ${result.exitCode}`, 'GIT_ERROR', { exitCode: result.exitCode });
-    return { cwd: dir, output: result.rendered, exitCode: result.exitCode };
+    return {cwd:dir,output:result.rendered,exitCode:result.exitCode,sessionId:result.sessionId,truncated:result.truncated===true,outputComplete:result.outputComplete!==false,nextOffset:result.nextOffset};
   }
   async function refuseSensitiveFiles(args,{staged=false}={}) {
     const requestedDir=await cwd(args),repoRoot=await ensureRepo(requestedDir);
@@ -41,12 +42,16 @@ export function createGitTools(config, processManager) {
     const patterns=Array.isArray(args.paths)&&args.paths.length?args.paths:['.'];
     const gitArgs=staged?['diff','--cached','--name-only','--diff-filter=ACMRT','-z']:
       ['ls-files','--modified','--others','--deleted','--exclude-standard','-z','--',...patterns];
-    const result=await processManager.exec({executable:'git',args:gitArgs,cwd:dir,timeoutMs:30000});
-    const names=parseGitNulNames(result);
+    // Path inventory is machine data, not a human line transcript. Read the
+    // bounded raw NUL stream so a normal repository is not cut at 16 KiB.
+    let names;
+    try{const {stdout}=await execFileAsync('git',gitArgs,{cwd:dir,encoding:'buffer',timeout:30000,maxBuffer:8*1024*1024});const text=new TextDecoder('utf-8',{fatal:true}).decode(stdout);if(text&&!text.endsWith('\0'))throw Error('incomplete');names=text.split('\0').filter(Boolean);}
+    catch{throw new AgentError('Cannot inspect the complete selected Git path inventory; narrow the selected paths.','GIT_STAGING_PREFLIGHT_UNAVAILABLE');}
     if(staged&&names.some(isSensitiveGitPath))
       throw new AgentError('Refusing to stage or commit a credential-like file. Remove it from the selected paths and audit Git status.','GIT_SENSITIVE_PATH_DENIED');
     const budget={bytes:0};
     for(const name of names){
+      await assertAllowedPath(path.resolve(dir,name),config,{mustExist:false});
       if(staged){
         // Read the index blob, never the possibly sanitized working copy.
         // Keep raw bytes out of managed process transcripts and public errors.

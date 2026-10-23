@@ -102,7 +102,7 @@ test('forged or malformed UI records do not establish a human stop',async()=>{
   });
 });
 
-test('symlinks, unexpectedly large markers and unreadable states fail closed',async()=>{
+test('symlinks are abnormal markers on POSIX',{skip:process.platform==='win32'},async()=>{
   await isolated(async config=>{
     await fs.symlink('missing-marker',config.killSwitchFile);
     let state=await killSwitchStatus(config);
@@ -111,7 +111,12 @@ test('symlinks, unexpectedly large markers and unreadable states fail closed',as
     assert.equal(state.safetyHoldActive,true);
     assert.equal(state.markerType,'symlink');
     await fs.unlink(config.killSwitchFile);
-    state=await stateWith(config,'x'.repeat(2049));
+  });
+});
+
+test('unexpectedly large markers and unreadable states fail closed',async()=>{
+  await isolated(async config=>{
+    let state=await stateWith(config,'x'.repeat(2049));
     assert.equal(state.safetyHoldActive,true);
     const parent=path.join(config.__root,'ordinary-file');
     await fs.writeFile(parent,'not a directory');
@@ -120,6 +125,17 @@ test('symlinks, unexpectedly large markers and unreadable states fail closed',as
     assert.equal(state.reason,'MARKER_STATE_UNREADABLE');
     assert.equal(state.errorCode,'ENOTDIR');
   });
+});
+
+test('missing marker parents are normal but a file obstructing an ancestor is abnormal',async()=>{
+ await isolated(async config=>{
+  const missing=path.join(config.__root,'not-created','nested','KILL_SWITCH');
+  assert.equal((await killSwitchStatus({...config,killSwitchFile:missing})).active,false);
+  await assert.rejects(fs.stat(path.dirname(missing)),{code:'ENOENT'});
+  const blocker=path.join(config.__root,'file-parent');await fs.writeFile(blocker,'owned obstruction');
+  const result=await killSwitchStatus({...config,killSwitchFile:path.join(blocker,'missing','KILL_SWITCH')});
+  assert.equal(result.active,true);assert.equal(result.ownerEmergencyStopActive,false);assert.equal(result.reason,'MARKER_STATE_UNREADABLE');
+ });
 });
 
 test('automated live-validation and legacy CLI scripts cannot toggle owner marker',async()=>{

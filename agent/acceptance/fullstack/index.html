@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC Fullstack Acceptance</title>
+<style>body{font:18px system-ui;margin:24px;max-width:760px;background:#f3f7fc;color:#14243b}input,button{font:inherit;padding:10px;margin:6px 4px 6px 0}input{max-width:90%}li{padding:8px}#status{min-height:2em}fieldset{margin-top:20px}</style>
+<h1 id="heading">Personal Commands acceptance</h1>
+<form><label>Item title <input id="title" aria-label="Item title" maxlength="120"></label><button>Save item</button></form>
+<p id="status" role="status"></p><ul id="items"></ul>
+<fieldset><legend>Window targeting fixture</legend>
+<button id="small">Open small window</button><button id="large">Open large window</button>
+<button id="duplicateA" aria-label="Duplicate">Duplicate</button><button id="duplicateB" aria-label="Duplicate">Duplicate</button>
+<button id="dialog">Open small dialog</button></fieldset>
+<script>
+const view=new URLSearchParams(location.search).get('view')||'main';
+document.title='PC Fullstack '+view;heading.textContent='Personal Commands — '+view;
+async function refresh(){const response=await fetch('/api/items');if(!response.ok)throw Error('Read failed');const data=await response.json();items.replaceChildren(...data.items.map(item=>{const li=document.createElement('li');li.textContent=item.title;return li;}));}
+async function save(value){try{const response=await fetch('/api/items',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({title:value})});const data=await response.json();statusText.textContent=response.ok?'Saved '+data.item.title:data.error;await refresh();}catch{statusText.textContent='Could not reach the API';}}
+const statusText=document.getElementById('status');
+document.querySelector('form').onsubmit=e=>{e.preventDefault();save(document.getElementById('title').value);};
+small.onclick=()=>window.open('/?view=small','pc-acceptance-small','popup,width=460,height=420');
+large.onclick=()=>window.open('/?view=large','pc-acceptance-large','popup,width=1120,height=760');
+duplicateA.onclick=()=>save(view+' duplicate A');duplicateB.onclick=()=>save(view+' duplicate B');
+dialog.onclick=()=>{const box=document.createElement('dialog');box.innerHTML='<form method="dialog"><p>Owned acceptance dialog</p><button>Cancel fixture</button></form>';box.addEventListener('close',()=>{statusText.textContent='Fixture dialog closed';box.remove();});document.body.append(box);box.showModal();};
+refresh().catch(()=>statusText.textContent='Could not reach the API');
+</script></html>

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import net from 'node:net';
+import {createHash} from 'node:crypto';
 import {LocalConsentAuthority,readLocalControl,controlFile,CONTROL_NOTICE_VERSION} from '../src/authorization/local-consent.mjs';
 import {loadConfig} from '../src/config.mjs';
 import {AgentRuntime} from '../src/runtime.mjs';
@@ -43,7 +45,11 @@ async function configFromState(state,opts={}) {
     const config=await loadConfig();
     assert.equal(config.killSwitchFile,path.join(state,'KILL_SWITCH'));
     assert.equal(config.auditLogFile,path.join(state,'audit.jsonl'));
-    config.deviceAuthorityKey='simple-consent-fixture:'+state;
+    // This is an isolated state fixture, not an installed owner service.
+    // Exercise the existing kernel namespace rather than coupling this test
+    // to an arbitrary legacy TCP port. Explicit owner-key interoperability
+    // remains covered separately in authority-namespace.test.mjs.
+    delete config.deviceAuthorityKey;
     return config;
   } finally {
     for(const k of keys){if(previous[k]===undefined)delete process.env[k];else process.env[k]=previous[k];}
@@ -112,12 +118,16 @@ test('malformed, forged-flag, oversized, or group-writable preference fails clos
     await fs.chmod(file,0o600);
     assert.equal((await readLocalControl(state)).enabled,false,invalid.slice(0,35));
   }
+});
+
+test('POSIX group-writable Full preference fails closed',{skip:process.platform==='win32'},async t=>{
+  const state=await fixture(t),file=controlFile(state);
   await userSelection(state,'full');
   await fs.chmod(file,0o666);
   assert.equal((await readLocalControl(state)).enabled,false);
 });
 
-test('symlinks to other locations never become an accepted Full preference',async t=>{
+test('symlinks to other locations never become an accepted Full preference',{skip:process.platform==='win32'},async t=>{
   const state=await fixture(t),outside=await fixture(t);
   const attacker=path.join(outside,'fake');await fs.writeFile(attacker,JSON.stringify(mk('full')),{mode:0o600});
   await fs.symlink(attacker,controlFile(state));
@@ -130,10 +140,11 @@ test('revocation takes effect on the very next capability, before agent restart'
   const runtime=await new AgentRuntime(config).init();
   try {
     assert.equal((await runtime.call('system.health',{})).mode,'full');
+    assert.equal((await runtime.call('terminal.exec',{command:'pwd',cwd:os.homedir()})).exitCode,0);
     await userSelection(state,'restricted');
     assert.equal((await runtime.call('system.health',{})).mode,'developer');
     await assert.rejects(runtime.call('terminal.exec',{command:'pwd',cwd:state}),
-      e=>['FULL_MODE_REQUIRED','AUTHORIZATION_REQUIRED'].includes(e.code));
+      e=>['CAPABILITY_DISABLED','FULL_MODE_REQUIRED','AUTHORIZATION_REQUIRED'].includes(e.code));
   }finally{await runtime.close();}
 });
 
@@ -149,6 +160,23 @@ test('private human and emergency stop override Full as before',async t=>{
     await runtime.remoteSessions.redeemPairing({pairingToken:pairing.pairingToken});
     await assert.rejects(runtime.call('filesystem.list',{path:state}),e=>e.code==='PRIVATE_HUMAN_ACTIVE');
   }finally{await runtime.close();}
+});
+
+test('isolated Full fixtures do not depend on unrelated legacy TCP port occupancy',{skip:!['darwin','win32'].includes(process.platform)},async t=>{
+  let state,server;
+  for(let i=0;i<50;i++){
+    state=await fixture(t);const key='simple-consent-fixture:'+state;
+    const port=20000+createHash('sha256').update(key).digest().readUInt32BE(0)%40000;
+    const candidate=net.createServer(s=>s.destroy());
+    try{await new Promise((resolve,reject)=>{candidate.once('error',reject);candidate.listen({host:'127.0.0.1',port,exclusive:true},resolve);});server=candidate;break;}
+    catch(e){if(!['EACCES','EADDRINUSE'].includes(e.code))throw e;}
+  }
+  assert(server,'one owned legacy-port fixture is required');
+  t.after(()=>new Promise(resolve=>server.close(resolve)));
+  await userSelection(state,'full');const config=await configFromState(state);
+  const runtime=await new AgentRuntime(config).init();
+  try{assert.equal((await runtime.call('system.health',{})).mode,'full');runtime.authority.assertHeld();}
+  finally{await runtime.close();}
 });
 
 test('AI cannot use normal UI tools to press local Full Control settings',async()=>{

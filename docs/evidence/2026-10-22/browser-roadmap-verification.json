@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-22T21:48:29.617Z",
+  "command": [
+    "node",
+    "agent/scripts/check-roadmap.mjs"
+  ],
+  "exitCode": 0,
+  "result": {
+    "ok": true,
+    "errors": [],
+    "counts": {
+      "workstreams": 61,
+      "gates": 8,
+      "sourceDocuments": 16,
+      "preservedFragments": 1169,
+      "findings": 19,
+      "linksChecked": 93,
+      "ownerSourceFiles": 107,
+      "mcpTools": 142,
+      "workflowTemplates": 2
+    },
+    "notes": [
+      "Documentary integrity only; does not mark open product defects fixed or validate installed capability.",
+      "Traceability is source-fragment-to-workstream grouping; it preserves intent but is not an implementation proof."
+    ]
+  }
+}

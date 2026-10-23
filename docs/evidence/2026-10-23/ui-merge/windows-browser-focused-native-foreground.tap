@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Windows Google Chrome: native tab navigation, stable targets and recovery
+ok 1 - Windows Google Chrome: native tab navigation, stable targets and recovery
+  ---
+  duration_ms: 12438.2025
+  type: 'test'
+  ...
+# Subtest: Windows Microsoft Edge: native tab navigation, stable targets and recovery
+not ok 2 - Windows Microsoft Edge: native tab navigation, stable targets and recovery
+  ---
+  duration_ms: 5171.3196
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-webapp\\agent\\tests\\windows-browser.test.mjs:13:61'
+  failureType: 'testCodeFailure'
+  error: |-
+    the owned browser window must be unambiguous
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    focusOwnedWindow (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-webapp/agent/tests/windows-browser.test.mjs:23:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-webapp/agent/tests/windows-browser.test.mjs:50:3)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17803.0071

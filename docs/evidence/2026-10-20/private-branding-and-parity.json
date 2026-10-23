@@ -1,0 +1,195 @@
+{
+  "date": "2026-10-20",
+  "branch": "research/commercial-foundation-20261019",
+  "base": "60532d0985c4a9c1709653197a32c802bda38bfd",
+  "privateOnly": true,
+  "publicInstallationDeferredByOwner": true,
+  "branding": {
+    "version": "1.0.3",
+    "displayName": "Personal Commands",
+    "tagline": "Your computer, your command.",
+    "category": "Productivity",
+    "serverReadback": {
+      "version": "1.0.3",
+      "displayName": "Personal Commands",
+      "category": "Productivity",
+      "checks": {
+        ".app.json": true,
+        "assets/logo.png": true,
+        "assets/logo-dark.png": true,
+        "assets/composer-icon.png": true,
+        "assets/composer-icon-dark.png": true,
+        "skills/desktop/SKILL.md": true,
+        "skills/setup/SKILL.md": true
+      },
+      "members": [
+        ".app.json",
+        "plugin.json",
+        ".codex-plugin/plugin.json",
+        "assets/composer-icon-dark.png",
+        "assets/composer-icon.png",
+        "assets/logo-dark.png",
+        "assets/logo.png",
+        "skills/desktop/SKILL.md",
+        "skills/setup/SKILL.md"
+      ],
+      "downloaded": "/Users/komlankouhikocrecyolympe/Downloads/plugin (4).zip",
+      "downloadSha256": "2a86bffc2e613972792557c2e431f215aba1b1b4baf57d25ecb2d3afa117bc90",
+      "visibleLogo": "INLINE_DEFAULT_STAR_STILL_DISPLAYED"
+    },
+    "visibleLogoFixed": false,
+    "proven": "The 1.0.2 input already had the four correct canonical images. v1.0.3 retains the exact app mapping, canonical assets and skill bytes. A fresh ChatGPT page still displays a noneditable inline purple/yellow SVG placeholder.",
+    "unknown": "Why the private host does not resolve the packaged logo; no supported icon edit control was present in private app settings.",
+    "initialDiagnosisCorrected": "Preserved placeholder asset bytes was disproven by independent baseline hashes before upload.",
+    "publicFlowNotUsed": true
+  },
+  "freshChecks": {
+    "builderTests": 9,
+    "builderFailures": 0,
+    "canonicalAssetFilesVerified": 63,
+    "liveCoreStagesPerComputer": 8,
+    "liveFinalOutcomes": [
+      {
+        "platform": "darwin",
+        "atomicWrite": true,
+        "utf8Readback": true,
+        "receiptCompleted": true,
+        "overwriteRefusal": "TARGET_EXISTS",
+        "independentByteCheck": {
+          "verified": true,
+          "sha256": "43e7512b1f6b98665248549f939ed9c21b4fbea0dba9e8f0e05086856e3e39f6",
+          "bytes": 68,
+          "ownedFiles": 1
+        },
+        "trashReported": {
+          "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/mac-fixture-e3f34b40",
+          "movedToTrash": true,
+          "requestId": "3444f01f-dd0a-46b4-a19a-921a49f59212",
+          "requestState": "completed"
+        }
+      },
+      {
+        "platform": "win32",
+        "atomicWrite": true,
+        "utf8Readback": true,
+        "receiptCompleted": true,
+        "overwriteRefusal": "TARGET_EXISTS",
+        "independentByteCheck": {
+          "verified": true,
+          "sha256": "43e7512b1f6b98665248549f939ed9c21b4fbea0dba9e8f0e05086856e3e39f6",
+          "bytes": 68,
+          "ownedFiles": 1
+        },
+        "trashReported": {
+          "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\PC-Brand-Parity-e3f34b40",
+          "trashed": true,
+          "existsAfter": false,
+          "requestId": "cfa033b4-df62-4fd4-87d5-3b7696a9a53d",
+          "requestState": "completed"
+        }
+      }
+    ],
+    "ownedFixtureAbsenceVerifiedBoth": true
+  },
+  "transportObservation": {
+    "originalMcpCommand": "68c4e93b-b38e-4d34-84b4-23db2f7d77f4",
+    "originalClientResult": "MCP request timed out",
+    "databaseReady": true,
+    "receiptAtReconciliation": "DEVICE_REQUEST_UNKNOWN",
+    "subsequentMcpReceiptRead": "SUCCESS",
+    "sameIdNativeCleanupProof": "COMPLETED_EXIT_ZERO_OWNED_FIXTURE_ABSENT",
+    "rootCause": "UNPROVEN",
+    "automaticMutationRetry": false
+  },
+  "comparison": {
+    "rival": "Remote Desktop Commander",
+    "liveRivalDevice": "OFFLINE_LAST_SEEN_32_HOURS_AT_OBSERVATION",
+    "rivalVersion": "0.2.51",
+    "liveHeadToHead": "NOT_RUN_RIVAL_OFFLINE",
+    "overallParity": "NOT_QUALIFIED",
+    "sources": [
+      "https://github.com/desktop-commander/remote-desktop-commander/blob/main/README.md",
+      "https://github.com/desktop-commander/remote-desktop-commander/blob/main/docs/SETUP.md"
+    ],
+    "researchOfficeCommit": "9cb27c6",
+    "researchOfficeCountsHistoricalOnly": {
+      "researchRecords": 537,
+      "baselineRegressions": 514,
+      "nativeMicrosoftQualification": 0
+    },
+    "priorityGaps": [
+      "Integrate and qualify routine Word/XLSX/PDF operations in the installed runtime",
+      "Wake/outage/transport recovery and interrupted-effect reliability",
+      "Private setup/pairing and running-version update simplicity",
+      "Windows release provenance and cross-platform acceptance",
+      "Actual varied complete-request failure-rate measurement"
+    ]
+  },
+  "artifacts": {
+    "branding-dom-evidence.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/branding-dom-evidence.json",
+      "sha256": "d7c3877285ec509f3ce1e83429b3acf25aa6ddfee20fda9dc50e9c62fc433b75",
+      "bytes": 137
+    },
+    "branding-portable-green.log": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/branding-portable-green.log",
+      "sha256": "c18cb6a6ac6389c261ffcbe0bfe05b7f801044514bb633492e1a855538f7df65",
+      "bytes": 107
+    },
+    "personal-commands-1.0.3.zip": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/personal-commands-1.0.3.zip",
+      "sha256": "79d2d80ea0a9efddf358b37b004523e15d8c5378b00556e4fc18af0d9c277b92",
+      "bytes": 89187
+    },
+    "branding-green.log": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/branding-green.log",
+      "sha256": "2b8a5c7e7bfdde85bf100dde94d4f0d07df6f886aca0c69849d08d8bb7a0973a",
+      "bytes": 105
+    },
+    "personal-commands-1.0.3-verified.zip": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/personal-commands-1.0.3-verified.zip",
+      "sha256": "79d2d80ea0a9efddf358b37b004523e15d8c5378b00556e4fc18af0d9c277b92",
+      "bytes": 89187
+    },
+    "branding-final-green.log": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/branding-final-green.log",
+      "sha256": "8291979b307800a2411ed99e4708747c62ec4cba471072141b444acc35421016",
+      "bytes": 106
+    },
+    "personal-commands-1.0.3-portable.zip": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/personal-commands-1.0.3-portable.zip",
+      "sha256": "cf79ece0e1f786c3744dea8688d5bf0c2d2733bf7a1fbb3ce3b76237ff5d4c3e",
+      "bytes": 89782
+    },
+    "timeout-reconciliation.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/timeout-reconciliation.json",
+      "sha256": "b9e3f039647b75c9a7029e186559f7f2842209ea3033bb92b100f6c340ba84c0",
+      "bytes": 393
+    },
+    "native-cleanup-proof.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/native-cleanup-proof.json",
+      "sha256": "3d177d37cf7ff3326659f7a7b8b1f795a0501b55f98cec8b0181ad1397d6a643",
+      "bytes": 1443
+    },
+    "live-core-probes.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/live-core-probes.json",
+      "sha256": "bc21cee855444307f0dfd8762b4e801b669bc9cef9ac964aec6c956699b9840f",
+      "bytes": 16351
+    },
+    "branding-red.log": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/branding-red.log",
+      "sha256": "6559b6e9891b9be7644f08ae291d3464eadd516c03b77c6d5cc50d5d4ac63a2b",
+      "bytes": 1472
+    },
+    "plugin-readback.json": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/plugin-readback.json",
+      "sha256": "3d0577185dcf77dfa00685420a7c3fc395b25382cbb0847d0ea238db31ad10ee",
+      "bytes": 838
+    },
+    "private-branding-1.0.3.jpg": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Brand-Parity-Evidence-20261020/private-branding-1.0.3.jpg",
+      "sha256": "aa0661946140afff0fdf54c0107e464b39aac9993be590288a3beb8644399c7d",
+      "bytes": 70763
+    }
+  }
+}

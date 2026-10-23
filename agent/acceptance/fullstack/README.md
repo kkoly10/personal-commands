@@ -1,0 +1,9 @@
+# Personal Commands full-stack acceptance fixture
+
+Disposable dependency-free frontend, HTTP API and atomic JSON persistence for FS-1/FS-2/FS-8 and exact-window UI testing. Node 24 and npm are sufficient. Run `npm test`, then `npm start`, then open http://127.0.0.1:43189 in the Personal Commands Chrome profile.
+
+Create this application through Personal Commands filesystem tools in an owned acceptance directory. For failure repair, initially change `title.trim().length>0` to `title.trim().length>=0`; run tests, inspect the actual failure and repair through `filesystem.replace_exact`. Never ship that intentional defect in this template.
+
+Start the development server with `process.start`, `executable: node`, `args: [server.mjs]`, the exact fixture directory as `cwd`, and `workspaceAccess: owner_continuation`. That explicit cooperative job mode lets the same authenticated owner continue editing/testing while the server runs. Default jobs retain the original exclusive workspace lease, including orphaned descendants. Other clients cannot borrow continuation through tool arguments.
+
+Inspect current windows and snapshots before every UI action. Test main, small and large popups, wrong PID/HWND, duplicate labels then exact element ID, stale IDs after close, validation, Unicode, saved JSON and restart. On a qualified exact-window-v2 Windows build, pass `expectedApp`, `expectedPid` and `expectedWindowNumber` for background observation and activation inside the action. Reobserve after layout changes. An input-delivery response alone is not acceptance. Preserve the directory and Git history as evidence; terminate all owned server/terminal sessions after the run. No remote service or authentication is required. This representative fixture does not replace FS-0..FS-9, the 100-task benchmark or Windows native signing qualification.

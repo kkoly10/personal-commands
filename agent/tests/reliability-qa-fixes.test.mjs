@@ -239,7 +239,7 @@ test('owner-approved Git target is exact to workspace, push URL and branch', asy
   }
 });
 
-test('AI cannot click the owner-only Git trust button inside Personal Commands Control', async () => {
+test('AI cannot click the owner-only Git trust button inside Personal Commands Control',{skip:process.platform!=='darwin'}, async () => {
   const c=await tempConfig({mode:'developer',policyProfile:'personal_trusted_owner',authorizationPolicyEnforced:true});
   const r=await new AgentRuntime(c,{ownerAuthority:{verifiedOwnerTrust:async()=>true}}).init();
   try {

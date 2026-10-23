@@ -24,3 +24,13 @@ export function publicOutput(value,depth=0){
  }
  return value;
 }
+// Project this tool's typed control metadata without exempting secret fields
+// from generic redaction. The native password flag never contains a value.
+export function publicToolOutput(tool,value){
+ if(tool==='ui.snapshot'&&value&&Array.isArray(value.elements))value={...value,elements:value.elements.map(element=>{
+  if(!element||typeof element!=='object'||Array.isArray(element))return element;
+  const {password,...rest}=element;delete rest.secureInput;
+  return {...rest,...(typeof password==='boolean'?{secureInput:password}:{})};
+ })};
+ return publicOutput(value);
+}

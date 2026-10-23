@@ -1,0 +1,48 @@
+{
+  "at": "2026-10-19T00:30:32.105Z",
+  "receipt": {
+    "state": "completed",
+    "result": {
+      "cwd": "C:\\",
+      "pid": 11928,
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\f84ba4bf-42e9-441b-9c22-35cd179a2668.ps1"
+      ],
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stdout",
+          "text": "personal-commands-long-job-finished",
+          "lineTruncated": false
+        }
+      ],
+      "offset": 0,
+      "signal": null,
+      "status": "exited",
+      "taskId": null,
+      "endedAt": "2026-10-19T00:30:30.424Z",
+      "exitCode": 0,
+      "nextLine": 1,
+      "rendered": "[stdout] personal-commands-long-job-finished",
+      "timedOut": false,
+      "sessionId": "a7bd2f1f-44ab-4109-91d7-46ed2dca5639",
+      "startedAt": "2026-10-19T00:29:24.912Z",
+      "truncated": false,
+      "durationMs": 65540,
+      "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "rootExited": true,
+      "interactive": false,
+      "resourcePolicy": null,
+      "availableFromLine": 0,
+      "resourceLimitExceeded": null
+    },
+    "deadline": 1792369859084,
+    "requestId": "8e9b3d91-5bbd-4fb7-ba3e-3fa2e7a9efb9"
+  }
+}

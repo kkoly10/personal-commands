@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-026",
+  "at": "2026-10-19T16:30:04.379824+00:00",
+  "status": "LIVE_POLL_WRITE_FIX_VERIFIED_HOST_CAUSE_PROVIDER_EVIDENCE_PENDING",
+  "parent": "2b89b6db8635f621c3107f256dbfbd9fdeef1409",
+  "privateEvidenceDirectory": "/Users/komlankouhikocrecyolympe/Documents/PC-Host-Investigation-20261019T161743Z",
+  "originalHostCause": "UNPROVEN_REQUIRES_PROVIDER_HOST_LOGS",
+  "supportMessage": "PREPARED_AWAITING_OWNER_APPROVAL",
+  "validRed": {
+    "tests": 7,
+    "pass": 3,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "cloudFinal": {
+    "tests": 52,
+    "pass": 43,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 9
+  },
+  "agentFinal": {
+    "tests": 572,
+    "pass": 559,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 13
+  },
+  "fixtureCleanup": {
+    "emittedPaths": [
+      "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-poll-4M1Yti",
+      "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-poll-6fFPjN",
+      "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-poll-9cOskH",
+      "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-poll-BzR2SC",
+      "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-poll-KtnFZI"
+    ],
+    "allAbsent": true,
+    "globalCleanupPerformed": false
+  },
+  "migration": {
+    "name": "personal_commands_skip_empty_presence_writes",
+    "databaseVersion": "20261019162558",
+    "applied": true,
+    "beforeMd5": "0ac629e9da81cda0ac0d7606974b8a4a",
+    "afterMd5": "954501e4ec29421d156a229d303a8f50",
+    "ownerAclSearchPathPreserved": true,
+    "publicBusinessTableCountBeforeAndAfter": 128,
+    "otherPublicFunctionHashBeforeAndAfter": "38c7ba2d7876e1bbcd452a53e64e41f9",
+    "rollbackTested": "DISPOSABLE_POSTGRES_ONLY"
+  },
+  "liveObservedShortWindow": {
+    "start": "2026-10-19T16:27:12.842285Z",
+    "end": "2026-10-19T16:28:49.318817Z",
+    "rpcCalls": 120,
+    "deviceUpdates": 5,
+    "note": "Uncontrolled short observation; not a production throughput or reliability benchmark"
+  },
+  "installedMac": {
+    "unchanged": true,
+    "release": "1b2e906ebdbec3761d1dacebd904223792210472",
+    "pid": 63070,
+    "health": "PASS",
+    "mode": "full",
+    "stopActive": false
+  },
+  "cloudApplicationDeployed": false,
+  "commercialReliabilityQualified": false,
+  "evidenceHashes": {
+    "personal-commands-live-health.json": "2a6aaeefde7f9720f7de2ef9a4ebc42e0af8c103f63271c505722acf5668342e",
+    "database-function-stats.json": "7aa694011f1815ee4d3ac4e0541a5874fcf8f095083ee012e296452aec190b88",
+    "desktop-commander-ping.json": "5efd161f013cc7ccfc14fd208cc26358a69100826ba9789bc512cb9104fe9efc",
+    "failure-window-metrics.png": "056234a9a9b3f7ee3d226ddf5192a7f5b0c7dcc21b14541478cc569fcea0592e",
+    "cloud-postgres-adversarial.log": "268929df1f8cc401d80e55277b0067e138921dbdb9ec786bb129f89c410ef1c8",
+    "database-size-and-locks.json": "32d310b2e2058e6420a8e79c3a949c9aabdac83661fcc7aec8c332246cab288e",
+    "desktop-commander-device-list.json": "1cfc349ee4a7c06020318b5b3c78fec1fd673f08e91951b81226633f3e5dc8bb",
+    "failure-window-log-summary.json": "5b39f8bb5cd667e3757ac679fc83640a622fb8be0cae1dd0f827c320c520f555",
+    "rollback-poll-write-migration.sql": "ec502fbaf94f89a742dc17de9f9343b98237a7372a5854323d9387ed87e77c97",
+    "function-hashes.json": "0518618c5a049545b9e8321588fa9a4325ba5c6c9c29c2c94fc63105c7180c7e",
+    "agent-regressions.log": "14f846699295251b68d4fec38704da4e124cb61f03a85414e5078e9105e44331",
+    "migration-after.json": "9928277ccbf791dcafd54b4f20f904d9e54d12a6b5db7fe65723e45e59a2eab1",
+    "live-write-followup.json": "35e3c3b39bed755ee195d3dce87650e270fa4269c601c753e4a88a954a7298e8",
+    "mac-after-migration.json": "bda80652b8af1ad942fd1b9a474da0b212143c656bfaee4deb933ca685f19f73",
+    "poll-writes-valid-red.log": "b85c88b0150739c574449127363e4d81383c89593b9ccf09ad5cf35627e4ac40",
+    "cloud-final.log": "06dcac60b13c0ca1174b280e8f222f9033c2d3b3029f3e442c9aa9c25940eaef",
+    "migration-applied.json": "2009f43f81ed0e9275edcb44eea7c32e106a522483a98035b84c39e47b6aa694",
+    "original-connection-function.sql": "1d18cddfb6be21de9ce52c0412d847f6dcd1522ea7464c1fa011947049f9b1f4",
+    "migration-before.json": "b9554f49e86b6e3f783583757e9e46b1a58e0fa734404a46720333e597ba3886",
+    "SUPABASE-SUPPORT-DRAFT.md": "fd054d8b06d367123d5370d1e66873648aac2b979d14e62d68733d95adefac43",
+    "poll-writes-red.log": "695e8c94e539612aace6e8ec6d8b21cd3378da2a4560d36b020c546a605f2c7c",
+    "roadmap-before-docs.json": "e13928bac0a96e7f6d8c0ec0f9432b0f8efdad0cfccda35b93f2251207f38e36",
+    "poll-writes-green.log": "c5f022665405f9cdbde2feaba4df5cb42d63fda4a57d8b106b59e6896825fa36"
+  }
+}

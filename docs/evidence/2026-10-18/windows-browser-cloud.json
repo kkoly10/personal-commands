@@ -1,0 +1,41 @@
+{
+  "at": "2026-10-19T01:20:31.211Z",
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "nativeDesktopRoute": "installed_cloud",
+  "browsers": [
+    {
+      "app": "Google Chrome",
+      "opened": true,
+      "listed": true,
+      "frontUrlAndTitle": true,
+      "switchVerified": true,
+      "staleTargetRejected": true,
+      "navigationVerified": true,
+      "nativeFormSubmissionVerified": true,
+      "browserPid": 8432,
+      "nativeApp": "chrome.exe"
+    },
+    {
+      "app": "Microsoft Edge",
+      "opened": true,
+      "listed": true,
+      "frontUrlAndTitle": true,
+      "switchVerified": true,
+      "staleTargetRejected": true,
+      "navigationVerified": true,
+      "nativeFormSubmissionVerified": true,
+      "browserPid": 13992,
+      "nativeApp": "msedge.exe"
+    }
+  ],
+  "supportedCapabilities": 87,
+  "fullMode": true,
+  "nativeExecutionSource": "882c11a02901",
+  "installedSchemaSource": "a96136eca875e8c272adae8f12d3a736de5b8e12",
+  "finalSchemaProbe": {
+    "capabilities": 87,
+    "fullMode": true,
+    "healthy": true,
+    "schemasVerified": true
+  }
+}

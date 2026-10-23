@@ -13,3 +13,5 @@ try{
  await fs.rename(temporary,output);await recordNativeBuild(root);
 }finally{await fs.rm(temporary,{force:true}).catch(()=>{});}
 console.log('Built and recorded local Accessibility helper.');
+await import('./build-system-dialogs.mjs');
+const {buildDocumentOcr}=await import('./build-document-ocr.mjs');await buildDocumentOcr(root);

@@ -11,3 +11,11 @@ docs/evidence/2026-10-15/owner-work-in-progress.patch whitespace=-blank-at-eol
 *.sh text eol=lf
 *.py text eol=lf
 *.patch text eol=lf
+*.html text eol=lf
+cloud/connection/public/app/** text eol=lf
+cloud/connection/public/app/assets/*.png binary
+# Raw test reporters intentionally indent otherwise blank diagnostic lines.
+docs/evidence/**/*.tap text eol=lf whitespace=-blank-at-eol
+cloud/connection/public/media/*.vtt text eol=lf
+cloud/connection/public/media/*.jpg binary
+cloud/connection/public/media/*.mp4 binary

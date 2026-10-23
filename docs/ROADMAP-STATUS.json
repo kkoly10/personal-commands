@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-17",
+  "asOf": "2026-10-23",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -86,7 +86,7 @@
       },
       "ownerDeferral": {
         "at": "2026-10-18T01:52:47.873Z",
-        "instruction": "Okay let\u2019s defer G2 again I\u2019m not at the mac.",
+        "instruction": "Okay let’s defer G2 again I’m not at the mac.",
         "reason": "Owner away from the Mac",
         "remainingChecksNotRun": true,
         "closure": false,
@@ -122,12 +122,12 @@
       "ownerDeferralHistory": [
         {
           "at": "2026-10-17T23:19:25.016Z",
-          "instruction": "Let\u2019s defer G2. and continue with other tasks",
+          "instruction": "Let’s defer G2. and continue with other tasks",
           "remainingChecksNotRun": true,
           "closure": false,
           "resumed": true,
           "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-          "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
+          "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
         }
       ]
     },
@@ -261,7 +261,8 @@
         "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
         "docs/evidence/2026-10-16/simple-control-installed-verified.json",
         "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
-        "docs/evidence/2026-10-16/branding-live-verification.json"
+        "docs/evidence/2026-10-16/branding-live-verification.json",
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -285,10 +286,23 @@
       },
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json",
-        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json",
+        "docs/evidence/2026-10-19/desktop-control-installed.json"
       ],
       "closureEvidence": [],
-      "brandFoundation": "brand/tokens/brand.tokens.json"
+      "brandFoundation": "brand/tokens/brand.tokens.json",
+      "desktopControlAudit20261019": {
+        "status": "INSTALLED_CONNECTED_PARTIAL",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+        "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "macTests": {
+          "pass": 555,
+          "skip": 12,
+          "fail": 0
+        },
+        "parentWorkstreamStillOpen": true
+      }
     },
     {
       "id": "GOV-01",
@@ -311,7 +325,14 @@
       "architectureContracts": [
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
+      }
     },
     {
       "id": "CONN-01",
@@ -334,7 +355,12 @@
         "docs/G2-EXECUTION-2026-10-17.md",
         "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
         "docs/evidence/2026-10-17/g2-tunnel-restart-recovery.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/MULTI-DEVICE-2026-10-18.md",
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -346,7 +372,8 @@
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
       "liveAcceptanceEvidence": [
-        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
+        "docs/evidence/2026-10-19/desktop-control-installed.json"
       ],
       "latestQualification20261017": {
         "status": "LIVE_PARTIAL",
@@ -371,6 +398,66 @@
         "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
         "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
         "parentG2": "OPEN"
+      },
+      "latestDeviceExpansion": {
+        "date": "2026-10-18",
+        "status": "IMPLEMENTED_LIVE_ACCEPTANCE_PENDING",
+        "report": "docs/MULTI-DEVICE-2026-10-18.md",
+        "limits": "Mac hub must be online and privately reachable. No independent worldwide Windows connectivity or reboot claim."
+      },
+      "latestCommercialDeviceWork": {
+        "status": "IN_PROGRESS",
+        "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "ownerConstraint": "No new approval gates or security-product features"
+      },
+      "desktopControlAudit20261019": {
+        "status": "INSTALLED_CONNECTED_PARTIAL",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+        "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "macTests": {
+          "pass": 555,
+          "skip": 12,
+          "fail": 0
+        },
+        "parentWorkstreamStillOpen": true
+      },
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -393,7 +480,8 @@
       "evidence": [
         "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
         "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
-        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -893,7 +981,8 @@
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1048,7 +1137,9 @@
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/CAPABILITY-GAPS-2026-10-22.md",
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1112,6 +1203,39 @@
         "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
         "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
         "parentG2": "OPEN"
+      },
+      "latestCapabilityGapWork20261022": {
+        "status": "PRIVATE_MAC_WINDOWS_PROFILE_ACCEPTANCE_PASSED",
+        "report": "docs/CAPABILITY-GAPS-2026-10-22.md",
+        "scope": "Bounded partial output, prompt candidates, original transcript recovery, existing session ownership",
+        "globalParityClaim": false,
+        "sourceCommit": "fdb9aec685d867b9a75b579571ba0bda71c440dd",
+        "evidence": "docs/evidence/2026-10-22/capability-gap-final.json",
+        "macAgentSuite": {
+          "total": 790,
+          "pass": 772,
+          "fail": 0,
+          "skip": 18
+        },
+        "windowsFocusedSuite": {
+          "total": 42,
+          "pass": 42,
+          "fail": 0,
+          "skip": 0
+        }
+      },
+      "latestChatScopeRepair": {
+        "scope": "SCOPE-034",
+        "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -1418,7 +1542,8 @@
         "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
         "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json",
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
-        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json"
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1452,6 +1577,36 @@
         "keychainPermissionNoLongerRequired": true,
         "preview": "DRY_ONLY_PENDING_EXPLICIT_APPROVAL",
         "physicalPhoneRebootAndSoak": "OPEN"
+      },
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -1488,7 +1643,9 @@
         "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1590,6 +1747,55 @@
         "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
         "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
         "parentG2": "OPEN"
+      },
+      "latestDocumentRuntimeRepair": {
+        "scope": "SCOPE-030",
+        "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
+        "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
+      },
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
+      },
+      "latestChatScopeRepair": {
+        "scope": "SCOPE-034",
+        "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -1686,7 +1892,37 @@
       ],
       "liveAcceptanceEvidence": [
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
-      ]
+      ],
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
+      }
     },
     {
       "id": "MULTI-01",
@@ -1705,7 +1941,11 @@
       "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
-        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "docs/MULTI-DEVICE-2026-10-18.md",
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1735,6 +1975,47 @@
         "actualDifferentProviderIdentities": false,
         "physicalHumanPrivateAcceptance": false,
         "installedMcpToolCount": 115
+      },
+      "latestDeviceExpansion": {
+        "date": "2026-10-18",
+        "status": "IMPLEMENTED_LIVE_ACCEPTANCE_PENDING",
+        "report": "docs/MULTI-DEVICE-2026-10-18.md",
+        "limits": "Mac hub must be online and privately reachable. No independent worldwide Windows connectivity or reboot claim."
+      },
+      "latestCommercialDeviceWork": {
+        "status": "IN_PROGRESS",
+        "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "ownerConstraint": "No new approval gates or security-product features"
+      },
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -1922,7 +2203,8 @@
       "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
         "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1985,7 +2267,8 @@
       "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
-        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2219,25 +2502,51 @@
       "id": "AUTO-04",
       "title": "PWA forms, history and no-AI action endpoint",
       "gate": "G4",
-      "implementation": "SCAFFOLD",
-      "verification": "NOT_VERIFIED",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
       "origin": "brought_forward",
       "findings": [],
       "code": [
-        "multi:viewer/README.md"
+        "multi:viewer/README.md",
+        "multi:cloud/connection/src/web-app.mjs",
+        "multi:cloud/connection/public/app/app.mjs"
       ],
-      "acceptance": "Build authenticated human email/download forms and task status/history; PWA is not yet implemented. AI independence does not eliminate network/Mac availability dependencies.",
+      "acceptance": "Complete authenticated human email/download flows and durable task status/history beyond the verified owner direct-action PWA foundation. AI independence does not eliminate network/device availability dependencies.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
-      "existingLiveEvidence": "No live completion claim.",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
+      "evidence": [
+        "docs/evidence/2026-10-23/webapp/live-acceptance.json",
+        "docs/evidence/2026-10-23/webapp/vercel-preview/live-acceptance.json"
+      ],
+      "existingLiveEvidence": "Actual local and hosted owner browser forms reached both devices; offline generic shell and no command replay passed. Human-actor bridge, durable history and physical mobile remain open.",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-23/webapp/vercel-preview/live-acceptance.json"
+      ],
       "architectureContracts": [
         "C1",
         "C4",
         "C5",
         "C6"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestStandaloneUsability": {
+        "scope": "SCOPE-037",
+        "status": "HOSTED_USABILITY_AND_MAC_MEDIA_VERIFIED_REMAINING_GATES_OPEN",
+        "report": "docs/WEBAPP-USABILITY-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/usability/hosted-deployment.json",
+        "deploymentId": "dpl_6kRaYDQkkgVUNBS7Uzq7zkLgknJx",
+        "sourceCommit": "741d1b1b67b322791c5305cac0cce6ba09b3abc6",
+        "qualification": "Existing-owner guide, actual Mac/Windows folder and command journeys, 23 hosted checks and real Mac-encoded media; customer accounts, fresh Mac installer and original commercial gates remain open."
+      },
+      "latestStandaloneWorkspace": {
+        "scope": "SCOPE-036",
+        "status": "PRIVATE_PREVIEW_FOUNDATION_VERIFIED_REMAINING_GATES_OPEN",
+        "report": "docs/STANDALONE-WEBAPP-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/webapp/vercel-preview/live-acceptance.json",
+        "deploymentId": "dpl_3zXMzWsoD5GqAMKUrBzka2a8xqao",
+        "sourceCommit": "ecb764deab72f1b3159614d37310857692e53f2b",
+        "qualification": "Owner-key direct-action forms and generic offline app shell only; distinct human-actor email/download flows, full history and physical mobile remain open."
+      }
     },
     {
       "id": "REMOTE-01",
@@ -2253,7 +2562,10 @@
       "acceptance": "Keep single-frame prototype; implement continuous memory-only capture, display/window selection, bounded queues and metadata without repeated shell screenshots.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -2263,7 +2575,64 @@
         "C6",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestCommercialDeviceWork": {
+        "status": "IN_PROGRESS",
+        "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "ownerConstraint": "No new approval gates or security-product features"
+      },
+      "desktopControlAudit20261019": {
+        "status": "INSTALLED_CONNECTED_PARTIAL",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+        "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "macTests": {
+          "pass": 555,
+          "skip": 12,
+          "fail": 0
+        },
+        "parentWorkstreamStillOpen": true
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-19/desktop-control-installed.json"
+      ],
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
+      }
     },
     {
       "id": "REMOTE-02",
@@ -2279,7 +2648,9 @@
       "acceptance": "Implement approved pointer/keyboard/drag/scroll/text composition, Retina/negative origin/rotation mapping and held-key/button release on interruption.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -2289,7 +2660,52 @@
         "C6",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "desktopControlAudit20261019": {
+        "status": "INSTALLED_CONNECTED_PARTIAL",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+        "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "macTests": {
+          "pass": 555,
+          "skip": 12,
+          "fail": 0
+        },
+        "parentWorkstreamStillOpen": true
+      },
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-19/desktop-control-installed.json"
+      ],
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
+      }
     },
     {
       "id": "REMOTE-03",
@@ -2309,7 +2725,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2320,7 +2737,37 @@
         "C6",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
+      }
     },
     {
       "id": "REMOTE-04",
@@ -2353,7 +2800,37 @@
         "C6",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
+      }
     },
     {
       "id": "REMOTE-05",
@@ -2369,7 +2846,9 @@
       "acceptance": "Test private-network remote use, background/app switch/reconnect, mobile keys/clipboard/touch, bandwidth/latency and private file transfer; native app only if measured PWA limits justify it.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -2379,7 +2858,37 @@
         "C6",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
+      }
     },
     {
       "id": "REMOTE-06",
@@ -2395,7 +2904,9 @@
       "acceptance": "Account/device presence, outbound signaling, short-lived viewer authorization, P2P/TURN fallback/revoke. Keep separate from current Vercel/Supabase administration benchmark. Minimal personal fallback may be delivered earlier.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -2403,7 +2914,37 @@
         "C6",
         "C8"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
+      }
     },
     {
       "id": "PERSONAL-01",
@@ -2422,7 +2963,8 @@
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
-        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
       "architectureContracts": [
@@ -2540,7 +3082,8 @@
         "docs/evidence/2026-10-16/terminal-functional-recovery.json",
         "docs/evidence/2026-10-16/communications-desktop-qa.json",
         "docs/evidence/2026-10-16/tiktok-auth-and-messages-acceptance.json",
-        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json"
+        "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
+        "docs/CAPABILITY-GAPS-2026-10-22.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -2562,7 +3105,27 @@
       "latestCommunicationsEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
       "openAcceptance": "Dedicated messages.* requires installed connected ChatGPT tool verification and exact iMessage self-delivery.",
       "currentAuthAcceptance": "One real TikTok logout+login passed; Chrome disclosed breached-password warning, no 2FA challenge. No global 10/10 authentication claim.",
-      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true."
+      "messagesOpenLatestFinding": "Real connected cold launch verified after source race fix: windowReady true, recoveredAfterPoll true.",
+      "latestCapabilityGapWork20261022": {
+        "status": "PRIVATE_MAC_WINDOWS_PROFILE_ACCEPTANCE_PASSED",
+        "report": "docs/CAPABILITY-GAPS-2026-10-22.md",
+        "scope": "Streaming regex/context search and durable copy-producing Excel/Word/PDF edit profiles",
+        "globalParityClaim": false,
+        "sourceCommit": "fdb9aec685d867b9a75b579571ba0bda71c440dd",
+        "evidence": "docs/evidence/2026-10-22/capability-gap-final.json",
+        "macAgentSuite": {
+          "total": 790,
+          "pass": 772,
+          "fail": 0,
+          "skip": 18
+        },
+        "windowsFocusedSuite": {
+          "total": 42,
+          "pass": 42,
+          "fail": 0,
+          "skip": 0
+        }
+      }
     },
     {
       "id": "PERSONAL-05",
@@ -2578,7 +3141,9 @@
       "acceptance": "Implement only personally useful integrations; connected ChatGPT apps do not prove native Personal Commands feature availability. Preserve user preferences and avoid feature-count expansion.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -2586,7 +3151,26 @@
         "C4",
         "C5"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestDocumentRuntimeRepair": {
+        "scope": "SCOPE-030",
+        "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
+        "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
+      },
+      "latestChatScopeRepair": {
+        "scope": "SCOPE-034",
+        "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
+      }
     },
     {
       "id": "PERSONAL-06",
@@ -2658,7 +3242,11 @@
         "docs/evidence/2026-10-15/baseline-summary.json",
         "docs/evidence/2026-10-16/operational-hardening-round.json",
         "docs/evidence/2026-10-16/operational-postinstall-verified.json",
-        "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
+        "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -2670,11 +3258,73 @@
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/operational-postinstall-verified.json",
       "liveAcceptanceEvidence": [
-        "docs/evidence/2026-10-16/qa-tool-readonly-a.json"
+        "docs/evidence/2026-10-16/qa-tool-readonly-a.json",
+        "docs/evidence/2026-10-19/desktop-control-installed.json"
       ],
       "latestAdversarialFinding": "Tool acknowledgements are not independent postconditions; live audio mute and FaceTime startup defects reproduced before source correction.",
       "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
-      "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings"
+      "latestDiscoveryStatus": "105_OF_105_OPERATIONAL_TOOLS_CLIENT_VISIBLE; one safe live case for all four previously missing bindings",
+      "desktopControlAudit20261019": {
+        "status": "INSTALLED_CONNECTED_PARTIAL",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+        "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "macTests": {
+          "pass": 555,
+          "skip": 12,
+          "fail": 0
+        },
+        "parentWorkstreamStillOpen": true
+      },
+      "latestDocumentRuntimeRepair": {
+        "scope": "SCOPE-030",
+        "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
+        "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
+      },
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
+      },
+      "latestChatScopeRepair": {
+        "scope": "SCOPE-034",
+        "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
+      }
     },
     {
       "id": "QA-01",
@@ -2792,7 +3442,8 @@
       "evidence": [
         "docs/evidence/2026-10-16/simple-control-installed-verified.json",
         "docs/BRANDING-IMPLEMENTATION-2026-10-16.md",
-        "docs/evidence/2026-10-16/branding-live-verification.json"
+        "docs/evidence/2026-10-16/branding-live-verification.json",
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2808,7 +3459,14 @@
         "evidence": "docs/evidence/2026-10-15/owner-rollout/live-rollout-result.json"
       },
       "brandFoundation": "brand/tokens/brand.tokens.json",
-      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
+      "currentExecutionPriority": "OWNER_AUTHORIZED_ISOLATED_INSTALLATION_AND_CALL_SIMPLIFICATION_FOUNDATION_2026_10_19",
+      "latestSourceProgress": {
+        "report": "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+        "status": "LOCAL_ARTIFACT_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+        "installed": false,
+        "publicRelease": false,
+        "codeCommit": "bbafc227f17908068b7f042844541b9e8729df17"
+      }
     },
     {
       "id": "COMM-03",
@@ -2879,7 +3537,11 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/MULTI-DEVICE-2026-10-18.md",
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2895,6 +3557,17 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "latestDeviceExpansion": {
+        "date": "2026-10-18",
+        "status": "IMPLEMENTED_LIVE_ACCEPTANCE_PENDING",
+        "report": "docs/MULTI-DEVICE-2026-10-18.md",
+        "limits": "Mac hub must be online and privately reachable. No independent worldwide Windows connectivity or reboot claim."
+      },
+      "latestCommercialDeviceWork": {
+        "status": "IN_PROGRESS",
+        "report": "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "ownerConstraint": "No new approval gates or security-product features"
       }
     },
     {
@@ -2956,7 +3629,12 @@
         "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -2969,7 +3647,8 @@
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "liveAcceptanceEvidence": [
-        "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json"
+        "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
+        "docs/evidence/2026-10-19/desktop-control-installed.json"
       ],
       "latestInstalledSourceCommit": "b15bef4fb1bcaecaee8aa1f9f1057047d29fa303",
       "latestLiveCommandEvidence": "docs/evidence/2026-10-16/tiktok-auth-final-live-verification.json",
@@ -3053,6 +3732,67 @@
         "actualRebootLogin": "NOT_RUN_OWNER_AWAY",
         "phoneCellular": "OWNER_WIFI_OFF_CONFIRMATION_PENDING",
         "parentG2": "OPEN"
+      },
+      "desktopControlAudit20261019": {
+        "status": "INSTALLED_CONNECTED_PARTIAL",
+        "report": "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
+        "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json",
+        "installedSource": "1b2e906ebdbec3761d1dacebd904223792210472",
+        "macTests": {
+          "pass": 555,
+          "skip": 12,
+          "fail": 0
+        },
+        "parentWorkstreamStillOpen": true
+      },
+      "latestDocumentRuntimeRepair": {
+        "scope": "SCOPE-030",
+        "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
+        "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
+      },
+      "latestBrowserArchitecture": {
+        "scope": "SCOPE-032",
+        "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+        "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+        "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+        "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+        "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+        "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+        "newBrowserFeaturesInstalled": false,
+        "paidResourcesProvisioned": false,
+        "productionChanged": false
+      },
+      "latestBrowserImplementation": {
+        "scope": "SCOPE-033",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+        "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+        "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+        "nativeToolsAdded": 9,
+        "actualChatHostQualified": false,
+        "cloudExecutionQualified": false,
+        "paidResourcesProvisioned": false,
+        "permissionsChanged": false,
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
+      },
+      "latestChatScopeRepair": {
+        "scope": "SCOPE-034",
+        "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json"
+      },
+      "latestOpenGaps20261023": {
+        "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+        "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+        "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+        "parentWorkstreamStillOpen": true
       }
     },
     {
@@ -3078,7 +3818,8 @@
         "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
         "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
         "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
-        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -3237,22 +3978,41 @@
     "traceFile": "docs/ROADMAP-TRACEABILITY.json"
   },
   "currentInstalledRelease": {
-    "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
-    "treeDigest": "5b210b5ba4305b10027536ee8f43ad1edad80836932c725f37ae4b2a0e2a58ce",
+    "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+    "treeDigest": "ea11174b38209a43f91165a3a7c874e2ac15c98ba384aa3a1c295a61da29c821",
     "mode": "full",
     "ownerTrustActive": true,
     "authorizationBasis": "local_user_consent",
-    "installation": "INSTALLED_CHATGPT_TASKS_AND_SAVED_ROUTINES_VERIFIED_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
-    "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
-    "sourceTestSuitePassing": 508,
-    "installedMcpTools": 122
+    "installation": "PRIVATE_OPEN_GAPS_REPAIR_VERIFIED_WITH_REMAINING_QUALIFICATION",
+    "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+    "sourceTestSuiteTotal": 903,
+    "sourceTestSuitePassing": 878,
+    "sourceTestSuiteSkipped": 25,
+    "sourceTestSuiteFailed": 0,
+    "installedMcpTools": 145,
+    "windows": {
+      "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+      "mode": "full",
+      "authorizationBasis": "owner_selected_windows_install",
+      "runtimeCompositionVerified": true,
+      "publisherAuthenticated": false,
+      "nativeTools": 124,
+      "sourceTestsTotal": 903,
+      "sourceTestsPassed": 829,
+      "sourceTestsSkipped": 74,
+      "sourceTestsFailed": 0
+    },
+    "cloudMcpTools": 151,
+    "privatePluginVersion": "1.0.8",
+    "physicalG2Qualified": false,
+    "universalOcrAccuracyQualified": false
   },
   "currentQaWorktree": {
-    "branch": "fix/operational-tool-hardening-20261016",
-    "status": "CHATGPT_ONLY_INSTALLED_ACCEPTANCE_PASSED_G2_OWNER_DEFERRED",
-    "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
-    "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
-    "sourceCommitAsOf": "Executable candidate; following documentary commit records installed acceptance"
+    "branch": "fix/chat-scope-findings-20261022",
+    "status": "SCOPED_PRIVATE_INSTALLED_WITH_RECORDED_GAPS",
+    "runtimeSourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+    "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+    "sourceCommitAsOf": "Final shipping/runtime source f6ed05c; later report-only commit is the branch tip. No main merge."
   },
   "currentQualificationSnapshot": {
     "evidence": "docs/TOOL-QUALIFICATION-MATRIX-2026-10-16.json",
@@ -3508,7 +4268,7 @@
     "installedConcurrentLoopbackMcp": true,
     "actualDifferentProviderIdentities": false
   },
-  "currentStatusReport": "docs/PROJECT-STATUS.md",
+  "currentStatusReport": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
   "previousInstalledReleaseCheckpoint": {
     "sourceCommit": "d2f1d6841da682151043bd70a1f48e8b0ff38e96",
     "treeDigest": "2a5dc28e157218063079400f9e567e86a66ab098955d0e0e94c9f44cc6f9fe46",
@@ -3518,5 +4278,1024 @@
     "installation": "INSTALLED_G3_WORKTREE_SLICE_VERIFIED_HUMAN_STOP_CHECK_DEFERRED",
     "evidence": "docs/evidence/2026-10-17/g3-worktree-installed-acceptance.json",
     "sourceTestSuitePassing": 451
+  },
+  "windowsBrowserContinuation": {
+    "scope": "SCOPE-018",
+    "status": "INSTALLED_LIVE_CLOUD_VERIFIED",
+    "report": "docs/WINDOWS-BROWSER-2026-10-18.md",
+    "supportedBrowsers": [
+      "Microsoft Edge",
+      "Google Chrome"
+    ],
+    "browserProviders": 7,
+    "physicalBrowserCasesPassed": 2,
+    "commercialCertification": false,
+    "evidence": "docs/evidence/2026-10-18/windows-browser-cloud.json",
+    "supportedWindowsCapabilities": 87,
+    "nativeFormsIndependentlyVerified": true,
+    "focusedDevicePlatformTestsPassed": 34
+  },
+  "latestDeviceConnectionDiagnosis": {
+    "scope": "SCOPE-018",
+    "report": "docs/MAC-CONNECTION-DIAGNOSIS-2026-10-18.md",
+    "evidence": "docs/evidence/2026-10-18/device-parity-and-mac-diagnosis.json",
+    "windowsSupportedTools": 87,
+    "macAdvertisedTools": 122,
+    "windowsParity": false,
+    "macOwnerConfirmedAwake": true,
+    "macBoundHealth": "DEVICE_OFFLINE",
+    "macSourceStartupRepairPushed": true,
+    "macInstalledStartupRepairVerified": false,
+    "macPhysicalSleepWakeAcceptance": "OPEN",
+    "latestCloudHealth": {
+      "observedAt": "2026-10-19T02:32:11.123Z",
+      "windows": "PASS",
+      "mac": "PASS",
+      "macSource": "dfb6ae243866c557463dc23faceac3c0e2b95d40",
+      "macInstalledStartupRepairVerified": false,
+      "physicalMacSleepWake": "OPEN"
+    }
+  },
+  "windowsParityContinuation": {
+    "scope": "SCOPE-019",
+    "status": "INSTALLED_RUNTIME_SLICE_VERIFIED_NATIVE_SIGNING_AND_COMMUNICATIONS_OPEN",
+    "report": "docs/WINDOWS-PARITY-2026-10-18.md",
+    "evidence": "docs/evidence/2026-10-18/windows-parity-installed-runtime.json",
+    "focusedTests": {
+      "pass": 137,
+      "fail": 0,
+      "skipped": 6,
+      "cancelled": 0
+    },
+    "wholeWindowsSuite": "INTERRUPTED_NOT_GREEN_430_PASS_103_FAIL_REPORTED",
+    "nativeExtendedAcceptance": "BLOCKED_BY_EXISTING_OS_APP_CONTROL_4551",
+    "signingIdentityAvailable": false,
+    "mailProvider": "UNSELECTED_NEW_OUTLOOK_INSTALLED_NO_CLASSIC_PROFILE",
+    "phonePairing": "UNVERIFIED",
+    "installedWindowsCapabilities": 94,
+    "commercialCertification": false,
+    "completeParity": false,
+    "installedSource": "3ddbaac5ea3270aeaa142655ef853da4af8b786f",
+    "automaticWorkerRestartVerified": true,
+    "taskReplayAfterRestartVerified": true,
+    "savedRoutineOwnerAfterRestartVerified": true,
+    "fullNativeAcceptance": false,
+    "chatBindingsRefreshed": false,
+    "ci": "NOT_STARTED_ACCOUNT_BILLING_LIMIT"
+  },
+  "chatGptDeviceDiscovery": {
+    "scope": "SCOPE-020",
+    "status": "DEPLOYED_CHATGPT_DISCOVERY_VERIFIED_ROUTING_BINDING_REFRESH_PENDING",
+    "report": "docs/CHATGPT-DEVICE-DISCOVERY-2026-10-18.md",
+    "sourceTests": {
+      "pass": 22,
+      "fail": 0,
+      "skipped": 0
+    },
+    "hubDevicesOnline": [
+      "darwin",
+      "win32"
+    ],
+    "hubToolCount": 128,
+    "chatDeviceToolsAvailable": false,
+    "wholeWindowsParity": false,
+    "source": "eb090e44652de3a13805075bd6c675a92392717f",
+    "evidence": "docs/evidence/2026-10-18/chatgpt-device-discovery-installed.json",
+    "connectedChatGptHealthListsWindows": true,
+    "connectedChatGptCapabilitiesListsWindows": true,
+    "explicitWindowsControlInCurrentChat": "PENDING_ACCOUNT_TOOL_REFRESH",
+    "publisherSigningRequiredForDiscovery": false
+  },
+  "hubConnectionRefresh": {
+    "scope": "SCOPE-021",
+    "status": "DEPLOYED_ACTUAL_CHATGPT_HUB_METADATA_REFRESH_VERIFIED",
+    "report": "docs/CONNECTION-REFRESH-2026-10-18.md",
+    "tests": {
+      "pass": 29,
+      "fail": 0,
+      "skipped": 0
+    },
+    "chatGptToolRegistryRefreshSupported": false,
+    "tool": "agent.capabilities",
+    "arguments": {
+      "refreshConnections": true
+    },
+    "scopeOfAction": "HUB_DEVICE_METADATA_ONLY",
+    "newToolBindingsRequired": false,
+    "source": "cb5a09bc7dd81b609b25aa0816b05377d9836ea1",
+    "evidence": "docs/evidence/2026-10-18/connection-refresh-installed.json",
+    "actualChatGptAllDevicesRefresh": true,
+    "actualChatGptWindowsOnlyRefresh": true,
+    "chatGptToolRegistryReloaded": false,
+    "computerProcessesRestarted": false
+  },
+  "windowsTargetingAndFullstack": {
+    "scope": "SCOPE-023",
+    "status": "SOURCE_VERIFIED_INSTALLED_ACCEPTANCE_PENDING",
+    "report": "docs/WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md",
+    "originalCriteria": "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+    "retainedPhases": [
+      "FS-0",
+      "FS-1",
+      "FS-2",
+      "FS-3",
+      "FS-4",
+      "FS-5",
+      "FS-6",
+      "FS-7",
+      "FS-8",
+      "FS-9"
+    ],
+    "evidence": [
+      "docs/evidence/2026-10-19/windows-targeting-source.json",
+      "docs/evidence/2026-10-19/windows-fullstack-before-install.json",
+      "docs/evidence/2026-10-19/windows-whole-suite.json"
+    ],
+    "sourceNativeTargeting": "PASS_OWNED_FIXTURE_96_DPI",
+    "focusedRuntimeTests": {
+      "tests": 56,
+      "pass": 52,
+      "fail": 0,
+      "skip": 4
+    },
+    "wholeWindowsSuite": {
+      "tests": 570,
+      "pass": 507,
+      "fail": 47,
+      "skip": 16,
+      "cancelled": 0
+    },
+    "completeParity": false,
+    "commercialCertification": false
+  },
+  "connectionDatabaseIncident": {
+    "scope": "SCOPE-025",
+    "status": "MAC_REMOTE_RESTORED_LOCAL_PATCH_VERIFIED_NOT_DEPLOYED",
+    "report": "docs/CONNECTION-DATABASE-INCIDENT-2026-10-19.md",
+    "evidence": "docs/evidence/2026-10-19/connection-database-incident.json",
+    "installedMacReleaseChanged": false,
+    "cloudPatchDeployed": false,
+    "initiatingDatabaseHostCause": "UNPROVEN",
+    "commercialReliabilityQualified": false
+  },
+  "connectionHostFollowup": {
+    "scope": "SCOPE-026",
+    "status": "LIVE_POLL_WRITE_FIX_VERIFIED_HOST_CAUSE_PROVIDER_EVIDENCE_PENDING",
+    "report": "docs/CONNECTION-HOST-FOLLOWUP-2026-10-19.md",
+    "evidence": "docs/evidence/2026-10-19/connection-host-followup.json",
+    "databaseFunctionCorrectionApplied": true,
+    "cloudApplicationDeployed": false,
+    "installedAgentChanged": false,
+    "providerRootCause": "UNPROVEN",
+    "supportApproval": "PENDING_OWNER_REPLY",
+    "commercialReliabilityQualified": false,
+    "windowsOfflineReason": "Owner reports Windows system died; not assigned to the cloud incident"
+  },
+  "commercialFoundation": {
+    "scope": "SCOPE-027",
+    "status": "LOCAL_ARTIFACT_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+    "base": "eab0aa307ae568cc4ea0e7014c90ac618a2512b5",
+    "report": "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+    "evidence": "docs/evidence/2026-10-19/commercial-foundation.json",
+    "installedAgentChanged": false,
+    "cloudDeployed": false,
+    "productionChanged": false,
+    "commercialCertification": false,
+    "publicAccountPairing": false,
+    "signedInstaller": false,
+    "specialistRouting": "OPTIONAL_DEVICE_BOUND_NATIVE_MCP",
+    "allOriginalRequirementsRetained": true,
+    "codeCommit": "bbafc227f17908068b7f042844541b9e8729df17",
+    "artifactVerified": true,
+    "consumerInstallAccepted": false,
+    "managedDevelopmentInstall": {
+      "status": "OWNED_ARTIFACT_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+      "sourceCommit": "dea0fbfee95a9c1e0f3443871fa947e3d8f5f62c",
+      "report": "docs/INSTALLATION-AND-UPDATES-2026-10-20.md",
+      "evidence": "docs/evidence/2026-10-20/installation-and-updates.json",
+      "stableLaunchPath": true,
+      "crashReconciliationTested": true,
+      "actualPackageUpgradeRollbackTested": true,
+      "automaticUpdates": false,
+      "runningServiceHandoffQualified": false,
+      "publicSigningQualified": false,
+      "freshWindowsInstallationQualified": false,
+      "installedAgentChanged": false,
+      "remotePush": false,
+      "archiveSha256": "636a5fbac2ea77ff1f556645cdde33dd8ab18214838fac88bbbeddb45a6a45d6"
+    },
+    "tests": {
+      "agent": {
+        "exit": 0,
+        "tests": 586,
+        "pass": 573,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 13
+      },
+      "cloud": {
+        "exit": 0,
+        "tests": 69,
+        "pass": 60,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 9
+      },
+      "newAgentEntries": 14,
+      "newCloudEntries": 17,
+      "ownedFullPathExperimentEntries": 8
+    },
+    "artifactSha256": "ac2a2c847684ecfaef55bd202852e0aea1b2bbcbf839775602b76e326b9ac05a",
+    "publication20261020": {
+      "status": "RESEARCH_BRANCH_PUSHED_PRIVATE_PLUGIN_UPDATED_CLOUD_PROMOTED",
+      "source": "4a6a74771cdf2b040abf88f6c05b5d2c8a4fbca6",
+      "pluginVersion": "1.0.2",
+      "cloudDeployment": "dpl_87XfWp9BLFCiqYA9b4KgGiuhyw2x",
+      "pullRequest": "https://github.com/kkoly10/personal-commands/pull/5",
+      "evidence": "docs/evidence/2026-10-20/publication-and-plugin.json",
+      "developmentPrerelease": "https://github.com/kkoly10/personal-commands/releases/tag/dev-companion-20261020-dea0fbf",
+      "mainMerged": false,
+      "installedRuntimeChanged": false,
+      "automaticUpdaterQualified": false,
+      "commercialCertification": false,
+      "hostedCi": "ACCOUNT_BILLING_BLOCKED_BEFORE_TESTS"
+    },
+    "ownerPublicInstallationDeferral20261020": {
+      "instruction": "Since it’s private now let’s not make the public installation until the app is comparable to desk to commanders let’s check",
+      "status": "PUBLIC_INSTALLATION_DEFERRED_CAPABILITY_PARITY_NOT_YET_QUALIFIED",
+      "privateDevelopmentContinues": true,
+      "privatePluginVersion": "1.0.5",
+      "visibleCustomLogo": "UNRESOLVED_HOST_PLACEHOLDER",
+      "evidence": "docs/evidence/2026-10-20/private-branding-and-parity.json",
+      "report": "docs/PRIVATE-BRANDING-AND-PARITY-2026-10-20.md",
+      "logoInvestigation": "docs/PRIVATE-LOGO-INVESTIGATION-2026-10-20.md",
+      "logoInvestigationEvidence": "docs/evidence/2026-10-20/private-logo-investigation.json"
+    }
+  },
+  "parityClosure": {
+    "scope": "SCOPE-028",
+    "report": "docs/PARITY-CLOSURE-PLAN-2026-10-21.md",
+    "status": "IN_PROGRESS",
+    "sourceIntegratedOfficeTools": 4,
+    "installedOfficeTools": false,
+    "windowsSourceRecovered": true,
+    "fullParityQualified": false,
+    "publicDistributionDeferred": true,
+    "executionReport": "docs/PARITY-CLOSURE-EXECUTION-2026-10-21.md",
+    "macSourceChecks": {
+      "tests": 624,
+      "passed": 609,
+      "failed": 0,
+      "skipped": 15
+    },
+    "windowsSourceChecks": {
+      "tests": 622,
+      "passed": 554,
+      "failed": 0,
+      "skipped": 68
+    },
+    "cloudSourceChecks": {
+      "tests": 72,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 9
+    },
+    "nativeWordAutomationQualified": false,
+    "physicalSleepRebootQualified": false,
+    "customerInstallQualified": false,
+    "evidence": "docs/evidence/2026-10-21/parity-closure.json",
+    "windowsRecoveryDelta": {
+      "passed": 2,
+      "failed": 0,
+      "actualNativeOutcome": true,
+      "completeWindowsRerunAfterDelta": false
+    }
+  },
+  "capabilityContractRepair20261021": {
+    "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
+    "baseline": "62d034c6ff7be775e804d70f4ddfedca7af1c26d",
+    "scope": "SCOPE-029",
+    "auditEvidence": "~/Documents/PC-Capability-Audit-20261021",
+    "repairEvidence": "~/Documents/PC-Capability-Repairs-20261021",
+    "publicRelease": false,
+    "allToolsQualified": false,
+    "allFiftyQualified": false,
+    "permissionsChanged": false,
+    "sourceCommit": "fe408701016cfae53098571d886709b4716eafdb",
+    "installedMacSource": "fe408701016cfae53098571d886709b4716eafdb",
+    "installedWindowsSource": "fe408701016cfae53098571d886709b4716eafdb",
+    "evidence": "docs/evidence/2026-10-21/capability-repairs-installed.json",
+    "openQualification": "Incoming native Mail; wider Office/AX profiles; physical G2 and soak; public signing/fresh machines; platform logo/upstream rejection rule"
+  },
+  "officeOcrInstallation20261022": {
+    "scope": "SCOPE-031",
+    "status": "PARTIAL_QUALIFIED_PRIVATE_INSTALLED",
+    "report": "docs/OFFICE-OCR-INSTALLATION-2026-10-22.md",
+    "evidence": "docs/evidence/2026-10-22/office-ocr-installed.json",
+    "privatePluginVersion": "1.0.7",
+    "cloudDeployment": "dpl_qL1FEckfvHTwnFtyzRZFw2MSjzDn",
+    "publicRelease": false,
+    "cleanOsAcceptance": false,
+    "visibleCustomLogo": false,
+    "permissionsChanged": false,
+    "allFiftyQualified": false,
+    "g2Unchanged": true,
+    "runtimeSourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+    "sourceEvidence": "docs/evidence/2026-10-22/office-ocr-source.json",
+    "installedMac": true,
+    "installedWindows": true,
+    "fullControlPreserved": true,
+    "strictWindowsOcrReferenceQualified": false
+  },
+  "historicalInstalledReleaseSnapshots": [
+    {
+      "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "treeDigest": "5b210b5ba4305b10027536ee8f43ad1edad80836932c725f37ae4b2a0e2a58ce",
+      "mode": "full",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "installation": "INSTALLED_CHATGPT_TASKS_AND_SAVED_ROUTINES_VERIFIED_PHYSICAL_HUMAN_ACCEPTANCE_PENDING",
+      "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+      "sourceTestSuitePassing": 508,
+      "installedMcpTools": 122,
+      "historicalRecordPreservedOn": "2026-10-22"
+    },
+    {
+      "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+      "treeDigest": "2cb3606058e01d498727571f9ecfd3d263d4d981ecc154488e71b40fb12e8266",
+      "mode": "full",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "installation": "PRIVATE_OWNED_OFFICE_OCR_PROFILES_VERIFIED_CLEAN_OS_AND_PUBLIC_RELEASE_OPEN",
+      "evidence": "docs/evidence/2026-10-22/office-ocr-installed.json",
+      "sourceTestSuitePassing": 715,
+      "sourceTestSuiteSkipped": 23,
+      "installedMcpTools": 133,
+      "windows": {
+        "sourceCommit": "ee653035fa5e50013cd778b82b3cb588dfe91da5",
+        "mode": "full",
+        "authorizationBasis": "owner_selected_windows_install",
+        "runtimeCompositionVerified": true,
+        "publisherAuthenticated": false,
+        "nativeTools": 112,
+        "sourceTestsPassed": 657,
+        "sourceTestsSkipped": 74
+      },
+      "cloudMcpTools": 139,
+      "privatePluginVersion": "1.0.7",
+      "physicalG2Qualified": false,
+      "universalOcrAccuracyQualified": false,
+      "historicalRecordedOn": "2026-10-22"
+    },
+    {
+      "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+      "treeDigest": "f770bd481f72da6dfbd66b255b5c5bf3efd11357e75cacbd51d9fa7cd5977615",
+      "mode": "full",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "installation": "PRIVATE_SUPPORTED_OCR_SCANS_AND_SEARCHABLE_EXPORT_VERIFIED",
+      "evidence": "docs/evidence/2026-10-22/ocr-completion.json",
+      "sourceTestSuitePassing": 730,
+      "sourceTestSuiteSkipped": 18,
+      "installedMcpTools": 133,
+      "windows": {
+        "sourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+        "mode": "full",
+        "authorizationBasis": "owner_selected_windows_install",
+        "runtimeCompositionVerified": true,
+        "publisherAuthenticated": false,
+        "nativeTools": 112,
+        "sourceTestsPassed": 679,
+        "sourceTestsSkipped": 69,
+        "shippingOcrTestsPassed": 21,
+        "sourceFullSuiteQualificationNote": "Full suite ran before the final platform-independent clipping saturation guard and added assertion. Other shipping runtime code was identical. The exact committed Windows shipping source then passed all 21 focused OCR tests, including that guard; counts are separate reruns, not additive."
+      },
+      "cloudMcpTools": 139,
+      "privatePluginVersion": "1.0.7",
+      "physicalG2Qualified": false,
+      "universalOcrAccuracyQualified": false,
+      "archivedByScope": "SCOPE-034"
+    },
+    {
+      "sourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+      "treeDigest": "70e7295b8c52c5d675a9dacb80595d44b4b2f4740bb3b2b517d4fdc18c2077fe",
+      "mode": "full",
+      "ownerTrustActive": true,
+      "authorizationBasis": "local_user_consent",
+      "installation": "PRIVATE_CHAT_SCOPE_CORRECTIONS_VERIFIED",
+      "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json",
+      "sourceTestSuitePassing": 802,
+      "sourceTestSuiteSkipped": 18,
+      "installedMcpTools": 145,
+      "windows": {
+        "sourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+        "mode": "full",
+        "authorizationBasis": "owner_selected_windows_install",
+        "runtimeCompositionVerified": true,
+        "publisherAuthenticated": false,
+        "nativeTools": 124,
+        "sourceTestsPassed": 750,
+        "sourceTestsSkipped": 70
+      },
+      "cloudMcpTools": 151,
+      "privatePluginVersion": "1.0.8",
+      "physicalG2Qualified": false,
+      "universalOcrAccuracyQualified": false,
+      "supersededBy": "f6ed05ca04ed94df37879e2525d634ef79934a6c"
+    }
+  ],
+  "priorQaWorktreeCheckpoints": [
+    {
+      "branch": "fix/operational-tool-hardening-20261016",
+      "status": "CHATGPT_ONLY_INSTALLED_ACCEPTANCE_PASSED_G2_OWNER_DEFERRED",
+      "sourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+      "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
+      "sourceCommitAsOf": "Executable candidate; following documentary commit records installed acceptance"
+    },
+    {
+      "branch": "fix/chat-scope-findings-20261022",
+      "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+      "runtimeSourceCommit": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+      "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json",
+      "sourceCommitAsOf": "Shipping runtime c82d1c6; subsequent evidence/roadmap commit does not change installed product code."
+    }
+  ],
+  "ocrCompletion20261022": {
+    "scope": "SCOPE-031",
+    "status": "QUALIFIED_PRIVATE_OCR_PROFILES_INSTALLED",
+    "report": "docs/OCR-COMPLETION-2026-10-22.md",
+    "evidence": "docs/evidence/2026-10-22/ocr-completion.json",
+    "runtimeSourceCommit": "dfb8c49b45876ac64a2eec88b8dd13bf1d5c3960",
+    "installedMac": true,
+    "installedWindows": true,
+    "searchablePdfExport": true,
+    "transcriptionAccuracyGuaranteed": false,
+    "strictHistoricalWindowsReferenceQualified": false,
+    "permissionsChanged": false,
+    "publicRelease": false,
+    "g2Unchanged": true,
+    "allFiftyQualified": false
+  },
+  "browserArchitecture20261022": {
+    "scope": "SCOPE-032",
+    "status": "DESIGN_REVIEWED_IMPLEMENTATION_PENDING",
+    "report": "docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md",
+    "contract": "docs/BROWSER-IMPLEMENTATION-CONTRACT-2026-10-22.md",
+    "endpointInventory": "docs/evidence/2026-10-22/browser-endpoint-contract.json",
+    "review": "docs/BROWSER-SERIAL-REVIEW-2026-10-22.md",
+    "evidence": "docs/evidence/2026-10-22/browser-recon.json",
+    "verification": "docs/evidence/2026-10-22/browser-design-verification.json",
+    "newBrowserFeaturesInstalled": false,
+    "paidResourcesProvisioned": false,
+    "productionChanged": false
+  },
+  "browserImplementation20261022": {
+    "scope": "SCOPE-033",
+    "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+    "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
+    "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
+    "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
+    "nativeToolsAdded": 9,
+    "actualChatHostQualified": false,
+    "cloudExecutionQualified": false,
+    "paidResourcesProvisioned": false,
+    "permissionsChanged": false,
+    "cloudWorkerPackagePrepared": true,
+    "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+    "installedMac": true,
+    "installedWindows": true,
+    "linuxQualified": false,
+    "digitalOceanAccountState": "SIGNED_IN_PAYMENT_METHOD_REQUIRED",
+    "digitalOceanAccountCheckpoint": "docs/evidence/2026-10-22/browser-digitalocean-account.json"
+  },
+  "chatScopeRepair20261022": {
+    "scope": "SCOPE-034",
+    "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
+    "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+    "sourceEvidence": "docs/evidence/2026-10-22/chat-scope-repair/source-results.json",
+    "runtimeSource": "c82d1c60cb715c8db1666a9338e737e48e5718db",
+    "evidence": "docs/evidence/2026-10-22/chat-scope-repair/installed-results.json",
+    "allFourScopedCorrections": true,
+    "hostAutomaticMetadataRefreshQualified": false,
+    "universalReliabilityQualified": false
+  },
+  "connectionRecoveryContinuation": {
+    "scope": "SCOPE-035",
+    "status": "PRIVATE_FIXES_INSTALLED_WITH_RECORDED_GAPS",
+    "parent": "4b11796b77ff25a778868d420ebe2f28d80e40df",
+    "branch": "fix/chat-scope-findings-20261022",
+    "report": "docs/CONNECTION-RECOVERY-2026-10-23.md",
+    "historicalRestartCause": "UNPROVEN",
+    "chatGptHostMetadataAndRenderer": "HOST_OWNED_LIMITATION_RETEST_PASSED_NOT_PERMANENTLY_FIXED",
+    "mainMerge": false,
+    "sourceCommit": "52f017affd685132af98f1de408d1640ef46e2c2",
+    "macInstalled": "52f017affd685132af98f1de408d1640ef46e2c2",
+    "windowsInstalled": "52f017affd685132af98f1de408d1640ef46e2c2",
+    "tests": {
+      "mac": {
+        "total": 872,
+        "pass": 847,
+        "fail": 0,
+        "skipped": 25
+      },
+      "windows": {
+        "total": 871,
+        "pass": 798,
+        "fail": 0,
+        "skipped": 73,
+        "instrumentedNativeProbeNotRerun": 1
+      },
+      "cloud": {
+        "total": 74,
+        "pass": 65,
+        "fail": 0,
+        "skipped": 9
+      }
+    },
+    "windowsNativeCatalog": {
+      "brokenIntermediate": 110,
+      "restored": 124
+    },
+    "naturalHibernateRecovery": "OBSERVED_SAME_PIDS_RECONNECTED_NOT_G2",
+    "remaining": [
+      "Historical native crash root cause",
+      "Instrumented Windows native-helper launch qualification",
+      "Oversized inline Windows preview",
+      "Full native/semantic coverage",
+      "Host renderer/cache behavior",
+      "Publisher-signed clean-machine installation",
+      "G2",
+      "Broader Office qualification",
+      "B1-B5",
+      "100-task benchmark",
+      "Other original research requests"
+    ]
+  },
+  "standaloneUsability20261023": {
+    "scope": "SCOPE-037",
+    "status": "HOSTED_USABILITY_AND_MAC_MEDIA_VERIFIED_REMAINING_GATES_OPEN",
+    "report": "docs/WEBAPP-USABILITY-2026-10-23.md",
+    "baseSource": "c7159e2eabab9c8bbf4f56f936067f0bc71ea57f",
+    "physicalIphoneQualified": false,
+    "customerAccountProvisioningQualified": false,
+    "newMacInstallerQualified": false,
+    "localEvidence": "docs/evidence/2026-10-23/usability/final-journey/journey.json",
+    "publicEvidence": "docs/evidence/2026-10-23/usability/public-local-final/public-acceptance.json",
+    "hostedEvidence": "docs/evidence/2026-10-23/usability/hosted-deployment.json",
+    "hostedJourneyEvidence": "docs/evidence/2026-10-23/usability/hosted-journey/journey.json",
+    "hostedPublicEvidence": "docs/evidence/2026-10-23/usability/hosted-public/public-acceptance.json",
+    "hostedRegressionEvidence": "docs/evidence/2026-10-23/usability/hosted-regression/live-acceptance.json",
+    "sourceCommit": "741d1b1b67b322791c5305cac0cce6ba09b3abc6",
+    "deploymentId": "dpl_6kRaYDQkkgVUNBS7Uzq7zkLgknJx",
+    "previewUrl": "https://personal-commands-connection-k20fziunf-komlan-kouhikos-projects.vercel.app/",
+    "cloudTests": {
+      "total": 98,
+      "passed": 87,
+      "failed": 0,
+      "skipped": 11
+    },
+    "realBrowserJourneyChecks": 12,
+    "hostedChecks": {
+      "journey": 12,
+      "regression": 6,
+      "public": 5
+    },
+    "mediaEncodedOnMac": true,
+    "hostedMacPlaybackEvidence": "docs/evidence/2026-10-23/usability/hosted-media-mac.json",
+    "mediaSha256": "4dd10a345cbfbc10354018b3aa7289a1b12671d82d4c300a1eadddec8a5b57f0"
+  },
+  "standaloneWebApp20261023": {
+    "scope": "SCOPE-036",
+    "status": "PRIVATE_PREVIEW_FOUNDATION_VERIFIED_REMAINING_GATES_OPEN",
+    "report": "docs/STANDALONE-WEBAPP-2026-10-23.md",
+    "runtimeSourceObserved": "52f017affd685132af98f1de408d1640ef46e2c2",
+    "sourceReconciliation": "2e96f2e",
+    "physicalIphoneQualified": false,
+    "cloudExecutionQualified": false,
+    "wholeDesktopStreamingQualified": false,
+    "cloudTests": {
+      "total": 89,
+      "passed": 78,
+      "failed": 0,
+      "skipped": 11
+    },
+    "githubPrHeadsPreserved": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pullRequest": "https://github.com/kkoly10/personal-commands/pull/9",
+    "hostedDeviceControlQualified": true,
+    "qualification": "Scoped owner preview: actual Windows/Mac file actions, device switching, generic offline shell and reconnect without replay. Broader native, physical mobile and commercial gates remain open.",
+    "sourceCommit": "ecb764deab72f1b3159614d37310857692e53f2b",
+    "deploymentId": "dpl_3zXMzWsoD5GqAMKUrBzka2a8xqao",
+    "previewUrl": "https://personal-commands-connection-l8ztgjuug-komlan-kouhikos-projects.vercel.app/app/",
+    "hostedEvidence": "docs/evidence/2026-10-23/webapp/vercel-preview/live-acceptance.json",
+    "configurationEvidence": "docs/evidence/2026-10-23/webapp/hosted-configuration.json",
+    "githubActions": "JOBS_NOT_STARTED_ACCOUNT_BILLING_OR_SPENDING_LIMIT"
+  },
+  "reconciledHistoricalBranch20261019": {
+    "branch": "feat/multi-device-windows-20261018",
+    "head": "dca2fe9a698fe8d5e2349828718256a8eb743b21",
+    "historicalOnly": true,
+    "reason": "Parallel branch evidence retained; current installed/runtime records and SCOPE-025 onward remain authoritative. Branch-local scope IDs collide and are not relabeled as current scope.",
+    "checkpoints": {
+      "windowsTargetingAndFullstack": {
+        "scope": "SCOPE-023",
+        "status": "INSTALLED_TARGETING_AND_REPRESENTATIVE_FS1_VERIFIED_BROADER_ACCEPTANCE_OPEN",
+        "report": "docs/WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md",
+        "originalCriteria": "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "retainedPhases": [
+          "FS-0",
+          "FS-1",
+          "FS-2",
+          "FS-3",
+          "FS-4",
+          "FS-5",
+          "FS-6",
+          "FS-7",
+          "FS-8",
+          "FS-9"
+        ],
+        "evidence": [
+          "docs/evidence/2026-10-19/windows-targeting-source.json",
+          "docs/evidence/2026-10-19/windows-fullstack-before-install.json",
+          "docs/evidence/2026-10-19/windows-whole-suite.json",
+          "docs/evidence/2026-10-19/windows-targeting-installed.json",
+          "docs/evidence/2026-10-19/windows-fullstack-installed.json",
+          "docs/evidence/2026-10-19/windows-installed-bundle.json",
+          "docs/evidence/2026-10-19/windows-shared-mac-regression.json"
+        ],
+        "sourceNativeTargeting": "PASS_OWNED_FIXTURE_96_DPI",
+        "focusedRuntimeTests": {
+          "tests": 56,
+          "pass": 52,
+          "fail": 0,
+          "skip": 4
+        },
+        "wholeWindowsSuite": {
+          "tests": 570,
+          "pass": 507,
+          "fail": 47,
+          "skip": 16,
+          "cancelled": 0
+        },
+        "completeParity": false,
+        "commercialCertification": false,
+        "installedSource": "bf4e212d0dcd10829813322d713d8879831e6e7c",
+        "representativeFS1": "PASS",
+        "installedNativeTargeting": "PASS_32_CLOUD_CALLS_OWNED_FIXTURE_96_DPI",
+        "finalRuntimeTests": {
+          "pass": 46,
+          "fail": 0,
+          "skip": 4
+        },
+        "sharedMacRegression": {
+          "pass": 559,
+          "fail": 0,
+          "skip": 13
+        }
+      },
+      "windowsStartupRecovery20261019": {
+        "status": "INSTALLED_REBOOT_VERIFIED_PHYSICAL_SLEEP_AND_SOAK_OPEN",
+        "report": "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
+        "physicalRebootPassed": true,
+        "physicalSleepWakePassed": false,
+        "wholeWindowsSuite": {
+          "tests": 577,
+          "pass": 513,
+          "fail": 48,
+          "skip": 16,
+          "cancelled": 0
+        },
+        "originalTerminationCause": "UNKNOWN_NO_TASK_OPERATIONAL_HISTORY",
+        "installedSource": "03c2f9e63547144ad690688bff4df8f8f1ab4e6e",
+        "evidence": [
+          "docs/evidence/2026-10-19/windows-startup-recovery.json",
+          "docs/evidence/2026-10-19/windows-startup-cloud.json",
+          "docs/evidence/2026-10-20/windows-post-reboot.json"
+        ],
+        "focusedTests": {
+          "tests": 28,
+          "pass": 28,
+          "fail": 0
+        },
+        "finalRecoveryCases": {
+          "pass": 7,
+          "fail": 0
+        },
+        "workerRecoveryMs": 4050,
+        "supervisorRecoveryMs": 37310,
+        "nativeComponentsPreserved": 3,
+        "advertisedWindowsTools": 108,
+        "postRebootEvidence": "docs/evidence/2026-10-20/windows-post-reboot.json",
+        "postRebootWorkerPid": 9212,
+        "secondsFromBootToWorker": 46.22636
+      },
+      "browserSessionExperience20261020": {
+        "scope": "SCOPE-025",
+        "status": "RESEARCH_AND_DESIGN_RECORDED_IMPLEMENTATION_OPEN",
+        "report": "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md",
+        "designReport": "docs/INTERACTIVE-BROWSER-ARCHITECTURE-2026-10-21.md",
+        "researchSources": "docs/INTERACTIVE-BROWSER-SOURCES-2026-10-21.md",
+        "designSourceInspected": "4b2156628a1d13d149a7f21b06bccbfb41204b4f",
+        "researchLanguages": [
+          "en",
+          "fr",
+          "de",
+          "es",
+          "pt",
+          "ar",
+          "zh",
+          "ja",
+          "ko",
+          "hi"
+        ],
+        "regionalSurvey": [
+          "North America",
+          "South America",
+          "Europe",
+          "Africa",
+          "Asia",
+          "Oceania"
+        ],
+        "surveyIsExhaustive": false,
+        "selfHosting": {
+          "ownerPreference": "SELF_HOSTED",
+          "initialAudience": [
+            "US",
+            "Canada"
+          ],
+          "report": "docs/SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md",
+          "priceAndCalculationEvidence": "docs/evidence/2026-10-21/self-hosted-browser-hosting-research.json",
+          "developmentHostingBudgetUsdPerMonth": 20,
+          "budgetExcludes": [
+            "tax",
+            "traffic/storage extras",
+            "model/API usage",
+            "existing services"
+          ],
+          "firstPilotCandidate": "Local development, then one Hetzner CX33 Europe shared-CPU VM with n.eko/Chromium and PC adapter; $10.59/month including IPv4 before extras, subject to stock",
+          "developmentBudgetEvidence": "docs/evidence/2026-10-21/self-hosted-browser-development-budget.json",
+          "laterProductionCandidate": "Hetzner Ashburn, subject to real US/Canada latency and capacity qualification",
+          "alternative": "DigitalOcean for Toronto placement or better measured per-node network fit",
+          "runtimeImplemented": false,
+          "hostingProvisioned": false,
+          "sessionDensityBenchmarked": false,
+          "supersedesManagedProviderPreference": true
+        },
+        "localBrowserStreamingFeasible": true,
+        "executionModes": [
+          "device",
+          "cloud"
+        ],
+        "automaticCloudRecoveryRequested": true,
+        "sourceInspected": "49a23c7334e9251ba802ce35aba3016eefdf41da",
+        "existingWindowsBrowserOperations": 7,
+        "existingWindowsPersistentProfile": true,
+        "existingMcpDeviceRouting": true,
+        "chatGptBrowserControlObserved": true,
+        "claudeBrowserAcceptancePassed": false,
+        "cloudBrowserExecutorImplemented": false,
+        "newSessionApiImplemented": false,
+        "liveBrowserViewerImplemented": false,
+        "inChatInteractiveBrowserImplemented": false,
+        "automaticCloudRecoveryImplemented": false,
+        "specializedCloudBrowserWorkerImplemented": false,
+        "noNewApprovalMatrix": true,
+        "architectureContracts": [
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "phases": [
+          {
+            "id": "BROWSE-00",
+            "title": "Thin real local/cloud browser and interactive chat-host feasibility slice",
+            "status": "PLANNED",
+            "owners": [
+              "FS-7",
+              "MULTI-05",
+              "REMOTE-03",
+              "REMOTE-06"
+            ]
+          },
+          {
+            "id": "BROWSE-01",
+            "title": "Named device browser sessions and profile continuity",
+            "status": "PLANNED",
+            "owners": [
+              "FS-7",
+              "PERSONAL-01",
+              "QA-03"
+            ]
+          },
+          {
+            "id": "BROWSE-02",
+            "title": "Page-native actions with frame/document targeting",
+            "status": "PLANNED",
+            "owners": [
+              "FS-7",
+              "FS-8",
+              "EXP-01"
+            ]
+          },
+          {
+            "id": "BROWSE-03",
+            "title": "Interactive local/cloud viewer, exact window targeting and user takeover",
+            "status": "PLANNED",
+            "owners": [
+              "PERSONAL-01",
+              "REMOTE-03",
+              "REMOTE-05"
+            ]
+          },
+          {
+            "id": "BROWSE-04",
+            "title": "Actual ChatGPT and Claude integration acceptance",
+            "status": "PLANNED",
+            "owners": [
+              "MULTI-01",
+              "MULTI-05"
+            ]
+          },
+          {
+            "id": "BROWSE-05",
+            "title": "Independent self-hosted cloud browser execution, worker lifecycle and saved profile continuity",
+            "status": "PLANNED",
+            "owners": [
+              "REMOTE-06",
+              "FS-7",
+              "QA-02"
+            ]
+          },
+          {
+            "id": "BROWSE-06",
+            "title": "Durable browser tasks, progress and optional specialized worker",
+            "status": "PLANNED",
+            "owners": [
+              "JOBS-01",
+              "FS-8",
+              "QA-02"
+            ]
+          },
+          {
+            "id": "BROWSE-07",
+            "title": "Automatic eligible local-to-cloud task recovery and effect reconciliation",
+            "status": "PLANNED",
+            "owners": [
+              "CONN-03",
+              "FS-8",
+              "JOBS-01"
+            ]
+          },
+          {
+            "id": "BROWSE-08",
+            "title": "Full-stack browser acceptance, phone usability and failure qualification",
+            "status": "PLANNED",
+            "owners": [
+              "FS-7",
+              "FS-8",
+              "FS-9",
+              "QA-02",
+              "QA-03"
+            ]
+          }
+        ],
+        "qualification": "Expanded owner-approved architecture and multilingual research only. BROWSE-00..08, real chat/mobile streaming/input, cloud execution, specialized worker and automatic task recovery remain unbuilt/unverified; no runtime or installed capability is claimed."
+      }
+    },
+    "originalScopes": [
+      {
+        "id": "SCOPE-024",
+        "title": "Windows automatic startup and supervisor recovery",
+        "origin": "Owner reboot exposed a stopped task; owner requested a complete reliability repair on 2026-10-19",
+        "reason": "Recover a dead launcher independently, preserve intentional disconnect/privacy/stop, and prove actual scheduler and cloud recovery.",
+        "workstreams": [
+          "CONN-01",
+          "CONN-02",
+          "DIAG-01",
+          "EXP-01",
+          "BASE-01",
+          "FS-0",
+          "QA-02"
+        ],
+        "displaces": [],
+        "status": "INSTALLED_REBOOT_VERIFIED_PHYSICAL_SLEEP_AND_SOAK_OPEN",
+        "acceptance": "Failing regressions, serial design and implementation challenges, real scheduled timer recovery, no duplicate workers, explicit Disconnect and marker preservation, installed cloud commands after worker and launcher failure, preserved qualified native tools.",
+        "report": "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
+        "latestEvidence": "docs/evidence/2026-10-20/windows-post-reboot.json",
+        "installedSource": "03c2f9e63547144ad690688bff4df8f8f1ab4e6e"
+      },
+      {
+        "id": "SCOPE-025",
+        "title": "One interactive browser with local and cloud execution and eligible task recovery",
+        "origin": "Owner requested TinyFish research and roadmap inspection on 2026-10-20, then selected one interactive interface, two execution modes, specialized browser work and local-to-cloud task recovery with worldwide multilingual research on 2026-10-21; subsequently selected self-hosting and identified the initial audience as mostly US/Canada",
+        "reason": "Existing device/browser/MCP tools do not yet provide a complete in-chat interactive session/profile/viewer experience, independent cloud Chromium executor or automatic task recovery. Local browser streaming is feasible and explicitly included.",
+        "workstreams": [
+          "FS-7",
+          "FS-8",
+          "PERSONAL-01",
+          "MULTI-01",
+          "MULTI-05",
+          "REMOTE-03",
+          "REMOTE-05",
+          "REMOTE-06",
+          "JOBS-01",
+          "QA-02",
+          "QA-03",
+          "EXP-01",
+          "CONN-03",
+          "FS-9"
+        ],
+        "displaces": [],
+        "status": "RESEARCH_AND_DESIGN_RECORDED_IMPLEMENTATION_OPEN",
+        "acceptance": "Real ChatGPT/Claude in-chat human mouse/keyboard/mobile interaction and typed agent actions on exact local Mac/Windows and cloud targets; named profile/account continuity; both laptops offline cloud execution; authorized visible recovery with source fencing and unknown-effect reconciliation; specialized worker continuation after chat disconnect; measured full-stack browser task outcomes, restart/sleep/partition/cancel and cleanup. Existing privacy/stop retained; no new mandatory approval matrix. No source-only or provider-demo claim counts as live acceptance.",
+        "report": "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md",
+        "designReport": "docs/INTERACTIVE-BROWSER-ARCHITECTURE-2026-10-21.md",
+        "researchSources": "docs/INTERACTIVE-BROWSER-SOURCES-2026-10-21.md",
+        "selfHostingReport": "docs/SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md",
+        "developmentHostingConstraint": "Owner requires development hosting under $20/month with zero clients; start local, then one shared-CPU VM. Production fleet costs are deferred; no purchase/provisioning is authorized by this research request.",
+        "selfHostingQualification": "Self-hosted cloud browser with real chat/mobile interaction; measured regional latency, session density and traffic; worker/relay failure, drain and profile/task recovery. Hosting research does not satisfy these live acceptance cases.",
+        "implementationOpen": true
+      }
+    ]
+  },
+  "reconciledControlConnectionCheckpoint20261017": {
+    "branch": "fix/control-endpoint-and-portable-probe-20261017",
+    "head": "ae7b3c9912ec1478604e308be23026bcacd082ae",
+    "historicalOnly": true,
+    "report": "docs/REVIEW-FIXES-2026-10-17.md",
+    "evidence": "docs/evidence/2026-10-17/review-fixes-installed.json",
+    "meaning": "Restore the independently reviewed native configured-loopback helper and its tests; retain newer platform capability declarations and CI coverage. No new native installation is performed by the web work."
+  },
+  "openGapsContinuation": {
+    "scope": "SCOPE-038",
+    "status": "SCOPED_REPAIRS_PRIVATELY_INSTALLED_REMAINING_GAPS_OPEN",
+    "report": "docs/OPEN-GAPS-REPAIR-2026-10-23.md",
+    "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
+    "installedSource": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+    "actualChatGPTFreshCalls": 4,
+    "macSuite": {
+      "total": 903,
+      "pass": 878,
+      "fail": 0,
+      "skip": 25,
+      "node": "v26.7.0",
+      "logSha256": "5fc173cc29708ea1ca67ca563a52f80087433e1d4f841a3a4242483e00a18c44"
+    },
+    "windowsSuite": {
+      "total": 903,
+      "pass": 829,
+      "fail": 0,
+      "skip": 74,
+      "nativeSnapshotTestIncluded": true
+    },
+    "cloudSuite": {
+      "total": 74,
+      "pass": 65,
+      "fail": 0,
+      "skip": 9,
+      "logSha256": "d3ce028473d96c6465aea239eecc07b0823a4902445a4e7986a7263501b5793e"
+    },
+    "liveStopUsedAsFixture": false,
+    "permissionsChanged": false,
+    "productionChanged": false,
+    "remaining": [
+      "Physical G2 reboot/login and phone-cellular acceptance; owner presence required",
+      "New native Windows signing/Code Integrity and genuine clean OS installation; hosted runners blocked by account billing gate",
+      "Historical Windows 0xC0000409 subcode/stack not captured",
+      "Windows resized inline preview and ordinary document/OCR source limits; no withdrawn preview helper reintroduced",
+      "Arbitrary native Office/PPTX fidelity, OCR accuracy, full MMC/semantic coverage",
+      "Browser B1-B5 actual chat/media/mobile/cloud execution/migration and broader frame/dialog controls",
+      "Host-owned rendering/cache/branding case 17835085; exact earlier OpenAI rejection rule undisclosed",
+      "Sustained daily-use reliability/100-task acceptance; original unqualified research requests remain open"
+    ]
+  },
+  "ownerVerificationPolicy": {
+    "date": "2026-10-23",
+    "authority": "Owner: never rely on native GitHub CI; always do it locally",
+    "execution": "Local Windows and Mac resources",
+    "githubHostedCiRequired": false,
+    "waitForGithubCi": false,
+    "evidence": "Record source, platform, actual local results and explicit skips"
+  },
+  "githubUiMerge20261023": {
+    "scope": "SCOPE-039",
+    "status": "SCOPED_LOCAL_UI_VERIFIED_MAIN_MERGE_PENDING_NATIVE_EDGE_LIMIT_RETAINED",
+    "report": "docs/UI-MERGE-2026-10-23.md",
+    "uiSource": "583207edd5abdea534c7fca063c34e66019ffb56",
+    "maintenanceHead": "9b8ccb6",
+    "originalMain": "4686b38",
+    "pullRequest": "https://github.com/kkoly10/personal-commands/pull/9",
+    "canonicalImportedRepairScope": "SCOPE-038",
+    "originalImportedEvidenceScope": "SCOPE-036",
+    "nativeInstallPerformed": false,
+    "localEvidence": "docs/evidence/2026-10-23/ui-merge/validation.json",
+    "nativeWindowsFullSuiteGreen": false,
+    "uiVerificationPassed": true
   }
 }
