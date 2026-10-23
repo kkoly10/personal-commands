@@ -1,0 +1,9 @@
+{
+  "source": "bf4e212d0dcd10829813322d713d8879831e6e7c",
+  "installedMacUnchanged": true,
+  "sourceWorktree": "/Users/komlankouhikocrecyolympe/Documents/PC-WindowsParitySource-20261019",
+  "result": {
+    "exitCode": 0,
+    "rendered": "[stderr] From https://github.com/kkoly10/personal-commands\n[stderr]  * branch            feat/multi-device-windows-20261018 -> FETCH_HEAD\n[stderr]    4e3b24e..bf4e212  feat/multi-device-windows-20261018 -> origin/feat/multi-device-windows-20261018\n[stderr] Previous HEAD position was 4e3b24e Fix Windows exact-window targeting and full-stack execution status\n[stderr] HEAD is now at bf4e212 Preserve job lease mode when reading or replaying process sessions\n[stdout] ﹣ Windows package operations reject non-Windows managers and ambiguous/injected IDs (0.049042ms) # SKIP\n[stdout] ﹣ Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID (0.043125ms) # SKIP\n[stdout] ℹ tests 572\n[stdout] ℹ suites 0\n[stdout] ℹ pass 559\n[stdout] ℹ fail 0\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 13\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 7204.832833"
+  }
+}

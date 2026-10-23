@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "transport": "actual ChatGPT Personal Commands devices.call",
+  "checks": [
+    {
+      "phase": "workerRecovery",
+      "tool": "terminal.exec",
+      "requestId": "16d9fb6e-cdc7-4ac1-96ba-d237060bc676",
+      "isError": false,
+      "exitCode": 0,
+      "rendered": "[stdout] PC_WORKER_RECOVERY_CLOUD_OK"
+    },
+    {
+      "phase": "supervisorRecovery",
+      "tool": "terminal.exec",
+      "requestId": "1028417a-12cf-4794-b563-89fd05fe5645",
+      "isError": false,
+      "exitCode": 0,
+      "rendered": "[stdout] PC_SUPERVISOR_RECOVERY_CLOUD_OK"
+    },
+    {
+      "phase": "privateAfterRecovery",
+      "tool": "filesystem.read",
+      "requestId": "a7f8e012-14b9-4404-9206-594d5bc3d83b",
+      "isError": true,
+      "error": {
+        "code": "PRIVATE_HUMAN_ACTIVE",
+        "message": "Private Human blocks AI access."
+      }
+    },
+    {
+      "phase": "resumedRead",
+      "tool": "filesystem.read",
+      "requestId": "f788a548-0777-4646-a129-4967384cb889",
+      "isError": false,
+      "readReturned": true
+    },
+    {
+      "phase": "finalCommand",
+      "tool": "terminal.exec",
+      "requestId": "87c9dcf6-b1ef-4d4a-bc9f-dab03f500bb7",
+      "isError": false,
+      "exitCode": 0,
+      "rendered": "[stdout] PC_FINAL_REPAIR_CLOUD_OK"
+    },
+    {
+      "phase": "finalHealth",
+      "tool": "system.health",
+      "requestId": "66887a74-4cb2-4319-9102-2c92caad7d85",
+      "isError": false,
+      "health": {
+        "ok": true,
+        "mode": "full",
+        "release": null,
+        "processId": 17656,
+        "timestamp": "2026-10-19T05:26:18.623Z",
+        "killSwitch": {
+          "active": false,
+          "reason": "MARKER_ABSENT",
+          "safetyHoldActive": false,
+          "ownerEmergencyStopActive": false
+        },
+        "controlLimits": {
+          "keyboard": {
+            "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+          },
+          "mouseFallback": {
+            "enabled": true,
+            "reasonCode": "ENABLED"
+          },
+          "screenCapture": {
+            "enabled": true,
+            "osPermission": "NOT_PROBED_BY_HEALTH",
+            "maximumInlineBytes": 2097152
+          },
+          "systemDialogs": {
+            "cancelTool": null,
+            "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+            "discoveryTool": null,
+            "authentication": "HUMAN_REQUIRED",
+            "allSystemScreensSupported": false
+          }
+        },
+        "policyProfile": "developer",
+        "configuredMode": "full",
+        "processSessions": 1,
+        "killSwitchActive": false,
+        "ownerTrustActive": false,
+        "safetyHoldActive": false,
+        "authorizationBasis": "owner_selected_windows_install",
+        "ownerEmergencyStopActive": false,
+        "requestId": "66887a74-4cb2-4319-9102-2c92caad7d85",
+        "requestState": "completed"
+      }
+    }
+  ],
+  "finalCatalog": {
+    "status": "online",
+    "capabilities": 108
+  }
+}

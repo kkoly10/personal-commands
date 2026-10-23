@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-19",
+  "sourceBase": "383826e2507866866021d3228a5175c6478c7061",
+  "status": "INSTALLED_REBOOT_VERIFIED_PHYSICAL_SLEEP_AND_SOAK_OPEN",
+  "preRepair": {
+    "lastBoot": "2026-10-19T04:58:37.500Z",
+    "taskAttempt": "2026-10-19T04:58:59Z",
+    "lastTaskResult": 3221225786,
+    "lastTaskHex": "0xC000013A",
+    "taskState": "Ready",
+    "workerPresent": false,
+    "cachedStatusWasConnected": true,
+    "manualRecoveryTaskStart": "2026-10-19T05:01:58Z",
+    "manualRecoveryPid": 4788,
+    "originalTerminationCause": "UNKNOWN_NO_OPERATIONAL_TASK_HISTORY"
+  },
+  "sourceTests": {
+    "initialNewRegressions": {
+      "tests": 5,
+      "pass": 0,
+      "fail": 5
+    },
+    "initialCombined": {
+      "tests": 28,
+      "pass": 27,
+      "fail": 1,
+      "failedCase": "independent scheduler timer deadline",
+      "diagnostics": "First miss not retrospectively explained; later isolated and whole-suite cases passed."
+    },
+    "isolatedTimer": {
+      "pass": 1,
+      "fail": 0,
+      "recoveryMs": 61054
+    },
+    "wholeWindows": {
+      "tests": 577,
+      "pass": 515,
+      "fail": 46,
+      "skip": 16,
+      "cancelled": 0,
+      "exitCode": 1,
+      "timerRecoveryMs": 60968,
+      "failedTests": [
+        "installed control launch uses exact versioned release, not an arbitrary app path",
+        "symlink to another app is never overwritten",
+        "switching an existing Chrome tab verifies window, index, and exact destination URL",
+        "stale indices fail before activation instead of switching to another tab",
+        "browser changing or redirecting selected tab must not yield verified success",
+        "a successful Apple Events set command without a changed active index fails verification",
+        "invalid browser tab indices are rejected before running OS events",
+        "targeted lookup supports a valid tab outside the 200-row enumeration limit",
+        "browser tab lookup preserves timeout and permission errors instead of misreporting stale indices",
+        "upgrade replaces only the owned Desktop shortcut, leaving app bundles untouched",
+        "rollback restores the previous app shortcut",
+        "first installation creates a shortcut, and rollback removes only that new shortcut if no prior app exists",
+        "the exact legacy Owner app shortcut can be retired without deleting its target",
+        "a legacy-named shortcut pointing anywhere else is preserved",
+        "actual linked Git worktrees share metadata ownership while unrelated repositories progress",
+        "linked-worktree aliases resolve the same common metadata and preserve distinct workspace locks",
+        "an alias pointing into a nested worktree directory still finds the real repository root",
+        "relative gitdir and absolute commondir resolve the actual shared repository",
+        "malformed or oversized Git pointer metadata cannot create an under-scoped Git lock",
+        "ordinary file edits in separate worktrees remain independent",
+        "a queued Git action refuses a changed repository pointer before invoking its handler",
+        "invalid shared-metadata pointers are bounded and conservatively coordinated",
+        "a task revalidates repository metadata between Git steps",
+        "config rejects a symlinked state directory and canonicalizes its parent",
+        "symlinks, unexpectedly large markers and unreadable states fail closed",
+        "upgrades preserve the active managed installation as configuration source",
+        "AI cannot click the owner-only Git trust button inside Personal Commands Control",
+        "git actions from nested folders and symlink aliases share one real repository lock",
+        "Mail rejects a credential attachment before creating a composer",
+        "Mail content/archive guard is before composer creation, while a safe attachment still works",
+        "file scanner does not follow links or block on FIFOs",
+        "malformed, forged-flag, oversized, or group-writable preference fails closed",
+        "symlinks to other locations never become an accepted Full preference",
+        "revocation takes effect on the very next capability, before agent restart",
+        "healthy Terminal executes user command once and confirms actual shell exit code",
+        "stale GUI triggers a new normal Terminal instance and executes the command after recovery",
+        "failure to create a new working Terminal window does not submit any command",
+        "Terminal new instance launched but not ready is not falsely reported as operational",
+        "submission-timeout uncertainty never causes blind duplicate command execution",
+        "long-running commands report pending rather than falsely complete",
+        "nonzero shell exit is verified as an actual failure, not a successful app_run task",
+        "empty commands are rejected before opening a Terminal instance",
+        "entire consent suite survives installed-style inherited owner paths without touching them",
+        "retired experimental stdio wrapper cannot start a parallel runtime or proxy",
+        "single-instance tunnel lock rejects duplicate without deleting live health and releases after exit",
+        "tunnel LaunchAgent uses explicit zsh and secret store never passes key in argv"
+      ],
+      "fullLogSha256": "22f8aa82e6c95170f61a2e6dbe3465bde173080093cad76f917c3bd0232212e8"
+    },
+    "controlledFocused": {
+      "tests": 28,
+      "pass": 28,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0,
+      "concurrency": 2,
+      "command": "node --import ./tests/isolate-state-env.mjs --test --test-concurrency=2 tests/windows-startup-recovery.test.mjs tests/windows-device-lifecycle.test.mjs tests/windows-cloud-runtime.test.mjs tests/device-hub.test.mjs tests/device-tls.test.mjs tests/windows-native-bundle.test.mjs tests/windows-native-preflight.test.mjs",
+      "timerRecoveryMs": 61812,
+      "logSha256": "d45b22a2b2d6dd40c76ae5509f032c67e77135eecc7c10c0aa5de51f7474e865"
+    },
+    "finalWholeWindows": {
+      "tests": 577,
+      "pass": 513,
+      "fail": 48,
+      "skip": 16,
+      "cancelled": 0,
+      "concurrency": 4,
+      "exitCode": 1,
+      "timerRecoveryMs": 60765,
+      "failedTests": [
+        "installed control launch uses exact versioned release, not an arbitrary app path",
+        "symlink to another app is never overwritten",
+        "switching an existing Chrome tab verifies window, index, and exact destination URL",
+        "stale indices fail before activation instead of switching to another tab",
+        "browser changing or redirecting selected tab must not yield verified success",
+        "a successful Apple Events set command without a changed active index fails verification",
+        "invalid browser tab indices are rejected before running OS events",
+        "targeted lookup supports a valid tab outside the 200-row enumeration limit",
+        "browser tab lookup preserves timeout and permission errors instead of misreporting stale indices",
+        "upgrade replaces only the owned Desktop shortcut, leaving app bundles untouched",
+        "rollback restores the previous app shortcut",
+        "first installation creates a shortcut, and rollback removes only that new shortcut if no prior app exists",
+        "the exact legacy Owner app shortcut can be retired without deleting its target",
+        "a legacy-named shortcut pointing anywhere else is preserved",
+        "actual linked Git worktrees share metadata ownership while unrelated repositories progress",
+        "linked-worktree aliases resolve the same common metadata and preserve distinct workspace locks",
+        "an alias pointing into a nested worktree directory still finds the real repository root",
+        "relative gitdir and absolute commondir resolve the actual shared repository",
+        "malformed or oversized Git pointer metadata cannot create an under-scoped Git lock",
+        "ordinary file edits in separate worktrees remain independent",
+        "a queued Git action refuses a changed repository pointer before invoking its handler",
+        "invalid shared-metadata pointers are bounded and conservatively coordinated",
+        "a task revalidates repository metadata between Git steps",
+        "config rejects a symlinked state directory and canonicalizes its parent",
+        "symlinks, unexpectedly large markers and unreadable states fail closed",
+        "upgrades preserve the active managed installation as configuration source",
+        "AI cannot click the owner-only Git trust button inside Personal Commands Control",
+        "git actions from nested folders and symlink aliases share one real repository lock",
+        "Mail rejects a credential attachment before creating a composer",
+        "Mail content/archive guard is before composer creation, while a safe attachment still works",
+        "file scanner does not follow links or block on FIFOs",
+        "malformed, forged-flag, oversized, or group-writable preference fails closed",
+        "symlinks to other locations never become an accepted Full preference",
+        "revocation takes effect on the very next capability, before agent restart",
+        "healthy Terminal executes user command once and confirms actual shell exit code",
+        "stale GUI triggers a new normal Terminal instance and executes the command after recovery",
+        "failure to create a new working Terminal window does not submit any command",
+        "Terminal new instance launched but not ready is not falsely reported as operational",
+        "submission-timeout uncertainty never causes blind duplicate command execution",
+        "long-running commands report pending rather than falsely complete",
+        "nonzero shell exit is verified as an actual failure, not a successful app_run task",
+        "empty commands are rejected before opening a Terminal instance",
+        "entire consent suite survives installed-style inherited owner paths without touching them",
+        "retired experimental stdio wrapper cannot start a parallel runtime or proxy",
+        "single-instance tunnel lock rejects duplicate without deleting live health and releases after exit",
+        "tunnel LaunchAgent uses explicit zsh and secret store never passes key in argv",
+        "Windows Microsoft Edge: native tab navigation, stable targets and recovery",
+        "Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID"
+      ],
+      "logSha256": "f3bf058b87edd9cad61981e73edd6fa8710a08ae905602d44646c485452e2eab",
+      "note": "All seven startup recovery tests passed, including the UTC regression. No whole-suite green claim."
+    },
+    "nativeFollowup": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "concurrency": 1,
+      "logSha256": "77c5a33201ce70f5702220a9db21c5dd76ae6b6b50a86ecd710dc26082d66bf3",
+      "note": "Both browsers and six utility cases passed sequentially. The final whole-suite Edge case reported BROWSER_WINDOW_AMBIGUOUS, and Code Integrity event 3077 independently confirmed the temporary menu fixture was blocked at 2026-10-19T05:24:45Z. No OS policy was changed; successful followup does not erase whole-suite failures."
+    },
+    "utcCompatibility": {
+      "beforeFix": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      },
+      "afterFix": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0
+      },
+      "realPowerShell7": "Connected after timestamp fix without restarting the healthy worker"
+    }
+  },
+  "physicalRebootPassed": true,
+  "physicalSleepWakePassed": false,
+  "commercialReliabilityCertified": false,
+  "installedSource": "03c2f9e63547144ad690688bff4df8f8f1ab4e6e",
+  "installed": {
+    "bundle": {
+      "installRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\03c2f9e63547-runtime-20261019052416\\agent",
+      "sourceCommit": "03c2f9e63547144ad690688bff4df8f8f1ab4e6e",
+      "nativePreserved": true,
+      "extendedNativeQualified": true,
+      "native": [
+        {
+          "name": "DesktopAgent.exe",
+          "sha256": "14C34320B3DA4525E96B266A9C257B675C93F633348E42810F1D2B337782283D",
+          "matchesOriginal": true
+        },
+        {
+          "name": "ProcessHost.exe",
+          "sha256": "C6F8C3FD8C5B9E9FD18EEBB46D7D9DB7213B72267FE5CA9572CE29C9AD84E259",
+          "matchesOriginal": true
+        },
+        {
+          "name": "UtilityAgent.exe",
+          "sha256": "99F66D283041006362AB80EFA9F6B08F5B2AF1BF9F03D7BFC2B657C503AA39B8",
+          "matchesOriginal": true
+        }
+      ],
+      "scriptHashes": [
+        {
+          "file": "native/windows/launch-device.ps1",
+          "sha256": "a048eeb2bbc19662a4840064ed765fcaf235eec751d338a70e56455fb4551f6e",
+          "matchesSource": true
+        },
+        {
+          "file": "native/windows/device-lifecycle.ps1",
+          "sha256": "27df08230a0cf20f14f9d563059f892091a5d1ce6b998921c40dc846cfab2079",
+          "matchesSource": true
+        },
+        {
+          "file": "scripts/device-control.ps1",
+          "sha256": "02606dae9ca0e72005cb5c3fb939195a978663420dbaf1a25264e9ad30dfcb96",
+          "matchesSource": true
+        }
+      ],
+      "nativeManifest": {
+        "schemaVersion": 1,
+        "profile": "extended",
+        "sha256": {
+          "DesktopAgent.exe": "14c34320b3da4525e96b266a9c257b675c93f633348e42810f1d2b337782283d",
+          "ProcessHost.exe": "c6f8c3fd8c5b9e9fd18eebb46d7d9db7213b72267fe5ca9572ce29c9ad84e259",
+          "UtilityAgent.exe": "99f66d283041006362ab80efa9f6b08f5b2af1bf9f03d7bfc2b657c503aa39b8"
+        },
+        "desktopFeatures": [
+          "menu",
+          "recover",
+          "credential",
+          "exact-window-v2"
+        ]
+      },
+      "shortcutArguments": "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\Komlan\\PersonalCommands\\releases\\03c2f9e63547-runtime-20261019052416\\agent\\scripts\\device-control.ps1\"",
+      "triggers": 5,
+      "taskXml": "<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n<Task version=\"1.3\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\r\n  <RegistrationInfo>\r\n    <Description>Personal Commands: recover automatically while signed in. Use Disconnect in Personal Commands to stay disconnected.</Description>\r\n    <URI>\\Personal Commands Device</URI>\r\n  </RegistrationInfo>\r\n  <Principals>\r\n    <Principal id=\"Author\">\r\n      <UserId>S-1-5-21-1140182799-2732214060-109182170-1001</UserId>\r\n      <LogonType>InteractiveToken</LogonType>\r\n    </Principal>\r\n  </Principals>\r\n  <Settings>\r\n    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>\r\n    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>\r\n    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>\r\n    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\r\n    <RestartOnFailure>\r\n      <Count>999</Count>\r\n      <Interval>PT1M</Interval>\r\n    </RestartOnFailure>\r\n    <StartWhenAvailable>true</StartWhenAvailable>\r\n    <IdleSettings>\r\n      <StopOnIdleEnd>false</StopOnIdleEnd>\r\n      <RestartOnIdle>false</RestartOnIdle>\r\n    </IdleSettings>\r\n    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>\r\n  </Settings>\r\n  <Triggers>\r\n    <LogonTrigger>\r\n      <Delay>PT15S</Delay>\r\n      <UserId>DESKTOP-GK1O0VJ\\Komlan</UserId>\r\n    </LogonTrigger>\r\n    <TimeTrigger>\r\n      <StartBoundary>2026-10-19T01:24:44</StartBoundary>\r\n      <Repetition>\r\n        <Interval>PT1M</Interval>\r\n      </Repetition>\r\n    </TimeTrigger>\r\n    <SessionStateChangeTrigger>\r\n      <Delay>PT5S</Delay>\r\n      <StateChange>SessionUnlock</StateChange>\r\n      <UserId>DESKTOP-GK1O0VJ\\Komlan</UserId>\r\n    </SessionStateChangeTrigger>\r\n    <SessionStateChangeTrigger>\r\n      <Delay>PT5S</Delay>\r\n      <StateChange>ConsoleConnect</StateChange>\r\n      <UserId>DESKTOP-GK1O0VJ\\Komlan</UserId>\r\n    </SessionStateChangeTrigger>\r\n    <SessionStateChangeTrigger>\r\n      <Delay>PT5S</Delay>\r\n      <StateChange>RemoteConnect</StateChange>\r\n      <UserId>DESKTOP-GK1O0VJ\\Komlan</UserId>\r\n    </SessionStateChangeTrigger>\r\n  </Triggers>\r\n  <Actions Context=\"Author\">\r\n    <Exec>\r\n      <Command>C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe</Command>\r\n      <Arguments>-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\Komlan\\PersonalCommands\\releases\\03c2f9e63547-runtime-20261019052416\\agent\\native\\windows\\launch-device.ps1\" -NodePath \"C:\\Program Files\\nodejs\\node.exe\" -WorkerPath \"C:\\Users\\Komlan\\PersonalCommands\\releases\\03c2f9e63547-runtime-20261019052416\\agent\\scripts\\start-device.mjs\" -StateDir \"C:\\Users\\Komlan\\.personal-commands-device\"</Arguments>\r\n    </Exec>\r\n  </Actions>\r\n</Task>",
+      "taskState": "Running",
+      "workerCount": 1,
+      "workers": [
+        {
+          "ProcessId": 17656,
+          "ParentProcessId": 13840
+        }
+      ],
+      "temporaryPrivacyRemoved": true,
+      "disconnectCleared": true
+    },
+    "firstCandidateWorker": {
+      "scenario": "installed_worker_forced_termination",
+      "oldWorker": 5996,
+      "newWorker": 15524,
+      "supervisor": 7240,
+      "supervisorPreserved": true,
+      "recoveryMs": 6487,
+      "status": "connected",
+      "at": "2026-10-19T05:19:08.1175453Z"
+    },
+    "firstCandidateSupervisor": {
+      "scenario": "installed_supervisor_forced_termination",
+      "oldWorker": 15524,
+      "oldSupervisor": 7240,
+      "newWorker": 11048,
+      "newSupervisor": 10548,
+      "oldWorkerGone": true,
+      "recoveryMs": 15368,
+      "status": "connected",
+      "manualStartUsed": false,
+      "at": "2026-10-19T05:19:39.6021160Z"
+    },
+    "privateRecovery": {
+      "privateMarkerPreserved": true,
+      "oldWorker": 11048,
+      "newWorker": 15088,
+      "status": "connected"
+    },
+    "disconnectUpgradeAndResume": {
+      "scenario": "installed_disconnect_before_final_upgrade",
+      "status": "disconnected",
+      "taskEnabled": false,
+      "priorRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\3893cbb7f0e5-runtime-20261019052135\\agent",
+      "at": "2026-10-19T05:24:13.9654247Z",
+      "afterUpgrade": {
+        "installRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\03c2f9e63547-runtime-20261019052416\\agent",
+        "pausedMarkerPreserved": true,
+        "taskStillDisabled": true
+      },
+      "resumed": {
+        "status": "connected",
+        "worker": 10140,
+        "at": "2026-10-19T05:24:47.8495359Z"
+      }
+    },
+    "finalFaults": [
+      {
+        "scenario": "worker",
+        "oldWorker": 10140,
+        "oldSupervisor": 7748,
+        "newWorker": 7552,
+        "newSupervisor": 7748,
+        "oldWorkerGone": true,
+        "manualStartUsed": false,
+        "recoveryMs": 4050,
+        "status": "connected",
+        "at": "2026-10-19T05:25:11.7614652Z"
+      },
+      {
+        "scenario": "supervisor",
+        "oldWorker": 7552,
+        "oldSupervisor": 7748,
+        "newWorker": 17656,
+        "newSupervisor": 13840,
+        "oldWorkerGone": true,
+        "manualStartUsed": false,
+        "recoveryMs": 37310,
+        "status": "connected",
+        "at": "2026-10-19T05:25:49.2401295Z"
+      }
+    ],
+    "cloudEvidence": "docs/evidence/2026-10-19/windows-startup-cloud.json",
+    "cleanup": {
+      "temporaryPrivacyRemoved": true,
+      "disconnectCleared": true,
+      "workerCount": 1,
+      "temporarySchedulerTasksRemoved": true
+    },
+    "healthReleaseMetadata": null,
+    "healthReleaseNote": "Exact installed source proved by task path, overlay record and source/script hashes; health.release remains null."
+  },
+  "hostedCi": {
+    "checkedCommit": "408c286",
+    "jobsStarted": false,
+    "blockedBy": "GitHub account payments or spending limit",
+    "checkIds": [
+      117905463116,
+      117905463851,
+      117905464087,
+      117905463746
+    ],
+    "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased."
+  },
+  "postRebootEvidence": "docs/evidence/2026-10-20/windows-post-reboot.json"
+}

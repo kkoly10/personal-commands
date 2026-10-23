@@ -352,7 +352,8 @@
         "docs/MULTI-DEVICE-2026-10-18.md",
         "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
         "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
-        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md"
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -465,7 +466,8 @@
       "evidence": [
         "docs/TRUSTED-OWNER-ACTIVATION-REPAIR-2026-10-16.md",
         "docs/SIMPLE-FULL-CONTROL-2026-10-16.md",
-        "docs/evidence/2026-10-16/simple-control-installed-verified.json"
+        "docs/evidence/2026-10-16/simple-control-installed-verified.json",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -965,7 +967,8 @@
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1518,7 +1521,8 @@
         "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
         "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json",
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
-        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json"
+        "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1619,7 +1623,8 @@
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
         "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
-        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1911,7 +1916,8 @@
         "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
         "docs/MULTI-DEVICE-2026-10-18.md",
         "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
-        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md"
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2169,7 +2175,8 @@
       "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
         "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2232,7 +2239,8 @@
       "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
-        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json"
+        "docs/evidence/2026-10-17/g3-runtime-installed-acceptance.json",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2656,7 +2664,8 @@
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
-        "docs/evidence/2026-10-15/foundation-probes.json"
+        "docs/evidence/2026-10-15/foundation-probes.json",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -2776,7 +2785,9 @@
       "acceptance": "Test private-network remote use, background/app switch/reconnect, mobile keys/clipboard/touch, bandwidth/latency and private file transfer; native app only if measured PWA limits justify it.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -2832,7 +2843,9 @@
       "acceptance": "Account/device presence, outbound signaling, short-lived viewer authorization, P2P/TURN fallback/revoke. Keep separate from current Vercel/Supabase administration benchmark. Minimal personal fallback may be delivered earlier.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -2889,7 +2902,8 @@
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
         "docs/PERSONAL-FULLSTACK-LIVE-RESULTS-2026-10-15.md",
-        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md"
+        "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "Historical selected subcases only; no integrated-candidate certification.",
       "architectureContracts": [
@@ -3163,7 +3177,8 @@
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
         "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
         "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
-        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -3449,7 +3464,9 @@
       "evidence": [
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "docs/MULTI-DEVICE-2026-10-18.md",
-        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md"
+        "docs/DEVICE-COMMERCIAL-READINESS-2026-10-18.md",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -3540,7 +3557,9 @@
         "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
         "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
         "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
-        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+        "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -3717,7 +3736,8 @@
         "docs/evidence/2026-10-17/g2-final-installed-acceptance.json",
         "docs/evidence/2026-10-17/g2-app-local-adversarial-qa-b1.json",
         "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
-        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -4700,5 +4720,332 @@
     "physicalIphoneQualified": false,
     "cloudExecutionQualified": false,
     "wholeDesktopStreamingQualified": false
+  },
+  "reconciledHistoricalBranch20261019": {
+    "branch": "feat/multi-device-windows-20261018",
+    "head": "dca2fe9a698fe8d5e2349828718256a8eb743b21",
+    "historicalOnly": true,
+    "reason": "Parallel branch evidence retained; current installed/runtime records and SCOPE-025 onward remain authoritative. Branch-local scope IDs collide and are not relabeled as current scope.",
+    "checkpoints": {
+      "windowsTargetingAndFullstack": {
+        "scope": "SCOPE-023",
+        "status": "INSTALLED_TARGETING_AND_REPRESENTATIVE_FS1_VERIFIED_BROADER_ACCEPTANCE_OPEN",
+        "report": "docs/WINDOWS-WINDOWS-AND-FULLSTACK-2026-10-19.md",
+        "originalCriteria": "docs/PERSONAL-FULLSTACK-CAPABILITY-BENCHMARK.md",
+        "retainedPhases": [
+          "FS-0",
+          "FS-1",
+          "FS-2",
+          "FS-3",
+          "FS-4",
+          "FS-5",
+          "FS-6",
+          "FS-7",
+          "FS-8",
+          "FS-9"
+        ],
+        "evidence": [
+          "docs/evidence/2026-10-19/windows-targeting-source.json",
+          "docs/evidence/2026-10-19/windows-fullstack-before-install.json",
+          "docs/evidence/2026-10-19/windows-whole-suite.json",
+          "docs/evidence/2026-10-19/windows-targeting-installed.json",
+          "docs/evidence/2026-10-19/windows-fullstack-installed.json",
+          "docs/evidence/2026-10-19/windows-installed-bundle.json",
+          "docs/evidence/2026-10-19/windows-shared-mac-regression.json"
+        ],
+        "sourceNativeTargeting": "PASS_OWNED_FIXTURE_96_DPI",
+        "focusedRuntimeTests": {
+          "tests": 56,
+          "pass": 52,
+          "fail": 0,
+          "skip": 4
+        },
+        "wholeWindowsSuite": {
+          "tests": 570,
+          "pass": 507,
+          "fail": 47,
+          "skip": 16,
+          "cancelled": 0
+        },
+        "completeParity": false,
+        "commercialCertification": false,
+        "installedSource": "bf4e212d0dcd10829813322d713d8879831e6e7c",
+        "representativeFS1": "PASS",
+        "installedNativeTargeting": "PASS_32_CLOUD_CALLS_OWNED_FIXTURE_96_DPI",
+        "finalRuntimeTests": {
+          "pass": 46,
+          "fail": 0,
+          "skip": 4
+        },
+        "sharedMacRegression": {
+          "pass": 559,
+          "fail": 0,
+          "skip": 13
+        }
+      },
+      "windowsStartupRecovery20261019": {
+        "status": "INSTALLED_REBOOT_VERIFIED_PHYSICAL_SLEEP_AND_SOAK_OPEN",
+        "report": "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
+        "physicalRebootPassed": true,
+        "physicalSleepWakePassed": false,
+        "wholeWindowsSuite": {
+          "tests": 577,
+          "pass": 513,
+          "fail": 48,
+          "skip": 16,
+          "cancelled": 0
+        },
+        "originalTerminationCause": "UNKNOWN_NO_TASK_OPERATIONAL_HISTORY",
+        "installedSource": "03c2f9e63547144ad690688bff4df8f8f1ab4e6e",
+        "evidence": [
+          "docs/evidence/2026-10-19/windows-startup-recovery.json",
+          "docs/evidence/2026-10-19/windows-startup-cloud.json",
+          "docs/evidence/2026-10-20/windows-post-reboot.json"
+        ],
+        "focusedTests": {
+          "tests": 28,
+          "pass": 28,
+          "fail": 0
+        },
+        "finalRecoveryCases": {
+          "pass": 7,
+          "fail": 0
+        },
+        "workerRecoveryMs": 4050,
+        "supervisorRecoveryMs": 37310,
+        "nativeComponentsPreserved": 3,
+        "advertisedWindowsTools": 108,
+        "postRebootEvidence": "docs/evidence/2026-10-20/windows-post-reboot.json",
+        "postRebootWorkerPid": 9212,
+        "secondsFromBootToWorker": 46.22636
+      },
+      "browserSessionExperience20261020": {
+        "scope": "SCOPE-025",
+        "status": "RESEARCH_AND_DESIGN_RECORDED_IMPLEMENTATION_OPEN",
+        "report": "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md",
+        "designReport": "docs/INTERACTIVE-BROWSER-ARCHITECTURE-2026-10-21.md",
+        "researchSources": "docs/INTERACTIVE-BROWSER-SOURCES-2026-10-21.md",
+        "designSourceInspected": "4b2156628a1d13d149a7f21b06bccbfb41204b4f",
+        "researchLanguages": [
+          "en",
+          "fr",
+          "de",
+          "es",
+          "pt",
+          "ar",
+          "zh",
+          "ja",
+          "ko",
+          "hi"
+        ],
+        "regionalSurvey": [
+          "North America",
+          "South America",
+          "Europe",
+          "Africa",
+          "Asia",
+          "Oceania"
+        ],
+        "surveyIsExhaustive": false,
+        "selfHosting": {
+          "ownerPreference": "SELF_HOSTED",
+          "initialAudience": [
+            "US",
+            "Canada"
+          ],
+          "report": "docs/SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md",
+          "priceAndCalculationEvidence": "docs/evidence/2026-10-21/self-hosted-browser-hosting-research.json",
+          "developmentHostingBudgetUsdPerMonth": 20,
+          "budgetExcludes": [
+            "tax",
+            "traffic/storage extras",
+            "model/API usage",
+            "existing services"
+          ],
+          "firstPilotCandidate": "Local development, then one Hetzner CX33 Europe shared-CPU VM with n.eko/Chromium and PC adapter; $10.59/month including IPv4 before extras, subject to stock",
+          "developmentBudgetEvidence": "docs/evidence/2026-10-21/self-hosted-browser-development-budget.json",
+          "laterProductionCandidate": "Hetzner Ashburn, subject to real US/Canada latency and capacity qualification",
+          "alternative": "DigitalOcean for Toronto placement or better measured per-node network fit",
+          "runtimeImplemented": false,
+          "hostingProvisioned": false,
+          "sessionDensityBenchmarked": false,
+          "supersedesManagedProviderPreference": true
+        },
+        "localBrowserStreamingFeasible": true,
+        "executionModes": [
+          "device",
+          "cloud"
+        ],
+        "automaticCloudRecoveryRequested": true,
+        "sourceInspected": "49a23c7334e9251ba802ce35aba3016eefdf41da",
+        "existingWindowsBrowserOperations": 7,
+        "existingWindowsPersistentProfile": true,
+        "existingMcpDeviceRouting": true,
+        "chatGptBrowserControlObserved": true,
+        "claudeBrowserAcceptancePassed": false,
+        "cloudBrowserExecutorImplemented": false,
+        "newSessionApiImplemented": false,
+        "liveBrowserViewerImplemented": false,
+        "inChatInteractiveBrowserImplemented": false,
+        "automaticCloudRecoveryImplemented": false,
+        "specializedCloudBrowserWorkerImplemented": false,
+        "noNewApprovalMatrix": true,
+        "architectureContracts": [
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "phases": [
+          {
+            "id": "BROWSE-00",
+            "title": "Thin real local/cloud browser and interactive chat-host feasibility slice",
+            "status": "PLANNED",
+            "owners": [
+              "FS-7",
+              "MULTI-05",
+              "REMOTE-03",
+              "REMOTE-06"
+            ]
+          },
+          {
+            "id": "BROWSE-01",
+            "title": "Named device browser sessions and profile continuity",
+            "status": "PLANNED",
+            "owners": [
+              "FS-7",
+              "PERSONAL-01",
+              "QA-03"
+            ]
+          },
+          {
+            "id": "BROWSE-02",
+            "title": "Page-native actions with frame/document targeting",
+            "status": "PLANNED",
+            "owners": [
+              "FS-7",
+              "FS-8",
+              "EXP-01"
+            ]
+          },
+          {
+            "id": "BROWSE-03",
+            "title": "Interactive local/cloud viewer, exact window targeting and user takeover",
+            "status": "PLANNED",
+            "owners": [
+              "PERSONAL-01",
+              "REMOTE-03",
+              "REMOTE-05"
+            ]
+          },
+          {
+            "id": "BROWSE-04",
+            "title": "Actual ChatGPT and Claude integration acceptance",
+            "status": "PLANNED",
+            "owners": [
+              "MULTI-01",
+              "MULTI-05"
+            ]
+          },
+          {
+            "id": "BROWSE-05",
+            "title": "Independent self-hosted cloud browser execution, worker lifecycle and saved profile continuity",
+            "status": "PLANNED",
+            "owners": [
+              "REMOTE-06",
+              "FS-7",
+              "QA-02"
+            ]
+          },
+          {
+            "id": "BROWSE-06",
+            "title": "Durable browser tasks, progress and optional specialized worker",
+            "status": "PLANNED",
+            "owners": [
+              "JOBS-01",
+              "FS-8",
+              "QA-02"
+            ]
+          },
+          {
+            "id": "BROWSE-07",
+            "title": "Automatic eligible local-to-cloud task recovery and effect reconciliation",
+            "status": "PLANNED",
+            "owners": [
+              "CONN-03",
+              "FS-8",
+              "JOBS-01"
+            ]
+          },
+          {
+            "id": "BROWSE-08",
+            "title": "Full-stack browser acceptance, phone usability and failure qualification",
+            "status": "PLANNED",
+            "owners": [
+              "FS-7",
+              "FS-8",
+              "FS-9",
+              "QA-02",
+              "QA-03"
+            ]
+          }
+        ],
+        "qualification": "Expanded owner-approved architecture and multilingual research only. BROWSE-00..08, real chat/mobile streaming/input, cloud execution, specialized worker and automatic task recovery remain unbuilt/unverified; no runtime or installed capability is claimed."
+      }
+    },
+    "originalScopes": [
+      {
+        "id": "SCOPE-024",
+        "title": "Windows automatic startup and supervisor recovery",
+        "origin": "Owner reboot exposed a stopped task; owner requested a complete reliability repair on 2026-10-19",
+        "reason": "Recover a dead launcher independently, preserve intentional disconnect/privacy/stop, and prove actual scheduler and cloud recovery.",
+        "workstreams": [
+          "CONN-01",
+          "CONN-02",
+          "DIAG-01",
+          "EXP-01",
+          "BASE-01",
+          "FS-0",
+          "QA-02"
+        ],
+        "displaces": [],
+        "status": "INSTALLED_REBOOT_VERIFIED_PHYSICAL_SLEEP_AND_SOAK_OPEN",
+        "acceptance": "Failing regressions, serial design and implementation challenges, real scheduled timer recovery, no duplicate workers, explicit Disconnect and marker preservation, installed cloud commands after worker and launcher failure, preserved qualified native tools.",
+        "report": "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
+        "latestEvidence": "docs/evidence/2026-10-20/windows-post-reboot.json",
+        "installedSource": "03c2f9e63547144ad690688bff4df8f8f1ab4e6e"
+      },
+      {
+        "id": "SCOPE-025",
+        "title": "One interactive browser with local and cloud execution and eligible task recovery",
+        "origin": "Owner requested TinyFish research and roadmap inspection on 2026-10-20, then selected one interactive interface, two execution modes, specialized browser work and local-to-cloud task recovery with worldwide multilingual research on 2026-10-21; subsequently selected self-hosting and identified the initial audience as mostly US/Canada",
+        "reason": "Existing device/browser/MCP tools do not yet provide a complete in-chat interactive session/profile/viewer experience, independent cloud Chromium executor or automatic task recovery. Local browser streaming is feasible and explicitly included.",
+        "workstreams": [
+          "FS-7",
+          "FS-8",
+          "PERSONAL-01",
+          "MULTI-01",
+          "MULTI-05",
+          "REMOTE-03",
+          "REMOTE-05",
+          "REMOTE-06",
+          "JOBS-01",
+          "QA-02",
+          "QA-03",
+          "EXP-01",
+          "CONN-03",
+          "FS-9"
+        ],
+        "displaces": [],
+        "status": "RESEARCH_AND_DESIGN_RECORDED_IMPLEMENTATION_OPEN",
+        "acceptance": "Real ChatGPT/Claude in-chat human mouse/keyboard/mobile interaction and typed agent actions on exact local Mac/Windows and cloud targets; named profile/account continuity; both laptops offline cloud execution; authorized visible recovery with source fencing and unknown-effect reconciliation; specialized worker continuation after chat disconnect; measured full-stack browser task outcomes, restart/sleep/partition/cancel and cleanup. Existing privacy/stop retained; no new mandatory approval matrix. No source-only or provider-demo claim counts as live acceptance.",
+        "report": "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md",
+        "designReport": "docs/INTERACTIVE-BROWSER-ARCHITECTURE-2026-10-21.md",
+        "researchSources": "docs/INTERACTIVE-BROWSER-SOURCES-2026-10-21.md",
+        "selfHostingReport": "docs/SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md",
+        "developmentHostingConstraint": "Owner requires development hosting under $20/month with zero clients; start local, then one shared-CPU VM. Production fleet costs are deferred; no purchase/provisioning is authorized by this research request.",
+        "selfHostingQualification": "Self-hosted cloud browser with real chat/mobile interaction; measured regional latency, session density and traffic; worker/relay failure, drain and profile/task recovery. Hosting research does not satisfy these live acceptance cases.",
+        "implementationOpen": true
+      }
+    ]
   }
 }
