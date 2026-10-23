@@ -1,5 +1,146 @@
 # Connection recovery continuation — October 23, 2026
 
+## Final installed checkpoint
+
+Both computers are privately installed on **`52f017affd685132af98f1de408d1640ef46e2c2`**.
+The repair branch is pushed; main and the public plugin/cloud deployment are
+unchanged. This is a qualified repair of the reproduced defects, with the
+remaining boundaries below still open. It is not a universal reliability or
+commercial-readiness certification. Earlier checkpoints below retain the
+original failure history; this final section supersedes their pending status.
+
+| Fresh final check | Actual result |
+| --- | --- |
+| Mac complete configured-backend suite, 52f017a | 872 total: 847 pass, 0 fail, 25 platform skips |
+| Windows regression run, 52f017a | 871 of the 872 tests rerun: 798 pass, 0 fail, 73 skips |
+| Windows caller/callee, CLI, provenance and updater checks | 15 pass, 0 fail, 0 skips |
+| Cloud documented suite after wake, 52f017a | 74 total: 65 pass, 0 fail, 9 skips |
+| Syntax and dependency check | 375 modules; dependencies pinned |
+| Roadmap integrity | 61 workstreams, 8 gates, 151 hub tools; original open gates preserved |
+
+The one Windows test not rerun is the unchanged instrumented temporary native
+snapshot helper that failed to launch at 91c03b9 with UNKNOWN/-4094. Its original
+red is retained and it is not counted as passing. Actual installed native
+snapshot recovery was additionally exercised against real Event Viewer, and
+password/target/focus behavior against a real owned WinForms window. No blocked
+helper was executed through another loader or protection change.
+
+### Actual installed acceptance
+
+- **Mac:** PID 87367, Full, existing owner trust, no Stop or safety hold.
+  Immutable release inventory verifies 1,865 files, tree digest
+  `f62d4280a6f3c4a710fe6c507d4bccfaa09f946b9c6f029b7875787d24dcadf7`.
+  Thirteen native/control files and configuration remain byte-identical to
+  their predecessor. Swift source is unchanged; no unnecessary rebuild or
+  permission change was made. Fresh installed terminal execution exited 0 and
+  its independently read file has SHA-256
+  `f57e6b5ca066cb1a79ab681ea78064b8325404d1e5ce55d08bab77862ac0da21`.
+- **Windows:** PID 17772, Full, no Stop or safety hold. Actual source/native
+  inventories verify (251 source files and 23 native files), using local
+  composition evidence, not publisher attestation. DesktopAgent was rebuilt
+  from the repaired source in 91c03b9 and deliberately preserved in 52f017a;
+  its actual source matches the repository. The qualified older ProcessHost
+  and UtilityAgent source/binaries were preserved, not falsely presented as
+  compilations of newer unrelated C#. All three executors passed actual
+  launch/contract preflight before activation.
+- **Native catalog repair:** actual discovery went from the broken 110-tool
+  intermediate catalog to 124 tools. Complete name-set comparison confirms
+  all 14 missing tools returned, including `app.recover`, `ui.menu_click` and
+  `credential.fill_keychain`. This is catalog/contract evidence, not a claim
+  that every restored operation received a new business-data live trial.
+- **Windows UI:** actual semantic set/click produced `Recovery café — Windows52`
+  in an independently read file, SHA-256
+  `4fdb3705dab30e49232bbe40ea2d24f435f11c41fea331a66356bd6de2541d97`.
+  The unlabelled protected field returned a typed `secureInput:true`, no
+  protected text/AutomationId, and no value. Normal controls returned false.
+  Wrong PID refused with TARGET_REPLACED; ordinary writes to the protected
+  field refused with PASSWORD_CONTROL_UNAVAILABLE. Focus was verified by
+  actual subsequent focused-element readback. The owned fixture exited 0.
+- **Event Viewer:** the installed reader returned 57 elements, two explicit
+  optional-property issues and zero skipped elements, rather than aborting.
+  This is a partial UIA observation, not qualification of every MMC tree or
+  GUI export action. Its own GUI ignored graceful close; force close targeted
+  only the newly owned PID 12880, confirmed exit, and subsequent inventory
+  showed no owned Event Viewer/fixture window.
+- **Native crash log:** installed `system.health` queried Application Error/WER
+  itself: four bounded correlation windows, two scanned records, zero Node
+  candidates/correlated events, not limited. The exact historical cause remains
+  unproven. No manual owner export or elevated log access was required.
+- **Browser:** new installed 44caefa loopback/profile acceptance observed the
+  requested page text and independently confirmed one HTTP submission and one
+  publication after replay. SHA-256
+  `71d486f9a1d00628446ee5b2d9b766081e713897077d9eb6e8fe9eeca9cf83f4`.
+  Both owned browser/server PIDs were independently absent. The final 52f017a
+  change affects the Windows updater/test only; browser/runtime code is
+  unchanged. This browser result is retained historical evidence at 44caefa,
+  not mislabeled as a newly repeated 52f017a browser trial.
+- **Actual ChatGPT host:** a fresh response discovered both devices and rendered
+  both current 52f017a health results, Full modes, no Stops and bounded Windows
+  diagnostics correctly. Earlier failed responses remain preserved. This does
+  not prove an intermittent closed-source renderer/cache problem permanently
+  fixed. The browser debugger remained unattached; no extension settings or
+  unrelated billing flow was changed to obtain the native UI observation.
+
+### Two final installer failures, both corrected
+
+Live 91c03b9 installation exposed singleton-array unwrapping: PowerShell splat
+sent each character of the manifest/provenance option separately. The correct
+native helper was installed but its stale feature manifest hid 14 tools.
+Typed argument arrays, strict CLI validation and actual launch-based manifest
+regeneration correct this. The actual pre-fix argv and catalog are preserved.
+
+The first preserve attempt at 44caefa then failed before service mutation:
+explicit null did not satisfy NativeComponents' ValidateSet contract. The
+caller now omits that optional parameter for preserve and supplies a nonempty
+array for rebuild. Real PowerShell tests bind the actual caller options to the
+actual callee parameter declaration for both modes. The final actual preserve
+update verified its manifest, recovered catalog and preserved executors. The
+temporary scheduled update task is independently confirmed absent.
+
+A separate short development harness was interrupted at its caller-selected
+30-second limit during source checking; it had not started an update. Its
+timed-out receipt remains intact. The completed managed-session checks and
+actual update are separate evidence; no command outcome was guessed or blindly
+repeated after an uncertain effect.
+
+### Unplanned sleep/wake observation
+
+The Mac power log records low-power sleep at **04:04:31 EDT**, on battery at 1%,
+for 27,272 seconds, then wake from hibernate at **11:39:03 EDT** on AC. Cloud
+suite 111 was suspended across that interval and failed its 90-second fixture
+deadline; its red/cascade output is retained, not counted as passing. Fresh
+suite 113 on unchanged source passed 65/65 runnable checks in about 5.4 seconds.
+No expected result, deadline or power setting was weakened to obtain a pass.
+
+After wake, actual MCP checks found the same Mac PID 87367 and Windows PID 17772,
+both connected, Full, no Stop and zero failed status writes. This is useful
+observed recovery from one natural hibernate interval, not completion of G2's
+physical restart/cellular criteria or a long-running reliability benchmark.
+
+### Preservation, cleanup and version boundaries
+
+Original 1,342-file evidence is preserved under its unchanged manifest hash
+`928562763a42843e80796a51316b82dddac19759b81138d692caa6f059d09941`.
+New red/green receipts, exact-byte Windows log transfers, source/test hashes,
+owned fixture outputs and cleanup proof remain in
+`~/Documents/PC-Connection-Recovery-20261022/`. Rollback releases and failed
+update records are retained. Only owned browser/server/UI processes were closed;
+no business data, owner Stop marker, permissions or credentials were changed.
+The other research/commercial/browser worktrees remain separate and preserved.
+
+Final source/runtime code is 52f017a; a later documentation-only review commit
+may be the branch tip. Repository push, installed agent, private plugin package
+and cloud deployment remain separate versions. This continuation updates the
+two private agents and repair branch; it does not merge main, publish a plugin,
+deploy the cloud service or provide an automatic public update channel.
+
+Remaining: historical native-crash cause; instrumented-helper launch
+qualification; oversized Windows inline capture after the antivirus-rejected
+preview was withdrawn; full MMC/native/semantic coverage; host-owned display
+and metadata behavior; clean-machine publisher signing; G2; broader Office;
+browser B1–B5; the 100-task benchmark; and unqualified original research requests.
+These are not erased or converted into passing claims by the repair results.
+
 Parent checkpoint: `4b11796b77ff25a778868d420ebe2f28d80e40df`, branch
 `fix/chat-scope-findings-20261022`. Original four chat-scope repairs and all
 earlier evidence are preserved. This is the owner's “Fix what's still open

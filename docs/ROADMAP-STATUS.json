@@ -4583,12 +4583,54 @@
   },
   "connectionRecoveryContinuation": {
     "scope": "SCOPE-035",
-    "status": "SOURCE_QUALIFICATION_IN_PROGRESS",
+    "status": "PRIVATE_FIXES_INSTALLED_WITH_RECORDED_GAPS",
     "parent": "4b11796b77ff25a778868d420ebe2f28d80e40df",
     "branch": "fix/chat-scope-findings-20261022",
     "report": "docs/CONNECTION-RECOVERY-2026-10-23.md",
     "historicalRestartCause": "UNPROVEN",
     "chatGptHostMetadataAndRenderer": "HOST_OWNED_LIMITATION_RETEST_PASSED_NOT_PERMANENTLY_FIXED",
-    "mainMerge": false
+    "mainMerge": false,
+    "sourceCommit": "52f017affd685132af98f1de408d1640ef46e2c2",
+    "macInstalled": "52f017affd685132af98f1de408d1640ef46e2c2",
+    "windowsInstalled": "52f017affd685132af98f1de408d1640ef46e2c2",
+    "tests": {
+      "mac": {
+        "total": 872,
+        "pass": 847,
+        "fail": 0,
+        "skipped": 25
+      },
+      "windows": {
+        "total": 871,
+        "pass": 798,
+        "fail": 0,
+        "skipped": 73,
+        "instrumentedNativeProbeNotRerun": 1
+      },
+      "cloud": {
+        "total": 74,
+        "pass": 65,
+        "fail": 0,
+        "skipped": 9
+      }
+    },
+    "windowsNativeCatalog": {
+      "brokenIntermediate": 110,
+      "restored": 124
+    },
+    "naturalHibernateRecovery": "OBSERVED_SAME_PIDS_RECONNECTED_NOT_G2",
+    "remaining": [
+      "Historical native crash root cause",
+      "Instrumented Windows native-helper launch qualification",
+      "Oversized inline Windows preview",
+      "Full native/semantic coverage",
+      "Host renderer/cache behavior",
+      "Publisher-signed clean-machine installation",
+      "G2",
+      "Broader Office qualification",
+      "B1-B5",
+      "100-task benchmark",
+      "Other original research requests"
+    ]
   }
 }
