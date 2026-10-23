@@ -610,8 +610,9 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
-      "acceptance": "Real native small/large Chromium targets, actual website/file effects, duplicate/conflicting/unknown operation cases, takeover and stop/private/revocation, byte-exact transfers, schema compatibility, full candidate source checks, Mac parity and installed exact-source verification. B1-B5 are separate and remain open.",
+      "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
+      "acceptance": "B0 installed on Mac/Windows with actual hub effects, independent exactly-once fixture writes, native target/resize/stale-reference checks, human/stop/privacy/revocation and hard-crash/unknown-effect/cleanup cases. Final code a89d734 has complete Windows 671 passed/132 skipped and Mac 722 passed/81 skipped, zero failed. Browser-only worker package prepared; Linux CI blocked by GitHub billing. Subsequent DigitalOcean Google sign-in verified; its team still needs a payment method. Actual DigitalOcean execution, chat/media and B2-B5 remain open.",
+      "accountCheckpoint": "docs/evidence/2026-10-22/browser-digitalocean-account.json",
       "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
       "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
       "evidence": "docs/evidence/2026-10-22/browser-local-core.json"

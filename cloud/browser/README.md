@@ -1,6 +1,6 @@
 # Browser worker development package
 
-This prepares **B1** from the [accepted architecture](../../docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md). It does not pass B1. No DigitalOcean account or server exists yet; the worker image, provider lifecycle, actual chat resource, media relay and distributed recovery remain unqualified.
+This prepares **B1** from the [accepted architecture](../../docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md). It does not pass B1. The owner created a DigitalOcean account and Google sign-in was verified on October 22. Its team still requires a payment method to activate resource creation; no server was created by this flow. The worker image, provider lifecycle, actual chat resource, media relay and distributed recovery remain unqualified. See the [account checkpoint](../../docs/evidence/2026-10-22/browser-digitalocean-account.json).
 
 The worker reuses the current device hub and its enrolled-device credentials. It advertises the nine managed browser tools plus health, rejects every other job, and performs an actual Chromium Unicode-input/capture canary before announcing readiness. Only semantic results and small receipts use the device queue. No frame stream, provider key or owner token enters it. The native viewer assets ship with the source package; they are not yet a chat resource.
 

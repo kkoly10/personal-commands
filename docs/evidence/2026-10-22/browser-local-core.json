@@ -1,9 +1,8 @@
 {
-  "at": "2026-10-22T23:59:41.583Z",
+  "at": "2026-10-23T00:09:54.941Z",
   "scope": "SCOPE-033",
-  "state": "LOCAL_CORE_INSTALLED_SHUTDOWN_CORRECTION_PENDING",
+  "state": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
   "sourceBase": "ec91daaa59af1c8fe9a5a766bacdbcd275d22fee",
-  "pendingMergeParent": "e6ec66ee6b47c4e5a60fb49f0227df774042ff22",
   "installedWindows": true,
   "installedMac": true,
   "actualChatHostQualified": false,
@@ -15,20 +14,22 @@
   "physicalWindowEvidence": "docs/evidence/2026-10-22/browser-physical-windows.json",
   "windows": {
     "fullSuite": {
-      "file": "docs/evidence/2026-10-22/browser-recovery-full-windows-qualified.tap",
-      "tests": 799,
-      "passed": 667,
+      "file": "docs/evidence/2026-10-22/browser-shutdown-final-windows.tap",
+      "sourceCommit": "a89d73432646bb9030208c80bdfefcd7702905d5",
+      "tests": 803,
+      "passed": 671,
       "failed": 0,
       "skipped": 132
     },
     "finalBrowserReattack": {
-      "file": "docs/evidence/2026-10-22/browser-recovery-final.tap",
-      "tests": 9,
-      "passed": 9,
+      "file": "docs/evidence/2026-10-22/browser-close-gone-green.tap",
+      "scope": "10 managed-browser cases plus 3 worker/package cases",
+      "tests": 13,
+      "passed": 13,
       "failed": 0,
       "skipped": 0
     },
-    "fullSuiteNote": "Complete B0 release suite passed after dismissing an existing Device Setup notification. Subsequent bounded artifact reader and worker-package additions have 13 focused passes and a five-test final re-attack; updated complete suite pending.",
+    "fullSuiteNote": "Complete final release including artifact, worker/package and already-exited-browser cleanup. Platform/document-runtime skips remain explicit.",
     "nativeExecutors": "Existing installed bytes copied and preflight passed",
     "visibleWindowsVerified": true,
     "realViewerVerified": true,
@@ -43,7 +44,11 @@
       "passed": 46,
       "failed": 0,
       "skipped": 0
-    }
+    },
+    "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+    "mode": "full",
+    "runtimeProvenance": "verified_source_and_native_inventory",
+    "permissionsChanged": false
   },
   "candidateSourceFiles": [
     {
@@ -272,14 +277,15 @@
     "noWebsiteOperationReplay": true,
     "cloudMigration": false
   },
-  "installedMacSource": "3e4a79ef0cbf8aafbda0c9817da4c4f6b11340b3",
+  "installedMacSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
   "finalArtifactCorrectionInstalled": true,
   "mac": {
-    "qualifiedSource": "2e3ae279726dae2a50ff100a7972f577627ef9e6",
+    "qualifiedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
     "fullSuite": {
-      "file": "docs/evidence/2026-10-22/browser-mac-complete-suite.tap",
-      "tests": 799,
-      "passed": 718,
+      "file": "docs/evidence/2026-10-22/browser-shutdown-final-mac.tap",
+      "sourceCommit": "a89d73432646bb9030208c80bdfefcd7702905d5",
+      "tests": 803,
+      "passed": 722,
       "failed": 0,
       "skipped": 81
     },
@@ -294,19 +300,50 @@
     "ownerTrustActive": true,
     "mode": "full",
     "nativeBytesPreserved": true,
-    "finalArtifactCorrectionPending": true
+    "finalArtifactCorrectionPending": false,
+    "finalShutdownCorrectionInstalled": true,
+    "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+    "permissionsChanged": false
   },
   "workerPreparation": {
     "sourceOnly": true,
     "report": "cloud/browser/README.md",
-    "focusedChecks": "docs/evidence/2026-10-22/browser-worker-and-artifact-final.tap",
-    "passed": 13,
-    "failed": 0,
-    "skipped": 0,
+    "focusedChecks": "docs/evidence/2026-10-22/browser-close-gone-green.tap",
+    "sourceCommit": "a89d73432646bb9030208c80bdfefcd7702905d5",
+    "package": {
+      "path": "output/browser-worker/personal-commands-browser-a89d734.tar.gz",
+      "bytes": 274170,
+      "files": 145,
+      "sha256": "de6830b5d0a379f839b1a7c661c59a8ff28bbf791413f55cea6af01bcc1c1a94",
+      "manifestSha256": "ba39a8807c12c646d416596c4525c9b3c88c3a2e1172c9830071649107c42f0f"
+    },
     "linuxQualified": false,
     "digitalOceanQualified": false,
-    "interactiveChatQualified": false
+    "interactiveChatQualified": false,
+    "ci": {
+      "state": "NOT_STARTED_ACCOUNT_BILLING",
+      "evidence": "docs/evidence/2026-10-22/browser-linux-ci-blocked.json",
+      "run": "https://github.com/kkoly10/personal-commands/actions/runs/39873698476"
+    }
   },
-  "installedWindowsSource": "3e4a79ef0cbf8aafbda0c9817da4c4f6b11340b3",
-  "pendingShutdownCorrection": true
+  "installedWindowsSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+  "pendingShutdownCorrection": false,
+  "qualifiedCodeCommit": "a89d73432646bb9030208c80bdfefcd7702905d5",
+  "finalShutdownCorrectionInstalled": true,
+  "nativeToolsAdded": 9,
+  "preservedMergeParents": [
+    "e6ec66ee6b47c4e5a60fb49f0227df774042ff22"
+  ],
+  "installedAcceptance": "docs/evidence/2026-10-22/browser-installed-acceptance.json",
+  "cloudExecutionQualified": false,
+  "linuxQualified": false,
+  "paidResourcesProvisioned": false,
+  "stages": {
+    "B0": "INSTALLED_LOCAL_QUALIFIED",
+    "B1": "WORKER_PACKAGE_PREPARED_CHAT_MEDIA_PROVIDER_PENDING",
+    "B2": "PENDING",
+    "B3": "PENDING",
+    "B4": "PENDING_ORIGINAL_FULL_STACK_ACCEPTANCE",
+    "B5": "PENDING_WHOLE_DESKTOP"
+  }
 }
