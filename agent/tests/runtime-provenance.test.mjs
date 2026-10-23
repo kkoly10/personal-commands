@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
 import {readRuntimeProvenance,writeRuntimeProvenance} from '../src/installation/runtime-provenance.mjs';
 import {AgentRuntime} from '../src/runtime.mjs';
 import {tempConfig,directoryAlias} from './helpers.mjs';
@@ -17,6 +18,11 @@ async function fixture(t){
  for(const [name,body]of Object.entries({'src/runtime.mjs':'export const intact=true;','scripts/start.mjs':'// owned fixture','protocol/tools.json':'[]','package.json':'{}','package-lock.json':'{}','native/windows/provider.cs':'// fixture','bin/windows/DesktopAgent.exe':'owned fixture, not executable','bin/windows/ProcessHost.exe':'owned process fixture'}))await fs.writeFile(path.join(root,name),body);
  return root;
 }
+test('actual provenance CLI preserves rebuilt/preserved composition and rejects split or unknown flags before writing',async t=>{
+ const script=fileURLToPath(new URL('../scripts/write-runtime-provenance.mjs',import.meta.url));
+ for(const rebuilt of [false,true]){const root=await fixture(t),r=spawnSync(process.execPath,[script,root,sourceCommit,'owned previous',...(rebuilt?['--rebuilt-native']:[])],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stdout).composition,rebuilt?'source-overlay-with-rebuilt-native':'source-overlay-with-preserved-native');}
+ for(const flags of [['-','-','r','e','b','u','i','l','t'],['--unknown'],['--rebuilt-native','--rebuilt-native']]){const root=await fixture(t),r=spawnSync(process.execPath,[script,root,sourceCommit,'owned previous',...flags],{encoding:'utf8'});assert.equal(r.status,1);assert.match(r.stderr,/RUNTIME_PROVENANCE_ARGUMENTS_INVALID/);await assert.rejects(fs.stat(path.join(root,'RUNTIME-OVERLAY.json')),{code:'ENOENT'});}
+});
 test('unrecorded and legacy composed runtimes are never falsely called verified releases',async t=>{
  const root=await fixture(t);assert.equal((await readRuntimeProvenance(root)).state,'unrecorded');
  const meta={schemaVersion:1,sourceCommit,nativeBase:'C:\\Previous\\agent',nativeSha256:{'DesktopAgent.exe':sha('owned fixture, not executable'),'ProcessHost.exe':sha('owned process fixture')},nativePreserved:true};

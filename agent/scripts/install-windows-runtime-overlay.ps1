@@ -39,10 +39,12 @@ if($pcRebuildNative){
 }
 foreach($pcName in $pcNativeHashes.Keys){if($pcNativeComponents -notcontains [IO.Path]::GetFileNameWithoutExtension($pcName) -and (Get-FileHash -LiteralPath (Join-Path $pcCandidate ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash -ne $pcNativeHashes[$pcName]){throw 'An unchanged native executor changed while staging.'}}
 $pcExtended=Test-Path -LiteralPath (Join-Path $pcPreviousRoot 'bin\windows\NATIVE-FEATURES.json')
-$pcPreflightArgs=if($pcRebuildNative){@('--record-manifest')}elseif($pcExtended){@()}else{@('--legacy')}
+# Requalify copied extended components too: older overlays may have retained a
+# stale feature manifest even though their actual native launch check passed.
+[string[]]$pcPreflightArgs=if($pcRebuildNative -or $pcExtended){@('--record-manifest')}else{@('--legacy')}
 & $pcNode (Join-Path $pcCandidate 'scripts\preflight-windows-native.mjs') @pcPreflightArgs
 if($LASTEXITCODE -ne 0){throw 'The candidate native executor failed launch qualification. The existing installation is still active.'}
-$pcProvenanceArgs=if($pcRebuildNative){@('--rebuilt-native')}else{@()}
+[string[]]$pcProvenanceArgs=if($pcRebuildNative){@('--rebuilt-native')}else{@()}
 & $pcNode (Join-Path $pcCandidate 'scripts\write-runtime-provenance.mjs') $pcCandidate $pcCommit $pcPreviousRoot @pcProvenanceArgs
 if($LASTEXITCODE -ne 0){throw 'Runtime composition could not be verified. The existing installation is still active.'}
 $pcBackup=Join-Path $pcCandidate 'previous-task.xml'

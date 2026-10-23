@@ -12,4 +12,10 @@ export async function preflightWindowsNative(root,{launch=launchCheck,node=proce
  if(recordManifest&&profile==='extended'){const sha256={};for(const name of ['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe'])sha256[name]=createHash('sha256').update(await fs.readFile(path.join(root,'bin/windows',name))).digest('hex');await fs.writeFile(path.join(root,'bin/windows/NATIVE-FEATURES.json'),JSON.stringify({schemaVersion:1,profile:'extended',sha256,desktopFeatures})+'\n');}
  return {ok:true,nativeComponents:profile==='legacy'?2:3,processLaunchVerified:true,profile};
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){try{console.log(JSON.stringify(await preflightWindowsNative(fileURLToPath(new URL('../',import.meta.url)),{profile:process.argv.includes('--legacy')?'legacy':'extended',recordManifest:process.argv.includes('--record-manifest')})));}catch(e){console.error(JSON.stringify({ok:false,code:e.code??'WINDOWS_NATIVE_PREFLIGHT_FAILED',component:e.component,osCode:e.osCode,osError:e.osError,exitCode:e.exitCode,message:e.message}));process.exitCode=1;}}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ try{
+  const flags=process.argv.slice(2);
+  if(flags.some(flag=>!['--legacy','--record-manifest'].includes(flag))||new Set(flags).size!==flags.length||flags.includes('--legacy')&&flags.includes('--record-manifest'))throw Object.assign(Error('Native preflight arguments were invalid; no helper was launched.'),{code:'WINDOWS_NATIVE_ARGUMENTS_INVALID'});
+  console.log(JSON.stringify(await preflightWindowsNative(fileURLToPath(new URL('../',import.meta.url)),{profile:flags.includes('--legacy')?'legacy':'extended',recordManifest:flags.includes('--record-manifest')})));
+ }catch(e){console.error(JSON.stringify({ok:false,code:e.code??'WINDOWS_NATIVE_PREFLIGHT_FAILED',component:e.component,osCode:e.osCode,osError:e.osError,exitCode:e.exitCode,message:e.message}));process.exitCode=1;}
+}

@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import {fileURLToPath} from 'node:url';import {spawnSync} from 'node:child_process';
+test('actual native preflight CLI rejects split, duplicate and conflicting flags without launching helpers',()=>{
+ const script=fileURLToPath(new URL('../scripts/preflight-windows-native.mjs',import.meta.url));
+ for(const flags of [['-','-','r','e','c'],['--unknown'],['--legacy','--legacy'],['--legacy','--record-manifest']]){const r=spawnSync(process.execPath,[script,...flags],{encoding:'utf8'});assert.equal(r.status,1);assert.equal(JSON.parse(r.stderr).code,'WINDOWS_NATIVE_ARGUMENTS_INVALID');}
+});
+test('real PowerShell forwards the overlay singleton flags as whole arguments and requalifies preserved extended helpers',{skip:process.platform!=='win32'},async t=>{
+ const d=await fs.mkdtemp(path.join(os.tmpdir(),'pc-overlay-arguments-'));t.after(()=>fs.rm(d,{recursive:true,force:true}));
+ const source=await fs.readFile(new URL('../scripts/install-windows-runtime-overlay.ps1',import.meta.url),'utf8');
+ const preflight=source.split('\n').filter(line=>line.includes('$pcPreflightArgs=if(')),provenance=source.split('\n').filter(line=>line.includes('$pcProvenanceArgs=if('));assert.equal(preflight.length,1);assert.equal(provenance.length,1);
+ const probe=path.join(d,'argv.mjs'),script=path.join(d,'actual-assignments.ps1');await fs.writeFile(probe,'console.log(JSON.stringify(process.argv.slice(2)))');
+ const cases=[{rebuilt:true,extended:false,assignment:preflight[0],name:'pcPreflightArgs',expected:['--record-manifest']},{rebuilt:false,extended:true,assignment:preflight[0],name:'pcPreflightArgs',expected:['--record-manifest']},{rebuilt:false,extended:false,assignment:preflight[0],name:'pcPreflightArgs',expected:['--legacy']},{rebuilt:true,extended:true,assignment:provenance[0],name:'pcProvenanceArgs',expected:['--rebuilt-native']},{rebuilt:false,extended:true,assignment:provenance[0],name:'pcProvenanceArgs',expected:[]}];
+ for(const c of cases){await fs.writeFile(script,'param([string]$NodePath,[string]$ProbeFile)\n$pcRebuildNative=$'+c.rebuilt+'\n$pcExtended=$'+c.extended+'\n'+c.assignment+'\n& $NodePath $ProbeFile @'+c.name+'\n');const r=spawnSync(path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoProfile','-NonInteractive','-File',script,'-NodePath',process.execPath,'-ProbeFile',probe],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);assert.deepEqual(JSON.parse(r.stdout),c.expected,JSON.stringify(c));}
+});
