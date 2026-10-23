@@ -34,7 +34,9 @@ unrecognized fields are excluded. Protected filesystem reads remain denied;
 no permission setting was changed. Future startup/worker failures are linked
 to their PID, without writing raw exception messages.
 
-These are proven defects. Installed authenticated diagnostics now prove that the historical Windows PID 16912 exited at 2026-10-23T00:51:06.830Z with -1073740791 (0xC0000409), then PID 13652 started one second later. There was no matching worker_unresponsive event. This establishes native fail-fast termination, not a JavaScript status-write exception or a watchdog kill. The native subcode/stack is still unavailable. A controlled 30-child Node 24.15.0 fetch/exit probe passed all 30 cases; it does not reproduce or explain that historical crash. Microsoft documents that the first exception parameter is needed to distinguish fail-fast reasons. Node upstream #56645 / #61999 and the 24.20.0 release document a Windows libuv exit fix, but the shared exit code alone does not prove this incident is that bug. No speculative runtime upgrade is credited as a root-cause fix.
+These are proven defects. They are not yet proof of the historical Windows
+PID 16912 → 13652 restart's cause. Installed diagnostic history must be read
+through authenticated health before drawing that conclusion.
 
 ## ChatGPT display and metadata boundary
 
@@ -68,8 +70,6 @@ The first Mac full suite had one browser cleanup failure and 93 skips because
 the explicit document-test backend was omitted. That run is retained; a final
 configured-backend suite will supersede it without erasing its evidence.
 
-The sharing-lock correction is supported by [Windows CreateFile sharing semantics](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew); the actual EPERM reproduction is stronger incident-specific evidence. [Node child-process documentation](https://nodejs.org/api/child_process.html#subprocessexitcode) distinguishes exitCode from signalCode: a signalled exit keeps exitCode null. The first Windows focused run hung in a test cleanup hook that incorrectly waited for that already-observed exit; its owned session was stopped, the log retained, and only the test hook changed in b47dbf5. Product/shipping source is byte-identical to 7df4771.
-
 No changed native Swift/C# source requires rebuilding those existing binaries.
 The changed Windows supervisor is qualified by executing its actual PowerShell
 and embedded native job code against owned processes. Live rollout and final
@@ -78,9 +78,3 @@ checks will be appended after actual execution.
 
 Broad Office, physical G2, clean-machine/public signing, browser B1–B5 and
 long-running reliability qualification remain separate open gates.
-
-## Additional observed Windows capture correction
-
-A real 2,589,159-byte saved desktop PNG could not be returned inline. The Mac already has bounded previews; Windows now uses the same bounded four-attempt policy with a native System.Drawing JPEG backend. The original PNG stays unchanged. Preview width/height, original width/height, desktop origin and explicit pixel scaling prevent treating preview coordinates as desktop coordinates. The existing secure-desktop capture guard is retained; no global read limit or permission is raised. The private overlay copies the corrected capture.ps1 while retaining the compiled native executables.
-
-Design challenge: partial image success must not delete the original; previews must stay within the model-visible budget; temporary JPEGs must be removed on success/failure; negative multi-monitor origins require explicit coordinate transforms. Tests independently decode output dimensions and rehash the original. Raw UIA inspection of Event Viewer remains unavailable, and most WER archive entries were inaccessible through the permitted file tool. A local event export was requested; no blocked PowerShell command or protected report read was rerun through an alternate executor.

@@ -30,7 +30,7 @@ foreach($pcName in @('DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe')){i
 New-Item -ItemType Directory -Path $pcCandidate -Force | Out-Null
 foreach($pcPart in @('native','bin','node_modules')){Copy-Item -LiteralPath (Join-Path $pcPreviousRoot $pcPart) -Destination $pcCandidate -Recurse}
 foreach($pcPart in @('src','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot $pcPart) -Destination $pcCandidate -Recurse -Force}
-foreach($pcPart in @('launch-device.ps1','device-lifecycle.ps1','capture.ps1')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcPart)) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
+foreach($pcPart in @('launch-device.ps1','device-lifecycle.ps1')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcPart)) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
 foreach($pcName in $pcNativeHashes.Keys){if((Get-FileHash -LiteralPath (Join-Path $pcCandidate ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash -ne $pcNativeHashes[$pcName]){throw 'The existing native executor changed while staging.'}}
 $pcExtended=Test-Path -LiteralPath (Join-Path $pcPreviousRoot 'bin\windows\NATIVE-FEATURES.json')
 $pcPreflightArgs=if($pcExtended){@()}else{@('--legacy')}
