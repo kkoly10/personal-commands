@@ -73,6 +73,10 @@ export class BrowserSessions{
     s.pageId=target.targetId;s.cdpSession=(await connection.send('Target.attachToTarget',{targetId:s.pageId,flatten:true})).sessionId;
     s.send=(method,params={})=>connection.send(method,params,s.cdpSession);
     await s.send('Page.enable');await s.send('DOM.enable');await s.send('Accessibility.enable');
+    // An occluded Windows widget can ACK trusted input without delivering it.
+    // Keep only this managed page active, including after CDP reconnection.
+    // This emulates page focus; it neither steals OS focus nor grants control.
+    if(process.platform==='win32'&&!this.config.headless)await s.send('Emulation.setFocusEmulationEnabled',{enabled:true});
     const frame=(await s.send('Page.getFrameTree')).frameTree.frame;s.mainFrame=frame.id;s.url=frame.url;
     const current=id=>s.connection===connection&&id===s.cdpSession;
     const invalidate=()=>{s.documentGeneration++;s.observations.clear();};
