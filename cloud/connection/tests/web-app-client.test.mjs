@@ -5,6 +5,17 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 
 const win='11111111-1111-4111-8111-111111111111',mac='22222222-2222-4222-8222-222222222222';
+test('an old command reply cannot move its uncertain receipt or unlock a new account command',async()=>{
+ const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
+ const request=source.slice(source.indexOf('async function requestNative('),source.indexOf('function nativeValue('));
+ const model=new WorkspaceModel();model.devices=[{id:win,status:'online'}];model.acceptCatalog({device:{id:win},tools:[{name:'system.info'}]},model.select(win));
+ const state={user:{id:'old-account'},activity:[],pending:[],busy:new Set()},saved=new Map();let finish;
+ const context={model,state,crypto:{randomUUID:()=>mac},online:()=>true,Date,Error,Set,render:()=>{},notice:()=>{},settled:()=>{throw Error('Old reply must not settle');},remember:record=>{saved.set(state.user.id,[record]);state.pending.push(record);},api:()=>new Promise((resolve,reject)=>{finish=()=>reject(Object.assign(Error('Account changed'),{discarded:true}));})};
+ vm.runInNewContext(request+';globalThis.run=requestNative;',context);
+ const pending=context.run('system.info',{},{});assert.equal(saved.get('old-account').length,1);
+ model.resetSession();state.user={id:'new-account'};state.pending=[];state.activity=[];state.busy=new Set([win]);finish();await pending;
+ assert.equal(saved.has('new-account'),false);assert.equal(state.pending.length,0);assert.equal(state.busy.has(win),true);
+});
 test('a delayed catalog cannot retarget the selected computer or populate its actions',()=>{
  const m=new WorkspaceModel();m.devices=[{id:win,status:'online'},{id:mac,status:'online'}];const first=m.select(win),second=m.select(mac);
  assert.equal(m.acceptCatalog({device:{id:win},tools:[{name:'windows.only'}]},first),false);assert.deepEqual(m.tools,[]);

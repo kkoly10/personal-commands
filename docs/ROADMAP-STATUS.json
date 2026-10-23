@@ -5303,5 +5303,22 @@
     "productionUrl": "https://personal-commands-connection.vercel.app/",
     "workspaceUrl": "https://personal-commands-connection.vercel.app/app/",
     "productionDeploymentId": "dpl_48y8mdTRbC45N7citRvYekgzaMT2"
+  },
+  "supabaseWorkspace20261023": {
+    "scope": "SCOPE-040",
+    "status": "DEDICATED_DATABASE_READY_EMAIL_DELIVERY_AND_ACCOUNT_ACCEPTANCE_PENDING",
+    "report": "docs/SUPABASE-WORKSPACE-2026-10-23.md",
+    "authProject": "bubpvvudboubngfyofhd",
+    "organization": "Crecy",
+    "existingDeviceHubPreserved": true,
+    "newPaidResources": false,
+    "nativeInstallPerformed": false,
+    "domain": "personalcommands.com",
+    "domainOrderStatus": "FAILED_PAYMENT_FAILED",
+    "domainRegistered": false,
+    "senderDomainRemoved": false,
+    "emailDeliveryVerified": false,
+    "accountDeviceAcceptanceVerified": false,
+    "productionAuthRollout": false
   }
 }

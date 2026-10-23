@@ -1,0 +1,120 @@
+{
+  "at": "2026-10-23T22:35:29.591Z",
+  "scope": "SCOPE-040",
+  "sourceBase": "55d7162f4faab70801bc53dbbd8ffff0cb464954",
+  "branch": "feat/supabase-workspace-auth-20261023",
+  "sourceState": "working tree checkpoint; application input hashes below",
+  "sourceFiles": {
+    "cloud/connection/auth/email/sign-in.html": "69c95878296642a30a44caf14f7910733bef2928ce091567f6789449a045f4b3",
+    "cloud/connection/auth/supabase/migrations/20261023205840_personal_commands_workspace_accounts.sql": "15dde20e60a9fa956e005d2d764a3d0de1eadbb535e7674678bc35cb383a1ed8",
+    "cloud/connection/src/workspace-auth.mjs": "020e4fd19d7d62ebbd38cf0b432b5e8983db924cfadeaa56370b58b06fd9a06a",
+    "cloud/connection/tests/workspace-auth-postgres.test.mjs": "397e37421f302212d225aac4fd4724635cff8200143a7beb4c89785b8851f217",
+    "cloud/connection/tests/workspace-auth.test.mjs": "8897cd7027f8dfa07c578a87ebeba132f9bc2a8c21fa7dd7e613a9d7404fe843",
+    "cloud/connection/api/index.mjs": "6274cb2bc38908cdcf82ba289295c8e5a9533a580b7ebdf521302fdba3032ca7",
+    "cloud/connection/package-lock.json": "9489a218784860fcbde134ca64ec8f0307b2690e5c0329c50c471719ef5dd02c",
+    "cloud/connection/package.json": "29a3f5d6306642d6ef310f6a8a4d750fe02e188342ac6444309fb03c69c41447",
+    "cloud/connection/public/app/app.mjs": "73f58b6b9b183f5cc9f9945f9612433874375745e1bf1fbbfdd8849e681464c6",
+    "cloud/connection/public/app/styles.css": "ef3778882c6ff0cb9151c3cace946b39b74775eea4da1bc09c55b19ad65096a6",
+    "cloud/connection/public/app/sw.js": "6b9ac14a9002de248336bad9567fd3b65271cfc7dc1d12f772ca84fd5e7de68b",
+    "cloud/connection/scripts/web-dev.mjs": "6123fd489c09ee3adb17ce4d5379c26a98d4c3a3aac28c204685293d3b89211b",
+    "cloud/connection/src/web-app.mjs": "27ad80c6266f09e5c590c260ebbe53df60cabbe909a6a509c1894bd90ffd7f71",
+    "cloud/connection/tests/web-app-client.test.mjs": "2b62e0856eb5a30d4a2a802eb6d7dc2fddb44c71dddffd81c0f038e8f60d6271"
+  },
+  "windows": {
+    "command": "npm test --prefix cloud/connection",
+    "platform": "win32",
+    "node": "v24.15.0",
+    "total": 112,
+    "pass": 100,
+    "fail": 0,
+    "skip": 12,
+    "logSha256": "65ae662843a601dd99e2f05e5e13cc55e7569b5caa1ce671ff924d16bd51c802",
+    "skips": [
+      "﹣ whole local companion path: HTTPS MCP → real PostgreSQL queue → authenticated AgentRuntime → independently read owned files (1.8981ms) # SKIP",
+      "﹣ live: one-use pairing survives separate service instances (1.9719ms) # SKIP",
+      "﹣ live: concurrent dispatchers cannot claim the same action twice (0.3067ms) # SKIP",
+      "﹣ live: reconnect preserves uncertain outcome instead of redelivering (0.2415ms) # SKIP",
+      "﹣ live: wrong credentials and revocation do not acquire work (0.235ms) # SKIP",
+      "﹣ live: a durable deadline expires queued work without dispatch (0.3122ms) # SKIP",
+      "﹣ live: a replayed request returns the durable effect once and rejects changed arguments (0.2055ms) # SKIP",
+      "﹣ live: a worker update publishes its real native catalog without re-enrollment (0.2494ms) # SKIP",
+      "﹣ live: busy-session heartbeats retain presence and stale sessions cannot revive (0.2381ms) # SKIP",
+      "﹣ live: internal queue checks cannot extend the last device heartbeat (0.3359ms) # SKIP",
+      "﹣ actual disposable PostgreSQL preserves polling behavior without empty presence writes (1.8182ms) # SKIP",
+      "﹣ actual PostgreSQL account binding, session revocation and cross-instance refresh (8.5025ms) # SKIP"
+    ],
+    "githubHostedCiUsed": false
+  },
+  "mac": {
+    "postgresActual": true,
+    "evidence": "mac-pg-dedicated-green.json",
+    "redRegression": "refresh-lease-red.json",
+    "total": 5,
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "clusterCleanup": "fixture finally stops/removes its disposable cluster"
+  },
+  "dedicatedProject": {
+    "ref": "bubpvvudboubngfyofhd",
+    "name": "Personal Commands",
+    "organization": "Crecy",
+    "plan": "free",
+    "region": "us-east-1",
+    "databaseProvisioned": true,
+    "realRpcProbePassed": true,
+    "latestFunctionReadback": {
+      "refreshLeaseBudgetOk": true,
+      "linkedWorkspaces": 0
+    },
+    "productionPublicConfigSaved": true,
+    "customSmtpConfigured": false,
+    "templatesUploaded": false,
+    "emailAccountAcceptancePassed": false
+  },
+  "domain": {
+    "name": "personalcommands.com",
+    "approvedBaseUsd": 11.25,
+    "years": 1,
+    "autoRenew": false,
+    "orders": [
+      {
+        "id": "01M5NDGCSPCDJEZBBA0DG2YDT0",
+        "status": "failed",
+        "error": "payment-failed"
+      },
+      {
+        "id": "01M5NE26YGB70BZGADQ3EQJ2AT",
+        "status": "failed",
+        "error": "payment-failed"
+      }
+    ],
+    "registered": false,
+    "billingAddressCorrectedAndReadBack": true,
+    "cardSpecificPostalCodeNotExposed": true,
+    "chargeRetryStopped": true
+  },
+  "resend": {
+    "newDomainCreated": false,
+    "existingDomainRemoved": false,
+    "reason": "domain quota; named alternate removal confirmation and successful registration pending"
+  },
+  "realRecoveryEvidence": "live-recovery.json",
+  "rollout": {
+    "newAuthMerged": false,
+    "newAuthDeployed": false,
+    "nativeInstalled": false,
+    "existingHubPreserved": true
+  },
+  "remaining": [
+    "Successful domain registration and verified sending DNS/SMTP/templates",
+    "Real email PKCE account login and one-owner workspace claim",
+    "Account-based Mac/Windows reads and account lifecycle/revocation acceptance",
+    "Inspect/remove only this task's unused additions in the original shared Auth project",
+    "Review, merge, deploy and verify the completed authentication flow"
+  ],
+  "limits": [
+    "One existing personal hub; independent customer provisioning is not implemented",
+    "Physical iPhone/cellular, fresh Mac installer, native signing, cloud browser and desktop streaming remain separate gates"
+  ]
+}

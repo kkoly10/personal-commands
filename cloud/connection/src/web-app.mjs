@@ -1,6 +1,7 @@
 import {createHash, createHmac, randomUUID, timingSafeEqual} from 'node:crypto';
 import * as z from 'zod/v4';
 import {connectionFailure} from './errors.mjs';
+import {cookieValue, accountCookie, pkceCookie, accountLifetime} from './workspace-auth.mjs';
 
 const cookieName = 'pc_workspace';
 const sessionMs = 8 * 60 * 60 * 1000;
@@ -71,7 +72,7 @@ function connectionUrl(publicUrl) {
 
 // Browser sessions reuse the existing owner authority. Commands retain the
 // current hub principal and native privacy/Stop checks; no actor=human switch.
-export async function handleWebApp(req, res, {store, ownerToken, publicUrl, origin, development = false, now = Date.now()}) {
+export async function handleWebApp(req, res, {store, ownerToken, publicUrl, webOrigin, origin, auth, development = false, now = Date.now()}) {
   const url = new URL(req.url, 'https://connection.invalid');
   if (!url.pathname.startsWith('/app/api/')) return false;
   const send = (status, value, headers = {}) => {
@@ -81,6 +82,7 @@ export async function handleWebApp(req, res, {store, ownerToken, publicUrl, orig
     res.end(body); return true;
   };
   const cookie = (value, age) => `${cookieName}=${value}; Path=/app/api/; HttpOnly; SameSite=Strict; Max-Age=${age}${development ? '' : '; Secure'}`;
+  const authCookie = (name, value, age) => `${name}=${value}; Path=/app/api/; HttpOnly; SameSite=Lax; Max-Age=${age}${development ? '' : '; Secure'}`;
   try {
     if (typeof ownerToken !== 'string' || ownerToken.length < 24) throw fail('CONNECTION_NOT_CONFIGURED');
     const targetOrigin = new URL(origin);
@@ -96,17 +98,63 @@ export async function handleWebApp(req, res, {store, ownerToken, publicUrl, orig
       if ([...url.searchParams.keys()].some(k => !allowed.includes(k) || url.searchParams.getAll(k).length !== 1)) throw fail('WEB_INPUT_INVALID');
       return Object.fromEntries(url.searchParams);
     };
+    if (suffix === 'auth/config' && req.method === 'GET') { query([]); return send(200, {provider: auth ? 'supabase' : null, emailLink: !!auth, existingConnection: true, ...(auth ? {signInUrl: (development ? targetOrigin.origin : connectionUrl(webOrigin ?? publicUrl)) + '/app/'} : {})}); }
+    if (suffix === 'auth/start' && req.method === 'POST') {
+      query([]); if (!auth) throw fail('WEB_AUTH_NOT_CONFIGURED');
+      if (!development && targetOrigin.origin !== connectionUrl(webOrigin ?? publicUrl)) throw fail('WEB_SIGNIN_PRIMARY_ORIGIN_REQUIRED');
+      const {email} = parse(z.strictObject({email: z.email().max(254)}), await readJson(req, 2000));
+      const flow = await auth.start(email, targetOrigin.origin);
+      return send(200, {sent: true}, {'set-cookie': authCookie(pkceCookie, flow, 3600)});
+    }
+    if (suffix === 'auth/callback' && req.method === 'GET') {
+      const q = query(['code', 'error', 'error_code', 'error_description', 'flow_id']);
+      try {
+        if (!auth || q.error || typeof q.code !== 'string' || q.code.length < 8 || q.code.length > 2048) throw fail('WEB_SIGNIN_LINK_EXPIRED');
+        const account = await auth.callback(q.code, req.headers.cookie, targetOrigin.origin);
+        res.writeHead(303, {location: '/app/#devices', 'cache-control': 'no-store, private', 'referrer-policy': 'no-referrer', 'set-cookie': [authCookie(accountCookie, account.value, accountLifetime / 1000), authCookie(pkceCookie, '', 0), cookie('', 0)]}); res.end(); return true;
+      } catch {
+        res.writeHead(303, {location: '/app/#signin-expired', 'cache-control': 'no-store, private', 'referrer-policy': 'no-referrer', 'set-cookie': authCookie(pkceCookie, '', 0)}); res.end(); return true;
+      }
+    }
+    if (suffix === 'auth/password' && req.method === 'POST') {
+      query([]); if (!auth) throw fail('WEB_AUTH_NOT_CONFIGURED');
+      const {email, password} = parse(z.strictObject({email: z.email().max(254), password: z.string().min(1).max(4096)}), await readJson(req, 6000));
+      const account = await auth.password(email, password);
+      if (readWebSession(req.headers.cookie, ownerToken, now)) await auth.claim(await auth.resolve(`${accountCookie}=${account.value}`));
+      return send(200, {authenticated: true, expiresAt: account.expiresAt, user: account.user}, {'set-cookie': [authCookie(accountCookie, account.value, accountLifetime / 1000), cookie('', 0)]});
+    }
     if (suffix === 'session' && req.method === 'POST') {
       query([]);
       const token = req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
       if (!equal(token, ownerToken)) return send(401, {error: {code: 'CONNECTION_OWNER_REQUIRED'}});
+      if (auth && cookieValue(req.headers.cookie, accountCookie)) {
+        let account;
+        try { account = await auth.resolve(req.headers.cookie); }
+        catch (error) { if (!['WEB_SESSION_REQUIRED','WEB_AUTH_DATABASE_UNAVAILABLE','WEB_AUTH_PROVIDER_UNAVAILABLE'].includes(error.code)) throw error; }
+        if (account) {
+          const workspace = await auth.claim(account);
+          return send(200, {authenticated: true, expiresAt: account.expiresAt, user: account.user, workspace}, {'set-cookie': cookie('', 0)});
+        }
+      }
       const session = issueWebSession(ownerToken, now);
-      return send(200, {authenticated: true, expiresAt: session.expiresAt}, {'set-cookie': cookie(session.value, sessionMs / 1000)});
+      return send(200, {authenticated: true, expiresAt: session.expiresAt, access: 'connection_key'}, {'set-cookie': [cookie(session.value, sessionMs / 1000), authCookie(accountCookie, '', 0), authCookie(pkceCookie, '', 0)]});
     }
-    if (suffix === 'session' && req.method === 'DELETE') { query([]); return send(200, {authenticated: false}, {'set-cookie': cookie('', 0)}); }
-    const session = readWebSession(req.headers.cookie, ownerToken, now);
+    if (suffix === 'session' && req.method === 'DELETE') {
+      query([]); if (auth) await auth.logout(req.headers.cookie);
+      return send(200, {authenticated: false}, {'set-cookie': [cookie('', 0), authCookie(accountCookie, '', 0), authCookie(pkceCookie, '', 0)]});
+    }
+    const account = cookieValue(req.headers.cookie, accountCookie) !== null ? (auth ? await auth.resolve(req.headers.cookie) : null) : null;
+    // An account cookie always takes precedence, including when invalid. Never
+    // silently fall back to a former owner's recovery cookie after switching.
+    const session = account ?? (cookieValue(req.headers.cookie, accountCookie) === null ? readWebSession(req.headers.cookie, ownerToken, now) : null);
     if (!session) return send(401, {error: {code: 'WEB_SESSION_REQUIRED'}});
-    if (suffix === 'session' && req.method === 'GET') { query([]); return send(200, {authenticated: true, expiresAt: session.expiresAt}); }
+    const workspace = account ? await auth.workspace(account) : undefined;
+    if (suffix === 'session' && req.method === 'GET') { query([]); return send(200, {authenticated: true, expiresAt: session.expiresAt, ...(account ? {user: account.user, workspace} : {access: 'connection_key'})}); }
+    if (req.headers['x-pc-account'] && req.headers['x-pc-account'] !== (account?.user.id ?? 'connection_key')) return send(401, {error: {code: 'WEB_ACCOUNT_CHANGED'}});
+    if (account && !workspace) {
+      if (suffix === 'devices' && req.method === 'GET') { query([]); return send(200, {devices: [], observedAt: new Date(now).toISOString(), workspace: null}); }
+      return send(403, {error: {code: 'WEB_WORKSPACE_REQUIRED'}});
+    }
     if (suffix === 'devices' && req.method === 'GET') {
       query([]); const devices = await store.list(); if (!Array.isArray(devices)) throw fail('CONNECTION_DATABASE_UNAVAILABLE');
       return send(200, {devices: devices.filter(d => d.status !== 'revoked').map(publicDevice), observedAt: new Date(now).toISOString()});
@@ -128,6 +176,7 @@ export async function handleWebApp(req, res, {store, ownerToken, publicUrl, orig
     }
     if (suffix === 'receipt' && req.method === 'GET') {
       const q = query(['deviceId', 'requestId']), deviceId = parse(uuid, q.deviceId), requestId = parse(uuid, q.requestId);
+      await deviceFor(store, deviceId);
       return send(200, {deviceId, requestId, receipt: await store.receipt(deviceId, requestId, principal)});
     }
     if (suffix === 'invite' && req.method === 'POST') {
@@ -142,7 +191,7 @@ export async function handleWebApp(req, res, {store, ownerToken, publicUrl, orig
     return send(404, {error: {code: 'NOT_FOUND'}});
   } catch (error) {
     const value = connectionFailure(error);
-    const status = value.effectOutcome === 'unknown' ? 202 : /DATABASE|CATALOG_UNAVAILABLE/.test(value.error.code) ? 503 : value.error.code === 'DEVICE_OFFLINE' ? 409 : 400;
+    const status = value.effectOutcome === 'unknown' ? 202 : /DATABASE|PROVIDER_UNAVAILABLE|CATALOG_UNAVAILABLE/.test(value.error.code) ? 503 : value.error.code === 'WEB_SESSION_REQUIRED' ? 401 : /WORKSPACE_ALREADY_LINKED|WORKSPACE_REQUIRED/.test(value.error.code) ? 403 : value.error.code === 'WEB_SIGNIN_RATE_LIMITED' ? 429 : value.error.code === 'DEVICE_OFFLINE' ? 409 : 400;
     return send(status, value);
   }
 }
