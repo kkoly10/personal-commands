@@ -747,6 +747,21 @@
       "productionUrl": "https://personal-commands-connection.vercel.app/",
       "workspaceUrl": "https://personal-commands-connection.vercel.app/app/",
       "productionDeploymentId": "dpl_48y8mdTRbC45N7citRvYekgzaMT2"
+    },
+    {
+      "id": "SCOPE-040",
+      "title": "Bundle the existing Windows companion into a per-user executable installer",
+      "origin": "Owner: build the Windows installer, October 23, 2026",
+      "reason": "Let the existing connected chat operate an enrolled Windows computer without recipient developer tools or an open PWA.",
+      "workstreams": [
+        "CONN-01",
+        "REMOTE-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "DEVELOPMENT_CANDIDATE_UNDER_LOCAL_VERIFICATION",
+      "acceptance": "Actual bundled Setup.exe, owned local extraction/install lifecycle, retained policy/state and remote runtime outcomes; signing, Windows 10 and clean OS remain explicitly unqualified until exercised.",
+      "report": "docs/WINDOWS-COMPANION-INSTALLER-2026-10-23.md"
     }
   ]
 }
