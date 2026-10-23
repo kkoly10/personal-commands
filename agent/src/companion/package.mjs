@@ -70,7 +70,8 @@ export async function buildCompanion({root=agentRoot,output,node=process.execPat
   // No checkout, tests, state, .env, owner keys, old enrollment scripts, QA
   // evidence or build tools are distributed. Native source is retained only
   // for the existing source/binary consistency checks, never recipient builds.
-  const names=['src','cli','protocol','node_modules','package.json','package-lock.json',...(process.platform==='win32'?['native/windows','bin/windows']:['native/Accessibility.swift','native/SystemDialogs.swift','native/DocumentOCR.swift','bin/pc-document-ocr','bin/document-ocr-build.json','bin/komlan-ax','bin/native-build.json','bin/komlan-dialogs','bin/system-dialog-build.json'])];
+  const windowsFiles=[...['DesktopAgent.cs','ProcessHost.cs','UtilityAgent.cs','system.ps1','secret.ps1','capture.ps1','device-lifecycle.ps1','launch-device.ps1'].map(n=>'native/windows/'+n),...['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','NATIVE-FEATURES.json'].map(n=>'bin/windows/'+n)];
+  const names=['src','cli','protocol','node_modules','package.json','package-lock.json',...(process.platform==='win32'?windowsFiles:['native/Accessibility.swift','native/SystemDialogs.swift','native/DocumentOCR.swift','bin/pc-document-ocr','bin/document-ocr-build.json','bin/komlan-ax','bin/native-build.json','bin/komlan-dialogs','bin/system-dialog-build.json'])];
   const include=source=>isShippingSource(path.relative(root,source))&&!/(^|\/)(tests?|__tests__|coverage|\.github|\.DS_Store)(\/|$)/.test(path.relative(root,source).split(path.sep).join('/'));
   for(const name of names){await fs.mkdir(path.dirname(path.join(stage,name)),{recursive:true});await fs.cp(path.join(root,name),path.join(stage,name),{recursive:true,verbatimSymlinks:true,errorOnExist:true,force:false,filter:include});}
   if(windowsService){
