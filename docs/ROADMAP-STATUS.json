@@ -5348,6 +5348,14 @@
       "Actual Windows 10 qualification",
       "Optional Office/document/backend readiness on new machines",
       "Automatic interrupted-install recovery and signed update delivery"
-    ]
+    ],
+    "signingContinuation": {
+      "status": "BUILD_SIGNING_INTEGRATION_LOCAL_CHECKS_PASS_PROVIDER_ACTIVATION_REQUIRED",
+      "report": "docs/WINDOWS-SIGNING-CONTINUATION-2026-10-23.md",
+      "evidence": "docs/evidence/2026-10-23/windows-signing/validation.json",
+      "ownerApprovedBasicPlan": true,
+      "publisherValidated": false,
+      "signedReleasePublished": false
+    }
   }
 }

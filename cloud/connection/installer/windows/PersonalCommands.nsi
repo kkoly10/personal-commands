@@ -7,6 +7,10 @@ Unicode true
 !include "nsDialogs.nsh"
 Name "Personal Commands"
 OutFile "${OUTPUT}"
+!ifdef SIGN_UNINSTALLER
+ !uninstfinalize '${SIGN_UNINSTALLER}' = 0
+ !finalize '${SIGN_INSTALLER}' = 0
+!endif
 InstallDir "$PROFILE\PersonalCommands\releases\${RELEASE}"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
@@ -14,14 +18,22 @@ ShowInstDetails show
 ShowUninstDetails show
 VIProductVersion "0.4.0.0"
 VIAddVersionKey "ProductName" "Personal Commands"
+!ifdef SIGN_UNINSTALLER
+VIAddVersionKey "FileDescription" "Personal Commands per-user companion setup (signed candidate)"
+!else
 VIAddVersionKey "FileDescription" "Personal Commands per-user companion setup (development candidate)"
+!endif
 VIAddVersionKey "FileVersion" "0.4.0-${RELEASE}"
 VIAddVersionKey "LegalCopyright" "COURANR LLC"
 Var ConnectionFile
 Var FileEdit
 Var StageOnly
 !define MUI_WELCOMEPAGE_TITLE "Connect this Windows computer"
+!ifdef SIGN_UNINSTALLER
+!define MUI_WELCOMEPAGE_TEXT "Install the Personal Commands companion to control this computer from your existing connected chat.$\r$\n$\r$\nThe runtime is included. Node, npm, Git and a compiler are not needed.$\r$\n$\r$\nPublisher-signed candidate. New-machine and Windows 10 qualification remain in progress."
+!else
 !define MUI_WELCOMEPAGE_TEXT "Install the Personal Commands companion to control this computer from your existing connected chat.$\r$\n$\r$\nThe runtime is included. Node, npm, Git and a compiler are not needed.$\r$\n$\r$\nDevelopment candidate: publisher signing and clean-machine qualification are not complete."
+!endif
 !insertmacro MUI_PAGE_WELCOME
 Page custom ConnectionPage ConnectionLeave
 !insertmacro MUI_PAGE_DIRECTORY

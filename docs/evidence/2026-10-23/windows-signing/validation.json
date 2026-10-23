@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "status": "BUILD_SIGNING_INTEGRATION_LOCAL_CHECKS_PASS_PROVIDER_ACTIVATION_REQUIRED",
+  "sourceParent": "e2b01555a2cfbb05fcaed061f374934a3930445f",
+  "scope": "SCOPE-040",
+  "macWindowsSourceEquality": {
+    "files": 6,
+    "exactByteMatch": true,
+    "filesAndHashes": [
+      {
+        "path": "agent/scripts/sign-windows-artifact.ps1",
+        "sha256": "cf28f4c41b9239e9419f5494aa7307611ca7a4134db66ab3944cc353a65fb382",
+        "bytes": 6820
+      },
+      {
+        "path": "cloud/connection/scripts/windows-signing.mjs",
+        "sha256": "328971b436048fbc9017ad186d6bc64630a8c181bf10615650000810c1a4cc68",
+        "bytes": 4974
+      },
+      {
+        "path": "cloud/connection/scripts/prepare-windows-signed-payload.mjs",
+        "sha256": "0f80b4df8a81c37701c058389adfe44437f59d5a385facebe585619f0fa9a37d",
+        "bytes": 3625
+      },
+      {
+        "path": "cloud/connection/scripts/build-windows-installer.mjs",
+        "sha256": "6699bd20249d106e92ad4b976efc92066dbc374c6a9d81de27f46eab827eb8d8",
+        "bytes": 4880
+      },
+      {
+        "path": "cloud/connection/installer/windows/PersonalCommands.nsi",
+        "sha256": "5e1d9b8207c738fc620307c6104cf1cde27d9b22abe69267a1ae09ce237e9d1c",
+        "bytes": 6056
+      },
+      {
+        "path": "cloud/connection/tests/windows-signing.test.mjs",
+        "sha256": "97e1ba9a07ce209fd9d4f5f42d91c456b9f3a3b02184cf7419d3b4b8b13899f6",
+        "bytes": 11259
+      }
+    ]
+  },
+  "freshChecks": {
+    "macCloud": {
+      "tests": 138,
+      "pass": 126,
+      "fail": 0,
+      "skip": 12
+    },
+    "windowsCloud": {
+      "tests": 123,
+      "pass": 112,
+      "fail": 0,
+      "skip": 11
+    },
+    "windowsSigningSubset": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "skip": 0
+    },
+    "macInstaller": {
+      "tests": 12,
+      "pass": 5,
+      "fail": 0,
+      "skip": 7
+    },
+    "sourceCheck": {
+      "agentJavaScriptModules": 385,
+      "pinnedDependencies": true
+    },
+    "webAssetCheck": {
+      "assets": 49
+    }
+  },
+  "historicalBaselineOnly": {
+    "macAgent": {
+      "tests": 941,
+      "pass": 904,
+      "fail": 0,
+      "skip": 37
+    },
+    "windowsAgent": {
+      "tests": 918,
+      "pass": 763,
+      "fail": 1,
+      "skip": 154,
+      "failure": "Previously retained Code Integrity block of native fault-injection executable"
+    }
+  },
+  "actualTrustChecks": [
+    "Microsoft SignTool and Azure dlib Authenticode Valid",
+    "OpenJS Node vendor signature and timestamp verified using actual SignTool",
+    "Valid vendor signature at Unicode filename verified",
+    "Wrong publisher refused",
+    "Unsigned installer refused by signature verifier without launching it",
+    "Modified vendor copy refused without launching it",
+    "Actual NSIS finalizers executed in owned compiler fixture; nonzero hook aborts build"
+  ],
+  "originalRedEvidence": [
+    "adversarial-original-red.log: 20 tests,13 pass,5 fail,2 skip",
+    "windows-unicode-receipt-original-red.json: actual Windows path encoding mismatch",
+    "windows-cloud-missing-deps-original-red.json: isolated worktree missing agent zod; locked dependencies installed and complete suite rerun"
+  ],
+  "preservation": {
+    "originalInstallerEvidenceFiles": 70,
+    "unchanged": 70,
+    "originalInstallerSha256": "d916fb71b1710ae128ab067e9d33268b02de8241d707d02f8f7ed67185597235",
+    "liveAgentChanged": false,
+    "protectionChanged": false,
+    "mainMerged": false,
+    "productionPublished": false
+  },
+  "provider": {
+    "monthlyBasicApprovedUSD": 9.99,
+    "azureSignInCompleted": true,
+    "subscriptionCreated": false,
+    "signingResourceCreated": false,
+    "publisherValidated": false,
+    "signatureIssued": false,
+    "accountSetupStep": 2,
+    "waitingFor": [
+      "Microsoft Customer Agreement and Supplemental Individual User Terms acceptance",
+      "Card verification as required",
+      "Publisher validation",
+      "Complete .NET8/Azure CLI build-host setup then real signing and protected graphical acceptance"
+    ],
+    "billingAddressSupplied": true,
+    "credentialsPersistedByBuild": false
+  },
+  "knownGaps": [
+    "Real first-party cloud signing and trusted publisher validation",
+    "Same protected graphical launch plus actual installed uninstaller readback",
+    "Clean target/Windows 10 acceptance",
+    "Public signed download publication; no automatic updates qualification"
+  ],
+  "externalEvidenceRoot": "/Users/komlankouhikocrecyolympe/Documents/PC-Windows-Installer-Signing-20261023/evidence"
+}
