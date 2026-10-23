@@ -1,6 +1,8 @@
 import {createHash, createHmac, randomUUID, timingSafeEqual} from 'node:crypto';
 import * as z from 'zod/v4';
 import {connectionFailure} from './errors.mjs';
+import {createBrowserService} from './browser-service.mjs';
+import {workspaceSchema} from './browser-mcp.mjs';
 
 const cookieName = 'pc_workspace';
 const sessionMs = 8 * 60 * 60 * 1000;
@@ -107,6 +109,9 @@ export async function handleWebApp(req, res, {store, ownerToken, publicUrl, orig
     const session = readWebSession(req.headers.cookie, ownerToken, now);
     if (!session) return send(401, {error: {code: 'WEB_SESSION_REQUIRED'}});
     if (suffix === 'session' && req.method === 'GET') { query([]); return send(200, {authenticated: true, expiresAt: session.expiresAt}); }
+    if(suffix==='browser/executors'&&req.method==='GET'){query([]);return send(200,await createBrowserService(store,{ownerToken}).executors());}
+    if(suffix==='browser/workspace'&&req.method==='POST'){query([]);return send(200,await createBrowserService(store,{ownerToken}).workspace(parse(workspaceSchema,await readJson(req,4096))));}
+    if(suffix==='browser/renew'&&req.method==='POST'){query([]);const a=parse(z.strictObject({execution:z.enum(['local','cloud']),deviceId:uuid.optional(),sessionId:uuid}),await readJson(req,4096));return send(200,await createBrowserService(store,{ownerToken}).viewer(a));}
     if (suffix === 'devices' && req.method === 'GET') {
       query([]); const devices = await store.list(); if (!Array.isArray(devices)) throw fail('CONNECTION_DATABASE_UNAVAILABLE');
       return send(200, {devices: devices.filter(d => d.status !== 'revoked').map(publicDevice), observedAt: new Date(now).toISOString()});

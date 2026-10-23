@@ -4,6 +4,7 @@ import * as z from 'zod/v4';
 import {createHash} from 'node:crypto';
 import {connectionFailure} from './errors.mjs';
 import catalog from '../tool-catalog.json' with {type:'json'};
+import {registerBrowserApp} from './browser-mcp.mjs';
 
 const deviceInstructions='Personal Commands is a multi-computer cloud hub. Discover with devices.list; inspect devices.capabilities; execute devices.call with an explicit deviceId. Original tools target the Mac. If a requested feature or argument is missing from a directly bound schema, inspect the current device catalog and call its native tool via devices.call; do not abandon the supported narrow route or ask the owner to teach tool names. To refresh hub status and capability metadata, call agent.capabilities with {refreshConnections:true}; this read-only action does not reload ChatGPT tool definitions. Missing devices.* bindings require ChatGPT connection Refresh. Never infer that a missing binding means Windows is disconnected.';
 async function connectionDiscovery(store,defaultDeviceId){
@@ -52,6 +53,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
  const principal=createHash('sha256').update(ownerToken).digest('hex');
  const build=()=>{
   const server=new McpServer({name:'personal-commands',version:'0.5.0'},{capabilities:{tools:{listChanged:false}},maxToolInputElements:10000,instructions:surface==='hub'?'Discover computers with devices.list. devices.select returns a fixed native MCP connection URL. A specialist may connect there to call native tools directly, or use devices.call with an explicit deviceId. Selection never changes another chat or silently redirects offline calls.':deviceInstructions});
+  registerBrowserApp(server,store,{ownerToken});
   const wrap=(fn,tool)=>async args=>{try{const result=await fn(args);return {content:content(result,tool),...(result?.error?{isError:true}:{})};}catch(error){return {isError:true,content:content(connectionFailure(error))};}};
   const resolve=async id=>{const device=(await store.list()).find(d=>d.id===id);if(!device)throw Object.assign(Error('Unknown device'),{code:'DEVICE_UNKNOWN'});return device;};
   const call=async args=>{

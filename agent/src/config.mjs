@@ -95,6 +95,7 @@ export async function loadConfig() {
     enableUiAutomation: boolValue(process.env.ENABLE_UI_AUTOMATION, false),
     enableClipboard: boolValue(process.env.ENABLE_CLIPBOARD, false),
     enableBrowserControl: boolValue(process.env.ENABLE_BROWSER_CONTROL, true),
+    browserRelayUrl:process.env.PC_BROWSER_RELAY_URL??null,
     enableFaceTime: boolValue(process.env.ENABLE_FACETIME, false),
     enableDownloads: boolValue(process.env.ENABLE_DOWNLOADS, true),
     enableAppManagement: boolValue(process.env.ENABLE_APP_MANAGEMENT, true),

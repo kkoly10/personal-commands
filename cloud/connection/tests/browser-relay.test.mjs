@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {once} from 'node:events';
+import {WebSocket} from 'ws';
+import {signRelayTicket,verifyRelayTicket} from '../src/browser-tickets.mjs';
+import {createBrowserRelay} from '../src/browser-relay.mjs';
+import {createBrowserService} from '../src/browser-service.mjs';
+const secret='synthetic-media-secret-012345678901234567890',principal='a'.repeat(64),deviceId=randomUUID(),sessionId=randomUUID();
+const claims=()=>({v:1,role:'agent',channelId:randomUUID(),deviceId,sessionId,principal,expiresAt:Date.now()+20000});
+const next=ws=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>{ws.off('message',done);reject(Error('Timed out waiting for relay'));},3000);function done(bytes){clearTimeout(timer);resolve(JSON.parse(bytes));}ws.once('message',done);});
+async function peer(url,ticket,origin){const ws=new WebSocket(url,{...(origin?{origin}:{}),perMessageDeflate:false});ws.on('error',()=>{});await once(ws,'open');const message=next(ws);ws.send(JSON.stringify({type:'authenticate',ticket}));return {ws,welcome:await message};}
+test('relay tokens bind role, exact session/device/channel, signature and bounded expiry',()=>{
+ const c=claims(),token=signRelayTicket(secret,c);assert.deepEqual(verifyRelayTicket(secret,token),c);
+ for(const changed of [token+'x',Buffer.from(JSON.stringify({...c,role:'viewer'})).toString('base64url')+'.'+token.split('.')[1]])assert.throws(()=>verifyRelayTicket(secret,changed),{code:'BROWSER_RELAY_TICKET_INVALID'});
+ assert.throws(()=>verifyRelayTicket(secret,token,{now:c.expiresAt}),{code:'BROWSER_RELAY_TICKET_INVALID'});
+ for(const c2 of [{...c,role:'human'},{...c,expiresAt:Date.now()+1000000},{...c,actor:'human'}])assert.throws(()=>signRelayTicket(secret,c2));
+});
+test('real WebSockets relay only the bound pair; token replay and cross-session pairing close',{timeout:15000},async t=>{
+ const relay=createBrowserRelay({secret,allowedOrigins:['https://owned.invalid']}),url=await relay.listen();t.after(()=>relay.close());const c=claims();
+ const a=await peer(url,signRelayTicket(secret,c)),viewer=new WebSocket(url,{origin:'https://owned.invalid'});viewer.on('error',()=>{});await once(viewer,'open');const welcome=next(viewer),joined=next(a.ws);viewer.send(JSON.stringify({type:'authenticate',ticket:signRelayTicket(secret,{...c,role:'viewer'})}));assert.equal((await welcome).role,'viewer');assert.equal((await joined).connected,true);
+ const delivered=next(a.ws);viewer.send(JSON.stringify({type:'request',id:1,action:'control',args:{controller:'human'}}));assert.equal((await delivered).action,'control');
+ const frame=next(viewer);a.ws.send(JSON.stringify({type:'frame',frame:{sessionId,coordinateSpace:'page_viewport'},jpeg:'synthetic'}));assert.equal((await frame).jpeg,'synthetic');
+ const replay=new WebSocket(url);replay.on('error',()=>{});await once(replay,'open');const closed=once(replay,'close');replay.send(JSON.stringify({type:'authenticate',ticket:signRelayTicket(secret,{...c,role:'viewer'})}));assert.equal((await closed)[0],1008);
+ const crossed=new WebSocket(url);crossed.on('error',()=>{});await once(crossed,'open');const crossedClosed=once(crossed,'close');crossed.send(JSON.stringify({type:'authenticate',ticket:signRelayTicket(secret,{...c,role:'viewer',sessionId:randomUUID()})}));assert.equal((await crossedClosed)[0],1008);
+ const left=next(a.ws);viewer.close();assert.equal((await left).connected,false);a.ws.close();
+});
+test('relay rejects wrong origin before authentication and limits channel capacity',{timeout:10000},async t=>{
+ const relay=createBrowserRelay({secret,allowedOrigins:['https://owned.invalid'],maxChannels:1}),url=await relay.listen();t.after(()=>relay.close());
+ const rejected=new WebSocket(url,{origin:'https://other.invalid'});rejected.on('error',()=>{});const close=once(rejected,'close').catch(()=>null);await close;
+ const a=await peer(url,signRelayTicket(secret,claims()));assert.equal(a.welcome.role,'agent');const b=new WebSocket(url);b.on('error',()=>{});await once(b,'open');const stopped=once(b,'close');b.send(JSON.stringify({type:'authenticate',ticket:signRelayTicket(secret,claims())}));assert.equal((await stopped)[0],1008);a.ws.close();
+});
+test('explicit broker routing preserves native contracts and keeps all viewer authority in _meta',async()=>{
+ const calls=[],localId=randomUUID(),cloudId=randomUUID(),caps=['browser.executors','browser.session.open','browser.session.status','browser.session.observe','browser.session.act','browser.viewer.connect'];
+ const rows=[{id:localId,platform:'darwin',status:'online',label:'Mac',capabilities:caps},{id:cloudId,platform:'linux',status:'online',label:'Cloud',capabilities:caps}];
+ const store={list:async()=>rows,call:async a=>{calls.push(a);if(a.tool==='browser.executors')return {executors:[{available:true,viewerRelayConfigured:true,mediaProfile:'viewport-jpeg-wss-v1'}]};if(a.tool==='browser.viewer.connect'){const c=verifyRelayTicket(secret,a.args.agentToken);return {connected:true,channelId:c.channelId};}return {sessionId,state:'ready',controller:'agent',leaseEpoch:1};}};
+ const service=createBrowserService(store,{ownerToken:'synthetic-owner',cloudDeviceId:cloudId,relayUrl:'wss://owned.invalid/browser/v1/media',relaySecret:secret});
+ const result=await service.workspace({execution:'cloud',profileId:'dev',operationId:'open-dev-test',url:'https://example.com'});
+ const opening=calls.find(c=>c.tool==='browser.session.open');assert.equal(opening.deviceId,cloudId);assert.equal(opening.args.execution,'local');assert(!Object.hasOwn(opening.args,'deviceId'));assert.equal(verifyRelayTicket(secret,result._meta['pc/browser'].viewerToken).role,'viewer');assert(!JSON.stringify(result.content).includes('viewerToken'));assert(!JSON.stringify(result.structuredContent).includes(result._meta['pc/browser'].viewerToken));
+ await service.call('browser.session.status',{execution:'local',deviceId:localId,sessionId});assert.equal(calls.at(-1).deviceId,localId);
+ await assert.rejects(service.call('browser.session.status',{execution:'local',deviceId:cloudId,sessionId}),{code:'BROWSER_EXECUTOR_MISMATCH'});
+ await assert.rejects(service.call('browser.session.status',{execution:'cloud',deviceId:localId,sessionId}),{code:'BROWSER_EXECUTOR_REQUIRED'});
+ await assert.rejects(service.call('browser.session.status',{execution:'local',sessionId}),{code:'BROWSER_EXECUTOR_REQUIRED'});
+});

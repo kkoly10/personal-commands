@@ -56,6 +56,10 @@
     {
       "source": "/app/api/:path*",
       "destination": "/api/index"
+    },
+    {
+      "source": "/browser/:path*",
+      "destination": "/api/index"
     }
   ],
   "headers": [

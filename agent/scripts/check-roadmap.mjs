@@ -58,11 +58,12 @@ export async function validateRoadmap({root=defaultRoot,overrides={}}={}) {
  const capabilities=overrides.capabilities??await read('docs/CAPABILITY-REGISTRY.json');
  const registrySource=await fs.readFile(path.join(root,'agent/src/registry.mjs'),'utf8');
  const browserSource=await fs.readFile(path.join(root,'agent/src/browser/tools.mjs'),'utf8');
- const mcpSource=await fs.readFile(path.join(root,'agent/src/mcp-server.mjs'),'utf8')+'\n'+await fs.readFile(path.join(root,'agent/src/devices/mcp.mjs'),'utf8')+'\n'+await fs.readFile(path.join(root,'cloud/connection/src/mcp.mjs'),'utf8');
+ const mcpSource=await fs.readFile(path.join(root,'agent/src/mcp-server.mjs'),'utf8')+'\n'+await fs.readFile(path.join(root,'agent/src/devices/mcp.mjs'),'utf8')+'\n'+await fs.readFile(path.join(root,'cloud/connection/src/mcp.mjs'),'utf8')+'\n'+await fs.readFile(path.join(root,'cloud/connection/src/browser-mcp.mjs'),'utf8');
  const workflowSource=await fs.readFile(path.join(root,'agent/src/workflows/deterministic-engine.mjs'),'utf8');
  const actualTools=[...registrySource.matchAll(/\bdef\('([^']+)'/g)].map(x=>x[1]);
  for(const match of browserSource.matchAll(/\bregister\('(browser\.[^']+)'/g))actualTools.push(match[1]);
  for(const match of mcpSource.matchAll(/server\.registerTool\(\s*'([^']+)'/g))if(!actualTools.includes(match[1]))actualTools.push(match[1]);
+ for(const match of mcpSource.matchAll(/registerAppTool\(server,\s*'([^']+)'/g))if(!actualTools.includes(match[1]))actualTools.push(match[1]);
  const actualWorkflows=[...workflowSource.matchAll(/'([^']+)':\s*Object\.freeze\(/g)].map(x=>x[1]);
  for(const [label,actual,documented]of [['mcp',actualTools,capabilities.mcpTools],['workflow',actualWorkflows,capabilities.deterministicWorkflows]]){
   const names=(documented??[]).map(x=>x.name);
