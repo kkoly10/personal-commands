@@ -13,7 +13,7 @@ import {TaskJournal} from './tasks/task-journal.mjs';
 import {jsonStable,sha256} from './utils.mjs';
 import {DeviceAuthority} from './device-authority.mjs';
 import {PrivacyState} from './privacy-state.mjs';
-import {publicOutput,redactText} from './output-boundary.mjs';
+import {publicOutput,publicToolOutput,redactText} from './output-boundary.mjs';
 import {RoutineStore} from './workflows/routine-store.mjs';
 import {assertAllowedPath} from './path-policy.mjs';
 import {capabilityAvailability,assertPlatformCapability} from './platform/contracts.mjs';
@@ -275,7 +275,7 @@ export class AgentRuntime {
       let raw=await this.processManager.runWithOwner(handlerContext,()=>tool.handler(args,handlerContext));
       if(context.kind!=='human'&&['process.list','terminal.list'].includes(toolName))raw={...raw,sessions:raw.sessions.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};
       if(context.kind!=='human'&&toolName==='download.list')raw={...raw,downloads:raw.downloads.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};
-      const result=publicOutput(raw);
+      const result=publicToolOutput(toolName,raw);
       if(toolName==='download.start'&&result?.id)this.downloadOwners.set(result.id,context);
       try{await fence();}catch(barrier){if(tool.meta.sideEffect&&!tool.meta.browserSessionReceipt){if(context.signal?.aborted)await this.idempotency.fail(toolName,effectArgs,barrier);else await this.idempotency.complete(toolName,effectArgs,{}, {storeResult:false});}throw barrier;}
       if(tool.meta.sideEffect&&!tool.meta.browserSessionReceipt)await this.idempotency.complete(toolName,effectArgs,result,{storeResult:tool.meta.idempotencyStoreResult===true});

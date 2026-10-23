@@ -4211,7 +4211,7 @@
   },
   {
     "name": "ui.snapshot",
-    "description": "Read a bounded macOS Accessibility snapshot of the front window. Values are excluded by default.",
+    "description": "Read a bounded macOS Accessibility snapshot of the front window. Values are excluded by default. A typed secureInput flag, when available, identifies a protected control; its contents are never returned.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,

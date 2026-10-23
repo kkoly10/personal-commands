@@ -20,10 +20,17 @@ export function publicOutput(value,depth=0){
  if(typeof value==='string')return redactText(value);
  if(Array.isArray(value))return value.map(v=>publicOutput(v,depth+1));
  if(value&&typeof value==='object'){
-  // Native snapshots declare a boolean `password` control-type flag. Turning
-  // false into a truthy redaction string makes every control look protected.
-  // Preserve only that typed flag; secret strings/numbers/objects stay masked.
-  const clean={};for(const [k,v]of Object.entries(value))Object.defineProperty(clean,k,{value:secretKey.test(k)&&!(k==='password'&&typeof v==='boolean')?'[REDACTED]':publicOutput(v,depth+1),enumerable:true});return clean;
+  const clean={};for(const [k,v]of Object.entries(value))Object.defineProperty(clean,k,{value:secretKey.test(k)?'[REDACTED]':publicOutput(v,depth+1),enumerable:true});return clean;
  }
  return value;
+}
+// Project this tool's typed control metadata without exempting secret fields
+// from generic redaction. The native password flag never contains a value.
+export function publicToolOutput(tool,value){
+ if(tool==='ui.snapshot'&&value&&Array.isArray(value.elements))value={...value,elements:value.elements.map(element=>{
+  if(!element||typeof element!=='object'||Array.isArray(element))return element;
+  const {password,...rest}=element;delete rest.secureInput;
+  return {...rest,...(typeof password==='boolean'?{secureInput:password}:{})};
+ })};
+ return publicOutput(value);
 }
