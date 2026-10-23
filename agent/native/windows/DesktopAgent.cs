@@ -99,13 +99,15 @@ public static class DesktopAgent {
   foreach(var e in Walk(AutomationElement.FromHandle(h),max,report)){
    examined++;
    try{
-    if(!InWindow(e,h,report))continue;var c=e.Current;string id=string.Join(".",e.GetRuntimeId());
-    var item=new Dictionary<string,object>{{"name",Cut(c.Name)},{"role",Role(e)},{"automationId",Cut(c.AutomationId)},{"runtimeId",id},{"elementId",id},{"enabled",c.IsEnabled},{"focused",c.HasKeyboardFocus},{"offscreen",c.IsOffscreen},{"password",c.IsPassword}};
+    if(!InWindow(e,h,report))continue;var c=e.Current;string id=string.Join(".",e.GetRuntimeId());bool password=c.IsPassword;
+    // WinForms/UIA can expose a password's text as Name even when Value is
+    // excluded. Check the flag before reading either textual property.
+    var item=new Dictionary<string,object>{{"name",password?"[password control]":Cut(c.Name)},{"role",Role(e)},{"automationId",password?"":Cut(c.AutomationId)},{"runtimeId",id},{"elementId",id},{"enabled",c.IsEnabled},{"focused",c.HasKeyboardFocus},{"offscreen",c.IsOffscreen},{"password",password}};
     // Some Win32 menu/title-bar proxies throw for geometry while their name,
     // role and exact runtime identity remain readable. Geometry is optional;
     // preserve the useful control and explicitly mark the partial observation.
     try{item["bounds"]=Bounds(c.BoundingRectangle);}catch(Exception error){if(!ProviderReadFailure(error))throw;item["bounds"]=null;failures++;SnapshotIssue(issues,"bounds",error);}
-    if(B(a,"includeValues")&&!c.IsPassword){
+    if(B(a,"includeValues")&&!password){
      try{object pattern;if(e.TryGetCurrentPattern(ValuePattern.Pattern,out pattern))item["value"]=Cut(((ValuePattern)pattern).Current.Value,10000);}
      catch(Exception error){if(!ProviderReadFailure(error))throw;failures++;SnapshotIssue(issues,"value",error);}
     }

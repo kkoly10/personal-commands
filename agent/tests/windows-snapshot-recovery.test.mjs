@@ -20,6 +20,8 @@ test('native snapshot retains controls after optional geometry failure, excludes
  assert.equal(r.partial,true);assert(r.providerIssueCount>=1);assert(r.providerIssues.some(i=>i.field==='bounds'));
  const affected=r.elements.find(e=>e.name==='PC_QA_THROW_BOUNDS');assert(affected);assert.equal(affected.bounds,null);
  assert(r.elements.some(e=>e.value==='owned public value'));assert(r.elements.some(e=>e.password===true));assert(!raw.includes('PC_QA_SECRET_NEVER_RETURN'));
+ const protectedControl=r.elements.find(e=>e.password);assert.equal(protectedControl.name,'[password control]');assert.equal(protectedControl.automationId,'');assert.equal(protectedControl.value,undefined);
+ const withoutValues=execFileSync(helper,[],{input:JSON.stringify({...args,includeValues:false}),encoding:'utf8'});assert(!withoutValues.includes('PC_QA_SECRET_NEVER_RETURN'));assert(!JSON.parse(withoutValues).elements.some(e=>'value' in e));
  let failed;try{execFileSync(helper,[],{input:JSON.stringify({...args,expectedPid:child.pid+1}),encoding:'utf8',stdio:['pipe','pipe','pipe']});}catch(e){failed=JSON.parse(e.stdout);}
  assert.equal(failed?.error?.code,'TARGET_REPLACED');
 });
