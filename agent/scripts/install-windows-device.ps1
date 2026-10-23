@@ -53,6 +53,9 @@ New-Item -ItemType Directory -Path $StateDir -Force | Out-Null
 if($ConnectionFile){
  & $nodePath (Join-Path $InstallRoot 'scripts\enroll-cloud-device.mjs') $ConnectionFile
  if($LASTEXITCODE -ne 0){throw 'Pairing did not complete. Retain the pairing diagnostics; do not blindly retry a consumed invitation. The previous task is unchanged.'}
+}elseif(Test-Path -LiteralPath (Join-Path $StateDir 'cloud-connection.dpapi')){
+ & $nodePath (Join-Path $InstallRoot 'scripts\enroll-cloud-device.mjs') --check
+ if($LASTEXITCODE -ne 0){throw 'Saved connection could not be read. The previous task is unchanged; inspect local connection diagnostics.'}
 }
 $activationStarted=[DateTime]::UtcNow
 $previousTask=Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue

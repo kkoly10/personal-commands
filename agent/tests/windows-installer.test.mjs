@@ -24,3 +24,18 @@ test('actual service bundle stages without developer PATH, preserves fixture con
  for(const name of ['KILL_SWITCH','PRIVATE_HUMAN','CONNECTION_PAUSED'])assert.equal(await fs.readFile(path.join(state,name),'utf8'),'owned fixture — preserve');await assert.rejects(fs.access(path.join(state,'installation.json')));
  assert.match(run(`try{${command};throw 'MUST_REFUSE'}catch{if($_.Exception.Message -notlike '*already exists*'){throw};'COLLISION_REFUSED'}`),/COLLISION_REFUSED/);
 });
+
+test('actual isolated task install and uninstall preserve encrypted connection and all local controls',{skip:!windows||!process.env.PC_INSTALLER_TEST_PAYLOAD,timeout:120000},async t=>{
+ const owned=await fs.mkdtemp(path.join(os.tmpdir(),'pc-task-install-owned-')),payload=process.env.PC_INSTALLER_TEST_PAYLOAD,dest=path.join(owned,'installed release'),state=path.join(owned,'state'),taskName='PC Owned Installer '+randomUUID(),script=path.join(payload,'scripts/install-windows-device.ps1');
+ t.diagnostic('Owned task installer fixture: '+owned);await fs.mkdir(state);let registered=false;
+ t.after(async()=>{try{run(`$t=Get-ScheduledTask -TaskName '${taskName}' -ErrorAction SilentlyContinue;if($t){Disable-ScheduledTask -TaskName '${taskName}'|Out-Null;Stop-ScheduledTask -TaskName '${taskName}';Unregister-ScheduledTask -TaskName '${taskName}' -Confirm:$false}`);}finally{if(process.env.PC_PARITY_EVIDENCE)await fs.cp(owned,path.join(process.env.PC_PARITY_EVIDENCE,'task-installer-'+randomUUID()),{recursive:true});await fs.rm(owned,{recursive:true,force:true,maxRetries:10,retryDelay:100});}});
+ const {windowsHelper}=await import('../src/platform/windows.mjs'),commit=JSON.parse(await fs.readFile(path.join(payload,'COMPANION.json'),'utf8')).sourceCommit;
+ const cipher=await windowsHelper('secret',JSON.stringify({url:'https://fixture.invalid',deviceId:randomUUID(),token:'synthetic-owned-token-'.repeat(3)}),['-Action','protect']);await fs.writeFile(path.join(state,'cloud-connection.dpapi'),cipher);
+ for(const name of ['KILL_SWITCH','PRIVATE_HUMAN','CONNECTION_PAUSED'])await fs.writeFile(path.join(state,name),'owned fixture — preserve');
+ assert.match(run(`& ${quote(script)} -InstallRoot ${quote(dest)} -StateDir ${quote(state)} -TaskName '${taskName}' -NoShortcut`),/Connection: disconnected/);registered=true;
+ const selected=JSON.parse(run(`$t=Get-ScheduledTask -TaskName '${taskName}';@{enabled=$t.Settings.Enabled;arguments=$t.Actions[0].Arguments}|ConvertTo-Json -Compress`));assert.equal(selected.enabled,false);assert(selected.arguments.includes(path.join(dest,'runtime/node.exe')));assert(selected.arguments.includes(state));
+ assert.equal(JSON.parse(await fs.readFile(path.join(state,'installation.json'),'utf8')).phase,'verified');
+ assert.match(run(`& ${quote(path.join(dest,'scripts/uninstall-windows-device.ps1'))} -InstallRoot ${quote(dest)} -TaskName '${taskName}' -ExpectedSourceCommit '${commit}'`),/Version task removed/);
+ assert.equal(run(`if(Get-ScheduledTask -TaskName '${taskName}' -ErrorAction SilentlyContinue){throw 'TASK_REMAINS'};'ABSENT'`),'ABSENT');
+ assert.equal(await fs.readFile(path.join(state,'cloud-connection.dpapi'),'utf8'),cipher);for(const name of ['KILL_SWITCH','PRIVATE_HUMAN','CONNECTION_PAUSED'])assert.equal(await fs.readFile(path.join(state,name),'utf8'),'owned fixture — preserve');
+});
