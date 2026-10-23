@@ -59,7 +59,7 @@ test('concurrent status writers preserve a complete last snapshot and clean temp
 test('Windows sharing lock cannot discard a claimed command', {skip:process.platform!=='win32',timeout:15000},async t=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-status-sharing-')),target=path.join(dir,'connection-status.json');
  await fs.writeFile(target,'{}');let holder;
- t.after(async()=>{holder?.kill();if(holder?.exitCode===null)await new Promise(r=>holder.once('exit',r));await fs.rm(dir,{recursive:true,force:true});});
+ t.after(async()=>{holder?.kill();if(holder?.exitCode===null&&holder?.signalCode===null)await new Promise(r=>holder.once('exit',r));await fs.rm(dir,{recursive:true,force:true});});
  const command="$f=[IO.File]::Open('"+target.replaceAll("'","''")+"',[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read);[Console]::WriteLine('READY');Start-Sleep -Seconds 6;$f.Dispose()";
  holder=spawn(path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoProfile','-NonInteractive','-Command',command],{windowsHide:true,stdio:['ignore','pipe','pipe']});
  await new Promise((resolve,reject)=>{holder.once('error',reject);holder.once('exit',()=>reject(Error('owned lock did not start')));holder.stdout.once('data',d=>String(d).includes('READY')?resolve():reject(Error('owned lock not ready')));});
