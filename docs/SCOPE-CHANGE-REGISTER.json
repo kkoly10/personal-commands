@@ -538,10 +538,10 @@
         "FS-8"
       ],
       "displaces": [],
-      "status": "SOURCE_REGRESSIONS_PASSED_MAC_ACCEPTANCE_PENDING",
+      "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
       "acceptance": "Original failing regression; canonical alias and foreign environment attacks; full Mac candidate suite; real Word/workbook/PDF readback; preserved instructions/configuration/native identity; compare crash inventory before and after.",
       "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
-      "latestEvidence": "docs/evidence/2026-10-22/runtime-repair-source.json"
+      "latestEvidence": "docs/evidence/2026-10-22/runtime-repair-installed.json"
     },
     {
       "id": "SCOPE-031",

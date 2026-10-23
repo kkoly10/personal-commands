@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-22T05:19:11.980Z",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "installedSource": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+  "records": {
+    "before-crashes.json": {
+      "at": "2026-10-22T05:05:50.255Z",
+      "reports": [
+        {
+          "file": "Library/Logs/DiagnosticReports/Retired/ExcUserFault_Mail-2026-10-21-121113.ips",
+          "size": 56411,
+          "mtime": "2026-10-21T16:11:14.046Z",
+          "relevant": false
+        },
+        {
+          "file": "Library/Logs/DiagnosticReports/Retired/LibreOfficePython-2026-10-21-140802.ips",
+          "size": 4674,
+          "mtime": "2026-10-21T18:08:02.562Z",
+          "relevant": true
+        },
+        {
+          "file": "Library/Logs/DiagnosticReports/Retired/Python-2026-10-21-140820.ips",
+          "size": 12723,
+          "mtime": "2026-10-21T18:08:21.001Z",
+          "relevant": true
+        },
+        {
+          "file": "Library/Logs/DiagnosticReports/Retired/Python-2026-10-21-140821.ips",
+          "size": 12726,
+          "mtime": "2026-10-21T18:08:21.319Z",
+          "relevant": true
+        },
+        {
+          "file": "Library/Logs/DiagnosticReports/Retired/SkyComputerUseService-2026-10-16-201121.ips",
+          "size": 81120,
+          "mtime": "2026-10-17T00:11:21.809Z",
+          "relevant": false
+        },
+        {
+          "file": "Library/Logs/DiagnosticReports/Retired/UploadPickerSelectCollection-2026-10-16-143851.ips",
+          "size": 8329,
+          "mtime": "2026-10-16T18:38:51.953Z",
+          "relevant": false
+        },
+        {
+          "file": "Library/Logs/DiagnosticReports/Retired/browser_crashpad_handler-2026-10-21-140804.ips",
+          "size": 10901,
+          "mtime": "2026-10-21T18:08:04.653Z",
+          "relevant": true
+        },
+        {
+          "file": "Library/Logs/DiagnosticReports/Retired/browser_crashpad_handler-2026-10-21-140826.000.ips",
+          "size": 10870,
+          "mtime": "2026-10-21T18:08:26.544Z",
+          "relevant": true
+        },
+        {
+          "file": "Library/Logs/DiagnosticReports/Retired/python3.13-2026-10-21-140826.ips",
+          "size": 4312,
+          "mtime": "2026-10-21T18:08:26.107Z",
+          "relevant": true
+        }
+      ]
+    },
+    "source-preparation.json": {
+      "at": "2026-10-22T05:07:06.477Z",
+      "source": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+      "nativeSourceVerified": [
+        "Accessibility.swift",
+        "PersonalCommandsLauncher.swift",
+        "PersonalControlPanel.swift",
+        "SystemDialogs.swift"
+      ],
+      "dependenciesIdentical": true,
+      "preservedHashes": {
+        "configuration": "409ab45b30b9830ebbf079247d41162f0a7ae440788da69667f05ae06eb85418",
+        "documentBackend": "0297c199c433c13dfc6b2eda7b3a3631d654100e3732cb48cb7fe75fac23698c",
+        "instructions": "c3155c6c3d85e1408a2a5cee49c28c73e9a4e752662e0b0e208f73a4d1b46d20"
+      },
+      "wipUnchanged": true
+    },
+    "candidate-command.json": {
+      "startedAt": "2026-10-22T05:07:28.350Z",
+      "source": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+      "testFiles": 115,
+      "concurrency": 2,
+      "python": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsDependencies/documents-py313/bin/python3",
+      "renderer": "/Applications/LibreOffice.app/Contents/MacOS/soffice",
+      "legacyFixtureDependencies": "/Users/komlankouhikocrecyolympe/Documents/PC-Document-Runtime-Repair-20261022/test-backends"
+    },
+    "candidate-result.json": {
+      "startedAt": "2026-10-22T05:07:28.350Z",
+      "endedAt": "2026-10-22T05:08:41.810Z",
+      "checks": {
+        "exitCode": 0,
+        "signal": null,
+        "tail": "check ok: 327 JavaScript modules; dependencies exactly pinned\n\n"
+      },
+      "suite": {
+        "exitCode": 0,
+        "signal": null,
+        "tail": "ndows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing\nok 707 - Windows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing # SKIP\n  ---\n  duration_ms: 0.064708\n  type: 'test'\n  ...\n# Subtest: Windows native stdin preserves Unicode and volume no-op preserves mute state\nok 708 - Windows native stdin preserves Unicode and volume no-op preserves mute state # SKIP\n  ---\n  duration_ms: 0.05475\n  type: 'test'\n  ...\n# Subtest: Visible Windows terminal returns the real exit code and independently observed Unicode file effect\nok 709 - Visible Windows terminal returns the real exit code and independently observed Unicode file effect # SKIP\n  ---\n  duration_ms: 0.051625\n  type: 'test'\n  ...\n# Subtest: Windows package operations reject non-Windows managers and ambiguous/injected IDs\nok 710 - Windows package operations reject non-Windows managers and ambiguous/injected IDs # SKIP\n  ---\n  duration_ms: 0.062083\n  type: 'test'\n  ...\n# Subtest: Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID\nok 711 - Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID # SKIP\n  ---\n  duration_ms: 0.0525\n  type: 'test'\n  ...\n# Subtest: native Excel numeric patch preserves QName-only namespace declarations and unrelated package bytes\nok 712 - native Excel numeric patch preserves QName-only namespace declarations and unrelated package bytes\n  ---\n  duration_ms: 193.124333\n  type: 'test'\n  ...\n# Subtest: PDF projection preserves namespaces and schema order without changing the editable workbook\nok 713 - PDF projection preserves namespaces and schema order without changing the editable workbook\n  ---\n  duration_ms: 119.464834\n  type: 'test'\n  ...\n# Subtest: malformed ignorable prefixes are rejected while valid future namespace declarations remain allowed\nok 714 - malformed ignorable prefixes are rejected while valid future namespace declarations remain allowed\n  ---\n  duration_ms: 113.236666\n  type: 'test'\n  ...\n# Subtest: independent displayed pivot check rejects stale output even when the cache and input remain valid\nok 715 - independent displayed pivot check rejects stale output even when the cache and input remain valid\n  ---\n  duration_ms: 122.6635\n  type: 'test'\n  ...\n1..715\n# tests 715\n# suites 0\n# pass 698\n# fail 0\n# cancelled 0\n# skipped 17\n# todo 0\n# duration_ms 61213.969917\n\n"
+      }
+    },
+    "stage.json": {
+      "ok": true,
+      "phase": "staged",
+      "releaseRoot": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+      "sourceCommit": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+      "treeDigest": "0263e4c4c7c06dd1ce1e09a3be45c8d0cf46a1bc04aa8657e13e5740d7e4b70c",
+      "createdAt": "2026-10-22T05:09:17.913Z",
+      "fileCount": 1832,
+      "serviceChanged": false,
+      "ownerEnabled": false
+    },
+    "preflight.json": {
+      "schemaVersion": 1,
+      "at": "2026-10-22T05:09:19.240Z",
+      "ok": true,
+      "sourceCommit": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+      "checks": {
+        "releaseIntegrity": true,
+        "existingJournalCompatible": true,
+        "isolatedRuntimeHealthy": true,
+        "disposableFilesystem": true,
+        "nodeExecution": true,
+        "unenrolledShellDenied": true,
+        "localControlBuilt": true,
+        "restrictedByDefault": true
+      },
+      "localControlStatus": {
+        "enabled": false,
+        "mode": "restricted",
+        "reasonCode": "LOCAL_CONTROL_NOT_SELECTED"
+      },
+      "liveServiceChanged": false,
+      "realCloudOperations": 0
+    },
+    "instruction-repair.json": {
+      "at": "2026-10-22T05:08:16.023Z",
+      "beforeSha256": "c3155c6c3d85e1408a2a5cee49c28c73e9a4e752662e0b0e208f73a4d1b46d20",
+      "afterSha256": "e5285f070cddc4890ecfa6bb4d3033c94690dfef18569fa2049c9c00783a7406",
+      "priorContentPreserved": true,
+      "backup": "/Users/komlankouhikocrecyolympe/Documents/PC-Document-Runtime-Repair-20261022/AGENTS.before.md",
+      "newSection": "Isolate document runtimes after the October 2026 crash investigation"
+    },
+    "installed-preservation.json": {
+      "at": "2026-10-22T05:10:34.833Z",
+      "journal": {
+        "sourceCommit": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+        "at": "2026-10-22T05:09:58.471Z",
+        "phase": "verified",
+        "result": {
+          "ok": true,
+          "mode": "full",
+          "sourceCommit": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+          "ownerTrustActive": true,
+          "cloudConnection": {
+            "configured": true,
+            "verified": true,
+            "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+          },
+          "desktopShortcut": "updated",
+          "legacyShortcut": "already_absent"
+        },
+        "history": [
+          {
+            "at": "2026-10-22T05:09:54.192Z",
+            "phase": "applying"
+          },
+          {
+            "at": "2026-10-22T05:09:58.471Z",
+            "phase": "verified",
+            "result": {
+              "ok": true,
+              "mode": "full",
+              "sourceCommit": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+              "ownerTrustActive": true,
+              "cloudConnection": {
+                "configured": true,
+                "verified": true,
+                "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+              },
+              "desktopShortcut": "updated",
+              "legacyShortcut": "already_absent"
+            }
+          }
+        ]
+      },
+      "configurationPreserved": true,
+      "documentBackendPreserved": true,
+      "configurationSha256": "409ab45b30b9830ebbf079247d41162f0a7ae440788da69667f05ae06eb85418",
+      "backendSha256": "0297c199c433c13dfc6b2eda7b3a3631d654100e3732cb48cb7fe75fac23698c",
+      "composition": {
+        "sourceCommit": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+        "baseInstalledSource": "fe408701016cfae53098571d886709b4716eafdb",
+        "accessibilityPreserved": true,
+        "configurationPreserved": true,
+        "permissionsChanged": false
+      },
+      "suiteSha256": "78207fa7c092a6f315191f60ed01b59316bbb978ce69f7446874cab976f99359",
+      "skipLines": [
+        "ok 143 - actual relocatable Mac package needs no recipient Node/npm/Git/Swift and preserves its runtime boundary # SKIP",
+        "ok 225 - native XLSX pivot refresh uses actual cache/source readback through the registered runtime tool # SKIP Requires the existing owned native-pivot fixture.",
+        "ok 689 - Windows Google Chrome: native tab navigation, stable targets and recovery # SKIP",
+        "ok 690 - Windows Microsoft Edge: native tab navigation, stable targets and recovery # SKIP",
+        "ok 693 - Windows generic credential reaches only the focused fixture password field without entering results or clipboard # SKIP",
+        "ok 694 - Windows launcher stop closes only its owned worker and descendant # SKIP",
+        "ok 699 - Windows command ownership retains descendants and cancellation spares unrelated work # SKIP",
+        "ok 700 - Windows terminal executes long Unicode scripts and accepts interactive input # SKIP",
+        "ok 702 - Windows native recovery terminates the exact owned executable-name target and spares another process # SKIP",
+        "ok 703 - Windows shell reports actual command failure and preserves later recovery # SKIP",
+        "ok 705 - Windows updater scripts parse on Windows before handoff # SKIP",
+        "ok 706 - Windows ZIP transactions preserve Unicode/hidden/empty entries and never overwrite destinations # SKIP",
+        "ok 707 - Windows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing # SKIP",
+        "ok 708 - Windows native stdin preserves Unicode and volume no-op preserves mute state # SKIP",
+        "ok 709 - Visible Windows terminal returns the real exit code and independently observed Unicode file effect # SKIP",
+        "ok 710 - Windows package operations reject non-Windows managers and ambiguous/injected IDs # SKIP",
+        "ok 711 - Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID # SKIP"
+      ]
+    },
+    "poisoned-api-acceptance.json": {
+      "at": "2026-10-22T05:13:40.531Z",
+      "ok": true,
+      "injectedVariables": [
+        "PYTHONPATH",
+        "PYTHONUSERBASE",
+        "UNO_PATH",
+        "DYLD_LIBRARY_PATH"
+      ],
+      "actualApi": [
+        "documents.status",
+        "documents.generate",
+        "documents.read",
+        "documents.verify"
+      ],
+      "wordAndPdfProduced": true,
+      "foreignSitecustomizeLoaded": false,
+      "source": "/Users/komlankouhikocrecyolympe/Documents/PC-Document-Runtime-Repair-20261022/source",
+      "python": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsDependencies/documents-py313/bin/python3",
+      "renderer": "/Applications/LibreOffice.app/Contents/MacOS/soffice"
+    },
+    "independent-outcomes.json": {
+      "ok": true,
+      "wordTitle": "Document runtime repair — Québec and Cotonou",
+      "values": [
+        15.25,
+        2.25
+      ],
+      "charts": 1,
+      "pdfs": [
+        {
+          "name": "office-2bb98ed23d49bd96daf2f72defdbe581-report.pdf",
+          "pages": 1,
+          "text": "Personal Commands repair acceptance\nDocument runtime repair — Québec and Cotonou\nVerified outcome\nThis disposable document verifies the repaired Mac document runtime through its cloud connection.\nCheck Expected\nRuntime Independent Python 3.13\nRenderer LibreOffice headless"
+        },
+        {
+          "name": "office-f37233522bfe41cf50c859d4af756488-workbook.pdf",
+          "pages": 1,
+          "text": "Location Amount Computed\nQuébec 17.5 15.25 =literal text\nCotonou -2.25 2.25\nQuébec Cotonou\n-5\n0\n5\n10\n15\n20\nRepair ac-\nceptance\nAmount"
+        }
+      ],
+      "files": [
+        {
+          "name": "office-2bb98ed23d49bd96daf2f72defdbe581-report.docx",
+          "sha256": "208aeb7d0765893713448e64f4be1bc8803f965fb011ce36f03a2437555dbd88",
+          "mtimeNs": 1792645854440875500
+        },
+        {
+          "name": "office-2bb98ed23d49bd96daf2f72defdbe581-report.pdf",
+          "sha256": "a75761833e28f0d00a12f94cbf566d25b824c2611cf8ec37b5299e5c6b15afe3",
+          "mtimeNs": 1792645854452061400
+        },
+        {
+          "name": "office-2bb98ed23d49bd96daf2f72defdbe581.json",
+          "sha256": "8c4f2f6bce88c5c9b47d6a558e535e193630e04e97281e7aa8555fb16ca9223d",
+          "mtimeNs": 1792645854459416300
+        },
+        {
+          "name": "office-f37233522bfe41cf50c859d4af756488-workbook.pdf",
+          "sha256": "1a907cc96ae99f86c8b7b94c0ab81018bdba2d6414619d57d60f74248df5bd15",
+          "mtimeNs": 1792645872333094100
+        },
+        {
+          "name": "office-f37233522bfe41cf50c859d4af756488-workbook.xlsx",
+          "sha256": "5932b8bc2ec2e32b87b2774ab2feda618f2042f15e84cf12f7a03058335980ec",
+          "mtimeNs": 1792645872315644000
+        },
+        {
+          "name": "office-f37233522bfe41cf50c859d4af756488.json",
+          "sha256": "f329699cefedced587dea4587a5c554b96ca224bbb370e89a06142e7293aa969",
+          "mtimeNs": 1792645872339267800
+        }
+      ]
+    },
+    "after-crashes-and-replay.json": {
+      "beforeAt": "2026-10-22T05:05:50.255Z",
+      "afterAt": "2026-10-22T05:14:04.220Z",
+      "beforeCount": 9,
+      "afterCount": 9,
+      "newReports": [],
+      "newRelevantReports": [],
+      "wordReplayPreservedAllOutputHashesAndMtimes": true
+    },
+    "baseline-api-red.json": {
+      "at": "2026-10-22T05:17:29.687Z",
+      "baseline": "5e12f6cd02ef056b8b205588b23b530700eaeb6e",
+      "exitCode": 1,
+      "expectedRed": true,
+      "cause": "The harmless sitecustomize marker was loaded by a document API child; the expected ENOENT assertion failed.",
+      "harmlessMarkerOnly": true,
+      "noUnoImport": true,
+      "dangerousHelperLaunched": false
+    },
+    "after-final-crashes.json": {
+      "at": "2026-10-22T05:19:10.769Z",
+      "beforeAt": "2026-10-22T05:05:50.255Z",
+      "beforeCount": 9,
+      "afterCount": 9,
+      "newReports": [],
+      "includesBenignBaselineReproduction": true
+    }
+  },
+  "sourceWorktreePreservation": "Repair used a separate worktree; no original worktree files were written. Git object fetch and worktree registration were the only original-repository metadata operations.",
+  "suite": {
+    "sha256": "78207fa7c092a6f315191f60ed01b59316bbb978ce69f7446874cab976f99359",
+    "bytes": 159922,
+    "tests": 715,
+    "pass": 698,
+    "fail": 0,
+    "skipped": 17
+  },
+  "limits": [
+    "No Microsoft Office native qualification claimed",
+    "No upstream Crashpad source patch",
+    "No universal future-crash guarantee",
+    "Runtime isolation applies to document adapters; instructions guide arbitrary shell probes"
+  ]
+}

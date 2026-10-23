@@ -17,5 +17,10 @@
     "skipped": 3,
     "realPythonIsolation": true
   },
-  "liveMac": "PENDING"
+  "liveMac": {
+    "status": "INSTALLED_SCOPED_ACCEPTANCE_VERIFIED",
+    "installedSource": "96cad13c31243e1ca43c4ca26ef20d0e565ebe9d",
+    "evidence": "docs/evidence/2026-10-22/runtime-repair-installed.json",
+    "cloudEvidence": "docs/evidence/2026-10-22/runtime-repair-cloud.json"
+  }
 }

@@ -31,6 +31,25 @@ The review also checked two integration traps: `ProcessManager` merges inherited
 
 ## Verification state
 
-Windows focused regressions: 13 tests, 10 passed, 3 POSIX/symlink checks skipped, no failures. The real interpreter isolation case ran using the existing bundled Python. Mac full-suite, actual document outcomes, instruction update, preserved configuration and crash-report comparison are pending; do not treat this checkpoint as installed acceptance.
+Installed code is `96cad13c31243e1ca43c4ca26ef20d0e565ebe9d`. The running cloud-routed Mac reports that release, Full mode and the existing owner consent. The [installed evidence](evidence/2026-10-22/runtime-repair-installed.json) and [actual cloud results](evidence/2026-10-22/runtime-repair-cloud.json) distinguish the running code from later evidence-only commits.
+
+| Check | Result |
+| --- | --- |
+| Original helper-selection regression against exact baseline | Failed as expected, without launching a helper; [raw output](evidence/2026-10-22/original-backend-red.tap). |
+| Windows focused regressions | 13 tests: 10 passed, 3 POSIX/symlink skips, no failures. Real isolated Python ran using the existing bundled runtime. |
+| Mac complete candidate suite | All repository test files, concurrency 2, state-isolation preload: 715 tests, 698 passed, 17 skipped, zero failures or cancellations. [Full TAP, gzip compressed](evidence/2026-10-22/candidate-mac-suite.tap.gz). |
+| Mac source/native checks | 327 JavaScript modules checked; pinned dependencies, unchanged native source/binary composition and release integrity passed. |
+| Remaining suite skips | 15 Windows-specific cases, one opt-in Mac distributable-package test, one separately supplied pivot-fixture test. The installed-backend suite did exercise a real native-origin pivot and its displayed totals. No Microsoft-native qualification is claimed. |
+| Harmless environment attack through actual document API | Status, Word/PDF creation, read and verify passed with foreign `PYTHONPATH`, `PYTHONUSERBASE`, `UNO_PATH` and `DYLD_LIBRARY_PATH` in a disposable API parent's environment. A foreign `sitecustomize` marker was never loaded. [Reproducible acceptance harness](evidence/2026-10-22/poisoned-api-acceptance.mjs). |
+| Independent baseline reproduction of that environment attack | Exact baseline loaded the harmless marker and failed the same assertion. No UNO import or invalid helper launch was involved. This additional red reproduction ran after the positive candidate check. |
+| Installed cloud outcome | Actual DOCX and XLSX plus two PDFs; independent python-docx/openpyxl/pypdf observers confirmed Unicode text, tables, formula identity and values 15.25 / 2.25, a literal beginning with `=`, an editable chart and one page per PDF. |
+| Retry/reconciliation | A fresh cloud transport request with the same Word operation key returned the existing output. All output hashes and modification times remained unchanged. |
+| Existing state | Configuration and document-backend files retained their exact hashes; paired cloud connection returned, Full preference persisted, existing accessibility binary identity was reused, permissions were unchanged. |
+| Instructions | Original Mac `~/.codex/AGENTS.md` backed up; prior content preserved byte-for-byte with a specific document-runtime lesson appended. Plugin source guidance updated too. |
+| Crash observation | Nine pre-existing user crash reports before and after the full-suite/install/cloud tests; no new reports in that observation window. Old reports were retained. |
+
+The first updater invocation used the protected installed-release folder as its cwd and received `PATH_PROTECTED`, before execution. The corrected invocation used the supported source checkout's `scripts/rollout-local-release.mjs --launch <release>` command. The resulting rollout journal reached `verified`; no permission setting was changed. Release preflight checks ran before switching, and the updater retained its existing rollback path.
+
+The unrelated Mac checkout's OCR/pivot/package WIP was preserved. Baseline and candidate acceptance used separate owned worktrees and disposable test state. Generated acceptance artifacts and full logs are retained under the owner's `Documents/PC-Document-Runtime-Repair-20261022`; disposable API fixtures closed their process managers and removed their temporary files.
 
 Runtime isolation protects the document adapters. Full host execution remains capable of running owner-authorized arbitrary commands; durable instructions reduce accidental repetition but are not enforcement over every future shell command. Future upstream app crashes remain possible.
