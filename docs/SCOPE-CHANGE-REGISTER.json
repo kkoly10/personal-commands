@@ -759,9 +759,10 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "DEVELOPMENT_CANDIDATE_UNDER_LOCAL_VERIFICATION",
+      "status": "DEVELOPMENT_INSTALLER_BUILT_OWNED_CHECKS_PASS_RELEASE_GATES_OPEN",
       "acceptance": "Actual bundled Setup.exe, owned local extraction/install lifecycle, retained policy/state and remote runtime outcomes; signing, Windows 10 and clean OS remain explicitly unqualified until exercised.",
-      "report": "docs/WINDOWS-COMPANION-INSTALLER-2026-10-23.md"
+      "report": "docs/WINDOWS-COMPANION-INSTALLER-2026-10-23.md",
+      "evidence": "docs/evidence/2026-10-23/windows-installer/validation.json"
     }
   ]
 }

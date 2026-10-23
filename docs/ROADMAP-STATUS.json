@@ -5303,5 +5303,51 @@
     "productionUrl": "https://personal-commands-connection.vercel.app/",
     "workspaceUrl": "https://personal-commands-connection.vercel.app/app/",
     "productionDeploymentId": "dpl_48y8mdTRbC45N7citRvYekgzaMT2"
+  },
+  "windowsCompanionInstaller20261023": {
+    "status": "DEVELOPMENT_INSTALLER_BUILT_SIGNING_AND_CLEAN_MACHINE_OPEN",
+    "scope": "SCOPE-040",
+    "sourceCommit": "e2f61a5830eb05bcd0c326384e2322b1cb4778f2",
+    "webSourceCommit": "7e3e68a",
+    "report": "docs/WINDOWS-COMPANION-INSTALLER-2026-10-23.md",
+    "evidence": "docs/evidence/2026-10-23/windows-installer/validation.json",
+    "installerSha256": "d916fb71b1710ae128ab067e9d33268b02de8241d707d02f8f7ed67185597235",
+    "localChecks": {
+      "mac": {
+        "tests": 941,
+        "pass": 904,
+        "fail": 0,
+        "skip": 37
+      },
+      "windowsFull": {
+        "tests": 918,
+        "pass": 763,
+        "fail": 1,
+        "skip": 154,
+        "failure": "Native snapshot test helper blocked by Code Integrity 3033/3077"
+      },
+      "windowsFinalFocused": {
+        "tests": 29,
+        "pass": 29,
+        "fail": 0,
+        "skip": 0
+      },
+      "cloud": {
+        "tests": 116,
+        "pass": 107,
+        "fail": 0,
+        "skip": 9
+      }
+    },
+    "liveAgentChanged": false,
+    "mainMerged": false,
+    "productionPublished": false,
+    "remaining": [
+      "Trusted publisher signing; no usable certificate configured",
+      "Graphical/clean OS/new account/reboot acceptance",
+      "Actual Windows 10 qualification",
+      "Optional Office/document/backend readiness on new machines",
+      "Automatic interrupted-install recovery and signed update delivery"
+    ]
   }
 }
