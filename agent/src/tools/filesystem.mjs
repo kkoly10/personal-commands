@@ -53,10 +53,36 @@ export function createFilesystemTools(config,{moveOptions,copyImpl=fs.cp,interna
     return { path: target, type: st.isDirectory() ? 'directory' : st.isSymbolicLink() ? 'symlink' : 'file', size: st.size, mode: (st.mode & 0o777).toString(8), createdAt: st.birthtime.toISOString(), modifiedAt: st.mtime.toISOString(), accessedAt: st.atime.toISOString() };
   }
 
-  async function read(args,{outputBudget=config.maxToolOutputBytes}={}) {
+  async function read(args,{outputBudget=config.maxToolOutputBytes,signal}={}) {
     const target = await assertAllowedPath(args.path, config, { mustExist: true });
     const st = await fs.stat(target);
     if (!st.isFile()) throw new AgentError('filesystem.read requires a file.', 'NOT_A_FILE');
+    if(args.encoding==='base64'&&Number.isSafeInteger(args.byteLength)&&args.byteLength>0){
+      // Explicit byte ranges are bounded reads, not whole-file allocations.
+      // Keep ordinary text/implicit base64 MAX_READ_BYTES semantics below.
+      // A finite 64 MiB hashing envelope covers original desktop captures.
+      const maximumSource=Math.max(config.maxReadBytes,64*1024*1024);
+      if(st.size>maximumSource)throw new AgentError('Byte-range source exceeds the bounded hashing envelope.','FILE_TOO_LARGE');
+      const version=s=>[s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');
+      const before=await fs.lstat(target,{bigint:true});
+      if(!before.isFile())throw new AgentError('filesystem.read requires a regular file.','NOT_A_FILE');
+      const handle=await fs.open(target,'r');
+      try{
+        const opened=await handle.stat({bigint:true}),identity=version(opened),total=Number(opened.size);
+        const changed=()=>new AgentError('File changed; restart observation against the current source.','FILESYSTEM_SOURCE_CHANGED');
+        if(!opened.isFile()||identity!==version(before)||total>maximumSource)throw changed();
+        const fence=async()=>{if(signal?.aborted)throw new AgentError('Read cancelled.','TASK_CANCELLED');if(await killSwitchActive(config))throw new AgentError('Read interrupted.','KILL_SWITCH_ACTIVE');if(await assertAllowedPath(args.path,config,{mustExist:true})!==target)throw changed();};
+        const digest=createHash('sha256'),buffer=Buffer.alloc(Math.max(1,Math.min(65536,config.maxReadBytes,total)));
+        for(let offset=0;offset<total;){await fence();const r=await handle.read(buffer,0,Math.min(buffer.length,total-offset),offset);if(!r.bytesRead)throw changed();digest.update(buffer.subarray(0,r.bytesRead));offset+=r.bytesRead;}
+        const sourceSha256=digest.digest('hex');if(args.expectedSha256&&args.expectedSha256!==sourceSha256)throw changed();
+        const byteOffset=Math.min(total,Math.max(0,Number(args.byteOffset)||0)),length=Math.max(1,Math.min(args.byteLength,config.maxReadBytes,65536,Math.floor((outputBudget-Math.min(1536,Math.max(768,outputBudget/3)))*3/4))),data=Buffer.alloc(Math.min(length,total-byteOffset));
+        for(let received=0;received<data.length;){await fence();const r=await handle.read(data,received,data.length-received,byteOffset+received);if(!r.bytesRead)throw changed();received+=r.bytesRead;}
+        await fence();if(version(await handle.stat({bigint:true}))!==identity||version(await fs.lstat(target,{bigint:true}))!==identity)throw changed();
+        const next=byteOffset+data.length,result={path:target,encoding:'base64',size:total,sourceSha256,byteOffset,bytesReturned:data.length,nextByteOffset:next<total?next:null,truncated:next<total,data:data.toString('base64')};
+        if(Buffer.byteLength(JSON.stringify(result))>outputBudget)throw new AgentError('Byte-range metadata exceeds the output budget.','FILESYSTEM_OUTPUT_LIMIT');
+        return result;
+      }finally{await handle.close();}
+    }
     if (st.size > config.maxReadBytes) throw new AgentError(`File exceeds MAX_READ_BYTES (${config.maxReadBytes}).`, 'FILE_TOO_LARGE');
     const bytes=await fs.readFile(target),after=await fs.stat(target),sourceSha256=createHash('sha256').update(bytes).digest('hex');
     if(st.size!==bytes.length||after.size!==bytes.length||st.mtimeMs!==after.mtimeMs||args.expectedSha256&&args.expectedSha256!==sourceSha256)throw new AgentError('File changed; restart observation against the current source.','FILESYSTEM_SOURCE_CHANGED');

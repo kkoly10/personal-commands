@@ -3,9 +3,12 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 export function testArguments(platform,files){
- // Native Windows acceptance shares one actual foreground desktop across
- // test-file workers. Separate process fixtures are not separate desktops.
- return ['--import','./tests/isolate-state-env.mjs','--test',...(platform==='win32'?['--test-concurrency=1']:[]),...files];
+ // Separate file workers still share this computer's RAM and native desktop.
+ // Unbounded macOS workers exceeded the installed 2,457 MiB tree budget in
+ // actual acceptance. Serialize the complete suite rather than weakening the
+ // owner's memory guard or silently dropping tests. Individual tests retain
+ // their own explicit concurrency probes.
+ return ['--import','./tests/isolate-state-env.mjs','--test','--test-concurrency=1',...files];
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
  const root=fileURLToPath(new URL('../',import.meta.url));

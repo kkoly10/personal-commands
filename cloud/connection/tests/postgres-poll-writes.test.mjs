@@ -16,7 +16,8 @@ test('actual disposable PostgreSQL preserves polling behavior without empty pres
  const env={...process.env};for(const key of Object.keys(env))if(key.startsWith('PG'))delete env[key];env.PGTZ='UTC';
  t.after(async()=>{if(await fs.access(path.join(cluster,'postmaster.pid')).then(()=>true,()=>false))execFileSync(path.join(bin,'pg_ctl'),['-D',cluster,'-m','fast','-w','stop'],{env,stdio:'pipe',timeout:15000});await fs.rm(root,{recursive:true,force:true});});
  execFileSync(path.join(bin,'initdb'),['-D',cluster,'--auth=trust','--no-locale','--encoding=UTF8','--no-instructions'],{env,stdio:'pipe',timeout:30000});
- execFileSync(path.join(bin,'pg_ctl'),['-D',cluster,'-l',path.join(root,'postgres.log'),'-o',`-k ${socket} -h '' -p 5432 -c shared_buffers=16MB -c max_connections=10`,'-w','start'],{env,stdio:'pipe',timeout:15000});
+ try{execFileSync(path.join(bin,'pg_ctl'),['-D',cluster,'-l',path.join(root,'postgres.log'),'-o',`-k ${socket} -h '' -p 5432 -c shared_buffers=16MB -c max_connections=10`,'-w','start'],{env,stdio:'pipe',timeout:15000});}
+ catch(error){t.diagnostic('Owned PostgreSQL startup log: '+(await fs.readFile(path.join(root,'postgres.log'),'utf8').catch(()=>'unavailable')).slice(-8192));throw error;}
  const args=['-X','-v','ON_ERROR_STOP=1','-h',socket,'-p','5432','-d','postgres','-U',os.userInfo().username,'-tA','-q'];
  const sql=statement=>execFileSync(path.join(bin,'psql'),args,{input:statement,env,encoding:'utf8',stdio:['pipe','pipe','pipe'],timeout:10000}).trim();
  sql('create role anon; create role authenticated; create role service_role;');

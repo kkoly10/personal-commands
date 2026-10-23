@@ -249,11 +249,13 @@ def observe(c):
         require(type(m['version']) is int and m['version']==1 and m['runId']==c['runId'] and m['inputSha256']==c['inputSha256'] and m['sources']==[{k:s[k] for k in ['fileId','sha256','size']} for s in c['sources']],'OFFICE_MANIFEST_BINDING')
         require([f['name'] for f in m['files']]==['office-'+c['runId']+'-'+n for n in names],'OFFICE_MANIFEST_FILES')
         import tempfile
+        coverage=None
         with tempfile.TemporaryDirectory(prefix='pc-office-readback-',dir=c['stageRoot']) as temp:
             for f,n in zip(m['files'],names):
                 b=regular(out/f['name']);require(sha(b)==f['sha256'] and len(b)==f['size'],'OFFICE_FILE_CHANGED');(Path(temp)/n).write_bytes(b)
             validate(c,Path(temp))
-        return dict(version=1,state='published',artifact=dict(version=1,path=str(target),sha256=sha(raw),inputSha256=c['inputSha256'],files=m['files'],reconciled=True))
+            if c['spec']['kind']=='workbook_refresh':coverage=json.loads(regular(Path(temp)/'preservation.json'))['pivotOutputChecks']
+        return dict(version=1,state='published',artifact=dict(version=1,path=str(target),sha256=sha(raw),inputSha256=c['inputSha256'],files=m['files'],reconciled=True),**({'verificationCoverage':coverage} if coverage is not None else {}))
     except Exception:return dict(version=1,state='conflicting',artifact=None)
 
 if __name__=='__main__':

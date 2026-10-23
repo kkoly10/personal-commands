@@ -2,7 +2,34 @@
 
 Updated October 23, 2026 (America/New_York).
 
-## Current continuation
+## Current source integration — October 23
+
+The standalone PWA checkpoint `583207e` and newer runtime repair checkpoint
+`9b8ccb6` are reconciled on `fix/pwa-runtime-repair-integration-20261023`.
+The session handling PR #9 retains ownership of the PWA-to-main merge. Read the
+[integration and handoff report](PWA-REPAIR-INTEGRATION-2026-10-23.md) for current
+source checks and the explicit parallel-scope mapping. This source integration
+does not install a runtime or update the older downloadable setup archive.
+
+## Latest recorded installed qualification — October 23
+
+Both private computers run **f6ed05ca04ed94df37879e2525d634ef79934a6c**. Fresh actual
+ChatGPT calls and matching agent audit entries verify both connections, Full mode,
+no Stop/hold, and source-bound workbook/PDF outcomes. Final complete suites:
+Mac **878 pass / 25 skip**, Windows **829 pass / 74 skip**, cloud **65 pass / 9 skip**;
+zero failures. The previously omitted native Windows snapshot test is included.
+Same-host Node 24 package checks pass 21/21.
+
+Pivot verification/export, large capture byte continuation, GUI locale, QA process
+budget/fixture and visible Windows browser defects are corrected and privately
+installed. Read the [full report](OPEN-GAPS-REPAIR-2026-10-23.md) and
+[actual results](evidence/2026-10-23/open-gaps/results.json). Fresh unsigned Windows
+helper publication is blocked by Code Integrity; qualified native executors are
+preserved. Historical crash cause, publisher/clean OS, physical G2, host branding/
+render/cache, broader Office/OCR/browser and sustained reliability gates remain open.
+Main, production, permissions and public distribution are unchanged.
+
+### Standalone workspace and preceding checkpoints
 
 The improved standalone workspace and authentic product media are implemented
 and pushed on `feat/standalone-pwa-20261023`, [PR #9](https://github.com/kkoly10/personal-commands/pull/9).
