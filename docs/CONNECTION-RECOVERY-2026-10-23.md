@@ -70,7 +70,7 @@ The first Mac full suite had one browser cleanup failure and 93 skips because
 the explicit document-test backend was omitted. That run is retained; a final
 configured-backend suite will supersede it without erasing its evidence.
 
-No changed native Swift/C# source requires rebuilding those existing binaries.
+Native Swift is unchanged. The Windows snapshot correction changes C# and must be rebuilt and preflighted before private installation.
 The changed Windows supervisor is qualified by executing its actual PowerShell
 and embedded native job code against owned processes. Live rollout and final
 source/installed SHA, native preflight, regression totals and preservation
@@ -78,3 +78,25 @@ checks will be appended after actual execution.
 
 Broad Office, physical G2, clean-machine/public signing, browser B1–B5 and
 long-running reliability qualification remain separate open gates.
+
+## Scoped Windows self-diagnostics — pending native qualification
+
+The owner explicitly requested that the agent retrieve the crash event itself.
+The independent native snapshot reproducer identified BoundingRectangle in the
+Win32 menu/title-bar UIA proxy as the thrown InvalidOperationException. The fix
+preserves readable element identity/name/role, marks unreadable geometry/value
+and traversal problems partial, excludes password values, and still rejects
+wrong/replaced targets. A native owned-window fault-injection regression covers
+the optional-property failure and password/target controls.
+
+Health now has an internal bounded Application Error/WER query derived from the
+agent's own retained worker exits. It exposes typed signatures and distinguishes
+PID/time correlation from weaker WER time-only candidates. It does not accept
+public log/query/process/path arguments or return raw messages/commands. Native
+access denial remains explicit and does not authorize elevation.
+
+The new Windows image preview in 47814c9 was rejected by antivirus as
+ScriptContainedMaliciousContent. That change is withdrawn; rejection and native
+red logs are retained in connection-recovery-evidence-47814c9. The previous
+working capture code is restored. Oversized inline capture remains unqualified.
+No antivirus, ACL or permission change was attempted.

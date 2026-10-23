@@ -53,6 +53,11 @@ test('a provenance record cannot replace a concurrent record or alter any consen
  await assert.rejects(writeRuntimeProvenance(root,{sourceCommit:'b'.repeat(40),nativeBase:'other'}),{code:'EEXIST'});
  assert.equal(await fs.readFile(consent,'utf8'),'owned selection');
 });
+test('rebuilt native composition is distinguished and verifies actual source and executable bytes',async t=>{
+ const root=await fixture(t);const written=await writeRuntimeProvenance(root,{sourceCommit,nativeBase:'previous',nativeRebuilt:true});
+ assert.equal(written.state,'verified');assert.equal(written.composition,'source-overlay-with-rebuilt-native');assert.equal(written.publisherAuthenticated,false);
+ await fs.writeFile(path.join(root,'bin/windows/DesktopAgent.exe'),'unqualified replacement');assert.equal((await readRuntimeProvenance(root)).state,'invalid');
+});
 test('actual runtime health rereads drift and preserves existing Full mode and emergency-stop selection',async t=>{
  const root=await fixture(t);await writeRuntimeProvenance(root,{sourceCommit,nativeBase:'previous'});
  const config=await tempConfig({mode:'full',runtimeProvenanceRoot:root,controlBasis:'owner_selected_windows_install'});

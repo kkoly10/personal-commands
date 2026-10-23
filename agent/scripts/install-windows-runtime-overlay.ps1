@@ -27,16 +27,24 @@ if(Test-Path -LiteralPath $pcCandidate){throw 'The candidate release folder alre
 if((Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot 'package-lock.json')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $pcSourceRoot 'package-lock.json')).Hash){throw 'Runtime dependencies changed. A runtime-only update cannot reuse the installed dependencies.'}
 $pcNativeHashes=@{}
 foreach($pcName in @('DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe')){if(Test-Path -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName))){$pcNativeHashes[$pcName]=(Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash}}
+$pcRebuildNative=$false
+foreach($pcPart in @('native\windows\DesktopAgent.cs','native\windows\ProcessHost.cs','native\windows\UtilityAgent.cs','scripts\build-windows-native.ps1')){
+ if(-not (Test-Path -LiteralPath (Join-Path $pcPreviousRoot $pcPart)) -or (Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot $pcPart)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $pcSourceRoot $pcPart)).Hash){$pcRebuildNative=$true}
+}
 New-Item -ItemType Directory -Path $pcCandidate -Force | Out-Null
-foreach($pcPart in @('native','bin','node_modules')){Copy-Item -LiteralPath (Join-Path $pcPreviousRoot $pcPart) -Destination $pcCandidate -Recurse}
-foreach($pcPart in @('src','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot $pcPart) -Destination $pcCandidate -Recurse -Force}
-foreach($pcPart in @('launch-device.ps1','device-lifecycle.ps1')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcPart)) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
-foreach($pcName in $pcNativeHashes.Keys){if((Get-FileHash -LiteralPath (Join-Path $pcCandidate ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash -ne $pcNativeHashes[$pcName]){throw 'The existing native executor changed while staging.'}}
+foreach($pcPart in @('bin','node_modules')){Copy-Item -LiteralPath (Join-Path $pcPreviousRoot $pcPart) -Destination $pcCandidate -Recurse}
+foreach($pcPart in @('native','src','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot $pcPart) -Destination $pcCandidate -Recurse -Force}
+if($pcRebuildNative){
+ & (Join-Path $pcCandidate 'scripts\build-windows-native.ps1')
+}else{
+ foreach($pcName in $pcNativeHashes.Keys){if((Get-FileHash -LiteralPath (Join-Path $pcCandidate ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash -ne $pcNativeHashes[$pcName]){throw 'The existing native executor changed while staging.'}}
+}
 $pcExtended=Test-Path -LiteralPath (Join-Path $pcPreviousRoot 'bin\windows\NATIVE-FEATURES.json')
-$pcPreflightArgs=if($pcExtended){@()}else{@('--legacy')}
+$pcPreflightArgs=if($pcRebuildNative){@('--record-manifest')}elseif($pcExtended){@()}else{@('--legacy')}
 & $pcNode (Join-Path $pcCandidate 'scripts\preflight-windows-native.mjs') @pcPreflightArgs
-if($LASTEXITCODE -ne 0){throw 'The preserved native executor failed launch qualification. The existing installation is still active.'}
-& $pcNode (Join-Path $pcCandidate 'scripts\write-runtime-provenance.mjs') $pcCandidate $pcCommit $pcPreviousRoot
+if($LASTEXITCODE -ne 0){throw 'The candidate native executor failed launch qualification. The existing installation is still active.'}
+$pcProvenanceArgs=if($pcRebuildNative){@('--rebuilt-native')}else{@()}
+& $pcNode (Join-Path $pcCandidate 'scripts\write-runtime-provenance.mjs') $pcCandidate $pcCommit $pcPreviousRoot @pcProvenanceArgs
 if($LASTEXITCODE -ne 0){throw 'Runtime composition could not be verified. The existing installation is still active.'}
 $pcBackup=Join-Path $pcCandidate 'previous-task.xml'
 [IO.File]::WriteAllText($pcBackup,$pcPreviousXml)
@@ -86,5 +94,5 @@ $pcShortcut.TargetPath="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershe
 $pcShortcut.Arguments='-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+(Join-Path $pcCandidate 'scripts\device-control.ps1')+'"'
 $pcShortcut.WorkingDirectory=$pcCandidate
 $pcShortcut.Save()
-@{ok=$true;sourceCommit=$pcCommit;installRoot=$pcCandidate;nativePreserved=$true;extendedNativeQualified=$pcExtended;connection=$pcStatus.status} | ConvertTo-Json -Compress
+@{ok=$true;sourceCommit=$pcCommit;installRoot=$pcCandidate;nativePreserved=(-not $pcRebuildNative);nativeRebuilt=$pcRebuildNative;extendedNativeQualified=($pcExtended -or $pcRebuildNative);connection=$pcStatus.status} | ConvertTo-Json -Compress
 } finally {if($pcMutexOwned){$pcInstallMutex.ReleaseMutex()};$pcInstallMutex.Dispose()}

@@ -38,10 +38,10 @@ function equalInventory(expected,actual){
  const e=validList(expected);if(e.length!==actual.length)fail();
  for(let i=0;i<e.length;i++)if(e[i].path!==actual[i].path||e[i].size!==actual[i].size||e[i].sha256!==actual[i].sha256)fail();
 }
-export async function writeRuntimeProvenance(root,{sourceCommit,nativeBase}){
+export async function writeRuntimeProvenance(root,{sourceCommit,nativeBase,nativeRebuilt=false}){
  if(typeof sourceCommit!=='string'||!/^[a-f0-9]{40}$/.test(sourceCommit)||typeof nativeBase!=='string'||!nativeBase)fail();
  const sourceFiles=await inventory(root,sourceParts),nativeFiles=await inventory(root,nativeParts);
- const record={schemaVersion:2,composition:'source-overlay-with-preserved-native',sourceCommit,nativeBase,createdAt:new Date().toISOString(),sourceFiles,nativeFiles};
+ const record={schemaVersion:2,composition:nativeRebuilt?'source-overlay-with-rebuilt-native':'source-overlay-with-preserved-native',sourceCommit,nativeBase,createdAt:new Date().toISOString(),sourceFiles,nativeFiles};
  await fs.writeFile(path.join(root,'RUNTIME-OVERLAY.json'),JSON.stringify(record,null,2)+'\n',{flag:'wx',mode:0o600});
  return readRuntimeProvenance(root);
 }
@@ -60,7 +60,7 @@ export async function readRuntimeProvenance(root){
    for(const name of names){if(!/^[A-Za-z0-9_-]+\.exe$/.test(name)||!hashPattern.test(String(m.nativeSha256[name]).toLowerCase()))fail();if(sha(await regular(path.join(root,'bin','windows',name)))!==m.nativeSha256[name].toLowerCase())fail();}
    return {...base,state:'legacy_metadata',composition:'source-overlay-with-preserved-native',sourceCommit:m.sourceCommit,sourceVerified:false,nativeVerified:true,reasonCode:'LEGACY_SOURCE_INVENTORY_MISSING'};
   }
-  if(m.schemaVersion!==2||m.composition!=='source-overlay-with-preserved-native'||typeof m.createdAt!=='string'||!Number.isFinite(Date.parse(m.createdAt)))fail();
+  if(m.schemaVersion!==2||!['source-overlay-with-preserved-native','source-overlay-with-rebuilt-native'].includes(m.composition)||typeof m.createdAt!=='string'||!Number.isFinite(Date.parse(m.createdAt)))fail();
   equalInventory(m.sourceFiles,await inventory(root,sourceParts));equalInventory(m.nativeFiles,await inventory(root,nativeParts));
   return {...base,state:'verified',composition:m.composition,sourceCommit:m.sourceCommit,createdAt:m.createdAt,sourceVerified:true,nativeVerified:true,sourceFileCount:m.sourceFiles.length,nativeFileCount:m.nativeFiles.length,integrityBasis:'local_install_record'};
  }catch{return {...base,state:'invalid',reasonCode:'RUNTIME_PROVENANCE_INVALID',sourceVerified:false,nativeVerified:false};}
