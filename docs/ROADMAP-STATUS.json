@@ -429,7 +429,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -438,7 +438,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -1557,7 +1561,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -1566,7 +1570,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -1727,7 +1735,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -1736,7 +1744,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -1849,7 +1861,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -1858,7 +1870,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -1938,7 +1954,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -1947,7 +1963,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -2515,7 +2535,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -2524,7 +2544,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -2584,7 +2608,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -2593,7 +2617,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -2641,7 +2669,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -2650,7 +2678,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -2700,7 +2732,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -2709,7 +2741,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -2752,7 +2788,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -2761,7 +2797,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -2802,7 +2842,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -2811,7 +2851,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -3147,7 +3191,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -3156,7 +3200,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -3594,7 +3642,7 @@
       },
       "latestBrowserImplementation": {
         "scope": "SCOPE-033",
-        "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+        "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
         "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
         "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -3603,7 +3651,11 @@
         "cloudExecutionQualified": false,
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
-        "cloudWorkerPackagePrepared": true
+        "cloudWorkerPackagePrepared": true,
+        "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+        "installedMac": true,
+        "installedWindows": true,
+        "linuxQualified": false
       }
     },
     {
@@ -4496,7 +4548,7 @@
   },
   "browserImplementation20261022": {
     "scope": "SCOPE-033",
-    "status": "LOCAL_CORE_QUALIFIED_FINAL_ACTIVATION_PENDING",
+    "status": "LOCAL_CORE_INSTALLED_VERIFIED_CLOUD_PENDING",
     "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
     "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
     "evidence": "docs/evidence/2026-10-22/browser-local-core.json",
@@ -4505,6 +4557,10 @@
     "cloudExecutionQualified": false,
     "paidResourcesProvisioned": false,
     "permissionsChanged": false,
-    "cloudWorkerPackagePrepared": true
+    "cloudWorkerPackagePrepared": true,
+    "installedSource": "a89d73432646bb9030208c80bdfefcd7702905d5",
+    "installedMac": true,
+    "installedWindows": true,
+    "linuxQualified": false
   }
 }
