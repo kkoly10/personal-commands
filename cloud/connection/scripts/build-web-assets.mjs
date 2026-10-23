@@ -10,7 +10,9 @@ const assets = vm.runInNewContext(source + '\nASSETS', {self: {addEventListener(
 const hash = createHash('sha256').update(source.replace(/^const CACHE = .*;$/m, 'const CACHE = COHORT;'));
 for (const pathname of [...assets].sort()) {
   const local = pathname === '/app/' ? 'app/index.html' : pathname.slice(1);
-  hash.update(pathname).update('\0').update(await fs.readFile(new URL('../public/' + local, import.meta.url)));
+  const bytes = await fs.readFile(new URL('../public/' + local, import.meta.url));
+  const content = /\.(html|css|svg|mjs|js|webmanifest)$/.test(local) ? bytes.toString('utf8').replaceAll('\r\n', '\n') : bytes;
+  hash.update(pathname).update('\0').update(content);
 }
 const cohort = 'pc-workspace-shell-' + hash.digest('hex').slice(0, 20);
 const updated = source.replace(/^const CACHE = .*;$/m, `const CACHE = '${cohort}';`);

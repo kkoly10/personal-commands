@@ -656,6 +656,7 @@
       "origin": "Owner: compare Remote Desktop Commander and begin no-chat web/PWA use, October 23, 2026",
       "reason": "Unify device discovery and current native abilities in a real web app while retaining installed repairs, browser evidence and existing owner policy.",
       "workstreams": [
+        "AUTO-04",
         "PERSONAL-05",
         "CONN-01",
         "DIAG-01",
@@ -667,7 +668,7 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "RECONCILED_DESIGN_REVIEWED_IMPLEMENTATION_IN_PROGRESS",
+      "status": "LOCAL_BROWSER_API_DEVICE_VERIFIED_PREVIEW_PENDING",
       "acceptance": "Fresh source/GitHub/deployed/device reconciliation; captured reference review; serial adversarial passes; authenticated device-bound web commands and retained receipts; real browser/API/device readback; installable generic offline shell without cached private data or deferred writes. Physical iPhone, live media and commercial readiness remain separate.",
       "report": "docs/STANDALONE-WEBAPP-2026-10-23.md"
     }

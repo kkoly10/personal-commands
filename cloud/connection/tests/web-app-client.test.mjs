@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WorkspaceModel, readArguments, pendingRecords, escapeHtml, groups} from '../public/app/model.mjs';
+import {WorkspaceModel, readArguments, pendingRecords, responseState, escapeHtml, groups} from '../public/app/model.mjs';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 
@@ -32,6 +32,11 @@ test('pending restoration contains receipt metadata only, excludes stale, malfor
  const now=Date.now(),valid={deviceId:win,requestId:mac,tool:'filesystem.write',startedAt:now,args:{content:'PRIVATE'},key:'PRIVATE',result:'PRIVATE'};
  assert.deepEqual(pendingRecords([valid],now),[{deviceId:win,requestId:mac,tool:'filesystem.write',startedAt:now}]);
  assert.deepEqual(pendingRecords([{...valid,startedAt:now-86400001},{...valid,deviceId:'-'.repeat(36)},{...valid,startedAt:now+120000}],now),[]);
+});
+test('an absent or unknown receipt never settles an action whose outcome is still uncertain',()=>{
+ for(const response of [{receipt:null},{receipt:{state:'unknown'}},{receipt:{state:'dispatched'}},{result:{requestState:'unknown'}},{effectOutcome:'unknown',error:{code:'REPLY_LOST'}}])assert.deepEqual(responseState(response),{pending:true,failed:false});
+ assert.deepEqual(responseState({receipt:{state:'completed',result:{ok:true}}}),{pending:false,failed:false});
+ assert.deepEqual(responseState({receipt:{state:'failed',result:{error:{code:'STOPPED'}}}}),{pending:false,failed:true});
 });
 test('native and page content is escaped before insertion into the workspace',()=>{
  const escaped=escapeHtml('<img src=x onerror="alert(1)">&\'');assert(!escaped.includes('<img'));assert.match(escaped,/&lt;img/);assert.match(escaped,/&quot;/);assert.equal(groups.filter(g=>g.pattern.test('documents.read')).length,1);

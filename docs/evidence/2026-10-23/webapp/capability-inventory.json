@@ -1,0 +1,2049 @@
+{
+  "observedAt": "2026-10-23T17:02:03.283Z",
+  "installedSource": "52f017affd685132af98f1de408d1640ef46e2c2",
+  "cloudCatalogEntries": 151,
+  "devices": [
+    {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "label": "Komlan’s Windows PC",
+      "platform": "win32",
+      "nativeCount": 124,
+      "catalogSha256": "76a2469a1ddff9645dc6ee3e5c9af050cd03622b39a8c6c4da738e37fc403989",
+      "tools": [
+        {
+          "name": "documents.status",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "documents.read",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "documents.generate",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "documents.verify",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "system.info",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "system.health",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "policy.status",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "system.processes",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "audit.tail",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "settings.open",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "system.storage",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "system.resources",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "dev.http_probe",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "system.battery",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "system.volume",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "system.set_volume",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "system.notify",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "system.update_check",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "system.volumes",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "system.eject_volume",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "finder.reveal",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "finder.open_downloads",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "archive.compress_zip",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "archive.extract_zip",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "download.start",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "download.status",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "download.list",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "download.cancel",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "download.verify",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.inventory",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.update_check",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.update",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.update_all",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.install_file",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.inspect_signature",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.check_for_updates_ui",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.reveal",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "credential.fill_keychain",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.list",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.info",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.read",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.read_multiple",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.search",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.search_start",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.search_read",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.search_cancel",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.write",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.append",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.mkdir",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.move",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.copy",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.trash",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "filesystem.replace_exact",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "git.status",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "git.diff",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "git.log",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "git.branch",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "git.add",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "git.commit",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "git.switch_branch",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "git.push",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "process.exec",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "process.start",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "process.read",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "process.input",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "process.terminate",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "process.list",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "shell.exec",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "terminal.exec",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "terminal.start",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "terminal.read",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "terminal.input",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "terminal.terminate",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "terminal.list",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "terminal.app_run",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "screen.capture",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.list",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.open",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.open_path",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.quit",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.diagnose",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "app.recover",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "ui.frontmost",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "ui.snapshot",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "ui.focus_app",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "ui.click_element",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "ui.focus_element",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "ui.set_text",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "ui.type",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "ui.key",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "ui.click_coordinates",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "ui.menu_click",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "ui.scroll",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "clipboard.read",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "clipboard.write",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.open_url",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.front_url",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.front_title",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.list_tabs",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.navigate",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.switch_tab",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.verification_status",
+          "availability": {
+            "provider": "win32",
+            "supported": true,
+            "verification": "REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.executors",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.profiles",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.session.open",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.session.status",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.session.recover",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.session.observe",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.session.act",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.session.close",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "browser.artifact.read",
+          "availability": {
+            "provider": "shared",
+            "supported": true,
+            "verification": "REQUIRES_NATIVE_PLATFORM_ACCEPTANCE"
+          }
+        },
+        {
+          "name": "agent.capabilities"
+        },
+        {
+          "name": "task.run"
+        },
+        {
+          "name": "task.resume"
+        },
+        {
+          "name": "task.status"
+        },
+        {
+          "name": "task.cancel"
+        },
+        {
+          "name": "workflow.run"
+        },
+        {
+          "name": "routine.save"
+        },
+        {
+          "name": "routine.list"
+        },
+        {
+          "name": "routine.history"
+        },
+        {
+          "name": "routine.run"
+        },
+        {
+          "name": "routine.set_enabled"
+        },
+        {
+          "name": "routine.remove"
+        },
+        {
+          "name": "routine.emit"
+        }
+      ]
+    },
+    {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "label": "Komlan’s Mac",
+      "platform": "darwin",
+      "nativeCount": 145,
+      "catalogSha256": "9c14ab05df094a23efb6e4063c71bf5529bf3a732d4c71de110d91ed71c54e04",
+      "tools": [
+        {
+          "name": "mail.accounts",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "mail.draft_status",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "mail.mailboxes",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "mail.search",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "mail.read",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "documents.status",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "documents.read",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "documents.generate",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "documents.verify",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.system_dialogs",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.cancel_system_dialog",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "system.info",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "system.health",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "policy.status",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "system.processes",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "audit.tail",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "settings.open",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "system.storage",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "system.resources",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "dev.http_probe",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "system.battery",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "system.volume",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "system.set_volume",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "system.notify",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "system.update_check",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "system.volumes",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "system.eject_volume",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "finder.reveal",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "finder.open_downloads",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "archive.compress_zip",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "archive.extract_zip",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "download.start",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "download.status",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "download.list",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "download.cancel",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "download.verify",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.inventory",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.update_check",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.update",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.update_all",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.install_file",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.inspect_signature",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.check_for_updates_ui",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.reveal",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "credential.fill_keychain",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "mail.open",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "mail.compose_draft",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "mail.send",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.list",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.info",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.read",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.read_multiple",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.search",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.search_start",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.search_read",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.search_cancel",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.write",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.append",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.mkdir",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.move",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.copy",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.trash",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "filesystem.replace_exact",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "git.status",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "git.diff",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "git.log",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "git.branch",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "git.add",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "git.commit",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "git.switch_branch",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "git.push",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "process.exec",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "process.start",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "process.read",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "process.input",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "process.terminate",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "process.list",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "shell.exec",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "terminal.exec",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "terminal.start",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "terminal.read",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "terminal.input",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "terminal.terminate",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "terminal.list",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "terminal.app_run",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "automation.applescript",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "screen.capture",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.list",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.open",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.open_path",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.quit",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.diagnose",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "app.recover",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.frontmost",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.snapshot",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.focus_app",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.click_element",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.focus_element",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.set_text",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.type",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.key",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.click_coordinates",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.menu_click",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "ui.scroll",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "clipboard.read",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "clipboard.write",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.open_url",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.front_url",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.front_title",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.list_tabs",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.navigate",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.switch_tab",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.verification_status",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "messages.open",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "messages.status",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "messages.prepare",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "messages.send",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "facetime.status",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "facetime.prepare_call",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "facetime.confirm_call",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "facetime.answer",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "facetime.decline",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "facetime.end",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.executors",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.profiles",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.session.open",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.session.status",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.session.recover",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.session.observe",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.session.act",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.session.close",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "browser.artifact.read",
+          "availability": {
+            "provider": "macos",
+            "supported": true,
+            "verification": "EXISTING_MAC_IMPLEMENTATION"
+          }
+        },
+        {
+          "name": "agent.capabilities"
+        },
+        {
+          "name": "task.run"
+        },
+        {
+          "name": "task.resume"
+        },
+        {
+          "name": "task.status"
+        },
+        {
+          "name": "task.cancel"
+        },
+        {
+          "name": "workflow.run"
+        },
+        {
+          "name": "routine.save"
+        },
+        {
+          "name": "routine.list"
+        },
+        {
+          "name": "routine.history"
+        },
+        {
+          "name": "routine.run"
+        },
+        {
+          "name": "routine.set_enabled"
+        },
+        {
+          "name": "routine.remove"
+        },
+        {
+          "name": "routine.emit"
+        }
+      ]
+    }
+  ],
+  "independentlyAdvertisedUnion": 145,
+  "meaning": "Current advertised schemas, not a claim that every native action has been live qualified. Workspace forms come from these schemas."
+}

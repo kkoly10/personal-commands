@@ -1,8 +1,27 @@
 # Personal Commands — current project status
 
-Updated October 22, 2026 (America/New_York).
+Updated October 23, 2026 (America/New_York).
 
 ## Current continuation
+
+The standalone web workspace/PWA foundation is implemented on
+`feat/standalone-pwa-20261023`. The branch reconciles every open PR head #3–#8
+and the latest recovery report `0887573`, retaining newer native/runtime repairs
+when older branches overlap. Both installed devices still report `52f017a`;
+this web task does not install a native update. Read the [web report](STANDALONE-WEBAPP-2026-10-23.md)
+for the actual endpoint map, source reconciliation, serial findings and evidence.
+
+The UI reaches real Mac/Windows catalogs and direct actions without chat.
+Actual browser form writes/readbacks, switching, responsive layout and offline
+reload passed. Current cloud tests: 84 total, 73 passed, 11 explicit environment
+skips, zero failed. Restored native Swift connection checks passed 10/10 on the
+Mac. The isolated Windows worktree initially lacked its ignored native process
+host; with the unchanged installed binary supplied, the affected portable suite
+passed 15/15. Windows scheduled recovery scenarios passed, including an owned
+launcher-kill recovery after 60,919 ms. These scoped checks do not certify every
+native action, physical phone, live media, clean installation or commercialization.
+
+### Earlier chat-scope checkpoint
 
 Chat-scope repair is privately installed on both existing computers at runtime
 SHA `c82d1c60cb715c8db1666a9338e737e48e5718db`. Full mode is preserved. The final full

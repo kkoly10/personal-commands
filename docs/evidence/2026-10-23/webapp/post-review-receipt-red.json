@@ -1,0 +1,13 @@
+{
+  "beforeSource": "603c0ba",
+  "case": "Receipt is absent after an uncertain write",
+  "observedBefore": {
+    "pendingRetained": false,
+    "rowState": "Response received"
+  },
+  "expectedAfter": {
+    "pending": true,
+    "failed": false
+  },
+  "regression": "web-app-client.test.mjs: an absent or unknown receipt never settles an action whose outcome is still uncertain"
+}

@@ -1,4 +1,4 @@
-import {WorkspaceModel, groups, groupFor, friendly, escapeHtml as e, pendingRecords, readArguments} from './model.mjs';
+import {WorkspaceModel, groups, groupFor, friendly, escapeHtml as e, pendingRecords, readArguments, responseState} from './model.mjs';
 
 const $ = selector => document.querySelector(selector);
 const icon = (name, extra = '') => `<img src="/app/assets/icons/${name}.svg" alt="" class="icon ${extra}">`;
@@ -91,7 +91,7 @@ async function refresh(){
 }
 function remember(record){state.pending=state.pending.filter(p=>p.requestId!==record.requestId);state.pending.push(record);persistPending();}
 function settled(record,response){
- const result=response.result??response.receipt?.result,pending=response.effectOutcome==='unknown'||result?.pending||response.receipt&&['queued','dispatched'].includes(response.receipt.state),failed=result?.error||response.error||response.receipt&&response.receipt.state!=='completed';
+ const {pending,failed}=responseState(response);
  state.result={...record,body:response,unknown:!!pending};const row=state.activity.find(x=>x.requestId===record.requestId);if(row)row.state=pending?'Check status':failed?'Not completed':'Response received';if(pending)remember(record);else{state.pending=state.pending.filter(p=>p.requestId!==record.requestId);persistPending();}render();return pending;
 }
 async function execute(form){

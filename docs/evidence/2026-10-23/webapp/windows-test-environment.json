@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-23T17:02:03.906Z",
+  "firstRun": "16-restored-branch-regressions.tap",
+  "firstFailure": "Missing ignored ProcessHost.exe in the isolated worktree returned ENOENT with empty output; it did not expose the synthetic marker.",
+  "correction": "Copied the unchanged ProcessHost.exe from the currently installed and accepted runtime into the isolated ignored test bin. No rebuild, permission or installed configuration change.",
+  "preservedProcessHostSha256": "c6f8c3fd8c5b9e9fd18eebb46d7d9db7213b72267fe5ca9572ce29c9ad84e259",
+  "focusedRerun": "18-cross-platform-native-equipped.tap",
+  "focusedTests": 15,
+  "passed": 15,
+  "failed": 0,
+  "skipped": 0,
+  "scheduledTimerRecoveryMs": 60919
+}

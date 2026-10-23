@@ -7,12 +7,12 @@ import assert from 'node:assert/strict';
 import {randomUUID, createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
 import {BrowserSessions} from '../../../agent/src/browser/sessions.mjs';
 import {windowsHelper} from '../../../agent/src/platform/windows.mjs';
 
 if (!process.argv.includes('--live')) throw Error('Use --live for the explicitly owned acceptance fixture.');
 const root=fileURLToPath(new URL('../../../',import.meta.url));
-const evidence=path.join(root,'docs/evidence/2026-10-23/webapp');
 // Chromium CacheStorage on this Windows installation fails on long nested
 // profile paths. Keep the owned test profile below MAX_PATH; do not alter the
 // user's browser, registry, permissions or installed Personal Commands agent.
@@ -23,10 +23,11 @@ const manager=new BrowserSessions({stateDir:runtime,headless:true});
 const owner={ownerClientId:'owned-web-acceptance',actorKind:'ai'};
 const origin=process.env.PC_WEB_TEST_ORIGIN??'http://127.0.0.1:4319';
 if(!['http://127.0.0.1:4319','https://'+new URL(origin).hostname].includes(origin))throw Error('Use the owned loopback preview or an explicit HTTPS preview origin.');
+const evidence=path.join(root,'docs/evidence/2026-10-23/webapp',origin.startsWith('https:')?'vercel-preview':'');
 const vault=JSON.parse(await windowsHelper('secret',await fs.readFile(path.join(os.homedir(),'.personal-commands-device/cloud-service.dpapi'),'utf8'),['-Action','unprotect']));
 let key=vault.owner;
 if(typeof key!=='string'||key.length<24)throw Error('Existing owner connection is unavailable.');
-const report={at:new Date().toISOString(),origin,source:'uncommitted-web-candidate',boundaries:[],screenshots:[],limitations:['Headless Chromium responsive test, not physical iPhone/cellular qualification.','Existing hub execution identity; no human-actor override or live desktop stream.'],cleanup:{}};
+const report={at:new Date().toISOString(),origin,source:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),boundaries:[],screenshots:[],limitations:['Headless Chromium responsive test, not physical iPhone/cellular qualification.','Existing hub execution identity; no human-actor override or live desktop stream.'],cleanup:{}};
 let binding,session;
 const progress=stage=>process.stdout.write(JSON.stringify({stage})+'\n');
 const read=()=>manager.evaluate(session,'({text:document.body.innerText.slice(0,30000),response:document.querySelector(".result-body")?.textContent??null,selected:document.querySelector("#device-picker")?.value??null,overflow:document.documentElement.scrollWidth>innerWidth,width:innerWidth,height:innerHeight})');
@@ -51,6 +52,7 @@ async function runTool(name,id,fields){
 try{
  await fs.mkdir(evidence,{recursive:true});progress('launch owned browser');
  const opened=await manager.open({profileId:'web-acceptance',operationId:randomUUID(),url:origin+'/app/',width:1440,height:1000},owner);binding={sessionId:opened.sessionId};session=manager.session(binding,owner);
+ let dispatchCount=0;session.connection.on('Network.requestWillBeSent',(p,id)=>{if(id===session.cdpSession&&p.request.method==='POST'&&new URL(p.request.url).pathname==='/app/api/call')dispatchCount++;});await session.send('Network.enable');
  await until(v=>v.text.includes('Connect your workspace'),'workspace entry');
  await control('textbox','Connection key','type',key);
  const guarded=await manager.observe(binding,owner);assert(!JSON.stringify(guarded).includes(key),'Protected key must not appear in observation');key=null;
@@ -73,6 +75,7 @@ try{
  await navigate('#overview');await until(v=>v.text.includes('Your computers. One workspace.'),'overview');
  await act({kind:'resize',width:390,height:844});await delay(100);const mobile=await read();assert.equal(mobile.width,390);assert.equal(mobile.overflow,false);
  await screenshot('09-mobile-overview.jpg');report.boundaries.push({name:'390 x 844 responsive layout without horizontal overflow',passed:true});
+ const beforeReconnect=dispatchCount,winModifiedAt=(await fs.stat(winFile)).mtimeMs;
  progress('inspect actual worker and offline cache');
  const cacheReply=await session.send('Runtime.evaluate',{expression:'Promise.race([(async()=>{await navigator.serviceWorker.ready;const names=await caches.keys();const paths=[];for(const name of names){const cache=await caches.open(name);for(const r of await cache.keys())paths.push(new URL(r.url).pathname);}return {controlled:!!navigator.serviceWorker.controller,paths};})(),new Promise((_,reject)=>setTimeout(()=>reject(Error("Offline shell did not become ready")),8000))])',awaitPromise:true,returnByValue:true});
  if(cacheReply.exceptionDetails)throw Error('Could not inspect the service worker cache.');const cached=cacheReply.result.value;
@@ -82,6 +85,7 @@ try{
  const offline=await read();assert(!offline.text.includes(text));assert(offline.text.includes('Reconnect before running actions'));
  await screenshot('10-offline-shell.jpg');report.boundaries.push({name:'actual Chromium offline reload serves generic shell without private results or queued actions',passed:true});progress('offline shell and cache exclusions verified');
  await session.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});await until(v=>v.text.includes('Connected to your hub')&&v.text.includes('Komlan’s Mac'),'reconnect without action replay');
+ assert.equal(dispatchCount,beforeReconnect,'Offline/reconnect must not repeat an action POST');assert.equal((await fs.stat(winFile)).mtimeMs,winModifiedAt);report.reconnect={nativeActionPostsBefore:beforeReconnect,nativeActionPostsAfter:dispatchCount,ownedFileModifiedAgain:false};
  await act({kind:'resize',width:1440,height:1000});
  await control('button','Switch color theme');assert.equal(await manager.evaluate(session,'document.documentElement.dataset.theme'),'dark');await screenshot('11-dark-overview.jpg');await control('button','Switch color theme');
  await navigate('#connections');assert((await read()).text.includes('/mcp/hub'));await screenshot('12-connections.jpg');

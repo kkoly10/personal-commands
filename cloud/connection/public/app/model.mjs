@@ -16,6 +16,18 @@ export function pendingRecords(value, now = Date.now()) {
   const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
   return value.filter(v => v && uuid.test(v.deviceId) && uuid.test(v.requestId) && typeof v.tool === 'string' && v.tool.length < 101 && Number.isFinite(v.startedAt) && v.startedAt <= now + 60000 && now - v.startedAt < 86400000).slice(-25).map(({deviceId, requestId, tool, startedAt}) => ({deviceId, requestId, tool, startedAt}));
 }
+export function responseState(response) {
+  const result = response.result ?? response.receipt?.result;
+  const hasReceipt = Object.hasOwn(response, 'receipt');
+  const terminal = ['completed', 'failed', 'expired', 'cancelled'];
+  const pending = response.effectOutcome === 'unknown' || result?.effectOutcome === 'unknown' || !!result?.pending ||
+    ['queued', 'dispatched', 'unknown'].includes(result?.requestState) ||
+    hasReceipt && !terminal.includes(response.receipt?.state);
+  const failed = !pending && !!(response.error || result?.error ||
+    result?.requestState && result.requestState !== 'completed' ||
+    hasReceipt && response.receipt?.state !== 'completed');
+  return {pending, failed};
+}
 export class WorkspaceModel {
   constructor() { this.devices = []; this.selectedId = ''; this.tools = []; this.generation = 0; this.sessionGeneration = 0; this.catalogState = 'idle'; }
   resetSession() { this.sessionGeneration++; this.generation++; this.devices = []; this.selectedId = ''; this.tools = []; this.catalogState = 'idle'; }

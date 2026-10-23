@@ -2474,17 +2474,21 @@
       "id": "AUTO-04",
       "title": "PWA forms, history and no-AI action endpoint",
       "gate": "G4",
-      "implementation": "SCAFFOLD",
-      "verification": "NOT_VERIFIED",
+      "implementation": "PARTIAL",
+      "verification": "LIVE_PARTIAL",
       "origin": "brought_forward",
       "findings": [],
       "code": [
-        "multi:viewer/README.md"
+        "multi:viewer/README.md",
+        "multi:cloud/connection/src/web-app.mjs",
+        "multi:cloud/connection/public/app/app.mjs"
       ],
       "acceptance": "Build authenticated human email/download forms and task status/history; PWA is not yet implemented. AI independence does not eliminate network/Mac availability dependencies.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/2026-10-23/webapp/live-acceptance.json"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -2492,7 +2496,14 @@
         "C5",
         "C6"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "latestStandaloneWorkspace": {
+        "scope": "SCOPE-036",
+        "status": "LOCAL_BROWSER_API_DEVICE_VERIFIED_PREVIEW_PENDING",
+        "report": "docs/STANDALONE-WEBAPP-2026-10-23.md",
+        "evidence": "docs/evidence/2026-10-23/webapp/live-acceptance.json",
+        "qualification": "Owner-key direct-action forms and generic offline app shell only; distinct human-actor email/download flows, full history and physical mobile remain open."
+      }
     },
     {
       "id": "REMOTE-01",
@@ -4713,13 +4724,27 @@
   },
   "standaloneWebApp20261023": {
     "scope": "SCOPE-036",
-    "status": "RECONCILED_DESIGN_REVIEWED_IMPLEMENTATION_IN_PROGRESS",
+    "status": "LOCAL_BROWSER_API_DEVICE_VERIFIED_PREVIEW_PENDING",
     "report": "docs/STANDALONE-WEBAPP-2026-10-23.md",
     "runtimeSourceObserved": "52f017affd685132af98f1de408d1640ef46e2c2",
     "sourceReconciliation": "2e96f2e",
     "physicalIphoneQualified": false,
     "cloudExecutionQualified": false,
-    "wholeDesktopStreamingQualified": false
+    "wholeDesktopStreamingQualified": false,
+    "cloudTests": {
+      "total": 84,
+      "passed": 73,
+      "failed": 0,
+      "skipped": 11
+    },
+    "githubPrHeadsPreserved": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
   },
   "reconciledHistoricalBranch20261019": {
     "branch": "feat/multi-device-windows-20261018",

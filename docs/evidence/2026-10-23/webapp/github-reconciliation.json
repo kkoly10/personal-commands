@@ -12,7 +12,8 @@
       "title": "Add managed browser sessions, local viewer and reliable recovery",
       "url": "https://github.com/kkoly10/personal-commands/pull/8",
       "ancestorOfWorkspace": true,
-      "uniqueCommits": 0
+      "uniqueCommits": 0,
+      "ancestorOfReconciledWorkspace": true
     },
     {
       "baseRefName": "research/commercial-foundation-20261019",
@@ -23,7 +24,8 @@
       "title": "Design local and DigitalOcean browser sessions from endpoint recon",
       "url": "https://github.com/kkoly10/personal-commands/pull/7",
       "ancestorOfWorkspace": true,
-      "uniqueCommits": 0
+      "uniqueCommits": 0,
+      "ancestorOfReconciledWorkspace": true
     },
     {
       "baseRefName": "research/commercial-foundation-20261019",
@@ -34,7 +36,8 @@
       "title": "Fix document runtime selection and isolation after Mac crashes",
       "url": "https://github.com/kkoly10/personal-commands/pull/6",
       "ancestorOfWorkspace": false,
-      "uniqueCommits": 1
+      "uniqueCommits": 1,
+      "ancestorOfReconciledWorkspace": true
     },
     {
       "baseRefName": "main",
@@ -45,7 +48,8 @@
       "title": "Publish commercial installation foundation and private plugin update",
       "url": "https://github.com/kkoly10/personal-commands/pull/5",
       "ancestorOfWorkspace": true,
-      "uniqueCommits": 0
+      "uniqueCommits": 0,
+      "ancestorOfReconciledWorkspace": true
     },
     {
       "baseRefName": "main",
@@ -56,7 +60,8 @@
       "title": "Add multi-device routing and verified desktop control on Mac and Windows",
       "url": "https://github.com/kkoly10/personal-commands/pull/4",
       "ancestorOfWorkspace": false,
-      "uniqueCommits": 11
+      "uniqueCommits": 11,
+      "ancestorOfReconciledWorkspace": true
     },
     {
       "baseRefName": "main",
@@ -67,7 +72,10 @@
       "title": "Fix Control connection settings and portable HTTP probe availability",
       "url": "https://github.com/kkoly10/personal-commands/pull/3",
       "ancestorOfWorkspace": false,
-      "uniqueCommits": 3
+      "uniqueCommits": 3,
+      "ancestorOfReconciledWorkspace": true
     }
-  ]
+  ],
+  "finalSourceBeforePreview": "603c0ba5c8ea4587efd99ec01b9a554d123777bf",
+  "reconciledAt": "2026-10-23T16:58:02.834Z"
 }
