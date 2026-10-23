@@ -270,7 +270,8 @@ export class AgentRuntime {
       if(tool.meta.sideEffect&&!tool.meta.browserSessionReceipt){const reservation=await this.idempotency.reserve(toolName,effectArgs);reserved=reservation.reserved;
         if(reservation.replay!=null){await fence();ok=true;return publicOutput({...reservation.replay,idempotentReplay:true});}}
       await fence();
-      const handlerContext={effectiveConfig:effective,actorKind:context.kind,ownerClientId:context.clientId,taskId:context.taskId,signal:context.signal,assertActive:fence};
+      const handlerContext={effectiveConfig:effective,actorKind:context.kind,ownerClientId:context.clientId,taskId:context.taskId,signal:context.signal,assertActive:fence,
+        canRunDiagnostics:()=>!this.closed&&!this.privacy.refresh().privateHuman&&!this.remoteSessions.privateHumanActive()};
       let raw=await this.processManager.runWithOwner(handlerContext,()=>tool.handler(args,handlerContext));
       if(context.kind!=='human'&&['process.list','terminal.list'].includes(toolName))raw={...raw,sessions:raw.sessions.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};
       if(context.kind!=='human'&&toolName==='download.list')raw={...raw,downloads:raw.downloads.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};

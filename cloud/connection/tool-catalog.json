@@ -1501,7 +1501,7 @@
   },
   {
     "name": "system.health",
-    "description": "Check agent health, mode, process-session count, and kill-switch state.",
+    "description": "Check agent health, mode, process-session count, and emergency-stop state. Includes bounded first-party worker lifecycle diagnostics and, on Windows, Application Error/WER signatures correlated with supervised exits. No raw logs or arbitrary event queries; missing records do not prove a cause. Native log helpers stay paused during Stop or Private Human.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,

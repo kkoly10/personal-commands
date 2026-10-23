@@ -27,10 +27,11 @@ export function createSystemTools(config, processManager) {
     async info() {
       return { name: config.name, version: config.version, hostname: os.hostname(), platform: process.platform, arch: process.arch, node: process.version, uptimeSeconds: Math.round(os.uptime()), totalMemoryBytes: os.totalmem(), freeMemoryBytes: os.freemem(), cpus: os.cpus().length, home: os.homedir() };
     },
-    async health() {
+    async health(_args,context={}) {
       const killSwitch=await killSwitchStatus(config);
       const diagnostics=await connectionDiagnostics(config);
-      if(process.platform==='win32')diagnostics.nativeCrashes=await windowsCrashDiagnostics(diagnostics);
+      if(process.platform==='win32')diagnostics.nativeCrashes=killSwitch.active||context.canRunDiagnostics?.()===false?
+        {state:'not_queried_while_stopped_or_private'}:await windowsCrashDiagnostics(diagnostics);
       return { ok: true, timestamp: new Date().toISOString(), processUptimeSeconds:Math.floor(process.uptime()),
         connectionDiagnostics:diagnostics,
         killSwitchActive: killSwitch.active, ownerEmergencyStopActive: killSwitch.ownerEmergencyStopActive,

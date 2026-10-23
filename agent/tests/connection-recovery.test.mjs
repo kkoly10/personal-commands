@@ -114,6 +114,14 @@ test('health includes safe diagnostics without allowing protected filesystem acc
  const h=await runtime.call('system.health',{});assert.equal(h.mode,'full');assert.equal(h.killSwitchActive,false);assert.equal(h.connectionDiagnostics.status.matchesCurrentProcess,true);assert(!JSON.stringify(h).includes('PRIVATE'));
  await assert.rejects(runtime.call('filesystem.read',{path:path.join(c.stateDir,'connection-status.json')}),e=>e.code==='PATH_PROTECTED');
  await assert.rejects(runtime.call('system.health',{path:path.join(c.stateDir,'cloud-connection.dpapi')}));
+ // Only this test's owned state, never an installed emergency-stop marker.
+ assert(!path.relative(c.__root,c.killSwitchFile).startsWith('..'));
+ await fs.writeFile(c.killSwitchFile,'owned-isolated-stop-artifact');
+ const stopped=await runtime.call('system.health',{});assert.equal(stopped.killSwitchActive,true);assert.equal(stopped.mode,'full');
+ if(process.platform==='win32')assert.equal(stopped.connectionDiagnostics.nativeCrashes.state,'not_queried_while_stopped_or_private');
+ await fs.unlink(c.killSwitchFile);await fs.writeFile(path.join(c.stateDir,'PRIVATE_HUMAN'),'owned fixture');
+ const privateHealth=await runtime.call('system.health',{});
+ if(process.platform==='win32')assert.equal(privateHealth.connectionDiagnostics.nativeCrashes.state,'not_queried_while_stopped_or_private');
 });
 
 test('terminal authentication loss during background result delivery is preserved for the supervisor',async t=>{
