@@ -1,0 +1,157 @@
+{
+  "at": "2026-10-23T19:08:42.997Z",
+  "origin": "http://127.0.0.1:4319",
+  "sourceCommit": "c7159e2eabab9c8bbf4f56f936067f0bc71ea57f",
+  "sourceFiles": {
+    "cloud/connection/public/app/app.mjs": "6743996d66cd3af763c04e1bec4d45b3588a71b6424cabc7189e7d76b2f8e754",
+    "cloud/connection/public/app/model.mjs": "421a641a4acb28c5f3a970b61346765b184644583c302bf8b7285c3a60d432f6",
+    "cloud/connection/public/app/flows.mjs": "bb48367346f4289276c611ce3f05c6a5a274ef1c852f156dc89870d0ba078fd2",
+    "cloud/connection/public/app/styles.css": "0d8ba511f5bc7f1f7b54bfb7cc1f8c51463cea2f78d6543c925e95b44a002bf6",
+    "cloud/connection/public/app/index.html": "87858829c7834749a189e5fd117a8afa389a51f020b241d0c2dca565b053537b"
+  },
+  "checks": [
+    {
+      "name": "existing workspace -> chosen exact Mac -> verified catalog and first task",
+      "passed": true
+    },
+    {
+      "name": "first-task button resolves the selected Mac home and opens its real Documents folder",
+      "passed": true
+    },
+    {
+      "name": "actual Mac directory rows -> file selection -> readable Unicode preview",
+      "passed": true
+    },
+    {
+      "name": "late actual Mac read cannot populate selected Windows preview",
+      "passed": true
+    },
+    {
+      "name": "selected Windows directory -> native file preview -> independent local hash",
+      "passed": true
+    },
+    {
+      "name": "synthetic missing source hash cannot offer an unbound file continuation",
+      "passed": true
+    },
+    {
+      "name": "essential file field retained; Advanced collapsed; run button in initial desktop viewport",
+      "passed": true
+    },
+    {
+      "name": "actual owned command -> exit code and readable output; draft retained",
+      "passed": true
+    },
+    {
+      "name": "actual owned nonzero command exit is shown as needing attention",
+      "passed": true
+    },
+    {
+      "name": "390 x 844 file and command layouts without horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "fresh Mac installer limitation is stated before any invitation is sent",
+      "passed": true
+    },
+    {
+      "name": "close/logout clears private file/draft/dialog state and discards late synthetic invitation",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-connection-entry.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "2a826bb2634ac5371b50364e17a596f7df53497013aac2dc40463eadabf7a193"
+    },
+    {
+      "file": "02-connection-verified.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "b46e2b170e0cc3d55bc61b7918f1f6c58fbfe567b110ac95287e9787e3a0ce35"
+    },
+    {
+      "file": "03-workspace.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "62653108a77860f46dc50de1e4d56b032e506aa4dfdec225613d1ec5f1f351b7"
+    },
+    {
+      "file": "04-mac-folder.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "bf31b8c30acff20754cf94845c4fd4cef292b668757bdf0215b4e10e84655031"
+    },
+    {
+      "file": "05-mac-file-preview.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "9ef24056cb6d94060d3c5e0bb42eb763ddd3b8e340a1bd0b4a509369afc59bba"
+    },
+    {
+      "file": "06-windows-folder.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "0204b1bb67e4e235c014c2c1f7ca8918e5feb094c13ebec807a6d6191e266b46"
+    },
+    {
+      "file": "07-windows-file-preview.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "112204190f7b5762b3f762b45f0d079375e28add4185de683d2417600e40086f"
+    },
+    {
+      "file": "08-simple-file-form.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "d85418da02b1370992a080490f99aeb777dd04aca7c6dc63bfe291bbc9cab303"
+    },
+    {
+      "file": "09-command-output.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "6a8bf494ecec5f9d0c928ae4e314668a4c37b8b77de7ac3d163f5798c02b64b1"
+    },
+    {
+      "file": "13-nonzero-command.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "811f92cb9378eaf76e41c36448921d7d93a0651bc2281acfba92166867a9f389"
+    },
+    {
+      "file": "10-mobile-command.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "f73e87165cf381901f22a05f0fcde86312ad0145d4ffd927c3a0879b955960ea"
+    },
+    {
+      "file": "11-mobile-files.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "990cf2725cc8ee52cb1efa3f6e676696316d24c361ff1b6cadf611c531f53d83"
+    },
+    {
+      "file": "12-mac-setup-limit.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "e26d14fac73ad5b148c36b0be5131d38e1777bb3ff4b732b520700107d40df66"
+    }
+  ],
+  "cleanup": {
+    "disconnected": true,
+    "ownedBrowserClosed": true,
+    "testProfileRemoved": true
+  },
+  "limits": [
+    "Existing personal workspace; no customer account or new-Mac-installer qualification.",
+    "Native reads and one owned command; invitation-race responses are synthetic and never create a real invitation."
+  ],
+  "macSourceHash": "1c261f5aec1d566eef2798d1b644a530ccf16f689f32a3f4405f782c55e15238",
+  "publicFrames": {
+    "count": 6,
+    "seconds": 14.9,
+    "publicReviewRequired": true
+  }
+}

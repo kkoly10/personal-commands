@@ -4728,6 +4728,21 @@
       "Other original research requests"
     ]
   },
+  "standaloneUsability20261023": {
+    "scope": "SCOPE-037",
+    "status": "LOCAL_JOURNEY_AND_MEDIA_VERIFIED_HOSTED_PENDING",
+    "report": "docs/WEBAPP-USABILITY-2026-10-23.md",
+    "baseSource": "c7159e2eabab9c8bbf4f56f936067f0bc71ea57f",
+    "physicalIphoneQualified": false,
+    "customerAccountProvisioningQualified": false,
+    "newMacInstallerQualified": false,
+    "localEvidence": "docs/evidence/2026-10-23/usability/final-journey/journey.json",
+    "publicEvidence": "docs/evidence/2026-10-23/usability/public-local-final/public-acceptance.json",
+    "cloudTests": {"total": 98, "passed": 87, "failed": 0, "skipped": 11},
+    "realBrowserJourneyChecks": 12,
+    "mediaEncodedOnMac": true,
+    "mediaSha256": "4dd10a345cbfbc10354018b3aa7289a1b12671d82d4c300a1eadddec8a5b57f0"
+  },
   "standaloneWebApp20261023": {
     "scope": "SCOPE-036",
     "status": "PRIVATE_PREVIEW_FOUNDATION_VERIFIED_REMAINING_GATES_OPEN",

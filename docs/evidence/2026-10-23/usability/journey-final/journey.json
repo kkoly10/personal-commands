@@ -1,0 +1,99 @@
+{
+  "at": "2026-10-23T18:57:56.601Z",
+  "origin": "http://127.0.0.1:4319",
+  "checks": [
+    {
+      "name": "existing workspace -> chosen exact Mac -> verified catalog and first task",
+      "passed": true
+    },
+    {
+      "name": "first-task button resolves the selected Mac home and opens its real Documents folder",
+      "passed": true
+    },
+    {
+      "name": "actual Mac directory rows -> file selection -> readable Unicode preview",
+      "passed": true
+    },
+    {
+      "name": "late actual Mac read cannot populate selected Windows preview",
+      "passed": true
+    },
+    {
+      "name": "selected Windows directory -> native file preview -> independent local hash",
+      "passed": true
+    },
+    {
+      "name": "essential file field retained; Advanced collapsed; run button in initial desktop viewport",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-connection-entry.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "2a826bb2634ac5371b50364e17a596f7df53497013aac2dc40463eadabf7a193"
+    },
+    {
+      "file": "02-connection-verified.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "b46e2b170e0cc3d55bc61b7918f1f6c58fbfe567b110ac95287e9787e3a0ce35"
+    },
+    {
+      "file": "03-workspace.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "62653108a77860f46dc50de1e4d56b032e506aa4dfdec225613d1ec5f1f351b7"
+    },
+    {
+      "file": "04-mac-folder.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "968c39b743b1e7ef5bab21e3312cbb25affa18959bf70517a188e9ea097dacec"
+    },
+    {
+      "file": "05-mac-file-preview.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "3a8faf73b598a309feed2027da405c89797bfb0c59646f8acee327def1413266"
+    },
+    {
+      "file": "06-windows-folder.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "079ac267b8aeb541971ea82623c7a47be423f91456f1c04a2037bc2dda1bcd98"
+    },
+    {
+      "file": "07-windows-file-preview.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "01ff2809882a7de9a7a648c62f1d7714d90ed37b5ed9bab0c04f214714f0c73a"
+    },
+    {
+      "file": "08-simple-file-form.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "9c6d04e6b4ff04e178686a23cfc200d5c7f50d014838eab120d5db649d93ed1a"
+    },
+    {
+      "file": "unaccepted-failure.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "83e95db90979b022019f1cafc53f200a3b04a4492d81f9260ac716b0fd2c7d1b"
+    }
+  ],
+  "cleanup": {
+    "ownedBrowserClosed": true,
+    "testProfileRemoved": true
+  },
+  "limits": [
+    "Existing personal workspace; no customer account or new-Mac-installer qualification.",
+    "Native reads and one owned command; invitation-race responses are synthetic and never create a real invitation."
+  ],
+  "macSourceHash": "1c261f5aec1d566eef2798d1b644a530ccf16f689f32a3f4405f782c55e15238",
+  "failure": {
+    "code": null,
+    "message": "Missing control: Cwd"
+  }
+}

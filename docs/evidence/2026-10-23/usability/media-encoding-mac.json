@@ -1,0 +1,62 @@
+{
+  "at": "2026-10-23T19:14:34.841Z",
+  "platform": "darwin",
+  "node": "v26.7.0",
+  "encoder": "Existing Google Chrome MediaRecorder, AVC/H.264 MP4",
+  "source": "Actual Personal Commands browser captures; owned sample files only; edited holds and cuts",
+  "frameCount": 6,
+  "frames": [
+    {
+      "name": "03-workspace.jpg",
+      "sourceSha256": "62653108a77860f46dc50de1e4d56b032e506aa4dfdec225613d1ec5f1f351b7",
+      "seconds": 2.4,
+      "caption": "Choose your computer in one workspace."
+    },
+    {
+      "name": "04-mac-folder.jpg",
+      "sourceSha256": "bf31b8c30acff20754cf94845c4fd4cef292b668757bdf0215b4e10e84655031",
+      "seconds": 2,
+      "caption": "Browse a folder on the connected Mac."
+    },
+    {
+      "name": "05-mac-file-preview.jpg",
+      "sourceSha256": "9ef24056cb6d94060d3c5e0bb42eb763ddd3b8e340a1bd0b4a509369afc59bba",
+      "seconds": 3,
+      "caption": "Read a real file without leaving the app."
+    },
+    {
+      "name": "06-windows-folder.jpg",
+      "sourceSha256": "0204b1bb67e4e235c014c2c1f7ca8918e5feb094c13ebec807a6d6191e266b46",
+      "seconds": 2,
+      "caption": "Switch to the Windows computer for its own files."
+    },
+    {
+      "name": "07-windows-file-preview.jpg",
+      "sourceSha256": "112204190f7b5762b3f762b45f0d079375e28add4185de683d2417600e40086f",
+      "seconds": 2.5,
+      "caption": "The selected computer stays attached to each result."
+    },
+    {
+      "name": "09-command-output.jpg",
+      "sourceSha256": "6a8bf494ecec5f9d0c928ae4e314668a4c37b8b77de7ac3d163f5798c02b64b1",
+      "seconds": 3,
+      "caption": "Run a command and read its output beside it."
+    }
+  ],
+  "mimeType": "video/mp4;codecs=avc1.420020",
+  "bytes": 535149,
+  "width": 1280,
+  "height": 800,
+  "nominalSeconds": 14.9,
+  "playback": {
+    "duration": 14.8858,
+    "width": 1280,
+    "height": 800,
+    "readyState": 4,
+    "seekTime": 14.2858
+  },
+  "sha256": "4dd10a345cbfbc10354018b3aa7289a1b12671d82d4c300a1eadddec8a5b57f0",
+  "output": "/Users/komlankouhikocrecyolympe/Documents/PC-Product-Media-20261023/files-walkthrough.mp4",
+  "additionalMediaExecutablesLaunched": [],
+  "ffmpegLaunched": false
+}

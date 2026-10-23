@@ -673,6 +673,17 @@
       "report": "docs/STANDALONE-WEBAPP-2026-10-23.md",
       "evidence": "docs/evidence/2026-10-23/webapp/vercel-preview/live-acceptance.json",
       "deploymentId": "dpl_3zXMzWsoD5GqAMKUrBzka2a8xqao"
+    },
+    {
+      "id": "SCOPE-037",
+      "title": "Apply the observed standalone UX recommendations and capture authentic product media",
+      "origin": "Owner: follow the protocol to apply recommendations and use Mac resources for video/images, October 23, 2026",
+      "reason": "Improve the public-to-first-task journey, existing-workspace connection guidance and ordinary task forms while preserving native capabilities and honest installation limits.",
+      "workstreams": ["AUTO-04", "CONN-01", "PERSONAL-05", "REMOTE-05", "FS-7", "FS-8", "PRIV-01", "SEC-01", "COMM-02", "COMM-04", "QA-02"],
+      "displaces": [],
+      "status": "LOCAL_JOURNEY_AND_MEDIA_VERIFIED_HOSTED_PENDING",
+      "acceptance": "Serial design and implementation adversarial passes; actual browser public/connection/device/file journey; exact-device and stale-result fencing; readable results and advanced options; authentic inspected media, playback and privacy checks; scoped hosted verification. No fabricated new-account or new-Mac-installer acceptance.",
+      "report": "docs/WEBAPP-USABILITY-2026-10-23.md"
     }
   ]
 }

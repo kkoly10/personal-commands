@@ -1,0 +1,120 @@
+
+> personal-commands-connection@0.1.0 test
+> node scripts/build-web-assets.mjs --check && node --test tests/*.test.mjs
+
+{"cohort":"pc-workspace-shell-83daf67d4f200439bb72","assetCount":49,"checked":true}
+✔ device-bound discovery exposes current exact native schemas without Mac-only tools or dispatch wrapper (548.574ms)
+✔ a normal native call binds Windows, validates native arguments and retains receipt identity (96.2632ms)
+✔ compact hub removes legacy schema load while preserving the old endpoint (215.7399ms)
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+✔ exact-name specialization is small, rejects unknown filters and prevents out-of-filter dispatch (32.8503ms)
+{"event":"connection_error","code":"DEVICE_UNKNOWN","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_UNKNOWN","route":"/mcp/device/:device"}
+✔ authentication, unknown/revoked targets and malformed catalogs cause zero execution (119.3734ms)
+✔ catalog changes are re-read and offline/privacy failures never route to the Mac (64.3312ms)
+✔ uncertain effects preserve read-only bound reconciliation; invalid retry metadata never submits (32.661ms)
+✔ a broken native catalog cannot strand the receipt of an already attempted effect (24.2953ms)
+✔ bound native binary/image results remain intact (25.9933ms)
+✔ Vercel wildcard rewrite metadata does not invalidate native discovery or its exact filter (27.3068ms)
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+✔ rewrite metadata cannot change the bound target, hide duplicate filters or permit arbitrary query keys (24.2582ms)
+﹣ whole local companion path: HTTPS MCP → real PostgreSQL queue → authenticated AgentRuntime → independently read owned files (1.9089ms) # SKIP
+✔ boundary errors never forward raw numeric codes, messages or arbitrary backend fields (2.4939ms)
+✔ receipt guidance requires a valid exact request and device, with unknown outcome (0.486ms)
+✔ actual HTTP loss after an owned effect is reconciled by readback without a second write (276.5298ms)
+ℹ Owned receipt fixture: C:\Users\Komlan\AppData\Local\Temp\pc-connection-receipt-yYBojn
+﹣ live: one-use pairing survives separate service instances (19.2187ms) # SKIP
+﹣ live: concurrent dispatchers cannot claim the same action twice (0.3317ms) # SKIP
+﹣ live: reconnect preserves uncertain outcome instead of redelivering (0.5918ms) # SKIP
+﹣ live: wrong credentials and revocation do not acquire work (0.211ms) # SKIP
+﹣ live: a durable deadline expires queued work without dispatch (0.2756ms) # SKIP
+﹣ live: a replayed request returns the durable effect once and rejects changed arguments (0.1821ms) # SKIP
+﹣ live: a worker update publishes its real native catalog without re-enrollment (0.5684ms) # SKIP
+﹣ live: busy-session heartbeats retain presence and stale sessions cannot revive (0.2525ms) # SKIP
+﹣ live: internal queue checks cannot extend the last device heartbeat (0.3377ms) # SKIP
+✔ hub initialization and fresh tool listing explain explicit multi-computer routing (452.5711ms)
+✔ old capability calls retain native tools and reveal Windows without exposing device credentials (122.9484ms)
+✔ Mac offline remains an error but does not hide independently online Windows (69.8621ms)
+✔ Mac privacy refusal remains a refusal; hub discovery reveals no Mac screen or native tool data (75.4873ms)
+✔ a discovery outage does not turn successful Mac health into a missing-Windows claim (55.2307ms)
+✔ legacy write calls preserve their Mac target and never choose Windows implicitly (43.4071ms)
+✔ existing capability binding refreshes hub metadata without calling a computer or claiming ChatGPT reload (41.4444ms)
+✔ a later refresh sees a new device and changed schemas through the same registered binding (68.0532ms)
+✔ refresh reports per-device catalog failures as partial without leaking backend errors (28.9763ms)
+✔ refresh discovery failure is an error and never claims it refreshed ChatGPT (25.0058ms)
+✔ refresh rejects execution fields and revoked/unknown targets before computer dispatch (120.186ms)
+✔ large refreshes bound catalog reads and support an explicit remaining device (43.7867ms)
+✔ malformed or duplicate catalog entries never produce a successful refresh (71.8757ms)
+✔ binary file reads survive the cloud without being mislabeled as images (37.7228ms)
+✔ legacy and explicitly routed screenshots preserve real MCP image blocks (49.8819ms)
+✔ device dispatch normalizes UTF-8 files and task results using the selected native tool (68.6508ms)
+✔ image-like arbitrary tool data is retained and never silently discarded (0.2753ms)
+✔ lost database responses preserve a read-only receipt path through the actual MCP protocol (22.5087ms)
+✔ an old host search schema receives a same-device recovery route to real native cursor results (234.5046ms)
+✔ legacy search privacy refusal stays a refusal without a recovery hint or other-device dispatch (22.1516ms)
+﹣ actual disposable PostgreSQL preserves polling behavior without empty presence writes (1.9592ms) # SKIP
+✔ public health explicitly reports liveness only and performs no database query (472.1871ms)
+✔ authenticated readiness checks the database without returning device metadata (70.1654ms)
+✔ database outage is unavailable readiness, never healthy or raw exception data (23.3882ms)
+✔ readiness uses existing owner authentication and unauthenticated calls perform zero queries (18.8641ms)
+✔ malformed successful data cannot falsely certify database readiness (20.3191ms)
+✔ persistence readiness makes no device reachability claim, including an empty device set (17.5728ms)
+✔ database transport failures are returned without automatically resubmitting an effect (4.3544ms)
+✔ database error responses do not disclose server details (1.9529ms)
+✔ a native database timeout has a meaningful string code and no automatic retry (0.9763ms)
+✔ network failures are normalized without disclosing messages or encouraging replay (0.7143ms)
+✔ malformed or null database error bodies remain safe and actionable (0.9941ms)
+✔ a defined database refusal stays a refusal rather than an outage (0.7852ms)
+✔ a possibly committed submission retains its receipt identity and is never blindly retried (2.3479ms)
+✔ server queue checks do not repeatedly refresh physical-device presence (2.3702ms)
+✔ a delayed catalog cannot retarget the selected computer or populate its actions (5.3397ms)
+✔ selection changes, offline devices and incomplete catalogs disable dispatch (0.7974ms)
+✔ disconnect and reconnect discard delayed device metadata from the previous browser session (0.9573ms)
+✔ form arguments preserve Unicode, zero, explicit false, nested input and one operation identity (1.4077ms)
+✔ pending restoration contains receipt metadata only, excludes stale, malformed and future records (1.0617ms)
+✔ an absent or unknown receipt never settles an action whose outcome is still uncertain (0.7839ms)
+✔ native and page content is escaped before insertion into the workspace (1.1498ms)
+✔ service worker never intercepts API, mutations, query secrets or other origins (74.1087ms)
+✔ offline fallback serves only the generic shell and never queues an action (3.6779ms)
+✔ one cached release never fetches a different server module into its cohort (7.9993ms)
+✔ every precached asset exists and cache activation preserves unrelated apps (29.5513ms)
+✔ browser session is signed, expires, rejects tampering, duplicates and owner-key rotation (4.7113ms)
+✔ unauthenticated private endpoints never query devices or dispatch work (113.5752ms)
+✔ owner login sets an HttpOnly bounded session without returning the connection key (37.1478ms)
+✔ cross-origin mutations fail before login, dispatch or invitation creation (26.4326ms)
+✔ device listing strips credentials, retains exact identities and never fabricates online status (12.7701ms)
+✔ fresh native schema and explicit device/principal bind a Unicode write (21.6608ms)
+✔ forged principal, actor, malformed native arguments and unavailable tools are never dispatched (27.9582ms)
+✔ offline, revoked and unknown targets never fall back to another computer (13.6681ms)
+✔ missing, malformed or stale native catalogs are unavailable rather than guessed (28.2107ms)
+✔ lost dispatch replies preserve the same request ID and a receipt route without replay (18.5296ms)
+✔ pending commands return pending and native privacy/Stop refusals remain refusals (19.1679ms)
+✔ request sizes and rewrite captures are bounded without performing effects (24.0615ms)
+✔ device setup reuses the existing invitation, expires and keeps its secret in the fragment (9.0202ms)
+✔ connection metadata does not pretend chat refresh, cloud streaming or human authority exists (10.2651ms)
+✔ preview upstream is a fixed HTTPS origin, not a client-selected proxy (3.7846ms)
+✔ existing hub adapters preserve exact device, request, principal and schema without database credentials (10.8662ms)
+✔ lost upstream write replies retain the original receipt identity and are never retried (0.854ms)
+✔ SSE catalogs are parsed structurally; missing/failed metadata cannot become an empty supported catalog (3.0905ms)
+{"event":"connection_error","code":"CONNECTION_NOT_CONFIGURED","route":"/mcp/hub"}
+✔ deployed app API selects the existing-hub adapter with no database credentials; old routes keep their configuration contract (254.2983ms)
+✔ late folder replies cannot replace a new computer or a newer folder request (5.8475ms)
+✔ directory pagination binds its original snapshot, offset and exact root (1.389ms)
+✔ incomplete or unbounded file pages cannot be presented as complete directories (0.6275ms)
+✔ folder navigation preserves Windows drive/UNC roots and Unicode Mac paths (1.145ms)
+✔ form drafts stay in bounded memory and never cross device/tool or survive disconnect (0.6702ms)
+✔ simple file forms keep required inputs visible and preserve optional native controls in Advanced (0.9607ms)
+✔ empty Unicode file previews and partial reads remain honest and are not HTML (0.7369ms)
+✔ unknown effects, native refusals and nonzero command exits cannot look successful (0.7895ms)
+✔ read continuation requires a progressing native cursor and source hash, including long Unicode lines (0.7863ms)
+ℹ tests 98
+ℹ suites 0
+ℹ pass 87
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 11
+ℹ todo 0
+ℹ duration_ms 2387.2013

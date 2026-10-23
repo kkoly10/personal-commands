@@ -49,7 +49,7 @@ async function workerFixture(){
 }
 test('service worker never intercepts API, mutations, query secrets or other origins',async()=>{
  const f=await workerFixture();
- for(const [url,method]of [['https://workspace.invalid/app/api/devices','GET'],['https://workspace.invalid/app/api/call','POST'],['https://workspace.invalid/app/','POST'],['https://workspace.invalid/app/?key=PRIVATE','GET'],['https://other.invalid/app/','GET']]){let intercepted=false;f.handlers.fetch({request:{url,method,mode:'cors'},respondWith:()=>{intercepted=true;}});assert.equal(intercepted,false);}
+ for(const [url,method]of [['https://workspace.invalid/app/api/devices','GET'],['https://workspace.invalid/app/api/call','POST'],['https://workspace.invalid/app/','POST'],['https://workspace.invalid/app/?key=PRIVATE','GET'],['https://other.invalid/app/','GET'],['https://workspace.invalid/media/files-walkthrough.mp4','GET'],['https://workspace.invalid/media/files.jpg','GET']]){let intercepted=false;f.handlers.fetch({request:{url,method,mode:'cors'},respondWith:()=>{intercepted=true;}});assert.equal(intercepted,false);}
  assert.equal(f.puts.length,0);
 });
 test('offline fallback serves only the generic shell and never queues an action',async()=>{

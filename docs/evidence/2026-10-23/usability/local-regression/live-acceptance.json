@@ -1,0 +1,100 @@
+{
+  "at": "2026-10-23T18:53:05.038Z",
+  "origin": "http://127.0.0.1:4319",
+  "source": "c7159e2eabab9c8bbf4f56f936067f0bc71ea57f",
+  "boundaries": [
+    {
+      "name": "browser login -> app API -> existing live hub inventory",
+      "passed": true
+    },
+    {
+      "name": "browser form -> web API -> live Windows worker -> independently read file",
+      "passed": true,
+      "requestId": "647ee919-b525-4565-a812-0328357caca1",
+      "path": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-webapp\\output\\webapp-live\\browser-owned-745222f1-c927-4f20-b693-0f456dd57ef5.txt",
+      "sha256": "4b6730206f1bb414494fcf2332d5ddee9569cb89bf40e11e63ca643d2d76b435"
+    },
+    {
+      "name": "same browser -> selected Mac -> Unicode write -> independent native read",
+      "passed": true,
+      "requestId": "17b1039e-88b9-41f5-b499-fd16740769bd",
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-WebApp-Acceptance-20261023/browser-owned-745222f1-c927-4f20-b693-0f456dd57ef5.txt",
+      "sha256": "4b6730206f1bb414494fcf2332d5ddee9569cb89bf40e11e63ca643d2d76b435"
+    },
+    {
+      "name": "390 x 844 responsive layout without horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "actual Chromium offline reload serves generic shell without private results or queued actions",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "06-desktop-overview.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "f6ee1a1c407ee4f41cf7e050f0ddda4061d6ddfdbf189fb62288c0115d7d0e3e"
+    },
+    {
+      "file": "07-windows-action.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "58bf75efbada0b9ca0c4d462511fbe828de0b40393ca2d579240549763e3547d"
+    },
+    {
+      "file": "08-mac-action.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "f04169a3aa1fa0b31016eb6e2e8e7dfed43f9af09d16b1ee9969dc50babd0453"
+    },
+    {
+      "file": "09-mobile-overview.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "32ba1f306261c90c2c9d9478782773d8ca2968f75931cb7076ad42847bb54f24"
+    },
+    {
+      "file": "10-offline-shell.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "f2e868e3e69dbdfc77303bd5fb65d7ddade761120d69581f87a48aeaa4f7f6c1"
+    },
+    {
+      "file": "11-dark-overview.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "fc08f8b49da9e1ad8d8679eafa30528887180cc43690e4bf48aca771b963afa9"
+    },
+    {
+      "file": "12-connections.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "66cf84dfbacf5a1b536dc245d6a5032305a18e0ea05e7a7f5996388f1d7c7f86"
+    }
+  ],
+  "limitations": [
+    "Headless Chromium responsive test, not physical iPhone/cellular qualification.",
+    "Existing hub execution identity; no human-actor override or live desktop stream."
+  ],
+  "cleanup": {
+    "ownedBrowserClosed": true,
+    "testProfileRemoved": true
+  },
+  "cache": {
+    "controlled": true,
+    "assetCount": 49,
+    "privateResponsesCached": false
+  },
+  "reconnect": {
+    "nativeActionPostsBefore": 4,
+    "nativeActionPostsAfter": 4,
+    "ownedFileModifiedAgain": false
+  },
+  "failure": {
+    "code": "ERR_ASSERTION",
+    "message": "The expression evaluated to a falsy value:\n\n  assert((await read()).text.includes('Create a setup link'))\n",
+    "browserCommand": null
+  }
+}

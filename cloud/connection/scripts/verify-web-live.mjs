@@ -30,7 +30,8 @@ const manager=new BrowserSessions({stateDir:runtime,headless:true});
 const owner={ownerClientId:'owned-web-acceptance',actorKind:'ai'};
 const origin=process.env.PC_WEB_TEST_ORIGIN??'http://127.0.0.1:4319';
 if(!['http://127.0.0.1:4319','https://'+new URL(origin).hostname].includes(origin))throw Error('Use the owned loopback preview or an explicit HTTPS preview origin.');
-const evidence=path.join(root,'docs/evidence/2026-10-23/webapp',origin.startsWith('https:')?'vercel-preview':'');
+const evidence=process.env.PC_WEB_TEST_EVIDENCE?path.resolve(root,process.env.PC_WEB_TEST_EVIDENCE):path.join(root,'docs/evidence/2026-10-23/webapp',origin.startsWith('https:')?'vercel-preview':'');
+if(!evidence.startsWith(path.join(root,'docs/evidence')+path.sep))throw Error('Live evidence must stay inside this repository evidence directory.');
 const vault=JSON.parse(await windowsHelper('secret',await fs.readFile(path.join(os.homedir(),'.personal-commands-device/cloud-service.dpapi'),'utf8'),['-Action','unprotect']));
 let key=vault.owner;
 if(typeof key!=='string'||key.length<24)throw Error('Existing owner connection is unavailable.');
@@ -96,7 +97,7 @@ try{
  await act({kind:'resize',width:1440,height:1000});
  await control('button','Switch color theme');assert.equal(await manager.evaluate(session,'document.documentElement.dataset.theme'),'dark');await screenshot('11-dark-overview.jpg');await control('button','Switch color theme');
  await navigate('#connections');assert((await read()).text.includes('/mcp/hub'));await screenshot('12-connections.jpg');
- await navigate('#overview');await control('button','Add computer');assert((await read()).text.includes('Create a setup link'));await screenshot('13-add-computer.jpg');await control('button','Close');
+ await navigate('#overview');await control('button','Add computer');assert((await read()).text.includes('Create setup link'));await screenshot('13-add-computer.jpg');await control('button','Close');
  const manifest=await session.send('Page.getAppManifest');assert(manifest.url.endsWith('/app/manifest.webmanifest'));assert.equal(manifest.errors.filter(x=>x.critical).length,0);report.manifest={criticalErrors:0};
  await control('button','Disconnect this browser');await until(v=>v.text.includes('Connect your workspace'),'sign out');report.boundaries.push({name:'browser disconnect clears private UI and native controls',passed:true});
  report.cleanup.sessionDisconnected=true;

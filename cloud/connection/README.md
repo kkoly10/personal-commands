@@ -27,3 +27,11 @@ The accepted preview uses the existing Vercel project and two Secret environment
 Redeploy after saving settings. This selects the fixed-hub adapter for `/app/api/` without copying database credentials into the preview. Existing direct-store MCP/worker routes retain their original configuration requirements. A deployment marked READY establishes build readiness; verify real browser/API/device effects separately.
 
 Owner browser login uses the existing connection key. Customer signup and a separate human execution identity are later milestones. The full endpoint map, reference comparison, reconciliation decisions and scoped acceptance are in [the web app report](../../docs/STANDALONE-WEBAPP-2026-10-23.md). Its hosted evidence records actual Mac/Windows effects, offline recovery and reconnect without command replay. Physical iPhone, cloud browser and live desktop streaming remain open.
+
+## Guided tasks and product media
+
+`/app/#get-started` connects an existing owner workspace, verifies the selected online device/catalog and offers the first file task. `/app/#files` uses real native folder entries and source-bound reads. Common forms retain drafts only in memory for the same device/tool; optional fields and raw output are in Advanced/Technical details. Logout clears private previews, drafts and setup-dialog material.
+
+`node cloud/connection/scripts/verify-web-journey.mjs --live` checks the owned Mac/Windows sample journey. Its explicit `--record` option exports reviewed app captures; it expects the dedicated sample-file fixtures described in the evidence. `verify-web-public.mjs` tests the public entry, images, actual MP4 decode/seek, captions and range delivery. Evidence destinations can be set with `PC_WEB_TEST_EVIDENCE` inside `docs/evidence/`; HTTPS preview origins use `PC_WEB_TEST_ORIGIN`.
+
+The checked-in Mac encoder uses Chrome MediaRecorder with an exact owned input-part count and reviewed frame hashes. Public MP4/JPEG/VTT assets live under `public/media/`, outside the offline worker cache. See their provenance note and [the usability report](../../docs/WEBAPP-USABILITY-2026-10-23.md). Public customer signup and a fresh Mac installer remain unfinished and are stated in the guide.
