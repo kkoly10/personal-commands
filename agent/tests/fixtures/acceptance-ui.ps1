@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$EffectPath,[ValidateSet('plain','credential')][string]$Mode='plain')
+param([Parameter(Mandatory=$true)][string]$EffectPath,[ValidateSet('plain','credential','unlabelled_password')][string]$Mode='plain')
 $ErrorActionPreference='Stop'
 # Use Microsoft's installed WinForms assemblies. This fixture does not compile
 # or load unsigned native code, alter App Control, or replace a product binary.
@@ -9,8 +9,10 @@ $form=New-Object Windows.Forms.Form
 $form.Text='Personal Commands Acceptance Fixture';$form.Width=520;$form.Height=320
 $recipientField=New-Object Windows.Forms.TextBox
 $recipientField.AccessibleName='Acceptance text';$recipientField.Name='fixtureText';$recipientField.Left=30;$recipientField.Top=35;$recipientField.Width=400
+if($Mode -eq 'unlabelled_password'){$recipientField.Text='owned public value'}
 $password=New-Object Windows.Forms.TextBox
-$password.AccessibleName='Protected fixture';$password.UseSystemPasswordChar=$true;$password.Text='fixture-secret-never-return';$password.Left=30;$password.Top=200
+if($Mode -ne 'unlabelled_password'){$password.AccessibleName='Protected fixture'}
+$password.UseSystemPasswordChar=$true;$password.Text='fixture-secret-never-return';$password.Left=30;$password.Top=200
 $button=New-Object Windows.Forms.Button
 $button.AccessibleName='Record fixture';$button.Text='Record fixture';$button.Left=30;$button.Top=90;$button.Width=180
 $button.Add_Click({
