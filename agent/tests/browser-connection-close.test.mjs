@@ -4,7 +4,27 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
-import {launchChromium} from '../src/browser/chromium.mjs';
+import {launchChromium,settleOwnedBrowserChild} from '../src/browser/chromium.mjs';
+import {spawn} from 'node:child_process';
+
+test('owned browser-child cleanup observes actual exit and escalates an ignored graceful stop',{skip:process.platform==='win32',timeout:10000},async t=>{
+ const child=spawn(process.execPath,['-e',"process.on('SIGTERM',()=>{});process.stdout.write('ready');setInterval(()=>{},1000)"],{stdio:['ignore','pipe','ignore']});
+ t.after(()=>{if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');});
+ await new Promise((resolve,reject)=>{child.once('error',reject);child.stdout.once('data',resolve);});
+ await settleOwnedBrowserChild(child,{graceMs:100,forceMs:2000});assert.equal(child.signalCode,'SIGKILL');assert.throws(()=>process.kill(child.pid,0),{code:'ESRCH'});
+});
+test('owned browser-child cleanup accepts graceful exit without unnecessary force',{timeout:10000},async t=>{
+ const child=spawn(process.execPath,['-e',"process.on('SIGTERM',()=>process.exit(0));process.stdout.write('ready');setInterval(()=>{},1000)"],{stdio:['ignore','pipe','ignore']});
+ t.after(()=>{if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');});
+ await new Promise((resolve,reject)=>{child.once('error',reject);child.stdout.once('data',resolve);});const signals=[],kill=child.kill.bind(child);child.kill=signal=>{signals.push(signal);return kill(signal);};
+ await settleOwnedBrowserChild(child);assert.equal(signals.length,1);assert.equal(signals[0],'SIGTERM');assert(child.exitCode!==null||child.signalCode!==null);
+});
+test('owned cleanup never claims exit when both signals lack an observed process outcome',async()=>{
+ const signals=[];await assert.rejects(settleOwnedBrowserChild({exitCode:null,signalCode:null,kill:s=>{signals.push(s);return false;}},{graceMs:0,forceMs:0}),{code:'BROWSER_CLEANUP_UNCONFIRMED'});assert.deepEqual(signals,['SIGTERM','SIGKILL']);
+});
+test('owned cleanup never signals a child whose exit was already observed',async()=>{
+ await settleOwnedBrowserChild({exitCode:0,signalCode:null,kill:()=>assert.fail('already exited child must not receive a signal')});
+});
 
 test('lost CDP connection still cleans up the exact browser child owned by this launcher',{timeout:20000},async t=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-close-transport-'));let browser;

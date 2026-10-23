@@ -41,6 +41,20 @@ function endpointFromRecord(record){
   return endpoint.href;
 }
 
+// Only a live ChildProcess held by this launcher may enter signal escalation.
+// Adopted/persisted PIDs continue to use verified CDP and never reach this path.
+export async function settleOwnedBrowserChild(child,{graceMs=1000,forceMs=3000}={}){
+  const gone=()=>child.exitCode!==null||child.signalCode!==null;
+  if(gone())return;
+  child.kill('SIGTERM');
+  for(let elapsed=0;elapsed<graceMs&&!gone();elapsed+=25)await delay(25);
+  if(!gone()){
+    child.kill('SIGKILL');
+    for(let elapsed=0;elapsed<forceMs&&!gone();elapsed+=25)await delay(25);
+  }
+  if(!gone())throw browserError('BROWSER_CLEANUP_UNCONFIRMED');
+}
+
 export async function launchChromium({directory,executable,headless=false,width=1200,height=800,resume=false}){
   await fs.mkdir(directory,{recursive:true,mode:0o700});
   const authority=new DeviceAuthority({stateDir:directory});await authority.acquire();
@@ -89,7 +103,7 @@ export async function launchChromium({directory,executable,headless=false,width=
         for(let i=0;i<50&&!gone();i++)await delay(50);
         // The live ChildProcess is ours even when CDP has gone away. Previously
         // this fallback was unreachable after a disconnected socket.
-        if(child&&!gone()){child.kill();for(let i=0;i<20&&!gone();i++)await delay(50);}
+        if(child&&!gone())await settleOwnedBrowserChild(child);
       }
       if(!gone())throw browserError('BROWSER_CLEANUP_UNCONFIRMED');
       connection.close();
