@@ -7,6 +7,7 @@ import {AgentError} from '../errors.mjs';
 import {windowsBrowserProviders} from './windows-browser.mjs';
 import {windowsExtendedProviders} from './windows-extended.mjs';
 import {nativeBundleMetadata} from './windows-native-bundle.mjs';
+import {captureImageResult} from '../tools/screen-preview.mjs';
 
 export async function windowsHelper(name,input,args=[]){
   if(process.platform!=='win32')throw new AgentError('Windows required.','WINDOWS_REQUIRED');
@@ -39,9 +40,12 @@ export function windowsProviders(config){
     const target=await assertAllowedPath(args.path,config,{mustExist:false});
     await fs.mkdir(path.dirname(target),{recursive:true});
     const size=JSON.parse(await windowsHelper('capture',JSON.stringify({path:target})));
-    const st=await fs.stat(target);const result={path:target,bytes:st.size,mimeType:'image/png',...size};
-    if(args.returnBase64){if(st.size>config.maxReadBytes)throw new AgentError('Screenshot too large.','FILE_TOO_LARGE');result.data=(await fs.readFile(target)).toString('base64');}
-    return result;
+    const result=await captureImageResult(target,{returnBase64:args.returnBase64,maxReadBytes:config.maxReadBytes,
+      renderPreview:async({source,destination,maximumDimension})=>JSON.parse(await windowsHelper('capture',JSON.stringify({action:'preview',source,path:destination,maximumDimension}))),
+      previewMetadata:g=>({coordinateSpace:'preview_pixels_not_physical_screen_pixels',displayGeometryTool:'ui.snapshot',previewWidth:g.width,previewHeight:g.height,
+        originalWidth:size.width,originalHeight:size.height,desktopOrigin:{x:size.x??0,y:size.y??0},previewToDesktop:{scaleX:size.width/g.width,scaleY:size.height/g.height},
+        coordinateInstruction:'Convert preview pixels using scaleX/scaleY and desktopOrigin; bind the exact app/window before any input. The PNG at path retains original pixels.'})});
+    return {...size,...result};
   }}];
 }
 
