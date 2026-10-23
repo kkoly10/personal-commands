@@ -1,4 +1,4 @@
-param([string]$InstallRoot)
+param([string]$InstallRoot,[ValidateSet('DesktopAgent','ProcessHost','UtilityAgent')][string[]]$NativeComponents=@())
 $ErrorActionPreference='Stop'
 $pcInstallMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
 $pcMutexOwned=$false
@@ -27,15 +27,13 @@ if(Test-Path -LiteralPath $pcCandidate){throw 'The candidate release folder alre
 if((Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot 'package-lock.json')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $pcSourceRoot 'package-lock.json')).Hash){throw 'Runtime dependencies changed. A runtime-only update cannot reuse the installed dependencies.'}
 $pcNativeHashes=@{}
 foreach($pcName in @('DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe')){if(Test-Path -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName))){$pcNativeHashes[$pcName]=(Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash}}
-$pcNativeComponents=@()
-foreach($pcComponent in @('DesktopAgent','ProcessHost','UtilityAgent')){
- $pcPart='native\windows\'+$pcComponent+'.cs'
- if(-not (Test-Path -LiteralPath (Join-Path $pcPreviousRoot $pcPart)) -or (Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot $pcPart)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $pcSourceRoot $pcPart)).Hash){$pcNativeComponents+=$pcComponent}
-}
+$pcNativeComponents=@($NativeComponents | Select-Object -Unique)
 $pcRebuildNative=$pcNativeComponents.Count -gt 0
 New-Item -ItemType Directory -Path $pcCandidate -Force | Out-Null
-foreach($pcPart in @('bin','node_modules')){Copy-Item -LiteralPath (Join-Path $pcPreviousRoot $pcPart) -Destination $pcCandidate -Recurse}
-foreach($pcPart in @('native','src','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot $pcPart) -Destination $pcCandidate -Recurse -Force}
+foreach($pcPart in @('native','bin','node_modules')){Copy-Item -LiteralPath (Join-Path $pcPreviousRoot $pcPart) -Destination $pcCandidate -Recurse}
+foreach($pcPart in @('src','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot $pcPart) -Destination $pcCandidate -Recurse -Force}
+foreach($pcPart in @('launch-device.ps1','device-lifecycle.ps1','system.ps1')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcPart)) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
+foreach($pcComponent in $pcNativeComponents){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcComponent+'.cs')) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
 if($pcRebuildNative){
  & (Join-Path $pcCandidate 'scripts\build-windows-native.ps1') -Components $pcNativeComponents
 }
@@ -95,5 +93,5 @@ $pcShortcut.TargetPath="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershe
 $pcShortcut.Arguments='-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+(Join-Path $pcCandidate 'scripts\device-control.ps1')+'"'
 $pcShortcut.WorkingDirectory=$pcCandidate
 $pcShortcut.Save()
-@{ok=$true;sourceCommit=$pcCommit;installRoot=$pcCandidate;nativePreserved=(-not $pcRebuildNative);nativeRebuilt=$pcRebuildNative;extendedNativeQualified=($pcExtended -or $pcRebuildNative);connection=$pcStatus.status} | ConvertTo-Json -Compress
+@{ok=$true;sourceCommit=$pcCommit;installRoot=$pcCandidate;nativePreserved=(-not $pcRebuildNative);nativeRebuilt=$pcRebuildNative;rebuiltComponents=$pcNativeComponents;extendedNativeQualified=($pcExtended -or $pcRebuildNative);connection=$pcStatus.status} | ConvertTo-Json -Compress
 } finally {if($pcMutexOwned){$pcInstallMutex.ReleaseMutex()};$pcInstallMutex.Dispose()}
