@@ -97,8 +97,16 @@ export async function launchChromium({directory,executable,headless=false,width=
           connection=restored;
         }
         if(!connection.disconnected){
-          await verifyConnection(connection,profile,pid);
-          await connection.send('Browser.close').catch(()=>{});connection.close();
+          try{
+            await verifyConnection(connection,profile,pid);
+            await connection.send('Browser.close').catch(()=>{});
+          }catch(error){
+            // CDP may disappear between the initial check and readback. Only
+            // our live child has an independent safe cleanup path. Identity
+            // contradictions and every adopted-process error still propagate.
+            if(!child||!['BROWSER_CONNECTION_UNAVAILABLE','BROWSER_CONNECTION_LOST','BROWSER_CONNECTION_TIMEOUT','BROWSER_COMMAND_OUTCOME_UNCERTAIN'].includes(error.code))throw error;
+          }
+          connection.close();
         }
         for(let i=0;i<50&&!gone();i++)await delay(50);
         // The live ChildProcess is ours even when CDP has gone away. Previously

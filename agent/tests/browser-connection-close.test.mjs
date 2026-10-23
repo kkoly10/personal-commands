@@ -42,6 +42,20 @@ test('lost CDP connection still cleans up the exact browser child owned by this 
  await assert.rejects(fs.stat(path.join(dir,'process.json')),{code:'ENOENT'});
  assert.throws(()=>process.kill(browser.pid,0),{code:'ESRCH'});
 });
+test('real CDP loss during close verification still settles only the original owned child',{timeout:20000},async t=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-close-mid-read-'));let browser;
+ t.after(async()=>{await browser?.close();await fs.rm(dir,{recursive:true,force:true});});
+ browser=await launchChromium({directory:dir,headless:true});const send=browser.connection.send.bind(browser.connection);
+ browser.connection.send=async(method,...rest)=>{if(method==='Browser.getBrowserCommandLine')browser.connection.close();return send(method,...rest);};
+ await browser.close();assert.throws(()=>process.kill(browser.pid,0),{code:'ESRCH'});await assert.rejects(fs.stat(path.join(dir,'process.json')),{code:'ENOENT'});
+});
+test('owned-child cleanup does not suppress a contradictory browser identity',{timeout:20000},async t=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-close-identity-'));let browser,send;
+ t.after(async()=>{if(browser){browser.connection.send=send;await browser.close();}await fs.rm(dir,{recursive:true,force:true});});
+ browser=await launchChromium({directory:dir,headless:true});send=browser.connection.send.bind(browser.connection);
+ browser.connection.send=async(method,...rest)=>method==='Browser.getBrowserCommandLine'?{arguments:['--user-data-dir=unrelated']}:send(method,...rest);
+ await assert.rejects(browser.close(),{code:'BROWSER_PROCESS_REPLACED'});assert.doesNotThrow(()=>process.kill(browser.pid,0));
+});
 
 test('an adopted browser with lost CDP is reverified and closed without signaling a persisted PID',{timeout:20000},async t=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-close-adopted-'));let original,adopted;
