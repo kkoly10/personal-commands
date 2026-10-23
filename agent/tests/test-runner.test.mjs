@@ -5,6 +5,9 @@ test('Windows complete suite preserves isolation and serializes the physical for
  const files=['tests/a.test.mjs','tests/b.test.mjs'],v=testArguments('win32',files);
  assert.deepEqual(v,['--import','./tests/isolate-state-env.mjs','--test','--test-concurrency=1',...files]);
 });
-test('other platforms retain parallel isolated test files',()=>{
- assert.deepEqual(testArguments('darwin',['tests/a.test.mjs']),['--import','./tests/isolate-state-env.mjs','--test','tests/a.test.mjs']);
+test('Mac and Linux complete suites retain every file within the managed process-tree budget',()=>{
+ for(const platform of ['darwin','linux']){
+  const files=['tests/a.test.mjs','tests/b.test.mjs'];
+  assert.deepEqual(testArguments(platform,files),['--import','./tests/isolate-state-env.mjs','--test','--test-concurrency=1',...files]);
+ }
 });

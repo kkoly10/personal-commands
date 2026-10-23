@@ -47,7 +47,11 @@ def frozen_layout(raw):
                 filters=[]
                 for page in p.pageFields or []:
                     items=p.pivotFields[page.fld].items or []
-                    chosen=[items[page.item]] if page.item is not None and 0<=page.item<len(items) else [i for i in items if not i.h] if page.item is None else None
+                    # Excel appends a non-member default/subtotal item to the
+                    # page field. It has no shared-item index and is not a
+                    # selected source value. Calc commonly omits it.
+                    require(all(i.x is not None or i.t in ('default','grand') for i in items),'XLSX_PIVOT_FILTER_BINDING')
+                    chosen=[items[page.item]] if page.item is not None and 0<=page.item<len(items) else [i for i in items if not i.h and i.x is not None] if page.item is None else None
                     require(chosen is not None and all(i.x is not None and 0<=i.x<len(shared[page.fld]) for i in chosen),'XLSX_PIVOT_FILTER_BINDING')
                     include=[shared[page.fld][i.x] for i in chosen];require(bool(include),'XLSX_PIVOT_FILTER_BINDING')
                     filters.append({'field':headers[page.fld],'include':include})
