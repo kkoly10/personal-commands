@@ -27,18 +27,19 @@ if(Test-Path -LiteralPath $pcCandidate){throw 'The candidate release folder alre
 if((Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot 'package-lock.json')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $pcSourceRoot 'package-lock.json')).Hash){throw 'Runtime dependencies changed. A runtime-only update cannot reuse the installed dependencies.'}
 $pcNativeHashes=@{}
 foreach($pcName in @('DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe')){if(Test-Path -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName))){$pcNativeHashes[$pcName]=(Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash}}
-$pcRebuildNative=$false
-foreach($pcPart in @('native\windows\DesktopAgent.cs','native\windows\ProcessHost.cs','native\windows\UtilityAgent.cs','scripts\build-windows-native.ps1')){
- if(-not (Test-Path -LiteralPath (Join-Path $pcPreviousRoot $pcPart)) -or (Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot $pcPart)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $pcSourceRoot $pcPart)).Hash){$pcRebuildNative=$true}
+$pcNativeComponents=@()
+foreach($pcComponent in @('DesktopAgent','ProcessHost','UtilityAgent')){
+ $pcPart='native\windows\'+$pcComponent+'.cs'
+ if(-not (Test-Path -LiteralPath (Join-Path $pcPreviousRoot $pcPart)) -or (Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot $pcPart)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $pcSourceRoot $pcPart)).Hash){$pcNativeComponents+=$pcComponent}
 }
+$pcRebuildNative=$pcNativeComponents.Count -gt 0
 New-Item -ItemType Directory -Path $pcCandidate -Force | Out-Null
 foreach($pcPart in @('bin','node_modules')){Copy-Item -LiteralPath (Join-Path $pcPreviousRoot $pcPart) -Destination $pcCandidate -Recurse}
 foreach($pcPart in @('native','src','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot $pcPart) -Destination $pcCandidate -Recurse -Force}
 if($pcRebuildNative){
- & (Join-Path $pcCandidate 'scripts\build-windows-native.ps1')
-}else{
- foreach($pcName in $pcNativeHashes.Keys){if((Get-FileHash -LiteralPath (Join-Path $pcCandidate ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash -ne $pcNativeHashes[$pcName]){throw 'The existing native executor changed while staging.'}}
+ & (Join-Path $pcCandidate 'scripts\build-windows-native.ps1') -Components $pcNativeComponents
 }
+foreach($pcName in $pcNativeHashes.Keys){if($pcNativeComponents -notcontains [IO.Path]::GetFileNameWithoutExtension($pcName) -and (Get-FileHash -LiteralPath (Join-Path $pcCandidate ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash -ne $pcNativeHashes[$pcName]){throw 'An unchanged native executor changed while staging.'}}
 $pcExtended=Test-Path -LiteralPath (Join-Path $pcPreviousRoot 'bin\windows\NATIVE-FEATURES.json')
 $pcPreflightArgs=if($pcRebuildNative){@('--record-manifest')}elseif($pcExtended){@()}else{@('--legacy')}
 & $pcNode (Join-Path $pcCandidate 'scripts\preflight-windows-native.mjs') @pcPreflightArgs
