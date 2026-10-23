@@ -1117,7 +1117,8 @@
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
         "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
-        "docs/CAPABILITY-GAPS-2026-10-22.md"
+        "docs/CAPABILITY-GAPS-2026-10-22.md",
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1201,6 +1202,11 @@
           "fail": 0,
           "skip": 0
         }
+      },
+      "latestChatScopeRepair": {
+        "scope": "SCOPE-034",
+        "status": "SOURCE_CORRECTION_VALIDATION_IN_PROGRESS",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
       }
     },
     {
@@ -1603,7 +1609,8 @@
         "docs/evidence/2026-10-17/qa03-owned-chrome-crash-restore-b1.json",
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
-        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json"
+        "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1737,6 +1744,11 @@
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
         "cloudWorkerPackagePrepared": true
+      },
+      "latestChatScopeRepair": {
+        "scope": "SCOPE-034",
+        "status": "SOURCE_CORRECTION_VALIDATION_IN_PROGRESS",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
       }
     },
     {
@@ -3008,7 +3020,9 @@
       "acceptance": "Implement only personally useful integrations; connected ChatGPT apps do not prove native Personal Commands feature availability. Preserve user preferences and avoid feature-count expansion.",
       "releaseState": "OPEN",
       "newIntegratedDeployment": "NOT_INSTALLED",
-      "evidence": [],
+      "evidence": [
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
+      ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
         "C1",
@@ -3022,6 +3036,11 @@
         "status": "SOURCE_REGRESSIONS_PASSED_MAC_ACCEPTANCE_PENDING",
         "report": "docs/MAC-DOCUMENT-RUNTIME-REPAIR-2026-10-22.md",
         "evidence": "docs/evidence/2026-10-22/runtime-repair-source.json"
+      },
+      "latestChatScopeRepair": {
+        "scope": "SCOPE-034",
+        "status": "SOURCE_CORRECTION_VALIDATION_IN_PROGRESS",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
       }
     },
     {
@@ -3096,7 +3115,8 @@
         "docs/evidence/2026-10-16/operational-postinstall-verified.json",
         "docs/evidence/2026-10-16/operational-refresh-live-verification.json",
         "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
-        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md"
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -3157,6 +3177,11 @@
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
         "cloudWorkerPackagePrepared": true
+      },
+      "latestChatScopeRepair": {
+        "scope": "SCOPE-034",
+        "status": "SOURCE_CORRECTION_VALIDATION_IN_PROGRESS",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
       }
     },
     {
@@ -3462,7 +3487,8 @@
         "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
         "docs/evidence/2026-10-17/g2-chatgpt-recovery-followup.json",
         "docs/DESKTOP-CONTROL-ROOT-CAUSE-2026-10-19.md",
-        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md"
+        "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
+        "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -3604,6 +3630,11 @@
         "paidResourcesProvisioned": false,
         "permissionsChanged": false,
         "cloudWorkerPackagePrepared": true
+      },
+      "latestChatScopeRepair": {
+        "scope": "SCOPE-034",
+        "status": "SOURCE_CORRECTION_VALIDATION_IN_PROGRESS",
+        "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
       }
     },
     {
@@ -4506,5 +4537,11 @@
     "paidResourcesProvisioned": false,
     "permissionsChanged": false,
     "cloudWorkerPackagePrepared": true
+  },
+  "chatScopeRepair20261022": {
+    "scope": "SCOPE-034",
+    "status": "SOURCE_QUALIFIED_INSTALLED_ACCEPTANCE_PENDING",
+    "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
+    "sourceEvidence": "docs/evidence/2026-10-22/chat-scope-repair/source-results.json"
   }
 }

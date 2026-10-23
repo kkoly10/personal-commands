@@ -1,6 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';import http from 'node:http';
 import {connectionMcpHandler} from '../src/mcp.mjs';
 import {content} from '../src/mcp.mjs';
+import fs from 'node:fs/promises';import path from 'node:path';
+import {tempConfig} from '../../../agent/tests/helpers.mjs';
+import {SearchManager,searchProperties} from '../../../agent/src/search-manager.mjs';
 const mac='11111111-1111-4111-8111-111111111111',win='22222222-2222-4222-8222-222222222222';
 async function fixture(t,changes={}){
  const calls=[],rows=[{id:mac,label:'Mac',platform:'darwin',status:'online',capabilities:['system.health']},{id:win,label:'Windows',platform:'win32',status:'online',capabilities:['system.info'],token:'MUST_NOT_RETURN'},{id:'33333333-3333-4333-8333-333333333333',label:'Retired',status:'revoked'}];
@@ -66,4 +69,19 @@ test('lost database responses preserve a read-only receipt path through the actu
  const f=await fixture(t,{call:async()=>{throw Object.assign(Error('PRIVATE_DATABASE_DETAIL'),{code:'CONNECTION_DATABASE_TIMEOUT',requestId,deviceId:win,effectOutcome:'unknown'});}});
  const {wire,value}=await f.call('devices.call',{deviceId:win,tool:'filesystem.write',args:{path:'synthetic-owned-file',content:'fixture'},requestId});
  assert.equal(wire.isError,true);assert.equal(value.requestId,requestId);assert.equal(value.effectOutcome,'unknown');assert.deepEqual(value.reconciliation,{tool:'devices.receipt',arguments:{deviceId:win,requestId}});assert(!JSON.stringify(value).includes('PRIVATE_DATABASE_DETAIL'));
+});
+test('an old host search schema receives a same-device recovery route to real native cursor results',async t=>{
+ const c=await tempConfig(),search=new SearchManager(c),calls=[];t.after(async()=>{await search.close();await fs.rm(c.__root,{recursive:true,force:true});});await fs.writeFile(path.join(c.__root,'a.txt'),'INV-101\nINV-202\nINV-101\n');
+ const tools=[{name:'filesystem.search_start',description:'Current regex and context search',inputSchema:{type:'object',properties:searchProperties,required:['path','pattern']}}];
+ const f=await fixture(t,{describe:async id=>{assert.equal(id,mac);return tools;},call:async a=>{assert.equal(a.deviceId,mac);calls.push(a);if(a.tool==='filesystem.search')return search.search(a.args,{ownerClientId:a.principal});if(a.tool==='filesystem.search_start')return search.start(a.args,{ownerClientId:a.principal});if(a.tool==='filesystem.search_read')return search.read(a.args,{ownerClientId:a.principal});throw Error('UNEXPECTED_TOOL');}});
+ const old={path:c.__root,pattern:'INV-(101|202)',mode:'content',extensions:['.txt'],caseSensitive:true},legacy=(await f.call('filesystem.search',old)).value;
+ assert.equal(legacy.regex,false);assert.equal(legacy.resultCount,0);assert.deepEqual(calls[0].args,old);assert.deepEqual(legacy.discovery.capabilities,{tool:'devices.capabilities',arguments:{deviceId:mac}});
+ const current=(await f.call('devices.capabilities',legacy.discovery.capabilities.arguments)).value;assert.equal(current.catalogSource,'DEVICE_ANNOUNCEMENT');assert.equal(current.tools[0].inputSchema.properties.regex.type,'boolean');assert.match(current.catalogSha256,/^[a-f0-9]{64}$/);
+ const started=(await f.call('devices.call',{deviceId:mac,tool:'filesystem.search_start',args:{...old,regex:true,contextLines:1}})).value;await search.get(started.searchId,{ownerClientId:calls.at(-1).principal}).done;
+ const first=(await f.call('devices.call',{deviceId:mac,tool:'filesystem.search_read',args:{searchId:started.searchId,limit:2,offset:0}})).value;
+ const second=(await f.call('devices.call',{deviceId:mac,tool:'filesystem.search_read',args:{searchId:started.searchId,limit:2,offset:first.nextOffset}})).value;
+ assert.equal(first.results.length,2);assert.equal(second.results.length,1);assert.equal(second.moreAvailable,false);assert.equal(second.workerStopped,true);assert.ok(calls.every(a=>a.deviceId===mac));
+});
+test('legacy search privacy refusal stays a refusal without a recovery hint or other-device dispatch',async t=>{
+ const f=await fixture(t,{call:async()=>({error:{code:'PRIVATE_HUMAN_ACTIVE'}})}),r=await f.call('filesystem.search',{path:'/owned',pattern:'a'});assert.equal(r.wire.isError,true);assert.equal(r.value.error.code,'PRIVATE_HUMAN_ACTIVE');assert.equal(r.value.discovery,undefined);
 });

@@ -5,11 +5,11 @@ import {createHash} from 'node:crypto';
 import {connectionFailure} from './errors.mjs';
 import catalog from '../tool-catalog.json' with {type:'json'};
 
-const deviceInstructions='Personal Commands is a multi-computer cloud hub. Discover with devices.list; inspect devices.capabilities; execute devices.call with an explicit deviceId. Original tools target the Mac. To refresh hub status and capability metadata, call agent.capabilities with {refreshConnections:true}; this read-only action does not reload ChatGPT tool definitions. Missing devices.* bindings require ChatGPT connection Refresh. Never infer that a missing binding means Windows is disconnected.';
+const deviceInstructions='Personal Commands is a multi-computer cloud hub. Discover with devices.list; inspect devices.capabilities; execute devices.call with an explicit deviceId. Original tools target the Mac. If a requested feature or argument is missing from a directly bound schema, inspect the current device catalog and call its native tool via devices.call; do not abandon the supported narrow route or ask the owner to teach tool names. To refresh hub status and capability metadata, call agent.capabilities with {refreshConnections:true}; this read-only action does not reload ChatGPT tool definitions. Missing devices.* bindings require ChatGPT connection Refresh. Never infer that a missing binding means Windows is disconnected.';
 async function connectionDiscovery(store,defaultDeviceId){
  try{
   const devices=(await store.list()).filter(d=>d.status!=='revoked').map(d=>({deviceId:d.id,label:d.label,platform:d.platform,status:d.status,lastSeen:d.lastSeen,advertisedToolCount:d.capabilities?.length??0}));
-  return {hub:'cloud',discovery:'available',devices,originalToolsDeviceId:defaultDeviceId,routingTool:'devices.call',refreshRequiredIfMissing:['devices.list','devices.capabilities','devices.call'],refreshAction:{tool:'agent.capabilities',arguments:{refreshConnections:true},scope:'hub_device_metadata',refreshesChatGptToolCatalog:false},instruction:deviceInstructions};
+  return {hub:'cloud',discovery:'available',devices,originalToolsDeviceId:defaultDeviceId,routingTool:'devices.call',connectionCatalogSha256:createHash('sha256').update(JSON.stringify(catalog)).digest('hex'),hostToolDefinitions:'HOST_OWNED_METADATA_REFRESH_NOT_DEVICE_RESTART',refreshRequiredIfMissing:['devices.list','devices.capabilities','devices.call'],refreshAction:{tool:'agent.capabilities',arguments:{refreshConnections:true},scope:'hub_device_metadata',refreshesChatGptToolCatalog:false},instruction:deviceInstructions};
  }catch(error){return {hub:'cloud',discovery:'unavailable',reasonCode:typeof error?.code==='string'&&/^CONNECTION_[A-Z_]+$/.test(error.code)?error.code:'CONNECTION_DISCOVERY_UNAVAILABLE',originalToolsDeviceId:defaultDeviceId,instruction:'Device discovery is temporarily unavailable. This does not establish that either computer is disconnected. Original Mac tools still target the Mac.'};}
 }
 
@@ -65,7 +65,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
    if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash)throw Object.assign(Error(),{code:'CONNECTION_PUBLIC_URL_INVALID'});
    return {...device,nativeMcpUrl:url.origin+'/mcp/device/'+a.deviceId,specialization:'Optionally append ?tools=filesystem.read,filesystem.write with exact advertised tool names. This filters presentation, not permissions.',instruction:'Use this native MCP URL for direct tools, or pass deviceId on every devices.call.'};
   }));
-  server.registerTool('devices.capabilities',{description:'Read the selected computer’s current native tool descriptions and argument schemas.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>{const d=await resolve(a.deviceId),native=await store.describe(a.deviceId);return {device:d,tools:native?.length?native:catalog.filter(t=>d.capabilities.includes(t.name))};}));
+  server.registerTool('devices.capabilities',{description:'Read the selected computer’s current native tool descriptions and argument schemas. Use devices.call when the host-bound tools are missing newer arguments.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>{const d=await resolve(a.deviceId),native=await store.describe(a.deviceId),tools=native?.length?native:catalog.filter(t=>d.capabilities.includes(t.name));return {device:d,tools,catalogSource:native?.length?'DEVICE_ANNOUNCEMENT':'CONNECTION_FALLBACK_NOT_DEVICE_VERIFIED',catalogSha256:createHash('sha256').update(JSON.stringify(tools)).digest('hex')};}));
   server.registerTool('devices.call',{description:'Execute one tool on an explicit computer. Inspect devices.capabilities first. Use a stable UUID requestId to reconcile a lost response: within 24 hours an identical replay returns the existing receipt and never executes twice. Never falls back to another device.',inputSchema:z.strictObject({deviceId:id,tool:z.string().min(1).max(100),args:z.record(z.string(),z.unknown()).optional(),requestId:id.optional()}),annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:true}},async a=>{
    const r=await wrap(call,a.tool)(a);r.content.unshift({type:'text',text:JSON.stringify({deviceId:a.deviceId})});return r;
   });
@@ -78,6 +78,13 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
     if(tool.name==='agent.capabilities'&&Object.hasOwn(args,'refreshConnections'))return refreshConnectionMetadata(store,defaultDeviceId,args);
     // Preserve the existing target/schema and device privacy errors. Discovery
     // is read-only owner hub metadata, never a fallback action on another PC.
+    if(tool.name==='filesystem.search'){
+     const value=await call({deviceId:defaultDeviceId,tool:tool.name,args});
+     if(value?.error)return value;
+     // This server-side result remains visible even to a host holding the old
+     // argument schema. It never changes literal query intent or target PC.
+     return {...value,discovery:{...value?.discovery,capabilities:{tool:'devices.capabilities',arguments:{deviceId:defaultDeviceId}},execution:{tool:'devices.call',deviceId:defaultDeviceId},regexRequiresExplicitFlag:true,streamingTools:['filesystem.search_start','filesystem.search_read','filesystem.search_cancel'],instruction:'Check the returned regex flag against the requested intent. If regex, context or streaming is missing from your bound schema, use the advertised device catalog and devices.call on this exact computer. Native streaming uses real searchId/offset cursors; formatted shell output is not cursor paging. No permission change or agent restart is needed for discovery.'}};
+    }
     if(!['agent.capabilities','system.health'].includes(tool.name))return call({deviceId:defaultDeviceId,tool:tool.name,args});
     let value;try{value=await call({deviceId:defaultDeviceId,tool:tool.name,args});}catch(error){value=connectionFailure(error);}
     return {...value,connection:await connectionDiscovery(store,defaultDeviceId)};

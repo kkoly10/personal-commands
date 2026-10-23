@@ -29,7 +29,7 @@ export function createProcessTools(config, processManager) {
       return processManager.start({ ...normalized, interactive: Boolean(args.interactive), ...context });
     },
     async read(args) { return processManager.read(String(args.sessionId), { offset: Number(args.offset ?? -100), limit: Number(args.limit ?? 200),...Object.fromEntries(['stream','byteOffset','byteLength','expectedSha256'].filter(k=>args[k]!==undefined).map(k=>[k,args[k]])) }); },
-    async input(args) { return processManager.input(String(args.sessionId), String(args.text ?? ''), { appendNewline: args.appendNewline !== false }); },
+    async input(args) { return processManager.input(String(args.sessionId), String(args.text ?? ''), { appendNewline: args.appendNewline, endInput: args.endInput === true }); },
     async terminate(args) { return processManager.terminate(String(args.sessionId), String(args.signal ?? 'SIGTERM')); },
     async list() { return { sessions: processManager.list() }; }
   };

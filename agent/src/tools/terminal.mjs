@@ -65,7 +65,7 @@ export function createTerminalTools(config, processManager, {
     },
 
     async input(args) {
-      return processManager.input(String(args.sessionId), String(args.text ?? ''), { appendNewline: args.appendNewline !== false });
+      return processManager.input(String(args.sessionId), String(args.text ?? ''), { appendNewline: args.appendNewline, endInput: args.endInput === true });
     },
 
     async terminate(args) {

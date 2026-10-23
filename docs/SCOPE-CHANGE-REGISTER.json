@@ -615,6 +615,23 @@
       "report": "docs/BROWSER-LOCAL-CORE-2026-10-22.md",
       "review": "docs/BROWSER-IMPLEMENTATION-REVIEW-2026-10-22.md",
       "evidence": "docs/evidence/2026-10-22/browser-local-core.json"
+    },
+    {
+      "id": "SCOPE-034",
+      "title": "Repair actual ChatGPT scope-trial discovery, document inspection, Word style and terminal EOF findings",
+      "origin": "Owner: Fix all your findings, October 22, 2026",
+      "reason": "Close observed fresh-chat usability and lifecycle gaps without overwriting browser work or changing owner permissions.",
+      "workstreams": [
+        "DIAG-01",
+        "PERSONAL-05",
+        "FS-2",
+        "FS-8",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_QUALIFIED_INSTALLED_ACCEPTANCE_PENDING",
+      "acceptance": "Retained red reproductions; serial design/code adversarial passes; source-hashed structural reads and exact Word style controls; explicit owner-bound stdin EOF; older host schema recovery through actual MCP; full regressions, immutable private rollout and fresh real ChatGPT final outcomes. Host cache invalidation remains a vendor-owned limitation, not an automatic guarantee.",
+      "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
     }
   ]
 }

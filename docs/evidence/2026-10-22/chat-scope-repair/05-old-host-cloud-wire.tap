@@ -1,0 +1,28 @@
+✔ hub initialization and fresh tool listing explain explicit multi-computer routing (85.859833ms)
+✔ old capability calls retain native tools and reveal Windows without exposing device credentials (25.360667ms)
+✔ Mac offline remains an error but does not hide independently online Windows (13.007791ms)
+✔ Mac privacy refusal remains a refusal; hub discovery reveals no Mac screen or native tool data (13.527708ms)
+✔ a discovery outage does not turn successful Mac health into a missing-Windows claim (10.587ms)
+✔ legacy write calls preserve their Mac target and never choose Windows implicitly (10.992292ms)
+✔ existing capability binding refreshes hub metadata without calling a computer or claiming ChatGPT reload (16.502083ms)
+✔ a later refresh sees a new device and changed schemas through the same registered binding (21.582375ms)
+✔ refresh reports per-device catalog failures as partial without leaking backend errors (17.463666ms)
+✔ refresh discovery failure is an error and never claims it refreshed ChatGPT (8.963875ms)
+✔ refresh rejects execution fields and revoked/unknown targets before computer dispatch (41.310333ms)
+✔ large refreshes bound catalog reads and support an explicit remaining device (23.648958ms)
+✔ malformed or duplicate catalog entries never produce a successful refresh (32.562709ms)
+✔ binary file reads survive the cloud without being mislabeled as images (9.176458ms)
+✔ legacy and explicitly routed screenshots preserve real MCP image blocks (22.745708ms)
+✔ device dispatch normalizes UTF-8 files and task results using the selected native tool (20.64625ms)
+✔ image-like arbitrary tool data is retained and never silently discarded (0.170583ms)
+✔ lost database responses preserve a read-only receipt path through the actual MCP protocol (16.370458ms)
+✔ an old host search schema receives a same-device recovery route to real native cursor results (89.066ms)
+✔ legacy search privacy refusal stays a refusal without a recovery hint or other-device dispatch (13.536875ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 629.286833

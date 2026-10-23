@@ -1,0 +1,28 @@
+{
+  "sourceBase": "a89d73432646bb9030208c80bdfefcd7702905d5",
+  "mac": {
+    "total": 820,
+    "pass": 802,
+    "fail": 0,
+    "skipped": 18
+  },
+  "cloud": {
+    "total": 74,
+    "pass": 65,
+    "fail": 0,
+    "skipped": 9
+  },
+  "originalRed": {
+    "total": 7,
+    "failed": 7
+  },
+  "adversarialDefaultStyleRed": true,
+  "fullFirstRun": {
+    "total": 819,
+    "failed": 4,
+    "reason": "New stdin observation dereferenced child absent from readback-only sessions; fixed optional child access and added regression."
+  },
+  "realChatRetest": "PENDING",
+  "installedAcceptance": "PENDING",
+  "nativeComposition": "Existing unchanged native builds verified; no Swift source edits or new native compile claimed."
+}

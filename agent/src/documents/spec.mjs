@@ -12,8 +12,8 @@ const part=z.string().regex(/^word\/(document|header\d+|footer\d+)\.xml$/),index
 const paragraphTarget={part,index,expectedText:z.string().max(20000)};
 const wordOperation=z.discriminatedUnion('action',[
  z.strictObject({action:z.literal('replace_paragraph'),...paragraphTarget,text:z.string().max(20000)}),
- z.strictObject({action:z.literal('insert_before'),...paragraphTarget,text:z.string().max(20000)}),
- z.strictObject({action:z.literal('insert_after'),...paragraphTarget,text:z.string().max(20000)}),
+ z.strictObject({action:z.literal('insert_before'),...paragraphTarget,text:z.string().max(20000),styleId:z.string().min(1).max(253).optional(),inheritStyle:z.boolean().optional()}),
+ z.strictObject({action:z.literal('insert_after'),...paragraphTarget,text:z.string().max(20000),styleId:z.string().min(1).max(253).optional(),inheritStyle:z.boolean().optional()}),
  z.strictObject({action:z.literal('delete_paragraph'),...paragraphTarget}),
  z.strictObject({action:z.literal('set_table_cell'),part,table:index,row:index,column:index,expectedText:z.string().max(20000),text:z.string().max(20000)})
 ]);

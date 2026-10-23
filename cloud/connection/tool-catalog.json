@@ -225,7 +225,7 @@
   },
   {
     "name": "documents.read",
-    "description": "Read DOCX paragraphs/tables, XLSX formulas and cached values, PDF pages/form fields, or local OCR of raster images and multi-page TIFF scans. Returns source hashes, pagination, raw OCR text, word geometry and explicit accuracy/completeness diagnostics. Requires the selected local document backend; inspect documents.status.",
+    "description": "Read DOCX paragraphs/tables, XLSX formulas and cached values, PDF pages/form fields, or local OCR of raster images and multi-page TIFF scans. Returns source hashes, pagination, raw OCR text, word geometry and explicit accuracy/completeness diagnostics. Use includeStructure=true to inspect actual Word style IDs, XLSX comments/number formats/freeze panes/authored widths and PDF media/crop boxes/rotation. Requires the selected local document backend; inspect documents.status.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -238,6 +238,16 @@
       "properties": {
         "path": {
           "type": "string"
+        },
+        "includeStructure": {
+          "type": "boolean",
+          "description": "Source-hashed structural observation: actual DOCX paragraph style IDs and available styles, selected XLSX cell comments/number formats plus freeze panes/authored widths, and PDF media/crop boxes/rotation. Remains page/range bounded; not a complete arbitrary Office object model."
+        },
+        "styleOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Independent offset for the actual DOCX paragraph-style list when includeStructure=true; page size uses length. Inspect paragraphStylesNextOffset/Truncated separately from text pagination."
         },
         "sheet": {
           "type": "string"
@@ -308,7 +318,7 @@
   },
   {
     "name": "documents.generate",
-    "description": "Create an editable Word/workbook plus PDF, edit existing Excel ranges with workbook_edit or Word blocks with word_patch, compose/rotate/crop PDF pages with pdf_pages, edit a declared Word/pivot profile, fill/flatten a PDF form, or make a searchable PDF copy with spec.kind=pdf_ocr using local OCR and a source-bound audit. OCR export preserves visible source pages and verifies text placement; it does not certify exact transcription. template is an absolute authorized source path; outputDirectory must exist. Reuse one stable operationKey. Reconciles actual files before retry and never overwrites unrelated destinations. Follow documents.verify for fresh target evidence. Inspect documents.status for bounded profiles.",
+    "description": "Create an editable Word/workbook plus PDF, edit existing Excel ranges with workbook_edit or Word blocks with word_patch, compose/rotate/crop PDF pages with pdf_pages, edit a declared Word/pivot profile, fill/flatten a PDF form, or make a searchable PDF copy with spec.kind=pdf_ocr using local OCR and a source-bound audit. OCR export preserves visible source pages and verifies text placement; it does not certify exact transcription. template is an absolute authorized source path; outputDirectory must exist. Reuse one stable operationKey. Reconciles actual files before retry and never overwrites unrelated destinations. Follow documents.verify and documents.read with includeStructure=true for fresh target evidence. word_patch insertion styleId selects an existing paragraph style from structural readback; default follows a valid declared next paragraph style; inheritStyle=true deliberately copies the anchor style. Inspect documents.status for bounded profiles.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -837,6 +847,14 @@
                           "text": {
                             "type": "string",
                             "maxLength": 20000
+                          },
+                          "styleId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 253
+                          },
+                          "inheritStyle": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -871,6 +889,14 @@
                           "text": {
                             "type": "string",
                             "maxLength": 20000
+                          },
+                          "styleId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 253
+                          },
+                          "inheritStyle": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -3544,7 +3570,7 @@
   },
   {
     "name": "process.input",
-    "description": "Send input to an interactive process session.",
+    "description": "Send text to the same owned process session. To close stdin explicitly use text empty and endInput=true; EOF-only defaults to no newline. Read the same session for stdin.writableFinished, output and actual exit; accepted input alone does not prove completion.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -3563,6 +3589,10 @@
         },
         "appendNewline": {
           "type": "boolean"
+        },
+        "endInput": {
+          "type": "boolean",
+          "description": "Explicitly end this owned pipe after optional text. Default false. With endInput=true the newline default is false. Inspect the existing session after a pending reply; never rerun its command."
         },
         "operationId": {
           "type": "string",
@@ -3799,7 +3829,7 @@
   },
   {
     "name": "terminal.input",
-    "description": "Send a command or input to an interactive terminal session. Audit logs redact the text.",
+    "description": "Send text to the same owned terminal session. To close stdin explicitly use text empty and endInput=true; EOF-only defaults to no newline. Read the same session for stdin.writableFinished and actual exit. Audit logs redact text.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -3819,6 +3849,10 @@
         },
         "appendNewline": {
           "type": "boolean"
+        },
+        "endInput": {
+          "type": "boolean",
+          "description": "Explicitly end this owned pipe after optional text. Default false. With endInput=true the newline default is false. Inspect the existing session after a pending reply; never rerun its command."
         },
         "operationId": {
           "type": "string",

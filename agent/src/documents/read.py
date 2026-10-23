@@ -11,7 +11,7 @@ def literal(v):
 def read(request):
     p=Path(request['capturedPath']);raw=p.read_bytes()
     if hashlib.sha256(raw).hexdigest()!=request['sha256']: raise ValueError('DOCUMENT_SOURCE_CHANGED')
-    offset=request.get('offset',0);length=request.get('length',100);kind=request['format']
+    offset=request.get('offset',0);length=request.get('length',100);kind=request['format'];structure=request.get('includeStructure',False)
     mode=request.get('ocr','auto');language=request.get('ocrLanguage','en-US')
     if kind not in ('pdf','png','jpg','jpeg','tif','tiff') and request.get('ocrRotation',0):raise ValueError('DOCUMENT_OCR_ROTATION_FORMAT')
     def raster_page(index):
@@ -35,10 +35,18 @@ def read(request):
         from docx.oxml.ns import qn
         from docx.text.paragraph import Paragraph
         from docx.table import Table
+        from source_structure import word_styles
+        with zipfile.ZipFile(io.BytesIO(raw)) as source:source_styles=word_styles(source) if structure else []
+        defined_style_ids={s['id'] for s in source_styles if s['type']=='paragraph'}
+        default_style=next((s['id'] for s in source_styles if s['type']=='paragraph' and s['default']),None)
+        def style_info(paragraph):
+            style=paragraph.style;node=paragraph._p.find(qn('w:pPr')+'/'+qn('w:pStyle'));declared=node.get(qn('w:val')) if node is not None else None
+            chosen=declared or default_style
+            return {'styleId':chosen,'effectiveStyleId':style.style_id,'styleDefinitionFound':chosen in defined_style_ids}
         table_index=0
         for index,node in enumerate(d.element.body):
             if node.tag==qn('w:p'):
-                paragraph=Paragraph(node,d);items.append(dict(index=index,part='word/document.xml',type='paragraph',text=paragraph.text,style=paragraph.style.name))
+                paragraph=Paragraph(node,d);items.append(dict(index=index,part='word/document.xml',type='paragraph',text=paragraph.text,style=paragraph.style.name,**(style_info(paragraph) if structure else {})))
             elif node.tag==qn('w:tbl'):
                 table=Table(node,d);items.append(dict(index=index,part='word/document.xml',tableIndex=table_index,type='table',rows=[[c.text for c in row.cells]for row in table.rows]));table_index+=1
         def part_blocks(kind):
@@ -51,12 +59,14 @@ def read(request):
                 for part in sorted(n for n in source.namelist() if re.fullmatch(r'word/'+kind+r'\d+\.xml',n)):
                     blocks=[];table_index=0
                     for i,node in enumerate(parse_xml(source.read(part))):
-                        if node.tag==qn('w:p'):blocks.append(dict(index=i,type='paragraph',text=Paragraph(node,d).text))
+                        if node.tag==qn('w:p'):
+                            p=Paragraph(node,d);blocks.append(dict(index=i,type='paragraph',text=p.text,**({'style':p.style.name,**style_info(p)} if structure else {})))
                         elif node.tag==qn('w:tbl'):
                             table=Table(node,d);blocks.append(dict(index=i,type='table',tableIndex=table_index,rows=[[c.text for c in row.cells]for row in table.rows]));table_index+=1
                     result.append(dict(part=part,items=blocks))
             return result
-        return dict(format=kind,totalItems=len(items),offset=offset,items=items[offset:offset+length],truncated=offset+length<len(items),headers=[[p.text for p in s.header.paragraphs]for s in d.sections],footers=[[p.text for p in s.footer.paragraphs]for s in d.sections],headerParts=part_blocks('header'),footerParts=part_blocks('footer'),imageCount=len(d.inline_shapes))
+        styles=[{'id':s['id'],'name':s['name'],'nextStyleId':s['next']} for s in source_styles if s['type']=='paragraph'];style_offset=request.get('styleOffset',0)
+        return dict(format=kind,totalItems=len(items),offset=offset,items=items[offset:offset+length],truncated=offset+length<len(items),headers=[[p.text for p in s.header.paragraphs]for s in d.sections],footers=[[p.text for p in s.footer.paragraphs]for s in d.sections],headerParts=part_blocks('header'),footerParts=part_blocks('footer'),imageCount=len(d.inline_shapes),**({'paragraphStyles':styles[style_offset:style_offset+length],'paragraphStylesTotal':len(styles),'paragraphStylesOffset':style_offset,'paragraphStylesTruncated':style_offset+length<len(styles),'paragraphStylesNextOffset':style_offset+length if style_offset+length<len(styles) else None} if structure else {}))
     if kind=='xlsx':
         from openpyxl import load_workbook
         from openpyxl.utils.cell import range_boundaries, coordinate_to_tuple
@@ -92,12 +102,17 @@ def read(request):
             left,top,right,bottom=bounds
             if not all(type(n)is int for n in bounds) or not(1<=left<=right<=16384 and 1<=top<=bottom<=1048576): raise ValueError('DOCUMENT_RANGE_INVALID')
             if right-left+1>256: raise ValueError('DOCUMENT_RANGE_TOO_WIDE')
-            start=top+offset;end=min(bottom,start+length-1);rows=[]
+            start=top+offset;end=min(bottom,start+length-1);rows=[];metadata={};comments={}
+            if structure:
+                from source_structure import spreadsheet
+                with zipfile.ZipFile(io.BytesIO(raw)) as source:metadata,comments=spreadsheet(source,sheet._worksheet_path,left,right,start,end)
             if start<=end:
                 for row,other in zip(sheet.iter_rows(min_row=start,max_row=end,min_col=left,max_col=right),cached.iter_rows(min_row=start,max_row=end,min_col=left,max_col=right)):
-                    rows.append([dict(value=literal(c.value),cachedValue=literal(v.value),formula=c.value if c.data_type=='f' else None)for c,v in zip(row,other)])
+                    from openpyxl.utils.cell import get_column_letter
+                    number=start+len(rows)
+                    rows.append([dict(value=literal(c.value),cachedValue=literal(v.value),formula=c.value if c.data_type=='f' else None,**({'address':get_column_letter(left+i)+str(number),'numberFormat':getattr(c,'number_format',None) or 'General','styleId':getattr(c,'_style_id',0),'comment':comments.get(get_column_letter(left+i)+str(number))} if structure else {}))for i,(c,v) in enumerate(zip(row,other))])
             omitted_columns=not request.get('range') and max_column>right
-            return dict(format=kind,sheets=w.sheetnames,sheet=name,startRow=start,startColumn=left,endColumn=right,totalColumns=max_column,totalRows=bottom-top+1,dimensionBasis='PHYSICAL_CELL_REFERENCES',rows=rows,truncated=end<bottom or omitted_columns,moreRowsAvailable=end<bottom,truncatedColumns=omitted_columns,nextOffset=end-top+1 if end<bottom else None,continuation='Use an explicit range for omitted columns; cached formula values are not recalculated by a read.')
+            return dict(format=kind,sheets=w.sheetnames,sheet=name,startRow=start,startColumn=left,endColumn=right,totalColumns=max_column,totalRows=bottom-top+1,dimensionBasis='PHYSICAL_CELL_REFERENCES',rows=rows,truncated=end<bottom or omitted_columns,moreRowsAvailable=end<bottom,truncatedColumns=omitted_columns,nextOffset=end-top+1 if end<bottom else None,continuation='Use an explicit range for omitted columns; cached formula values are not recalculated by a read.',**({'structure':metadata} if structure else {}))
         finally: w.close();values.close()
     if kind=='pdf':
         from pypdf import PdfReader
@@ -135,6 +150,9 @@ def read(request):
                     if page.get('ocrPerformed'):page['extractionStatus']='digital_and_ocr_text_extracted'
                 pages.append(page)
             else:pages.append(dict(index=i,text=text,imageContentPresent=image,extractionStatus='digital_text_only_raster_unread' if image and text.strip() else 'text_extracted' if text.strip() else 'no_extractable_text',ocrPerformed=False))
+        if structure:
+            from source_structure import pdf_geometry
+            for page in pages:page['geometry']=pdf_geometry(r.pages[page['index']])
         complete=offset==0 and offset+length>=len(r.pages) and all(p['extractionStatus'] in ('text_extracted','digital_and_ocr_text_extracted','ocr_text_extracted','ocr_no_text') and (not p['ocrPerformed'] or p.get('ocrComplete',False)) for p in pages)
         return dict(format=kind,totalPages=len(r.pages),offset=offset,pages=pages,truncated=offset+length<len(r.pages),nextOffset=offset+length if offset+length<len(r.pages) else None,completeTextExtraction=complete,fields=[dict(name=n,type=str(inherited(f,'/FT','')),value=literal(inherited(f,'/V',None)),widgets=len(widgets[n]))for n,f in fields.items()])
     raise ValueError('DOCUMENT_FORMAT_UNSUPPORTED')

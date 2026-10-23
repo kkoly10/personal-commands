@@ -7,6 +7,7 @@ from pypdf import PdfReader,PdfWriter
 from pypdf.generic import RectangleObject,NameObject
 from office_preservation import package,source_bytes,require,xml,W,NS,SPACE
 import xlsx_refresh as X
+from source_structure import word_styles
 
 def text(node):
     return ''.join((n.text or '') if n.tag=='{'+W+'}t' else '\t' if n.tag=='{'+W+'}tab' else '\n' if n.tag in ['{'+W+'}br','{'+W+'}cr'] else '' for n in node.iter())
@@ -35,7 +36,12 @@ def set_text(node,value):
 def word_plan(c):
     z=package(source_bytes(c));trees={};pending=[];seen=set()
     require(not any(n.startswith('_xmlsignatures/') for n in z.namelist()),'WORD_PATCH_SIGNED_UNQUALIFIED')
+    styles=word_styles(z) if any('styleId' in op or op['action'] in ('insert_before','insert_after') and not op.get('inheritStyle') for op in c['spec']['operations']) else []
     for op in c['spec']['operations']:
+        require(not ('styleId' in op and op.get('inheritStyle')),'WORD_PATCH_STYLE_AMBIGUOUS')
+        if 'styleId' in op:
+            found=[n for n in styles if n['id']==op['styleId']]
+            require(len(found)==1 and found[0]['type']=='paragraph','WORD_PATCH_STYLE_UNKNOWN')
         part=op['part'];require(part in z.namelist(),'WORD_PATCH_PART')
         if part not in trees:trees[part]=xml(z.read(part))
         tree=trees[part];container=tree.find('w:body',NS) if part=='word/document.xml' else tree
@@ -52,15 +58,25 @@ def word_plan(c):
             require(node.tag=='{'+W+'}p','WORD_PATCH_TARGET_TYPE');key=(part,'paragraph',op['index'])
         require(key not in seen,'WORD_PATCH_OVERLAP');seen.add(key)
         require(text(node)==op['expectedText'],'WORD_PATCH_PRECONDITION');plain_paragraph(node)
-        pending.append((op,node))
+        chosen=op.get('styleId')
+        if chosen is None and op['action'] in ('insert_before','insert_after') and not op.get('inheritStyle'):
+            declared=node.find('w:pPr/w:pStyle',NS);base_id=declared.get('{'+W+'}val') if declared is not None else next((s['id'] for s in styles if s['type']=='paragraph' and s['default']),None)
+            base=[s for s in styles if s['id']==base_id and s['type']=='paragraph']
+            following=base[0]['next'] if len(base)==1 else None
+            if following!=base_id and len([s for s in styles if s['id']==following and s['type']=='paragraph'])==1:chosen=following
+        pending.append((op,node,chosen))
     # Every target is selected against the same original tree, before insertions.
-    for op,node in pending:
+    for op,node,chosen in pending:
         action=op['action']
         if action in ['replace_paragraph','set_table_cell']:set_text(node,op['text'])
         elif action=='delete_paragraph':node.getparent().remove(node)
         else:
             new=E.Element('{'+W+'}p');props=node.find('w:pPr',NS)
-            if props is not None:new.append(copy.deepcopy(props))
+            if chosen is not None:
+                # Explicit style selects a fresh paragraph, not the anchor's
+                # direct paragraph properties that could override that style.
+                props=E.SubElement(new,'{'+W+'}pPr');E.SubElement(props,'{'+W+'}pStyle').set('{'+W+'}val',chosen)
+            elif props is not None:new.append(copy.deepcopy(props))
             set_text(new,op['text']);node.addprevious(new) if action=='insert_before' else node.addnext(new)
     return z,{name:E.tostring(tree,xml_declaration=True,encoding='UTF-8',standalone=True) for name,tree in trees.items()}
 

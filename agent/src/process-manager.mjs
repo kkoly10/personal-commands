@@ -223,6 +223,9 @@ export class ProcessManager {
     session.done=new Promise(resolve=>{session.resolveDone=resolve;});
     this._prepareCapture(session);
     this.sessions.set(sessionId, session);
+    // A child can close its input between a read and a write. Keep that normal
+    // race observable instead of crashing the agent with an unhandled EPIPE.
+    child.stdin?.on('error',error=>{session.stdinErrorCode=typeof error.code==='string'?error.code:'STREAM_ERROR';});
     if(signal){const abort=()=>this.terminate(sessionId,'SIGKILL');signal.addEventListener('abort',abort,{once:true});session.abortCleanup=()=>signal.removeEventListener('abort',abort);if(signal.aborted)abort();}
     this._wire(child, session);
     if(initialInput!==undefined){child.stdin.on('error',()=>{});child.stdin.end(String(initialInput));}
@@ -244,6 +247,7 @@ export class ProcessManager {
       exitCode: session.exitCode,
       signal: session.signal,
       interactive: session.interactive,
+      stdin:this.inputState(session),
       resourcePolicy: session.resourcePolicy,
       resourceLimitExceeded: session.resourceLimitExceeded??null,
       availableFromLine: session.baseLine,
@@ -297,14 +301,29 @@ export class ProcessManager {
     };
   }
 
-  input(sessionId, text, { appendNewline = true } = {}) {
+  inputState(session){
+    const stream=session.child?.stdin;
+    return {available:Boolean(session.interactive&&stream),eofRequested:Boolean(session.stdinEndRequested||stream?.writableEnded),writableEnded:stream?.writableEnded??false,writableFinished:stream?.writableFinished??false,closed:stream?.closed??false,errorCode:session.stdinErrorCode??null};
+  }
+
+  input(sessionId, text, { appendNewline, endInput = false } = {}) {
     const session = this.get(sessionId);
-    if (!session.interactive || !session.child.stdin) throw new AgentError('Session was not started as interactive.', 'SESSION_NOT_INTERACTIVE');
+    if (!session.interactive || !session.child?.stdin) throw new AgentError('Session has no live interactive input pipe.', 'SESSION_NOT_INTERACTIVE');
+    // EOF alone does not silently submit another blank answer. Ordinary input
+    // retains its existing newline default; a final text chunk may opt in.
+    appendNewline??=!endInput;
+    const payload=String(text)+(appendNewline?'\n':'');
+    if(session.child.stdin.writableEnded||session.stdinEndRequested){
+      if(endInput&&!payload)return {sessionId,accepted:true,alreadyEnded:true,chars:0,appendNewline,endInput:true,stdin:this.inputState(session)};
+      throw new AgentError('Input has already ended for this session.','SESSION_INPUT_CLOSED');
+    }
     if (session.status !== 'running') throw new AgentError(`Session is not running: ${session.status}`, 'SESSION_NOT_RUNNING');
-    session.child.stdin.write(String(text) + (appendNewline ? '\n' : ''));
+    if(session.child.stdin.destroyed||session.stdinErrorCode)throw new AgentError('The owned input pipe is unavailable. Inspect its existing session instead of rerunning the command.','SESSION_INPUT_CLOSED');
+    const observed=error=>{if(error)session.stdinErrorCode=typeof error.code==='string'?error.code:'STREAM_ERROR';};
+    if(endInput){session.stdinEndRequested=true;session.child.stdin.end(payload,observed);}else session.child.stdin.write(payload,observed);
     session.lastInputAt=Date.now();
     session.inputSequence=session.eventSequence=(session.eventSequence??0)+1;
-    return { sessionId, accepted: true, chars: String(text).length, appendNewline };
+    return { sessionId, accepted: true, chars: String(text).length, appendNewline,endInput,stdin:this.inputState(session),verification:'Input submitted to the owned pipe; read the same session for flushed EOF, actual output and process exit.' };
   }
 
   terminate(sessionId, signal = 'SIGTERM') {

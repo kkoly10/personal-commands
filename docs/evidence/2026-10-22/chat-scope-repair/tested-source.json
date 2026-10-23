@@ -1,0 +1,98 @@
+{
+  "capturedAt": "2026-10-23T00:33:35.975Z",
+  "basis": "Captured after suite; every source mtime predates suite log creation; verify retained byte hashes after all tests.",
+  "fullRunLogCreatedAt": "2026-10-23T00:28:48.828Z",
+  "allSourcePredatesRun": true,
+  "files": [
+    {
+      "path": "agent/src/documents/codecs/source_structure.py",
+      "sha256": "d769436a255139329a4082318bb64003286b41ccdf28bf213bffa0e3274daabc",
+      "bytes": 6356,
+      "mtimeMs": 1792714735074.5747
+    },
+    {
+      "path": "agent/src/documents/codecs/flexible_edits.py",
+      "sha256": "40d094c0b3d13ae2976eab082172f9426ff09b1272652dce4c61d317daf0467f",
+      "bytes": 20682,
+      "mtimeMs": 1792714735075.126
+    },
+    {
+      "path": "agent/src/documents/read.py",
+      "sha256": "7c5b73c2c5f26d83a3f0c9133b022759c45860c4628adebfef73f4ad99f94824",
+      "bytes": 13899,
+      "mtimeMs": 1792714735075.6272
+    },
+    {
+      "path": "agent/src/documents/spec.mjs",
+      "sha256": "5bd9318b29647193549ea96ca79c7ded2c8d162ac5ebd14a3872034a803d5681",
+      "bytes": 5244,
+      "mtimeMs": 1792714735073.7837
+    },
+    {
+      "path": "agent/src/documents/tools.mjs",
+      "sha256": "7e1b30557f979d92a35d13a0984dc8755afbc8bac596517aee804b04cdd3eac0",
+      "bytes": 17201,
+      "mtimeMs": 1792714735135.6355
+    },
+    {
+      "path": "agent/src/process-manager.mjs",
+      "sha256": "271a8c3d5aaa6a48eb989c704aada4789e9490c61abf712740696902252e16e5",
+      "bytes": 23246,
+      "mtimeMs": 1792715328804.482
+    },
+    {
+      "path": "agent/src/registry.mjs",
+      "sha256": "c70621c8090ec900ff2a19c90a28027408263ecb030c021db260ea0d094fdc57",
+      "bytes": 62396,
+      "mtimeMs": 1792714735136.2112
+    },
+    {
+      "path": "agent/src/search-manager.mjs",
+      "sha256": "aa8c7a7eb5eabe70355bd122e5f279b715a2b89ba6c07e00307e2216cd8f6d91",
+      "bytes": 6624,
+      "mtimeMs": 1792713776773.579
+    },
+    {
+      "path": "agent/src/tools/process.mjs",
+      "sha256": "4b0af183d8f13e0ef8d8b10f2792b25c59bbc1ca43a2225660989ff58a3f7967",
+      "bytes": 2426,
+      "mtimeMs": 1792713776774.5798
+    },
+    {
+      "path": "agent/src/tools/terminal.mjs",
+      "sha256": "fda727dbd705239717deec929d0a1b16b9cdd6ac278e318cbe91bfea6ef7febf",
+      "bytes": 7985,
+      "mtimeMs": 1792713776774.78
+    },
+    {
+      "path": "agent/tests/chat-scope-repair.test.mjs",
+      "sha256": "5d36866f6ecdf2400b4bdd8a7a10d10cf3c8e17234b9ba5b20e8cabc9ade7014",
+      "bytes": 21431,
+      "mtimeMs": 1792715328811.1946
+    },
+    {
+      "path": "cloud/connection/src/mcp.mjs",
+      "sha256": "73dd899a9b8d49c8d832e28cdf98eac8e324cefa4bf1659ead985bd3ccac6505",
+      "bytes": 13247,
+      "mtimeMs": 1792713964899.9011
+    },
+    {
+      "path": "cloud/connection/tests/mcp-discovery.test.mjs",
+      "sha256": "24fa7a700a571c0b4ca64e6a89fa4f50f7a5ba40e33d504f2f78f01a98e9727d",
+      "bytes": 15638,
+      "mtimeMs": 1792714214866.002
+    },
+    {
+      "path": "cloud/connection/tool-catalog.json",
+      "sha256": "519710a33f90bcefafae55f5a8f459ce31a84a749304c3557ddf253786eb176b",
+      "bytes": 190575,
+      "mtimeMs": 1792714735262.8953
+    },
+    {
+      "path": "plugins/personal-commands/skills/desktop/SKILL.md",
+      "sha256": "7cc9a8f090b6a0f67218303009108b4805c31423b7f3505edebd58d3148d6dcd",
+      "bytes": 8543,
+      "mtimeMs": 1792714735136.5476
+    }
+  ]
+}
