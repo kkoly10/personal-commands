@@ -2,6 +2,7 @@ import os from 'node:os';
 import fs from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { policySummary, killSwitchStatus } from '../policy.mjs';
+import {connectionDiagnostics} from '../devices/connection-diagnostics.mjs';
 
 async function listSystemProcesses(limit = 200) {
   const output = await new Promise((resolve, reject) => {
@@ -27,7 +28,8 @@ export function createSystemTools(config, processManager) {
     },
     async health() {
       const killSwitch=await killSwitchStatus(config);
-      return { ok: true, timestamp: new Date().toISOString(),
+      return { ok: true, timestamp: new Date().toISOString(), processUptimeSeconds:Math.floor(process.uptime()),
+        connectionDiagnostics:await connectionDiagnostics(config),
         killSwitchActive: killSwitch.active, ownerEmergencyStopActive: killSwitch.ownerEmergencyStopActive,
         safetyHoldActive: killSwitch.safetyHoldActive, killSwitch,
         processSessions: processManager.list().length, mode: config.mode };

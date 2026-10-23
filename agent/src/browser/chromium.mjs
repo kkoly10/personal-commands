@@ -75,14 +75,21 @@ export async function launchChromium({directory,executable,headless=false,width=
       // Reverify before closing an adopted process. Never signal a PID from disk.
       const gone=()=>child?child.exitCode!==null||child.signalCode!==null:!isAlive(pid);
       if(!gone()){
-        if(connection.disconnected){
-          for(let i=0;i<50&&!gone();i++)await delay(50);
-        }else{
+        if(connection.disconnected&&!child){
+          // An adopted PID is never a signal target. Reconnect to the exact
+          // recorded browser and reverify its profile + PID before closing it.
+          const restored=await BrowserConnection.open(endpoint);
+          try{await verifyConnection(restored,profile,pid);}catch(error){restored.close();throw error;}
+          connection=restored;
+        }
+        if(!connection.disconnected){
           await verifyConnection(connection,profile,pid);
           await connection.send('Browser.close').catch(()=>{});connection.close();
-          for(let i=0;i<50&&!gone();i++)await delay(50);
-          if(child&&!gone()){child.kill();for(let i=0;i<20&&!gone();i++)await delay(50);}
         }
+        for(let i=0;i<50&&!gone();i++)await delay(50);
+        // The live ChildProcess is ours even when CDP has gone away. Previously
+        // this fallback was unreachable after a disconnected socket.
+        if(child&&!gone()){child.kill();for(let i=0;i<20&&!gone();i++)await delay(50);}
       }
       if(!gone())throw browserError('BROWSER_CLEANUP_UNCONFIRMED');
       connection.close();

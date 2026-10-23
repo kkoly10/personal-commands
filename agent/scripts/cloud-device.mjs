@@ -7,7 +7,7 @@ import {loadConfig} from '../src/config.mjs';
 import {AgentRuntime} from '../src/runtime.mjs';
 import {rpc} from './mcp-client.mjs';
 import {hubRequest} from '../src/devices/transport.mjs';
-import {DeviceWorker} from '../src/devices/worker.mjs';
+import {DeviceWorker,terminalWorkerExitCode} from '../src/devices/worker.mjs';
 import {windowsOwnerEnvironment} from '../src/platform/windows-profile.mjs';
 import {dispatchRuntime,extraTools} from '../src/devices/runtime-worker.mjs';
 import extraCatalog from '../protocol/device-extra-tools.json' with {type:'json'};
@@ -33,7 +33,7 @@ if(mac){
  }};
 }else{
  Object.assign(process.env,windowsOwnerEnvironment(path.join(dir,'runtime')));
- const config=await loadConfig();config.controlBasis='owner_selected_windows_install';config.protectedRoots.push(dir,fileURLToPath(new URL('../',import.meta.url)));
+ const config=await loadConfig();config.controlBasis='owner_selected_windows_install';config.deviceConnectionStateDir=dir;config.protectedRoots.push(dir,fileURLToPath(new URL('../',import.meta.url)));
  let agent;if(process.argv[2]==='run'){const connection=await readSecret('device');runtime=windowsCloudRuntime(config,{deviceToken:connection.token,capabilityProviders:windowsProviders(config)});agent=runtime.agent;await agent.init();}
  else{agent=new AgentRuntime(config,{capabilityProviders:windowsProviders(config)});runtime={call:(...args)=>dispatchRuntime(agent,...args),close:()=>agent.close()};}
  tools=[...agent.listTools().filter(t=>t.availability.supported),...extraCatalog];capabilities=tools.map(t=>t.name);
@@ -49,5 +49,5 @@ if(action==='enroll'){
 }else if(action==='run'){
  const connection=await readSecret('device');const worker=new DeviceWorker({config:connection,runtime,stateDir:dir,heartbeat:session=>hubRequest(connection,`/devices/${connection.deviceId}/heartbeat`,{body:{session}})});await hubRequest(connection,`/devices/${connection.deviceId}/announce`,{body:{hostname:os.hostname(),capabilities,tools,session:worker.session}});worker.announced=true;
  for(const signal of ['SIGTERM','SIGINT'])process.on(signal,async()=>{worker.stop();await runtime.close?.();process.exit(0);});
- try{await worker.run();}finally{await runtime.close?.();}
+ try{await worker.run();if(!mac)process.exitCode=terminalWorkerExitCode(worker.terminalReason);}finally{await runtime.close?.();}
 }else throw Error('Use cloud-device.mjs enroll [url] or run');

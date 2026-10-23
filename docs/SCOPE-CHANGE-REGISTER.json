@@ -632,6 +632,22 @@
       "status": "SCOPED_PRIVATE_INSTALLED_QUALIFIED",
       "acceptance": "Retained red reproductions; serial design/code adversarial passes; source-hashed structural reads and exact Word style controls; explicit owner-bound stdin EOF; older host schema recovery through actual MCP; full regressions, immutable private rollout and fresh real ChatGPT final outcomes. Host cache invalidation remains a vendor-owned limitation, not an automatic guarantee.",
       "report": "docs/CHAT-SCOPE-REPAIR-2026-10-22.md"
+    },
+    {
+      "id": "SCOPE-035",
+      "title": "Finish chat-scope connection recovery and diagnose Windows worker restarts",
+      "origin": "Owner: Fix what is still open then test it, October 22–23, 2026",
+      "reason": "Repair reproduced status-publication, terminal worker and disconnected-browser cleanup defects while keeping host-owned metadata/display limits explicit.",
+      "workstreams": [
+        "CONN-01",
+        "DIAG-01",
+        "QA-02",
+        "REMOTE-01"
+      ],
+      "displaces": [],
+      "status": "SOURCE_QUALIFICATION_IN_PROGRESS",
+      "acceptance": "Preserved red cases; actual Windows file-sharing lock, ordinary and terminal worker exit controls; bounded authenticated diagnostics with protected paths still denied; actual ChatGPT display/metadata regression; complete configured-backend suites and private installed verification. No causal claim for historical restart without matching evidence.",
+      "report": "docs/CONNECTION-RECOVERY-2026-10-23.md"
     }
   ]
 }

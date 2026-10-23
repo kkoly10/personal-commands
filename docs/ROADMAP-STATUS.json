@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-22",
+  "asOf": "2026-10-23",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -4580,5 +4580,15 @@
     "allFourScopedCorrections": true,
     "hostAutomaticMetadataRefreshQualified": false,
     "universalReliabilityQualified": false
+  },
+  "connectionRecoveryContinuation": {
+    "scope": "SCOPE-035",
+    "status": "SOURCE_QUALIFICATION_IN_PROGRESS",
+    "parent": "4b11796b77ff25a778868d420ebe2f28d80e40df",
+    "branch": "fix/chat-scope-findings-20261022",
+    "report": "docs/CONNECTION-RECOVERY-2026-10-23.md",
+    "historicalRestartCause": "UNPROVEN",
+    "chatGptHostMetadataAndRenderer": "HOST_OWNED_LIMITATION_RETEST_PASSED_NOT_PERMANENTLY_FIXED",
+    "mainMerge": false
   }
 }

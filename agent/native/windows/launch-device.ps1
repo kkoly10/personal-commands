@@ -93,7 +93,9 @@ try {
   if($childProcess.HasExited){
    $workerExitCode = $childProcess.ExitCode
    $status=Read-PcConnectionStatus $StateDir
-   $terminalStatus=$status.processId -eq $childProcess.Id -and $status.status -in @('revoked_or_invalid','replaced')
+   # Known terminal worker codes survive an unavailable status file. All other
+   # exits, including zero, remain recoverable. Never inspect another PID.
+   $terminalStatus=($workerExitCode -in @(77,78)) -or ($status.processId -eq $childProcess.Id -and $status.status -in @('revoked_or_invalid','replaced'))
    Write-PcSupervisorEvent $StateDir 'worker_exited' @{workerPid=$childProcess.Id;exitCode=$workerExitCode}
   }
 } catch {
