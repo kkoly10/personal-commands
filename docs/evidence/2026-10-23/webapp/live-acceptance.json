@@ -1,7 +1,7 @@
 {
-  "at": "2026-10-23T16:51:23.048Z",
+  "at": "2026-10-23T17:21:44.671Z",
   "origin": "http://127.0.0.1:4319",
-  "source": "uncommitted-web-candidate",
+  "source": "ecb764deab72f1b3159614d37310857692e53f2b",
   "boundaries": [
     {
       "name": "browser login -> app API -> existing live hub inventory",
@@ -10,16 +10,16 @@
     {
       "name": "browser form -> web API -> live Windows worker -> independently read file",
       "passed": true,
-      "requestId": "b88126f7-5b8f-4eb1-ba32-f43660fe98b0",
-      "path": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-webapp\\output\\webapp-live\\browser-owned-43053690-991a-4fae-ae7d-90341ec17bb9.txt",
-      "sha256": "1068d9a11b38ec1f7fb9508ca8f53b5ac618fffc8770b109890a7abae54c42c5"
+      "requestId": "bfe4c248-b16e-42d3-9584-fd6c666750ea",
+      "path": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-webapp\\output\\webapp-live\\browser-owned-7d84525a-6158-4e2e-a3ec-5adabda138da.txt",
+      "sha256": "ae477fa91919ee7be38f0bfc599ad099121ed60c7508b03d345028e0a36d66a1"
     },
     {
       "name": "same browser -> selected Mac -> Unicode write -> independent native read",
       "passed": true,
-      "requestId": "7df6a9f6-2b08-49d8-a8dc-308dbd1f3cb3",
-      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-WebApp-Acceptance-20261023/browser-owned-43053690-991a-4fae-ae7d-90341ec17bb9.txt",
-      "sha256": "1068d9a11b38ec1f7fb9508ca8f53b5ac618fffc8770b109890a7abae54c42c5"
+      "requestId": "334d0275-b137-45c1-9046-a9fe31f91f08",
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-WebApp-Acceptance-20261023/browser-owned-7d84525a-6158-4e2e-a3ec-5adabda138da.txt",
+      "sha256": "ae477fa91919ee7be38f0bfc599ad099121ed60c7508b03d345028e0a36d66a1"
     },
     {
       "name": "390 x 844 responsive layout without horizontal overflow",
@@ -45,13 +45,13 @@
       "file": "07-windows-action.jpg",
       "width": 1440,
       "height": 1000,
-      "sha256": "359b4d555f90b46ef3a6af707df1278d7995670e7fab8e6965cb12acbeaa59ef"
+      "sha256": "ba828c4367da23fcb7811f10ad1f26543448b19811c5b1e9967f739ce24f649f"
     },
     {
       "file": "08-mac-action.jpg",
       "width": 1440,
       "height": 1000,
-      "sha256": "ce45a2be83867bf835b2fab2801523027dcdbbdc852df16ef6b784f697413f12"
+      "sha256": "f84d21ff4116f91746ddc80ca1ac5675d3eeff86e4d940e397685471a51ffd7d"
     },
     {
       "file": "09-mobile-overview.jpg",
@@ -69,7 +69,7 @@
       "file": "11-dark-overview.jpg",
       "width": 1440,
       "height": 1000,
-      "sha256": "6238d9880a549ff6f9873fa8f9b925a0089aeb6a8738215d5b497a000b282788"
+      "sha256": "5db7b5b3f3056931aa53e44e66fb226ca9991e258b2509fa762e62638f499244"
     },
     {
       "file": "12-connections.jpg",
@@ -97,6 +97,11 @@
     "controlled": true,
     "assetCount": 48,
     "privateResponsesCached": false
+  },
+  "reconnect": {
+    "nativeActionPostsBefore": 4,
+    "nativeActionPostsAfter": 4,
+    "ownedFileModifiedAgain": false
   },
   "manifest": {
     "criticalErrors": 0

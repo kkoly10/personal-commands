@@ -20,11 +20,14 @@ host; with the unchanged installed binary supplied, the affected portable suite
 passed 15/15. Windows scheduled recovery scenarios passed, including an owned
 launcher-kill recovery after 60,919 ms. These scoped checks do not certify every
 native action, physical phone, live media, clean installation or commercialization.
-PR #9 is pushed. The Vercel preview serves the public UI; its branch connection
-configuration is pending Vercel CLI authorization, so hosted device control is
-not yet accepted. The new fixed-hub adapter avoids copying database credentials
-to the preview. See the web report for the exact external 403 and disabled
-authorization-page observations.
+PR #9 is pushed. The [hosted workspace](https://personal-commands-connection-l8ztgjuug-komlan-kouhikos-projects.vercel.app/app/)
+passed the same six browser/API/device boundaries at source `ecb764d`. Preview-only,
+branch-scoped Secret settings were saved through the already signed-in Vercel
+dashboard; no CLI authorization or database credential copy was needed. Four
+native action posts remained four after offline recovery/reconnect, and the
+owned file was not modified again. The production hub still lists both devices
+online. GitHub Actions jobs could not start because of account billing/spending
+limits; local suites and the actual hosted acceptance are recorded separately.
 
 ### Earlier chat-scope checkpoint
 

@@ -2483,13 +2483,17 @@
         "multi:cloud/connection/src/web-app.mjs",
         "multi:cloud/connection/public/app/app.mjs"
       ],
-      "acceptance": "Build authenticated human email/download forms and task status/history; PWA is not yet implemented. AI independence does not eliminate network/Mac availability dependencies.",
+      "acceptance": "Complete authenticated human email/download flows and durable task status/history beyond the verified owner direct-action PWA foundation. AI independence does not eliminate network/device availability dependencies.",
       "releaseState": "OPEN",
-      "newIntegratedDeployment": "NOT_INSTALLED",
+      "newIntegratedDeployment": "INSTALLED_LIVE_PARTIAL",
       "evidence": [
-        "docs/evidence/2026-10-23/webapp/live-acceptance.json"
+        "docs/evidence/2026-10-23/webapp/live-acceptance.json",
+        "docs/evidence/2026-10-23/webapp/vercel-preview/live-acceptance.json"
       ],
-      "existingLiveEvidence": "No live completion claim.",
+      "existingLiveEvidence": "Actual local and hosted owner browser forms reached both devices; offline generic shell and no command replay passed. Human-actor bridge, durable history and physical mobile remain open.",
+      "liveAcceptanceEvidence": [
+        "docs/evidence/2026-10-23/webapp/vercel-preview/live-acceptance.json"
+      ],
       "architectureContracts": [
         "C1",
         "C4",
@@ -2499,9 +2503,11 @@
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
       "latestStandaloneWorkspace": {
         "scope": "SCOPE-036",
-        "status": "LOCAL_VERIFIED_HOSTED_CONFIGURATION_PENDING",
+        "status": "PRIVATE_PREVIEW_FOUNDATION_VERIFIED_REMAINING_GATES_OPEN",
         "report": "docs/STANDALONE-WEBAPP-2026-10-23.md",
-        "evidence": "docs/evidence/2026-10-23/webapp/live-acceptance.json",
+        "evidence": "docs/evidence/2026-10-23/webapp/vercel-preview/live-acceptance.json",
+        "deploymentId": "dpl_3zXMzWsoD5GqAMKUrBzka2a8xqao",
+        "sourceCommit": "ecb764deab72f1b3159614d37310857692e53f2b",
         "qualification": "Owner-key direct-action forms and generic offline app shell only; distinct human-actor email/download flows, full history and physical mobile remain open."
       }
     },
@@ -4724,7 +4730,7 @@
   },
   "standaloneWebApp20261023": {
     "scope": "SCOPE-036",
-    "status": "LOCAL_VERIFIED_HOSTED_CONFIGURATION_PENDING",
+    "status": "PRIVATE_PREVIEW_FOUNDATION_VERIFIED_REMAINING_GATES_OPEN",
     "report": "docs/STANDALONE-WEBAPP-2026-10-23.md",
     "runtimeSourceObserved": "52f017affd685132af98f1de408d1640ef46e2c2",
     "sourceReconciliation": "2e96f2e",
@@ -4746,7 +4752,14 @@
       8
     ],
     "pullRequest": "https://github.com/kkoly10/personal-commands/pull/9",
-    "hostedDeviceControlQualified": false
+    "hostedDeviceControlQualified": true,
+    "qualification": "Scoped owner preview: actual Windows/Mac file actions, device switching, generic offline shell and reconnect without replay. Broader native, physical mobile and commercial gates remain open.",
+    "sourceCommit": "ecb764deab72f1b3159614d37310857692e53f2b",
+    "deploymentId": "dpl_3zXMzWsoD5GqAMKUrBzka2a8xqao",
+    "previewUrl": "https://personal-commands-connection-l8ztgjuug-komlan-kouhikos-projects.vercel.app/app/",
+    "hostedEvidence": "docs/evidence/2026-10-23/webapp/vercel-preview/live-acceptance.json",
+    "configurationEvidence": "docs/evidence/2026-10-23/webapp/hosted-configuration.json",
+    "githubActions": "JOBS_NOT_STARTED_ACCOUNT_BILLING_OR_SPENDING_LIMIT"
   },
   "reconciledHistoricalBranch20261019": {
     "branch": "feat/multi-device-windows-20261018",
