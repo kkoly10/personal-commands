@@ -1,0 +1,19 @@
+✖ actual legacy worker cannot restore the key-era client through the versioned entry or email return (11615.797208ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11736.635333
+
+✖ failing tests:
+
+test at cloud/connection/tests/workspace-upgrade-browser.test.mjs:11:1
+✖ actual legacy worker cannot restore the key-era client through the versioned entry or email return (11615.797208ms)
+  Error: Not observed: Legacy cache ready
+      at until (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/workspace-upgrade-browser.test.mjs:43:174)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/workspace-upgrade-browser.test.mjs:45:2)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

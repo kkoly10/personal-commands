@@ -1,0 +1,69 @@
+{
+  "at": "2026-10-24T05:40:18.332Z",
+  "source": "98e509a5f4cbb5f626ba45b0cb87da81e26e4398",
+  "origin": "https://personal-commands-connection-m33i5fmdq-komlan-kouhikos-projects.vercel.app",
+  "deploymentId": "dpl_6BpTsgZ3HQc5sDkVUfPjfjxtpLWD",
+  "checks": [
+    {
+      "name": "staged deployment uses the real dedicated Supabase primary sign-in configuration",
+      "passed": true
+    },
+    {
+      "name": "anonymous devices, browser executors and connection metadata refused",
+      "passed": true
+    },
+    {
+      "name": "random staged origin cannot initiate an email PKCE flow or send a login email",
+      "passed": true
+    },
+    {
+      "name": "explicit existing-owner recovery uses a secure HttpOnly cookie without copying a key into browser storage",
+      "passed": true
+    },
+    {
+      "name": "actual hosted service observes both existing native computers online",
+      "passed": true
+    },
+    {
+      "name": "hosted web API -> win32 actual native system information",
+      "passed": true
+    },
+    {
+      "name": "hosted web API -> darwin actual native system information",
+      "passed": true
+    },
+    {
+      "name": "hosted browser catalog preserves configured cloud execution and current readiness",
+      "passed": true
+    },
+    {
+      "name": "existing MCP identity preserved and implemented browser separated from unimplemented whole-desktop streaming",
+      "passed": true
+    },
+    {
+      "name": "a stale account scope is refused on the real hosted browser route",
+      "passed": true
+    },
+    {
+      "name": "actual hosted standalone browser HTML has the exact configured media origin and live controls",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "requestId": "586e568b-d0d3-4bdb-a67b-0f28494b95ca",
+      "tool": "system.info"
+    },
+    {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "requestId": "b8097669-6c93-4d30-a8a5-546fb476c2fe",
+      "tool": "system.info"
+    }
+  ],
+  "cleanup": {
+    "recoverySessionDisconnected": true
+  },
+  "accountLoginProfile": "separate actual local PKCE/account UI evidence; this hosted API check uses explicit owner-key recovery",
+  "completed": true
+}

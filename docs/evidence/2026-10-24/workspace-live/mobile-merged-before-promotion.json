@@ -1,0 +1,10 @@
+{
+  "previousDeployment": {
+    "id": "dpl_2JpkELYX1wVYbTPYzkHFwX3i5KuH",
+    "url": "personal-commands-connection-nxo0vfba4-komlan-kouhikos-projects.vercel.app"
+  },
+  "candidate": {
+    "id": "dpl_6BpTsgZ3HQc5sDkVUfPjfjxtpLWD",
+    "source": "98e509a5f4cbb5f626ba45b0cb87da81e26e4398"
+  }
+}

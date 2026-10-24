@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-23T22:30:05.925Z",
+  "platform": "darwin",
+  "executable": "/opt/homebrew/bin/node",
+  "args": [
+    "--test",
+    "cloud/connection/tests/workspace-auth-postgres.test.mjs"
+  ],
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsWorkspaceAuthQA",
+  "exitCode": 1,
+  "outputComplete": true,
+  "rendered": "[stdout] ▶ actual PostgreSQL account binding, session revocation and cross-instance refresh\n[stdout]   ✔ private tables have RLS and no browser grants; missing transport cannot call the RPC (34.129208ms)\n[stdout]   ✔ unrelated verified accounts see no workspace; concurrent claims never replace the winner (85.623291ms)\n[stdout]   ✖ concurrent refresh has one lease; stale completion and logout cannot resurrect a session (38.7175ms)\n[stdout]   ✔ provider revocation, anonymous users and expired app sessions lose access immediately (102.701667ms)\n[stdout] ✖ actual PostgreSQL account binding, session revocation and cross-instance refresh (1216.536916ms)\n[stdout] ℹ tests 5\n[stdout] ℹ suites 0\n[stdout] ℹ pass 3\n[stdout] ℹ fail 2\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 1271.402041\n[stdout] \n[stdout] ✖ failing tests:\n[stdout] \n[stdout] test at cloud/connection/tests/workspace-auth-postgres.test.mjs:42:11\n[stdout] ✖ concurrent refresh has one lease; stale completion and logout cannot resurrect a session (38.7175ms)\n[stdout]   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n[stdout]   \n[stdout]   'true' !== 'false'\n[stdout]   \n[stdout]       at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommandsWorkspaceAuthQA/cloud/connection/tests/workspace-auth-postgres.test.mjs:52:12)\n[stdout]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n[stdout]       at async Test.run (node:internal/test_runner/test:1404:7)\n[stdout]       at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommandsWorkspaceAuthQA/cloud/connection/tests/workspace-auth-postgres.test.mjs:42:3)\n[stdout]       at async Test.run (node:internal/test_runner/test:1404:7)\n[stdout]       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n[stdout]     generatedMessage: true,\n[stdout]     code: 'ERR_ASSERTION',\n[stdout]     actual: 'true',\n[stdout]     expected: 'false',\n[stdout]     operator: 'strictEqual',\n[stdout]     diff: 'simple'\n[stdout]   }"
+}

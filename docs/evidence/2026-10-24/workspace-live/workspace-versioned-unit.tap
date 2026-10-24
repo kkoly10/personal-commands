@@ -1,0 +1,36 @@
+✔ an old command reply cannot move its uncertain receipt or unlock a new account command (9.545167ms)
+✔ a delayed catalog cannot retarget the selected computer or populate its actions (0.997625ms)
+✔ selection changes, offline devices and incomplete catalogs disable dispatch (0.245792ms)
+✔ disconnect and reconnect discard delayed device metadata from the previous browser session (0.271083ms)
+✔ form arguments preserve Unicode, zero, explicit false, nested input and one operation identity (0.598625ms)
+✔ pending restoration contains receipt metadata only, excludes stale, malformed and future records (0.309375ms)
+✔ an absent or unknown receipt never settles an action whose outcome is still uncertain (0.197875ms)
+✔ native and page content is escaped before insertion into the workspace (0.332292ms)
+✔ service worker never intercepts API, mutations, query secrets or other origins (24.118667ms)
+✔ offline fallback serves only the generic shell and never queues an action (2.189958ms)
+✔ only the credential-free versioned entry uses fresh online HTML and a generic offline fallback (3.97175ms)
+✔ the online entry loads a complete immutable app module group and keeps the installed app identity (8.25525ms)
+✔ one cached release never fetches a different server module into its cohort (1.844208ms)
+✔ every precached asset exists and cache activation preserves unrelated apps (4.653834ms)
+✔ sealed provider values reject tampering, changed owner, other hub and wrong purpose (2.64425ms)
+✔ account session stores only sealed credentials and verifies current provider identity (2.478791ms)
+✔ one cross-instance refresh lease and deletion prevent logout resurrection (5.825625ms)
+✔ provider verified subject and session ID must match the saved account (0.5915ms)
+✔ the actual Supabase SDK creates browser-bound PKCE without browser token storage (10.771125ms)
+✔ an unrelated account cannot list, describe, call, read receipts or pair an existing hub (67.029125ms)
+✔ existing-owner proof links the exact account; wrong-account headers fail before hub access (49.690875ms)
+✔ unlinked and changed accounts cannot discover or open local or cloud browsers (33.928916ms)
+✔ connection metadata exposes the implemented browser route without promising full desktop streaming (5.507291ms)
+✔ invalid account cookie never falls back to a previous owner recovery session; logout is durable (12.132208ms)
+✔ explicit owner-key recovery works during an Auth outage without silently granting access (20.795042ms)
+✔ sign-in input, origin, callback state and expiry errors never expose provider diagnostics (9.454583ms)
+✔ a custom website origin changes sign-in only; the existing native hub remains stable (4.907084ms)
+✔ the branded email uses the provider confirmation URL for both button and fallback (1.539375ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 667.477167

@@ -1,0 +1,25 @@
+{
+  "/health": {
+    "status": 200,
+    "seconds": 0.087,
+    "body": {
+      "service": "Personal Commands Connection",
+      "protocolVersion": 1,
+      "liveness": "alive",
+      "readiness": "not_checked"
+    }
+  },
+  "/app/api/auth/config": {
+    "status": 200,
+    "seconds": 0.08,
+    "body": {
+      "provider": "supabase",
+      "emailLink": true,
+      "existingConnection": true,
+      "signInUrl": "https://personal-commands-connection.vercel.app/app/?app=1"
+    }
+  },
+  "/app/api/devices": {
+    "error": "HTTP Error 401: Unauthorized"
+  }
+}

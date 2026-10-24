@@ -5,6 +5,17 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 
 const win='11111111-1111-4111-8111-111111111111',mac='22222222-2222-4222-8222-222222222222';
+test('an old command reply cannot move its uncertain receipt or unlock a new account command',async()=>{
+ const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
+ const request=source.slice(source.indexOf('async function requestNative('),source.indexOf('function nativeValue('));
+ const model=new WorkspaceModel();model.devices=[{id:win,status:'online'}];model.acceptCatalog({device:{id:win},tools:[{name:'system.info'}]},model.select(win));
+ const state={user:{id:'old-account'},activity:[],pending:[],busy:new Set()},saved=new Map();let finish;
+ const context={model,state,crypto:{randomUUID:()=>mac},online:()=>true,Date,Error,Set,render:()=>{},notice:()=>{},settled:()=>{throw Error('Old reply must not settle');},remember:record=>{saved.set(state.user.id,[record]);state.pending.push(record);},api:()=>new Promise((resolve,reject)=>{finish=()=>reject(Object.assign(Error('Account changed'),{discarded:true}));})};
+ vm.runInNewContext(request+';globalThis.run=requestNative;',context);
+ const pending=context.run('system.info',{},{});assert.equal(saved.get('old-account').length,1);
+ model.resetSession();state.user={id:'new-account'};state.pending=[];state.activity=[];state.busy=new Set([win]);finish();await pending;
+ assert.equal(saved.has('new-account'),false);assert.equal(state.pending.length,0);assert.equal(state.busy.has(win),true);
+});
 test('a delayed catalog cannot retarget the selected computer or populate its actions',()=>{
  const m=new WorkspaceModel();m.devices=[{id:win,status:'online'},{id:mac,status:'online'}];const first=m.select(win),second=m.select(mac);
  assert.equal(m.acceptCatalog({device:{id:win},tools:[{name:'windows.only'}]},first),false);assert.deepEqual(m.tools,[]);
@@ -56,6 +67,20 @@ test('offline fallback serves only the generic shell and never queues an action'
  const f=await workerFixture();f.context.fetch=async()=>{throw Error('OFFLINE');};let response;
  f.handlers.fetch({request:{url:'https://workspace.invalid/app/',method:'GET',mode:'navigate'},respondWith:p=>{response=p;},waitUntil:()=>{}});
  assert.equal(await response,f.cached);assert.equal(f.puts.length,0);
+});
+test('only the credential-free versioned entry uses fresh online HTML and a generic offline fallback',async()=>{
+ const f=await workerFixture(),fresh={kind:'new-index'};let fetched=0,response;f.context.fetch=async()=>{fetched++;return fresh;};
+ const request={url:'https://workspace.invalid/app/?app=1',method:'GET',mode:'navigate'};
+ f.handlers.fetch({request,respondWith:p=>{response=p;}});assert.equal(await response,fresh);assert.equal(fetched,1);assert.equal(f.puts.length,0);
+ f.context.fetch=async()=>{throw Error('OFFLINE');};f.handlers.fetch({request,respondWith:p=>{response=p;}});assert.equal(await response,f.cached);assert.equal(f.puts.length,0);
+ for(const url of ['https://workspace.invalid/app/?app=1&token=PRIVATE','https://workspace.invalid/app/?app=2','https://workspace.invalid/app/api/session?app=1']){let intercepted=false;f.handlers.fetch({request:{...request,url},respondWith:()=>{intercepted=true;}});assert.equal(intercepted,false);}
+});
+test('the online entry loads a complete immutable app module group and keeps the installed app identity',async()=>{
+ const html=await fs.readFile(new URL('../public/app/index.html',import.meta.url),'utf8'),match=html.match(/src="(\/app\/releases\/[a-f0-9]{20}\/app\.mjs)"/);assert(match);
+ const directory=match[1].slice(1,match[1].lastIndexOf('/')+1);
+ for(const name of ['app.mjs','model.mjs','flows.mjs','styles.css'])assert.equal((await fs.readFile(new URL('../public/'+directory+name,import.meta.url),'utf8')).replaceAll('\r\n','\n'),(await fs.readFile(new URL('../public/app/'+name,import.meta.url),'utf8')).replaceAll('\r\n','\n'));
+ const manifest=JSON.parse(await fs.readFile(new URL('../public/app/manifest.webmanifest',import.meta.url),'utf8'));assert.equal(manifest.id,'/app/');assert.equal(manifest.scope,'/app/');assert.equal(manifest.start_url,'/app/?app=1');
+ assert(html.includes('href="/app/?app=1"'));
 });
 test('one cached release never fetches a different server module into its cohort',async()=>{
  const f=await workerFixture();let fetched=false,response;f.context.fetch=async()=>{fetched=true;return {kind:'different-build'};};

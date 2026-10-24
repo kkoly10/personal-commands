@@ -1,0 +1,20 @@
+✖ actual legacy worker cannot restore the key-era client through the versioned entry or email return (12053.286125ms)
+ℹ Positive stale-cache control: real legacy worker still serves its frozen client after the server updates.
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12165.382584
+
+✖ failing tests:
+
+test at cloud/connection/tests/workspace-upgrade-browser.test.mjs:11:1
+✖ actual legacy worker cannot restore the key-era client through the versioned entry or email return (12053.286125ms)
+  Error: Not observed: Sign in with email
+      at until (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/workspace-upgrade-browser.test.mjs:43:200)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/workspace-upgrade-browser.test.mjs:49:32)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

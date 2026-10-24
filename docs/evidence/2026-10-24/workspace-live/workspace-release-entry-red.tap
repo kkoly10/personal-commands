@@ -1,0 +1,24 @@
+✖ release assembly requires its actual module entry while allowing harmless attribute ordering (183.41525ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 247.740125
+
+✖ failing tests:
+
+test at cloud/connection/tests/workspace-release-build.test.mjs:27:1
+✖ release assembly requires its actual module entry while allowing harmless attribute ordering (183.41525ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/workspace-release-build.test.mjs:30:110)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

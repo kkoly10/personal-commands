@@ -1,0 +1,15 @@
+✔ a late browser reply cannot repopulate another account or stale executor session map (1.048125ms)
+✔ standalone browser reads and effects carry the account observed when this panel was opened (12.78675ms)
+✔ a server-observed account change invalidates the old browser panel before reporting the refusal (0.763208ms)
+✔ a late successful executor reply is discarded after account invalidation or replacement (1.288333ms)
+✔ embedded in-chat browsing retains its own MCP authentication without a web login prerequisite (0.3785ms)
+✔ an invalidated or not-yet-authenticated standalone panel cannot dispatch a queued browser effect (0.386542ms)
+✔ workspace copy distinguishes implemented browsing from unimplemented desktop streaming (2.35175ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70.267541

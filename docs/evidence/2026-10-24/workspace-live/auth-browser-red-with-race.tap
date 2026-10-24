@@ -1,0 +1,119 @@
+✖ a late browser reply cannot repopulate another account or stale executor session map (1.576667ms)
+✖ standalone browser reads and effects carry the account observed when this panel was opened (13.375209ms)
+✖ a server-observed account change invalidates the old browser panel before reporting the refusal (0.782292ms)
+✔ embedded in-chat browsing retains its own MCP authentication without a web login prerequisite (0.930291ms)
+✖ workspace copy distinguishes implemented browsing from unimplemented desktop streaming (5.374375ms)
+✔ sealed provider values reject tampering, changed owner, other hub and wrong purpose (1.237875ms)
+✔ account session stores only sealed credentials and verifies current provider identity (1.114791ms)
+✔ one cross-instance refresh lease and deletion prevent logout resurrection (2.06675ms)
+✔ provider verified subject and session ID must match the saved account (0.323708ms)
+✔ the actual Supabase SDK creates browser-bound PKCE without browser token storage (5.214084ms)
+✔ an unrelated account cannot list, describe, call, read receipts or pair an existing hub (28.16725ms)
+✔ existing-owner proof links the exact account; wrong-account headers fail before hub access (10.55ms)
+✔ unlinked and changed accounts cannot discover or open local or cloud browsers (7.0175ms)
+✖ connection metadata exposes the implemented browser route without promising full desktop streaming (2.707333ms)
+✔ invalid account cookie never falls back to a previous owner recovery session; logout is durable (2.72675ms)
+✔ explicit owner-key recovery works during an Auth outage without silently granting access (5.688458ms)
+✔ sign-in input, origin, callback state and expiry errors never expose provider diagnostics (2.918209ms)
+✔ a custom website origin changes sign-in only; the existing native hub remains stable (2.796667ms)
+✔ the branded email uses the provider confirmation URL for both button and fallback (1.086459ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 14
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 221.282875
+
+✖ failing tests:
+
+test at cloud/connection/tests/browser-account-integration.test.mjs:7:1
+✖ a late browser reply cannot repopulate another account or stale executor session map (1.576667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:12:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at cloud/connection/tests/browser-account-integration.test.mjs:15:1
+✖ standalone browser reads and effects carry the account observed when this panel was opened (13.375209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'owned-account'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:19:72)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'owned-account',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at cloud/connection/tests/browser-account-integration.test.mjs:21:1
+✖ a server-observed account change invalidates the old browser panel before reporting the refusal (0.782292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:23:151)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at cloud/connection/tests/browser-account-integration.test.mjs:29:1
+✖ workspace copy distinguishes implemented browsing from unimplemented desktop streaming (5.374375ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(!app.includes('Cloud browser & live desktop'))
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:31:2)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at cloud/connection/tests/workspace-auth.test.mjs:111:1
+✖ connection metadata exposes the implemented browser route without promising full desktop streaming (2.707333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'https://hub.invalid/browser/'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/workspace-auth.test.mjs:114:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'https://hub.invalid/browser/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

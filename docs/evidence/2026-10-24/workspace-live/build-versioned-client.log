@@ -1,0 +1,6 @@
+
+> personal-commands-connection@0.1.0 build
+> node scripts/build-browser-ui.mjs && node scripts/build-web-assets.mjs
+
+{"browserUiBuilt":true,"checked":false,"scriptBytes":696223}
+{"cohort":"pc-workspace-shell-6aa814b22217e483db1e","release":"3886a8b55ddb324f32d4","assetCount":53,"checked":false}

@@ -1,0 +1,109 @@
+✖ a late browser reply cannot repopulate another account or stale executor session map (1.165125ms)
+✖ standalone browser reads and effects carry the account observed when this panel was opened (0.535375ms)
+✖ a server-observed account change invalidates the old browser panel before reporting the refusal (0.823792ms)
+✖ a late successful executor reply is discarded after account invalidation or replacement (0.477209ms)
+✔ embedded in-chat browsing retains its own MCP authentication without a web login prerequisite (0.404291ms)
+✔ an invalidated or not-yet-authenticated standalone panel cannot dispatch a queued browser effect (1.064083ms)
+✔ workspace copy distinguishes implemented browsing from unimplemented desktop streaming (3.433958ms)
+▶ ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path
+  ✔ open (7.577458ms)
+  ✔ go (2.008417ms)
+  ✔ enter (1.531125ms)
+✔ ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path (11.832583ms)
+✔ bad addresses never dispatch opening; duplicate taps and uncertain retries reuse one operation (1.887583ms)
+✔ reattaching a busy profile keeps the existing address and explains that Go is a separate navigation (1.411125ms)
+✔ a late renewal for Mac cannot steal a newly selected cloud panel or trigger reopening (1.446708ms)
+✔ restored chat renews its exact viewer instead of reusing a spent ticket; bfcache does not replay opening or input (1.925166ms)
+✔ explicit reconnect remains usable after a mobile pagehide without a persisted pageshow (1.30125ms)
+✔ a host reply without hidden viewer metadata produces an actionable error instead of silent disconnect (1.40675ms)
+✔ ChatGPT canonical metadata wrapper reconnects the exact session and refuses a different session (1.694583ms)
+✔ a relay welcome without a decoded picture is not reported as connected and times out visibly (1.547583ms)
+✔ WKWebView image fallback works and an old suspended decode cannot block a new connection (2.711125ms)
+✔ a socket error remains visible after close instead of turning into an unexplained disconnect (1.049834ms)
+✔ a stalled WKWebView bitmap decoder falls back within a bounded interval (1.498666ms)
+✔ phone tap and swipe target the live canvas only, with no duplicate compatibility click (2.002667ms)
+✔ a changed web account clears the actual panel and a late opening cannot reconnect it, including bfcache (1.153041ms)
+✔ an unlinked verified account receives a link-workspace explanation without discovering executors (0.664959ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 21
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.663875
+
+✖ failing tests:
+
+test at cloud/connection/tests/browser-account-integration.test.mjs:7:1
+✖ a late browser reply cannot repopulate another account or stale executor session map (1.165125ms)
+  ReferenceError: browserViewerEnvelope is not defined
+      at Object.acceptReply (evalmachine.<anonymous>:1:123)
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:13:89)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at cloud/connection/tests/browser-account-integration.test.mjs:15:1
+✖ standalone browser reads and effects carry the account observed when this panel was opened (0.535375ms)
+  ReferenceError: AbortController is not defined
+      at fetchServer (evalmachine.<anonymous>:9:56)
+      at Object.server (evalmachine.<anonymous>:5:94)
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:18:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at cloud/connection/tests/browser-account-integration.test.mjs:21:1
+✖ a server-observed account change invalidates the old browser panel before reporting the refusal (0.823792ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /WEB_ACCOUNT_CHANGED/. Input:
+  
+  'ReferenceError: AbortController is not defined'
+  
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:23:57)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ReferenceError: AbortController is not defined
+        at fetchServer (evalmachine.<anonymous>:9:56)
+        at Object.server (evalmachine.<anonymous>:5:94)
+        at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:23:86)
+        at Test.runInAsyncScope (node:async_hooks:226:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+        at Test.postRun (node:internal/test_runner/test:1537:19)
+        at Test.run (node:internal/test_runner/test:1462:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: /WEB_ACCOUNT_CHANGED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at cloud/connection/tests/browser-account-integration.test.mjs:25:1
+✖ a late successful executor reply is discarded after account invalidation or replacement (0.477209ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /WEB_ACCOUNT_CHANGED/. Input:
+  
+  'ReferenceError: AbortController is not defined'
+  
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:31:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ReferenceError: AbortController is not defined
+        at fetchServer (evalmachine.<anonymous>:9:56)
+        at Object.server (evalmachine.<anonymous>:5:94)
+        at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:29:80)
+        at Test.runInAsyncScope (node:async_hooks:226:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+        at Test.postRun (node:internal/test_runner/test:1537:19)
+        at Test.run (node:internal/test_runner/test:1462:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: /WEB_ACCOUNT_CHANGED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

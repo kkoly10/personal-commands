@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-23T22:23:44.861Z",
+  "authProject": "bubpvvudboubngfyofhd",
+  "realDedicatedDatabaseRpcPassed": true,
+  "emailAuthConfigured": true,
+  "recoveryKeyPathPassed": true,
+  "checks": [
+    {
+      "platform": "darwin",
+      "realSystemInfoPassed": true
+    },
+    {
+      "platform": "win32",
+      "realSystemInfoPassed": true
+    }
+  ],
+  "anonymousDeviceReadDenied": true,
+  "logoutCookieClearPassed": true,
+  "limits": [
+    "Existing owner-key recovery; this is not email/account login acceptance.",
+    "No workspace claim, native installation, invitation, email or payment was performed by this verification."
+  ]
+}

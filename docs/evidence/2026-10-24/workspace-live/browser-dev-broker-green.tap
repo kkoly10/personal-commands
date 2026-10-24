@@ -1,0 +1,32 @@
+✔ preview upstream is a fixed HTTPS origin, not a client-selected proxy (2.597416ms)
+✔ existing hub adapters preserve exact device, request, principal and schema without database credentials (6.7925ms)
+✔ lost upstream write replies retain the original receipt identity and are never retried (0.65525ms)
+✔ development browser operations use the existing authenticated broker without copying its relay signing secret (3.185667ms)
+✔ broker protocol errors, pending native receipts and lost replies never silently become a completed or repeated browser action (2.2725ms)
+✔ actual web routes keep account guards ahead of the existing-hub browser broker and preserve its response shape (256.380042ms)
+✔ browser broker readback rejects independently changed target/session fields and missing viewer evidence (9.7205ms)
+✔ SSE catalogs are parsed structurally; missing/failed metadata cannot become an empty supported catalog (2.340959ms)
+{"event":"connection_error","code":"CONNECTION_NOT_CONFIGURED","route":"/mcp/hub"}
+✔ deployed app API selects the existing-hub adapter with no database credentials; old routes keep their configuration contract (33.597667ms)
+✔ sealed provider values reject tampering, changed owner, other hub and wrong purpose (2.184542ms)
+✔ account session stores only sealed credentials and verifies current provider identity (1.927709ms)
+✔ one cross-instance refresh lease and deletion prevent logout resurrection (4.768209ms)
+✔ provider verified subject and session ID must match the saved account (1.363291ms)
+✔ the actual Supabase SDK creates browser-bound PKCE without browser token storage (16.785625ms)
+✔ an unrelated account cannot list, describe, call, read receipts or pair an existing hub (278.629875ms)
+✔ existing-owner proof links the exact account; wrong-account headers fail before hub access (66.054041ms)
+✔ unlinked and changed accounts cannot discover or open local or cloud browsers (54.437166ms)
+✔ connection metadata exposes the implemented browser route without promising full desktop streaming (26.471667ms)
+✔ invalid account cookie never falls back to a previous owner recovery session; logout is durable (24.225375ms)
+✔ explicit owner-key recovery works during an Auth outage without silently granting access (95.3145ms)
+✔ sign-in input, origin, callback state and expiry errors never expose provider diagnostics (54.096875ms)
+✔ a custom website origin changes sign-in only; the existing native hub remains stable (22.591167ms)
+✔ the branded email uses the provider confirmation URL for both button and fallback (31.402042ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1178.3435

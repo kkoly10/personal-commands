@@ -1,0 +1,40 @@
+✔ preview upstream is a fixed HTTPS origin, not a client-selected proxy (0.673125ms)
+✔ existing hub adapters preserve exact device, request, principal and schema without database credentials (2.908417ms)
+✔ lost upstream write replies retain the original receipt identity and are never retried (0.189ms)
+✖ development browser operations use the existing authenticated broker without copying its relay signing secret (0.215208ms)
+✖ broker protocol errors, pending native receipts and lost replies never silently become a completed or repeated browser action (0.163875ms)
+✔ SSE catalogs are parsed structurally; missing/failed metadata cannot become an empty supported catalog (0.585708ms)
+{"event":"connection_error","code":"CONNECTION_NOT_CONFIGURED","route":"/mcp/hub"}
+✔ deployed app API selects the existing-hub adapter with no database credentials; old routes keep their configuration contract (30.153958ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 218.034667
+
+✖ failing tests:
+
+test at cloud/connection/tests/web-hub-store.test.mjs:23:1
+✖ development browser operations use the existing authenticated broker without copying its relay signing secret (0.215208ms)
+  TypeError: store.browserService is not a function
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/web-hub-store.test.mjs:26:22)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at cloud/connection/tests/web-hub-store.test.mjs:34:1
+✖ broker protocol errors, pending native receipts and lost replies never silently become a completed or repeated browser action (0.163875ms)
+  TypeError: store.browserService is not a function
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/web-hub-store.test.mjs:37:29)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
