@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-24T04:14:43.744Z",
+  "source": "6f4820d1bd0baf5710256598670302f5f418f9c2",
+  "origin": "https://personal-commands-connection.vercel.app",
+  "resourceUri": "ui://personal-commands/browser/v4.html",
+  "resourceSha256": "72f609a6810589eafa108a0004754d4496a551486653b775d70f6e04138a6f71",
+  "exactPublishedBytes": true,
+  "profileBusyReattached": true,
+  "existingSessionPreserved": true,
+  "existingAddressAndControllerPreserved": true,
+  "noNavigationOrRecovery": true,
+  "syntheticClientOrigin": "https://asdk_app_6ad027bc797481919be6c462bdc937bf.web-sandbox.oaiusercontent.com",
+  "authenticatedFrame": {
+    "firstFrameMs": 311,
+    "width": 1280,
+    "height": 800
+  },
+  "physicalPhone": false,
+  "viewerDetachedAfterCheck": true
+}
