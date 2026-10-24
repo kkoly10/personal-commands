@@ -1,0 +1,32 @@
+{
+  "rollback": {
+    "id": "dpl_3VX1FrEasjNYNcDYExVMvXgPG3tc",
+    "source": "1c6e4c347745c9f6a731c983ab44f5f64a49fe53"
+  },
+  "candidate": {
+    "id": "dpl_AR7vEaTfGzchD2196e9g2n5AtLmF",
+    "source": "c9e164fa339dd7e5650e2a7db344cc0a99a59071"
+  },
+  "servedAssets": [
+    {
+      "asset": "browser/browser.js",
+      "sha256": "33390b2e4201835ba7071968b1859c183f90eb0e2c7adddd31640d0be4bcc59e"
+    },
+    {
+      "asset": "browser/browser.css",
+      "sha256": "c15882c30835fb566381a64a4af291be36c4dcc9012b22de5ea4b2cd97345e13"
+    },
+    {
+      "asset": "app/index.html",
+      "sha256": "0434080b22b677e157a987d53190a22e197af8465fb4d95704895eeb911f4257"
+    },
+    {
+      "asset": "download/windows/index.html",
+      "sha256": "a64e2a2b9478a60573aee8c5e4cc6cf6547d202c30d2c52029df24f148c473a7"
+    },
+    {
+      "asset": "setup/PersonalCommands-Setup-d2c4966916ef-x64.exe",
+      "sha256": "0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c"
+    }
+  ]
+}

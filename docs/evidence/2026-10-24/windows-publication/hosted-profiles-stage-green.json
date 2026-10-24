@@ -1,0 +1,33 @@
+{
+  "origin": "https://personal-commands-connection-g66kn0qqw-komlan-kouhikos-projects.vercel.app",
+  "checks": [
+    "anonymous profiles refused",
+    "existing owner recovery works without a new key",
+    {
+      "exactDevice": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "execution": "local",
+      "profileCount": 0,
+      "viewerIssued": false
+    },
+    {
+      "exactDevice": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "execution": "local",
+      "profileCount": 1,
+      "viewerIssued": false
+    },
+    {
+      "exactDevice": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "execution": "cloud",
+      "profileCount": 0,
+      "viewerIssued": false
+    },
+    "changed account refused"
+  ],
+  "cleanup": {
+    "recoverySessionDisconnected": true
+  },
+  "source": "c9e164fa339dd7e5650e2a7db344cc0a99a59071",
+  "devicesReadStatus": 200,
+  "completed": true
+}
+

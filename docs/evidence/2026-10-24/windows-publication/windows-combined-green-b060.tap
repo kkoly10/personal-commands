@@ -1,0 +1,1338 @@
+TAP version 13
+# Subtest: device-bound discovery exposes current exact native schemas without Mac-only tools or dispatch wrapper
+ok 1 - device-bound discovery exposes current exact native schemas without Mac-only tools or dispatch wrapper
+  ---
+  duration_ms: 835.8584
+  type: 'test'
+  ...
+# Subtest: a normal native call binds Windows, validates native arguments and retains receipt identity
+ok 2 - a normal native call binds Windows, validates native arguments and retains receipt identity
+  ---
+  duration_ms: 127.0257
+  type: 'test'
+  ...
+# Subtest: compact hub removes legacy schema load while preserving the old endpoint
+ok 3 - compact hub removes legacy schema load while preserving the old endpoint
+  ---
+  duration_ms: 332.2866
+  type: 'test'
+  ...
+# {"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+# Subtest: exact-name specialization is small, rejects unknown filters and prevents out-of-filter dispatch
+ok 4 - exact-name specialization is small, rejects unknown filters and prevents out-of-filter dispatch
+  ---
+  duration_ms: 208.3908
+  type: 'test'
+  ...
+# {"event":"connection_error","code":"DEVICE_UNKNOWN","route":"/mcp/device/:device"}
+# {"event":"connection_error","code":"DEVICE_UNKNOWN","route":"/mcp/device/:device"}
+# Subtest: authentication, unknown/revoked targets and malformed catalogs cause zero execution
+ok 5 - authentication, unknown/revoked targets and malformed catalogs cause zero execution
+  ---
+  duration_ms: 465.3658
+  type: 'test'
+  ...
+# Subtest: catalog changes are re-read and offline/privacy failures never route to the Mac
+ok 6 - catalog changes are re-read and offline/privacy failures never route to the Mac
+  ---
+  duration_ms: 116.1651
+  type: 'test'
+  ...
+# Subtest: uncertain effects preserve read-only bound reconciliation; invalid retry metadata never submits
+ok 7 - uncertain effects preserve read-only bound reconciliation; invalid retry metadata never submits
+  ---
+  duration_ms: 53.8004
+  type: 'test'
+  ...
+# Subtest: a broken native catalog cannot strand the receipt of an already attempted effect
+ok 8 - a broken native catalog cannot strand the receipt of an already attempted effect
+  ---
+  duration_ms: 35.7766
+  type: 'test'
+  ...
+# Subtest: bound native binary/image results remain intact
+ok 9 - bound native binary/image results remain intact
+  ---
+  duration_ms: 106.3847
+  type: 'test'
+  ...
+# Subtest: Vercel wildcard rewrite metadata does not invalidate native discovery or its exact filter
+ok 10 - Vercel wildcard rewrite metadata does not invalidate native discovery or its exact filter
+  ---
+  duration_ms: 73.8397
+  type: 'test'
+  ...
+# {"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+# {"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+# {"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+# {"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+# Subtest: rewrite metadata cannot change the bound target, hide duplicate filters or permit arbitrary query keys
+ok 11 - rewrite metadata cannot change the bound target, hide duplicate filters or permit arbitrary query keys
+  ---
+  duration_ms: 54.2289
+  type: 'test'
+  ...
+# Subtest: a late browser reply cannot repopulate another account or stale executor session map
+ok 12 - a late browser reply cannot repopulate another account or stale executor session map
+  ---
+  duration_ms: 3.634
+  type: 'test'
+  ...
+# Subtest: standalone browser reads and effects carry the account observed when this panel was opened
+ok 13 - standalone browser reads and effects carry the account observed when this panel was opened
+  ---
+  duration_ms: 62.7644
+  type: 'test'
+  ...
+# Subtest: a server-observed account change invalidates the old browser panel before reporting the refusal
+ok 14 - a server-observed account change invalidates the old browser panel before reporting the refusal
+  ---
+  duration_ms: 3.3722
+  type: 'test'
+  ...
+# Subtest: a late successful executor reply is discarded after account invalidation or replacement
+ok 15 - a late successful executor reply is discarded after account invalidation or replacement
+  ---
+  duration_ms: 4.5186
+  type: 'test'
+  ...
+# Subtest: embedded in-chat browsing retains its own MCP authentication without a web login prerequisite
+ok 16 - embedded in-chat browsing retains its own MCP authentication without a web login prerequisite
+  ---
+  duration_ms: 1.7561
+  type: 'test'
+  ...
+# Subtest: an invalidated or not-yet-authenticated standalone panel cannot dispatch a queued browser effect
+ok 17 - an invalidated or not-yet-authenticated standalone panel cannot dispatch a queued browser effect
+  ---
+  duration_ms: 2.5405
+  type: 'test'
+  ...
+# Subtest: workspace copy distinguishes implemented browsing from unimplemented desktop streaming
+ok 18 - workspace copy distinguishes implemented browsing from unimplemented desktop streaming
+  ---
+  duration_ms: 24.0209
+  type: 'test'
+  ...
+# Subtest: actual local developer server serves both browser entries with the hosted media policy
+ok 19 - actual local developer server serves both browser entries with the hosted media policy
+  ---
+  duration_ms: 946.9819
+  type: 'test'
+  ...
+# Subtest: hosted browser entry accepts the platform-normalized slash form with the exact media CSP
+ok 20 - hosted browser entry accepts the platform-normalized slash form with the exact media CSP
+  ---
+  duration_ms: 130.8832
+  type: 'test'
+  ...
+# Subtest: shared browser entry allows only the exact secure media origin and serves HEAD without a body
+ok 21 - shared browser entry allows only the exact secure media origin and serves HEAD without a body
+  ---
+  duration_ms: 178.4099
+  type: 'test'
+  ...
+# Subtest: actual MCP preserves structuredContent, hidden viewer metadata, app resource/CSP and executor schemas
+ok 22 - actual MCP preserves structuredContent, hidden viewer metadata, app resource/CSP and executor schemas
+  ---
+  duration_ms: 951.4835
+  type: 'test'
+  ...
+# Subtest: actual Chromium and authenticated runtime share the relay view, Unicode input, one owned write, handback, disconnect and Stop
+ok 23 - actual Chromium and authenticated runtime share the relay view, Unicode input, one owned write, handback, disconnect and Stop
+  ---
+  duration_ms: 6941.9512
+  type: 'test'
+  ...
+# Subtest: human sign-in stays in the exact browser profile; agent handback and viewer reconnect retain its HttpOnly session
+ok 24 - human sign-in stays in the exact browser profile; agent handback and viewer reconnect retain its HttpOnly session
+  ---
+  duration_ms: 4019.9226
+  type: 'test'
+  ...
+# Subtest: opening a busy exact owned profile reattaches on the selected executor without navigating or changing control
+ok 25 - opening a busy exact owned profile reattaches on the selected executor without navigating or changing control
+  ---
+  duration_ms: 10.8145
+  type: 'test'
+  ...
+# Subtest: busy profile lookup never picks a different, non-ready, invalid or ambiguous profile
+ok 26 - busy profile lookup never picks a different, non-ready, invalid or ambiguous profile
+  ---
+  duration_ms: 6.0289
+  type: 'test'
+  ...
+# Subtest: uncertain openings and other errors never trigger profile lookup, recovery or fallback
+ok 27 - uncertain openings and other errors never trigger profile lookup, recovery or fallback
+  ---
+  duration_ms: 1.7313
+  type: 'test'
+  ...
+# Subtest: a closed session is distinguished from an interrupted one before any relay attachment or browser effect
+ok 28 - a closed session is distinguished from an interrupted one before any relay attachment or browser effect
+  ---
+  duration_ms: 2.0254
+  type: 'test'
+  ...
+# Subtest: available profiles belong to the exact chosen executor and do not create viewers, open or navigate browsers
+ok 29 - available profiles belong to the exact chosen executor and do not create viewers, open or navigate browsers
+  ---
+  duration_ms: 1.0785
+  type: 'test'
+  ...
+# Subtest: connection tracing identifies an iPhone origin rejection and authenticated frame without logging tickets or page contents
+ok 30 - connection tracing identifies an iPhone origin rejection and authenticated frame without logging tickets or page contents
+  ---
+  duration_ms: 115.2012
+  type: 'test'
+  ...
+# Subtest: ChatGPT generated sandbox origin can join only with an exact session ticket
+ok 31 - ChatGPT generated sandbox origin can join only with an exact session ticket
+  ---
+  duration_ms: 29.7584
+  type: 'test'
+  ...
+# Subtest: ChatGPT sandbox matching is explicit, one DNS label and HTTPS without extra URL components
+ok 32 - ChatGPT sandbox matching is explicit, one DNS label and HTTPS without extra URL components
+  ---
+  duration_ms: 1.3096
+  type: 'test'
+  ...
+# Subtest: the observed ChatGPT iPhone app origin is supported without accepting arbitrary underscore hosts
+ok 33 - the observed ChatGPT iPhone app origin is supported without accepting arbitrary underscore hosts
+  ---
+  duration_ms: 0.8058
+  type: 'test'
+  ...
+# Subtest: the observed iPhone app origin still needs the correct single-use viewer ticket
+ok 34 - the observed iPhone app origin still needs the correct single-use viewer ticket
+  ---
+  duration_ms: 25.1612
+  type: 'test'
+  ...
+# Subtest: an allowed ChatGPT sandbox without a valid session ticket still cannot authenticate
+ok 35 - an allowed ChatGPT sandbox without a valid session ticket still cannot authenticate
+  ---
+  duration_ms: 16.7072
+  type: 'test'
+  ...
+# Subtest: relay tokens bind role, exact session/device/channel, signature and bounded expiry
+ok 36 - relay tokens bind role, exact session/device/channel, signature and bounded expiry
+  ---
+  duration_ms: 4.2463
+  type: 'test'
+  ...
+# Subtest: real WebSockets relay only the bound pair; token replay and cross-session pairing close
+ok 37 - real WebSockets relay only the bound pair; token replay and cross-session pairing close
+  ---
+  duration_ms: 48.0348
+  type: 'test'
+  ...
+# Subtest: relay rejects wrong origin before authentication and limits channel capacity
+ok 38 - relay rejects wrong origin before authentication and limits channel capacity
+  ---
+  duration_ms: 18.1992
+  type: 'test'
+  ...
+# Subtest: explicit broker routing preserves native contracts and keeps all viewer authority in _meta
+ok 39 - explicit broker routing preserves native contracts and keeps all viewer authority in _meta
+  ---
+  duration_ms: 3.526
+  type: 'test'
+  ...
+# Subtest: unconfigured media cannot open a browser, and uncertain effects keep their exact receipt without fallback
+ok 40 - unconfigured media cannot open a browser, and uncertain effects keep their exact receipt without fallback
+  ---
+  duration_ms: 1.0616
+  type: 'test'
+  ...
+# Subtest: explicit same-device recovery exposes blank-navigation requirement without replay or executor migration
+ok 41 - explicit same-device recovery exposes blank-navigation requirement without replay or executor migration
+  ---
+  duration_ms: 1.263
+  type: 'test'
+  ...
+# Subtest: ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path
+    # Subtest: open
+    ok 1 - open
+      ---
+      duration_ms: 50.6805
+      type: 'test'
+      ...
+    # Subtest: go
+    ok 2 - go
+      ---
+      duration_ms: 10.8847
+      type: 'test'
+      ...
+    # Subtest: enter
+    ok 3 - enter
+      ---
+      duration_ms: 7.5991
+      type: 'test'
+      ...
+    1..3
+ok 42 - ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path
+  ---
+  duration_ms: 71.6798
+  type: 'test'
+  ...
+# Subtest: bad addresses never dispatch opening; duplicate taps and uncertain retries reuse one operation
+ok 43 - bad addresses never dispatch opening; duplicate taps and uncertain retries reuse one operation
+  ---
+  duration_ms: 7.7331
+  type: 'test'
+  ...
+# Subtest: reattaching a busy profile keeps the existing address and explains that Go is a separate navigation
+ok 44 - reattaching a busy profile keeps the existing address and explains that Go is a separate navigation
+  ---
+  duration_ms: 9.7105
+  type: 'test'
+  ...
+# Subtest: a late renewal for Mac cannot steal a newly selected cloud panel or trigger reopening
+ok 45 - a late renewal for Mac cannot steal a newly selected cloud panel or trigger reopening
+  ---
+  duration_ms: 9.349
+  type: 'test'
+  ...
+# Subtest: restored chat renews its exact viewer instead of reusing a spent ticket; bfcache does not replay opening or input
+ok 46 - restored chat renews its exact viewer instead of reusing a spent ticket; bfcache does not replay opening or input
+  ---
+  duration_ms: 7.1435
+  type: 'test'
+  ...
+# Subtest: explicit reconnect remains usable after a mobile pagehide without a persisted pageshow
+ok 47 - explicit reconnect remains usable after a mobile pagehide without a persisted pageshow
+  ---
+  duration_ms: 7.9677
+  type: 'test'
+  ...
+# Subtest: a host reply without hidden viewer metadata produces an actionable error instead of silent disconnect
+ok 48 - a host reply without hidden viewer metadata produces an actionable error instead of silent disconnect
+  ---
+  duration_ms: 6.6235
+  type: 'test'
+  ...
+# Subtest: ChatGPT canonical metadata wrapper reconnects the exact session and refuses a different session
+ok 49 - ChatGPT canonical metadata wrapper reconnects the exact session and refuses a different session
+  ---
+  duration_ms: 9.1843
+  type: 'test'
+  ...
+# Subtest: a relay welcome without a decoded picture is not reported as connected and times out visibly
+ok 50 - a relay welcome without a decoded picture is not reported as connected and times out visibly
+  ---
+  duration_ms: 9.2228
+  type: 'test'
+  ...
+# Subtest: WKWebView image fallback works and an old suspended decode cannot block a new connection
+ok 51 - WKWebView image fallback works and an old suspended decode cannot block a new connection
+  ---
+  duration_ms: 11.769
+  type: 'test'
+  ...
+# Subtest: a socket error remains visible after close instead of turning into an unexplained disconnect
+ok 52 - a socket error remains visible after close instead of turning into an unexplained disconnect
+  ---
+  duration_ms: 5.3012
+  type: 'test'
+  ...
+# Subtest: a stalled WKWebView bitmap decoder falls back within a bounded interval
+ok 53 - a stalled WKWebView bitmap decoder falls back within a bounded interval
+  ---
+  duration_ms: 7.9989
+  type: 'test'
+  ...
+# Subtest: phone tap and swipe target the live canvas only, with no duplicate compatibility click
+ok 54 - phone tap and swipe target the live canvas only, with no duplicate compatibility click
+  ---
+  duration_ms: 10.4522
+  type: 'test'
+  ...
+# Subtest: a changed web account clears the actual panel and a late opening cannot reconnect it, including bfcache
+ok 55 - a changed web account clears the actual panel and a late opening cannot reconnect it, including bfcache
+  ---
+  duration_ms: 7.6271
+  type: 'test'
+  ...
+# Subtest: an unlinked verified account receives a link-workspace explanation without discovering executors
+ok 56 - an unlinked verified account receives a link-workspace explanation without discovering executors
+  ---
+  duration_ms: 4.5996
+  type: 'test'
+  ...
+# Subtest: a verified capacity refusal opens nothing and permits only a later explicit fresh opening
+ok 57 - a verified capacity refusal opens nothing and permits only a later explicit fresh opening
+  ---
+  duration_ms: 21.6576
+  type: 'test'
+  ...
+# Subtest: an unknown structured broker failure cannot clear an opening identity or permit a changed opening
+ok 58 - an unknown structured broker failure cannot clear an opening identity or permit a changed opening
+  ---
+  duration_ms: 8.7837
+  type: 'test'
+  ...
+# Subtest: Open browser enlarges the exact existing browser without opening or renewing another session
+ok 59 - Open browser enlarges the exact existing browser without opening or renewing another session
+  ---
+  duration_ms: 6.245
+  type: 'test'
+  ...
+# Subtest: phone text remains a private draft until Send and clears only after native delivery is acknowledged
+ok 60 - phone text remains a private draft until Send and clears only after native delivery is acknowledged
+  ---
+  duration_ms: 10.8759
+  type: 'test'
+  ...
+# Subtest: failed text delivery keeps the draft, and Enter never submits after a rejected text input
+ok 61 - failed text delivery keeps the draft, and Enter never submits after a rejected text input
+  ---
+  duration_ms: 15.8486
+  type: 'test'
+  ...
+# Subtest: return to agent sends a same-browser continuation only after handback, without exporting a draft or claiming authentication
+ok 62 - return to agent sends a same-browser continuation only after handback, without exporting a draft or claiming authentication
+  ---
+  duration_ms: 6.171
+  type: 'test'
+  ...
+# Subtest: a host message failure does not undo native handback or silently resend a continuation
+ok 63 - a host message failure does not undo native handback or silently resend a continuation
+  ---
+  duration_ms: 14.92
+  type: 'test'
+  ...
+# Subtest: IME text waits for Send, editing during delivery preserves the new suffix, and reconnect clears drafts and composition
+ok 64 - IME text waits for Send, editing during delivery preserves the new suffix, and reconnect clears drafts and composition
+  ---
+  duration_ms: 8.792
+  type: 'test'
+  ...
+# Subtest: an Enter queued from an empty draft cannot target a newly selected computer
+ok 65 - an Enter queued from an empty draft cannot target a newly selected computer
+  ---
+  duration_ms: 12.5265
+  type: 'test'
+  ...
+# Subtest: host refusal of fullscreen remains an inline view without a false fullscreen claim or website action
+ok 66 - host refusal of fullscreen remains an inline view without a false fullscreen claim or website action
+  ---
+  duration_ms: 8.7909
+  type: 'test'
+  ...
+# Subtest: a structured host rejection of continuation is not reported as a resumed agent
+ok 67 - a structured host rejection of continuation is not reported as a resumed agent
+  ---
+  duration_ms: 13.3739
+  type: 'test'
+  ...
+# Subtest: partial host theme or viewport updates cannot reset the enlarged presentation
+ok 68 - partial host theme or viewport updates cannot reset the enlarged presentation
+  ---
+  duration_ms: 4.8047
+  type: 'test'
+  ...
+# Subtest: an account change clears a phone draft and a late input acknowledgement cannot restore controls or send Enter
+ok 69 - an account change clears a phone draft and a late input acknowledgement cannot restore controls or send Enter
+  ---
+  duration_ms: 9.6017
+  type: 'test'
+  ...
+# Subtest: an old account profile reply cannot repopulate the saved-browser selector after account invalidation
+ok 70 - an old account profile reply cannot repopulate the saved-browser selector after account invalidation
+  ---
+  duration_ms: 4.8508
+  type: 'test'
+  ...
+# Subtest: changing accounts clears already visible saved-profile names as well as cached profile metadata
+ok 71 - changing accounts clears already visible saved-profile names as well as cached profile metadata
+  ---
+  duration_ms: 5.3594
+  type: 'test'
+  ...
+# Subtest: restoring a definitely closed session leaves Open usable and never tries recovery or opening without a click
+ok 72 - restoring a definitely closed session leaves Open usable and never tries recovery or opening without a click
+  ---
+  duration_ms: 17.0228
+  type: 'test'
+  ...
+# Subtest: Open can replace a definitely closed binding in one explicit click, but a transport error cannot create another session
+    # Subtest: BROWSER_SESSION_CLOSED
+    ok 1 - BROWSER_SESSION_CLOSED
+      ---
+      duration_ms: 6.1835
+      type: 'test'
+      ...
+    # Subtest: BROWSER_SESSION_NOT_FOUND
+    ok 2 - BROWSER_SESSION_NOT_FOUND
+      ---
+      duration_ms: 20.9079
+      type: 'test'
+      ...
+    # Subtest: CONNECTION_REQUEST_FAILED
+    ok 3 - CONNECTION_REQUEST_FAILED
+      ---
+      duration_ms: 32.919
+      type: 'test'
+      ...
+    1..3
+ok 73 - Open can replace a definitely closed binding in one explicit click, but a transport error cannot create another session
+  ---
+  duration_ms: 61.2542
+  type: 'test'
+  ...
+# Subtest: Mac, Windows and cloud each open and restore the exact selected executor, with independent profile drafts
+ok 74 - Mac, Windows and cloud each open and restore the exact selected executor, with independent profile drafts
+  ---
+  duration_ms: 43.6844
+  type: 'test'
+  ...
+# Subtest: an uncertain opening on Mac cannot poison cloud or Windows; returning to Mac reconciles its original operation
+ok 75 - an uncertain opening on Mac cannot poison cloud or Windows; returning to Mac reconciles its original operation
+  ---
+  duration_ms: 17.3672
+  type: 'test'
+  ...
+# Subtest: a slow Mac opening does not disable another executor and its late result cannot steal that view
+ok 76 - a slow Mac opening does not disable another executor and its late result cannot steal that view
+  ---
+  duration_ms: 21.0599
+  type: 'test'
+  ...
+# Subtest: redelivered original host results cannot reset a human-selected computer or recycle a spent viewer ticket
+ok 77 - redelivered original host results cannot reset a human-selected computer or recycle a spent viewer ticket
+  ---
+  duration_ms: 15.6099
+  type: 'test'
+  ...
+# Subtest: connection diagnostics appear before the live viewport instead of below the phone keyboard controls
+ok 78 - connection diagnostics appear before the live viewport instead of below the phone keyboard controls
+  ---
+  duration_ms: 4.5657
+  type: 'test'
+  ...
+# Subtest: a closed lifecycle outcome in structuredContent works even when the chat host converts tool failures to exceptions
+ok 79 - a closed lifecycle outcome in structuredContent works even when the chat host converts tool failures to exceptions
+  ---
+  duration_ms: 6.7922
+  type: 'test'
+  ...
+# Subtest: a definite opening capacity refusal can be retried after capacity returns without replaying the refused operation
+ok 80 - a definite opening capacity refusal can be retried after capacity returns without replaying the refused operation
+  ---
+  duration_ms: 10.8246
+  type: 'test'
+  ...
+# Subtest: switching computers preserves the original address needed to reconcile an uncertain opening
+ok 81 - switching computers preserves the original address needed to reconcile an uncertain opening
+  ---
+  duration_ms: 15.0914
+  type: 'test'
+  ...
+# Subtest: the single existing cloud browser is visible and Open connects it without creating another profile or navigating
+ok 82 - the single existing cloud browser is visible and Open connects it without creating another profile or navigating
+  ---
+  duration_ms: 15.4317
+  type: 'test'
+  ...
+# Subtest: multiple open profiles require an explicit choice and a new profile remains an explicit selection
+ok 83 - multiple open profiles require an explicit choice and a new profile remains an explicit selection
+  ---
+  duration_ms: 10.5104
+  type: 'test'
+  ...
+# Subtest: a late Mac profile list cannot overwrite the cloud selection or a manually edited new profile
+ok 84 - a late Mac profile list cannot overwrite the cloud selection or a manually edited new profile
+  ---
+  duration_ms: 5.6108
+  type: 'test'
+  ...
+# Subtest: an open-profile listing that becomes closed cannot trap Open in another dead-session loop
+ok 85 - an open-profile listing that becomes closed cannot trap Open in another dead-session loop
+  ---
+  duration_ms: 7.2643
+  type: 'test'
+  ...
+# Subtest: address bar accepts bare hosts, paths, ports, loopback, IPv6 and Unicode domains consistently
+ok 86 - address bar accepts bare hosts, paths, ports, loopback, IPv6 and Unicode domains consistently
+  ---
+  duration_ms: 8.0361
+  type: 'test'
+  ...
+# Subtest: late frame status cannot roll human takeover or handback back to an older lease
+ok 87 - late frame status cannot roll human takeover or handback back to an older lease
+  ---
+  duration_ms: 0.4633
+  type: 'test'
+  ...
+# Subtest: missing, stale, future and disconnected frames disable input despite an old ready status
+ok 88 - missing, stale, future and disconnected frames disable input despite an old ready status
+  ---
+  duration_ms: 3.8856
+  type: 'test'
+  ...
+# Subtest: late viewer/open/recovery replies cannot replace a different computer or newer connection
+ok 89 - late viewer/open/recovery replies cannot replace a different computer or newer connection
+  ---
+  duration_ms: 0.7921
+  type: 'test'
+  ...
+# Subtest: keyboard relay keeps a host escape route, shortcuts and composition without losing ordinary remote keys
+ok 90 - keyboard relay keeps a host escape route, shortcuts and composition without losing ordinary remote keys
+  ---
+  duration_ms: 2.8229
+  type: 'test'
+  ...
+# Subtest: whole local companion path: HTTPS MCP → real PostgreSQL queue → authenticated AgentRuntime → independently read owned files
+ok 91 - whole local companion path: HTTPS MCP → real PostgreSQL queue → authenticated AgentRuntime → independently read owned files # SKIP
+  ---
+  duration_ms: 1.9363
+  type: 'test'
+  ...
+# Subtest: boundary errors never forward raw numeric codes, messages or arbitrary backend fields
+ok 92 - boundary errors never forward raw numeric codes, messages or arbitrary backend fields
+  ---
+  duration_ms: 2.7057
+  type: 'test'
+  ...
+# Subtest: receipt guidance requires a valid exact request and device, with unknown outcome
+ok 93 - receipt guidance requires a valid exact request and device, with unknown outcome
+  ---
+  duration_ms: 0.6031
+  type: 'test'
+  ...
+# Subtest: actual HTTP loss after an owned effect is reconciled by readback without a second write
+ok 94 - actual HTTP loss after an owned effect is reconciled by readback without a second write
+  ---
+  duration_ms: 382.1257
+  type: 'test'
+  ...
+# Owned receipt fixture: C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-connection-receipt-eXTiCe
+# Subtest: live: one-use pairing survives separate service instances
+ok 95 - live: one-use pairing survives separate service instances # SKIP
+  ---
+  duration_ms: 2.9407
+  type: 'test'
+  ...
+# Subtest: live: concurrent dispatchers cannot claim the same action twice
+ok 96 - live: concurrent dispatchers cannot claim the same action twice # SKIP
+  ---
+  duration_ms: 0.3414
+  type: 'test'
+  ...
+# Subtest: live: reconnect preserves uncertain outcome instead of redelivering
+ok 97 - live: reconnect preserves uncertain outcome instead of redelivering # SKIP
+  ---
+  duration_ms: 0.2962
+  type: 'test'
+  ...
+# Subtest: live: wrong credentials and revocation do not acquire work
+ok 98 - live: wrong credentials and revocation do not acquire work # SKIP
+  ---
+  duration_ms: 0.2636
+  type: 'test'
+  ...
+# Subtest: live: a durable deadline expires queued work without dispatch
+ok 99 - live: a durable deadline expires queued work without dispatch # SKIP
+  ---
+  duration_ms: 2.5689
+  type: 'test'
+  ...
+# Subtest: live: a replayed request returns the durable effect once and rejects changed arguments
+ok 100 - live: a replayed request returns the durable effect once and rejects changed arguments # SKIP
+  ---
+  duration_ms: 1.6015
+  type: 'test'
+  ...
+# Subtest: live: a worker update publishes its real native catalog without re-enrollment
+ok 101 - live: a worker update publishes its real native catalog without re-enrollment # SKIP
+  ---
+  duration_ms: 3.7608
+  type: 'test'
+  ...
+# Subtest: live: busy-session heartbeats retain presence and stale sessions cannot revive
+ok 102 - live: busy-session heartbeats retain presence and stale sessions cannot revive # SKIP
+  ---
+  duration_ms: 0.2436
+  type: 'test'
+  ...
+# Subtest: live: internal queue checks cannot extend the last device heartbeat
+ok 103 - live: internal queue checks cannot extend the last device heartbeat # SKIP
+  ---
+  duration_ms: 0.543
+  type: 'test'
+  ...
+# Subtest: hub initialization and fresh tool listing explain explicit multi-computer routing
+ok 104 - hub initialization and fresh tool listing explain explicit multi-computer routing
+  ---
+  duration_ms: 658.4276
+  type: 'test'
+  ...
+# Subtest: old capability calls retain native tools and reveal Windows without exposing device credentials
+ok 105 - old capability calls retain native tools and reveal Windows without exposing device credentials
+  ---
+  duration_ms: 152.4333
+  type: 'test'
+  ...
+# Subtest: Mac offline remains an error but does not hide independently online Windows
+ok 106 - Mac offline remains an error but does not hide independently online Windows
+  ---
+  duration_ms: 147.1219
+  type: 'test'
+  ...
+# Subtest: Mac privacy refusal remains a refusal; hub discovery reveals no Mac screen or native tool data
+ok 107 - Mac privacy refusal remains a refusal; hub discovery reveals no Mac screen or native tool data
+  ---
+  duration_ms: 146.1634
+  type: 'test'
+  ...
+# Subtest: a discovery outage does not turn successful Mac health into a missing-Windows claim
+ok 108 - a discovery outage does not turn successful Mac health into a missing-Windows claim
+  ---
+  duration_ms: 144.1579
+  type: 'test'
+  ...
+# Subtest: legacy write calls preserve their Mac target and never choose Windows implicitly
+ok 109 - legacy write calls preserve their Mac target and never choose Windows implicitly
+  ---
+  duration_ms: 273.32
+  type: 'test'
+  ...
+# Subtest: existing capability binding refreshes hub metadata without calling a computer or claiming ChatGPT reload
+ok 110 - existing capability binding refreshes hub metadata without calling a computer or claiming ChatGPT reload
+  ---
+  duration_ms: 146.8169
+  type: 'test'
+  ...
+# Subtest: a later refresh sees a new device and changed schemas through the same registered binding
+ok 111 - a later refresh sees a new device and changed schemas through the same registered binding
+  ---
+  duration_ms: 435.13
+  type: 'test'
+  ...
+# Subtest: refresh reports per-device catalog failures as partial without leaking backend errors
+ok 112 - refresh reports per-device catalog failures as partial without leaking backend errors
+  ---
+  duration_ms: 314.904
+  type: 'test'
+  ...
+# Subtest: refresh discovery failure is an error and never claims it refreshed ChatGPT
+ok 113 - refresh discovery failure is an error and never claims it refreshed ChatGPT
+  ---
+  duration_ms: 201.4668
+  type: 'test'
+  ...
+# Subtest: refresh rejects execution fields and revoked/unknown targets before computer dispatch
+ok 114 - refresh rejects execution fields and revoked/unknown targets before computer dispatch
+  ---
+  duration_ms: 474.8234
+  type: 'test'
+  ...
+# Subtest: large refreshes bound catalog reads and support an explicit remaining device
+ok 115 - large refreshes bound catalog reads and support an explicit remaining device
+  ---
+  duration_ms: 369.8348
+  type: 'test'
+  ...
+# Subtest: malformed or duplicate catalog entries never produce a successful refresh
+ok 116 - malformed or duplicate catalog entries never produce a successful refresh
+  ---
+  duration_ms: 447.9347
+  type: 'test'
+  ...
+# Subtest: binary file reads survive the cloud without being mislabeled as images
+ok 117 - binary file reads survive the cloud without being mislabeled as images
+  ---
+  duration_ms: 74.2631
+  type: 'test'
+  ...
+# Subtest: legacy and explicitly routed screenshots preserve real MCP image blocks
+ok 118 - legacy and explicitly routed screenshots preserve real MCP image blocks
+  ---
+  duration_ms: 179.1005
+  type: 'test'
+  ...
+# Subtest: device dispatch normalizes UTF-8 files and task results using the selected native tool
+ok 119 - device dispatch normalizes UTF-8 files and task results using the selected native tool
+  ---
+  duration_ms: 129.7942
+  type: 'test'
+  ...
+# Subtest: image-like arbitrary tool data is retained and never silently discarded
+ok 120 - image-like arbitrary tool data is retained and never silently discarded
+  ---
+  duration_ms: 0.4267
+  type: 'test'
+  ...
+# Subtest: lost database responses preserve a read-only receipt path through the actual MCP protocol
+ok 121 - lost database responses preserve a read-only receipt path through the actual MCP protocol
+  ---
+  duration_ms: 45.4353
+  type: 'test'
+  ...
+# Subtest: an old host search schema receives a same-device recovery route to real native cursor results
+ok 122 - an old host search schema receives a same-device recovery route to real native cursor results
+  ---
+  duration_ms: 1018.1361
+  type: 'test'
+  ...
+# Subtest: legacy search privacy refusal stays a refusal without a recovery hint or other-device dispatch
+ok 123 - legacy search privacy refusal stays a refusal without a recovery hint or other-device dispatch
+  ---
+  duration_ms: 74.5389
+  type: 'test'
+  ...
+# Subtest: actual disposable PostgreSQL preserves polling behavior without empty presence writes
+ok 124 - actual disposable PostgreSQL preserves polling behavior without empty presence writes # SKIP
+  ---
+  duration_ms: 2.2944
+  type: 'test'
+  ...
+# Subtest: public health explicitly reports liveness only and performs no database query
+ok 125 - public health explicitly reports liveness only and performs no database query
+  ---
+  duration_ms: 1020.161
+  type: 'test'
+  ...
+# Subtest: authenticated readiness checks the database without returning device metadata
+ok 126 - authenticated readiness checks the database without returning device metadata
+  ---
+  duration_ms: 44.3507
+  type: 'test'
+  ...
+# Subtest: database outage is unavailable readiness, never healthy or raw exception data
+ok 127 - database outage is unavailable readiness, never healthy or raw exception data
+  ---
+  duration_ms: 35.3865
+  type: 'test'
+  ...
+# Subtest: readiness uses existing owner authentication and unauthenticated calls perform zero queries
+ok 128 - readiness uses existing owner authentication and unauthenticated calls perform zero queries
+  ---
+  duration_ms: 19.6239
+  type: 'test'
+  ...
+# Subtest: malformed successful data cannot falsely certify database readiness
+ok 129 - malformed successful data cannot falsely certify database readiness
+  ---
+  duration_ms: 20.0507
+  type: 'test'
+  ...
+# Subtest: persistence readiness makes no device reachability claim, including an empty device set
+ok 130 - persistence readiness makes no device reachability claim, including an empty device set
+  ---
+  duration_ms: 20.9153
+  type: 'test'
+  ...
+# Subtest: direct connection download creates the actual declared file without fetching or consuming its one-use invitation
+ok 131 - direct connection download creates the actual declared file without fetching or consuming its one-use invitation
+  ---
+  duration_ms: 18.336
+  type: 'test'
+  ...
+# Subtest: expired, wrong-origin, wrong-protocol and malformed setup links never produce a connection file
+ok 132 - expired, wrong-origin, wrong-protocol and malformed setup links never produce a connection file
+  ---
+  duration_ms: 97.1356
+  type: 'test'
+  ...
+# Subtest: an invitation expiring after page load refuses download without a new enrollment or external request
+ok 133 - an invitation expiring after page load refuses download without a new enrollment or external request
+  ---
+  duration_ms: 3.7627
+  type: 'test'
+  ...
+# Subtest: database transport failures are returned without automatically resubmitting an effect
+ok 134 - database transport failures are returned without automatically resubmitting an effect
+  ---
+  duration_ms: 3.5198
+  type: 'test'
+  ...
+# Subtest: database error responses do not disclose server details
+ok 135 - database error responses do not disclose server details
+  ---
+  duration_ms: 1.9622
+  type: 'test'
+  ...
+# Subtest: a native database timeout has a meaningful string code and no automatic retry
+ok 136 - a native database timeout has a meaningful string code and no automatic retry
+  ---
+  duration_ms: 0.6149
+  type: 'test'
+  ...
+# Subtest: network failures are normalized without disclosing messages or encouraging replay
+ok 137 - network failures are normalized without disclosing messages or encouraging replay
+  ---
+  duration_ms: 0.7156
+  type: 'test'
+  ...
+# Subtest: malformed or null database error bodies remain safe and actionable
+ok 138 - malformed or null database error bodies remain safe and actionable
+  ---
+  duration_ms: 0.8458
+  type: 'test'
+  ...
+# Subtest: a defined database refusal stays a refusal rather than an outage
+ok 139 - a defined database refusal stays a refusal rather than an outage
+  ---
+  duration_ms: 0.885
+  type: 'test'
+  ...
+# Subtest: a possibly committed submission retains its receipt identity and is never blindly retried
+ok 140 - a possibly committed submission retains its receipt identity and is never blindly retried
+  ---
+  duration_ms: 4.9108
+  type: 'test'
+  ...
+# Subtest: server queue checks do not repeatedly refresh physical-device presence
+ok 141 - server queue checks do not repeatedly refresh physical-device presence
+  ---
+  duration_ms: 15.8263
+  type: 'test'
+  ...
+# Subtest: an old command reply cannot move its uncertain receipt or unlock a new account command
+ok 142 - an old command reply cannot move its uncertain receipt or unlock a new account command
+  ---
+  duration_ms: 37.9123
+  type: 'test'
+  ...
+# Subtest: a delayed catalog cannot retarget the selected computer or populate its actions
+ok 143 - a delayed catalog cannot retarget the selected computer or populate its actions
+  ---
+  duration_ms: 1.6799
+  type: 'test'
+  ...
+# Subtest: selection changes, offline devices and incomplete catalogs disable dispatch
+ok 144 - selection changes, offline devices and incomplete catalogs disable dispatch
+  ---
+  duration_ms: 0.9511
+  type: 'test'
+  ...
+# Subtest: disconnect and reconnect discard delayed device metadata from the previous browser session
+ok 145 - disconnect and reconnect discard delayed device metadata from the previous browser session
+  ---
+  duration_ms: 0.9926
+  type: 'test'
+  ...
+# Subtest: form arguments preserve Unicode, zero, explicit false, nested input and one operation identity
+ok 146 - form arguments preserve Unicode, zero, explicit false, nested input and one operation identity
+  ---
+  duration_ms: 1.7955
+  type: 'test'
+  ...
+# Subtest: pending restoration contains receipt metadata only, excludes stale, malformed and future records
+ok 147 - pending restoration contains receipt metadata only, excludes stale, malformed and future records
+  ---
+  duration_ms: 1.0378
+  type: 'test'
+  ...
+# Subtest: an absent or unknown receipt never settles an action whose outcome is still uncertain
+ok 148 - an absent or unknown receipt never settles an action whose outcome is still uncertain
+  ---
+  duration_ms: 1.4201
+  type: 'test'
+  ...
+# Subtest: native and page content is escaped before insertion into the workspace
+ok 149 - native and page content is escaped before insertion into the workspace
+  ---
+  duration_ms: 1.0821
+  type: 'test'
+  ...
+# Subtest: service worker never intercepts API, mutations, query secrets or other origins
+ok 150 - service worker never intercepts API, mutations, query secrets or other origins
+  ---
+  duration_ms: 94.5245
+  type: 'test'
+  ...
+# Subtest: offline fallback serves only the generic shell and never queues an action
+ok 151 - offline fallback serves only the generic shell and never queues an action
+  ---
+  duration_ms: 4.1875
+  type: 'test'
+  ...
+# Subtest: only the credential-free versioned entry uses fresh online HTML and a generic offline fallback
+ok 152 - only the credential-free versioned entry uses fresh online HTML and a generic offline fallback
+  ---
+  duration_ms: 4.478
+  type: 'test'
+  ...
+# Subtest: the online entry loads a complete immutable app module group and keeps the installed app identity
+ok 153 - the online entry loads a complete immutable app module group and keeps the installed app identity
+  ---
+  duration_ms: 51.936
+  type: 'test'
+  ...
+# Subtest: one cached release never fetches a different server module into its cohort
+ok 154 - one cached release never fetches a different server module into its cohort
+  ---
+  duration_ms: 4.9365
+  type: 'test'
+  ...
+# Subtest: every precached asset exists and cache activation preserves unrelated apps
+ok 155 - every precached asset exists and cache activation preserves unrelated apps
+  ---
+  duration_ms: 286.2062
+  type: 'test'
+  ...
+# Subtest: browser session is signed, expires, rejects tampering, duplicates and owner-key rotation
+ok 156 - browser session is signed, expires, rejects tampering, duplicates and owner-key rotation
+  ---
+  duration_ms: 9.8784
+  type: 'test'
+  ...
+# Subtest: unauthenticated private endpoints never query devices or dispatch work
+ok 157 - unauthenticated private endpoints never query devices or dispatch work
+  ---
+  duration_ms: 283.048
+  type: 'test'
+  ...
+# Subtest: the standalone browser lists owned open sessions for the explicit computer without attaching or opening a viewer
+ok 158 - the standalone browser lists owned open sessions for the explicit computer without attaching or opening a viewer
+  ---
+  duration_ms: 72.4452
+  type: 'test'
+  ...
+# Subtest: owner login sets an HttpOnly bounded session without returning the connection key
+ok 159 - owner login sets an HttpOnly bounded session without returning the connection key
+  ---
+  duration_ms: 28.7399
+  type: 'test'
+  ...
+# Subtest: cross-origin mutations fail before login, dispatch or invitation creation
+ok 160 - cross-origin mutations fail before login, dispatch or invitation creation
+  ---
+  duration_ms: 28.625
+  type: 'test'
+  ...
+# Subtest: device listing strips credentials, retains exact identities and never fabricates online status
+ok 161 - device listing strips credentials, retains exact identities and never fabricates online status
+  ---
+  duration_ms: 37.8732
+  type: 'test'
+  ...
+# Subtest: fresh native schema and explicit device/principal bind a Unicode write
+ok 162 - fresh native schema and explicit device/principal bind a Unicode write
+  ---
+  duration_ms: 47.941
+  type: 'test'
+  ...
+# Subtest: forged principal, actor, malformed native arguments and unavailable tools are never dispatched
+ok 163 - forged principal, actor, malformed native arguments and unavailable tools are never dispatched
+  ---
+  duration_ms: 32.9506
+  type: 'test'
+  ...
+# Subtest: offline, revoked and unknown targets never fall back to another computer
+ok 164 - offline, revoked and unknown targets never fall back to another computer
+  ---
+  duration_ms: 36.4448
+  type: 'test'
+  ...
+# Subtest: missing, malformed or stale native catalogs are unavailable rather than guessed
+ok 165 - missing, malformed or stale native catalogs are unavailable rather than guessed
+  ---
+  duration_ms: 43.9669
+  type: 'test'
+  ...
+# Subtest: lost dispatch replies preserve the same request ID and a receipt route without replay
+ok 166 - lost dispatch replies preserve the same request ID and a receipt route without replay
+  ---
+  duration_ms: 29.3329
+  type: 'test'
+  ...
+# Subtest: pending commands return pending and native privacy/Stop refusals remain refusals
+ok 167 - pending commands return pending and native privacy/Stop refusals remain refusals
+  ---
+  duration_ms: 42.0574
+  type: 'test'
+  ...
+# Subtest: request sizes and rewrite captures are bounded without performing effects
+ok 168 - request sizes and rewrite captures are bounded without performing effects
+  ---
+  duration_ms: 98.3561
+  type: 'test'
+  ...
+# Subtest: device setup reuses the existing invitation, expires and keeps its secret in the fragment
+ok 169 - device setup reuses the existing invitation, expires and keeps its secret in the fragment
+  ---
+  duration_ms: 13.0654
+  type: 'test'
+  ...
+# Subtest: connection metadata describes implemented browsing while retaining desktop and authority limits
+ok 170 - connection metadata describes implemented browsing while retaining desktop and authority limits
+  ---
+  duration_ms: 23.9783
+  type: 'test'
+  ...
+# Subtest: preview upstream is a fixed HTTPS origin, not a client-selected proxy
+ok 171 - preview upstream is a fixed HTTPS origin, not a client-selected proxy
+  ---
+  duration_ms: 4.0005
+  type: 'test'
+  ...
+# Subtest: existing hub adapters preserve exact device, request, principal and schema without database credentials
+ok 172 - existing hub adapters preserve exact device, request, principal and schema without database credentials
+  ---
+  duration_ms: 18.2913
+  type: 'test'
+  ...
+# Subtest: lost upstream write replies retain the original receipt identity and are never retried
+ok 173 - lost upstream write replies retain the original receipt identity and are never retried
+  ---
+  duration_ms: 1.5851
+  type: 'test'
+  ...
+# Subtest: development browser operations use the existing authenticated broker without copying its relay signing secret
+ok 174 - development browser operations use the existing authenticated broker without copying its relay signing secret
+  ---
+  duration_ms: 8.0317
+  type: 'test'
+  ...
+# Subtest: broker protocol errors, pending native receipts and lost replies never silently become a completed or repeated browser action
+ok 175 - broker protocol errors, pending native receipts and lost replies never silently become a completed or repeated browser action
+  ---
+  duration_ms: 6.5575
+  type: 'test'
+  ...
+# Subtest: actual web routes keep account guards ahead of the existing-hub browser broker and preserve its response shape
+ok 176 - actual web routes keep account guards ahead of the existing-hub browser broker and preserve its response shape
+  ---
+  duration_ms: 287.7333
+  type: 'test'
+  ...
+# Subtest: browser broker readback rejects independently changed target/session fields and missing viewer evidence
+ok 177 - browser broker readback rejects independently changed target/session fields and missing viewer evidence
+  ---
+  duration_ms: 63.0671
+  type: 'test'
+  ...
+# Subtest: SSE catalogs are parsed structurally; missing/failed metadata cannot become an empty supported catalog
+ok 178 - SSE catalogs are parsed structurally; missing/failed metadata cannot become an empty supported catalog
+  ---
+  duration_ms: 8.5152
+  type: 'test'
+  ...
+# Subtest: saved-profile and closed-lifecycle broker readbacks retain their exact target without issuing viewer authority
+ok 179 - saved-profile and closed-lifecycle broker readbacks retain their exact target without issuing viewer authority
+  ---
+  duration_ms: 7.9105
+  type: 'test'
+  ...
+# Subtest: saved-profile HTTP discovery remains behind authentication and the exact observed account scope
+ok 180 - saved-profile HTTP discovery remains behind authentication and the exact observed account scope
+  ---
+  duration_ms: 79.2951
+  type: 'test'
+  ...
+# {"event":"connection_error","code":"CONNECTION_NOT_CONFIGURED","route":"/mcp/hub"}
+# Subtest: deployed app API selects the existing-hub adapter with no database credentials; old routes keep their configuration contract
+ok 181 - deployed app API selects the existing-hub adapter with no database credentials; old routes keep their configuration contract
+  ---
+  duration_ms: 92.8353
+  type: 'test'
+  ...
+# Subtest: published executable matches the frozen real Windows artifact, manifest and public page
+ok 182 - published executable matches the frozen real Windows artifact, manifest and public page
+  ---
+  duration_ms: 552.3935
+  type: 'test'
+  ...
+# Subtest: manifest cannot select a different origin, traversal, mismatched source, missing type or falsely signed release
+ok 183 - manifest cannot select a different origin, traversal, mismatched source, missing type or falsely signed release
+  ---
+  duration_ms: 1.4397
+  type: 'test'
+  ...
+# Subtest: setup uses the declared immutable installer; it neither downloads the old bootstrap nor consumes an invitation
+ok 184 - setup uses the declared immutable installer; it neither downloads the old bootstrap nor consumes an invitation
+  ---
+  duration_ms: 9.3486
+  type: 'test'
+  ...
+# Subtest: actual PostgreSQL account binding, session revocation and cross-instance refresh
+ok 185 - actual PostgreSQL account binding, session revocation and cross-instance refresh # SKIP
+  ---
+  duration_ms: 1.8413
+  type: 'test'
+  ...
+# Subtest: sealed provider values reject tampering, changed owner, other hub and wrong purpose
+ok 186 - sealed provider values reject tampering, changed owner, other hub and wrong purpose
+  ---
+  duration_ms: 16.5866
+  type: 'test'
+  ...
+# Subtest: account session stores only sealed credentials and verifies current provider identity
+ok 187 - account session stores only sealed credentials and verifies current provider identity
+  ---
+  duration_ms: 33.8986
+  type: 'test'
+  ...
+# Subtest: one cross-instance refresh lease and deletion prevent logout resurrection
+ok 188 - one cross-instance refresh lease and deletion prevent logout resurrection
+  ---
+  duration_ms: 32.619
+  type: 'test'
+  ...
+# Subtest: provider verified subject and session ID must match the saved account
+ok 189 - provider verified subject and session ID must match the saved account
+  ---
+  duration_ms: 3.4829
+  type: 'test'
+  ...
+# Subtest: the actual Supabase SDK creates browser-bound PKCE without browser token storage
+ok 190 - the actual Supabase SDK creates browser-bound PKCE without browser token storage
+  ---
+  duration_ms: 92.7877
+  type: 'test'
+  ...
+# Subtest: an unrelated account cannot list, describe, call, read receipts or pair an existing hub
+ok 191 - an unrelated account cannot list, describe, call, read receipts or pair an existing hub
+  ---
+  duration_ms: 204.9456
+  type: 'test'
+  ...
+# Subtest: existing-owner proof links the exact account; wrong-account headers fail before hub access
+ok 192 - existing-owner proof links the exact account; wrong-account headers fail before hub access
+  ---
+  duration_ms: 64.1054
+  type: 'test'
+  ...
+# Subtest: unlinked and changed accounts cannot discover or open local or cloud browsers
+ok 193 - unlinked and changed accounts cannot discover or open local or cloud browsers
+  ---
+  duration_ms: 91.2932
+  type: 'test'
+  ...
+# Subtest: connection metadata exposes the implemented browser route without promising full desktop streaming
+ok 194 - connection metadata exposes the implemented browser route without promising full desktop streaming
+  ---
+  duration_ms: 19.469
+  type: 'test'
+  ...
+# Subtest: a verified email callback returns through the current online app entry without exposing provider tokens
+ok 195 - a verified email callback returns through the current online app entry without exposing provider tokens
+  ---
+  duration_ms: 15.4001
+  type: 'test'
+  ...
+# Subtest: invalid account cookie never falls back to a previous owner recovery session; logout is durable
+ok 196 - invalid account cookie never falls back to a previous owner recovery session; logout is durable
+  ---
+  duration_ms: 34.9265
+  type: 'test'
+  ...
+# Subtest: explicit owner-key recovery works during an Auth outage without silently granting access
+ok 197 - explicit owner-key recovery works during an Auth outage without silently granting access
+  ---
+  duration_ms: 111.4611
+  type: 'test'
+  ...
+# Subtest: sign-in input, origin, callback state and expiry errors never expose provider diagnostics
+ok 198 - sign-in input, origin, callback state and expiry errors never expose provider diagnostics
+  ---
+  duration_ms: 44.137
+  type: 'test'
+  ...
+# Subtest: a custom website origin changes sign-in only; the existing native hub remains stable
+ok 199 - a custom website origin changes sign-in only; the existing native hub remains stable
+  ---
+  duration_ms: 55.3017
+  type: 'test'
+  ...
+# Subtest: the branded email uses the provider confirmation URL for both button and fallback
+ok 200 - the branded email uses the provider confirmation URL for both button and fallback
+  ---
+  duration_ms: 93.5393
+  type: 'test'
+  ...
+# Subtest: late folder replies cannot replace a new computer or a newer folder request
+ok 201 - late folder replies cannot replace a new computer or a newer folder request
+  ---
+  duration_ms: 9.376
+  type: 'test'
+  ...
+# Subtest: directory pagination binds its original snapshot, offset and exact root
+ok 202 - directory pagination binds its original snapshot, offset and exact root
+  ---
+  duration_ms: 1.568
+  type: 'test'
+  ...
+# Subtest: incomplete or unbounded file pages cannot be presented as complete directories
+ok 203 - incomplete or unbounded file pages cannot be presented as complete directories
+  ---
+  duration_ms: 0.7296
+  type: 'test'
+  ...
+# Subtest: folder navigation preserves Windows drive/UNC roots and Unicode Mac paths
+ok 204 - folder navigation preserves Windows drive/UNC roots and Unicode Mac paths
+  ---
+  duration_ms: 1.0646
+  type: 'test'
+  ...
+# Subtest: form drafts stay in bounded memory and never cross device/tool or survive disconnect
+ok 205 - form drafts stay in bounded memory and never cross device/tool or survive disconnect
+  ---
+  duration_ms: 0.7981
+  type: 'test'
+  ...
+# Subtest: simple file forms keep required inputs visible and preserve optional native controls in Advanced
+ok 206 - simple file forms keep required inputs visible and preserve optional native controls in Advanced
+  ---
+  duration_ms: 1.0803
+  type: 'test'
+  ...
+# Subtest: empty Unicode file previews and partial reads remain honest and are not HTML
+ok 207 - empty Unicode file previews and partial reads remain honest and are not HTML
+  ---
+  duration_ms: 1.0097
+  type: 'test'
+  ...
+# Subtest: unknown effects, native refusals and nonzero command exits cannot look successful
+ok 208 - unknown effects, native refusals and nonzero command exits cannot look successful
+  ---
+  duration_ms: 0.8822
+  type: 'test'
+  ...
+# Subtest: read continuation requires a progressing native cursor and source hash, including long Unicode lines
+ok 209 - read continuation requires a progressing native cursor and source hash, including long Unicode lines
+  ---
+  duration_ms: 5.3687
+  type: 'test'
+  ...
+# Subtest: release checks are deterministic, tolerate CRLF and refuse to overwrite contradictory immutable content
+ok 210 - release checks are deterministic, tolerate CRLF and refuse to overwrite contradictory immutable content
+  ---
+  duration_ms: 2523.1998
+  type: 'test'
+  ...
+# Subtest: a new app build publishes a new complete module group and retains the previous immutable group
+ok 211 - a new app build publishes a new complete module group and retains the previous immutable group
+  ---
+  duration_ms: 1338.9821
+  type: 'test'
+  ...
+# Subtest: release assembly requires its actual module entry while allowing harmless attribute ordering
+ok 212 - release assembly requires its actual module entry while allowing harmless attribute ordering
+  ---
+  duration_ms: 3045.7522
+  type: 'test'
+  ...
+# Subtest: actual legacy worker cannot restore the key-era client through the versioned entry or email return
+ok 213 - actual legacy worker cannot restore the key-era client through the versioned entry or email return
+  ---
+  duration_ms: 6656.2515
+  type: 'test'
+  ...
+# Positive stale-cache control: real legacy worker still serves its frozen client after the server updates.
+# Verified normal HTTPS/loopback app delivery and callback navigation, using an owned synthetic account; no browser-internal inspection or real email. Legacy worker SHA256 bdd467738e7cc9bbe5492bf98a802ee96a422cc90c6e9a36b189f8c230231b54
+1..213
+# tests 219
+# suites 0
+# pass 207
+# fail 0
+# cancelled 0
+# skipped 12
+# todo 0
+# duration_ms 11807.4537
+

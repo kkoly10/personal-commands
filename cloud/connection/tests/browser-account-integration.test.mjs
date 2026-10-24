@@ -17,8 +17,8 @@ test('a late browser reply cannot repopulate another account or stale executor s
 test('standalone browser reads and effects carry the account observed when this panel was opened',async()=>{
  const requests=[],context={bridge:null,webAccountInvalidated:false,webAccountScope:'owned-account',fetch:async(path,options)=>{requests.push({path,options});return Response.json({executors:[]});},Error,invalidateWebAccount:()=>{throw Error('Unexpected invalidation');}};
  loadServer(context);
- await context.run('browser.workspace.executors');await context.run('browser.workspace',{sessionId:'synthetic'});
- assert.equal(requests.length,2);for(const request of requests){assert.equal(request.options.headers['x-pc-account'],'owned-account');assert.equal(request.options.credentials,'same-origin');assert.equal(request.options.cache,'no-store');}
+ await context.run('browser.workspace.executors');await context.run('browser.workspace',{sessionId:'synthetic'});await context.run('browser.workspace.profiles',{execution:'local',deviceId:'owned-device'});
+ assert.equal(requests.length,3);assert.equal(requests[2].path,'/app/api/browser/profiles');assert.equal(requests[2].options.method,'POST');for(const request of requests){assert.equal(request.options.headers['x-pc-account'],'owned-account');assert.equal(request.options.credentials,'same-origin');assert.equal(request.options.cache,'no-store');}
 });
 test('a server-observed account change invalidates the old browser panel before reporting the refusal',async()=>{
  let invalidated=0;const context={bridge:null,webAccountInvalidated:false,webAccountScope:'old-account',fetch:async()=>Response.json({error:{code:'WEB_ACCOUNT_CHANGED'}},{status:401}),Error,invalidateWebAccount:()=>{invalidated++;}};
