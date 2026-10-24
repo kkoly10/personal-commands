@@ -1,0 +1,192 @@
+{
+  "at": "2026-10-24T13:48:23.148Z",
+  "runtimeSource": "0622e00860d56743f3f0671e741483cec9a8a855",
+  "publicationSource": "ffe51e0619627f00d41d822d1e4559c7c64e7aa8",
+  "files": [
+    {
+      "file": "canonical-publication.json",
+      "bytes": 734,
+      "sha256": "c93fbb8edd4ca8f031e6307b37273b1dfce355bc677c7dbb9c2da3061b8df983"
+    },
+    {
+      "file": "final-owned-fixture-cleanup.json",
+      "bytes": 1787,
+      "sha256": "afd6efd9b9c1dd80467420fc3a025c1fc4c581ba3e9ceb1872f87e184f07f245"
+    },
+    {
+      "file": "final-windows-agent-complete.log",
+      "bytes": 94048,
+      "sha256": "8454400bbce743daf65cf7aa5587aa300e8b62f84e9189bb57574d95ede3014c"
+    },
+    {
+      "file": "final-windows-cloud-complete.log",
+      "bytes": 27037,
+      "sha256": "5d3b7b137ca6599c14440171db1d66961728b635971ff786629f26ff785ec1b1"
+    },
+    {
+      "file": "final-windows-startup-focused.log",
+      "bytes": 920,
+      "sha256": "044d53fbdf7ce157113ee4ff74da56b1f906d72676f764ed7c8912275b5df8de"
+    },
+    {
+      "file": "mac-0622-agent-check.log",
+      "bytes": 134,
+      "sha256": "742974b0073fcd586b51ae6795acb0596d7455c460e7dcb4dafeb3ebc0575d38"
+    },
+    {
+      "file": "mac-0622-agent-complete.tap",
+      "bytes": 96563,
+      "sha256": "983b562d3d1ca0fe7d5ec51e322b65ed96d52e432445052a4fa9fa66bc94cac8"
+    },
+    {
+      "file": "mac-agent-check.log",
+      "bytes": 134,
+      "sha256": "5291b155fb231ee691c04406e1694dfbd4953a7a06b6eb847764a5b3c65bc635"
+    },
+    {
+      "file": "mac-agent-complete.tap",
+      "bytes": 96325,
+      "sha256": "e695249fedf7abf1c3073acf642a3bed133a89b920d26f2db17ba0fa2150a816"
+    },
+    {
+      "file": "mac-control-adversarial-green.tap",
+      "bytes": 1344,
+      "sha256": "67468889ff279b75012a1274c2f7d343b3ea17d194d8131ebafcda519dd11421"
+    },
+    {
+      "file": "mac-control-first-fix.tap",
+      "bytes": 998,
+      "sha256": "d6890abc628d4de9201c636aa3b3c10744b5d91d66d19f1f1a6c5ef23ac034b7"
+    },
+    {
+      "file": "mac-control-focused.tap",
+      "bytes": 4382,
+      "sha256": "46bb11a0a667c2c1b03a2a72bb0459fc37c04677eeeffc7a95f9d2d350a77207"
+    },
+    {
+      "file": "mac-control-original-red.tap",
+      "bytes": 4458,
+      "sha256": "7d864746d4b748c60466c297ea5c3b564a02ae1b0a1f6c529ef258a0803c3670"
+    },
+    {
+      "file": "mac-control-second-adversarial-green.tap",
+      "bytes": 4728,
+      "sha256": "c187a3bbe74745e80b9993a5515d1a5502a32c7e196653df43ac799ac5ca0e00"
+    },
+    {
+      "file": "mac-ffe51e0-agent-complete.tap",
+      "bytes": 96590,
+      "sha256": "c060e06d45d868b04eb25a0dc76a19fca3d21c229b4e6a2571cd9f6c3231bb6a"
+    },
+    {
+      "file": "mac-live-selection-status-red.tap",
+      "bytes": 1052,
+      "sha256": "1933808a5317a265cd35332445002335937b0eb9bb8dead5446960dc8635a7c3"
+    },
+    {
+      "file": "mac-publication-final-cloud-replay.tap",
+      "bytes": 30913,
+      "sha256": "d66f3d23f35b5cac721ddfc360e55e221d320b57f4de2aec6d1aa8fee993e978"
+    },
+    {
+      "file": "mac-publication-final-cloud.tap",
+      "bytes": 30725,
+      "sha256": "8030ef30f64210e72dd9b52f555a66e15c392ad03f22d5bae8f425d9e0538404"
+    },
+    {
+      "file": "mac-publication-pairing-isolated-replay.tap",
+      "bytes": 1998,
+      "sha256": "b993dc72a0bbb3825b12e862575cd9c1dfc23d46a8f8b91e893f85866c202595"
+    },
+    {
+      "file": "native-preservation-0622.json",
+      "bytes": 1024,
+      "sha256": "1159b0970602b266043c1a7f3efdef54616614fcfcf0641400a722b2a57126f5"
+    },
+    {
+      "file": "preservation-and-live-status.json",
+      "bytes": 787,
+      "sha256": "03975b847724558c3cc6c49bfddc3d51b94185fe14728f513711786b7212bb94"
+    },
+    {
+      "file": "preserved-installer-build.log",
+      "bytes": 636,
+      "sha256": "16c7a6dc919ad6b9ce81cd0aa04f5427a7b0dc1b21b1655e45fe5ad8bcf83bb5"
+    },
+    {
+      "file": "preserved-native-preflight.log",
+      "bytes": 84,
+      "sha256": "c4bb6714374169f19be8841aff5cd51770c81ce9378a011cfe47f44e96308d7c"
+    },
+    {
+      "file": "preserved-payload-native-preflight.log",
+      "bytes": 344,
+      "sha256": "cf2611cc73641eb3625efacdb14b6a71924929cecc20e42e51ecba4095f2a88d"
+    },
+    {
+      "file": "preserved-windows-focused-fixed.log",
+      "bytes": 3945,
+      "sha256": "41b61c02424b8380ad5ad600b4f72aa9c8441bf4226e6c4588f83899fa3eabff"
+    },
+    {
+      "file": "remote-log-source-bindings.json",
+      "bytes": 2828,
+      "sha256": "9cda0b5d7f95d94c467a29abedd930fcd8021849feb5220b0e588895169f3d9f"
+    },
+    {
+      "file": "staged-download-1280.jpg",
+      "bytes": 85175,
+      "sha256": "526c0bf9047a8c3510a729f311589ad33ce0860e44a516c1e4264d1df0f9a42c"
+    },
+    {
+      "file": "staged-download-390.jpg",
+      "bytes": 43221,
+      "sha256": "8e25767afdb44a3dc9df7232e20390117de386a43244e0c3d83f83b1506c8cd5"
+    },
+    {
+      "file": "staged-download-render.json",
+      "bytes": 801,
+      "sha256": "7bffa2e869eca698efe1e16d11794831f776c9c4c9a7720e12813a722301ec66"
+    },
+    {
+      "file": "staged-download-verification.json",
+      "bytes": 655,
+      "sha256": "de4204f7ada497a00a9970a2686f3cd7723b0af6f9ff2491f2e14ec6af7e98f2"
+    },
+    {
+      "file": "verify-download-render.mjs",
+      "bytes": 2659,
+      "sha256": "57337801cebfa7b4faf149662f5d4932f63f51dd5d7acb32413444d557502bc8"
+    },
+    {
+      "file": "windows-0622-complete-original.log",
+      "bytes": 96652,
+      "sha256": "b17fd619ef63efaae45ffc4f131f74730b23efeb9abcb573fb6d3bfaa7aac162"
+    },
+    {
+      "file": "windows-agent-ce7343c-complete.tap",
+      "bytes": 93825,
+      "sha256": "39cf48ab9f7e5bd2b49d9806a1ded51f7f88a7d1d7f256a9adb67a71bc80fd1a"
+    },
+    {
+      "file": "windows-native-first-red.tap",
+      "bytes": 6971,
+      "sha256": "607e982ffc4da48edbc59de92b2fea6edd127638255d3bd9eb8823924e383fd5"
+    },
+    {
+      "file": "windows-native-guard-first-unobserved.tap",
+      "bytes": 1130,
+      "sha256": "f622dd94515ac62d1e170b9cb231f164f4bd6d71b5e14795073041c7bdc432af"
+    },
+    {
+      "file": "windows-native-guard-hidden-startup.tap",
+      "bytes": 1168,
+      "sha256": "4d60d9a243eeb8deb9b1840d9f8a5a8748638a7aaed12b2c51f511c10225022b"
+    },
+    {
+      "file": "windows-native-owner-input-red.tap",
+      "bytes": 1441,
+      "sha256": "5e36af3b28b7a00dc7f83cb0c4770fbaa84c16f8f2981720ee4a9726b920ee21"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "at": "2026-10-24T13:45:54.937Z",
+  "source": "ffe51e0619627f00d41d822d1e4559c7c64e7aa8",
+  "checkedFixtures": 13,
+  "allCheckedFixturesRemoved": true,
+  "fixtures": [
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-windows-control-owned-8zfF7H",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-windows-control-owned-gQIgoY",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-windows-control-owned-T3vTeP",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-windows-control-owned-DcLsIK",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-windows-control-owned-igLXC1",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-setup-owned-g92LrZ",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-task-install-owned-klYg1r",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-task-rollback-owned-BBH1td",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-windows-control-owned-NMKYu0",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-windows-control-owned-ydliP1",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-windows-control-owned-dTyMM7",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-windows-control-owned-8knBIu",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-windows-control-owned-5rTzYc",
+      "exists": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "origin": "https://personal-commands-connection.vercel.app",
+  "at": "2026-10-24T13:46:36.402Z",
+  "deploymentId": "dpl_C75HBoBBaMV9GZ9WvWnZ3j1uHwqF",
+  "publicationSource": "ffe51e0619627f00d41d822d1e4559c7c64e7aa8",
+  "checks": [
+    "canonical uncached manifest equals frozen release",
+    "canonical full installer bytes and download headers",
+    "/download/windows/ current mode instructions",
+    "/setup.html current mode instructions",
+    "preserved current workspace asset group",
+    "Supabase email sign-in still configured",
+    "previous immutable installer retained byte-identical"
+  ],
+  "installer": {
+    "bytes": 24495010,
+    "sha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393"
+  }
+}

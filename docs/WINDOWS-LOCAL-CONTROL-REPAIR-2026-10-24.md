@@ -51,3 +51,25 @@ The first final Windows full run had 932 total, 776 passed, one failure and 155 
 The first publication Mac cloud run failed with PAIRING_OUTCOME_UNKNOWN in its disposable PostgreSQL end-to-end fixture. An unchanged isolated replay passed all nine checks; an unchanged complete replay passed 251/263 with 12 skips and zero failures. The original pairing failure's underlying transport cause is not established. Both red and green logs are retained; it is not silently classified as a fixed runtime defect.
 
 The public setup and workspace instructions now describe the actual local Full selection. Updating an already paired computer leaves the connection-file field blank. The download manifest remains explicitly unsigned and Windows-10-unqualified until physical installed acceptance. The existing Personal Commands owner-selection safeguard requires a person at the computer to grant Full; neither the installer nor an AI tool writes that live preference.
+
+## Final local verification and published repair
+
+At publication source ffe51e0619627f00d41d822d1e4559c7c64e7aa8, freshly executed complete checks are:
+
+| Computer / suite | Total | Passed | Failed | Explicit skips |
+| --- | ---: | ---: | ---: | ---: |
+| Mac agent | 941 | 819 | 0 | 122 |
+| Windows agent, actual payload-dependent installation/rollback enabled | 932 | 777 | 0 | 155 |
+| Mac cloud/publication complete replay | 263 | 251 | 0 | 12 |
+| Windows cloud/publication | 244 | 230 | 0 | 14 |
+| Windows scheduled recovery focused replay | 7 | 7 | 0 | 0 |
+
+The separately frozen runtime-source Windows UI/control focused run remains 27 passed / 32, five skips. Current reports preserve the original Windows full-run failure, the corrected full replay, the intermittent original Mac pairing failure and unchanged successful replays. The agent checks run locally, not through GitHub-hosted CI. The fresh Windows full replay exercises actual isolated task installation, rollback, restart and uninstall. Readback found zero remaining owned acceptance tasks; all 13 explicitly enumerated control/installer fixture directories were absent. The owned rendering browser was closed and its profile removed. Existing running agents and owner controls were not updated or toggled.
+
+Staged production deployment dpl_C75HBoBBaMV9GZ9WvWnZ3j1uHwqF uses publication source ffe51e0. Its complete executable download, manifest, attachment headers, current workspace group and unchanged public Supabase email configuration passed independent checks before promotion. Actual public page rendering at 1280 and 390 pixels passed; screenshots and source-hashed receipts are retained. The verified deployment was promoted to https://personal-commands-connection.vercel.app and the canonical download is https://personal-commands-connection.vercel.app/download/windows/. Post-promotion bytes and prior immutable artifact are checked in canonical-publication.json.
+
+## Actual Windows 10 acceptance: precise pending step
+
+The owner confirmed turning the Windows 10 computer off. Its last heartbeat was 09:35:05 EDT; this is not classified as another connection defect. The attempted direct download request 917b8a90-7110-40b1-876b-4647b2fad83b timed out with unknown outcome and was not replayed. When the computer returns, inspect the actual Downloads destination/hash and persisted download history before retrying any transfer. Expected path is C:\\Users\\Komlan\\Downloads\\PersonalCommands-Setup-0622e00860d5-x64.exe.
+
+To finish: the owner turns on/signs into that PC, runs the repaired installer with its connection-file field blank, then selects Finish → Enable Full Control → Yes in the local panel. The Personal Commands desktop skill and existing local-selection policy reserve this grant for a person. The agent does not synthesize that choice or bypass Developer-mode installer restrictions. Then inspect the same enrolled device ID, installed source/tree, effective Full mode, owner trust and selection reason; run a real supported shell command and owned filesystem/browser checks. Until those observations occur, live installed acceptance remains open. No commercial signing, clean-OS/reboot/uninstall qualification or unrelated Office/product gate is closed.
