@@ -1,12 +1,13 @@
 # Browser development worker and interactive transport
 
-The [B1 continuation report](../../docs/BROWSER-CLOUD-RESUME-2026-10-23.md) records actual DigitalOcean, installed Windows/Mac outbound media and standard MCP Apps acceptance. Both computers and the cloud worker run source 5167ad4; source merges alone do not install desktop agents. This is development qualification; actual ChatGPT/Claude, mobile, distributed recovery and commercial gates remain open.
+The [B1 continuation report](../../docs/BROWSER-CLOUD-RESUME-2026-10-23.md) records DigitalOcean, installed Windows/Mac outbound media and standard MCP Apps acceptance. The [actual ChatGPT continuation](../../docs/CHATGPT-BROWSER-ACCEPTANCE-2026-10-24.md) verifies all three executors through one in-chat panel, live input, handback, reconnect, switching and agent continuation. Both computers and the cloud worker remain at source 5167ad4; the relay origin fix is ede29f7 and the connection/UI candidate is 3d6e153. Source merges alone do not install desktop agents. Physical mobile, Claude, distributed recovery and commercial gates remain open.
 
 ## What connects
 
 - The enrolled-device hub carries semantic tools and small receipts. The Linux worker advertises ten managed-browser tools plus health, with no shell, filesystem, task or arbitrary CDP dispatch.
-- The MCP Apps resource is ui://personal-commands/browser/v1.html. browser.workspace is on /mcp and /mcp/hub; /mcp/browser provides the explicit local/cloud specialist interface. Original Mac and fixed-device contracts stay fixed.
+- The MCP Apps resource is ui://personal-commands/browser/v2.html, with v1 retained for existing chats. browser.workspace is on /mcp and /mcp/hub; /mcp/browser provides the explicit local/cloud specialist interface. Original Mac and fixed-device contracts stay fixed. Shift+Tab leaves the browser's keyboard controls; host shortcuts remain local.
 - The operator-configured HTTPS/WSS relay carries ephemeral viewport JPEG. Frames never enter SQL or device receipts. Separate agent/viewer tickets bind session/device/channel. Viewer authority stays in MCP _meta; no owner/provider credential reaches a widget or worker.
+- For ChatGPT, include `https://*.web-sandbox.oaiusercontent.com` in the relay's `allowedOrigins`. This explicit rule accepts one generated HTTPS sandbox label, with no port or additional URL components. The base sandbox origin alone does not match the actual app subdomain. Other origins still require exact entries, and every connection still requires its signed session ticket. A successful `browser.workspace` result issues viewer metadata; actual client rendering and live input need separate verification.
 - Native Mac/Windows source supports the same outbound relay. Updated installed source and PC_BROWSER_RELAY_URL are required. Existing B0 tools continue to work without media.
 - Take control, Return to agent, Reconnect view and explicit same-device Recover browser share the existing runtime fences. Stale images are dimmed and input disabled. A dead browser recovers blank; only explicit Go navigates. No action replay, profile copying or automatic cross-device failover.
 
@@ -36,7 +37,7 @@ For an installed personal computer, the operator can persist the public endpoint
 
 ## Remaining gates and limits
 
-Actual ChatGPT/Claude discovery/rendering, physical phone/cellular, both-laptops-offline acceptance, durable cloud profiles and fenced migration remain open. Original full-stack FS0-FS9 and whole-desktop gates are distinct. Browser-only cloud execution does not add host development tools.
+ChatGPT desktop web on macOS Chrome is verified in the linked actual-host report. Physical phone/cellular, Claude, both-laptops-offline acceptance, durable cloud profiles and fenced migration remain open. Original full-stack FS0-FS9 and whole-desktop gates are distinct. Browser-only cloud execution does not add host development tools.
 
 The first media profile has 1.5 MB message bounds, latest-frame/backpressure handling, one active viewer per session and ten-minute tickets with explicit renewal. Complex full-resolution imagery, sustained latency/loss, reconnection soak and commercial concurrency/egress capacity remain unqualified. Stalled views disable input; a cached picture never proves live control. No audio/WebRTC claim follows from WSS.
 

@@ -33,7 +33,8 @@ export function createBrowserService(store,{ownerToken,cloudDeviceId=process.env
   const agentToken=signRelayTicket(relaySecret,{...claims,role:'agent'}),viewerToken=signRelayTicket(relaySecret,{...claims,role:'viewer'});
   const attached=unwrap(await store.call({deviceId:device.id,tool:'browser.viewer.connect',args:{sessionId:a.sessionId,agentToken},principal}),device.id);
   if(attached.connected!==true||attached.channelId!==claims.channelId)throw fail('BROWSER_RELAY_UNAVAILABLE');
-  return {content:[{type:'text',text:JSON.stringify({sessionId:a.sessionId,deviceId:device.id,execution:a.execution,state:'viewer_ready',media:'viewport-jpeg-wss-v1',expiresAt:claims.expiresAt})}],structuredContent:{...state,media:'viewport-jpeg-wss-v1'},_meta:{'pc/browser':{url:endpoint.href,viewerToken,channelId:claims.channelId,expiresAt:claims.expiresAt,execution:a.execution,deviceId:device.id,sessionId:a.sessionId}}};
+  const client={clientConnection:'not_observed',clientRendering:'not_observed'};
+  return {content:[{type:'text',text:JSON.stringify({sessionId:a.sessionId,deviceId:device.id,execution:a.execution,state:'viewer_ready',...client,media:'viewport-jpeg-wss-v1',expiresAt:claims.expiresAt})}],structuredContent:{...state,...client,media:'viewport-jpeg-wss-v1'},_meta:{'pc/browser':{url:endpoint.href,viewerToken,channelId:claims.channelId,expiresAt:claims.expiresAt,execution:a.execution,deviceId:device.id,sessionId:a.sessionId}}};
  };
  const workspace=async a=>{
   const {sessionId,...open}=a;

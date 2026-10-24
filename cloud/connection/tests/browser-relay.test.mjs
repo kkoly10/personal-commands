@@ -4,12 +4,34 @@ import {randomUUID} from 'node:crypto';
 import {once} from 'node:events';
 import {WebSocket} from 'ws';
 import {signRelayTicket,verifyRelayTicket} from '../src/browser-tickets.mjs';
-import {createBrowserRelay} from '../src/browser-relay.mjs';
+import {createBrowserRelay,browserOriginAllowed,chatgptSandboxOrigins} from '../src/browser-relay.mjs';
 import {createBrowserService} from '../src/browser-service.mjs';
 const secret='synthetic-media-secret-012345678901234567890',principal='a'.repeat(64),deviceId=randomUUID(),sessionId=randomUUID();
 const claims=()=>({v:1,role:'agent',channelId:randomUUID(),deviceId,sessionId,principal,expiresAt:Date.now()+20000});
 const next=ws=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>{ws.off('message',done);reject(Error('Timed out waiting for relay'));},3000);function done(bytes){clearTimeout(timer);resolve(JSON.parse(bytes));}ws.once('message',done);});
 async function peer(url,ticket,origin){const ws=new WebSocket(url,{...(origin?{origin}:{}),perMessageDeflate:false});ws.on('error',()=>{});await once(ws,'open');const message=next(ws);ws.send(JSON.stringify({type:'authenticate',ticket}));return {ws,welcome:await message};}
+
+test('ChatGPT generated sandbox origin can join only with an exact session ticket',{timeout:10000},async t=>{
+ const relay=createBrowserRelay({secret,allowedOrigins:['https://*.web-sandbox.oaiusercontent.com']}),url=await relay.listen();t.after(()=>relay.close());
+ const origin='https://mcp-app-49606f8bc84bff1aa46e6735106a1289e044c79645e71fd6.web-sandbox.oaiusercontent.com',c=claims();
+ const a=await peer(url,signRelayTicket(secret,c));
+ const viewer=await peer(url,signRelayTicket(secret,{...c,role:'viewer'}),origin);assert.equal(viewer.welcome.role,'viewer');
+ viewer.ws.close();a.ws.close();
+});
+
+test('ChatGPT sandbox matching is explicit, one DNS label and HTTPS without extra URL components',()=>{
+ const origin='https://mcp-app-123.web-sandbox.oaiusercontent.com',rules=[chatgptSandboxOrigins];
+ assert.equal(browserOriginAllowed(origin,rules),true);
+ assert.equal(browserOriginAllowed(origin,['https://web-sandbox.oaiusercontent.com']),false);
+ assert.equal(browserOriginAllowed('https://owned.invalid',['https://owned.invalid']),true);
+ for(const bad of ['null','https://web-sandbox.oaiusercontent.com','http://mcp-app-123.web-sandbox.oaiusercontent.com','wss://mcp-app-123.web-sandbox.oaiusercontent.com','https://mcp-app-123.web-sandbox.oaiusercontent.com:443','https://mcp-app-123.web-sandbox.oaiusercontent.com:8443','https://mcp-app-123.web-sandbox.oaiusercontent.com/','https://mcp-app-123.web-sandbox.oaiusercontent.com/path','https://mcp-app-123.web-sandbox.oaiusercontent.com?x=1','https://mcp-app-123.web-sandbox.oaiusercontent.com#x','https://user@mcp-app-123.web-sandbox.oaiusercontent.com','https://mcp-app-123.web-sandbox.oaiusercontent.com.evil.invalid','https://mcp-app-123.evilweb-sandbox.oaiusercontent.com','https://nested.mcp-app-123.web-sandbox.oaiusercontent.com','https://-bad.web-sandbox.oaiusercontent.com','https://bad-.web-sandbox.oaiusercontent.com','https://bad_name.web-sandbox.oaiusercontent.com','https://*.web-sandbox.oaiusercontent.com','https://'+'x'.repeat(64)+'.web-sandbox.oaiusercontent.com',undefined])assert.equal(browserOriginAllowed(bad,rules),false,String(bad));
+});
+
+test('an allowed ChatGPT sandbox without a valid session ticket still cannot authenticate',{timeout:10000},async t=>{
+ const relay=createBrowserRelay({secret,allowedOrigins:[chatgptSandboxOrigins]}),url=await relay.listen();t.after(()=>relay.close());
+ const ws=new WebSocket(url,{origin:'https://mcp-app-123.web-sandbox.oaiusercontent.com'});ws.on('error',()=>{});await once(ws,'open');const closed=once(ws,'close');
+ ws.send(JSON.stringify({type:'authenticate',ticket:'synthetic-invalid-ticket'}));assert.equal((await closed)[0],1008);assert.equal(relay.channels.size,0);
+});
 test('relay tokens bind role, exact session/device/channel, signature and bounded expiry',()=>{
  const c=claims(),token=signRelayTicket(secret,c);assert.deepEqual(verifyRelayTicket(secret,token),c);
  for(const changed of [token+'x',Buffer.from(JSON.stringify({...c,role:'viewer'})).toString('base64url')+'.'+token.split('.')[1]])assert.throws(()=>verifyRelayTicket(secret,changed),{code:'BROWSER_RELAY_TICKET_INVALID'});
@@ -36,6 +58,7 @@ test('explicit broker routing preserves native contracts and keeps all viewer au
  const store={list:async()=>rows,call:async a=>{calls.push(a);if(a.tool==='browser.executors')return {executors:[{available:true,viewerRelayConfigured:true,mediaProfile:'viewport-jpeg-wss-v1'}]};if(a.tool==='browser.viewer.connect'){const c=verifyRelayTicket(secret,a.args.agentToken);return {connected:true,channelId:c.channelId};}return {sessionId,state:'ready',controller:'agent',leaseEpoch:1};}};
  const service=createBrowserService(store,{ownerToken:'synthetic-owner',cloudDeviceId:cloudId,relayUrl:'wss://owned.invalid/browser/v1/media',relaySecret:secret});
  const result=await service.workspace({execution:'cloud',profileId:'dev',operationId:'open-dev-test',url:'https://example.com'});
+ assert.equal(result.structuredContent.clientConnection,'not_observed');assert.equal(result.structuredContent.clientRendering,'not_observed');
  const opening=calls.find(c=>c.tool==='browser.session.open');assert.equal(opening.deviceId,cloudId);assert.equal(opening.args.execution,'local');assert(!Object.hasOwn(opening.args,'deviceId'));assert.equal(verifyRelayTicket(secret,result._meta['pc/browser'].viewerToken).role,'viewer');assert(!JSON.stringify(result.content).includes('viewerToken'));assert(!JSON.stringify(result.structuredContent).includes(result._meta['pc/browser'].viewerToken));
  await service.call('browser.session.status',{execution:'local',deviceId:localId,sessionId});assert.equal(calls.at(-1).deviceId,localId);
  await assert.rejects(service.call('browser.session.status',{execution:'local',deviceId:cloudId,sessionId}),{code:'BROWSER_EXECUTOR_MISMATCH'});
