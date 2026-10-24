@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-041",
+  "applicationSource": "466af6604513a6ea06da98c7dcbb945352c502d8",
+  "baselineMain": "93334d452990e4522bd69c54355316b12d57ecef",
+  "preservedConcurrentMain": "be73eed30e5cf1d988af60fa9a6e1198c4908dcd",
+  "pullRequest": "https://github.com/kkoly10/personal-commands/pull/23",
+  "protocol": [
+    "Research and source/screenshot audit",
+    "Initial adversarial reproductions",
+    "Implementation",
+    "Serial adversarial review and rendered red checks",
+    "Fixes",
+    "Final local and publication verification"
+  ],
+  "verificationCommand": "node scripts/build-browser-ui.mjs --check && node scripts/build-web-assets.mjs --check && node --test --test-concurrency=1 tests/*.test.mjs",
+  "localSuites": {
+    "windows": {
+      "node": "24.15.0",
+      "total": 256,
+      "passed": 242,
+      "failed": 0,
+      "skipped": 14,
+      "exitCode": 0,
+      "log": "output/browser-cloud/polish-windows-v8-final.tap",
+      "logSha256": "df9ec72be4c3ff8c18c3564ebd77d48b637cfc53518b3ca677a41f5eebd6444c"
+    },
+    "mac": {
+      "node": "26.7.0",
+      "total": 275,
+      "passed": 263,
+      "failed": 0,
+      "skipped": 12,
+      "exitCode": 0,
+      "ownedWorktree": "mobile-polish-466af66",
+      "log": "polish-mac.tap",
+      "logSha256": "4b43f25962bbbc9fec3a289885c5ec26538e7221bd574e7e9481b75eeab3a567",
+      "processSession": "17c491a8-9d3a-440c-ab4a-4687871e9de3",
+      "readReceipt": "b3d85c94-78f8-43bc-b183-c7105c381ef5",
+      "trackedSourceClean": true
+    },
+    "linux": {
+      "node": "24.15.0",
+      "total": 256,
+      "passed": 241,
+      "failed": 0,
+      "skipped": 15,
+      "exitCode": 0,
+      "ownedWorktree": "/opt/personal-commands-polish-466af66",
+      "log": "/tmp/pc-polish-466af66.tap",
+      "logSha256": "bd3c3a43b90ef4008d17d96fe41c139dbff81a4d6218f632e9df1b05c5f9dbba"
+    }
+  },
+  "explicitSkipPolicy": "Environment/platform-gated disposable PostgreSQL, whole companion and Windows signature/NSIS tests remain skipped where their prerequisites are absent; skips are not passes. Full native and commercial gates are not inferred from connection suites.",
+  "githubHostedCiUsed": false,
+  "syntheticRenderedHost": {
+    "actualAppBridge": true,
+    "exactGeneratedResource": true,
+    "realChatGPT": false,
+    "physicalIphone": false,
+    "relay": "owned loopback synthetic relay",
+    "nativeDeviceConnected": false,
+    "ownerCredentialsUsed": false,
+    "geometry": "geometry.json",
+    "events": "fixture-events.json",
+    "agentContinuations": 1,
+    "handbackReturnedInline": true,
+    "portraitAndLandscape": true,
+    "shortHeightTyping": true,
+    "narrow320Typing": true,
+    "secondaryKeysReachableWithInternalScroll": true,
+    "landscapeAddressFullButtonHitTest": true,
+    "signedOutGuidanceVerified": true
+  },
+  "findings": [
+    "POLISH-A01 stale sizing on display-mode transition",
+    "POLISH-A02 pending handback race",
+    "POLISH-A03 short-height typing overlap",
+    "POLISH-A04 landscape minimum-height overflow",
+    "POLISH-A05 undersized missing-insets fallback"
+  ],
+  "publication": {
+    "deploymentId": "dpl_7pjmCCnHTKqT7GTXpxDYwgbH1wxc",
+    "state": "READY",
+    "promoted": true,
+    "staged": {
+      "at": "2026-10-24T14:30:58.939Z",
+      "applicationSource": "466af6604513a6ea06da98c7dcbb945352c502d8",
+      "origin": "https://personal-commands-connection-iuiutnc4n-komlan-kouhikos-projects.vercel.app",
+      "resource": "ui://personal-commands/browser/v8.html",
+      "resourceSha256": "2e4c11236ec951439cc83bac9852d122b29249001ee4d98915b03b41bf05b18d",
+      "routes": [
+        "/mcp",
+        "/mcp/hub",
+        "/mcp/browser"
+      ],
+      "viewerAttached": false,
+      "ownerBrowserTouched": false,
+      "v7AliasVerified": true,
+      "windowsDownloadPreserved": {
+        "sourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+        "sha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
+        "bytes": 24495010
+      },
+      "existingSupabaseEmailEntryPreserved": true,
+      "existingAuthenticatedWebProfileRoute": true,
+      "accountMismatchGuardPreserved": true,
+      "closedWebViewerHasNoAuthority": true,
+      "notes": [
+        "Recovery-key web cookie was used only by this operator probe and stayed in memory; no owner browser cookie was read or changed.",
+        "No email, login to a third-party website, viewer attachment, browser open/close or navigation was dispatched."
+      ],
+      "savedCloudSessionIdSha256": "9fd7f9cd39b283fd55b6eb89f26dc965095e6097867a1175bbbf959f4d750349"
+    },
+    "permanent": {
+      "at": "2026-10-24T14:32:44.001Z",
+      "applicationSource": "466af6604513a6ea06da98c7dcbb945352c502d8",
+      "origin": "https://personal-commands-connection.vercel.app",
+      "resource": "ui://personal-commands/browser/v8.html",
+      "resourceSha256": "2e4c11236ec951439cc83bac9852d122b29249001ee4d98915b03b41bf05b18d",
+      "routes": [
+        "/mcp",
+        "/mcp/hub",
+        "/mcp/browser"
+      ],
+      "viewerAttached": false,
+      "ownerBrowserTouched": false,
+      "v7AliasVerified": true,
+      "windowsDownloadPreserved": {
+        "sourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+        "sha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
+        "bytes": 24495010
+      },
+      "existingSupabaseEmailEntryPreserved": true,
+      "existingAuthenticatedWebProfileRoute": true,
+      "accountMismatchGuardPreserved": true,
+      "closedWebViewerHasNoAuthority": true,
+      "notes": [
+        "Recovery-key web cookie was used only by this operator probe and stayed in memory; no owner browser cookie was read or changed.",
+        "No email, login to a third-party website, viewer attachment, browser open/close or navigation was dispatched."
+      ],
+      "savedCloudSessionIdSha256": "9fd7f9cd39b283fd55b6eb89f26dc965095e6097867a1175bbbf959f4d750349"
+    },
+    "v1ThroughV7AliasesLocalTest": true
+  },
+  "preserved": {
+    "nativeAgents": true,
+    "existingSupabaseAccountSettings": true,
+    "ownerBrowserSession": true,
+    "privacyAndStop": true,
+    "digitalOceanDroplet": 612072013,
+    "monthlyComputeCapUsd": 18,
+    "paidAddonsAdded": false
+  },
+  "ownerAcceptance": {
+    "physicalIphoneV7ConnectionAndEnlargementConfirmed": true,
+    "physicalIphoneV8LayoutKeyboardAndHandback": false
+  },
+  "fixtureCleanup": {
+    "ownedBrowserTabClosed": true,
+    "temporaryViewportReset": true,
+    "ownedPreviewProcessStopped": true,
+    "loopbackPort4336Closed": true,
+    "ownedRemoteTestWorktreesAndLogsRetained": true,
+    "ownerBrowserSessionPreserved": true
+  },
+  "remaining": [
+    "Physical iPhone v8 and actual on-screen keyboard acceptance",
+    "Coordinate-aware remote scroll",
+    "Native viewport resize and Back/Reload",
+    "Semantic screen-reader access to remote page",
+    "Original native full-stack and commercial acceptance gates"
+  ]
+}
