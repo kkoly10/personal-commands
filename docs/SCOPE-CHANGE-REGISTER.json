@@ -766,7 +766,8 @@
       "status": "B1_CHATGPT_LOCAL_CLOUD_INTERACTION_VERIFIED_REMAINING_GATES_OPEN",
       "acceptance": "Serial design/re-attack; actual unprivileged sandboxed Linux browser; role/target/deadline/control/backpressure tests; installed Mac/Windows public relay verification; exact MCP envelopes; preserve the owner-approved development VM at the $18 monthly compute cap and clean only test fixtures; explicit host and recovery gaps.",
       "report": "docs/BROWSER-CLOUD-RESUME-2026-10-23.md",
-      "chatgptAcceptanceReport": "docs/CHATGPT-BROWSER-ACCEPTANCE-2026-10-24.md"
+        "chatgptAcceptanceReport": "docs/CHATGPT-BROWSER-ACCEPTANCE-2026-10-24.md",
+        "phoneRepairReport": "docs/BROWSER-PHONE-REPAIR-2026-10-24.md"
     }
   ]
 }
