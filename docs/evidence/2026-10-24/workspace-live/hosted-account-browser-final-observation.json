@@ -1,0 +1,111 @@
+{
+  "at": "2026-10-24T05:45:08.297Z",
+  "source": "98e509a5f4cbb5f626ba45b0cb87da81e26e4398",
+  "account": "komlankouhiko@icloud.com",
+  "entry": "https://personal-commands-connection.vercel.app/app/?app=1",
+  "ui": {
+    "liveFrameSeen": true,
+    "takeoverThenAddressNavigation": true,
+    "returnedToAgent": true,
+    "webOutsideChatContinuation": "explicit fallback shown; no chat notification falsely claimed"
+  },
+  "independentNativeObservation": {
+    "pid": 20300,
+    "url": "https://example.com/?pc-workspace-live=final-20261024",
+    "nodes": [
+      {
+        "ref": "e1",
+        "name": "Example Domain",
+        "role": "RootWebArea"
+      },
+      {
+        "ref": "e2",
+        "name": "Learn more",
+        "role": "link"
+      },
+      {
+        "ref": "e3",
+        "name": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+        "role": "StaticText"
+      },
+      {
+        "ref": "e4",
+        "name": "هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.",
+        "role": "StaticText"
+      },
+      {
+        "ref": "e5",
+        "name": "该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。",
+        "role": "StaticText"
+      },
+      {
+        "ref": "e6",
+        "name": "L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.",
+        "role": "StaticText"
+      },
+      {
+        "ref": "e7",
+        "name": "Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.",
+        "role": "StaticText"
+      },
+      {
+        "ref": "e8",
+        "name": "Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos.",
+        "role": "StaticText"
+      },
+      {
+        "ref": "e9",
+        "name": "Learn more",
+        "role": "StaticText"
+      }
+    ],
+    "pages": [
+      {
+        "url": "https://example.com/?pc-workspace-live=final-20261024",
+        "pageId": "A5C45F367150C4E2809C8E26B0591CA2"
+      }
+    ],
+    "runId": "f2868a49-1a26-45dd-b83e-3779dcf9aae2",
+    "state": "ready",
+    "pageId": "A5C45F367150C4E2809C8E26B0591CA2",
+    "viewport": {
+      "url": "https://example.com/?pc-workspace-live=final-20261024",
+      "title": "Example Domain",
+      "width": 1184,
+      "height": 649
+    },
+    "windowId": 817704637,
+    "artifacts": [],
+    "execution": "local",
+    "profileId": "workspace-final-auth-20261024",
+    "sessionId": "f2868a49-1a26-45dd-b83e-3779dcf9aae2",
+    "truncated": false,
+    "controller": "agent",
+    "leaseEpoch": 3,
+    "capabilities": {
+      "uploads": true,
+      "semantic": true,
+      "downloads": true,
+      "localViewer": true,
+      "wholeDesktop": false,
+      "cloudRecovery": false,
+      "localRecovery": true,
+      "mainFrameOnly": true,
+      "viewportCapture": true
+    },
+    "contentTrust": "UNTRUSTED_PAGE_DATA",
+    "windowBounds": {
+      "top": 10,
+      "left": 10,
+      "width": 1200,
+      "height": 800,
+      "windowState": "normal"
+    },
+    "observationId": "330fa8a8-a0b3-4745-a47d-b91777b022f6",
+    "coordinateSpace": "page_viewport",
+    "documentGeneration": 7,
+    "viewportGeneration": 1,
+    "requestId": "bb592d61-81db-4b54-92a2-46bebfdab365",
+    "requestState": "completed"
+  }
+}

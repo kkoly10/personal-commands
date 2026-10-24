@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "mode": "full",
+  "release": {
+    "createdAt": "2026-10-24T00:56:26.055Z",
+    "treeDigest": "8b5286ab470703a0b93f3f90a0c67a8959cf00e9b00217c3372d820c35d86385",
+    "sourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c"
+  },
+  "runtimeProvenance": {
+    "state": "unrecorded",
+    "nativeVerified": false,
+    "sourceVerified": false,
+    "immutableRelease": false,
+    "publisherAuthenticated": false
+  },
+  "killSwitch": {
+    "active": false,
+    "reason": "MARKER_ABSENT",
+    "safetyHoldActive": false,
+    "ownerEmergencyStopActive": false
+  },
+  "timestamp": "2026-10-24T05:50:08.055Z"
+}
