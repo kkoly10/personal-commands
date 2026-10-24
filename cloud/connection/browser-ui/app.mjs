@@ -1,5 +1,5 @@
 import {App} from '@modelcontextprotocol/ext-apps';
-import {acceptBrowserStatus,liveBrowserView,browserReplyMatches} from './state.mjs';
+import {acceptBrowserStatus,liveBrowserView,browserReplyMatches,browserKeyInput} from './state.mjs';
 const $=id=>document.getElementById(id),canvas=$('screen'),ctx=canvas.getContext('2d'),embedded=window.parent!==window;
 let bridge,ws,binding,session,frame,lastFrameAt=0,requestId=0,sequence=0,composing=false,inputTail=Promise.resolve(),frameGeneration=0,rendering=false,latestFrame,connectionGeneration=0,stopped=false,pendingOpen,pendingRecovery;
 const requests=new Map(),sessions=new Map();
@@ -31,8 +31,8 @@ async function control(controller){const generation=connectionGeneration;try{con
 $('take').onclick=()=>control('human');$('return').onclick=()=>control('agent');
 canvas.onclick=e=>{const r=canvas.getBoundingClientRect();input({kind:'click',x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height});};
 canvas.onwheel=e=>{if(session?.controller==='human'){e.preventDefault();input({kind:'scroll',deltaY:Math.max(-10000,Math.min(10000,Math.round(e.deltaY)))});}};
-canvas.onkeydown=e=>{if(['Enter','Tab','Escape','Backspace','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();input({kind:'key',key:e.key});}else if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();input({kind:'text',text:e.key});}};
-const flush=()=>{const text=$('text').value;if(text){$('text').value='';input({kind:'text',text});}};$('text').oncompositionstart=()=>{composing=true;};$('text').oncompositionend=()=>{composing=false;queueMicrotask(flush);};$('text').oninput=e=>{if(!composing&&!e.isComposing)flush();};$('text').onkeydown=e=>{if(['Enter','Tab','Escape','Backspace'].includes(e.key)){e.preventDefault();input({kind:'key',key:e.key});}};
+canvas.onkeydown=e=>{if(session?.controller!=='human')return;const event=browserKeyInput(e);if(event){e.preventDefault();input(event);}};
+const flush=()=>{const text=$('text').value;if(text){$('text').value='';input({kind:'text',text});}};$('text').oncompositionstart=()=>{composing=true;};$('text').oncompositionend=()=>{composing=false;queueMicrotask(flush);};$('text').oninput=e=>{if(!composing&&!e.isComposing)flush();};$('text').onkeydown=e=>{const event=browserKeyInput(e,{textField:true});if(event){e.preventDefault();input(event);}};
 async function navigateFromAddress(){const generation=connectionGeneration,url=$('url').value;try{if(!/^https?:$/.test(new URL(url).protocol))throw Error('Use an HTTP or HTTPS address.');if(session?.controller!=='human'&&!await control('human'))return;if(generation!==connectionGeneration)return;input({kind:'navigate',url});}catch(error){if(generation===connectionGeneration)message(error.message);}}
 $('go').onclick=navigateFromAddress;$('url').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();void navigateFromAddress();}};
 window.addEventListener('pagehide',()=>{stopped=true;closeView();binding=null;sessions.clear();});

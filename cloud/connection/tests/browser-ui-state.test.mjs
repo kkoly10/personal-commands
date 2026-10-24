@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {acceptBrowserStatus,liveBrowserView,browserReplyMatches} from '../browser-ui/state.mjs';
+import {acceptBrowserStatus,liveBrowserView,browserReplyMatches,browserKeyInput} from '../browser-ui/state.mjs';
 test('late frame status cannot roll human takeover or handback back to an older lease',()=>{
  const human={state:'ready',controller:'human',leaseEpoch:7},old={state:'ready',controller:'agent',leaseEpoch:6};assert.equal(acceptBrowserStatus(human,old),human);const handed={...old,leaseEpoch:8};assert.equal(acceptBrowserStatus(human,handed),handed);
 });
@@ -9,4 +9,18 @@ test('missing, stale, future and disconnected frames disable input despite an ol
 });
 test('late viewer/open/recovery replies cannot replace a different computer or newer connection',()=>{
  const v={requestGeneration:3,currentGeneration:3,selectedExecutor:'local:windows',metadata:{execution:'local',deviceId:'windows'}};assert.equal(browserReplyMatches(v),true);for(const changes of [{currentGeneration:4},{selectedExecutor:'local:mac'},{metadata:{execution:'cloud',deviceId:'windows'}},{metadata:undefined}])assert.equal(browserReplyMatches({...v,...changes}),false);
+});
+
+test('keyboard relay keeps a host escape route, shortcuts and composition without losing ordinary remote keys',()=>{
+ for(const textField of [true,false]){
+  assert.equal(browserKeyInput({key:'Tab',shiftKey:true},{textField}),null);
+  for(const modifier of ['ctrlKey','metaKey','altKey'])for(const key of ['a','Enter','Tab','Backspace'])assert.equal(browserKeyInput({key,[modifier]:true},{textField}),null);
+  assert.equal(browserKeyInput({key:'Enter',isComposing:true},{textField}),null);
+  for(const key of ['Enter','Tab','Escape','Backspace'])assert.deepEqual(browserKeyInput({key},{textField}),{kind:'key',key});
+ }
+ assert.deepEqual(browserKeyInput({key:'A',shiftKey:true}),{kind:'text',text:'A'});
+ assert.deepEqual(browserKeyInput({key:'ArrowDown'}),{kind:'key',key:'ArrowDown'});
+ assert.equal(browserKeyInput({key:'ArrowDown'},{textField:true}),null);
+ assert.equal(browserKeyInput({key:'a'},{textField:true}),null);
+ assert.equal(browserKeyInput({key:'Shift'}),null);
 });
