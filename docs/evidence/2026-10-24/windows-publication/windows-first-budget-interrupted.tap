@@ -1,0 +1,35 @@
+
+> personal-commands-connection@0.1.0 test
+> node scripts/build-browser-ui.mjs --check && node scripts/build-web-assets.mjs --check && node --test tests/*.test.mjs
+
+{"browserUiBuilt":true,"checked":true,"scriptBytes":700595}
+{"cohort":"pc-workspace-shell-347d5a0cfcf542ea1433","release":"d88574b564acc9a653e8","assetCount":53,"checked":true}
+✔ device-bound discovery exposes current exact native schemas without Mac-only tools or dispatch wrapper (927.1857ms)
+✔ a normal native call binds Windows, validates native arguments and retains receipt identity (94.7162ms)
+✔ compact hub removes legacy schema load while preserving the old endpoint (352.0953ms)
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+✔ exact-name specialization is small, rejects unknown filters and prevents out-of-filter dispatch (55.1421ms)
+{"event":"connection_error","code":"DEVICE_UNKNOWN","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_UNKNOWN","route":"/mcp/device/:device"}
+✔ authentication, unknown/revoked targets and malformed catalogs cause zero execution (95.9812ms)
+✔ catalog changes are re-read and offline/privacy failures never route to the Mac (46.077ms)
+✔ uncertain effects preserve read-only bound reconciliation; invalid retry metadata never submits (40.395ms)
+✔ a broken native catalog cannot strand the receipt of an already attempted effect (17.2534ms)
+✔ bound native binary/image results remain intact (30.9736ms)
+✔ Vercel wildcard rewrite metadata does not invalidate native discovery or its exact filter (29.0127ms)
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+✔ rewrite metadata cannot change the bound target, hide duplicate filters or permit arbitrary query keys (24.1976ms)
+✔ a late browser reply cannot repopulate another account or stale executor session map (5.9123ms)
+✔ standalone browser reads and effects carry the account observed when this panel was opened (92.572ms)
+✔ a server-observed account change invalidates the old browser panel before reporting the refusal (3.3773ms)
+✔ a late successful executor reply is discarded after account invalidation or replacement (5.0042ms)
+✔ embedded in-chat browsing retains its own MCP authentication without a web login prerequisite (2.1625ms)
+✔ an invalidated or not-yet-authenticated standalone panel cannot dispatch a queued browser effect (7.2177ms)
+✔ workspace copy distinguishes implemented browsing from unimplemented desktop streaming (71.9113ms)
+✔ actual local developer server serves both browser entries with the hosted media policy (1027.8782ms)
+✔ hosted browser entry accepts the platform-normalized slash form with the exact media CSP (133.8289ms)
+✔ shared browser entry allows only the exact secure media origin and serves HEAD without a body (189.6922ms)
+✔ actual MCP preserves structuredContent, hidden viewer metadata, app resource/CSP and executor schemas (865.8917ms)

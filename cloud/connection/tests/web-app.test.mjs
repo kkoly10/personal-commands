@@ -32,8 +32,13 @@ test('browser session is signed, expires, rejects tampering, duplicates and owne
 test('unauthenticated private endpoints never query devices or dispatch work', async t => {
   const f = await fixture(t, {list: () => {throw Error('MUST_NOT_QUERY');}});
   for (const path of ['devices', 'catalog?deviceId=' + deviceId, 'receipt?deviceId=' + deviceId + '&requestId=' + randomUUID(), 'connection','browser/executors']) assert.equal((await f.request(path, {auth: false})).status, 401);
-  for(const path of ['browser/workspace','browser/renew','browser/recover'])assert.equal((await f.request(path,{method:'POST',auth:false,body:{}})).status,401);
+  for(const path of ['browser/workspace','browser/profiles','browser/renew','browser/recover'])assert.equal((await f.request(path,{method:'POST',auth:false,body:{}})).status,401);
   assert.equal((await f.request('call', {method: 'POST', auth: false, body: action()})).status, 401); assert.equal(f.calls.length, 0);
+});
+
+test('the standalone browser lists owned open sessions for the explicit computer without attaching or opening a viewer',async t=>{
+ const sessionId=randomUUID(),f=await fixture(t);f.rows[0].capabilities=['browser.executors','browser.profiles','browser.session.open','browser.session.status','browser.session.observe','browser.session.act'];f.store.call=async a=>{f.calls.push(a);return {profiles:[{sessionId,profileId:'saved-workspace',state:'ready',privateFixtureValue:'NEVER_RETURN'},{sessionId:randomUUID(),profileId:'old',state:'closed'}]};};
+ const r=await f.request('browser/profiles',{method:'POST',body:{execution:'local',deviceId}});assert.equal(r.status,200);assert.deepEqual(r.body.profiles,[{sessionId,profileId:'saved-workspace',state:'ready'}]);assert.equal(r.body.deviceId,deviceId);assert.deepEqual(f.calls.map(c=>c.tool),['browser.profiles']);assert(!JSON.stringify(r.body).includes('NEVER_RETURN'));
 });
 test('owner login sets an HttpOnly bounded session without returning the connection key', async t => {
   const f = await fixture(t);

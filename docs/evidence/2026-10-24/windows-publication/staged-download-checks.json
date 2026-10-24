@@ -1,0 +1,37 @@
+{
+  "origin": "https://personal-commands-connection-k7msm0epu-komlan-kouhikos-projects.vercel.app",
+  "checks": [
+    {
+      "route": "/download/windows/",
+      "status": 200,
+      "bytes": 3307,
+      "sha256": "a64e2a2b9478a60573aee8c5e4cc6cf6547d202c30d2c52029df24f148c473a7",
+      "contentType": "text/html; charset=utf-8",
+      "contentDisposition": "inline; filename=\"windows\""
+    },
+    {
+      "route": "/setup.html",
+      "status": 200,
+      "bytes": 6919,
+      "sha256": "3b45b5b062517f6230b05beffe4b8541317198197d7efb7c9ea7b7336ed2f559",
+      "contentType": "text/html; charset=utf-8",
+      "contentDisposition": "inline; filename=\"setup.html\""
+    },
+    {
+      "route": "/setup/windows-development-release.json",
+      "status": 200,
+      "bytes": 555,
+      "sha256": "a7181289ad166cc31951cfb3e9a4593616186894d03556c1580c6e7762280a04",
+      "contentType": "application/json; charset=utf-8",
+      "contentDisposition": "inline; filename=\"windows-development-release.json\""
+    },
+    {
+      "route": "/setup/PersonalCommands-Setup-d2c4966916ef-x64.exe",
+      "status": 200,
+      "bytes": 24489029,
+      "sha256": "0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c",
+      "contentType": "application/octet-stream",
+      "contentDisposition": "attachment"
+    }
+  ]
+}

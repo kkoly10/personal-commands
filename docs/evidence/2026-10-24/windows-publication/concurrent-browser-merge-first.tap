@@ -1,0 +1,135 @@
+✖ a late browser reply cannot repopulate another account or stale executor session map (2.560834ms)
+✔ standalone browser reads and effects carry the account observed when this panel was opened (15.633625ms)
+✖ a server-observed account change invalidates the old browser panel before reporting the refusal (1.029458ms)
+✔ a late successful executor reply is discarded after account invalidation or replacement (1.012417ms)
+✔ embedded in-chat browsing retains its own MCP authentication without a web login prerequisite (0.595375ms)
+✔ an invalidated or not-yet-authenticated standalone panel cannot dispatch a queued browser effect (0.4955ms)
+✔ workspace copy distinguishes implemented browsing from unimplemented desktop streaming (5.308417ms)
+▶ ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path
+  ✔ open (9.706583ms)
+  ✔ go (2.792ms)
+  ✔ enter (2.040667ms)
+✔ ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path (15.301375ms)
+✔ bad addresses never dispatch opening; duplicate taps and uncertain retries reuse one operation (1.812583ms)
+✔ reattaching a busy profile keeps the existing address and explains that Go is a separate navigation (2.493625ms)
+✔ a late renewal for Mac cannot steal a newly selected cloud panel or trigger reopening (3.150667ms)
+✔ restored chat renews its exact viewer instead of reusing a spent ticket; bfcache does not replay opening or input (2.375291ms)
+✔ explicit reconnect remains usable after a mobile pagehide without a persisted pageshow (2.454542ms)
+✔ a host reply without hidden viewer metadata produces an actionable error instead of silent disconnect (1.67975ms)
+✔ ChatGPT canonical metadata wrapper reconnects the exact session and refuses a different session (1.921125ms)
+✔ a relay welcome without a decoded picture is not reported as connected and times out visibly (1.774917ms)
+✔ WKWebView image fallback works and an old suspended decode cannot block a new connection (2.940625ms)
+✔ a socket error remains visible after close instead of turning into an unexplained disconnect (1.323167ms)
+✔ a stalled WKWebView bitmap decoder falls back within a bounded interval (1.546042ms)
+✔ phone tap and swipe target the live canvas only, with no duplicate compatibility click (2.401625ms)
+✔ a changed web account clears the actual panel and a late opening cannot reconnect it, including bfcache (1.385791ms)
+✔ an unlinked verified account receives a link-workspace explanation without discovering executors (0.803666ms)
+✔ a verified capacity refusal opens nothing and permits only a later explicit fresh opening (3.492708ms)
+✖ an unknown structured broker failure cannot clear an opening identity or permit a changed opening (1.64ms)
+✔ Open browser enlarges the exact existing browser without opening or renewing another session (1.816333ms)
+✔ phone text remains a private draft until Send and clears only after native delivery is acknowledged (2.6815ms)
+✔ failed text delivery keeps the draft, and Enter never submits after a rejected text input (1.65775ms)
+✔ return to agent sends a same-browser continuation only after handback, without exporting a draft or claiming authentication (2.377375ms)
+✔ a host message failure does not undo native handback or silently resend a continuation (1.362125ms)
+✔ IME text waits for Send, editing during delivery preserves the new suffix, and reconnect clears drafts and composition (5.157ms)
+✔ an Enter queued from an empty draft cannot target a newly selected computer (1.652041ms)
+✔ host refusal of fullscreen remains an inline view without a false fullscreen claim or website action (1.170583ms)
+✔ a structured host rejection of continuation is not reported as a resumed agent (1.401667ms)
+✔ partial host theme or viewport updates cannot reset the enlarged presentation (1.121833ms)
+✔ an account change clears a phone draft and a late input acknowledgement cannot restore controls or send Enter (1.720459ms)
+✔ restoring a definitely closed session leaves Open usable and never tries recovery or opening without a click (1.528875ms)
+▶ Open can replace a definitely closed binding in one explicit click, but a transport error cannot create another session
+  ✔ BROWSER_SESSION_CLOSED (1.874792ms)
+  ✔ BROWSER_SESSION_NOT_FOUND (1.512042ms)
+  ✔ CONNECTION_REQUEST_FAILED (1.15425ms)
+✔ Open can replace a definitely closed binding in one explicit click, but a transport error cannot create another session (4.812417ms)
+✔ Mac, Windows and cloud each open and restore the exact selected executor, with independent profile drafts (3.734792ms)
+✔ an uncertain opening on Mac cannot poison cloud or Windows; returning to Mac reconciles its original operation (2.435333ms)
+✔ a slow Mac opening does not disable another executor and its late result cannot steal that view (1.623167ms)
+✔ redelivered original host results cannot reset a human-selected computer or recycle a spent viewer ticket (1.66275ms)
+✔ connection diagnostics appear before the live viewport instead of below the phone keyboard controls (0.276583ms)
+✔ a closed lifecycle outcome in structuredContent works even when the chat host converts tool failures to exceptions (1.405042ms)
+✔ a definite opening capacity refusal can be retried after capacity returns without replaying the refused operation (2.662666ms)
+✔ switching computers preserves the original address needed to reconcile an uncertain opening (2.047541ms)
+✔ the single existing cloud browser is visible and Open connects it without creating another profile or navigating (1.418708ms)
+✔ multiple open profiles require an explicit choice and a new profile remains an explicit selection (1.517875ms)
+✔ a late Mac profile list cannot overwrite the cloud selection or a manually edited new profile (1.117667ms)
+✔ an open-profile listing that becomes closed cannot trap Open in another dead-session loop (1.351417ms)
+✔ preview upstream is a fixed HTTPS origin, not a client-selected proxy (0.789ms)
+✔ existing hub adapters preserve exact device, request, principal and schema without database credentials (2.587208ms)
+✔ lost upstream write replies retain the original receipt identity and are never retried (0.185ms)
+✔ development browser operations use the existing authenticated broker without copying its relay signing secret (0.911416ms)
+✔ broker protocol errors, pending native receipts and lost replies never silently become a completed or repeated browser action (0.766667ms)
+✔ actual web routes keep account guards ahead of the existing-hub browser broker and preserve its response shape (39.282666ms)
+✔ browser broker readback rejects independently changed target/session fields and missing viewer evidence (0.704583ms)
+✔ SSE catalogs are parsed structurally; missing/failed metadata cannot become an empty supported catalog (0.361917ms)
+{"event":"connection_error","code":"CONNECTION_NOT_CONFIGURED","route":"/mcp/hub"}
+✔ deployed app API selects the existing-hub adapter with no database credentials; old routes keep their configuration contract (11.056542ms)
+ℹ tests 64
+ℹ suites 0
+ℹ pass 61
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.706542
+
+✖ failing tests:
+
+test at cloud/connection/tests/browser-account-integration.test.mjs:9:1
+✖ a late browser reply cannot repopulate another account or stale executor session map (2.560834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:15:135)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at cloud/connection/tests/browser-account-integration.test.mjs:23:1
+✖ a server-observed account change invalidates the old browser panel before reporting the refusal (1.029458ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /WEB_ACCOUNT_CHANGED/. Input:
+  
+  'ReferenceError: browserFailure is not defined'
+  
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:25:22)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ReferenceError: browserFailure is not defined
+        at fetchServer (evalmachine.<anonymous>:9:600)
+        at async Object.server (evalmachine.<anonymous>:5:88)
+        at async waitForActual (node:assert:615:5)
+        at async strict.rejects (node:assert:738:25)
+        at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:25:22)
+        at async Test.run (node:internal/test_runner/test:1404:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: /WEB_ACCOUNT_CHANGED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at cloud/connection/tests/browser-ui-flow.test.mjs:127:1
+✖ an unknown structured broker failure cannot clear an opening identity or permit a changed opening (1.64ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /previous opening is unconfirmed/. Input:
+  
+  'The previous opening on this computer is unconfirmed. Retry its original address and profile to reconcile it before opening another browser here.'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-ui-flow.test.mjs:130:109)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'The previous opening on this computer is unconfirmed. Retry its original address and profile to reconcile it before opening another browser here.',
+    expected: /previous opening is unconfirmed/,
+    operator: 'match',
+    diff: 'simple'
+  }

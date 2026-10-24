@@ -1,0 +1,16 @@
+{
+  "origin": "https://personal-commands-connection-g66kn0qqw-komlan-kouhikos-projects.vercel.app",
+  "checks": [
+    "anonymous profiles refused",
+    "existing owner recovery works without a new key"
+  ],
+  "cleanup": {
+    "recoverySessionDisconnected": true
+  },
+  "source": "c9e164fa339dd7e5650e2a7db344cc0a99a59071",
+  "failure": {
+    "code": "QUALIFICATION_FAILED",
+    "message": "ds is not iterable"
+  }
+}
+

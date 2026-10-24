@@ -1,0 +1,125 @@
+{
+  "alias": {
+    "id": "dpl_3VX1FrEasjNYNcDYExVMvXgPG3tc",
+    "url": "personal-commands-connection-k7msm0epu-komlan-kouhikos-projects.vercel.app"
+  },
+  "productionHistory": [
+    {
+      "id": "dpl_3VX1FrEasjNYNcDYExVMvXgPG3tc",
+      "createdAt": 1792823763705,
+      "meta": {
+        "gitCommitAuthorName": "Komlan Kouhiko",
+        "gitCommitAuthorEmail": "komlankouhiko@icloud.com",
+        "gitCommitMessage": "Publish the verified unsigned Windows development download [skip ci]",
+        "gitCommitRef": "fix/windows-development-download-20261024",
+        "gitCommitSha": "1c6e4c347745c9f6a731c983ab44f5f64a49fe53",
+        "gitRootDirectory": "",
+        "pcSourceCommit": "1c6e4c3",
+        "pcBranch": "fix/windows-development-download-20261024",
+        "actor": "codex",
+        "lambdaRuntimeStats": "{\"nodejs\":1}"
+      },
+      "url": "personal-commands-connection-k7msm0epu-komlan-kouhikos-projects.vercel.app"
+    },
+    {
+      "id": "dpl_4aYh1tGToHzeSNyFdMYsz1tDT4Bu",
+      "createdAt": 1792822625587,
+      "meta": {
+        "gitCommitAuthorName": "Komlan Kouhiko",
+        "gitCommitAuthorEmail": "komlankouhiko@icloud.com",
+        "gitCommitMessage": "fix(browser): connect saved profiles within cloud capacity [skip ci]",
+        "gitCommitRef": "fix/browser-stale-panel-20261024",
+        "gitCommitSha": "3df7b7199a9216fddf73f14da8f34c536a76311d",
+        "actor": "codex",
+        "lambdaRuntimeStats": "{\"nodejs\":1}"
+      },
+      "url": "personal-commands-connection-fchyavl14-komlan-kouhikos-projects.vercel.app"
+    },
+    {
+      "id": "dpl_3jhFMZkRRLNRNVmH4cWytsPeEcmC",
+      "createdAt": 1792821623601,
+      "meta": {
+        "gitCommitAuthorName": "Komlan Kouhiko",
+        "gitCommitAuthorEmail": "komlankouhiko@icloud.com",
+        "gitCommitMessage": "fix(browser): recover closed panels and isolate device switching [skip ci]",
+        "gitCommitRef": "fix/browser-stale-panel-20261024",
+        "gitCommitSha": "f9fa51ffe5bb591f7e476559d8b21917285e23b5",
+        "actor": "codex",
+        "lambdaRuntimeStats": "{\"nodejs\":1}"
+      },
+      "url": "personal-commands-connection-f0d7bw2fb-komlan-kouhikos-projects.vercel.app"
+    },
+    {
+      "id": "dpl_8wy3f5hcuwv17bDKsy4UZZBiqsbf",
+      "createdAt": 1792821131528,
+      "meta": {
+        "githubCommitAuthorName": "Komlan C Kouhiko",
+        "githubCommitAuthorEmail": "komlankouhiko@icloud.com",
+        "githubCommitMessage": "Merge pull request #18 from kkoly10/fix/workspace-auth-browser-integration-20261024\n\nMake the existing workspace live with verified iCloud account access",
+        "githubCommitOrg": "kkoly10",
+        "githubCommitRef": "main",
+        "githubCommitRepo": "personal-commands",
+        "githubCommitSha": "0c6186626e47fdae5b2061161a5ba811549d6b4d",
+        "githubDeployment": "1",
+        "githubOrg": "kkoly10",
+        "githubRepo": "personal-commands",
+        "githubRepoOwnerType": "User",
+        "githubCommitRepoId": "1419746524",
+        "githubRepoId": "1419746524",
+        "githubRepoVisibility": "private",
+        "githubHost": "github.com",
+        "githubCommitAuthorLogin": "kkoly10",
+        "githubCommitVerification": "verified",
+        "repoPushedAt": "1792821126000",
+        "branchAlias": "personal-commands-connection-git-main-komlan-kouhikos-projects.vercel.app",
+        "lambdaRuntimeStats": "{\"nodejs\":1}"
+      },
+      "url": "personal-commands-connection-j0ukymdha-komlan-kouhikos-projects.vercel.app"
+    },
+    {
+      "id": "dpl_6BpTsgZ3HQc5sDkVUfPjfjxtpLWD",
+      "createdAt": 1792820350535,
+      "meta": {
+        "gitCommitAuthorName": "Komlan Kouhiko",
+        "gitCommitAuthorEmail": "komlankouhiko@icloud.com",
+        "gitCommitMessage": "Merge current mobile sign-in repairs with verified workspace accounts [skip ci]",
+        "gitCommitRef": "fix/workspace-auth-browser-integration-20261024",
+        "gitCommitSha": "98e509a5f4cbb5f626ba45b0cb87da81e26e4398",
+        "gitRootDirectory": "",
+        "pcSourceCommit": "98e509a5f4cbb5f626ba45b0cb87da81e26e4398",
+        "pcBranch": "fix/workspace-auth-browser-integration-20261024",
+        "actor": "codex",
+        "lambdaRuntimeStats": "{\"nodejs\":1}"
+      },
+      "url": "personal-commands-connection-m33i5fmdq-komlan-kouhikos-projects.vercel.app"
+    },
+    {
+      "id": "dpl_2JpkELYX1wVYbTPYzkHFwX3i5KuH",
+      "createdAt": 1792820280407,
+      "meta": {
+        "githubCommitAuthorName": "Komlan C Kouhiko",
+        "githubCommitAuthorEmail": "komlankouhiko@icloud.com",
+        "githubCommitMessage": "Merge pull request #17 from kkoly10/fix/browser-mobile-signin-20261024\n\nFix mobile browser typing, enlarge view and authenticated session handback",
+        "githubCommitOrg": "kkoly10",
+        "githubCommitRef": "main",
+        "githubCommitRepo": "personal-commands",
+        "githubCommitSha": "086fd390a622390b4bf3360213864a2f51c7051d",
+        "githubDeployment": "1",
+        "githubOrg": "kkoly10",
+        "githubRepo": "personal-commands",
+        "githubRepoOwnerType": "User",
+        "githubCommitRepoId": "1419746524",
+        "githubRepoId": "1419746524",
+        "githubRepoVisibility": "private",
+        "githubHost": "github.com",
+        "githubCommitAuthorLogin": "kkoly10",
+        "githubCommitVerification": "verified",
+        "repoPushedAt": "1792820275000",
+        "branchAlias": "personal-commands-connection-git-main-komlan-kouhikos-projects.vercel.app",
+        "lambdaRuntimeStats": "{\"nodejs\":1}"
+      },
+      "url": "personal-commands-connection-nxo0vfba4-komlan-kouhikos-projects.vercel.app"
+    }
+  ],
+  "knownLastVerifiedMainDeployment": "dpl_8wy3f5hcuwv17bDKsy4UZZBiqsbf"
+}

@@ -7,19 +7,19 @@ import * as state from '../browser-ui/state.mjs';
 
 // Exercise the real UI module and its event handlers. This bounded DOM/relay
 // fixture tests wiring and races, not Safari rendering or Internet media.
-async function panel(t,{embedded=false,initialResult,call,bitmap=async()=>({close(){}}),autoFrame=true,inputHook,displayMode='fullscreen',messageFailure=false,authSession={authenticated:true,access:'connection_key'}}={}){
+async function panel(t,{embedded=false,initialResult,call,profiles=[],bitmap=async()=>({close(){}}),autoFrame=true,inputHook,displayMode='fullscreen',messageFailure=false,authSession={authenticated:true,access:'connection_key'}}={}){
  const elements=new Map(),listeners=new Map(),calls=[],sockets=[],timers=new Set(),scheduled=new Map();let host;
  const document={body:{classList:{toggle(){}}},activeElement:null,getElementById(id){if(!elements.has(id))elements.set(id,{id,value:id==='profile'?'workspace':id==='url'?'https://example.com':'',disabled:['go','take','return','text','reconnect','recover','enter'].includes(id),hidden:id==='screen',style:{},dataset:{},classList:{toggle(){}},options:[],textContent:'',scrollLeft:0,scrollTop:0,clientWidth:350,clientHeight:250,setAttribute(){},focus(){document.activeElement=this;},replaceChildren(...v){this.options=v;this.value=v[0]?.value??'';},add(v){this.options.push(v);},getBoundingClientRect(){return {left:0,top:0,width:350,height:250};},getContext(){return {drawImage(){},clearRect(){calls.push({action:"clear_view"});}};},setPointerCapture(){},releasePointerCapture(){}});return elements.get(id);}};
- const result=(id='owned-session')=>({structuredContent:{sessionId:id,profileId:'workspace',state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'},_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:id,url:'wss://synthetic.invalid',viewerToken:'synthetic-ticket',expiresAt:Date.now()+600000}}});
- const server=async(name,args)=>{calls.push({name,args:structuredClone(args)});if(call){const v=await call(name,args,result);if(v!==undefined)return v;}return name==='browser.workspace.executors'?{structuredContent:{executors:[{execution:'local',deviceId:'mac',platform:'darwin',label:'Mac',status:'online',mediaAvailable:true},{execution:'cloud',deviceId:'cloud',platform:'linux',label:'Cloud',status:'online',mediaAvailable:true}]}}:result();};
+ const nativeProfiles=new Map(),result=(id='owned-session',where={execution:'local',deviceId:'mac'},profileId='workspace')=>({structuredContent:{sessionId:id,profileId,state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'},_meta:{'pc/browser':{...where,sessionId:id,url:'wss://synthetic.invalid/'+where.deviceId+'/'+id,viewerToken:'synthetic-ticket',expiresAt:Date.now()+600000}}});
+ const server=async(name,args)=>{calls.push({name,args:structuredClone(args)});const key=(args.execution??'local')+':'+(args.deviceId??'mac'),available=typeof profiles==='function'?profiles(args):profiles,reply=(id=args.sessionId??'owned-session')=>result(id,{execution:args.execution??'local',deviceId:args.deviceId??'mac'},args.profileId??available.find(p=>p.sessionId===id)?.profileId??nativeProfiles.get(key)??'workspace');let value;if(call)value=await call(name,args,reply);if(value===undefined)value=name==='browser.workspace.executors'?{structuredContent:{executors:[{execution:'local',deviceId:'mac',platform:'darwin',label:'Mac',status:'online',mediaAvailable:true},{execution:'local',deviceId:'windows',platform:'win32',label:'Windows',status:'online',mediaAvailable:true},{execution:'cloud',deviceId:'cloud',platform:'linux',label:'Cloud',status:'online',mediaAvailable:true}]}}:name==='browser.workspace.profiles'?{structuredContent:{execution:args.execution,deviceId:args.deviceId,profiles:available}}:reply();if(!value.isError&&value.structuredContent?.profileId)nativeProfiles.set(key,value.structuredContent.profileId);return value;};
  class App{constructor(){host=this;}async connect(){if(initialResult)await this.ontoolresult(initialResult);}callServerTool({name,arguments:args}){return server(name,args);}getHostContext(){return {displayMode:'inline',availableDisplayModes:['inline','fullscreen']};}async requestDisplayMode(args){calls.push({display:args});return {mode:displayMode};}async sendMessage(args){calls.push({hostMessage:args});if(messageFailure==='rejected')return {isError:true};if(messageFailure)throw Error('Host message unavailable');return {};}}
- class Socket{static OPEN=1;constructor(){this.readyState=1;sockets.push(this);queueMicrotask(()=>this.onopen?.());}send(raw){const m=JSON.parse(raw);if(m.type==='authenticate'){queueMicrotask(()=>{this.emit({type:'welcome'});this.emit({type:'status',value:{sessionId:'owned-session',state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'}});if(autoFrame)this.emit({type:'frame',jpeg:'AA==',frame:{sessionId:'owned-session',width:700,height:500,pageId:'page',documentGeneration:1,viewportGeneration:1}});});return;}calls.push(m);void Promise.resolve(inputHook?.(m)).then(error=>this.emit({type:'response',id:m.id,...(error?{error:{code:error}}:{value:m.action==='control'?{sessionId:'owned-session',state:'ready',controller:m.args.controller,leaseEpoch:2,url:'https://example.com'}:m.action==='input'?{delivered:true,sequence:m.args.sequence}:{sessionId:'owned-session',state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'}})}));}emit(value){this.onmessage?.({data:JSON.stringify(value)});}close(){this.readyState=3;this.onclose?.({code:1000});}}
+ class Socket{static OPEN=1;constructor(url){this.sessionId=new URL(url).pathname.split('/').at(-1)||'owned-session';this.readyState=1;sockets.push(this);queueMicrotask(()=>this.onopen?.());}send(raw){const m=JSON.parse(raw);if(m.type==='authenticate'){queueMicrotask(()=>{this.emit({type:'welcome'});this.emit({type:'status',value:{sessionId:this.sessionId,state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'}});if(autoFrame)this.emit({type:'frame',jpeg:'AA==',frame:{sessionId:this.sessionId,width:700,height:500,pageId:'page',documentGeneration:1,viewportGeneration:1}});});return;}calls.push(m);void Promise.resolve(inputHook?.(m)).then(error=>this.emit({type:'response',id:m.id,...(error?{error:{code:error}}:{value:m.action==='control'?{sessionId:this.sessionId,state:'ready',controller:m.args.controller,leaseEpoch:2,url:'https://example.com'}:m.action==='input'?{delivered:true,sequence:m.args.sequence}:{sessionId:this.sessionId,state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'}})}));}emit(value){this.onmessage?.({data:JSON.stringify(value)});}close(){this.readyState=3;this.onclose?.({code:1000});}}
  const window={parent:null,addEventListener:(name,fn)=>listeners.set(name,fn)};window.parent=embedded?{}:window;
  const source=(await fs.readFile(new URL('../browser-ui/app.mjs',import.meta.url),'utf8')).replace(/^import .*;\r?\n/gm,'');
- const context=vm.createContext({document,window,App,...state,WebSocket:Socket,Option:class{constructor(text,value){this.text=text;this.value=value;}},URL,crypto:webcrypto,AbortController,Blob,Uint8Array,atob,createImageBitmap:bitmap,Image:class{set src(value){assert.match(value,/^data:image\/jpeg;base64,/);queueMicrotask(()=>this.onload?.());}},queueMicrotask,Date,console,fetch:async(path,options={})=>({ok:true,json:()=>path==='/app/api/session'?authSession:server({'executors':'browser.workspace.executors','workspace':'browser.workspace','renew':'browser.viewer.renew','recover':'browser.workspace.recover'}[path.split('/').at(-1)],options.body?JSON.parse(options.body):{})}),setInterval:()=>0,setTimeout:(fn,ms)=>{const id=setTimeout(fn,ms);timers.add(id);scheduled.set(id,{fn,ms});return id;},clearTimeout:id=>{clearTimeout(id);timers.delete(id);scheduled.delete(id);}});
+ const context=vm.createContext({document,window,App,...state,WebSocket:Socket,Option:class{constructor(text,value){this.text=text;this.value=value;}},URL,crypto:webcrypto,AbortController,Blob,Uint8Array,atob,createImageBitmap:bitmap,Image:class{set src(value){assert.match(value,/^data:image\/jpeg;base64,/);queueMicrotask(()=>this.onload?.());}},queueMicrotask,Date,console,fetch:async(path,options={})=>({ok:true,json:()=>path==='/app/api/session'?authSession:server({'executors':'browser.workspace.executors','profiles':'browser.workspace.profiles','workspace':'browser.workspace','renew':'browser.viewer.renew','recover':'browser.workspace.recover'}[path.split('/').at(-1)],options.body?JSON.parse(options.body):{})}),setInterval:()=>0,setTimeout:(fn,ms)=>{const id=setTimeout(fn,ms);timers.add(id);scheduled.set(id,{fn,ms});return id;},clearTimeout:id=>{clearTimeout(id);timers.delete(id);scheduled.delete(id);}});
  await vm.runInContext('(async()=>{'+source+'})()',context);t.after(()=>{for(const id of timers)clearTimeout(id);for(const socket of sockets)socket.close();});
  const settle=async()=>{for(let i=0;i<8;i++)await new Promise(resolve=>setImmediate(resolve));};await settle();
- return {$:id=>document.getElementById(id),calls,sockets,listeners,result,settle,hostContext:value=>host.onhostcontextchanged(value),expire:ms=>{for(const [id,item]of scheduled)if(item.ms===ms){clearTimeout(id);scheduled.delete(id);item.fn();}}};
+ return {$:id=>document.getElementById(id),calls,sockets,listeners,result,settle,hostResult:value=>host.ontoolresult(value),hostContext:value=>host.onhostcontextchanged(value),expire:ms=>{for(const [id,item]of scheduled)if(item.ms===ms){clearTimeout(id);scheduled.delete(id);item.fn();}}};
 }
 
 test('ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path',async t=>{
@@ -127,7 +127,7 @@ test('a verified capacity refusal opens nothing and permits only a later explici
 test('an unknown structured broker failure cannot clear an opening identity or permit a changed opening',async t=>{
  let attempts=0;const p=await panel(t,{call:async name=>{if(name==='browser.workspace'&&++attempts===1)return {isError:true,content:[{type:'text',text:JSON.stringify({error:{code:'CONNECTION_DATABASE_UNAVAILABLE'}})}]};}});
  p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();const original=p.calls.find(c=>c.name==='browser.workspace').args.operationId;
- p.$('url').value='https://example.com/changed';await p.$('open').onclick();assert.equal(attempts,1);assert.match(p.$('message').textContent,/previous opening is unconfirmed/);
+ p.$('url').value='https://example.com/changed';await p.$('open').onclick();assert.equal(attempts,1);assert.match(p.$('message').textContent,/previous opening(?: on this computer)? is unconfirmed/);
  p.$('url').value='https://example.com';await p.$('open').onclick();await p.settle();assert.equal(attempts,2);assert.equal(p.calls.filter(c=>c.name==='browser.workspace').at(-1).args.operationId,original);
 });
 
@@ -194,4 +194,92 @@ test('an account change clears a phone draft and a late input acknowledgement ca
  for(const id of ['open','go','send','enter','next','return'])assert.equal(p.$(id).disabled,true,id);
  assert.equal(p.calls.filter(c=>c.action==='input').length,1);assert(!p.calls.some(c=>c.action==='input'&&c.args.event.kind==='key'));assert(!p.calls.some(c=>c.hostMessage));
  p.listeners.get('pageshow')({persisted:true});await p.settle();assert.equal(p.calls.filter(c=>c.name==='browser.viewer.renew').length,0);
+});
+test('an old account profile reply cannot repopulate the saved-browser selector after account invalidation',async t=>{
+ let release;const waiting=new Promise(resolve=>{release=resolve;});
+ const p=await panel(t,{authSession:{authenticated:true,user:{id:'old-account'},workspace:{id:'owned-workspace'}},call:async name=>{if(name==='browser.workspace.profiles'){await waiting;return {structuredContent:{profiles:[{sessionId:'old-private-session',profileId:'old-private-profile',state:'ready'}]}};}}});
+ p.$('executor').value='local:mac';const loading=p.$('executor').onchange();p.listeners.get('storage')({key:'pc.account-scope',newValue:'other-account'});release();await loading;await p.settle();
+ assert.equal(p.$('open').disabled,true);assert.equal(p.$('signin').hidden,false);assert(!p.$('existing').options.some(o=>o.value==='old-private-session'));assert.equal(p.sockets.length,0);
+});
+test('changing accounts clears already visible saved-profile names as well as cached profile metadata',async t=>{
+ const p=await panel(t,{authSession:{authenticated:true,user:{id:'old-account'},workspace:{id:'owned-workspace'}},profiles:[{sessionId:'old-private-session',profileId:'old-private-profile',state:'ready'}]});
+ p.$('executor').value='local:mac';await p.$('executor').onchange();assert(p.$('existing').options.some(o=>o.value==='old-private-session'));
+ p.listeners.get('storage')({key:'pc.account-scope',newValue:'other-account'});await p.settle();
+ assert.equal(p.$('existing-label').hidden,true);assert(!p.$('existing').options.some(o=>o.value==='old-private-session'));assert.equal(p.$('profile').value,'workspace');assert.equal(p.$('open').disabled,true);
+});
+
+test('restoring a definitely closed session leaves Open usable and never tries recovery or opening without a click',async t=>{
+ const p=await panel(t,{embedded:true,initialResult:{structuredContent:{profileId:'saved-owner-profile'},_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'closed-session'}}},call:async(name)=>name==='browser.viewer.renew'?{isError:true,content:[{type:'text',text:JSON.stringify({error:{code:'BROWSER_SESSION_CLOSED'}})}]}:undefined});
+ assert.equal(p.$('reconnect').disabled,true);assert.equal(p.$('recover').disabled,true);assert.equal(p.$('open').disabled,false);assert.equal(p.$('go').disabled,false);assert.match(p.$('message').textContent,/closed.*Open browser/i);
+ assert(!p.calls.some(c=>c.name==='browser.workspace'||c.name==='browser.workspace.recover'));
+ await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false);assert.equal(p.calls.filter(c=>c.name==='browser.workspace').length,1);assert.equal(p.calls.find(c=>c.name==='browser.workspace').args.profileId,'saved-owner-profile');
+});
+
+test('Open can replace a definitely closed binding in one explicit click, but a transport error cannot create another session',async t=>{
+ for(const code of ['BROWSER_SESSION_CLOSED','BROWSER_SESSION_NOT_FOUND','CONNECTION_REQUEST_FAILED'])await t.test(code,async t=>{
+  let broken=false;const p=await panel(t,{embedded:true,initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}},call:async name=>broken&&name==='browser.viewer.renew'?{isError:true,content:[{type:'text',text:JSON.stringify({error:{code}})}]}:undefined});
+  p.sockets.at(-1).close();broken=true;await p.$('open').onclick();await p.settle();
+  assert.equal(p.calls.filter(c=>c.name==='browser.workspace').length,code==='CONNECTION_REQUEST_FAILED'?0:1);assert(!p.calls.some(c=>c.name==='browser.workspace.recover'));
+ });
+});
+
+test('Mac, Windows and cloud each open and restore the exact selected executor, with independent profile drafts',async t=>{
+ const p=await panel(t,{embedded:true});
+ for(const key of ['local:mac','cloud:cloud','local:windows']){p.$('executor').value=key;await p.$('executor').onchange();assert.equal(p.$('profile').value,'workspace');p.$('profile').value=key.split(':')[1]+'-profile';await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false,key+' did not connect');}
+ for(const key of ['local:mac','cloud:cloud','local:windows']){p.$('executor').value=key;await p.$('executor').onchange();await p.settle();assert.equal(p.$('profile').value,key.split(':')[1]+'-profile');assert.equal(p.$('take').disabled,false);}
+ assert.deepEqual(p.calls.filter(c=>c.name==='browser.workspace').map(c=>c.args.deviceId),['mac','cloud','windows']);
+});
+
+test('an uncertain opening on Mac cannot poison cloud or Windows; returning to Mac reconciles its original operation',async t=>{
+ let macAttempts=0;const p=await panel(t,{call:async(name,args)=>{if(name==='browser.workspace'&&args.deviceId==='mac'&&++macAttempts===1)throw Error('Transport interrupted');}});
+ for(const key of ['local:mac','cloud:cloud','local:windows']){p.$('executor').value=key;await p.$('executor').onchange();await p.$('open').onclick();await p.settle();if(!key.endsWith('mac'))assert.equal(p.$('take').disabled,false,key);}
+ p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false);
+ const mac=p.calls.filter(c=>c.name==='browser.workspace'&&c.args.deviceId==='mac');assert.equal(mac.length,2);assert.equal(mac[0].args.operationId,mac[1].args.operationId);assert.equal(p.calls.filter(c=>c.name==='browser.workspace').length,4);
+});
+
+test('a slow Mac opening does not disable another executor and its late result cannot steal that view',async t=>{
+ let release;const waiting=new Promise(resolve=>{release=resolve;});const p=await panel(t,{call:async(name,args,result)=>{if(name==='browser.workspace'&&args.deviceId==='mac'){await waiting;return result();}}});
+ p.$('executor').value='local:mac';await p.$('executor').onchange();const mac=p.$('open').onclick();p.$('executor').value='cloud:cloud';await p.$('executor').onchange();assert.equal(p.$('open').disabled,false);await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false);release();await mac;await p.settle();assert.equal(p.$('executor').value,'cloud:cloud');assert.equal(p.$('take').disabled,false);
+});
+
+test('redelivered original host results cannot reset a human-selected computer or recycle a spent viewer ticket',async t=>{
+ const initial={_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}},p=await panel(t,{embedded:true,initialResult:initial});
+ await p.hostResult(initial);await p.settle();assert.equal(p.calls.filter(c=>c.name==='browser.viewer.renew').length,1);
+ p.$('executor').value='cloud:cloud';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();await p.hostResult(initial);await p.settle();assert.equal(p.$('executor').value,'cloud:cloud');assert.equal(p.$('take').disabled,false);
+});
+
+test('connection diagnostics appear before the live viewport instead of below the phone keyboard controls',async()=>{
+ const html=await fs.readFile(new URL('../browser-ui/view.html',import.meta.url),'utf8');assert(html.indexOf('id="message"')<html.indexOf('<main id="stage"'));
+});
+
+test('a closed lifecycle outcome in structuredContent works even when the chat host converts tool failures to exceptions',async t=>{
+ const p=await panel(t,{embedded:true,initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'closed-session'}}},call:async name=>name==='browser.viewer.renew'?{structuredContent:{state:'closed',error:{code:'BROWSER_SESSION_CLOSED'}}}:undefined});
+ assert.equal(p.$('reconnect').disabled,true);assert.equal(p.$('go').disabled,false);assert.match(p.$('message').textContent,/closed.*Open browser/i);await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false);
+});
+
+test('a definite opening capacity refusal can be retried after capacity returns without replaying the refused operation',async t=>{
+ let count=0;const p=await panel(t,{call:async name=>name==='browser.workspace'&&++count===1?{isError:true,content:[{type:'text',text:JSON.stringify({error:{code:'BROWSER_SESSION_CAPACITY'}})}]}:undefined});p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false);const opened=p.calls.filter(c=>c.name==='browser.workspace');assert.equal(opened.length,2);assert.notEqual(opened[0].args.operationId,opened[1].args.operationId);
+});
+
+test('switching computers preserves the original address needed to reconcile an uncertain opening',async t=>{
+ let tries=0;const p=await panel(t,{call:async(name,args)=>{if(name==='browser.workspace'&&args.deviceId==='mac'&&++tries===1)throw Error('Transport interrupted');}});p.$('executor').value='local:mac';await p.$('executor').onchange();p.$('url').value='original-mac.invalid';await p.$('open').onclick();p.$('executor').value='cloud:cloud';await p.$('executor').onchange();p.$('url').value='cloud.invalid';p.$('executor').value='local:mac';await p.$('executor').onchange();assert.equal(p.$('url').value,'https://original-mac.invalid/');await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false);const opened=p.calls.filter(c=>c.name==='browser.workspace');assert.equal(opened[0].args.operationId,opened[1].args.operationId);
+});
+
+test('the single existing cloud browser is visible and Open connects it without creating another profile or navigating',async t=>{
+ const p=await panel(t,{embedded:true,profiles:args=>args.deviceId==='cloud'?[{sessionId:'saved-cloud-session',profileId:'owner-workspace',state:'ready'}]:[]});p.$('executor').value='cloud:cloud';await p.$('executor').onchange();assert.equal(p.$('existing').value,'saved-cloud-session');assert.equal(p.$('profile').value,'owner-workspace');assert(!p.calls.some(c=>c.name==='browser.workspace'));
+ await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false);const opened=p.calls.find(c=>c.name==='browser.viewer.renew');assert.deepEqual(opened.args,{execution:'cloud',deviceId:'cloud',sessionId:'saved-cloud-session'});assert(!p.calls.some(c=>c.name==='browser.workspace'||c.action==='input'||c.action==='control'||c.name==='browser.workspace.recover'));
+});
+
+test('multiple open profiles require an explicit choice and a new profile remains an explicit selection',async t=>{
+ const profiles=[{sessionId:'saved-one',profileId:'one',state:'ready'},{sessionId:'saved-two',profileId:'two',state:'ready'}],p=await panel(t,{profiles});p.$('executor').value='local:mac';await p.$('executor').onchange();assert.equal(p.$('existing').value,'');p.$('existing').value='saved-two';await p.$('existing').onchange();assert.equal(p.$('profile').value,'two');await p.$('open').onclick();await p.settle();assert.equal(p.calls.find(c=>c.name==='browser.viewer.renew').args.sessionId,'saved-two');assert.equal(p.$('take').disabled,false);assert(!p.calls.some(c=>c.name==='browser.workspace'));
+ p.$('existing').value='';await p.$('existing').onchange();p.$('profile').value='new-explicit-profile';p.$('profile').oninput();await p.$('open').onclick();await p.settle();const opened=p.calls.filter(c=>c.name==='browser.workspace').at(-1);assert.equal(opened.args.profileId,'new-explicit-profile');assert(!opened.args.sessionId);
+});
+
+test('a late Mac profile list cannot overwrite the cloud selection or a manually edited new profile',async t=>{
+ let release;const waiting=new Promise(resolve=>{release=resolve;});const p=await panel(t,{profiles:args=>[{sessionId:args.deviceId+'-existing',profileId:args.deviceId+'-saved',state:'ready'}],call:async(name,args,result)=>{if(name==='browser.workspace.profiles'&&args.deviceId==='mac'){await waiting;return {structuredContent:{profiles:[{sessionId:'mac-existing',profileId:'mac-saved',state:'ready'}]}};}}});
+ p.$('executor').value='local:mac';const mac=p.$('executor').onchange();p.$('executor').value='cloud:cloud';await p.$('executor').onchange();p.$('profile').value='human-new-profile';p.$('profile').oninput();release();await mac;assert.equal(p.$('executor').value,'cloud:cloud');assert.equal(p.$('profile').value,'human-new-profile');assert.equal(p.$('existing').value,'');assert.equal(p.$('open').disabled,false);
+});
+
+test('an open-profile listing that becomes closed cannot trap Open in another dead-session loop',async t=>{
+ const p=await panel(t,{profiles:[{sessionId:'closed-after-listing',profileId:'owner-profile',state:'ready'}],call:async(name,args)=>name==='browser.viewer.renew'?{structuredContent:{error:{code:'BROWSER_SESSION_CLOSED'}}}:undefined});p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false);assert.equal(p.calls.find(c=>c.name==='browser.workspace').args.profileId,'owner-profile');assert(!p.calls.find(c=>c.name==='browser.workspace').args.sessionId);
 });

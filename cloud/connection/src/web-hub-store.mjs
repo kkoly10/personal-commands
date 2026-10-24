@@ -55,11 +55,22 @@ export class WebHubStore {
         if (!Array.isArray(result.structuredContent?.executors)) throw fail('BROWSER_BROKER_RESPONSE_INVALID');
         return result.structuredContent;
       }
-      const meta = result._meta?.['pc/browser'], uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+      const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+      if(name==='browser.workspace.profiles'){
+        const v=result.structuredContent;
+        if(!v||v.execution!==args.execution||!uuid.test(v.deviceId??'')||args.deviceId&&v.deviceId!==args.deviceId||!Array.isArray(v.profiles)||v.profiles.length>64||v.profiles.some(p=>!uuid.test(p.sessionId??'')||!/^[a-zA-Z0-9][\w-]{0,79}$/.test(p.profileId??'')||!['ready','disconnected','recovery_required','opening','recovering'].includes(p.state)))throw fail('BROWSER_BROKER_RESPONSE_INVALID');
+        return v;
+      }
+      if(name==='browser.viewer.renew'&&['BROWSER_SESSION_CLOSED','BROWSER_SESSION_NOT_FOUND'].includes(result.structuredContent?.error?.code)){
+        const v=result.structuredContent;
+        if(v.execution!==args.execution||args.deviceId&&v.deviceId!==args.deviceId||v.sessionId!==args.sessionId||v.state!==(v.error.code==='BROWSER_SESSION_CLOSED'?'closed':'missing')||v.viewerAvailable!==false||result._meta?.['pc/browser'])throw fail('BROWSER_BROKER_RESPONSE_INVALID');
+        return result;
+      }
+      const meta = result._meta?.['pc/browser'];
       if (!meta || !uuid.test(meta.sessionId ?? '') || !uuid.test(meta.deviceId ?? '') || meta.execution !== args.execution || args.deviceId && args.deviceId !== meta.deviceId || args.sessionId && args.sessionId !== meta.sessionId || result.structuredContent?.sessionId !== meta.sessionId || typeof meta.viewerToken !== 'string' || !meta.viewerToken || typeof meta.url !== 'string') throw fail('BROWSER_BROKER_RESPONSE_INVALID');
       return result;
     };
-    return {executors: () => invoke('browser.workspace.executors'), workspace: args => invoke('browser.workspace', args), viewer: args => invoke('browser.viewer.renew', args), recover: args => invoke('browser.workspace.recover', args)};
+    return {executors: () => invoke('browser.workspace.executors'), profiles: args => invoke('browser.workspace.profiles',args), workspace: args => invoke('browser.workspace', args), viewer: args => invoke('browser.viewer.renew', args), recover: args => invoke('browser.workspace.recover', args)};
   }
   receipt(deviceId, requestId) { return this.request('/admin/receipt', {deviceId, requestId}); }
   invite(body) { return this.request('/admin/invite', body); }

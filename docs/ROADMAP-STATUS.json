@@ -5314,6 +5314,9 @@
     "mobileSignInReport": "docs/BROWSER-MOBILE-SIGNIN-2026-10-24.md",
     "mobileSignInStatus": "DEPLOYED_CHATGPT_SYNTHETIC_SIGNIN_AND_CONTINUATION_VERIFIED_PHYSICAL_IPHONE_V6_OPEN",
     "mobileSignInEvidence": "docs/evidence/2026-10-24/browser-signin/acceptance.json",
+    "stalePanelReport": "docs/BROWSER-STALE-PANEL-2026-10-24.md",
+    "stalePanelStatus": "DEPLOYED_LIVE_MAC_WINDOWS_MEDIA_AND_CHATGPT_CLOUD_VIEW_OBSERVED_PHYSICAL_IPHONE_V7_OPEN",
+    "stalePanelEvidence": "docs/evidence/2026-10-24/stale-panel/acceptance.json",
     "physicalIphoneReconnectEvidence": "docs/evidence/2026-10-24/iphone-reconnect/checkpoint.json",
     "chatgptAcceptanceReport": "docs/CHATGPT-BROWSER-ACCEPTANCE-2026-10-24.md",
     "status": "B1_CHATGPT_LOCAL_CLOUD_INTERACTION_VERIFIED_REMAINING_GATES_OPEN",
@@ -5366,5 +5369,38 @@
     "workspaceUrl": "https://personal-commands-connection.vercel.app/app/?app=1",
     "customerProvisioningQualified": false,
     "finalEvidence": "docs/evidence/2026-10-24/workspace-live/final-checkpoint.json"
+  },
+  "windowsDevelopmentPublication20261024": {
+    "scope": "SCOPE-040",
+    "status": "DEVELOPMENT_DOWNLOAD_PUBLISHED_NATIVE_WINDOWS10_OPEN",
+    "report": "docs/WINDOWS-DEVELOPMENT-PUBLICATION-2026-10-24.md",
+    "installerSource": "d2c4966916ef4f823c66f70ef1d63a01f8deaa98",
+    "sourceBranch": "feat/windows-companion-installer-20261023",
+    "publisherAuthenticated": false,
+    "windows10Qualified": false,
+    "nativeInstallPerformed": false,
+    "stableBootstrapChanged": false,
+    "releaseUrl": "https://github.com/kkoly10/personal-commands/releases/tag/windows-dev-d2c4966916ef",
+    "downloadUrl": "https://personal-commands-connection.vercel.app/download/windows/",
+    "publishedInstallerSha256": "0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c",
+    "concurrentBrowserRepair": "795ac658fe30c803dd09a1a1f8a2b82f71664e06",
+    "verifiedRuntime": "c9e164fa339dd7e5650e2a7db344cc0a99a59071",
+    "deployment": "dpl_AR7vEaTfGzchD2196e9g2n5AtLmF",
+    "finalEvidence": "docs/evidence/2026-10-24/windows-publication/final-checkpoint.json",
+    "verifiedSource": "187dcec1d47307d1370f59cb00e03276681da397",
+    "webChecks": {
+      "mac": {
+        "total": 240,
+        "passed": 231,
+        "failed": 0,
+        "skipped": 9
+      },
+      "windows": {
+        "total": 221,
+        "passed": 209,
+        "failed": 0,
+        "skipped": 12
+      }
+    }
   }
 }

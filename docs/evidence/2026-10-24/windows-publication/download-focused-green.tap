@@ -1,0 +1,14 @@
+✔ direct connection download creates the actual declared file without fetching or consuming its one-use invitation (1.961208ms)
+✔ expired, wrong-origin, wrong-protocol and malformed setup links never produce a connection file (3.788167ms)
+✔ an invitation expiring after page load refuses download without a new enrollment or external request (0.612542ms)
+✔ published executable matches the frozen real Windows artifact, manifest and public page (24.200375ms)
+✔ manifest cannot select a different origin, traversal, mismatched source, missing type or falsely signed release (0.380875ms)
+✔ setup uses the declared immutable installer; it neither downloads the old bootstrap nor consumes an invitation (2.142292ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82.486792

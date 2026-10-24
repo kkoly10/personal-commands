@@ -31,6 +31,17 @@ test('development browser operations use the existing authenticated broker witho
  assert.deepEqual(requests[1].body.params.arguments,original);
  for(const r of requests){assert.equal(r.url,'https://hub.invalid/mcp/browser');assert.equal(r.init.headers.authorization,'Bearer '+key);assert.equal(r.init.redirect,'error');assert(!r.url.includes(key));}
 });
+
+test('saved profiles use the same authenticated broker and reject a different executor without attaching a viewer',async()=>{
+ const deviceId=randomUUID(),sessionId=randomUUID(),args={execution:'local',deviceId},requests=[];let value={execution:'local',deviceId,profiles:[{sessionId,profileId:'owner-workspace',state:'ready'}]};const store=new WebHubStore({url:'https://hub.invalid',ownerToken:key,fetchImpl:async(url,init)=>{requests.push({url,init,body:JSON.parse(init.body)});return Response.json({result:{structuredContent:value}});}});
+ assert.deepEqual(await store.browserService().profiles(args),value);assert.equal(requests[0].body.params.name,'browser.workspace.profiles');assert.deepEqual(requests[0].body.params.arguments,args);assert.equal(requests[0].init.headers.authorization,'Bearer '+key);
+ for(const changed of [{...value,deviceId:randomUUID()},{...value,execution:'cloud'},{...value,profiles:null}]){value=changed;await assert.rejects(store.browserService().profiles(args),/BROWSER_BROKER_RESPONSE_INVALID/);}
+});
+
+test('a closed viewer lifecycle passes the broker without viewer authority and cannot close a different panel',async()=>{
+ const deviceId=randomUUID(),sessionId=randomUUID(),args={execution:'local',deviceId,sessionId};let value={structuredContent:{execution:'local',deviceId,sessionId,state:'closed',viewerAvailable:false,error:{code:'BROWSER_SESSION_CLOSED'}}};const store=new WebHubStore({url:'https://hub.invalid',ownerToken:key,fetchImpl:async()=>Response.json({result:value})});
+ assert.deepEqual(await store.browserService().viewer(args),value);for(const changed of [{...value.structuredContent,sessionId:randomUUID()},{...value.structuredContent,deviceId:randomUUID()},{...value.structuredContent,execution:'cloud'}]){value={structuredContent:changed};await assert.rejects(store.browserService().viewer(args),/BROWSER_BROKER_RESPONSE_INVALID/);}
+});
 test('broker protocol errors, pending native receipts and lost replies never silently become a completed or repeated browser action',async()=>{
  const deviceId=randomUUID(),requestId=randomUUID(),args={execution:'local',deviceId,profileId:'owned',url:'https://example.com',operationId:'same-opening-operation'};
  let attempts=0;const store=new WebHubStore({url:'https://hub.invalid',ownerToken:key,fetchImpl:async()=>{attempts++;return Response.json({result:{isError:true,content:[{type:'text',text:JSON.stringify({error:{code:'BROWSER_OPERATION_PENDING'},deviceId,requestId,effectOutcome:'unknown'})}]}});}});
@@ -43,7 +54,7 @@ test('actual web routes keep account guards ahead of the existing-hub browser br
  let brokerCalls=0;const deviceId=randomUUID(),sessionId=randomUUID();
  const store=new WebHubStore({url:'https://hub.invalid',ownerToken:key,fetchImpl:async(url,init)=>{
   brokerCalls++;assert.equal(url,'https://hub.invalid/mcp/browser');const body=JSON.parse(init.body);
-  return Response.json({jsonrpc:'2.0',id:body.id,result:body.params.name==='browser.workspace.executors'?{structuredContent:{executors:[{execution:'cloud',deviceId}],cloudConfigured:true}}:{structuredContent:{sessionId},_meta:{'pc/browser':{execution:'local',deviceId,sessionId,url:'wss://relay.example.test/browser/v1/media',viewerToken:'SYNTHETIC'}}}});
+  return Response.json({jsonrpc:'2.0',id:body.id,result:body.params.name==='browser.workspace.executors'?{structuredContent:{executors:[{execution:'cloud',deviceId}],cloudConfigured:true}}:body.params.name==='browser.workspace.profiles'?{structuredContent:{execution:'local',deviceId,profiles:[{profileId:'saved-owner',sessionId,state:'ready'}]}}:{structuredContent:{sessionId},_meta:{'pc/browser':{execution:'local',deviceId,sessionId,url:'wss://relay.example.test/browser/v1/media',viewerToken:'SYNTHETIC'}}}});
  }});
  let origin;const server=http.createServer((req,res)=>handleWebApp(req,res,{store,ownerToken:key,publicUrl:'https://hub.invalid',origin,development:true}));await new Promise(r=>server.listen(0,'127.0.0.1',r));origin='http://127.0.0.1:'+server.address().port;t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r));});
  assert.equal((await fetch(origin+'/app/api/browser/executors')).status,401);assert.equal(brokerCalls,0);
@@ -53,6 +64,7 @@ test('actual web routes keep account guards ahead of the existing-hub browser br
  const options={method:'POST',headers:{...headers,origin,'content-type':'application/json'}};
  assert.equal((await fetch(origin+'/app/api/browser/workspace',{...options,body:JSON.stringify({execution:'local',deviceId})})).status,400);assert.equal(brokerCalls,1);
  const opened=await fetch(origin+'/app/api/browser/workspace',{...options,body:JSON.stringify({execution:'local',deviceId,profileId:'owned',url:'https://example.com',operationId:'same-opening-operation'})});assert.equal(opened.status,200);assert.equal((await opened.json())._meta['pc/browser'].sessionId,sessionId);assert.equal(brokerCalls,2);
+ const profiles=await fetch(origin+'/app/api/browser/profiles',{...options,body:JSON.stringify({execution:'local',deviceId})});assert.equal(profiles.status,200);assert.deepEqual((await profiles.json()).profiles,[{profileId:'saved-owner',sessionId,state:'ready'}]);assert.equal(brokerCalls,3);
 });
 test('browser broker readback rejects independently changed target/session fields and missing viewer evidence',async()=>{
  const deviceId=randomUUID(),sessionId=randomUUID(),args={execution:'local',deviceId,sessionId};
@@ -66,6 +78,26 @@ test('SSE catalogs are parsed structurally; missing/failed metadata cannot becom
  const good={result:{content:[{type:'text',text:JSON.stringify({tools:[{name:'filesystem.read'}]})}]}};
  const store=new WebHubStore({url:'https://hub.invalid',ownerToken:key,fetchImpl:async()=>new Response('event: message\r\ndata: '+JSON.stringify(good)+'\r\n\r\n')});assert.equal((await store.describe('owned'))[0].name,'filesystem.read');
  for(const value of [{result:{content:[]}},{result:{isError:true,content:[]}},{error:{message:'PRIVATE'}}]){store.fetch=async()=>new Response(JSON.stringify(value));await assert.rejects(store.describe('owned'),/DEVICE_CATALOG_UNAVAILABLE/);}
+});
+test('saved-profile and closed-lifecycle broker readbacks retain their exact target without issuing viewer authority',async()=>{
+ const deviceId=randomUUID(),sessionId=randomUUID(),args={execution:'local',deviceId,sessionId};
+ let result={structuredContent:{execution:'local',deviceId,profiles:[{sessionId,profileId:'owner-existing',state:'ready'}]}};
+ const store=new WebHubStore({url:'https://hub.invalid',ownerToken:key,fetchImpl:async()=>Response.json({result})});
+ assert.equal((await store.browserService().profiles({execution:'local',deviceId})).profiles[0].sessionId,sessionId);
+ result.structuredContent.deviceId=randomUUID();await assert.rejects(store.browserService().profiles(args),/BROWSER_BROKER_RESPONSE_INVALID/);
+ result={structuredContent:{execution:'local',deviceId,sessionId,state:'closed',viewerAvailable:false,error:{code:'BROWSER_SESSION_CLOSED'}}};
+ assert.equal((await store.browserService().viewer(args)).structuredContent.state,'closed');
+ result.structuredContent.sessionId=randomUUID();await assert.rejects(store.browserService().viewer(args),/BROWSER_BROKER_RESPONSE_INVALID/);
+ result.structuredContent.sessionId=sessionId;result._meta={'pc/browser':{viewerToken:'SYNTHETIC_FORBIDDEN_AUTHORITY'}};await assert.rejects(store.browserService().viewer(args),/BROWSER_BROKER_RESPONSE_INVALID/);
+});
+test('saved-profile HTTP discovery remains behind authentication and the exact observed account scope',async t=>{
+ const deviceId=randomUUID();let calls=0;
+ const store=new WebHubStore({url:'https://hub.invalid',ownerToken:key,fetchImpl:async()=>{calls++;return Response.json({result:{structuredContent:{execution:'local',deviceId,profiles:[]}}});}});
+ let origin;const server=http.createServer((req,res)=>handleWebApp(req,res,{store,ownerToken:key,publicUrl:'https://hub.invalid',origin,development:true}));await new Promise(r=>server.listen(0,'127.0.0.1',r));origin='http://127.0.0.1:'+server.address().port;t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r));});
+ const options={method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({execution:'local',deviceId})};
+ assert.equal((await fetch(origin+'/app/api/browser/profiles',options)).status,401);assert.equal(calls,0);
+ options.headers.cookie='pc_workspace='+issueWebSession(key).value;options.headers['x-pc-account']='different-account';assert.equal((await fetch(origin+'/app/api/browser/profiles',options)).status,401);assert.equal(calls,0);
+ options.headers['x-pc-account']='connection_key';const r=await fetch(origin+'/app/api/browser/profiles',options);assert.equal(r.status,200);assert.deepEqual(await r.json(),{execution:'local',deviceId,profiles:[]});assert.equal(calls,1);
 });
 test('deployed app API selects the existing-hub adapter with no database credentials; old routes keep their configuration contract',async t=>{
  const names=['PC_WEB_UPSTREAM_URL','PC_OWNER_TOKEN','PC_DB_TRANSPORT','PC_SUPABASE_URL','PC_SUPABASE_KEY'];

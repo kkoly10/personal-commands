@@ -1,0 +1,93 @@
+{
+  "at": "2026-10-24T06:40:00Z",
+  "scope": "SCOPE-041",
+  "baseline": "086fd390a622390b4bf3360213864a2f51c7051d",
+  "applicationSource": "3df7b7199a9216fddf73f14da8f34c536a76311d",
+  "initialCandidate": "f9fa51ffe5bb591f7e476559d8b21917285e23b5",
+  "githubHostedCiUsedOrAwaited": false,
+  "completeConnectionSuites": {
+    "command": "npm test --prefix cloud/connection",
+    "windows": {"node": "24.15.0", "tests": 168, "passed": 157, "failed": 0, "skipped": 11, "exitCode": 0, "privateLog": "output/browser-cloud/stale-profiles-windows-final.tap"},
+    "linux": {"node": "24.15.0", "user": "pc-browser", "tests": 168, "passed": 157, "failed": 0, "skipped": 11, "exitCode": 0, "privateLog": "/tmp/pc-stale-3df7b71.tap"},
+    "mac": {"node": "26.7.0", "tests": 183, "passed": 174, "failed": 0, "skipped": 9, "exitCode": 0, "receipt": "4985f8e4-4171-40b2-964e-c5b666539e81", "privateLog": "stale-panel-mac-3df7b71.tap"},
+    "exclusions": "Documented opt-in database cases. Mac has local PostgreSQL coverage unavailable on Windows/Linux. Original native/full-stack/commercial gates are not inferred from connection-suite counts."
+  },
+  "regressions": [
+    "Restored closed session does not auto-open or recover; explicit Open remains usable",
+    "Explicit Open can replace a definitively closed or missing binding, while unknown transport failures cannot create another session",
+    "Slow or uncertain Mac opening does not disable cloud/Windows; return to Mac retains its original operation ID",
+    "Late opening, renewal, profile-list and host-result notifications cannot steal another executor's view",
+    "Profiles and addresses remain per executor and keep the original reconciliation arguments",
+    "Closed lifecycle status survives chat-host tool exception formatting without issuing viewer authority",
+    "A single saved browser is visibly selected and attached only after Open, without creating a profile or navigating",
+    "Multiple profiles, manual new-profile edits and a saved browser closing after listing remain explicit",
+    "Authenticated standalone profile API returns only the selected owner's session metadata without attaching a viewer"
+  ],
+  "actualInstalledPublicMedia": {
+    "source": "f9fa51ffe5bb591f7e476559d8b21917285e23b5",
+    "syntheticViewerOrigin": "https://asdk_app_6ad027bc797481919be6c462bdc937bf.web-sandbox.oaiusercontent.com",
+    "physicalPhone": false,
+    "mac": {"sessionId": "8321516b-4ec4-430e-9101-6546f386c8e0", "pid": 86052, "firstFrameMs": 414, "renewedFrameMs": 488, "sameBrowserAfterReconnect": true, "finalState": "closed"},
+    "windows": {"sessionId": "aa8b2982-9ea9-4cff-9e01-d4f7e4581789", "pid": 18348, "firstFrameMs": 519, "renewedFrameMs": 501, "sameBrowserAfterReconnect": true, "finalState": "closed"},
+    "cloudNewProfileResult": "BROWSER_SESSION_CAPACITY before any new session; the retained owner browser occupies the configured single-browser development capacity",
+    "cloudRefusalWasCountedAsPass": false,
+    "finalChangeAfterThisProbe": "Adds saved-profile discovery and selection; native agents, relay, and existing viewer/workspace service implementations are preserved"
+  },
+  "finalPublication": {
+    "deploymentId": "dpl_4aYh1tGToHzeSNyFdMYsz1tDT4Bu",
+    "deploymentUrl": "https://personal-commands-connection-fchyavl14-komlan-kouhikos-projects.vercel.app",
+    "permanentUrl": "https://personal-commands-connection.vercel.app",
+    "deploymentReadiness": "READY",
+    "resource": "ui://personal-commands/browser/v7.html",
+    "resourceSha256": "66b84eda296649fcba2dc4bdde5e0ad42fee8d715dbed23e7a2d7f641760b03e",
+    "exactResourceAndClosedLifecycleVerifiedOn": ["/mcp", "/mcp/hub", "/mcp/browser"],
+    "publicationProbesAttachedViewer": false,
+    "actualSavedCloudProfileListVerified": true,
+    "savedCloudProfile": "owner-workspace-20261024",
+    "oldResourceAliasesRetained": ["v1", "v2", "v3", "v4", "v5", "v6"],
+    "cliBuildWatcherError": "Reported Not authorized after deployment creation; authenticated control-plane read confirmed READY, exact staged bytes passed, and promotion succeeded. Deployment was not blindly repeated."
+  },
+  "actualChatGpt": {
+    "applicationSource": "3df7b7199a9216fddf73f14da8f34c536a76311d",
+    "chat": "https://chatgpt.com/c/6adc4f49-9d00-83e9-9c40-faf4dddda726",
+    "title": "Personal commands inquiry",
+    "host": "Signed-in desktop ChatGPT in Mac Chrome",
+    "pluginRefreshClickReceipt": "d31aef17-ac91-4340-a72b-96fea3f4d37a",
+    "panelBinding": {"execution": "cloud", "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66", "sessionId": "1fa63609-64a8-4a56-859a-5c589ace7bc5"},
+    "visuallyObserved": ["Connected header", "Human control status and enabled human input controls"],
+    "liveStateRequiresDecodedRecentFrame": true,
+    "threeExecutorButtonsAutomatedInActualChatHost": false,
+    "hostAutomationLimit": "The current native Mac accessibility observation omitted controls inside this inline iframe. Later foreground activity changed to a separate browser window; expected-target protection rejected an action before it occurred. No coordinate permission or browser protection was changed to force it.",
+    "windowsChatGptFallback": "The isolated Windows tab was logged out. No account login was attempted; that owned tab was closed.",
+    "privateFullDesktopScreenshotsCommitted": false,
+    "realGoogleAuthenticationVerified": false,
+    "existingHostCspEnforcement": "off; unchanged"
+  },
+  "ownerWorkspacePreservation": {
+    "beforeReceipt": "4376e011-7921-48ad-92bb-7eb8448ad71b",
+    "afterReceipt": "34beb84e-e751-44d9-8114-d4ad0b05ecb2",
+    "sameSession": true,
+    "sameProfile": true,
+    "samePid": 26084,
+    "sameAddress": true,
+    "sameHumanController": true,
+    "finalState": "ready",
+    "leaseBefore": 12,
+    "leaseAfter": 16,
+    "leaseNote": "Viewer reconnections/disconnections conservatively advance the lease; no website input, navigation or account sign-in was dispatched",
+    "operatorViewerDetached": true,
+    "detachTarget": "Only the owned test tab identified by native window/tab IDs and its exact prior chat URL",
+    "detachReceipt": "11893f86-ae37-47e2-8c22-6cc2c06a8782",
+    "detachReadbackReceipt": "391d954b-eae9-4b85-9edb-3a801454a33a",
+    "ownerBrowserClosed": false,
+    "nativeAgentsUpdated": false,
+    "workerCapacityChanged": false,
+    "developmentServerRetained": 612072013,
+    "monthlyComputeCapUsd": 18
+  },
+  "remainingAcceptance": [
+    "Owner's physical iPhone v7 connection and input; previous phone picture/navigation and v6 enlargement were owner-confirmed",
+    "Actual chat-host automated switching across all three executors; final UI wiring tests cover all three and installed Mac/Windows media were separately observed",
+    "Third-party account authentication, strict host CSP, Claude and original native/full-stack/commercial acceptance gates"
+  ]
+}

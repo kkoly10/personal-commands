@@ -1,0 +1,40 @@
+✔ direct connection download creates the actual declared file without fetching or consuming its one-use invitation (2.405583ms)
+✔ expired, wrong-origin, wrong-protocol and malformed setup links never produce a connection file (3.532417ms)
+✔ an invitation expiring after page load refuses download without a new enrollment or external request (0.532667ms)
+✔ published executable matches the frozen real Windows artifact, manifest and public page (23.479ms)
+✔ manifest cannot select a different origin, traversal, mismatched source, missing type or falsely signed release (0.375375ms)
+✖ setup uses the declared immutable installer; it neither downloads the old bootstrap nor consumes an invitation (2.676959ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.355541
+
+✖ failing tests:
+
+test at cloud/connection/tests/windows-download.test.mjs:15:1
+✖ setup uses the declared immutable installer; it neither downloads the old bootstrap nor consumes an invitation (2.676959ms)
+  AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:
+  
+  [
+    {
+      options: {
+        cache: 'no-store'
+      },
+      url: '/setup/windows-development-release.json'
+    }
+  ]
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/windows-download.test.mjs:20:173)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { url: '/setup/windows-development-release.json', options: [Object] } ],
+    expected: [ { url: '/setup/windows-development-release.json', options: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
