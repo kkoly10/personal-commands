@@ -1,0 +1,116 @@
+# Agent-first developer browser workflows
+
+SCOPE-044. Base: `6f4ced8b9d4150cacb8ec8e4d08310f3f1bca1e1` on the separate
+`fix/developer-browser-workflows-20261024` branch. This follows SCOPE-043;
+historical acceptance and the original product gates remain unchanged.
+
+## What the comparison supports
+
+TinyFish documents reusable authenticated [Browser Context Profiles](https://docs.tinyfish.ai/agent-api/browser-context-profiles),
+explicit [run lifecycle and step results](https://docs.tinyfish.ai/key-concepts/runs),
+and a [Browser API with CDP and DevTools inspection](https://docs.tinyfish.ai/browser-api/reference).
+Its general [live-preview iframe is read-only](https://docs.tinyfish.ai/live-preview);
+that is distinct from profile setup and the owner's interactive plugin experience.
+No paid TinyFish run or physical-phone comparison was performed here.
+
+The useful lesson is continuity: choose the intended execution environment, reuse
+its authenticated browser, expose progress and diagnose failures, involve the
+person only for a necessary interaction, then verify the result independently.
+Personal Commands additionally has native filesystem, process, Git and local
+development tools. Its engineering advantage must be demonstrated as a complete
+task, not inferred from a longer tool list.
+
+## Design review before implementation
+
+1. Agent control remains primary. The viewer is a window into the same browser;
+   showing it must not require the person to drive routine navigation.
+2. A popup must be discoverable without silently changing the selected page.
+   Selection must use the actual owned browser's page ID, preserve receipts,
+   invalidate old element references and retain human ownership rules.
+3. Input delivery and website success are different. Text plus Enter is one
+   submission transaction; no duplicate click or submission is a recovery method.
+4. Diagnostics must make a broken preview actionable, with bounded memory and
+   explicit scope. Headers, URL queries and request/response bodies are unnecessary.
+5. Source reads must distinguish original-file hashes from returned-text hashes.
+   A filter must not silently turn valid code into an apparently exact source copy.
+6. Keep the existing cloud owner profile and all other worktrees intact. Native
+   source, installed releases, cloud connection code and host-cached panels are
+   separate rollout surfaces.
+
+## Implemented candidate
+
+- `browser.session.status` and `observe` list real page IDs, titles, selection and
+  opener IDs (up to 32, with explicit truncation). `browser.session.select_page`
+  explicitly changes pages with a stable operation ID, without creating a new
+  browser or automatically following a popup. Closing a provider popup can be
+  reconciled by selecting the original page even when the selected popup is gone.
+- Tab rebinding removes old protocol listeners and detaches the previous protocol
+  session. An attachment failure marks recovery required rather than reporting a
+  misleading healthy binding. Explicit recovery does not replay authorization.
+- `browser.session.diagnostics` returns the selected page's in-memory console
+  warnings/errors, uncaught exceptions and failed HTTP/network metadata. The
+  session ring holds at most 200 entries and 256 pending request identities.
+  Diagnostics are untrusted page data, not a complete network trace or proof of
+  persistent application state. Bodies, headers and URL queries are not collected.
+- The panel keeps Send/Enter/Next and Done busy through the complete text/key
+  acknowledgment. An unconfirmed text response clears the local draft, reports
+  uncertainty and does not dispatch Enter or repeat text. The fresh resource is
+  v10; prior resource addresses remain readable. The tool description now clearly
+  explains agent-first operation and optional human takeover.
+- Complete JavaScript reads recognize a narrow set of nonliteral credential
+  references using pinned Acorn 8.19.0. Recognized credential patterns and literal
+  credential values remain filtered. Other languages, partial files and complex
+  expressions retain conservative filtering. Every text read has a returned-text
+  SHA-256, encoding and explicit transformation metadata. This survives runtime,
+  device worker and MCP presentation; original-file hashes keep their own meaning.
+
+**Exact source transfer still uses Git or a verified file transport.** Complex
+source may legitimately be transformed; `outputTransformed: true` means it must
+not be pasted elsewhere as an exact executable copy. A returned-text hash alone
+does not equal a raw-file hash after decoding or line-ending normalization.
+
+## Adversarial findings and closure requirements
+
+| Finding | Reproduction | Candidate response |
+| --- | --- | --- |
+| DW-01 CODE_DEFECT: unmarked source changes | SCOPE-043 qualifier and new source tests; original output corrupts benign credential references | Syntax-aware narrow handling; explicit returned-text integrity across all known transport passes; real credential negative controls retained |
+| DW-02 CODE_DEFECT: duplicate Enter / early Done | Hold key ACK; current panel enables another Enter and Done | One typing transaction owns both acknowledgments; duplicate invocation and early handback regression |
+| DW-03 CODE_DEFECT: ambiguous text can be resent | Drop text ACK; local draft remains | Clear uncertain draft, do not submit Enter, ignore late acknowledgment for replay |
+| DW-04 INTEGRATION_GAP: popup invisible to agent | Actual Chromium opens provider fixture but status lists only the original page | Real page catalog, explicit selection, stale-target and wrong-owner rejection, independent single-write verification |
+| DW-05 INTEGRATION_GAP: preview failures lack browser cause | Actual page throws JS exception and fetches a 404 | Bounded selected-page diagnostics with independent negative controls for headers/query/body |
+| DW-06 review finding: partial tab attachment can leave a false ready state | Inject attach failure after old protocol session is detached | Recovery-required state; reconnect same process, retain page outcome and single authorization effect |
+
+The preliminary AF-02 WebKit stall remains an unexplained historical event. The
+newly reproduced DW-02/DW-03 defects do not establish its cause. No physical
+iPhone, arbitrary provider MFA or commercial reliability gate is closed by these
+regressions.
+
+## Developer workflows worth using
+
+| Painful workflow and example request | Agent's path | Evidence required before calling it done |
+| --- | --- | --- |
+| Broken preview: “Find why this branch shows a blank screen and fix it.” | Inspect selected browser diagnostics; correlate failed route/exception with source and server output; reproduce, fix, run local tests and reload the same preview | Browser behavior plus API/data readback and exact Git revision; not merely a successful build |
+| Authentication interrupts a task: “Test the signed-in dashboard and continue after my one-time code.” | Reuse the intended profile; agent does routine navigation; select a provider popup explicitly; show the same session for the necessary human step; inspect it after Done | Original session/profile, actual signed-in page and independent application result; no cookies copied into the conversation |
+| Cross-platform reproduction: “It works on the Mac but fails on Windows—repair and compare both.” | Explicit device IDs; native Git checkout of the same revision; local tests on each computer; managed browsers bound to exact pages | Matching source hashes, platform-specific results and explicit skips; never copy transformed source or silently substitute another computer |
+| Response lost after a write: “Finish the release even if the connection drops.” | Stable operation IDs; inspect the existing operation and application state; reconnect the same browser; continue only after reconciling the previous effect | Exactly one durable record/release; a network timeout is not a reason to click again |
+| Upload/export regression: “Verify the CSV import and downloaded report match the database.” | Produce synthetic fixture; upload through the scoped browser tool; inspect UI; read the resulting artifact with its digest; compare against backend state | Byte/content checks and expected row counts, with cleanup; scope excludes arbitrary unsupported download/auth behavior |
+| Dashboard-only setup: “Check the preview configuration, fix the callback and prove sign-in works.” | Inspect authenticated dashboard/browser, use the existing CLI/API for precise changes, compare localhost/preview origins and redirects, test the exact environment | Correct project/environment, actual callback flow and final application state; production mutations stay within the owner's stated task |
+
+These are concrete recipes, not six newly certified external-service workflows.
+The existing Release Board acceptance supplies full-stack/recovery evidence;
+this candidate adds actual popup and diagnostics regressions. Provider-specific
+flows must still be qualified against their actual targets.
+
+## Verification and rollout
+
+Local candidate verification is in progress. Final commands, source revision,
+platform results, cleanup and rollout state will be recorded in
+`docs/evidence/2026-10-24/developer-workflows/acceptance.json`.
+No GitHub-hosted CI establishes acceptance. No installed native version or
+production update is inferred from this source document.
+
+Remaining product work includes actual ChatGPT iOS input/handback, third-party
+authentication, cross-origin iframe controls, a human tab picker for popups opened
+while the human owns control, durable unified task progress, customer onboarding,
+and wider capacity/load/reboot qualification. The single-session development
+cloud worker is preserved; this work does not claim TinyFish-scale parallelism.

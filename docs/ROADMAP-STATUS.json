@@ -5541,5 +5541,16 @@
     "actualChatHostForThisTaskQualified": false,
     "sourceOutputFidelityQualified": false,
     "fixtureWindowsMacLinuxTestsPassed": true
+  },
+  "developerBrowserWorkflows20261024": {
+    "scope": "SCOPE-044",
+    "status": "CANDIDATE_LOCAL_VERIFICATION_IN_PROGRESS",
+    "report": "docs/DEVELOPER-BROWSER-WORKFLOWS-2026-10-24.md",
+    "base": "6f4ced8b9d4150cacb8ec8e4d08310f3f1bca1e1",
+    "branch": "fix/developer-browser-workflows-20261024",
+    "githubHostedCiRequired": false,
+    "originalProductGatesRemainOpen": true,
+    "physicalPhoneQualified": false,
+    "realProviderAuthenticationQualified": false
   }
 }

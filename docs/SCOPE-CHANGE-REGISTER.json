@@ -844,6 +844,27 @@
       "frozenCandidate": "b266ed952a4781fa866f3acc2ab9705138306724",
       "physicalPhoneQualified": false,
       "actualChatHostForThisTaskQualified": false
+    },
+    {
+      "id": "SCOPE-044",
+      "title": "Agent-first developer browser continuity and diagnostics",
+      "origin": "Owner: fix weaknesses compared with TinyFish and painful developer workflows, October 24, 2026",
+      "reason": "Turn acceptance findings into source integrity, input transactions, popup handling and diagnostics with concrete full-stack recipes.",
+      "workstreams": [
+        "FS-1",
+        "FS-2",
+        "FS-3",
+        "FS-7",
+        "FS-8",
+        "FS-9",
+        "REMOTE-01",
+        "REMOTE-03",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "CANDIDATE_LOCAL_VERIFICATION_IN_PROGRESS",
+      "acceptance": "Research primary TinyFish docs; adversarial tests before and after fixes; local Windows/Mac Chromium and output pipeline checks; preserve owner profiles and distinguish source from installed releases.",
+      "report": "docs/DEVELOPER-BROWSER-WORKFLOWS-2026-10-24.md"
     }
   ]
 }

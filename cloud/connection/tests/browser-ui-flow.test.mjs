@@ -25,6 +25,31 @@ async function panel(t,{embedded=false,initialResult,call,profiles=[],bitmap=asy
  return {advance:ms=>{clock.now+=ms;for(const [id,item]of [...scheduled])if(item.at<=clock.now){clearTimeout(id);scheduled.delete(id);item.fn();}},tick:()=>intervals.forEach(fn=>fn()),$:id=>document.getElementById(id),document,window,calls,sockets,listeners,result,settle,hostResult:value=>host.ontoolresult(value),hostContext:value=>host.onhostcontextchanged(value),expire:ms=>{for(const [id,item]of scheduled)if(item.ms===ms){clearTimeout(id);scheduled.delete(id);item.fn();}}};
 }
 
+test('one Enter transaction owns text delivery through key ACK and cannot double-submit or hand back early',async t=>{
+ let release;const gate=new Promise(resolve=>{release=resolve;});
+ const p=await panel(t,{inputHook:m=>m.action==='input'&&m.args.event.kind==='key'?gate:undefined});
+ p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();await p.$('take').onclick();
+ const first=p.$('enter').onclick();await p.settle();
+ assert.equal(p.$('enter').disabled,true);assert.equal(p.$('return').disabled,true);
+ await p.$('enter').onclick();await p.$('return').onclick();await p.settle();
+ assert.equal(p.calls.filter(c=>c.action==='input'&&c.args.event.kind==='key').length,1);assert.equal(p.calls.filter(c=>c.hostMessage).length,0);
+ release();await first;await p.settle();assert.equal(p.$('enter').disabled,false);assert.equal(p.$('return').disabled,false);
+});
+test('an unconfirmed text response clears the local draft and never sends Enter or repeats text',async t=>{
+ let release;const gate=new Promise(resolve=>{release=resolve;});
+ const p=await panel(t,{inputHook:m=>m.action==='input'?gate:undefined});
+ p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();await p.$('take').onclick();p.$('text').value='owned synthetic text';
+ const send=p.$('enter').onclick();await p.settle();p.expire(12000);await send;
+ assert.equal(p.$('text').value,'');assert.match(p.$('message').textContent,/unconfirmed|not confirmed/i);
+ release();await p.settle();assert.equal(p.calls.filter(c=>c.action==='input').length,1);assert.equal(p.calls.some(c=>c.action==='input'&&c.args.event.kind==='key'),false);
+});
+test('a webpage click remains in flight until ACK and cannot be interrupted by Done',async t=>{
+ let release;const gate=new Promise(resolve=>{release=resolve;});
+ const p=await panel(t,{inputHook:m=>m.action==='input'?gate:undefined});
+ p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();await p.$('take').onclick();
+ p.$('screen').onclick({clientX:50,clientY:50});await p.settle();assert.equal(p.$('return').disabled,true);await p.$('return').onclick();assert.equal(p.calls.filter(c=>c.hostMessage).length,0);
+ release();await p.settle();assert.equal(p.$('return').disabled,false);
+});
 test('fullscreen respects host insets and partial usable-height updates without reconnecting or clearing a draft',async t=>{
  const p=await panel(t,{embedded:true,hostContext:{displayMode:'fullscreen',platform:'mobile',safeAreaInsets:{top:59,right:0,bottom:112,left:0},containerDimensions:{height:852,width:393}},initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});
  await p.$('take').onclick();p.$('text').value='owned unsent draft';

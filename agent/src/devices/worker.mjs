@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {hubRequest} from './transport.mjs';
-import {publicOutput} from '../output-boundary.mjs';
+import {publicOutput,publicTransportOutput} from '../output-boundary.mjs';
 
 const terminalReasons=new Set(['DEVICE_AUTHENTICATION_REQUIRED','DEVICE_UNKNOWN_OR_REVOKED','DEVICE_SESSION_SUPERSEDED']);
 export function terminalWorkerExitCode(reason){return reason==='DEVICE_SESSION_SUPERSEDED'?78:terminalReasons.has(reason)?77:0;}
@@ -70,7 +70,7 @@ export class DeviceWorker {
     else try{
       // Preserve runtime policy, privacy, idempotency and per-client ownership.
       // The hub is a trusted transport, not a source of human authority.
-      result=publicOutput(await this.runtime.call(job.tool,job.args,{clientId:this.clientIdForPrincipal(job.principal)}));
+      result=publicTransportOutput(job.tool,await this.runtime.call(job.tool,job.args,{clientId:this.clientIdForPrincipal(job.principal)}));
     }catch(e){result={error:{code:e.code??'DEVICE_EXECUTION_FAILED',message:publicOutput(e.message)}};}
     // One attempt only. A lost acknowledgement is uncertain, never redelivery.
     await this.request(this.config,`/devices/${this.config.deviceId}/result`,{body:{id:job.id,session:this.session,result:cloudResult(result)}});

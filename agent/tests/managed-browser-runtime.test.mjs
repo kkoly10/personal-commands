@@ -15,6 +15,8 @@ test('managed tools use authenticated runtime, per-effect privacy fences and rea
   t.after(async()=>{await runtime.close();fixture.closeAllConnections();await new Promise(r=>fixture.close(r));await fs.rm(config.__root,{recursive:true,force:true});});
   const client=await runtime.connectClient('agent-proof'),human=await runtime.connectClient('human-proof');
   const opened=await client.call('browser.session.open',{operationId:'runtime-open-one',profileId:'runtime',url:'http://127.0.0.1:'+fixture.address().port});const binding={sessionId:opened.sessionId};
+  const selected=await client.call('browser.session.select_page',{...binding,pageId:opened.pageId,operationId:'runtime-select-page'});assert.equal(selected.effectOutcome,'observed');
+  const diagnostics=await client.call('browser.session.diagnostics',binding);assert.equal(diagnostics.pageId,opened.pageId);
   const observed=await client.call('browser.session.observe',binding);const ref=observed.nodes.find(n=>n.role==='textbox').ref;
   await client.call('browser.session.act',{...binding,operationId:'runtime-type-one',observationId:observed.observationId,action:{kind:'type',ref,text:'PRIVATE_TEST_TEXT_DO_NOT_LOG'}});
   const log=await fs.readFile(config.auditLogFile,'utf8');assert(!log.includes('PRIVATE_TEST_TEXT_DO_NOT_LOG'));

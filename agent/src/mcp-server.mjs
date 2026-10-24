@@ -1,12 +1,12 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { assertAiAccess } from './policy.mjs';
-import {publicOutput} from './output-boundary.mjs';
+import {publicOutput,publicTransportOutput} from './output-boundary.mjs';
 import {registerDeviceTools} from './devices/mcp.mjs';
 import {taskSchema} from './tasks/task-schema.mjs';
 
 export function resultContent(toolName, result) {
-  result=publicOutput(result);
+  result=publicTransportOutput(toolName,result);
   // Preserve the established UTF-8 presentation shape for existing clients.
   // This compatibility normalization is not a demonstrated fix for ChatGPT's
   // response-rendering failure; JSON fields inside TextContent remain data.

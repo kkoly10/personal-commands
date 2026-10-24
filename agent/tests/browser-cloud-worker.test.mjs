@@ -16,7 +16,7 @@ test('browser worker reuses verified hub identity, real startup canary and exact
   const cloud=await createBrowserCloudWorker({config,connection,stateDir:path.join(config.__root,'device'),request});
   t.after(async()=>{await cloud.close();fixture.closeAllConnections();await new Promise(r=>fixture.close(r));await fs.rm(config.__root,{recursive:true,force:true});});
   assert.equal(cloud.readiness.semanticInput,true);assert.equal(cloud.readiness.frameRecorded,false);
-  await cloud.announce();assert.equal(announced.tools.length,11);assert(announced.capabilities.every(n=>n==='system.health'||/^browser\./.test(n)));
+  await cloud.announce();assert.equal(announced.tools.length,13);assert(announced.capabilities.every(n=>n==='system.health'||/^browser\./.test(n)));for(const name of ['browser.session.select_page','browser.session.diagnostics'])assert(announced.capabilities.includes(name));
   assert(!JSON.stringify(announced).includes(connection.token));
   const execute=async(tool,args,who=principal)=>{completed=null;await cloud.worker.execute({id:randomUUID(),principal:who,tool,args,deadline:Date.now()+15000});return completed.result;};
   assert.equal((await execute('shell.exec',{command:'echo forbidden'})).error.code,'BROWSER_WORKER_TOOL_UNAVAILABLE');
