@@ -1,0 +1,36 @@
+✔ a late browser reply cannot repopulate another account or stale executor session map (1.324334ms)
+✔ standalone browser reads and effects carry the account observed when this panel was opened (15.642667ms)
+✔ a server-observed account change invalidates the old browser panel before reporting the refusal (1.310958ms)
+✔ a late successful executor reply is discarded after account invalidation or replacement (0.980417ms)
+✔ embedded in-chat browsing retains its own MCP authentication without a web login prerequisite (0.408ms)
+✔ an invalidated or not-yet-authenticated standalone panel cannot dispatch a queued browser effect (0.396666ms)
+✔ workspace copy distinguishes implemented browsing from unimplemented desktop streaming (2.69625ms)
+▶ ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path
+  ✔ open (7.606917ms)
+  ✔ go (1.971333ms)
+  ✔ enter (1.4635ms)
+✔ ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path (11.77525ms)
+✔ bad addresses never dispatch opening; duplicate taps and uncertain retries reuse one operation (2.174834ms)
+✔ reattaching a busy profile keeps the existing address and explains that Go is a separate navigation (1.805875ms)
+✔ a late renewal for Mac cannot steal a newly selected cloud panel or trigger reopening (1.720458ms)
+✔ restored chat renews its exact viewer instead of reusing a spent ticket; bfcache does not replay opening or input (2.211541ms)
+✔ explicit reconnect remains usable after a mobile pagehide without a persisted pageshow (1.726959ms)
+✔ a host reply without hidden viewer metadata produces an actionable error instead of silent disconnect (1.808583ms)
+✔ ChatGPT canonical metadata wrapper reconnects the exact session and refuses a different session (2.180416ms)
+✔ a relay welcome without a decoded picture is not reported as connected and times out visibly (1.768292ms)
+✔ WKWebView image fallback works and an old suspended decode cannot block a new connection (3.000042ms)
+✔ a socket error remains visible after close instead of turning into an unexplained disconnect (1.06025ms)
+✔ a stalled WKWebView bitmap decoder falls back within a bounded interval (1.836584ms)
+✔ phone tap and swipe target the live canvas only, with no duplicate compatibility click (2.164625ms)
+✔ a changed web account clears the actual panel and a late opening cannot reconnect it, including bfcache (1.254875ms)
+✔ an unlinked verified account receives a link-workspace explanation without discovering executors (0.739125ms)
+✔ a verified capacity refusal opens nothing and permits only a later explicit fresh opening (2.572667ms)
+✔ an unknown structured broker failure cannot clear an opening identity or permit a changed opening (1.488125ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98.306416

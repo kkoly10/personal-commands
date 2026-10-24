@@ -1,0 +1,363 @@
+{
+  "at": "2026-10-24T04:30:12.837Z",
+  "source": "ed6db7c55ff1464d10977ed8f0bd88900b3c9514",
+  "identity": "verified Supabase iCloud account",
+  "requests": [
+    {
+      "requestId": "c22b69de-bcb8-432d-81e0-1609384ce4fe",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "edcc353f-d7e0-4738-a39d-b129a8dfa634",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "19e0e428-7103-4d78-8e53-ef1c68fa73f1",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "25685c04-feba-4cd9-a6eb-7485b1b2ed88",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "350e76c3-b4e8-4b05-b327-7fe78fe09ec1",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "56dc1c80-7d65-411c-b6eb-ad4d03e3dc61",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "cdbdf09f-2dc4-4bea-bdad-cd0ca712cac8",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "16da397f-9b68-409c-922e-9f1222139e62",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "49d43efe-e993-468a-b73c-bbf6999258df",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "be1d33e2-07a0-4373-b2e2-59659ec55f20",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "44e694f2-1d22-4813-96e2-0d6de50d1f6b",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "67fd46c8-870f-455d-aec7-a11ca25f0aba",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "3baf8610-c5a4-46a9-bcc6-04757a777d82",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "d19caf03-922c-49a6-82c7-d2b9f25cc5ff",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "174f7c8e-35b7-4a9b-8014-e2fdd6fd03ed",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "6632c253-2afc-4346-a808-33c434806806",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "5598283a-3446-4f00-8ae5-c27377cc5dcd",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "50cb6406-02cf-4d5e-9cfb-6e02c3f2856f",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "50393746-59bc-4557-8c39-ae4a4f3e7917",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "00b60558-04df-4810-a121-3d15dfb54bc6",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "1a50d4fc-55f5-4863-a515-8efeba0b6448",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "9bc704c4-710b-4689-9c41-0a5b071427de",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "297cf745-2b51-440c-84ed-2fb0a1a04749",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "tool": "filesystem.read",
+      "state": "completed"
+    },
+    {
+      "requestId": "f7d0aedf-ebf2-4624-97e4-109ff1c2550f",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "tool": "filesystem.read",
+      "state": "completed"
+    },
+    {
+      "requestId": "5ac4a045-6d6f-4375-a635-bb3702dc6ea6",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "df15380b-ecd1-4194-ae37-ee0c887ad569",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "21cd3bbe-ef8b-418b-83df-c7993334355a",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "f889f166-9d96-4c38-b7b4-8dcb54cfe22d",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "5090e5ed-15cd-4aa0-b464-393230ec5ac8",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "e65ee745-b24e-49a8-a112-cb66f7c2a216",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "0590f72e-6749-4177-bd89-3f783c25edcf",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "3988aef3-a449-44b5-9fe5-b04d4d63008d",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "93f60b3d-129d-4588-bec7-ade45da7c6b0",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "ea6c3746-03a9-4545-92a8-6698d1afef63",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "9c127a62-91df-4c41-86e4-cde61051329e",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "4a5b143e-b0eb-4fa7-8c45-6bc4a917895c",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "aa4e350e-7a73-4195-a3a9-013323cecf3c",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "f6bf791f-5114-4542-806e-3375eb7b5edd",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "eedccc5e-a1f1-402c-92ff-6487527b2e92",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "00c7727a-7074-43ff-b5c8-73e46f87f6d8",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "aa39be04-1510-45a5-9bb6-7e4f891c31ce",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "ef9baf8a-0a9f-49c4-ae49-2758d0931c12",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "69bf470f-e184-40ac-ab2e-d1fe7ca83332",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "954c4f1b-b5ae-44f4-849c-1d4bae5c819c",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "cdf0acfb-4b01-44c2-9308-38fecb8220af",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "1f9b3990-4347-483e-b80a-0dd6183fe829",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "ffa5921c-7bd9-47e8-b9e8-9f2e5fa4ee5c",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "9be1c073-c819-43e8-93d3-27aff524151e",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "3bc14c93-e0a4-44e9-b687-a25445208f97",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "1d671bdd-040a-4ac6-b45d-1165d8ecb855",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "8ec3eac0-d146-450f-8ca2-17137782bdc6",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "dc4f0b8e-9663-4428-b3d0-91e7142caba2",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "54141b41-7855-4cf4-ab1e-6453181dbab4",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "59416409-278e-4183-960e-2f4b7a24ebb9",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "4253a20f-98a6-46a2-8d43-ddf20bf7e003",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "7522b43c-156a-4819-879c-8951e4dfbbbd",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    }
+  ],
+  "checks": [
+    {
+      "name": "verified account UI -> web API -> exact Windows worker -> independently read Unicode file",
+      "passed": true
+    },
+    {
+      "name": "same verified account UI -> selected Mac -> write -> independent native source-hashed read",
+      "passed": true
+    }
+  ],
+  "files": {
+    "windows": "C:\\Users\\Komlan\\PersonalCommands\\qa\\workspace-live-20261024\\account-owned-ffe95e38-1558-4bdb-9202-c024c7478e17.txt",
+    "mac": "/Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/account-owned-ffe95e38-1558-4bdb-9202-c024c7478e17.txt",
+    "sha256": "112e56af0609e9450eda2c11454f5a73bcf6c5c2a631547268e9dce8219e5b47"
+  },
+  "cleanup": {},
+  "failure": {
+    "code": "ACCEPTANCE_FAILED",
+    "message": "Not observed: actual Windows system info"
+  }
+}

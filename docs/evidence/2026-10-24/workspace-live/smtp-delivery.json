@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-24T04:12:18.311126+00:00",
+  "senderDomain": "mail.crecystudio.com",
+  "transport": "SMTP TLS 465",
+  "authentication": "domain-limited sending key",
+  "recipientDomain": "icloud.com",
+  "providerAccepted": true,
+  "inboxVerified": false
+}

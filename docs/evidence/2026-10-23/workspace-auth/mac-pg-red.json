@@ -1,0 +1,595 @@
+{
+  "at": "2026-10-23T20:56:10.956Z",
+  "platform": "darwin",
+  "exitCode": 1,
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "▶ actual PostgreSQL account binding, session revocation and cross-instance refresh",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "  ✔ private tables have RLS and no browser grants; missing transport cannot call the RPC (35.992958ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "  ✖ unrelated verified accounts see no workspace; concurrent claims never replace the winner (13.977209ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "  ✖ concurrent refresh has one lease; stale completion and logout cannot resurrect a session (14.774292ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "  ✖ provider revocation, anonymous users and expired app sessions lose access immediately (26.103167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "✖ actual PostgreSQL account binding, session revocation and cross-instance refresh (1058.102916ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "ℹ tests 5",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "ℹ pass 1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "ℹ fail 4",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 1114.177417",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "✖ failing tests:",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "test at cloud/connection/tests/workspace-auth-postgres.test.mjs:34:11",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "✖ unrelated verified accounts see no workspace; concurrent claims never replace the winner (13.977209ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 20,
+      "kind": "stdout",
+      "text": "  ",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 21,
+      "kind": "stdout",
+      "text": "  '' !== 'null'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 22,
+      "kind": "stdout",
+      "text": "  ",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 23,
+      "kind": "stdout",
+      "text": "      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommandsWorkspaceAuthQA/cloud/connection/tests/workspace-auth-postgres.test.mjs:35:12)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 24,
+      "kind": "stdout",
+      "text": "      at Test.runInAsyncScope (node:async_hooks:226:14)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 25,
+      "kind": "stdout",
+      "text": "      at Test.run (node:internal/test_runner/test:1397:25)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 26,
+      "kind": "stdout",
+      "text": "      at Test.start (node:internal/test_runner/test:1257:17)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 27,
+      "kind": "stdout",
+      "text": "      at TestContext.test (node:internal/test_runner/test:399:20)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 28,
+      "kind": "stdout",
+      "text": "      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommandsWorkspaceAuthQA/cloud/connection/tests/workspace-auth-postgres.test.mjs:34:11)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 29,
+      "kind": "stdout",
+      "text": "      at async Test.run (node:internal/test_runner/test:1404:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 30,
+      "kind": "stdout",
+      "text": "      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 31,
+      "kind": "stdout",
+      "text": "    generatedMessage: true,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 32,
+      "kind": "stdout",
+      "text": "    code: 'ERR_ASSERTION',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 33,
+      "kind": "stdout",
+      "text": "    actual: '',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 34,
+      "kind": "stdout",
+      "text": "    expected: 'null',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 35,
+      "kind": "stdout",
+      "text": "    operator: 'strictEqual',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 36,
+      "kind": "stdout",
+      "text": "    diff: 'simple'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 37,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 38,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 39,
+      "kind": "stdout",
+      "text": "test at cloud/connection/tests/workspace-auth-postgres.test.mjs:42:11",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 40,
+      "kind": "stdout",
+      "text": "✖ concurrent refresh has one lease; stale completion and logout cannot resurrect a session (14.774292ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 41,
+      "kind": "stdout",
+      "text": "  Error: Command failed: /opt/homebrew/opt/postgresql@17/bin/psql -X -qAt -v ON_ERROR_STOP=1 -h /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-auth-pg-bBmRaL/s -p 54439 -d postgres -c select public.pc_web_dispatch('synthetic-existing-owner-connection','e55f9e35f88f422edabb52f4dde6378afad8527667498ec13aee76eeecd2ddd7','session_lock','{\"idHash\":\"3b0a7ca3a01569f4af07368009f9b6480354618beb93b7241df7c3dcf22619f5\",\"generation\":0,\"nonce\":\"31a36a79-6f6e-40a2-abcb-832563c44903\"}'::jsonb);",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 42,
+      "kind": "stdout",
+      "text": "  ERROR:  invalid input syntax for type json",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 43,
+      "kind": "stdout",
+      "text": "  DETAIL:  Token \"t\" is invalid.",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 44,
+      "kind": "stdout",
+      "text": "  CONTEXT:  JSON data, line 1: t",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 45,
+      "kind": "stdout",
+      "text": "  PL/pgSQL function public.pc_web_dispatch(text,text,text,jsonb) while casting return value to function's return type",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 46,
+      "kind": "stdout",
+      "text": "  ",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 47,
+      "kind": "stdout",
+      "text": "      at genericNodeError (node:internal/errors:999:15)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 48,
+      "kind": "stdout",
+      "text": "      at wrappedFn (node:internal/errors:544:14)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 49,
+      "kind": "stdout",
+      "text": "      at ChildProcess.exithandler (node:child_process:417:12)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 50,
+      "kind": "stdout",
+      "text": "      at ChildProcess.emit (node:events:514:20)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 51,
+      "kind": "stdout",
+      "text": "      at maybeClose (node:internal/child_process:1125:16)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 52,
+      "kind": "stdout",
+      "text": "      at Socket.<anonymous> (node:internal/child_process:497:11)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 53,
+      "kind": "stdout",
+      "text": "      at Socket.emit (node:events:514:20)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 54,
+      "kind": "stdout",
+      "text": "      at Pipe.<anonymous> (node:net:362:12) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 55,
+      "kind": "stdout",
+      "text": "    code: 1,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 56,
+      "kind": "stdout",
+      "text": "    killed: false,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 57,
+      "kind": "stdout",
+      "text": "    signal: null,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 58,
+      "kind": "stdout",
+      "text": "    cmd: `/opt/homebrew/opt/postgresql@17/bin/psql -X -qAt -v ON_ERROR_STOP=1 -h /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-auth-pg-bBmRaL/s -p 54439 -d postgres -c select public.pc_web_dispatch('synthetic-existing-owner-connection','e55f9e35f88f422edabb52f4dde6378afad8527667498ec13aee76eeecd2ddd7','session_lock','{\"idHash\":\"3b0a7ca3a01569f4af07368009f9b6480354618beb93b7241df7c3dcf22619f5\",\"generation\":0,\"nonce\":\"31a36a79-6f6e-40a2-abcb-832563c44903\"}'::jsonb);`,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 59,
+      "kind": "stdout",
+      "text": "    stdout: '',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 60,
+      "kind": "stdout",
+      "text": "    stderr: `ERROR:  invalid input syntax for type json\\nDETAIL:  Token \"t\" is invalid.\\nCONTEXT:  JSON data, line 1: t\\nPL/pgSQL function public.pc_web_dispatch(text,text,text,jsonb) while casting return value to function's return type\\n`",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 61,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 62,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 63,
+      "kind": "stdout",
+      "text": "test at cloud/connection/tests/workspace-auth-postgres.test.mjs:50:11",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 64,
+      "kind": "stdout",
+      "text": "✖ provider revocation, anonymous users and expired app sessions lose access immediately (26.103167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 65,
+      "kind": "stdout",
+      "text": "  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 66,
+      "kind": "stdout",
+      "text": "  ",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 67,
+      "kind": "stdout",
+      "text": "  '' !== 'null'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 68,
+      "kind": "stdout",
+      "text": "  ",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 69,
+      "kind": "stdout",
+      "text": "      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommandsWorkspaceAuthQA/cloud/connection/tests/workspace-auth-postgres.test.mjs:51:78)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 70,
+      "kind": "stdout",
+      "text": "      at Test.runInAsyncScope (node:async_hooks:226:14)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 71,
+      "kind": "stdout",
+      "text": "      at Test.run (node:internal/test_runner/test:1397:25)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 72,
+      "kind": "stdout",
+      "text": "      at Test.start (node:internal/test_runner/test:1257:17)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 73,
+      "kind": "stdout",
+      "text": "      at TestContext.test (node:internal/test_runner/test:399:20)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 74,
+      "kind": "stdout",
+      "text": "      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommandsWorkspaceAuthQA/cloud/connection/tests/workspace-auth-postgres.test.mjs:50:11)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 75,
+      "kind": "stdout",
+      "text": "      at async Test.run (node:internal/test_runner/test:1404:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 76,
+      "kind": "stdout",
+      "text": "      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 77,
+      "kind": "stdout",
+      "text": "    generatedMessage: true,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 78,
+      "kind": "stdout",
+      "text": "    code: 'ERR_ASSERTION',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 79,
+      "kind": "stdout",
+      "text": "    actual: '',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 80,
+      "kind": "stdout",
+      "text": "    expected: 'null',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 81,
+      "kind": "stdout",
+      "text": "    operator: 'strictEqual',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 82,
+      "kind": "stdout",
+      "text": "    diff: 'simple'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 83,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ]
+}

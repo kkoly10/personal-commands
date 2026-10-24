@@ -1,0 +1,359 @@
+
+> personal-commands-connection@0.1.0 test
+> node scripts/build-browser-ui.mjs --check && node scripts/build-web-assets.mjs --check && node --test tests/*.test.mjs
+
+{"browserUiBuilt":true,"checked":true,"scriptBytes":693557}
+{"cohort":"pc-workspace-shell-38387ba522ce09545915","assetCount":49,"checked":true}
+✔ device-bound discovery exposes current exact native schemas without Mac-only tools or dispatch wrapper (176.778084ms)
+✔ a normal native call binds Windows, validates native arguments and retains receipt identity (21.649459ms)
+✔ compact hub removes legacy schema load while preserving the old endpoint (56.539583ms)
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+✔ exact-name specialization is small, rejects unknown filters and prevents out-of-filter dispatch (12.2945ms)
+{"event":"connection_error","code":"DEVICE_UNKNOWN","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_UNKNOWN","route":"/mcp/device/:device"}
+✔ authentication, unknown/revoked targets and malformed catalogs cause zero execution (42.398917ms)
+✔ catalog changes are re-read and offline/privacy failures never route to the Mac (24.75475ms)
+✔ uncertain effects preserve read-only bound reconciliation; invalid retry metadata never submits (15.895417ms)
+✔ a broken native catalog cannot strand the receipt of an already attempted effect (13.021083ms)
+✔ bound native binary/image results remain intact (27.818708ms)
+✔ Vercel wildcard rewrite metadata does not invalidate native discovery or its exact filter (34.934ms)
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+{"event":"connection_error","code":"DEVICE_TOOL_FILTER_INVALID","route":"/mcp/device/:device"}
+✔ rewrite metadata cannot change the bound target, hide duplicate filters or permit arbitrary query keys (26.325625ms)
+✔ a late browser reply cannot repopulate another account or stale executor session map (2.490125ms)
+✔ standalone browser reads and effects carry the account observed when this panel was opened (21.12325ms)
+✔ a server-observed account change invalidates the old browser panel before reporting the refusal (1.225875ms)
+✔ embedded in-chat browsing retains its own MCP authentication without a web login prerequisite (3.509291ms)
+✔ an invalidated or not-yet-authenticated standalone panel cannot dispatch a queued browser effect (1.296541ms)
+✔ workspace copy distinguishes implemented browsing from unimplemented desktop streaming (4.15ms)
+✔ hosted browser entry accepts the platform-normalized slash form with the exact media CSP (85.290625ms)
+✔ actual MCP preserves structuredContent, hidden viewer metadata, app resource/CSP and executor schemas (176.069084ms)
+node:internal/modules/package_json_reader:301
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/agent/src/runtime.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+    at #resolve (node:internal/modules/esm/loader:690:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v26.7.0
+✖ tests/browser-media-integration.test.mjs (90.124542ms)
+✔ ChatGPT generated sandbox origin can join only with an exact session ticket (24.206166ms)
+✔ ChatGPT sandbox matching is explicit, one DNS label and HTTPS without extra URL components (0.227208ms)
+✔ an allowed ChatGPT sandbox without a valid session ticket still cannot authenticate (8.378584ms)
+✔ relay tokens bind role, exact session/device/channel, signature and bounded expiry (1.737459ms)
+✔ real WebSockets relay only the bound pair; token replay and cross-session pairing close (13.3755ms)
+✔ relay rejects wrong origin before authentication and limits channel capacity (11.333417ms)
+✔ explicit broker routing preserves native contracts and keeps all viewer authority in _meta (1.070875ms)
+✔ unconfigured media cannot open a browser, and uncertain effects keep their exact receipt without fallback (0.2115ms)
+✔ explicit same-device recovery exposes blank-navigation requirement without replay or executor migration (0.251708ms)
+▶ ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path
+  ✖ open (12.6765ms)
+  ✖ go (7.258334ms)
+  ✖ enter (3.328667ms)
+✖ ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path (25.487959ms)
+✖ bad addresses never dispatch opening; duplicate taps and uncertain retries reuse one operation (11.704792ms)
+✖ a late renewal for Mac cannot steal a newly selected cloud panel or trigger reopening (6.770292ms)
+✔ restored chat renews its exact viewer instead of reusing a spent ticket; bfcache does not replay opening or input (12.090875ms)
+✖ phone tap and swipe target the live canvas only, with no duplicate compatibility click (5.249125ms)
+✔ address bar accepts bare hosts, paths, ports, loopback, IPv6 and Unicode domains consistently (10.12625ms)
+✔ late frame status cannot roll human takeover or handback back to an older lease (0.128959ms)
+✔ missing, stale, future and disconnected frames disable input despite an old ready status (1.425667ms)
+✔ late viewer/open/recovery replies cannot replace a different computer or newer connection (0.737291ms)
+✔ keyboard relay keeps a host escape route, shortcuts and composition without losing ordinary remote keys (2.152375ms)
+node:internal/modules/package_json_reader:301
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/agent/src/runtime.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+    at #resolve (node:internal/modules/esm/loader:690:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v26.7.0
+✖ tests/companion-postgres-e2e.test.mjs (89.436584ms)
+✔ boundary errors never forward raw numeric codes, messages or arbitrary backend fields (3.117042ms)
+✔ receipt guidance requires a valid exact request and device, with unknown outcome (0.185666ms)
+✔ actual HTTP loss after an owned effect is reconciled by readback without a second write (187.19225ms)
+ℹ Owned receipt fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-connection-receipt-vGPovV
+﹣ live: one-use pairing survives separate service instances (1.513583ms) # SKIP
+﹣ live: concurrent dispatchers cannot claim the same action twice (0.11225ms) # SKIP
+﹣ live: reconnect preserves uncertain outcome instead of redelivering (0.052041ms) # SKIP
+﹣ live: wrong credentials and revocation do not acquire work (0.049791ms) # SKIP
+﹣ live: a durable deadline expires queued work without dispatch (0.052583ms) # SKIP
+﹣ live: a replayed request returns the durable effect once and rejects changed arguments (0.040625ms) # SKIP
+﹣ live: a worker update publishes its real native catalog without re-enrollment (0.041125ms) # SKIP
+﹣ live: busy-session heartbeats retain presence and stale sessions cannot revive (0.212042ms) # SKIP
+﹣ live: internal queue checks cannot extend the last device heartbeat (0.198208ms) # SKIP
+✔ hub initialization and fresh tool listing explain explicit multi-computer routing (194.009542ms)
+✔ old capability calls retain native tools and reveal Windows without exposing device credentials (63.199541ms)
+✔ Mac offline remains an error but does not hide independently online Windows (34.918417ms)
+✔ Mac privacy refusal remains a refusal; hub discovery reveals no Mac screen or native tool data (36.970375ms)
+✔ a discovery outage does not turn successful Mac health into a missing-Windows claim (21.112208ms)
+✔ legacy write calls preserve their Mac target and never choose Windows implicitly (27.462125ms)
+✔ existing capability binding refreshes hub metadata without calling a computer or claiming ChatGPT reload (28.448334ms)
+✔ a later refresh sees a new device and changed schemas through the same registered binding (58.223292ms)
+✔ refresh reports per-device catalog failures as partial without leaking backend errors (26.228292ms)
+✔ refresh discovery failure is an error and never claims it refreshed ChatGPT (26.632917ms)
+✔ refresh rejects execution fields and revoked/unknown targets before computer dispatch (72.371167ms)
+✔ large refreshes bound catalog reads and support an explicit remaining device (33.1585ms)
+✔ malformed or duplicate catalog entries never produce a successful refresh (43.179916ms)
+✔ binary file reads survive the cloud without being mislabeled as images (25.879375ms)
+✔ legacy and explicitly routed screenshots preserve real MCP image blocks (24.051042ms)
+✔ device dispatch normalizes UTF-8 files and task results using the selected native tool (25.877166ms)
+✔ image-like arbitrary tool data is retained and never silently discarded (0.196458ms)
+✔ lost database responses preserve a read-only receipt path through the actual MCP protocol (11.529667ms)
+✔ an old host search schema receives a same-device recovery route to real native cursor results (122.763292ms)
+✔ legacy search privacy refusal stays a refusal without a recovery hint or other-device dispatch (11.573333ms)
+▶ actual disposable PostgreSQL preserves polling behavior without empty presence writes
+  ✔ same-session internal checks produce zero actual row updates (153.41275ms)
+  ✔ real and legacy device polls still update presence (112.6385ms)
+  ✔ first session binding remains possible without inventing fresh presence (44.515208ms)
+  ✔ an unchanged presence check still dispatches queued work once (66.101541ms)
+  ✔ wrong credentials and superseded sessions leave owned rows untouched (68.295834ms)
+  ✔ concurrent internal checks cannot dispatch the same queued request twice (46.796584ms)
+  ✔ exact forward migration, idempotent replay and rollback preserve the dispatcher (200.638459ms)
+✔ actual disposable PostgreSQL preserves polling behavior without empty presence writes (1963.452917ms)
+ℹ Owned PostgreSQL fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-poll-bFYeJk
+✔ public health explicitly reports liveness only and performs no database query (153.376291ms)
+✔ authenticated readiness checks the database without returning device metadata (60.068333ms)
+✔ database outage is unavailable readiness, never healthy or raw exception data (4.608375ms)
+✔ readiness uses existing owner authentication and unauthenticated calls perform zero queries (11.211542ms)
+✔ malformed successful data cannot falsely certify database readiness (8.914792ms)
+✔ persistence readiness makes no device reachability claim, including an empty device set (17.379458ms)
+✔ database transport failures are returned without automatically resubmitting an effect (2.326166ms)
+✔ database error responses do not disclose server details (0.598292ms)
+✔ a native database timeout has a meaningful string code and no automatic retry (0.234208ms)
+✔ network failures are normalized without disclosing messages or encouraging replay (0.125875ms)
+✔ malformed or null database error bodies remain safe and actionable (0.157542ms)
+✔ a defined database refusal stays a refusal rather than an outage (0.159333ms)
+✔ a possibly committed submission retains its receipt identity and is never blindly retried (0.640125ms)
+✔ server queue checks do not repeatedly refresh physical-device presence (0.510334ms)
+✔ an old command reply cannot move its uncertain receipt or unlock a new account command (6.325958ms)
+✔ a delayed catalog cannot retarget the selected computer or populate its actions (0.544542ms)
+✔ selection changes, offline devices and incomplete catalogs disable dispatch (0.167666ms)
+✔ disconnect and reconnect discard delayed device metadata from the previous browser session (0.702417ms)
+✔ form arguments preserve Unicode, zero, explicit false, nested input and one operation identity (0.347542ms)
+✔ pending restoration contains receipt metadata only, excludes stale, malformed and future records (0.251708ms)
+✔ an absent or unknown receipt never settles an action whose outcome is still uncertain (0.147542ms)
+✔ native and page content is escaped before insertion into the workspace (0.316625ms)
+✔ service worker never intercepts API, mutations, query secrets or other origins (36.598791ms)
+✔ offline fallback serves only the generic shell and never queues an action (1.438666ms)
+✔ one cached release never fetches a different server module into its cohort (3.557791ms)
+✔ every precached asset exists and cache activation preserves unrelated apps (8.229916ms)
+✔ browser session is signed, expires, rejects tampering, duplicates and owner-key rotation (2.78925ms)
+✔ unauthenticated private endpoints never query devices or dispatch work (95.759334ms)
+✔ owner login sets an HttpOnly bounded session without returning the connection key (10.045625ms)
+✔ cross-origin mutations fail before login, dispatch or invitation creation (6.33525ms)
+✔ device listing strips credentials, retains exact identities and never fabricates online status (2.370709ms)
+✔ fresh native schema and explicit device/principal bind a Unicode write (19.440708ms)
+✔ forged principal, actor, malformed native arguments and unavailable tools are never dispatched (17.864625ms)
+✔ offline, revoked and unknown targets never fall back to another computer (7.936125ms)
+✔ missing, malformed or stale native catalogs are unavailable rather than guessed (22.579375ms)
+✔ lost dispatch replies preserve the same request ID and a receipt route without replay (5.662875ms)
+✔ pending commands return pending and native privacy/Stop refusals remain refusals (6.049584ms)
+✔ request sizes and rewrite captures are bounded without performing effects (12.316417ms)
+✔ device setup reuses the existing invitation, expires and keeps its secret in the fragment (2.595084ms)
+✖ connection metadata does not pretend chat refresh, cloud streaming or human authority exists (3.332291ms)
+✔ preview upstream is a fixed HTTPS origin, not a client-selected proxy (0.983916ms)
+✔ existing hub adapters preserve exact device, request, principal and schema without database credentials (5.742291ms)
+✔ lost upstream write replies retain the original receipt identity and are never retried (0.328583ms)
+✔ SSE catalogs are parsed structurally; missing/failed metadata cannot become an empty supported catalog (0.9395ms)
+{"event":"connection_error","code":"CONNECTION_NOT_CONFIGURED","route":"/mcp/hub"}
+✔ deployed app API selects the existing-hub adapter with no database credentials; old routes keep their configuration contract (83.889542ms)
+▶ actual PostgreSQL account binding, session revocation and cross-instance refresh
+  ✔ private tables have RLS and no browser grants; missing transport cannot call the RPC (34.6765ms)
+  ✔ unrelated verified accounts see no workspace; concurrent claims never replace the winner (86.936917ms)
+  ✔ concurrent refresh has one lease; stale completion and logout cannot resurrect a session (85.357166ms)
+  ✔ provider revocation, anonymous users and expired app sessions lose access immediately (102.439541ms)
+✔ actual PostgreSQL account binding, session revocation and cross-instance refresh (1475.56725ms)
+✔ sealed provider values reject tampering, changed owner, other hub and wrong purpose (1.767583ms)
+✔ account session stores only sealed credentials and verifies current provider identity (1.734167ms)
+✔ one cross-instance refresh lease and deletion prevent logout resurrection (3.105125ms)
+✔ provider verified subject and session ID must match the saved account (0.535375ms)
+✔ the actual Supabase SDK creates browser-bound PKCE without browser token storage (11.245292ms)
+✔ an unrelated account cannot list, describe, call, read receipts or pair an existing hub (54.516417ms)
+✔ existing-owner proof links the exact account; wrong-account headers fail before hub access (21.242375ms)
+✔ unlinked and changed accounts cannot discover or open local or cloud browsers (12.370375ms)
+✔ connection metadata exposes the implemented browser route without promising full desktop streaming (3.769083ms)
+✔ invalid account cookie never falls back to a previous owner recovery session; logout is durable (4.172791ms)
+✔ explicit owner-key recovery works during an Auth outage without silently granting access (9.575583ms)
+✔ sign-in input, origin, callback state and expiry errors never expose provider diagnostics (13.762333ms)
+✔ a custom website origin changes sign-in only; the existing native hub remains stable (6.439875ms)
+✔ the branded email uses the provider confirmation URL for both button and fallback (1.853167ms)
+✔ late folder replies cannot replace a new computer or a newer folder request (7.198333ms)
+✔ directory pagination binds its original snapshot, offset and exact root (0.513292ms)
+✔ incomplete or unbounded file pages cannot be presented as complete directories (0.17275ms)
+✔ folder navigation preserves Windows drive/UNC roots and Unicode Mac paths (0.3925ms)
+✔ form drafts stay in bounded memory and never cross device/tool or survive disconnect (0.202917ms)
+✔ simple file forms keep required inputs visible and preserve optional native controls in Advanced (0.293334ms)
+✔ empty Unicode file previews and partial reads remain honest and are not HTML (0.251291ms)
+✔ unknown effects, native refusals and nonzero command exits cannot look successful (0.228542ms)
+✔ read continuation requires a progressing native cursor and source hash, including long Unicode lines (0.289458ms)
+ℹ tests 156
+ℹ suites 0
+ℹ pass 137
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 9
+ℹ todo 0
+ℹ duration_ms 2238.21375
+
+✖ failing tests:
+
+test at tests/browser-media-integration.test.mjs:1:1
+✖ tests/browser-media-integration.test.mjs (90.124542ms)
+  'test failed'
+
+test at tests/browser-ui-flow.test.mjs:26:52
+✖ open (12.6765ms)
+  AssertionError [ERR_ASSERTION]: WEB_SESSION_REQUIRED
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-ui-flow.test.mjs:30:71)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-ui-flow.test.mjs:26:44)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/browser-ui-flow.test.mjs:26:52
+✖ go (7.258334ms)
+  AssertionError [ERR_ASSERTION]: WEB_SESSION_REQUIRED
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-ui-flow.test.mjs:30:71)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-ui-flow.test.mjs:26:44)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/browser-ui-flow.test.mjs:26:52
+✖ enter (3.328667ms)
+  AssertionError [ERR_ASSERTION]: WEB_SESSION_REQUIRED
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-ui-flow.test.mjs:30:71)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-ui-flow.test.mjs:26:44)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/browser-ui-flow.test.mjs:33:1
+✖ bad addresses never dispatch opening; duplicate taps and uncertain retries reuse one operation (11.704792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-ui-flow.test.mjs:37:101)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/browser-ui-flow.test.mjs:42:1
+✖ a late renewal for Mac cannot steal a newly selected cloud panel or trigger reopening (6.770292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-ui-flow.test.mjs:45:289)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/browser-ui-flow.test.mjs:59:1
+✖ phone tap and swipe target the live canvas only, with no duplicate compatibility click (5.249125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-ui-flow.test.mjs:63:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/companion-postgres-e2e.test.mjs:1:1
+✖ tests/companion-postgres-e2e.test.mjs (89.436584ms)
+  'test failed'
+
+test at tests/web-app.test.mjs:99:1
+✖ connection metadata does not pretend chat refresh, cloud streaming or human authority exists (3.332291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'available_with_ready_executor'
+  - 'in_development'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/web-app.test.mjs:100:137)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'available_with_ready_executor',
+    expected: 'in_development',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

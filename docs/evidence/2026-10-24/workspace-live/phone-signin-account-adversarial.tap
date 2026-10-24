@@ -1,0 +1,40 @@
+▶ ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path
+  ✔ open (7.111ms)
+  ✔ go (1.768542ms)
+  ✔ enter (1.930958ms)
+✔ ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path (11.489792ms)
+✔ bad addresses never dispatch opening; duplicate taps and uncertain retries reuse one operation (1.428208ms)
+✔ reattaching a busy profile keeps the existing address and explains that Go is a separate navigation (1.434542ms)
+✔ a late renewal for Mac cannot steal a newly selected cloud panel or trigger reopening (1.838084ms)
+✔ restored chat renews its exact viewer instead of reusing a spent ticket; bfcache does not replay opening or input (1.694125ms)
+✔ explicit reconnect remains usable after a mobile pagehide without a persisted pageshow (1.318583ms)
+✔ a host reply without hidden viewer metadata produces an actionable error instead of silent disconnect (1.708083ms)
+✔ ChatGPT canonical metadata wrapper reconnects the exact session and refuses a different session (2.014208ms)
+✔ a relay welcome without a decoded picture is not reported as connected and times out visibly (1.157334ms)
+✔ WKWebView image fallback works and an old suspended decode cannot block a new connection (2.912333ms)
+✔ a socket error remains visible after close instead of turning into an unexplained disconnect (1.193917ms)
+✔ a stalled WKWebView bitmap decoder falls back within a bounded interval (1.244542ms)
+✔ phone tap and swipe target the live canvas only, with no duplicate compatibility click (2.092ms)
+✔ a changed web account clears the actual panel and a late opening cannot reconnect it, including bfcache (1.386666ms)
+✔ an unlinked verified account receives a link-workspace explanation without discovering executors (0.781417ms)
+✔ a verified capacity refusal opens nothing and permits only a later explicit fresh opening (2.636959ms)
+✔ an unknown structured broker failure cannot clear an opening identity or permit a changed opening (2.072583ms)
+✔ Open browser enlarges the exact existing browser without opening or renewing another session (1.219916ms)
+✔ phone text remains a private draft until Send and clears only after native delivery is acknowledged (1.987042ms)
+✔ failed text delivery keeps the draft, and Enter never submits after a rejected text input (1.45075ms)
+✔ return to agent sends a same-browser continuation only after handback, without exporting a draft or claiming authentication (1.173667ms)
+✔ a host message failure does not undo native handback or silently resend a continuation (1.226875ms)
+✔ IME text waits for Send, editing during delivery preserves the new suffix, and reconnect clears drafts and composition (1.845292ms)
+✔ an Enter queued from an empty draft cannot target a newly selected computer (2.06775ms)
+✔ host refusal of fullscreen remains an inline view without a false fullscreen claim or website action (1.582125ms)
+✔ a structured host rejection of continuation is not reported as a resumed agent (2.016708ms)
+✔ partial host theme or viewport updates cannot reset the enlarged presentation (2.530542ms)
+✔ an account change clears a phone draft and a late input acknowledgement cannot restore controls or send Enter (1.788833ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.267791

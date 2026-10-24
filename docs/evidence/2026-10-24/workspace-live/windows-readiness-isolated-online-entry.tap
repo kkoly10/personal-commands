@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: public health explicitly reports liveness only and performs no database query
+ok 1 - public health explicitly reports liveness only and performs no database query
+  ---
+  duration_ms: 277.4372
+  type: 'test'
+  ...
+# Subtest: authenticated readiness checks the database without returning device metadata
+ok 2 - authenticated readiness checks the database without returning device metadata
+  ---
+  duration_ms: 18.3945
+  type: 'test'
+  ...
+# Subtest: database outage is unavailable readiness, never healthy or raw exception data
+ok 3 - database outage is unavailable readiness, never healthy or raw exception data
+  ---
+  duration_ms: 23.2443
+  type: 'test'
+  ...
+# Subtest: readiness uses existing owner authentication and unauthenticated calls perform zero queries
+ok 4 - readiness uses existing owner authentication and unauthenticated calls perform zero queries
+  ---
+  duration_ms: 11.6168
+  type: 'test'
+  ...
+# Subtest: malformed successful data cannot falsely certify database readiness
+ok 5 - malformed successful data cannot falsely certify database readiness
+  ---
+  duration_ms: 11.3566
+  type: 'test'
+  ...
+# Subtest: persistence readiness makes no device reachability claim, including an empty device set
+ok 6 - persistence readiness makes no device reachability claim, including an empty device set
+  ---
+  duration_ms: 10.5531
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 509.0811

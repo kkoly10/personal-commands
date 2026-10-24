@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-24T04:01:25.120Z",
+  "authOrigin": "https://bubpvvudboubngfyofhd.supabase.co",
+  "settingsStatus": 200,
+  "emailEnabled": true,
+  "signupDisabled": false,
+  "emailConfirmationRequired": true,
+  "invalidTransportStatus": 400,
+  "invalidTransportRejected": true
+}

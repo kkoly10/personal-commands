@@ -1,0 +1,40 @@
+{
+  "at": "2026-10-24T04:25:53.682Z",
+  "source": "ed6db7c55ff1464d10977ed8f0bd88900b3c9514",
+  "requests": [
+    {
+      "requestId": "eeb2e565-c6f5-44f3-867b-9c670d21a762",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "1c353f2b-8d4e-48d5-a589-35f0f4184f54",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "bdc11f1c-1849-409a-bb6c-7e3b6d0c3050",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "29e39ed0-5929-4e06-adfe-e31e09e55928",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "67e5228c-e629-49df-9494-972ea7b4c2e4",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "0590890e-d087-4517-a323-1e880867e3ba",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    }
+  ],
+  "ownerProofDisclosed": false,
+  "completed": true,
+  "accountEmailObserved": true,
+  "existingDevicesObserved": true
+}

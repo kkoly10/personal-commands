@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "mode": "full",
+  "release": null,
+  "runtimeProvenance": {
+    "state": "verified",
+    "createdAt": "2026-10-24T00:55:58.725Z",
+    "composition": "source-overlay-with-preserved-native",
+    "sourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+    "integrityBasis": "local_install_record",
+    "nativeVerified": true,
+    "sourceVerified": true,
+    "nativeFileCount": 23,
+    "sourceFileCount": 255,
+    "immutableRelease": false,
+    "publisherAuthenticated": false
+  },
+  "killSwitch": {
+    "active": false,
+    "reason": "MARKER_ABSENT",
+    "safetyHoldActive": false,
+    "ownerEmergencyStopActive": false
+  },
+  "timestamp": "2026-10-24T05:50:09.809Z"
+}

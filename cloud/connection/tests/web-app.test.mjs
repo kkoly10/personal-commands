@@ -101,6 +101,6 @@ test('device setup reuses the existing invitation, expires and keeps its secret 
   assert.equal(r.status, 200); const url = new URL(r.body.setupUrl); assert.equal(url.search, ''); assert.equal(url.origin, 'https://fixture.invalid'); assert(!url.pathname.includes('synthetic-invitation'));
   assert.equal(JSON.parse(Buffer.from(url.hash.slice(1), 'base64url')).platform, 'win32'); assert.match(r.headers.get('cache-control'), /no-store/);
 });
-test('connection metadata does not pretend chat refresh, cloud streaming or human authority exists', async t => {
-  const f = await fixture(t), r = await f.request('connection'); assert.equal(r.body.hubUrl, 'https://fixture.invalid/mcp/hub'); assert.equal(r.body.cloudBrowser, 'in_development'); assert.equal(r.body.standaloneExecution, 'existing_hub_identity'); assert(!JSON.stringify(r.body).includes(ownerToken));
+test('connection metadata describes implemented browsing while retaining desktop and authority limits', async t => {
+  const f = await fixture(t), r = await f.request('connection'); assert.equal(r.body.hubUrl, 'https://fixture.invalid/mcp/hub'); assert.equal(r.body.cloudBrowser, 'available_with_ready_executor'); assert.equal(r.body.browserUrl,'https://fixture.invalid/browser/'); assert.equal(r.body.desktopStreaming,'not_implemented'); assert.equal(r.body.standaloneExecution, 'existing_hub_identity'); assert(!JSON.stringify(r.body).includes(ownerToken));
 });

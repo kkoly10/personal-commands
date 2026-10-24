@@ -1,0 +1,11 @@
+✔ release checks are deterministic, tolerate CRLF and refuse to overwrite contradictory immutable content (229.94425ms)
+✔ a new app build publishes a new complete module group and retains the previous immutable group (184.036334ms)
+✔ release assembly requires its actual module entry while allowing harmless attribute ordering (343.181167ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 820.810417

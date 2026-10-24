@@ -1,0 +1,42 @@
+{
+  "pid": 20300,
+  "url": "https://example.com/?pc-workspace-live=final-20261024",
+  "pages": [
+    {
+      "url": "https://example.com/?pc-workspace-live=final-20261024",
+      "pageId": "A5C45F367150C4E2809C8E26B0591CA2"
+    }
+  ],
+  "runId": "f2868a49-1a26-45dd-b83e-3779dcf9aae2",
+  "state": "closed",
+  "pageId": "A5C45F367150C4E2809C8E26B0591CA2",
+  "windowId": 817704637,
+  "artifacts": [],
+  "execution": "local",
+  "profileId": "workspace-final-auth-20261024",
+  "sessionId": "f2868a49-1a26-45dd-b83e-3779dcf9aae2",
+  "controller": "transitioning",
+  "leaseEpoch": 5,
+  "capabilities": {
+    "uploads": true,
+    "semantic": true,
+    "downloads": true,
+    "localViewer": true,
+    "wholeDesktop": false,
+    "cloudRecovery": false,
+    "localRecovery": true,
+    "mainFrameOnly": true,
+    "viewportCapture": true
+  },
+  "windowBounds": {
+    "top": 10,
+    "left": 10,
+    "width": 1200,
+    "height": 800,
+    "windowState": "normal"
+  },
+  "documentGeneration": 8,
+  "viewportGeneration": 1,
+  "requestId": "216b5bba-3094-417a-8735-e0d30242406a",
+  "requestState": "completed"
+}

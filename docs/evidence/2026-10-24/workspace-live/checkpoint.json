@@ -1,0 +1,70 @@
+{
+  "at": "2026-10-24T04:13:25.092324+00:00",
+  "baselineMain": "c2c715dcd8925ac6f34c1bd774e07089647c7aab",
+  "integratedAuthBranch": "d3b13b9d22d7b9fdfbcccc5a14988aad96ec3917",
+  "sourceFiles": {
+    "cloud/connection/src/workspace-auth.mjs": "020e4fd19d7d62ebbd38cf0b432b5e8983db924cfadeaa56370b58b06fd9a06a",
+    "cloud/connection/src/web-app.mjs": "03a6347ff355b0fd3387f7dc5845dc3fb715621929aa1c9f481e6f9ce8712622",
+    "cloud/connection/api/index.mjs": "124cb2dd9458151223a40b08b28e765e30512aa10c8f8d474e0b969413d44e83",
+    "cloud/connection/browser-ui/app.mjs": "c79a03f0ee43e8107d8d8187588e63e872715f90c5eaeb425d389df538ea4e55",
+    "cloud/connection/browser-ui/view.html": "e1b918a7238946d89bc658369315669231a294c2d9619cb7219861d68219f207",
+    "cloud/connection/public/app/app.mjs": "85cc4643b5e387cd9c3ea9737552b20a000a14ffae6a52b1a17c2517273069cc",
+    "cloud/connection/public/app/sw.js": "826ad137dceb140f9aca4e7b57849db953dd4701b91c9ca41e55296397e812f8",
+    "cloud/connection/public/browser/browser.js": "c4b31c56a45439a89e52a79a2d3c23e4c5b2374668555255ea0176f98adf3c7b",
+    "cloud/connection/package.json": "dad26ff7b4ec1d62b90c739162b21b4b7e1925520453357c96d6764c952bed28",
+    "cloud/connection/package-lock.json": "22e9601c89489eb52352111f70c2b47d9030cda1c57c528627de7bc4643bf000",
+    "cloud/connection/tests/browser-account-integration.test.mjs": "d27c012fa4c4191baf4179f9200d3f94a0c7938ce43e3cb0065fce8687d34b4c",
+    "cloud/connection/tests/browser-ui-flow.test.mjs": "7bcaa42ac31ed5d165674eb7cee02fdd3d5352127066567b7c0a03776242f24d",
+    "cloud/connection/tests/workspace-auth.test.mjs": "4fa6c32e195e94b44b6b49a4a2bce146e6e7b472409cdaad551c729c0e60e9b3"
+  },
+  "evidenceFiles": {
+    "auth-browser-red-with-race.tap": "49ca2b1e3f1863915dbda3bee85ec63d7f1013f2dae044d6514ad43d5bfa52eb",
+    "auth-browser-green.tap": "3e1ec02a90103b4154686a4f7fac7be50cdc7b28f42ac3ab1cdba21cc0b76b6e",
+    "browser-late-executors-red.tap": "023b32a0d96aeccf5379ee7aa1aa9ebb296db6b5c31036921bb46344cbbb6d7e",
+    "browser-late-executors-green.tap": "b4c626a4824f7679e778f4bc23f7c984574213ce634d33ccbe9bc0a517221ce7",
+    "cloud-integration-initial.tap": "76a26f02b49b3541638817584690b6e27185c57f6223f3f3bd6df67d5d8219d6",
+    "cloud-integration-second.tap": "2f5621414294774dd0dbbb5b3503f573c0f62ca673e1d2b926569c1b5c5a3cb3",
+    "cloud-final.tap": "ae46bb693c47f6d050948ef0238286c4ba54c55f50afc1632b8256fb9c5b10b8",
+    "agent-regressions.tap": "11795b086a008acd57057acc9dceaf781170a7b2d30a41881507dbe583a0f245",
+    "agent-regressions-final.tap": "d9c3ed22908c47902248435bbd68031c7f14078b6f0af9af444aa03974fcd416",
+    "agent-check.log": "a640391a5441b2d3f65f01168bffef5a9224b3bf6b80e6b84e5319fb5c0decbf",
+    "mac-native-build.log": "95780f55a2d2b7d2b511e9965c8b60959f1d046ed779ff9a667cc1fd4264ff92",
+    "mac-control-build.log": "1f1dd8bde398c00be19fa7190c7970616a717bc207e121cfa39fb3aac0c2783b",
+    "live-auth-provider.json": "c4d6d5773b10cf2e74731bf5856d0f6edb0cf64809cf9e7ac8f0a8aafba7d0e0",
+    "smtp-delivery.json": "24c051667259074da0f34bfd0c20e263eab099d5903acbb94710ded59e24587f"
+  },
+  "cloud": {
+    "total": 167,
+    "passed": 158,
+    "failed": 0,
+    "skipped": 9
+  },
+  "macAgent": {
+    "total": 921,
+    "passed": 809,
+    "failed": 0,
+    "skipped": 112
+  },
+  "nativeBuilds": [
+    "Accessibility",
+    "system dialogs",
+    "Vision OCR",
+    "Personal Commands Control"
+  ],
+  "checks": {
+    "sourceCheck": true,
+    "roadmapIntegrity": true,
+    "freshAccountAcceptance": false,
+    "hostedRollout": false,
+    "smtpProviderAccepted": true,
+    "smtpProviderDelivered": true,
+    "smtpIcloudInboxMessageId": 79054,
+    "smtpIcloudInboxVerified": true
+  },
+  "limits": [
+    "Local Mac uses Node 26.7.0; hosted/Windows Node 24 verification pending.",
+    "No real account login or owner workspace binding yet.",
+    "Native Windows/macOS installations unchanged.",
+    "Active relay channels are not provider-session-bound; commercial revocation beyond official UI remains unqualified."
+  ]
+}
