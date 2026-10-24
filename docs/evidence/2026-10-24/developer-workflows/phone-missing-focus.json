@@ -1,0 +1,142 @@
+{
+  "at": "2026-10-24T20:19:43.478Z",
+  "phase": "failed",
+  "previousPhase": "verification_submitted",
+  "error": "Acceptance signal timeout: check-verification.done",
+  "pageErrors": [],
+  "ui": {
+    "message": "Text sent. Check the webpage field.",
+    "state": "You have control",
+    "owner": "You have control",
+    "geometry": {
+      "url": {
+        "x": 10,
+        "y": 141,
+        "width": 325.3125,
+        "height": 44
+      },
+      "expand": {
+        "x": 216.65625,
+        "y": 74,
+        "width": 112,
+        "height": 54
+      },
+      "return": {
+        "x": 199,
+        "y": 438.15625,
+        "width": 181,
+        "height": 44
+      },
+      "text": {
+        "x": 10,
+        "y": 492.15625,
+        "width": 284.84375,
+        "height": 44
+      },
+      "send": {
+        "x": 302.84375,
+        "y": 492.15625,
+        "width": 77.15625,
+        "height": 44
+      }
+    },
+    "controls": [
+      {
+        "id": "expand",
+        "disabled": false,
+        "hidden": false,
+        "text": "Close enlarged view"
+      },
+      {
+        "id": "more",
+        "disabled": false,
+        "hidden": false,
+        "text": "More"
+      },
+      {
+        "id": "go",
+        "disabled": false,
+        "hidden": false,
+        "text": "Go"
+      },
+      {
+        "id": "zoom",
+        "disabled": false,
+        "hidden": false,
+        "text": "Zoom in"
+      },
+      {
+        "id": "open",
+        "disabled": false,
+        "hidden": true,
+        "text": "Connect"
+      },
+      {
+        "id": "reconnect",
+        "disabled": false,
+        "hidden": true,
+        "text": "Reconnect"
+      },
+      {
+        "id": "recover",
+        "disabled": true,
+        "hidden": true,
+        "text": "Restore browser"
+      },
+      {
+        "id": "take",
+        "disabled": true,
+        "hidden": true,
+        "text": "Take control"
+      },
+      {
+        "id": "type",
+        "disabled": false,
+        "hidden": true,
+        "text": "Type"
+      },
+      {
+        "id": "typing-close",
+        "disabled": false,
+        "hidden": false,
+        "text": "Hide keyboard"
+      },
+      {
+        "id": "return",
+        "disabled": false,
+        "hidden": false,
+        "text": "Done — continue task"
+      },
+      {
+        "id": "send",
+        "disabled": true,
+        "hidden": false,
+        "text": "Send text"
+      },
+      {
+        "id": "next",
+        "disabled": false,
+        "hidden": false,
+        "text": "Next field"
+      },
+      {
+        "id": "enter",
+        "disabled": false,
+        "hidden": false,
+        "text": "Enter"
+      },
+      {
+        "id": "show",
+        "disabled": false,
+        "hidden": false,
+        "text": "Show text"
+      },
+      {
+        "id": "clear",
+        "disabled": true,
+        "hidden": false,
+        "text": "Clear draft"
+      }
+    ]
+  }
+}

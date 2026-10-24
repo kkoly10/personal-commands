@@ -57,3 +57,7 @@ test('batch text-integrity metadata fits the declared output budget without losi
  const file=path.join(c.__root,'batch.mjs');await fs.writeFile(file,'// '+('synthetic source '.repeat(125)));
  const r=await runtime.call('filesystem.read_multiple',{paths:Array(50).fill(file)});assert(Buffer.byteLength(JSON.stringify(r))<=c.maxToolOutputBytes);assert.equal(r.moreFilesAvailable,true);assert(r.nextIndex>0);for(const f of r.files)assert.equal(f.returnedTextSha256,sha(f.content));
 });
+test('malformed cyclic provider output stays bounded without breaking the transport boundary',()=>{
+ const value={label:'synthetic provider'};value.self=value;
+ for(const filter of [publicToolOutput,publicTransportOutput]){const r=filter('process.read',value);assert.equal(r.outputTransformed,true);assert(r.outputTransformations.includes('OUTPUT_DEPTH_LIMIT'));assert(JSON.stringify(r).includes('[OUTPUT_DEPTH_LIMIT]'));}
+});

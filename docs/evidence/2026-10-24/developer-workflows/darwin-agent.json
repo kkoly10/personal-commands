@@ -1,0 +1,31 @@
+{
+  "at": "2026-10-24T20:26:12.066Z",
+  "group": "agent",
+  "platform": "darwin",
+  "node": "v26.7.0",
+  "sourceCommit": "41b7925554dc93a076c3bb6634b972a1153ba96f",
+  "workingTreeDirty": false,
+  "files": 19,
+  "tests": 64,
+  "passed": 64,
+  "failed": 0,
+  "skipped": 0,
+  "exitCode": 0,
+  "errorCode": null,
+  "sourceHashes": {
+    "agent/package.json": "ea9dd3ad20d757ac22b1eeb686c3ef25cbd6e058b8a6ba06f24e7635a5c58f93",
+    "agent/package-lock.json": "0bfdd23595d7967d023ab7825a192d81fa1a1b2ff4b43a33cae059927d8afadc",
+    "agent/src/browser/sessions.mjs": "13cf9c85ad2afbe4922e9eac3eeb44fa3777c4b3ba2625d78351808db2301dc7",
+    "agent/src/browser/tools.mjs": "620ca7f2092c11f6e607c0fbe488c117fcac8bad9deb302fc167e303fb15f46a",
+    "agent/src/output-boundary.mjs": "8953e7fb597fe6b5ef9dd7580bb9d86d6c3773b20f1dd2e467db63a2270d1b5e",
+    "agent/src/tools/filesystem.mjs": "5233701dfc5cbce3ec2475cee323c26f0a624eb8ef6c5e13c525a8bfd32fa249",
+    "agent/src/devices/worker.mjs": "44ccbfa7427566f1c637e3a628d5b7cf362953277f878eeb442ac1b7c768f191",
+    "agent/src/devices/mcp.mjs": "a00ad649068e42d843e74e34bb4792678fff399728a88a35f8d6bbce548ab7ff",
+    "agent/src/mcp-server.mjs": "88572a7e929e3a375a4ba83271449c1cf42908ebb389fe17cd4cc56834dbcd5f",
+    "cloud/connection/browser-ui/app.mjs": "f156feca97221fc2ab2e2d19dde727fc9c272f5d1480b515a18eb81f0738476e",
+    "cloud/connection/src/browser-mcp.mjs": "40db7da08cd9d4a10778a37d5e00e53920e473c351b2e93e8be146b4e72f0200",
+    "cloud/connection/tool-catalog.json": "e436414b47429851b00d3b14736cd7ee7f0c1cc5f6b21e61369240a9c218b9dd"
+  },
+  "githubHostedCiUsed": false,
+  "installedAgentChanged": false
+}

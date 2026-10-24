@@ -89,6 +89,7 @@ does not equal a raw-file hash after decoding or line-ending normalization.
 | DW-07 CODE_DEFECT: integrity metadata overflows a large batch | Read 50 small files under a 64 KiB output budget | Reserve per-file metadata before pagination; verify final returned size and continuation |
 | DW-08 CODE_DEFECT: text ACK with no selected field | Actual Internet-relay phone emulation starts with no focused field; delivered text changes no input | Native editable-target check, including closed-shadow focus; explicit error and retained unsent draft |
 | DW-09 CODE_DEFECT: closed-shadow field appears obscured | Actual Chromium semantic click sees the host instead of its inner input | Walk the composed hit path; positive closed-shadow test plus real overlay negative control |
+| DW-10 implementation-review regression: cyclic provider result breaks transformation reporting | A circular synthetic provider object reaches the new metadata comparison | Track transformations during bounded traversal; never JSON-stringify the original cyclic value; final re-verification pending |
 
 The preliminary AF-02 WebKit stall remains an unexplained historical event. The
 newly reproduced DW-02/DW-03 defects do not establish its cause. No physical
@@ -113,11 +114,49 @@ flows must still be qualified against their actual targets.
 
 ## Verification and rollout
 
-Local candidate verification is in progress. Final commands, source revision,
-platform results, cleanup and rollout state will be recorded in
-`docs/evidence/2026-10-24/developer-workflows/acceptance.json`.
-No GitHub-hosted CI establishes acceptance. No installed native version or
-production update is inferred from this source document.
+Prior frozen application candidate: `41b7925554dc93a076c3bb6634b972a1153ba96f`.
+The bounded cyclic-output follow-up is undergoing final re-verification; the
+source-bound prior baseline below is retained until those new receipts replace it.
+[Acceptance](evidence/2026-10-24/developer-workflows/acceptance.json) and the raw
+reporters bind these results to a clean checkout and matching source hashes:
+
+| Local baseline | Passed | Failed | Explicit skips |
+| --- | ---: | ---: | ---: |
+| Windows native/browser/output, Node 24.15 | 61 | 0 | 3 |
+| Mac native/browser/output, Node 26.7 | 64 | 0 | 0 |
+| Windows complete connection suite, Node 24.15 | 255 | 0 | 14 |
+| Mac complete connection suite, Node 26.7 | 276 | 0 | 12 |
+| Linux focused actual browser/output/recovery, Node 24.15 | 23 | 0 | 0 |
+
+The Mac's Node 26 run is a compatibility baseline; the connection package declares
+Node 24.x, exercised on Windows and the Linux browser worker candidate. No GitHub
+CI established these results. Linux used a temporary source copy and an
+unprivileged process on the existing VM; that copy was removed afterward.
+
+The final real-Internet-relay run used v10 candidate UI, the **existing installed
+Windows native runtime**, and a synthetic AppBridge host with WebKit 26.6/iPhone
+13 touch emulation. It is not physical ChatGPT iOS. The viewer closed offline and
+reopened against the same browser/PID, retaining human ownership. Synthetic
+verification happened once; Done produced one accepted host callback. The agent
+then inspected the same authenticated session, created and read back a high
+priority item, marked it ready and saved one release. Independent HTTP and
+read-only SQLite checks agree on exactly one verification, creation, update and
+release. The address and Done remained inside the emulated safe areas.
+
+An earlier operator run did not select a webpage field; the input receipt arrived
+but the field stayed empty and verification did not occur. Its timeout is retained
+as negative evidence, not erased or relabeled a successful sign-in. The final run
+explicitly selected that field before takeover. The newly added native focus check
+is qualified separately by the frozen Windows/Mac/Linux regressions, including
+read-only and closed-shadow fields; it has **not** been installed into the owner
+agents by this task. This does not establish the cause of the historical AF-02 stall.
+
+The exact v10 script is verified on the source-bound Vercel preview. Native
+updates remain open: the two new tools and native output/input repairs require a
+controlled installed-runtime rollout. No owner service or cloud worker was
+restarted; the original cloud owner browser stayed ready at PID 55421. All owned
+operator hosts, Windows fixture servers and browsers were closed and checked
+absent. The earlier hosted acceptance demo remains on the existing development VM.
 
 The reusable local command is `node agent/scripts/verify-developer-browser.mjs
 agent` (or `cloud`). It records exact source hashes, Node/platform, complete TAP
@@ -131,5 +170,6 @@ installed agents. Its SHA-256 was
 Remaining product work includes actual ChatGPT iOS input/handback, third-party
 authentication, cross-origin iframe controls, a human tab picker for popups opened
 while the human owns control, durable unified task progress, customer onboarding,
-and wider capacity/load/reboot qualification. The single-session development
+and wider capacity/load/reboot qualification, plus phone-friendly remote viewport
+sizing. The single-session development
 cloud worker is preserved; this work does not claim TinyFish-scale parallelism.

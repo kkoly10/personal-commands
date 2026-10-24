@@ -1,0 +1,40 @@
+{
+  "readOnly": true,
+  "items": [
+    {
+      "id": "46ceb490-4f01-43ea-acd3-647ec0b31782",
+      "title": "Verify developer browser continuity",
+      "priority": "high",
+      "status": "ready",
+      "version": 2
+    }
+  ],
+  "releases": [
+    {
+      "id": "809f9902-5855-42e8-aa65-3d2d8871a367",
+      "item_count": 1
+    }
+  ],
+  "events": [
+    {
+      "kind": "human_verification",
+      "count": 1
+    },
+    {
+      "kind": "item_created",
+      "count": 1
+    },
+    {
+      "kind": "item_updated",
+      "count": 1
+    },
+    {
+      "kind": "login",
+      "count": 1
+    },
+    {
+      "kind": "release_created",
+      "count": 1
+    }
+  ]
+}

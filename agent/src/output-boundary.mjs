@@ -17,12 +17,17 @@ const patterns=[
 ];
 const secretKey=/^(?:password|passwd|token|secret|authorization|cookie|set[_-]?cookie|access[_-]?token|refresh[_-]?token|api[_-]?key|client[_-]?secret|private[_-]?key|recovery[_-]?codes?|database[_-]?url|connection[_-]?string)$/i;
 export function redactText(text){let out=String(text);for(const p of patterns)out=out.replace(p,'[REDACTED]');return out;}
-export function publicOutput(value,depth=0,sourceReader){
- if(depth>40)return '[OUTPUT_DEPTH_LIMIT]';
- if(typeof value==='string')return redactText(value);
- if(Array.isArray(value))return value.map(v=>publicOutput(v,depth+1,sourceReader));
+export function publicOutput(value,depth=0,sourceReader,changes){
+ if(depth>40){changes?.add('OUTPUT_DEPTH_LIMIT');return '[OUTPUT_DEPTH_LIMIT]';}
+ if(typeof value==='string'){const clean=redactText(value);if(clean!==value)changes?.add('SECRET_REDACTION');return clean;}
+ if(Array.isArray(value))return value.map(v=>publicOutput(v,depth+1,sourceReader,changes));
  if(value&&typeof value==='object'){
-  const clean={};for(const [k,v]of Object.entries(value))Object.defineProperty(clean,k,{value:secretKey.test(k)?'[REDACTED]':sourceReader&&['content','text'].includes(k)&&typeof v==='string'?sourceReader(v,value.path):publicOutput(v,depth+1,sourceReader),enumerable:true});return clean;
+  const clean={};for(const [k,v]of Object.entries(value)){
+   let result;if(secretKey.test(k)){result='[REDACTED]';if(result!==v)changes?.add('SECRET_REDACTION');}
+   else if(sourceReader&&['content','text'].includes(k)&&typeof v==='string'){result=sourceReader(v,value.path);if(result!==v)changes?.add('SECRET_REDACTION');}
+   else result=publicOutput(v,depth+1,sourceReader,changes);
+   Object.defineProperty(clean,k,{value:result,enumerable:true});
+  }return clean;
  }
  return value;
 }
@@ -96,10 +101,9 @@ export function publicToolOutput(tool,value){
   const {password,...rest}=element;delete rest.secureInput;
   return {...rest,...(typeof password==='boolean'?{secureInput:password}:{})};
  })};
- const fileRead=['filesystem.read','filesystem.read_multiple'].includes(tool);let clean=publicOutput(value,0,fileRead?sourceText:undefined);
- const changed=JSON.stringify(clean)!==JSON.stringify(value);
+ const fileRead=['filesystem.read','filesystem.read_multiple'].includes(tool),changes=new Set();let clean=publicOutput(value,0,fileRead?sourceText:undefined,changes);
  if(fileRead)clean=textIntegrity(clean,value);
- if(changed&&clean&&typeof clean==='object'&&!Array.isArray(clean))return {...clean,outputTransformed:true,outputTransformations:['SECRET_REDACTION']};
+ if(changes.size&&clean&&typeof clean==='object'&&!Array.isArray(clean))return {...clean,outputTransformed:true,outputTransformations:[...changes]};
  return clean;
 }
 // Transports repeat filtering without re-projecting native secure-input flags.
@@ -107,5 +111,5 @@ export function publicToolOutput(tool,value){
 // through runtime -> worker -> MCP; a generic second pass corrupts source again.
 export function publicTransportOutput(tool,value){
  if(['filesystem.read','filesystem.read_multiple'].includes(tool))return publicToolOutput(tool,value);
- const clean=publicOutput(value);return clean&&typeof clean==='object'&&!Array.isArray(clean)&&JSON.stringify(clean)!==JSON.stringify(value)?{...clean,outputTransformed:true,outputTransformations:['SECRET_REDACTION']}:clean;
+ const changes=new Set(),clean=publicOutput(value,0,undefined,changes);return changes.size&&clean&&typeof clean==='object'&&!Array.isArray(clean)?{...clean,outputTransformed:true,outputTransformations:[...changes]}:clean;
 }

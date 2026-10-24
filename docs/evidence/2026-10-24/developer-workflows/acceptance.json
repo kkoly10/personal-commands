@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-044",
+  "status": "SOURCE_QUALIFIED_PREVIEW_VERIFIED_NATIVE_ROLLOUT_OPEN",
+  "frozenCandidate": "41b7925554dc93a076c3bb6634b972a1153ba96f",
+  "base": "6f4ced8b9d4150cacb8ec8e4d08310f3f1bca1e1",
+  "branch": "fix/developer-browser-workflows-20261024",
+  "githubHostedCiUsed": false,
+  "sourceArchiveSha256": "476d28a402334317e8a490dd37d139163dac3e43572b6494d65bf71f442aa3f7",
+  "sourceQualification": {
+    "sourceOutputFidelity": true,
+    "allKnownRuntimeWorkerMcpBoundaries": true,
+    "originalFullstackFixtureSourcePreserved": true,
+    "credentialNegativeControls": true,
+    "outputBudgetAndPaging": true,
+    "popupSelectionAndSameProcessRecovery": true,
+    "developerDiagnostics": true,
+    "typingTransactions": true,
+    "editableTargetAndClosedShadow": true,
+    "outerOverlayStillRejected": true
+  },
+  "operator": {
+    "uiSource": "41b7925554dc93a076c3bb6634b972a1153ba96f",
+    "nativeInstalledSource": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "sessionId": "6bfa6997-c60e-4e9b-bed2-ce3fc9cc67dc",
+    "nativePid": 16504,
+    "realNativeBrowser": true,
+    "realInternetRelay": true,
+    "realChatHost": false,
+    "physicalPhone": false,
+    "emulatedHost": "AppBridge SDK",
+    "emulatedPhone": "WebKit 26.6 / iPhone 13 touch 390x844",
+    "fieldExplicitlySelectedBeforeTakeover": true,
+    "agentDuringHumanDenied": true,
+    "offlineSamePidAndHumanPreserved": true,
+    "oneHostCallback": true,
+    "returnedToAgent": true,
+    "sameAuthenticatedAgentContinuation": true,
+    "independentApiAndReadOnlySqliteAgree": true,
+    "verificationCount": 1,
+    "itemCreatedCount": 1,
+    "itemUpdatedCount": 1,
+    "releaseCount": 1,
+    "failedMissingFocusRunRetained": "phone-missing-focus.json",
+    "actualChatGptAutomaticAgentContinuationQualified": false
+  },
+  "rollout": {
+    "nativeAgentsInstalled": false,
+    "existingOwnerWorkerRestarted": false,
+    "previewVerified": true,
+    "resourceUri": "ui://personal-commands/browser/v10.html",
+    "productionUiVerified": false
+  },
+  "ownerCloudPreserved": {
+    "sessionId": "37339a48-4563-4d7f-92e0-460d6d18acb7",
+    "pid": 55421,
+    "state": "ready",
+    "samePid": true,
+    "sameSession": true
+  },
+  "commands": [
+    "node agent/scripts/verify-developer-browser.mjs agent",
+    "node agent/scripts/verify-developer-browser.mjs cloud",
+    "node cloud/browser/agent-first-output-fidelity.mjs"
+  ],
+  "limitations": [
+    "Controlled native rollout required before the new native tools/repairs are available to live conversations.",
+    "Physical ChatGPT iOS and real provider authentication remain unqualified by this task.",
+    "Cross-origin iframe control, human popup tab selection, durable unified task progress, phone viewport sizing and commercial load/capacity gates remain open."
+  ]
+}
