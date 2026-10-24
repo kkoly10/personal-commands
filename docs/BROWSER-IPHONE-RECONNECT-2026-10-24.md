@@ -1,0 +1,11 @@
+# Physical iPhone reconnect investigation — October 24, 2026
+
+SCOPE-041 continuation. The owner reports that Reconnect view in ChatGPT on a physical iPhone returns to View disconnected. This reopens the user-facing reconnect acceptance; the previous desktop/emulated results are historical evidence, not physical iPhone qualification.
+
+Baseline `c2c715dcd8925ac6f34c1bd774e07089647c7aab`, clean worktree. All three native executors report online. In the actual signed-in Mac ChatGPT conversation, an expired panel was observed disconnected; clicking Reconnect view issued a new viewer and produced fresh frames with Take control enabled. The Mac was then navigated away to avoid competing with the owner's phone under the current single-viewer transport. This does not reproduce or close the physical iPhone failure.
+
+Before implementation, source review found that relay logs contain startup only; failed upgrades and authentication/first-frame progress are invisible. UI close handling overwrites detailed errors with a generic disconnected message. Further host-envelope, mobile lifecycle and decoding paths require diagnosis rather than assuming that a WebKit viewport reproduces the ChatGPT iOS host.
+
+First change adds bounded relay lifecycle events: accepted/rejected upgrade, coarse iOS/Android/other client, opaque/missing/HTTP(S) origin class, validated hostname, authentication result, exact public session/channel IDs, first forwarded frame and numeric close code. It never records credentials, tickets, raw headers, page addresses, frame bytes or input contents. Logger failures cannot alter the relay. A failing regression established the missing trace; the relay suite passes after the instrumentation. Origin rules and authentication are unchanged in this checkpoint. Live tracing will identify the actual phone failure before any claim of resolution.
+
+Required acceptance remains: actual phone reconnect, live view, takeover and harmless input, handback, background/resume and expiry; preserve native settings and installed releases, explicit executor selection, owner cloud browser, development VM and existing authorities. No hosted GitHub CI is used. Findings, code fixes and physical verification follow in this report.
