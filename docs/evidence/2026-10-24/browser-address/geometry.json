@@ -1,0 +1,134 @@
+{
+  "address-red": {
+    "addressDisplay": "none",
+    "height": 500,
+    "moreOpen": "false",
+    "state": "Connected"
+  },
+  "short-typing-first": {
+    "address": {
+      "bottom": 174,
+      "display": "block",
+      "hit": "url",
+      "top": 130
+    },
+    "done": {
+      "bottom": 252,
+      "display": "block",
+      "hit": "return",
+      "top": 208
+    },
+    "footer": {
+      "bottom": 388,
+      "display": "block",
+      "hit": "text",
+      "top": 203
+    },
+    "go": {
+      "bottom": 174,
+      "display": "block",
+      "hit": "go",
+      "top": 130
+    },
+    "height": 500,
+    "scrollHeight": 500,
+    "send": {
+      "bottom": 302,
+      "display": "block",
+      "hit": "send",
+      "top": 258
+    }
+  },
+  "landscape-typing-first": {
+    "address": {
+      "bottom": 174,
+      "hit": "url",
+      "top": 130
+    },
+    "done": {
+      "bottom": 238,
+      "hit": "return",
+      "top": 194
+    },
+    "footer": {
+      "bottom": 293,
+      "hit": "typing",
+      "top": 189
+    },
+    "go": {
+      "bottom": 174,
+      "hit": "go",
+      "top": 130
+    },
+    "height": 393,
+    "scrollHeight": 405,
+    "send": {
+      "bottom": 288,
+      "hit": "send",
+      "top": 244
+    }
+  },
+  "landscape-typing-green": {
+    "address": {
+      "bottom": 174,
+      "hit": "url",
+      "top": 130
+    },
+    "done": {
+      "bottom": 226,
+      "hit": "return",
+      "top": 182
+    },
+    "footer": {
+      "bottom": 281,
+      "hit": "typing",
+      "top": 177
+    },
+    "go": {
+      "bottom": 174,
+      "hit": "go",
+      "top": 130
+    },
+    "height": 393,
+    "scrollHeight": 393,
+    "send": {
+      "bottom": 276,
+      "hit": "send",
+      "top": 232
+    }
+  },
+  "narrow-short-green": {
+    "addressBottom": 174,
+    "footerBottom": 281,
+    "height": 393,
+    "scrollHeight": 393,
+    "sendBottom": 276
+  },
+  "final-portrait-geometry": {
+    "address": {
+      "bottom": 185,
+      "hit": "url",
+      "top": 141
+    },
+    "addressVisible": true,
+    "done": {
+      "bottom": 730,
+      "hit": "return",
+      "top": 686
+    },
+    "go": {
+      "bottom": 185,
+      "hit": "go",
+      "top": 141
+    },
+    "height": 852,
+    "profileMenuHidden": true,
+    "scrollHeight": 852,
+    "state": "You have control",
+    "type": {
+      "bottom": 730,
+      "hit": "type",
+      "top": 686
+    }
+  }
+}

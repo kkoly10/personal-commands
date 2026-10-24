@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-041",
+  "baselineMain": "660fc63d3ebee04716b70ef815e5ba83f83733cd",
+  "applicationSource": "299e76cb700569aa2c5ef8906f87a3152717240e",
+  "pullRequest": "https://github.com/kkoly10/personal-commands/pull/24",
+  "resource": "ui://personal-commands/browser/v9.html",
+  "resourceSha256": "156c4499176c7108913bb01faa1e30763aa2676a18493e2b1e3001a283b802ef",
+  "localSuites": {
+    "windows": {
+      "node": "24.15.0",
+      "total": 265,
+      "passed": 251,
+      "failed": 0,
+      "skipped": 14,
+      "exitCode": 0,
+      "log": "output/browser-cloud/address-windows-frozen.tap",
+      "logSha256": "fc9b84884401d34d945f06a4eee71607b80d59e349ab5c98cd1aac16f8925366",
+      "sourceBinding": "Verified runtime files were committed unchanged as applicationSource"
+    },
+    "mac": {
+      "node": "26.7.0",
+      "total": 284,
+      "passed": 272,
+      "failed": 0,
+      "skipped": 12,
+      "exitCode": 0,
+      "ownedWorktree": "mobile-address-299e76c",
+      "log": "address-mac.tap",
+      "logSha256": "df9bbe2965d53f925ca5acbf5d57302044b22fd55682c7ab5b8d0c34027c88b3",
+      "processSession": "7c5142dd-319e-49c0-852f-21fb32c3b594",
+      "readReceipt": "2a3931a4-754d-40ec-9af5-2340582347de",
+      "trackedSourceClean": true
+    },
+    "linux": {
+      "node": "24.15.0",
+      "total": 265,
+      "passed": 250,
+      "failed": 0,
+      "skipped": 15,
+      "exitCode": 0,
+      "ownedWorktree": "/opt/personal-commands-address-299e76c",
+      "log": "/tmp/pc-address-299e76c.tap",
+      "logSha256": "73175de734afcf423b1604dd95f3ea3f21b3729fa3b80531355c6cc65ca524ef"
+    }
+  },
+  "buildChecks": [
+    "node scripts/build-browser-ui.mjs --check",
+    "node scripts/build-web-assets.mjs --check"
+  ],
+  "suiteCommand": "node --test --test-concurrency=1 tests/*.test.mjs",
+  "githubHostedCiUsed": false,
+  "skips": "Explicit environment/platform prerequisites, including disposable database/whole-companion and Windows trust/NSIS tests, remain recorded. No skipped test counts as a pass.",
+  "serialFindings": [
+    "ADDRESS-A01 compact rule hides navigation",
+    "ADDRESS-A02 ten-minute ticket has no proactive renewal",
+    "ADDRESS-A03 interrupted/stale viewing has no bounded same-session recovery",
+    "ADDRESS-A04 compact stage padding overflows landscape",
+    "ADDRESS-A05 hidden pageshow and missing-pageshow visibility lifecycle",
+    "ADDRESS-A06 automatic reclaim can cause competing views"
+  ],
+  "controlledHost": {
+    "realAppBridge": true,
+    "realWebSocket": true,
+    "relay": "owned loopback synthetic relay",
+    "nativeDevicesConnected": false,
+    "exactGeneratedUi": true,
+    "phoneEmulationOnly": true,
+    "physicalIphone": false,
+    "realChatGPT": false,
+    "geometry": "geometry.json",
+    "events": "controlled-events.json",
+    "nearExpiryRenewalObserved": true,
+    "forcedSocketDropObserved": true,
+    "noInputReplay": true,
+    "explicitDoneContinuations": 1,
+    "closePreservesDraftAndOwnership": true,
+    "buttonsExercised": [
+      "Enlarge",
+      "Close enlarged view",
+      "Go",
+      "Take control",
+      "Type",
+      "Hide keyboard",
+      "Send text",
+      "Next field",
+      "Enter",
+      "Show text",
+      "Clear draft",
+      "More",
+      "Advanced",
+      "Zoom in",
+      "Fit view",
+      "Done"
+    ],
+    "transitionalScreenshotsComplete": false,
+    "transitionalCaptureLimit": "Recovery/handback were verified with actual host DOM and event receipts; not every transient state has a screenshot. One first click after viewport change was unconfirmed, then passed after settled hit-testing; no script error was observed."
+  },
+  "actualInstalledRelay": {
+    "mac": "native-mac.json",
+    "windows": "native-windows.json",
+    "realInternetMedia": true,
+    "independentFormServerReadback": true,
+    "humanOwnershipThroughDisconnect": true,
+    "agentContinuationAfterExplicitHandback": true,
+    "realChatGPT": false,
+    "physicalIphone": false,
+    "thirdPartyLogin": false
+  },
+  "tinyfish": {
+    "liveRunStarted": false,
+    "paid": false,
+    "reason": "Wallet refused to start; owner selected publications and demonstrations without payment.",
+    "sources": [
+      "https://docs.tinyfish.ai/live-preview",
+      "https://docs.tinyfish.ai/agent-api/browser-context-profiles",
+      "https://tinyfish.chat/blog/tinyfish-browser-context-profiles",
+      "https://github.com/tinyfish-io/tinyfish-mcp-server"
+    ],
+    "publishedPreviewInspected": true,
+    "publishedProfileSetupAndSaveInspected": true,
+    "liveMobileInteractionVerified": false
+  },
+  "iosDiagnostics": {
+    "window": "2026-10-24T15:20Z onward",
+    "authenticatedConnections": 2,
+    "closeCodes": [
+      1006,
+      1006
+    ],
+    "approximateLifetimesSeconds": [
+      82,
+      31
+    ],
+    "cause": "Transport interruption observed; network/OS cause and relation to page lifecycle remain unproven. These timings do not establish ten-minute ticket expiry as the screenshot cause.",
+    "rawLogsPublished": false
+  },
+  "publication": {
+    "deploymentId": "dpl_CsqK24eyhTDhiFdoaUcWWjqK5cy2",
+    "ready": true,
+    "promoted": true,
+    "staged": {
+      "at": "2026-10-24T16:32:34.253Z",
+      "applicationSource": "299e76cb700569aa2c5ef8906f87a3152717240e",
+      "origin": "https://personal-commands-connection-3wav5lc2m-komlan-kouhikos-projects.vercel.app",
+      "resource": "ui://personal-commands/browser/v9.html",
+      "resourceSha256": "156c4499176c7108913bb01faa1e30763aa2676a18493e2b1e3001a283b802ef",
+      "routes": [
+        "/mcp",
+        "/mcp/hub",
+        "/mcp/browser"
+      ],
+      "viewerAttached": false,
+      "ownerBrowserTouched": false,
+      "verifiedAliases": [
+        7,
+        8
+      ],
+      "windowsDownloadPreserved": {
+        "sourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+        "sha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
+        "bytes": 24495010
+      },
+      "threeExistingExecutorsReady": true,
+      "existingSupabaseEmailEntryPreserved": true,
+      "existingAuthenticatedWebProfileRoute": true,
+      "accountMismatchGuardPreserved": true,
+      "closedWebViewerHasNoAuthority": true,
+      "notes": [
+        "Recovery-key web cookie was used only by this operator probe and stayed in memory; no owner browser cookie was read or changed.",
+        "No email, login to a third-party website, viewer attachment, browser open/close or navigation was dispatched."
+      ],
+      "savedCloudSessionIdSha256": "9fd7f9cd39b283fd55b6eb89f26dc965095e6097867a1175bbbf959f4d750349"
+    },
+    "permanent": {
+      "at": "2026-10-24T16:34:14.076Z",
+      "applicationSource": "299e76cb700569aa2c5ef8906f87a3152717240e",
+      "origin": "https://personal-commands-connection.vercel.app",
+      "resource": "ui://personal-commands/browser/v9.html",
+      "resourceSha256": "156c4499176c7108913bb01faa1e30763aa2676a18493e2b1e3001a283b802ef",
+      "routes": [
+        "/mcp",
+        "/mcp/hub",
+        "/mcp/browser"
+      ],
+      "viewerAttached": false,
+      "ownerBrowserTouched": false,
+      "verifiedAliases": [
+        7,
+        8
+      ],
+      "windowsDownloadPreserved": {
+        "sourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+        "sha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
+        "bytes": 24495010
+      },
+      "threeExistingExecutorsReady": true,
+      "existingSupabaseEmailEntryPreserved": true,
+      "existingAuthenticatedWebProfileRoute": true,
+      "accountMismatchGuardPreserved": true,
+      "closedWebViewerHasNoAuthority": true,
+      "notes": [
+        "Recovery-key web cookie was used only by this operator probe and stayed in memory; no owner browser cookie was read or changed.",
+        "No email, login to a third-party website, viewer attachment, browser open/close or navigation was dispatched."
+      ],
+      "savedCloudSessionIdSha256": "9fd7f9cd39b283fd55b6eb89f26dc965095e6097867a1175bbbf959f4d750349"
+    },
+    "v1ThroughV8AliasesLocalTest": true
+  },
+  "cleanup": {
+    "ownedMacAndWindowsBrowserSessionsClosed": true,
+    "ownerCloudBrowserPreserved": true,
+    "ownedPreviewStopped": true,
+    "loopback4336Closed": true,
+    "macFormProcessExited": true,
+    "ownedBrowserTabClosed": true,
+    "temporaryViewportReset": true,
+    "windowsForm9681Stopped": true,
+    "existingWorkspacesRemainReady": true
+  },
+  "preserved": {
+    "nativeAgents": true,
+    "accountProviderConfiguration": true,
+    "ownerBrowserSessions": true,
+    "digitalOceanDroplet": 612072013,
+    "monthlyComputeCapUsd": 18,
+    "newPaidResources": false
+  },
+  "remaining": [
+    "Physical iPhone v9 host/keyboard and sign-in acceptance",
+    "Live TinyFish plugin/mobile interaction comparison",
+    "Backend-replaced/code-1012 view requires explicit Reconnect",
+    "Real third-party authentication and customer onboarding",
+    "Original native/full-stack/commercial gates",
+    "Coordinate-aware scroll/native viewport resizing"
+  ]
+}
