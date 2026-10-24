@@ -16,6 +16,7 @@ canvas{display:block;max-width:100%;width:auto;height:auto;max-height:min(55dvh,
 .touch-help{display:none}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 20px;border-top:1px solid #354953}
 .typing{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}.typing input{min-width:180px;flex:1}.typing button{font-size:13px}
 #owner{margin-left:auto;color:#b9ccd8;font-size:12px}#keyboard-help,#message{margin:0;padding:0 20px 16px;color:#aac0ce;font-size:12px}
+#message{padding:10px 20px;max-height:90px;overflow:auto;flex-shrink:0;border-bottom:1px solid #354953;color:#d3e6ee}
 body.expanded{height:100dvh;min-height:0;display:flex;flex-direction:column}body.expanded .setup,body.expanded .view-tools span,body.expanded #keyboard-help{display:none}body.expanded .stage{flex:1;min-height:120px;max-height:none}body.expanded canvas{max-height:100%}body.expanded .controls{position:sticky;bottom:0;flex-shrink:0;background:#10191f}body.expanded #message{max-height:60px;overflow:auto;padding-bottom:8px}
 @media(max-width:640px){
  .touch-help{display:inline}.desktop-help{display:none}input,select{font-size:16px}

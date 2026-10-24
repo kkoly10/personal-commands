@@ -28,7 +28,7 @@ export function createBrowserService(store,{ownerToken,cloudDeviceId=process.env
   const device=await resolve(a);if(!device.capabilities?.includes('browser.viewer.connect'))throw fail('BROWSER_VIEWER_UPDATE_REQUIRED');
   let endpoint;try{endpoint=new URL(relayUrl);}catch{throw fail('BROWSER_RELAY_NOT_CONFIGURED');}
   if(!relaySecret||relaySecret.length<32||endpoint.pathname!=='/browser/v1/media'||endpoint.username||endpoint.password||endpoint.search||endpoint.hash||endpoint.protocol!=='wss:'&&!(allowLoopback&&endpoint.protocol==='ws:'&&endpoint.hostname==='127.0.0.1'))throw fail('BROWSER_RELAY_NOT_CONFIGURED');
-  const state=await call('browser.session.status',a);if(state.state!=='ready')throw fail('BROWSER_SESSION_NOT_READY');
+  const state=await call('browser.session.status',a);if(state.state==='closed')throw fail('BROWSER_SESSION_CLOSED');if(state.state!=='ready')throw fail('BROWSER_SESSION_NOT_READY');
   const claims={v:1,channelId:randomUUID(),deviceId:device.id,sessionId:a.sessionId,principal,expiresAt:Date.now()+600000};
   const agentToken=signRelayTicket(relaySecret,{...claims,role:'agent'}),viewerToken=signRelayTicket(relaySecret,{...claims,role:'viewer'});
   const attached=unwrap(await store.call({deviceId:device.id,tool:'browser.viewer.connect',args:{sessionId:a.sessionId,agentToken},principal}),device.id);

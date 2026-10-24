@@ -4,13 +4,13 @@ import {randomUUID} from 'node:crypto';
 import {createBrowserService} from '../src/browser-service.mjs';
 import {verifyRelayTicket} from '../src/browser-tickets.mjs';
 const secret='synthetic-profile-reattach-secret-0123456789';
-function fixture({execution='cloud',profiles,error={code:'BROWSER_PROFILE_BUSY'}}={}){
+function fixture({execution='cloud',profiles,state='ready',error={code:'BROWSER_PROFILE_BUSY'}}={}){
  const deviceId=randomUUID(),sessionId=randomUUID(),calls=[],caps=['browser.executors','browser.profiles','browser.session.open','browser.session.status','browser.session.observe','browser.session.act','browser.viewer.connect'];
  const store={list:async()=>[{id:deviceId,status:'online',capabilities:caps}],call:async a=>{calls.push(a);switch(a.tool){
   case 'browser.executors':return {executors:[{available:true,viewerRelayConfigured:true,mediaProfile:'viewport-jpeg-wss-v1'}]};
   case 'browser.session.open':return error.pending?error:{error};
   case 'browser.profiles':return {profiles:typeof profiles==='function'?profiles(sessionId):profiles??[{profileId:'owner-profile',sessionId,state:'ready'}]};
-  case 'browser.session.status':return {sessionId:a.args.sessionId,profileId:'owner-profile',state:'ready',controller:'human',leaseEpoch:7,url:'https://already-open.invalid/'};
+  case 'browser.session.status':return {sessionId:a.args.sessionId,profileId:'owner-profile',state,controller:'human',leaseEpoch:7,url:'https://already-open.invalid/'};
   case 'browser.viewer.connect':return {connected:true,channelId:verifyRelayTicket(secret,a.args.agentToken).channelId};
   default:throw Error('Unexpected effect: '+a.tool);
  }}};
@@ -35,5 +35,12 @@ test('busy profile lookup never picks a different, non-ready, invalid or ambiguo
 test('uncertain openings and other errors never trigger profile lookup, recovery or fallback',async()=>{
  for(const error of [{code:'BROWSER_SESSION_CAPACITY'},{code:'BROWSER_RESTART_RECOVERY_REQUIRED'},{pending:true,requestId:randomUUID()}]){
   const f=fixture({error});await assert.rejects(f.service.workspace(f.args),{code:error.pending?'BROWSER_OPERATION_PENDING':error.code});assert.deepEqual(f.calls.map(c=>c.tool),['browser.executors','browser.session.open']);
+ }
+});
+
+test('a closed session is distinguished from an interrupted one before any relay attachment or browser effect',async()=>{
+ for(const state of ['closed','disconnected','recovery_required']){
+  const f=fixture({state});await assert.rejects(f.service.viewer({execution:'cloud',deviceId:f.deviceId,sessionId:f.sessionId}),{code:state==='closed'?'BROWSER_SESSION_CLOSED':'BROWSER_SESSION_NOT_READY'});
+  assert.deepEqual(f.calls.map(c=>c.tool),['browser.session.status']);
  }
 });

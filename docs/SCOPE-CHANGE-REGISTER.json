@@ -769,7 +769,8 @@
         "chatgptAcceptanceReport": "docs/CHATGPT-BROWSER-ACCEPTANCE-2026-10-24.md",
         "phoneRepairReport": "docs/BROWSER-PHONE-REPAIR-2026-10-24.md",
         "physicalIphoneReconnectReport": "docs/BROWSER-IPHONE-RECONNECT-2026-10-24.md",
-        "mobileSignInReport": "docs/BROWSER-MOBILE-SIGNIN-2026-10-24.md"
+        "mobileSignInReport": "docs/BROWSER-MOBILE-SIGNIN-2026-10-24.md",
+        "stalePanelReport": "docs/BROWSER-STALE-PANEL-2026-10-24.md"
     }
   ]
 }
