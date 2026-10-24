@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-24T00:21:13.563Z",
+  "kind": "actual-owned-Chromium-MCP-Apps-acceptance-host",
+  "realChatHost": false,
+  "physicalHuman": false,
+  "uiSha256": "6c4e5640f580290d5bb40ff532740608e8a8e9c71c64b1a8c059da0f5bd78ec0",
+  "layout": {
+    "state": "Connected",
+    "controller": "Agent has control",
+    "buttonBottom": 687.53125,
+    "viewportHeight": 800,
+    "viewportWidth": 1200,
+    "frameWidth": 1200,
+    "frameHeight": 657,
+    "host": "Standard MCP Apps bridge connected · actual DigitalOcean browser"
+  },
+  "screenshot": "panel-final.jpg",
+  "noImageEditing": true
+}

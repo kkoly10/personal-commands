@@ -747,6 +747,25 @@
       "productionUrl": "https://personal-commands-connection.vercel.app/",
       "workspaceUrl": "https://personal-commands-connection.vercel.app/app/",
       "productionDeploymentId": "dpl_48y8mdTRbC45N7citRvYekgzaMT2"
+    },
+    {
+      "id": "SCOPE-041",
+      "title": "Resume explicit local/cloud interactive browser using the activated DigitalOcean account",
+      "origin": "Owner: resume local browser now DigitalOcean is set, approved temporary SSH key/server October 23, 2026",
+      "reason": "Complete actual Linux and interactive transport prerequisites without displacing authentication or existing native repairs.",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "REMOTE-04",
+        "CONN-01",
+        "PRIV-01",
+        "FS-8",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "B1_DEVELOPMENT_RELAY_AND_INSTALLED_EXECUTORS_QUALIFIED_HOST_GATES_OPEN",
+      "acceptance": "Serial design/re-attack; actual unprivileged sandboxed Linux browser; role/target/deadline/control/backpressure tests; installed Mac/Windows public relay verification; exact MCP envelopes; preserve the owner-approved development VM at the $18 monthly compute cap and clean only test fixtures; explicit host and recovery gaps.",
+      "report": "docs/BROWSER-CLOUD-RESUME-2026-10-23.md"
     }
   ]
 }

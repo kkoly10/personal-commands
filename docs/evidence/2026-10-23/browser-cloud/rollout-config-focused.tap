@@ -1,0 +1,14 @@
+✔ persistent operator relay configuration survives a new process and rejects website-selected endpoints (1014.8627ms)
+✔ malformed, oversized and extra-key relay settings cannot silently redirect the worker (10.9328ms)
+✔ actual native preflight CLI rejects split, duplicate and conflicting flags without launching helpers (534.0114ms)
+✔ real PowerShell forwards the overlay singleton flags as whole arguments and requalifies preserved extended helpers (2762.2403ms)
+✔ real updater preserve/rebuild options bind the actual native parameter contract without null collections (1638.5999ms)
+✔ real PowerShell stages locked dependencies without changing the old release and stops failed installs before activation (6439.3205ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6604.2961

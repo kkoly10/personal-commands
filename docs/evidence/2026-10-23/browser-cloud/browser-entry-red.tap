@@ -1,0 +1,30 @@
+{"event":"connection_error","code":"CONNECTION_NOT_CONFIGURED","route":"/browser"}
+✖ hosted browser entry accepts the platform-normalized slash form with the exact media CSP (65.2313ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 467.1083
+
+✖ failing tests:
+
+test at cloud\connection\tests\browser-entry.test.mjs:3:1
+✖ hosted browser entry accepts the platform-normalized slash form with the exact media CSP (65.2313ms)
+  AssertionError [ERR_ASSERTION]: /browser
+  
+  400 !== 200
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/cloud/connection/tests/browser-entry.test.mjs:7:78)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

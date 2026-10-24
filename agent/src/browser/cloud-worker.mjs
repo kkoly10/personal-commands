@@ -38,7 +38,7 @@ export async function createBrowserCloudWorker({config,connection,stateDir,reque
   await fs.mkdir(stateDir,{recursive:true,mode:0o700});
   let readiness;
   const registryFactory=cfg=>{
-    const registry=new Map();registry.browserSessions=registerBrowserTools(registry,cfg);
+    const registry=new Map();registry.browserSessions=registerBrowserTools(registry,{...cfg,managedBrowserMaxSessions:1});
     registry.set('system.health',{name:'system.health',description:'Browser-only worker liveness and actual startup canary. Cloud media and distributed recovery are separate.',meta:{sideEffect:false,capability:'system',annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}},inputSchema:{type:'object',properties:{},additionalProperties:false},handler:async()=>({ok:true,role:'browser-only-worker',readiness,cloudMediaQualified:false,cloudRecoveryQualified:false})});
     return registry;
   };

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-22",
+  "asOf": "2026-10-23",
   "source": "Source catalog includes saved deterministic routines. Installed acceptance and actual ChatGPT bindings are recorded separately; do not infer live availability from this list.",
   "mcpTools": [
     {
@@ -1010,6 +1010,51 @@
         "REMOTE-01",
         "REMOTE-03",
         "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.viewer.connect",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "REMOTE-04",
+        "CONN-01"
+      ]
+    },
+    {
+      "name": "browser.workspace",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "REMOTE-04",
+        "CONN-01"
+      ]
+    },
+    {
+      "name": "browser.viewer.renew",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "REMOTE-04",
+        "CONN-01"
+      ]
+    },
+    {
+      "name": "browser.workspace.executors",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "REMOTE-04",
+        "CONN-01"
+      ]
+    },
+    {
+      "name": "browser.workspace.recover",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "CONN-01",
         "FS-8"
       ]
     }

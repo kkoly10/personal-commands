@@ -2,6 +2,7 @@ import {AgentRuntime} from '../runtime.mjs';
 import {ClientRegistry} from '../client-registry.mjs';
 import {dispatchRuntime} from './runtime-worker.mjs';
 import {AgentError} from '../errors.mjs';
+import {attachBrowserMedia,relayHumanConnector} from '../browser/media-client.mjs';
 
 // Called only by the authenticated device transport. Jobs contain the owner's
 // server-verified digest; they never contain a model-selected actor kind.
@@ -9,6 +10,7 @@ export function windowsCloudRuntime(config,{deviceToken,capabilityProviders=[],r
  if(typeof deviceToken!=='string'||deviceToken.length<24)throw new AgentError('Device connection required.','DEVICE_AUTHENTICATION_REQUIRED');
  const registry=new ClientRegistry({...config,localMcpToken:deviceToken}).init(),proofs=new WeakMap(),clients=new Map();
  const agent=new AgentRuntime(config,{capabilityProviders,...(registryFactory?{registryFactory}:{}),authenticateClient:proof=>{const owner=proofs.get(proof);if(!owner)throw new AgentError('Cloud identity unavailable.','CLIENT_REVOKED');return registry.restoreSavedOwner(owner);}});agent.clientRegistry=registry;
+ attachBrowserMedia(agent,{connectHuman:relayHumanConnector(agent,registry,proofs)});
  const call=async(tool,args,invocation)=>{
   const id=invocation?.clientId;if(typeof id!=='string'||!/^hub-[a-f0-9]{64}$/.test(id))throw new AgentError('Verified cloud principal required.','DEVICE_PRINCIPAL_INVALID');
   let record=registry.read().clients.find(p=>p.clientId===id);

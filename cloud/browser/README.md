@@ -1,50 +1,43 @@
-# Browser worker development package
+# Browser development worker and interactive transport
 
-This prepares **B1** from the [accepted architecture](../../docs/BROWSER-RECON-AND-ARCHITECTURE-2026-10-22.md). It does not pass B1. The owner created a DigitalOcean account and Google sign-in was verified on October 22. Its team still requires a payment method to activate resource creation; no server was created by this flow. The worker image, provider lifecycle, actual chat resource, media relay and distributed recovery remain unqualified. See the [account checkpoint](../../docs/evidence/2026-10-22/browser-digitalocean-account.json).
+The [B1 continuation report](../../docs/BROWSER-CLOUD-RESUME-2026-10-23.md) records actual DigitalOcean, installed Windows/Mac outbound media and standard MCP Apps acceptance. Both computers and the cloud worker run source 5167ad4; source merges alone do not install desktop agents. This is development qualification; actual ChatGPT/Claude, mobile, distributed recovery and commercial gates remain open.
 
-The worker reuses the current device hub and its enrolled-device credentials. It advertises the nine managed browser tools plus health, rejects every other job, and performs an actual Chromium Unicode-input/capture canary before announcing readiness. Only semantic results and small receipts use the device queue. No frame stream, provider key or owner token enters it. The native viewer assets ship with the source package; they are not yet a chat resource.
+## What connects
 
-## Build without paid resources
+- The enrolled-device hub carries semantic tools and small receipts. The Linux worker advertises ten managed-browser tools plus health, with no shell, filesystem, task or arbitrary CDP dispatch.
+- The MCP Apps resource is ui://personal-commands/browser/v1.html. browser.workspace is on /mcp and /mcp/hub; /mcp/browser provides the explicit local/cloud specialist interface. Original Mac and fixed-device contracts stay fixed.
+- The operator-configured HTTPS/WSS relay carries ephemeral viewport JPEG. Frames never enter SQL or device receipts. Separate agent/viewer tickets bind session/device/channel. Viewer authority stays in MCP _meta; no owner/provider credential reaches a widget or worker.
+- Native Mac/Windows source supports the same outbound relay. Updated installed source and PC_BROWSER_RELAY_URL are required. Existing B0 tools continue to work without media.
+- Take control, Return to agent, Reconnect view and explicit same-device Recover browser share the existing runtime fences. Stale images are dimmed and input disabled. A dead browser recovers blank; only explicit Go navigates. No action replay, profile copying or automatic cross-device failover.
 
-From a clean committed checkout:
+## Repeatable development setup
 
-```powershell
-node agent/scripts/package-browser-worker.mjs
-```
+The owner approved keeping development Droplet 612072013 running after verification, superseding its original test-only deletion instruction. Its NYC1 Ubuntu 24.04 Basic/Regular 2 vCPU, 2 GB quote is $0.027/hour, capped at $18/month without add-ons. Power-off still bills. Re-check another creation's quote. No automatic provisioning adapter or hard account spending cap is implemented.
 
-The private archive is written to ignored output/browser-worker/personal-commands-browser.tar.gz, with a SHA256 printed alongside its exact source commit. BROWSER-WORKER.json records every packaged file hash. Existing output is never overwritten. The archive contains agent/src, protocol, package/lock and the worker entry only: no .env, browser profiles, dependency folder, native executables, device credentials or Git data. Install dependencies with npm ci --ignore-scripts in agent after extraction; the lockfile is retained.
+bootstrap-host.sh installs vendor-signed Chrome and checksum-verified Node 24.15.0. The actual test observed Ubuntu 24.04.5 and Chrome 156.0.8078.47. This is not a frozen production image. The owned renderer was non-root, with seccomp and no-new-privileges active; source never adds --no-sandbox.
 
-The separate Linux workflow exercises actual preinstalled Chrome with its sandbox retained, records its observed version, and uploads short-lived test/package evidence. A hosted runner is not a pinned production image or DigitalOcean media acceptance. Windows/Mac worker tests qualify portable behavior only.
+From a clean committed checkout, node agent/scripts/package-browser-worker.mjs creates a private ignored archive and file-hash manifest. It contains agent source/protocol/locked dependencies and worker entry; no credentials, .env, private profiles, dependency folder, native executables or Git data. The relay/UI live in cloud/connection: deploy matching committed source/lockfile separately, or use a matching full archive for developer qualification. Run npm ci --ignore-scripts in each package.
 
-## First DigitalOcean session
+Enroll through the existing one-use invitation transport with platform linux. An empty initial catalog is allowed; actual Chromium startup must pass before announcement publishes readiness and schemas. Retain only {url, deviceId, token} on the worker. Reconcile uncertain create/enrollment replies before retrying.
 
-After account creation and billing setup, use one temporary Basic worker near US/Canada users, initially measuring 2 vCPU / 4 GiB. Verify the account's available region, current quoted hourly price and image ID before creation. The [development budget](../../docs/SELF-HOSTED-BROWSER-CAPACITY-2026-10-21.md) assumes short create/test/destroy sessions; no always-on server was ordered here. Power-off does not stop billing. [DigitalOcean creation](https://docs.digitalocean.com/products/droplets/how-to/create/), [billing](https://docs.digitalocean.com/products/droplets/details/pricing/).
+Prepare private files on the operator computer and transfer them into root-owned 0700 /root/pc-browser-bootstrap/ on the new VM. Never stage credentials in world-readable temporary files, arguments or URLs. install-development-services.sh <relay-hostname> consumes connection.private.json and relay.private.json, installs systemd supervision/Caddy HTTPS and removes staging files. Browser and relay use separate OS identities/private configs; code is operator-owned. This is a basic deployment boundary, not commercial tenant isolation.
 
-Prepare a Linux image with supported Node and non-root Chromium, then record/freeze its actual Node/browser/package versions and image identity before using it as a repeatable image. The local baseline is Node 24.15.0; the CI also checks this version. [Official Node release](https://nodejs.org/en/blog/release/v24.15.0). A provider image is not claimed to exist by this source package. Keep the browser sandbox enabled; do not introduce no-sandbox flags to make an unqualified image appear ready.
+Browser state: /var/lib/personal-commands-browser/runtime. Device credential: /var/lib/personal-commands-browser/device/connection.json. Relay config: /var/lib/personal-commands-relay/config.json. The new isolated cloud worker uses Full/browser policy and admits one active managed session on this development plan. Personal Full/privacy preferences are unchanged. Caddy exposes HTTPS 443; relay, CDP and owned fixture ports remain loopback.
 
-Enroll the concrete worker through the **existing** one-use invitation/device transport, with platform linux, its exact browser-only catalog and a distinct label. Retain only that device's {url, deviceId, token} in a private connection file on the VM. Keep DigitalOcean and hub owner credentials on the control plane. Lost enrollment responses must be reconciled through the existing owner inventory; do not replay or reuse an uncertain invitation. Enrollment automation and immutable-image bootstrap remain pending the actual account test.
+For an installed personal computer, the operator can persist the public endpoint with `node agent/scripts/configure-browser-relay.mjs --state-dir <existing-native-state-directory> --url wss://<operator-relay>/browser/v1/media`, then perform a normal verified runtime update/restart. Windows uses `.personal-commands-device/runtime`; Mac uses its existing `AGENT_STATE_DIR`. This writes only `browser-relay.json` in the already protected state folder and does not change Full/privacy settings or credentials. An explicit `PC_BROWSER_RELAY_URL` environment setting takes precedence. The Windows runtime updater's `-InstallDependencies` option stages changed committed dependencies with `npm ci --ignore-scripts` before activation, preserving the installed native executables and the previous release for rollback.
 
-Run as the dedicated worker user, with explicit configuration for this new browser-only worker:
+## Local qualification
 
-```sh
-export AGENT_STATE_DIR=/var/lib/personal-commands-browser/runtime
-export ACCESS_SCOPE=custom
-export ALLOWED_ROOTS=/var/lib/personal-commands-browser/uploads
-export AGENT_MODE=full
-export POLICY_PROFILE=developer
-export ENABLE_BROWSER_CONTROL=true
-export PC_BROWSER_CONNECTION_FILE=/var/lib/personal-commands-browser/device/connection.json
-cd /opt/personal-commands-browser/agent
-node scripts/browser-worker.mjs
-```
+- npm test --prefix cloud/connection; npm test --prefix agent; npm run check --prefix agent; node agent/scripts/check-roadmap.mjs. Use Windows/Mac resources and the actual Linux VM; never wait for GitHub CI.
+- owned-fixture.mjs serves a loopback disposable form/readback. qualify-internet.mjs uses private operator config/SSH to verify WSS Unicode, an independent write, handback and replay suppression. Private files remain in ignored output.
+- acceptance-host.mjs is a loopback developer host for one pre-opened disposable session using the real SDK AppBridge. It is not production login or actual ChatGPT/Claude acceptance. Its restrictive iframe intentionally omits allow-forms.
+- capture-panel.mjs captures that real page in a separate owned Chromium and checks visible inline controls. No image editing or personal browser profile is involved.
+- probe-host.mjs verifies the worker manifest, exact profile/PID, actual renderer sandbox and service credential/code ownership. Renderer roles come from the verified browser process information; child command lines need not repeat profile/type flags.
 
-These settings apply to the new worker and do not change either personal computer's Full/privacy controls. Create those directories with ownership for the worker user before starting it. The entry is Linux-only, never prints its device token, and closes its owned browsers on SIGTERM/SIGINT. The loopback canary proves actual page input/capture for that worker start; presence and provider active state do not prove website success.
+## Remaining gates and limits
 
-## Remaining deployment acceptance
+Actual ChatGPT/Claude discovery/rendering, physical phone/cellular, both-laptops-offline acceptance, durable cloud profiles and fenced migration remain open. Original full-stack FS0-FS9 and whole-desktop gates are distinct. Browser-only cloud execution does not add host development tools.
 
-- Provision intents, uncertain create/delete reconciliation, retained profiles and actual deletion/inventory readback are not implemented by the source packager.
-- Actual n.eko/WebRTC/WSS, exact origins/certificates, same-page human input, Take control/Return to agent and ChatGPT/Claude/mobile acceptance remain B1/B3 work. Neko must be view-only with all input going through PC's controller. [Membership fields](https://neko.m1k1o.net/docs/v3/configuration/authentication), [network configuration](https://neko.m1k1o.net/docs/v3/configuration/webrtc).
-- Distributed generation leases, a verified scheduler, account/profile restoration and both-laptops-offline recovery remain B2. This worker never silently substitutes for a disconnected laptop.
-- Original full-stack preview/API/database and whole-desktop gates remain B4/B5. A browser-only worker does not provide arbitrary host shell or native Mac/Windows desktop parity.
+The first media profile has 1.5 MB message bounds, latest-frame/backpressure handling, one active viewer per session and ten-minute tickets with explicit renewal. Complex full-resolution imagery, sustained latency/loss, reconnection soak and commercial concurrency/egress capacity remain unqualified. Stalled views disable input; a cached picture never proves live control. No audio/WebRTC claim follows from WSS.
 
-Before deleting a development VM, reconcile active effects/control, close Chromium, verify any retained profile/artifact save and inspect the provider's final inventory. Storage and snapshots bill separately. No hard dollar cap or commercial capacity claim follows from a successful small fixture.
+Before deleting, settle effects/control, close exact fixture sessions, save bounded non-secret evidence, revoke only the disposable device and inspect final provider inventory. Storage/snapshots bill separately. Preserve personal computers, their profiles and unrelated resources.

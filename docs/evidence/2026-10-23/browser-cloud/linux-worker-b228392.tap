@@ -1,0 +1,12 @@
+✔ browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch (3158.4393ms)
+✔ failed actual browser startup does not announce ready or leave the runtime mutex held (1641.306893ms)
+✔ persistent operator relay configuration survives a new process and rejects website-selected endpoints (663.523185ms)
+✔ malformed, oversized and extra-key relay settings cannot silently redirect the worker (10.036553ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5989.509404
