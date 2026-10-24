@@ -86,7 +86,7 @@
       },
       "ownerDeferral": {
         "at": "2026-10-18T01:52:47.873Z",
-        "instruction": "Okay let\u2019s defer G2 again I\u2019m not at the mac.",
+        "instruction": "Okay let’s defer G2 again I’m not at the mac.",
         "reason": "Owner away from the Mac",
         "remainingChecksNotRun": true,
         "closure": false,
@@ -122,12 +122,12 @@
       "ownerDeferralHistory": [
         {
           "at": "2026-10-17T23:19:25.016Z",
-          "instruction": "Let\u2019s defer G2. and continue with other tasks",
+          "instruction": "Let’s defer G2. and continue with other tasks",
           "remainingChecksNotRun": true,
           "closure": false,
           "resumed": true,
           "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-          "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
+          "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
         }
       ]
     },
@@ -4521,7 +4521,7 @@
       "hostedCi": "ACCOUNT_BILLING_BLOCKED_BEFORE_TESTS"
     },
     "ownerPublicInstallationDeferral20261020": {
-      "instruction": "Since it\u2019s private now let\u2019s not make the public installation until the app is comparable to desk to commanders let\u2019s check",
+      "instruction": "Since it’s private now let’s not make the public installation until the app is comparable to desk to commanders let’s check",
       "status": "PUBLIC_INSTALLATION_DEFERRED_CAPABILITY_PARITY_NOT_YET_QUALIFIED",
       "privateDevelopmentContinues": true,
       "privatePluginVersion": "1.0.5",
@@ -5500,10 +5500,41 @@
     "installerSha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
     "devicePowerState": "OWNER_CONFIRMED_OFF",
     "freshCompleteChecks": {
-      "macAgent": { "total": 941, "passed": 819, "failed": 0, "skipped": 122 },
-      "windowsAgent": { "total": 932, "passed": 777, "failed": 0, "skipped": 155 },
-      "macCloud": { "total": 263, "passed": 251, "failed": 0, "skipped": 12 },
-      "windowsCloud": { "total": 244, "passed": 230, "failed": 0, "skipped": 14 }
+      "macAgent": {
+        "total": 941,
+        "passed": 819,
+        "failed": 0,
+        "skipped": 122
+      },
+      "windowsAgent": {
+        "total": 932,
+        "passed": 777,
+        "failed": 0,
+        "skipped": 155
+      },
+      "macCloud": {
+        "total": 263,
+        "passed": 251,
+        "failed": 0,
+        "skipped": 12
+      },
+      "windowsCloud": {
+        "total": 244,
+        "passed": 230,
+        "failed": 0,
+        "skipped": 14
+      }
     }
+  },
+  "agentFirstAcceptance20261024": {
+    "scope": "SCOPE-043",
+    "status": "IMPLEMENTED_FIXTURE_LIVE_ACCEPTANCE_RUNNING_PHYSICAL_PHONE_OPEN",
+    "report": "docs/AGENT-FIRST-ACCEPTANCE-2026-10-24.md",
+    "base": "66c38634587314f36c93ee0d08cdc9ed5d7b328e",
+    "branch": "qa/agent-first-acceptance-20261024",
+    "githubHostedCiRequired": false,
+    "physicalPhoneQualified": false,
+    "realProviderAuthenticationQualified": false,
+    "originalProductGatesRemainOpen": true
   }
 }

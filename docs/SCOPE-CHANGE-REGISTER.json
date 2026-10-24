@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-23",
+  "asOf": "2026-10-24",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -637,7 +637,7 @@
     {
       "id": "SCOPE-035",
       "title": "Finish chat-scope connection recovery and diagnose Windows worker restarts",
-      "origin": "Owner: Fix what is still open then test it, October 22\u201323, 2026",
+      "origin": "Owner: Fix what is still open then test it, October 22–23, 2026",
       "reason": "Repair reproduced status-publication, terminal worker and disconnected-browser cleanup defects while keeping host-owned metadata/display limits explicit.",
       "workstreams": [
         "CONN-01",
@@ -819,6 +819,27 @@
       "originalScopeId": "SCOPE-040",
       "reconciliationReport": "docs/WORKSPACE-LIVE-INTEGRATION-2026-10-24.md",
       "finalEvidence": "docs/evidence/2026-10-24/workspace-live/final-checkpoint.json"
+    },
+    {
+      "id": "SCOPE-043",
+      "title": "One continuous agent-first full-stack browser acceptance task",
+      "origin": "Owner: build a small app on a spare branch and test the complete experience in the supplied screenshot, October 24, 2026",
+      "reason": "Close the gap between isolated tool checks and an agent-led development, browser, handoff and independently verified outcome.",
+      "workstreams": [
+        "FS-1",
+        "FS-2",
+        "FS-3",
+        "FS-7",
+        "FS-8",
+        "FS-9",
+        "REMOTE-01",
+        "REMOTE-03",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "IMPLEMENTED_FIXTURE_LIVE_ACCEPTANCE_RUNNING_PHYSICAL_PHONE_OPEN",
+      "acceptance": "Run the owned app through connected tools and the actual chat; demonstrate autonomous login/actions, a legitimate human step and same-session continuation, uncertain-effect reconciliation, persistence, independent evidence and cleanup. Desktop and phone outcomes stay separate.",
+      "report": "docs/AGENT-FIRST-ACCEPTANCE-2026-10-24.md"
     }
   ]
 }
