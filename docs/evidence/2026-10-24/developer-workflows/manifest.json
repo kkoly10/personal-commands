@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "acceptance.json",
-      "bytes": 5725,
-      "sha256": "005f15f72dac3d79f58160c1b53d6c1f9a921cf6b4c7107bf347e14837143479"
+      "bytes": 5958,
+      "sha256": "d26ff3b1d79afba1ec60bce00e4662bc20ab38d864c8af0224c1c07a869d4a76"
     },
     {
       "path": "agent-continuation-state.json",
@@ -76,6 +76,11 @@
       "path": "preview.json",
       "bytes": 574,
       "sha256": "a597dfdcd6805a6658f769671f21d62bccf2924cd785959823094ac12dd21bfa"
+    },
+    {
+      "path": "publication.json",
+      "bytes": 921,
+      "sha256": "37f556f7b98ac0c3d3e3925b8608bf795d4c85b98951b3cb82de2d817ef7bff0"
     },
     {
       "path": "sqlite-independent.json",

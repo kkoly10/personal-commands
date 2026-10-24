@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "SCOPE-044",
-  "status": "SOURCE_QUALIFIED_PREVIEW_VERIFIED_NATIVE_ROLLOUT_OPEN",
+  "status": "SOURCE_QUALIFIED_UI_PRODUCTION_VERIFIED_NATIVE_ROLLOUT_OPEN",
   "frozenCandidate": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
   "base": "6f4ced8b9d4150cacb8ec8e4d08310f3f1bca1e1",
   "branch": "fix/developer-browser-workflows-20261024",
@@ -53,7 +53,11 @@
     "existingOwnerWorkerRestarted": false,
     "previewVerified": true,
     "resourceUri": "ui://personal-commands/browser/v10.html",
-    "productionUiVerified": false
+    "productionUiVerified": true,
+    "productionMcpToolsAndResourceVerified": true,
+    "pullRequest": "https://github.com/kkoly10/personal-commands/pull/25",
+    "mergeCommit": "2e91f9e4b85cf9f34d342124dfcf34fa0871da72",
+    "publication": "publication.json"
   },
   "ownerCloudPreserved": {
     "sessionId": "37339a48-4563-4d7f-92e0-460d6d18acb7",

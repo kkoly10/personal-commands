@@ -5544,7 +5544,7 @@
   },
   "developerBrowserWorkflows20261024": {
     "scope": "SCOPE-044",
-    "status": "SOURCE_QUALIFIED_PREVIEW_VERIFIED_NATIVE_ROLLOUT_OPEN",
+    "status": "SOURCE_QUALIFIED_UI_PRODUCTION_VERIFIED_NATIVE_ROLLOUT_OPEN",
     "report": "docs/DEVELOPER-BROWSER-WORKFLOWS-2026-10-24.md",
     "base": "6f4ced8b9d4150cacb8ec8e4d08310f3f1bca1e1",
     "branch": "fix/developer-browser-workflows-20261024",
@@ -5558,6 +5558,8 @@
     "sourceOutputFidelityQualified": true,
     "originalFullstackFixtureSourcePreserved": true,
     "localWindowsMacLinuxTestsPassed": true,
-    "realInternetRelayEmulatedPhonePassed": true
+    "realInternetRelayEmulatedPhonePassed": true,
+    "productionUiVerified": true,
+    "publication": "docs/evidence/2026-10-24/developer-workflows/publication.json"
   }
 }

@@ -155,7 +155,12 @@ is qualified separately by the frozen Windows/Mac/Linux regressions, including
 read-only and closed-shadow fields; it has **not** been installed into the owner
 agents by this task. This does not establish the cause of the historical AF-02 stall.
 
-The exact v10 script is verified on the source-bound Vercel preview. Native
+The v10 panel is merged through [PR 25](https://github.com/kkoly10/personal-commands/pull/25)
+at `2e91f9e` and published to the permanent web app. The production browser MCP
+tool metadata identifies v10, exposes the new native tool schemas, and serves the
+exact tested HTML/JavaScript bytes. [Publication receipt](evidence/2026-10-24/developer-workflows/publication.json)
+records deployment `dpl_ANXQsQQipv8FbR7FiRSfePZr2JKY` and both artifact hashes.
+Publishing server schemas does not update a device. Native
 updates remain open: the two new tools and native output/input repairs require a
 controlled installed-runtime rollout. No owner service or cloud worker was
 restarted; the original cloud owner browser stayed ready at PID 55421. All owned

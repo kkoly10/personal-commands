@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-24T20:52:45.717Z",
+  "origin": "https://personal-commands-connection.vercel.app",
+  "pullRequest": "https://github.com/kkoly10/personal-commands/pull/25",
+  "mergeCommit": "2e91f9e4b85cf9f34d342124dfcf34fa0871da72",
+  "testedApplication": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
+  "deploymentId": "dpl_ANXQsQQipv8FbR7FiRSfePZr2JKY",
+  "production": true,
+  "scriptHttpStatus": 200,
+  "scriptMime": "application/javascript; charset=utf-8",
+  "scriptSha256": "1a9d3f82c3d20eaae0d19386302fff87cd92e6b72e383efbccf1e1cd37ee2880",
+  "resourceUri": "ui://personal-commands/browser/v10.html",
+  "resourceHtmlSha256": "0677a04fa558e34aadd58cab13e21e3838dc8a6b66de36e6325cecddded1a061",
+  "exactTestedScriptAndResource": true,
+  "productionMcpToolsAndResourceVerified": true,
+  "newToolSchemasPresent": true,
+  "nativeInstallationPerformed": false,
+  "viewerOpened": false,
+  "ownerSecretsReturned": false
+}
