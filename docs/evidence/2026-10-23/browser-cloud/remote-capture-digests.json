@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "captures": [
+    {
+      "path": "mac-full-initial.tap",
+      "nativeSourceSha256": "97accf335ffda9cc080e6f1ed778a092fb89b6b7927b6ca9339f3a03b1507dc0",
+      "outputComplete": true
+    },
+    {
+      "path": "mac-full-final.tap",
+      "nativeSourceSha256": "c6bf928df8162ee8e16a75e48f17aebb970a30ffc0ca74c6357cdf9a1ffec002",
+      "outputComplete": true
+    },
+    {
+      "path": "mac-cloud-fc0bcdd.tap",
+      "nativeSourceSha256": "59806ebcf455e447e8a52d87160bf85cdfda6ae7d9a1bb16edeeed1454a5ef50",
+      "outputComplete": true
+    },
+    {
+      "path": "mac-full-69e3227.tap",
+      "sourceCommit": "69e3227",
+      "sourceSha256": "9bd96372d6f154d3953c1cc65738c520b0df9b466fc9c8f2e25744c818924288",
+      "totalCapturedBytes": 93939,
+      "outputComplete": true,
+      "captureTruncated": false
+    },
+    {
+      "path": "mac-cloud-ea21563.tap",
+      "sourceCommit": "ea2156313d0494edcbe9a56738d7d188163a6c42",
+      "sourceSha256": "0dc036658adc3e2a1b4ae50f7e82616d9f04483e250dc775cb7cd7171e3e239d",
+      "totalCapturedBytes": 14854,
+      "outputComplete": true,
+      "captureTruncated": false
+    },
+    {
+      "path": "mac-cloud-b228392.tap",
+      "sourceCommit": "b228392",
+      "sourceSha256": "b77cdd9334902011d4ebd17ff6a2cdf8718db5e92b6401fc4ab8d4e11b486484",
+      "totalCapturedBytes": 14956,
+      "outputComplete": true,
+      "captureTruncated": false
+    }
+  ]
+}

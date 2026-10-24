@@ -763,8 +763,8 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "IMPLEMENTING_B1_ACTUAL_LINUX_AND_VIEWER",
-      "acceptance": "Serial design/re-attack; actual unprivileged sandboxed Linux browser; role/target/deadline/control/backpressure tests; local Mac/Windows verification; exact MCP envelopes; actual provider cleanup; explicit host and recovery gaps.",
+      "status": "B1_DEVELOPMENT_RELAY_AND_INSTALLED_EXECUTORS_QUALIFIED_HOST_GATES_OPEN",
+      "acceptance": "Serial design/re-attack; actual unprivileged sandboxed Linux browser; role/target/deadline/control/backpressure tests; installed Mac/Windows public relay verification; exact MCP envelopes; preserve the owner-approved development VM at the $18 monthly compute cap and clean only test fixtures; explicit host and recovery gaps.",
       "report": "docs/BROWSER-CLOUD-RESUME-2026-10-23.md"
     }
   ]

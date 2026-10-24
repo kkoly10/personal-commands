@@ -2,6 +2,8 @@
 
 Do not rebuild the project, discard WIP, install a prototype or resume an obsolete FaceTime-first task list.
 
+Current browser continuation: [SCOPE-041](docs/BROWSER-CLOUD-RESUME-2026-10-23.md) qualifies real Internet media on the installed Mac/Windows agents and a sandboxed Linux worker, all at native source 5167ad4. DigitalOcean billing is active; the owner explicitly approved keeping development Droplet 612072013 running at its $18/month compute cap, without add-ons. This supersedes older billing/test-only-delete notes below. Preserve the server and its enrollment. `/mcp/browser` is the explicit local/cloud interface and `/browser` is the standalone live panel using the existing workspace session. Actual ChatGPT/Claude/mobile and commercial/full-stack gates remain open; the legacy Windows Edge full-suite failure is retained. Do not infer host discovery refresh from a native runtime update.
+
 1. Read [current roadmap](docs/ROADMAP-REALIGNMENT-2026-10-15.md), [ledger](docs/ROADMAP-STATUS.json), [quality review](docs/FOUNDATIONAL-QUALITY-REVIEW-2026-10-15.md) and [serial review protocol](docs/SERIAL-ADVERSARIAL-REVIEW-PROTOCOL.md).
 2. Inspect Git worktrees/status and the current installed health/policy. The owner WIP and multi-client source are separate; preserve both. Never infer installed behavior from uncommitted source.
 3. Read agent/SECURITY.md and original full-stack benchmark FS-0 through FS-9.

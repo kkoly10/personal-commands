@@ -963,4 +963,3 @@ test at tests/owner-trust.test.mjs:31:1
     operator: 'strictEqual',
     diff: 'simple'
   }
-

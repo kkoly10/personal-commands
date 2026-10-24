@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "at": "2026-10-24T00:55:20.994Z",
+  "at": "2026-10-24T01:10:46.323Z",
   "scope": "SCOPE-041",
-  "phase": "ACTUAL_CLOUD_AND_STAGED_HUB_QUALIFIED_NATIVE_ROLLOUT_PENDING",
+  "phase": "INSTALLED_MAC_WINDOWS_CLOUD_AND_STAGED_HUB_QUALIFIED_HOST_GATES_OPEN",
   "githubHostedCiRequired": false,
   "developmentServer": {
     "provider": "DigitalOcean",
@@ -21,7 +21,8 @@
     "nativeFullSuites": "69e3227",
     "latestApplication": "b228392",
     "nativeAgentUnchangedSinceFullSuites": true,
-    "linuxInstalledWorkerManifestSource": "f550472eb65b7c8ec73f614d46b58dd168ff2c80"
+    "linuxInstalledWorkerManifestSource": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+    "installedMacAndWindows": "5167ad4b0d7b86c489200142226d17abbbe8911c"
   },
   "native": {
     "windows": {
@@ -85,7 +86,6 @@
     "physicalPhone": false
   },
   "remaining": [
-    "installed Mac/Windows outbound media rollout",
     "production promotion",
     "actual ChatGPT/Claude rendering and connection refresh",
     "physical phone/cellular",
@@ -98,8 +98,8 @@
   "files": [
     {
       "path": "browser-entry-red.tap",
-      "bytes": 1130,
-      "sha256": "3f9fa9a49c5c086c7ff358385548941adfa3c9928a199f34445c46489a5ecea8",
+      "bytes": 1100,
+      "sha256": "53efb6f7b8d16ab627431a7eed443a43945decea90ba3251138033078aeb9c47",
       "stats": {
         "tests": 1,
         "pass": 0,
@@ -109,8 +109,8 @@
     },
     {
       "path": "cloud-entry-final.tap",
-      "bytes": 12397,
-      "sha256": "22ddec314742e2077107f5f1157c087911654816476f8f85f845876d79a61985",
+      "bytes": 12264,
+      "sha256": "38a64cbb06a8139e464ce8ced87cd98e186ecf700a7096e53011cc6b656e0120",
       "stats": {
         "tests": 110,
         "pass": 99,
@@ -124,6 +124,11 @@
       "sha256": "f84fb4baa286caa3d1aba1a74a0540b9ca016b0509cef32ad90e52f165fbca4e"
     },
     {
+      "path": "host-qualification-5167ad4.json",
+      "bytes": 1543,
+      "sha256": "a0170ba485a578bee637c83eebe738ad20456e80c937868610ecee72f81c2fb4"
+    },
+    {
       "path": "host-qualification-red.json",
       "bytes": 421,
       "sha256": "436a7a3334008c869c7e3618f2b02ebe646cea649f646e3815e492e254966a1c"
@@ -135,8 +140,8 @@
     },
     {
       "path": "identity-lifecycle-green.tap",
-      "bytes": 377,
-      "sha256": "c8bc8d34deee93eca168fa60bcafbfb2b899c2aa3ae31db304dafd01120ca9b0",
+      "bytes": 367,
+      "sha256": "24c99e0ac4f506728bbf22ee6f64d0981526d845c7f2f6c61ea23f96b46c05f1",
       "stats": {
         "tests": 2,
         "pass": 2,
@@ -151,8 +156,8 @@
     },
     {
       "path": "lifecycle-green.tap",
-      "bytes": 378,
-      "sha256": "9f67879c90119d89e0b2e6ebf54cdb312314bc64aeaf1c01e7ab5a2f605bdb44",
+      "bytes": 368,
+      "sha256": "43f52ce61b7586ae44ad94e4b551328996807946e78ddb2502d8a8471aa1e049",
       "stats": {
         "tests": 2,
         "pass": 2,
@@ -184,13 +189,13 @@
     },
     {
       "path": "linux-cloud-f550472.tap",
-      "bytes": 1033,
-      "sha256": "09fc5805163d86123d4ab9bc1a5150bc81fc28506082e1a2da834839b7035a58"
+      "bytes": 1020,
+      "sha256": "96f36f14137b53452d9ca290287a1e02a3c91dbdcd22a0dde8ccf3a5f242f21a"
     },
     {
       "path": "linux-cloud-fc0bcdd.tap",
-      "bytes": 11906,
-      "sha256": "c00e6940871efcc3f1ba7293bdf88670160e0ead0e5c1492766ccd9934408b4f",
+      "bytes": 11779,
+      "sha256": "bd68ca1b651148055c75f06c81c9b6df3af5ac841067c41f957aa2cacd675880",
       "stats": {
         "tests": 104,
         "pass": 93,
@@ -216,8 +221,8 @@
     },
     {
       "path": "linux-worker-initial.tap",
-      "bytes": 462,
-      "sha256": "4b26e8372935350d93035323563c3f9dae23befada31f3ae9fc987c6a57d51cb",
+      "bytes": 451,
+      "sha256": "8b78d59eefe16697daa695905a6249c7d1c981e66d96ed0972ebdf22f6f1cab2",
       "stats": {
         "tests": 3,
         "pass": 3,
@@ -249,8 +254,8 @@
     },
     {
       "path": "mac-cloud-fc0bcdd.tap",
-      "bytes": 14314,
-      "sha256": "151643c7f2db300f6715b55e01c952b6881e59ae959ad21773ef8cb3f2b535e7",
+      "bytes": 14313,
+      "sha256": "59806ebcf455e447e8a52d87160bf85cdfda6ae7d9a1bb16edeeed1454a5ef50",
       "stats": {
         "tests": 119,
         "pass": 110,
@@ -271,8 +276,8 @@
     },
     {
       "path": "mac-full-final.tap",
-      "bytes": 93574,
-      "sha256": "e80086542804cf11cdb59b627ac931b803da3fb5078cbf2d67e13af60c147766",
+      "bytes": 93573,
+      "sha256": "c6bf928df8162ee8e16a75e48f17aebb970a30ffc0ca74c6357cdf9a1ffec002",
       "stats": {
         "tests": 918,
         "pass": 807,
@@ -282,8 +287,8 @@
     },
     {
       "path": "mac-full-initial.tap",
-      "bytes": 94217,
-      "sha256": "ed9f82ca8b8645c2d07daae382274bd94864fbd43115fff028fd1fedae24a72d",
+      "bytes": 94216,
+      "sha256": "97accf335ffda9cc080e6f1ed778a092fb89b6b7927b6ca9339f3a03b1507dc0",
       "stats": {
         "tests": 918,
         "pass": 806,
@@ -293,8 +298,8 @@
     },
     {
       "path": "media-green.tap",
-      "bytes": 266,
-      "sha256": "0a2b4646a313dc74558d1387f897b2f17bfd9946d61a1629977e2e192fe66df5",
+      "bytes": 257,
+      "sha256": "4c6206d83e950a51690a5e40ba5db9d0cf767611775cf63cfe37ec570ab7d81f",
       "stats": {
         "tests": 1,
         "pass": 1,
@@ -304,14 +309,19 @@
     },
     {
       "path": "media-initial.tap",
-      "bytes": 1666,
-      "sha256": "34a8d4729d9537c34d2dd72d64cc7dc81b82f155ae365e51b261622e301d1895",
+      "bytes": 1641,
+      "sha256": "bbbf79aaa3f42836c9de3de25b6543c5c46ec469b539a504d0518572efc71d90",
       "stats": {
         "tests": 1,
         "pass": 0,
         "fail": 1,
         "skipped": 0
       }
+    },
+    {
+      "path": "native-rollouts.json",
+      "bytes": 7962,
+      "sha256": "e27954e8dd3a0020a5bc9f961a13a57d5ebbf8e81d08dea798af56cefaf7a06f"
     },
     {
       "path": "panel-final.jpg",
@@ -324,9 +334,44 @@
       "sha256": "50b1c6b239088c372cbb9782f7a98316626dad1529912403c6b6e08b249ceca4"
     },
     {
+      "path": "relay-darwin-acceptance.json",
+      "bytes": 773,
+      "sha256": "75fd52cf6697b83f02427c3e0e576eb4e428fbf32df22e8c8ac380a42ca3ccc1"
+    },
+    {
+      "path": "relay-darwin.jpg",
+      "bytes": 65581,
+      "sha256": "df10112b05ae8833c9b5e6ee82239d213a865e13cc43dd87dd2b676e7749503d"
+    },
+    {
+      "path": "relay-linux-acceptance.json",
+      "bytes": 771,
+      "sha256": "85ff0ed569d8d9e519766d0beec640a9c7fcd451670e0550f70709e8616b7493"
+    },
+    {
+      "path": "relay-linux.jpg",
+      "bytes": 28711,
+      "sha256": "a7b873afaf4f055649fbae54b7dd570b20190865ef83cb49124e4595a7789381"
+    },
+    {
+      "path": "relay-win32-acceptance.json",
+      "bytes": 770,
+      "sha256": "ada79125e8426207b3719ebd0f9baeef9a0edbcbae2932b6e8fb8414caaa1ec7"
+    },
+    {
+      "path": "relay-win32.jpg",
+      "bytes": 24543,
+      "sha256": "8b76acee874a31c0e2634f0d6ac20bf4cd53984345f325c41be26ca7f04fa53f"
+    },
+    {
+      "path": "remote-capture-digests.json",
+      "bytes": 1420,
+      "sha256": "3b1e0c3b0662269fe347fcc8390e560f64257a6c9b06320b1c7f19ded0f1ddd1"
+    },
+    {
       "path": "rollout-config-focused.tap",
-      "bytes": 862,
-      "sha256": "20876d3e40b5b4324e8e39e213b9fa6ae9332312cec4108bea9041a287e5698c",
+      "bytes": 848,
+      "sha256": "d71450dc7d547b45ad027dbc816889bbda90c0ad9250f0af3d05890aaaf689e1",
       "stats": {
         "tests": 6,
         "pass": 6,
@@ -335,9 +380,14 @@
       }
     },
     {
+      "path": "staged-deployment.json",
+      "bytes": 1480,
+      "sha256": "a6b5ebe0d870f576bf48c0c3b5c69cc5f676a9ddfa90f139bd024e89d74f2915"
+    },
+    {
       "path": "viewer-identity-red.tap",
-      "bytes": 1084,
-      "sha256": "c3ca85b6f56addb1054ffe10978a28323a685e411612bad571c515f7a2eb6f41",
+      "bytes": 1059,
+      "sha256": "a82b30a7d8fb78fb1fb87c10d183d1d1594517b91b8d979bdb2a64c2d0559837",
       "stats": {
         "tests": 1,
         "pass": 0,
@@ -347,8 +397,8 @@
     },
     {
       "path": "viewer-transition-red.tap",
-      "bytes": 1057,
-      "sha256": "89a113f82b9d5b28839b9d681a068563d7954925fd6053a67d84fc6061777e42",
+      "bytes": 1027,
+      "sha256": "f2036f948a8a218b820bea2d97af9d5c91c4f4a0aa6699ae2834616a8cd69c4c",
       "stats": {
         "tests": 1,
         "pass": 0,
@@ -358,8 +408,8 @@
     },
     {
       "path": "windows-edge-isolated.tap",
-      "bytes": 1089,
-      "sha256": "3a57a587d4cf6071761729be8d6224a09d0a7a12d64b028c6e22f32ad638ae7e",
+      "bytes": 1067,
+      "sha256": "f79cd8e63ca90855a84ef5a70cde8ed270a30ece9abcfa964dc31dd53ba49774",
       "stats": {
         "tests": 2,
         "pass": 1,
@@ -369,8 +419,8 @@
     },
     {
       "path": "windows-full-69e3227.tap",
-      "bytes": 92863,
-      "sha256": "8cb1fa0c5afa9dbdc977d26a041664ff3db0813f81f5c0f86b783bc8b374e377",
+      "bytes": 91919,
+      "sha256": "5c79384ebaabafd49ca96744165b3d1d87c56633a321b5baf625c851b5ee1977",
       "stats": {
         "tests": 912,
         "pass": 756,
@@ -380,14 +430,31 @@
     },
     {
       "path": "windows-full-f550472.tap",
-      "bytes": 92486,
-      "sha256": "5ec557fa045d9bcfd259d97af370f1ef4c602cd8294dc9401c8a3ade6b42ad59",
+      "bytes": 91545,
+      "sha256": "fb0233561017b523b02b83ace48eecb5b103e7d691f7570e718d3b765d865ebb",
       "stats": {
         "tests": 909,
         "pass": 753,
         "fail": 1,
         "skipped": 155
       }
+    },
+    {
+      "path": "windows-native-preservation.json",
+      "bytes": 364,
+      "sha256": "0ba49959417f481152d0ead496788de80b61f4d611a5bddd9913cc763de3851a"
+    },
+    {
+      "path": "windows-update-status.json",
+      "bytes": 348,
+      "sha256": "ec60bb475c4baad1093610b5b2069a0a077f67d4478b9761e56d767f5a48a498"
     }
-  ]
+  ],
+  "evidenceEncoding": "UTF-8 text normalized to LF for portable committed hashes; original native capture digests are retained separately.",
+  "installedPublicRelayQualified": [
+    "darwin",
+    "win32",
+    "linux"
+  ],
+  "productionPromotion": "pending_source_merge"
 }

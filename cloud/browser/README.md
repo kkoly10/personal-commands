@@ -1,6 +1,6 @@
 # Browser development worker and interactive transport
 
-The [B1 continuation report](../../docs/BROWSER-CLOUD-RESUME-2026-10-23.md) records actual DigitalOcean, Windows/Mac and standard MCP Apps acceptance. Billing is activated. This is development qualification; actual ChatGPT/Claude, installed local-to-public-relay, mobile, distributed recovery and commercial gates remain open. A source merge does not install or configure either personal computer.
+The [B1 continuation report](../../docs/BROWSER-CLOUD-RESUME-2026-10-23.md) records actual DigitalOcean, installed Windows/Mac outbound media and standard MCP Apps acceptance. Both computers and the cloud worker run source 5167ad4; source merges alone do not install desktop agents. This is development qualification; actual ChatGPT/Claude, mobile, distributed recovery and commercial gates remain open.
 
 ## What connects
 
@@ -36,7 +36,7 @@ For an installed personal computer, the operator can persist the public endpoint
 
 ## Remaining gates and limits
 
-Actual ChatGPT/Claude discovery/rendering, physical phone/cellular, installed local relay rollout, both-laptops-offline acceptance, durable cloud profiles and fenced migration remain open. Original full-stack FS0-FS9 and whole-desktop gates are distinct. Browser-only cloud execution does not add host development tools.
+Actual ChatGPT/Claude discovery/rendering, physical phone/cellular, both-laptops-offline acceptance, durable cloud profiles and fenced migration remain open. Original full-stack FS0-FS9 and whole-desktop gates are distinct. Browser-only cloud execution does not add host development tools.
 
 The first media profile has 1.5 MB message bounds, latest-frame/backpressure handling, one active viewer per session and ten-minute tickets with explicit renewal. Complex full-resolution imagery, sustained latency/loss, reconnection soak and commercial concurrency/egress capacity remain unqualified. Stalled views disable input; a cached picture never proves live control. No audio/WebRTC claim follows from WSS.
 

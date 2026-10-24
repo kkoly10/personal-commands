@@ -3,7 +3,11 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
-const root='/opt/personal-commands-browser',manifest=JSON.parse(await fs.readFile(root+'/BROWSER-WORKER.json','utf8'));
+const root=process.argv[2]??'/opt/personal-commands-browser';
+if(!/^\/opt\/personal-commands-browser(?:-[a-f0-9]{7,40})?$/.test(root))throw Error('Worker release path changed');
+const workingDirectory=execFileSync('systemctl',['show','pc-browser-worker.service','--property=WorkingDirectory','--value'],{encoding:'utf8'}).trim(),workerPid=Number(execFileSync('systemctl',['show','pc-browser-worker.service','--property=MainPID','--value'],{encoding:'utf8'}).trim());
+if(workingDirectory!==root+'/agent'||!Number.isSafeInteger(workerPid)||workerPid<1||await fs.realpath('/proc/'+workerPid+'/cwd')!==workingDirectory)throw Error('Running service source does not match the manifest root');
+const manifest=JSON.parse(await fs.readFile(root+'/BROWSER-WORKER.json','utf8'));
 for(const row of manifest.files){const target=path.resolve(root,row.path);if(!target.startsWith(root+'/agent/'))throw Error('Manifest path changed');if(createHash('sha256').update(await fs.readFile(target)).digest('hex')!==row.sha256)throw Error('Worker source changed');}
 const processes=[];
 for(const pid of await fs.readdir('/proc')){if(!/^\d+$/.test(pid))continue;try{const args=(await fs.readFile('/proc/'+pid+'/cmdline','utf8')).split('\0'),status=await fs.readFile('/proc/'+pid+'/status','utf8');processes.push({pid:Number(pid),parent:Number(status.match(/^PPid:\s+(\d+)/m)?.[1]),args,status});}catch{}}
@@ -22,5 +26,5 @@ const chrome=processes.filter(p=>owned.has(p.pid)).map(({pid,status})=>({pid,rol
 const testAs=(user,args)=>{try{execFileSync('runuser',['-u',user,'--','test',...args],{stdio:'pipe'});return true;}catch{return false;}};
 const isolation={browserCannotReadRelaySecret:testAs('pc-browser',['!','-r','/var/lib/personal-commands-relay/config.json']),relayCannotReadDeviceCredential:testAs('pc-relay',['!','-r','/var/lib/personal-commands-browser/device/connection.json']),browserCannotWriteServiceCode:testAs('pc-browser',['!','-w',root+'/agent/src'])};
 const qualified=identityVerified&&!sandboxDisabled&&chrome.some(p=>p.role==='renderer')&&!chrome.some(p=>p.uid===0)&&!chrome.some(p=>p.role==='renderer'&&(p.seccomp!==2||p.noNewPrivileges!==1))&&Object.values(isolation).every(Boolean);
-console.log(JSON.stringify({at:new Date().toISOString(),qualified,workerSourceCommit:manifest.sourceCommit,manifestFilesVerified:manifest.files.length,identityVerified,sandboxDisabled,roleSource:'OWNED_CDP_PROCESS_INFO_WITH_PROFILE_AND_PID_CHECK',chrome,isolation,commercialTenantIsolationQualified:false}));
+console.log(JSON.stringify({at:new Date().toISOString(),qualified,workerPid,workerSourceCommit:manifest.sourceCommit,manifestFilesVerified:manifest.files.length,runningSourceVerified:true,identityVerified,sandboxDisabled,roleSource:'OWNED_CDP_PROCESS_INFO_WITH_PROFILE_AND_PID_CHECK',chrome,isolation,commercialTenantIsolationQualified:false}));
 if(!qualified)process.exitCode=1;

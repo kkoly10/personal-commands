@@ -5306,10 +5306,17 @@
   },
   "browserCloudResume20261023": {
     "scope": "SCOPE-041",
-    "status": "IMPLEMENTING_B1_ACTUAL_LINUX_AND_VIEWER",
+    "status": "B1_DEVELOPMENT_RELAY_AND_INSTALLED_EXECUTORS_QUALIFIED_HOST_GATES_OPEN",
     "report": "docs/BROWSER-CLOUD-RESUME-2026-10-23.md",
     "githubHostedCiRequired": false,
     "automaticCrossDeviceRecoveryQualified": false,
-    "actualChatHostQualified": false
+    "actualChatHostQualified": false,
+    "installedExecutorSource": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+    "macWindowsAndCloudPublicRelayQualified": true,
+    "nativeWindowsFullSuiteGreen": false,
+    "developmentServerId": 612072013,
+    "ownerApprovedKeepRunning": true,
+    "developmentMonthlyComputeCapUsd": 18,
+    "localEvidence": "docs/evidence/2026-10-23/browser-cloud/qualification.json"
   }
 }

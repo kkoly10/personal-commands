@@ -1,0 +1,251 @@
+{
+  "at": "2026-10-24T01:08:09.464Z",
+  "installedSource": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+  "devices": [
+    {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "ok": true,
+      "mode": "full",
+      "configuredMode": "developer",
+      "policyProfile": "personal_trusted_owner",
+      "authorizationBasis": "local_user_consent",
+      "ownerTrustActive": true,
+      "killSwitch": {
+        "active": false,
+        "reason": "MARKER_ABSENT",
+        "safetyHoldActive": false,
+        "ownerEmergencyStopActive": false
+      },
+      "controlLimits": {
+        "keyboard": {
+          "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+        },
+        "mouseFallback": {
+          "enabled": false,
+          "reasonCode": "COORDINATE_CLICK_DISABLED"
+        },
+        "screenCapture": {
+          "enabled": true,
+          "osPermission": "NOT_PROBED_BY_HEALTH",
+          "maximumInlineBytes": 2097152
+        },
+        "systemDialogs": {
+          "cancelTool": "ui.cancel_system_dialog",
+          "osPermission": "CHECK_WITH_DISCOVERY_TOOL",
+          "discoveryTool": "ui.system_dialogs",
+          "authentication": "HUMAN_REQUIRED",
+          "allSystemScreensSupported": false
+        }
+      },
+      "release": {
+        "createdAt": "2026-10-24T00:56:26.055Z",
+        "treeDigest": "8b5286ab470703a0b93f3f90a0c67a8959cf00e9b00217c3372d820c35d86385",
+        "sourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c"
+      },
+      "runtimeProvenance": {
+        "state": "unrecorded",
+        "nativeVerified": false,
+        "sourceVerified": false,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      }
+    },
+    {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "ok": true,
+      "mode": "full",
+      "configuredMode": "full",
+      "policyProfile": "developer",
+      "authorizationBasis": "owner_selected_windows_install",
+      "ownerTrustActive": false,
+      "killSwitch": {
+        "active": false,
+        "reason": "MARKER_ABSENT",
+        "safetyHoldActive": false,
+        "ownerEmergencyStopActive": false
+      },
+      "controlLimits": {
+        "keyboard": {
+          "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+        },
+        "mouseFallback": {
+          "enabled": true,
+          "reasonCode": "ENABLED"
+        },
+        "screenCapture": {
+          "enabled": true,
+          "osPermission": "NOT_PROBED_BY_HEALTH",
+          "maximumInlineBytes": 2097152
+        },
+        "systemDialogs": {
+          "cancelTool": null,
+          "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+          "discoveryTool": null,
+          "authentication": "HUMAN_REQUIRED",
+          "allSystemScreensSupported": false
+        }
+      },
+      "release": null,
+      "runtimeProvenance": {
+        "state": "verified",
+        "createdAt": "2026-10-24T00:55:58.725Z",
+        "composition": "source-overlay-with-preserved-native",
+        "sourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+        "integrityBasis": "local_install_record",
+        "nativeVerified": true,
+        "sourceVerified": true,
+        "nativeFileCount": 23,
+        "sourceFileCount": 255,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      }
+    },
+    {
+      "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "ok": true,
+      "mode": "full",
+      "configuredMode": "full",
+      "policyProfile": "developer",
+      "authorizationBasis": "restricted",
+      "ownerTrustActive": false,
+      "controlLimits": {
+        "keyboard": {
+          "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+        },
+        "mouseFallback": {
+          "enabled": false,
+          "reasonCode": "UI_AUTOMATION_DISABLED"
+        },
+        "screenCapture": {
+          "enabled": true,
+          "osPermission": "NOT_PROBED_BY_HEALTH",
+          "maximumInlineBytes": 2097152
+        },
+        "systemDialogs": {
+          "cancelTool": "ui.cancel_system_dialog",
+          "osPermission": "CHECK_WITH_DISCOVERY_TOOL",
+          "discoveryTool": "ui.system_dialogs",
+          "authentication": "HUMAN_REQUIRED",
+          "allSystemScreensSupported": false
+        }
+      },
+      "release": null,
+      "runtimeProvenance": {
+        "state": "unrecorded",
+        "nativeVerified": false,
+        "sourceVerified": false,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      },
+      "role": "browser-only-worker",
+      "readiness": {
+        "at": "2026-10-24T00:58:27.912Z",
+        "node": "v24.15.0",
+        "chromium": "Chrome/156.0.8078.47",
+        "platform": "linux",
+        "frameRecorded": false,
+        "semanticInput": true,
+        "viewportCapture": true,
+        "cloudMediaQualified": false
+      },
+      "cloudMediaQualified": false,
+      "cloudRecoveryQualified": false
+    }
+  ],
+  "macStaging": {
+    "ok": true,
+    "phase": "staged",
+    "releaseRoot": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/5167ad4b0d7b86c489200142226d17abbbe8911c",
+    "sourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+    "treeDigest": "8b5286ab470703a0b93f3f90a0c67a8959cf00e9b00217c3372d820c35d86385",
+    "createdAt": "2026-10-24T00:56:26.055Z",
+    "fileCount": 1890,
+    "serviceChanged": false,
+    "ownerEnabled": false
+  },
+  "macPreflight": {
+    "schemaVersion": 1,
+    "at": "2026-10-24T00:56:34.961Z",
+    "ok": true,
+    "sourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+    "checks": {
+      "releaseIntegrity": true,
+      "existingJournalCompatible": true,
+      "isolatedRuntimeHealthy": true,
+      "disposableFilesystem": true,
+      "nodeExecution": true,
+      "unenrolledShellDenied": true,
+      "localControlBuilt": true,
+      "restrictedByDefault": true
+    },
+    "localControlStatus": {
+      "enabled": false,
+      "mode": "restricted",
+      "reasonCode": "LOCAL_CONTROL_NOT_SELECTED"
+    },
+    "liveServiceChanged": false,
+    "realCloudOperations": 0
+  },
+  "macRollout": {
+    "sourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+    "at": "2026-10-24T00:56:50.740Z",
+    "phase": "verified",
+    "result": {
+      "ok": true,
+      "mode": "full",
+      "sourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+      "ownerTrustActive": true,
+      "cloudConnection": {
+        "configured": true,
+        "verified": true,
+        "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+      },
+      "desktopShortcut": "updated",
+      "legacyShortcut": "already_absent"
+    },
+    "history": [
+      {
+        "at": "2026-10-24T00:56:47.692Z",
+        "phase": "applying"
+      },
+      {
+        "at": "2026-10-24T00:56:50.740Z",
+        "phase": "verified",
+        "result": {
+          "ok": true,
+          "mode": "full",
+          "sourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+          "ownerTrustActive": true,
+          "cloudConnection": {
+            "configured": true,
+            "verified": true,
+            "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+          },
+          "desktopShortcut": "updated",
+          "legacyShortcut": "already_absent"
+        }
+      }
+    ]
+  },
+  "macPreservation": {
+    "composition": {
+      "sourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+      "baseInstalledSource": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
+      "accessibilityPreserved": true,
+      "configurationPreserved": true,
+      "permissionsChanged": false
+    },
+    "native": [
+      {
+        "name": "komlan-ax",
+        "preserved": true,
+        "sha256": "c467cd7f7ca5c0fd730f9a17866253316daa6bed4af4381d2cb80ef1177b399d"
+      },
+      {
+        "name": "pc-document-ocr",
+        "preserved": true,
+        "sha256": "61be5a262359a6347519680223751e626c612e490e9684dd303cc390fdb5b71f"
+      }
+    ]
+  }
+}
