@@ -67,6 +67,9 @@ task, not inferred from a longer tool list.
   expressions retain conservative filtering. Every text read has a returned-text
   SHA-256, encoding and explicit transformation metadata. This survives runtime,
   device worker and MCP presentation; original-file hashes keep their own meaning.
+  The complete Release Board server that failed SCOPE-043 now survives repeated
+  runtime/transport filtering unchanged. The scanner distinguishes reference/call
+  syntax and empty cookie-header construction from embedded credential values.
 
 **Exact source transfer still uses Git or a verified file transport.** Complex
 source may legitimately be transformed; `outputTransformed: true` means it must

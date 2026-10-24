@@ -31,13 +31,29 @@ const digest=text=>createHash('sha256').update(text,'utf8').digest('hex');
 // when its RHS is provably reference syntax. All recognized token patterns and
 // comments still pass through the normal filter. Incomplete/other languages
 // use the conservative filter and explicitly report any transformation.
-function reference(node){
+function cookieSyntax(value){
+ if(value===''||value==='/')return true;
+ const [first,...attributes]=value.split(';');
+ return (first.trim()===''||/^[\w-]+=$/.test(first.trim()))&&attributes.every(part=>/^(?:HttpOnly|Secure|SameSite=(?:Lax|Strict|None)|Path=\/?|Max-Age=\d+)$/i.test(part.trim()));
+}
+function reference(node,cookie=false){
  if(!node)return false;
  if(node.type==='Identifier')return true;
- if(node.type==='ChainExpression')return reference(node.expression);
- if(node.type==='MemberExpression')return reference(node.object)&&(!node.computed||node.property.type==='Literal'&&typeof node.property.value==='string');
- if(node.type==='LogicalExpression')return reference(node.left)&&(reference(node.right)||node.right.type==='Literal'&&['',null].includes(node.right.value));
- if(node.type==='ArrowFunctionExpression')return reference(node.body);
+ if(node.type==='Literal')return node.value===null||node.value===''||['number','boolean'].includes(typeof node.value)||cookie&&typeof node.value==='string'&&cookieSyntax(node.value);
+ if(node.type==='ChainExpression')return reference(node.expression,cookie);
+ if(node.type==='MemberExpression')return reference(node.object,cookie)&&(!node.computed||node.property.type==='Literal'&&typeof node.property.value==='string');
+ if(node.type==='LogicalExpression')return reference(node.left,cookie)&&reference(node.right,cookie);
+ if(node.type==='ArrowFunctionExpression')return reference(node.body,cookie);
+ if(node.type==='CallExpression'){
+  if(!reference(node.callee,cookie))return false;
+  const method=node.callee.type==='MemberExpression'&&!node.callee.computed?node.callee.property.name:null;
+  return node.arguments.every(arg=>reference(arg,cookie)||arg.type==='Literal'&&typeof arg.value==='string'&&(['split','join'].includes(method)&&/^[;,:/.\s-]{0,4}$/.test(arg.value)||method==='startsWith'&&/^[\w-]+=$/.test(arg.value)));
+ }
+ if(cookie&&node.type==='BinaryExpression'&&node.operator==='+')return reference(node.left,true)&&reference(node.right,true);
+ if(cookie&&node.type==='ConditionalExpression'){
+  const test=node.test,condition=test.type==='BinaryExpression'&&['===','==','!==','!='].includes(test.operator)&&reference(test.left)&&test.right.type==='Literal'&&['http','https'].includes(test.right.value);
+  return condition&&reference(node.consequent,true)&&reference(node.alternate,true);
+ }
  return false;
 }
 function sourceText(text,path){
@@ -52,7 +68,7 @@ function sourceText(text,path){
   else if(n.type==='AssignmentExpression'){key=n.left.type==='MemberExpression'?n.left.property:n.left;value=n.right;}
   const name=key?.type==='Identifier'?key.name:key?.type==='Literal'?key.value:null;
   if(typeof name==='string'&&secretKey.test(name)){
-   if(reference(value)){
+   if(reference(value,/^(?:cookie|set[_-]?cookie)$/i.test(name))){
     const marker=prefix+restore.size+'END';restore.set(marker,text.slice(key.start,key.end));patches.push({start:key.start,end:key.end,text:marker});
    }else if(value){
     const literals=[value];while(literals.length){const v=literals.pop();if(v.type==='Literal'&&typeof v.value==='string'&&v.value){patches.push({start:v.start,end:v.end,text:'"[REDACTED]"'});continue;}for(const x of Object.values(v))if(Array.isArray(x))literals.push(...x.filter(x=>x?.type));else if(x?.type)literals.push(x);}

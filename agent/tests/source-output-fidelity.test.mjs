@@ -14,6 +14,9 @@ test('source references survive output redaction byte for byte with a returned-c
  const content="const token=(req.headers.cookie??''); const form={password:DEMO_PASSWORD,cookie:()=>cookie,authorization:process.env.AUTH};";
  const r=read(content);assert.equal(r.content,content);assert.equal(r.returnedTextSha256,sha(content));assert.equal(r.outputTransformed,false);
 });
+test('the original full-stack fixture source crosses every output boundary without corruption',async()=>{
+ const content=await fs.readFile(new URL('../acceptance/release-board/server.mjs',import.meta.url),'utf8');let r=read(content,'server.mjs');for(let i=0;i<3;i++)r=publicTransportOutput('filesystem.read',r);assert.equal(r.content,content);assert.equal(r.returnedTextSha256,sha(content));assert.equal(r.outputTransformed,false);
+});
 test('a source extension never exempts literal credentials, comments, headers or recognized formats',()=>{
  const secrets=['canary-password-12345','sk_live_SYNTHETIC_CANARY_123456789','session=canary-cookie-12345'];
  const content=`const a={password:'${secrets[0]}',cookie:'${secrets[2]}'};\n// ${secrets[1]}\nconst token='canary-token-12345';`;
@@ -39,7 +42,7 @@ test('repeated transport filtering preserves source, returned hashes and prior r
  assert.deepEqual(publicTransportOutput('ui.snapshot',{elements:[{secureInput:true}]}),{elements:[{secureInput:true}]});
 });
 test('source aliases, computed keys, concatenated literals and nonempty fallbacks remain masked',()=>{
- for(const content of ["const form={['password']:'canary-value-12345'};","const form={password:'canary-value-12345'+suffix};","const token=env.TOKEN||'canary-value-12345';","// Cookie: canary-value-12345\nconst form={password:DEMO_PASSWORD};"]){
+ for(const content of ["const form={['password']:'canary-value-12345'};","const form={password:'canary-value-12345'+suffix};","const token=env.TOKEN||'canary-value-12345';","const cookie='session=canary-value-12345'+suffix;","const token=String('canary-value-12345');","// Cookie: canary-value-12345\nconst form={password:DEMO_PASSWORD};"]){
   const r=read(content);assert(!r.content.includes('canary-value-12345'));assert.equal(r.outputTransformed,true);
  }
 });
