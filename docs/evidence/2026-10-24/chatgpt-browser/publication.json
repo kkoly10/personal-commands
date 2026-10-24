@@ -1,0 +1,109 @@
+{
+  "verifiedAt": "2026-10-24T02:26:17.525Z",
+  "pullRequest": "https://github.com/kkoly10/personal-commands/pull/14",
+  "mergeCommit": "695c573399e435bea3d56b5ce8032395d686758b",
+  "mergedAt": "2026-10-24T02:25:36Z",
+  "testedApplicationCommit": "3d6e153e77b03eb4f5ff74e1ce87954d16bef55a",
+  "applicationDiffFromTestedCandidate": "empty for cloud/connection/src, browser-ui, public/browser and agent",
+  "deployment": {
+    "id": "dpl_Hapgmt2ADzgSD8hwoZuFCk4gQDti",
+    "source": "git",
+    "state": "READY",
+    "url": "https://personal-commands-connection-pvswuuoty-komlan-kouhikos-projects.vercel.app",
+    "productionAliases": [
+      "personal-commands-connection.vercel.app",
+      "personal-commands-connection-komlan-kouhikos-projects.vercel.app",
+      "personal-commands-connection-git-main-komlan-kouhikos-projects.vercel.app"
+    ],
+    "projectId": "prj_gHQGcOPRiz9dcxW76TVRDvOJiDdI",
+    "gitCommit": "695c573399e435bea3d56b5ce8032395d686758b",
+    "gitBranch": "main"
+  },
+  "postMergeLiveCheck": {
+    "at": "2026-10-24T02:26:17.525Z",
+    "origin": "https://personal-commands-connection.vercel.app",
+    "ready": true,
+    "browserMcp": true,
+    "legacyAndHubDiscoveryPreserved": true,
+    "resourceMime": "text/html;profile=mcp-app",
+    "resourceSha256": "7899dec8c2b8bb9fa4e09f9b95e145ce4ead4adc3a36e8e777b441c21537d166",
+    "hiddenViewerMetadata": true,
+    "standaloneCsp": true,
+    "existingWebSession": true,
+    "cloudExecutorReady": true,
+    "executors": [
+      {
+        "execution": "local",
+        "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+        "label": "Komlan’s Windows PC",
+        "platform": "win32",
+        "status": "online",
+        "mediaAvailable": true,
+        "automaticFailover": false
+      },
+      {
+        "execution": "local",
+        "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+        "label": "Komlan’s Mac",
+        "platform": "darwin",
+        "status": "online",
+        "mediaAvailable": true,
+        "automaticFailover": false
+      },
+      {
+        "execution": "cloud",
+        "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+        "label": "Browser cloud development · NYC1",
+        "platform": "linux",
+        "status": "online",
+        "mediaAvailable": true,
+        "automaticFailover": false
+      }
+    ],
+    "liveWssWithDocumentedChatGPTOrigin": {
+      "firstFrameMs": 576,
+      "width": 1280,
+      "height": 800,
+      "sessionId": "1fa63609-64a8-4a56-859a-5c589ace7bc5"
+    },
+    "realChatHost": false,
+    "physicalMobile": false
+  },
+  "ownerHandoff": {
+    "chat": "https://chatgpt.com/c/6adc17ab-59e4-83ea-9d8f-a7b2365b61b4",
+    "title": "Show workspace controls",
+    "sessionId": "1fa63609-64a8-4a56-859a-5c589ace7bc5",
+    "profileId": "owner-workspace-20261024",
+    "execution": "cloud",
+    "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+    "url": "https://personal-commands-connection.vercel.app/",
+    "state": "live",
+    "controller": "agent",
+    "takeControlEnabled": true,
+    "originalDevelopmentCspPreferenceRestored": true,
+    "privateUneditedScreenshotOnMac": "~/Documents/PC-Browser-Cloud-20261023/chatgpt-owner-workspace-final.png"
+  },
+  "relay": {
+    "sourceCommit": "ede29f76c1ebd1042ae28e42bf6e0500be97a447",
+    "sourceSha256": "fee16baf7ff3e2ea15b440afdc122a996cc54284310e73af4d44a62f55e02834",
+    "workingDirectory": "/opt/personal-commands-relay-ede29f7",
+    "mainPid": 24185,
+    "active": true
+  },
+  "nativeComposition": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+  "trialCleanup": "See acceptance.json; three sessions/PIDs closed, form service stopped.",
+  "developmentServer": {
+    "id": 612072013,
+    "keptByOwnerApproval": true,
+    "monthlyComputeCapUsd": 18,
+    "workerRelayAndCaddyActive": true
+  },
+  "privateValueScan": {
+    "trackedFiles": 1386,
+    "privateValuesChecked": 7,
+    "passed": true,
+    "valuesPrinted": false
+  },
+  "githubCiUsed": false,
+  "laterPublicationCommits": "Evidence/documentation only; application bytes remain the verified candidate. No physical mobile, Claude, distributed recovery, commercial capacity/soak or broad native/full-stack claim follows."
+}

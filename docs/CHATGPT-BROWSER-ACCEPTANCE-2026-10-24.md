@@ -50,7 +50,9 @@ The same panel's device selector opened Windows session 23f53faa-d331-4559-bbd5-
 
 The three trial sessions were closed and their original PIDs independently confirmed absent. The loopback form service was stopped. The original ChatGPT custom-app development preference was restored and its CSP-off badge observed; the enforced-CSP trial remains separately recorded. The development VM, enrollment, worker, relay and Caddy stay active under the earlier approved $18/month compute cap. A new clean cloud session, profile owner-workspace-20261024, is left open on the owned public homepage for the owner, with a working panel in the second chat.
 
-See [sanitized acceptance evidence](evidence/2026-10-24/chatgpt-browser/acceptance.json). Native screenshots stay in the owner's Mac test folder; full desktop images were not published to the repository. Git publication and final deployed-source reconciliation are recorded in the accompanying publication evidence.
+See [sanitized acceptance evidence](evidence/2026-10-24/chatgpt-browser/acceptance.json). Native screenshots stay in the owner's Mac test folder; full desktop images were not published to the repository. [PR #14](https://github.com/kkoly10/personal-commands/pull/14) merged as 695c573399e435bea3d56b5ce8032395d686758b. Vercel deployment dpl_Hapgmt2ADzgSD8hwoZuFCk4gQDti reports that exact Git commit and serves the permanent origin; post-merge checks pass the same UI bytes and a live owner-session WSS frame. See [publication evidence](evidence/2026-10-24/chatgpt-browser/publication.json).
+
+The clean owner workspace is shown in its own [ChatGPT conversation](https://chatgpt.com/c/6adc17ab-59e4-83ea-9d8f-a7b2365b61b4), with Take control enabled and agent ownership retained. The two earlier chats preserve the actual acceptance trials.
 
 ## Limits retained
 
