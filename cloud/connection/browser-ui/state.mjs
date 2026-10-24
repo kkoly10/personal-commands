@@ -1,6 +1,28 @@
 export function acceptBrowserStatus(current,next){return !current||next.leaseEpoch>=current.leaseEpoch?next:current;}
 export function liveBrowserView({socketOpen,session,frame,lastFrameAt},now=Date.now()){return !!(socketOpen&&session?.state==='ready'&&frame&&Number.isFinite(lastFrameAt)&&lastFrameAt<=now&&now-lastFrameAt<5000);}
 export function browserReplyMatches({requestGeneration,currentGeneration,selectedExecutor,metadata}){return !!(metadata&&requestGeneration===currentGeneration&&selectedExecutor===metadata.execution+':'+metadata.deviceId);}
+// Host updates are partial. A height must replace an earlier maxHeight (and
+// vice versa), while an inset-only update must retain the other edges.
+export function mergeBrowserHostContext(current={},patch={}){
+ const next={...current,...patch};
+ const modeChanged=['inline','fullscreen','pip'].includes(patch.displayMode)&&patch.displayMode!==current.displayMode;
+ if(modeChanged){if(!patch.containerDimensions)delete next.containerDimensions;if(!patch.safeAreaInsets)delete next.safeAreaInsets;}
+ if(patch.safeAreaInsets)next.safeAreaInsets={...(modeChanged?{}:current.safeAreaInsets),...patch.safeAreaInsets};
+ if(patch.containerDimensions){const value={...(modeChanged?{}:current.containerDimensions),...patch.containerDimensions};for(const [fixed,max]of [['height','maxHeight'],['width','maxWidth']]){if(fixed in patch.containerDimensions)delete value[max];else if(max in patch.containerDimensions)delete value[fixed];}next.containerDimensions=value;}
+ return next;
+}
+export function browserPanelGeometry(context,{width=1024,height=768,embedded=false,expanded=false,visualHeight}={}){
+ const valid=value=>Number.isFinite(value)&&value>=0&&value<=16384;
+ height=valid(height)&&height>0?height:768;
+ const sizes=[height],dimensions=context.containerDimensions??{};
+ for(const value of [dimensions.height,dimensions.maxHeight])if(valid(value)&&value>0)sizes.push(value);
+ // An iframe's VisualViewport does not describe the host keyboard/composer.
+ if(!embedded&&valid(visualHeight)&&visualHeight>0)sizes.push(visualHeight);
+ const mobile=context.platform==='mobile'||width<=640,protectedHost=embedded&&expanded;
+ const fallback=protectedHost?{top:mobile?56:0,right:0,bottom:mobile?104:84,left:0}:{top:0,right:0,bottom:0,left:0};
+ const insets=Object.fromEntries(Object.entries(fallback).map(([edge,value])=>[edge,protectedHost&&valid(context.safeAreaInsets?.[edge])?context.safeAreaInsets[edge]:value]));
+ return {height:Math.min(...sizes),...insets};
+}
 // ChatGPT compatibility hosts may wrap the full MCP result in their canonical
 // widget metadata. Never recover connection authority from model-visible text.
 export function browserViewerEnvelope(value){
