@@ -5306,6 +5306,9 @@
   },
   "browserCloudResume20261023": {
     "scope": "SCOPE-041",
+    "phoneRepairReport": "docs/BROWSER-PHONE-REPAIR-2026-10-24.md",
+    "phoneRepairEvidence": "docs/evidence/2026-10-24/browser-phone/acceptance.json",
+    "phoneRepairStatus": "DEPLOYED_CHATGPT_AND_WEBKIT_EMULATION_VERIFIED_PHYSICAL_IPHONE_OPEN",
     "chatgptAcceptanceReport": "docs/CHATGPT-BROWSER-ACCEPTANCE-2026-10-24.md",
     "status": "B1_CHATGPT_LOCAL_CLOUD_INTERACTION_VERIFIED_REMAINING_GATES_OPEN",
     "report": "docs/BROWSER-CLOUD-RESUME-2026-10-23.md",

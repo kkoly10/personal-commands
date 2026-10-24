@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {acceptBrowserStatus,liveBrowserView,browserReplyMatches,browserKeyInput} from '../browser-ui/state.mjs';
+import {acceptBrowserStatus,liveBrowserView,browserReplyMatches,browserKeyInput,browserAddress} from '../browser-ui/state.mjs';
+test('address bar accepts bare hosts, paths, ports, loopback, IPv6 and Unicode domains consistently',()=>{
+ for(const [value,expected]of [[' google.com ','https://google.com/'],['example.com/path?q=hello#result','https://example.com/path?q=hello#result'],['example.com:8443/path','https://example.com:8443/path'],['localhost:4319/','http://localhost:4319/'],['127.0.0.1:9681','http://127.0.0.1:9681/'],['[::1]:9681/','http://[::1]:9681/'],['http://example.com','http://example.com/'],['//example.com','https://example.com/'],['https://例え.jp/','https://xn--r8jz45g.jp/']])assert.equal(browserAddress(value),expected);
+ for(const value of ['', '   ','google com','https://','https://user:password@example.com','javascript:alert(1)','data:text/html,hello','file:///tmp/test','ftp://example.com','https://example.com\\@other.invalid','https://example.com\n/next'])assert.throws(()=>browserAddress(value),Error,value);
+});
 test('late frame status cannot roll human takeover or handback back to an older lease',()=>{
  const human={state:'ready',controller:'human',leaseEpoch:7},old={state:'ready',controller:'agent',leaseEpoch:6};assert.equal(acceptBrowserStatus(human,old),human);const handed={...old,leaseEpoch:8};assert.equal(acceptBrowserStatus(human,handed),handed);
 });
