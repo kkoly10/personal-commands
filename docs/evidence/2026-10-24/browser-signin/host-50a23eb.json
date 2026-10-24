@@ -23,6 +23,7 @@
   "leaseEpochAfterHandback": 3,
   "postSubmitProofRequest": "3e0a486e-d79f-45e7-851e-dc2620aea446",
   "postResumeProofRequest": "c01bab88-b866-497d-b159-f563214e0b32",
+  "finalNativeStatusRequest": "e8ecf049-fccd-4d2b-8ed4-8eb0351bcc90",
   "manualAgentContinuationPromptSentByOperator": false,
   "loginReplayed": false,
   "credentialOrCookieExportRequired": false,

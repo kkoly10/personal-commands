@@ -1,0 +1,91 @@
+{
+  "at": "2026-10-24T05:35:03Z",
+  "scope": "SCOPE-041",
+  "baseline": "714b92a75d5c4c31e1ecce4290375d4d850a7ffc",
+  "applicationSource": "41002065c4da018b329eafd69fd60299ed324137",
+  "finalJavaScriptSource": "43f85a60719aad66e86136e443196b6da654d9b2",
+  "finalApplicationDelta": "CSS and generated CSS/HTML only; JavaScript and backend unchanged from finalJavaScriptSource",
+  "githubHostedCiUsedForAcceptance": false,
+  "serialReview": {
+    "protocol": "docs/SERIAL-ADVERSARIAL-REVIEW-PROTOCOL.md",
+    "preImplementationReproductions": ["typing draft discarded before acknowledgement", "existing Open browser did not request larger presentation", "native handback did not notify conversation"],
+    "postImplementationCorrections": ["structured host isError response cannot report successful continuation", "empty-draft Enter fenced against device/session change", "composition state resets when view closes", "partial host context does not reset enlarged layout", "explicit dark backgrounds preserve contrast in light host presentation"],
+    "unknownInputAutomaticallyRetried": false
+  },
+  "completeConnectionSuites": {
+    "source": "43f85a60719aad66e86136e443196b6da654d9b2",
+    "command": "npm test --prefix cloud/connection",
+    "windows": {"node": "24.15.0", "tests": 148, "passed": 137, "failed": 0, "skipped": 11, "exitCode": 0, "localLog": "output/browser-cloud/signin-windows-43f85a6.tap"},
+    "linux": {"node": "24.15.0", "user": "pc-browser", "tests": 148, "passed": 137, "failed": 0, "skipped": 11, "exitCode": 0, "localLog": "/tmp/pc-signin-43f85a6.tap"},
+    "mac": {"node": "26.7.0", "tests": 163, "passed": 154, "failed": 0, "skipped": 9, "exitCode": 0, "localLog": "signin-mac-43f85a6.tap", "receipt": "32c43e38-09f3-49e6-9256-ac18a99951be"},
+    "exclusions": "Documented opt-in database cases; Mac has local PostgreSQL coverage unavailable on Windows/Linux. These are connection suites, not a claim that every original native acceptance gate is green."
+  },
+  "finalCssAndGeneratedAssets": {
+    "source": "41002065c4da018b329eafd69fd60299ed324137",
+    "commands": ["node cloud/connection/scripts/build-browser-ui.mjs --check", "node --test cloud/connection/tests/browser-ui-flow.test.mjs cloud/connection/tests/browser-mcp.test.mjs"],
+    "windows": {"tests": 27, "passed": 27, "failed": 0, "skipped": 0, "exitCode": 0},
+    "linux": {"tests": 27, "passed": 27, "failed": 0, "skipped": 0, "exitCode": 0},
+    "mac": {"tests": 27, "passed": 27, "failed": 0, "skipped": 0, "exitCode": 0, "receipt": "4621a2a9-dc58-4b9b-80d6-cbe63a284b43"}
+  },
+  "syntheticAuthentication": {
+    "actualChromiumMediaIntegrationPassed": true,
+    "webKitIphoneEmulatedUiPassed": true,
+    "actualChatGptHostEvidence": "docs/evidence/2026-10-24/browser-signin/host-50a23eb.json",
+    "actualChatGptSignInSource": "50a23eb98fef50087527defeacb0933c52f5c344",
+    "actualChatGptSignInSubmissions": 1,
+    "actualChatGptFailedSignIns": 0,
+    "actualChatGptAuthenticatedRequests": 2,
+    "actualChatGptAgentContinuations": 1,
+    "sameBrowserProcessProfileAndSession": true,
+    "operatorSentSeparateContinuationPrompt": false,
+    "ownerCredentialsUsed": false,
+    "credentialOrCookieExported": false
+  },
+  "publication": {
+    "deploymentId": "dpl_6repb4NKiiixNMWm2MPJWc163Ngm",
+    "deploymentUrl": "https://personal-commands-connection-j6qqnbfhs-komlan-kouhikos-projects.vercel.app",
+    "permanentUrl": "https://personal-commands-connection.vercel.app",
+    "resource": "ui://personal-commands/browser/v6.html",
+    "resourceSha256": "f82f3fd2053dbdfaafc14f8a982ae21c34d82588cf48be314ed135c101c2f20a",
+    "exactMetadataAndBytesVerifiedOnRoutes": ["/mcp", "/mcp/hub", "/mcp/browser"],
+    "publicationProbeAttachedViewer": false,
+    "oldResourceAliasesRetained": ["v1", "v2", "v3", "v4", "v5"]
+  },
+  "finalActualHostPresentation": {
+    "source": "41002065c4da018b329eafd69fd60299ed324137",
+    "chat": "https://chatgpt.com/c/6adc4266-13c4-83ea-a099-eaa18b8bc65c",
+    "observedHost": "Signed-in ChatGPT web in Mac Chrome",
+    "actualOpenBrowserClicked": true,
+    "observedPresentation": "Larger ChatGPT sidepane with dark readable controls and protected report still visible",
+    "snapshotRequest": "4ab02855-13e2-4b99-ac9d-8df5cbcfcee2",
+    "sameNativeSessionStatusRequest": "da43cc9d-25cd-4ff6-84bf-0abf64431d5a",
+    "sameSession": "7bd2ed89-b7f3-421a-9a26-9147a43f0bb9",
+    "sameProfile": "mac-signin-host-20261024",
+    "samePid": 79841,
+    "purpose": "Final layout/contrast check; no second login or website action"
+  },
+  "cleanup": {
+    "ownedMacBrowserState": "closed",
+    "ownedMacBrowserCloseReceipt": "2aa9f661-ce7b-491d-a729-4b623e80ac34",
+    "ownedMacBrowserReadbackReceipt": "c17c850e-6733-4bcf-bb91-4283dae8aec2",
+    "ownedFixtureProcessExited": true,
+    "ownedFixtureProcessExitCode": 0,
+    "fixtureExitReadbackReceipt": "b36626de-8300-49a3-bd6b-614f9b3f10ed",
+    "ownedMacTestPidsGone": [79795, 79841],
+    "loopbackPort60076Listening": false,
+    "independentProcessAndPortCheckReceipt": "b1c3e765-a3c2-464c-8e25-4e637d89b2b7",
+    "macTestViewerDetachedTo": "about:blank",
+    "viewerDetachReadbackReceipt": "052a3a6d-f33a-4370-a4ac-21854228812d",
+    "windowsHarnessAndBrowserTestsStopped": true,
+    "ownerCloudBrowserTouched": false,
+    "installedNativeRuntimesChanged": false,
+    "approvedDevelopmentServerRetained": 612072013,
+    "privateDesktopScreenshotsCommitted": false
+  },
+  "remainingAcceptance": [
+    "Physical iPhone v6 typing, larger-view presentation and Return to agent; owner confirmed earlier physical view/navigation only",
+    "Third-party Google account authentication and provider-specific restrictions",
+    "Strict host CSP; existing ChatGPT enforcement setting remained off and unchanged",
+    "Claude, original native/full-stack/commercial capacity and unattended recovery gates"
+  ]
+}
