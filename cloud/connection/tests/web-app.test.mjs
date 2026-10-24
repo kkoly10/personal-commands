@@ -31,7 +31,8 @@ test('browser session is signed, expires, rejects tampering, duplicates and owne
 });
 test('unauthenticated private endpoints never query devices or dispatch work', async t => {
   const f = await fixture(t, {list: () => {throw Error('MUST_NOT_QUERY');}});
-  for (const path of ['devices', 'catalog?deviceId=' + deviceId, 'receipt?deviceId=' + deviceId + '&requestId=' + randomUUID(), 'connection']) assert.equal((await f.request(path, {auth: false})).status, 401);
+  for (const path of ['devices', 'catalog?deviceId=' + deviceId, 'receipt?deviceId=' + deviceId + '&requestId=' + randomUUID(), 'connection','browser/executors']) assert.equal((await f.request(path, {auth: false})).status, 401);
+  for(const path of ['browser/workspace','browser/renew','browser/recover'])assert.equal((await f.request(path,{method:'POST',auth:false,body:{}})).status,401);
   assert.equal((await f.request('call', {method: 'POST', auth: false, body: action()})).status, 401); assert.equal(f.calls.length, 0);
 });
 test('owner login sets an HttpOnly bounded session without returning the connection key', async t => {

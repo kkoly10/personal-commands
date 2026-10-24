@@ -10,6 +10,7 @@ import {fileURLToPath} from 'node:url';
 import {readReleaseInfo} from './installation/release-info.mjs';
 import {readRuntimeProvenance} from './installation/runtime-provenance.mjs';
 import {documentBackends} from './documents/backends.mjs';
+import {loadBrowserRelayUrl} from './browser/media-config.mjs';
 
 async function resolveRoot(raw, { create = false } = {}) {
   const resolved = path.resolve(expandHome(raw));
@@ -95,6 +96,7 @@ export async function loadConfig() {
     enableUiAutomation: boolValue(process.env.ENABLE_UI_AUTOMATION, false),
     enableClipboard: boolValue(process.env.ENABLE_CLIPBOARD, false),
     enableBrowserControl: boolValue(process.env.ENABLE_BROWSER_CONTROL, true),
+    browserRelayUrl:await loadBrowserRelayUrl(stateDir),
     enableFaceTime: boolValue(process.env.ENABLE_FACETIME, false),
     enableDownloads: boolValue(process.env.ENABLE_DOWNLOADS, true),
     enableAppManagement: boolValue(process.env.ENABLE_APP_MANAGEMENT, true),

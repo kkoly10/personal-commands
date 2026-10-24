@@ -1,4 +1,4 @@
-const CACHE = 'pc-workspace-shell-83daf67d4f200439bb72';
+const CACHE = 'pc-workspace-shell-57ea6e833aa39693a42a';
 const ASSETS = ['/app/', '/app/index.html', '/app/styles.css', '/app/app.mjs', '/app/model.mjs', '/app/flows.mjs', '/app/manifest.webmanifest', '/app/assets/theme.css', '/app/assets/logo.svg', '/app/assets/logo-dark.svg', '/app/assets/mark.svg', '/app/assets/icon-192.png', '/app/assets/icon-512.png', '/app/assets/icon-180.png', ...['layout-dashboard','laptop','monitor','folder','square-terminal','workflow','activity','plug','grid-2x2','refresh-cw','plus','arrow-right','arrow-up-right','chevron-right','check','search','download','sun','moon','menu','file-text','globe','x','log-out','circle-help','wifi-off','copy','hard-drive','code-xml','scan-text','app-window','bell','chevron-down','play','clock-3'].map(name => '/app/assets/icons/' + name + '.svg')];
 const allowed = new Set(ASSETS);
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))));

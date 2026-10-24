@@ -24,6 +24,13 @@
       "terminationGracePeriodSeconds": 90
     }
   },
+  "redirects": [
+    {
+      "source": "/browser/",
+      "destination": "/browser",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/health",
@@ -55,6 +62,10 @@
     },
     {
       "source": "/app/api/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/browser/:path*",
       "destination": "/api/index"
     }
   ],

@@ -10,10 +10,13 @@ Personal Commands includes a responsive web app/PWA. Open the public page, then 
 
 - [Open the website](https://personal-commands-connection.vercel.app/)
 - [Open the workspace](https://personal-commands-connection.vercel.app/app/)
+- [Open the live browser](https://personal-commands-connection.vercel.app/browser) using the existing workspace session
 - [Watch the real product walkthrough](https://personal-commands-connection.vercel.app/media/files-walkthrough.mp4)
 - [UI source](cloud/connection/public/app/) · [Public page](cloud/connection/public/index.html) · [Setup and development](cloud/connection/README.md)
 
 The interface connects to the existing personal owner workspace. New-customer signup and a fresh Mac installer remain unfinished. The video uses real application captures, encoded on the Mac. Current implementation and acceptance: [usability report](docs/WEBAPP-USABILITY-2026-10-23.md).
+
+The development browser interface offers explicit local Mac/Windows or DigitalOcean execution with a live viewport, **Take control** and **Return to agent**. All three executors have now passed an [actual ChatGPT desktop-web trial](docs/CHATGPT-BROWSER-ACCEPTANCE-2026-10-24.md): live rendering, human input, handback and switching back to the same cloud session. The cloud form's human save and ChatGPT continuation were independently read back. After a connection update, use ChatGPT's **Refresh tools** and start a fresh chat. Cloud profiles have separate logins; recovery stays on the same device and does not replay website actions. `/mcp/browser` exposes the specialist tools and MCP Apps resource. Physical mobile, Claude, commercial capacity and the broader [browser gates](docs/BROWSER-CLOUD-RESUME-2026-10-23.md) remain open.
 
 Run locally from the repository root on the enrolled Windows computer:
 

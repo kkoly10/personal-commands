@@ -1,0 +1,25 @@
+✖ actual Chromium and authenticated runtime share the relay view, Unicode input, one owned write, handback, disconnect and Stop (1321.1607ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1752.5085
+
+✖ failing tests:
+
+test at cloud\connection\tests\browser-media-integration.test.mjs:21:1
+✖ actual Chromium and authenticated runtime share the relay view, Unicode input, one owned write, handback, disconnect and Stop (1321.1607ms)
+  Error [AgentError]: This capability needs a native provider for the current operating system.
+      at assertPlatformCapability (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/src/platform/contracts.mjs:30:125)
+      at AgentRuntime.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/src/runtime.mjs:163:84)
+      at Object.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/cloud/connection/tests/browser-media-integration.test.mjs:28:205)
+      at viewer (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/cloud/connection/src/browser-service.mjs:32:37)
+      at async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/cloud/connection/tests/browser-media-integration.test.mjs:30:15)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    code: 'PLATFORM_PROVIDER_NOT_IMPLEMENTED',
+    details: undefined
+  }

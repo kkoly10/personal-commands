@@ -5,8 +5,10 @@ import {connectionFailure} from '../src/errors.mjs';
 import {boundMcpHandler} from '../src/bound-mcp.mjs';
 import {handleWebApp} from '../src/web-app.mjs';
 import {WebHubStore} from '../src/web-hub-store.mjs';
+import {browserMcpHandler} from '../src/browser-mcp.mjs';
+import fs from 'node:fs/promises';
 const hash=x=>createHash('sha256').update(String(x)).digest();
-let store,mcp,hubMcp,webHubStore;
+let store,mcp,hubMcp,browserMcp,webHubStore;
 async function json(req,max=3*1024*1024){
  if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))throw Object.assign(Error('JSON required'),{code:'JSON_REQUIRED'});
  if(req.body&&typeof req.body==='object'){if(Buffer.byteLength(JSON.stringify(req.body))>max)throw Object.assign(Error('Payload too large'),{code:'CONNECTION_PAYLOAD_TOO_LARGE'});return req.body;}
@@ -19,6 +21,10 @@ export default async function handler(req,res){
   // Keep public liveness cheap; it must not imply that persistence or devices
   // are reachable. Readiness uses the existing owner credential below.
   if(pathname==='/health')return send(200,{service:'Personal Commands Connection',protocolVersion:1,liveness:'alive',readiness:'not_checked'});
+  if((pathname==='/browser/'||pathname==='/browser')&&req.method==='GET'){
+   let connect="'self'";try{const u=new URL(process.env.PC_BROWSER_RELAY_URL);if(u.protocol==='wss:')connect+=' '+u.origin;}catch{}
+   res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer','content-security-policy':`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src ${connect}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`});res.end(await fs.readFile(new URL('../public/browser/web.html',import.meta.url)));return;
+  }
   if(pathname.startsWith('/app/api/')&&process.env.PC_WEB_UPSTREAM_URL){
    if(!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
    webHubStore??=new WebHubStore({url:process.env.PC_WEB_UPSTREAM_URL,ownerToken:process.env.PC_OWNER_TOKEN});
@@ -57,6 +63,9 @@ export default async function handler(req,res){
   }
   if(pathname==='/mcp/hub'){
    hubMcp??=connectionMcpHandler(store,{ownerToken:process.env.PC_OWNER_TOKEN,surface:'hub'});return await hubMcp(req,res);
+  }
+  if(pathname==='/mcp/browser'){
+   browserMcp??=browserMcpHandler(store,{ownerToken:process.env.PC_OWNER_TOKEN});return await browserMcp(req,res);
   }
   const bound=pathname.match(/^\/mcp\/device\/([a-f0-9-]{36})$/);
   if(bound){

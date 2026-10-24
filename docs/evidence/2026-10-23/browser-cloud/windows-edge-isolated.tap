@@ -1,0 +1,22 @@
+✔ Windows Google Chrome: native tab navigation, stable targets and recovery (15730.6399ms)
+✖ Windows Microsoft Edge: native tab navigation, stable targets and recovery (9338.3088ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25355.6551
+
+✖ failing tests:
+
+test at agent\tests\windows-browser.test.mjs:13:61
+✖ Windows Microsoft Edge: native tab navigation, stable targets and recovery (9338.3088ms)
+  Error [AgentError]: BROWSER WINDOW AMBIGUOUS.
+      at fail (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/src/platform/windows-browser.mjs:8:18)
+      at WindowsBrowser.active (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/src/platform/windows-browser.mjs:147:11)
+      at async WindowsBrowser.execute (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/src/platform/windows-browser.mjs:190:20) {
+    code: 'BROWSER_WINDOW_AMBIGUOUS',
+    details: undefined
+  }

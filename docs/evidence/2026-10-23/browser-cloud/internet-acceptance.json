@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-23T23:48:04.875Z",
+  "sourceCommit": "fc0bcdd7f665fd327b18df8ac9940444e339edeb",
+  "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+  "sessionId": "4a0437a1-c980-43f8-81ff-6a2c52e2e108",
+  "kind": "actual-Windows-to-DigitalOcean-TLS-WebSocket-and-device-hub",
+  "firstFrameMs": 416,
+  "frameSamples": 18,
+  "receivedFrameBytes": 652782,
+  "viewport": {
+    "width": 1000,
+    "height": 700,
+    "coordinateSpace": "page_viewport"
+  },
+  "unicode": true,
+  "independentFixtureWrites": 1,
+  "fixtureId": "6758387a-002c-4777-810a-19200679c718",
+  "controllerReturned": true,
+  "agentContinuation": true,
+  "logicalReplaySuppressed": true,
+  "realChatHost": false,
+  "physicalMobile": false,
+  "recording": false
+}

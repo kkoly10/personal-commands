@@ -1,0 +1,339 @@
+{
+  "sourceCommit": "3d6e153e77b03eb4f5ff74e1ce87954d16bef55a",
+  "baseSource": "4eee294e7edb571fba5028907d3ed67438aacfd1",
+  "scope": "SCOPE-041",
+  "host": {
+    "name": "ChatGPT desktop web",
+    "browser": "Google Chrome on macOS",
+    "inputOperator": "Codex through the owner's existing Personal Commands UI tools",
+    "physicalHuman": false,
+    "firstChat": "https://chatgpt.com/c/6adc09d8-98b8-83ea-ac52-11b620d2b86b",
+    "finalChat": "https://chatgpt.com/c/6adc11fd-648c-83ea-b6c3-a0fee2176bb1",
+    "connectionRefreshAndFreshChat": true,
+    "resource": "ui://personal-commands/browser/v2.html",
+    "resourceSha256": "7899dec8c2b8bb9fa4e09f9b95e145ce4ead4adc3a36e8e777b441c21537d166",
+    "realChatGPT": true,
+    "customAppCspEnforcedTrial": true,
+    "originalCspDevelopmentPreferenceRestored": true
+  },
+  "rootCause": {
+    "observedOrigin": "https://mcp-app-49606f8bc84bff1aa46e6735106a1289e044c79645e71fd6.web-sandbox.oaiusercontent.com",
+    "preFixWebSocketError": "Unexpected server response: 403",
+    "configuredRule": "https://*.web-sandbox.oaiusercontent.com",
+    "exactOriginAndSessionTicketsPreserved": true
+  },
+  "localVerification": {
+    "command": "npm test --prefix cloud/connection",
+    "windows": {
+      "node": "24.15.0",
+      "total": 114,
+      "passed": 103,
+      "failed": 0,
+      "skipped": 11
+    },
+    "mac": {
+      "node": "26.7.0",
+      "total": 129,
+      "passed": 120,
+      "failed": 0,
+      "skipped": 9
+    },
+    "linux": {
+      "node": "24.15.0",
+      "runAs": "pc-browser",
+      "total": 114,
+      "passed": 103,
+      "failed": 0,
+      "skipped": 11
+    },
+    "githubCiUsed": false,
+    "nativeAgentCodeChanged": false
+  },
+  "cloudHandoff": {
+    "humanSave": "ChatGPT live acceptance — café 日本語 2026-10-24",
+    "humanControlObservation": {
+      "sessionId": "24ec770f-9ba3-40be-b36c-19258d55a3bd",
+      "profileId": "chatgpt-trial-20261024",
+      "pid": 21790,
+      "state": "ready",
+      "url": "http://127.0.0.1:9681/",
+      "controller": "human",
+      "leaseEpoch": 3,
+      "documentGeneration": 4,
+      "viewportGeneration": 2,
+      "requestId": "4399900a-e937-4481-98c8-d6ebbcb36f8b",
+      "requestState": "completed"
+    },
+    "explicitHandback": {
+      "sessionId": "24ec770f-9ba3-40be-b36c-19258d55a3bd",
+      "profileId": "chatgpt-trial-20261024",
+      "pid": 21790,
+      "state": "ready",
+      "url": "http://127.0.0.1:9681/",
+      "controller": "agent",
+      "leaseEpoch": 5,
+      "documentGeneration": 4,
+      "viewportGeneration": 2,
+      "requestId": "36e716f8-20e9-47e3-ba2e-70c5c07abf9b",
+      "requestState": "completed"
+    },
+    "chatGPTAgentSave": "ChatGPT agent continuation 2026-10-24",
+    "independentReadback": {
+      "fixtureId": "fba5fb4f-be63-44f3-ab92-75854410b095",
+      "writes": 2,
+      "saved": "ChatGPT agent continuation 2026-10-24"
+    }
+  },
+  "localComputerUiInput": {
+    "windows": {
+      "sessionId": "23f53faa-d331-4559-bbd5-714f69a6e077",
+      "profileId": "chatgpt-windows-trial-20261024",
+      "pid": 2600,
+      "state": "ready",
+      "url": "https://example.org/",
+      "controller": "human",
+      "leaseEpoch": 2,
+      "documentGeneration": 7,
+      "viewportGeneration": 1,
+      "requestId": "7c21d31a-cb5d-4565-8547-12a01b426a70",
+      "requestState": "completed"
+    },
+    "mac": {
+      "sessionId": "a73a8950-fc50-4228-985c-1ac1f07f75d0",
+      "profileId": "chatgpt-mac-trial-20261024",
+      "pid": 59178,
+      "state": "ready",
+      "url": "https://personal-commands-connection.vercel.app/",
+      "controller": "human",
+      "leaseEpoch": 2,
+      "documentGeneration": 7,
+      "viewportGeneration": 1,
+      "requestId": "18d18e1c-3d9e-430a-aead-8eae89377586",
+      "requestState": "completed"
+    },
+    "windowsChatGPTReadContinuation": {
+      "suppliedSessionIdInPrompt": false,
+      "observedSessionId": "23f53faa-d331-4559-bbd5-714f69a6e077",
+      "observedUrl": "https://example.org/"
+    }
+  },
+  "ui": {
+    "cloudCorrectProfile": {
+      "document": "https://chatgpt.com/c/6adc11fd-648c-83ea-b6c3-a0fee2176bb1",
+      "fields": [
+        {
+          "name": "Address",
+          "value": "http://127.0.0.1:9681/"
+        },
+        {
+          "name": "Run browser on",
+          "value": "Browser cloud development · NYC1 · Cloud · online"
+        },
+        {
+          "name": "Browser profile",
+          "value": "chatgpt-trial-20261024"
+        }
+      ],
+      "takeControlEnabled": true,
+      "liveMessage": [
+        "Live view connected. Take control when you need."
+      ]
+    },
+    "windows": {
+      "document": "https://chatgpt.com/c/6adc11fd-648c-83ea-b6c3-a0fee2176bb1",
+      "fields": [
+        {
+          "name": "Address",
+          "value": "https://example.com/"
+        },
+        {
+          "name": "Run browser on",
+          "value": "Komlan’s Windows PC · Windows · online"
+        },
+        {
+          "name": "Browser profile",
+          "value": "chatgpt-windows-trial-20261024"
+        }
+      ],
+      "takeControlEnabled": true,
+      "liveMessage": [
+        "Live view connected. Take control when you need."
+      ]
+    },
+    "mac": {
+      "document": "https://chatgpt.com/c/6adc11fd-648c-83ea-b6c3-a0fee2176bb1",
+      "fields": [
+        {
+          "name": "Address",
+          "value": "https://example.com/"
+        },
+        {
+          "name": "Run browser on",
+          "value": "Komlan’s Mac · Mac · online"
+        },
+        {
+          "name": "Browser profile",
+          "value": "chatgpt-mac-trial-20261024"
+        }
+      ],
+      "takeControlEnabled": true,
+      "liveMessage": [
+        "Live view connected. Take control when you need."
+      ]
+    },
+    "returnToOriginalCloud": {
+      "document": "https://chatgpt.com/c/6adc11fd-648c-83ea-b6c3-a0fee2176bb1",
+      "fields": [
+        {
+          "name": "Address",
+          "value": "http://127.0.0.1:9681/"
+        },
+        {
+          "name": "Run browser on",
+          "value": "Browser cloud development · NYC1 · Cloud · online"
+        },
+        {
+          "name": "Browser profile",
+          "value": "chatgpt-trial-20261024"
+        }
+      ],
+      "takeControlEnabled": true,
+      "liveMessage": [
+        "Live view connected. Take control when you need."
+      ]
+    },
+    "canvasShiftTabFocus": [
+      {
+        "name": "Go",
+        "role": "AXButton"
+      }
+    ],
+    "textShiftTabFocus": [
+      {
+        "name": "Return to agent",
+        "role": "AXButton"
+      }
+    ]
+  },
+  "allTrialsReturnedToAgent": [
+    {
+      "sessionId": "24ec770f-9ba3-40be-b36c-19258d55a3bd",
+      "profileId": "chatgpt-trial-20261024",
+      "pid": 21790,
+      "state": "ready",
+      "url": "http://127.0.0.1:9681/",
+      "controller": "agent",
+      "leaseEpoch": 7,
+      "documentGeneration": 4,
+      "viewportGeneration": 2,
+      "requestId": "c9258b9b-e623-4ea1-90b6-935ec3f88ac3",
+      "requestState": "completed"
+    },
+    {
+      "sessionId": "23f53faa-d331-4559-bbd5-714f69a6e077",
+      "profileId": "chatgpt-windows-trial-20261024",
+      "pid": 2600,
+      "state": "ready",
+      "url": "https://example.org/",
+      "controller": "agent",
+      "leaseEpoch": 3,
+      "documentGeneration": 7,
+      "viewportGeneration": 1,
+      "requestId": "aed9e4c2-9c40-4a17-9d93-3e4cdf5371a6",
+      "requestState": "completed"
+    },
+    {
+      "sessionId": "a73a8950-fc50-4228-985c-1ac1f07f75d0",
+      "profileId": "chatgpt-mac-trial-20261024",
+      "pid": 59178,
+      "state": "ready",
+      "url": "https://personal-commands-connection.vercel.app/",
+      "controller": "agent",
+      "leaseEpoch": 3,
+      "documentGeneration": 7,
+      "viewportGeneration": 1,
+      "requestId": "fb271263-1615-4fd8-aa6e-a1008f54bbd1",
+      "requestState": "completed"
+    }
+  ],
+  "cleanup": {
+    "closedTrials": [
+      {
+        "label": "cloud",
+        "sessionId": "24ec770f-9ba3-40be-b36c-19258d55a3bd",
+        "state": "closed",
+        "requestId": "c9f72da3-0fc1-46d4-9495-2ad64905f966"
+      },
+      {
+        "label": "windows",
+        "sessionId": "23f53faa-d331-4559-bbd5-714f69a6e077",
+        "state": "closed",
+        "requestId": "0569541b-8dff-4c12-8d2a-85a27b70cb04"
+      },
+      {
+        "label": "mac",
+        "sessionId": "a73a8950-fc50-4228-985c-1ac1f07f75d0",
+        "state": "closed",
+        "requestId": "296b0811-cc64-4c70-aad9-4496b85f7663"
+      }
+    ],
+    "closedBrowserPidsIndependentlyAbsent": [
+      21790,
+      2600,
+      59178
+    ],
+    "ownedFormServiceStopped": true,
+    "developmentWorkerRelayAndCaddyActive": true,
+    "developmentServerId": 612072013,
+    "ownerApprovedKeepRunning": true,
+    "monthlyComputeCapUsd": 18,
+    "cleanOwnerWorkspace": {
+      "sessionId": "1fa63609-64a8-4a56-859a-5c589ace7bc5",
+      "profileId": "owner-workspace-20261024",
+      "pid": 26084,
+      "state": "ready",
+      "url": "https://personal-commands-connection.vercel.app/",
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "documentGeneration": 4,
+      "viewportGeneration": 2,
+      "requestId": "67eae2c7-b67c-4307-905f-f5b8a590abe7",
+      "requestState": "completed"
+    },
+    "cleanOwnerPanel": {
+      "document": "https://chatgpt.com/c/6adc11fd-648c-83ea-b6c3-a0fee2176bb1",
+      "fields": [
+        {
+          "name": "Address",
+          "value": "https://personal-commands-connection.vercel.app/"
+        },
+        {
+          "name": "Run browser on",
+          "value": "Browser cloud development · NYC1 · Cloud · online"
+        },
+        {
+          "name": "Browser profile",
+          "value": "owner-workspace-20261024"
+        }
+      ],
+      "takeControlEnabled": true,
+      "liveMessage": [
+        "Live view connected. Take control when you need."
+      ]
+    }
+  },
+  "publication": {
+    "connectionDeployment": "dpl_6jyi2x9tEZJddpReWTugjvNYNMp8",
+    "productionUrl": "https://personal-commands-connection.vercel.app",
+    "connectionSource": "CLI upload of the locally verified source; resource bytes verified independently",
+    "relaySource": "ede29f76c1ebd1042ae28e42bf6e0500be97a447",
+    "nativeMacWindowsAndCloudWorkerSource": "5167ad4b0d7b86c489200142226d17abbbe8911c"
+  },
+  "limitations": [
+    "Physical iPhone/mobile/cellular and Claude not qualified.",
+    "No automatic cross-device migration, durable production profile/recovery or commercial concurrency/soak claim.",
+    "A native Mac accessibility tree became incomplete after reload; full document navigation recovered it. No native binary or OS permission was changed.",
+    "One post-promotion connector call stalled and was cancelled; later read-only probes and ChatGPT trials passed. Zero-downtime connector rollout is not qualified.",
+    "The existing Windows native full-suite Edge ambiguity from the prior qualification remains outside these connection/UI changes."
+  ]
+}

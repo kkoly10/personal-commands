@@ -1,0 +1,50 @@
+{
+  "at": "2026-10-24T01:13:23.209Z",
+  "origin": "https://personal-commands-connection.vercel.app",
+  "ready": true,
+  "browserMcp": true,
+  "legacyAndHubDiscoveryPreserved": true,
+  "resourceMime": "text/html;profile=mcp-app",
+  "resourceSha256": "6c4e5640f580290d5bb40ff532740608e8a8e9c71c64b1a8c059da0f5bd78ec0",
+  "hiddenViewerMetadata": true,
+  "standaloneCsp": true,
+  "existingWebSession": true,
+  "cloudExecutorReady": true,
+  "executors": [
+    {
+      "execution": "local",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "label": "Komlan’s Windows PC",
+      "platform": "win32",
+      "status": "online",
+      "mediaAvailable": true,
+      "automaticFailover": false
+    },
+    {
+      "execution": "local",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "label": "Komlan’s Mac",
+      "platform": "darwin",
+      "status": "online",
+      "mediaAvailable": true,
+      "automaticFailover": false
+    },
+    {
+      "execution": "cloud",
+      "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "label": "Browser cloud development · NYC1",
+      "platform": "linux",
+      "status": "online",
+      "mediaAvailable": true,
+      "automaticFailover": false
+    }
+  ],
+  "liveWssWithDocumentedChatGPTOrigin": {
+    "firstFrameMs": 620,
+    "width": 1000,
+    "height": 700,
+    "sessionId": "3bdb16b2-7f8a-40c8-b2ab-47bbfbc1a976"
+  },
+  "realChatHost": false,
+  "physicalMobile": false
+}
