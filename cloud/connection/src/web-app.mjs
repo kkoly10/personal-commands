@@ -157,10 +157,11 @@ export async function handleWebApp(req, res, {store, ownerToken, publicUrl, webO
       if (suffix === 'devices' && req.method === 'GET') { query([]); return send(200, {devices: [], observedAt: new Date(now).toISOString(), workspace: null}); }
       return send(403, {error: {code: 'WEB_WORKSPACE_REQUIRED'}});
     }
-    if(suffix==='browser/executors'&&req.method==='GET'){query([]);return send(200,await createBrowserService(store,{ownerToken}).executors());}
-    if(suffix==='browser/workspace'&&req.method==='POST'){query([]);return send(200,await createBrowserService(store,{ownerToken}).workspace(parse(workspaceSchema,await readJson(req,4096))));}
-    if(suffix==='browser/renew'&&req.method==='POST'){query([]);const a=parse(z.strictObject({execution:z.enum(['local','cloud']),deviceId:uuid.optional(),sessionId:uuid}),await readJson(req,4096));return send(200,await createBrowserService(store,{ownerToken}).viewer(a));}
-    if(suffix==='browser/recover'&&req.method==='POST'){query([]);return send(200,await createBrowserService(store,{ownerToken}).recover(parse(recoverySchema,await readJson(req,4096))));}
+    const browserService=()=>typeof store.browserService==='function'?store.browserService():createBrowserService(store,{ownerToken});
+    if(suffix==='browser/executors'&&req.method==='GET'){query([]);return send(200,await browserService().executors());}
+    if(suffix==='browser/workspace'&&req.method==='POST'){query([]);return send(200,await browserService().workspace(parse(workspaceSchema,await readJson(req,4096))));}
+    if(suffix==='browser/renew'&&req.method==='POST'){query([]);const a=parse(z.strictObject({execution:z.enum(['local','cloud']),deviceId:uuid.optional(),sessionId:uuid}),await readJson(req,4096));return send(200,await browserService().viewer(a));}
+    if(suffix==='browser/recover'&&req.method==='POST'){query([]);return send(200,await browserService().recover(parse(recoverySchema,await readJson(req,4096))));}
     if (suffix === 'devices' && req.method === 'GET') {
       query([]); const devices = await store.list(); if (!Array.isArray(devices)) throw fail('CONNECTION_DATABASE_UNAVAILABLE');
       return send(200, {devices: devices.filter(d => d.status !== 'revoked').map(publicDevice), observedAt: new Date(now).toISOString()});

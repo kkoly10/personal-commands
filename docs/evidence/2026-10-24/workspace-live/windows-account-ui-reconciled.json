@@ -1,0 +1,101 @@
+{
+  "at": "2026-10-24T04:33:25.788Z",
+  "source": "ed6db7c55ff1464d10977ed8f0bd88900b3c9514",
+  "originalFailure": "The harness searched a collapsed Technical details section. Original write outcomes passed. No write is replayed.",
+  "requests": [
+    {
+      "requestId": "3924cf93-f17b-4f41-8ea3-a41264fb33bf",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "ad974c74-0df2-443c-a06d-70d66f2e23ff",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "2b4f7b2e-efd6-402b-b640-07ea0f30f6c3",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "4fa5bdf4-6d46-4582-9660-ee1a252bfb79",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "aa61018e-19f3-4229-9dfd-02f4efd492b0",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "07fb4c81-957d-4497-9dd9-b912999332a2",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "941d1b9d-404e-46e7-85c9-516a43f80466",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "dcaae4cf-d2e1-43af-8ffa-4c14caae2a4f",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "e4522cdb-980b-4960-bc4c-213b34094df0",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "2c351320-accc-4a11-b696-07381168d25a",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "6d11be9f-e26f-462a-8bdd-b33471668308",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "tool": "filesystem.read",
+      "state": "completed"
+    },
+    {
+      "requestId": "82807eb5-351a-4829-89e3-2e833302d76c",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "tool": "filesystem.trash",
+      "state": "completed"
+    }
+  ],
+  "checks": [
+    {
+      "name": "actual logged-in web account Windows system.info JSON readback",
+      "passed": true,
+      "requestId": "21ffebbe-f8bd-4fa7-950e-7a416300f950"
+    },
+    {
+      "name": "actual logged-in web account Mac system.info JSON readback",
+      "passed": true,
+      "requestId": "7e867d18-17f2-492c-a066-5924972dda4d"
+    }
+  ],
+  "cleanup": {
+    "windowsFileRemoved": true,
+    "macFileMovedToTrash": true
+  },
+  "files": {
+    "windows": "C:\\Users\\Komlan\\PersonalCommands\\qa\\workspace-live-20261024\\account-owned-ffe95e38-1558-4bdb-9202-c024c7478e17.txt",
+    "mac": "/Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/account-owned-ffe95e38-1558-4bdb-9202-c024c7478e17.txt",
+    "sha256": "112e56af0609e9450eda2c11454f5a73bcf6c5c2a631547268e9dce8219e5b47"
+  },
+  "completed": true
+}

@@ -1,0 +1,23 @@
+import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash,randomUUID} from 'node:crypto';import {windowsHelper} from './source/agent/src/platform/windows.mjs';import {WebHubStore} from './source/cloud/connection/src/web-hub-store.mjs';
+const root=path.dirname(fileURLToPath(import.meta.url)),file=path.join(root,'account-ui-reconciled.json'),previous=JSON.parse(await fs.readFile(path.join(root,'account-ui-outcomes.json'),'utf8'));
+try{await fs.access(file);throw Error('Existing reconciliation; inspect instead of repeating');}catch(e){if(e.code!=='ENOENT')throw e;}
+const vault=JSON.parse(await windowsHelper('secret',await fs.readFile(path.join(os.homedir(),'.personal-commands-device/cloud-service.dpapi'),'utf8'),['-Action','unprotect'])),principal=createHash('sha256').update(vault.owner).digest('hex'),hub=new WebHubStore({url:'https://personal-commands-connection.vercel.app',ownerToken:vault.owner});
+const win='cdd440c8-12f0-4ef0-9dfe-f021f012c8cf',mac='944ba56a-aa36-4e55-90d5-e3c143c5f5d5',sessionId='fe7f82ab-c4f3-4856-833f-9b8641a6d48d';
+const report={at:new Date().toISOString(),source:previous.source,originalFailure:'The harness searched a collapsed Technical details section. Original write outcomes passed. No write is replayed.',requests:[],checks:[],cleanup:{},files:previous.files};
+const save=()=>fs.writeFile(file,JSON.stringify(report,null,2)+'\n'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function call(tool,args,deviceId=win){const requestId=randomUUID();report.requests.push({requestId,deviceId,tool,state:'submitted'});await save();const v=await hub.call({deviceId,tool,args,principal,requestId});if(v.pending)throw Error('Pending; reconcile receipt');report.requests.at(-1).state=v.requestState;await save();if(v.error)throw Object.assign(Error(v.error.code),{code:v.error.code});return v;}
+const observe=()=>call('browser.session.observe',{sessionId});
+async function until(f,label){for(let n=0;n<24;n++){const o=await observe();if(f(o))return o;await wait(300);}throw Error('Not observed: '+label);}
+async function control(role,name,kind='click',text){const o=await until(o=>o.nodes.some(n=>n.role===role&&n.name===name),name),node=o.nodes.find(n=>n.role===role&&n.name===name);return call('browser.session.act',{sessionId,observationId:o.observationId,operationId:'account-ui-reconcile-'+randomUUID(),action:{kind,ref:node.ref,...(kind==='select'?{value:text}:{})}});}
+try{
+ let o=await observe();if(!o.nodes.some(n=>n.name==='komlankouhiko@icloud.com'))throw Error('Incorrect account');
+ if(!o.nodes.some(n=>n.name.includes('DESKTOP-GK1O0VJ'))){await control('DisclosureTriangle','Technical details');o=await observe();}
+ const winInfo=o.nodes.map(n=>{try{return JSON.parse(n.name)}catch{return null}}).find(v=>v?.hostname==='DESKTOP-GK1O0VJ');if(winInfo?.platform!=='win32'||winInfo.requestState!=='completed')throw Error('Actual Windows info missing');
+ report.checks.push({name:'actual logged-in web account Windows system.info JSON readback',passed:true,requestId:winInfo.requestId});
+ await control('combobox','Selected computer','select',mac);await until(o=>o.nodes.some(n=>n.role==='combobox'&&n.value?.includes('Mac')),'Mac selected');await control('button','Run on Komlan’s Mac');await control('DisclosureTriangle','Technical details');
+ o=await until(o=>o.nodes.some(n=>n.name.includes('komlans-MacBook-Air')),'Mac actual result');const macInfo=o.nodes.map(n=>{try{return JSON.parse(n.name)}catch{return null}}).find(v=>v?.platform==='darwin');if(!macInfo?.hostname?.startsWith('komlans-MacBook-Air')||macInfo.requestState!=='completed')throw Error('Mac result invalid');
+ report.checks.push({name:'actual logged-in web account Mac system.info JSON readback',passed:true,requestId:macInfo.requestId});
+ const bytes=await fs.readFile(previous.files.windows);if(createHash('sha256').update(bytes).digest('hex')!==previous.files.sha256)throw Error('Owned Windows cleanup hash changed');await fs.unlink(previous.files.windows);report.cleanup.windowsFileRemoved=true;
+ const read=await call('filesystem.read',{path:previous.files.mac},mac);if(read.sourceSha256!==previous.files.sha256)throw Error('Owned Mac cleanup hash changed');await call('filesystem.trash',{path:previous.files.mac},mac);report.cleanup.macFileMovedToTrash=true;
+ report.completed=true;
+}catch(e){report.failure={code:e.code??'ACCEPTANCE_FAILED',message:e.code??e.message};process.exitCode=1;}finally{await save();console.log(JSON.stringify({completed:report.completed??false,checks:report.checks.length,cleanup:report.cleanup,failure:report.failure}));}

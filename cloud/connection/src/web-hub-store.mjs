@@ -35,6 +35,32 @@ export class WebHubStore {
     try { return await this.request('/admin/call', args); }
     catch (error) { throw Object.assign(error, {deviceId: args.deviceId, requestId: args.requestId, effectOutcome: 'unknown'}); }
   }
+  browserService() {
+    // The live hub already owns relay signing, executor selection and native
+    // dispatch. A developer/branch web frontend must use that existing broker
+    // rather than requiring another copy of its private signing credential.
+    const invoke = async (name, args = {}) => {
+      const value = await this.request('/mcp/browser', {jsonrpc: '2.0', id: randomUUID(), method: 'tools/call', params: {name, arguments: args}});
+      if (value.error || !value.result || typeof value.result !== 'object') throw fail('BROWSER_BROKER_RESPONSE_INVALID');
+      const result = value.result;
+      if (result.isError) {
+        for (const block of result.content ?? []) {
+          if (block.type !== 'text') continue;
+          let error; try { error = JSON.parse(block.text); } catch { continue; }
+          if (/^[A-Z][A-Z0-9_]{1,79}$/.test(error?.error?.code ?? '')) throw Object.assign(fail(error.error.code), {requestId: error.requestId, deviceId: error.deviceId, effectOutcome: error.effectOutcome});
+        }
+        throw fail('BROWSER_BROKER_RESPONSE_INVALID');
+      }
+      if (name === 'browser.workspace.executors') {
+        if (!Array.isArray(result.structuredContent?.executors)) throw fail('BROWSER_BROKER_RESPONSE_INVALID');
+        return result.structuredContent;
+      }
+      const meta = result._meta?.['pc/browser'], uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+      if (!meta || !uuid.test(meta.sessionId ?? '') || !uuid.test(meta.deviceId ?? '') || meta.execution !== args.execution || args.deviceId && args.deviceId !== meta.deviceId || args.sessionId && args.sessionId !== meta.sessionId || result.structuredContent?.sessionId !== meta.sessionId || typeof meta.viewerToken !== 'string' || !meta.viewerToken || typeof meta.url !== 'string') throw fail('BROWSER_BROKER_RESPONSE_INVALID');
+      return result;
+    };
+    return {executors: () => invoke('browser.workspace.executors'), workspace: args => invoke('browser.workspace', args), viewer: args => invoke('browser.viewer.renew', args), recover: args => invoke('browser.workspace.recover', args)};
+  }
   receipt(deviceId, requestId) { return this.request('/admin/receipt', {deviceId, requestId}); }
   invite(body) { return this.request('/admin/invite', body); }
 }
