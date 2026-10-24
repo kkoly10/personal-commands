@@ -20,21 +20,24 @@ $notice.Location = New-Object Drawing.Point(20,285)
 $notice.Size = New-Object Drawing.Size(570,95)
 $form.Controls.Add($notice)
 $privateMarker = Join-Path $deviceState 'runtime\PRIVATE_HUMAN'
+$script:pcControlError=$null
 $refresh = {
   $state = Get-PcConnectionView -StateDir $deviceState -WorkerPath $workerPath
   $control=Get-PcControlView -StateDir $deviceState -Connection $state
   $lines=@(("Connection: "+$state.status),$control.message,("Last update: "+$state.updatedAt),("Device: "+$state.deviceId))
   if(Test-Path -LiteralPath (Join-Path $deviceState 'runtime\KILL_SWITCH')){$lines+='Stop marker is present: tools remain held. This window does not clear it.'}
+  if($script:pcControlError){$lines+=('Control error: '+$script:pcControlError)}
   $label.Text=$lines -join [Environment]::NewLine
   $privacyButton.Text = if (Test-Path -LiteralPath $privateMarker) { 'Resume commands' } else { 'Private mode' }
 }
 $selectControl={
  param([string]$Mode)
+ $script:pcControlError=$null
  try {
   Set-PcLocalControlSelection -StateDir $deviceState -Mode $Mode|Out-Null
   [void](Restart-PcForControlSelection -StateDir $deviceState -TaskName $TaskName)
   & $refresh
- }catch{$label.Text='Control selection needs attention: '+$_.Exception.Message}
+ }catch{$script:pcControlError=$_.Exception.Message;& $refresh}
 }
 $fullButton=New-Object Windows.Forms.Button
 $fullButton.Text='Enable Full Control'

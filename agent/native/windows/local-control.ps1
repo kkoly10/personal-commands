@@ -29,14 +29,20 @@ function Set-PcLocalControlSelection([string]$StateDir,[ValidateSet('full','rest
  Assert-PcControlPath $StateDir -Directory;Assert-PcControlPath $runtime -Directory;Assert-PcControlPath $target
  [void][IO.Directory]::CreateDirectory($runtime)
  $temporary=Join-Path $runtime ('full-control.'+[Guid]::NewGuid().ToString('N')+'.tmp')
+ $backup=$temporary+'.previous';$verified=$false
  try {
   $record=@{version=1;mode=$Mode;noticeVersion=1;confirmedOnDevice=$true;updatedAt=[DateTime]::UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffZ",[Globalization.CultureInfo]::InvariantCulture)}
   [IO.File]::WriteAllText($temporary,($record|ConvertTo-Json -Compress),(New-Object Text.UTF8Encoding($false)))
-  if(Test-Path -LiteralPath $target){[IO.File]::Replace($temporary,$target,$null)}else{[IO.File]::Move($temporary,$target)}
+  # Windows PowerShell 5 coerces a null String argument to an invalid empty
+  # backup path. A unique same-directory backup also preserves prior evidence.
+  if(Test-Path -LiteralPath $target){[IO.File]::Replace($temporary,$target,$backup)}else{[IO.File]::Move($temporary,$target)}
   $readback=Get-PcLocalControlSelection $StateDir
   if(-not $readback.valid -or $readback.mode -ne $Mode){throw 'Control selection readback failed.'}
-  return $readback
- }finally{if(Test-Path -LiteralPath $temporary){Remove-Item -LiteralPath $temporary -Force}}
+  $verified=$true;return $readback
+ }finally{
+  if(Test-Path -LiteralPath $temporary){Remove-Item -LiteralPath $temporary -Force}
+  if($verified -and (Test-Path -LiteralPath $backup)){Remove-Item -LiteralPath $backup -Force}
+ }
 }
 function Restart-PcForControlSelection([string]$StateDir,[string]$TaskName) {
  # Selecting permissions does not undo the owner's separate Disconnect.

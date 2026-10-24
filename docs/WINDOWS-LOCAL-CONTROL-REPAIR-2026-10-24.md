@@ -19,3 +19,9 @@ Research: Microsoft documents owner-bound WinForms confirmation with an explicit
 ## Original red evidence
 
 mac-control-original-red.tap preserves missing Full UI and missing telemetry, plus an independently identified fixture omission: copied source needed protocol schemas. That fixture is corrected without changing expected outcomes. Subsequent checks and native results are recorded when executed. All temporary mode records and destructive controls belong only to fresh owned fixture directories. No live selection is written by the agent.
+
+## Native implementation challenge
+
+At fa0a462, actual Windows compilation and all three native component launch preflights passed. Native focused tests found two failures from the same PowerShell 5 binding defect: File.Replace with a null string backup argument became an illegal empty path. Replace now uses a unique same-directory backup, retained on failed verification and removed only after exact selection readback. Native red output is retained. The Mac suite at that source passed 819/939, zero failures and 120 explicit platform/backend skips.
+
+A second source challenge reproduced a stale local-selection reason after revocation: effective mode became Restricted but health still displayed its startup Full reason. Health now reads the current selection. UI restart errors persist across timer refresh. The installer Finish action reuses the already-installed desktop shortcut and its established launch arguments. No global execution policy or endpoint protection is changed. Current source tests cover incorrect field types, extra/missing metadata, unsafe destinations, failed telemetry, disconnected mode choice, live revocation and cross-restart persistence. Expanded/native qualification follows separately.
