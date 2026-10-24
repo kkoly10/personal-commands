@@ -5350,7 +5350,7 @@
       "Automatic interrupted-install recovery and signed update delivery"
     ],
     "signingContinuation": {
-      "status": "BUILD_SIGNING_CHECKS_PASS_BASIC_ACCOUNT_READY_PUBLISHER_VERIFICATION_REQUIRED",
+      "status": "PUBLISHER_VERIFICATION_IN_PROGRESS_OWNED_INSTALLER_CHECKS_PASS",
       "report": "docs/WINDOWS-SIGNING-CONTINUATION-2026-10-23.md",
       "evidence": "docs/evidence/2026-10-23/windows-signing/validation.json",
       "ownerApprovedBasicPlan": true,
@@ -5359,9 +5359,14 @@
       "codeCheckpoint": "8b9b1990c3ba1296c8598f9241b4b8d9f951bae7",
       "subscriptionUpgradedToPayAsYouGo": true,
       "basicSigningAccountCreated": true,
-      "publisherValidationRequestSubmitted": false,
+      "publisherValidationRequestSubmitted": true,
       "nativeCompilationPass": 3,
-      "newUnsignedOutputsExecuted": false
+      "newUnsignedOutputsExecuted": false,
+      "publisherValidationStatus": "In Progress",
+      "artifactSigningTermsAccepted": true,
+      "freshWindowsSigningTestsPass": 22,
+      "freshWindowsInstallerLifecycleTestsPass": 11,
+      "signedCandidateInstalled": false
     }
   }
 }

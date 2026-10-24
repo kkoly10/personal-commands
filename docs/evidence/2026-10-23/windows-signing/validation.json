@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "BUILD_SIGNING_CHECKS_PASS_BASIC_ACCOUNT_READY_PUBLISHER_VERIFICATION_REQUIRED",
+  "status": "PUBLISHER_VERIFICATION_IN_PROGRESS_OWNED_INSTALLER_CHECKS_PASS",
   "sourceParent": "e2b01555a2cfbb05fcaed061f374934a3930445f",
   "scope": "SCOPE-040",
   "macWindowsSourceEquality": {
@@ -77,6 +77,27 @@
       "passed": 3,
       "newUnsignedOutputsExecuted": false,
       "worktreeCleanAfterCompilation": true
+    },
+    "installationRequestWindowsRetest": {
+      "signing": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "skip": 0
+      },
+      "installerLifecycle": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skip": 0
+      },
+      "signedCandidateInstalled": false,
+      "lifecyclePayloadSource": "e2f61a5830eb05bcd0c326384e2322b1cb4778f2",
+      "signingLogSha256": "cf4de1959b4032a603c6fc8a7b559f5f3dd652b46c31efe7b8d5b175534056e2",
+      "lifecycleStdoutSha256": "b636d1a80124011509c400aa5089ff90ff379f9505a6ff544f4561bdc7078665",
+      "loggedFixturePathsAbsent": 9,
+      "exactOwnedTestTasksAbsent": 2,
+      "liveTaskEnabledRunningOriginalRelease": true
     }
   },
   "historicalBaselineOnly": {
@@ -125,12 +146,11 @@
     "signingResourceCreated": true,
     "publisherValidated": false,
     "signatureIssued": false,
-    "accountSetupStep": "ORGANIZATION_VERIFICATION_FORM_PREPARED_UNSUBMITTED",
+    "accountSetupStep": "PUBLISHER_VERIFICATION_IN_PROGRESS",
     "waitingFor": [
-      "Separate Microsoft Artifact Signing Terms of Use acceptance",
-      "Verified company-domain primary and secondary emails, official website, registered business address and identifier disclosure authorization",
-      "Microsoft publisher identity validation and any required owner identity steps",
-      "Public Trust certificate profile, real signing and protected graphical acceptance"
+      "Microsoft publisher verification completion or an actionable verification/document request",
+      "Public Trust certificate profile and real first-party signing",
+      "Original protected graphical install/uninstall/rollback and installed connection acceptance"
     ],
     "billingAddressSupplied": true,
     "credentialsPersistedByBuild": false,
@@ -147,12 +167,23 @@
     "identityVerifierAssignedToExistingOwner": "Signing account scope only",
     "newApplicationPrincipalCreated": false,
     "newAuthenticationMethodEnrolled": false,
-    "identityValidationRequestCreated": false,
+    "identityValidationRequestCreated": true,
     "certificateProfileCreated": false,
     "customerAgreementAccepted": true,
     "paymentRegistrationCompleted": true,
     "actualInvoiceInspected": false,
-    "monthlySigningBillingBeginsWithAccountCreation": true
+    "monthlySigningBillingBeginsWithAccountCreation": true,
+    "identityValidationStatus": "In Progress",
+    "artifactSigningTermsAccepted": true,
+    "serviceWideAgreementAccepted": true,
+    "companyAddressConfirmedByOwner": true,
+    "companyWebsiteAndEmailsSourced": true,
+    "configuredNativeMailAliasesVerified": true,
+    "identifierDisclosureApproved": true,
+    "identifierSubmitted": true,
+    "identifierValueStoredInRepository": false,
+    "certificateProfilesAfterSubmission": 0,
+    "certificateProfilesObservedAt": "2026-10-24T00:17:48.632Z"
   },
   "knownGaps": [
     "Microsoft publisher verification, Public Trust profile and real first-party cloud signing",
