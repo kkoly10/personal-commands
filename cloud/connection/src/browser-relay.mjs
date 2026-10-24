@@ -3,6 +3,11 @@ import {WebSocketServer,WebSocket} from 'ws';
 import {verifyRelayTicket} from './browser-tickets.mjs';
 const MAX_FRAME=1500000,MAX_CONTROL=32768;
 const same=(a,b)=>['channelId','deviceId','sessionId','principal','expiresAt'].every(k=>a[k]===b[k]);
+// ChatGPT assigns each app a sandbox subdomain. Opt in to that host family;
+// this rule does not grant a session, replace its ticket, or match other domains.
+export const chatgptSandboxOrigins='https://*.web-sandbox.oaiusercontent.com';
+const chatgptSandboxOrigin=/^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.web-sandbox\.oaiusercontent\.com$/;
+export const browserOriginAllowed=(origin,rules)=>typeof origin==='string'&&rules.some(rule=>rule===chatgptSandboxOrigins?chatgptSandboxOrigin.test(origin):rule===origin);
 // Ephemeral media only. No owner/provider credentials, browser commands or SQL.
 // TLS terminates at the operator's reverse proxy; default bind is loopback.
 export function createBrowserRelay({secret,allowedOrigins=[],maxChannels=32,now=Date.now}={}){
@@ -11,7 +16,7 @@ export function createBrowserRelay({secret,allowedOrigins=[],maxChannels=32,now=
  const server=http.createServer((req,res)=>{res.writeHead(req.url==='/healthz'?200:404,{'content-type':'application/json','cache-control':'no-store'});res.end(JSON.stringify(req.url==='/healthz'?{alive:true,media:'viewport-jpeg-wss-v1',recording:false}:{error:{code:'NOT_FOUND'}}));});
  const wss=new WebSocketServer({noServer:true,maxPayload:MAX_FRAME,perMessageDeflate:false});
  const send=(ws,value,limit=MAX_FRAME)=>{if(ws?.readyState!==WebSocket.OPEN)return false;if(ws.bufferedAmount>limit)return false;const data=JSON.stringify(value);if(Buffer.byteLength(data)>limit)return false;ws.send(data);return true;};
- server.on('upgrade',(req,socket,head)=>{if(req.url!=='/browser/v1/media'||sockets.size>=maxChannels*2+8||req.headers.origin&&!allowedOrigins.includes(req.headers.origin)){socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return;}wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws,req));});
+ server.on('upgrade',(req,socket,head)=>{if(req.url!=='/browser/v1/media'||sockets.size>=maxChannels*2+8||req.headers.origin&&!browserOriginAllowed(req.headers.origin,allowedOrigins)){socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return;}wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws,req));});
  wss.on('connection',ws=>{
   sockets.add(ws);let claims,channel,authTimer=setTimeout(()=>ws.close(1008,'Authentication required'),5000),expiresTimer,windowStart=now(),count=0;
   ws.on('error',()=>{});

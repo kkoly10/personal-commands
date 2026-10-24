@@ -5306,6 +5306,7 @@
   },
   "browserCloudResume20261023": {
     "scope": "SCOPE-041",
+    "chatgptAcceptanceReport": "docs/CHATGPT-BROWSER-ACCEPTANCE-2026-10-24.md",
     "status": "B1_DEVELOPMENT_RELAY_AND_INSTALLED_EXECUTORS_QUALIFIED_HOST_GATES_OPEN",
     "report": "docs/BROWSER-CLOUD-RESUME-2026-10-23.md",
     "githubHostedCiRequired": false,
