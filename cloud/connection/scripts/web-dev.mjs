@@ -5,6 +5,7 @@ import os from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {handleWebApp} from '../src/web-app.mjs';
 import {WebHubStore} from '../src/web-hub-store.mjs';
+import {WorkspaceAuth} from '../src/workspace-auth.mjs';
 
 const root = fileURLToPath(new URL('../public', import.meta.url));
 const publicUrl = process.env.PC_PUBLIC_URL ?? 'https://personal-commands-connection.vercel.app';
@@ -20,6 +21,7 @@ if (!ownerToken && process.argv.includes('--live') && process.platform === 'win3
 }
 if (typeof ownerToken !== 'string' || ownerToken.length < 24) throw Error('Existing PC_OWNER_TOKEN or --live with the existing Windows owner vault is required.');
 const store = new WebHubStore({url:target.origin,ownerToken});
+const auth = process.env.PC_AUTH_SUPABASE_URL ? new WorkspaceAuth({url:process.env.PC_AUTH_SUPABASE_URL,key:process.env.PC_AUTH_SUPABASE_KEY,ownerToken,hubUrl:target.origin}) : undefined;
 let origin;
 const types={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.mp4':'video/mp4','.webm':'video/webm','.vtt':'text/vtt; charset=utf-8','.webmanifest':'application/manifest+json'};
 const server=http.createServer(async(req,res)=>{
@@ -27,7 +29,7 @@ const server=http.createServer(async(req,res)=>{
   res.once('finish',()=>process.stdout.write(JSON.stringify({method:req.method,path:pathname,status:res.statusCode,elapsedMs:Date.now()-started})+'\n'));
   try{
     if(req.headers.host!==new URL(origin).host){res.writeHead(403);res.end();return;}
-    if(pathname.startsWith('/app/api/'))return await handleWebApp(req,res,{store,ownerToken,publicUrl:target.origin,origin,development:true});
+    if(pathname.startsWith('/app/api/'))return await handleWebApp(req,res,{store,ownerToken,publicUrl:target.origin,origin,auth,development:true});
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}
     if(pathname==='/app'){res.writeHead(308,{location:'/app/'});res.end();return;}
     const relative=decodeURIComponent(pathname).replace(/^\/+/,''),file=path.resolve(root,relative.endsWith('/')?relative+'index.html':relative||'index.html');

@@ -5315,7 +5315,9 @@
     "githubHostedCiRequired": false,
     "automaticCrossDeviceRecoveryQualified": false,
     "actualChatHostQualified": true,
-    "qualifiedChatHosts": ["ChatGPT desktop web on macOS Chrome"],
+    "qualifiedChatHosts": [
+      "ChatGPT desktop web on macOS Chrome"
+    ],
     "physicalMobileAndClaudeQualified": false,
     "chatgptAcceptanceEvidence": "docs/evidence/2026-10-24/chatgpt-browser/acceptance.json",
     "chatgptPublicationEvidence": "docs/evidence/2026-10-24/chatgpt-browser/publication.json",
@@ -5330,5 +5332,24 @@
     "productionUrl": "https://personal-commands-connection.vercel.app/browser",
     "productionDeploymentId": "dpl_Hs7a7pkU6yJeN8AJeBNzWjQW56gJ",
     "publicationEvidence": "docs/evidence/2026-10-23/browser-cloud/publication.json"
+  },
+  "supabaseWorkspace20261023": {
+    "scope": "SCOPE-042",
+    "status": "DEDICATED_DATABASE_READY_EMAIL_DELIVERY_AND_ACCOUNT_ACCEPTANCE_PENDING",
+    "report": "docs/SUPABASE-WORKSPACE-2026-10-23.md",
+    "authProject": "bubpvvudboubngfyofhd",
+    "organization": "Crecy",
+    "existingDeviceHubPreserved": true,
+    "newPaidResources": false,
+    "nativeInstallPerformed": false,
+    "domain": "personalcommands.com",
+    "domainOrderStatus": "FAILED_PAYMENT_FAILED",
+    "domainRegistered": false,
+    "senderDomainRemoved": false,
+    "emailDeliveryVerified": false,
+    "accountDeviceAcceptanceVerified": false,
+    "productionAuthRollout": false,
+    "originalScopeId": "SCOPE-040",
+    "reconciliationReport": "docs/WORKSPACE-LIVE-INTEGRATION-2026-10-24.md"
   }
 }

@@ -766,8 +766,27 @@
       "status": "B1_CHATGPT_LOCAL_CLOUD_INTERACTION_VERIFIED_REMAINING_GATES_OPEN",
       "acceptance": "Serial design/re-attack; actual unprivileged sandboxed Linux browser; role/target/deadline/control/backpressure tests; installed Mac/Windows public relay verification; exact MCP envelopes; preserve the owner-approved development VM at the $18 monthly compute cap and clean only test fixtures; explicit host and recovery gaps.",
       "report": "docs/BROWSER-CLOUD-RESUME-2026-10-23.md",
-        "chatgptAcceptanceReport": "docs/CHATGPT-BROWSER-ACCEPTANCE-2026-10-24.md",
-        "phoneRepairReport": "docs/BROWSER-PHONE-REPAIR-2026-10-24.md"
+      "chatgptAcceptanceReport": "docs/CHATGPT-BROWSER-ACCEPTANCE-2026-10-24.md",
+      "phoneRepairReport": "docs/BROWSER-PHONE-REPAIR-2026-10-24.md"
+    },
+    {
+      "id": "SCOPE-042",
+      "title": "Supabase account access to the existing personal device workspace",
+      "origin": "Owner: use Supabase signed into Mac Chrome; explicitly select Crecy, October 23, 2026; dedicated project and separate branded sender selected after real shared-email acceptance failed",
+      "reason": "Replace the owner-key-only browser entry with application account sign-in and a durable link to the existing Mac/Windows hub.",
+      "workstreams": [
+        "CONN-01",
+        "AUTO-04",
+        "PERSONAL-05",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "DEDICATED_DATABASE_READY_EMAIL_DELIVERY_AND_ACCOUNT_ACCEPTANCE_PENDING",
+      "acceptance": "Serial design and implementation reviews; local Windows browser/API and actual Mac PostgreSQL checks; verified Supabase sign-in, one-owner binding, isolated unrelated accounts, session revocation, logout/refresh races and actual existing device access. Preserve native privacy/Stop and MCP connections; no GitHub CI dependency.",
+      "report": "docs/SUPABASE-WORKSPACE-2026-10-23.md",
+      "evidence": "docs/evidence/2026-10-23/workspace-auth/checkpoint.json",
+      "originalScopeId": "SCOPE-040",
+      "reconciliationReport": "docs/WORKSPACE-LIVE-INTEGRATION-2026-10-24.md"
     }
   ]
 }

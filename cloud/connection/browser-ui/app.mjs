@@ -2,19 +2,32 @@ import {App} from '@modelcontextprotocol/ext-apps';
 import {acceptBrowserStatus,liveBrowserView,browserReplyMatches,browserKeyInput,browserAddress} from './state.mjs';
 const $=id=>document.getElementById(id),canvas=$('screen'),ctx=canvas.getContext('2d'),embedded=window.parent!==window;
 let bridge,ws,binding,session,frame,lastFrameAt=0,requestId=0,sequence=0,composing=false,inputTail=Promise.resolve(),frameGeneration=0,rendering=false,latestFrame,connectionGeneration=0,stopped=false,pendingOpen,pendingRecovery,opening=false,renewing=false,recovering=false;
+let webAccountScope=null,webAccountInvalidated=false;
 const requests=new Map(),sessions=new Map();
 const message=value=>{$('message').textContent=value;};
 const target=b=>({execution:b.execution,deviceId:b.deviceId,sessionId:b.sessionId});
 function remember(result){const meta=result._meta?.['pc/browser'];if(meta)sessions.set(meta.execution+':'+meta.deviceId,meta);return meta;}
-async function acceptReply(result,generation){const metadata=remember(result);if(browserReplyMatches({requestGeneration:generation,currentGeneration:connectionGeneration,selectedExecutor:$('executor').value,metadata}))await connect(result);}
+async function acceptReply(result,generation){if(webAccountInvalidated||generation!==connectionGeneration)return;const metadata=result._meta?.['pc/browser'];if(browserReplyMatches({requestGeneration:generation,currentGeneration:connectionGeneration,selectedExecutor:$('executor').value,metadata})){remember(result);await connect(result);}}
 async function server(name,args={}){
+ if(!bridge&&(webAccountInvalidated||!webAccountScope))throw Error(webAccountInvalidated?'WEB_ACCOUNT_CHANGED':'WEB_SESSION_REQUIRED');
+ const accountScope=webAccountScope;
  const path={'browser.workspace.executors':'executors','browser.workspace':'workspace','browser.viewer.renew':'renew','browser.workspace.recover':'recover'}[name];
- const value=bridge?await bridge.callServerTool({name,arguments:args}):await fetch('/app/api/browser/'+path,{method:path==='executors'?'GET':'POST',headers:path==='executors'?{}:{'content-type':'application/json'},...(path==='executors'?{}:{body:JSON.stringify(args)})}).then(async r=>{const v=await r.json();if(!r.ok)throw Error(v.error?.code??'Connection unavailable');return v;});
+ const value=bridge?await bridge.callServerTool({name,arguments:args}):await fetch('/app/api/browser/'+path,{method:path==='executors'?'GET':'POST',credentials:'same-origin',cache:'no-store',headers:{'x-pc-account':webAccountScope,...(path==='executors'?{}:{'content-type':'application/json'})},...(path==='executors'?{}:{body:JSON.stringify(args)})}).then(async r=>{const v=await r.json();if(!r.ok){if(['WEB_ACCOUNT_CHANGED','WEB_SESSION_REQUIRED','WEB_WORKSPACE_REQUIRED'].includes(v.error?.code))invalidateWebAccount();throw Error(v.error?.code??'Connection unavailable');}return v;});
+ if(!bridge&&(webAccountInvalidated||webAccountScope!==accountScope))throw Error('WEB_ACCOUNT_CHANGED');
  if(value.isError)throw Error(value.content?.find(b=>b.type==='text')?.text??'Browser unavailable');return value;
 }
-function controls(){const live=liveBrowserView({socketOpen:ws?.readyState===WebSocket.OPEN,session,frame,lastFrameAt}),human=live&&session.controller==='human',selected=!!$('executor').value,busy=opening||renewing||recovering;const empty=!binding?(selected?'No browser open on this computer':'Choose a computer'):'View disconnected';$('open').disabled=busy||!selected;$('take').disabled=!live||human;$('return').disabled=!human;$('text').disabled=!human;$('enter').disabled=!human;$('go').disabled=busy||(!live&&(!!binding||!selected));$('reconnect').disabled=!binding||busy;$('recover').disabled=!binding||live||busy;$('owner').textContent=live?(human?'You have control':'Agent has control'):empty;$('state').textContent=live?'Connected':busy?'Connecting…':ws?.readyState===WebSocket.OPEN?'Waiting for live view':!binding&&selected?'Ready to open':empty;canvas.classList.toggle('human-control',!!human);canvas.style.opacity=live?'1':'.4';}
+function controls(){const live=liveBrowserView({socketOpen:ws?.readyState===WebSocket.OPEN,session,frame,lastFrameAt}),human=live&&session.controller==='human',selected=!!$('executor').value,busy=opening||renewing||recovering||webAccountInvalidated;const empty=!binding?(selected?'No browser open on this computer':'Choose a computer'):'View disconnected';$('open').disabled=busy||!selected;$('take').disabled=!live||human;$('return').disabled=!human;$('text').disabled=!human;$('enter').disabled=!human;$('go').disabled=busy||(!live&&(!!binding||!selected));$('reconnect').disabled=!binding||busy;$('recover').disabled=!binding||live||busy;$('owner').textContent=live?(human?'You have control':'Agent has control'):empty;$('state').textContent=live?'Connected':busy?'Connecting…':ws?.readyState===WebSocket.OPEN?'Waiting for live view':!binding&&selected?'Ready to open':empty;canvas.classList.toggle('human-control',!!human);canvas.style.opacity=live?'1':'.4';}
 function state(v){if(binding&&v.sessionId!==binding.sessionId)return;session=acceptBrowserStatus(session,v);if(document.activeElement!==$('url')&&/^https?:/.test(session.url??''))$('url').value=session.url;controls();}
 function closeView(){connectionGeneration++;frameGeneration++;latestFrame=null;ws?.close();ws=null;frame=null;session=null;lastFrameAt=0;renewing=false;for(const {reject,timer}of requests.values()){clearTimeout(timer);reject(Error('View disconnected'));}requests.clear();controls();}
+function invalidateWebAccount(){
+ if(embedded||webAccountInvalidated)return;
+ webAccountInvalidated=true;stopped=true;closeView();binding=null;sessions.clear();pendingOpen=null;pendingRecovery=null;
+ ctx.clearRect(0,0,canvas.width,canvas.height);canvas.hidden=true;$('empty').hidden=false;
+ $('empty').textContent='Sign in to your workspace, then reload this browser.';
+ $('executor').replaceChildren(new Option('Sign in to your workspace…',''));$('url').value='';$('profile').value='workspace';$('text').value='';
+ $('signin').hidden=false;controls();message('Your workspace account changed. This view was cleared; no browser action was repeated.');
+}
+window.addEventListener('storage',event=>{if(!embedded&&webAccountScope&&event.key==='pc.account-scope'&&event.newValue!==webAccountScope)invalidateWebAccount();});
 function request(action,args={}){return new Promise((resolve,reject)=>{if(ws?.readyState!==WebSocket.OPEN)return reject(Error('View disconnected'));const id=++requestId,timer=setTimeout(()=>{requests.delete(id);reject(Error('Input outcome unconfirmed; inspect the page before retrying.'));},12000);requests.set(id,{resolve,reject,timer});ws.send(JSON.stringify({type:'request',id,action,args}));});}
 async function paint(){if(rendering||!latestFrame||stopped)return;rendering=true;const m=latestFrame;latestFrame=null;const generation=frameGeneration;try{const bytes=Uint8Array.from(atob(m.jpeg),c=>c.charCodeAt(0)),bitmap=await createImageBitmap(new Blob([bytes],{type:'image/jpeg'}));if(generation===frameGeneration){canvas.width=m.frame.width;canvas.height=m.frame.height;ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);frame=m.frame;lastFrameAt=Date.now();canvas.hidden=false;$('empty').hidden=true;controls();}bitmap.close();}catch{message('A frame could not be displayed.');}finally{rendering=false;if(latestFrame)void paint();}}
 function selectBinding(){const value=binding.execution+':'+binding.deviceId;if(!Array.from($('executor').options).some(o=>o.value===value))$('executor').add(new Option('Selected computer',value));$('executor').value=value;}
@@ -49,7 +62,10 @@ async function navigateFromAddress(){const generation=connectionGeneration;try{c
 $('go').onclick=navigateFromAddress;$('url').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();void navigateFromAddress();}};
 $('enter').onclick=()=>input({kind:'key',key:'Enter'});
 window.addEventListener('pagehide',()=>{stopped=true;closeView();});
-window.addEventListener('pageshow',event=>{if(event.persisted){stopped=false;void renewView();}});
+window.addEventListener('pageshow',event=>{if(event.persisted&&!webAccountInvalidated){stopped=false;void renewView();}});
 setInterval(()=>{if(!stopped)controls();},1000);
 if(embedded){bridge=new App({name:'Personal Commands Browser',version:'0.1.0'},{});bridge.ontoolresult=restoreResult;await bridge.connect();}
-try{await loadExecutors();}catch(e){message(e.message==='WEB_SESSION_REQUIRED'?'Open the Personal Commands workspace and sign in, then reload this browser.':e.message);}
+try{
+ if(!embedded){const response=await fetch('/app/api/session',{credentials:'same-origin',cache:'no-store'}),value=await response.json();if(!response.ok||value.authenticated!==true)throw Error(value.error?.code??'WEB_SESSION_REQUIRED');webAccountScope=value.user?.id??'connection_key';if(value.user&&!value.workspace)throw Error('WEB_WORKSPACE_REQUIRED');}
+ await loadExecutors();
+}catch(e){if(!embedded)$('signin').hidden=false;message(e.message==='WEB_SESSION_REQUIRED'?'Open your workspace to sign in with email, then reload this browser.':e.message==='WEB_WORKSPACE_REQUIRED'?'Your account is signed in. Link your existing workspace before opening its browsers.':e.message);}

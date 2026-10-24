@@ -1,0 +1,31 @@
+✔ a late browser reply cannot repopulate another account or stale executor session map (1.037042ms)
+✔ standalone browser reads and effects carry the account observed when this panel was opened (12.477333ms)
+✔ a server-observed account change invalidates the old browser panel before reporting the refusal (0.74625ms)
+✖ a late successful executor reply is discarded after account invalidation or replacement (1.180125ms)
+✔ embedded in-chat browsing retains its own MCP authentication without a web login prerequisite (0.371166ms)
+✔ an invalidated or not-yet-authenticated standalone panel cannot dispatch a queued browser effect (0.372292ms)
+✔ workspace copy distinguishes implemented browsing from unimplemented desktop streaming (3.259375ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.006084
+
+✖ failing tests:
+
+test at cloud/connection/tests/browser-account-integration.test.mjs:25:1
+✖ a late successful executor reply is discarded after account invalidation or replacement (1.180125ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-account-integration.test.mjs:31:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /WEB_ACCOUNT_CHANGED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

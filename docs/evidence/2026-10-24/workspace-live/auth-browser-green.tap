@@ -1,0 +1,27 @@
+✔ a late browser reply cannot repopulate another account or stale executor session map (1.120042ms)
+✔ standalone browser reads and effects carry the account observed when this panel was opened (13.444625ms)
+✔ a server-observed account change invalidates the old browser panel before reporting the refusal (0.739041ms)
+✔ embedded in-chat browsing retains its own MCP authentication without a web login prerequisite (0.872459ms)
+✔ workspace copy distinguishes implemented browsing from unimplemented desktop streaming (2.300875ms)
+✔ sealed provider values reject tampering, changed owner, other hub and wrong purpose (1.222542ms)
+✔ account session stores only sealed credentials and verifies current provider identity (1.13475ms)
+✔ one cross-instance refresh lease and deletion prevent logout resurrection (2.076709ms)
+✔ provider verified subject and session ID must match the saved account (0.343792ms)
+✔ the actual Supabase SDK creates browser-bound PKCE without browser token storage (5.138375ms)
+✔ an unrelated account cannot list, describe, call, read receipts or pair an existing hub (27.039708ms)
+✔ existing-owner proof links the exact account; wrong-account headers fail before hub access (10.51025ms)
+✔ unlinked and changed accounts cannot discover or open local or cloud browsers (6.618042ms)
+✔ connection metadata exposes the implemented browser route without promising full desktop streaming (2.231209ms)
+✔ invalid account cookie never falls back to a previous owner recovery session; logout is durable (2.670375ms)
+✔ explicit owner-key recovery works during an Auth outage without silently granting access (5.798125ms)
+✔ sign-in input, origin, callback state and expiry errors never expose provider diagnostics (3.129416ms)
+✔ a custom website origin changes sign-in only; the existing native hub remains stable (2.942125ms)
+✔ the branded email uses the provider confirmation URL for both button and fallback (1.428625ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.43025

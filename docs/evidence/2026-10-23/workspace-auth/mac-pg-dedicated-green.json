@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-23T22:30:26.191Z",
+  "platform": "darwin",
+  "executable": "/opt/homebrew/bin/node",
+  "args": [
+    "--test",
+    "cloud/connection/tests/workspace-auth-postgres.test.mjs"
+  ],
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommandsWorkspaceAuthQA",
+  "exitCode": 0,
+  "outputComplete": true,
+  "rendered": "[stdout] ▶ actual PostgreSQL account binding, session revocation and cross-instance refresh\n[stdout]   ✔ private tables have RLS and no browser grants; missing transport cannot call the RPC (38.865333ms)\n[stdout]   ✔ unrelated verified accounts see no workspace; concurrent claims never replace the winner (107.568834ms)\n[stdout]   ✔ concurrent refresh has one lease; stale completion and logout cannot resurrect a session (90.707375ms)\n[stdout]   ✔ provider revocation, anonymous users and expired app sessions lose access immediately (107.229791ms)\n[stdout] ✔ actual PostgreSQL account binding, session revocation and cross-instance refresh (1273.337375ms)\n[stdout] ℹ tests 5\n[stdout] ℹ suites 0\n[stdout] ℹ pass 5\n[stdout] ℹ fail 0\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 1326.536"
+}
