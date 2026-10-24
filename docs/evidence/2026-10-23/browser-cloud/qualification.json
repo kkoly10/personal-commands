@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-24T00:55:20.994Z",
+  "scope": "SCOPE-041",
+  "phase": "ACTUAL_CLOUD_AND_STAGED_HUB_QUALIFIED_NATIVE_ROLLOUT_PENDING",
+  "githubHostedCiRequired": false,
+  "developmentServer": {
+    "provider": "DigitalOcean",
+    "id": 612072013,
+    "region": "nyc1",
+    "plan": "s-2vcpu-2gb",
+    "hourlyUsd": 0.027,
+    "monthlyComputeCapUsd": 18,
+    "paidAddOns": false,
+    "ownerApprovedKeepRunning": true,
+    "automaticProviderLifecycle": false
+  },
+  "sourceBinding": {
+    "base": "55d7162f4faab70801bc53dbbd8ffff0cb464954",
+    "initialAgent": "f550472eb65b7c8ec73f614d46b58dd168ff2c80",
+    "nativeFullSuites": "69e3227",
+    "latestApplication": "b228392",
+    "nativeAgentUnchangedSinceFullSuites": true,
+    "linuxInstalledWorkerManifestSource": "f550472eb65b7c8ec73f614d46b58dd168ff2c80"
+  },
+  "native": {
+    "windows": {
+      "tests": 912,
+      "pass": 756,
+      "fail": 1,
+      "skipped": 155,
+      "remainingFailure": "existing Windows Microsoft Edge BROWSER_WINDOW_AMBIGUOUS"
+    },
+    "mac": {
+      "tests": 921,
+      "pass": 809,
+      "fail": 0,
+      "skipped": 112
+    }
+  },
+  "cloud": {
+    "windows": {
+      "source": "403da85",
+      "tests": 110,
+      "pass": 99,
+      "fail": 0,
+      "skipped": 11
+    },
+    "mac": {
+      "source": "b228392",
+      "tests": 125,
+      "pass": 116,
+      "fail": 0,
+      "skipped": 9
+    },
+    "linux": {
+      "source": "b228392",
+      "tests": 110,
+      "pass": 99,
+      "fail": 0,
+      "skipped": 11
+    },
+    "linuxWorker": {
+      "source": "b228392",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "actualInternet": {
+    "tlsAndWss": true,
+    "unicodeFormIndependentReadback": true,
+    "humanHandback": true,
+    "workerHardKillRecovery": true,
+    "recoveryBlankNoEffectsReplayed": true,
+    "sameDevice": true,
+    "rendererSandboxVerified": true,
+    "osServiceIdentitySeparation": true
+  },
+  "standardMcpAppsHost": {
+    "actualSdkAppBridge": true,
+    "realChatGPT": false,
+    "realClaude": false,
+    "physicalPhone": false
+  },
+  "remaining": [
+    "installed Mac/Windows outbound media rollout",
+    "production promotion",
+    "actual ChatGPT/Claude rendering and connection refresh",
+    "physical phone/cellular",
+    "both-laptops-offline acceptance",
+    "durable profiles and distributed recovery",
+    "automatic provisioning/idle cleanup",
+    "commercial soak, loss, concurrency and egress qualification",
+    "original full-stack and whole-desktop gates"
+  ],
+  "files": [
+    {
+      "path": "browser-entry-red.tap",
+      "bytes": 1130,
+      "sha256": "3f9fa9a49c5c086c7ff358385548941adfa3c9928a199f34445c46489a5ecea8",
+      "stats": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "cloud-entry-final.tap",
+      "bytes": 12397,
+      "sha256": "22ddec314742e2077107f5f1157c087911654816476f8f85f845876d79a61985",
+      "stats": {
+        "tests": 110,
+        "pass": 99,
+        "fail": 0,
+        "skipped": 11
+      }
+    },
+    {
+      "path": "deployment-acceptance-personal-commands-connection-ir5w1unsf-komlan-kouhikos-projects.vercel.app.json",
+      "bytes": 1482,
+      "sha256": "f84fb4baa286caa3d1aba1a74a0540b9ca016b0509cef32ad90e52f165fbca4e"
+    },
+    {
+      "path": "host-qualification-red.json",
+      "bytes": 421,
+      "sha256": "436a7a3334008c869c7e3618f2b02ebe646cea649f646e3815e492e254966a1c"
+    },
+    {
+      "path": "host-qualification.json",
+      "bytes": 1422,
+      "sha256": "0c388382cb8c084ffd165b66caca753bdb85f1e26fa23592d136007fd004fe9d"
+    },
+    {
+      "path": "identity-lifecycle-green.tap",
+      "bytes": 377,
+      "sha256": "c8bc8d34deee93eca168fa60bcafbfb2b899c2aa3ae31db304dafd01120ca9b0",
+      "stats": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "internet-acceptance.json",
+      "bytes": 733,
+      "sha256": "134e2e2339872a4fff0f3464eca0b26c8d8ce09b8a9ab6f621ce21d095d81144"
+    },
+    {
+      "path": "lifecycle-green.tap",
+      "bytes": 378,
+      "sha256": "9f67879c90119d89e0b2e6ebf54cdb312314bc64aeaf1c01e7ab5a2f605bdb44",
+      "stats": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "linux-cloud-b228392.tap",
+      "bytes": 12439,
+      "sha256": "ba9285b2d74a9a4c1ff80b4865be9815d25be81c1e62871055041797a6e15697",
+      "stats": {
+        "tests": 110,
+        "pass": 99,
+        "fail": 0,
+        "skipped": 11
+      }
+    },
+    {
+      "path": "linux-cloud-ea21563.tap",
+      "bytes": 12334,
+      "sha256": "8f8205ddba2cbe82ecb7e9d38b45597986259d686a65e24fb186acd5edc8dcec",
+      "stats": {
+        "tests": 109,
+        "pass": 98,
+        "fail": 0,
+        "skipped": 11
+      }
+    },
+    {
+      "path": "linux-cloud-f550472.tap",
+      "bytes": 1033,
+      "sha256": "09fc5805163d86123d4ab9bc1a5150bc81fc28506082e1a2da834839b7035a58"
+    },
+    {
+      "path": "linux-cloud-fc0bcdd.tap",
+      "bytes": 11906,
+      "sha256": "c00e6940871efcc3f1ba7293bdf88670160e0ead0e5c1492766ccd9934408b4f",
+      "stats": {
+        "tests": 104,
+        "pass": 93,
+        "fail": 0,
+        "skipped": 11
+      }
+    },
+    {
+      "path": "linux-cloud-viewport.jpg",
+      "bytes": 27790,
+      "sha256": "36cc260cb876e3ba34a59cc8c733fbf29e3c0e7dd61475f6fe99f595627d1ad7"
+    },
+    {
+      "path": "linux-worker-b228392.tap",
+      "bytes": 562,
+      "sha256": "01efb760a853ae684a9de16e8d9bf5afd01fb9806410fc3c960e7535afb2c947",
+      "stats": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "linux-worker-initial.tap",
+      "bytes": 462,
+      "sha256": "4b26e8372935350d93035323563c3f9dae23befada31f3ae9fc987c6a57d51cb",
+      "stats": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "mac-cloud-b228392.tap",
+      "bytes": 14956,
+      "sha256": "b77cdd9334902011d4ebd17ff6a2cdf8718db5e92b6401fc4ab8d4e11b486484",
+      "stats": {
+        "tests": 125,
+        "pass": 116,
+        "fail": 0,
+        "skipped": 9
+      }
+    },
+    {
+      "path": "mac-cloud-ea21563.tap",
+      "bytes": 14854,
+      "sha256": "0dc036658adc3e2a1b4ae50f7e82616d9f04483e250dc775cb7cd7171e3e239d",
+      "stats": {
+        "tests": 124,
+        "pass": 115,
+        "fail": 0,
+        "skipped": 9
+      }
+    },
+    {
+      "path": "mac-cloud-fc0bcdd.tap",
+      "bytes": 14314,
+      "sha256": "151643c7f2db300f6715b55e01c952b6881e59ae959ad21773ef8cb3f2b535e7",
+      "stats": {
+        "tests": 119,
+        "pass": 110,
+        "fail": 0,
+        "skipped": 9
+      }
+    },
+    {
+      "path": "mac-full-69e3227.tap",
+      "bytes": 93939,
+      "sha256": "9bd96372d6f154d3953c1cc65738c520b0df9b466fc9c8f2e25744c818924288",
+      "stats": {
+        "tests": 921,
+        "pass": 809,
+        "fail": 0,
+        "skipped": 112
+      }
+    },
+    {
+      "path": "mac-full-final.tap",
+      "bytes": 93574,
+      "sha256": "e80086542804cf11cdb59b627ac931b803da3fb5078cbf2d67e13af60c147766",
+      "stats": {
+        "tests": 918,
+        "pass": 807,
+        "fail": 0,
+        "skipped": 111
+      }
+    },
+    {
+      "path": "mac-full-initial.tap",
+      "bytes": 94217,
+      "sha256": "ed9f82ca8b8645c2d07daae382274bd94864fbd43115fff028fd1fedae24a72d",
+      "stats": {
+        "tests": 918,
+        "pass": 806,
+        "fail": 1,
+        "skipped": 111
+      }
+    },
+    {
+      "path": "media-green.tap",
+      "bytes": 266,
+      "sha256": "0a2b4646a313dc74558d1387f897b2f17bfd9946d61a1629977e2e192fe66df5",
+      "stats": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "media-initial.tap",
+      "bytes": 1666,
+      "sha256": "34a8d4729d9537c34d2dd72d64cc7dc81b82f155ae365e51b261622e301d1895",
+      "stats": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "panel-final.jpg",
+      "bytes": 50511,
+      "sha256": "b152cc4ada7b63dd04a2a01dc08a82935b9c534956feefdc4c51b29915d08f42"
+    },
+    {
+      "path": "panel-layout-acceptance.json",
+      "bytes": 590,
+      "sha256": "50b1c6b239088c372cbb9782f7a98316626dad1529912403c6b6e08b249ceca4"
+    },
+    {
+      "path": "rollout-config-focused.tap",
+      "bytes": 862,
+      "sha256": "20876d3e40b5b4324e8e39e213b9fa6ae9332312cec4108bea9041a287e5698c",
+      "stats": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "viewer-identity-red.tap",
+      "bytes": 1084,
+      "sha256": "c3ca85b6f56addb1054ffe10978a28323a685e411612bad571c515f7a2eb6f41",
+      "stats": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "viewer-transition-red.tap",
+      "bytes": 1057,
+      "sha256": "89a113f82b9d5b28839b9d681a068563d7954925fd6053a67d84fc6061777e42",
+      "stats": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "windows-edge-isolated.tap",
+      "bytes": 1089,
+      "sha256": "3a57a587d4cf6071761729be8d6224a09d0a7a12d64b028c6e22f32ad638ae7e",
+      "stats": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "windows-full-69e3227.tap",
+      "bytes": 92863,
+      "sha256": "8cb1fa0c5afa9dbdc977d26a041664ff3db0813f81f5c0f86b783bc8b374e377",
+      "stats": {
+        "tests": 912,
+        "pass": 756,
+        "fail": 1,
+        "skipped": 155
+      }
+    },
+    {
+      "path": "windows-full-f550472.tap",
+      "bytes": 92486,
+      "sha256": "5ec557fa045d9bcfd259d97af370f1ef4c602cd8294dc9401c8a3ade6b42ad59",
+      "stats": {
+        "tests": 909,
+        "pass": 753,
+        "fail": 1,
+        "skipped": 155
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+✖ viewer disconnect during queued takeover fences the old transition and retains human ownership (6.5024ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 266.8879
+
+✖ failing tests:
+
+test at agent\tests\browser-viewer-lifecycle.test.mjs:5:1
+✖ viewer disconnect during queued takeover fences the old transition and retains human ownership (6.5024ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'transitioning'
+  - 'human'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-browser-architecture/agent/tests/browser-viewer-lifecycle.test.mjs:11:78)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'transitioning',
+    expected: 'human',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

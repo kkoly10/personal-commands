@@ -1,0 +1,11 @@
+✔ browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch (3311.908281ms)
+✔ failed actual browser startup does not announce ready or leave the runtime mutex held (1329.443789ms)
+✔ viewer disconnect during queued takeover fences the old transition and retains human ownership (6.784391ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5326.457702

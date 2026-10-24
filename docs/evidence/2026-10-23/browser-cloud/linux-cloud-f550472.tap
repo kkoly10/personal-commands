@@ -1,0 +1,13 @@
+b5c9fd866eb666c3859a3d8496aa30ac9e59638b77b6ce1f731841336232a038  /tmp/pc-worker.tar.gz
+
+> personal-commands-connection@0.1.0 test
+> node scripts/build-browser-ui.mjs --check && node scripts/build-web-assets.mjs --check && node --test tests/*.test.mjs
+
+file:///opt/personal-commands-browser/cloud/connection/scripts/build-browser-ui.mjs:8
+for(const [name,bytes]of Object.entries(files)){const file=new URL('public/'+name,root);if(process.argv.includes('--check')){if(await fs.readFile(file,'utf8').catch(()=>null)!==bytes)throw Error('Browser UI build is stale: '+name);}else{await fs.mkdir(new URL('./',file),{recursive:true});await fs.writeFile(file,bytes);}}
+                                                                                                                                                                                             ^
+
+Error: Browser UI build is stale: browser/app.html
+    at file:///opt/personal-commands-browser/cloud/connection/scripts/build-browser-ui.mjs:8:190
+
+Node.js v24.15.0

@@ -1,0 +1,50 @@
+{
+  "at": "2026-10-24T00:53:09.508Z",
+  "origin": "https://personal-commands-connection-ir5w1unsf-komlan-kouhikos-projects.vercel.app",
+  "ready": true,
+  "browserMcp": true,
+  "legacyAndHubDiscoveryPreserved": true,
+  "resourceMime": "text/html;profile=mcp-app",
+  "resourceSha256": "6c4e5640f580290d5bb40ff532740608e8a8e9c71c64b1a8c059da0f5bd78ec0",
+  "hiddenViewerMetadata": true,
+  "standaloneCsp": true,
+  "existingWebSession": true,
+  "cloudExecutorReady": true,
+  "executors": [
+    {
+      "execution": "local",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "label": "Komlan’s Windows PC",
+      "platform": "win32",
+      "status": "online",
+      "mediaAvailable": false,
+      "automaticFailover": false
+    },
+    {
+      "execution": "local",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "label": "Komlan’s Mac",
+      "platform": "darwin",
+      "status": "online",
+      "mediaAvailable": false,
+      "automaticFailover": false
+    },
+    {
+      "execution": "cloud",
+      "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "label": "Browser cloud development · NYC1",
+      "platform": "linux",
+      "status": "online",
+      "mediaAvailable": true,
+      "automaticFailover": false
+    }
+  ],
+  "liveWssWithDocumentedChatGPTOrigin": {
+    "firstFrameMs": 586,
+    "width": 1200,
+    "height": 657,
+    "sessionId": "4a0437a1-c980-43f8-81ff-6a2c52e2e108"
+  },
+  "realChatHost": false,
+  "physicalMobile": false
+}
