@@ -38,4 +38,20 @@ The keyboard pass also reproduced a product defect: Tab remained trapped in the 
 
 The visible profile field also retained its `workspace` default when showing a differently named existing session. The retained live screenshot and native session status reproduce the mismatch. Connecting now copies the exact session's profile ID into the field once; ongoing frame/status updates do not overwrite a person's draft for another opening. Final host checks must compare the displayed profile with native status.
 
-Windows final candidate: 114 total, 103 passed, zero failed, 11 skipped. Final Mac/Linux, v2 host UI, device switching, publication and cleanup are pending.
+## Final verification
+
+Candidate source **3d6e153e77b03eb4f5ff74e1ce87954d16bef55a** passed the complete connection suite locally: Windows/Node 24.15.0 114 total, 103 passed, zero failed, 11 skipped; Mac/Node 26.7.0 129 total, 120 passed, zero failed, 9 skipped; actual Linux/Node 24.15.0 as pc-browser 114 total, 103 passed, zero failed, 11 skipped. The native agent code was unchanged. The existing Windows full native suite's Edge ambiguity remains outside this result.
+
+The staged production deployment dpl_6jyi2x9tEZJddpReWTugjvNYNMp8 was verified before promotion. The live public origin then passed exact v2 resource bytes (SHA-256 7899dec8c2b8bb9fa4e09f9b95e145ce4ead4adc3a36e8e777b441c21537d166), legacy/hub discovery, both browser entry routes, existing web-session auth, all three online executors and real WSS. The verifier now accepts an explicit owned session ID instead of accidentally reusing a closed old checkpoint. No keys or hidden viewer metadata are in evidence.
+
+After Refresh tools, a second actual chat at https://chatgpt.com/c/6adc11fd-648c-83ea-b6c3-a0fee2176bb1 rendered v2 with CSP enforced. The model reported client confirmation as not yet observed, separately from service readiness. Native UI readback confirmed the correct profile ID; Shift+Tab moved from the live canvas to Go and from the text relay field to Return to agent. Take control, handback and the original two-write fixture state remained intact.
+
+The same panel's device selector opened Windows session 23f53faa-d331-4559-bbd5-714f69a6e077 and Mac session a73a8950-fc50-4228-985c-1ac1f07f75d0. Both showed live views, accepted Take control and Go, and returned to agent control. Native observations independently verified the Windows navigation to example.org and Mac navigation to the owned Personal Commands homepage. A real ChatGPT follow-up supplied no session ID and correctly discovered/read that existing Windows session. Switching back selected the original cloud session/profile/PID with its unchanged two-write state.
+
+The three trial sessions were closed and their original PIDs independently confirmed absent. The loopback form service was stopped. The original ChatGPT custom-app development preference was restored and its CSP-off badge observed; the enforced-CSP trial remains separately recorded. The development VM, enrollment, worker, relay and Caddy stay active under the earlier approved $18/month compute cap. A new clean cloud session, profile owner-workspace-20261024, is left open on the owned public homepage for the owner, with a working panel in the second chat.
+
+See [sanitized acceptance evidence](evidence/2026-10-24/chatgpt-browser/acceptance.json). Native screenshots stay in the owner's Mac test folder; full desktop images were not published to the repository. Git publication and final deployed-source reconciliation are recorded in the accompanying publication evidence.
+
+## Limits retained
+
+This is one real ChatGPT desktop-web host operated through native UI tools. It is not physical human, iPhone/cellular or Claude qualification, an automatic migration/failover guarantee, commercial capacity/soak acceptance, or completion of the original full-stack/whole-desktop gates. One post-promotion connector call stalled and was cancelled; later read-only probes and actual ChatGPT calls succeeded. Zero-downtime connector rollouts remain unqualified. The native Mac accessibility traversal limitation after reload is retained; full document navigation restored the tree for the final tests. No new native binary, permission grant, account approval workflow or browser-profile transfer was introduced.
