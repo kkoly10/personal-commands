@@ -7,19 +7,19 @@ import * as state from '../browser-ui/state.mjs';
 
 // Exercise the real UI module and its event handlers. This bounded DOM/relay
 // fixture tests wiring and races, not Safari rendering or Internet media.
-async function panel(t,{embedded=false,initialResult,call}={}){
- const elements=new Map(),listeners=new Map(),calls=[],sockets=[],timers=new Set();
+async function panel(t,{embedded=false,initialResult,call,bitmap=async()=>({close(){}}),autoFrame=true}={}){
+ const elements=new Map(),listeners=new Map(),calls=[],sockets=[],timers=new Set(),scheduled=new Map();
  const document={activeElement:null,getElementById(id){if(!elements.has(id))elements.set(id,{id,value:id==='profile'?'workspace':id==='url'?'https://example.com':'',disabled:['go','take','return','text','reconnect','recover','enter'].includes(id),hidden:id==='screen',style:{},dataset:{},classList:{toggle(){}},options:[],textContent:'',focus(){document.activeElement=this;},replaceChildren(...v){this.options=v;this.value=v[0]?.value??'';},add(v){this.options.push(v);},getBoundingClientRect(){return {left:0,top:0,width:350,height:250};},getContext(){return {drawImage(){}};},setPointerCapture(){},releasePointerCapture(){}});return elements.get(id);}};
  const result=(id='owned-session')=>({structuredContent:{sessionId:id,profileId:'workspace',state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'},_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:id,url:'wss://synthetic.invalid',viewerToken:'synthetic-ticket',expiresAt:Date.now()+600000}}});
  const server=async(name,args)=>{calls.push({name,args:structuredClone(args)});if(call){const v=await call(name,args,result);if(v!==undefined)return v;}return name==='browser.workspace.executors'?{structuredContent:{executors:[{execution:'local',deviceId:'mac',platform:'darwin',label:'Mac',status:'online',mediaAvailable:true},{execution:'cloud',deviceId:'cloud',platform:'linux',label:'Cloud',status:'online',mediaAvailable:true}]}}:result();};
  class App{async connect(){if(initialResult)await this.ontoolresult(initialResult);}callServerTool({name,arguments:args}){return server(name,args);}}
- class Socket{static OPEN=1;constructor(){this.readyState=1;sockets.push(this);queueMicrotask(()=>this.onopen?.());}send(raw){const m=JSON.parse(raw);if(m.type==='authenticate'){queueMicrotask(()=>{this.emit({type:'welcome'});this.emit({type:'status',value:{sessionId:'owned-session',state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'}});this.emit({type:'frame',jpeg:'AA==',frame:{sessionId:'owned-session',width:700,height:500,pageId:'page',documentGeneration:1,viewportGeneration:1}});});return;}calls.push(m);queueMicrotask(()=>this.emit({type:'response',id:m.id,value:m.action==='control'?{sessionId:'owned-session',state:'ready',controller:m.args.controller,leaseEpoch:2,url:'https://example.com'}:{sessionId:'owned-session',state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'}}));}emit(value){this.onmessage?.({data:JSON.stringify(value)});}close(){this.readyState=3;this.onclose?.({code:1000});}}
+ class Socket{static OPEN=1;constructor(){this.readyState=1;sockets.push(this);queueMicrotask(()=>this.onopen?.());}send(raw){const m=JSON.parse(raw);if(m.type==='authenticate'){queueMicrotask(()=>{this.emit({type:'welcome'});this.emit({type:'status',value:{sessionId:'owned-session',state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'}});if(autoFrame)this.emit({type:'frame',jpeg:'AA==',frame:{sessionId:'owned-session',width:700,height:500,pageId:'page',documentGeneration:1,viewportGeneration:1}});});return;}calls.push(m);queueMicrotask(()=>this.emit({type:'response',id:m.id,value:m.action==='control'?{sessionId:'owned-session',state:'ready',controller:m.args.controller,leaseEpoch:2,url:'https://example.com'}:{sessionId:'owned-session',state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'}}));}emit(value){this.onmessage?.({data:JSON.stringify(value)});}close(){this.readyState=3;this.onclose?.({code:1000});}}
  const window={parent:null,addEventListener:(name,fn)=>listeners.set(name,fn)};window.parent=embedded?{}:window;
  const source=(await fs.readFile(new URL('../browser-ui/app.mjs',import.meta.url),'utf8')).replace(/^import .*;\r?\n/gm,'');
- const context=vm.createContext({document,window,App,...state,WebSocket:Socket,Option:class{constructor(text,value){this.text=text;this.value=value;}},URL,crypto:webcrypto,Blob,Uint8Array,atob,createImageBitmap:async()=>({close(){}}),Image:class{},queueMicrotask,Date,console,fetch:async(path,options={})=>({ok:true,json:()=>server({'executors':'browser.workspace.executors','workspace':'browser.workspace','renew':'browser.viewer.renew','recover':'browser.workspace.recover'}[path.split('/').at(-1)],options.body?JSON.parse(options.body):{})}),setInterval:()=>0,setTimeout:(fn,ms)=>{const id=setTimeout(fn,ms);timers.add(id);return id;},clearTimeout:id=>{clearTimeout(id);timers.delete(id);}});
+ const context=vm.createContext({document,window,App,...state,WebSocket:Socket,Option:class{constructor(text,value){this.text=text;this.value=value;}},URL,crypto:webcrypto,AbortController,Blob,Uint8Array,atob,createImageBitmap:bitmap,Image:class{set src(value){assert.match(value,/^data:image\/jpeg;base64,/);queueMicrotask(()=>this.onload?.());}},queueMicrotask,Date,console,fetch:async(path,options={})=>({ok:true,json:()=>server({'executors':'browser.workspace.executors','workspace':'browser.workspace','renew':'browser.viewer.renew','recover':'browser.workspace.recover'}[path.split('/').at(-1)],options.body?JSON.parse(options.body):{})}),setInterval:()=>0,setTimeout:(fn,ms)=>{const id=setTimeout(fn,ms);timers.add(id);scheduled.set(id,{fn,ms});return id;},clearTimeout:id=>{clearTimeout(id);timers.delete(id);scheduled.delete(id);}});
  await vm.runInContext('(async()=>{'+source+'})()',context);t.after(()=>{for(const id of timers)clearTimeout(id);for(const socket of sockets)socket.close();});
  const settle=async()=>{for(let i=0;i<8;i++)await new Promise(resolve=>setImmediate(resolve));};await settle();
- return {$:id=>document.getElementById(id),calls,sockets,listeners,result,settle};
+ return {$:id=>document.getElementById(id),calls,sockets,listeners,result,settle,expire:ms=>{for(const [id,item]of scheduled)if(item.ms===ms){clearTimeout(id);scheduled.delete(id);item.fn();}}};
 }
 
 test('ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path',async t=>{
@@ -55,6 +55,35 @@ test('restored chat renews its exact viewer instead of reusing a spent ticket; b
  assert.equal(p.$('take').disabled,false);assert.equal(p.calls.filter(c=>c.action==='input'||c.name==='browser.workspace').length,0);
  // An ordinary peer disconnect must stay disconnected, not fight another phone.
  p.sockets.at(-1).close();await p.settle();assert.equal(p.calls.filter(c=>c.name==='browser.viewer.renew').length,2);
+});
+test('explicit reconnect remains usable after a mobile pagehide without a persisted pageshow',async t=>{
+ const initial={_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}};
+ const p=await panel(t,{embedded:true,initialResult:initial});p.listeners.get('pagehide')({persisted:false});
+ await p.$('reconnect').onclick();await p.settle();
+ assert.equal(p.calls.filter(c=>c.name==='browser.viewer.renew').length,2,'a mobile lifecycle flag must not silently swallow a human reconnect');assert.equal(p.$('take').disabled,false);
+});
+test('a host reply without hidden viewer metadata produces an actionable error instead of silent disconnect',async t=>{
+ const p=await panel(t,{call:async(name,args,result)=>name==='browser.viewer.renew'?{structuredContent:result().structuredContent}:undefined});
+ p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();await p.$('reconnect').onclick();
+ assert.match(p.$('message').textContent,/metadata|host.*reply|connection details/i);assert.equal(p.$('take').disabled,true);
+});
+test('ChatGPT canonical metadata wrapper reconnects the exact session and refuses a different session',async t=>{
+ let wrong=false;const p=await panel(t,{call:async(name,args,result)=>name==='browser.viewer.renew'?{toolResponseMetadata:{mcp_tool_result:result(wrong?'different-session':'owned-session')}}:undefined});
+ p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();await p.$('reconnect').onclick();await p.settle();assert.equal(p.$('take').disabled,false);
+ wrong=true;await p.$('reconnect').onclick();assert.equal(p.$('take').disabled,true);assert.match(p.$('message').textContent,/different browser/);
+});
+test('a relay welcome without a decoded picture is not reported as connected and times out visibly',async t=>{
+ const p=await panel(t,{autoFrame:false});p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,true);assert.match(p.$('message').textContent,/Waiting for the live picture/);p.expire(15000);assert.match(p.$('message').textContent,/No live picture arrived/);
+});
+test('WKWebView image fallback works and an old suspended decode cannot block a new connection',async t=>{
+ const p=await panel(t,{bitmap:null});p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false);
+ let release,n=0;const stalled=new Promise(resolve=>{release=resolve;}),q=await panel(t,{bitmap:()=>++n===1?stalled:Promise.resolve({close(){}})});q.$('executor').value='local:mac';await q.$('executor').onchange();await q.$('open').onclick();await q.settle();assert.equal(q.$('take').disabled,true);await q.$('reconnect').onclick();await q.settle();assert.equal(q.$('take').disabled,false);release({close(){}});await q.settle();assert.equal(q.$('take').disabled,false);
+});
+test('a socket error remains visible after close instead of turning into an unexplained disconnect',async t=>{
+ const p=await panel(t);p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();p.sockets.at(-1).onerror();p.sockets.at(-1).close();assert.match(p.$('message').textContent,/could not reach the live relay/);assert.equal(p.$('take').disabled,true);
+});
+test('a stalled WKWebView bitmap decoder falls back within a bounded interval',async t=>{
+ const p=await panel(t,{bitmap:()=>new Promise(()=>{})});p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,true);p.expire(2500);await p.settle();assert.equal(p.$('take').disabled,false);
 });
 test('phone tap and swipe target the live canvas only, with no duplicate compatibility click',async t=>{
  const p=await panel(t);p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();await p.$('take').onclick();await p.settle();
