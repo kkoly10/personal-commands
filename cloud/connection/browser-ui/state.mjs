@@ -19,7 +19,7 @@ export function browserPanelGeometry(context,{width=1024,height=768,embedded=fal
  // An iframe's VisualViewport does not describe the host keyboard/composer.
  if(!embedded&&valid(visualHeight)&&visualHeight>0)sizes.push(visualHeight);
  const mobile=context.platform==='mobile'||width<=640,protectedHost=embedded&&expanded;
- const fallback=protectedHost?{top:mobile?56:0,right:0,bottom:mobile?104:84,left:0}:{top:0,right:0,bottom:0,left:0};
+ const fallback=protectedHost?{top:mobile?64:0,right:0,bottom:mobile?128:84,left:0}:{top:0,right:0,bottom:0,left:0};
  const insets=Object.fromEntries(Object.entries(fallback).map(([edge,value])=>[edge,protectedHost&&valid(context.safeAreaInsets?.[edge])?context.safeAreaInsets[edge]:value]));
  return {height:Math.min(...sizes),...insets};
 }

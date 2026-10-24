@@ -39,6 +39,16 @@ test('only the appropriate connect or ownership action is visible and typing is 
  await p.$('take').onclick();assert.equal(p.$('take').hidden,true);assert.equal(p.$('type').hidden,false);assert.equal(p.$('return').hidden,false);assert.equal(p.$('typing').hidden,true);
  await p.$('type').onclick();p.$('text').value='unsent';await p.$('typing-close').onclick();assert.equal(p.$('typing').hidden,true);await p.$('type').onclick();assert.equal(p.$('text').value,'unsent');assert.equal(p.calls.filter(c=>c.action==='input').length,0);
 });
+
+test('compact-view More is local presentation and preserves the session and unsent draft',async t=>{
+ const p=await panel(t,{embedded:true,hostContext:{displayMode:'fullscreen',containerDimensions:{height:393}},initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});
+ await p.$('take').onclick();p.$('text').value='owned unsent draft';const socket=p.sockets.at(-1),before=p.calls.length;
+ // Match the HTML default; the bounded DOM fixture does not parse attributes.
+ p.$('options').hidden=true;
+ await p.$('more').onclick();assert.equal(p.document.body.classList.contains('options-open'),true);assert.equal(p.$('options').hidden,false);
+ await p.$('more').onclick();assert.equal(p.document.body.classList.contains('options-open'),false);assert.equal(p.$('options').hidden,true);
+ assert.equal(p.$('text').value,'owned unsent draft');assert.equal(p.sockets.at(-1),socket);assert.equal(p.calls.length,before);
+});
 test('closing enlarged view preserves human ownership and draft; explicit Done alone hands back and closes the enlarged view',async t=>{
  const p=await panel(t,{embedded:true,initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});await p.$('expand').onclick();await p.$('take').onclick();p.$('text').value='private draft';
  await p.$('expand').onclick();assert.equal(p.document.body.classList.contains('expanded'),false);assert.equal(p.$('text').value,'private draft');assert.equal(p.calls.filter(c=>c.hostMessage).length,0);assert.equal(p.calls.filter(c=>c.action==='control').length,1);

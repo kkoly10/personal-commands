@@ -53,7 +53,7 @@ function closeView(){connectionGeneration++;frameGeneration++;rendering=0;clearT
 function invalidateWebAccount(){
  if(embedded||webAccountInvalidated)return;
  webAccountInvalidated=true;stopped=true;closeView();binding=null;sessions.clear();pendingOpens.clear();pendingRecoveries.clear();openingExecutors.clear();recoveringExecutors.clear();profileDrafts.clear();addressDrafts.clear();profileLoads.clear();availableProfiles.clear();profileChoices.clear();selectedExecutor='';
- recoveryRequired.clear();$('options').hidden=true;$('more').setAttribute('aria-expanded','false');$('advanced').open=false;$('keys').open=false;
+ recoveryRequired.clear();$('options').hidden=true;document.body.classList.toggle('options-open',false);$('more').setAttribute('aria-expanded','false');$('advanced').open=false;$('keys').open=false;
  ctx.clearRect(0,0,canvas.width,canvas.height);canvas.hidden=true;$('empty').hidden=false;
  $('empty').textContent='Sign in to your workspace, then reload this browser.';
  $('executor').replaceChildren(new Option('Sign in to your workspace…',''));$('url').value='';$('profile').value='workspace';$('text').value='';
@@ -114,7 +114,7 @@ async function control(controller){const generation=connectionGeneration;try{con
 $('take').onclick=()=>control('human');
 $('type').onclick=()=>{if(session?.controller!=='human'||handingBack)return;typingOpen=!typingOpen;controls();if(typingOpen){$('text').focus();$('text').scrollIntoView({block:'nearest'});}else $('text').blur();};
 $('typing-close').onclick=()=>{typingOpen=false;$('text').blur();controls();};
-$('more').onclick=()=>{const open=$('options').hidden;$('options').hidden=!open;$('more').setAttribute('aria-expanded',String(open));};
+$('more').onclick=()=>{const open=$('options').hidden;$('options').hidden=!open;document.body.classList.toggle('options-open',open);$('more').setAttribute('aria-expanded',String(open));};
 // Hand back this exact live browser, not exported credentials or a new profile.
 // Only an explicit human click sends a continuation into the conversation.
 $('return').onclick=async()=>{
