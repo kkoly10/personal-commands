@@ -1,0 +1,373 @@
+{
+  "state": "completed",
+  "result": {
+    "cwd": "C:\\Users\\Komlan\\PersonalCommands\\qa\\unsigned-installer-20261024",
+    "pid": 20060,
+    "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\39ab4d2f-98ab-4091-aec7-d5baa3abacb5.ps1"
+    ],
+    "lines": [
+      {
+        "n": 0,
+        "kind": "stdout",
+        "text": "",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 1,
+        "kind": "stdout",
+        "text": "added 7 packages, and audited 8 packages in 6s",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 2,
+        "kind": "stdout",
+        "text": "",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 3,
+        "kind": "stdout",
+        "text": "1 package is looking for funding",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 4,
+        "kind": "stdout",
+        "text": "  run `npm fund` for details",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 5,
+        "kind": "stdout",
+        "text": "",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 6,
+        "kind": "stdout",
+        "text": "found 0 vulnerabilities",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 7,
+        "kind": "stdout",
+        "text": "",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 8,
+        "kind": "stdout",
+        "text": "added 23 packages, and audited 24 packages in 6s",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 9,
+        "kind": "stdout",
+        "text": "",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 10,
+        "kind": "stdout",
+        "text": "2 packages are looking for funding",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 11,
+        "kind": "stdout",
+        "text": "  run `npm fund` for details",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 12,
+        "kind": "stdout",
+        "text": "",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 13,
+        "kind": "stdout",
+        "text": "found 0 vulnerabilities",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 14,
+        "kind": "stdout",
+        "text": "{",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 15,
+        "kind": "stdout",
+        "text": "  \"output\": \"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\unsigned-installer-20261024\\\\payload-d2c4966\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 16,
+        "kind": "stdout",
+        "text": "  \"sourceCommit\": \"d2c4966916ef4f823c66f70ef1d63a01f8deaa98\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 17,
+        "kind": "stdout",
+        "text": "  \"treeDigest\": \"521609dfe4ea8eea04385f803b590dd9e81a2bc0aa34f9cff34d99dc28bc1412\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 18,
+        "kind": "stdout",
+        "text": "  \"createdAt\": \"2026-10-24T02:39:11.519Z\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 19,
+        "kind": "stdout",
+        "text": "  \"fileCount\": 1588,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 20,
+        "kind": "stdout",
+        "text": "  \"distribution\": \"development\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 21,
+        "kind": "stdout",
+        "text": "  \"publisherAuthenticated\": false,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 22,
+        "kind": "stdout",
+        "text": "  \"sourceDirty\": false,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 23,
+        "kind": "stdout",
+        "text": "  \"platform\": \"win32\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 24,
+        "kind": "stdout",
+        "text": "  \"arch\": \"x64\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 25,
+        "kind": "stdout",
+        "text": "  \"nodeVersion\": \"v24.15.0\"",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 26,
+        "kind": "stdout",
+        "text": "}",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 27,
+        "kind": "stdout",
+        "text": "{",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 28,
+        "kind": "stdout",
+        "text": "  \"schemaVersion\": 1,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 29,
+        "kind": "stdout",
+        "text": "  \"sourceCommit\": \"d2c4966916ef4f823c66f70ef1d63a01f8deaa98\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 30,
+        "kind": "stdout",
+        "text": "  \"payloadTreeDigest\": \"521609dfe4ea8eea04385f803b590dd9e81a2bc0aa34f9cff34d99dc28bc1412\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 31,
+        "kind": "stdout",
+        "text": "  \"installer\": \"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\unsigned-installer-20261024\\\\candidate-d2c4966\\\\PersonalCommands-Setup-d2c4966916ef-x64.exe\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 32,
+        "kind": "stdout",
+        "text": "  \"bytes\": 24489029,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 33,
+        "kind": "stdout",
+        "text": "  \"sha256\": \"0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 34,
+        "kind": "stdout",
+        "text": "  \"publisherAuthenticated\": false,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 35,
+        "kind": "stdout",
+        "text": "  \"distribution\": \"development\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 36,
+        "kind": "stdout",
+        "text": "  \"recipientRequiresDeveloperTools\": false,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 37,
+        "kind": "stdout",
+        "text": "  \"windows10Qualified\": false,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 38,
+        "kind": "stdout",
+        "text": "  \"productionPublished\": false,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 39,
+        "kind": "stdout",
+        "text": "  \"signatures\": null",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 40,
+        "kind": "stdout",
+        "text": "}",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 41,
+        "kind": "stdout",
+        "text": "UNSIGNED_COMBINED_CANDIDATE_BUILT_WITHOUT_ACTIVATION",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      }
+    ],
+    "stdin": {
+      "closed": false,
+      "available": false,
+      "errorCode": null,
+      "eofRequested": false,
+      "writableEnded": false,
+      "writableFinished": false
+    },
+    "offset": 0,
+    "signal": null,
+    "status": "exited",
+    "taskId": null,
+    "endedAt": "2026-10-24T02:40:09.232Z",
+    "activity": {
+      "state": "finished",
+      "confidence": "observed_exit",
+      "lastInputAt": null,
+      "lastOutputAt": 1792809609123,
+      "partialOutput": [],
+      "waitingForInput": "not_observed"
+    },
+    "exitCode": 0,
+    "nextLine": 42,
+    "rendered": "[stdout] \n[stdout] added 7 packages, and audited 8 packages in 6s\n[stdout] \n[stdout] 1 package is looking for funding\n[stdout]   run `npm fund` for details\n[stdout] \n[stdout] found 0 vulnerabilities\n[stdout] \n[stdout] added 23 packages, and audited 24 packages in 6s\n[stdout] \n[stdout] 2 packages are looking for funding\n[stdout]   run `npm fund` for details\n[stdout] \n[stdout] found 0 vulnerabilities\n[stdout] {\n[stdout]   \"output\": \"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\unsigned-installer-20261024\\\\payload-d2c4966\",\n[stdout]   \"sourceCommit\": \"d2c4966916ef4f823c66f70ef1d63a01f8deaa98\",\n[stdout]   \"treeDigest\": \"521609dfe4ea8eea04385f803b590dd9e81a2bc0aa34f9cff34d99dc28bc1412\",\n[stdout]   \"createdAt\": \"2026-10-24T02:39:11.519Z\",\n[stdout]   \"fileCount\": 1588,\n[stdout]   \"distribution\": \"development\",\n[stdout]   \"publisherAuthenticated\": false,\n[stdout]   \"sourceDirty\": false,\n[stdout]   \"platform\": \"win32\",\n[stdout]   \"arch\": \"x64\",\n[stdout]   \"nodeVersion\": \"v24.15.0\"\n[stdout] }\n[stdout] {\n[stdout]   \"schemaVersion\": 1,\n[stdout]   \"sourceCommit\": \"d2c4966916ef4f823c66f70ef1d63a01f8deaa98\",\n[stdout]   \"payloadTreeDigest\": \"521609dfe4ea8eea04385f803b590dd9e81a2bc0aa34f9cff34d99dc28bc1412\",\n[stdout]   \"installer\": \"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\unsigned-installer-20261024\\\\candidate-d2c4966\\\\PersonalCommands-Setup-d2c4966916ef-x64.exe\",\n[stdout]   \"bytes\": 24489029,\n[stdout]   \"sha256\": \"0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c\",\n[stdout]   \"publisherAuthenticated\": false,\n[stdout]   \"distribution\": \"development\",\n[stdout]   \"recipientRequiresDeveloperTools\": false,\n[stdout]   \"windows10Qualified\": false,\n[stdout]   \"productionPublished\": false,\n[stdout]   \"signatures\": null\n[stdout] }\n[stdout] UNSIGNED_COMBINED_CANDIDATE_BUILT_WITHOUT_ACTIVATION",
+    "timedOut": false,
+    "sessionId": "151adc2b-a98f-43a5-9e78-eb1c5e2c946b",
+    "startedAt": "2026-10-24T02:38:52.553Z",
+    "truncated": false,
+    "durationMs": 76692,
+    "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "nextOffset": 42,
+    "rootExited": true,
+    "interactive": false,
+    "moreAvailable": false,
+    "outputCapture": {
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 0
+        },
+        "stdout": {
+          "bytes": 1432,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 1432
+        }
+      },
+      "available": true,
+      "maximumBytesPerStream": 8388608
+    },
+    "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+    "outputComplete": true,
+    "resourcePolicy": null,
+    "sourceTruncated": false,
+    "availableFromLine": 0,
+    "droppedBeforeOffset": false,
+    "resourceLimitExceeded": null
+  },
+  "deadline": 1792809726913,
+  "requestId": "69d97fbc-d5e1-44c6-baa5-9fa6077b3178"
+}

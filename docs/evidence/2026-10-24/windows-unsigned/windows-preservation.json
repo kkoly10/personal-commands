@@ -1,0 +1,104 @@
+{
+  "taskSelectionUnchanged": true,
+  "liveAgentReplaced": false,
+  "smartAppControl": 1,
+  "stateChecks": [
+    {
+      "unchanged": true,
+      "name": "KILL_SWITCH",
+      "exists": false
+    },
+    {
+      "unchanged": true,
+      "name": "PRIVATE_HUMAN",
+      "exists": false
+    },
+    {
+      "unchanged": true,
+      "name": "CONNECTION_PAUSED",
+      "exists": false
+    },
+    {
+      "unchanged": true,
+      "name": "cloud-connection.dpapi",
+      "exists": true
+    },
+    {
+      "unchanged": true,
+      "name": "installation.json",
+      "exists": false
+    }
+  ],
+  "fixtureCleanup": [
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-Tj0wjq",
+      "absent": true
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-nDCfr4",
+      "absent": true
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-4jhvFU",
+      "absent": true
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-qJleTF",
+      "absent": true
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-NPVw7r",
+      "absent": true
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-C0wiJX",
+      "absent": true
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-tCJP3P",
+      "absent": true
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-IGo7HV",
+      "absent": true
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-FkJtfB",
+      "absent": true
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-SmcDut",
+      "absent": true
+    }
+  ],
+  "at": "2026-10-24T02:44:05.3393368Z",
+  "effectiveRuntimeState": [
+    {
+      "sha256": null,
+      "name": "KILL_SWITCH",
+      "exists": false
+    },
+    {
+      "sha256": null,
+      "name": "PRIVATE_HUMAN",
+      "exists": false
+    },
+    {
+      "sha256": null,
+      "name": "PRIVATE_REMOTE.json",
+      "exists": false
+    },
+    {
+      "sha256": null,
+      "name": "owner-settings.json",
+      "exists": false
+    },
+    {
+      "sha256": null,
+      "name": "full-control.json",
+      "exists": false
+    }
+  ],
+  "securitySettingChanged": false,
+  "taskState": "Running"
+}

@@ -27,3 +27,19 @@ The owner was asked to confirm the Windows prompt locally. Selecting Off is not 
 ## Remaining acceptance
 
 Build and verify the combined Windows payload, run target-native regression and rollback checks, complete the original GUI route, read back its exact release/task/health, verify tools through the cloud connection, and compare preserved owner state. Keep clean OS, Windows 10, publisher signing, automatic updates and general commercial readiness open. Original red Code Integrity records remain valid historical evidence.
+
+## Combined candidate prepared on the physical Windows PC
+
+Source checkpoint `d2c4966916ef4f823c66f70ef1d63a01f8deaa98` now has an actual Windows-built Setup.exe, not just a proposed build. The new payload includes 1,588 inventoried files, bundled Node v24.15.0, current browser media runtime and the existing verified native components. All three native C# sources were compared with their installed counterparts; only harmless CRLF serialization was normalized. No new unsigned helper was launched or claimed newly qualified.
+
+- Installer: `C:\Users\Komlan\PersonalCommands\qa\unsigned-installer-20261024\candidate-d2c4966\PersonalCommands-Setup-d2c4966916ef-x64.exe`.
+- Size: 24,489,029 bytes. Independently re-read SHA-256: `0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c`.
+- Payload tree digest: `521609dfe4ea8eea04385f803b590dd9e81a2bc0aa34f9cff34d99dc28bc1412`. Authenticode readback: NotSigned. No publisher or public-release claim.
+- Fresh Windows installer source/parser/uninstall-preservation checks: 8 passed, zero failures, three deliberate payload-activation skips while Smart App Control remains On. These are not graphical install, full native lifecycle or rollback acceptance.
+- Fresh Windows signing suite with the retained SDK/NSIS paths and this actual unsigned candidate: **22 passed, zero failures/skips**. Real vendor-signature verification, unsigned/tampered/wrong-publisher rejection and NSIS finalizer failure controls ran. None signs or installs the development candidate. The initial 20-pass/two-skip run is retained separately.
+- Final readback preserved all five initial state artifacts, including the encrypted connection hash, and the exact live scheduler selection. The existing worker remains PID 17404 at source 5167ad4, healthy, Full, and not stopped. Ten exact owned signing-fixture roots were confirmed absent. Source and evidence are intentionally retained.
+- Defender service, antivirus, real-time protection, behavior monitoring and tamper protection all remain enabled. Smart App Control still reads 1 (On): the owner-local protected confirmation remains the installation blocker.
+
+The attempt to use `process.start` for a PowerShell host returned `EXECUTABLE_DENIED`; no process started. Inspection confirmed the separate existing Full host-shell capability is enabled, so normal authorized preparation used its documented `shell.exec` contract. No allowlist or permission was edited. Its asynchronous build receipt was reconciled to exit zero without replaying the build.
+
+The [source-bound validation record](evidence/2026-10-24/windows-unsigned/validation.json) includes the new raw logs and original protected-desktop boundary. The actual GUI installation, candidate-native preflight, full Windows regression, isolated lifecycle/rollback and post-install cloud acceptance remain **pending**. No source push, main merge, live replacement or deployment occurred.

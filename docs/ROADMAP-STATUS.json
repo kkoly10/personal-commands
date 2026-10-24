@@ -5367,6 +5367,18 @@
       "freshWindowsSigningTestsPass": 22,
       "freshWindowsInstallerLifecycleTestsPass": 11,
       "signedCandidateInstalled": false
+    },
+    "unsignedDevelopment20261024": {
+      "status": "CANDIDATE_BUILT_LOCAL_WINDOWS_CONFIRMATION_REQUIRED",
+      "sourceCommit": "d2c4966916ef4f823c66f70ef1d63a01f8deaa98",
+      "installedSourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+      "candidateInstalled": false,
+      "smartAppControl": 1,
+      "ownerApprovedOff": true,
+      "offChangeActuallyCompleted": false,
+      "taskSelectionUnchanged": true,
+      "windows10Qualified": false,
+      "evidence": "docs/evidence/2026-10-24/windows-unsigned/validation.json"
     }
   },
   "browserCloudResume20261023": {
@@ -5377,7 +5389,9 @@
     "githubHostedCiRequired": false,
     "automaticCrossDeviceRecoveryQualified": false,
     "actualChatHostQualified": true,
-    "qualifiedChatHosts": ["ChatGPT desktop web on macOS Chrome"],
+    "qualifiedChatHosts": [
+      "ChatGPT desktop web on macOS Chrome"
+    ],
     "physicalMobileAndClaudeQualified": false,
     "chatgptAcceptanceEvidence": "docs/evidence/2026-10-24/chatgpt-browser/acceptance.json",
     "installedExecutorSource": "5167ad4b0d7b86c489200142226d17abbbe8911c",

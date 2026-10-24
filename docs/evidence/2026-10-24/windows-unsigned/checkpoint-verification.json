@@ -1,0 +1,36 @@
+{
+  "at": "2026-10-24T02:40:29.270582+00:00",
+  "sourceCommit": "d2c4966916ef4f823c66f70ef1d63a01f8deaa98",
+  "sourceParents": [
+    "8bdd80303ad4384681b90f37d48b176e2aa1aa09",
+    "695c573399e435bea3d56b5ce8032395d686758b"
+  ],
+  "branch": "feat/windows-companion-installer-20261023",
+  "workingTree": "",
+  "node": "v26.7.0",
+  "checks": {
+    "mac-agent-integration.tap": {
+      "tests": 932,
+      "pass": 814,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 118
+    },
+    "mac-cloud-integration.tap": {
+      "tests": 154,
+      "pass": 142,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 12
+    }
+  },
+  "files": {
+    "installer-integrated.bundle": "b0fc992121f3f3a306882c1e2fa6a7f0e80a6dee657c5d81c3efedf8ee61b655",
+    "mac-agent-check.log": "574328fbbc19f58f843df5a99a5da96e30ccfda0e3ad5d0d185e8d9f0d68a8ac",
+    "mac-agent-integration.tap": "e579e13fa7642d484e8b9880adb04f427f7097a24429890d24b633cf07cc5953",
+    "mac-cloud-build.log": "c444a1c4eadddc89f2e539e7e4824a482155e7c0b0e27545ed45ca282812b81f",
+    "mac-cloud-integration.tap": "79fde48862174263ed9773ca54a5c9bc805cb7685c6e939f1878fc71a4c010f0",
+    "source-before.json": "54ccbb77577ac1b4d67a4ce021b9eb437ed63e6babab5f77d99db575879d12da",
+    "windows-security-boundary.json": "343b9cc4e968d4e58d04fd9a7a6713c1c3d512602e15df44c4012f4d6cb67f8e"
+  }
+}
