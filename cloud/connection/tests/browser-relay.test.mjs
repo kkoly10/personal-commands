@@ -15,6 +15,7 @@ test('connection tracing identifies an iPhone origin rejection and authenticated
  const events=[],relay=createBrowserRelay({secret,allowedOrigins:['https://owned.invalid'],onEvent:e=>events.push(e)}),url=await relay.listen();t.after(()=>relay.close());
  const rejected=new WebSocket(url,{origin:'null',headers:{'user-agent':'iPhone synthetic trace'}});rejected.on('error',()=>{});await once(rejected,'close').catch(()=>{});
  assert(events.some(e=>e.event==='upgrade_rejected'&&e.originKind==='opaque'&&e.client==='ios'));
+ const custom=new WebSocket(url,{origin:'https://mobile_app.owned.invalid:9443',headers:{'user-agent':'iPhone synthetic trace'}});custom.on('error',()=>{});await once(custom,'close').catch(()=>{});assert(events.some(e=>e.event==='upgrade_rejected'&&e.originHost==='mobile_app.owned.invalid'&&e.originPort==='9443'));
  const c=claims(),a=await peer(url,signRelayTicket(secret,c)),v=await peer(url,signRelayTicket(secret,{...c,role:'viewer'}),'https://owned.invalid');
  const frame=next(v.ws);a.ws.send(JSON.stringify({type:'frame',frame:{sessionId,coordinateSpace:'page_viewport'},jpeg:'PRIVATE_FRAME_BYTES'}));await frame;
  assert(events.some(e=>e.event==='authenticated'&&e.role==='viewer'&&e.sessionId===sessionId));assert(events.some(e=>e.event==='first_frame_forwarded'&&e.sessionId===sessionId));
