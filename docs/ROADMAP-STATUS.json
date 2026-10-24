@@ -5317,6 +5317,10 @@
     "developmentServerId": 612072013,
     "ownerApprovedKeepRunning": true,
     "developmentMonthlyComputeCapUsd": 18,
-    "localEvidence": "docs/evidence/2026-10-23/browser-cloud/qualification.json"
+    "localEvidence": "docs/evidence/2026-10-23/browser-cloud/qualification.json",
+    "mergeCommit": "416d36be373c47eb902ae10d530a3cdb512136bf",
+    "productionUrl": "https://personal-commands-connection.vercel.app/browser",
+    "productionDeploymentId": "dpl_Hs7a7pkU6yJeN8AJeBNzWjQW56gJ",
+    "publicationEvidence": "docs/evidence/2026-10-23/browser-cloud/publication.json"
   }
 }

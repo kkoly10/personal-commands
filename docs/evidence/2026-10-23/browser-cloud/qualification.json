@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "at": "2026-10-24T01:10:46.323Z",
+  "at": "2026-10-24T01:18:49.432Z",
   "scope": "SCOPE-041",
-  "phase": "INSTALLED_MAC_WINDOWS_CLOUD_AND_STAGED_HUB_QUALIFIED_HOST_GATES_OPEN",
+  "phase": "MERGED_AND_PUBLISHED_DEVELOPMENT_BROWSER_INSTALLED_EXECUTORS_QUALIFIED_HOST_GATES_OPEN",
   "githubHostedCiRequired": false,
   "developmentServer": {
     "provider": "DigitalOcean",
@@ -22,7 +22,8 @@
     "latestApplication": "b228392",
     "nativeAgentUnchangedSinceFullSuites": true,
     "linuxInstalledWorkerManifestSource": "5167ad4b0d7b86c489200142226d17abbbe8911c",
-    "installedMacAndWindows": "5167ad4b0d7b86c489200142226d17abbbe8911c"
+    "installedMacAndWindows": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+    "verifiedMainMerge": "416d36be373c47eb902ae10d530a3cdb512136bf"
   },
   "native": {
     "windows": {
@@ -86,7 +87,6 @@
     "physicalPhone": false
   },
   "remaining": [
-    "production promotion",
     "actual ChatGPT/Claude rendering and connection refresh",
     "physical phone/cellular",
     "both-laptops-offline acceptance",
@@ -334,6 +334,16 @@
       "sha256": "50b1c6b239088c372cbb9782f7a98316626dad1529912403c6b6e08b249ceca4"
     },
     {
+      "path": "production-acceptance.json",
+      "bytes": 1445,
+      "sha256": "100b98855256284006892c573f16d04ebf9a07d95857f1d5a4527e06d68fd5eb"
+    },
+    {
+      "path": "publication.json",
+      "bytes": 1884,
+      "sha256": "df63d4ee92f18a8fd0e09840cf00d3b18edee338539e585c0dac76dfc9b2e7bb"
+    },
+    {
       "path": "relay-darwin-acceptance.json",
       "bytes": 773,
       "sha256": "75fd52cf6697b83f02427c3e0e576eb4e428fbf32df22e8c8ac380a42ca3ccc1"
@@ -456,5 +466,10 @@
     "win32",
     "linux"
   ],
-  "productionPromotion": "pending_source_merge"
+  "productionPromotion": "verified",
+  "production": {
+    "url": "https://personal-commands-connection.vercel.app/browser",
+    "deploymentId": "dpl_Hs7a7pkU6yJeN8AJeBNzWjQW56gJ",
+    "evidence": "production-acceptance.json"
+  }
 }

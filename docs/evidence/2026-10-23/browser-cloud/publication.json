@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-24T01:18:22.112Z",
+  "pullRequest": "https://github.com/kkoly10/personal-commands/pull/13",
+  "mergeCommit": "416d36be373c47eb902ae10d530a3cdb512136bf",
+  "mergedAt": "2026-10-24T01:11:05Z",
+  "deployment": {
+    "id": "dpl_Hs7a7pkU6yJeN8AJeBNzWjQW56gJ",
+    "url": "personal-commands-connection-8nrolb8kr-komlan-kouhikos-projects.vercel.app",
+    "readyState": "READY",
+    "target": "production",
+    "gitSha": "416d36be373c47eb902ae10d530a3cdb512136bf",
+    "gitRef": "main",
+    "projectId": "prj_gHQGcOPRiz9dcxW76TVRDvOJiDdI",
+    "aliases": [
+      "personal-commands-connection.vercel.app",
+      "personal-commands-connection-komlan-kouhikos-projects.vercel.app",
+      "personal-commands-connection-git-main-komlan-kouhikos-projects.vercel.app"
+    ]
+  },
+  "productionUrl": "https://personal-commands-connection.vercel.app/browser",
+  "sourceAndInstalledRuntimeAreSeparate": true,
+  "nativeInstalledSource": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+  "actualChatHostQualified": false,
+  "physicalMobileQualified": false,
+  "developmentServer": {
+    "id": 612072013,
+    "status": "active",
+    "monthlyComputeCapUsd": 18,
+    "paidAddOns": false,
+    "ownerApprovedKeepRunning": true
+  },
+  "cleanup": {
+    "macFixtureProcess": "exited",
+    "windowsFixtureProcess": "exited",
+    "macWindowsLinuxQualificationBrowsers": "closed",
+    "lastCloudProbeBrowser": "closed",
+    "vmFixtureService": "stopped",
+    "localAcceptanceHost": "stopped",
+    "workerRelayAndCaddy": "active",
+    "cloudDeviceEnrollment": "preserved",
+    "unusedStagingRelayOrigins": "removed"
+  },
+  "transportObservation": "One read-only tool request was cancelled while the connector deployment rolled; device heartbeats stayed online and subsequent native discovery and public API/WSS checks passed. Zero-downtime connector rollout is not qualified."
+}
