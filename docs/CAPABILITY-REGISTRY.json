@@ -1066,6 +1066,24 @@
         "CONN-01",
         "FS-8"
       ]
+    },
+    {
+      "name": "browser.session.select_page",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
+    },
+    {
+      "name": "browser.session.diagnostics",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "FS-7",
+        "FS-8"
+      ]
     }
   ],
   "deterministicWorkflows": [

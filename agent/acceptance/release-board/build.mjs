@@ -1,0 +1,6 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';
+const source=path.dirname(fileURLToPath(import.meta.url)),output=path.resolve(process.argv[2]??path.join(source,'../../../output/release-board-build'));
+const html=await fs.readFile(path.join(source,'index.html'),'utf8'),script=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];if(!script||!script.includes('__APP_CONFIG__'))throw Error('Missing browser module/config');
+const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;new AsyncFunction(script.replace('__APP_CONFIG__','{"basePath":"","runId":"build-check","revision":"build-check"}'));
+await fs.mkdir(output,{recursive:true});const hashes={};for(const file of ['server.mjs','index.html','package.json']){const bytes=await fs.readFile(path.join(source,file));hashes[file]=createHash('sha256').update(bytes).digest('hex');await fs.writeFile(path.join(output,file),bytes);}
+await fs.writeFile(path.join(output,'build.json'),JSON.stringify({schemaVersion:1,application:'Release Board acceptance',files:hashes},null,2)+'\n');console.log(JSON.stringify({built:true,output,files:hashes}));

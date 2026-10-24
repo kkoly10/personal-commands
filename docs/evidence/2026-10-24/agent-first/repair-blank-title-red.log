@@ -1,0 +1,47 @@
+✖ reject empty and whitespace-only titles; accept useful Unicode (2.0441ms)
+✔ unauthenticated browser cannot mutate; independent synthetic evidence stays readable (172.0344ms)
+✔ agent-provided synthetic credentials sign in; wrong credentials fail (106.1487ms)
+✔ create, update and independently read SQLite row and audit events (161.8719ms)
+✔ duplicate operation returns same row; changed payload conflicts without a second effect (115.5776ms)
+✔ durable idempotency, authentication and work survive true server restart (132.2935ms)
+✔ response loss occurs AFTER commit; independent inspection and same-ID retry do not duplicate (119.4859ms)
+✔ optimistic version conflict cannot overwrite newer work (124.7936ms)
+✔ human challenge blocks release; explicit verification enables one idempotent release (144.8313ms)
+✔ repeated verification cannot create repeated verification events (119.1005ms)
+✔ unready and empty boards cannot release, even after challenge (124.543ms)
+✔ parallel duplicate saves create one durable item (141.0562ms)
+✔ invalid priority and malformed operation IDs have no effects (103.9956ms)
+✔ bounded request body rejects excessive data without an item (114.329ms)
+✔ subpath preview has correct links, cookie scope, script configuration and export (111.6873ms)
+✔ fixture session expiry and logout require a new login (122.4701ms)
+✔ wrong run ID cannot reuse another fixture database (89.2141ms)
+✔ evidence contains no plaintext credential, cookie token or demo verification code (122.7856ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2278.1804
+
+✖ failing tests:
+
+test at agent\acceptance\release-board\app.test.mjs:20:1
+✖ reject empty and whitespace-only titles; accept useful Unicode (2.0441ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/acceptance/release-board/app.test.mjs:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

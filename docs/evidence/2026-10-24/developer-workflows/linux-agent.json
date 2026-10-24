@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
+  "platform": "linux",
+  "node": "v24.15.0",
+  "tests": 24,
+  "passed": 24,
+  "failed": 0,
+  "skipped": 0,
+  "exitCode": 0,
+  "installedAgentChanged": false,
+  "existingOwnerWorkerRestarted": false,
+  "githubHostedCiUsed": false
+}

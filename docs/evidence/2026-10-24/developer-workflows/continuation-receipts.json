@@ -1,0 +1,38 @@
+[
+  {
+    "operationId": "dw-final-board-route",
+    "requestId": "c39a08f5-2142-4495-9859-5093b3f32143",
+    "effectOutcome": "observed",
+    "delivery": "completed"
+  },
+  {
+    "operationId": "dw-final-work-title",
+    "requestId": "a60ccf1d-ae99-4d54-82f1-e2c19b236445",
+    "effectOutcome": "unknown",
+    "delivery": "completed"
+  },
+  {
+    "operationId": "dw-final-work-priority",
+    "requestId": "623590ce-d6eb-460e-86f8-a257cc9b553b",
+    "effectOutcome": "unknown",
+    "delivery": "completed"
+  },
+  {
+    "operationId": "dw-final-work-save",
+    "requestId": "524c3996-ed5b-4d4d-90b6-87664e7c28b1",
+    "effectOutcome": "observed",
+    "delivery": "completed"
+  },
+  {
+    "operationId": "dw-final-work-ready",
+    "requestId": "2d7b39a6-b290-4e88-81f7-797c289394ca",
+    "effectOutcome": "observed",
+    "delivery": "completed"
+  },
+  {
+    "operationId": "dw-final-release",
+    "requestId": "39fc1191-adc0-4555-9dc5-2c42d55794b8",
+    "effectOutcome": "observed",
+    "delivery": "completed"
+  }
+]

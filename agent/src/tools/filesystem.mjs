@@ -118,7 +118,10 @@ export function createFilesystemTools(config,{moveOptions,copyImpl=fs.cp,interna
       const remaining=config.maxToolOutputBytes-used;if(remaining<3072)break;
       let item;try {item={ok:true,...await read({path:p,offset:args.offset,length:args.length},{outputBudget:remaining})};}
       catch(error){item={ok:false,path:p,error:{code:error.code??'READ_ERROR',message:error.message}};}
-      const cost=Buffer.byteLength(JSON.stringify(item))+1;if(used+cost>config.maxToolOutputBytes)break;
+      // Leave room for returned-text integrity added at the output boundary.
+      // A batch can contain 50 records; reserving only root metadata overflows
+      // the cloud receipt budget after otherwise successful source reads.
+      const cost=Buffer.byteLength(JSON.stringify(item))+321;if(used+cost>config.maxToolOutputBytes)break;
       files.push(item);used+=cost;nextIndex++;
     }
     if(!files.length&&startIndex<paths.length)throw new AgentError('Batch output budget is too small; read one file with filesystem.read.','FILESYSTEM_OUTPUT_LIMIT');

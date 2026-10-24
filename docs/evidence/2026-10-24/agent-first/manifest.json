@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "frozenCandidate": "b266ed952a4781fa866f3acc2ab9705138306724",
+  "applicationExecutableHashes": {
+    "server.mjs": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+    "index.html": "a6bc3b1169f2087b8f79a0e71738aa2eb4be53689498f36a0597a55e7c3b40b1",
+    "package.json": "7da4a1b74ef0356e4a6c974629702bf943c08841ba978a2503ad280eaa4dab7d"
+  },
+  "receiptCount": 321,
+  "assertionsPassed": true,
+  "fixtureSuitesPassed": true,
+  "sourceOutputFidelityQualificationPassed": false,
+  "files": {
+    "acceptance.json": {
+      "bytes": 11057,
+      "sha256": "9445cf5dc2690c0bd0af3f741e0bfdeedf9c41f348e360cedfee10b82ac3bbd6"
+    },
+    "agent-view.png": {
+      "bytes": 402571,
+      "sha256": "ec396016695bae6727c21fff641999031df8e965b2cc536da270b0b673c93383"
+    },
+    "layout.json": {
+      "bytes": 4475,
+      "sha256": "52b3c4e8af6b88eceb3a246c9bb108a22553050e2324db45dda6ebce69964e25"
+    },
+    "mac-staging-failure.log": {
+      "bytes": 1778,
+      "sha256": "84f8d0d5908b99463dc567b8345cb02ef16d7eaae36a05910737f8df9708577d"
+    },
+    "mac-state.json": {
+      "bytes": 1630,
+      "sha256": "7ab501a8479f96233893ab34f144a12eb349d00733290453b2f6543ba9ffcefe"
+    },
+    "phone-frozen.json": {
+      "bytes": 1090,
+      "sha256": "2ceaf7974f2fa60a52fa5db5f60df87aaa40aee733d95a9d50a06970fdc8213c"
+    },
+    "phone-network.json": {
+      "bytes": 1611,
+      "sha256": "2d3ba69005f4d9a8a706653362ec6fb131c8ec9b31498254ece244ced8ed07aa"
+    },
+    "phone-reconciled.json": {
+      "bytes": 1093,
+      "sha256": "24b186bebd78375ca499a5624b75a5ed49e9b7a6e902a3f3cf20a745b5ab46ac"
+    },
+    "preview-state.json": {
+      "bytes": 1635,
+      "sha256": "10d95bbb2cc837806c082232ff6d731ace8294dbe8e9e5b3868538be4b87068c"
+    },
+    "repair-blank-title-red.log": {
+      "bytes": 2482,
+      "sha256": "d38a348b2981d604b85db30ff035343efcae128fded98a2fab532cc3399e2801"
+    },
+    "repair-split-utf8-red.tap": {
+      "bytes": 5185,
+      "sha256": "3bc9e1591a261d182b4e637756823056753eeb4f2eb7df884c640fe40be61e4e"
+    },
+    "source-fidelity.json": {
+      "bytes": 452,
+      "sha256": "611979cb61267741483604f184bf221c8e9af593c2f70eaedb43bc5975c5c070"
+    },
+    "tests-linux.tap": {
+      "bytes": 4311,
+      "sha256": "966d2cfa586642bd47d91e175f667d75f43155df1f0275ebadc9a111163e6d9c"
+    },
+    "tests-mac.tap": {
+      "bytes": 4299,
+      "sha256": "e515bb6ca6bd29920f6570412d02c3feabe4ffa773c7d089d950237bc91a3f91"
+    },
+    "tests-windows.tap": {
+      "bytes": 4283,
+      "sha256": "2f097c103c7733c72d4b220a9c71e6f07ef2e1680c2da885281cc0f24b0cce02"
+    },
+    "tool-receipts.ndjson": {
+      "bytes": 69856,
+      "sha256": "2c41d8ee4f6fc3dfe1ba6e11a97c0627f0b353a415ce3ec9267e85f3b3220374"
+    },
+    "windows-state.json": {
+      "bytes": 2536,
+      "sha256": "90571be750d069ae479af94551c07cf1847cef9943c3ce9d8d00bf90324bbf31"
+    }
+  }
+}

@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: reject empty and whitespace-only titles; accept useful Unicode
+ok 1 - reject empty and whitespace-only titles; accept useful Unicode
+  ---
+  duration_ms: 0.781041
+  type: 'test'
+  ...
+# Subtest: unauthenticated browser cannot mutate; independent synthetic evidence stays readable
+ok 2 - unauthenticated browser cannot mutate; independent synthetic evidence stays readable
+  ---
+  duration_ms: 51.003125
+  type: 'test'
+  ...
+# Subtest: agent-provided synthetic credentials sign in; wrong credentials fail
+ok 3 - agent-provided synthetic credentials sign in; wrong credentials fail
+  ---
+  duration_ms: 15.528541
+  type: 'test'
+  ...
+# Subtest: create, update and independently read SQLite row and audit events
+ok 4 - create, update and independently read SQLite row and audit events
+  ---
+  duration_ms: 24.675916
+  type: 'test'
+  ...
+# Subtest: duplicate operation returns same row; changed payload conflicts without a second effect
+ok 5 - duplicate operation returns same row; changed payload conflicts without a second effect
+  ---
+  duration_ms: 11.806625
+  type: 'test'
+  ...
+# Subtest: durable idempotency, authentication and work survive true server restart
+ok 6 - durable idempotency, authentication and work survive true server restart
+  ---
+  duration_ms: 15.306375
+  type: 'test'
+  ...
+# Subtest: response loss occurs AFTER commit; independent inspection and same-ID retry do not duplicate
+ok 7 - response loss occurs AFTER commit; independent inspection and same-ID retry do not duplicate
+  ---
+  duration_ms: 12.219708
+  type: 'test'
+  ...
+# Subtest: optimistic version conflict cannot overwrite newer work
+ok 8 - optimistic version conflict cannot overwrite newer work
+  ---
+  duration_ms: 10.501958
+  type: 'test'
+  ...
+# Subtest: human challenge blocks release; explicit verification enables one idempotent release
+ok 9 - human challenge blocks release; explicit verification enables one idempotent release
+  ---
+  duration_ms: 13.190708
+  type: 'test'
+  ...
+# Subtest: repeated verification cannot create repeated verification events
+ok 10 - repeated verification cannot create repeated verification events
+  ---
+  duration_ms: 6.925041
+  type: 'test'
+  ...
+# Subtest: unready and empty boards cannot release, even after challenge
+ok 11 - unready and empty boards cannot release, even after challenge
+  ---
+  duration_ms: 11.085625
+  type: 'test'
+  ...
+# Subtest: parallel duplicate saves create one durable item
+ok 12 - parallel duplicate saves create one durable item
+  ---
+  duration_ms: 11.015834
+  type: 'test'
+  ...
+# Subtest: invalid priority and malformed operation IDs have no effects
+ok 13 - invalid priority and malformed operation IDs have no effects
+  ---
+  duration_ms: 7.275
+  type: 'test'
+  ...
+# Subtest: bounded request body rejects excessive data without an item
+ok 14 - bounded request body rejects excessive data without an item
+  ---
+  duration_ms: 8.453542
+  type: 'test'
+  ...
+# Subtest: subpath preview has correct links, cookie scope, script configuration and export
+ok 15 - subpath preview has correct links, cookie scope, script configuration and export
+  ---
+  duration_ms: 8.49325
+  type: 'test'
+  ...
+# Subtest: fixture session expiry and logout require a new login
+ok 16 - fixture session expiry and logout require a new login
+  ---
+  duration_ms: 7.571917
+  type: 'test'
+  ...
+# Subtest: wrong run ID cannot reuse another fixture database
+ok 17 - wrong run ID cannot reuse another fixture database
+  ---
+  duration_ms: 5.034417
+  type: 'test'
+  ...
+# Subtest: evidence contains no plaintext credential, cookie token or demo verification code
+ok 18 - evidence contains no plaintext credential, cookie token or demo verification code
+  ---
+  duration_ms: 6.256958
+  type: 'test'
+  ...
+# Subtest: chunked UTF-8 request preserves a multibyte title across transport chunks
+ok 19 - chunked UTF-8 request preserves a multibyte title across transport chunks
+  ---
+  duration_ms: 35.414667
+  type: 'test'
+  ...
+# Subtest: blank titles are rejected by the live API without a committed operation
+ok 20 - blank titles are rejected by the live API without a committed operation
+  ---
+  duration_ms: 12.485792
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 366.738667

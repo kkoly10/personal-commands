@@ -18,6 +18,7 @@ const validId=value=>typeof value==='string'&&/^[a-zA-Z0-9][\w-]{0,79}$/.test(va
 const httpUrl=value=>{try{const u=new URL(value);if(!['http:','https:'].includes(u.protocol))throw Error();return u.href;}catch{throw browserError('BROWSER_URL_INVALID');}};
 const bound=(value,min,max,fallback)=>Number.isInteger(value)&&value>=min&&value<=max?value:fallback;
 const keys={Enter:{key:'Enter',code:'Enter',windowsVirtualKeyCode:13},Tab:{key:'Tab',code:'Tab',windowsVirtualKeyCode:9},Escape:{key:'Escape',code:'Escape',windowsVirtualKeyCode:27},Backspace:{key:'Backspace',code:'Backspace',windowsVirtualKeyCode:8},ArrowDown:{key:'ArrowDown',code:'ArrowDown',windowsVirtualKeyCode:40},ArrowUp:{key:'ArrowUp',code:'ArrowUp',windowsVirtualKeyCode:38}};
+const diagnosticUrl=value=>{try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?(u.origin+u.pathname).slice(0,1000):'[non-http source]';}catch{return '[unavailable source]';}};
 
 export class BrowserSessions{
   constructor(config){this.config=config;this.maxSessions=Number.isInteger(config.maxSessions)?Math.max(1,Math.min(4,config.maxSessions)):4;this.sessions=new Map();this.profiles=new Map();this.opens=new Map();this.closed=false;this.closing=false;this.root=path.join(config.stateDir,'managed-browser');this.archive=path.join(this.root,'receipts');}
@@ -64,12 +65,16 @@ export class BrowserSessions{
       await this.navigate(s,args.url,c);await this.window(s);s.state='ready';await this.save(s);return this.summary(s);
     }catch(error){await s.browser?.close().catch(()=>{});s.state='closed';this.profiles.delete(profileKey);throw error;}
   }
-  async bind(s,c,{pageId,fresh=false,width=1200,height=800}={}){
+  async bind(s,c,{pageId,fresh=false,width=1200,height=800,requireExisting=false}={}){
     await this.fence(c);s.connection=s.browser.connection;
     const connection=s.connection,targets=(await connection.send('Target.getTargets')).targetInfos;
     let target=pageId?targets.find(t=>t.type==='page'&&t.targetId===pageId):targets.find(t=>t.type==='page'&&t.url==='about:blank');
     const targetReplaced=!!pageId&&!target;
+    if(requireExisting&&!target)throw browserError('BROWSER_PAGE_NOT_FOUND');
     if(!target){const created=await connection.send('Target.createTarget',{url:'about:blank'});target={targetId:created.targetId};}
+    if(s.cdpSession&&s.connection===connection)await connection.send('Target.detachFromTarget',{sessionId:s.cdpSession}).catch(()=>{});
+    for(const remove of s.bindingListeners??[])remove();s.bindingListeners=[];
+    const on=(event,handler)=>s.bindingListeners.push(connection.on(event,handler));
     s.pageId=target.targetId;s.cdpSession=(await connection.send('Target.attachToTarget',{targetId:s.pageId,flatten:true})).sessionId;
     s.send=(method,params={})=>connection.send(method,params,s.cdpSession);
     await s.send('Page.enable');await s.send('DOM.enable');await s.send('Accessibility.enable');
@@ -80,15 +85,24 @@ export class BrowserSessions{
     const frame=(await s.send('Page.getFrameTree')).frameTree.frame;s.mainFrame=frame.id;s.url=frame.url;
     const current=id=>s.connection===connection&&id===s.cdpSession;
     const invalidate=()=>{s.documentGeneration++;s.observations.clear();};
-    connection.on('Page.frameNavigated',(p,id)=>{if(current(id)&&!p.frame.parentId){s.mainFrame=p.frame.id;s.url=p.frame.url;invalidate();}});
-    connection.on('Page.navigatedWithinDocument',(p,id)=>{if(current(id)&&p.frameId===s.mainFrame){s.url=p.url;invalidate();}});
-    connection.on('DOM.documentUpdated',(_p,id)=>{if(current(id))invalidate();});
-    connection.on('Page.frameResized',(_p,id)=>{if(current(id)){s.viewportGeneration++;s.observations.clear();}});
-    connection.on('disconnected',()=>{if(s.connection===connection&&!['closed','recovering'].includes(s.state)){s.state='disconnected';s.epoch++;invalidate();this.save(s).catch(()=>{});}});
+    on('Page.frameNavigated',(p,id)=>{if(current(id)&&!p.frame.parentId){s.mainFrame=p.frame.id;s.url=p.frame.url;invalidate();}});
+    on('Page.navigatedWithinDocument',(p,id)=>{if(current(id)&&p.frameId===s.mainFrame){s.url=p.url;invalidate();}});
+    on('DOM.documentUpdated',(_p,id)=>{if(current(id))invalidate();});
+    on('Page.frameResized',(_p,id)=>{if(current(id)){s.viewportGeneration++;s.observations.clear();}});
+    on('disconnected',()=>{if(s.connection===connection&&!['closed','recovering'].includes(s.state)){s.state='disconnected';s.epoch++;invalidate();this.save(s).catch(()=>{});}});
     s.downloadDirectory=path.join(s.directory,'downloads');await fs.mkdir(s.downloadDirectory,{recursive:true,mode:0o700});
     await connection.send('Browser.setDownloadBehavior',{behavior:'allowAndName',downloadPath:s.downloadDirectory,eventsEnabled:true});
-    connection.on('Browser.downloadWillBegin',p=>{if(s.connection!==connection||p.frameId!==s.mainFrame||!s.currentOperationId)return;const artifactId=randomUUID();s.downloads.set(artifactId,{artifactId,guid:p.guid,operationId:s.currentOperationId,name:String(p.suggestedFilename??'download').replace(/^.*[\\/]/,'').slice(0,160),urlHash:hash(p.url),state:'inProgress',receivedBytes:0});});
-    connection.on('Browser.downloadProgress',p=>{if(s.connection!==connection)return;const d=[...s.downloads.values()].find(d=>d.guid===p.guid);if(!d)return;d.state=p.state;d.receivedBytes=p.receivedBytes;d.totalBytes=p.totalBytes;if(p.receivedBytes>(this.config.maxDownloadBytes??32*1024*1024)){d.state='size_limit';connection.send('Browser.cancelDownload',{guid:p.guid}).catch(()=>{});}if(d.state!=='inProgress')this.save(s).catch(()=>{});});
+    on('Browser.downloadWillBegin',p=>{if(s.connection!==connection||p.frameId!==s.mainFrame||!s.currentOperationId)return;const artifactId=randomUUID();s.downloads.set(artifactId,{artifactId,guid:p.guid,operationId:s.currentOperationId,name:String(p.suggestedFilename??'download').replace(/^.*[\\/]/,'').slice(0,160),urlHash:hash(p.url),state:'inProgress',receivedBytes:0});});
+    on('Browser.downloadProgress',p=>{if(s.connection!==connection)return;const d=[...s.downloads.values()].find(d=>d.guid===p.guid);if(!d)return;d.state=p.state;d.receivedBytes=p.receivedBytes;d.totalBytes=p.totalBytes;if(p.receivedBytes>(this.config.maxDownloadBytes??32*1024*1024)){d.state='size_limit';connection.send('Browser.cancelDownload',{guid:p.guid}).catch(()=>{});}if(d.state!=='inProgress')this.save(s).catch(()=>{});});
+    s.diagnosticEntries??=[];s.diagnosticsDropped??=0;const requests=new Map();
+    const record=entry=>{s.diagnosticEntries.push({at:Date.now(),pageId:s.pageId,documentGeneration:s.documentGeneration,...entry});if(s.diagnosticEntries.length>200){s.diagnosticEntries.shift();s.diagnosticsDropped++;}};
+    on('Runtime.consoleAPICalled',(p,id)=>{if(!current(id)||!['error','warning','assert'].includes(p.type))return;record({kind:'console',level:p.type,message:(p.args??[]).slice(0,8).map(a=>['string','number','boolean'].includes(a.type)?String(a.value):'['+a.type+']').join(' ').slice(0,1200)});});
+    on('Runtime.exceptionThrown',(p,id)=>{if(!current(id))return;const d=p.exceptionDetails??{};record({kind:'exception',message:String(d.exception?.description??d.text??'JavaScript exception').split('\n')[0].slice(0,1200),url:diagnosticUrl(d.url??d.stackTrace?.callFrames?.[0]?.url),line:d.lineNumber,column:d.columnNumber});});
+    on('Network.requestWillBeSent',(p,id)=>{if(!current(id))return;requests.set(p.requestId,diagnosticUrl(p.request?.url));if(requests.size>256)requests.delete(requests.keys().next().value);});
+    on('Network.responseReceived',(p,id)=>{if(current(id)&&p.response?.status>=400)record({kind:'http_error',status:p.response.status,url:diagnosticUrl(p.response.url),resourceType:p.type});});
+    on('Network.loadingFailed',(p,id)=>{if(!current(id))return;record({kind:'network_error',url:requests.get(p.requestId)??'[unavailable source]',message:String(p.errorText??'Network request failed').slice(0,300),resourceType:p.type,cancelled:p.canceled===true});requests.delete(p.requestId);});
+    on('Network.loadingFinished',(p,id)=>{if(current(id))requests.delete(p.requestId);});
+    await s.send('Runtime.enable');await s.send('Network.enable',{maxTotalBufferSize:0,maxResourceBufferSize:0});
     if(fresh&&this.config.headless)await s.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
     await this.window(s);return {targetReplaced};
   }
@@ -122,7 +136,18 @@ export class BrowserSessions{
   }
   async evaluate(s,expression){const {executionContextId}=await s.send('Page.createIsolatedWorld',{frameId:s.mainFrame,worldName:'Personal Commands managed browser'});const result=await s.send('Runtime.evaluate',{expression,contextId:executionContextId,returnByValue:true});if(result.exceptionDetails)throw browserError('BROWSER_OBSERVATION_FAILED');return result.result?.value;}
   async navigate(s,url,c){await this.fence(c);const nav=await s.send('Page.navigate',{url:httpUrl(url)});if(nav.errorText)throw browserError('BROWSER_NAVIGATION_FAILED');for(let i=0;i<80;i++){await this.fence(c);const actual=await this.evaluate(s,'({url:location.href,ready:document.readyState})').catch(()=>null);const frame=(await s.send('Page.getFrameTree')).frameTree.frame;if(actual?.ready==='complete'&&(!nav.loaderId||frame.loaderId===nav.loaderId)&&actual.url!=='about:blank'){s.url=actual.url;return;}await delay(75);}throw browserError('BROWSER_NAVIGATION_OUTCOME_UNCERTAIN');}
-  async status(args,c={}){await this.fence(c);return this.summary(this.session(args,c));}
+  async pageCatalog(s){
+    if(s.state!=='ready')return {pages:[],pagesTruncated:false};
+    const targets=(await s.connection.send('Target.getTargets')).targetInfos.filter(t=>t.type==='page'&&(t.url==='about:blank'||/^https?:\/\//i.test(t.url)));
+    return {pages:targets.slice(0,32).map(t=>({pageId:t.targetId,url:t.url,title:String(t.title??'').slice(0,300),selected:t.targetId===s.pageId,...(t.openerId?{openerPageId:t.openerId}:{})})),pagesTruncated:targets.length>32};
+  }
+  async status(args,c={}){await this.fence(c);const s=this.session(args,c);return {...this.summary(s),...await this.pageCatalog(s)};}
+  async diagnostics(args,c={}){
+    await this.fence(c);const s=this.session(args,c);if(s.state!=='ready')throw browserError('BROWSER_SESSION_NOT_READY');
+    if(c.actorKind!=='human')await this.observe(args,c);await this.fence(c);
+    return {sessionId:s.id,pageId:s.pageId,documentGeneration:s.documentGeneration,entries:(s.diagnosticEntries??[]).filter(e=>e.pageId===s.pageId),sessionEntriesDropped:s.diagnosticsDropped??0,limit:200,persistent:false,requestBodiesCaptured:false,responseBodiesCaptured:false,headersCaptured:false,urlQueriesCaptured:false,contentTrust:'UNTRUSTED_PAGE_DATA'};
+  }
+  async selectPage(args,c={}){return this.act({sessionId:args.sessionId,operationId:args.operationId,action:{kind:'page_select',pageId:args.pageId}},c);}
   async observe(args,c={}){
     await this.fence(c);const s=this.session(args,c);if(s.state!=='ready')throw browserError('BROWSER_SESSION_NOT_READY');
     await this.window(s);
@@ -133,7 +158,7 @@ export class BrowserSessions{
     if(c.actorKind!=='human')assertNativeSnapshotSafe({action:'snapshot'},{window:viewport.title,document:viewport.url,elements:nodes});
     if(generation!==s.documentGeneration||viewportGeneration!==s.viewportGeneration)throw browserError('BROWSER_OBSERVATION_STALE');
     s.observations.set(id,{generation,viewportGeneration,refs,at:Date.now()});while(s.observations.size>8)s.observations.delete(s.observations.keys().next().value);
-    return {...this.summary(s),observationId:id,viewport,nodes,truncated:result.nodes.length>300,contentTrust:'UNTRUSTED_PAGE_DATA',coordinateSpace:'page_viewport'};
+    return {...this.summary(s),...await this.pageCatalog(s),observationId:id,viewport,nodes,truncated:result.nodes.length>300,contentTrust:'UNTRUSTED_PAGE_DATA',coordinateSpace:'page_viewport'};
   }
   enqueue(s,fn){const promise=s.tail.then(fn);s.tail=promise.catch(()=>{});return promise;}
   assertBinding(s,args){const o=s.observations.get(args.observationId);if(!o||o.generation!==s.documentGeneration||o.viewportGeneration!==s.viewportGeneration||Date.now()-o.at>60000)throw browserError('BROWSER_OBSERVATION_STALE');return o;}
@@ -146,7 +171,9 @@ export class BrowserSessions{
     const guard=async()=>{await this.fence(c);if(s.epoch!==epoch||s.controller!=='agent')throw browserError('BROWSER_CONTROL_DENIED');if(s.state!=='ready')throw browserError('BROWSER_SESSION_NOT_READY');};
     record.promise=this.enqueue(s,async()=>{
       try{
-        await guard();await this.window(s);const observation=this.assertBinding(s,args);await this.observe({sessionId:s.id},c);this.assertBinding(s,args);await this.save(s);await guard();
+        await guard();let observation;
+        if(args.action?.kind!=='page_select'){await this.window(s);observation=this.assertBinding(s,args);await this.observe({sessionId:s.id},c);this.assertBinding(s,args);}
+        await this.save(s);await guard();
         record.state='dispatched';await this.save(s);await guard();
         s.currentOperationId=args.operationId;
         await this.dispatch(s,args.action,observation,guard,c);
@@ -166,7 +193,7 @@ export class BrowserSessions{
           }
           if(observed)break;await delay(50);
         }}
-        else observed=['navigate','resize','window_resize'].includes(args.action.kind);
+        else observed=['navigate','resize','window_resize','page_select'].includes(args.action.kind);
         record.state=observed?'observed':'unknown';record.result={sessionId:s.id,operationId:args.operationId,effectOutcome:observed?'observed':'unknown',delivery:'completed',verificationScope:args.expect?.text?'DECLARED_PAGE_TEXT_ONLY':observed?'BROWSER_STATE_READBACK':'INPUT_DELIVERY_ONLY',...(verificationReadRetries?{verificationReadRetries,lastVerificationReadError}:{}),artifacts:[...s.downloads.values()].filter(d=>d.operationId===args.operationId).map(d=>({artifactId:d.artifactId,state:d.state})),documentGeneration:s.documentGeneration,viewportGeneration:s.viewportGeneration};await this.save(s);return record.result;
       }catch(error){record.state=record.state==='not_started'?'not_started':'unknown';record.result={operationId:args.operationId,effectOutcome:record.state,error:{code:error.code??'BROWSER_ACTION_FAILED'}};await this.save(s).catch(()=>{});throw error;}
       finally{delete record.promise;s.currentOperationId=null;await this.releaseInputs(s);}
@@ -175,6 +202,13 @@ export class BrowserSessions{
   async element(s,ref,observation){const backendNodeId=observation.refs.get(ref);if(!backendNodeId)throw browserError('BROWSER_ELEMENT_STALE');return {backendNodeId};}
   async dispatch(s,action,o,guard,c){
     if(!action||typeof action.kind!=='string')throw browserError('BROWSER_ACTION_INVALID');
+    if(action.kind==='page_select'){
+      const targets=await this.pageCatalog(s);if(!targets.pages.some(p=>p.pageId===action.pageId))throw browserError('BROWSER_PAGE_NOT_FOUND');
+      await guard();await this.releaseInputs(s,{strict:true});await guard();
+      try{await this.bind(s,c,{pageId:action.pageId,requireExisting:true});}
+      catch(error){if(error.code!=='BROWSER_PAGE_NOT_FOUND'){s.state='recovery_required';s.epoch++;s.observations.clear();await this.save(s);}throw error;}
+      s.documentGeneration++;s.viewportGeneration++;s.observations.clear();await guard();return;
+    }
     if(action.kind==='navigate'){await this.navigate(s,action.url,{...c,assertActive:guard});return;}
     if(action.kind==='resize'){if(!Number.isInteger(action.width)||action.width<320||action.width>3840||!Number.isInteger(action.height)||action.height<240||action.height>2160)throw browserError('BROWSER_VIEWPORT_INVALID');await guard();await s.send('Emulation.setDeviceMetricsOverride',{width:action.width,height:action.height,deviceScaleFactor:1,mobile:false});s.viewportGeneration++;s.observations.clear();return;}
     if(action.kind==='window_resize'){if(!Number.isInteger(action.width)||action.width<400||action.width>3840||!Number.isInteger(action.height)||action.height<300||action.height>2160)throw browserError('BROWSER_VIEWPORT_INVALID');await guard();const w=await this.window(s);await guard();await s.connection.send('Browser.setWindowBounds',{windowId:w.windowId,bounds:{windowState:'normal'}});await guard();await s.connection.send('Browser.setWindowBounds',{windowId:w.windowId,bounds:{width:action.width,height:action.height}});for(let i=0;i<40;i++){await guard();const actual=await this.window(s);if(actual.bounds.width===action.width&&actual.bounds.height===action.height){s.viewportGeneration++;s.observations.clear();return;}await delay(50);}throw browserError('BROWSER_WINDOW_RESIZE_UNVERIFIED');}
@@ -186,7 +220,7 @@ export class BrowserSessions{
     if(action.kind==='select'){if(typeof action.value!=='string')throw browserError('BROWSER_ACTION_INVALID');const {object}=await s.send('DOM.resolveNode',element);try{await guard();const result=await s.send('Runtime.callFunctionOn',{objectId:object.objectId,functionDeclaration:'function(value){if(this.tagName!=="SELECT"||!this.isConnected||![...this.options].some(o=>o.value===value))return false;this.value=value;this.dispatchEvent(new Event("input",{bubbles:true}));this.dispatchEvent(new Event("change",{bubbles:true}));return true;}',arguments:[{value:action.value}],returnByValue:true});if(!result.result?.value)throw browserError('BROWSER_ELEMENT_STALE');}finally{await s.send('Runtime.releaseObject',{objectId:object.objectId}).catch(()=>{});}return;}
     if(action.kind==='click'||action.kind==='download'){
       const {model}=await s.send('DOM.getBoxModel',element),q=model.content,x=(q[0]+q[2]+q[4]+q[6])/4,y=(q[1]+q[3]+q[5]+q[7])/4;
-      const {object}=await s.send('DOM.resolveNode',element);try{const hit=await s.send('Runtime.callFunctionOn',{objectId:object.objectId,functionDeclaration:'function(x,y){const r=this.getBoundingClientRect(),hit=document.elementFromPoint(x,y);return this.isConnected&&r.width>0&&r.height>0&&(hit===this||this.contains(hit));}',arguments:[{value:x},{value:y}],returnByValue:true});if(!hit.result?.value)throw browserError('BROWSER_ELEMENT_OBSCURED');}finally{await s.send('Runtime.releaseObject',{objectId:object.objectId}).catch(()=>{});}
+      const {object}=await s.send('DOM.resolveNode',element);try{const hit=await s.send('Runtime.callFunctionOn',{objectId:object.objectId,functionDeclaration:'function(x,y){const r=this.getBoundingClientRect(),roots=[];let node=this,hit=document.elementFromPoint(x,y);while(node.getRootNode()?.host){const root=node.getRootNode();roots.unshift(root);node=root.host;}for(const root of roots){if(hit!==root.host)return false;hit=root.elementFromPoint(x,y);}return this.isConnected&&r.width>0&&r.height>0&&(hit===this||this.contains(hit));}',arguments:[{value:x},{value:y}],returnByValue:true});if(!hit.result?.value)throw browserError('BROWSER_ELEMENT_OBSCURED');}finally{await s.send('Runtime.releaseObject',{objectId:object.objectId}).catch(()=>{});}
       await guard();s.held.add('left');await this.save(s);await guard();await s.send('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});await guard();await s.send('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});s.held.delete('left');if(action.kind==='download')for(let i=0;i<80;i++){await guard();if([...s.downloads.values()].some(d=>d.operationId===s.currentOperationId))break;await delay(50);}return;
     }
     throw browserError('BROWSER_ACTION_UNSUPPORTED');
@@ -216,10 +250,17 @@ export class BrowserSessions{
     try{await this.save(s);await s.tail;await this.releaseInputs(s);await this.fence(c);if(s.epoch!==epoch)throw browserError('BROWSER_CONTROL_STALE');s.controller=args.controller;s.humanOwner=owner(c);delete s.transitionHumanOwner;await this.save(s);return this.summary(s);}
     catch(error){if(s.epoch===epoch){s.controller='human';s.humanOwner=owner(c);delete s.transitionHumanOwner;s.epoch++;s.observations.clear();await this.save(s);await this.releaseInputs(s);}throw error;}
   }
+  async humanText(s,text,guard){
+    let editable=await this.evaluate(s,'(()=>{let e=document.activeElement;while(e?.shadowRoot?.activeElement)e=e.shadowRoot.activeElement;return !!e&&!e.disabled&&!e.readOnly&&(e.isContentEditable||e.tagName==="TEXTAREA"||e.tagName==="INPUT"&&["text","email","password","search","url","tel","number"].includes(e.type));})()');
+    // Closed shadow roots remain available through the native accessibility
+    // tree. Inspect only focus/editability flags; never return field values.
+    if(!editable){const tree=await s.send('Accessibility.getFullAXTree',{depth:12});editable=tree.nodes.some(n=>{const p=Object.fromEntries((n.properties??[]).map(p=>[p.name,p.value?.value]));return p.focused===true&&['plaintext','richtext'].includes(p.editable)&&p.readonly!==true&&p.disabled!==true;});}
+    if(!editable)throw browserError('BROWSER_TEXT_TARGET_REQUIRED');await guard();await s.send('Input.insertText',{text});
+  }
   async input(args,c={}){
     await this.fence(c);if(c.actorKind!=='human')throw browserError('HUMAN_REQUIRED');if(!parseInput.safeParse(args).success)throw browserError('BROWSER_INPUT_INVALID');const s=this.session(args,c),epoch=s.epoch;
     const guard=async()=>{await this.fence(c);if(s.state!=='ready')throw browserError('BROWSER_SESSION_NOT_READY');if(s.controller!=='human'||s.humanOwner!==owner(c)||args.leaseEpoch!==epoch||s.epoch!==epoch)throw browserError('BROWSER_CONTROL_DENIED');if(args.pageId!==s.pageId||args.documentGeneration!==s.documentGeneration||args.viewportGeneration!==s.viewportGeneration||!Number.isInteger(args.sequence)||args.sequence<=s.inputSequence||!Number.isSafeInteger(args.deadline)||args.deadline<Date.now()||args.deadline>Date.now()+5000)throw browserError('BROWSER_INPUT_STALE');};
-    return this.enqueue(s,async()=>{await guard();const event=args.event;if(event.kind==='navigate'){await this.navigate(s,event.url,{...c,assertActive:async()=>{await this.fence(c);if(s.epoch!==epoch||s.controller!=='human')throw browserError('BROWSER_CONTROL_DENIED');}});}else if(event.kind==='key')await this.key(s,event.key,guard);else if(event.kind==='text'){if(typeof event.text!=='string'||event.text.length>16000)throw browserError('BROWSER_TEXT_INVALID');await s.send('Input.insertText',{text:event.text});}else if(event.kind==='click'){const size=await this.evaluate(s,'({width:innerWidth,height:innerHeight})');if(!Number.isFinite(event.x)||!Number.isFinite(event.y)||event.x<0||event.y<0||event.x>=size.width||event.y>=size.height)throw browserError('BROWSER_INPUT_INVALID');await guard();s.held.add('left');await this.save(s);await guard();await s.send('Input.dispatchMouseEvent',{type:'mousePressed',x:event.x,y:event.y,button:'left',clickCount:1});await guard();await s.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:event.x,y:event.y,button:'left',clickCount:1});s.held.delete('left');}else if(event.kind==='scroll'){await s.send('Input.dispatchMouseEvent',{type:'mouseWheel',x:100,y:100,deltaX:0,deltaY:bound(event.deltaY,-10000,10000,500)});}else throw browserError('BROWSER_INPUT_INVALID');s.inputSequence=args.sequence;return {delivered:true,sequence:args.sequence};}).finally(()=>this.releaseInputs(s));
+    return this.enqueue(s,async()=>{await guard();const event=args.event;if(event.kind==='navigate'){await this.navigate(s,event.url,{...c,assertActive:async()=>{await this.fence(c);if(s.epoch!==epoch||s.controller!=='human')throw browserError('BROWSER_CONTROL_DENIED');}});}else if(event.kind==='key')await this.key(s,event.key,guard);else if(event.kind==='text'){if(typeof event.text!=='string'||event.text.length>16000)throw browserError('BROWSER_TEXT_INVALID');await this.humanText(s,event.text,guard);}else if(event.kind==='click'){const size=await this.evaluate(s,'({width:innerWidth,height:innerHeight})');if(!Number.isFinite(event.x)||!Number.isFinite(event.y)||event.x<0||event.y<0||event.x>=size.width||event.y>=size.height)throw browserError('BROWSER_INPUT_INVALID');await guard();s.held.add('left');await this.save(s);await guard();await s.send('Input.dispatchMouseEvent',{type:'mousePressed',x:event.x,y:event.y,button:'left',clickCount:1});await guard();await s.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:event.x,y:event.y,button:'left',clickCount:1});s.held.delete('left');}else if(event.kind==='scroll'){await s.send('Input.dispatchMouseEvent',{type:'mouseWheel',x:100,y:100,deltaX:0,deltaY:bound(event.deltaY,-10000,10000,500)});}else throw browserError('BROWSER_INPUT_INVALID');s.inputSequence=args.sequence;return {delivered:true,sequence:args.sequence};}).finally(()=>this.releaseInputs(s));
   }
   async close(args,c={}){if(!c.cleanup)await this.fence(c);const s=this.session(args,c);if(s.state==='closed')return this.summary(s);if(s.state==='recovery_required')throw browserError('BROWSER_RESTART_RECOVERY_REQUIRED');await this.media?.disconnect(s.id);s.controller='transitioning';s.epoch++;await s.tail;await this.releaseInputs(s);await s.browser?.close();s.state='closed';this.profiles.delete(s.profileKey);await this.save(s);return this.summary(s);}
   async viewerDisconnected(sessionId){const s=this.sessions.get(sessionId);if(!s||s.state!=='ready'||s.controller!=='human'&&!(s.controller==='transitioning'&&s.transitionHumanOwner))return;s.controller='human';s.humanOwner=s.transitionHumanOwner??s.humanOwner;delete s.transitionHumanOwner;s.epoch++;s.inputSequence=0;s.observations.clear();await this.save(s);await s.tail;await this.releaseInputs(s);}

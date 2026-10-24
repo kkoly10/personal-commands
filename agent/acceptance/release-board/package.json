@@ -1,0 +1,15 @@
+{
+  "name": "personal-commands-release-board-acceptance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "test": "node --test --test-concurrency=1 app.test.mjs",
+    "check": "node --check server.mjs"
+  }
+}

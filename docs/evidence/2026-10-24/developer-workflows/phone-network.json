@@ -1,0 +1,1264 @@
+[
+  {
+    "at": 1792873656438,
+    "direction": "received",
+    "type": "welcome"
+  },
+  {
+    "at": 1792873656439,
+    "direction": "sent",
+    "type": "request",
+    "id": 1,
+    "action": "status"
+  },
+  {
+    "at": 1792873656510,
+    "direction": "received",
+    "type": "response",
+    "id": 1,
+    "controller": "agent",
+    "leaseEpoch": 1
+  },
+  {
+    "at": 1792873656731,
+    "direction": "received",
+    "type": "status",
+    "controller": "agent",
+    "leaseEpoch": 1
+  },
+  {
+    "at": 1792873656795,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873657087,
+    "direction": "received",
+    "type": "status",
+    "controller": "agent",
+    "leaseEpoch": 1
+  },
+  {
+    "at": 1792873657127,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873657451,
+    "direction": "received",
+    "type": "status",
+    "controller": "agent",
+    "leaseEpoch": 1
+  },
+  {
+    "at": 1792873657513,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873657711,
+    "direction": "sent",
+    "type": "request",
+    "id": 2,
+    "action": "control"
+  },
+  {
+    "at": 1792873657804,
+    "direction": "received",
+    "type": "response",
+    "id": 2,
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873657821,
+    "direction": "received",
+    "type": "status",
+    "controller": "agent",
+    "leaseEpoch": 1
+  },
+  {
+    "at": 1792873657861,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873658160,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873658201,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873658524,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873658557,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873658887,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873658922,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873659237,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873659275,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873659593,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873659629,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873659970,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873660006,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873660309,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873660344,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873660665,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873660702,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873661037,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873661076,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873661393,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873661425,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873661747,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873661793,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873662097,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873662163,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873662456,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873662491,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873662836,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873662867,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873663170,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873663208,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873663533,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873663575,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873663905,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873663944,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873664249,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873664287,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873664611,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873664646,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873664965,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873665002,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873665306,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873665338,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873665682,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873665729,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873666033,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873666070,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873666398,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873666443,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873666757,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873666805,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873667118,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873667165,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873667472,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873667521,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873667839,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873667900,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873668194,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873668259,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873668543,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873668577,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873668903,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873668935,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873669284,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873669329,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873669642,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873669677,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873669979,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873670029,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873670338,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873670370,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873670677,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873670717,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873671062,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873671097,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873671407,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873671448,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873671767,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873671794,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873672132,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873672165,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873672474,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873672511,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873672854,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873672887,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873673210,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873673254,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873673553,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873673591,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873673908,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873673950,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873674283,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873674324,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873674639,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873674677,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873674984,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 2
+  },
+  {
+    "at": 1792873675021,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873675312,
+    "type": "socket_closed"
+  },
+  {
+    "at": 1792873712455,
+    "direction": "received",
+    "type": "welcome"
+  },
+  {
+    "at": 1792873712455,
+    "direction": "sent",
+    "type": "request",
+    "id": 1,
+    "action": "status"
+  },
+  {
+    "at": 1792873712529,
+    "direction": "received",
+    "type": "response",
+    "id": 1,
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873712862,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873712935,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873713219,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873713254,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873713575,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873713612,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873713931,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873713968,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873714155,
+    "direction": "sent",
+    "type": "request",
+    "id": 2,
+    "action": "input",
+    "eventKind": "text",
+    "sequence": 1
+  },
+  {
+    "at": 1792873714229,
+    "direction": "received",
+    "type": "response",
+    "id": 2,
+    "delivered": true
+  },
+  {
+    "at": 1792873714173,
+    "type": "ui_after_send",
+    "message": "You have control. Tap a webpage field, then Type.",
+    "state": "You have control",
+    "draftLength": 6,
+    "enterDisabled": false
+  },
+  {
+    "at": 1792873714298,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873714339,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873714592,
+    "direction": "sent",
+    "type": "request",
+    "id": 3,
+    "action": "input",
+    "eventKind": "key",
+    "sequence": 2
+  },
+  {
+    "at": 1792873714825,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873714826,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873714826,
+    "direction": "received",
+    "type": "response",
+    "id": 3,
+    "delivered": true
+  },
+  {
+    "at": 1792873715014,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873715064,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873715363,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873715408,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873715733,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873715774,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873716082,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873716138,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873716448,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873716498,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873716799,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873716854,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873717164,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873717205,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873717512,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873717555,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873717872,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873717914,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873718227,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873718261,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873718583,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873718624,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873718943,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873718980,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873719299,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873719336,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873719671,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873719714,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873720011,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873720050,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873720384,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873720414,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873720730,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873720789,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873721119,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873721148,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873721444,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873721480,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873721787,
+    "direction": "received",
+    "type": "status",
+    "controller": "human",
+    "leaseEpoch": 5
+  },
+  {
+    "at": 1792873721824,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873722032,
+    "direction": "sent",
+    "type": "request",
+    "id": 4,
+    "action": "control"
+  },
+  {
+    "at": 1792873722086,
+    "direction": "received",
+    "type": "response",
+    "id": 4,
+    "controller": "agent",
+    "leaseEpoch": 6
+  },
+  {
+    "at": 1792873722183,
+    "direction": "received",
+    "type": "status",
+    "controller": "agent",
+    "leaseEpoch": 6
+  },
+  {
+    "at": 1792873722222,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873722533,
+    "direction": "received",
+    "type": "status",
+    "controller": "agent",
+    "leaseEpoch": 6
+  },
+  {
+    "at": 1792873722578,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873722877,
+    "direction": "received",
+    "type": "status",
+    "controller": "agent",
+    "leaseEpoch": 6
+  },
+  {
+    "at": 1792873722920,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  },
+  {
+    "at": 1792873723418,
+    "direction": "received",
+    "type": "status",
+    "controller": "agent",
+    "leaseEpoch": 6
+  },
+  {
+    "at": 1792873723418,
+    "direction": "received",
+    "type": "frame",
+    "pageId": "B23DACDC3BADB67C1A938D5B0F9CCE32",
+    "documentGeneration": 10
+  }
+]

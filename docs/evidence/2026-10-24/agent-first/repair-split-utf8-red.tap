@@ -1,0 +1,150 @@
+TAP version 13
+# Subtest: reject empty and whitespace-only titles; accept useful Unicode
+ok 1 - reject empty and whitespace-only titles; accept useful Unicode
+  ---
+  duration_ms: 1.2289
+  type: 'test'
+  ...
+# Subtest: unauthenticated browser cannot mutate; independent synthetic evidence stays readable
+ok 2 - unauthenticated browser cannot mutate; independent synthetic evidence stays readable
+  ---
+  duration_ms: 155.7708
+  type: 'test'
+  ...
+# Subtest: agent-provided synthetic credentials sign in; wrong credentials fail
+ok 3 - agent-provided synthetic credentials sign in; wrong credentials fail
+  ---
+  duration_ms: 114.3107
+  type: 'test'
+  ...
+# Subtest: create, update and independently read SQLite row and audit events
+ok 4 - create, update and independently read SQLite row and audit events
+  ---
+  duration_ms: 136.6107
+  type: 'test'
+  ...
+# Subtest: duplicate operation returns same row; changed payload conflicts without a second effect
+ok 5 - duplicate operation returns same row; changed payload conflicts without a second effect
+  ---
+  duration_ms: 128.9786
+  type: 'test'
+  ...
+# Subtest: durable idempotency, authentication and work survive true server restart
+ok 6 - durable idempotency, authentication and work survive true server restart
+  ---
+  duration_ms: 144.3169
+  type: 'test'
+  ...
+# Subtest: response loss occurs AFTER commit; independent inspection and same-ID retry do not duplicate
+ok 7 - response loss occurs AFTER commit; independent inspection and same-ID retry do not duplicate
+  ---
+  duration_ms: 111.9288
+  type: 'test'
+  ...
+# Subtest: optimistic version conflict cannot overwrite newer work
+ok 8 - optimistic version conflict cannot overwrite newer work
+  ---
+  duration_ms: 139.3835
+  type: 'test'
+  ...
+# Subtest: human challenge blocks release; explicit verification enables one idempotent release
+ok 9 - human challenge blocks release; explicit verification enables one idempotent release
+  ---
+  duration_ms: 145.396
+  type: 'test'
+  ...
+# Subtest: repeated verification cannot create repeated verification events
+ok 10 - repeated verification cannot create repeated verification events
+  ---
+  duration_ms: 119.2207
+  type: 'test'
+  ...
+# Subtest: unready and empty boards cannot release, even after challenge
+ok 11 - unready and empty boards cannot release, even after challenge
+  ---
+  duration_ms: 125.334
+  type: 'test'
+  ...
+# Subtest: parallel duplicate saves create one durable item
+ok 12 - parallel duplicate saves create one durable item
+  ---
+  duration_ms: 141.3701
+  type: 'test'
+  ...
+# Subtest: invalid priority and malformed operation IDs have no effects
+ok 13 - invalid priority and malformed operation IDs have no effects
+  ---
+  duration_ms: 102.5794
+  type: 'test'
+  ...
+# Subtest: bounded request body rejects excessive data without an item
+ok 14 - bounded request body rejects excessive data without an item
+  ---
+  duration_ms: 130.3409
+  type: 'test'
+  ...
+# Subtest: subpath preview has correct links, cookie scope, script configuration and export
+ok 15 - subpath preview has correct links, cookie scope, script configuration and export
+  ---
+  duration_ms: 119.4004
+  type: 'test'
+  ...
+# Subtest: fixture session expiry and logout require a new login
+ok 16 - fixture session expiry and logout require a new login
+  ---
+  duration_ms: 123.2463
+  type: 'test'
+  ...
+# Subtest: wrong run ID cannot reuse another fixture database
+ok 17 - wrong run ID cannot reuse another fixture database
+  ---
+  duration_ms: 90.6125
+  type: 'test'
+  ...
+# Subtest: evidence contains no plaintext credential, cookie token or demo verification code
+ok 18 - evidence contains no plaintext credential, cookie token or demo verification code
+  ---
+  duration_ms: 114.591
+  type: 'test'
+  ...
+# Subtest: chunked UTF-8 request preserves a multibyte title across transport chunks
+not ok 19 - chunked UTF-8 request preserves a multibyte title across transport chunks
+  ---
+  duration_ms: 135.7391
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\agent\\acceptance\\release-board\\app.test.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'chunked caf�� 日本語'
+    - 'chunked café 日本語'
+                  ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'chunked café 日本語'
+  actual: 'chunked caf�� 日本語'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/acceptance/release-board/app.test.mjs:91:42)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: blank titles are rejected by the live API without a committed operation
+ok 20 - blank titles are rejected by the live API without a committed operation
+  ---
+  duration_ms: 116.6474
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 19
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2548.783

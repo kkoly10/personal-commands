@@ -1,0 +1,119 @@
+{
+  "runId": "win-agent-first-20261024-a",
+  "revision": "b266ed952a4781fa866f3acc2ab9705138306724",
+  "reviewed": true,
+  "items": [
+    {
+      "id": "e1c94ef5-5863-4169-bd2b-4e646ccf2b13",
+      "title": "Phone-ready release · café 日本語",
+      "priority": "high",
+      "status": "ready",
+      "version": 2
+    },
+    {
+      "id": "d59ac11f-fc29-44da-af66-ecd656882e3c",
+      "title": "Recovered once · réseau",
+      "priority": "high",
+      "status": "ready",
+      "version": 2
+    }
+  ],
+  "releases": [
+    {
+      "id": "190f1c4f-00ea-4618-a395-3e88edcca9da",
+      "item_count": 2,
+      "created_at": 1792865232077
+    }
+  ],
+  "counts": {
+    "human_verification": 1,
+    "item_created": 2,
+    "item_updated": 2,
+    "login": 2,
+    "release_created": 1
+  },
+  "operations": [
+    {
+      "key": "d6d60054-d3ba-41f3-a4d4-8db67fdde4e5",
+      "status": 200
+    },
+    {
+      "key": "465d6e76-749f-4ac5-b1ed-1ea05a6f4d46",
+      "status": 200
+    },
+    {
+      "key": "40abf760-2727-4186-8214-9687acd0777d",
+      "status": 200
+    },
+    {
+      "key": "f70effdb-9c28-469d-99f3-7e92a04ba446",
+      "status": 200
+    },
+    {
+      "key": "b74b31f2-ec25-4f9a-a333-e85e5090f2d1",
+      "status": 200
+    },
+    {
+      "key": "952e3afc-d31c-4a6d-bc96-f01c3e021165",
+      "status": 200
+    },
+    {
+      "key": "0ee29fe6-e836-4a43-8a87-673c649acafd",
+      "status": 200
+    },
+    {
+      "key": "c10c9bea-8e84-43de-ab67-e91cbbe9e633",
+      "status": 200
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "kind": "login",
+      "item_id": null,
+      "at": 1792863693299
+    },
+    {
+      "id": 2,
+      "kind": "item_created",
+      "item_id": "e1c94ef5-5863-4169-bd2b-4e646ccf2b13",
+      "at": 1792863756792
+    },
+    {
+      "id": 3,
+      "kind": "item_updated",
+      "item_id": "e1c94ef5-5863-4169-bd2b-4e646ccf2b13",
+      "at": 1792863761959
+    },
+    {
+      "id": 4,
+      "kind": "item_created",
+      "item_id": "d59ac11f-fc29-44da-af66-ecd656882e3c",
+      "at": 1792863770593
+    },
+    {
+      "id": 5,
+      "kind": "item_updated",
+      "item_id": "d59ac11f-fc29-44da-af66-ecd656882e3c",
+      "at": 1792863864791
+    },
+    {
+      "id": 6,
+      "kind": "human_verification",
+      "item_id": null,
+      "at": 1792865186286
+    },
+    {
+      "id": 7,
+      "kind": "release_created",
+      "item_id": "190f1c4f-00ea-4618-a395-3e88edcca9da",
+      "at": 1792865232077
+    },
+    {
+      "id": 8,
+      "kind": "login",
+      "item_id": null,
+      "at": 1792866848102
+    }
+  ]
+}

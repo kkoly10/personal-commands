@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import * as z from 'zod/v4';
 import {hubRequest} from './transport.mjs';
 import {deviceError} from './hub.mjs';
-import {publicOutput} from '../output-boundary.mjs';
+import {publicOutput,publicTransportOutput} from '../output-boundary.mjs';
 import {startRuntimeCloudWorker} from './runtime-worker.mjs';
 
 export function registerDeviceTools(server,runtime,client,resultContent){
@@ -43,7 +43,7 @@ export function registerDeviceTools(server,runtime,client,resultContent){
         const principal=createHash('sha256').update((client.identity?.clientId??'legacy-mcp')+':'+(client.identity?.generation??1)).digest('hex');
         value=await hubRequest(c,'/admin/call',{body:{...a,args:a.args??{},principal}});
       }
-      await guard();const content=resultContent(a.tool,publicOutput(value));
+      await guard();const content=resultContent(a.tool,publicTransportOutput(a.tool,value));
       content.unshift({type:'text',text:JSON.stringify({deviceId:d.id,deviceLabel:d.label,platform:d.platform})});
       return {content,...(value?.error?{isError:true}:{})};
     }catch(e){return wrap('devices.call',()=>{throw e;})({});}

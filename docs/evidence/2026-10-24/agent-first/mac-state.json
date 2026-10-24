@@ -1,0 +1,78 @@
+{
+  "runId": "mac-agent-first-20261024-a",
+  "revision": "d9aac9b9e7953b6224d5c752dad6212ace6c1446",
+  "reviewed": true,
+  "items": [
+    {
+      "id": "229f2865-e4f6-4d64-8e6f-f55b826f5faf",
+      "title": "Mac autonomous release · québécois",
+      "priority": "high",
+      "status": "ready",
+      "version": 2
+    }
+  ],
+  "releases": [
+    {
+      "id": "7e5f88a6-b0ac-4c4e-ac88-d9eb03bfbc9c",
+      "item_count": 1,
+      "created_at": 1792864356087
+    }
+  ],
+  "counts": {
+    "human_verification": 1,
+    "item_created": 1,
+    "item_updated": 1,
+    "login": 1,
+    "release_created": 1
+  },
+  "operations": [
+    {
+      "key": "debaa0ef-5aca-4255-9667-40c0c7660160",
+      "status": 200
+    },
+    {
+      "key": "b7b39807-8f21-43ef-af09-f741837f7e36",
+      "status": 200
+    },
+    {
+      "key": "2ca4942c-3625-486f-980b-019a76c53c4e",
+      "status": 200
+    },
+    {
+      "key": "b15ca827-62f4-4c25-941e-6dec22cfe0c3",
+      "status": 200
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "kind": "login",
+      "item_id": null,
+      "at": 1792864078188
+    },
+    {
+      "id": 2,
+      "kind": "item_created",
+      "item_id": "229f2865-e4f6-4d64-8e6f-f55b826f5faf",
+      "at": 1792864085262
+    },
+    {
+      "id": 3,
+      "kind": "item_updated",
+      "item_id": "229f2865-e4f6-4d64-8e6f-f55b826f5faf",
+      "at": 1792864271496
+    },
+    {
+      "id": 4,
+      "kind": "human_verification",
+      "item_id": null,
+      "at": 1792864349949
+    },
+    {
+      "id": 5,
+      "kind": "release_created",
+      "item_id": "7e5f88a6-b0ac-4c4e-ac88-d9eb03bfbc9c",
+      "at": 1792864356087
+    }
+  ]
+}

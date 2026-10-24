@@ -1,0 +1,12 @@
+import {AppBridge,PostMessageTransport} from '@modelcontextprotocol/ext-apps/app-bridge';
+const iframe=document.getElementById('app');let mode='inline';
+const missing=new URL(location.href).searchParams.has('missing-insets');
+const context=()=>({theme:'dark',platform:'mobile',displayMode:mode,availableDisplayModes:['inline','fullscreen'],containerDimensions:{height:innerHeight,width:innerWidth},...(!missing?{safeAreaInsets:{top:mode==='fullscreen'?59:0,right:0,bottom:mode==='fullscreen'?112:0,left:0}}:{})});
+const invoke=async(name,args={})=>{const r=await fetch('/api/tool',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,args})});if(!r.ok)throw Error('Owned-session acceptance tool unavailable');return r.json()};
+const bridge=new AppBridge(null,{name:'Emulated phone host · actual native session',version:'1.0.0'},{serverTools:{},logging:{},message:{text:{}}},{hostContext:context()});
+bridge.oncalltool=({name,arguments:args})=>invoke(name,args);
+bridge.onrequestdisplaymode=async request=>{mode=request.mode==='fullscreen'?'fullscreen':'inline';document.body.classList.toggle('expanded',mode==='fullscreen');bridge.setHostContext(context());return {mode}};
+bridge.onmessage=async value=>{const r=await fetch('/api/continuation',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({role:value.role})});if(!r.ok)throw Error('Continuation unconfirmed');return {}};
+bridge.oninitialized=async()=>{await bridge.sendToolResult(await invoke('browser.viewer.renew'))};
+window.addEventListener('resize',()=>bridge.setHostContext(context()));
+await bridge.connect(new PostMessageTransport(iframe.contentWindow,iframe.contentWindow));iframe.src='/widget';

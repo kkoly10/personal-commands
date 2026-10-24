@@ -1,0 +1,78 @@
+{
+  "runId": "dw-41b7925-20261024",
+  "revision": "41b7925554dc93a076c3bb6634b972a1153ba96f",
+  "reviewed": true,
+  "items": [
+    {
+      "id": "46ceb490-4f01-43ea-acd3-647ec0b31782",
+      "title": "Verify developer browser continuity",
+      "priority": "high",
+      "status": "ready",
+      "version": 2
+    }
+  ],
+  "releases": [
+    {
+      "id": "809f9902-5855-42e8-aa65-3d2d8871a367",
+      "item_count": 1,
+      "created_at": 1792873803570
+    }
+  ],
+  "counts": {
+    "human_verification": 1,
+    "item_created": 1,
+    "item_updated": 1,
+    "login": 1,
+    "release_created": 1
+  },
+  "operations": [
+    {
+      "key": "28e2892a-ab65-4408-a11e-06a03c94da4b",
+      "status": 200
+    },
+    {
+      "key": "b084b8f0-d79e-4902-a247-da28c491957a",
+      "status": 200
+    },
+    {
+      "key": "8b898bff-ae96-4a48-a80c-90c6c275d715",
+      "status": 200
+    },
+    {
+      "key": "daf1e1ab-e120-409c-8a7f-dba8f8d56eb6",
+      "status": 200
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "kind": "login",
+      "item_id": null,
+      "at": 1792873625754
+    },
+    {
+      "id": 2,
+      "kind": "human_verification",
+      "item_id": null,
+      "at": 1792873714680
+    },
+    {
+      "id": 3,
+      "kind": "item_created",
+      "item_id": "46ceb490-4f01-43ea-acd3-647ec0b31782",
+      "at": 1792873795991
+    },
+    {
+      "id": 4,
+      "kind": "item_updated",
+      "item_id": "46ceb490-4f01-43ea-acd3-647ec0b31782",
+      "at": 1792873799345
+    },
+    {
+      "id": 5,
+      "kind": "release_created",
+      "item_id": "809f9902-5855-42e8-aa65-3d2d8871a367",
+      "at": 1792873803570
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-24T20:37:08.902Z",
+  "origin": "https://personal-commands-connection-gkenhct0u-komlan-kouhikos-projects.vercel.app",
+  "deploymentId": "dpl_EFvz15sFpD43MieqSDUHRmqbUNTg",
+  "sourceCommit": "41b7925554dc93a076c3bb6634b972a1153ba96f",
+  "httpStatus": 200,
+  "mime": "application/javascript; charset=utf-8",
+  "publicBrowserScriptSha256": "1a9d3f82c3d20eaae0d19386302fff87cd92e6b72e383efbccf1e1cd37ee2880",
+  "sourceBrowserScriptSha256": "1a9d3f82c3d20eaae0d19386302fff87cd92e6b72e383efbccf1e1cd37ee2880",
+  "exactScriptMatch": true,
+  "production": false
+}

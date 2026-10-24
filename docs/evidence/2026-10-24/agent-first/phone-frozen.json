@@ -1,0 +1,55 @@
+{
+  "source": "b266ed952a4781fa866f3acc2ab9705138306724",
+  "phase": "done",
+  "mode": "full",
+  "closedAndReopenedViewer": true,
+  "reconciledExistingText": false,
+  "realNativeBrowser": true,
+  "realChatHost": false,
+  "physicalPhone": false,
+  "webkitVersion": "26.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "touch": true,
+  "geometry": {
+    "url": {
+      "x": 10,
+      "y": 141,
+      "width": 325.3125,
+      "height": 44
+    },
+    "expand": {
+      "x": 216.65625,
+      "y": 74,
+      "width": 112,
+      "height": 54
+    },
+    "return": {
+      "x": 199,
+      "y": 544,
+      "width": 181,
+      "height": 44
+    },
+    "text": {
+      "x": 10,
+      "y": 598,
+      "width": 284.84375,
+      "height": 44
+    },
+    "send": {
+      "x": 302.84375,
+      "y": 598,
+      "width": 77.15625,
+      "height": 44
+    }
+  },
+  "continuations": 1,
+  "pageErrors": [],
+  "rawFile": {
+    "file": "output/playwright/agent-first-phone-frozen/acceptance.json",
+    "bytes": 841,
+    "sha256": "20d5de4d9731a330295594f2b241f6c06a88e19b1a41fe15ee4b127d44e5d71b"
+  }
+}

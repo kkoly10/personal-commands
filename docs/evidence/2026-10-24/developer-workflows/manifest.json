@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "frozenCandidate": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
+  "files": [
+    {
+      "path": "acceptance.json",
+      "bytes": 5725,
+      "sha256": "005f15f72dac3d79f58160c1b53d6c1f9a921cf6b4c7107bf347e14837143479"
+    },
+    {
+      "path": "agent-continuation-state.json",
+      "bytes": 1621,
+      "sha256": "5652bc954751c13343dac5ed69fc39e9fb09c2312df5f780cd5c26646a05fb61"
+    },
+    {
+      "path": "agent-view.png",
+      "bytes": 330759,
+      "sha256": "98b4d5dcece75fb3845dbd4c74bac0131eb066bffdb380c293eb4a987237b08a"
+    },
+    {
+      "path": "cleanup.json",
+      "bytes": 89,
+      "sha256": "fbbdc2070853d93a8b84461e5daacf341be27701e2d2f409921e9f81e8c257e1"
+    },
+    {
+      "path": "continuation-receipts.json",
+      "bytes": 1015,
+      "sha256": "4c961381c711c87d61b84bb04fce639b4edb60d6b5783f20a8c07c0c4b20af62"
+    },
+    {
+      "path": "darwin-agent.json",
+      "bytes": 1650,
+      "sha256": "a2f4c708b00978c6bf1d104a65af1876366786337310e188d3909451d4a37d4e"
+    },
+    {
+      "path": "darwin-agent.tap",
+      "bytes": 15935,
+      "sha256": "6a307f9c46de9f31f4b07d92c5b371d1634488d64608ee9c61fe8559ad8ffb54"
+    },
+    {
+      "path": "darwin-cloud.json",
+      "bytes": 1653,
+      "sha256": "dcb277cd3a51c7d53366a8382abff9eb5a90ed2d9769b071cb10578f6226b62e"
+    },
+    {
+      "path": "darwin-cloud.tap",
+      "bytes": 74095,
+      "sha256": "af80589649d3233796de128ede2ab33fc7e2992fe2457a824f26b7c85dc88723"
+    },
+    {
+      "path": "linux-agent.json",
+      "bytes": 295,
+      "sha256": "55ae900603e2e82e153a0d28b343ccc09c78d2d6eb4022c6f428fb07e8a6d690"
+    },
+    {
+      "path": "linux-agent.tap",
+      "bytes": 6131,
+      "sha256": "e8befe877d25229508b19860c36447728f65ffa0cab64ab3a7fd8db973fdb485"
+    },
+    {
+      "path": "phone-final.json",
+      "bytes": 841,
+      "sha256": "20d5de4d9731a330295594f2b241f6c06a88e19b1a41fe15ee4b127d44e5d71b"
+    },
+    {
+      "path": "phone-missing-focus.json",
+      "bytes": 2867,
+      "sha256": "280ed8375eb5d3b8ac0fe37e512e00ba1bafdedd5515e4d587bbc9b4eafc3556"
+    },
+    {
+      "path": "phone-network.json",
+      "bytes": 26265,
+      "sha256": "3f35d74efa59012a4d4c5831c79555e05d93ad5850ef4b27d989017998ea781a"
+    },
+    {
+      "path": "preview.json",
+      "bytes": 574,
+      "sha256": "a597dfdcd6805a6658f769671f21d62bccf2924cd785959823094ac12dd21bfa"
+    },
+    {
+      "path": "sqlite-independent.json",
+      "bytes": 656,
+      "sha256": "518964726d8f8c4e85d5d71cde9d7352f09d60c29370f1c27c6cbe87d6db1086"
+    },
+    {
+      "path": "win32-agent.json",
+      "bytes": 1650,
+      "sha256": "6438d0973ca5983589b3574c9a6a3f40d68c94739e0cb5c7d107bcd62f78271b"
+    },
+    {
+      "path": "win32-agent.tap",
+      "bytes": 15855,
+      "sha256": "9b391c4d5bf1dfbcb6006849e5e0521030c8648d51f99f398205ef6bcd34d06b"
+    },
+    {
+      "path": "win32-cloud.json",
+      "bytes": 1653,
+      "sha256": "be316195b662f31ee00ef0c7e5bc18f56b96297aeed711d4139853743e548bf6"
+    },
+    {
+      "path": "win32-cloud.tap",
+      "bytes": 67834,
+      "sha256": "0667ba332b16c0d92432a3970525614313350258456aabaaf53cece678418716"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "actualNativeBrowser": true,
+  "emulatedHost": true,
+  "physicalPhone": false,
+  "rows": [
+    {
+      "name": "typing",
+      "scroll": {
+        "x": 0,
+        "y": 0,
+        "documentHeight": 844,
+        "bodyHeight": 844
+      },
+      "url": {
+        "x": 10,
+        "y": 141,
+        "width": 325.3125,
+        "height": 44,
+        "scrollHeight": 42,
+        "scrollTop": 0,
+        "display": "block",
+        "position": "static",
+        "minHeight": "44px",
+        "maxHeight": "none",
+        "overflowY": "visible"
+      },
+      "controls": {
+        "x": 0,
+        "y": 535,
+        "width": 390,
+        "height": 197,
+        "scrollHeight": 196,
+        "scrollTop": 0,
+        "display": "block",
+        "position": "static",
+        "minHeight": "auto",
+        "maxHeight": "45%",
+        "overflowY": "auto"
+      }
+    },
+    {
+      "name": "more-keys-open",
+      "scroll": {
+        "x": 0,
+        "y": 0,
+        "documentHeight": 844,
+        "bodyHeight": 844
+      },
+      "url": {
+        "x": 10,
+        "y": 141,
+        "width": 325.3125,
+        "height": 44,
+        "scrollHeight": 42,
+        "scrollTop": 0,
+        "display": "block",
+        "position": "static",
+        "minHeight": "44px",
+        "maxHeight": "none",
+        "overflowY": "visible"
+      },
+      "controls": {
+        "x": 0,
+        "y": 429.15625,
+        "width": 390,
+        "height": 302.84375,
+        "scrollHeight": 402,
+        "scrollTop": 0,
+        "display": "block",
+        "position": "static",
+        "minHeight": "auto",
+        "maxHeight": "45%",
+        "overflowY": "auto"
+      }
+    },
+    {
+      "name": "enter-visible",
+      "scroll": {
+        "x": 0,
+        "y": 0,
+        "documentHeight": 844,
+        "bodyHeight": 844
+      },
+      "url": {
+        "x": 10,
+        "y": 141,
+        "width": 325.3125,
+        "height": 44,
+        "scrollHeight": 42,
+        "scrollTop": 0,
+        "display": "block",
+        "position": "static",
+        "minHeight": "44px",
+        "maxHeight": "none",
+        "overflowY": "visible"
+      },
+      "controls": {
+        "x": 0,
+        "y": 429.15625,
+        "width": 390,
+        "height": 302.84375,
+        "scrollHeight": 402,
+        "scrollTop": 0,
+        "display": "block",
+        "position": "static",
+        "minHeight": "auto",
+        "maxHeight": "45%",
+        "overflowY": "auto"
+      }
+    },
+    {
+      "name": "enter-tapped",
+      "scroll": {
+        "x": 0,
+        "y": 0,
+        "documentHeight": 844,
+        "bodyHeight": 844
+      },
+      "url": {
+        "x": 10,
+        "y": 141,
+        "width": 325.3125,
+        "height": 44,
+        "scrollHeight": 42,
+        "scrollTop": 0,
+        "display": "block",
+        "position": "static",
+        "minHeight": "44px",
+        "maxHeight": "none",
+        "overflowY": "visible"
+      },
+      "controls": {
+        "x": 0,
+        "y": 429.15625,
+        "width": 390,
+        "height": 302.84375,
+        "scrollHeight": 402,
+        "scrollTop": 0,
+        "display": "block",
+        "position": "static",
+        "minHeight": "auto",
+        "maxHeight": "45%",
+        "overflowY": "auto"
+      }
+    },
+    {
+      "name": "world-after-enter",
+      "address": {
+        "x": 10,
+        "y": 141,
+        "width": 325.3125,
+        "height": 44
+      },
+      "done": {
+        "x": 199,
+        "y": 438.15625,
+        "width": 181,
+        "height": 44
+      }
+    },
+    {
+      "name": "secondary-controls-scrolled",
+      "scroll": {
+        "x": 0,
+        "y": 0,
+        "documentHeight": 844,
+        "bodyHeight": 844
+      },
+      "url": {
+        "x": 10,
+        "y": 141,
+        "width": 325.3125,
+        "height": 44,
+        "scrollHeight": 42,
+        "scrollTop": 0,
+        "display": "block",
+        "position": "static",
+        "minHeight": "44px",
+        "maxHeight": "none",
+        "overflowY": "visible"
+      },
+      "controls": {
+        "x": 0,
+        "y": 429.15625,
+        "width": 390,
+        "height": 302.84375,
+        "scrollHeight": 402,
+        "scrollTop": 100,
+        "display": "block",
+        "position": "static",
+        "minHeight": "auto",
+        "maxHeight": "45%",
+        "overflowY": "auto"
+      }
+    }
+  ],
+  "rawFile": {
+    "file": "output/playwright/agent-first-layout-acknowledged/geometry.json",
+    "bytes": 24594,
+    "sha256": "a1a7df758f05847c18fd0548e0282cfcf40d0c64bb7233d282c48d51ae207d4e"
+  }
+}
