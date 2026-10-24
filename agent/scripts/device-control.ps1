@@ -1,7 +1,8 @@
+param([string]$StateDir,[string]$TaskName='Personal Commands Device')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 . (Join-Path (Split-Path $PSScriptRoot -Parent) 'native\windows\device-lifecycle.ps1')
-$deviceState = Get-PcDeviceStateDir
+$deviceState = if($StateDir){[IO.Path]::GetFullPath($StateDir)}else{Get-PcDeviceStateDir}
 New-Item -ItemType Directory -Path (Join-Path $deviceState 'runtime') -Force | Out-Null
 $workerPath=Join-Path $PSScriptRoot 'start-device.mjs'
 $form = New-Object Windows.Forms.Form
@@ -37,7 +38,7 @@ $restartButton.Location = New-Object Drawing.Point(210,115)
 $restartButton.Size = New-Object Drawing.Size(130,32)
 $restartButton.Add_Click({
  try {
-  Set-PcConnectionAction -Action Reconnect -StateDir $deviceState
+  Set-PcConnectionAction -Action Reconnect -StateDir $deviceState -TaskName $TaskName
   & $refresh
  }catch{$label.Text='Could not reconnect. '+$_.Exception.Message}
 })
@@ -48,7 +49,7 @@ $disconnectButton.Location=New-Object Drawing.Point(360,115)
 $disconnectButton.Size=New-Object Drawing.Size(130,32)
 $disconnectButton.Add_Click({
  try {
-  Set-PcConnectionAction -Action Disconnect -StateDir $deviceState
+  Set-PcConnectionAction -Action Disconnect -StateDir $deviceState -TaskName $TaskName
   & $refresh
  }catch{$label.Text='Could not disconnect. '+$_.Exception.Message}
 })

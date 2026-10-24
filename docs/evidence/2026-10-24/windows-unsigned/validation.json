@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-24T02:45:14.477393+00:00",
+  "status": "CANDIDATE_BUILT_LOCAL_WINDOWS_CONFIRMATION_REQUIRED",
+  "scope": "SCOPE-040",
+  "sourceCommit": "d2c4966916ef4f823c66f70ef1d63a01f8deaa98",
+  "parents": [
+    "8bdd80303ad4384681b90f37d48b176e2aa1aa09",
+    "695c573399e435bea3d56b5ce8032395d686758b"
+  ],
+  "candidate": {
+    "path": "C:\\Users\\Komlan\\PersonalCommands\\qa\\unsigned-installer-20261024\\candidate-d2c4966\\PersonalCommands-Setup-d2c4966916ef-x64.exe",
+    "bytes": 24489029,
+    "sha256": "0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c",
+    "payloadTreeDigest": "521609dfe4ea8eea04385f803b590dd9e81a2bc0aa34f9cff34d99dc28bc1412",
+    "fileCount": 1588,
+    "signature": "NotSigned",
+    "nodeVersion": "v24.15.0",
+    "publisherAuthenticated": false,
+    "nativeComponents": "Preserved from current verified installation; all three C# source files compared equal after harmless CRLF normalization"
+  },
+  "installedSourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+  "checks": {
+    "mac-agent-integration.tap": {
+      "tests": 932,
+      "pass": 814,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 118
+    },
+    "mac-cloud-integration.tap": {
+      "tests": 154,
+      "pass": 142,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 12
+    },
+    "windows-installer-source.tap": {
+      "tests": 11,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 3
+    },
+    "windows-signing-complete.tap": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "liveAgentChanged": false,
+  "taskSelectionUnchanged": true,
+  "encryptedConnectionHashUnchanged": true,
+  "ownedSigningFixturesAbsent": 10,
+  "defenderAntivirusEnabled": true,
+  "defenderRealTimeEnabled": true,
+  "smartAppControl": 1,
+  "ownerApprovedOff": true,
+  "offChangeActuallyCompleted": false,
+  "newNativeCompilationExecuted": false,
+  "candidateGuiLaunchExecuted": false,
+  "candidateInstalled": false,
+  "newNativeAcceptancePending": true,
+  "isolatedLifecycleAndRollbackPending": true,
+  "windows10Qualified": false,
+  "cleanMachineQualified": false,
+  "remotePushPerformed": false,
+  "mainMergePerformed": false,
+  "productionPublished": false,
+  "evidence": {
+    "mac-agent-integration.tap": "e579e13fa7642d484e8b9880adb04f427f7097a24429890d24b633cf07cc5953",
+    "mac-cloud-integration.tap": "79fde48862174263ed9773ca54a5c9bc805cb7685c6e939f1878fc71a4c010f0",
+    "mac-cloud-build.log": "c444a1c4eadddc89f2e539e7e4824a482155e7c0b0e27545ed45ca282812b81f",
+    "mac-agent-check.log": "574328fbbc19f58f843df5a99a5da96e30ccfda0e3ad5d0d185e8d9f0d68a8ac",
+    "windows-installer-source.tap": "adb88f9e3a52a1381ddcec577364228a7ebbd167246007e64382c209b1cf6194",
+    "windows-signing-initial.tap": "e1c4318c8459fd6a5c73648428cb12c4b75d6fa3ee7e81bc28714fee5428f737",
+    "windows-signing-complete.tap": "a4a9ed4bc1e211830d9cab9c6e27b96a09d39e4430be0521505044f08be841ce",
+    "windows-security-boundary.json": "343b9cc4e968d4e58d04fd9a7a6713c1c3d512602e15df44c4012f4d6cb67f8e",
+    "windows-build-receipt.json": "e7f9d3d82e4648219b580f4394063301f5040ea6bac3d561a3c753ace50489ca",
+    "windows-preservation.json": "ccd9f3d7217ab8bb358e51787705ccd737d7545da57369718f6dd1efa087d4a4",
+    "checkpoint-verification.json": "6d32e6ce4dd3bb4d5f13210c50d6a6c82ab0712c3706b55a13ac04028007beb6"
+  },
+  "remaining": [
+    "Owner-local protected Windows administrator confirmation",
+    "Actual unsigned GUI install and exact installed-release readback",
+    "Candidate native preflight and full Windows suite",
+    "Isolated task lifecycle, rollback and full cloud-tool acceptance",
+    "Publisher validation/signing, clean OS, Windows 10 and commercial distribution remain open"
+  ]
+}

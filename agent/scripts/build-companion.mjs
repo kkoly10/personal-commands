@@ -4,7 +4,7 @@ import {buildCompanion,archiveCompanion} from '../src/companion/package.mjs';
 const repo=fileURLToPath(new URL('../../',import.meta.url)),args=process.argv.slice(2);
 try{
  const options={};
- while(args.length){const flag=args.shift();if(flag==='--allow-dirty')options.sourceDirty=true;else if(['--output','--node','--node-license','--archive'].includes(flag)&&args[0]&&!args[0].startsWith('--'))options[{'--output':'output','--node':'node','--node-license':'nodeLicense','--archive':'archive'}[flag]]=args.shift();else throw Object.assign(Error(),{code:'USAGE'});}
+ while(args.length){const flag=args.shift();if(flag==='--allow-dirty')options.sourceDirty=true;else if(flag==='--windows-service')options.windowsService=true;else if(['--output','--node','--node-license','--archive'].includes(flag)&&args[0]&&!args[0].startsWith('--'))options[{'--output':'output','--node':'node','--node-license':'nodeLicense','--archive':'archive'}[flag]]=args.shift();else throw Object.assign(Error(),{code:'USAGE'});}
  const dirty=Boolean(execFileSync('git',['status','--porcelain'],{cwd:repo,encoding:'utf8'}).trim());
  if(dirty&&!options.sourceDirty)throw Object.assign(Error(),{code:'SOURCE_CHECKPOINT_REQUIRED'});
  options.sourceDirty=dirty;options.sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim();

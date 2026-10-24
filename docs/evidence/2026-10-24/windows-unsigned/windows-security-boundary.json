@@ -1,0 +1,40 @@
+{
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "deviceName": "DESKTOP-GK1O0VJ",
+  "ownerApproved": "Turn off Smart App Control and test unsigned development installation",
+  "securityApp": "Microsoft.SecHealthUI_8wekyb3d8bbwe!SecHealthUI",
+  "semanticTarget": {
+    "app": "ApplicationFrameHost.exe",
+    "pid": 12636,
+    "windowNumber": 46139098,
+    "window": "Windows Security",
+    "path": "App & browser control / Smart App Control settings / Off",
+    "elementId": "42.27460936.4.167"
+  },
+  "offRequest": {
+    "requestId": "2089d5f4-5300-44c8-a278-0d26c972f8db",
+    "result": {"method":"SelectionItemPattern","selected":true},
+    "requestedChangeVerified": false
+  },
+  "followingSnapshot": {
+    "requestId": "401492fa-18c3-4a9f-9d1f-17de1edf4dad",
+    "error": "WINDOWS_DESKTOP_UNAVAILABLE"
+  },
+  "readOnlyConfirmation": {
+    "requestId": "48f38f49-840c-4b4e-9b29-5cda3298cf93",
+    "at": "2026-10-24T02:31:02.5470062Z",
+    "smartAppControl": 1,
+    "process": {"name":"consent","pid":11124,"sessionId":1},
+    "consoleSession": "Active"
+  },
+  "laterReadOnlyConfirmation": {
+    "requestId": "97792b6b-50c4-4719-a772-c1158ea56786",
+    "smartAppControl": 1,
+    "consentProcessPresent": false
+  },
+  "localActionRequested": "Owner must confirm the protected Windows prompt locally",
+  "registryOrPolicyWritten": false,
+  "protectedDesktopBypassed": false,
+  "blockedInstallerRerouted": false,
+  "liveAgentReplaced": false
+}
