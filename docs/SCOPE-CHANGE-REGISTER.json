@@ -771,7 +771,8 @@
         "publicSignedInstallerAvailable": false,
         "publisherValidationRequestSubmitted": true,
         "signedCandidateInstalled": false
-      }
+      },
+      "localControlRepairReport": "docs/WINDOWS-LOCAL-CONTROL-REPAIR-2026-10-24.md"
     },
     {
       "id": "SCOPE-041",

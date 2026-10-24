@@ -39,11 +39,19 @@ Page custom ConnectionPage ConnectionLeave
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_TITLE "Personal Commands setup finished"
-!define MUI_FINISHPAGE_TEXT "Use the Personal Commands shortcut for connection status and local controls. You can close the browser.$\r$\n$\r$\nRemote desktop actions require Windows to be awake, signed in and unlocked."
+!define MUI_FINISHPAGE_TEXT "Choose Full Control in the local Personal Commands window to allow computer commands. Existing control selections are retained. You can close the browser.$\r$\n$\r$\nRemote desktop actions require Windows to be awake, signed in and unlocked."
+!define MUI_FINISHPAGE_RUN
+!define MUI_FINISHPAGE_RUN_TEXT "Open Personal Commands - Choose Full Control"
+!define MUI_FINISHPAGE_RUN_FUNCTION OpenLocalControls
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
+Function OpenLocalControls
+ ${If} $StageOnly != "1"
+  Exec '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -WindowStyle Hidden -File "$INSTDIR\agent\scripts\device-control.ps1"'
+ ${EndIf}
+FunctionEnd
 Function .onInit
  ${IfNot} ${RunningX64}
   MessageBox MB_ICONSTOP "This candidate requires 64-bit Windows."

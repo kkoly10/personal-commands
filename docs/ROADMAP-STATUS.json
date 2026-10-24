@@ -5479,5 +5479,14 @@
         "skipped": 12
       }
     }
+  },
+  "windowsLocalControlRepair20261024": {
+    "scope": "SCOPE-040",
+    "status": "IN_IMPLEMENTATION_LIVE_WINDOWS10_PENDING",
+    "report": "docs/WINDOWS-LOCAL-CONTROL-REPAIR-2026-10-24.md",
+    "affectedInstalledSource": "d2c4966916ef4f823c66f70ef1d63a01f8deaa98",
+    "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+    "localHumanSelectionRequired": true,
+    "liveModeChanged": false
   }
 }
