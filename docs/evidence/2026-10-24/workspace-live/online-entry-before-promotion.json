@@ -1,0 +1,13 @@
+{
+  "alias": "personal-commands-connection.vercel.app",
+  "previousDeployment": {
+    "id": "dpl_6repb4NKiiixNMWm2MPJWc163Ngm",
+    "url": "personal-commands-connection-j6qqnbfhs-komlan-kouhikos-projects.vercel.app"
+  },
+  "candidate": {
+    "id": "dpl_38dy74oYGNfnpAVNRG5LMkJhpCb5",
+    "url": "personal-commands-connection-nwlexznv1-komlan-kouhikos-projects.vercel.app",
+    "readyState": "READY",
+    "source": "c9574b87a0f37cd439a5403ef2631ec07e7f2740"
+  }
+}

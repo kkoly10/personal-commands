@@ -1,0 +1,450 @@
+{
+  "at": "2026-10-24T04:55:59.339Z",
+  "source": "1b83d229e8c2d871bb1d33ac6cf962a88b8a364d",
+  "authentication": "existing verified Supabase account session",
+  "requests": [
+    {
+      "requestId": "0d2ffdba-d817-4385-920d-131e13c86867",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "d6cc4da5-a77a-4f13-99b7-b6c5b47bf197",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "39ee6e82-8b25-4cf8-a74f-a7ff04811c97",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "b77c88eb-6de1-4624-b4b6-a505dcb4f193",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "46635838-bde0-4de4-b8f2-36a5d974593f",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "89bf930f-e107-47c8-a65c-92b82e13ae72",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "9adaebf9-f7c5-4ab8-872e-e9257d548d8d",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "eb2f8082-a2ec-455f-bd76-0015c6f545ec",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "0966d120-4235-4377-a063-18aa2dbe5db2",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "592f2896-dae5-4362-b304-90788d5dd0ad",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "cb013ef8-3f5a-44a5-ba3d-6014e7fd7eeb",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "f9d7906c-5556-4928-a4c1-facbd73199e8",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "3facca70-f968-4b96-926b-996bf338043a",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "ff13c53e-9e1c-4f30-9d87-470264c662e3",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "fe56e0ad-bbdf-4e22-8b0e-e321584c19f0",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "0ca97fdf-72a6-4f15-b6b4-adc532776988",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "e7ae4278-23ee-470a-8217-4d98d235ce7f",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "9c3837d6-9e29-4b13-a7b2-955ee79b3923",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "edbbd91f-b1db-4eb1-ba44-cb3e182bc890",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "cbfbdee4-f0a1-4f74-87c6-4adf234b9ef0",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "0e68d22c-a872-4bc4-aef4-4ee51aab2c88",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.profiles",
+      "state": "completed"
+    },
+    {
+      "requestId": "6236471f-8e8d-4eb3-982a-d6e795b016b7",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "76726154-6309-4831-a68d-3f0980e8b6c9",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "ddcd0a7f-075d-426c-b940-0af194677c8e",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "276ad0a0-a3b9-499c-823b-9a657b241763",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "06f6ca9b-55ca-41c4-9e1a-ef163dc9ee68",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "12a02e34-b8eb-44e1-90a5-b4a4a5528c29",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "a0c2a92f-70cb-4597-b22e-96d4a9c4f5e9",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "82d34f1f-451e-4224-a0d3-e43b775dd8e0",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "06b2eff5-b94f-406c-aa93-b92c946a7eda",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "bd42ebe2-8c89-4017-8147-3a4828e88dff",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "bd1d7b7b-cec4-44e5-a7d4-38d818545468",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "1bac9ece-99b5-4e99-afea-019ed0e09c70",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.close",
+      "state": "completed"
+    },
+    {
+      "requestId": "a33cb5be-fd81-4569-8fd3-1b2927315a61",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.status",
+      "state": "completed"
+    },
+    {
+      "requestId": "b44946d6-27c9-4c26-a011-09c22e4b9a48",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "016ed658-20a1-437e-a366-94b3154f06b8",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "f4a0f1a8-70fe-47af-bde2-07ceaa832644",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "e77f6645-bff5-45c0-8362-792ec2568553",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "f67bfc37-2e31-4c90-b4c1-f58eafb8d25f",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "b185dd02-1a9a-438f-8c38-20908b86f3f9",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "b7e2463d-dbdb-4957-b75f-a0f00df73b46",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "8e983e75-7524-4399-9d64-db3ef5b2fb53",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "57534caa-dff0-47fb-a3b0-4bc4b5ab7b15",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "9dd0bfa4-02f7-4fab-b7fb-2542032aae99",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "b02fe0b4-d4f5-4cfd-b162-feaccdfd3d38",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "3ec2d6c9-7611-4f85-8f89-6cb3076f3fb0",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "e9cd7f10-69ff-4295-a437-0d73cf65c78a",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "6cacb72b-1ead-4fad-892a-6ea238337c47",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "fe64f2ac-03e1-46b6-a0a6-2d0f0d941a2b",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "tool": "browser.profiles",
+      "state": "completed"
+    },
+    {
+      "requestId": "9c3664cf-156f-4a4b-b3d7-dbebe5d63821",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "fbb43678-3590-4738-bd71-0c6bac73b719",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "e8cd74aa-cc09-4c09-bcf3-1916c61ad499",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "836f10fa-e719-4de9-812e-01f11ef44ca1",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "3ca3514c-b6bd-4ef9-846e-30c384c825d0",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "3202cff4-fc96-4239-b7ae-5cc77628cec9",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "08d53343-431e-4d8c-9d26-d71ba0608b98",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "bdecaf15-3c34-40ed-94c6-d5750d1e2c27",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "a97750d6-8870-4b0c-9d79-4121ac9f217a",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "15960418-50ea-4b40-ad5b-afae2f04514d",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "add8e157-a55c-4294-a7a6-1273201dadbf",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "dc71bede-4523-4a4b-a3fc-90d5b3ea2a83",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "tool": "browser.session.close",
+      "state": "completed"
+    },
+    {
+      "requestId": "b84c8d40-ad6c-4897-bf3e-8b0d2f34e773",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "tool": "browser.session.status",
+      "state": "completed"
+    },
+    {
+      "requestId": "02960ab6-9144-4d65-958d-e4eeec9b138c",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    },
+    {
+      "requestId": "423b99e3-b73b-41e4-87d4-efa82e7dd998",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.act",
+      "state": "completed"
+    },
+    {
+      "requestId": "c7f285d3-70e7-493a-a355-a2e91270af72",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "browser.session.observe",
+      "state": "completed"
+    }
+  ],
+  "checks": [
+    {
+      "name": "local panel discovers the hub-configured Cloud executor without a local relay key",
+      "passed": true
+    },
+    {
+      "name": "verified account panel -> windows real live frames -> automated UI takeover -> URL input -> handback -> independently observed exact native page",
+      "passed": true,
+      "sessionId": "27b37b4e-0b72-46fb-8891-de311ea0f20f",
+      "profileId": "auth-live-c5798d83-windows",
+      "url": "https://example.com/?pc_auth_test=c5798d83&device=windows"
+    },
+    {
+      "name": "verified account panel -> mac real live frames -> automated UI takeover -> URL input -> handback -> independently observed exact native page",
+      "passed": true,
+      "sessionId": "4282f0d2-aabb-4d83-b361-a3c8adfa39d6",
+      "profileId": "auth-live-c5798d83-mac",
+      "url": "https://example.com/?pc_auth_test=c5798d83&device=mac"
+    }
+  ],
+  "ownedSessions": [
+    {
+      "name": "windows",
+      "execution": "local",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "profileId": "auth-live-c5798d83-windows",
+      "sessionId": "27b37b4e-0b72-46fb-8891-de311ea0f20f",
+      "state": "closed"
+    },
+    {
+      "name": "mac",
+      "execution": "local",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "profileId": "auth-live-c5798d83-mac",
+      "sessionId": "4282f0d2-aabb-4d83-b361-a3c8adfa39d6",
+      "state": "closed"
+    }
+  ],
+  "cleanup": {
+    "allOwnedMediaSessionsClosed": true
+  },
+  "physicalHumanTest": false,
+  "cloudProfile": {
+    "status": "NOT_RUN_CAPACITY_REFUSED",
+    "priorRefusalPreserved": true,
+    "noNewCloudSessionCreated": true
+  },
+  "requestedTargets": [
+    "windows",
+    "mac",
+    "cloud"
+  ],
+  "localProfilesCompleted": true
+}
