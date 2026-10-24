@@ -71,6 +71,7 @@ test('ChatGPT canonical metadata wrapper reconnects the exact session and refuse
  let wrong=false;const p=await panel(t,{call:async(name,args,result)=>name==='browser.viewer.renew'?{toolResponseMetadata:{mcp_tool_result:result(wrong?'different-session':'owned-session')}}:undefined});
  p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();await p.$('reconnect').onclick();await p.settle();assert.equal(p.$('take').disabled,false);
  wrong=true;await p.$('reconnect').onclick();assert.equal(p.$('take').disabled,true);assert.match(p.$('message').textContent,/different browser/);
+ wrong=false;p.$('executor').value='cloud:cloud';await p.$('executor').onchange();p.$('executor').value='local:mac';await p.$('executor').onchange();await p.settle();assert.equal(p.$('take').disabled,false);assert.equal(p.calls.filter(c=>c.name==='browser.viewer.renew').at(-1).args.sessionId,'owned-session','rejected metadata must not poison the remembered browser');
 });
 test('a relay welcome without a decoded picture is not reported as connected and times out visibly',async t=>{
  const p=await panel(t,{autoFrame:false});p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,true);assert.match(p.$('message').textContent,/Waiting for the live picture/);p.expire(15000);assert.match(p.$('message').textContent,/No live picture arrived/);
