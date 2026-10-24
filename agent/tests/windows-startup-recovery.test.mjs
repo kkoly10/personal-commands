@@ -72,7 +72,10 @@ test('Windows independent scheduled timer recovers a killed launcher, honors Dis
  const call=code=>runPs(`$ErrorActionPreference='Stop'; . ${quote(lifecycle)}; ${code}`),taskArg=quote(task),stateArg=quote(f.dir);
  try {
   await call(`$xml=New-PcDeviceTaskXml -InstallRoot ${stateArg} -NodePath ${quote(process.execPath)} -StateDir ${stateArg} -TaskName ${taskArg} -StartBoundary ([DateTime]::Now.AddSeconds(3).ToString('s')); Register-ScheduledTask -TaskName ${taskArg} -Xml $xml -Force | Out-Null`);
-  const first=await until(async()=>(await f.starts())[0],'initial timer launch',25000);let descendant=JSON.parse(await fs.readFile(path.join(f.dir,'descendant.json'),'utf8'));
+  const first=await until(async()=>(await f.starts())[0],'initial timer launch',25000);
+  // starts.jsonl is intentionally written before the worker spawns its child.
+  // Observe the child receipt separately; the first write is not child readiness.
+  const descendant=await until(async()=>{try{const pid=JSON.parse(await fs.readFile(path.join(f.dir,'descendant.json'),'utf8'));assert(Number.isInteger(pid)&&pid>0,'invalid descendant receipt');return alive(pid)?pid:false;}catch(error){if(error.code==='ENOENT')return false;throw error;}},'owned descendant ready');
   const events=(await fs.readFile(path.join(f.dir,'supervisor-events.jsonl'),'utf8')).trim().split('\n').map(JSON.parse),supervisorPid=events.find(e=>e.event==='supervisor_started').supervisorPid;
   const killedAt=Date.now();process.kill(supervisorPid);await until(()=>!alive(first.pid)&&!alive(descendant),'launcher death cleans process tree');
   const second=await until(async()=>(await f.starts())[1],'independent timer recovery',80000);assert.notEqual(first.pid,second.pid);t.diagnostic('Independent timer recovery after launcher kill: '+(Date.now()-killedAt)+'ms');

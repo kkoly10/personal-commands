@@ -1,0 +1,46 @@
+✔ no consent yields Restricted by default with no Keychain or Secure Enclave dependency (39.5489ms)
+✔ one persistent on-device Full selection activates the existing profile automatically at startup (137.968ms)
+✔ Restricted is durable and wins over manually configured Full until user changes selection (16.7435ms)
+✔ Observe remains an override even when a user has previously chosen Full (74.2398ms)
+✔ malformed, forged-flag, oversized, or group-writable preference fails closed (14.8693ms)
+﹣ POSIX group-writable Full preference fails closed (0.317ms) # SKIP
+﹣ symlinks to other locations never become an accepted Full preference (0.1523ms) # SKIP
+✔ revocation takes effect on the very next capability, before agent restart (986.9825ms)
+✔ private human and emergency stop override Full as before (111.9997ms)
+✔ isolated Full fixtures do not depend on unrelated legacy TCP port occupancy (93.4656ms)
+✔ AI cannot use normal UI tools to press local Full Control settings (0.7245ms)
+✔ no timed expiration or developer-profile requirement in the active selector (5.2698ms)
+✔ packaged installer verifies before switching; StageOnly cannot pair or change a task (10.4452ms)
+✔ single executable is per-user, Unicode and has nonactivating owned staging (2.4605ms)
+✔ installed enrollment reuses durable one-use pairing instead of a second enrollment implementation (2.0324ms)
+✔ uninstall is version-bound and preserves other task and shared state (2.1984ms)
+✔ controls use selected task and state; supervisor has bundled Node on PATH (2.976ms)
+✔ Windows parses installer and lifecycle scripts without executing them (1988.1243ms)
+✔ actual uninstall preserves a different task and refuses wrong source before task access (1482.1095ms)
+﹣ actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision (0.6795ms) # SKIP
+﹣ actual isolated task install and uninstall preserve encrypted connection and all local controls (0.3915ms) # SKIP
+﹣ actual failed candidate activation restores the previous isolated task without clearing shared state (0.3841ms) # SKIP
+✔ actual uninstall removes only its own local shortcut and preserves a newer target (5701.0767ms)
+✔ Windows panel supplies a local Full/Restricted choice, honest readback and no command-line activation (11.1312ms)
+✔ worker publishes only observed local control metadata without replacing connection identity (13.4321ms)
+ℹ Owned Windows control fixture: C:\Users\Komlan\AppData\Local\Temp\pc-windows-control-owned-8zfF7H
+✔ local control telemetry failure remains unknown without interrupting the connected worker (9.043ms)
+ℹ Owned Windows control fixture: C:\Users\Komlan\AppData\Local\Temp\pc-windows-control-owned-gQIgoY
+✔ Windows Full/Restricted controls remain human-local while opening and inspecting the panel are permitted (1.9497ms)
+✔ Windows native selector emits the existing runtime record, preserves Stop/privacy/disconnect and rejects unsafe destinations (8915.2405ms)
+ℹ Owned Windows control fixture: C:\Users\Komlan\AppData\Local\Temp\pc-windows-control-owned-T3vTeP
+✔ native view refuses stale/absent/contradictory mode receipts and does not reconnect a deliberately disconnected computer (2565.0483ms)
+ℹ Owned Windows control fixture: C:\Users\Komlan\AppData\Local\Temp\pc-windows-control-owned-DcLsIK
+✔ packaged actual config and runtime honor a native record after restart, and preserve Restricted across updates (4492.5326ms)
+ℹ Owned Windows control fixture: C:\Users\Komlan\AppData\Local\Temp\pc-windows-control-owned-igLXC1
+✔ native actual-window guard rejects omitted title, keyboard, semantic and modal input to local controls (7263.437ms)
+✔ actual Windows panel renders its two mode choices with no selection on mere launch (2044.1479ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 5
+ℹ todo 0
+ℹ duration_ms 16225.3478
+

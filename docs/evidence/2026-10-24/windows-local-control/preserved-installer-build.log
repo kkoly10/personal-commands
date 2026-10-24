@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+  "payloadTreeDigest": "e83abab6ebafd19ea251243680724330e73d59f83e3b420e5b1addea37c7aa07",
+  "installer": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-local-control-20261024\\candidate-0622e00860d5\\PersonalCommands-Setup-0622e00860d5-x64.exe",
+  "bytes": 24495010,
+  "sha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
+  "publisherAuthenticated": false,
+  "distribution": "development",
+  "recipientRequiresDeveloperTools": false,
+  "windows10Qualified": false,
+  "productionPublished": false,
+  "signatures": null
+}
+
