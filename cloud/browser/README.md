@@ -12,7 +12,7 @@ The [B1 continuation report](../../docs/BROWSER-CLOUD-RESUME-2026-10-23.md) reco
 
 ## Repeatable development setup
 
-Use the approved short create/test/destroy workflow. The observed NYC1 Ubuntu 24.04 Basic/Regular 2 vCPU, 2 GB quote was $0.027/hour, capped at $18/month without add-ons. Power-off still bills. Re-check another creation's quote. No automatic provisioning adapter or hard account spending cap is implemented.
+The owner approved keeping development Droplet 612072013 running after verification, superseding its original test-only deletion instruction. Its NYC1 Ubuntu 24.04 Basic/Regular 2 vCPU, 2 GB quote is $0.027/hour, capped at $18/month without add-ons. Power-off still bills. Re-check another creation's quote. No automatic provisioning adapter or hard account spending cap is implemented.
 
 bootstrap-host.sh installs vendor-signed Chrome and checksum-verified Node 24.15.0. The actual test observed Ubuntu 24.04.5 and Chrome 156.0.8078.47. This is not a frozen production image. The owned renderer was non-root, with seccomp and no-new-privileges active; source never adds --no-sandbox.
 
@@ -23,6 +23,8 @@ Enroll through the existing one-use invitation transport with platform linux. An
 Prepare private files on the operator computer and transfer them into root-owned 0700 /root/pc-browser-bootstrap/ on the new VM. Never stage credentials in world-readable temporary files, arguments or URLs. install-development-services.sh <relay-hostname> consumes connection.private.json and relay.private.json, installs systemd supervision/Caddy HTTPS and removes staging files. Browser and relay use separate OS identities/private configs; code is operator-owned. This is a basic deployment boundary, not commercial tenant isolation.
 
 Browser state: /var/lib/personal-commands-browser/runtime. Device credential: /var/lib/personal-commands-browser/device/connection.json. Relay config: /var/lib/personal-commands-relay/config.json. The new isolated cloud worker uses Full/browser policy and admits one active managed session on this development plan. Personal Full/privacy preferences are unchanged. Caddy exposes HTTPS 443; relay, CDP and owned fixture ports remain loopback.
+
+For an installed personal computer, the operator can persist the public endpoint with `node agent/scripts/configure-browser-relay.mjs --state-dir <existing-native-state-directory> --url wss://<operator-relay>/browser/v1/media`, then perform a normal verified runtime update/restart. Windows uses `.personal-commands-device/runtime`; Mac uses its existing `AGENT_STATE_DIR`. This writes only `browser-relay.json` in the already protected state folder and does not change Full/privacy settings or credentials. An explicit `PC_BROWSER_RELAY_URL` environment setting takes precedence. The Windows runtime updater's `-InstallDependencies` option stages changed committed dependencies with `npm ci --ignore-scripts` before activation, preserving the installed native executables and the previous release for rollback.
 
 ## Local qualification
 

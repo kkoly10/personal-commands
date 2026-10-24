@@ -1,4 +1,4 @@
-param([string]$InstallRoot,[ValidateSet('DesktopAgent','ProcessHost','UtilityAgent')][string[]]$NativeComponents=@())
+param([string]$InstallRoot,[ValidateSet('DesktopAgent','ProcessHost','UtilityAgent')][string[]]$NativeComponents=@(),[switch]$InstallDependencies)
 $ErrorActionPreference='Stop'
 $pcInstallMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
 $pcMutexOwned=$false
@@ -7,6 +7,7 @@ try{$pcMutexOwned=$pcInstallMutex.WaitOne(0)}catch [Threading.AbandonedMutexExce
 if(-not $pcMutexOwned){throw 'Personal Commands setup is already running. Let it finish before running another setup.'}
 $pcSourceRoot=Split-Path $PSScriptRoot -Parent
 . (Join-Path $pcSourceRoot 'native\windows\device-lifecycle.ps1')
+. (Join-Path $PSScriptRoot 'stage-windows-runtime-dependencies.ps1')
 $pcRepoRoot=Split-Path $pcSourceRoot -Parent
 if(git -C $pcRepoRoot status --porcelain){throw 'Commit the source checkpoint before staging a runtime update.'}
 $pcCommit=(git -C $pcRepoRoot rev-parse HEAD).Trim()
@@ -24,14 +25,15 @@ if(-not $InstallRoot){$InstallRoot=Join-Path $pcReleasePrefix ($pcCommit.Substri
 $pcCandidate=[IO.Path]::GetFullPath($InstallRoot)
 foreach($pcPath in @($pcPreviousRoot,$pcCandidate)){if(-not $pcPath.StartsWith($pcReleasePrefix,[StringComparison]::OrdinalIgnoreCase)){throw 'Runtime update target was outside the managed release folder.'}}
 if(Test-Path -LiteralPath $pcCandidate){throw 'The candidate release folder already exists.'}
-if((Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot 'package-lock.json')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $pcSourceRoot 'package-lock.json')).Hash){throw 'Runtime dependencies changed. A runtime-only update cannot reuse the installed dependencies.'}
+if(-not $InstallDependencies -and (Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot 'package-lock.json')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $pcSourceRoot 'package-lock.json')).Hash){throw 'Runtime dependencies changed. Stage the locked dependencies with -InstallDependencies before activation.'}
 $pcNativeHashes=@{}
 foreach($pcName in @('DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe')){if(Test-Path -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName))){$pcNativeHashes[$pcName]=(Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash}}
 $pcNativeComponents=@($NativeComponents | Select-Object -Unique)
 $pcRebuildNative=$pcNativeComponents.Count -gt 0
 New-Item -ItemType Directory -Path $pcCandidate -Force | Out-Null
-foreach($pcPart in @('native','bin','node_modules')){Copy-Item -LiteralPath (Join-Path $pcPreviousRoot $pcPart) -Destination $pcCandidate -Recurse}
+foreach($pcPart in @('native','bin')){Copy-Item -LiteralPath (Join-Path $pcPreviousRoot $pcPart) -Destination $pcCandidate -Recurse}
 foreach($pcPart in @('src','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot $pcPart) -Destination $pcCandidate -Recurse -Force}
+Set-PcRuntimeDependencies -PreviousRoot $pcPreviousRoot -CandidateRoot $pcCandidate -NodePath $pcNode -InstallDependencies:$InstallDependencies
 foreach($pcPart in @('launch-device.ps1','device-lifecycle.ps1','system.ps1')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcPart)) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
 foreach($pcComponent in $pcNativeComponents){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcComponent+'.cs')) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
 if($pcRebuildNative){
