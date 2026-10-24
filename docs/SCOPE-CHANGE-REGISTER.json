@@ -797,7 +797,8 @@
       "physicalIphoneReconnectReport": "docs/BROWSER-IPHONE-RECONNECT-2026-10-24.md",
       "mobileSignInReport": "docs/BROWSER-MOBILE-SIGNIN-2026-10-24.md",
       "stalePanelReport": "docs/BROWSER-STALE-PANEL-2026-10-24.md",
-      "mobilePolishReport": "docs/BROWSER-MOBILE-POLISH-2026-10-24.md"
+      "mobilePolishReport": "docs/BROWSER-MOBILE-POLISH-2026-10-24.md",
+      "mobileAddressReliabilityReport": "docs/BROWSER-ADDRESS-RELIABILITY-2026-10-24.md"
     },
     {
       "id": "SCOPE-042",

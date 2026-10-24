@@ -2,7 +2,8 @@
 // on that exact device. Never uses a personal browser profile or external form.
 import fs from 'node:fs/promises';import path from 'node:path';import assert from 'node:assert/strict';import {createHash,randomUUID} from 'node:crypto';import {setTimeout as delay} from 'node:timers/promises';
 import {WebSocket} from '../connection/node_modules/ws/wrapper.mjs';import {WebHubStore} from '../connection/src/web-hub-store.mjs';
-const [directory='output/browser-cloud',origin,execution,deviceId,cwd,resumeFlag]=process.argv.slice(2),root=path.resolve(directory),config=JSON.parse(await fs.readFile(path.join(root,'control-plane.private.json'),'utf8'));assert(resumeFlag===undefined||resumeFlag==='resume-after-verified-save');
+const [directory='output/browser-cloud',origin,execution,deviceId,cwd,resumeInput,runTag='20261024']=process.argv.slice(2),root=path.resolve(directory),config=JSON.parse(await fs.readFile(path.join(root,'control-plane.private.json'),'utf8')),resumeFlag=resumeInput==='fresh'?undefined:resumeInput;
+assert(resumeFlag===undefined||resumeFlag==='resume-after-verified-save');assert(/^[a-zA-Z0-9_-]{1,40}$/.test(runTag));const suffix=runTag==='20261024'?'':'-'+runTag;
 assert.equal(new URL(origin).protocol,'https:');assert(['local','cloud'].includes(execution));assert(/^[a-f0-9-]{36}$/.test(deviceId));assert(cwd);
 const principal=createHash('sha256').update(config.owner).digest('hex'),store=new WebHubStore({url:config.url,ownerToken:config.owner});
 const rpc=async(name,args)=>{
@@ -26,7 +27,7 @@ const connect=async result=>{
 };
 const request=(action,args={})=>new Promise((resolve,reject)=>{const id=++nextId,timer=setTimeout(()=>{requests.delete(id);reject(Error('Viewer outcome unconfirmed'));},12000);requests.set(id,{resolve,reject,timer});ws.send(JSON.stringify({type:'request',id,action,args}));});
 const disconnect=async()=>{if(!ws)return;const socket=ws;ws=null;await new Promise(resolve=>{socket.once('close',resolve);socket.close();});for(const p of requests.values()){clearTimeout(p.timer);p.reject(Error('Qualification disconnected'));}requests.clear();};
-const label=executor.platform,operation='relay-'+label+'-20261024',checkpointFile=path.join(root,'relay-'+label+'.checkpoint.private.json');
+const label=executor.platform,operation='relay-'+label+'-'+runTag,checkpointFile=path.join(root,'relay-'+label+suffix+'.checkpoint.private.json');
 let checkpoint;if(resumeFlag){checkpoint=JSON.parse(await fs.readFile(checkpointFile,'utf8'));assert.equal(checkpoint.phase,'saved_with_independent_readback');assert.equal(checkpoint.deviceId,deviceId);const actual=await readback();assert.equal(actual.fixtureId,checkpoint.before.fixtureId);assert.equal(actual.writes,checkpoint.before.writes+1);assert.equal(actual.saved,'Installed '+label+' · café 日本語');}
 const before=checkpoint?.before??await readback();
 if(!checkpoint){checkpoint={phase:'opening',deviceId,before};await fs.writeFile(checkpointFile,JSON.stringify(checkpoint),{flag:'wx',mode:0o600});}
@@ -46,8 +47,8 @@ try{
  const observed=(await call('browser.session.observe',bound)).structuredContent,field=observed.nodes.find(n=>n.role==='textbox');assert(field);
  const act={...bound,operationId:operation+'-agent-type',observationId:observed.observationId,action:{kind:'type',ref:field.ref,text:'Agent resumed · café'}};
  await call('browser.session.act',act);assert.equal((await call('browser.session.act',act)).structuredContent.replayed,true);assert.equal((await readback()).writes,before.writes+1);
- await delay(500);await fs.writeFile(path.join(root,'relay-'+label+'.jpg'),Buffer.from(latest.jpeg,'base64'));
+ await delay(500);await fs.writeFile(path.join(root,'relay-'+label+suffix+'.jpg'),Buffer.from(latest.jpeg,'base64'));
  await disconnect();await call('browser.session.close',bound);settled=true;
  checkpoint.phase='complete';await fs.writeFile(checkpointFile,JSON.stringify(checkpoint));
- const result={at:new Date().toISOString(),origin,execution,deviceId,platform:label,sessionId,firstFrameMs,frameSamples:samples.length,receivedFrameBytes:samples.reduce((sum,s)=>sum+s.bytes,0),unicode:true,independentServerWrite:true,beforeWrites:before.writes,afterWrites:before.writes+1,humanDisconnectRetainsControl:true,agentInputBlockedUntilHandback:true,explicitHandback:true,semanticAgentContinuation:true,logicalReplaySuppressed:true,fixtureSessionClosed:true,resumedAfterExplicitReadback:!!resumeFlag,realChatHost:false,physicalPhone:false};await fs.writeFile(path.join(root,'relay-'+label+'-acceptance.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+ const result={at:new Date().toISOString(),origin,execution,deviceId,platform:label,sessionId,firstFrameMs,frameSamples:samples.length,receivedFrameBytes:samples.reduce((sum,s)=>sum+s.bytes,0),unicode:true,independentServerWrite:true,beforeWrites:before.writes,afterWrites:before.writes+1,humanDisconnectRetainsControl:true,agentInputBlockedUntilHandback:true,explicitHandback:true,semanticAgentContinuation:true,logicalReplaySuppressed:true,fixtureSessionClosed:true,resumedAfterExplicitReadback:!!resumeFlag,realChatHost:false,physicalPhone:false};await fs.writeFile(path.join(root,'relay-'+label+suffix+'-acceptance.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
 }finally{await disconnect();if(!settled)console.error(JSON.stringify({qualificationIncomplete:true,deviceId,sessionId,reconcileBeforeRetry:true}));}
