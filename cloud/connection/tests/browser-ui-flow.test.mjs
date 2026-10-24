@@ -50,6 +50,11 @@ test('a webpage click remains in flight until ACK and cannot be interrupted by D
  p.$('screen').onclick({clientX:50,clientY:50});await p.settle();assert.equal(p.$('return').disabled,true);await p.$('return').onclick();assert.equal(p.calls.filter(c=>c.hostMessage).length,0);
  release();await p.settle();assert.equal(p.$('return').disabled,false);
 });
+test('a missing webpage text target keeps the unsent draft and explains how to select a field',async t=>{
+ const p=await panel(t,{inputHook:m=>m.action==='input'?'BROWSER_TEXT_TARGET_REQUIRED':undefined});
+ p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();await p.$('take').onclick();p.$('text').value='still unsent';await p.$('send').onclick();
+ assert.equal(p.$('text').value,'still unsent');assert.match(p.$('message').textContent,/Select a text field/);assert.equal(p.calls.filter(c=>c.action==='input').length,1);
+});
 test('fullscreen respects host insets and partial usable-height updates without reconnecting or clearing a draft',async t=>{
  const p=await panel(t,{embedded:true,hostContext:{displayMode:'fullscreen',platform:'mobile',safeAreaInsets:{top:59,right:0,bottom:112,left:0},containerDimensions:{height:852,width:393}},initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});
  await p.$('take').onclick();p.$('text').value='owned unsent draft';

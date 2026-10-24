@@ -57,6 +57,10 @@ task, not inferred from a longer tool list.
   uncertainty and does not dispatch Enter or repeat text. The fresh resource is
   v10; prior resource addresses remain readable. The tool description now clearly
   explains agent-first operation and optional human takeover.
+- Human text requires an actually focused editable field. No selection or a
+  read-only field produces an explicit error and preserves the unsent draft.
+  Closed-shadow editable fields use native accessibility flags; semantic clicks
+  follow the composed shadow-root hit path while still rejecting an outer overlay.
 - Complete JavaScript reads recognize a narrow set of nonliteral credential
   references using pinned Acorn 8.19.0. Recognized credential patterns and literal
   credential values remain filtered. Other languages, partial files and complex
@@ -79,6 +83,9 @@ does not equal a raw-file hash after decoding or line-ending normalization.
 | DW-04 INTEGRATION_GAP: popup invisible to agent | Actual Chromium opens provider fixture but status lists only the original page | Real page catalog, explicit selection, stale-target and wrong-owner rejection, independent single-write verification |
 | DW-05 INTEGRATION_GAP: preview failures lack browser cause | Actual page throws JS exception and fetches a 404 | Bounded selected-page diagnostics with independent negative controls for headers/query/body |
 | DW-06 review finding: partial tab attachment can leave a false ready state | Inject attach failure after old protocol session is detached | Recovery-required state; reconnect same process, retain page outcome and single authorization effect |
+| DW-07 CODE_DEFECT: integrity metadata overflows a large batch | Read 50 small files under a 64 KiB output budget | Reserve per-file metadata before pagination; verify final returned size and continuation |
+| DW-08 CODE_DEFECT: text ACK with no selected field | Actual Internet-relay phone emulation starts with no focused field; delivered text changes no input | Native editable-target check, including closed-shadow focus; explicit error and retained unsent draft |
+| DW-09 CODE_DEFECT: closed-shadow field appears obscured | Actual Chromium semantic click sees the host instead of its inner input | Walk the composed hit path; positive closed-shadow test plus real overlay negative control |
 
 The preliminary AF-02 WebKit stall remains an unexplained historical event. The
 newly reproduced DW-02/DW-03 defects do not establish its cause. No physical
@@ -108,6 +115,15 @@ platform results, cleanup and rollout state will be recorded in
 `docs/evidence/2026-10-24/developer-workflows/acceptance.json`.
 No GitHub-hosted CI establishes acceptance. No installed native version or
 production update is inferred from this source document.
+
+The reusable local command is `node agent/scripts/verify-developer-browser.mjs
+agent` (or `cloud`). It records exact source hashes, Node/platform, complete TAP
+and explicit skips under ignored `output/developer-workflows/`. Native helper
+binaries are separate prerequisites. The Windows process-backed checks initially
+failed because this new worktree lacked `ProcessHost.exe`; copying the existing
+helper into this owned test worktree resolved that prerequisite without changing
+installed agents. Its SHA-256 was
+`c6f8c3fd8c5b9e9fd18eebb46d7d9db7213b72267fe5ca9572ce29c9ad84e259`.
 
 Remaining product work includes actual ChatGPT iOS input/handback, third-party
 authentication, cross-origin iframe controls, a human tab picker for popups opened
