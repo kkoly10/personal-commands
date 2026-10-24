@@ -1,0 +1,26 @@
+{
+  "origin": "https://personal-commands-connection-mxh9bte7g-komlan-kouhikos-projects.vercel.app",
+  "at": "2026-10-24T13:38:05.854Z",
+  "checks": [
+    {
+      "width": 1280,
+      "height": 1000,
+      "download": "/setup/PersonalCommands-Setup-0622e00860d5-x64.exe",
+      "noOverflow": true,
+      "screenshot": "staged-download-1280.jpg",
+      "sha256": "526c0bf9047a8c3510a729f311589ad33ce0860e44a516c1e4264d1df0f9a42c"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "download": "/setup/PersonalCommands-Setup-0622e00860d5-x64.exe",
+      "noOverflow": true,
+      "screenshot": "staged-download-390.jpg",
+      "sha256": "8e25767afdb44a3dc9df7232e20390117de386a43244e0c3d83f83b1506c8cd5"
+    }
+  ],
+  "cleanup": {
+    "browserClosed": true,
+    "ownedProfileRemoved": true
+  }
+}

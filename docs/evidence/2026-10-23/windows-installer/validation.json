@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-040",
+  "status": "DEVELOPMENT_CANDIDATE_RELEASE_GATES_OPEN",
+  "base": "55d7162f4faab70801bc53dbbd8ffff0cb464954",
+  "runtimeAndInstallerSource": "e2f61a5830eb05bcd0c326384e2322b1cb4778f2",
+  "webSource": "7e3e68a",
+  "branch": "feat/windows-companion-installer-20261023",
+  "worktree": "/Users/komlankouhikocrecyolympe/Documents/PC-Windows-Installer-20261023/source",
+  "evidenceRoot": "/Users/komlankouhikocrecyolympe/Documents/PC-Windows-Installer-20261023/evidence",
+  "artifact": {
+    "schemaVersion": 1,
+    "sourceCommit": "e2f61a5830eb05bcd0c326384e2322b1cb4778f2",
+    "payloadTreeDigest": "2576028e6275a8db6b9efb810b69aa73bdbd62bf37e665f64de0de5239690150",
+    "installer": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-installer-20261023\\candidate-final\\PersonalCommands-Setup-e2f61a5830eb-x64.exe",
+    "bytes": 24455726,
+    "sha256": "d916fb71b1710ae128ab067e9d33268b02de8241d707d02f8f7ed67185597235",
+    "publisherAuthenticated": false,
+    "distribution": "development",
+    "recipientRequiresDeveloperTools": false,
+    "windows10Qualified": false,
+    "productionPublished": false
+  },
+  "checks": {
+    "macFull": {
+      "tests": 941,
+      "pass": 904,
+      "fail": 0,
+      "skip": 37,
+      "log": "mac-full-final-07.log"
+    },
+    "windowsFull": {
+      "source": "cb0ac9232cfa4448ff273347efc8314265200354",
+      "tests": 918,
+      "pass": 763,
+      "fail": 1,
+      "skip": 154,
+      "log": "windows-full-original.log",
+      "failure": "Native snapshot helper refused by Code Integrity 3033/3077, exact matching path in retained event receipt"
+    },
+    "windowsFinalFocused": {
+      "source": "e2f61a5830eb05bcd0c326384e2322b1cb4778f2",
+      "tests": 29,
+      "pass": 29,
+      "fail": 0,
+      "skip": 0,
+      "log": "windows-focused-final-green.log"
+    },
+    "cloud": {
+      "tests": 116,
+      "pass": 107,
+      "fail": 0,
+      "skip": 9,
+      "log": "cloud-full-final.log"
+    },
+    "agentSourceModules": 385,
+    "webAssets": 49
+  },
+  "macCleanup": {
+    "loggedOriginalFixtureCount": 89,
+    "allAbsent": true,
+    "details": "cleanup-mac.json"
+  },
+  "windowsCleanup": {
+    "liveTaskEnabled": true,
+    "finalArtifact": {
+      "schemaVersion": 1,
+      "sourceCommit": "e2f61a5830eb05bcd0c326384e2322b1cb4778f2",
+      "payloadTreeDigest": "2576028e6275a8db6b9efb810b69aa73bdbd62bf37e665f64de0de5239690150",
+      "installer": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-installer-20261023\\candidate-final\\PersonalCommands-Setup-e2f61a5830eb-x64.exe",
+      "bytes": 24455726,
+      "sha256": "d916fb71b1710ae128ab067e9d33268b02de8241d707d02f8f7ed67185597235",
+      "publisherAuthenticated": false,
+      "distribution": "development",
+      "recipientRequiresDeveloperTools": false,
+      "windows10Qualified": false,
+      "productionPublished": false
+    },
+    "recoveryFixtureTasksRemaining": 0,
+    "liveStopAbsent": true,
+    "liveConnectionPausedAbsent": true,
+    "ownedChecks": [
+      {
+        "taskName": "PC Owned Rollback 1f17f6df-808a-4b0c-b0d6-58be0bd5d7c7",
+        "phase": "rolled_back",
+        "originalInstallRootAbsent": true,
+        "taskAbsent": true
+      },
+      {
+        "taskName": "PC Owned Rollback 1f2895f8-83c2-4503-8d1f-df1514847380",
+        "phase": "rolled_back",
+        "originalInstallRootAbsent": true,
+        "taskAbsent": true
+      },
+      {
+        "taskName": "PC Owned Installer fa049474-10b8-4716-b484-9396c62483c0",
+        "phase": "verified",
+        "originalInstallRootAbsent": true,
+        "taskAbsent": true
+      },
+      {
+        "taskName": "PC Owned Installer 8f91b03d-2ae8-401c-8fee-bb93ce73c4f0",
+        "phase": "verified",
+        "originalInstallRootAbsent": true,
+        "taskAbsent": true
+      },
+      {
+        "taskName": "PC Owned Installer 729064f3-36ca-4922-b142-599f70493859",
+        "phase": "verified",
+        "originalInstallRootAbsent": true,
+        "taskAbsent": true
+      }
+    ],
+    "liveTaskStillTargetsOriginal": true
+  },
+  "liveDevices": {
+    "mac": {
+      "healthy": true,
+      "mode": "full",
+      "pid": 14349,
+      "stop": false
+    },
+    "windows": {
+      "healthy": true,
+      "mode": "full",
+      "pid": 17072,
+      "stop": false
+    }
+  },
+  "publisherAuthenticated": false,
+  "windows10Qualified": false,
+  "cleanOsQualified": false,
+  "graphicalInstallerQualified": false,
+  "liveAgentReplaced": false,
+  "permissionChanged": false,
+  "mainMerged": false,
+  "productionPublished": false,
+  "logs": [
+    {
+      "name": "mac-focused-01.log",
+      "bytes": 2926,
+      "sha256": "ff27e9c2be2f6e5a3669ddf87bcd4e0aa15f131eb57e26ac3ddadddd484d25da"
+    },
+    {
+      "name": "mac-focused-02.log",
+      "bytes": 3727,
+      "sha256": "4e243f95760bb2f6dc3a967b6cd64607bae8168373b90e2d1fe5845d120cbf04"
+    },
+    {
+      "name": "mac-full-01.log",
+      "bytes": 95307,
+      "sha256": "01c3933f1fa1441faa19bb224c52c02d39989e1c1c08035ac7f2f6aaf34be98b"
+    },
+    {
+      "name": "mac-full-configured-02.log",
+      "bytes": 91146,
+      "sha256": "467930f86bd3c8c70bd4080ba73b698708cf1a3211d46536875d225a02e31b5d"
+    },
+    {
+      "name": "mac-full-final-07.log",
+      "bytes": 91249,
+      "sha256": "1fa5f5e014f8d016962dc947d0c7f9eaa5dd8900f5c22b6f0215205923206187"
+    },
+    {
+      "name": "mac-final-focused-05.log",
+      "bytes": 3971,
+      "sha256": "7effd4cf7f0189a8f97d158dfde15d69b8c2593636b4b447c1f3a6e666815d5a"
+    },
+    {
+      "name": "mac-installer-06.log",
+      "bytes": 1288,
+      "sha256": "66846b33f3148f17ec71fdebda2afbd6805a6b1d17597061dcf3738757f39944"
+    },
+    {
+      "name": "windows-focused-original-red.log",
+      "bytes": 5448,
+      "sha256": "432061cad59a0f57d2625014405d41fa6165b0a5eff7d66f1bb1a09a89f224ff"
+    },
+    {
+      "name": "windows-full-original.log",
+      "bytes": 93796,
+      "sha256": "ff0716233a4f6b724043a247d0c0026ad7ba1288fb3b9eaa5c6eed28ce714ff3"
+    },
+    {
+      "name": "windows-focused-final-green.log",
+      "bytes": 4051,
+      "sha256": "41c1272adad7aeaedaabc37f0128f03a077648c02725cef97378feba01002ebb"
+    },
+    {
+      "name": "connection-file-tests-01.log",
+      "bytes": 475,
+      "sha256": "03e5af1f20eb93e829772aa9889e16dfa2ff6fd8d49d3a5fe476bf3fa1ed8392"
+    },
+    {
+      "name": "cloud-full-final.log",
+      "bytes": 13691,
+      "sha256": "8101f559140ae041440ee8b0163440a82de47bfa8bdb655e7f0a9b8b24b3ff3d"
+    },
+    {
+      "name": "cloud-assets-check.log",
+      "bytes": 84,
+      "sha256": "9d55009cb77c0c3058474b428a8d13428ca0afe54ff1c32729e35e2bb6bff047"
+    },
+    {
+      "name": "source-check-final.log",
+      "bytes": 62,
+      "sha256": "4c12cbf6c9513aef99452848263db9a7e5da17f21c35a6e356d824f9ae33c742"
+    },
+    {
+      "name": "installer-final.json",
+      "bytes": 602,
+      "sha256": "06803c327b1a8414ed308d8063e26e7e247d952e972895b56ecec958f5c5354f"
+    },
+    {
+      "name": "cleanup-windows.json",
+      "bytes": 1760,
+      "sha256": "de7fa4f163e666a9ba108b2064f44b9ac8047821cc12ac825425623622f682e6"
+    }
+  ],
+  "sources": [
+    {
+      "path": "agent/native/windows/launch-device.ps1",
+      "bytes": 8100,
+      "sha256": "2f3909cdd5463156dffddeaada6ff430538e1f9d428f850f727821ca793f64fd"
+    },
+    {
+      "path": "agent/scripts/build-companion.mjs",
+      "bytes": 1552,
+      "sha256": "d1cefe1a80a510f466337600d7d8548c8af8a1c53c9e708cba0141123f463be1"
+    },
+    {
+      "path": "agent/scripts/device-control.ps1",
+      "bytes": 3101,
+      "sha256": "0505140729bc66e3378c3e23b6754648eda158078ce8c507d1bec19b4cd0565e"
+    },
+    {
+      "path": "agent/scripts/enroll-cloud-device.mjs",
+      "bytes": 1423,
+      "sha256": "7cb770b184ceec8557ac4acba5c552d04feb9ef31152b0d04b49e69790cf71ec"
+    },
+    {
+      "path": "agent/scripts/install-windows-device.ps1",
+      "bytes": 8862,
+      "sha256": "e82b3c84e99e5d31af1f9d94af01bce6f23e022e207939ee832ff74bae6cf975"
+    },
+    {
+      "path": "agent/scripts/uninstall-windows-device.ps1",
+      "bytes": 2593,
+      "sha256": "cdd9dcb223c837f73b98caa21bb775b7089141be87230048bc51f792df71471a"
+    },
+    {
+      "path": "agent/scripts/verify-windows-service.mjs",
+      "bytes": 759,
+      "sha256": "7f5b13c34c9f310dc0c0330667a607e73342856684cb1c62b43e28a28946fa72"
+    },
+    {
+      "path": "agent/src/companion/package.mjs",
+      "bytes": 13563,
+      "sha256": "c643729784e8eefde4b777255ac2aad5930a7676430b9a0dc87235dacc9691d0"
+    },
+    {
+      "path": "agent/tests/companion-windows-package.test.mjs",
+      "bytes": 5687,
+      "sha256": "4fe35b32290442908b2d064aa324abfbc4ffc9e03ed46430aad9db656ebd4c64"
+    },
+    {
+      "path": "agent/tests/windows-installer.test.mjs",
+      "bytes": 13535,
+      "sha256": "d551bed87cb027fd6b3d041e8c1f0ab87f281d0578460824f5ece8bd005affe2"
+    },
+    {
+      "path": "cloud/connection/installer/windows/PersonalCommands.nsi",
+      "bytes": 5462,
+      "sha256": "8a6304996396e8ab0b1252a3b96efc3c8a259f80918d5e0ba92b52160e2a59cc"
+    },
+    {
+      "path": "cloud/connection/public/setup.html",
+      "bytes": 8379,
+      "sha256": "77f8344d0a059136471c30a3daa81bb06df5a9feccaa230377c2027105d80380"
+    },
+    {
+      "path": "cloud/connection/scripts/build-windows-installer.mjs",
+      "bytes": 2698,
+      "sha256": "9b479a0dad6cb343cfd1c520db0582dcb64a242e3efd1aceac4e338a15dfa4b3"
+    },
+    {
+      "path": "cloud/connection/tests/setup-connection-file.test.mjs",
+      "bytes": 3109,
+      "sha256": "9fea151499c40ef20c019e8e979fef125e08c90162ba8b7382683d7b5633a02d"
+    },
+    {
+      "path": "docs/ROADMAP-STATUS.json",
+      "bytes": 236122,
+      "sha256": "46cee40c20228458ee0e697d2fa2032abf54096e662d78cfa15b256980c79199"
+    },
+    {
+      "path": "docs/SCOPE-CHANGE-REGISTER.json",
+      "bytes": 40912,
+      "sha256": "e48cee916f66a5dc3443dff3791bb69d6e707dc939a64ed7ee1ccd4487439e80"
+    },
+    {
+      "path": "docs/WINDOWS-COMPANION-INSTALLER-2026-10-23.md",
+      "bytes": 11239,
+      "sha256": "dbc73e933238e8527400d5ef82493eac4d9103a682c962dc33b09bbbf35f6a97"
+    }
+  ],
+  "remaining": [
+    "Publisher signing and the exact native launch refusals",
+    "Graphical/new-account/clean-OS/reboot acceptance",
+    "Physical Windows 10 test",
+    "Optional document/Office/backend delivery and readiness",
+    "Automated interrupted-install recovery and signed update delivery"
+  ]
+}

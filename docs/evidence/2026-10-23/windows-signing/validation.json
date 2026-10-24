@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "status": "PUBLISHER_VERIFICATION_IN_PROGRESS_OWNED_INSTALLER_CHECKS_PASS",
+  "sourceParent": "e2b01555a2cfbb05fcaed061f374934a3930445f",
+  "scope": "SCOPE-040",
+  "macWindowsSourceEquality": {
+    "files": 6,
+    "exactByteMatch": true,
+    "filesAndHashes": [
+      {
+        "path": "agent/scripts/sign-windows-artifact.ps1",
+        "sha256": "cf28f4c41b9239e9419f5494aa7307611ca7a4134db66ab3944cc353a65fb382",
+        "bytes": 6820
+      },
+      {
+        "path": "cloud/connection/scripts/windows-signing.mjs",
+        "sha256": "328971b436048fbc9017ad186d6bc64630a8c181bf10615650000810c1a4cc68",
+        "bytes": 4974
+      },
+      {
+        "path": "cloud/connection/scripts/prepare-windows-signed-payload.mjs",
+        "sha256": "0f80b4df8a81c37701c058389adfe44437f59d5a385facebe585619f0fa9a37d",
+        "bytes": 3625
+      },
+      {
+        "path": "cloud/connection/scripts/build-windows-installer.mjs",
+        "sha256": "6699bd20249d106e92ad4b976efc92066dbc374c6a9d81de27f46eab827eb8d8",
+        "bytes": 4880
+      },
+      {
+        "path": "cloud/connection/installer/windows/PersonalCommands.nsi",
+        "sha256": "5e1d9b8207c738fc620307c6104cf1cde27d9b22abe69267a1ae09ce237e9d1c",
+        "bytes": 6056
+      },
+      {
+        "path": "cloud/connection/tests/windows-signing.test.mjs",
+        "sha256": "97e1ba9a07ce209fd9d4f5f42d91c456b9f3a3b02184cf7419d3b4b8b13899f6",
+        "bytes": 11259
+      }
+    ]
+  },
+  "freshChecks": {
+    "macCloud": {
+      "tests": 138,
+      "pass": 126,
+      "fail": 0,
+      "skip": 12
+    },
+    "windowsCloud": {
+      "tests": 123,
+      "pass": 112,
+      "fail": 0,
+      "skip": 11
+    },
+    "windowsSigningSubset": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "skip": 0
+    },
+    "macInstaller": {
+      "tests": 12,
+      "pass": 5,
+      "fail": 0,
+      "skip": 7
+    },
+    "sourceCheck": {
+      "agentJavaScriptModules": 385,
+      "pinnedDependencies": true
+    },
+    "webAssetCheck": {
+      "assets": 49
+    },
+    "windowsNativeCompilation": {
+      "source": "8b9b1990c3ba1296c8598f9241b4b8d9f951bae7",
+      "components": 3,
+      "passed": 3,
+      "newUnsignedOutputsExecuted": false,
+      "worktreeCleanAfterCompilation": true
+    },
+    "installationRequestWindowsRetest": {
+      "signing": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "skip": 0
+      },
+      "installerLifecycle": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skip": 0
+      },
+      "signedCandidateInstalled": false,
+      "lifecyclePayloadSource": "e2f61a5830eb05bcd0c326384e2322b1cb4778f2",
+      "signingLogSha256": "cf4de1959b4032a603c6fc8a7b559f5f3dd652b46c31efe7b8d5b175534056e2",
+      "lifecycleStdoutSha256": "b636d1a80124011509c400aa5089ff90ff379f9505a6ff544f4561bdc7078665",
+      "loggedFixturePathsAbsent": 9,
+      "exactOwnedTestTasksAbsent": 2,
+      "liveTaskEnabledRunningOriginalRelease": true
+    }
+  },
+  "historicalBaselineOnly": {
+    "macAgent": {
+      "tests": 941,
+      "pass": 904,
+      "fail": 0,
+      "skip": 37
+    },
+    "windowsAgent": {
+      "tests": 918,
+      "pass": 763,
+      "fail": 1,
+      "skip": 154,
+      "failure": "Previously retained Code Integrity block of native fault-injection executable"
+    }
+  },
+  "actualTrustChecks": [
+    "Microsoft SignTool and Azure dlib Authenticode Valid",
+    "OpenJS Node vendor signature and timestamp verified using actual SignTool",
+    "Valid vendor signature at Unicode filename verified",
+    "Wrong publisher refused",
+    "Unsigned installer refused by signature verifier without launching it",
+    "Modified vendor copy refused without launching it",
+    "Actual NSIS finalizers executed in owned compiler fixture; nonzero hook aborts build"
+  ],
+  "originalRedEvidence": [
+    "adversarial-original-red.log: 20 tests,13 pass,5 fail,2 skip",
+    "windows-unicode-receipt-original-red.json: actual Windows path encoding mismatch",
+    "windows-cloud-missing-deps-original-red.json: isolated worktree missing agent zod; locked dependencies installed and complete suite rerun",
+    "source-fetch-stderr-original-red.json: PowerShell stopped on Git progress stderr; FETCH_HEAD and absent target reconciled before native exit-code-checked worktree creation"
+  ],
+  "preservation": {
+    "originalInstallerEvidenceFiles": 70,
+    "unchanged": 70,
+    "originalInstallerSha256": "d916fb71b1710ae128ab067e9d33268b02de8241d707d02f8f7ed67185597235",
+    "liveAgentChanged": false,
+    "protectionChanged": false,
+    "mainMerged": false,
+    "productionPublished": false
+  },
+  "provider": {
+    "monthlyBasicApprovedUSD": 9.99,
+    "azureSignInCompleted": true,
+    "subscriptionCreated": true,
+    "signingResourceCreated": true,
+    "publisherValidated": false,
+    "signatureIssued": false,
+    "accountSetupStep": "PUBLISHER_VERIFICATION_IN_PROGRESS",
+    "waitingFor": [
+      "Microsoft publisher verification completion or an actionable verification/document request",
+      "Public Trust certificate profile and real first-party signing",
+      "Original protected graphical install/uninstall/rollback and installed connection acceptance"
+    ],
+    "billingAddressSupplied": true,
+    "credentialsPersistedByBuild": false,
+    "subscriptionUpgradedToPayAsYouGo": true,
+    "armQuotaId": "PayAsYouGo_2014-09-01",
+    "subscriptionState": "Enabled",
+    "includedBasicSupportOnly": true,
+    "signingAccount": "couranr-pc-57f700",
+    "resourceGroup": "pc-publisher-signing",
+    "sku": "Basic",
+    "provisioningState": "Succeeded",
+    "region": "eastus",
+    "endpoint": "https://eus.codesigning.azure.net/",
+    "identityVerifierAssignedToExistingOwner": "Signing account scope only",
+    "newApplicationPrincipalCreated": false,
+    "newAuthenticationMethodEnrolled": false,
+    "identityValidationRequestCreated": true,
+    "certificateProfileCreated": false,
+    "customerAgreementAccepted": true,
+    "paymentRegistrationCompleted": true,
+    "actualInvoiceInspected": false,
+    "monthlySigningBillingBeginsWithAccountCreation": true,
+    "identityValidationStatus": "In Progress",
+    "artifactSigningTermsAccepted": true,
+    "serviceWideAgreementAccepted": true,
+    "companyAddressConfirmedByOwner": true,
+    "companyWebsiteAndEmailsSourced": true,
+    "configuredNativeMailAliasesVerified": true,
+    "identifierDisclosureApproved": true,
+    "identifierSubmitted": true,
+    "identifierValueStoredInRepository": false,
+    "certificateProfilesAfterSubmission": 0,
+    "certificateProfilesObservedAt": "2026-10-24T00:17:48.632Z"
+  },
+  "knownGaps": [
+    "Microsoft publisher verification, Public Trust profile and real first-party cloud signing",
+    "Same protected graphical launch plus actual installed uninstaller readback",
+    "Clean target/Windows 10 acceptance",
+    "Public signed download publication; no automatic updates qualification"
+  ],
+  "externalEvidenceRoot": "/Users/komlankouhikocrecyolympe/Documents/PC-Windows-Installer-Signing-20261023/evidence",
+  "codeCheckpoint": "8b9b1990c3ba1296c8598f9241b4b8d9f951bae7"
+}

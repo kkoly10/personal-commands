@@ -1,0 +1,30 @@
+{"ownedNativeProbe":{"title":"Personal Commands - Control - Owned QA","modal":false,"exitCode":null,"stderr":"","effect":"owned button invoked"}}
+✖ native actual-window guard rejects omitted title, keyboard, semantic and modal input to local controls (2188.4156ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4292.7757
+
+✖ failing tests:
+
+test at owner-native-probe-v3.mjs:28:1
+✖ native actual-window guard rejects omitted title, keyboard, semantic and modal input to local controls (2188.4156ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Users/Komlan/PersonalCommands/qa/windows-local-control-20261024/owner-native-probe-v3.mjs:31:3
+      at async panel (file:///C:/Users/Komlan/PersonalCommands/qa/windows-local-control-20261024/owner-native-probe-v3.mjs:24:3)
+      at async TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/windows-local-control-20261024/owner-native-probe-v3.mjs:29:34)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { code: 'LOCAL_OWNER_CONSENT_REQUIRED' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+

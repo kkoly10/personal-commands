@@ -5,6 +5,7 @@ if(-not $StateDir){$StateDir=Get-PcDeviceStateDir}
 $StateDir=[IO.Path]::GetFullPath($StateDir)
 New-Item -ItemType Directory -Path $StateDir -Force | Out-Null
 $env:PC_DEVICE_STATE=$StateDir
+$env:PATH=(Split-Path $NodePath -Parent)+';'+$env:PATH
 if(Test-Path -LiteralPath (Join-Path $StateDir 'CONNECTION_PAUSED')){exit 0}
 if((Read-PcConnectionStatus $StateDir).status -in @('revoked_or_invalid','replaced')){exit 0}
 # IgnoreNew protects scheduled invocations; the mutex also protects direct

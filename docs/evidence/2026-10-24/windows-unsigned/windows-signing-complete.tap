@@ -1,0 +1,149 @@
+TAP version 13
+# Subtest: both supported signing configurations accept public metadata, never secrets
+ok 1 - both supported signing configurations accept public metadata, never secrets
+  ---
+  duration_ms: 2.9602
+  type: 'test'
+  ...
+# Subtest: signing configuration rejects wrong value/type for schemaVersion "1"
+ok 2 - signing configuration rejects wrong value/type for schemaVersion "1"
+  ---
+  duration_ms: 0.1781
+  type: 'test'
+  ...
+# Subtest: signing configuration rejects wrong value/type for expectedSubject false
+ok 3 - signing configuration rejects wrong value/type for expectedSubject false
+  ---
+  duration_ms: 0.1417
+  type: 'test'
+  ...
+# Subtest: signing configuration rejects wrong value/type for signtoolPath 12
+ok 4 - signing configuration rejects wrong value/type for signtoolPath 12
+  ---
+  duration_ms: 0.1364
+  type: 'test'
+  ...
+# Subtest: signing configuration rejects wrong value/type for dlibPath []
+ok 5 - signing configuration rejects wrong value/type for dlibPath []
+  ---
+  duration_ms: 0.2653
+  type: 'test'
+  ...
+# Subtest: signing configuration rejects wrong value/type for endpoint "https://eus.codesigning.azure.net.attacker.invalid"
+ok 6 - signing configuration rejects wrong value/type for endpoint "https://eus.codesigning.azure.net.attacker.invalid"
+  ---
+  duration_ms: 0.2401
+  type: 'test'
+  ...
+# Subtest: signing configuration rejects wrong value/type for accountName 123
+ok 7 - signing configuration rejects wrong value/type for accountName 123
+  ---
+  duration_ms: 0.1752
+  type: 'test'
+  ...
+# Subtest: signing configuration rejects wrong value/type for certificateProfileName 123
+ok 8 - signing configuration rejects wrong value/type for certificateProfileName 123
+  ---
+  duration_ms: 0.1942
+  type: 'test'
+  ...
+# Subtest: signing configuration rejects wrong value/type for accountName "couranr;whoami"
+ok 9 - signing configuration rejects wrong value/type for accountName "couranr;whoami"
+  ---
+  duration_ms: 0.23
+  type: 'test'
+  ...
+# Subtest: signing configuration rejects wrong value/type for endpoint "http://eus.codesigning.azure.net"
+ok 10 - signing configuration rejects wrong value/type for endpoint "http://eus.codesigning.azure.net"
+  ---
+  duration_ms: 0.2535
+  type: 'test'
+  ...
+# Subtest: signing configurations require every declared field
+ok 11 - signing configurations require every declared field
+  ---
+  duration_ms: 0.6327
+  type: 'test'
+  ...
+# Subtest: NSIS hook paths reject interpolation, line breaks, and quote delimiters
+ok 12 - NSIS hook paths reject interpolation, line breaks, and quote delimiters
+  ---
+  duration_ms: 0.4294
+  type: 'test'
+  ...
+# Subtest: finalizers use the bounded signer and preserve quoted Unicode paths
+ok 13 - finalizers use the bounded signer and preserve quoted Unicode paths
+  ---
+  duration_ms: 0.237
+  type: 'test'
+  ...
+# Subtest: all shipped Windows executable/script types are covered; Node retains vendor identity
+ok 14 - all shipped Windows executable/script types are covered; Node retains vendor identity
+  ---
+  duration_ms: 0.3711
+  type: 'test'
+  ...
+# Subtest: hash-bound receipt validation retains positive control; it alone is not signature verification
+ok 15 - hash-bound receipt validation retains positive control; it alone is not signature verification
+  ---
+  duration_ms: 23.3448
+  type: 'test'
+  ...
+# Owned signing fixture: C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-NPVw7r
+# Subtest: UTF-8 signing config accepts Unicode and the Windows BOM without changing publisher identity
+ok 16 - UTF-8 signing config accepts Unicode and the Windows BOM without changing publisher identity
+  ---
+  duration_ms: 5.6909
+  type: 'test'
+  ...
+# Owned signing fixture: C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-C0wiJX
+# Subtest: forged or stale signature metadata cannot authenticate different bytes or a publisher
+ok 17 - forged or stale signature metadata cannot authenticate different bytes or a publisher
+  ---
+  duration_ms: 10.2235
+  type: 'test'
+  ...
+# Owned signing fixture: C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-tCJP3P
+# Subtest: signing subprocess failures and malformed output never yield success
+ok 18 - signing subprocess failures and malformed output never yield success
+  ---
+  duration_ms: 6.5778
+  type: 'test'
+  ...
+# Owned signing fixture: C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-IGo7HV
+# Subtest: native PowerShell parses the actual signer without running signing
+ok 19 - native PowerShell parses the actual signer without running signing
+  ---
+  duration_ms: 344.379
+  type: 'test'
+  ...
+# Subtest: actual Windows trust verification accepts signed vendor bytes and refuses unsigned, modified or wrong-publisher artifacts
+ok 20 - actual Windows trust verification accepts signed vendor bytes and refuses unsigned, modified or wrong-publisher artifacts
+  ---
+  duration_ms: 12405.6501
+  type: 'test'
+  ...
+# Owned signing fixture: C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-FkJtfB
+# Subtest: actual NSIS invokes both finalizers and rejects a failed uninstaller signer
+ok 21 - actual NSIS invokes both finalizers and rejects a failed uninstaller signer
+  ---
+  duration_ms: 3825.2973
+  type: 'test'
+  ...
+# Owned signing fixture: C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-signing-owned-SmcDut
+# Subtest: real installer wiring and final report never infer public readiness from signing
+ok 22 - real installer wiring and final report never infer public readiness from signing
+  ---
+  duration_ms: 1.9214
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16757.8952
+

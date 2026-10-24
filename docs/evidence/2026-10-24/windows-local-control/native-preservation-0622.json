@@ -1,0 +1,20 @@
+{
+  "priorSource": "ce7343c18b1d2aea296899be89ff205e84e6569c",
+  "priorTree": "872588c45e642b6d95f3a3d52d8542b55762503e50fb685f03d7d878df62e45c",
+  "reason": "Preserve source-identical previously qualified dependencies; do not execute the rejected fresh ProcessHost build",
+  "securityPolicyChanged": false,
+  "components": [
+    {
+      "name": "ProcessHost",
+      "normalizedSourceSha256": "93cc07e40385b2dc7491c16c70de4b6f70bfdc22349f453a50dce02c97da0357",
+      "selectedQualifiedSha256": "88597a3dc4b6028d22ae09c5f99d0da557d262bbcf52f125aac05fa02b4ad0ef",
+      "freshRebuildRetainedSha256": "6e5b59132b31d8b6b7a465be7c2fb9e95455a2c101b388e83d66178205fe422c"
+    },
+    {
+      "name": "UtilityAgent",
+      "normalizedSourceSha256": "ca7be2fa1e412dcf50930de15537b0565113e2a9585bbf4891ca200e7e5e9f2f",
+      "selectedQualifiedSha256": "6034c7c9fa2106d35082e5b5d80c2573002152a52913f2fe22609a4d990f7f31",
+      "freshRebuildRetainedSha256": "745b609d764ad75b7faa4b748c0a926d7405e984072252d23f56f6563196aeab"
+    }
+  ]
+}

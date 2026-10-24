@@ -1,0 +1,108 @@
+SOURCE=fa0a462bf184fef63a7cd7a0ff3977c3493adb12
+
+added 7 packages in 5s
+
+added 32 packages in 9s
+Windows native provider built.
+{"ok":true,"nativeComponents":3,"processLaunchVerified":true,"profile":"extended"}
+✔ no consent yields Restricted by default with no Keychain or Secure Enclave dependency (36.3878ms)
+✔ one persistent on-device Full selection activates the existing profile automatically at startup (113.9936ms)
+✔ Restricted is durable and wins over manually configured Full until user changes selection (10.8522ms)
+✔ Observe remains an override even when a user has previously chosen Full (57.1875ms)
+✔ malformed, forged-flag, oversized, or group-writable preference fails closed (14.5739ms)
+﹣ POSIX group-writable Full preference fails closed (0.6484ms) # SKIP
+﹣ symlinks to other locations never become an accepted Full preference (0.1116ms) # SKIP
+✔ revocation takes effect on the very next capability, before agent restart (889.5593ms)
+✔ private human and emergency stop override Full as before (100.4547ms)
+✔ isolated Full fixtures do not depend on unrelated legacy TCP port occupancy (84.6578ms)
+✔ AI cannot use normal UI tools to press local Full Control settings (0.3765ms)
+✔ no timed expiration or developer-profile requirement in the active selector (2.5443ms)
+✔ packaged installer verifies before switching; StageOnly cannot pair or change a task (11.9338ms)
+✔ single executable is per-user, Unicode and has nonactivating owned staging (2.071ms)
+✔ installed enrollment reuses durable one-use pairing instead of a second enrollment implementation (1.735ms)
+✔ uninstall is version-bound and preserves other task and shared state (1.5471ms)
+✔ controls use selected task and state; supervisor has bundled Node on PATH (3.4378ms)
+✔ Windows parses installer and lifecycle scripts without executing them (1602.6454ms)
+✔ actual uninstall preserves a different task and refuses wrong source before task access (1233.089ms)
+﹣ actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision (0.5962ms) # SKIP
+﹣ actual isolated task install and uninstall preserve encrypted connection and all local controls (0.3466ms) # SKIP
+﹣ actual failed candidate activation restores the previous isolated task without clearing shared state (0.3509ms) # SKIP
+✔ actual uninstall removes only its own local shortcut and preserves a newer target (5130.8443ms)
+✔ Windows panel supplies a local Full/Restricted choice, honest readback and no command-line activation (9.3622ms)
+✔ worker publishes only observed local control metadata without replacing connection identity (12.0045ms)
+ℹ Owned Windows control fixture: C:\Users\Komlan\AppData\Local\Temp\pc-windows-control-owned-Tw6S1R
+✔ local control telemetry failure remains unknown without interrupting the connected worker (8.3009ms)
+ℹ Owned Windows control fixture: C:\Users\Komlan\AppData\Local\Temp\pc-windows-control-owned-EPDsry
+✔ Windows Full/Restricted controls remain human-local while opening and inspecting the panel are permitted (2.8496ms)
+✖ Windows native selector emits the existing runtime record, preserves Stop/privacy/disconnect and rejects unsafe destinations (1970.901ms)
+ℹ Owned Windows control fixture: C:\Users\Komlan\AppData\Local\Temp\pc-windows-control-owned-TApcbY
+✔ native view refuses stale/absent/contradictory mode receipts and does not reconnect a deliberately disconnected computer (2876.3814ms)
+ℹ Owned Windows control fixture: C:\Users\Komlan\AppData\Local\Temp\pc-windows-control-owned-DOm7Ee
+✖ packaged actual config and runtime honor a native record after restart, and preserve Restricted across updates (3307.3533ms)
+ℹ Owned Windows control fixture: C:\Users\Komlan\AppData\Local\Temp\pc-windows-control-owned-okNCYA
+ℹ tests 30
+ℹ suites 0
+ℹ pass 23
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 5
+ℹ todo 0
+ℹ duration_ms 8380.0456
+
+✖ failing tests:
+
+test at tests\windows-local-control.test.mjs:41:1
+✖ Windows native selector emits the existing runtime record, preserves Stop/privacy/disconnect and rejects unsafe destinations (1970.901ms)
+  AssertionError [ERR_ASSERTION]: Exception calling "Replace" with "3" argument(s): "The path is not of a legal form."
+  At C:\Users\Komlan\PersonalCommands\qa\windows-local-control-20261024\source\agent\native\windows\local-control.ps1:35 
+  char:38
+  + ... ralPath $target){[IO.File]::Replace($temporary,$target,$null)}else{[I ...
+  +                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+      + FullyQualifiedErrorId : ArgumentException
+   
+  
+  
+  1 !== 0
+  
+      at powershell (file:///C:/Users/Komlan/PersonalCommands/qa/windows-local-control-20261024/source/agent/tests/windows-local-control.test.mjs:16:154)
+      at call (file:///C:/Users/Komlan/PersonalCommands/qa/windows-local-control-20261024/source/agent/tests/windows-local-control.test.mjs:44:19)
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/windows-local-control-20261024/source/agent/tests/windows-local-control.test.mjs:45:138)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\windows-local-control.test.mjs:67:1
+✖ packaged actual config and runtime honor a native record after restart, and preserve Restricted across updates (3307.3533ms)
+  AssertionError [ERR_ASSERTION]: Exception calling "Replace" with "3" argument(s): "The path is not of a legal form."
+  At C:\Users\Komlan\PersonalCommands\qa\windows-local-control-20261024\source\agent\native\windows\local-control.ps1:35 
+  char:38
+  + ... ralPath $target){[IO.File]::Replace($temporary,$target,$null)}else{[I ...
+  +                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+      + FullyQualifiedErrorId : ArgumentException
+   
+  
+  
+  1 !== 0
+  
+      at powershell (file:///C:/Users/Komlan/PersonalCommands/qa/windows-local-control-20261024/source/agent/tests/windows-local-control.test.mjs:16:154)
+      at choose (file:///C:/Users/Komlan/PersonalCommands/qa/windows-local-control-20261024/source/agent/tests/windows-local-control.test.mjs:74:35)
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/windows-local-control-20261024/source/agent/tests/windows-local-control.test.mjs:76:76)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+ 
+

@@ -1,0 +1,21 @@
+{
+  "origin": "https://personal-commands-connection-mxh9bte7g-komlan-kouhikos-projects.vercel.app",
+  "source": "ffe51e0619627f00d41d822d1e4559c7c64e7aa8",
+  "at": "2026-10-24T13:35:18.049Z",
+  "checks": [
+    "exact uncached manifest",
+    "full served executable bytes, frozen digest and attachment headers",
+    "/download/windows/ local Full instructions",
+    "/setup.html local Full instructions",
+    "current immutable workspace module group and setup flow",
+    "existing public account configuration endpoint responds"
+  ],
+  "auth": {
+    "keys": [
+      "provider",
+      "emailLink",
+      "existingConnection",
+      "signInUrl"
+    ]
+  }
+}
