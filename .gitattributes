@@ -21,3 +21,8 @@ docs/evidence/**/*.tap text eol=lf whitespace=-blank-at-eol
 cloud/connection/public/media/*.vtt text eol=lf
 cloud/connection/public/media/*.jpg binary
 cloud/connection/public/media/*.mp4 binary
+
+# Keep this acceptance receipt index and raw failure logs byte-stable on Windows.
+docs/evidence/2026-10-24/agent-first/*.ndjson text eol=lf
+docs/evidence/2026-10-24/agent-first/*.log text eol=lf
+docs/evidence/2026-10-24/agent-first/*.png binary
