@@ -1048,6 +1048,15 @@
         "REMOTE-04",
         "CONN-01"
       ]
+    },
+    {
+      "name": "browser.workspace.recover",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "CONN-01",
+        "FS-8"
+      ]
     }
   ],
   "deterministicWorkflows": [

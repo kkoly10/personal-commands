@@ -42,5 +42,6 @@ export function createBrowserService(store,{ownerToken,cloudDeviceId=process.env
   if(!id.test(session.sessionId??''))throw fail('BROWSER_SESSION_NOT_READY');
   return viewer({execution:a.execution,...(a.deviceId?{deviceId:a.deviceId}:{}),sessionId:session.sessionId});
  };
- return {executors,call,viewer,workspace};
+ const recover=async a=>{const recovered=await call('browser.session.recover',a),result=await viewer({execution:a.execution,...(a.deviceId?{deviceId:a.deviceId}:{}),sessionId:a.sessionId});result.structuredContent={...result.structuredContent,recovery:{needsNavigation:recovered.recovery?.needsNavigation===true,previousEffectsReplayed:false,sameDevice:true}};return result;};
+ return {executors,call,viewer,workspace,recover};
 }

@@ -42,3 +42,17 @@ test('explicit broker routing preserves native contracts and keeps all viewer au
  await assert.rejects(service.call('browser.session.status',{execution:'cloud',deviceId:localId,sessionId}),{code:'BROWSER_EXECUTOR_REQUIRED'});
  await assert.rejects(service.call('browser.session.status',{execution:'local',sessionId}),{code:'BROWSER_EXECUTOR_REQUIRED'});
 });
+test('unconfigured media cannot open a browser, and uncertain effects keep their exact receipt without fallback',async()=>{
+ const target=randomUUID(),requestId=randomUUID(),caps=['browser.executors','browser.session.open','browser.session.status','browser.session.observe','browser.session.act','browser.viewer.connect'],calls=[];let ready=false;
+ const store={list:async()=>[{id:target,status:'online',platform:'linux',capabilities:caps}],call:async a=>{calls.push(a);return a.tool==='browser.executors'?{executors:[{available:true,viewerRelayConfigured:ready,mediaProfile:'viewport-jpeg-wss-v1'}]}:{pending:true,requestId};}};
+ const service=createBrowserService(store,{ownerToken:'fixture-owner',cloudDeviceId:target,relayUrl:'wss://fixture.invalid/browser/v1/media',relaySecret:secret});
+ const args={execution:'cloud',operationId:'unknown-open-test',profileId:'owned',url:'https://example.com'};
+ await assert.rejects(service.workspace(args),{code:'BROWSER_VIEWER_NOT_READY'});assert.equal(calls.filter(c=>c.tool==='browser.session.open').length,0);ready=true;
+ await assert.rejects(service.workspace(args),e=>e.code==='BROWSER_OPERATION_PENDING'&&e.requestId===requestId&&e.deviceId===target&&e.effectOutcome==='unknown');assert.equal(calls.filter(c=>c.tool==='browser.session.open').length,1);
+});
+test('explicit same-device recovery exposes blank-navigation requirement without replay or executor migration',async()=>{
+ const target=randomUUID(),caps=['browser.executors','browser.session.open','browser.session.status','browser.session.observe','browser.session.act','browser.viewer.connect'],calls=[];
+ const store={list:async()=>[{id:target,status:'online',platform:'linux',capabilities:caps}],call:async a=>{calls.push(a);if(a.tool==='browser.viewer.connect')return {connected:true,channelId:verifyRelayTicket(secret,a.args.agentToken).channelId};return {sessionId,state:'ready',controller:'human',recovery:{needsNavigation:true}};}};
+ const service=createBrowserService(store,{ownerToken:'fixture-owner',cloudDeviceId:target,relayUrl:'wss://fixture.invalid/browser/v1/media',relaySecret:secret});const result=await service.recover({execution:'cloud',sessionId,operationId:'recover-fixture-test'});
+ assert.deepEqual(result.structuredContent.recovery,{needsNavigation:true,previousEffectsReplayed:false,sameDevice:true});assert.equal(calls[0].tool,'browser.session.recover');assert.equal(calls[0].deviceId,target);assert(!calls.some(c=>c.tool==='browser.session.open'||c.tool==='browser.session.act'));
+});
