@@ -116,6 +116,10 @@ test('connection metadata exposes the implemented browser route without promisin
   assert.equal(r.body.desktopStreaming,'not_implemented');
   assert.equal(r.body.hubUrl,hubUrl+'/mcp/hub');
 });
+test('a verified email callback returns through the current online app entry without exposing provider tokens',async t=>{
+ const f=await webFixture(t);f.auth.callback=async()=>({value:'a'.repeat(43),expiresAt:Date.now()+3600000,user:{id:userId,email:'owner@example.test'}});
+ const callback=await f.request('auth/callback?code=synthetic-confirmed-code',{redirect:'manual'});assert.equal(callback.status,303);assert.equal(callback.headers.get('location'),'/app/?app=1#devices');assert.match(callback.headers.get('cache-control'),/no-store/);assert.equal(callback.headers.getSetCookie().length,3);assert(!callback.headers.get('location').includes('synthetic-confirmed-code'));
+});
 test('invalid account cookie never falls back to a previous owner recovery session; logout is durable', async t => {
   const f = await webFixture(t), legacy = 'pc_workspace=' + issueWebSession(ownerToken).value;
   assert.equal((await f.request('devices', {headers: {cookie: 'pc_account=invalid; ' + legacy}})).status, 401); assert.equal(f.calls.length, 0);
@@ -139,7 +143,7 @@ test('sign-in input, origin, callback state and expiry errors never expose provi
   const f = await webFixture(t);
   assert.equal((await f.request('auth/password', {method: 'POST', body: {email: 'bad', password: 'x'}})).status, 400);
   assert.equal((await f.request('auth/password', {method: 'POST', body: {email: 'owner@example.test', password: 'x'}, headers: {origin: 'https://other.invalid'}})).status, 403);
-  const callback = await f.request('auth/callback?code=synthetic-code', {redirect: 'manual'}); assert.equal(callback.status, 303); assert.equal(callback.headers.get('location'), '/app/#signin-expired'); assert.match(callback.headers.get('cache-control'), /no-store/);
+  const callback = await f.request('auth/callback?code=synthetic-code', {redirect: 'manual'}); assert.equal(callback.status, 303); assert.equal(callback.headers.get('location'), '/app/?app=1#signin-expired'); assert.match(callback.headers.get('cache-control'), /no-store/);
 });
 
 test('a custom website origin changes sign-in only; the existing native hub remains stable', async t => {
@@ -148,7 +152,7 @@ test('a custom website origin changes sign-in only; the existing native hub rema
   const server=http.createServer((req,res)=>handleWebApp(req,res,{ownerToken,publicUrl:hubUrl,webOrigin,origin:targetOrigin,auth}));
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(()=>{server.closeAllConnections();return new Promise(resolve=>server.close(resolve));});
   const base='http://127.0.0.1:'+server.address().port;
-  const config=await fetch(base+'/app/api/auth/config');assert.equal((await config.json()).signInUrl,webOrigin+'/app/');
+  const config=await fetch(base+'/app/api/auth/config');assert.equal((await config.json()).signInUrl,webOrigin+'/app/?app=1');
   const body=JSON.stringify({email:'owner@example.test'}),headers={origin:webOrigin,'content-type':'application/json'};
   assert.equal((await fetch(base+'/app/api/auth/start',{method:'POST',headers,body})).status,200);assert.deepEqual(calls,[{email:'owner@example.test',origin:webOrigin}]);
   targetOrigin=hubUrl;const denied=await fetch(base+'/app/api/auth/start',{method:'POST',headers:{...headers,origin:hubUrl},body});assert.equal(denied.status,400);assert.equal(calls.length,1);

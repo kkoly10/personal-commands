@@ -1,0 +1,11 @@
+✔ actual legacy worker cannot restore the key-era client through the versioned entry or email return (2094.775958ms)
+ℹ Positive stale-cache control: real legacy worker still serves its frozen client after the server updates.
+ℹ Verified normal HTTPS/loopback app delivery and callback navigation, using an owned synthetic account; no browser-internal inspection or real email. Legacy worker SHA256 bdd467738e7cc9bbe5492bf98a802ee96a422cc90c6e9a36b189f8c230231b54
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2226.22475

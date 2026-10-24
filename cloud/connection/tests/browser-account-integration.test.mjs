@@ -46,4 +46,5 @@ test('workspace copy distinguishes implemented browsing from unimplemented deskt
  const app=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
  assert(!app.includes('Cloud browser & live desktop'));assert(!app.includes('or create a cloud browser'));
  assert.match(app,/Open live browser/);assert.match(app,/desktop streaming/);
+ const homepage=await fs.readFile(new URL('../public/index.html',import.meta.url),'utf8');assert(homepage.includes('Sign in with your email'));assert(homepage.includes('href="/app/?app=1"'));assert(!homepage.includes('Use the connection key from your existing'));assert(homepage.includes('Live browser'));
 });

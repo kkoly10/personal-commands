@@ -100,7 +100,7 @@ export async function handleWebApp(req, res, {store, ownerToken, publicUrl, webO
       if ([...url.searchParams.keys()].some(k => !allowed.includes(k) || url.searchParams.getAll(k).length !== 1)) throw fail('WEB_INPUT_INVALID');
       return Object.fromEntries(url.searchParams);
     };
-    if (suffix === 'auth/config' && req.method === 'GET') { query([]); return send(200, {provider: auth ? 'supabase' : null, emailLink: !!auth, existingConnection: true, ...(auth ? {signInUrl: (development ? targetOrigin.origin : connectionUrl(webOrigin ?? publicUrl)) + '/app/'} : {})}); }
+    if (suffix === 'auth/config' && req.method === 'GET') { query([]); return send(200, {provider: auth ? 'supabase' : null, emailLink: !!auth, existingConnection: true, ...(auth ? {signInUrl: (development ? targetOrigin.origin : connectionUrl(webOrigin ?? publicUrl)) + '/app/?app=1'} : {})}); }
     if (suffix === 'auth/start' && req.method === 'POST') {
       query([]); if (!auth) throw fail('WEB_AUTH_NOT_CONFIGURED');
       if (!development && targetOrigin.origin !== connectionUrl(webOrigin ?? publicUrl)) throw fail('WEB_SIGNIN_PRIMARY_ORIGIN_REQUIRED');
@@ -113,9 +113,9 @@ export async function handleWebApp(req, res, {store, ownerToken, publicUrl, webO
       try {
         if (!auth || q.error || typeof q.code !== 'string' || q.code.length < 8 || q.code.length > 2048) throw fail('WEB_SIGNIN_LINK_EXPIRED');
         const account = await auth.callback(q.code, req.headers.cookie, targetOrigin.origin);
-        res.writeHead(303, {location: '/app/#devices', 'cache-control': 'no-store, private', 'referrer-policy': 'no-referrer', 'set-cookie': [authCookie(accountCookie, account.value, accountLifetime / 1000), authCookie(pkceCookie, '', 0), cookie('', 0)]}); res.end(); return true;
+        res.writeHead(303, {location: '/app/?app=1#devices', 'cache-control': 'no-store, private', 'referrer-policy': 'no-referrer', 'set-cookie': [authCookie(accountCookie, account.value, accountLifetime / 1000), authCookie(pkceCookie, '', 0), cookie('', 0)]}); res.end(); return true;
       } catch {
-        res.writeHead(303, {location: '/app/#signin-expired', 'cache-control': 'no-store, private', 'referrer-policy': 'no-referrer', 'set-cookie': authCookie(pkceCookie, '', 0)}); res.end(); return true;
+        res.writeHead(303, {location: '/app/?app=1#signin-expired', 'cache-control': 'no-store, private', 'referrer-policy': 'no-referrer', 'set-cookie': authCookie(pkceCookie, '', 0)}); res.end(); return true;
       }
     }
     if (suffix === 'auth/password' && req.method === 'POST') {

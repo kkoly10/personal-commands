@@ -68,6 +68,20 @@ test('offline fallback serves only the generic shell and never queues an action'
  f.handlers.fetch({request:{url:'https://workspace.invalid/app/',method:'GET',mode:'navigate'},respondWith:p=>{response=p;},waitUntil:()=>{}});
  assert.equal(await response,f.cached);assert.equal(f.puts.length,0);
 });
+test('only the credential-free versioned entry uses fresh online HTML and a generic offline fallback',async()=>{
+ const f=await workerFixture(),fresh={kind:'new-index'};let fetched=0,response;f.context.fetch=async()=>{fetched++;return fresh;};
+ const request={url:'https://workspace.invalid/app/?app=1',method:'GET',mode:'navigate'};
+ f.handlers.fetch({request,respondWith:p=>{response=p;}});assert.equal(await response,fresh);assert.equal(fetched,1);assert.equal(f.puts.length,0);
+ f.context.fetch=async()=>{throw Error('OFFLINE');};f.handlers.fetch({request,respondWith:p=>{response=p;}});assert.equal(await response,f.cached);assert.equal(f.puts.length,0);
+ for(const url of ['https://workspace.invalid/app/?app=1&token=PRIVATE','https://workspace.invalid/app/?app=2','https://workspace.invalid/app/api/session?app=1']){let intercepted=false;f.handlers.fetch({request:{...request,url},respondWith:()=>{intercepted=true;}});assert.equal(intercepted,false);}
+});
+test('the online entry loads a complete immutable app module group and keeps the installed app identity',async()=>{
+ const html=await fs.readFile(new URL('../public/app/index.html',import.meta.url),'utf8'),match=html.match(/src="(\/app\/releases\/[a-f0-9]{20}\/app\.mjs)"/);assert(match);
+ const directory=match[1].slice(1,match[1].lastIndexOf('/')+1);
+ for(const name of ['app.mjs','model.mjs','flows.mjs','styles.css'])assert.equal((await fs.readFile(new URL('../public/'+directory+name,import.meta.url),'utf8')).replaceAll('\r\n','\n'),(await fs.readFile(new URL('../public/app/'+name,import.meta.url),'utf8')).replaceAll('\r\n','\n'));
+ const manifest=JSON.parse(await fs.readFile(new URL('../public/app/manifest.webmanifest',import.meta.url),'utf8'));assert.equal(manifest.id,'/app/');assert.equal(manifest.scope,'/app/');assert.equal(manifest.start_url,'/app/?app=1');
+ assert(html.includes('href="/app/?app=1"'));
+});
 test('one cached release never fetches a different server module into its cohort',async()=>{
  const f=await workerFixture();let fetched=false,response;f.context.fetch=async()=>{fetched=true;return {kind:'different-build'};};
  f.handlers.fetch({request:{url:'https://workspace.invalid/app/app.mjs',method:'GET',mode:'cors'},respondWith:p=>{response=p;}});
