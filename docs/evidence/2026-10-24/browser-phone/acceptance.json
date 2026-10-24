@@ -1,0 +1,139 @@
+{
+  "at": "2026-10-24T03:05:58.906Z",
+  "scope": "SCOPE-041",
+  "baseline": "100fcb32dccc2c8f789296d3117330472357f72a",
+  "sourceCommit": "4a37564a61feb7a19aea5143d2d872ed02959fd6",
+  "status": "DEPLOYED_CHATGPT_AND_WEBKIT_EMULATION_VERIFIED_PHYSICAL_IPHONE_OPEN",
+  "resourceUri": "ui://personal-commands/browser/v3.html",
+  "resourceSha256": "704e68cf0781c94dcda3843cadfeddcc518829aa48cb67d2fbf5cb49867d18eb",
+  "localTests": {
+    "command": "npm test --prefix cloud/connection",
+    "windows": {
+      "node": "24.15.0",
+      "total": 123,
+      "passed": 112,
+      "failed": 0,
+      "skipped": 11
+    },
+    "mac": {
+      "node": "26.7.0",
+      "total": 138,
+      "passed": 129,
+      "failed": 0,
+      "skipped": 9,
+      "nativeRequestId": "e6652faa-c87b-4ae5-b92e-a5505a2c4114"
+    },
+    "linux": {
+      "node": "24.15.0",
+      "user": "pc-browser",
+      "total": 123,
+      "passed": 112,
+      "failed": 0,
+      "skipped": 11
+    },
+    "skips": "Nine opt-in live database cases on every host; two local PostgreSQL integration cases additionally skipped on Windows/Linux. The Mac exercised local PostgreSQL.",
+    "hostedGithubCiUsed": false
+  },
+  "regression": {
+    "baselineUiFailure": true,
+    "baselineFailedCases": 8,
+    "exactInvalidUrlObserved": true,
+    "ordinaryAddresses": true,
+    "noSessionGoAndEnterOpenSelectedExecutor": true,
+    "unsafeSchemeControls": true,
+    "stableUnknownOpeningRetries": true,
+    "duplicateOpenTapSuppressed": true,
+    "lateReplyCannotSwitchComputer": true,
+    "expiredTicketRenewal": true,
+    "bfcacheRestore": true,
+    "noPeerReconnectFight": true,
+    "touchTapAndSwipeGenerationFenced": true,
+    "noCompatibilityDoubleClick": true,
+    "handbackDisablesInput": true,
+    "hostKeyboardEscapePreserved": true,
+    "fixtureLimit": "DOM and relay mocks prove wiring; live checks listed separately."
+  },
+  "webkit": {
+    "version": "26.6",
+    "playwrightDevice": "iPhone 15",
+    "actualPhysicalDevice": false,
+    "viewportWidth": 393,
+    "documentScrollWidth": 393,
+    "inputFontPx": 16,
+    "nativeSelectorContrastFixed": true,
+    "addressTest": {
+      "input": "google.com",
+      "observedUrl": "https://www.google.com/",
+      "executor": "Mac",
+      "independentlyObserved": true
+    },
+    "windowsAddressTest": {
+      "input": "example.com",
+      "observedUrl": "https://example.com/",
+      "independentlyObserved": true
+    },
+    "ownedForm": {
+      "remoteHost": "Mac loopback fixture",
+      "realTouchTap": true,
+      "typed": "Phone repair — café 日本語",
+      "writes": 1,
+      "handbackAndReconnectPreservedSingleWrite": true
+    },
+    "swipeVerification": "Real UI handler with bounded synthetic pointer fixture; physical touch scrolling remains unqualified.",
+    "screenshot": "docs/evidence/2026-10-24/browser-phone/phone-webkit.png",
+    "consoleLimit": "The pre-refresh WebKit run logged CSP inline-style messages and the old pattern warning. No CSP setting was weakened; rendering and input still passed. The HTML pattern is fixed in the final resource."
+  },
+  "chatgpt": {
+    "host": "Signed-in ChatGPT desktop web on macOS Chrome",
+    "conversationUrl": "https://chatgpt.com/c/6adc1fc3-ac5c-83ea-93be-eea4439534b6",
+    "privatePluginToolsRefreshed": true,
+    "newResourceRendered": true,
+    "actualConversationReload": true,
+    "liveTakeControlAfterReload": true,
+    "actualHandbackAfterReload": true,
+    "cloudSessionId": "1fa63609-64a8-4a56-859a-5c589ace7bc5",
+    "profileId": "owner-workspace-20261024",
+    "pid": 26084,
+    "controller": "agent",
+    "leaseEpoch": 3,
+    "unchangedUrl": "https://personal-commands-connection.vercel.app/",
+    "unchangedDocumentGeneration": 4,
+    "nativeReadbackRequestId": "291c7b32-17fa-4fff-a130-4f454cee38f4"
+  },
+  "deployment": {
+    "id": "dpl_BSUWBMPpjYmTngxPgPBR7kNWbPno",
+    "url": "https://personal-commands-connection-jdl3oisft-komlan-kouhikos-projects.vercel.app",
+    "productionOrigin": "https://personal-commands-connection.vercel.app",
+    "stagedAndPromoted": true,
+    "productionMcpResourceBytesVerified": true,
+    "macWindowsCloudOnlineAndMediaReady": true
+  },
+  "cleanup": {
+    "macSessionClosed": "fc949551-c2f0-472c-ab99-aa725503ce49",
+    "windowsSessionClosed": "4f635b18-600f-4270-aac2-e317682c5f43",
+    "macPids": [
+      {
+        "pid": 63601,
+        "exists": false
+      },
+      {
+        "pid": 63716,
+        "exists": false
+      }
+    ],
+    "windowsBrowserPid": 15912,
+    "windowsPidAbsent": true,
+    "fixtureStopped": true,
+    "cloudOwnerSessionPreserved": true,
+    "developmentDropletPreserved": 612072013,
+    "workerRelayCaddyActive": true,
+    "nativeInstallationsUnchanged": true,
+    "privacyFullStopSettingsUnchanged": true
+  },
+  "limitations": [
+    "Physical ChatGPT iOS and Safari unqualified until owner verification.",
+    "No automatic cross-device failover or concurrent-viewer guarantee.",
+    "Current single-viewer transport may disconnect a previously open panel when another device reconnects; manual reconnect intentionally does not start a peer fight.",
+    "No commercial, broader native parity or FS-0 through FS-9 certification."
+  ]
+}
