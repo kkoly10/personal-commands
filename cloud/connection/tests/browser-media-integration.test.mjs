@@ -36,7 +36,9 @@ test('actual Chromium and authenticated runtime share the relay view, Unicode in
  await assert.rejects(v.request('input',{protocolVersion:2,pageId:f.pageId,documentGeneration:f.documentGeneration,viewportGeneration:f.viewportGeneration,leaseEpoch:take.leaseEpoch,sequence,deadline:Date.now()+4000,event:{kind:'text',text:'duplicate'}}),{code:'BROWSER_INPUT_STALE'});
  await input({kind:'key',key:'Enter'});await waitUntil(()=>writes===1);assert.equal(saved,'Relay café 日本語');
  const returned=await v.request('control',{controller:'agent',leaseEpoch:take.leaseEpoch});assert.equal(returned.controller,'agent');
- const ai=await runtime.call('browser.session.observe',{sessionId:meta.sessionId});assert(ai.nodes.some(n=>n.name?.includes('Saved')));assert.equal(writes,1);
+ // POST receipt and control handback can precede the document finishing its
+ // navigation. Poll only the read; never replay the form input/submission.
+ const ai=await waitUntil(async()=>{try{const value=await runtime.call('browser.session.observe',{sessionId:meta.sessionId});return value.nodes.some(n=>n.name?.includes('Saved'))?value:null;}catch(error){if(error.code==='BROWSER_OBSERVATION_STALE')return null;throw error;}});assert(ai.nodes.some(n=>n.name?.includes('Saved')));assert.equal(writes,1);
  const again=await v.request('control',{controller:'human',leaseEpoch:returned.leaseEpoch});v.ws.close();
  const internal=runtime.registry.browserSessions.sessions.get(meta.sessionId);await waitUntil(()=>internal.epoch>again.leaseEpoch);assert.equal(internal.controller,'human');assert.equal(internal.held.size,0);
  const renewed=await service.viewer({execution:'local',deviceId,sessionId:meta.sessionId}),v2=viewer(renewed._meta['pc/browser'].url,renewed._meta['pc/browser'].viewerToken);peers.push(v2);await v2.open();assert.equal((await v2.request('status',{})).controller,'human');

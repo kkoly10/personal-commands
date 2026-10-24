@@ -15,6 +15,8 @@ node cloud/connection/scripts/web-dev.mjs --live
 
 The explicit live developer server listens on `http://127.0.0.1:4319/app/` and reaches the existing hub. On this enrolled Windows computer, `--live` reads the existing DPAPI owner vault in memory. Other development environments must supply the existing `PC_OWNER_TOKEN` privately. `PC_PUBLIC_URL` can select a clean HTTPS hub origin; its default is the current connection service. Never put keys in command arguments, URLs, screenshots, source or logs.
 
+The local `/browser/` panel uses the same account session as `/app/`. Its four browser operations are delegated to the existing authenticated hub broker, which already holds relay-signing configuration and the cloud executor selection. Set the **public** `PC_BROWSER_RELAY_URL` to the configured `wss://` media URL for the page's exact-origin CSP. Do not copy the hub's private relay signing secret into a developer frontend. Local account sign-in additionally uses the public Auth values described below. A full cloud browser pool is a capacity refusal, not an authentication failure; existing unrelated sessions are preserved.
+
 After app asset changes, regenerate the service-worker cohort with `npm run build --prefix cloud/connection`. Tests check that the cohort matches the assets. Only generic shell assets are cached. Device/API data and commands are not cached or queued offline.
 
 ## Preview configuration

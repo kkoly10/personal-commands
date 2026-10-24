@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-24T04:21:09.013Z",
+  "source": "6f4820d1bd0baf5710256598670302f5f418f9c2",
+  "chat": "https://chatgpt.com/c/6adc3125-1a48-83e9-bd98-686c7dd182a9",
+  "host": "actual signed-in ChatGPT in Mac Chrome",
+  "resource": "ui://personal-commands/browser/v4.html",
+  "hostCspEnforcement": "existing disabled setting preserved; strict host CSP not qualified by this run",
+  "restoredAfterReload": true,
+  "actualReconnectClicked": true,
+  "liveDecodedView": true,
+  "profileBusyOpenClicked": true,
+  "profileBusyMessage": "Reconnected to the browser already open for this profile. Press Go to navigate.",
+  "takeControl": {
+    "nativeReceipt": "2c909788-bbd3-417f-bdcb-6e668b837b3d",
+    "controller": "human",
+    "leaseEpoch": 4
+  },
+  "harmlessArrowKeyDispatched": true,
+  "arrowScrollEffectIndependentlyVerified": false,
+  "handback": {
+    "nativeReceipt": "c081204a-279d-451e-adc5-ff757d77cc05",
+    "controller": "agent",
+    "leaseEpoch": 5
+  },
+  "pageAddressPreserved": true,
+  "sessionPreserved": true,
+  "macViewerDetached": true,
+  "physicalPhone": false
+}

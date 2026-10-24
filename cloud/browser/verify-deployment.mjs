@@ -16,7 +16,7 @@ const rpc=async(route,method,params={})=>{
 const ready=await fetch(origin+'/ready',{headers,signal:AbortSignal.timeout(10000)});assert.equal(ready.status,200);assert.equal((await ready.json()).ready,true);
 const tools=(await rpc('/mcp/browser','tools/list')).tools;assert(tools.some(t=>t.name==='browser.workspace'));assert.deepEqual(tools.find(t=>t.name==='browser.session.open').inputSchema.properties.execution.enum,['local','cloud']);
 for(const route of ['/mcp','/mcp/hub'])assert((await rpc(route,'tools/list')).tools.some(t=>t.name==='browser.workspace'));
-const resource=(await rpc('/mcp/browser','resources/read',{uri:'ui://personal-commands/browser/v3.html'})).contents[0];
+const resource=(await rpc('/mcp/browser','resources/read',{uri:'ui://personal-commands/browser/v4.html'})).contents[0];
 assert.equal(resource.mimeType,'text/html;profile=mcp-app');assert.deepEqual(resource._meta.ui.csp.connectDomains,[new URL(config.relayUrl).origin]);
 const expected=await fs.readFile(new URL('../connection/public/browser/app.html',import.meta.url));assert.equal(resource.text,expected.toString());
 for(const entry of ['/browser/','/browser']){const html=await fetch(origin+entry);assert.equal(html.status,200,entry);assert(html.headers.get('content-security-policy').includes(new URL(config.relayUrl).origin));assert((await html.text()).includes('Take control'));}

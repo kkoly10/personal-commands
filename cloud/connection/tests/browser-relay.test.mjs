@@ -11,6 +11,18 @@ const claims=()=>({v:1,role:'agent',channelId:randomUUID(),deviceId,sessionId,pr
 const next=ws=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>{ws.off('message',done);reject(Error('Timed out waiting for relay'));},3000);function done(bytes){clearTimeout(timer);resolve(JSON.parse(bytes));}ws.once('message',done);});
 async function peer(url,ticket,origin){const ws=new WebSocket(url,{...(origin?{origin}:{}),perMessageDeflate:false});ws.on('error',()=>{});await once(ws,'open');const message=next(ws);ws.send(JSON.stringify({type:'authenticate',ticket}));return {ws,welcome:await message};}
 
+test('connection tracing identifies an iPhone origin rejection and authenticated frame without logging tickets or page contents',{timeout:10000},async t=>{
+ const events=[],relay=createBrowserRelay({secret,allowedOrigins:['https://owned.invalid'],onEvent:e=>events.push(e)}),url=await relay.listen();t.after(()=>relay.close());
+ const rejected=new WebSocket(url,{origin:'null',headers:{'user-agent':'iPhone synthetic trace'}});rejected.on('error',()=>{});await once(rejected,'close').catch(()=>{});
+ assert(events.some(e=>e.event==='upgrade_rejected'&&e.originKind==='opaque'&&e.client==='ios'));
+ const custom=new WebSocket(url,{origin:'https://mobile_app.owned.invalid:9443',headers:{'user-agent':'iPhone synthetic trace'}});custom.on('error',()=>{});await once(custom,'close').catch(()=>{});assert(events.some(e=>e.event==='upgrade_rejected'&&e.originHost==='mobile_app.owned.invalid'&&e.originPort==='9443'));
+ const c=claims(),a=await peer(url,signRelayTicket(secret,c)),v=await peer(url,signRelayTicket(secret,{...c,role:'viewer'}),'https://owned.invalid');
+ const frame=next(v.ws);a.ws.send(JSON.stringify({type:'frame',frame:{sessionId,coordinateSpace:'page_viewport'},jpeg:'PRIVATE_FRAME_BYTES'}));await frame;
+ assert(events.some(e=>e.event==='authenticated'&&e.role==='viewer'&&e.sessionId===sessionId));assert(events.some(e=>e.event==='first_frame_forwarded'&&e.sessionId===sessionId));
+ const encoded=JSON.stringify(events);for(const excluded of [secret,'PRIVATE_FRAME_BYTES',signRelayTicket(secret,c),'iPhone synthetic trace'])assert(!encoded.includes(excluded));
+ v.ws.close();a.ws.close();
+});
+
 test('ChatGPT generated sandbox origin can join only with an exact session ticket',{timeout:10000},async t=>{
  const relay=createBrowserRelay({secret,allowedOrigins:['https://*.web-sandbox.oaiusercontent.com']}),url=await relay.listen();t.after(()=>relay.close());
  const origin='https://mcp-app-49606f8bc84bff1aa46e6735106a1289e044c79645e71fd6.web-sandbox.oaiusercontent.com',c=claims();
@@ -25,6 +37,20 @@ test('ChatGPT sandbox matching is explicit, one DNS label and HTTPS without extr
  assert.equal(browserOriginAllowed(origin,['https://web-sandbox.oaiusercontent.com']),false);
  assert.equal(browserOriginAllowed('https://owned.invalid',['https://owned.invalid']),true);
  for(const bad of ['null','https://web-sandbox.oaiusercontent.com','http://mcp-app-123.web-sandbox.oaiusercontent.com','wss://mcp-app-123.web-sandbox.oaiusercontent.com','https://mcp-app-123.web-sandbox.oaiusercontent.com:443','https://mcp-app-123.web-sandbox.oaiusercontent.com:8443','https://mcp-app-123.web-sandbox.oaiusercontent.com/','https://mcp-app-123.web-sandbox.oaiusercontent.com/path','https://mcp-app-123.web-sandbox.oaiusercontent.com?x=1','https://mcp-app-123.web-sandbox.oaiusercontent.com#x','https://user@mcp-app-123.web-sandbox.oaiusercontent.com','https://mcp-app-123.web-sandbox.oaiusercontent.com.evil.invalid','https://mcp-app-123.evilweb-sandbox.oaiusercontent.com','https://nested.mcp-app-123.web-sandbox.oaiusercontent.com','https://-bad.web-sandbox.oaiusercontent.com','https://bad-.web-sandbox.oaiusercontent.com','https://bad_name.web-sandbox.oaiusercontent.com','https://*.web-sandbox.oaiusercontent.com','https://'+'x'.repeat(64)+'.web-sandbox.oaiusercontent.com',undefined])assert.equal(browserOriginAllowed(bad,rules),false,String(bad));
+});
+
+test('the observed ChatGPT iPhone app origin is supported without accepting arbitrary underscore hosts',()=>{
+ const host='asdk_app_6ad027bc797481919be6c462bdc937bf.web-sandbox.oaiusercontent.com',rules=[chatgptSandboxOrigins];
+ assert.equal(browserOriginAllowed('https://'+host,rules),true);
+ for(const bad of ['http://'+host,'https://'+host+':443','https://'+host+'/','https://user@'+host,'https://'+host+'.evil.invalid','https://nested.'+host,'https://asdk_app_'+ 'a'.repeat(31)+'.web-sandbox.oaiusercontent.com','https://asdk_app_'+ 'a'.repeat(33)+'.web-sandbox.oaiusercontent.com','https://asdk_app_'+ 'g'.repeat(32)+'.web-sandbox.oaiusercontent.com','https://other_app_6ad027bc797481919be6c462bdc937bf.web-sandbox.oaiusercontent.com'])assert.equal(browserOriginAllowed(bad,rules),false,bad);
+});
+
+test('the observed iPhone app origin still needs the correct single-use viewer ticket',{timeout:10000},async t=>{
+ const relay=createBrowserRelay({secret,allowedOrigins:[chatgptSandboxOrigins]}),url=await relay.listen();t.after(()=>relay.close());
+ const origin='https://asdk_app_6ad027bc797481919be6c462bdc937bf.web-sandbox.oaiusercontent.com',c=claims(),a=await peer(url,signRelayTicket(secret,c));
+ const viewer=await peer(url,signRelayTicket(secret,{...c,role:'viewer'}),origin);assert.equal(viewer.welcome.role,'viewer');
+ const replay=new WebSocket(url,{origin});replay.on('error',()=>{});await once(replay,'open');const closed=once(replay,'close');replay.send(JSON.stringify({type:'authenticate',ticket:signRelayTicket(secret,{...c,role:'viewer'})}));assert.equal((await closed)[0],1008);
+ viewer.ws.close();a.ws.close();
 });
 
 test('an allowed ChatGPT sandbox without a valid session ticket still cannot authenticate',{timeout:10000},async t=>{

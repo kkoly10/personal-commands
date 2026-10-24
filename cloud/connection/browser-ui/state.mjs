@@ -1,6 +1,14 @@
 export function acceptBrowserStatus(current,next){return !current||next.leaseEpoch>=current.leaseEpoch?next:current;}
 export function liveBrowserView({socketOpen,session,frame,lastFrameAt},now=Date.now()){return !!(socketOpen&&session?.state==='ready'&&frame&&Number.isFinite(lastFrameAt)&&lastFrameAt<=now&&now-lastFrameAt<5000);}
 export function browserReplyMatches({requestGeneration,currentGeneration,selectedExecutor,metadata}){return !!(metadata&&requestGeneration===currentGeneration&&selectedExecutor===metadata.execution+':'+metadata.deviceId);}
+// ChatGPT compatibility hosts may wrap the full MCP result in their canonical
+// widget metadata. Never recover connection authority from model-visible text.
+export function browserViewerEnvelope(value){
+ const queue=[value];for(let depth=0;depth<3;depth++){
+  const level=queue.splice(0);for(const item of level){if(!item||typeof item!=='object')continue;if(item._meta?.['pc/browser'])return item;for(const key of ['mcp_tool_result','call_tool_result','toolResponseMetadata'])if(item[key]&&typeof item[key]==='object')queue.push(item[key]);}
+ }
+ return value;
+}
 // An address bar accepts ordinary hostnames, not just already-qualified URLs.
 // Keep explicit schemes intact so an unsupported scheme cannot become a host.
 export function browserAddress(value){

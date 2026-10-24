@@ -1,0 +1,80 @@
+{
+  "at": "2026-10-24T04:01:32.409Z",
+  "scope": "SCOPE-041",
+  "status": "PHYSICAL_IPHONE_ORIGIN_REJECTION_CONFIRMED_EXACT_ORIGIN_CAPTURE_PENDING",
+  "baseline": "c2c715dcd8925ac6f34c1bd774e07089647c7aab",
+  "candidateSource": "b4a67dce0367866f56eb66d1ef203d4a47d44fad",
+  "liveRelaySource": "abbc09a85832f83cfd4fabe797a407e22cdacd0a",
+  "physicalOwnerAttempt": [
+    {
+      "event": "upgrade_rejected",
+      "at": "2026-10-24T03:51:50.071Z",
+      "originKind": "https",
+      "client": "ios",
+      "reason": "origin"
+    },
+    {
+      "event": "upgrade_rejected",
+      "at": "2026-10-24T03:51:53.641Z",
+      "originKind": "https",
+      "client": "ios",
+      "reason": "origin"
+    }
+  ],
+  "physicalReconnectPassed": false,
+  "originRulesChanged": false,
+  "actualMacReconnectClicked": true,
+  "macTestViewerDetached": true,
+  "localTests": {
+    "windows": {
+      "node": "24.15.0",
+      "total": 131,
+      "passed": 120,
+      "failed": 0,
+      "skipped": 11
+    },
+    "mac": {
+      "node": "26.7.0",
+      "total": 146,
+      "passed": 137,
+      "failed": 0,
+      "skipped": 9
+    },
+    "linux": {
+      "node": "24.15.0",
+      "user": "pc-browser",
+      "total": 131,
+      "passed": 120,
+      "failed": 0,
+      "skipped": 11
+    }
+  },
+  "initialWindowsMediaTestFailure": {
+    "code": "BROWSER_OBSERVATION_STALE",
+    "repair": "Poll only fresh Saved observation after document navigation; never replay the submission.",
+    "failedRunRetained": true
+  },
+  "candidateResource": {
+    "uri": "ui://personal-commands/browser/v4.html",
+    "sha256": "cfe0f9712053c3ff4791526e3823d3696ced7e6124f314ec4a73c93af44059da",
+    "origin": "https://personal-commands-connection-o3yg1h9mu-komlan-kouhikos-projects.vercel.app",
+    "stagedBytesVerified": true,
+    "promoted": false,
+    "viewerAttachedByThisCheck": false
+  },
+  "independentlyVerifiedUiRegressions": [
+    "mobile pagehide does not swallow explicit reconnect",
+    "missing hidden connection metadata gives an error",
+    "ChatGPT canonical metadata wrapper preserves exact session",
+    "wrong-session reply cannot poison the remembered browser",
+    "welcome without a decoded frame is not Connected",
+    "old decode cannot block a new generation",
+    "stalled bitmap decode falls back",
+    "socket error survives close"
+  ],
+  "requiredNext": "Owner taps Reconnect once more for bounded canonical iPhone origin capture; then apply and verify the narrowly observed matching correction. Do not declare the physical phone repaired.",
+  "nativeInstallationsUnchanged": true,
+  "fullPrivacyStopUnchanged": true,
+  "developmentDropletPreserved": 612072013,
+  "hostedGithubCiUsed": false
+}

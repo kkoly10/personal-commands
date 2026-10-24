@@ -1,0 +1,111 @@
+{
+  "at": "2026-10-24T04:21:09.017Z",
+  "scope": "SCOPE-041",
+  "status": "OBSERVED_IPHONE_ORIGIN_AND_CACHED_LIFECYCLE_FIXED_DEPLOYED_PHYSICAL_RETEST_PENDING",
+  "baseline": "c2c715dcd8925ac6f34c1bd774e07089647c7aab",
+  "candidateSource": "6f4820d1bd0baf5710256598670302f5f418f9c2",
+  "liveRelaySource": "6f4820d1bd0baf5710256598670302f5f418f9c2",
+  "physicalOwnerAttempt": [
+    {
+      "event": "upgrade_rejected",
+      "at": "2026-10-24T04:03:26.366Z",
+      "originKind": "https",
+      "originHost": "asdk_app_6ad027bc797481919be6c462bdc937bf.web-sandbox.oaiusercontent.com",
+      "client": "ios",
+      "reason": "origin"
+    },
+    {
+      "event": "upgrade_rejected",
+      "at": "2026-10-24T04:03:30.790Z",
+      "originKind": "https",
+      "originHost": "asdk_app_6ad027bc797481919be6c462bdc937bf.web-sandbox.oaiusercontent.com",
+      "client": "ios",
+      "reason": "origin"
+    }
+  ],
+  "physicalReconnectPassed": false,
+  "originRulesChanged": true,
+  "actualMacReconnectClicked": true,
+  "macTestViewerDetached": true,
+  "localTests": {
+    "windows": {
+      "node": "24.15.0",
+      "total": 137,
+      "passed": 126,
+      "failed": 0,
+      "skipped": 11
+    },
+    "mac": {
+      "node": "26.7.0",
+      "total": 152,
+      "passed": 143,
+      "failed": 0,
+      "skipped": 9,
+      "nativeProcessSession": "822619ea-992b-4e73-8404-5ff54f95c38a"
+    },
+    "linux": {
+      "node": "24.15.0",
+      "user": "pc-browser",
+      "total": 137,
+      "passed": 126,
+      "failed": 0,
+      "skipped": 11
+    },
+    "liveRelay": {
+      "user": "pc-relay",
+      "total": 12,
+      "passed": 12,
+      "failed": 0
+    }
+  },
+  "initialWindowsMediaTestFailure": {
+    "code": "BROWSER_OBSERVATION_STALE",
+    "repair": "Poll only fresh Saved observation after document navigation; never replay the submission.",
+    "failedRunRetained": true
+  },
+  "candidateResource": {
+    "uri": "ui://personal-commands/browser/v4.html",
+    "sha256": "72f609a6810589eafa108a0004754d4496a551486653b775d70f6e04138a6f71",
+    "origin": "https://personal-commands-connection.vercel.app",
+    "deployment": "dpl_2ocJd2cvfDBFnewinpLha2Rm3HzM",
+    "uniqueUrl": "https://personal-commands-connection-3zwkcm65y-komlan-kouhikos-projects.vercel.app",
+    "stagedBytesVerified": true,
+    "promoted": true,
+    "viewerAttachedByThisCheck": false
+  },
+  "independentlyVerifiedUiRegressions": [
+    "mobile pagehide does not swallow explicit reconnect",
+    "missing hidden connection metadata gives an error",
+    "ChatGPT canonical metadata wrapper preserves exact session",
+    "wrong-session reply cannot poison the remembered browser",
+    "welcome without a decoded frame is not Connected",
+    "old decode cannot block a new generation",
+    "stalled bitmap decode falls back",
+    "socket error survives close"
+  ],
+  "requiredNext": "Physical owner opens the fresh v4 chat and verifies picture, takeover/input, handback, background/resume and expiry. Monitor this exact client without another Mac viewer.",
+  "nativeInstallationsUnchanged": true,
+  "fullPrivacyStopUnchanged": true,
+  "developmentDropletPreserved": 612072013,
+  "hostedGithubCiUsed": false,
+  "originFix": "Accept only the observed asdk_app_<32 lowercase hex> sandbox-label family, preserving HTTPS, exact suffix, single label and single-use session tickets. An exact observed app-origin config hotfix was applied first.",
+  "latestOwnerReport": "Still disconnected after config-only hotfix; no new relay attempt reached the server. A fresh v4 panel was prepared and requested.",
+  "newRedRegressions": [
+    "observed physical iPhone app origin rejected",
+    "valid viewer ticket on that origin rejected",
+    "opening an already-open owner profile fails busy"
+  ],
+  "negativeControls": [
+    "wrong scheme/port/path/host/subdomain/app ID remain rejected",
+    "single-use ticket replay still rejected",
+    "wrong profile, non-ready or ambiguous profile never attached",
+    "uncertain opening preserves pending receipt and never falls back"
+  ],
+  "syntheticOriginFrame": {
+    "firstFrameMs": 311,
+    "width": 1280,
+    "height": 800
+  },
+  "syntheticOriginIsPhysicalProof": false,
+  "actualChatEvidence": "docs/evidence/2026-10-24/iphone-reconnect/actual-chat-v4.json"
+}

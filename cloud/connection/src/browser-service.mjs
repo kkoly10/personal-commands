@@ -39,9 +39,21 @@ export function createBrowserService(store,{ownerToken,cloudDeviceId=process.env
  const workspace=async a=>{
   const {sessionId,...open}=a;
   const device=await resolve(a);if(!await mediaReady(device))throw fail('BROWSER_VIEWER_NOT_READY');
-  const session=sessionId?{sessionId}:await call('browser.session.open',open);
+  let session=sessionId?{sessionId}:null,reattachedExisting=false;
+  if(!session)try{session=await call('browser.session.open',open);}catch(error){
+   // A definite busy response has no new opening effect. Only this same
+   // authenticated owner's exact, ready profile on this executor may attach.
+   // Pending/unknown openings and recovery remain explicit separate paths.
+   if(error.code!=='BROWSER_PROFILE_BUSY'||!device.capabilities.includes('browser.profiles'))throw error;
+   const listed=await call('browser.profiles',{execution:a.execution,deviceId:device.id});
+   const matches=Array.isArray(listed.profiles)?listed.profiles.filter(p=>p.profileId===a.profileId):[];
+   if(matches.length!==1||matches[0].state!=='ready'||!id.test(matches[0].sessionId??''))throw error;
+   session=matches[0];reattachedExisting=true;
+  }
   if(!id.test(session.sessionId??''))throw fail('BROWSER_SESSION_NOT_READY');
-  return viewer({execution:a.execution,...(a.deviceId?{deviceId:a.deviceId}:{}),sessionId:session.sessionId});
+  const result=await viewer({execution:a.execution,...(a.deviceId?{deviceId:a.deviceId}:{}),sessionId:session.sessionId});
+  if(reattachedExisting)result.structuredContent={...result.structuredContent,reattachedExisting:true};
+  return result;
  };
  const recover=async a=>{const recovered=await call('browser.session.recover',a),result=await viewer({execution:a.execution,...(a.deviceId?{deviceId:a.deviceId}:{}),sessionId:a.sessionId});result.structuredContent={...result.structuredContent,recovery:{needsNavigation:recovered.recovery?.needsNavigation===true,previousEffectsReplayed:false,sameDevice:true}};return result;};
  return {executors,call,viewer,workspace,recover};

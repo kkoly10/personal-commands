@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-24T04:53:27.137596+00:00",
+  "reconciledMain": "714b92a75d5c4c31e1ecce4290375d4d850a7ffc",
+  "previousIntegration": "a911405fe6b28c432ef2a10bcf05ae87ac0d9055",
+  "macCloud": {
+    "total": 189,
+    "passed": 180,
+    "failed": 0,
+    "skipped": 9
+  },
+  "agentSourceUnchanged": true,
+  "phoneOriginalEvidencePreserved": 4,
+  "freshCloudMedia": "NOT_RUN_CAPACITY_REFUSED_NO_NEW_SESSION",
+  "localAccountMedia": [
+    "windows",
+    "mac"
+  ],
+  "ownedMediaSessionsClosed": true
+}
