@@ -5366,5 +5366,17 @@
     "workspaceUrl": "https://personal-commands-connection.vercel.app/app/?app=1",
     "customerProvisioningQualified": false,
     "finalEvidence": "docs/evidence/2026-10-24/workspace-live/final-checkpoint.json"
+  },
+  "windowsDevelopmentPublication20261024": {
+    "scope": "SCOPE-040",
+    "status": "ARTIFACT_PUBLISHED_WEB_ROLLOUT_PENDING_NATIVE_GATES_OPEN",
+    "report": "docs/WINDOWS-DEVELOPMENT-PUBLICATION-2026-10-24.md",
+    "installerSource": "d2c4966916ef4f823c66f70ef1d63a01f8deaa98",
+    "sourceBranch": "feat/windows-companion-installer-20261023",
+    "publisherAuthenticated": false,
+    "windows10Qualified": false,
+    "nativeInstallPerformed": false,
+    "stableBootstrapChanged": false,
+    "releaseUrl": "https://github.com/kkoly10/personal-commands/releases/tag/windows-dev-d2c4966916ef"
   }
 }

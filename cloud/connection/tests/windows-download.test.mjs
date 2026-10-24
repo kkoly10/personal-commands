@@ -1,0 +1,22 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {createHash} from 'node:crypto';import vm from 'node:vm';
+import {installerDownload} from '../public/setup/windows-release.mjs';
+const manifest=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release.json',import.meta.url),'utf8'));
+const expected='0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c'; // Independently frozen Windows build/readback, before web publication.
+test('published executable matches the frozen real Windows artifact, manifest and public page',async()=>{
+ const release=installerDownload(manifest),bytes=await fs.readFile(new URL('../public'+release.url,import.meta.url));
+ assert.equal(bytes.length,manifest.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);assert.equal(manifest.sha256,expected);
+ assert.equal(bytes.subarray(0,2).toString(),'MZ');assert.equal(bytes.subarray(bytes.readUInt32LE(0x3c),bytes.readUInt32LE(0x3c)+4).toString(),'PE\0\0');
+ const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="'+release.url+'"'));assert(page.includes(expected));assert.match(page,/unsigned development installer/);assert.match(page,/physical Windows 10/i);assert.match(page,/connection\.pcdevice/);
+});
+test('manifest cannot select a different origin, traversal, mismatched source, missing type or falsely signed release',()=>{
+ for(const patch of [{file:'https://other.invalid/x.exe'},{file:'../x.exe'},{sourceCommit:'a'.repeat(40)},{bytes:'24489029'},{bytes:0},{bytes:101*1024*1024},{sha256:'bad'},{publisherAuthenticated:true},{windows10Qualified:true},{channel:'stable'},{architecture:'arm64'},{schemaVersion:2}])assert.throws(()=>installerDownload({...manifest,...patch}));
+ for(const key of ['schemaVersion','channel','file','sourceCommit','sha256','bytes','architecture','publisherAuthenticated','windows10Qualified']){const value={...manifest};delete value[key];assert.throws(()=>installerDownload(value),key);}
+});
+test('setup uses the declared immutable installer; it neither downloads the old bootstrap nor consumes an invitation',async()=>{
+ const html=await fs.readFile(new URL('../public/setup.html',import.meta.url),'utf8'),source=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^import .*;\r?\n/gm,'');
+ const invite={url:'https://owned.invalid',invitation:'synthetic-invitation-'.repeat(3),platform:'win32',protocolVersion:1,expiresAt:Date.now()+60000};let now=Date.now(),late=false;const elements=new Map(),downloads=[],requests=[];
+ for(const id of ['#download','#connection-file','#status','#steps','#title','#intro'])elements.set(id,{disabled:false,hidden:false,listeners:{},addEventListener(name,fn){this.listeners[name]=fn;}});
+ const context={installerDownload,URL,Blob,TextEncoder,TextDecoder,Uint8Array,atob,Date:{now:()=>now},setTimeout(){},addEventListener(){},location:{hash:'#'+Buffer.from(JSON.stringify(invite)).toString('base64url'),origin:invite.url,pathname:'/setup.html'},history:{replaceState(){}},document:{querySelector:id=>elements.get(id),createElement:()=>({click(){downloads.push({url:this.href,file:this.download});}})},fetch:async(url,options)=>{requests.push({url,options});if(late)now=invite.expiresAt;return {ok:true,json:async()=>manifest};}};
+ vm.runInNewContext(source,context);await elements.get('#download').listeners.click();assert.deepEqual(downloads,[{url:'/setup/'+manifest.file,file:manifest.file}]);assert.deepEqual(JSON.parse(JSON.stringify(requests)),[{url:'/setup/windows-development-release.json',options:{cache:'no-store'}}]);
+ downloads.length=0;late=true;await elements.get('#download').listeners.click();assert.equal(downloads.length,0);assert.match(elements.get('#status').textContent,/expired/);assert.equal(elements.get('#download').disabled,true);
+});
