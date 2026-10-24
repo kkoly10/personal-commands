@@ -5335,7 +5335,7 @@
   },
   "supabaseWorkspace20261023": {
     "scope": "SCOPE-042",
-    "status": "DEDICATED_DATABASE_READY_EMAIL_DELIVERY_AND_ACCOUNT_ACCEPTANCE_PENDING",
+    "status": "ACCOUNT_LINKED_LOCAL_DEVICE_VERIFIED_HOSTED_ROLLOUT_PENDING",
     "report": "docs/SUPABASE-WORKSPACE-2026-10-23.md",
     "authProject": "bubpvvudboubngfyofhd",
     "organization": "Crecy",
@@ -5346,10 +5346,13 @@
     "domainOrderStatus": "FAILED_PAYMENT_FAILED",
     "domainRegistered": false,
     "senderDomainRemoved": false,
-    "emailDeliveryVerified": false,
-    "accountDeviceAcceptanceVerified": false,
+    "emailDeliveryVerified": true,
+    "accountDeviceAcceptanceVerified": true,
     "productionAuthRollout": false,
     "originalScopeId": "SCOPE-040",
-    "reconciliationReport": "docs/WORKSPACE-LIVE-INTEGRATION-2026-10-24.md"
+    "reconciliationReport": "docs/WORKSPACE-LIVE-INTEGRATION-2026-10-24.md",
+    "accountAcceptanceProfile": "Actual same-browser PKCE, selected owner binding, logged-in web UI Windows/Mac Unicode file writes with independent native readback; production account login pending",
+    "customSmtpConfigured": false,
+    "ownerDevelopmentEmailDelivery": "BUILT_IN_SUPABASE_DELIVERY_ACTUALLY_VERIFIED"
   }
 }

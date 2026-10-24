@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {handleWebApp} from '../src/web-app.mjs';
 import {WebHubStore} from '../src/web-hub-store.mjs';
 import {WorkspaceAuth} from '../src/workspace-auth.mjs';
+import {serveBrowserEntry} from '../src/browser-entry.mjs';
 
 const root = fileURLToPath(new URL('../public', import.meta.url));
 const publicUrl = process.env.PC_PUBLIC_URL ?? 'https://personal-commands-connection.vercel.app';
@@ -29,6 +30,7 @@ const server=http.createServer(async(req,res)=>{
   res.once('finish',()=>process.stdout.write(JSON.stringify({method:req.method,path:pathname,status:res.statusCode,elapsedMs:Date.now()-started})+'\n'));
   try{
     if(req.headers.host!==new URL(origin).host){res.writeHead(403);res.end();return;}
+    if(await serveBrowserEntry(req,res,{relayUrl:process.env.PC_BROWSER_RELAY_URL}))return;
     if(pathname.startsWith('/app/api/'))return await handleWebApp(req,res,{store,ownerToken,publicUrl:target.origin,origin,auth,development:true});
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}
     if(pathname==='/app'){res.writeHead(308,{location:'/app/'});res.end();return;}

@@ -6,7 +6,7 @@ import {boundMcpHandler} from '../src/bound-mcp.mjs';
 import {handleWebApp} from '../src/web-app.mjs';
 import {WebHubStore} from '../src/web-hub-store.mjs';
 import {browserMcpHandler} from '../src/browser-mcp.mjs';
-import fs from 'node:fs/promises';
+import {serveBrowserEntry} from '../src/browser-entry.mjs';
 import {WorkspaceAuth} from '../src/workspace-auth.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
 let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth;
@@ -27,10 +27,7 @@ export default async function handler(req,res){
   // Keep public liveness cheap; it must not imply that persistence or devices
   // are reachable. Readiness uses the existing owner credential below.
   if(pathname==='/health')return send(200,{service:'Personal Commands Connection',protocolVersion:1,liveness:'alive',readiness:'not_checked'});
-  if((pathname==='/browser/'||pathname==='/browser')&&req.method==='GET'){
-   let connect="'self'";try{const u=new URL(process.env.PC_BROWSER_RELAY_URL);if(u.protocol==='wss:')connect+=' '+u.origin;}catch{}
-   res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer','content-security-policy':`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src ${connect}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`});res.end(await fs.readFile(new URL('../public/browser/web.html',import.meta.url)));return;
-  }
+  if(await serveBrowserEntry(req,res,{relayUrl:process.env.PC_BROWSER_RELAY_URL}))return;
   if(pathname.startsWith('/app/api/')&&process.env.PC_WEB_UPSTREAM_URL){
    if(!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
    webHubStore??=new WebHubStore({url:process.env.PC_WEB_UPSTREAM_URL,ownerToken:process.env.PC_OWNER_TOKEN});
