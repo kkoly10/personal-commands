@@ -1,0 +1,78 @@
+{
+  "runId": "cloud-agent-first-20261024-a",
+  "revision": "d9aac9b9e7953b6224d5c752dad6212ace6c1446",
+  "reviewed": true,
+  "items": [
+    {
+      "id": "c98165d9-1217-4359-8da4-6c23c6401ac5",
+      "title": "Verified from connected Windows · café",
+      "priority": "high",
+      "status": "ready",
+      "version": 2
+    }
+  ],
+  "releases": [
+    {
+      "id": "dc12a57d-c740-484e-8c06-bfe3ea2894c7",
+      "item_count": 1,
+      "created_at": 1792866327099
+    }
+  ],
+  "counts": {
+    "human_verification": 1,
+    "item_created": 1,
+    "item_updated": 1,
+    "login": 1,
+    "release_created": 1
+  },
+  "operations": [
+    {
+      "key": "e5edee5b-a09c-4ab2-8da8-36ba3cbb0f4d",
+      "status": 200
+    },
+    {
+      "key": "974e7468-d640-4042-8f27-8eb8339b1e74",
+      "status": 200
+    },
+    {
+      "key": "53b7e739-805f-43f2-9e50-2d735237a222",
+      "status": 200
+    },
+    {
+      "key": "b3de2ee7-e79f-4a45-8de6-cd5970ebb45b",
+      "status": 200
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "kind": "login",
+      "item_id": null,
+      "at": 1792866014566
+    },
+    {
+      "id": 2,
+      "kind": "item_created",
+      "item_id": "c98165d9-1217-4359-8da4-6c23c6401ac5",
+      "at": 1792866024023
+    },
+    {
+      "id": 3,
+      "kind": "item_updated",
+      "item_id": "c98165d9-1217-4359-8da4-6c23c6401ac5",
+      "at": 1792866026563
+    },
+    {
+      "id": 4,
+      "kind": "human_verification",
+      "item_id": null,
+      "at": 1792866099599
+    },
+    {
+      "id": 5,
+      "kind": "release_created",
+      "item_id": "dc12a57d-c740-484e-8c06-bfe3ea2894c7",
+      "at": 1792866327099
+    }
+  ]
+}

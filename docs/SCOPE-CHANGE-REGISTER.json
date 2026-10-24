@@ -837,9 +837,13 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "IMPLEMENTED_FIXTURE_LIVE_ACCEPTANCE_RUNNING_PHYSICAL_PHONE_OPEN",
+      "status": "REPRESENTATIVE_TASK_PASSED_WITH_RECOVERY_EMULATED_HOST_PRODUCT_ACCEPTANCE_OPEN",
       "acceptance": "Run the owned app through connected tools and the actual chat; demonstrate autonomous login/actions, a legitimate human step and same-session continuation, uncertain-effect reconciliation, persistence, independent evidence and cleanup. Desktop and phone outcomes stay separate.",
-      "report": "docs/AGENT-FIRST-ACCEPTANCE-2026-10-24.md"
+      "report": "docs/AGENT-FIRST-ACCEPTANCE-2026-10-24.md",
+      "evidence": "docs/evidence/2026-10-24/agent-first/acceptance.json",
+      "frozenCandidate": "b266ed952a4781fa866f3acc2ab9705138306724",
+      "physicalPhoneQualified": false,
+      "actualChatHostForThisTaskQualified": false
     }
   ]
 }

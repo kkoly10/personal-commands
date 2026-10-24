@@ -1,0 +1,78 @@
+{
+  "source": "b266ed952a4781fa866f3acc2ab9705138306724",
+  "frames": 233,
+  "closedSockets": 1,
+  "sentInputs": [
+    {
+      "at": 1792866927182,
+      "direction": "sent",
+      "type": "request",
+      "id": 2,
+      "action": "input",
+      "eventKind": "text",
+      "sequence": 1
+    },
+    {
+      "at": 1792866927590,
+      "direction": "sent",
+      "type": "request",
+      "id": 3,
+      "action": "input",
+      "eventKind": "key",
+      "sequence": 2
+    }
+  ],
+  "responses": [
+    {
+      "at": 1792866871451,
+      "direction": "received",
+      "type": "response",
+      "id": 1,
+      "controller": "agent",
+      "leaseEpoch": 1
+    },
+    {
+      "at": 1792866872566,
+      "direction": "received",
+      "type": "response",
+      "id": 2,
+      "controller": "human",
+      "leaseEpoch": 2
+    },
+    {
+      "at": 1792866925543,
+      "direction": "received",
+      "type": "response",
+      "id": 1,
+      "controller": "human",
+      "leaseEpoch": 5
+    },
+    {
+      "at": 1792866927252,
+      "direction": "received",
+      "type": "response",
+      "id": 2,
+      "delivered": true
+    },
+    {
+      "at": 1792866927794,
+      "direction": "received",
+      "type": "response",
+      "id": 3,
+      "delivered": true
+    },
+    {
+      "at": 1792866970258,
+      "direction": "received",
+      "type": "response",
+      "id": 4,
+      "controller": "agent",
+      "leaseEpoch": 6
+    }
+  ],
+  "rawFile": {
+    "file": "output/playwright/agent-first-phone-frozen/wire.json",
+    "bytes": 70810,
+    "sha256": "896101c5b832dd26ec0ffaf74598250228acde34beb4283a416120139dee57f8"
+  }
+}

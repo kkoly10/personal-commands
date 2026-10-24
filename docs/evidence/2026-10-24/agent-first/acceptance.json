@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-24T18:42:29.293Z",
+  "scope": "SCOPE-043",
+  "taskOutcome": "PASS_WITH_RECOVERY_FOR_REPRESENTATIVE_WINDOWS_TASK_AND_EMULATED_OPERATOR",
+  "overallProductAcceptance": "OPEN",
+  "branch": "qa/agent-first-acceptance-20261024",
+  "base": "66c38634587314f36c93ee0d08cdc9ed5d7b328e",
+  "applicationSource": "d9aac9b9e7953b6224d5c752dad6212ace6c1446",
+  "frozenCandidate": "b266ed952a4781fa866f3acc2ab9705138306724",
+  "githubHostedCiUsed": false,
+  "actors": {
+    "agent": "Primary Codex agent using connected Personal Commands tools",
+    "operator": "Automated WebKit touch operator in a standard SDK AppBridge test host",
+    "physicalHumanInteractions": 0,
+    "physicalPhone": false,
+    "actualChatGptHostForThisFullTask": false,
+    "realProviderAuthentication": false,
+    "userExplicitlySelectedEmulation": true,
+    "challengeFieldPrefocusedByAgent": true
+  },
+  "tests": {
+    "windows": {
+      "source": "b266ed952a4781fa866f3acc2ab9705138306724",
+      "node": "24.15.0",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "receipt": "ef9ba04a-a91e-4fd3-be5f-688c55b01904",
+      "log": "tests-windows.tap"
+    },
+    "mac": {
+      "source": "b266ed952a4781fa866f3acc2ab9705138306724",
+      "node": "26.7.0",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "receipt": "54a6729b-7023-4618-b630-5adf153b5791",
+      "log": "tests-mac.tap"
+    },
+    "linux": {
+      "source": "d9aac9b9e7953b6224d5c752dad6212ace6c1446",
+      "node": "24.15.0",
+      "user": "pc-browser",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "log": "tests-linux.tap",
+      "sameExecutableFileHashesAsFrozenCandidate": true
+    },
+    "scope": "Fixture checks, not the complete original native/connection/commercial suites"
+  },
+  "builds": {
+    "windows": {
+      "built": true,
+      "output": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\output\\release-board-frozen-build",
+      "files": {
+        "server.mjs": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+        "index.html": "a6bc3b1169f2087b8f79a0e71738aa2eb4be53689498f36a0597a55e7c3b40b1",
+        "package.json": "7da4a1b74ef0356e4a6c974629702bf943c08841ba978a2503ad280eaa4dab7d"
+      }
+    },
+    "mac": {
+      "built": true,
+      "output": "/Users/komlankouhikocrecyolympe/Documents/PC-Agent-First-Repo-20261024/output/release-board-frozen-build",
+      "files": {
+        "server.mjs": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+        "index.html": "a6bc3b1169f2087b8f79a0e71738aa2eb4be53689498f36a0597a55e7c3b40b1",
+        "package.json": "7da4a1b74ef0356e4a6c974629702bf943c08841ba978a2503ad280eaa4dab7d"
+      }
+    }
+  },
+  "windows": {
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "primarySessionId": "f5adfd60-1590-4914-a3f7-de776e90d294",
+    "primaryPid": 17340,
+    "primaryResult": "windows-state.json",
+    "existingReleaseId": "190f1c4f-00ea-4618-a395-3e88edcca9da",
+    "frozenRepeatSessionId": "279bb95f-9fea-4a71-b94b-d98d76a6e24a",
+    "frozenRepeatPid": 11788,
+    "handbackSameSessionAndPid": true,
+    "agentControlAfterHandback": "agent",
+    "existingCompletedReleaseRecognizedAfterRestart": true,
+    "duplicateNativeFinalOperationReplayed": true,
+    "independentHttpAndSqlite": true,
+    "appRestartRetainedDataAndCookieInSameBrowser": true,
+    "newBrowserSessionCookieExpiredReauthenticatedAutonomously": true
+  },
+  "mac": {
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "sessionId": "1afb4d05-ee69-4301-8ca0-b21d138fa8f6",
+    "pid": 30300,
+    "result": "mac-state.json",
+    "appRestartPassed": true,
+    "sameBrowserAuthenticationRetained": true,
+    "independentHttpAndSqlite": true,
+    "providedFixtureCodeUsedByAgent": true,
+    "operatorHandoffClaimed": false,
+    "csv": {
+      "artifactId": "8db80ce3-12d0-498d-a3a5-bb8ef0ae2443",
+      "sha256": "b248edadb050281dd90d965e9ff1552c013af2d10479ffd78d08d848db08ab36",
+      "bytes": 89,
+      "complete": true
+    }
+  },
+  "hostedPreview": {
+    "url": "https://pc-browser-dev-142-93-12-231.sslip.io/acceptance/release-board/",
+    "source": "d9aac9b9e7953b6224d5c752dad6212ace6c1446",
+    "database": "SQLite on the existing approved development VM",
+    "result": "preview-state.json",
+    "agentOnWindowsDrovePublicHttpsApp": true,
+    "emulatedOperatorThenSameAgentContinuation": true,
+    "independentPublicHttpAndSshReadOnlySqlite": true,
+    "releaseId": "dc12a57d-c740-484e-8c06-bfe3ea2894c7",
+    "computePlanUnchanged": true,
+    "additionalPaidResources": false,
+    "previewRetainedForInspection": true,
+    "developmentOnly": true
+  },
+  "phone": {
+    "source": "b266ed952a4781fa866f3acc2ab9705138306724",
+    "result": "phone-frozen.json",
+    "network": "phone-network.json",
+    "mode": "full",
+    "webkit": "26.6",
+    "playwright": "1.64.0-alpha-1790635538000",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "touch": true,
+    "realNativeBrowser": true,
+    "realInternetRelay": true,
+    "realChatHost": false,
+    "physicalPhone": false,
+    "viewerActuallyClosedAndReopened": true,
+    "nativeHumanLeaseRetainedAfterDisconnect": true,
+    "agentInputDeniedDuringOperator": true,
+    "oneTextAndOneEnterDelivered": true,
+    "oneHostAcceptedContinuation": true,
+    "zeroPageErrors": true,
+    "framesObserved": 233,
+    "addressAndPrimaryControlsInsideHostInsets": true,
+    "preliminaryRecoveryNotRetriedBlindly": true
+  },
+  "negativeChecks": {
+    "blankTitleReproducedThenRepaired": true,
+    "splitUtf8ReproducedThenRepaired": true,
+    "staleObservationRejected": "BROWSER_OBSERVATION_STALE",
+    "crossDeviceObservationRejected": "BROWSER_OBSERVATION_STALE",
+    "postCommitLostResponseProducedOneEffect": true,
+    "durableOperationReplayAndConflict": true,
+    "oversizedToolPayloadRejectedBeforeExecutionAndRewrittenInBoundedChunks": true
+  },
+  "findings": [
+    {
+      "id": "AF-01",
+      "classification": "INTEGRATION_GAP",
+      "status": "OPEN",
+      "title": "Source text may be transformed by output redaction without an explicit transformation flag",
+      "qualification": "source-fidelity.json",
+      "workaroundVerified": "Fetch exact committed source through native Git and compare build hashes",
+      "secretFilterChanged": false
+    },
+    {
+      "id": "AF-02",
+      "classification": "OBSERVED_TRANSIENT_UNRESOLVED_CAUSE",
+      "status": "OPEN_FOR_RELIABILITY_TRACKING",
+      "title": "One preliminary WebKit run timed out on a follow-up key after text delivery",
+      "safeRecovery": "Observed exact field, sent Enter without retyping; clean working-tree and frozen repeats passed",
+      "causeProven": false
+    },
+    {
+      "id": "AF-03",
+      "classification": "GUARANTEE_LIMITATION",
+      "status": "OPEN",
+      "title": "Physical ChatGPT iPhone and real external-provider handoff were not qualified",
+      "emulationWasExplicitlyRequested": true
+    },
+    {
+      "id": "AF-04",
+      "classification": "DEVELOPMENT_CAPACITY_LIMIT",
+      "status": "LIMIT_OBSERVED_OWNER_SESSION_PRESERVED",
+      "title": "A second managed cloud browser was refused at the existing development limit",
+      "code": "BROWSER_SESSION_CAPACITY",
+      "existingOwnerPreserved": {
+        "sameSession": true,
+        "samePid": true,
+        "sameUrl": true,
+        "sameState": true,
+        "sameController": true
+      },
+      "hostedAppFromWindowsWasTested": true
+    },
+    {
+      "id": "AF-05",
+      "classification": "SIGNAL_NOT_CONSISTENTLY_REPRODUCED",
+      "status": "OPEN_FOR_VISUAL_TRACKING",
+      "title": "One screenshot appeared to lose navigation after More keys; repeated geometry kept the address visible",
+      "measuredAddress": {
+        "y": 141,
+        "height": 44
+      },
+      "secondaryControlsReachableByInnerScrolling": true,
+      "speculativeCssChangeMade": false
+    }
+  ],
+  "cleanup": {
+    "originalWindowsFixtureBrowserClosed": true,
+    "macFixtureBrowserClosed": true,
+    "frozenWindowsFixtureBrowserClosed": true,
+    "windowsLocalServersExited": true,
+    "macLocalServerExited": true,
+    "ownedLoopbackOperatorHostsStopped": true,
+    "ownerCloudSessionUnchanged": {
+      "sameSession": true,
+      "samePid": true,
+      "sameUrl": true,
+      "sameState": true,
+      "sameController": true
+    },
+    "nativeRuntimeUpdated": false,
+    "productionConnectionChanged": false,
+    "githubMainChanged": false,
+    "developmentVmPreserved": true,
+    "ownedDataAndSourcePreserved": true,
+    "independentOsProcessReadback": {
+      "win": [
+        {
+          "pid": 17340,
+          "exists": false,
+          "code": "ESRCH"
+        },
+        {
+          "pid": 11788,
+          "exists": false,
+          "code": "ESRCH"
+        },
+        {
+          "pid": 20336,
+          "exists": false,
+          "code": "ESRCH"
+        },
+        {
+          "pid": 4744,
+          "exists": false,
+          "code": "ESRCH"
+        },
+        {
+          "pid": 4816,
+          "exists": false,
+          "code": "ESRCH"
+        }
+      ],
+      "mac": [
+        {
+          "pid": 30300,
+          "exists": false,
+          "code": "ESRCH"
+        },
+        {
+          "pid": 30228,
+          "exists": false,
+          "code": "ESRCH"
+        },
+        {
+          "pid": 30569,
+          "exists": false,
+          "code": "ESRCH"
+        },
+        {
+          "pid": 30159,
+          "exists": false,
+          "code": "ESRCH"
+        }
+      ]
+    }
+  },
+  "health": {
+    "windows": {
+      "mode": "full",
+      "killSwitchActive": false,
+      "ownerEmergencyStopActive": false,
+      "runtimeProvenance": {
+        "state": "verified",
+        "createdAt": "2026-10-24T00:55:58.725Z",
+        "composition": "source-overlay-with-preserved-native",
+        "sourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+        "integrityBasis": "local_install_record",
+        "nativeVerified": true,
+        "sourceVerified": true,
+        "nativeFileCount": 23,
+        "sourceFileCount": 255,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      }
+    },
+    "mac": {
+      "mode": "full",
+      "killSwitchActive": false,
+      "ownerEmergencyStopActive": false,
+      "runtimeProvenance": {
+        "state": "unrecorded",
+        "nativeVerified": false,
+        "sourceVerified": false,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      }
+    }
+  },
+  "limits": [
+    "One representative task and comparison cases are not 100 independent tasks or a reliability percentage",
+    "The host continuation callback is emulated; current primary agent resumed by observing the same session",
+    "The owned challenge is not provider MFA or a CAPTCHA",
+    "Existing FS-0..FS-9/G2, native signing, general customer onboarding, multi-session capacity and commercial soak gates are not closed by this exercise"
+  ]
+}

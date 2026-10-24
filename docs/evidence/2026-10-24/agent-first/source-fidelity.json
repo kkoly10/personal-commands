@@ -1,0 +1,11 @@
+{
+  "exitCode": 1,
+  "qualification": "model-visible-source-fidelity",
+  "sourceContentPreserved": false,
+  "sourceSha256": "7f8031f4c10bace79f76bf50ea39520f8f895379ef01255dabf5e2c3ec23d3d8",
+  "returnedTextSha256": "ded01ca8359ac42e5a1bac3fba12c104bfe978d10d1fcd048d44fd3b944adc5c",
+  "transformationExplicitlyDeclared": false,
+  "knownSyntheticSourceOnly": true,
+  "secretFilterDisabled": false,
+  "receipt": "b16b745d-b775-4ac1-88bb-63c07e6e11e4"
+}
