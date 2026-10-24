@@ -2,147 +2,153 @@ TAP version 13
 # Subtest: browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch
 ok 1 - browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch
   ---
-  duration_ms: 3636.65105
+  duration_ms: 3244.633747
   type: 'test'
   ...
 # Subtest: failed actual browser startup does not announce ready or leave the runtime mutex held
 ok 2 - failed actual browser startup does not announce ready or leave the runtime mutex held
   ---
-  duration_ms: 1891.350336
+  duration_ms: 1726.357404
   type: 'test'
   ...
 # Subtest: developer diagnostics explain a broken preview without returning request credentials or bodies
 ok 3 - developer diagnostics explain a broken preview without returning request credentials or bodies
   ---
-  duration_ms: 1912.486098
+  duration_ms: 1645.438523
   type: 'test'
   ...
 # Subtest: human text refuses a missing or read-only target, then reaches an explicitly focused editable field
 ok 4 - human text refuses a missing or read-only target, then reaches an explicitly focused editable field
   ---
-  duration_ms: 2186.882727
+  duration_ms: 2183.88533
   type: 'test'
   ...
 # Subtest: agent completes a popup authentication fixture, returns to its opener, and preserves exact page identity
 ok 5 - agent completes a popup authentication fixture, returns to its opener, and preserves exact page identity
   ---
-  duration_ms: 2296.883536
+  duration_ms: 2481.120645
   type: 'test'
   ...
 # Subtest: the native tool catalog exposes explicit page selection with a durable operation ID
 ok 6 - the native tool catalog exposes explicit page selection with a durable operation ID
   ---
-  duration_ms: 1.834261
+  duration_ms: 1.855732
   type: 'test'
   ...
 # Subtest: hard manager crash preserves the exact browser, unknown effects and human ownership
 ok 7 - hard manager crash preserves the exact browser, unknown effects and human ownership
   ---
-  duration_ms: 3313.973733
+  duration_ms: 3245.187199
   type: 'test'
   ...
 # Subtest: a substituted browser record cannot close or adopt an unrelated owned test browser
 ok 8 - a substituted browser record cannot close or adopt an unrelated owned test browser
   ---
-  duration_ms: 2649.830247
+  duration_ms: 2858.529439
   type: 'test'
   ...
 # Subtest: managed tools use authenticated runtime, per-effect privacy fences and real human routes
 ok 9 - managed tools use authenticated runtime, per-effect privacy fences and real human routes
   ---
-  duration_ms: 2302.393851
+  duration_ms: 2393.592024
   type: 'test'
   ...
 # Subtest: snapshot exposes only typed secure-input metadata without changing its native input
 ok 10 - snapshot exposes only typed secure-input metadata without changing its native input
   ---
-  duration_ms: 4.170471
+  duration_ms: 5.174645
   type: 'test'
   ...
 # Subtest: generic secret fields remain masked for every type, including boolean flags
 ok 11 - generic secret fields remain masked for every type, including boolean flags
   ---
-  duration_ms: 0.493433
+  duration_ms: 0.647708
   type: 'test'
   ...
 # Subtest: snapshot projection is tool-specific and never turns malformed or forged metadata into a safe flag
 ok 12 - snapshot projection is tool-specific and never turns malformed or forged metadata into a safe flag
   ---
-  duration_ms: 0.560547
+  duration_ms: 0.864792
   type: 'test'
   ...
 # Subtest: runtime projects native control metadata after the provider and keeps secret values masked
 ok 13 - runtime projects native control metadata after the provider and keeps secret values masked
   ---
-  duration_ms: 146.612614
+  duration_ms: 153.181835
   type: 'test'
   ...
 # Subtest: source references survive output redaction byte for byte with a returned-content digest
 ok 14 - source references survive output redaction byte for byte with a returned-content digest
   ---
-  duration_ms: 13.630545
+  duration_ms: 18.475797
   type: 'test'
   ...
 # Subtest: the original full-stack fixture source crosses every output boundary without corruption
 ok 15 - the original full-stack fixture source crosses every output boundary without corruption
   ---
-  duration_ms: 121.094078
+  duration_ms: 108.816197
   type: 'test'
   ...
 # Subtest: a source extension never exempts literal credentials, comments, headers or recognized formats
 ok 16 - a source extension never exempts literal credentials, comments, headers or recognized formats
   ---
-  duration_ms: 3.132241
+  duration_ms: 3.312416
   type: 'test'
   ...
 # Subtest: partial, malformed and non-JavaScript source falls back to explicit redaction
 ok 17 - partial, malformed and non-JavaScript source falls back to explicit redaction
   ---
-  duration_ms: 1.199771
+  duration_ms: 2.032242
   type: 'test'
   ...
 # Subtest: batch reads bind each returned text independently; input is never mutated
 ok 18 - batch reads bind each returned text independently; input is never mutated
   ---
-  duration_ms: 0.928045
+  duration_ms: 1.336072
   type: 'test'
   ...
 # Subtest: only source text receives syntax handling; typed secret fields and process output stay masked
 ok 19 - only source text receives syntax handling; typed secret fields and process output stay masked
   ---
-  duration_ms: 0.909904
+  duration_ms: 0.878972
   type: 'test'
   ...
 # Subtest: repeated transport filtering preserves source, returned hashes and prior redaction declarations
 ok 20 - repeated transport filtering preserves source, returned hashes and prior redaction declarations
   ---
-  duration_ms: 2.636452
+  duration_ms: 3.173694
   type: 'test'
   ...
 # Subtest: source aliases, computed keys, concatenated literals and nonempty fallbacks remain masked
 ok 21 - source aliases, computed keys, concatenated literals and nonempty fallbacks remain masked
   ---
-  duration_ms: 2.254062
+  duration_ms: 2.144549
   type: 'test'
   ...
 # Subtest: real runtime -> device worker -> MCP text presentation retains the exact synthetic source and digest
 ok 22 - real runtime -> device worker -> MCP text presentation retains the exact synthetic source and digest
   ---
-  duration_ms: 152.077112
+  duration_ms: 152.953027
   type: 'test'
   ...
 # Subtest: batch text-integrity metadata fits the declared output budget without losing continuation
 ok 23 - batch text-integrity metadata fits the declared output budget without losing continuation
   ---
-  duration_ms: 86.959322
+  duration_ms: 77.157815
   type: 'test'
   ...
-1..23
-# tests 23
+# Subtest: malformed cyclic provider output stays bounded without breaking the transport boundary
+ok 24 - malformed cyclic provider output stays bounded without breaking the transport boundary
+  ---
+  duration_ms: 1.28442
+  type: 'test'
+  ...
+1..24
+# tests 24
 # suites 0
-# pass 23
+# pass 24
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 23722.158834
+# duration_ms 23389.529799

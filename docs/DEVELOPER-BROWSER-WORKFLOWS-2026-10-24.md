@@ -64,7 +64,7 @@ task, not inferred from a longer tool list.
 - Complete JavaScript reads recognize a narrow set of nonliteral credential
   references using pinned Acorn 8.19.0. Recognized credential patterns and literal
   credential values remain filtered. Other languages, partial files and complex
-  expressions retain conservative filtering. Every text read has a returned-text
+  expressions retain conservative filtering. Each filesystem text read has a returned-text
   SHA-256, encoding and explicit transformation metadata. This survives runtime,
   device worker and MCP presentation; original-file hashes keep their own meaning.
   The complete Release Board server that failed SCOPE-043 now survives repeated
@@ -75,6 +75,10 @@ task, not inferred from a longer tool list.
 source may legitimately be transformed; `outputTransformed: true` means it must
 not be pasted elsewhere as an exact executable copy. A returned-text hash alone
 does not equal a raw-file hash after decoding or line-ending normalization.
+Check transformation flags on containing responses too: arbitrary composite task
+results still use conservative filtering. For source work, directly re-read the
+file through `filesystem.read`/`read_multiple`, or use Git for an exact transfer;
+composite-task source fidelity is not certified by the direct-read regression.
 
 ## Adversarial findings and closure requirements
 
@@ -89,7 +93,7 @@ does not equal a raw-file hash after decoding or line-ending normalization.
 | DW-07 CODE_DEFECT: integrity metadata overflows a large batch | Read 50 small files under a 64 KiB output budget | Reserve per-file metadata before pagination; verify final returned size and continuation |
 | DW-08 CODE_DEFECT: text ACK with no selected field | Actual Internet-relay phone emulation starts with no focused field; delivered text changes no input | Native editable-target check, including closed-shadow focus; explicit error and retained unsent draft |
 | DW-09 CODE_DEFECT: closed-shadow field appears obscured | Actual Chromium semantic click sees the host instead of its inner input | Walk the composed hit path; positive closed-shadow test plus real overlay negative control |
-| DW-10 implementation-review regression: cyclic provider result breaks transformation reporting | A circular synthetic provider object reaches the new metadata comparison | Track transformations during bounded traversal; never JSON-stringify the original cyclic value; final re-verification pending |
+| DW-10 implementation-review regression: cyclic provider result breaks transformation reporting | A circular synthetic provider object reaches the new metadata comparison | Track transformations during bounded traversal; never JSON-stringify the original cyclic value; frozen cross-platform regressions pass |
 
 The preliminary AF-02 WebKit stall remains an unexplained historical event. The
 newly reproduced DW-02/DW-03 defects do not establish its cause. No physical
@@ -114,23 +118,23 @@ flows must still be qualified against their actual targets.
 
 ## Verification and rollout
 
-Prior frozen application candidate: `41b7925554dc93a076c3bb6634b972a1153ba96f`.
-The bounded cyclic-output follow-up is undergoing final re-verification; the
-source-bound prior baseline below is retained until those new receipts replace it.
+Final frozen application candidate: `53abdaf375cb9c7beaf6d74a73931bc64f782bd2`.
+The UI bytes are unchanged from the real-relay operator run at `41b7925`; the
+additional bounded-output repair is included in the final native baselines.
 [Acceptance](evidence/2026-10-24/developer-workflows/acceptance.json) and the raw
 reporters bind these results to a clean checkout and matching source hashes:
 
 | Local baseline | Passed | Failed | Explicit skips |
 | --- | ---: | ---: | ---: |
-| Windows native/browser/output, Node 24.15 | 61 | 0 | 3 |
-| Mac native/browser/output, Node 26.7 | 64 | 0 | 0 |
+| Windows native/browser/output, Node 24.15 | 62 | 0 | 3 |
+| Mac native/browser/output, Node 26.7 | 65 | 0 | 0 |
 | Windows complete connection suite, Node 24.15 | 255 | 0 | 14 |
 | Mac complete connection suite, Node 26.7 | 276 | 0 | 12 |
-| Linux focused actual browser/output/recovery, Node 24.15 | 23 | 0 | 0 |
+| Linux focused actual browser/output/recovery, Node 24.15 | 24 | 0 | 0 |
 
-The Mac's Node 26 run is a compatibility baseline; the connection package declares
-Node 24.x, exercised on Windows and the Linux browser worker candidate. No GitHub
-CI established these results. Linux used a temporary source copy and an
+The Mac's Node 26 run is a compatibility baseline; Windows tests the connection
+package's declared Node 24.x. The Linux browser candidate also ran on Node 24.15.
+No GitHub CI established these results. Linux used a temporary source copy and an
 unprivileged process on the existing VM; that copy was removed afterward.
 
 The final real-Internet-relay run used v10 candidate UI, the **existing installed

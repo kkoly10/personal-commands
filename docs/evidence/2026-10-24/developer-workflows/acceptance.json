@@ -2,14 +2,13 @@
   "schemaVersion": 1,
   "scope": "SCOPE-044",
   "status": "SOURCE_QUALIFIED_PREVIEW_VERIFIED_NATIVE_ROLLOUT_OPEN",
-  "frozenCandidate": "41b7925554dc93a076c3bb6634b972a1153ba96f",
+  "frozenCandidate": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
   "base": "6f4ced8b9d4150cacb8ec8e4d08310f3f1bca1e1",
   "branch": "fix/developer-browser-workflows-20261024",
   "githubHostedCiUsed": false,
-  "sourceArchiveSha256": "476d28a402334317e8a490dd37d139163dac3e43572b6494d65bf71f442aa3f7",
+  "sourceArchiveSha256": "051000c313e70f0a3db1198ca506db6836d6cb397b59d6956d44c04f75aac67b",
   "sourceQualification": {
     "sourceOutputFidelity": true,
-    "allKnownRuntimeWorkerMcpBoundaries": true,
     "originalFullstackFixtureSourcePreserved": true,
     "credentialNegativeControls": true,
     "outputBudgetAndPaging": true,
@@ -17,7 +16,10 @@
     "developerDiagnostics": true,
     "typingTransactions": true,
     "editableTargetAndClosedShadow": true,
-    "outerOverlayStillRejected": true
+    "outerOverlayStillRejected": true,
+    "malformedOutputBounded": true,
+    "cleanWindowsMacCheckoutsAndMatchingHashes": true,
+    "directFilesystemRuntimeWorkerMcpBoundaries": true
   },
   "operator": {
     "uiSource": "41b7925554dc93a076c3bb6634b972a1153ba96f",
@@ -43,7 +45,8 @@
     "itemUpdatedCount": 1,
     "releaseCount": 1,
     "failedMissingFocusRunRetained": "phone-missing-focus.json",
-    "actualChatGptAutomaticAgentContinuationQualified": false
+    "actualChatGptAutomaticAgentContinuationQualified": false,
+    "uiBytesUnchangedInFinalCandidate": true
   },
   "rollout": {
     "nativeAgentsInstalled": false,
@@ -67,6 +70,102 @@
   "limitations": [
     "Controlled native rollout required before the new native tools/repairs are available to live conversations.",
     "Physical ChatGPT iOS and real provider authentication remain unqualified by this task.",
-    "Cross-origin iframe control, human popup tab selection, durable unified task progress, phone viewport sizing and commercial load/capacity gates remain open."
-  ]
+    "Cross-origin iframe control, human popup tab selection, durable unified task progress, phone viewport sizing and commercial load/capacity gates remain open.",
+    "Composite task-result source payloads require direct filesystem re-read or Git; check parent transformation flags and do not reuse nested prefilter hashes as final-text digests."
+  ],
+  "previousCandidate": "41b7925554dc93a076c3bb6634b972a1153ba96f",
+  "baselines": [
+    {
+      "name": "win32-agent",
+      "at": "2026-10-24T20:43:53.983Z",
+      "group": "agent",
+      "platform": "win32",
+      "node": "v24.15.0",
+      "sourceCommit": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
+      "workingTreeDirty": false,
+      "files": 19,
+      "tests": 65,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 3,
+      "exitCode": 0,
+      "errorCode": null,
+      "githubHostedCiUsed": false,
+      "installedAgentChanged": false
+    },
+    {
+      "name": "win32-cloud",
+      "at": "2026-10-24T20:44:15.071Z",
+      "group": "cloud",
+      "platform": "win32",
+      "node": "v24.15.0",
+      "sourceCommit": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
+      "workingTreeDirty": false,
+      "files": 29,
+      "tests": 269,
+      "passed": 255,
+      "failed": 0,
+      "skipped": 14,
+      "exitCode": 0,
+      "errorCode": null,
+      "githubHostedCiUsed": false,
+      "installedAgentChanged": false
+    },
+    {
+      "name": "darwin-agent",
+      "at": "2026-10-24T20:44:18.491Z",
+      "group": "agent",
+      "platform": "darwin",
+      "node": "v26.7.0",
+      "sourceCommit": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
+      "workingTreeDirty": false,
+      "files": 19,
+      "tests": 65,
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "errorCode": null,
+      "githubHostedCiUsed": false,
+      "installedAgentChanged": false
+    },
+    {
+      "name": "darwin-cloud",
+      "at": "2026-10-24T20:44:35.735Z",
+      "group": "cloud",
+      "platform": "darwin",
+      "node": "v26.7.0",
+      "sourceCommit": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
+      "workingTreeDirty": false,
+      "files": 29,
+      "tests": 288,
+      "passed": 276,
+      "failed": 0,
+      "skipped": 12,
+      "exitCode": 0,
+      "errorCode": null,
+      "githubHostedCiUsed": false,
+      "installedAgentChanged": false
+    },
+    {
+      "name": "linux-agent",
+      "sourceCommit": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
+      "platform": "linux",
+      "node": "v24.15.0",
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "installedAgentChanged": false,
+      "existingOwnerWorkerRestarted": false,
+      "githubHostedCiUsed": false
+    }
+  ],
+  "cleanup": {
+    "ownedListenerCount": 0,
+    "stoppedHostPid": 17812,
+    "ownedProcessesRemaining": 0,
+    "linuxTemporarySourcesRemoved": true
+  }
 }

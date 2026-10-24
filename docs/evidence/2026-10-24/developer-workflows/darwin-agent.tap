@@ -2,393 +2,399 @@ TAP version 13
 # Subtest: browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch
 ok 1 - browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch
   ---
-  duration_ms: 1889.6025
+  duration_ms: 2698.049792
   type: 'test'
   ...
 # Subtest: failed actual browser startup does not announce ready or leave the runtime mutex held
 ok 2 - failed actual browser startup does not announce ready or leave the runtime mutex held
   ---
-  duration_ms: 827.390208
+  duration_ms: 843.769583
   type: 'test'
   ...
 # Subtest: actual HTML form navigation verifies final outcome without resubmitting: natural
 ok 3 - actual HTML form navigation verifies final outcome without resubmitting: natural
   ---
-  duration_ms: 832.086208
+  duration_ms: 844.018042
   type: 'test'
   ...
 # Subtest: actual HTML form navigation verifies final outcome without resubmitting: one-context-loss
 ok 4 - actual HTML form navigation verifies final outcome without resubmitting: one-context-loss
   ---
-  duration_ms: 816.769625
+  duration_ms: 815.386334
   type: 'test'
   ...
 # Subtest: actual HTML form navigation verifies final outcome without resubmitting: permanent-context-loss
 ok 5 - actual HTML form navigation verifies final outcome without resubmitting: permanent-context-loss
   ---
-  duration_ms: 3071.909458
+  duration_ms: 3057.717375
   type: 'test'
   ...
 # Subtest: actual HTML form navigation verifies final outcome without resubmitting: wrong-final-text
 ok 6 - actual HTML form navigation verifies final outcome without resubmitting: wrong-final-text
   ---
-  duration_ms: 3057.825041
+  duration_ms: 3048.027083
   type: 'test'
   ...
 # Subtest: actual HTML form navigation verifies final outcome without resubmitting: sensitive-destination
 ok 7 - actual HTML form navigation verifies final outcome without resubmitting: sensitive-destination
   ---
-  duration_ms: 754.001959
+  duration_ms: 747.938709
   type: 'test'
   ...
 # Subtest: viewer disconnect during queued takeover fences the old transition and retains human ownership
 ok 8 - viewer disconnect during queued takeover fences the old transition and retains human ownership
   ---
-  duration_ms: 3.283833
+  duration_ms: 1.826375
   type: 'test'
   ...
 # Subtest: CAP-07 a long Unicode line is resumed at the actual delivered character
 ok 9 - CAP-07 a long Unicode line is resumed at the actual delivered character
   ---
-  duration_ms: 10.508416
+  duration_ms: 10.626083
   type: 'test'
   ...
 # Subtest: CAP-07 stale file continuation fails against an independent source hash
 ok 10 - CAP-07 stale file continuation fails against an independent source hash
   ---
-  duration_ms: 2.001875
+  duration_ms: 1.945708
   type: 'test'
   ...
 # Subtest: CAP-07 listing exposes all pages and rejects a changed snapshot
 ok 11 - CAP-07 listing exposes all pages and rejects a changed snapshot
   ---
-  duration_ms: 6.194416
+  duration_ms: 6.296792
   type: 'test'
   ...
 # Subtest: CAP-12 read_multiple obeys an aggregate JSON byte budget and discloses remaining files
 ok 12 - CAP-12 read_multiple obeys an aggregate JSON byte budget and discloses remaining files
   ---
-  duration_ms: 1.723916
+  duration_ms: 1.795875
   type: 'test'
   ...
 # Subtest: generated device catalog preserves every actual native MCP entry point and schema
 ok 13 - generated device catalog preserves every actual native MCP entry point and schema
   ---
-  duration_ms: 88.833208
+  duration_ms: 95.945042
   type: 'test'
   ...
 # Subtest: catalog generation refuses duplicate runtime and extra entry points
 ok 14 - catalog generation refuses duplicate runtime and extra entry points
   ---
-  duration_ms: 0.300916
+  duration_ms: 0.302417
   type: 'test'
   ...
 # Subtest: a real managed process does not prevent independent cloud health from completing
 ok 15 - a real managed process does not prevent independent cloud health from completing
   ---
-  duration_ms: 469.805375
+  duration_ms: 448.15875
   type: 'test'
   ...
 # Subtest: dispatch concurrency is bounded and every completion is uploaded once
 ok 16 - dispatch concurrency is bounded and every completion is uploaded once
   ---
-  duration_ms: 86.207542
+  duration_ms: 82.788459
   type: 'test'
   ...
 # Subtest: a stop arriving during a poll prevents new runtime execution
 ok 17 - a stop arriving during a poll prevents new runtime execution
   ---
-  duration_ms: 4.805125
+  duration_ms: 4.641
   type: 'test'
   ...
 # Subtest: a lost result ACK is retained as uncertain, never repeats an effect, and does not starve another command
 ok 18 - a lost result ACK is retained as uncertain, never repeats an effect, and does not starve another command
   ---
-  duration_ms: 12.593958
+  duration_ms: 12.998042
   type: 'test'
   ...
 # Subtest: CDP notifications are delivered and disconnect fences pending work
 ok 19 - CDP notifications are delivered and disconnect fences pending work
   ---
-  duration_ms: 1.170667
+  duration_ms: 1.17225
   type: 'test'
   ...
 # Subtest: headed browser effects retain foreground protection; isolated headless actions use exact session locks
 ok 20 - headed browser effects retain foreground protection; isolated headless actions use exact session locks
   ---
-  duration_ms: 0.490416
+  duration_ms: 0.488667
   type: 'test'
   ...
 # Subtest: two exact windows, takeover during press, durable receipts and second-writer exclusion
 ok 21 - two exact windows, takeover during press, durable receipts and second-writer exclusion
   ---
-  duration_ms: 1602.245917
+  duration_ms: 1630.588583
   type: 'test'
   ...
 # Subtest: developer diagnostics explain a broken preview without returning request credentials or bodies
 ok 22 - developer diagnostics explain a broken preview without returning request credentials or bodies
   ---
-  duration_ms: 810.397125
+  duration_ms: 858.504
   type: 'test'
   ...
 # Subtest: browser upload and download preserve actual bytes, path scope and owner binding
 ok 23 - browser upload and download preserve actual bytes, path scope and owner binding
   ---
-  duration_ms: 772.326084
+  duration_ms: 909.42975
   type: 'test'
   ...
 # Subtest: large artifact chunks have an independent full-file hash and detect modification between chunks
 ok 24 - large artifact chunks have an independent full-file hash and detect modification between chunks
   ---
-  duration_ms: 73.983125
+  duration_ms: 66.756334
   type: 'test'
   ...
 # Subtest: real registry credentials gate HTTP viewer frames, controls, input and revocation
 ok 25 - real registry credentials gate HTTP viewer frames, controls, input and revocation
   ---
-  duration_ms: 934.247834
+  duration_ms: 959.717792
   type: 'test'
   ...
 # Subtest: human text refuses a missing or read-only target, then reaches an explicitly focused editable field
 ok 26 - human text refuses a missing or read-only target, then reaches an explicitly focused editable field
   ---
-  duration_ms: 831.451834
+  duration_ms: 866.990625
   type: 'test'
   ...
 # Subtest: agent completes a popup authentication fixture, returns to its opener, and preserves exact page identity
 ok 27 - agent completes a popup authentication fixture, returns to its opener, and preserves exact page identity
   ---
-  duration_ms: 1020.205375
+  duration_ms: 1036.824458
   type: 'test'
   ...
 # Subtest: the native tool catalog exposes explicit page selection with a durable operation ID
 ok 28 - the native tool catalog exposes explicit page selection with a durable operation ID
   ---
-  duration_ms: 0.608
+  duration_ms: 0.655833
   type: 'test'
   ...
 # Subtest: hard manager crash preserves the exact browser, unknown effects and human ownership
 ok 29 - hard manager crash preserves the exact browser, unknown effects and human ownership
   ---
-  duration_ms: 1481.585875
+  duration_ms: 1498.024375
   type: 'test'
   ...
 # Subtest: a substituted browser record cannot close or adopt an unrelated owned test browser
 ok 30 - a substituted browser record cannot close or adopt an unrelated owned test browser
   ---
-  duration_ms: 1524.853791
+  duration_ms: 1533.318791
   type: 'test'
   ...
 # Subtest: managed tools use authenticated runtime, per-effect privacy fences and real human routes
 ok 31 - managed tools use authenticated runtime, per-effect privacy fences and real human routes
   ---
-  duration_ms: 1184.741291
+  duration_ms: 1180.001958
   type: 'test'
   ...
 # Subtest: visible owned Chromium submits trusted input exactly once: fresh
 ok 32 - visible owned Chromium submits trusted input exactly once: fresh
   ---
-  duration_ms: 1192.384541
+  duration_ms: 1200.289375
   type: 'test'
   ...
 # Subtest: visible owned Chromium submits trusted input exactly once: recovered
 ok 33 - visible owned Chromium submits trusted input exactly once: recovered
   ---
-  duration_ms: 1286.019416
+  duration_ms: 1441.682417
   type: 'test'
   ...
 # Subtest: visible owned Chromium submits trusted input exactly once: human-handback
 ok 34 - visible owned Chromium submits trusted input exactly once: human-handback
   ---
-  duration_ms: 1257.095
+  duration_ms: 1223.29575
   type: 'test'
   ...
 # Subtest: visible owned Chromium submits trusted input exactly once: wrong-final-text
 ok 35 - visible owned Chromium submits trusted input exactly once: wrong-final-text
   ---
-  duration_ms: 3495.427375
+  duration_ms: 3486.705333
   type: 'test'
   ...
 # Subtest: real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
 ok 36 - real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
   ---
-  duration_ms: 1049.453125
+  duration_ms: 1024.560166
   type: 'test'
   ...
 # Subtest: snapshot exposes only typed secure-input metadata without changing its native input
 ok 37 - snapshot exposes only typed secure-input metadata without changing its native input
   ---
-  duration_ms: 2.370584
+  duration_ms: 2.332875
   type: 'test'
   ...
 # Subtest: generic secret fields remain masked for every type, including boolean flags
 ok 38 - generic secret fields remain masked for every type, including boolean flags
   ---
-  duration_ms: 0.112958
+  duration_ms: 0.115083
   type: 'test'
   ...
 # Subtest: snapshot projection is tool-specific and never turns malformed or forged metadata into a safe flag
 ok 39 - snapshot projection is tool-specific and never turns malformed or forged metadata into a safe flag
   ---
-  duration_ms: 0.119667
+  duration_ms: 0.122083
   type: 'test'
   ...
 # Subtest: runtime projects native control metadata after the provider and keeps secret values masked
 ok 40 - runtime projects native control metadata after the provider and keeps secret values masked
   ---
-  duration_ms: 32.943958
+  duration_ms: 34.617084
   type: 'test'
   ...
 # Subtest: Git refuses a generated credential in an innocent filename before staging
 ok 41 - Git refuses a generated credential in an innocent filename before staging
   ---
-  duration_ms: 157.876291
+  duration_ms: 142.597375
   type: 'test'
   ...
 # Subtest: Mail rejects a credential attachment before creating a composer
 ok 42 - Mail rejects a credential attachment before creating a composer
   ---
-  duration_ms: 1.22875
+  duration_ms: 1.034792
   type: 'test'
   ...
 # Subtest: Git commit scans staged bytes rather than a sanitized working copy, including from a subdirectory
 ok 43 - Git commit scans staged bytes rather than a sanitized working copy, including from a subdirectory
   ---
-  duration_ms: 172.07525
+  duration_ms: 174.067375
   type: 'test'
   ...
 # Subtest: credential cleanup by deleting an already tracked file is permitted
 ok 44 - credential cleanup by deleting an already tracked file is permitted
   ---
-  duration_ms: 335.576333
+  duration_ms: 334.629833
   type: 'test'
   ...
 # Subtest: archive inspection finds renamed credentials, nested ZIPs, gzip and credential member names
 ok 45 - archive inspection finds renamed credentials, nested ZIPs, gzip and credential member names
   ---
-  duration_ms: 2.997542
+  duration_ms: 2.973375
   type: 'test'
   ...
 # Subtest: bounded archive inspection refuses corrupt, unsupported, encrypted and oversized material without leaking bytes
 ok 46 - bounded archive inspection refuses corrupt, unsupported, encrypted and oversized material without leaking bytes
   ---
-  duration_ms: 0.353459
+  duration_ms: 0.344042
   type: 'test'
   ...
 # Subtest: renamed private keys, JSON credentials, recovery codes and UTF-16 credentials are detected; references remain usable
 ok 47 - renamed private keys, JSON credentials, recovery codes and UTF-16 credentials are detected; references remain usable
   ---
-  duration_ms: 0.502208
+  duration_ms: 0.492917
   type: 'test'
   ...
 # Subtest: Mail content/archive guard is before composer creation, while a safe attachment still works
 ok 48 - Mail content/archive guard is before composer creation, while a safe attachment still works
   ---
-  duration_ms: 4.573917
+  duration_ms: 3.517334
   type: 'test'
   ...
 # Subtest: file scanner does not follow links or block on FIFOs
 ok 49 - file scanner does not follow links or block on FIFOs
   ---
-  duration_ms: 6.405875
+  duration_ms: 6.994625
   type: 'test'
   ...
 # Subtest: database URL credentials are refused while password placeholders and publishable JWTs remain usable
 ok 50 - database URL credentials are refused while password placeholders and publishable JWTs remain usable
   ---
-  duration_ms: 0.509708
+  duration_ms: 0.673125
   type: 'test'
   ...
 # Subtest: model output redacts database passwords, quoted credential assignments and recovery-code fields
 ok 51 - model output redacts database passwords, quoted credential assignments and recovery-code fields
   ---
-  duration_ms: 0.122208
+  duration_ms: 0.123208
   type: 'test'
   ...
 # Subtest: output redaction covers credential header formats and hyphenated structured field names
 ok 52 - output redaction covers credential header formats and hyphenated structured field names
   ---
-  duration_ms: 0.094375
+  duration_ms: 0.0955
   type: 'test'
   ...
 # Subtest: content guard permits source credential generators and references while still rejecting inline credentials
 ok 53 - content guard permits source credential generators and references while still rejecting inline credentials
   ---
-  duration_ms: 0.159208
+  duration_ms: 0.157041
   type: 'test'
   ...
 # Subtest: Markdown generator examples are allowed without allowing quoted or env-style credential literals
 ok 54 - Markdown generator examples are allowed without allowing quoted or env-style credential literals
   ---
-  duration_ms: 0.104542
+  duration_ms: 0.1055
   type: 'test'
   ...
 # Subtest: source references survive output redaction byte for byte with a returned-content digest
 ok 55 - source references survive output redaction byte for byte with a returned-content digest
   ---
-  duration_ms: 4.580625
+  duration_ms: 4.576
   type: 'test'
   ...
 # Subtest: the original full-stack fixture source crosses every output boundary without corruption
 ok 56 - the original full-stack fixture source crosses every output boundary without corruption
   ---
-  duration_ms: 17.662916
+  duration_ms: 19.999875
   type: 'test'
   ...
 # Subtest: a source extension never exempts literal credentials, comments, headers or recognized formats
 ok 57 - a source extension never exempts literal credentials, comments, headers or recognized formats
   ---
-  duration_ms: 0.79825
+  duration_ms: 0.801541
   type: 'test'
   ...
 # Subtest: partial, malformed and non-JavaScript source falls back to explicit redaction
 ok 58 - partial, malformed and non-JavaScript source falls back to explicit redaction
   ---
-  duration_ms: 0.33075
+  duration_ms: 0.377458
   type: 'test'
   ...
 # Subtest: batch reads bind each returned text independently; input is never mutated
 ok 59 - batch reads bind each returned text independently; input is never mutated
   ---
-  duration_ms: 0.253042
+  duration_ms: 0.260833
   type: 'test'
   ...
 # Subtest: only source text receives syntax handling; typed secret fields and process output stay masked
 ok 60 - only source text receives syntax handling; typed secret fields and process output stay masked
   ---
-  duration_ms: 0.163875
+  duration_ms: 0.143
   type: 'test'
   ...
 # Subtest: repeated transport filtering preserves source, returned hashes and prior redaction declarations
 ok 61 - repeated transport filtering preserves source, returned hashes and prior redaction declarations
   ---
-  duration_ms: 0.587208
+  duration_ms: 0.58125
   type: 'test'
   ...
 # Subtest: source aliases, computed keys, concatenated literals and nonempty fallbacks remain masked
 ok 62 - source aliases, computed keys, concatenated literals and nonempty fallbacks remain masked
   ---
-  duration_ms: 0.375625
+  duration_ms: 0.3655
   type: 'test'
   ...
 # Subtest: real runtime -> device worker -> MCP text presentation retains the exact synthetic source and digest
 ok 63 - real runtime -> device worker -> MCP text presentation retains the exact synthetic source and digest
   ---
-  duration_ms: 27.972166
+  duration_ms: 28.658416
   type: 'test'
   ...
 # Subtest: batch text-integrity metadata fits the declared output budget without losing continuation
 ok 64 - batch text-integrity metadata fits the declared output budget without losing continuation
   ---
-  duration_ms: 21.087542
+  duration_ms: 22.8165
   type: 'test'
   ...
-1..64
-# tests 64
+# Subtest: malformed cyclic provider output stays bounded without breaking the transport boundary
+ok 65 - malformed cyclic provider output stays bounded without breaking the transport boundary
+  ---
+  duration_ms: 0.391791
+  type: 'test'
+  ...
+1..65
+# tests 65
 # suites 0
-# pass 64
+# pass 65
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 33405.478833
+# duration_ms 34598.57225

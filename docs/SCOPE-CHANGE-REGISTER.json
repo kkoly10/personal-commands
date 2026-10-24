@@ -862,9 +862,11 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "CANDIDATE_LOCAL_VERIFICATION_IN_PROGRESS",
+      "status": "SOURCE_QUALIFIED_PREVIEW_VERIFIED_NATIVE_ROLLOUT_OPEN",
       "acceptance": "Research primary TinyFish docs; adversarial tests before and after fixes; local Windows/Mac Chromium and output pipeline checks; preserve owner profiles and distinguish source from installed releases.",
-      "report": "docs/DEVELOPER-BROWSER-WORKFLOWS-2026-10-24.md"
+      "report": "docs/DEVELOPER-BROWSER-WORKFLOWS-2026-10-24.md",
+      "frozenCandidate": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
+      "evidence": "docs/evidence/2026-10-24/developer-workflows/acceptance.json"
     }
   ]
 }
