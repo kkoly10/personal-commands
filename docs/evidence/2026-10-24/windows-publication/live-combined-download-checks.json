@@ -1,0 +1,72 @@
+{
+  "at": "2026-10-24T07:03:45.589912+00:00",
+  "origin": "https://personal-commands-connection.vercel.app",
+  "runtimeSource": "c9e164fa339dd7e5650e2a7db344cc0a99a59071",
+  "checks": [
+    {
+      "route": "/download/windows/",
+      "status": 200,
+      "bytes": 3307,
+      "sha256": "a64e2a2b9478a60573aee8c5e4cc6cf6547d202c30d2c52029df24f148c473a7",
+      "contentType": "text/html; charset=utf-8",
+      "contentDisposition": "inline; filename=\"windows\""
+    },
+    {
+      "route": "/setup.html",
+      "status": 200,
+      "bytes": 6919,
+      "sha256": "3b45b5b062517f6230b05beffe4b8541317198197d7efb7c9ea7b7336ed2f559",
+      "contentType": "text/html; charset=utf-8",
+      "contentDisposition": "inline; filename=\"setup.html\""
+    },
+    {
+      "route": "/setup/windows-development-release.json",
+      "status": 200,
+      "bytes": 555,
+      "sha256": "a7181289ad166cc31951cfb3e9a4593616186894d03556c1580c6e7762280a04",
+      "contentType": "application/json; charset=utf-8",
+      "contentDisposition": "inline; filename=\"windows-development-release.json\""
+    },
+    {
+      "route": "/setup/PersonalCommands-Setup-d2c4966916ef-x64.exe",
+      "status": 200,
+      "bytes": 24489029,
+      "sha256": "0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c",
+      "contentType": "application/octet-stream",
+      "contentDisposition": "attachment"
+    },
+    {
+      "route": "/setup/windows-release.json",
+      "status": 200,
+      "bytes": 242,
+      "sha256": "9a304722135273cacb259ac104925f27b750f184efa5b2d4a1908c5959c07140",
+      "contentType": "application/json; charset=utf-8",
+      "contentDisposition": "inline; filename=\"windows-release.json\""
+    },
+    {
+      "route": "/browser/browser.js",
+      "status": 200,
+      "bytes": 704992,
+      "sha256": "33390b2e4201835ba7071968b1859c183f90eb0e2c7adddd31640d0be4bcc59e",
+      "contentType": "application/javascript; charset=utf-8",
+      "contentDisposition": "inline; filename=\"browser.js\""
+    },
+    {
+      "route": "/browser/browser.css",
+      "status": 200,
+      "bytes": 3699,
+      "sha256": "c15882c30835fb566381a64a4af291be36c4dcc9012b22de5ea4b2cd97345e13",
+      "contentType": "text/css; charset=utf-8",
+      "contentDisposition": "inline; filename=\"browser.css\""
+    },
+    {
+      "route": "/app/index.html",
+      "status": 200,
+      "bytes": 5248,
+      "sha256": "0434080b22b677e157a987d53190a22e197af8465fb4d95704895eeb911f4257",
+      "contentType": "text/html; charset=utf-8",
+      "contentDisposition": "inline; filename=\"index.html\""
+    }
+  ],
+  "legacyBootstrapPreserved": true
+}

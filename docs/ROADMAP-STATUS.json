@@ -5385,6 +5385,22 @@
     "publishedInstallerSha256": "0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c",
     "concurrentBrowserRepair": "795ac658fe30c803dd09a1a1f8a2b82f71664e06",
     "verifiedRuntime": "c9e164fa339dd7e5650e2a7db344cc0a99a59071",
-    "deployment": "dpl_AR7vEaTfGzchD2196e9g2n5AtLmF"
+    "deployment": "dpl_AR7vEaTfGzchD2196e9g2n5AtLmF",
+    "finalEvidence": "docs/evidence/2026-10-24/windows-publication/final-checkpoint.json",
+    "verifiedSource": "187dcec1d47307d1370f59cb00e03276681da397",
+    "webChecks": {
+      "mac": {
+        "total": 240,
+        "passed": 231,
+        "failed": 0,
+        "skipped": 9
+      },
+      "windows": {
+        "total": 221,
+        "passed": 209,
+        "failed": 0,
+        "skipped": 12
+      }
+    }
   }
 }

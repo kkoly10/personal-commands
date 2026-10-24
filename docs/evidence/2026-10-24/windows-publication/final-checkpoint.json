@@ -1,0 +1,134 @@
+{
+  "at": "2026-10-24T07:07:37.222571+00:00",
+  "source": "187dcec1d47307d1370f59cb00e03276681da397",
+  "runtimeEquivalentTo": "c9e164fa339dd7e5650e2a7db344cc0a99a59071",
+  "branch": "fix/windows-development-download-20261024",
+  "downloadUrl": "https://personal-commands-connection.vercel.app/download/windows/",
+  "deployment": "dpl_AR7vEaTfGzchD2196e9g2n5AtLmF",
+  "artifact": {
+    "source": "d2c4966916ef4f823c66f70ef1d63a01f8deaa98",
+    "bytes": 24489029,
+    "sha256": "0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c",
+    "signed": false,
+    "windows10NativeQualified": false,
+    "installed": false
+  },
+  "tests": {
+    "mac": {
+      "total": 240,
+      "passed": 231,
+      "failed": 0,
+      "skipped": 9
+    },
+    "windows": {
+      "total": 221,
+      "passed": 209,
+      "failed": 0,
+      "skipped": 12
+    }
+  },
+  "livePublicResourceChecks": 8,
+  "cleanup": {
+    "temporaryRecoverySessionDisconnected": true,
+    "ownedPartialTransferChunksRemoved": true,
+    "nativeInstallOrPermissionsChanged": false
+  },
+  "evidence": {
+    "docs/evidence/2026-10-24/windows-publication/combined-promotion-preflight.json": {
+      "bytes": 978,
+      "sha256": "2178fecc0f37d2d7e88adc4f26395594386b4bf191ba91f17a9839675734a074"
+    },
+    "docs/evidence/2026-10-24/windows-publication/concurrent-browser-merge-first.tap": {
+      "bytes": 10592,
+      "sha256": "8fcbecfe3d6e421b2b2c1bb09c29fec8ebeaa73ad2b2ac1fa8de1c55cc60a004"
+    },
+    "docs/evidence/2026-10-24/windows-publication/download-focused-first.tap": {
+      "bytes": 1876,
+      "sha256": "3a13325e9b2872e0a1e2963431c7ee9174df1d7a7e74673a0693fb0342edda6d"
+    },
+    "docs/evidence/2026-10-24/windows-publication/download-focused-green.tap": {
+      "bytes": 838,
+      "sha256": "5746dbede6237715b361477a7d91427060103a753fefaa21d2977d6fe040b43b"
+    },
+    "docs/evidence/2026-10-24/windows-publication/hosted-profiles-harness-first.json": {
+      "bytes": 417,
+      "sha256": "143b2fa85cc52e33b9e7b0e957b1c003776553783cc918f5f35ca0ef00787c6e"
+    },
+    "docs/evidence/2026-10-24/windows-publication/hosted-profiles-stage-green.json": {
+      "bytes": 870,
+      "sha256": "c37a18ec25baea12000a74e8a7386c9b72b1adacc2afe9bd7e78006ded32e108"
+    },
+    "docs/evidence/2026-10-24/windows-publication/live-combined-download-checks.json": {
+      "bytes": 2617,
+      "sha256": "4117f039c358fc33ba7a59a55d1c416e82c6cdcfd86746dd3acac41278fadf3f"
+    },
+    "docs/evidence/2026-10-24/windows-publication/live-download-checks.json": {
+      "bytes": 1678,
+      "sha256": "f41f5f6e815a35731be7029a0ee01ca6802c04328c731933d62f56fd039f4449"
+    },
+    "docs/evidence/2026-10-24/windows-publication/mac-cloud-final.tap": {
+      "bytes": 28010,
+      "sha256": "766fbcc93bdec6ec74ec530a4b03b07574afa070a706999138e7a92647ba4309"
+    },
+    "docs/evidence/2026-10-24/windows-publication/mac-cloud-publication.tap": {
+      "bytes": 25204,
+      "sha256": "4a400e940331b63e52228e75aa8af16fd8c4f6fd08e120ddb58fbea949b3af85"
+    },
+    "docs/evidence/2026-10-24/windows-publication/mac-cloud-reconciled-final.tap": {
+      "bytes": 28257,
+      "sha256": "e16ed923d518c9782409f469986d8c880cad0dab3f4bf5ad840f3a671ca6b25f"
+    },
+    "docs/evidence/2026-10-24/windows-publication/partial-transfer-cleanup.json": {
+      "bytes": 179,
+      "sha256": "34dc233d417906bb38995f520421414b8b883dd4b9eaf5a832a3df88570bd893"
+    },
+    "docs/evidence/2026-10-24/windows-publication/profile-account-clear-red.tap": {
+      "bytes": 6357,
+      "sha256": "d1bbf71e91cc82897bedd3a27c356a6a8258657a3fb1ac09abfd62ee5e04a9a5"
+    },
+    "docs/evidence/2026-10-24/windows-publication/promote-combined.log": {
+      "bytes": 497,
+      "sha256": "6699dd1c9be641f9152bc4f2164b859408e9a11bf330939714a44a40e0ce7802"
+    },
+    "docs/evidence/2026-10-24/windows-publication/promote.log": {
+      "bytes": 543,
+      "sha256": "81d1bcac5f7956fbce6fa0ba7d09627b8d374b5a44018c15e4ea9170b27eba92"
+    },
+    "docs/evidence/2026-10-24/windows-publication/promotion-history-reconciled.json": {
+      "bytes": 5678,
+      "sha256": "e66cb2f020aa6c5a29cceb8ba5190325c0629a2cbb8b7583703004cf44f36ede"
+    },
+    "docs/evidence/2026-10-24/windows-publication/staged-download-checks.json": {
+      "bytes": 1321,
+      "sha256": "33aba57b3fb21d984bb6d1a79915d4d15a53696c84b430fa541c96652e92bcc5"
+    },
+    "docs/evidence/2026-10-24/windows-publication/windows-cloud-publication.tap": {
+      "bytes": 48902,
+      "sha256": "33d0406d62752b404ea955057209ef8dbe5ce5b5f177c4dfed98fc5c2e46bf8e"
+    },
+    "docs/evidence/2026-10-24/windows-publication/windows-combined-first.tap": {
+      "bytes": 56113,
+      "sha256": "fca844e5c66835e9faf9d09b8c5f6be192f88597b8532da26c13a0f6fe2a5c5d"
+    },
+    "docs/evidence/2026-10-24/windows-publication/windows-combined-green-b060.tap": {
+      "bytes": 55170,
+      "sha256": "b5d788820bf2f3470c0357753eeae7a2ae8da08d63c9393b300dfd0eb46cca05"
+    },
+    "docs/evidence/2026-10-24/windows-publication/windows-first-budget-interrupted.tap": {
+      "bytes": 3290,
+      "sha256": "b831e8440bb4a577a9e6aa36ca8d14c469036b387f5a7046bf67939d9557717d"
+    },
+    "docs/evidence/2026-10-24/windows-publication/windows-payload-preflight.json": {
+      "bytes": 924,
+      "sha256": "e06bbbc2ece26911914389bcfbea1224a48d2176d167f7ad0f092684c3f798a9"
+    },
+    "docs/evidence/2026-10-24/windows-publication/windows-reconciled-final.tap": {
+      "bytes": 24761,
+      "sha256": "d7b34f2cef95f94116ad41cc6df83a0e3b0e36315147c9271151bd122c2bd1da"
+    },
+    "docs/evidence/2026-10-24/windows-publication/windows-staged-download.json": {
+      "bytes": 497,
+      "sha256": "0b06b589af12a2a504fdcddda6204dcb61313927daf5307840619b9da0abd7f5"
+    }
+  }
+}
