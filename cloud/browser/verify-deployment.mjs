@@ -19,7 +19,7 @@ for(const route of ['/mcp','/mcp/hub'])assert((await rpc(route,'tools/list')).to
 const resource=(await rpc('/mcp/browser','resources/read',{uri:'ui://personal-commands/browser/v1.html'})).contents[0];
 assert.equal(resource.mimeType,'text/html;profile=mcp-app');assert.deepEqual(resource._meta.ui.csp.connectDomains,[new URL(config.relayUrl).origin]);
 const expected=await fs.readFile(new URL('../connection/public/browser/app.html',import.meta.url));assert.equal(resource.text,expected.toString());
-const html=await fetch(origin+'/browser/');assert.equal(html.status,200);assert(html.headers.get('content-security-policy').includes(new URL(config.relayUrl).origin));assert((await html.text()).includes('Take control'));
+for(const entry of ['/browser/','/browser']){const html=await fetch(origin+entry);assert.equal(html.status,200,entry);assert(html.headers.get('content-security-policy').includes(new URL(config.relayUrl).origin));assert((await html.text()).includes('Take control'));}
 const unauthenticated=await fetch(origin+'/app/api/browser/executors');assert.equal(unauthenticated.status,401);
 const login=await fetch(origin+'/app/api/session',{method:'POST',headers:{...headers,origin},body:'{}'});assert.equal(login.status,200);const cookie=login.headers.get('set-cookie')?.split(';')[0];assert(cookie);
 const response=await fetch(origin+'/app/api/browser/executors',{headers:{cookie}});assert.equal(response.status,200);const executors=await response.json();assert(executors.executors.some(e=>e.deviceId===config.deviceId&&e.execution==='cloud'&&e.mediaAvailable));
