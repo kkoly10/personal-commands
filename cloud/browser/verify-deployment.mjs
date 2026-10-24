@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {WebSocket} from '../connection/node_modules/ws/wrapper.mjs';
 const root=path.resolve(process.argv[2]??'output/browser-cloud'),origin=new URL(process.argv[3]).origin;
 assert(origin.startsWith('https://'));
-const config=JSON.parse(await fs.readFile(path.join(root,'control-plane.private.json'),'utf8')),bound=JSON.parse(await fs.readFile(path.join(root,'viewer.private.json'),'utf8'));
+const config=JSON.parse(await fs.readFile(path.join(root,'control-plane.private.json'),'utf8')),bound=process.argv[4]?{sessionId:process.argv[4]}:JSON.parse(await fs.readFile(path.join(root,'viewer.private.json'),'utf8'));
 const headers={authorization:'Bearer '+config.owner,'content-type':'application/json',accept:'application/json, text/event-stream'};
 const rpc=async(route,method,params={})=>{
  const response=await fetch(origin+route,{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:AbortSignal.timeout(30000)});assert.equal(response.status,200);
@@ -23,7 +23,7 @@ for(const entry of ['/browser/','/browser']){const html=await fetch(origin+entry
 const unauthenticated=await fetch(origin+'/app/api/browser/executors');assert.equal(unauthenticated.status,401);
 const login=await fetch(origin+'/app/api/session',{method:'POST',headers:{...headers,origin},body:'{}'});assert.equal(login.status,200);const cookie=login.headers.get('set-cookie')?.split(';')[0];assert(cookie);
 const response=await fetch(origin+'/app/api/browser/executors',{headers:{cookie}});assert.equal(response.status,200);const executors=await response.json();assert(executors.executors.some(e=>e.deviceId===config.deviceId&&e.execution==='cloud'&&e.mediaAvailable));
-const viewer=await rpc('/mcp/browser','tools/call',{name:'browser.workspace',arguments:{execution:'cloud',sessionId:bound.sessionId}}),meta=viewer._meta['pc/browser'];assert.equal(meta.deviceId,config.deviceId);assert(!JSON.stringify(viewer.content).includes(meta.viewerToken));
+const viewer=await rpc('/mcp/browser','tools/call',{name:'browser.workspace',arguments:{execution:'cloud',sessionId:bound.sessionId}}),meta=viewer._meta['pc/browser'];assert.equal(meta.deviceId,config.deviceId);assert.equal(viewer.structuredContent.clientConnection,'not_observed');assert.equal(viewer.structuredContent.clientRendering,'not_observed');assert(!JSON.stringify(viewer.content).includes(meta.viewerToken));
 const start=Date.now();
 const firstFrame=await new Promise((resolve,reject)=>{
  const ws=new WebSocket(meta.url,{origin:'https://web-sandbox.oaiusercontent.com'}),timer=setTimeout(()=>{ws.terminate();reject(Error('Live published viewer did not receive a frame'));},15000);
