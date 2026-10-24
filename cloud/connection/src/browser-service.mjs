@@ -28,7 +28,7 @@ export function createBrowserService(store,{ownerToken,cloudDeviceId=process.env
   const device=await resolve(a);if(!device.capabilities?.includes('browser.viewer.connect'))throw fail('BROWSER_VIEWER_UPDATE_REQUIRED');
   let endpoint;try{endpoint=new URL(relayUrl);}catch{throw fail('BROWSER_RELAY_NOT_CONFIGURED');}
   if(!relaySecret||relaySecret.length<32||endpoint.pathname!=='/browser/v1/media'||endpoint.username||endpoint.password||endpoint.search||endpoint.hash||endpoint.protocol!=='wss:'&&!(allowLoopback&&endpoint.protocol==='ws:'&&endpoint.hostname==='127.0.0.1'))throw fail('BROWSER_RELAY_NOT_CONFIGURED');
-  const state=await call('browser.session.status',a);if(state.state!=='ready')throw fail('BROWSER_SESSION_NOT_READY');
+  const state=await call('browser.session.status',a);if(state.state==='closed')throw fail('BROWSER_SESSION_CLOSED');if(state.state!=='ready')throw fail('BROWSER_SESSION_NOT_READY');
   const claims={v:1,channelId:randomUUID(),deviceId:device.id,sessionId:a.sessionId,principal,expiresAt:Date.now()+600000};
   const agentToken=signRelayTicket(relaySecret,{...claims,role:'agent'}),viewerToken=signRelayTicket(relaySecret,{...claims,role:'viewer'});
   const attached=unwrap(await store.call({deviceId:device.id,tool:'browser.viewer.connect',args:{sessionId:a.sessionId,agentToken},principal}),device.id);
@@ -56,5 +56,6 @@ export function createBrowserService(store,{ownerToken,cloudDeviceId=process.env
   return result;
  };
  const recover=async a=>{const recovered=await call('browser.session.recover',a),result=await viewer({execution:a.execution,...(a.deviceId?{deviceId:a.deviceId}:{}),sessionId:a.sessionId});result.structuredContent={...result.structuredContent,recovery:{needsNavigation:recovered.recovery?.needsNavigation===true,previousEffectsReplayed:false,sameDevice:true}};return result;};
- return {executors,call,viewer,workspace,recover};
+ const profiles=async a=>{const device=await resolve(a);if(!device.capabilities.includes('browser.profiles'))throw fail('BROWSER_PROFILE_LIST_UNAVAILABLE');const value=await call('browser.profiles',a);return {execution:a.execution,deviceId:device.id,profiles:(Array.isArray(value.profiles)?value.profiles:[]).filter(p=>id.test(p.sessionId??'')&&/^[a-zA-Z0-9][\w-]{0,79}$/.test(p.profileId??'')&&['ready','disconnected','recovery_required','opening','recovering'].includes(p.state)).slice(0,64).map(({sessionId,profileId,state})=>({sessionId,profileId,state}))};};
+ return {executors,profiles,call,viewer,workspace,recover};
 }

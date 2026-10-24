@@ -5314,6 +5314,8 @@
     "mobileSignInReport": "docs/BROWSER-MOBILE-SIGNIN-2026-10-24.md",
     "mobileSignInStatus": "DEPLOYED_CHATGPT_SYNTHETIC_SIGNIN_AND_CONTINUATION_VERIFIED_PHYSICAL_IPHONE_V6_OPEN",
     "mobileSignInEvidence": "docs/evidence/2026-10-24/browser-signin/acceptance.json",
+    "stalePanelReport": "docs/BROWSER-STALE-PANEL-2026-10-24.md",
+    "stalePanelStatus": "IMPLEMENTED_REGRESSIONS_PASS_ACTUAL_THREE_DEVICE_AND_HOST_CHECKS_PENDING",
     "physicalIphoneReconnectEvidence": "docs/evidence/2026-10-24/iphone-reconnect/checkpoint.json",
     "chatgptAcceptanceReport": "docs/CHATGPT-BROWSER-ACCEPTANCE-2026-10-24.md",
     "status": "B1_CHATGPT_LOCAL_CLOUD_INTERACTION_VERIFIED_REMAINING_GATES_OPEN",
@@ -5369,7 +5371,7 @@
   },
   "windowsDevelopmentPublication20261024": {
     "scope": "SCOPE-040",
-    "status": "ARTIFACT_PUBLISHED_WEB_ROLLOUT_PENDING_NATIVE_GATES_OPEN",
+    "status": "DEVELOPMENT_DOWNLOAD_LIVE_CONCURRENT_RECONCILIATION_IN_VERIFICATION",
     "report": "docs/WINDOWS-DEVELOPMENT-PUBLICATION-2026-10-24.md",
     "installerSource": "d2c4966916ef4f823c66f70ef1d63a01f8deaa98",
     "sourceBranch": "feat/windows-companion-installer-20261023",
@@ -5377,6 +5379,9 @@
     "windows10Qualified": false,
     "nativeInstallPerformed": false,
     "stableBootstrapChanged": false,
-    "releaseUrl": "https://github.com/kkoly10/personal-commands/releases/tag/windows-dev-d2c4966916ef"
+    "releaseUrl": "https://github.com/kkoly10/personal-commands/releases/tag/windows-dev-d2c4966916ef",
+    "downloadUrl": "https://personal-commands-connection.vercel.app/download/windows/",
+    "publishedInstallerSha256": "0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c",
+    "concurrentBrowserRepair": "3df7b7199a9216fddf73f14da8f34c536a76311d"
   }
 }

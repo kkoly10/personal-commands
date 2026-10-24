@@ -1,0 +1,79 @@
+▶ ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path
+  ✔ open (7.633458ms)
+  ✔ go (2.178917ms)
+  ✔ enter (1.309041ms)
+✔ ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path (11.720584ms)
+✔ bad addresses never dispatch opening; duplicate taps and uncertain retries reuse one operation (1.458542ms)
+✔ reattaching a busy profile keeps the existing address and explains that Go is a separate navigation (1.838667ms)
+✔ a late renewal for Mac cannot steal a newly selected cloud panel or trigger reopening (1.513791ms)
+✔ restored chat renews its exact viewer instead of reusing a spent ticket; bfcache does not replay opening or input (1.611542ms)
+✔ explicit reconnect remains usable after a mobile pagehide without a persisted pageshow (1.871291ms)
+✔ a host reply without hidden viewer metadata produces an actionable error instead of silent disconnect (1.462584ms)
+✔ ChatGPT canonical metadata wrapper reconnects the exact session and refuses a different session (1.901416ms)
+✔ a relay welcome without a decoded picture is not reported as connected and times out visibly (1.47725ms)
+✔ WKWebView image fallback works and an old suspended decode cannot block a new connection (2.727083ms)
+✔ a socket error remains visible after close instead of turning into an unexplained disconnect (1.243375ms)
+✔ a stalled WKWebView bitmap decoder falls back within a bounded interval (1.455791ms)
+✔ phone tap and swipe target the live canvas only, with no duplicate compatibility click (2.269042ms)
+✔ a changed web account clears the actual panel and a late opening cannot reconnect it, including bfcache (1.311416ms)
+✔ an unlinked verified account receives a link-workspace explanation without discovering executors (0.765542ms)
+✔ a verified capacity refusal opens nothing and permits only a later explicit fresh opening (3.379667ms)
+✔ an unknown structured broker failure cannot clear an opening identity or permit a changed opening (1.37525ms)
+✔ Open browser enlarges the exact existing browser without opening or renewing another session (1.255916ms)
+✔ phone text remains a private draft until Send and clears only after native delivery is acknowledged (1.931417ms)
+✔ failed text delivery keeps the draft, and Enter never submits after a rejected text input (1.568667ms)
+✔ return to agent sends a same-browser continuation only after handback, without exporting a draft or claiming authentication (1.884792ms)
+✔ a host message failure does not undo native handback or silently resend a continuation (1.466709ms)
+✔ IME text waits for Send, editing during delivery preserves the new suffix, and reconnect clears drafts and composition (3.687ms)
+✔ an Enter queued from an empty draft cannot target a newly selected computer (1.564666ms)
+✔ host refusal of fullscreen remains an inline view without a false fullscreen claim or website action (1.069916ms)
+✔ a structured host rejection of continuation is not reported as a resumed agent (1.160458ms)
+✔ partial host theme or viewport updates cannot reset the enlarged presentation (1.0315ms)
+✔ an account change clears a phone draft and a late input acknowledgement cannot restore controls or send Enter (1.901667ms)
+✔ an old account profile reply cannot repopulate the saved-browser selector after account invalidation (1.125667ms)
+✖ changing accounts clears already visible saved-profile names as well as cached profile metadata (1.546625ms)
+✔ restoring a definitely closed session leaves Open usable and never tries recovery or opening without a click (1.735834ms)
+▶ Open can replace a definitely closed binding in one explicit click, but a transport error cannot create another session
+  ✔ BROWSER_SESSION_CLOSED (2.044459ms)
+  ✔ BROWSER_SESSION_NOT_FOUND (1.336083ms)
+  ✔ CONNECTION_REQUEST_FAILED (1.613875ms)
+✔ Open can replace a definitely closed binding in one explicit click, but a transport error cannot create another session (5.229709ms)
+✔ Mac, Windows and cloud each open and restore the exact selected executor, with independent profile drafts (2.767875ms)
+✔ an uncertain opening on Mac cannot poison cloud or Windows; returning to Mac reconciles its original operation (2.112292ms)
+✔ a slow Mac opening does not disable another executor and its late result cannot steal that view (1.36175ms)
+✔ redelivered original host results cannot reset a human-selected computer or recycle a spent viewer ticket (2.375458ms)
+✔ connection diagnostics appear before the live viewport instead of below the phone keyboard controls (0.47775ms)
+✔ a closed lifecycle outcome in structuredContent works even when the chat host converts tool failures to exceptions (1.3595ms)
+✔ a definite opening capacity refusal can be retried after capacity returns without replaying the refused operation (1.222ms)
+✔ switching computers preserves the original address needed to reconcile an uncertain opening (1.265958ms)
+✔ the single existing cloud browser is visible and Open connects it without creating another profile or navigating (1.107333ms)
+✔ multiple open profiles require an explicit choice and a new profile remains an explicit selection (1.407458ms)
+✔ a late Mac profile list cannot overwrite the cloud selection or a manually edited new profile (0.943291ms)
+✔ an open-profile listing that becomes closed cannot trap Open in another dead-session loop (1.362167ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 49
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 140.518834
+
+✖ failing tests:
+
+test at cloud/connection/tests/browser-ui-flow.test.mjs:204:1
+✖ changing accounts clears already visible saved-profile names as well as cached profile metadata (1.546625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/cloud/connection/tests/browser-ui-flow.test.mjs:208:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

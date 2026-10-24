@@ -67,6 +67,26 @@ test('SSE catalogs are parsed structurally; missing/failed metadata cannot becom
  const store=new WebHubStore({url:'https://hub.invalid',ownerToken:key,fetchImpl:async()=>new Response('event: message\r\ndata: '+JSON.stringify(good)+'\r\n\r\n')});assert.equal((await store.describe('owned'))[0].name,'filesystem.read');
  for(const value of [{result:{content:[]}},{result:{isError:true,content:[]}},{error:{message:'PRIVATE'}}]){store.fetch=async()=>new Response(JSON.stringify(value));await assert.rejects(store.describe('owned'),/DEVICE_CATALOG_UNAVAILABLE/);}
 });
+test('saved-profile and closed-lifecycle broker readbacks retain their exact target without issuing viewer authority',async()=>{
+ const deviceId=randomUUID(),sessionId=randomUUID(),args={execution:'local',deviceId,sessionId};
+ let result={structuredContent:{execution:'local',deviceId,profiles:[{sessionId,profileId:'owner-existing',state:'ready'}]}};
+ const store=new WebHubStore({url:'https://hub.invalid',ownerToken:key,fetchImpl:async()=>Response.json({result})});
+ assert.equal((await store.browserService().profiles({execution:'local',deviceId})).profiles[0].sessionId,sessionId);
+ result.structuredContent.deviceId=randomUUID();await assert.rejects(store.browserService().profiles(args),/BROWSER_BROKER_RESPONSE_INVALID/);
+ result={structuredContent:{execution:'local',deviceId,sessionId,state:'closed',viewerAvailable:false,error:{code:'BROWSER_SESSION_CLOSED'}}};
+ assert.equal((await store.browserService().viewer(args)).structuredContent.state,'closed');
+ result.structuredContent.sessionId=randomUUID();await assert.rejects(store.browserService().viewer(args),/BROWSER_BROKER_RESPONSE_INVALID/);
+ result.structuredContent.sessionId=sessionId;result._meta={'pc/browser':{viewerToken:'SYNTHETIC_FORBIDDEN_AUTHORITY'}};await assert.rejects(store.browserService().viewer(args),/BROWSER_BROKER_RESPONSE_INVALID/);
+});
+test('saved-profile HTTP discovery remains behind authentication and the exact observed account scope',async t=>{
+ const deviceId=randomUUID();let calls=0;
+ const store=new WebHubStore({url:'https://hub.invalid',ownerToken:key,fetchImpl:async()=>{calls++;return Response.json({result:{structuredContent:{execution:'local',deviceId,profiles:[]}}});}});
+ let origin;const server=http.createServer((req,res)=>handleWebApp(req,res,{store,ownerToken:key,publicUrl:'https://hub.invalid',origin,development:true}));await new Promise(r=>server.listen(0,'127.0.0.1',r));origin='http://127.0.0.1:'+server.address().port;t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r));});
+ const options={method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({execution:'local',deviceId})};
+ assert.equal((await fetch(origin+'/app/api/browser/profiles',options)).status,401);assert.equal(calls,0);
+ options.headers.cookie='pc_workspace='+issueWebSession(key).value;options.headers['x-pc-account']='different-account';assert.equal((await fetch(origin+'/app/api/browser/profiles',options)).status,401);assert.equal(calls,0);
+ options.headers['x-pc-account']='connection_key';const r=await fetch(origin+'/app/api/browser/profiles',options);assert.equal(r.status,200);assert.deepEqual(await r.json(),{execution:'local',deviceId,profiles:[]});assert.equal(calls,1);
+});
 test('deployed app API selects the existing-hub adapter with no database credentials; old routes keep their configuration contract',async t=>{
  const names=['PC_WEB_UPSTREAM_URL','PC_OWNER_TOKEN','PC_DB_TRANSPORT','PC_SUPABASE_URL','PC_SUPABASE_KEY'];
  const previous=Object.fromEntries(names.map(name=>[name,process.env[name]]));

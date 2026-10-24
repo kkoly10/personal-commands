@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import {browserViewerEnvelope} from '../browser-ui/state.mjs';
 const source=await fs.readFile(new URL('../browser-ui/app.mjs',import.meta.url),'utf8');
-const server=source.slice(source.indexOf('async function server('),source.indexOf('function controls('));
+const server=source.slice(source.indexOf('function browserFailure('),source.indexOf('function controls('));
 const loadServer=context=>vm.runInNewContext(server+';this.run=server;',Object.assign(context,{AbortController,setTimeout,clearTimeout}));
 test('a late browser reply cannot repopulate another account or stale executor session map',async()=>{
  const accept=source.slice(source.indexOf('async function acceptReply('),source.indexOf('async function server('));
