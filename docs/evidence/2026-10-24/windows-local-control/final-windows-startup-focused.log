@@ -1,0 +1,17 @@
+✔ Windows task has independent indefinite recovery plus owner session triggers (343.5706ms)
+✔ Windows supervisor recovers both clean and failed worker exits, avoids duplicates, and preserves privacy (5592.8675ms)
+✔ Windows persistent disconnect blocks timer/manual starts until explicit resume (2842.0775ms)
+✔ Windows connection view rejects cached, malformed, future and reused-process status (4559.1292ms)
+✔ Windows revoked or superseded worker stops automatic retry without erasing enrollment (1756.3997ms)
+✔ Windows supervisor recovers an unresponsive worker and caps its local event log (17452.0732ms)
+✔ Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly (75163.8624ms)
+ℹ Independent timer recovery after launcher kill: 60763ms
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107819.653
+

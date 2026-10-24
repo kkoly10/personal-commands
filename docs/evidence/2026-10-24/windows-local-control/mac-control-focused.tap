@@ -1,0 +1,49 @@
+✔ connection telemetry failure cannot discard a claimed command or replay its effect (12.672041ms)
+✔ startup and retry-loop status failures do not terminate a connected worker (1459.496875ms)
+✔ concurrent status writers preserve a complete last snapshot and clean temporary files (31.937333ms)
+﹣ Windows sharing lock cannot discard a claimed command (0.254917ms) # SKIP
+✔ connection diagnostics expose only typed first-party lifecycle fields, not private logs or messages (5.414ms)
+✔ diagnostic history is bounded and malformed, oversized and nonregular state is explicit (9.791583ms)
+✔ diagnostics refuse aliased state and never touch credential artifacts (2.232167ms)
+✔ health includes safe diagnostics without allowing protected filesystem access or changing stop/full control (35.662ms)
+✔ terminal authentication loss during background result delivery is preserved for the supervisor (44.376792ms)
+✔ terminal states survive late heartbeats and map to explicit supervisor exit codes (2.862291ms)
+✔ terminal loss closes dispatch before waiting on slow diagnostic publication (8.129542ms)
+✔ no consent yields Restricted by default with no Keychain or Secure Enclave dependency (9.812042ms)
+✔ one persistent on-device Full selection activates the existing profile automatically at startup (30.519042ms)
+✔ Restricted is durable and wins over manually configured Full until user changes selection (1.758875ms)
+✔ Observe remains an override even when a user has previously chosen Full (16.347042ms)
+✔ malformed, forged-flag, oversized, or group-writable preference fails closed (2.385875ms)
+✔ POSIX group-writable Full preference fails closed (0.9865ms)
+✔ symlinks to other locations never become an accepted Full preference (1.515417ms)
+✔ revocation takes effect on the very next capability, before agent restart (50.038ms)
+✔ private human and emergency stop override Full as before (27.418667ms)
+✔ isolated Full fixtures do not depend on unrelated legacy TCP port occupancy (21.765375ms)
+✔ AI cannot use normal UI tools to press local Full Control settings (0.197833ms)
+✔ no timed expiration or developer-profile requirement in the active selector (0.821209ms)
+✔ packaged installer verifies before switching; StageOnly cannot pair or change a task (3.868208ms)
+✔ single executable is per-user, Unicode and has nonactivating owned staging (0.573208ms)
+✔ installed enrollment reuses durable one-use pairing instead of a second enrollment implementation (0.834791ms)
+✔ uninstall is version-bound and preserves other task and shared state (0.877958ms)
+✔ controls use selected task and state; supervisor has bundled Node on PATH (0.993875ms)
+﹣ Windows parses installer and lifecycle scripts without executing them (0.0875ms) # SKIP
+﹣ actual uninstall preserves a different task and refuses wrong source before task access (0.041875ms) # SKIP
+﹣ actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision (0.106542ms) # SKIP
+﹣ actual isolated task install and uninstall preserve encrypted connection and all local controls (0.075708ms) # SKIP
+﹣ actual failed candidate activation restores the previous isolated task without clearing shared state (0.088625ms) # SKIP
+﹣ actual uninstall removes only its own local shortcut and preserves a newer target (0.044916ms) # SKIP
+✔ Windows panel supplies a local Full/Restricted choice, honest readback and no command-line activation (3.543083ms)
+✔ worker publishes only observed local control metadata without replacing connection identity (6.019667ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-Xfx5Zf
+﹣ Windows native selector emits the existing runtime record, preserves Stop/privacy/disconnect and rejects unsafe destinations (0.155333ms) # SKIP
+﹣ native view refuses stale/absent/contradictory mode receipts and does not reconnect a deliberately disconnected computer (0.160125ms) # SKIP
+✔ packaged actual config and runtime honor a native record after restart, and preserve Restricted across updates (718.473958ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-T5BCKT
+ℹ tests 39
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 9
+ℹ todo 0
+ℹ duration_ms 1742.721375

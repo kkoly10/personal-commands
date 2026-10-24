@@ -21,9 +21,9 @@ export function cloudResult(result){
 }
 
 export class DeviceWorker {
-  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4}){
+  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4,statusMetadata=null}){
     if(!Number.isInteger(maxConcurrent)||maxConcurrent<1||maxConcurrent>8)throw Object.assign(Error('DEVICE_CONCURRENCY_INVALID'),{code:'DEVICE_CONCURRENCY_INVALID'});
-    this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;
+    this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;this.statusMetadata=statusMetadata;
   }
   status(status,extra={}){
     // Telemetry is not command execution. A Windows reader/virus scanner can
@@ -35,7 +35,8 @@ export class DeviceWorker {
         const temporary=target+'.'+randomUUID()+'.tmp';
         try{
           const terminal=this.terminalReason?{status:this.terminalReason==='DEVICE_SESSION_SUPERSEDED'?'replaced':'revoked_or_invalid',reasonCode:this.terminalReason}:{};
-          await fs.writeFile(temporary,JSON.stringify({status,deviceId:this.config.deviceId,processId:process.pid,updatedAt:new Date().toISOString(),failures:this.failures,activeCommands:this.activeJobs.size,...(this.lastDeliveryFailure?{lastDeliveryFailure:this.lastDeliveryFailure}:{}),...extra,...terminal,telemetry:{failedWrites:this.failedStatusWrites,...(this.lastStatusWriteFailure?{lastWriteFailure:this.lastStatusWriteFailure}:{})}}),{mode:0o600,flag:'wx'});
+          let metadata;try{metadata=await this.statusMetadata?.();}catch{metadata={control:{effectiveMode:'unknown',selectionReason:'LOCAL_CONTROL_STATUS_UNAVAILABLE'}};}
+          await fs.writeFile(temporary,JSON.stringify({...(metadata?.control?{control:metadata.control}:{}),status,deviceId:this.config.deviceId,processId:process.pid,updatedAt:new Date().toISOString(),failures:this.failures,activeCommands:this.activeJobs.size,...(this.lastDeliveryFailure?{lastDeliveryFailure:this.lastDeliveryFailure}:{}),...extra,...terminal,telemetry:{failedWrites:this.failedStatusWrites,...(this.lastStatusWriteFailure?{lastWriteFailure:this.lastStatusWriteFailure}:{})}}),{mode:0o600,flag:'wx'});
           await fs.rename(temporary,target);return {written:true};
         }catch(error){
           if(attempt<3&&['EPERM','EACCES','EBUSY'].includes(error.code)){await delay([20,60,140][attempt]);continue;}

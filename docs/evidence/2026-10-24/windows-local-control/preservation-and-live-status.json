@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-24T13:48:23.146Z",
+  "originalRedEvidencePreserved": true,
+  "frozenAt": "0622e00860d56743f3f0671e741483cec9a8a855",
+  "originalFiles": [
+    "mac-control-original-red.tap",
+    "mac-live-selection-status-red.tap",
+    "windows-native-first-red.tap",
+    "windows-native-owner-input-red.tap"
+  ],
+  "ownedScheduledAcceptanceTasksRemaining": 0,
+  "scheduledTaskObservationAt": "2026-10-24T13:45:07.372Z",
+  "windows10": {
+    "ownerConfirmedPoweredOff": true,
+    "lastSeen": "2026-10-24T13:35:05.030001Z",
+    "installedSourceLastObserved": "d2c4966916ef4f823c66f70ef1d63a01f8deaa98",
+    "modeLastObserved": "developer",
+    "liveModeChanged": false,
+    "downloadRequestId": "917b8a90-7110-40b1-876b-4647b2fad83b",
+    "downloadOutcome": "unknown_not_retried"
+  }
+}

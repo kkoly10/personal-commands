@@ -1,0 +1,58 @@
+{
+  "preserved-windows-focused-fixed.log": {
+    "remotePath": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-local-control-20261024\\preserved-windows-focused-fixed.log",
+    "sourceSha256": "40ec604b4d339b4c7ef285863b01f9fa606a9ae38b621bf906d5d2aad76d6ad2",
+    "sourceBytes": 3944,
+    "lineEndingNormalization": "CRLF_TO_LF",
+    "truncated": false
+  },
+  "preserved-native-preflight.log": {
+    "remotePath": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-local-control-20261024\\preserved-native-preflight.log",
+    "sourceSha256": "d0b9a43b4879445e1e363034c1646f4bab5dfcd3802b4c248362bc92435e3601",
+    "sourceBytes": 83,
+    "lineEndingNormalization": "CRLF_TO_LF",
+    "truncated": false
+  },
+  "preserved-payload-native-preflight.log": {
+    "remotePath": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-local-control-20261024\\preserved-payload-native-preflight.log",
+    "sourceSha256": "4ed9cae6cc6ebcef3f95635407c26c436622fb6558c9dfa997430b7e7c3a6c09",
+    "sourceBytes": 343,
+    "lineEndingNormalization": "CRLF_TO_LF",
+    "truncated": false
+  },
+  "preserved-installer-build.log": {
+    "remotePath": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-local-control-20261024\\preserved-installer-build.log",
+    "sourceSha256": "0b0fea09b6d0585745327007627703676b16de358615142b7332e8bdc115921a",
+    "sourceBytes": 635,
+    "lineEndingNormalization": "CRLF_TO_LF",
+    "truncated": false
+  },
+  "native-preservation-0622.json": {
+    "remotePath": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-local-control-20261024\\native-preservation-0622.json",
+    "sourceSha256": "1c7d427959f9e81f1cdafada7a4fa69c5424802c5bdb1fcff766c3ebfbdce12c",
+    "sourceBytes": 1023,
+    "lineEndingNormalization": "CRLF_TO_LF",
+    "truncated": false
+  },
+  "final-windows-startup-focused.log": {
+    "remotePath": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-local-control-20261024\\final-windows-startup-focused.log",
+    "sourceSha256": "4186389d436223029c218051d707e42b25442627ebae1df8fc400bd7c4b161e3",
+    "sourceBytes": 919,
+    "lineEndingNormalization": "CRLF_TO_LF",
+    "truncated": false
+  },
+  "final-windows-agent-complete.log": {
+    "remotePath": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-local-control-20261024\\final-windows-agent-complete.log",
+    "sourceSha256": "8c23700d68cdd5a547c99b2aca3bdcb8a42ff8e9b52b926cf511ee33a3d3f196",
+    "sourceBytes": 94047,
+    "lineEndingNormalization": "CRLF_TO_LF",
+    "truncated": false
+  },
+  "final-windows-cloud-complete.log": {
+    "remotePath": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-local-control-20261024\\final-windows-cloud-complete.log",
+    "sourceSha256": "8621f74b191aeeb05ed7d38105fc5aff0e6c3d92f2bdf985948853bcdf397151",
+    "sourceBytes": 27036,
+    "lineEndingNormalization": "CRLF_TO_LF",
+    "truncated": false
+  }
+}

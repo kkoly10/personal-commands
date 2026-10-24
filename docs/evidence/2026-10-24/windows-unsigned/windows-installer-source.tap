@@ -1,0 +1,77 @@
+TAP version 13
+# Subtest: packaged installer verifies before switching; StageOnly cannot pair or change a task
+ok 1 - packaged installer verifies before switching; StageOnly cannot pair or change a task
+  ---
+  duration_ms: 10.2036
+  type: 'test'
+  ...
+# Subtest: single executable is per-user, Unicode and has nonactivating owned staging
+ok 2 - single executable is per-user, Unicode and has nonactivating owned staging
+  ---
+  duration_ms: 2.0384
+  type: 'test'
+  ...
+# Subtest: installed enrollment reuses durable one-use pairing instead of a second enrollment implementation
+ok 3 - installed enrollment reuses durable one-use pairing instead of a second enrollment implementation
+  ---
+  duration_ms: 2.3256
+  type: 'test'
+  ...
+# Subtest: uninstall is version-bound and preserves other task and shared state
+ok 4 - uninstall is version-bound and preserves other task and shared state
+  ---
+  duration_ms: 2.3625
+  type: 'test'
+  ...
+# Subtest: controls use selected task and state; supervisor has bundled Node on PATH
+ok 5 - controls use selected task and state; supervisor has bundled Node on PATH
+  ---
+  duration_ms: 3.7689
+  type: 'test'
+  ...
+# Subtest: Windows parses installer and lifecycle scripts without executing them
+ok 6 - Windows parses installer and lifecycle scripts without executing them
+  ---
+  duration_ms: 1192.6944
+  type: 'test'
+  ...
+# Subtest: actual uninstall preserves a different task and refuses wrong source before task access
+ok 7 - actual uninstall preserves a different task and refuses wrong source before task access
+  ---
+  duration_ms: 1168.1193
+  type: 'test'
+  ...
+# Subtest: actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision
+ok 8 - actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision # SKIP
+  ---
+  duration_ms: 0.3316
+  type: 'test'
+  ...
+# Subtest: actual isolated task install and uninstall preserve encrypted connection and all local controls
+ok 9 - actual isolated task install and uninstall preserve encrypted connection and all local controls # SKIP
+  ---
+  duration_ms: 0.1608
+  type: 'test'
+  ...
+# Subtest: actual failed candidate activation restores the previous isolated task without clearing shared state
+ok 10 - actual failed candidate activation restores the previous isolated task without clearing shared state # SKIP
+  ---
+  duration_ms: 0.1686
+  type: 'test'
+  ...
+# Subtest: actual uninstall removes only its own local shortcut and preserves a newer target
+ok 11 - actual uninstall removes only its own local shortcut and preserves a newer target
+  ---
+  duration_ms: 4088.3343
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 3
+# todo 0
+# duration_ms 6596.7746
+

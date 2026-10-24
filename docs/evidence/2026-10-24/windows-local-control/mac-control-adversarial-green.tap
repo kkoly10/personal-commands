@@ -1,0 +1,18 @@
+✔ Windows panel supplies a local Full/Restricted choice, honest readback and no command-line activation (3.162167ms)
+✔ worker publishes only observed local control metadata without replacing connection identity (3.551791ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-bdQYmh
+✔ local control telemetry failure remains unknown without interrupting the connected worker (1.675208ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-2Whe2V
+✔ Windows Full/Restricted controls remain human-local while opening and inspecting the panel are permitted (0.897125ms)
+﹣ Windows native selector emits the existing runtime record, preserves Stop/privacy/disconnect and rejects unsafe destinations (0.046583ms) # SKIP
+﹣ native view refuses stale/absent/contradictory mode receipts and does not reconnect a deliberately disconnected computer (0.039333ms) # SKIP
+✔ packaged actual config and runtime honor a native record after restart, and preserve Restricted across updates (703.238792ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-pLdK6O
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 770.846583

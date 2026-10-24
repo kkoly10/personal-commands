@@ -1,5 +1,6 @@
-param([string]$InstallRoot = "$env:USERPROFILE\PersonalCommands\agent",[string]$ConnectionFile)
+param([string]$InstallRoot = "$env:USERPROFILE\PersonalCommands\agent",[string]$ConnectionFile,[string]$StateDir,[string]$TaskName='Personal Commands Device',[switch]$NoShortcut,[switch]$StageOnly)
 $ErrorActionPreference = 'Stop'
+if($TaskName -notmatch '^[A-Za-z0-9 ._-]{1,120}$'){throw 'Invalid task name.'}
 $installMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
 $mutexOwned=$false
 try {
@@ -7,74 +8,104 @@ try{$mutexOwned=$installMutex.WaitOne(0)}catch [Threading.AbandonedMutexExceptio
 if(-not $mutexOwned){throw 'Personal Commands setup is already running. Let it finish before running another setup.'}
 $sourceRoot = Split-Path $PSScriptRoot -Parent
 . (Join-Path $sourceRoot 'native\windows\device-lifecycle.ps1')
-$activationStarted=[DateTime]::UtcNow
-$previousTask=Get-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction SilentlyContinue
-$previousXml=if($previousTask){Export-ScheduledTask -TaskName 'Personal Commands Device'}else{$null}
-$keepDisconnected=(Test-Path -LiteralPath (Join-Path (Get-PcDeviceStateDir) 'CONNECTION_PAUSED')) -or ($previousTask -and -not $previousTask.Settings.Enabled)
-if (-not ($ConnectionFile -or (Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\connection.dpapi") -or (Test-Path -LiteralPath "$env:USERPROFILE\.personal-commands-device\cloud-connection.dpapi"))) { throw 'Pair this computer first.' }
-if ((Test-Path -LiteralPath $InstallRoot) -and (Get-ChildItem -LiteralPath $InstallRoot -Force | Select-Object -First 1)) { throw 'Install directory already exists; use a new version directory and retain the old version for rollback.' }
-New-Item -ItemType Directory -Path $InstallRoot -Force | Out-Null
-foreach ($item in @('src','native','scripts','protocol','package.json','package-lock.json')) { Copy-Item -LiteralPath (Join-Path $sourceRoot $item) -Destination $InstallRoot -Recurse }
-$nodePath = (Get-Command node.exe).Source
-Push-Location $InstallRoot
-try { & npm.cmd ci --ignore-scripts; if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' } } finally { Pop-Location }
-if(Test-Path -LiteralPath (Join-Path $sourceRoot 'bin\windows\UtilityAgent.exe')) {
- Copy-Item -LiteralPath (Join-Path $sourceRoot 'bin') -Destination $InstallRoot -Recurse
-} else {
- & (Join-Path $InstallRoot 'scripts\build-windows-native.ps1')
+if(-not $StateDir){$StateDir=Get-PcDeviceStateDir}
+$StateDir=[IO.Path]::GetFullPath($StateDir)
+$InstallRoot=[IO.Path]::GetFullPath($InstallRoot)
+if($InstallRoot -eq $sourceRoot -or $InstallRoot.StartsWith($sourceRoot.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase) -or $sourceRoot.StartsWith($InstallRoot.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Source and install directories must not overlap.'}
+# Never copy through a junction into someone else's directory, or mix runtime
+# state into the immutable code inventory. Check ancestors as well as the leaf.
+foreach($location in @($InstallRoot,$StateDir)){
+ $cursor=$location
+ while($cursor){
+  if((Test-Path -LiteralPath $cursor) -and ((Get-Item -LiteralPath $cursor -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Setup paths must not contain junctions or symbolic links.'}
+  $parent=Split-Path $cursor -Parent;if($parent -eq $cursor){break};$cursor=$parent
+ }
 }
-& $nodePath (Join-Path $InstallRoot 'scripts\preflight-windows-native.mjs') --record-manifest
-if($LASTEXITCODE -ne 0){throw 'Windows could not start this release. The previous installed version remains active. See the native startup diagnostic above.'}
+if($StateDir.StartsWith($InstallRoot.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase) -or $InstallRoot.StartsWith($StateDir.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase) -or $StateDir -eq $InstallRoot){throw 'Connection state and installed code must not overlap.'}
+$env:PC_DEVICE_STATE=$StateDir
+$bundled=Test-Path -LiteralPath (Join-Path $sourceRoot 'COMPANION.json')
+if($bundled){
+ $sourceNode=Join-Path $sourceRoot 'runtime\node.exe'
+ & $sourceNode (Join-Path $sourceRoot 'scripts\verify-windows-service.mjs')
+ if($LASTEXITCODE -ne 0){throw 'The bundled release failed integrity or native startup verification. The installed task has not changed.'}
+ $sourceMeta=Get-Content -LiteralPath (Join-Path $sourceRoot 'COMPANION.json') -Raw | ConvertFrom-Json
+}
+if(-not $StageOnly -and -not ($ConnectionFile -or (Test-Path -LiteralPath (Join-Path $StateDir 'connection.dpapi')) -or (Test-Path -LiteralPath (Join-Path $StateDir 'cloud-connection.dpapi')))){throw 'Choose a connection.pcdevice file from your signed-in device page.'}
+if((Test-Path -LiteralPath $InstallRoot) -and (Get-ChildItem -LiteralPath $InstallRoot -Force | Select-Object -First 1)){throw 'Install directory already exists. Retain it and choose a new version directory.'}
+New-Item -ItemType Directory -Path $InstallRoot -Force | Out-Null
+if($bundled){
+ foreach($item in Get-ChildItem -LiteralPath $sourceRoot -Force){Copy-Item -LiteralPath $item.FullName -Destination $InstallRoot -Recurse}
+ $nodePath=Join-Path $InstallRoot 'runtime\node.exe'
+ & $nodePath (Join-Path $InstallRoot 'scripts\verify-windows-service.mjs')
+ if($LASTEXITCODE -ne 0){throw 'The staged bundle changed or could not start. The previous installed task remains active.'}
+}else{
+ # Retained source-checkout developer path. Packaged setup never reaches it.
+ foreach($item in @('src','native','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $sourceRoot $item) -Destination $InstallRoot -Recurse}
+ $nodePath=(Get-Command node.exe).Source
+ Push-Location $InstallRoot
+ try{& npm.cmd ci --ignore-scripts;if($LASTEXITCODE -ne 0){throw 'Dependency installation failed'}}finally{Pop-Location}
+ if(Test-Path -LiteralPath (Join-Path $sourceRoot 'bin\windows\UtilityAgent.exe')){Copy-Item -LiteralPath (Join-Path $sourceRoot 'bin') -Destination $InstallRoot -Recurse}else{& (Join-Path $InstallRoot 'scripts\build-windows-native.ps1')}
+ & $nodePath (Join-Path $InstallRoot 'scripts\preflight-windows-native.mjs') --record-manifest
+ if($LASTEXITCODE -ne 0){throw 'Native startup failed. The previous installed task remains active.'}
+}
+if($StageOnly){Write-Output 'Personal Commands bundle staged and verified. No connection, task or shortcut was changed.';return}
+New-Item -ItemType Directory -Path $StateDir -Force | Out-Null
 if($ConnectionFile){
  & $nodePath (Join-Path $InstallRoot 'scripts\enroll-cloud-device.mjs') $ConnectionFile
- if($LASTEXITCODE -ne 0){throw 'The connection did not complete. The previous installed version is still active.'}
+ if($LASTEXITCODE -ne 0){throw 'Pairing did not complete. Retain the pairing diagnostics; do not blindly retry a consumed invitation. The previous task is unchanged.'}
+}elseif(Test-Path -LiteralPath (Join-Path $StateDir 'cloud-connection.dpapi')){
+ & $nodePath (Join-Path $InstallRoot 'scripts\enroll-cloud-device.mjs') --check
+ if($LASTEXITCODE -ne 0){throw 'Saved connection could not be read. The previous task is unchanged; inspect local connection diagnostics.'}
 }
-# Switch only after the new release and its native provider are ready.
+$activationStarted=[DateTime]::UtcNow
+$previousTask=Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
+$previousXml=if($previousTask){Export-ScheduledTask -TaskName $TaskName}else{$null}
+$keepDisconnected=(Test-Path -LiteralPath (Join-Path $StateDir 'CONNECTION_PAUSED')) -or ($previousTask -and -not $previousTask.Settings.Enabled)
+$connectionStatus=Join-Path $StateDir 'connection-status.json'
+$journal=Join-Path $StateDir 'installation.json'
+function Write-InstallRecord([string]$Phase){
+ $value=@{schemaVersion=1;phase=$Phase;installRoot=$InstallRoot;taskName=$TaskName;sourceCommit=$sourceMeta.sourceCommit;at=[DateTime]::UtcNow.ToString('o')}
+ $temporary=$journal+'.tmp';[IO.File]::WriteAllText($temporary,($value|ConvertTo-Json),(New-Object Text.UTF8Encoding($false)));Move-Item -LiteralPath $temporary -Destination $journal -Force
+}
+# The prior task is retained for manual crash recovery as well as catch rollback.
+if($previousXml){[IO.File]::WriteAllText((Join-Path $StateDir 'task-before-install.xml'),$previousXml)}
+Write-InstallRecord 'activating'
 try {
-if($previousTask){Disable-ScheduledTask -TaskName 'Personal Commands Device' | Out-Null}
-Stop-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction SilentlyContinue
-$connectionStatus=Join-Path $env:USERPROFILE '.personal-commands-device\connection-status.json'
-[IO.File]::WriteAllText($connectionStatus,'{"status":"installing"}')
-$taskName = 'Personal Commands Device'
-$taskXml = New-PcDeviceTaskXml -InstallRoot $InstallRoot -NodePath $nodePath
-if($keepDisconnected){$taskDocument=[xml]$taskXml;$taskDocument.Task.Settings.Enabled='false';$taskXml=$taskDocument.OuterXml}
-Register-ScheduledTask -TaskName $taskName -Xml $taskXml -Force | Out-Null
-if(-not $keepDisconnected){Start-ScheduledTask -TaskName $taskName}
-$readyDeadline=[DateTime]::UtcNow.AddSeconds(30)
-$ready=$keepDisconnected
-if($keepDisconnected){$connection=@{status='disconnected'}}
-if(-not $keepDisconnected){
-do {
- Start-Sleep -Milliseconds 200
- try {
-  $connection=Get-Content -LiteralPath $connectionStatus -Raw | ConvertFrom-Json
-  if($connection.status -eq 'connected' -and $connection.processId){$workerProcess=Get-CimInstance Win32_Process -Filter "ProcessId=$($connection.processId)";$ready=$workerProcess.CommandLine -and $workerProcess.CommandLine.IndexOf($InstallRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0}
- } catch { $connection=$null }
-} while (-not $ready -and [DateTime]::UtcNow -lt $readyDeadline)
-}
-$startupError=Join-Path $env:USERPROFILE '.personal-commands-device\startup-error.json'
-if(-not $ready -and (Test-Path -LiteralPath $startupError) -and (Get-Item -LiteralPath $startupError).LastWriteTimeUtc -ge $activationStarted){
- throw 'The new agent did not start; diagnostics are in the local connection folder.'
-}
-if(-not $ready){throw 'The new agent did not reconnect before the startup deadline.'}
-} catch {
- $activationError=$_.Exception.Message
- Stop-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
- if($previousXml){
-  try {Register-ScheduledTask -TaskName $taskName -Xml $previousXml -Force | Out-Null;if(-not $keepDisconnected){Start-ScheduledTask -TaskName $taskName}}
-  catch {throw ('Setup failed and automatic restoration also failed. Open the local connection folder for diagnostics. '+$activationError)}
-  throw ('The previous installed version has been restored. '+$activationError)
+ if($previousTask){Disable-ScheduledTask -TaskName $TaskName | Out-Null;Stop-ScheduledTask -TaskName $TaskName}
+ [IO.File]::WriteAllText($connectionStatus,'{"status":"installing"}')
+ $taskXml=New-PcDeviceTaskXml -InstallRoot $InstallRoot -NodePath $nodePath -StateDir $StateDir -TaskName $TaskName
+ if($keepDisconnected){$taskDocument=[xml]$taskXml;$taskDocument.Task.Settings.Enabled='false';$taskXml=$taskDocument.OuterXml}
+ Register-ScheduledTask -TaskName $TaskName -Xml $taskXml -Force | Out-Null
+ if(-not $keepDisconnected){Start-ScheduledTask -TaskName $TaskName}
+ $readyDeadline=[DateTime]::UtcNow.AddSeconds(30)
+ $ready=$keepDisconnected;$connection=@{status='disconnected'}
+ if(-not $keepDisconnected){
+  do{
+   Start-Sleep -Milliseconds 200
+   $connection=Get-PcConnectionView -StateDir $StateDir -WorkerPath (Join-Path $InstallRoot 'scripts\start-device.mjs')
+   $ready=$connection.status -eq 'connected'
+  }while(-not $ready -and [DateTime]::UtcNow -lt $readyDeadline)
  }
- Unregister-ScheduledTask -TaskName $taskName -Confirm:$false -ErrorAction SilentlyContinue
+ if(-not $ready){throw 'The new worker did not reconnect with verified process identity before the startup deadline.'}
+ Write-InstallRecord 'verified'
+}catch{
+ $activationError=$_.Exception.Message
+ Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
+ if($previousXml){
+  try{Register-ScheduledTask -TaskName $TaskName -Xml $previousXml -Force | Out-Null;if(-not $keepDisconnected){Start-ScheduledTask -TaskName $TaskName};Write-InstallRecord 'rolled_back'}
+  catch{Write-InstallRecord 'recovery_required';throw ('Setup and automatic task restoration failed. Inspect the saved task-before-install.xml. '+$activationError)}
+  throw ('The previous task has been restored. '+$activationError)
+ }
+ Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
+ Write-InstallRecord 'rolled_back'
  throw $activationError
 }
-# Packaged desktop clients can virtualize AppData writes. Install into the
-# real user home and put the control shortcut on the shared Desktop instead.
-$shortcutPath = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Personal Commands.lnk'
-$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcutPath)
-$shortcut.TargetPath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
-$shortcut.Arguments = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + (Join-Path $InstallRoot 'scripts\device-control.ps1') + '"'
-$shortcut.WorkingDirectory = $InstallRoot
-$shortcut.Save()
-Write-Output "Personal Commands installed. Connection: $($connection.status). Reconnect is automatic; desktop control requires an unlocked session."
-} finally {if($mutexOwned){$installMutex.ReleaseMutex()};$installMutex.Dispose()}
+if(-not $NoShortcut){
+ $shortcutPath=Join-Path ([Environment]::GetFolderPath('Desktop')) 'Personal Commands.lnk'
+ $shortcut=(New-Object -ComObject WScript.Shell).CreateShortcut($shortcutPath)
+ $shortcut.TargetPath="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+ $shortcut.Arguments='-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+(Join-Path $InstallRoot 'scripts\device-control.ps1')+'" -StateDir "'+$StateDir+'" -TaskName "'+$TaskName+'"'
+ $shortcut.WorkingDirectory=$InstallRoot;$shortcut.Save()
+}
+Write-Output "Personal Commands installed. Connection: $($connection.status). The browser may be closed. Desktop control requires an unlocked session."
+}finally{if($mutexOwned){$installMutex.ReleaseMutex()};$installMutex.Dispose()}

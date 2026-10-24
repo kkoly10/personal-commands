@@ -1,0 +1,76 @@
+✖ Windows panel supplies a local Full/Restricted choice, honest readback and no command-line activation (2.510292ms)
+✖ worker publishes only observed local control metadata without replacing connection identity (7.339958ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-uMBgEb
+﹣ Windows native selector emits the existing runtime record, preserves Stop/privacy/disconnect and rejects unsafe destinations (0.163209ms) # SKIP
+﹣ native view refuses stale/absent/contradictory mode receipts and does not reconnect a deliberately disconnected computer (0.050375ms) # SKIP
+✖ packaged actual config and runtime honor a native record after restart, and preserve Restricted across updates (145.402583ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-mIaMGl
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 216.742042
+
+✖ failing tests:
+
+test at agent/tests/windows-local-control.test.mjs:18:1
+✖ Windows panel supplies a local Full/Restricted choice, honest readback and no command-line activation (2.510292ms)
+  AssertionError [ERR_ASSERTION]: Enable Full Control
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/agent/tests/windows-local-control.test.mjs:19:193)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at agent/tests/windows-local-control.test.mjs:25:1
+✖ worker publishes only observed local control metadata without replacing connection identity (7.339958ms)
+  TypeError: Cannot read properties of undefined (reading 'effectiveMode')
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/agent/tests/windows-local-control.test.mjs:27:239)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at agent/tests/windows-local-control.test.mjs:48:1
+✖ packaged actual config and runtime honor a native record after restart, and preserve Restricted across updates (145.402583ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/esm/resolve:272
+      throw new ERR_MODULE_NOT_FOUND(
+            ^
+  
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-mIaMGl/agent/protocol/browser-input.v2.schema.json' imported from /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-mIaMGl/agent/src/browser/sessions.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+      at moduleResolve (node:internal/modules/esm/resolve:879:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+      at #resolve (node:internal/modules/esm/loader:690:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33)
+      at ModuleJob.link (node:internal/modules/esm/module_job:389:17) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-mIaMGl/agent/protocol/browser-input.v2.schema.json'
+  }
+  
+  Node.js v26.7.0
+  
+  
+  1 !== 0
+  
+      at run (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/agent/tests/windows-local-control.test.mjs:53:104)
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Workspace-Live-20261024/source/agent/tests/windows-local-control.test.mjs:54:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,22 @@
+▶ whole local companion path: HTTPS MCP → real PostgreSQL queue → authenticated AgentRuntime → independently read owned files
+  ✔ two independently targeted specialist connections produce only their actual owned outcomes (695.973ms)
+  ✔ real database dispatch completes health while an owned process is still waiting, then observes its file effect once (507.915458ms)
+  ✔ caller loses the actual response; stable submission replays only the receipt and never appends twice (425.716083ms)
+  ✔ worker result ACK loss after database commit preserves the confirmed receipt and effect once (350.996209ms)
+  ✔ durable invocation identifiers conflict on changed payload instead of creating another effect (357.2235ms)
+  ✔ process loss after the local effect but before result submission remains uncertain after reconnect and cannot rerun (451.272167ms)
+  ✔ disposable Private Human blocks native calls while another authorized fixture remains usable (612.257917ms)
+  ✔ only disposable human Stop is honored through this new interface with no fallback (309.126125ms)
+✔ whole local companion path: HTTPS MCP → real PostgreSQL queue → authenticated AgentRuntime → independently read owned files (4943.045125ms)
+ℹ Owned full-path fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-companion-e2e-XbdVoV
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-oI7ATe
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-4U54jK
+ℹ {"actualQueuedRequests":12,"files":[{"sha256":"9d6d1c33872a66ce5e25ac842900790ebac5a15f79a825bf96c56c6baf0131ce","bytes":145},{"sha256":"8b215b6d6c2b1c55da91cc2101a0ec85b98cc58d3fdf8f688879b19a64941471","bytes":82}],"provider":"owned local PostgreSQL transport bridge; no hosted service touched","nativeGui":"not exercised"}
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5073.048208
