@@ -7,7 +7,7 @@ $deviceState = if($StateDir){[IO.Path]::GetFullPath($StateDir)}else{Get-PcDevice
 New-Item -ItemType Directory -Path (Join-Path $deviceState 'runtime') -Force | Out-Null
 $workerPath=Join-Path $PSScriptRoot 'start-device.mjs'
 $form = New-Object Windows.Forms.Form
-$form.Text = 'Personal Commands — Control — This Windows PC'
+$form.Text = 'Personal Commands - Control - This Windows PC'
 $form.Size = New-Object Drawing.Size(620,430)
 $form.StartPosition = 'CenterScreen'
 $label = New-Object Windows.Forms.Label
