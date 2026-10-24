@@ -39,6 +39,20 @@ test('ChatGPT sandbox matching is explicit, one DNS label and HTTPS without extr
  for(const bad of ['null','https://web-sandbox.oaiusercontent.com','http://mcp-app-123.web-sandbox.oaiusercontent.com','wss://mcp-app-123.web-sandbox.oaiusercontent.com','https://mcp-app-123.web-sandbox.oaiusercontent.com:443','https://mcp-app-123.web-sandbox.oaiusercontent.com:8443','https://mcp-app-123.web-sandbox.oaiusercontent.com/','https://mcp-app-123.web-sandbox.oaiusercontent.com/path','https://mcp-app-123.web-sandbox.oaiusercontent.com?x=1','https://mcp-app-123.web-sandbox.oaiusercontent.com#x','https://user@mcp-app-123.web-sandbox.oaiusercontent.com','https://mcp-app-123.web-sandbox.oaiusercontent.com.evil.invalid','https://mcp-app-123.evilweb-sandbox.oaiusercontent.com','https://nested.mcp-app-123.web-sandbox.oaiusercontent.com','https://-bad.web-sandbox.oaiusercontent.com','https://bad-.web-sandbox.oaiusercontent.com','https://bad_name.web-sandbox.oaiusercontent.com','https://*.web-sandbox.oaiusercontent.com','https://'+'x'.repeat(64)+'.web-sandbox.oaiusercontent.com',undefined])assert.equal(browserOriginAllowed(bad,rules),false,String(bad));
 });
 
+test('the observed ChatGPT iPhone app origin is supported without accepting arbitrary underscore hosts',()=>{
+ const host='asdk_app_6ad027bc797481919be6c462bdc937bf.web-sandbox.oaiusercontent.com',rules=[chatgptSandboxOrigins];
+ assert.equal(browserOriginAllowed('https://'+host,rules),true);
+ for(const bad of ['http://'+host,'https://'+host+':443','https://'+host+'/','https://user@'+host,'https://'+host+'.evil.invalid','https://nested.'+host,'https://asdk_app_'+ 'a'.repeat(31)+'.web-sandbox.oaiusercontent.com','https://asdk_app_'+ 'a'.repeat(33)+'.web-sandbox.oaiusercontent.com','https://asdk_app_'+ 'g'.repeat(32)+'.web-sandbox.oaiusercontent.com','https://other_app_6ad027bc797481919be6c462bdc937bf.web-sandbox.oaiusercontent.com'])assert.equal(browserOriginAllowed(bad,rules),false,bad);
+});
+
+test('the observed iPhone app origin still needs the correct single-use viewer ticket',{timeout:10000},async t=>{
+ const relay=createBrowserRelay({secret,allowedOrigins:[chatgptSandboxOrigins]}),url=await relay.listen();t.after(()=>relay.close());
+ const origin='https://asdk_app_6ad027bc797481919be6c462bdc937bf.web-sandbox.oaiusercontent.com',c=claims(),a=await peer(url,signRelayTicket(secret,c));
+ const viewer=await peer(url,signRelayTicket(secret,{...c,role:'viewer'}),origin);assert.equal(viewer.welcome.role,'viewer');
+ const replay=new WebSocket(url,{origin});replay.on('error',()=>{});await once(replay,'open');const closed=once(replay,'close');replay.send(JSON.stringify({type:'authenticate',ticket:signRelayTicket(secret,{...c,role:'viewer'})}));assert.equal((await closed)[0],1008);
+ viewer.ws.close();a.ws.close();
+});
+
 test('an allowed ChatGPT sandbox without a valid session ticket still cannot authenticate',{timeout:10000},async t=>{
  const relay=createBrowserRelay({secret,allowedOrigins:[chatgptSandboxOrigins]}),url=await relay.listen();t.after(()=>relay.close());
  const ws=new WebSocket(url,{origin:'https://mcp-app-123.web-sandbox.oaiusercontent.com'});ws.on('error',()=>{});await once(ws,'open');const closed=once(ws,'close');

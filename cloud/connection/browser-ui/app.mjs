@@ -28,7 +28,7 @@ function selectBinding(){const value=binding.execution+':'+binding.deviceId;if(!
 async function connect(result){
  result=browserViewerEnvelope(result);const metadata=result._meta?.['pc/browser'],recovery=result.structuredContent?.recovery??{needsNavigation:result.structuredContent?.url==='about:blank'};if(!metadata)throw Error('The host reply is missing browser connection details.');
  closeView();binding=metadata;sessions.set(binding.execution+':'+binding.deviceId,binding);selectBinding();if(result.structuredContent?.profileId)$('profile').value=result.structuredContent.profileId;
- const generation=connectionGeneration;connectionError=null;connectedHint=recovery?.needsNavigation?'Browser recovered to a blank page. Press Go to navigate; previous actions were not replayed.':'Connected. Tap Take control to interact.';
+ const generation=connectionGeneration;connectionError=null;connectedHint=recovery?.needsNavigation?'Browser recovered to a blank page. Press Go to navigate; previous actions were not replayed.':result.structuredContent?.reattachedExisting?'Reconnected to the browser already open for this profile. Press Go to navigate.':'Connected. Tap Take control to interact.';
  message('Opening the live connection…');ws=new WebSocket(binding.url);const socket=ws;
  connectionTimer=setTimeout(()=>{if(generation!==connectionGeneration||frame)return;connectionError??='No live picture arrived. The connection could not finish on this device.';socket.close();message(connectionError+' Tap Reconnect view.');controls();},15000);
  socket.onopen=()=>{if(generation!==connectionGeneration)return;message('Authenticating the live view…');socket.send(JSON.stringify({type:'authenticate',ticket:binding.viewerToken}));};

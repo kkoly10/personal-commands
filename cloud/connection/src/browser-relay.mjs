@@ -7,7 +7,9 @@ const same=(a,b)=>['channelId','deviceId','sessionId','principal','expiresAt'].e
 // ChatGPT assigns each app a sandbox subdomain. Opt in to that host family;
 // this rule does not grant a session, replace its ticket, or match other domains.
 export const chatgptSandboxOrigins='https://*.web-sandbox.oaiusercontent.com';
-const chatgptSandboxOrigin=/^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.web-sandbox\.oaiusercontent\.com$/;
+// ChatGPT's iOS host uses its registered app ID with underscores. Keep this
+// observed family narrow; arbitrary underscore labels are not sandbox origins.
+const chatgptSandboxOrigin=/^https:\/\/(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?|asdk_app_[a-f0-9]{32})\.web-sandbox\.oaiusercontent\.com$/;
 export const browserOriginAllowed=(origin,rules)=>typeof origin==='string'&&rules.some(rule=>rule===chatgptSandboxOrigins?chatgptSandboxOrigin.test(origin):rule===origin);
 // Ephemeral media only. No owner/provider credentials, browser commands or SQL.
 // TLS terminates at the operator's reverse proxy; default bind is loopback.

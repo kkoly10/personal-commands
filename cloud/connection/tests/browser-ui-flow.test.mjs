@@ -39,6 +39,12 @@ test('bad addresses never dispatch opening; duplicate taps and uncertain retries
  p.$('url').value='other.example';await p.$('open').onclick();assert.equal(attempt,1);
  p.$('url').value='https://google.com/';await p.$('open').onclick();assert.equal(attempt,2);assert.equal(p.calls.filter(c=>c.name==='browser.workspace')[1].args.operationId,original);
 });
+
+test('reattaching a busy profile keeps the existing address and explains that Go is a separate navigation',async t=>{
+ const p=await panel(t,{call:async(name,args,result)=>name==='browser.workspace'?{...result(),structuredContent:{...result().structuredContent,reattachedExisting:true,url:'https://already-open.invalid/'}}:undefined});
+ p.$('executor').value='local:mac';await p.$('executor').onchange();p.$('url').value='different.invalid';await p.$('open').onclick();await p.settle();
+ assert.equal(p.$('take').disabled,false);assert.match(p.$('message').textContent,/already open.*Press Go/);assert(!p.calls.some(c=>c.action==='input'||c.action==='control'));
+});
 test('a late renewal for Mac cannot steal a newly selected cloud panel or trigger reopening',async t=>{
  let release;const waiting=new Promise(resolve=>{release=resolve;});
  const p=await panel(t,{call:async(name,args,result)=>{if(name==='browser.viewer.renew'){await waiting;return result();}}});p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();
