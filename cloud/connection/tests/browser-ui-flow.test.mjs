@@ -7,20 +7,63 @@ import * as state from '../browser-ui/state.mjs';
 
 // Exercise the real UI module and its event handlers. This bounded DOM/relay
 // fixture tests wiring and races, not Safari rendering or Internet media.
-async function panel(t,{embedded=false,initialResult,call,profiles=[],bitmap=async()=>({close(){}}),autoFrame=true,inputHook,displayMode='fullscreen',messageFailure=false,authSession={authenticated:true,access:'connection_key'}}={}){
+async function panel(t,{embedded=false,initialResult,call,profiles=[],bitmap=async()=>({close(){}}),autoFrame=true,inputHook,messageHook,displayMode='fullscreen',hostContext={},messageFailure=false,authSession={authenticated:true,access:'connection_key'}}={}){
  const elements=new Map(),listeners=new Map(),calls=[],sockets=[],timers=new Set(),scheduled=new Map();let host;
- const document={body:{classList:{toggle(){}}},activeElement:null,getElementById(id){if(!elements.has(id))elements.set(id,{id,value:id==='profile'?'workspace':id==='url'?'https://example.com':'',disabled:['go','take','return','text','reconnect','recover','enter'].includes(id),hidden:id==='screen',style:{},dataset:{},classList:{toggle(){}},options:[],textContent:'',scrollLeft:0,scrollTop:0,clientWidth:350,clientHeight:250,setAttribute(){},focus(){document.activeElement=this;},replaceChildren(...v){this.options=v;this.value=v[0]?.value??'';},add(v){this.options.push(v);},getBoundingClientRect(){return {left:0,top:0,width:350,height:250};},getContext(){return {drawImage(){},clearRect(){calls.push({action:"clear_view"});}};},setPointerCapture(){},releasePointerCapture(){}});return elements.get(id);}};
+ const classes=()=>{const values=new Set();return {toggle(name,on){if(on===undefined)on=!values.has(name);on?values.add(name):values.delete(name);return on;},contains:name=>values.has(name)};},style=()=>({setProperty(name,value){this[name]=value;},removeProperty(name){delete this[name];}});
+ const document={documentElement:{style:style(),clientWidth:393,clientHeight:852},body:{classList:classes()},activeElement:null,getElementById(id){if(!elements.has(id))elements.set(id,{id,value:id==='profile'?'workspace':id==='url'?'https://example.com':'',disabled:['go','take','return','text','reconnect','recover','enter'].includes(id),hidden:id==='screen',style:style(),dataset:{},classList:classes(),options:[],textContent:'',scrollLeft:0,scrollTop:0,clientWidth:350,clientHeight:250,setAttribute(name,value){this[name]=value;},focus(){document.activeElement=this;},blur(){if(document.activeElement===this)document.activeElement=null;},scrollIntoView(){calls.push({localScroll:id});},replaceChildren(...v){this.options=v;this.value=v[0]?.value??'';},add(v){this.options.push(v);},getBoundingClientRect(){return {left:0,top:0,width:350,height:250};},getContext(){return {drawImage(){},clearRect(){calls.push({action:"clear_view"});}};},setPointerCapture(){},releasePointerCapture(){}});return elements.get(id);}};
  const nativeProfiles=new Map(),result=(id='owned-session',where={execution:'local',deviceId:'mac'},profileId='workspace')=>({structuredContent:{sessionId:id,profileId,state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'},_meta:{'pc/browser':{...where,sessionId:id,url:'wss://synthetic.invalid/'+where.deviceId+'/'+id,viewerToken:'synthetic-ticket',expiresAt:Date.now()+600000}}});
  const server=async(name,args)=>{calls.push({name,args:structuredClone(args)});const key=(args.execution??'local')+':'+(args.deviceId??'mac'),available=typeof profiles==='function'?profiles(args):profiles,reply=(id=args.sessionId??'owned-session')=>result(id,{execution:args.execution??'local',deviceId:args.deviceId??'mac'},args.profileId??available.find(p=>p.sessionId===id)?.profileId??nativeProfiles.get(key)??'workspace');let value;if(call)value=await call(name,args,reply);if(value===undefined)value=name==='browser.workspace.executors'?{structuredContent:{executors:[{execution:'local',deviceId:'mac',platform:'darwin',label:'Mac',status:'online',mediaAvailable:true},{execution:'local',deviceId:'windows',platform:'win32',label:'Windows',status:'online',mediaAvailable:true},{execution:'cloud',deviceId:'cloud',platform:'linux',label:'Cloud',status:'online',mediaAvailable:true}]}}:name==='browser.workspace.profiles'?{structuredContent:{execution:args.execution,deviceId:args.deviceId,profiles:available}}:reply();if(!value.isError&&value.structuredContent?.profileId)nativeProfiles.set(key,value.structuredContent.profileId);return value;};
- class App{constructor(){host=this;}async connect(){if(initialResult)await this.ontoolresult(initialResult);}callServerTool({name,arguments:args}){return server(name,args);}getHostContext(){return {displayMode:'inline',availableDisplayModes:['inline','fullscreen']};}async requestDisplayMode(args){calls.push({display:args});return {mode:displayMode};}async sendMessage(args){calls.push({hostMessage:args});if(messageFailure==='rejected')return {isError:true};if(messageFailure)throw Error('Host message unavailable');return {};}}
+ class App{constructor(){host=this;}async connect(){if(initialResult)await this.ontoolresult(initialResult);}callServerTool({name,arguments:args}){return server(name,args);}getHostContext(){return {displayMode:'inline',availableDisplayModes:['inline','fullscreen'],...hostContext};}async requestDisplayMode(args){calls.push({display:args});return {mode:args.mode==='inline'?'inline':displayMode};}async sendMessage(args){calls.push({hostMessage:args});await messageHook?.(args);if(messageFailure==='rejected')return {isError:true};if(messageFailure)throw Error('Host message unavailable');return {};}}
  class Socket{static OPEN=1;constructor(url){this.sessionId=new URL(url).pathname.split('/').at(-1)||'owned-session';this.readyState=1;sockets.push(this);queueMicrotask(()=>this.onopen?.());}send(raw){const m=JSON.parse(raw);if(m.type==='authenticate'){queueMicrotask(()=>{this.emit({type:'welcome'});this.emit({type:'status',value:{sessionId:this.sessionId,state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'}});if(autoFrame)this.emit({type:'frame',jpeg:'AA==',frame:{sessionId:this.sessionId,width:700,height:500,pageId:'page',documentGeneration:1,viewportGeneration:1}});});return;}calls.push(m);void Promise.resolve(inputHook?.(m)).then(error=>this.emit({type:'response',id:m.id,...(error?{error:{code:error}}:{value:m.action==='control'?{sessionId:this.sessionId,state:'ready',controller:m.args.controller,leaseEpoch:2,url:'https://example.com'}:m.action==='input'?{delivered:true,sequence:m.args.sequence}:{sessionId:this.sessionId,state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'}})}));}emit(value){this.onmessage?.({data:JSON.stringify(value)});}close(){this.readyState=3;this.onclose?.({code:1000});}}
- const window={parent:null,addEventListener:(name,fn)=>listeners.set(name,fn)};window.parent=embedded?{}:window;
+ const window={parent:null,innerWidth:393,innerHeight:852,addEventListener:(name,fn)=>listeners.set(name,fn)};window.parent=embedded?{}:window;
  const source=(await fs.readFile(new URL('../browser-ui/app.mjs',import.meta.url),'utf8')).replace(/^import .*;\r?\n/gm,'');
  const context=vm.createContext({document,window,App,...state,WebSocket:Socket,Option:class{constructor(text,value){this.text=text;this.value=value;}},URL,crypto:webcrypto,AbortController,Blob,Uint8Array,atob,createImageBitmap:bitmap,Image:class{set src(value){assert.match(value,/^data:image\/jpeg;base64,/);queueMicrotask(()=>this.onload?.());}},queueMicrotask,Date,console,fetch:async(path,options={})=>({ok:true,json:()=>path==='/app/api/session'?authSession:server({'executors':'browser.workspace.executors','profiles':'browser.workspace.profiles','workspace':'browser.workspace','renew':'browser.viewer.renew','recover':'browser.workspace.recover'}[path.split('/').at(-1)],options.body?JSON.parse(options.body):{})}),setInterval:()=>0,setTimeout:(fn,ms)=>{const id=setTimeout(fn,ms);timers.add(id);scheduled.set(id,{fn,ms});return id;},clearTimeout:id=>{clearTimeout(id);timers.delete(id);scheduled.delete(id);}});
  await vm.runInContext('(async()=>{'+source+'})()',context);t.after(()=>{for(const id of timers)clearTimeout(id);for(const socket of sockets)socket.close();});
  const settle=async()=>{for(let i=0;i<8;i++)await new Promise(resolve=>setImmediate(resolve));};await settle();
- return {$:id=>document.getElementById(id),calls,sockets,listeners,result,settle,hostResult:value=>host.ontoolresult(value),hostContext:value=>host.onhostcontextchanged(value),expire:ms=>{for(const [id,item]of scheduled)if(item.ms===ms){clearTimeout(id);scheduled.delete(id);item.fn();}}};
+ return {$:id=>document.getElementById(id),document,window,calls,sockets,listeners,result,settle,hostResult:value=>host.ontoolresult(value),hostContext:value=>host.onhostcontextchanged(value),expire:ms=>{for(const [id,item]of scheduled)if(item.ms===ms){clearTimeout(id);scheduled.delete(id);item.fn();}}};
 }
+
+test('fullscreen respects host insets and partial usable-height updates without reconnecting or clearing a draft',async t=>{
+ const p=await panel(t,{embedded:true,hostContext:{displayMode:'fullscreen',platform:'mobile',safeAreaInsets:{top:59,right:0,bottom:112,left:0},containerDimensions:{height:852,width:393}},initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});
+ await p.$('take').onclick();p.$('text').value='owned unsent draft';
+ const before=p.calls.filter(c=>c.name==='browser.viewer.renew').length,socket=p.sockets.at(-1);
+ p.hostContext({containerDimensions:{height:480}});
+ assert.equal(p.document.documentElement.style['--pc-safe-top'],'59px');assert.equal(p.document.documentElement.style['--pc-safe-bottom'],'112px');assert.equal(p.document.documentElement.style['--pc-host-height'],'480px');
+ assert.equal(p.document.body.classList.contains('compact-height'),true);
+ assert.equal(p.document.body.classList.contains('expanded'),true);assert.equal(p.$('text').value,'owned unsent draft');assert.equal(p.sockets.at(-1),socket);assert.equal(p.calls.filter(c=>c.name==='browser.viewer.renew').length,before);
+ p.hostContext({safeAreaInsets:{bottom:136}});assert.equal(p.document.documentElement.style['--pc-safe-top'],'59px');assert.equal(p.document.documentElement.style['--pc-safe-bottom'],'136px');
+});
+test('only the appropriate connect or ownership action is visible and typing is an explicit local tray',async t=>{
+ const p=await panel(t);p.$('executor').value='local:mac';await p.$('executor').onchange();assert.equal(p.$('open').hidden,false);assert.equal(p.$('reconnect').hidden,true);assert.equal(p.$('recover').hidden,true);
+ await p.$('open').onclick();await p.settle();assert.equal(p.$('open').hidden,true);assert.equal(p.$('take').hidden,false);assert.equal(p.$('return').hidden,true);assert.equal(p.$('typing').hidden,true);
+ await p.$('take').onclick();assert.equal(p.$('take').hidden,true);assert.equal(p.$('type').hidden,false);assert.equal(p.$('return').hidden,false);assert.equal(p.$('typing').hidden,true);
+ await p.$('type').onclick();p.$('text').value='unsent';await p.$('typing-close').onclick();assert.equal(p.$('typing').hidden,true);await p.$('type').onclick();assert.equal(p.$('text').value,'unsent');assert.equal(p.calls.filter(c=>c.action==='input').length,0);
+});
+
+test('compact-view More is local presentation and preserves the session and unsent draft',async t=>{
+ const p=await panel(t,{embedded:true,hostContext:{displayMode:'fullscreen',containerDimensions:{height:393}},initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});
+ await p.$('take').onclick();p.$('text').value='owned unsent draft';const socket=p.sockets.at(-1),before=p.calls.length;
+ // Match the HTML default; the bounded DOM fixture does not parse attributes.
+ p.$('options').hidden=true;
+ await p.$('more').onclick();assert.equal(p.document.body.classList.contains('options-open'),true);assert.equal(p.$('options').hidden,false);
+ await p.$('more').onclick();assert.equal(p.document.body.classList.contains('options-open'),false);assert.equal(p.$('options').hidden,true);
+ assert.equal(p.$('text').value,'owned unsent draft');assert.equal(p.sockets.at(-1),socket);assert.equal(p.calls.length,before);
+});
+test('closing enlarged view preserves human ownership and draft; explicit Done alone hands back and closes the enlarged view',async t=>{
+ const p=await panel(t,{embedded:true,initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});await p.$('expand').onclick();await p.$('take').onclick();p.$('text').value='private draft';
+ await p.$('expand').onclick();assert.equal(p.document.body.classList.contains('expanded'),false);assert.equal(p.$('text').value,'private draft');assert.equal(p.calls.filter(c=>c.hostMessage).length,0);assert.equal(p.calls.filter(c=>c.action==='control').length,1);
+ await p.$('expand').onclick();await p.$('return').onclick();assert.equal(p.calls.filter(c=>c.hostMessage).length,1);assert.equal(p.document.body.classList.contains('expanded'),false);assert.equal(p.$('text').value,'');
+});
+test('a pending handback cannot be interrupted by retaking the same browser and a late acknowledgement cannot close another computer',async t=>{
+ let release;const pendingMessage=new Promise(resolve=>{release=resolve;});const p=await panel(t,{embedded:true,messageHook:()=>pendingMessage,initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});
+ await p.$('expand').onclick();await p.$('take').onclick();const done=p.$('return').onclick();await p.settle();assert.equal(p.$('take').disabled,true);assert.equal(p.$('go').disabled,true);
+ p.$('executor').value='cloud:cloud';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();const closeCalls=p.calls.filter(c=>c.display?.mode==='inline').length;release();await done;assert.equal(p.calls.filter(c=>c.display?.mode==='inline').length,closeCalls);assert.equal(p.$('executor').value,'cloud:cloud');
+});
+test('a single saved browser is chosen without exposing its technical profile while multiple browsers remain selectable',async t=>{
+ const single=await panel(t,{profiles:[{sessionId:'saved',profileId:'owner-workspace-20261024',state:'ready'}]});single.$('executor').value='cloud:cloud';await single.$('executor').onchange();assert.equal(single.$('existing').value,'saved');assert.equal(single.$('existing-label').hidden,true);
+ const many=await panel(t,{profiles:[{sessionId:'a',profileId:'work',state:'ready'},{sessionId:'b',profileId:'personal',state:'ready'}]});many.$('executor').value='cloud:cloud';await many.$('executor').onchange();assert.equal(many.$('existing-label').hidden,false);assert.equal(many.$('existing').value,'');
+ const html=await fs.readFile(new URL('../browser-ui/view.html',import.meta.url),'utf8');assert.match(html,/<details[^>]+id="advanced"[^>]*>[\s\S]*?id="profile"[\s\S]*?<\/details>/);
+});
 
 test('ordinary address opens the selected Mac from a disconnected panel; Go and Enter use the same path',async t=>{
  for(const method of ['open','go','enter'])await t.test(method,async t=>{
@@ -119,7 +162,7 @@ test('a verified capacity refusal opens nothing and permits only a later explici
  for(const embedded of [false,true]){
   let attempts=0;const p=await panel(t,{embedded,call:async name=>{if(name==='browser.workspace'&&++attempts===1)return {isError:true,content:[{type:'text',text:JSON.stringify({error:{code:'BROWSER_SESSION_CAPACITY'}})}]};}});
   p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();
-  assert.equal(attempts,1);assert.equal(p.sockets.length,0);assert.match(p.$('message').textContent,/All browser slots.*No new browser was opened/);
+  assert.equal(attempts,1);assert.equal(p.sockets.length,0);assert.match(p.$('message').textContent,/already open.*saved browser.*No new browser was opened/);
   const original=p.calls.find(c=>c.name==='browser.workspace').args.operationId;
   p.$('url').value='https://example.com/new-choice';await p.$('open').onclick();await p.settle();assert.equal(attempts,2);assert.equal(p.sockets.length,1);assert.notEqual(p.calls.filter(c=>c.name==='browser.workspace').at(-1).args.operationId,original);
  }
@@ -181,7 +224,7 @@ test('a structured host rejection of continuation is not reported as a resumed a
 });
 
 test('partial host theme or viewport updates cannot reset the enlarged presentation',async t=>{
- const p=await panel(t,{embedded:true,initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});await p.$('open').onclick();assert.equal(p.$('expand').textContent,'Return to chat');p.hostContext({theme:'dark'});p.hostContext({containerDimensions:{height:600}});assert.equal(p.$('expand').textContent,'Return to chat');
+ const p=await panel(t,{embedded:true,initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});await p.$('open').onclick();assert.equal(p.$('expand').textContent,'Close enlarged view');p.hostContext({theme:'dark'});p.hostContext({containerDimensions:{height:600}});assert.equal(p.$('expand').textContent,'Close enlarged view');
 });
 
 test('an account change clears a phone draft and a late input acknowledgement cannot restore controls or send Enter',async t=>{
@@ -210,7 +253,7 @@ test('changing accounts clears already visible saved-profile names as well as ca
 
 test('restoring a definitely closed session leaves Open usable and never tries recovery or opening without a click',async t=>{
  const p=await panel(t,{embedded:true,initialResult:{structuredContent:{profileId:'saved-owner-profile'},_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'closed-session'}}},call:async(name)=>name==='browser.viewer.renew'?{isError:true,content:[{type:'text',text:JSON.stringify({error:{code:'BROWSER_SESSION_CLOSED'}})}]}:undefined});
- assert.equal(p.$('reconnect').disabled,true);assert.equal(p.$('recover').disabled,true);assert.equal(p.$('open').disabled,false);assert.equal(p.$('go').disabled,false);assert.match(p.$('message').textContent,/closed.*Open browser/i);
+ assert.equal(p.$('reconnect').disabled,true);assert.equal(p.$('recover').disabled,true);assert.equal(p.$('open').disabled,false);assert.equal(p.$('go').disabled,false);assert.match(p.$('message').textContent,/closed.*Connect/i);
  assert(!p.calls.some(c=>c.name==='browser.workspace'||c.name==='browser.workspace.recover'));
  await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false);assert.equal(p.calls.filter(c=>c.name==='browser.workspace').length,1);assert.equal(p.calls.find(c=>c.name==='browser.workspace').args.profileId,'saved-owner-profile');
 });
@@ -254,7 +297,7 @@ test('connection diagnostics appear before the live viewport instead of below th
 
 test('a closed lifecycle outcome in structuredContent works even when the chat host converts tool failures to exceptions',async t=>{
  const p=await panel(t,{embedded:true,initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'closed-session'}}},call:async name=>name==='browser.viewer.renew'?{structuredContent:{state:'closed',error:{code:'BROWSER_SESSION_CLOSED'}}}:undefined});
- assert.equal(p.$('reconnect').disabled,true);assert.equal(p.$('go').disabled,false);assert.match(p.$('message').textContent,/closed.*Open browser/i);await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false);
+ assert.equal(p.$('reconnect').disabled,true);assert.equal(p.$('go').disabled,false);assert.match(p.$('message').textContent,/closed.*Connect/i);await p.$('open').onclick();await p.settle();assert.equal(p.$('take').disabled,false);
 });
 
 test('a definite opening capacity refusal can be retried after capacity returns without replaying the refused operation',async t=>{

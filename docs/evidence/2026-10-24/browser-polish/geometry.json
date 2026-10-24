@@ -1,0 +1,82 @@
+{
+  "expanded-geometry": {
+    "controls": [
+      {
+        "bottom": 128,
+        "text": "Close enlarged view",
+        "top": 74
+      },
+      {
+        "bottom": 123,
+        "text": "More",
+        "top": 79
+      },
+      {
+        "bottom": 185,
+        "text": "Go",
+        "top": 141
+      },
+      {
+        "bottom": 730,
+        "text": "Take control",
+        "top": 686
+      }
+    ],
+    "height": 852,
+    "paddingBottom": "112px",
+    "paddingTop": "59px"
+  },
+  "short-height-first": {
+    "controlsBottom": 439,
+    "controlsTop": 291,
+    "doneBottom": 344,
+    "doneTop": 300,
+    "height": 500,
+    "inputTop": 354,
+    "scrollHeight": 551,
+    "scrollTop": 0,
+    "sendBottom": 450
+  },
+  "short-height-green": {
+    "controlsBottom": 388,
+    "controlsTop": 191,
+    "doneBottom": 244,
+    "doneTop": 200,
+    "height": 500,
+    "inputTop": 254,
+    "scrollHeight": 500,
+    "sendBottom": 350
+  },
+  "landscape-first": {
+    "doneBottom": 310,
+    "doneTop": 266,
+    "footerBottom": 322,
+    "height": 393,
+    "scrollHeight": 434
+  },
+  "landscape-green": {
+    "addressHidden": true,
+    "doneBottom": 269,
+    "doneTop": 225,
+    "footerBottom": 281,
+    "height": 393,
+    "scrollHeight": 393
+  },
+  "missing-insets-green": {
+    "bottomPadding": "128px",
+    "closeTop": 79,
+    "doneBottom": 714,
+    "height": 852,
+    "scrollHeight": 852,
+    "topPadding": "64px"
+  },
+  "narrow-typing-green": {
+    "doneBottom": 296,
+    "doneTop": 236,
+    "footerBottom": 440,
+    "height": 568,
+    "scrollHeight": 568,
+    "sendBottom": 402,
+    "sendTop": 358
+  }
+}

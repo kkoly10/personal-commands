@@ -1,0 +1,94 @@
+{
+  "synthetic": true,
+  "events": [
+    {
+      "kind": "tool",
+      "name": "browser.viewer.renew",
+      "deviceId": "33333333-3333-4333-8333-333333333333",
+      "sessionId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    },
+    {
+      "kind": "tool",
+      "name": "browser.workspace.executors"
+    },
+    {
+      "kind": "tool",
+      "name": "browser.viewer.renew",
+      "deviceId": "33333333-3333-4333-8333-333333333333",
+      "sessionId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    },
+    {
+      "kind": "tool",
+      "name": "browser.workspace.profiles",
+      "deviceId": "33333333-3333-4333-8333-333333333333"
+    },
+    {
+      "kind": "control",
+      "controller": "human"
+    },
+    {
+      "kind": "input",
+      "eventKind": "text",
+      "textLength": 17
+    },
+    {
+      "kind": "tool",
+      "name": "browser.viewer.renew",
+      "deviceId": "33333333-3333-4333-8333-333333333333",
+      "sessionId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    },
+    {
+      "kind": "tool",
+      "name": "browser.workspace.executors"
+    },
+    {
+      "kind": "tool",
+      "name": "browser.viewer.renew",
+      "deviceId": "33333333-3333-4333-8333-333333333333",
+      "sessionId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    },
+    {
+      "kind": "tool",
+      "name": "browser.workspace.profiles",
+      "deviceId": "33333333-3333-4333-8333-333333333333"
+    },
+    {
+      "kind": "control",
+      "controller": "agent"
+    },
+    {
+      "kind": "continuation",
+      "role": "user"
+    },
+    {
+      "kind": "tool",
+      "name": "browser.viewer.renew",
+      "deviceId": "33333333-3333-4333-8333-333333333333",
+      "sessionId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    },
+    {
+      "kind": "tool",
+      "name": "browser.workspace.executors"
+    },
+    {
+      "kind": "tool",
+      "name": "browser.viewer.renew",
+      "deviceId": "33333333-3333-4333-8333-333333333333",
+      "sessionId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    },
+    {
+      "kind": "tool",
+      "name": "browser.workspace.profiles",
+      "deviceId": "33333333-3333-4333-8333-333333333333"
+    },
+    {
+      "kind": "control",
+      "controller": "human"
+    },
+    {
+      "kind": "input",
+      "eventKind": "text",
+      "textLength": 18
+    }
+  ]
+}
