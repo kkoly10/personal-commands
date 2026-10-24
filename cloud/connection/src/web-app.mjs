@@ -2,7 +2,7 @@ import {createHash, createHmac, randomUUID, timingSafeEqual} from 'node:crypto';
 import * as z from 'zod/v4';
 import {connectionFailure} from './errors.mjs';
 import {createBrowserService} from './browser-service.mjs';
-import {workspaceSchema,recoverySchema} from './browser-mcp.mjs';
+import {workspaceSchema,recoverySchema,browserExecutorSchema} from './browser-mcp.mjs';
 
 const cookieName = 'pc_workspace';
 const sessionMs = 8 * 60 * 60 * 1000;
@@ -110,6 +110,7 @@ export async function handleWebApp(req, res, {store, ownerToken, publicUrl, orig
     if (!session) return send(401, {error: {code: 'WEB_SESSION_REQUIRED'}});
     if (suffix === 'session' && req.method === 'GET') { query([]); return send(200, {authenticated: true, expiresAt: session.expiresAt}); }
     if(suffix==='browser/executors'&&req.method==='GET'){query([]);return send(200,await createBrowserService(store,{ownerToken}).executors());}
+    if(suffix==='browser/profiles'&&req.method==='POST'){query([]);return send(200,await createBrowserService(store,{ownerToken}).profiles(parse(browserExecutorSchema,await readJson(req,4096))));}
     if(suffix==='browser/workspace'&&req.method==='POST'){query([]);return send(200,await createBrowserService(store,{ownerToken}).workspace(parse(workspaceSchema,await readJson(req,4096))));}
     if(suffix==='browser/renew'&&req.method==='POST'){query([]);const a=parse(z.strictObject({execution:z.enum(['local','cloud']),deviceId:uuid.optional(),sessionId:uuid}),await readJson(req,4096));return send(200,await createBrowserService(store,{ownerToken}).viewer(a));}
     if(suffix==='browser/recover'&&req.method==='POST'){query([]);return send(200,await createBrowserService(store,{ownerToken}).recover(parse(recoverySchema,await readJson(req,4096))));}

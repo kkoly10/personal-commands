@@ -56,5 +56,6 @@ export function createBrowserService(store,{ownerToken,cloudDeviceId=process.env
   return result;
  };
  const recover=async a=>{const recovered=await call('browser.session.recover',a),result=await viewer({execution:a.execution,...(a.deviceId?{deviceId:a.deviceId}:{}),sessionId:a.sessionId});result.structuredContent={...result.structuredContent,recovery:{needsNavigation:recovered.recovery?.needsNavigation===true,previousEffectsReplayed:false,sameDevice:true}};return result;};
- return {executors,call,viewer,workspace,recover};
+ const profiles=async a=>{const device=await resolve(a);if(!device.capabilities.includes('browser.profiles'))throw fail('BROWSER_PROFILE_LIST_UNAVAILABLE');const value=await call('browser.profiles',a);return {execution:a.execution,deviceId:device.id,profiles:(Array.isArray(value.profiles)?value.profiles:[]).filter(p=>id.test(p.sessionId??'')&&/^[a-zA-Z0-9][\w-]{0,79}$/.test(p.profileId??'')&&['ready','disconnected','recovery_required','opening','recovering'].includes(p.state)).slice(0,64).map(({sessionId,profileId,state})=>({sessionId,profileId,state}))};};
+ return {executors,profiles,call,viewer,workspace,recover};
 }

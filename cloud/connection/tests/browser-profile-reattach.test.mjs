@@ -44,3 +44,7 @@ test('a closed session is distinguished from an interrupted one before any relay
   assert.deepEqual(f.calls.map(c=>c.tool),['browser.session.status']);
  }
 });
+
+test('available profiles belong to the exact chosen executor and do not create viewers, open or navigate browsers',async()=>{
+ const f=fixture(),result=await f.service.profiles({execution:'cloud',deviceId:f.deviceId});assert.equal(result.deviceId,f.deviceId);assert.equal(result.execution,'cloud');assert.deepEqual(result.profiles,[{profileId:'owner-profile',sessionId:f.sessionId,state:'ready'}]);assert.deepEqual(f.calls.map(c=>c.tool),['browser.profiles']);assert(f.calls.every(c=>c.deviceId===f.deviceId));
+});
