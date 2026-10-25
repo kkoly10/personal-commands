@@ -1,0 +1,6 @@
+{
+  "error": "browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:\\Users\\Komlan\\AppData\\Local\\ms-playwright\\webkit-2368\\Playwright.exe --inspector-pipe --disable-accelerated-compositing --headless --no-startup-window\n<launched> pid=15700\nCall log:\n\u001b[2m  - <launching> C:\\Users\\Komlan\\AppData\\Local\\ms-playwright\\webkit-2368\\Playwright.exe --inspector-pipe --disable-accelerated-compositing --headless --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=15700\u001b[22m\n\u001b[2m  - [pid=15700] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=15700] <kill>\u001b[22m\n\u001b[2m  - [pid=15700] <will force kill>\u001b[22m\n\u001b[2m  - [pid=15700] <process did exit: exitCode=3236495362, signal=null>\u001b[22m\n\u001b[2m  - [pid=15700] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=15700] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=15700] <gracefully close end>\u001b[22m\n",
+  "checks": [],
+  "captures": [],
+  "errors": []
+}

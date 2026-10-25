@@ -1,0 +1,27 @@
+✔ CDP notifications are delivered and disconnect fences pending work (1.225042ms)
+✔ headed browser effects retain foreground protection; isolated headless actions use exact session locks (0.507917ms)
+✔ two exact windows, takeover during press, durable receipts and second-writer exclusion (1856.494917ms)
+✔ developer diagnostics explain a broken preview without returning request credentials or bodies (912.614666ms)
+✔ browser upload and download preserve actual bytes, path scope and owner binding (1044.646541ms)
+✔ large artifact chunks have an independent full-file hash and detect modification between chunks (89.2995ms)
+✔ real registry credentials gate HTTP viewer frames, controls, input and revocation (1066.490541ms)
+✔ human text refuses a missing or read-only target, then reaches an explicitly focused editable field (1195.447333ms)
+✔ human history uses native entries across pages and SPA state, rejects stale targets, and reload never repeats input (1183.517583ms)
+✔ agent completes a popup authentication fixture, returns to its opener, and preserves exact page identity (1257.411417ms)
+✔ the native tool catalog exposes explicit page selection with a durable operation ID (0.789ms)
+✔ hard manager crash preserves the exact browser, unknown effects and human ownership (1983.314209ms)
+✔ a substituted browser record cannot close or adopt an unrelated owned test browser (1853.750166ms)
+✔ managed tools use authenticated runtime, per-effect privacy fences and real human routes (1412.924583ms)
+✔ visible owned Chromium submits trusted input exactly once: fresh (1541.796959ms)
+✔ visible owned Chromium submits trusted input exactly once: recovered (1487.215375ms)
+✔ visible owned Chromium submits trusted input exactly once: human-handback (1509.171083ms)
+✔ visible owned Chromium submits trusted input exactly once: wrong-final-text (3858.468292ms)
+✔ real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup (1322.971541ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25181.366083

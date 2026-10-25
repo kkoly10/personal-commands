@@ -1110,7 +1110,7 @@
   "latestRefreshEvidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
   "latestMessagesToolEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
   "latestAcceptanceEvidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
-  "latestInstalledLiveSourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
+  "latestInstalledLiveSourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
   "latestFlagshipFS9Evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
   "latestFlagshipFS9Status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OWNER_DEFERRED",
   "latestFS6FS8Evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
@@ -1164,15 +1164,29 @@
     "mac": 148,
     "cloud": 13
   },
-  "latestNativeRolloutEvidence": "docs/evidence/2026-10-24/native-rollout/acceptance.json",
-  "latestNativeRolloutReport": "docs/NATIVE-ADDITIONS-ROLLOUT-2026-10-24.md",
+  "latestNativeRolloutEvidence": "docs/evidence/2026-10-24/browser-toolbar/installed-acceptance.json",
+  "latestNativeRolloutReport": "docs/BROWSER-TOOLBAR-POLISH-2026-10-24.md",
   "latestNativeRolloutQualification": {
-    "sourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
-    "windowsMacLivePopupDiagnosticsInputSourceChecks": true,
-    "cloudSourceAndStartupChecks": true,
+    "sourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+    "windowsMacLiveHistoryAndReloadChecks": true,
+    "cloudPackageAndStartupChecks": true,
     "physicalPhoneQualified": false,
     "allToolsFunctionallyCertified": false,
     "generalAutomaticUpgradeHandoff": false,
-    "offlineWindows10Updated": false
-  }
+    "otherWindows10Updated": false
+  },
+  "nativeAdditionsRollout20261024": {
+    "report": "docs/NATIVE-ADDITIONS-ROLLOUT-2026-10-24.md",
+    "evidence": "docs/evidence/2026-10-24/native-rollout/acceptance.json",
+    "qualification": {
+      "sourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
+      "windowsMacLivePopupDiagnosticsInputSourceChecks": true,
+      "cloudSourceAndStartupChecks": true,
+      "physicalPhoneQualified": false,
+      "allToolsFunctionallyCertified": false,
+      "generalAutomaticUpgradeHandoff": false,
+      "offlineWindows10Updated": false
+    }
+  },
+  "latestBrowserToolbarEvidence": "docs/evidence/2026-10-24/browser-toolbar/acceptance.json"
 }

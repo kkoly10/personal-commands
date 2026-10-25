@@ -1,0 +1,27 @@
+✔ CDP notifications are delivered and disconnect fences pending work (2.9199ms)
+✔ headed browser effects retain foreground protection; isolated headless actions use exact session locks (1.1348ms)
+✔ two exact windows, takeover during press, durable receipts and second-writer exclusion (3315.5164ms)
+✔ developer diagnostics explain a broken preview without returning request credentials or bodies (1283.135ms)
+✔ browser upload and download preserve actual bytes, path scope and owner binding (1852.7389ms)
+✔ large artifact chunks have an independent full-file hash and detect modification between chunks (407.3994ms)
+✔ real registry credentials gate HTTP viewer frames, controls, input and revocation (1952.1576ms)
+✔ human text refuses a missing or read-only target, then reaches an explicitly focused editable field (1837.8533ms)
+✔ human history uses native entries across pages and SPA state, rejects stale targets, and reload never repeats input (1992.0386ms)
+✔ agent completes a popup authentication fixture, returns to its opener, and preserves exact page identity (1995.125ms)
+✔ the native tool catalog exposes explicit page selection with a durable operation ID (2.0977ms)
+✔ hard manager crash preserves the exact browser, unknown effects and human ownership (2707.3823ms)
+✔ a substituted browser record cannot close or adopt an unrelated owned test browser (1921.6964ms)
+✔ managed tools use authenticated runtime, per-effect privacy fences and real human routes (2145.3121ms)
+✔ visible owned Chromium submits trusted input exactly once: fresh (1657.1379ms)
+✔ visible owned Chromium submits trusted input exactly once: recovered (1619.7452ms)
+✔ visible owned Chromium submits trusted input exactly once: human-handback (2931.86ms)
+✔ visible owned Chromium submits trusted input exactly once: wrong-final-text (6504.7378ms)
+✔ real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup (2190.1335ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40404.688
