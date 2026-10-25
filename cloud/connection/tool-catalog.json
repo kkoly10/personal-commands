@@ -5510,6 +5510,46 @@
               "properties": {
                 "kind": {
                   "type": "string",
+                  "const": "history"
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "back",
+                    "forward"
+                  ]
+                },
+                "entryId": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "kind",
+                "direction",
+                "entryId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "reload"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
                   "const": "click"
                 },
                 "ref": {

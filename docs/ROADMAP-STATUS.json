@@ -5573,5 +5573,13 @@
     },
     "existingHumanBrowserSessionsPreserved": 3,
     "automaticUpgradeHandoffQualified": false
+  },
+  "browserToolbarPolish20261024": {
+    "scopeId": "SCOPE-045",
+    "status": "SOURCE_IMPLEMENTED_LOCAL_VERIFICATION_IN_PROGRESS",
+    "report": "docs/BROWSER-TOOLBAR-POLISH-2026-10-24.md",
+    "githubHostedCiRequired": false,
+    "physicalPhoneQualified": false,
+    "originalProductGatesRemainOpen": true
   }
 }
