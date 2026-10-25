@@ -1,0 +1,28 @@
+✔ command classifier catches catastrophic, privileged, network and remote write patterns (1.372375ms)
+✔ developer mode denies raw host shell (3.924542ms)
+✔ full shell still blocks network commands and catastrophic commands by default (1.674291ms)
+✔ developer UI requires expected app and rejects dangerous semantic labels (2.994917ms)
+✔ kill switch blocks reads and writes except narrow health (3.059416ms)
+✔ Private Human blocks reads and writes until the marker is removed locally (2.447167ms)
+✔ filesystem write/read/edit/search work end-to-end (110.484125ms)
+✔ idempotent replay does not execute a write twice (25.560166ms)
+✔ process exec runs allowed executable and blocks non-allowlisted executable (88.571625ms)
+✔ kill switch stops runtime writes (13.322292ms)
+✔ registry carries MCP risk annotations (13.747708ms)
+✔ Full Windows host execution honors an explicitly allowlisted PowerShell (11.007125ms)
+✔ PowerShell is not silently allowlisted or enabled in Restricted mode (4.653708ms)
+✔ other shells and lookalike PowerShell paths keep their existing denial (2.728542ms)
+✔ direct and encoded PowerShell commands retain the existing command checks (4.652416ms)
+✔ ambiguous flags, stdin and interactive input cannot escape command inspection (2.127417ms)
+✔ Stop and Private Human still block an allowlisted PowerShell (3.002333ms)
+✔ the saved executable policy is visible in policy.status (1.222959ms)
+﹣ PowerShell script files receive the same command and path checks (0.073875ms) # SKIP
+﹣ native process tools execute a real PowerShell command, encoded command and script with independent file evidence (0.04175ms) # SKIP
+ℹ tests 20
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 370.926084

@@ -5828,5 +5828,18 @@
     },
     "actualWindows10Ui": "CONNECTED_FULL",
     "actualWindows11Ui": "CONNECTED_EXISTING_FULL"
+  },
+  "windowsPowerShellProcess20261025": {
+    "scopeId": "SCOPE-050",
+    "status": "WINDOWS_10_ALLOWLIST_AND_PROCESS_EXECUTION_LIVE_VERIFIED_MAINTENANCE_SETUP_PENDING",
+    "report": "docs/WINDOWS-POWERSHELL-LAUNCH-2026-10-25.md",
+    "sourceBase": "b6785610806f447bde2aee0b91abebc6e3dd5d17",
+    "target": "home desktop windows 10",
+    "configuredPowerShellUserAllowlist": true,
+    "installedLaunchAcceptance": true,
+    "administratorExecutorEnrolled": false,
+    "globalUacChanged": false,
+    "installedSourceCommit": "30a7699c72ae131287a018f59defb38734282174",
+    "evidence": "docs/evidence/2026-10-25/powershell/acceptance.json"
   }
 }

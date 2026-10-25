@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-24",
+  "asOf": "2026-10-25",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -901,6 +901,23 @@
       "cloudWorkerInstalled": true,
       "existingHumanBrowserSessionsPreserved": 3,
       "pullRequest": "https://github.com/kkoly10/personal-commands/pull/27"
+    },
+    {
+      "id": "SCOPE-050",
+      "title": "Persistent Windows PowerShell development launch",
+      "origin": "Owner explicitly requested adding PowerShell to the Windows 10 executable list and persistent maintenance enrollment, October 25, 2026",
+      "reason": "The allowlist and hardcoded raw-shell denial must both be resolved for the requested Windows process route.",
+      "workstreams": [
+        "FS-3",
+        "FS-7",
+        "FS-9",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "WINDOWS_10_ALLOWLIST_AND_PROCESS_EXECUTION_LIVE_VERIFIED_MAINTENANCE_SETUP_PENDING",
+      "acceptance": "Serial red/green adversarial cases; Windows and Mac source checks; actual selected Windows 10 process effects and persistence; administrator enrollment reported separately.",
+      "report": "docs/WINDOWS-POWERSHELL-LAUNCH-2026-10-25.md",
+      "evidence": "docs/evidence/2026-10-25/powershell/acceptance.json"
     }
   ]
 }
