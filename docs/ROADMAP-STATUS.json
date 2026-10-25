@@ -5683,5 +5683,64 @@
       "scheduledTimer": "PASSED_ACTUAL_61066_MS_RECOVERY",
       "completeWindowsRerun": "PENDING"
     }
+  },
+  "windowsRecoveryMissingPayload20261025": {
+    "report": "docs/WINDOWS-RECOVERY-MISSING-PAYLOAD-2026-10-25.md",
+    "status": "COMPILED_DISPOSABLE_WINDOWS_ACCEPTANCE_PASSED_OWNER_RECOVERY_PENDING",
+    "rootCause": "Recovery v1 unconditionally Get-Item on absent previous install path, and had no bundled runtime to restore it",
+    "artifact": "PersonalCommands-Recover-20261025-v2-x64.exe",
+    "sha256": "5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf",
+    "bytes": 24879663,
+    "compiledTests": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "layouts": [
+      "existing",
+      "missing",
+      "partial"
+    ],
+    "independentlyVerifiedFilesPerLayout": 1589,
+    "pairingAndOwnerControlBytes": "PRESERVED",
+    "ownedFixtureRootsAndTasks": "INDEPENDENTLY_ABSENT_AFTER_TESTS",
+    "actualWindows10Recovery": "PENDING_LOCAL_LAUNCH_AND_AUTHENTICATED_READBACK",
+    "missingDirectoryHistoricalOrigin": "UNKNOWN_WHILE_OFFLINE",
+    "runtimeHandoffRepair": "SEPARATE_DEVELOPMENT_BRANCH_NOT_PART_OF_THIS_RECOVERY_RELEASE",
+    "macSourceRegression": {
+      "total": 978,
+      "passed": 848,
+      "failed": 0,
+      "skipped": 130,
+      "node": "24.19.0"
+    },
+    "webRegression": {
+      "total": 294,
+      "passed": 282,
+      "failed": 0,
+      "skipped": 12,
+      "node": "24.19.0"
+    },
+    "publication": {
+      "source": "1c83de5e103bdf4fc094a5d742f6029ab72f296d",
+      "evidenceCommit": "f73380366251ed209946c418306efa81c605739f",
+      "mainMerge": "ecb6eaaea0a09e1068ad2fed5db28c6849c1ba6b",
+      "pullRequest": "https://github.com/kkoly10/personal-commands/pull/31",
+      "deployment": "dpl_DFEx1Y8Th2Jd77JiPFePDbWLKgMD",
+      "deploymentState": "READY",
+      "canonicalUrl": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Recover-20261025-v2-x64.exe",
+      "canonicalButton": "PersonalCommands-Recover-20261025-v2-x64.exe",
+      "bytes": 24879663,
+      "sha256": "5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf",
+      "independentReadbacks": [
+        "Mac canonical HTTPS",
+        "Windows 11 canonical HTTPS",
+        "Mac GitHub published release asset"
+      ],
+      "githubRelease": "windows-recovery-v2-20261025",
+      "ownerWindows10": "OFFLINE_LOCAL_RECOVERY_REQUESTED_NOT_YET_VERIFIED",
+      "ownerControls": "NOT_CHANGED"
+    }
   }
 }

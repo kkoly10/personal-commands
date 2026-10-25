@@ -1,0 +1,10 @@
+{
+  "exe": "v1",
+  "installRoot": "C:/Users/Komlan/PersonalCommands/qa/recovery-missing-original-red-yAKz7Z/missing/agent",
+  "rootInitiallyAbsent": true,
+  "exitCode": 1,
+  "stdout": "1\r\n",
+  "stderr": "",
+  "taskMutated": false,
+  "at": "2026-10-25T05:33:10.389Z"
+}
