@@ -918,7 +918,13 @@
       "report": "docs/TASK-REQUEST-CONSENT-2026-10-25.md",
       "installed": false,
       "evidence": "docs/evidence/2026-10-25/task-request-consent/final-verification.json",
-      "remaining": "Installed activation and full Windows lifecycle qualification are not established. Existing command policy and OS privileges are unchanged."
+      "remaining": "Installed activation and full Windows lifecycle qualification are not established. Existing command policy and OS privileges are unchanged.",
+      "windowsExecutionRepair": {
+        "status": "SOURCE_TESTED_OS_INSTALLATION_ACCEPTANCE_OPEN",
+        "report": "docs/WINDOWS-EXECUTION-RELEASE-REVIEW-2026-10-25.md",
+        "evidence": "docs/evidence/2026-10-25/windows-execution-repairs/final-verification.json",
+        "installed": false
+      }
     }
   ]
 }

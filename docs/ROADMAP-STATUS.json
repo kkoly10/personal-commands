@@ -5687,8 +5687,8 @@
   },
   "windowsExecutionRepair20261025": {
     "scope": "SCOPE-046",
-    "report": "docs/WINDOWS-EXECUTION-REPAIRS-2026-10-25.md",
-    "status": "SOURCE_IMPLEMENTED_NATIVE_QUALIFICATION_IN_PROGRESS",
+    "report": "docs/WINDOWS-EXECUTION-RELEASE-REVIEW-2026-10-25.md",
+    "status": "SOURCE_TESTED_OS_INSTALLATION_ACCEPTANCE_OPEN",
     "installerReconnectOwnedByOtherAgent": true,
     "windowsWorkspaceFailureCause": "MISSING_DEVELOPMENT_PROCESS_HOST",
     "windowsWorkspaceControl": {
@@ -5697,6 +5697,29 @@
       "skipped": 0
     },
     "actualElevatedRepairVerified": false,
-    "installed": false
+    "installed": false,
+    "evidence": "docs/evidence/2026-10-25/windows-execution-repairs/final-verification.json",
+    "testedImplementationCommit": "d8e8283b74ad5d59ed4d287a10b223cab601f799",
+    "installerHandoff": "docs/WINDOWS-MAINTENANCE-INSTALLER-HANDOFF-2026-10-25.md",
+    "macFull": {
+      "passed": 894,
+      "failed": 0,
+      "skipped": 139
+    },
+    "macCloud": {
+      "passed": 286,
+      "failed": 0,
+      "skipped": 12
+    },
+    "windowsTargeted": {
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0
+    },
+    "windowsAffectedArea": {
+      "passed": 141,
+      "failed": 0,
+      "skipped": 12
+    }
   }
 }
