@@ -56,7 +56,7 @@ if($pcKeepDisconnected){$pcTaskDocument=[xml]$pcCandidateXml;$pcTaskDocument.Tas
 $pcStatusPath=Join-Path $env:USERPROFILE '.personal-commands-device\connection-status.json'
 try {
  Disable-ScheduledTask -TaskName $pcTask.TaskName | Out-Null
- Stop-ScheduledTask -TaskName $pcTask.TaskName
+ Stop-PcDeviceTaskAndWait -TaskName $pcTask.TaskName
  Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcCandidateXml -Force | Out-Null
  if(-not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcTask.TaskName}
  $pcReady=$pcKeepDisconnected
@@ -71,7 +71,8 @@ try {
  if(-not $pcReady){throw 'The runtime candidate did not reconnect before the deadline.'}
 }catch{
  $pcFailure=$_.Exception.Message
- Stop-ScheduledTask -TaskName $pcTask.TaskName -ErrorAction SilentlyContinue
+ try{Stop-PcDeviceTaskAndWait -TaskName $pcTask.TaskName}
+ catch{throw ('UPDATE_RECOVERY_REQUIRED: Task did not stop before rollback. The saved previous-task.xml and both releases are retained. '+$pcFailure)}
  Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcPreviousXml -Force | Out-Null
  if(-not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcTask.TaskName}
  if(-not $pcKeepDisconnected){

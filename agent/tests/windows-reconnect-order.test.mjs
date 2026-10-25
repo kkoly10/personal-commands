@@ -8,6 +8,13 @@ import {fileURLToPath} from 'node:url';
 const win=process.platform==='win32',helper=fileURLToPath(new URL('../native/windows/device-lifecycle.ps1',import.meta.url));
 const quote=s=>"'"+s.replaceAll("'","''")+"'";
 const ps=path.join(process.env.SystemRoot??'C:/Windows','System32/WindowsPowerShell/v1.0/powershell.exe');
+test('all first-party Windows replacement and uninstall paths share verified task retirement',async()=>{
+ for(const file of ['install-windows-device.ps1','install-windows-runtime-overlay.ps1','uninstall-windows-device.ps1']){
+  const source=await fs.readFile(new URL('../scripts/'+file,import.meta.url),'utf8');
+  assert(!/\bStop-ScheduledTask\b/.test(source),file+' must not issue an unchecked asynchronous stop');
+  assert(source.includes('Stop-PcDeviceTaskAndWait'),file);
+ }
+});
 async function fixture(t){const state=await fs.mkdtemp(path.join(os.tmpdir(),'pc-reconnect-order-owned-'));t.after(()=>fs.rm(state,{recursive:true,force:true}));return state;}
 function run(code){const r=spawnSync(ps,['-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop';. "+quote(helper)+';'+code],{encoding:'utf8',timeout:20000,windowsHide:true});assert.equal(r.status,0,r.stderr||r.stdout);return JSON.parse(r.stdout.trim());}
 
