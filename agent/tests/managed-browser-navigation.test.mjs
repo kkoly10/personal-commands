@@ -20,11 +20,14 @@ test('human history uses native entries across pages and SPA state, rejects stal
  const pid=state.pid,pageId=state.pageId,take=await m.control({...binding,controller:'human'},human);let sequence=0;
  const input=async(event,overrides={})=>{const s=await m.status(binding,agent);return m.input({protocolVersion:2,...binding,pageId:s.pageId,documentGeneration:s.documentGeneration,viewportGeneration:s.viewportGeneration,leaseEpoch:take.leaseEpoch,sequence:++sequence,deadline:Date.now()+4000,event,...overrides},human);};
  const stale={kind:'history',direction:'back',entryId:state.navigation.backEntryId};
- await input(stale);state=await m.status(binding,agent);assert.equal(state.url,origin+'/first');assert.equal(state.navigation.canGoForward,true);
+ const internal=m.sessions.get(opened.sessionId),send=internal.send;let traversals=0,readFailureInjected=false;
+ internal.send=async(method,args)=>{if(method==='Page.navigateToHistoryEntry')traversals++;if(method==='Page.getNavigationHistory'&&traversals>0&&!readFailureInjected){readFailureInjected=true;throw Object.assign(Error('Injected history read during restore'),{code:'BROWSER_PROTOCOL_FAILED'});}return send(method,args);};
+ await input(stale);assert(readFailureInjected);assert.equal(traversals,1,'Verification retry never repeats a traversal');internal.send=send;
+ state=await m.status(binding,agent);assert.equal(state.url,origin+'/first');assert.equal(state.navigation.canGoForward,true);
  await assert.rejects(input(stale),{code:'BROWSER_HISTORY_STALE'});
  await input({kind:'history',direction:'forward',entryId:state.navigation.forwardEntryId});state=await m.status(binding,agent);assert.equal(state.url,origin+'/second');
  const before=loads;await input({kind:'reload'});assert.equal(loads,before+1,'Exactly one reload reached the server');
- const internal=m.sessions.get(opened.sessionId);await m.evaluate(internal,"history.pushState({},'', '/spa')");
+ await m.evaluate(internal,"history.pushState({},'', '/spa')");
  state=await m.status(binding,agent);assert.equal(state.url,origin+'/spa');await input({kind:'history',direction:'back',entryId:state.navigation.backEntryId});assert.equal((await m.status(binding,agent)).url,origin+'/second');
  const current=await m.status(binding,agent);await assert.rejects(input({kind:'reload'},{documentGeneration:current.documentGeneration-1}),{code:'BROWSER_INPUT_STALE'});
  await assert.rejects(input({kind:'history',direction:'back',entryId:-1}),{code:'BROWSER_HISTORY_STALE'});

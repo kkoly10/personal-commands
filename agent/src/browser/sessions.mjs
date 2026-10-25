@@ -156,9 +156,16 @@ export class BrowserSessions{
     await guard();await s.send('Page.navigateToHistoryEntry',{entryId:entry.id});
     s.documentGeneration++;s.observations.clear();
     for(let i=0;i<80;i++){
-      await guard();const actual=await this.navigationState(s),frame=(await s.send('Page.getFrameTree')).frameTree.frame;
-      const ready=await this.evaluate(s,'document.readyState').catch(()=>null);
-      if(actual.entries[actual.currentIndex]?.id===entry.id&&ready==='complete'&&frame.url===actual.entries[actual.currentIndex].url){s.url=frame.url;return;}
+      await guard();
+      try{
+        const actual=await this.navigationState(s),frame=(await s.send('Page.getFrameTree')).frameTree.frame;
+        const ready=await this.evaluate(s,'document.readyState').catch(()=>null);
+        if(actual.entries[actual.currentIndex]?.id===entry.id&&ready==='complete'&&frame.url===actual.entries[actual.currentIndex].url){s.url=frame.url;return;}
+      }catch(error){
+        // Chromium can reject a history read while restoring a BFCache page.
+        // Retry only observation after the one dispatch; never traverse again.
+        if(!['BROWSER_PROTOCOL_FAILED','BROWSER_OBSERVATION_FAILED'].includes(error.code))throw error;
+      }
       await delay(75);
     }
     throw browserError('BROWSER_NAVIGATION_OUTCOME_UNCERTAIN');
@@ -167,8 +174,11 @@ export class BrowserSessions{
     const before=(await s.send('Page.getFrameTree')).frameTree.frame.loaderId;
     await guard();await s.send('Page.reload');s.documentGeneration++;s.observations.clear();
     for(let i=0;i<80;i++){
-      await guard();const frame=(await s.send('Page.getFrameTree')).frameTree.frame,ready=await this.evaluate(s,'document.readyState').catch(()=>null);
-      if(frame.loaderId!==before&&ready==='complete'){s.url=frame.url;await this.navigationState(s);return;}
+      await guard();
+      try{
+        const frame=(await s.send('Page.getFrameTree')).frameTree.frame,ready=await this.evaluate(s,'document.readyState').catch(()=>null);
+        if(frame.loaderId!==before&&ready==='complete'){s.url=frame.url;await this.navigationState(s);return;}
+      }catch(error){if(!['BROWSER_PROTOCOL_FAILED','BROWSER_OBSERVATION_FAILED'].includes(error.code))throw error;}
       await delay(75);
     }
     throw browserError('BROWSER_NAVIGATION_OUTCOME_UNCERTAIN');
