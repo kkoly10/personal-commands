@@ -20,7 +20,9 @@ try{
   Stop-PcDeviceTaskAndWait -TaskName $TaskName
   Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false
  }
- if(-not $ShortcutPath){$ShortcutPath=Join-Path ([Environment]::GetFolderPath('Desktop')) 'Personal Commands.lnk'}
+ $shortcutPaths=@($ShortcutPath)
+ if(-not $ShortcutPath){$desktop=[Environment]::GetFolderPath('Desktop');$shortcutPaths=@((Join-Path $desktop 'Personal Commands.lnk'))+@(Get-ChildItem -LiteralPath $desktop -Filter 'Personal Commands Control*.lnk' -File|ForEach-Object {$_.FullName})}
+ foreach($ShortcutPath in $shortcutPaths){
  if(Test-Path -LiteralPath $ShortcutPath){
   $item=Get-Item -LiteralPath $ShortcutPath -Force
   if(-not $item.PSIsContainer -and -not ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){
@@ -29,6 +31,7 @@ try{
    $expectedShell="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
    if($shortcut.TargetPath -ieq $expectedShell -and $shortcut.Arguments.IndexOf($expectedControl,[StringComparison]::OrdinalIgnoreCase) -ge 0){Remove-Item -LiteralPath $item.FullName}
   }
+ }
  }
  Write-Output 'Version task removed. Connection, privacy, Stop state and other versions were preserved.'
 }finally{if($owned){$mutex.ReleaseMutex()};$mutex.Dispose()}

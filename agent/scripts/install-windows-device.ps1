@@ -104,11 +104,9 @@ try {
  throw $activationError
 }
 if(-not $NoShortcut){
- $shortcutPath=Join-Path ([Environment]::GetFolderPath('Desktop')) 'Personal Commands.lnk'
- $shortcut=(New-Object -ComObject WScript.Shell).CreateShortcut($shortcutPath)
- $shortcut.TargetPath="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
- $shortcut.Arguments='-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+(Join-Path $InstallRoot 'scripts\device-control.ps1')+'" -StateDir "'+$StateDir+'" -TaskName "'+$TaskName+'"'
- $shortcut.WorkingDirectory=$InstallRoot;$shortcut.Save()
+ $previousRoot=''
+ if($previousTask){$previousWorker=[regex]::Match($previousTask.Actions[0].Arguments,'-WorkerPath "([^"]+\\scripts\\start-device\.mjs)"').Groups[1].Value;if($previousWorker){$previousRoot=Split-Path (Split-Path $previousWorker -Parent) -Parent}}
+ New-PcControlShortcut -InstallRoot $InstallRoot -StateDir $StateDir -TaskName $TaskName -PreviousInstallRoot $previousRoot | Out-Null
 }
 Write-Output "Personal Commands installed. Connection: $($connection.status). The browser may be closed. Desktop control requires an unlocked session."
 }finally{if($mutexOwned){$installMutex.ReleaseMutex()};$installMutex.Dispose()}

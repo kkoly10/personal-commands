@@ -4,6 +4,39 @@ function Get-PcDeviceStateDir {
  if($env:PC_DEVICE_STATE){return [IO.Path]::GetFullPath($env:PC_DEVICE_STATE)}
  return (Join-Path $env:USERPROFILE '.personal-commands-device')
 }
+function New-PcControlShortcut([string]$InstallRoot,[string]$StateDir=(Get-PcDeviceStateDir),[string]$TaskName='Personal Commands Device',[string]$Desktop=([Environment]::GetFolderPath('Desktop')),[string]$PreviousInstallRoot='') {
+ # The web app owns Personal Commands.lnk. Native controls use their own name;
+ # only a shortcut to an exact current/previous native target may be updated.
+ $shell=New-Object -ComObject WScript.Shell
+ $exe="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+ $control=Join-Path $InstallRoot 'scripts\device-control.ps1'
+ $expected=@($control)
+ if($PreviousInstallRoot){$expected+=Join-Path $PreviousInstallRoot 'scripts\device-control.ps1'}
+ function Test-OwnedControlShortcut([string]$Path){
+  if(-not (Test-Path -LiteralPath $Path)){return $false}
+  try{
+   $item=Get-Item -LiteralPath $Path -Force
+   if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){return $false}
+   $link=$shell.CreateShortcut($Path)
+   $target=[regex]::Match($link.Arguments,'(?:^|\s)-File "([^"]+)"').Groups[1].Value
+   return ($link.TargetPath -ieq $exe -and $target -and @($expected|Where-Object {$_ -ieq $target}).Count -gt 0)
+  }catch{return $false}
+ }
+ function Write-ControlShortcut([string]$Path){
+  $link=$shell.CreateShortcut($Path);$link.TargetPath=$exe
+  $link.Arguments='-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$control+'" -StateDir "'+$StateDir+'" -TaskName "'+$TaskName+'"'
+  $link.WorkingDirectory=$InstallRoot;$link.Save()
+ }
+ $path=Join-Path $Desktop 'Personal Commands Control.lnk'
+ if((Test-Path -LiteralPath $path) -and -not (Test-OwnedControlShortcut $path)){
+  # Preserve even a foreign shortcut that happens to use the Control label.
+  $path=Join-Path $Desktop ('Personal Commands Control '+[Guid]::NewGuid().ToString('N')+'.lnk')
+ }
+ Write-ControlShortcut $path
+ $legacy=Join-Path $Desktop 'Personal Commands.lnk';$legacyUpdated=$false
+ if(Test-OwnedControlShortcut $legacy){Write-ControlShortcut $legacy;$legacyUpdated=$true}
+ return @{created=$true;path=$path;legacyNativeUpdated=$legacyUpdated}
+}
 function Write-PcSupervisorEvent([string]$StateDir,[string]$Event,[hashtable]$Details=@{}) {
  try {
   $log=Join-Path $StateDir 'supervisor-events.jsonl'

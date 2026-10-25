@@ -92,11 +92,6 @@ try {
  throw ('The previous installation has been restored. '+$pcFailure)
 }
 # Keep the Desktop control panel on the same release as its scheduled worker.
-$pcShortcutPath=Join-Path ([Environment]::GetFolderPath('Desktop')) 'Personal Commands.lnk'
-$pcShortcut=(New-Object -ComObject WScript.Shell).CreateShortcut($pcShortcutPath)
-$pcShortcut.TargetPath="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
-$pcShortcut.Arguments='-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+(Join-Path $pcCandidate 'scripts\device-control.ps1')+'"'
-$pcShortcut.WorkingDirectory=$pcCandidate
-$pcShortcut.Save()
+New-PcControlShortcut -InstallRoot $pcCandidate -PreviousInstallRoot $pcPreviousRoot | Out-Null
 @{ok=$true;sourceCommit=$pcCommit;installRoot=$pcCandidate;nativePreserved=(-not $pcRebuildNative);nativeRebuilt=$pcRebuildNative;rebuiltComponents=$pcNativeComponents;extendedNativeQualified=($pcExtended -or $pcRebuildNative);connection=$pcStatus.status} | ConvertTo-Json -Compress
 } finally {if($pcMutexOwned){$pcInstallMutex.ReleaseMutex()};$pcInstallMutex.Dispose()}

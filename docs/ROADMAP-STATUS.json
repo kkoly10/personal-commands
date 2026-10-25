@@ -5681,7 +5681,14 @@
     "correctedFixtures": {
       "recoveryRoot": "ACTUAL_COMPILED_V2_LAYOUTS_PASS_4_OF_4",
       "scheduledTimer": "PASSED_ACTUAL_61066_MS_RECOVERY",
-      "completeWindowsRerun": "RUNNING_SOURCE_2b56fad_NOT_YET_ACCEPTED"
+      "completeWindowsRerun": {
+        "source": "2b56fad3a2bedd6d45da0b1c73a594860dc9c226",
+        "total": 969,
+        "passed": 814,
+        "failed": 0,
+        "skipped": 155,
+        "endedAt": "2026-10-25T06:17:11.367Z"
+      }
     },
     "finalQualification": "docs/evidence/2026-10-25/installer-handoff/final-qualification-running.json"
   },
@@ -5706,7 +5713,17 @@
     "independentlyVerifiedFilesPerLayout": 1589,
     "pairingAndOwnerControlBytes": "PRESERVED",
     "ownedFixtureRootsAndTasks": "INDEPENDENTLY_ABSENT_AFTER_TESTS",
-    "actualWindows10Recovery": "PENDING_LOCAL_LAUNCH_AND_AUTHENTICATED_READBACK",
+    "actualWindows10Recovery": {
+      "verifiedAt": "2026-10-25T13:09:12Z",
+      "source": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "pid": 6632,
+      "mode": "full",
+      "shell": "REAL_FILE_EFFECT_VERIFIED",
+      "processExec": "REAL_CHILD_AND_READBACK_VERIFIED",
+      "terminal": "REAL_COMMAND_EOF_AND_EXIT_VERIFIED",
+      "git": "OWNED_REPOSITORY_VERIFIED_PRIVATE_REPO_AUTH_ABSENT",
+      "controls": "LOCAL_USER_FULL_CONTROL_STOP_AND_PRIVACY_INACTIVE"
+    },
     "missingDirectoryHistoricalOrigin": "UNKNOWN_WHILE_OFFLINE",
     "runtimeHandoffRepair": "SEPARATE_DEVELOPMENT_BRANCH_NOT_PART_OF_THIS_RECOVERY_RELEASE",
     "macSourceRegression": {
@@ -5743,5 +5760,21 @@
       "ownerWindows10": "OFFLINE_LOCAL_RECOVERY_REQUESTED_NOT_YET_VERIFIED",
       "ownerControls": "NOT_CHANGED"
     }
+  },
+  "windowsControlShortcut20261025": {
+    "status": "ACTUAL_RED_REPRODUCED_FIX_PASSED_NATIVE_FOCUSED_PUBLICATION_PENDING",
+    "report": "docs/WINDOWS-RESTORED-FULL-CONTROL-2026-10-25.md",
+    "finding": "Native installer/overlay overwrite Chrome PWA desktop shortcut",
+    "fix": "Dedicated Control shortcut, preserve foreign links, direct release-bound Finish, selected-release uninstall only",
+    "originalRed": {
+      "failed": 2,
+      "passed": 0
+    },
+    "nativeFocusedGreen": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "ownerDesktopPwa": "PRESERVED_NO_LIVE_UPDATE_YET"
   }
 }

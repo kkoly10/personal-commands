@@ -49,7 +49,7 @@ Page custom ConnectionPage ConnectionLeave
 !insertmacro MUI_LANGUAGE "English"
 Function OpenLocalControls
  ${If} $StageOnly != "1"
-  ExecShell "open" "$DESKTOP\Personal Commands.lnk"
+  ExecShell "open" "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "$INSTDIR\agent\scripts\device-control.ps1"'
  ${EndIf}
 FunctionEnd
 Function .onInit
