@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "root": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-installed-full-owned-FzuSXg",
+  "payload": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-local-control-20261024\\payload-0622e00860d5",
+  "stages": [
+    {
+      "label": "fresh packaged Restricted",
+      "mode": "developer",
+      "pid": 14252,
+      "source": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "ownerTrustActive": false
+    },
+    {
+      "label": "same state after owned Full selection",
+      "mode": "full",
+      "pid": 364,
+      "source": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "ownerTrustActive": true
+    },
+    {
+      "label": "actual scheduled Full supervisor",
+      "mode": "full",
+      "pid": 18044,
+      "source": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "ownerTrustActive": true
+    }
+  ],
+  "transport": "real loopback HTTPS; existing DeviceHub; synthetic DPAPI connection",
+  "isolation": "owned state and process-local USERPROFILE; actual Windows account unchanged",
+  "taskName": "PC Owned Full Runtime b4d9230e-6976-4c66-8182-1897a10f54d3",
+  "package": {
+    "sourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+    "treeDigest": "e83abab6ebafd19ea251243680724330e73d59f83e3b420e5b1addea37c7aa07",
+    "createdAt": "2026-10-24T13:21:26.643Z",
+    "fileCount": 1589,
+    "distribution": "development",
+    "publisherAuthenticated": false,
+    "sourceDirty": false,
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v24.15.0"
+  },
+  "effectSha256": "57db41b8fa6b74ac61d4acf589d338e10eba3c58220e4590f8c92fefe4564d02",
+  "outcome": "FAILED",
+  "failure": {
+    "name": "Error",
+    "message": "Deadline: actual scheduled Reconnect 1"
+  },
+  "directChildren": [
+    {
+      "pid": 14252,
+      "exitCode": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "pid": 364,
+      "exitCode": null,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "startupError": null,
+  "supervisorEvents": [
+    {
+      "supervisorPid": 9188,
+      "event": "supervisor_started",
+      "at": "2026-10-25T03:05:10.4283123Z"
+    },
+    {
+      "supervisorPid": 9188,
+      "workerPid": 18044,
+      "event": "worker_started",
+      "at": "2026-10-25T03:05:10.9584368Z"
+    }
+  ],
+  "taskAbsent": true
+}

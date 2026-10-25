@@ -1,0 +1,192 @@
+[
+  {
+    "path": "agent/native/windows/device-lifecycle.ps1",
+    "bytes": 8118,
+    "sha256": "38e4c4f40c14fe7e51bf799e1259bbdfe55f56e6bfa4171c2f6000769ba172b3"
+  },
+  {
+    "path": "agent/scripts/device-control.ps1",
+    "bytes": 5063,
+    "sha256": "aabe108c0971546347bce182bb8049002c885e174ccab6adb44a4e15b1b4cf2e"
+  },
+  {
+    "path": "agent/scripts/start-device.mjs",
+    "bytes": 1167,
+    "sha256": "36055a69ef9378d08d239ddac5ddb3c74fc4a814439ea60969746c8c3f98ed73"
+  },
+  {
+    "path": "agent/src/devices/connection-diagnostics.mjs",
+    "bytes": 6612,
+    "sha256": "eb39003423da8cd465c2a0a6e7beabff3fe3fef4cb790b74152b2d01d455b7ac"
+  },
+  {
+    "path": "agent/tests/windows-control-errors.test.mjs",
+    "bytes": 3260,
+    "sha256": "8b3ef5a86b7d2d7783e755eadbfa176d094c3997727e3699e86d45c529b3eda3"
+  },
+  {
+    "path": "agent/tests/device-startup-diagnostics.test.mjs",
+    "bytes": 3770,
+    "sha256": "93843daef4dd6a668342035515c322b895d97c544a2e840841a5e6034d11f534"
+  },
+  {
+    "path": "agent/tests/windows-installed-full-runtime.test.mjs",
+    "bytes": 12509,
+    "sha256": "2488dd039988655e11ad6a6e2a0150ee1996f2f339bfb007b428fff837191f50"
+  },
+  {
+    "path": "agent/tests/windows-reconnect-order.test.mjs",
+    "bytes": 3383,
+    "sha256": "84c1b2e5a2b909a92b7b19c26438811826f588cbb8ce5a812f040cb2fae8cf25"
+  },
+  {
+    "path": "docs/WINDOWS-RECONNECT-DIAGNOSTICS-2026-10-25.md",
+    "bytes": 15787,
+    "sha256": "eea5ec36a6266e84784e0f754ba8889297ed577e8934427590299764c5e15f32"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/final-owned-cleanup.json",
+    "bytes": 2272,
+    "sha256": "f5d364cd37a45c4a097b8d1b0f1d13fb796e912959e4873b635ce033183d4d6d"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/final-reconnect-green.json",
+    "bytes": 3612,
+    "sha256": "7318e0a6fe3acd35e72055b37b201c50a7ebc5324c995987b68d9bb40df6aac0"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/fixture-original-red.json",
+    "bytes": 1342,
+    "sha256": "b5176667e78a8ffaa72bc82e3e3af95c8f524a71a8ac6ba3d26aadd4eb7caa27"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/fixture-session-corrected-red.json",
+    "bytes": 1603,
+    "sha256": "e17e3d19df2448e2c18e4c2ee3ff5029033057d47888f45c5feccf3746f6ca23"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/fixture-stale-poll-red.json",
+    "bytes": 1603,
+    "sha256": "d9b3badfc39766038e809db4ec437a2fd0fc26dcd579dcbd831b22e79cd82e29"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/fullInvestigate_1.json",
+    "bytes": 3026,
+    "sha256": "8d49ce46cdb63b1a8d2a842fc9834be3a8765b5bc39bbe6cfa6f8c771ee2909c"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/hashes.json",
+    "bytes": 1100,
+    "sha256": "39fbd23031e64298ddba83d60e006a404a886d05c925f787ff1557bceaff2e32"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/mac-control-build.log",
+    "bytes": 315,
+    "sha256": "e263b1c56fb76be7c7f568b23f7afd362415ac95df0a6b96548a6029f2c03e39"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/mac-corrected-focused.tap",
+    "bytes": 3578,
+    "sha256": "704ff5e1914016f1e84afb2e20f024ca4e50754da5df504441d3efefd759d564"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/mac-final-affected.tap",
+    "bytes": 3126,
+    "sha256": "0e68d3e23c57e1f6fcec33866d4c13403ac51ae99a5031a2984ac2ffcbefc4f1"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/mac-focused-green.tap",
+    "bytes": 1523,
+    "sha256": "db43121dc2f4b478a71dc30d1cc9c32566414dc05514bd81e0fb8caf46f65bc4"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/mac-full-suite-unbuilt-red.tap",
+    "bytes": 103140,
+    "sha256": "4e23adf6c31cd1f5e7580e6bb7c992f6d785b2fc32a5d8840bbc7ae9a2d8317a"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/mac-full-suite.tap",
+    "bytes": 99019,
+    "sha256": "43463c8592a9d000ba3532ce486051100c829e0d60f5165f87e07902bf43228f"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/mac-missing-dependency-red.tap",
+    "bytes": 1588,
+    "sha256": "1c8803824d161f86e7e0952fdeb6ad895fadd6866c5c6adceb9aea04d3628e2f"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/mac-native-build.log",
+    "bytes": 622,
+    "sha256": "378cb5ab1bcf3736f406938af7962e527159801c74095469f7b3c181a0fae751"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/native-cleanup.json",
+    "bytes": 284,
+    "sha256": "d92be78fcbccdd086505d62c865078e14e9f4f4441a626f3bc12b7d2603909a0"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/packaged-reconnect-corrected-green.json",
+    "bytes": 3591,
+    "sha256": "6d346f9c62c175aef4f9cef8df998c3382405d3bc4780fd0635747adf62cfce8"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/packaged-reconnect-red.json",
+    "bytes": 2259,
+    "sha256": "d582fea45c4fd0a72843cfd43c2acf63989966a75f0fb283d27ff6acf28ef71c"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/panel-corrected-green.json",
+    "bytes": 3250,
+    "sha256": "14a4062feeb737beb9b5bd5a0f2390065a8c7be9e0eade6f6b5059c301bfe352"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/panel-original-red.json",
+    "bytes": 7956,
+    "sha256": "7d537045a3d9b23c90dceb197f20c463715047aeca9f19724302414797737b9e"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/reconnect-order-original-red.json",
+    "bytes": 8490,
+    "sha256": "9ff69820df694d80ede158305d312ced8c85d1c4b4aadc5d39753a70f7d71df3"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/source-check-unbuilt-red.log",
+    "bytes": 1296,
+    "sha256": "693f55fc1bbbfd7918e368a6c278f125d2a2ba2e7262c912879eaaa41ac34fd4"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/source-check.log",
+    "bytes": 62,
+    "sha256": "19d027fa3b90134335e95ee7884a0b7ca0273dc5cb6eadb221d312fb4c3c3cb8"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/startup-original-red.tap",
+    "bytes": 2205,
+    "sha256": "f55b68e3d3820b21cef2adb60431a17023ea4fcdfbd2ac0371dbfdf93ac0dada"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/timeout-fixture-before-cleanup.json",
+    "bytes": 2775,
+    "sha256": "d90a3c8db170ee1fcb96e294eb483593677b8fdb4cf556ec85fd0bbd04b4786f"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/win10-final-health.json",
+    "bytes": 9863,
+    "sha256": "e926756a3730d9643d33244d0d0f5dc2106f3ca74219ee0e8f462e10ab8b3c76"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/win10FullCommandVerified.json",
+    "bytes": 2330,
+    "sha256": "a5175b630a3fe7b071b1cd9e57fc88dd1b215a86e2793bddde141e3c88b44d10"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/windows-final-seven-green.json",
+    "bytes": 4170,
+    "sha256": "fefea38360eddf762021a89968e8aa4f597ef8be0c71b4fea3136206dd2bd1b4"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/windows-recovery-seven-green.json",
+    "bytes": 5256,
+    "sha256": "bc80497efe0fe1a4cfb36286844869b05f198df54a5d85e5a55723cc0067ac56"
+  }
+]

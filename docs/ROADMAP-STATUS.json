@@ -5489,7 +5489,7 @@
   },
   "windowsLocalControlRepair20261024": {
     "scope": "SCOPE-040",
-    "status": "OWNER_INSTALLED_FULL_SELECTED_WORKER_OFFLINE_DIAGNOSTICS_PENDING",
+    "status": "OWNER_REINSTALL_FULL_VERIFIED_LOCAL_RECONNECT_RACE_FIXED_HISTORICAL_FAILURE_OPEN",
     "report": "docs/WINDOWS-LOCAL-CONTROL-REPAIR-2026-10-24.md",
     "affectedInstalledSource": "d2c4966916ef4f823c66f70ef1d63a01f8deaa98",
     "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
@@ -5498,7 +5498,7 @@
     "runtimeSource": "0622e00860d56743f3f0671e741483cec9a8a855",
     "publicationSource": "ffe51e0619627f00d41d822d1e4559c7c64e7aa8",
     "installerSha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
-    "devicePowerState": "OWNER_CONFIRMED_ON_SIGNED_IN_WORKER_OFFLINE",
+    "devicePowerState": "ONLINE_FULL_VERIFIED_AFTER_OWNER_REINSTALL",
     "freshCompleteChecks": {
       "macAgent": {
         "total": 941,
@@ -5529,11 +5529,11 @@
       "report": "docs/WINDOWS-RECONNECT-DIAGNOSTICS-2026-10-25.md",
       "ownerInstallationJournalSource": "0622e00860d56743f3f0671e741483cec9a8a855",
       "ownerFullSelected": true,
-      "effectiveFullVerified": false,
-      "lastHeartbeat": "2026-10-25T02:20:51.642074Z",
+      "effectiveFullVerified": true,
+      "lastHeartbeat": "2026-10-25T03:13:23.097Z",
       "taskState": "Running",
       "lastTaskResult": 2147946720,
-      "startupRootCause": "UNKNOWN_PENDING_LAUNCHER_EVIDENCE",
+      "startupRootCause": "UNPROVEN_HISTORICAL_EXCEPTION_FILTERED_BY_INSTALLED_DIAGNOSTICS",
       "panelErrorFix": "LOCAL_SOURCE_ONLY",
       "nativePanelTests": {
         "passed": 2,
@@ -5544,6 +5544,37 @@
         "passed": 5,
         "failed": 0,
         "skipped": 4
+      },
+      "recoveredProcessId": 8212,
+      "publishedInstallerBytesIdentical": true,
+      "reconnectRace": "REPRODUCED_NATIVE_CORRECTED_SOURCE_ONLY",
+      "nativeFocused": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "macComplete": {
+        "total": 965,
+        "passed": 837,
+        "failed": 0,
+        "skipped": 128
+      },
+      "macFinalAffected": {
+        "total": 29,
+        "passed": 18,
+        "failed": 0,
+        "skipped": 11
+      },
+      "newInstallerPublished": false,
+      "localFixInstalled": false,
+      "pristineWindowsInstallQualified": false,
+      "windowsRecoveryRegression": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "timerRecoveryMs": 61671
       }
     }
   },

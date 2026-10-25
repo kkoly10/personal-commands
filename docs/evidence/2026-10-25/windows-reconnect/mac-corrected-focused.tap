@@ -1,0 +1,41 @@
+✔ unrelated TCP occupancy cannot block an isolated browser/helper authority (20.231375ms)
+✔ a stale regular lock artifact is never mistaken for a held lock or removed (11.331875ms)
+✔ canonical state aliases share exactly one kernel authority (5.957917ms)
+✔ abrupt owner-process death releases isolated authority without deleting stale state (61.767459ms)
+✔ explicit owner-service keys preserve the installed legacy guard instead of bypassing it (4.181625ms)
+✔ abnormal Mac lock artifacts fail explicitly and remain untouched (3.890208ms)
+✔ release during initialization cannot leave a hidden held authority (6.854333ms)
+✔ connection telemetry failure cannot discard a claimed command or replay its effect (13.77125ms)
+✔ startup and retry-loop status failures do not terminate a connected worker (1226.249416ms)
+✔ concurrent status writers preserve a complete last snapshot and clean temporary files (33.385959ms)
+﹣ Windows sharing lock cannot discard a claimed command (0.228792ms) # SKIP
+✔ connection diagnostics expose only typed first-party lifecycle fields, not private logs or messages (5.239834ms)
+✔ diagnostic history is bounded and malformed, oversized and nonregular state is explicit (9.249958ms)
+✔ diagnostics refuse aliased state and never touch credential artifacts (2.145417ms)
+✔ health includes safe diagnostics without allowing protected filesystem access or changing stop/full control (34.6165ms)
+✔ terminal authentication loss during background result delivery is preserved for the supervisor (44.281875ms)
+✔ terminal states survive late heartbeats and map to explicit supervisor exit codes (2.591125ms)
+✔ terminal loss closes dispatch before waiting on slow diagnostic publication (7.926333ms)
+✔ bootstrap dependency failure creates a code-only first-party startup record (56.169958ms)
+✔ bootstrap preserves terminal exit mapping and omits unsafe failure text (176.011667ms)
+✔ safe health diagnostics retain known startup categories but exclude unknown text and credentials (11.430417ms)
+﹣ Windows restartButton failure survives the next real panel refresh (0.576583ms) # SKIP
+﹣ Windows disconnectButton failure survives the next real panel refresh (0.083959ms) # SKIP
+✔ Windows panel supplies a local Full/Restricted choice, honest readback and no command-line activation (4.04175ms)
+✔ worker publishes only observed local control metadata without replacing connection identity (5.022708ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-TbjuCP
+✔ local control telemetry failure remains unknown without interrupting the connected worker (3.560125ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-T30aIE
+✔ Windows Full/Restricted controls remain human-local while opening and inspecting the panel are permitted (1.133084ms)
+﹣ Windows native selector emits the existing runtime record, preserves Stop/privacy/disconnect and rejects unsafe destinations (0.059167ms) # SKIP
+﹣ native view refuses stale/absent/contradictory mode receipts and does not reconnect a deliberately disconnected computer (0.0405ms) # SKIP
+✔ packaged actual config and runtime honor a native record after restart, and preserve Restricted across updates (822.960708ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-3ElZuX
+ℹ tests 30
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 5
+ℹ todo 0
+ℹ duration_ms 1562.332625

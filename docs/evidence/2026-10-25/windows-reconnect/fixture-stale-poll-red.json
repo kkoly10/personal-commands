@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "root": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-installed-full-owned-8Kil1k",
+  "payload": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-local-control-20261024\\payload-0622e00860d5",
+  "stages": [
+    {
+      "label": "fresh packaged Restricted",
+      "mode": "developer",
+      "pid": 16892,
+      "source": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "ownerTrustActive": false
+    }
+  ],
+  "transport": "real loopback HTTPS; existing DeviceHub; synthetic DPAPI connection",
+  "isolation": "owned state and process-local USERPROFILE; actual Windows account unchanged",
+  "taskName": "PC Owned Full Runtime 3bbea2d3-790d-4f43-bc2b-483b57a4ab6b",
+  "package": {
+    "sourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+    "treeDigest": "e83abab6ebafd19ea251243680724330e73d59f83e3b420e5b1addea37c7aa07",
+    "createdAt": "2026-10-24T13:21:26.643Z",
+    "fileCount": 1589,
+    "distribution": "development",
+    "publisherAuthenticated": false,
+    "sourceDirty": false,
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v24.15.0"
+  },
+  "outcome": "FAILED",
+  "failure": {
+    "name": "AssertionError",
+    "code": "ERR_ASSERTION",
+    "message": "{\"error\":{\"code\":\"DEVICE_REQUEST_TIMEOUT\",\"outcome\":\"unknown\",\"retrySafe\":false}}"
+  },
+  "directChildren": [
+    {
+      "pid": 16892,
+      "exitCode": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "pid": 15700,
+      "exitCode": null,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "startupError": null,
+  "supervisorEvents": [],
+  "taskAbsent": true
+}

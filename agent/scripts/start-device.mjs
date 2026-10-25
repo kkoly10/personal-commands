@@ -1,9 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import {terminalWorkerExitCode} from '../src/devices/worker.mjs';
+// Load the dependency graph inside the diagnostic boundary too. A static
+// import failure otherwise exits before the startup record can be written.
+let terminalWorkerExitCode=()=>0;
 const state=process.env.PC_DEVICE_STATE??path.join(os.homedir(),'.personal-commands-device');
-try{if(await fs.access(path.join(state,'cloud-connection.dpapi')).then(()=>true,()=>false)){process.argv[2]='run';await import('./cloud-device.mjs');}else await import('./device-worker.mjs');}
+try{({terminalWorkerExitCode}=await import('../src/devices/worker.mjs'));if(await fs.access(path.join(state,'cloud-connection.dpapi')).then(()=>true,()=>false)){process.argv[2]='run';await import('./cloud-device.mjs');}else await import('./device-worker.mjs');}
 catch(error){
   await fs.mkdir(state,{recursive:true});
   // Tie this failure to the worker, not an arbitrary earlier installation.
