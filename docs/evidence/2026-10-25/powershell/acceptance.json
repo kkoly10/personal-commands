@@ -127,5 +127,15 @@
       "positivePrivilegedAcceptance": "PENDING_CORRECTED_HEARTBEAT_AND_REPAIR"
     }
   },
+  "publication": {
+    "powerShellPullRequest": "https://github.com/kkoly10/personal-commands/pull/33",
+    "mainMergeCommit": "740d7073bd0d0752c91ea1a7469fa55422858b53",
+    "maintenanceFixPullRequest": "https://github.com/kkoly10/personal-commands/pull/34",
+    "maintenanceFixMergedIntoDraftPr30": true,
+    "repairSource": "8a65b50efc9f528c4620c0ff703d8f30d671bdd6",
+    "repairActivation": "WINDOWS_ELEVATION_NOT_COMPLETED",
+    "desktopRepairShortcutVerified": true,
+    "maintenanceMcpToolsInstalled": false
+  },
   "hostedCiUsed": false
 }
