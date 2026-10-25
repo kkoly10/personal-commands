@@ -9,7 +9,7 @@ $recordPath=Join-Path $directory 'request.json';$statusPath=Join-Path $directory
 $runner=Join-Path $directory 'runner.ps1';$staged=Join-Path $directory 'installer.exe'
 $jobScript=Join-Path $directory 'process-job.ps1';$jobHandle=[IntPtr]::Zero
 $taskName='PersonalCommands.Installer.'+$OperationKey
-$stageOwned=$false;$launchLock=$null;$lockOwned=$false;$script:remoteSeen=$false
+$stageOwned=$false;$launchLock=$null;$lockOwned=$false;$script:remoteSeen=$false;$launchDispatched=$false
 function Held {
  try{
   if((Test-Path -LiteralPath $KillSwitchFile) -or (Test-Path -LiteralPath (Join-Path $StateDir 'PRIVATE_HUMAN'))){return $true}
@@ -25,7 +25,35 @@ function Held {
 }
 function Save([string]$Phase,[string]$Reason='', $ProcessId=$null, $ExitCode=$null){
  $v=@{schemaVersion=1;operationKey=$OperationKey;phase=$Phase;reason=$Reason;processId=$ProcessId;exitCode=$ExitCode;taskName=$taskName;at=[DateTime]::UtcNow.ToString('o');installationVerified=$false}
- $temp=$statusPath+'.'+[Guid]::NewGuid().ToString()+'.tmp';[IO.File]::WriteAllText($temp,($v|ConvertTo-Json -Compress),(New-Object Text.UTF8Encoding($false)));Move-Item -LiteralPath $temp -Destination $statusPath -Force
+ $temp=$statusPath+'.'+[Guid]::NewGuid().ToString()+'.tmp'
+ [IO.File]::WriteAllText($temp,($v|ConvertTo-Json -Compress),(New-Object Text.UTF8Encoding($false)))
+ for($attempt=0;$attempt -lt 30;$attempt++){
+  try{
+   if(Test-Path -LiteralPath $statusPath){[IO.File]::Replace($temp,$statusPath,[NullString]::Value)}else{[IO.File]::Move($temp,$statusPath)}
+   return
+  }catch{
+   $nativeCode=$_.Exception.GetBaseException().HResult -band 0xffff
+   if($nativeCode -notin @(5,32,33)){throw}
+   if($attempt -eq 29){throw 'INSTALLER_STATUS_WRITE_BUSY'}
+   Start-Sleep -Milliseconds 10
+  }
+ }
+}
+function Read-Status {
+ for($attempt=0;$attempt -lt 30;$attempt++){
+  $stream=$null
+  try{
+   $stream=[IO.File]::Open($statusPath,[IO.FileMode]::Open,[IO.FileAccess]::Read,([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete))
+   if($stream.Length -gt 16384){throw 'INSTALLER_STATUS_INVALID'}
+   $memory=New-Object IO.MemoryStream
+   try{$buffer=New-Object byte[] 1024;while(($read=$stream.Read($buffer,0,$buffer.Length)) -gt 0){if($memory.Length+$read -gt 16384){throw 'INSTALLER_STATUS_INVALID'};$memory.Write($buffer,0,$read)};$text=[Text.Encoding]::UTF8.GetString($memory.ToArray());return ($text|ConvertFrom-Json)}finally{$memory.Dispose()}
+  }catch{
+   $nativeCode=$_.Exception.GetBaseException().HResult -band 0xffff
+   if($nativeCode -notin @(2,5,32,33)){throw}
+   if($attempt -eq 29){throw 'INSTALLER_STATUS_READ_BUSY'}
+  }finally{if($stream){$stream.Dispose()}}
+  Start-Sleep -Milliseconds 10
+ }
 }
 function OwnedTask {
  $t=Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
@@ -44,7 +72,7 @@ try{
   if(Test-Path -LiteralPath $recordPath){
    $old=Get-Content -LiteralPath $recordPath -Raw -Encoding UTF8|ConvertFrom-Json
    if($old.schemaVersion -ne 1 -or $old.operationKey -ne $OperationKey -or $old.originalPath -ne $Target -or $old.sha256 -ne $hash -or $old.killSwitchFile -ne $KillSwitchFile){throw 'INSTALLER_OPERATION_CHANGED'}
-   Get-Content -LiteralPath $statusPath -Raw -Encoding UTF8;return
+   Read-Status|ConvertTo-Json -Compress;return
   }
   if(Held){throw 'CONTROL_STATE_HOLD_ACTIVE'}
   if(Test-Path -LiteralPath $directory){throw 'INSTALLER_STAGING_COLLISION'}
@@ -63,9 +91,9 @@ try{
   $principal=New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value) -LogonType Interactive -RunLevel Limited
   $settings=New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
   Register-ScheduledTask -TaskName $taskName -Action (New-ScheduledTaskAction -Execute $exe -Argument $arguments -WorkingDirectory $directory) -Principal $principal -Settings $settings | Out-Null
-  Save 'queued';Start-ScheduledTask -TaskName $taskName
-  for($i=0;$i -lt 30;$i++){$s=Get-Content -LiteralPath $statusPath -Raw -Encoding UTF8|ConvertFrom-Json;if($s.phase -notin @('prepared','queued')){break};Start-Sleep -Milliseconds 100}
-  Get-Content -LiteralPath $statusPath -Raw -Encoding UTF8;return
+  Save 'queued';$launchDispatched=$true;Start-ScheduledTask -TaskName $taskName
+  for($i=0;$i -lt 30;$i++){$s=Read-Status;if($s.phase -notin @('prepared','queued')){break};Start-Sleep -Milliseconds 100}
+  Read-Status|ConvertTo-Json -Compress;return
  }
  $request=Get-Content -LiteralPath $recordPath -Raw -Encoding UTF8|ConvertFrom-Json
  if($request.schemaVersion -ne 1 -or $request.operationKey -ne $OperationKey -or $request.killSwitchFile -ne $KillSwitchFile -or (Get-FileHash -LiteralPath $runner -Algorithm SHA256).Hash.ToLowerInvariant() -ne $request.runnerSha256 -or (Get-FileHash -LiteralPath $jobScript -Algorithm SHA256).Hash.ToLowerInvariant() -ne $request.jobSha256 -or (Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash.ToLowerInvariant() -ne $request.sha256){throw 'INSTALLER_STAGED_BYTES_CHANGED'}
@@ -90,8 +118,8 @@ try{
  Save 'exited' '' $child.Id $child.ExitCode
 }catch{
  $known=@('INSTALLER_TYPE_INVALID','INSTALLER_SOURCE_INVALID','INSTALLER_OPERATION_CHANGED','CONTROL_STATE_HOLD_ACTIVE','INSTALLER_STAGING_COLLISION','INSTALLER_SOURCE_CHANGED','INSTALLER_TASK_ALREADY_EXISTS','INSTALLER_TASK_CHANGED','INSTALLER_STAGED_BYTES_CHANGED','INSTALLER_TASK_MISSING','INSTALLER_OPERATION_BUSY')
- $code=if([string]$_.Exception.Message -in $known){[string]$_.Exception.Message}else{'INSTALLER_HANDOFF_FAILED'}
- if(($stageOwned -or $Action -eq 'run') -and (Test-Path -LiteralPath $directory)){try{Save 'failed' $code}catch{}}
+ $code=if($Action -eq 'launch' -and ($launchDispatched -or [string]$_.Exception.Message -eq 'INSTALLER_STATUS_READ_BUSY')){'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'}elseif([string]$_.Exception.Message -in $known){[string]$_.Exception.Message}else{'INSTALLER_HANDOFF_FAILED'}
+ if($code -ne 'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN' -and ($stageOwned -or $Action -eq 'run') -and (Test-Path -LiteralPath $directory)){try{Save 'failed' $code}catch{}}
  @{error=@{code=$code}}|ConvertTo-Json -Compress;exit 1
 }finally{
  if($jobHandle -ne [IntPtr]::Zero){[void][PcWorkerJob]::CloseHandle($jobHandle)}

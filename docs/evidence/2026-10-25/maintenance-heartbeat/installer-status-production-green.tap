@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: native installer reader survives concurrent receipt replacement without a false handoff failure
+ok 1 - native installer reader survives concurrent receipt replacement without a false handoff failure
+  ---
+  duration_ms: 5325.1315
+  type: 'test'
+  ...
+# {"reads":711,"runningObserved":true,"finalPhase":"exited","productionReader":true}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5446.6343

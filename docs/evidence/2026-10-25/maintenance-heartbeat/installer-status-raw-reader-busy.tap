@@ -1,0 +1,26 @@
+TAP version 13
+# Subtest: native installer status remains complete and present during concurrent receipt replacement
+not ok 1 - native installer status remains complete and present during concurrent receipt replacement
+  ---
+  duration_ms: 517.2186
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\agent\\tests\\windows-installer-status.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: "EBUSY: resource busy or locked, open 'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-installer-status-jwIEvt\\status.json'"
+  code: 'EBUSY'
+  stack: |-
+    async open (node:internal/fs/promises:640:25)
+    async Object.readFile (node:internal/fs/promises:1287:14)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-installer-status.test.mjs:16:42)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 635.5165

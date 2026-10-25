@@ -1,0 +1,18 @@
+TAP version 13
+# Subtest: a companion installer survives agent retirement and reconciles its descendants for normal-exit
+ok 1 - a companion installer survives agent retirement and reconciles its descendants for normal-exit
+  ---
+  duration_ms: 14249.1223
+  type: 'test'
+  ...
+# {"nonce":"38609d6c-652e-4439-8cef-a94fac7debca","control":"normal-exit","fixturePid":20604,"childPid":15528,"launcherPid":20124,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-qwkM46\\\\PersonalCommands-Setup-38609d6c652e-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.bc130ecaf80bef2564d0717902e2c5e81f8a15861b5ab46a61d4f8f3c5590401","operationKey":"bc130ecaf80bef2564d0717902e2c5e81f8a15861b5ab46a61d4f8f3c5590401","installationVerified":false,"at":"2026-10-25T16:44:07.2187088Z","phase":"running","processId":20604,"exitCode":null,"reason":"","schemaVersion":1}}}
+# {"nonce":"38609d6c-652e-4439-8cef-a94fac7debca","control":"normal-exit","fixturePid":20604,"childPid":15528,"launcherPid":20124,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-qwkM46\\\\PersonalCommands-Setup-38609d6c652e-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.bc130ecaf80bef2564d0717902e2c5e81f8a15861b5ab46a61d4f8f3c5590401","operationKey":"bc130ecaf80bef2564d0717902e2c5e81f8a15861b5ab46a61d4f8f3c5590401","installationVerified":false,"at":"2026-10-25T16:44:07.2187088Z","phase":"running","processId":20604,"exitCode":null,"reason":"","schemaVersion":1}},"installerStopped":true,"descendantStopped":true,"controlBytesPreserved":true,"changedRetryPreservedReceipt":true,"duplicateLaunchPrevented":true}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14372.8851

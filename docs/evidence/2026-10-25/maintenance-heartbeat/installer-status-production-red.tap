@@ -1,0 +1,43 @@
+TAP version 13
+# Subtest: native installer reader survives concurrent receipt replacement without a false handoff failure
+not ok 1 - native installer reader survives concurrent receipt replacement without a false handoff failure
+  ---
+  duration_ms: 1329.2884
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\agent\\tests\\windows-installer-status.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Get-Content : The process cannot access the file 
+    'C:\Users\Komlan\AppData\Local\Temp\pc-installer-status-xq1kA7\status.json' because it is being used by another 
+    process.
+    At C:\Users\Komlan\Documents\New 
+    project\personal-commands-agent-acceptance\agent\tests\fixtures\windows-installer-status.ps1:26 char:25
+    + ... ead-Status {Get-Content -LiteralPath $statusPath -Raw -Encoding UTF8| ...
+    +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        + CategoryInfo          : ReadError: (C:\Users\Komlan...kA7\status.json:String) [Get-Content], IOException
+        + FullyQualifiedErrorId : GetContentReaderIOError,Microsoft.PowerShell.Commands.GetContentCommand
+     
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-installer-status.test.mjs:16:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1447.9358
