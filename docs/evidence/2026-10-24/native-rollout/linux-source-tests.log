@@ -1,0 +1,25 @@
+✔ browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch (3476.771093ms)
+✔ failed actual browser startup does not announce ready or leave the runtime mutex held (1633.485246ms)
+✔ developer diagnostics explain a broken preview without returning request credentials or bodies (1671.606589ms)
+✔ human text refuses a missing or read-only target, then reaches an explicitly focused editable field (1862.071546ms)
+✔ agent completes a popup authentication fixture, returns to its opener, and preserves exact page identity (2150.779253ms)
+✔ the native tool catalog exposes explicit page selection with a durable operation ID (2.151118ms)
+✔ source references survive output redaction byte for byte with a returned-content digest (14.950155ms)
+✔ the original full-stack fixture source crosses every output boundary without corruption (118.149878ms)
+✔ a source extension never exempts literal credentials, comments, headers or recognized formats (3.407844ms)
+✔ partial, malformed and non-JavaScript source falls back to explicit redaction (1.745484ms)
+✔ batch reads bind each returned text independently; input is never mutated (1.174372ms)
+✔ only source text receives syntax handling; typed secret fields and process output stay masked (0.770797ms)
+✔ repeated transport filtering preserves source, returned hashes and prior redaction declarations (2.840747ms)
+✔ source aliases, computed keys, concatenated literals and nonempty fallbacks remain masked (2.250622ms)
+✔ real runtime -> device worker -> MCP text presentation retains the exact synthetic source and digest (138.373698ms)
+✔ batch text-integrity metadata fits the declared output budget without losing continuation (156.153527ms)
+✔ malformed cyclic provider output stays bounded without breaking the transport boundary (1.804556ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12992.455112

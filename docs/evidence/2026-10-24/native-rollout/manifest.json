@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
+  "createdAt": "2026-10-25T03:05:31.980Z",
+  "files": [
+    {
+      "path": "acceptance.json",
+      "bytes": 4096,
+      "sha256": "300994ba1e68f79c9d0f040d25a17a0fed7b7abb5be7a4a4fb64195c3d1e7931"
+    },
+    {
+      "path": "cloud-installed.json",
+      "bytes": 691,
+      "sha256": "7ca2d2a059d32b5dd527bb456b5d8fc9c7e5795e2738395473d816ae486c0158"
+    },
+    {
+      "path": "cloud-package-manifest.json.gz",
+      "bytes": 95161,
+      "sha256": "18d5c6a18d2fc4f3fbd02d6853f01b4f8e341c58f86dcb7a84b421d79eefda4d"
+    },
+    {
+      "path": "cloud-staged.json",
+      "bytes": 379,
+      "sha256": "35a34fd4f2ed534b846c7058bcd5acaa3efe3a405f7a192eedd40687484bbf03"
+    },
+    {
+      "path": "devices.json",
+      "bytes": 2371,
+      "sha256": "c1957f2deb5d3e24fb4dc358dcbfaf4eac67257ac1164d631560d16ac2e4626c"
+    },
+    {
+      "path": "fixture.mjs",
+      "bytes": 3928,
+      "sha256": "6c851f8eff9b8cc30939a382c089c500b05d13e043744a2229aeafe5599f7f0a"
+    },
+    {
+      "path": "linux-handoff-qualification.json",
+      "bytes": 250,
+      "sha256": "f42a8250b0de23832320a3c20fb95fc5a066127b97c11855673ee9a8c64da113"
+    },
+    {
+      "path": "linux-handoff-qualification.mjs",
+      "bytes": 5718,
+      "sha256": "ebeb2988affd581d87de48085a54846d3323b19e45aacdfb0541ef8d46375362"
+    },
+    {
+      "path": "linux-handoff-trials.json",
+      "bytes": 832,
+      "sha256": "b7b1c3b1c8bd172bb08f009a2cd4bb9be1b2651eaa0bb52d5a722e8de0b0395b"
+    },
+    {
+      "path": "linux-source-tests.log",
+      "bytes": 1977,
+      "sha256": "1c36502a74e56ffaa1ffb34dd710d25c839c4d3268084a8e5a1e8a47c604cf84"
+    },
+    {
+      "path": "linux-update.mjs",
+      "bytes": 6648,
+      "sha256": "45a3a11acb84e48a0a334c208bf6cc95c945fa29375e5450d74eef47a3d48c91"
+    },
+    {
+      "path": "live-local-acceptance.json",
+      "bytes": 3731,
+      "sha256": "02f3be9d0ea58b36503c9704b88872ad51be30d130b07c3a1fb89ea623f4f32f"
+    },
+    {
+      "path": "mac-handoff-checks.json",
+      "bytes": 2800,
+      "sha256": "67035e32df10275b35eafd7b82c776902aa464575c3af87756e342578cf13ae7"
+    },
+    {
+      "path": "mac-handoff-injection.mjs",
+      "bytes": 3733,
+      "sha256": "2537e2c7cc2a45691da2b540bbfea841c4bf1fd27ecb4721f3ea1cc7cca7b7bb"
+    },
+    {
+      "path": "mac-installed.json",
+      "bytes": 3033,
+      "sha256": "75630a4b023318f897cf7670f8179a73baf754227ba3c2eea1283ef34822788f"
+    },
+    {
+      "path": "mac-rollback-checks.json",
+      "bytes": 1963,
+      "sha256": "32137eca5bc4fc2226d95795445eb1c91aa3c062c7e3f56d9607160d684109a2"
+    },
+    {
+      "path": "mac-rollout-tests.log",
+      "bytes": 1691,
+      "sha256": "272f8a80c0bf2bfc96af3f291ef7e7105675ae95d267bcbe081ba3ab726b5c91"
+    },
+    {
+      "path": "operator-harness-finding.json",
+      "bytes": 1200,
+      "sha256": "e06d271d969497eac91834f3c15fe48e4846e2cf8925f551fd73def8fc6f24a5"
+    },
+    {
+      "path": "session-preservation.json",
+      "bytes": 1940,
+      "sha256": "2ebc185f402d5c4752045c29cba7ae14a072312e8d8c8bda986726eed348be63"
+    },
+    {
+      "path": "source-integrity.json",
+      "bytes": 1554,
+      "sha256": "7f99990b9fa3ffde7003df4829972de03d70c1c6261d80296cf8cd33f478a20f"
+    },
+    {
+      "path": "tool-receipts.json",
+      "bytes": 116188,
+      "sha256": "abd58d0e7bb9d430b6c90520a4a1b83db66e8b1e4f90182fd3a8e157866b34a8"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 543,
+      "sha256": "6071608bd5ae4e49bf5aa7e1aad71d1080953a7744b2111cd7e0890d55e1a423"
+    },
+    {
+      "path": "windows-before.json",
+      "bytes": 745,
+      "sha256": "d004cb4d48528e034fec8e445af342dd91146b829c2d879fc748695f90da772a"
+    },
+    {
+      "path": "windows-update.json",
+      "bytes": 348,
+      "sha256": "8c5b03244cc5110fac8ea3c9b981a45b4696480f39e0d6284752b7853c665090"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-044",
+  "at": "2026-10-25T02:56:21.000Z",
+  "localDate": "2026-10-24",
+  "timezone": "America/New_York",
+  "status": "CONNECTED_WINDOWS_MAC_CLOUD_INSTALLED_SCOPED_ACCEPTANCE_VERIFIED_PRODUCT_GATES_OPEN",
+  "installedSourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
+  "qualifiedApplicationCommit": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
+  "applicationModulesUnchangedFromQualifiedCommit": true,
+  "connectedRuntimesInstalled": [
+    "windows",
+    "mac",
+    "cloud"
+  ],
+  "githubHostedCiUsed": false,
+  "liveLocalAcceptancePassed": true,
+  "liveTransport": "Actual Personal Commands devices.call through the existing connected hub",
+  "physicalPhoneQualified": false,
+  "realChatGptIosHostQualified": false,
+  "realProviderAuthenticationQualified": false,
+  "paidTinyFishRunUsed": false,
+  "allToolsFunctionallyCertified": false,
+  "originalProductGatesRemainOpen": true,
+  "qualification": {
+    "macRolloutTests": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    },
+    "linuxFocusedSourceTests": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0
+    },
+    "correctedMacNativeHandoffTrials": 2,
+    "linuxNativeHandoffTrials": 2,
+    "installedPopupAuthorizationAndContinuation": [
+      "windows",
+      "mac"
+    ],
+    "independentFixtureAuthorizations": {
+      "windows": 1,
+      "mac": 1
+    },
+    "sourceTextDigestMatchesRawFileOn": [
+      "windows",
+      "mac"
+    ],
+    "newNativeCatalogsVerified": [
+      {
+        "device": "windows",
+        "count": 127,
+        "newTools": [
+          "browser.session.diagnostics",
+          "browser.session.select_page"
+        ]
+      },
+      {
+        "device": "mac",
+        "count": 148,
+        "newTools": [
+          "browser.session.diagnostics",
+          "browser.session.select_page"
+        ]
+      },
+      {
+        "device": "cloud",
+        "count": 13,
+        "newTools": [
+          "browser.session.diagnostics",
+          "browser.session.select_page"
+        ]
+      }
+    ]
+  },
+  "sourceTextSha256": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+  "preservation": {
+    "existingHumanBrowserSessions": 3,
+    "sameBrowserProcesses": true,
+    "sameSessionIds": true,
+    "sameSelectedPages": true,
+    "humanOwnershipRetained": true,
+    "privateConfigurationRetained": true,
+    "unchangedNativeBinariesReused": true,
+    "websiteActionsReplayedDuringRollout": false,
+    "paidResourcesChanged": false,
+    "cloudKillPolicyRestored": true
+  },
+  "cleanup": {
+    "fixtureBrowsers": [
+      {
+        "device": "win",
+        "state": "closed"
+      },
+      {
+        "device": "mac",
+        "state": "closed"
+      }
+    ],
+    "fixtureServers": [
+      {
+        "device": "win",
+        "status": "exited",
+        "rootExited": true
+      },
+      {
+        "device": "mac",
+        "status": "exited",
+        "rootExited": true
+      }
+    ],
+    "macAndLinuxQualificationServicesRemoved": true
+  },
+  "offlineDevice": {
+    "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+    "label": "home desktop windows 10",
+    "updated": false,
+    "reason": "Offline; no reachable runtime to install."
+  },
+  "limitations": [
+    "Actual physical ChatGPT iOS/provider sign-in/Done acceptance remains open.",
+    "Semantic browsing remains main-frame scoped; human popup/tab selection and cross-origin iframe controls remain open.",
+    "Cloud remains a browser-only one-session development worker; no full developer environment or seamless authentication migration is claimed.",
+    "General product OTA updater does not yet automate the complete operator handoff demonstrated here.",
+    "Mac/cloud generic runtime provenance fields remain unrecorded; separate verified release/package evidence establishes this installation.",
+    "The earlier broad Windows harness Git ENOENT failure is retained; installed git.status passed but a full agent-suite rerun is not claimed.",
+    "General customer provisioning, durable unified task progress and commercial load/reboot qualification remain open."
+  ]
+}

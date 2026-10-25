@@ -4,6 +4,7 @@
 docs/evidence/2026-10-15/owner-work-in-progress.patch whitespace=-blank-at-eol
 
 # Keep source/evidence hashes portable across Windows and Unix checkouts.
+.gitattributes text eol=lf
 *.md text eol=lf
 *.json text eol=lf
 *.mjs text eol=lf
@@ -27,3 +28,5 @@ docs/evidence/2026-10-24/agent-first/*.ndjson text eol=lf
 docs/evidence/2026-10-24/agent-first/*.log text eol=lf
 docs/evidence/2026-10-24/agent-first/*.png binary
 docs/evidence/2026-10-24/developer-workflows/*.png binary
+docs/evidence/2026-10-24/native-rollout/*.log text eol=lf
+docs/evidence/2026-10-24/native-rollout/*.gz binary

@@ -1,0 +1,28 @@
+✔ new brand release preserves human-selected Full without asking again (0.622458ms)
+✔ ordinary restricted deployment stays restricted (0.065709ms)
+✔ update refuses to silently elevate a restricted user (0.218375ms)
+✔ update refuses to silently disable selected Full (0.067291ms)
+✔ a forged config profile cannot stand in for actual verified local choice (0.085292ms)
+✔ candidate mode cannot start already elevated in its base configuration (0.06125ms)
+✔ release verification detects changed source bytes (14.77425ms)
+✔ release verification rejects an unlisted new file (2.220292ms)
+✔ profile selection preserves unrelated options and still requires verified owner authority (0.514708ms)
+✔ readiness rejects the old release and requires three matching responses (0.265416ms)
+✔ a healthy but incorrect release does not pass readiness (0.121292ms)
+✔ failed verification invokes rollback and records recovery (0.759833ms)
+✔ failure during rollback is reported as requiring recovery (0.117292ms)
+✔ successful switch never calls rollback (0.10275ms)
+✔ source checkouts do not pretend to be installed releases (1.697167ms)
+✔ Finder metadata does not masquerade as application code drift (2.126167ms)
+✔ the native status code disables interaction and verifies with only the public key (0.731875ms)
+✔ AI interaction cannot press native owner-control buttons (3.049709ms)
+✔ transient bootstrap I/O failure gets only bounded same-operation retries (0.971041ms)
+✔ bootstrap permission failure is not retried or converted to an elevation (0.091ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.37675
