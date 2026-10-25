@@ -32,6 +32,14 @@ test('options is a compact disclosure; Escape closes it and restores keyboard fo
  p.listeners.get('keydown')({key:'Escape',preventDefault(){}});assert.equal(p.$('options').hidden,true);assert.equal(p.document.activeElement,p.$('more'));
 });
 
+test('a transient page capture failure clears after a fresh frame without hiding an unrelated input warning',async t=>{
+ const p=await panel(t);p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();
+ const socket=p.sockets.at(-1);socket.emit({type:'error',error:{code:'BROWSER_PROTOCOL_FAILED'}});assert.equal(p.$('message').textContent,'The page is updating…');
+ socket.emit({type:'frame',jpeg:'AA==',frame:{width:700,height:500,pageId:'page',documentGeneration:1,viewportGeneration:1}});await p.settle();assert.equal(p.$('message').hidden,true);
+ socket.emit({type:'error',error:{code:'BROWSER_INPUT_STALE'}});await p.$('take').onclick();p.$('text').value='preserve on confirmed refusal';
+ socket.emit({type:'frame',jpeg:'AA==',frame:{width:700,height:500,pageId:'page',documentGeneration:1,viewportGeneration:1}});await p.settle();assert.match(p.$('message').textContent,/You have control/);assert.equal(p.$('text').value,'preserve on confirmed refusal');
+});
+
 // Exercise the real UI module and its event handlers. This bounded DOM/relay
 // fixture tests wiring and races, not Safari rendering or Internet media.
 async function panel(t,{embedded=false,initialResult,call,profiles=[],bitmap=async()=>({close(){}}),autoFrame=true,inputHook,messageHook,displayMode='fullscreen',hostContext={},messageFailure=false,authSession={authenticated:true,access:'connection_key'}}={}){
@@ -332,7 +340,7 @@ test('an Enter queued from an empty draft cannot target a newly selected compute
 });
 
 test('host refusal of fullscreen remains an inline view without a false fullscreen claim or website action',async t=>{
- const p=await panel(t,{embedded:true,displayMode:'inline',initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});await p.$('open').onclick();await p.settle();assert.match(p.$('message').textContent,/kept the inline view/);assert.equal(p.$('expand').textContent,'Enlarge view');assert(!p.calls.some(c=>c.action==='input'||c.action==='control'));
+ const p=await panel(t,{embedded:true,displayMode:'inline',initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});await p.$('open').onclick();await p.settle();assert.match(p.$('message').textContent,/kept the inline view/);assert.equal(p.$('expand')['aria-label'],'Enlarge view');assert(!p.calls.some(c=>c.action==='input'||c.action==='control'));
 });
 
 test('a structured host rejection of continuation is not reported as a resumed agent',async t=>{
@@ -340,7 +348,7 @@ test('a structured host rejection of continuation is not reported as a resumed a
 });
 
 test('partial host theme or viewport updates cannot reset the enlarged presentation',async t=>{
- const p=await panel(t,{embedded:true,initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});await p.$('open').onclick();assert.equal(p.$('expand').textContent,'Close enlarged view');p.hostContext({theme:'dark'});p.hostContext({containerDimensions:{height:600}});assert.equal(p.$('expand').textContent,'Close enlarged view');
+ const p=await panel(t,{embedded:true,initialResult:{_meta:{'pc/browser':{execution:'local',deviceId:'mac',sessionId:'owned-session'}}}});await p.$('open').onclick();assert.equal(p.$('expand')['aria-label'],'Close enlarged view');p.hostContext({theme:'dark'});p.hostContext({containerDimensions:{height:600}});assert.equal(p.$('expand')['aria-label'],'Close enlarged view');
 });
 
 test('an account change clears a phone draft and a late input acknowledgement cannot restore controls or send Enter',async t=>{
