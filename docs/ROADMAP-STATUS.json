@@ -5660,12 +5660,29 @@
   },
   "taskRequestConsent20261025": {
     "scope": "SCOPE-046",
-    "status": "SOURCE_IMPLEMENTED_NATIVE_ACCEPTANCE_IN_PROGRESS_NOT_INSTALLED",
+    "status": "SOURCE_IMPLEMENTED_TARGETED_MAC_WINDOWS_VERIFIED_NOT_INSTALLED",
     "report": "docs/TASK-REQUEST-CONSENT-2026-10-25.md",
     "existingAuthenticationReused": true,
     "perCommandApprovalAdded": false,
     "newAuthenticationProtocolAdded": false,
     "executionPermissionsChanged": false,
-    "installed": false
+    "installed": false,
+    "evidence": "docs/evidence/2026-10-25/task-request-consent/final-verification.json",
+    "macFull": {
+      "passed": 859,
+      "failed": 0,
+      "skipped": 129
+    },
+    "windowsTargeted": {
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0
+    },
+    "webPerPlatform": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    },
+    "knownWindowsBaselineFailure": true
   }
 }

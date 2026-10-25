@@ -913,10 +913,12 @@
         "MULTI-03"
       ],
       "displaces": [],
-      "status": "SOURCE_IMPLEMENTED_NATIVE_ACCEPTANCE_IN_PROGRESS_NOT_INSTALLED",
+      "status": "SOURCE_IMPLEMENTED_TARGETED_MAC_WINDOWS_VERIFIED_NOT_INSTALLED",
       "acceptance": "Real owned file effects through one authenticated runtime client and the existing web route; continuation reuses context; changed requests, revoked clients and Stop remain enforced; no new approval UI or identity grant.",
       "report": "docs/TASK-REQUEST-CONSENT-2026-10-25.md",
-      "installed": false
+      "installed": false,
+      "evidence": "docs/evidence/2026-10-25/task-request-consent/final-verification.json",
+      "remaining": "Installed activation and full Windows lifecycle qualification are not established. Existing command policy and OS privileges are unchanged."
     }
   ]
 }

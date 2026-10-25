@@ -33,3 +33,17 @@ After review corrections: 33 passed, zero failed/skipped (`mac-targeted-final.ta
 Initial web integration/regression run: 20 passed, zero failed/skipped (`mac-web.tap`), including five new HTTP-to-runtime cases. Test identities are synthetic; the hub transport is a test adapter. This is not an installed ChatGPT-to-production acceptance claim.
 
 Final native Windows results, source hashes and broader-suite results are recorded in `docs/evidence/2026-10-25/task-request-consent/` when observed. A skipped or failing check is not a pass. Repository publication and installed-agent activation are separate states.
+
+## Final release review
+
+Source tested at `10868dc6bfad42649994c6cf713c3cb1b87ead5b`; source-check passed for 410 modules on both platforms. Mac full agent suite: 988 tests, 859 passed, zero failed, 129 explicitly skipped. Mac web integration/regression: 20 passed. Windows task-context, task outcome and generated-catalog suite: 25 passed with no failures or skips. Windows web integration/regression: 20 passed with no failures or skips.
+
+The initial full Mac run exposed one stale generated-catalog defect and missing fresh-worktree native build artifacts. The catalog was corrected, the development-only native artifacts were built, and the full suite was rerun successfully. Initial failure evidence is retained rather than relabelled. The web test now uses the actual generated native catalog.
+
+The earlier Windows combined task/privacy run produced 32 passes and one existing workspace-lock lifecycle assertion failure. The exact same assertion reproduced on unchanged main `3dc7cec` in a separate worktree (nine passes, one failure). That test is not among the final 25 targeted tests, and it remains an open qualification issue. No full-Windows-suite green claim is made.
+
+A connection-timeout reply during verification was reconciled with the original receipt; it was completed successfully and not replayed.
+
+All final counts, scope limitations, and hashes of Windows logs retained on the Windows development PC are recorded in `docs/evidence/2026-10-25/task-request-consent/final-verification.json`. The original request's digest is internal bookkeeping, not a second approval ceremony.
+
+**Release state: source implementation published for review; not merged or installed.** This does not activate administrator execution or fix the unrelated raw-text catastrophic classifier. No live device permission changes or restarts were performed.
