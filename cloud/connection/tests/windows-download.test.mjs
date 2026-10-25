@@ -1,14 +1,15 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {createHash} from 'node:crypto';import vm from 'node:vm';
 import {installerDownload} from '../public/setup/windows-release.mjs';
 const manifest=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release.json',import.meta.url),'utf8'));
-const expected='901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393'; // Independently frozen Windows build, Mac download and GitHub asset digest, before web publication.
+const expected='7594559b3c961d07c17b1f65aa5e671cda4dd9141e88b405555d1792f5453024'; // Independently frozen Windows build, Mac download and GitHub asset digest, before web publication.
 test('published executable matches the frozen real Windows artifact, manifest and public page',async()=>{
  const release=installerDownload(manifest),bytes=await fs.readFile(new URL('../public'+release.url,import.meta.url));
- assert.equal(bytes.length,24495010);assert.equal(bytes.length,manifest.bytes);assert.equal(manifest.sourceCommit,'0622e00860d56743f3f0671e741483cec9a8a855');assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);assert.equal(manifest.sha256,expected);
+ assert.equal(bytes.length,24568697);assert.equal(bytes.length,manifest.bytes);assert.equal(manifest.sourceCommit,'154ac10135305105d888b50e3b94e67b67b6aa63');assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);assert.equal(manifest.sha256,expected);
  assert.equal(bytes.subarray(0,2).toString(),'MZ');assert.equal(bytes.subarray(bytes.readUInt32LE(0x3c),bytes.readUInt32LE(0x3c)+4).toString(),'PE\0\0');
  const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="'+release.url+'"'));assert(page.includes(expected));assert.match(page,/unsigned development installer/);assert.match(page,/physical Windows 10/i);assert.match(page,/connection\.pcdevice/);assert.match(page,/Enable Full Control/);assert.match(page,/leave the connection-file field blank/);
 });
 test('previous immutable installer stays available unchanged but is not the default',async()=>{
+ const previous=await fs.readFile(new URL('../public/setup/PersonalCommands-Setup-0622e00860d5-x64.exe',import.meta.url));assert.equal(previous.length,24495010);assert.equal(createHash('sha256').update(previous).digest('hex'),'901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393');
  const oldFile='PersonalCommands-Setup-d2c4966916ef-x64.exe',bytes=await fs.readFile(new URL('../public/setup/'+oldFile,import.meta.url));
  assert.equal(bytes.length,24489029);assert.equal(createHash('sha256').update(bytes).digest('hex'),'0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c');assert.notEqual(manifest.file,oldFile);
  const setup=await fs.readFile(new URL('../public/setup.html',import.meta.url),'utf8'),app=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');assert.match(setup,/Enable Full Control/);assert.match(app,/Enable Full Control/);
