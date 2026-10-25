@@ -1,11 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {createHash} from 'node:crypto';import vm from 'node:vm';
 import {installerDownload} from '../public/setup/windows-release.mjs';
 const manifest=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release.json',import.meta.url),'utf8'));
-const expected='7594559b3c961d07c17b1f65aa5e671cda4dd9141e88b405555d1792f5453024'; // Independently frozen Windows build, Mac download and GitHub asset digest, before web publication.
+const expected='71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3'; // Independently frozen native Windows payload and Mac-compiled NSIS bytes, before web publication.
 test('previous recovery download stays immutable and is no longer selected',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-recovery-20261025.json',import.meta.url),'utf8')),data=await fs.readFile(new URL('../public/setup/PersonalCommands-Recover-20261025-x64.exe',import.meta.url));
  assert.equal(data.length,80351);assert.equal(meta.bytes,data.length);assert.equal(createHash('sha256').update(data).digest('hex'),'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.sha256,'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.publisherAuthenticated,false);assert.match(meta.qualification,/live Windows 10 recovery pending/);
- const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(!page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/must not be launched remotely/);assert.match(page,/Source 154ac1013530/);
+ const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(!page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/older installed agents must not launch their replacement remotely/);assert.match(page,/Source b6785610806f/);
 });
 test('v2 recovery download binds actual missing and partial payload qualification to exact executable bytes',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-recovery-20261025-v2.json',import.meta.url),'utf8')),data=await fs.readFile(new URL('../public/setup/PersonalCommands-Recover-20261025-v2-x64.exe',import.meta.url));
@@ -14,11 +14,13 @@ test('v2 recovery download binds actual missing and partial payload qualificatio
 });
 test('published executable matches the frozen real Windows artifact, manifest and public page',async()=>{
  const release=installerDownload(manifest),bytes=await fs.readFile(new URL('../public'+release.url,import.meta.url));
- assert.equal(bytes.length,24568697);assert.equal(bytes.length,manifest.bytes);assert.equal(manifest.sourceCommit,'154ac10135305105d888b50e3b94e67b67b6aa63');assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);assert.equal(manifest.sha256,expected);
+ assert.equal(bytes.length,24578936);assert.equal(bytes.length,manifest.bytes);assert.equal(manifest.sourceCommit,'b6785610806f447bde2aee0b91abebc6e3dd5d17');assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);assert.equal(manifest.sha256,expected);
  assert.equal(bytes.subarray(0,2).toString(),'MZ');assert.equal(bytes.subarray(bytes.readUInt32LE(0x3c),bytes.readUInt32LE(0x3c)+4).toString(),'PE\0\0');
- const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="'+release.url+'"'));assert(page.includes(expected));assert.match(page,/unsigned development installer/);assert.match(page,/physical Windows 10/i);assert.match(page,/connection\.pcdevice/);assert.match(page,/Enable Full Control/);assert.match(page,/leave the connection-file field blank/);
+ const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="'+release.url+'"'));assert(page.includes(expected));assert.match(page,/unsigned development installer/);assert.match(page,/tested Windows 10/i);assert.match(page,/connection\.pcdevice/);assert.match(page,/Enable Full Control/);assert.match(page,/leave the connection-file field blank/);
 });
 test('previous immutable installer stays available unchanged but is not the default',async()=>{
+ const priorFixed=await fs.readFile(new URL('../public/setup/PersonalCommands-Setup-2ef5d4386df4-x64.exe',import.meta.url));assert.equal(priorFixed.length,24576073);assert.equal(createHash('sha256').update(priorFixed).digest('hex'),'30599cfa800508b9aad926a0a6f42b656045f0f3e71db2fff972706a34694b3d');
+ const prior=await fs.readFile(new URL('../public/setup/PersonalCommands-Setup-154ac1013530-x64.exe',import.meta.url));assert.equal(prior.length,24568697);assert.equal(createHash('sha256').update(prior).digest('hex'),'7594559b3c961d07c17b1f65aa5e671cda4dd9141e88b405555d1792f5453024');
  const previous=await fs.readFile(new URL('../public/setup/PersonalCommands-Setup-0622e00860d5-x64.exe',import.meta.url));assert.equal(previous.length,24495010);assert.equal(createHash('sha256').update(previous).digest('hex'),'901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393');
  const oldFile='PersonalCommands-Setup-d2c4966916ef-x64.exe',bytes=await fs.readFile(new URL('../public/setup/'+oldFile,import.meta.url));
  assert.equal(bytes.length,24489029);assert.equal(createHash('sha256').update(bytes).digest('hex'),'0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c');assert.notEqual(manifest.file,oldFile);

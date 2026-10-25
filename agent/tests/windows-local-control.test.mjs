@@ -64,6 +64,18 @@ test('native view refuses stale/absent/contradictory mode receipts and does not 
  assert.equal(powershell(`$ErrorActionPreference='Stop';. ${quote(helper)};function Set-PcConnectionAction {throw 'MUST_NOT_RECONNECT'};Restart-PcForControlSelection -StateDir ${quote(state)} -TaskName 'owned absent fixture'`),'DISCONNECTED_PRESERVED');
 });
 
+test('legacy Full view reports the verified existing mode without inventing a local selection',{skip:!win},async t=>{
+ const state=await owned(t);await fs.mkdir(path.join(state,'runtime'));
+ const view=connection=>JSON.parse(powershell(`$ErrorActionPreference='Stop';. ${quote(helper)};$v=${quote(JSON.stringify(connection))}|ConvertFrom-Json;Get-PcControlView -StateDir ${quote(state)} -Connection $v|ConvertTo-Json -Compress`));
+ const connection={status:'connected',control:{effectiveMode:'full',configuredMode:'full',selectionReason:'LOCAL_CONTROL_NOT_SELECTED'}};
+ const good=view(connection);assert.equal(good.verified,true);assert.equal(good.selectedMode,null);assert.match(good.message,/Full Control is enabled.*existing installation/);
+ assert.deepEqual(await fs.readdir(path.join(state,'runtime')),[],'view must never create a consent record');
+ for(const patch of [{status:'offline'},{control:{...connection.control,configuredMode:'developer'}},{control:{...connection.control,selectionReason:'LOCAL_CONTROL_UNAVAILABLE'}},{control:{...connection.control,effectiveMode:'unknown'}}])assert.equal(view({...connection,...patch}).verified,false);
+ powershell(`$ErrorActionPreference='Stop';. ${quote(helper)};Set-PcLocalControlSelection -StateDir ${quote(state)} -Mode restricted|Out-Null`);
+ assert.equal(view(connection).verified,false,'an explicit Restricted selection must not be described as completed Full');
+ assert.equal((await readLocalControl(path.join(state,'runtime'))).mode,'restricted');
+});
+
 test('packaged actual config and runtime honor a native record after restart, and preserve Restricted across updates',async t=>{
  const state=await owned(t),copy=path.join(state,'agent');await fs.mkdir(copy);await fs.cp(path.join(root,'src'),path.join(copy,'src'),{recursive:true});await fs.symlink(path.join(root,'node_modules'),path.join(copy,'node_modules'),win?'junction':'dir');await fs.copyFile(path.join(root,'package.json'),path.join(copy,'package.json'));await fs.cp(path.join(root,'protocol'),path.join(copy,'protocol'),{recursive:true});if(win){await fs.cp(path.join(root,'native/windows'),path.join(copy,'native/windows'),{recursive:true});await fs.cp(path.join(root,'bin/windows'),path.join(copy,'bin/windows'),{recursive:true});}
  await fs.writeFile(path.join(copy,'RELEASE.json'),JSON.stringify({schemaVersion:1,sourceCommit:'a'.repeat(40),treeDigest:'b'.repeat(64),createdAt:new Date().toISOString()}));

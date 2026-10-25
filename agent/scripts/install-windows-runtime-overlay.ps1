@@ -34,7 +34,7 @@ New-Item -ItemType Directory -Path $pcCandidate -Force | Out-Null
 foreach($pcPart in @('native','bin')){Copy-Item -LiteralPath (Join-Path $pcPreviousRoot $pcPart) -Destination $pcCandidate -Recurse}
 foreach($pcPart in @('src','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot $pcPart) -Destination $pcCandidate -Recurse -Force}
 Set-PcRuntimeDependencies -PreviousRoot $pcPreviousRoot -CandidateRoot $pcCandidate -NodePath $pcNode -InstallDependencies:$InstallDependencies
-foreach($pcPart in @('launch-device.ps1','device-lifecycle.ps1','system.ps1')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcPart)) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
+foreach($pcPart in @('launch-device.ps1','device-lifecycle.ps1','process-job.ps1','installer-handoff.ps1','local-control.ps1','system.ps1')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcPart)) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
 foreach($pcComponent in $pcNativeComponents){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcComponent+'.cs')) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
 if($pcRebuildNative){
  & (Join-Path $pcCandidate 'scripts\build-windows-native.ps1') -Components $pcNativeComponents
@@ -92,11 +92,6 @@ try {
  throw ('The previous installation has been restored. '+$pcFailure)
 }
 # Keep the Desktop control panel on the same release as its scheduled worker.
-$pcShortcutPath=Join-Path ([Environment]::GetFolderPath('Desktop')) 'Personal Commands.lnk'
-$pcShortcut=(New-Object -ComObject WScript.Shell).CreateShortcut($pcShortcutPath)
-$pcShortcut.TargetPath="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
-$pcShortcut.Arguments='-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+(Join-Path $pcCandidate 'scripts\device-control.ps1')+'"'
-$pcShortcut.WorkingDirectory=$pcCandidate
-$pcShortcut.Save()
+New-PcControlShortcut -InstallRoot $pcCandidate -PreviousInstallRoot $pcPreviousRoot | Out-Null
 @{ok=$true;sourceCommit=$pcCommit;installRoot=$pcCandidate;nativePreserved=(-not $pcRebuildNative);nativeRebuilt=$pcRebuildNative;rebuiltComponents=$pcNativeComponents;extendedNativeQualified=($pcExtended -or $pcRebuildNative);connection=$pcStatus.status} | ConvertTo-Json -Compress
 } finally {if($pcMutexOwned){$pcInstallMutex.ReleaseMutex()};$pcInstallMutex.Dispose()}

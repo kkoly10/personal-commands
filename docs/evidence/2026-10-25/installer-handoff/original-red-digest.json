@@ -1,0 +1,6 @@
+{
+  "rawSha256": "a0bc655933b8b5a9863fb94324ba359c8063647004652129246d3d25ea535397",
+  "rawBytes": 107376,
+  "gzipSha256": "6f50cbf0e63b4babc9395b635e6ccea90c94a4a66688baa7698b2a955c2541c1",
+  "note": "Gzip retains exact original mixed/CRLF log bytes. Plain TAP is text-normalized by Git."
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://personal-commands-connection.vercel.app/health",
+    "status": 200,
+    "bytes": 107,
+    "sha256": "f5cfddaac1e49d4bc7cc83b16f31e6ef5cfa5c009a411764994212276234f594"
+  },
+  {
+    "url": "https://personal-commands-connection.vercel.app/download/windows/",
+    "status": 200,
+    "bytes": 4474,
+    "sha256": "2379ffaebf27f37a5d300c33df560d37938c27d86d129b7b88c533fa5ebb4ece"
+  },
+  {
+    "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Recover-20261025-x64.exe",
+    "status": 200,
+    "bytes": 80351,
+    "sha256": "629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1"
+  },
+  {
+    "url": "https://personal-commands-connection.vercel.app/setup/windows-recovery-20261025.json",
+    "status": 200,
+    "bytes": 577,
+    "sha256": "6e6efa9a4279aeb0022c60836fdb6e6cb8ddc244216b5107c382e21fdeafdc05"
+  }
+]

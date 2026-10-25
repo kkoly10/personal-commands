@@ -1,0 +1,15 @@
+﹣ actual Windows control shortcut preserves the PWA and unrelated shortcuts across updates (0.426083ms) # SKIP
+✔ all native setup surfaces use the dedicated Control shortcut and Finish opens its own release directly (2.914ms)
+✔ overlay stages every supervisor and installer script dependency before activation (2.620792ms)
+﹣ actual overlay copy stages new helpers and preserves unrelated old native bytes (0.125042ms) # SKIP
+✔ actual native preflight CLI rejects split, duplicate and conflicting flags without launching helpers (159.473375ms)
+﹣ real PowerShell forwards the overlay singleton flags as whole arguments and requalifies preserved extended helpers (0.072708ms) # SKIP
+﹣ real updater preserve/rebuild options bind the actual native parameter contract without null collections (0.053084ms) # SKIP
+ℹ tests 7
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 219.612709

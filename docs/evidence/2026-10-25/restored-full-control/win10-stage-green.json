@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-10-25T13:50:01.036Z",
+  "sourceCommit": "2ef5d4386df4029738836ceb6f4cb2eb4ae024a6",
+  "exeSha256": "30599cfa800508b9aad926a0a6f42b656045f0f3e71db2fff972706a34694b3d",
+  "target": "C:/Users/Komlan/PersonalCommands/qa/win10-compiled-2ef5d43-green/staged",
+  "platform": {
+    "platform": "win32",
+    "version": "10.0.18363",
+    "node": "v24.15.0"
+  },
+  "ok": true,
+  "fileCount": 1605,
+  "treeDigest": "88a80a4238debbd0f33a84fa0df5f4f6744c4e1b6762513025ee2d198fd7c879",
+  "ownerTaskPreserved": true,
+  "pwaShortcutPreserved": true,
+  "pwaSha256": "1e6b85bfb378db10e6b4ff36cdd9175b49a84aafa356689c348c08f57a9a7669",
+  "activationResourcesAbsent": true,
+  "endedAt": "2026-10-25T13:50:35.777Z"
+}

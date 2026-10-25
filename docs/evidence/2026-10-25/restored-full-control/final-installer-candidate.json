@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "file": "PersonalCommands-Setup-b6785610806f-x64.exe",
+  "sourceCommit": "b6785610806f447bde2aee0b91abebc6e3dd5d17",
+  "payloadTreeDigest": "3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6",
+  "bytes": 24578936,
+  "sha256": "71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3",
+  "publisherAuthenticated": false,
+  "distribution": "development",
+  "windows10Qualified": false,
+  "productionPublished": false,
+  "buildHost": "darwin",
+  "payloadNativeBuildHost": "win32",
+  "independentlyVerifiedPayloadFiles": 1605
+}
