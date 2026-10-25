@@ -5695,6 +5695,26 @@
       "failed": 0,
       "skipped": 12,
       "node": "24.19.0"
+    },
+    "publication": {
+      "source": "1c83de5e103bdf4fc094a5d742f6029ab72f296d",
+      "evidenceCommit": "f73380366251ed209946c418306efa81c605739f",
+      "mainMerge": "ecb6eaaea0a09e1068ad2fed5db28c6849c1ba6b",
+      "pullRequest": "https://github.com/kkoly10/personal-commands/pull/31",
+      "deployment": "dpl_DFEx1Y8Th2Jd77JiPFePDbWLKgMD",
+      "deploymentState": "READY",
+      "canonicalUrl": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Recover-20261025-v2-x64.exe",
+      "canonicalButton": "PersonalCommands-Recover-20261025-v2-x64.exe",
+      "bytes": 24879663,
+      "sha256": "5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf",
+      "independentReadbacks": [
+        "Mac canonical HTTPS",
+        "Windows 11 canonical HTTPS",
+        "Mac GitHub published release asset"
+      ],
+      "githubRelease": "windows-recovery-v2-20261025",
+      "ownerWindows10": "OFFLINE_LOCAL_RECOVERY_REQUESTED_NOT_YET_VERIFIED",
+      "ownerControls": "NOT_CHANGED"
     }
   }
 }
