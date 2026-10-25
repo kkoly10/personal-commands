@@ -5,6 +5,7 @@ import { PolicyError } from './errors.mjs';
 import {executableIdentity} from './platform/contracts.mjs';
 import {ownerModeMatches} from './state-file-platform.mjs';
 import {targetsOwnerPermissionUI,isOwnerControlNavigation} from './authorization/control-app-launch.mjs';
+import {windowsPowerShellProcessSource} from './platform/windows-powershell-process.mjs';
 
 const DANGEROUS_UI = /\b(send|submit|purchase|buy|pay|checkout|delete|remove|erase|deploy|publish|merge|approve|confirm|transfer|wire|withdraw|close account)\b/i;
 const HUMAN_VERIFICATION_UI = /\b(captcha|hcaptcha|recaptcha|turnstile|i\s*['’]?m\s+not\s+a\s+robot|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|human\s+verification)\b/i;
@@ -205,7 +206,13 @@ export async function authorize(config, meta, args = {}, context = {}) {
   if (meta.capability === 'process' && meta.rawProcess) {
     const executable = executableIdentity(args.executable);
     if (![...config.allowedExecutables].some(x=>executableIdentity(x)===executable)) throw new PolicyError(`Executable not in ALLOWED_EXECUTABLES: ${executable}`, 'EXECUTABLE_DENIED');
-    if (SHELL_EXECUTABLES.has(executable)) throw new PolicyError(`General-purpose shell denied from process tools: ${executable}`, 'EXECUTABLE_DENIED');
+    if (SHELL_EXECUTABLES.has(executable)) {
+      if(executable!=='powershell')throw new PolicyError(`General-purpose shell denied from process tools: ${executable}`, 'EXECUTABLE_DENIED');
+      const command=await windowsPowerShellProcessSource(config,args);
+      // Reuse the same Full/host-shell, privacy, Stop and command checks as
+      // shell.exec. The allowlist never grants administrator elevation.
+      await authorize(config,{...meta,capability:'shell',rawProcess:false},{command},context);
+    }
     if (NETWORK_EXECUTABLES.has(executable) && !config.allowNetworkCommands) throw new PolicyError(`Network executable disabled: ${executable}`, 'NETWORK_COMMAND_DISABLED');
     if (executable === 'git' && Array.isArray(args.args) && args.args[0] === 'push' && !config.allowGitPush) throw new PolicyError('git push is disabled unless ALLOW_GIT_PUSH=true.', 'REMOTE_WRITE_DISABLED');
   }
@@ -265,6 +272,7 @@ export function policySummary(config) {
     allowedRoots: config.allowedRoots,
     enableProcessExecution: config.enableProcessExecution,
     enableHostShell: config.enableHostShell,
+    allowedExecutables: [...(config.allowedExecutables??[])].sort(),
     enableTerminalApp: config.enableTerminalApp,
     enableScreenCapture: config.enableScreenCapture,
     enableUiAutomation: config.enableUiAutomation,
