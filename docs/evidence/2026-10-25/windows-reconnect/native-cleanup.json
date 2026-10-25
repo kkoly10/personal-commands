@@ -1,0 +1,14 @@
+{
+  "device": "DESKTOP-GK1O0VJ",
+  "exitCode": 0,
+  "outputComplete": true,
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "{\"remainingOwnedControlFixtures\":0,\"fixtureDirectories\":[null]}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ]
+}

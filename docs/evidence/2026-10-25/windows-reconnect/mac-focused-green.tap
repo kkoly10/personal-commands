@@ -1,0 +1,20 @@
+﹣ Windows restartButton failure survives the next real panel refresh (0.467958ms) # SKIP
+﹣ Windows disconnectButton failure survives the next real panel refresh (0.073208ms) # SKIP
+✔ Windows panel supplies a local Full/Restricted choice, honest readback and no command-line activation (3.258625ms)
+✔ worker publishes only observed local control metadata without replacing connection identity (3.631625ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-ovyF43
+✔ local control telemetry failure remains unknown without interrupting the connected worker (1.717ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-ND354a
+✔ Windows Full/Restricted controls remain human-local while opening and inspecting the panel are permitted (0.74675ms)
+﹣ Windows native selector emits the existing runtime record, preserves Stop/privacy/disconnect and rejects unsafe destinations (0.0445ms) # SKIP
+﹣ native view refuses stale/absent/contradictory mode receipts and does not reconnect a deliberately disconnected computer (0.033917ms) # SKIP
+✔ packaged actual config and runtime honor a native record after restart, and preserve Restricted across updates (805.462333ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-pjRfdI
+ℹ tests 9
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 880.337125

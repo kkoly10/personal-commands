@@ -86,7 +86,7 @@
       },
       "ownerDeferral": {
         "at": "2026-10-18T01:52:47.873Z",
-        "instruction": "Okay let’s defer G2 again I’m not at the mac.",
+        "instruction": "Okay let\u2019s defer G2 again I\u2019m not at the mac.",
         "reason": "Owner away from the Mac",
         "remainingChecksNotRun": true,
         "closure": false,
@@ -122,12 +122,12 @@
       "ownerDeferralHistory": [
         {
           "at": "2026-10-17T23:19:25.016Z",
-          "instruction": "Let’s defer G2. and continue with other tasks",
+          "instruction": "Let\u2019s defer G2. and continue with other tasks",
           "remainingChecksNotRun": true,
           "closure": false,
           "resumed": true,
           "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-          "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
+          "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
         }
       ]
     },
@@ -4521,7 +4521,7 @@
       "hostedCi": "ACCOUNT_BILLING_BLOCKED_BEFORE_TESTS"
     },
     "ownerPublicInstallationDeferral20261020": {
-      "instruction": "Since it’s private now let’s not make the public installation until the app is comparable to desk to commanders let’s check",
+      "instruction": "Since it\u2019s private now let\u2019s not make the public installation until the app is comparable to desk to commanders let\u2019s check",
       "status": "PUBLIC_INSTALLATION_DEFERRED_CAPABILITY_PARITY_NOT_YET_QUALIFIED",
       "privateDevelopmentContinues": true,
       "privatePluginVersion": "1.0.5",
@@ -5489,7 +5489,7 @@
   },
   "windowsLocalControlRepair20261024": {
     "scope": "SCOPE-040",
-    "status": "REPAIRED_PUBLISHED_WINDOWS10_LOCAL_UPDATE_PENDING",
+    "status": "OWNER_INSTALLED_FULL_SELECTED_WORKER_OFFLINE_DIAGNOSTICS_PENDING",
     "report": "docs/WINDOWS-LOCAL-CONTROL-REPAIR-2026-10-24.md",
     "affectedInstalledSource": "d2c4966916ef4f823c66f70ef1d63a01f8deaa98",
     "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
@@ -5498,7 +5498,7 @@
     "runtimeSource": "0622e00860d56743f3f0671e741483cec9a8a855",
     "publicationSource": "ffe51e0619627f00d41d822d1e4559c7c64e7aa8",
     "installerSha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
-    "devicePowerState": "OWNER_CONFIRMED_OFF",
+    "devicePowerState": "OWNER_CONFIRMED_ON_SIGNED_IN_WORKER_OFFLINE",
     "freshCompleteChecks": {
       "macAgent": {
         "total": 941,
@@ -5523,6 +5523,27 @@
         "passed": 230,
         "failed": 0,
         "skipped": 14
+      }
+    },
+    "currentAcceptance": {
+      "report": "docs/WINDOWS-RECONNECT-DIAGNOSTICS-2026-10-25.md",
+      "ownerInstallationJournalSource": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "ownerFullSelected": true,
+      "effectiveFullVerified": false,
+      "lastHeartbeat": "2026-10-25T02:20:51.642074Z",
+      "taskState": "Running",
+      "lastTaskResult": 2147946720,
+      "startupRootCause": "UNKNOWN_PENDING_LAUNCHER_EVIDENCE",
+      "panelErrorFix": "LOCAL_SOURCE_ONLY",
+      "nativePanelTests": {
+        "passed": 2,
+        "failed": 0
+      },
+      "macFocused": {
+        "total": 9,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 4
       }
     }
   },
