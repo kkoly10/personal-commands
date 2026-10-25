@@ -10,6 +10,32 @@ import {ProcessManager} from '../src/process-manager.mjs';
 import {tempConfig} from './helpers.mjs';
 const run=promisify(execFile);
 
+test('shared PowerShell worker/installer host termination at creation leaves no unassigned suspended child',{skip:process.platform!=='win32',timeout:45000},async t=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-worker-create-job-'));t.after(()=>fs.rm(root,{recursive:true,force:true,maxRetries:15,retryDelay:100}));
+ const original=await fs.readFile(new URL('../native/windows/process-job.ps1',import.meta.url),'utf8');
+ const lines=original.split('\n').filter(s=>s.includes('if(!CreateProcess('));assert.equal(lines.length,1,'one actual shared creation boundary');
+ const held=original.replace(lines[0],lines[0]+'\n      Console.Error.WriteLine("OWNED_CREATED:"+child.pid);Console.Error.Flush();System.Threading.Thread.Sleep(System.Threading.Timeout.Infinite);');
+ await fs.writeFile(path.join(root,'held-job.ps1'),held);
+ const marker=path.join(root,'must-not-exist'),worker=path.join(root,'worker.mjs');
+ await fs.writeFile(worker,"import fs from 'node:fs';fs.writeFileSync("+JSON.stringify(marker)+",'unexpected');");
+ const wrapper=path.join(root,'host.ps1');await fs.writeFile(wrapper,`param([string]$Node,[string]$Worker)\n$ErrorActionPreference='Stop'\n. (Join-Path $PSScriptRoot 'held-job.ps1')\n$job=[PcWorkerJob]::CreateJobObject([IntPtr]::Zero,$null)\ntry{\n $limits=New-Object PcWorkerJob+ExtendedLimits;$basic=New-Object PcWorkerJob+BasicLimits;$basic.Flags=0x2000;$limits.Basic=$basic\n if(-not [PcWorkerJob]::SetInformationJobObject($job,9,[ref]$limits,[Runtime.InteropServices.Marshal]::SizeOf($limits))){throw 'JOB_CONFIG_FAILED'}\n $child=[PcWorkerJob]::Launch($job,$Node,$Worker)\n}finally{[void][PcWorkerJob]::CloseHandle($job)}\n`);
+ const probe=`using System;using System.Diagnostics;using System.IO;using System.Web.Script.Serialization;
+class Probe {static int Main(string[] args){Process host=null,child=null;try{
+ host=Process.Start(new ProcessStartInfo(args[0],"-NoProfile -NonInteractive -File \\\""+args[1]+"\\\" -Node \\\""+args[2]+"\\\" -Worker \\\""+args[3]+"\\\""){UseShellExecute=false,CreateNoWindow=true,RedirectStandardError=true,RedirectStandardOutput=true});
+ string line;while((line=host.StandardError.ReadLine())!=null&&!line.StartsWith("OWNED_CREATED:")){}if(line==null)throw new Exception("NO_CREATED_BOUNDARY");
+ child=Process.GetProcessById(Int32.Parse(line.Substring("OWNED_CREATED:".Length)));IntPtr retained=child.Handle;long start=child.StartTime.ToUniversalTime().Ticks;
+ host.Kill();host.WaitForExit(3000);bool retired=child.WaitForExit(1000);
+ Console.WriteLine(new JavaScriptSerializer().Serialize(new {childRetired=retired,childPid=child.Id,startTicks=start,hostExited=host.HasExited,payloadCreated=File.Exists(args[4])}));return 0;
+ }catch(Exception e){Console.Error.WriteLine(e.Message);return 125;}finally{if(child!=null){if(!child.HasExited){child.Kill();child.WaitForExit(3000);}child.Dispose();}if(host!=null){if(!host.HasExited)host.Kill();host.Dispose();}}}}
+`;
+ const probeSource=path.join(root,'Probe.cs'),exe=path.join(root,'Probe.exe');await fs.writeFile(probeSource,probe);
+ await run(path.join(process.env.SystemRoot,'Microsoft.NET/Framework64/v4.0.30319/csc.exe'),['/nologo','/target:exe','/platform:x64','/reference:System.dll','/reference:System.Core.dll','/reference:System.Web.Extensions.dll','/out:'+exe,probeSource],{windowsHide:true,timeout:10000});
+ const result=JSON.parse((await run(exe,[path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),wrapper,process.execPath,worker,marker],{windowsHide:true,timeout:20000})).stdout.trim());
+ t.diagnostic('Owned shared launch-boundary result: '+JSON.stringify(result));
+ assert.equal(result.hostExited,true);assert.equal(result.payloadCreated,false);assert.equal(await fs.stat(marker).catch(()=>null),null);
+ assert.equal(result.childRetired,true,JSON.stringify(result));
+});
+
 test('host termination immediately after CreateProcess leaves no suspended child outside its job',{skip:process.platform!=='win32',timeout:30000},async t=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-create-job-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
  t.diagnostic('Owned native launch-boundary fixture: '+root);
