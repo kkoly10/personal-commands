@@ -1,0 +1,16 @@
+import {WindowsMaintenance,maintenancePlans} from './windows-maintenance.mjs';
+
+export function registerWindowsMaintenanceTools(registry,config,refine=descriptor=>descriptor){
+ const maintenance=new WindowsMaintenance(config);
+ const identity={operationId:{type:'string',minLength:8,maxLength:128,pattern:'^[a-zA-Z0-9][a-zA-Z0-9:_.-]*$'}};
+ const schema=(properties,required=[])=>({type:'object',properties,required,additionalProperties:false});
+ const annotation=(readOnly,destructive=false)=>({readOnlyHint:readOnly,destructiveHint:destructive,idempotentHint:true,openWorldHint:false});
+ const tools=[
+  {name:'system.privileges',description:'Inspect the actual inherited Windows execution token. Connection login and Full mode do not imply Windows administrator elevation.',meta:{sideEffect:false,capability:'system',annotations:annotation(true)},inputSchema:schema({}),handler:()=>maintenance.privileges()},
+  {name:'system.maintenance.run',description:'Run one fixed Windows DISM/SFC repair or diagnostic batch under a real administrator token. Reuse the original task instruction. Normal Windows UAC handoff occurs once per batch only when the existing token is not elevated; never auto-approve it. No arbitrary elevated commands or permanent service. Stable operationId; inspect status after uncertain replies. Completion proves OS command exits, not the entire user goal.',meta:{sideEffect:true,idempotencyStoreResult:true,capability:'shell',risk:'full',annotations:{...annotation(false,true),openWorldHint:true}},inputSchema:schema({...identity,plan:{type:'string',enum:[...maintenancePlans]}},['operationId','plan']),handler:(a,c)=>maintenance.run(a,c)},
+  {name:'system.maintenance.status',description:'Read this authenticated client-owned Windows maintenance receipt without repeating the repair or elevation prompt. A completed OS command is not proof the original problem is fixed.',meta:{sideEffect:false,capability:'system',annotations:annotation(true)},inputSchema:schema(identity,['operationId']),handler:(a,c)=>maintenance.status(a,c)},
+  {name:'system.maintenance.cancel',description:'Request cancellation of this client-owned Windows maintenance batch. The elevated helper stops its owned process job and checks Stop and Private Human. Inspect status for actual cancellation; committed effects are not rolled back.',meta:{sideEffect:true,emergencyControl:true,capability:'process',annotations:annotation(false)},inputSchema:schema(identity,['operationId']),handler:(a,c)=>maintenance.cancel(a,c)}
+ ];
+ for(const tool of tools){if(registry.has(tool.name))throw Error('Duplicate maintenance tool');registry.set(tool.name,refine(tool,config));}
+ registry.maintenance=maintenance;return maintenance;
+}

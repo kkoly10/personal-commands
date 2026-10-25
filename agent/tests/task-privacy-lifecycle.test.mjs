@@ -76,7 +76,9 @@ test('uncertain task does not blindly repeat completed earlier steps',async()=>f
 }));
 
 test('long-running process retains workspace while unrelated work and stop can proceed',async()=>fixture(async(r,c)=>{
- const p=await r.call('process.start',{executable:process.execPath,args:['-e','setInterval(()=>{},1000)'],cwd:c.__root});
+ const p=await r.call('process.start',{executable:process.execPath,args:['-e',"console.log('PC_WORKSPACE_READY');setInterval(()=>{},1000)"],cwd:c.__root});
+ for(let i=0;i<100;i++){const observed=r.processManager.read(p.sessionId);if(observed.rendered.includes('PC_WORKSPACE_READY'))break;if(observed.status!=='running')assert.fail('Owned process exited before readiness: '+observed.rendered);await new Promise(resolve=>setTimeout(resolve,25));}
+ assert.match(r.processManager.read(p.sessionId).rendered,/PC_WORKSPACE_READY/);assert.equal(r.processManager.read(p.sessionId).status,'running');
  let edited=false;const edit=r.call('filesystem.write',{path:path.join(c.__root,'waits.txt'),content:'fixture'}).then(()=>{edited=true;});
  await new Promise(resolve=>setTimeout(resolve,30));assert.equal(edited,false);
  await r.call('process.terminate',{sessionId:p.sessionId,signal:'SIGTERM'});await edit;assert.equal(edited,true);

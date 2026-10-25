@@ -5861,6 +5861,112 @@
     }
   },
   {
+    "name": "system.privileges",
+    "description": "Inspect the actual inherited Windows execution token. Connection login and Full mode do not imply Windows administrator elevation.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.maintenance.run",
+    "description": "Run one fixed Windows DISM/SFC repair or diagnostic batch under a real administrator token. Reuse the original task instruction. Normal Windows UAC handoff occurs once per batch only when the existing token is not elevated; never auto-approve it. No arbitrary elevated commands or permanent service. Stable operationId; inspect status after uncertain replies. Completion proves OS command exits, not the entire user goal.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9:_.-]*$"
+        },
+        "plan": {
+          "type": "string",
+          "enum": [
+            "probe",
+            "image_check",
+            "image_scan",
+            "image_repair",
+            "system_verify",
+            "system_repair"
+          ]
+        }
+      },
+      "required": [
+        "operationId",
+        "plan"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.maintenance.status",
+    "description": "Read this authenticated client-owned Windows maintenance receipt without repeating the repair or elevation prompt. A completed OS command is not proof the original problem is fixed.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9:_.-]*$"
+        }
+      },
+      "required": [
+        "operationId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.maintenance.cancel",
+    "description": "Request cancellation of this client-owned Windows maintenance batch. The elevated helper stops its owned process job and checks Stop and Private Human. Inspect status for actual cancellation; committed effects are not rolled back.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9:_.-]*$"
+        }
+      },
+      "required": [
+        "operationId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "agent.capabilities",
     "title": "agent.capabilities",
     "description": "List the tools exposed by this personal computer agent and their MCP risk annotations.",

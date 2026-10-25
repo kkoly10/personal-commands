@@ -5684,5 +5684,19 @@
       "skipped": 0
     },
     "knownWindowsBaselineFailure": true
+  },
+  "windowsExecutionRepair20261025": {
+    "scope": "SCOPE-046",
+    "report": "docs/WINDOWS-EXECUTION-REPAIRS-2026-10-25.md",
+    "status": "SOURCE_IMPLEMENTED_NATIVE_QUALIFICATION_IN_PROGRESS",
+    "installerReconnectOwnedByOtherAgent": true,
+    "windowsWorkspaceFailureCause": "MISSING_DEVELOPMENT_PROCESS_HOST",
+    "windowsWorkspaceControl": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "actualElevatedRepairVerified": false,
+    "installed": false
   }
 }
