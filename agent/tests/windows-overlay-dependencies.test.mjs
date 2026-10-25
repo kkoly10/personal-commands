@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import os from 'node:os';import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
 test('real PowerShell stages locked dependencies without changing the old release and stops failed installs before activation',{skip:process.platform!=='win32'},async t=>{
- const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-overlay-deps-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-overlay-deps-'));t.after(()=>fs.rm(dir,{recursive:true,force:true,maxRetries:15,retryDelay:100}));
  const old=path.join(dir,'old'),nodeDir=path.join(dir,'node'),npm=path.join(nodeDir,'node_modules/npm/bin/npm-cli.js'),helper=fileURLToPath(new URL('../scripts/stage-windows-runtime-dependencies.ps1',import.meta.url));
  await fs.mkdir(path.join(old,'node_modules'),{recursive:true});await fs.writeFile(path.join(old,'package-lock.json'),'old-lock');await fs.writeFile(path.join(old,'node_modules/unchanged'),'old-native-dependency');
  await fs.mkdir(path.dirname(npm),{recursive:true});await fs.copyFile(process.execPath,path.join(nodeDir,'node.exe'));
