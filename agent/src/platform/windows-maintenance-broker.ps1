@@ -1,58 +1,87 @@
 param([Parameter(Mandatory=$true)][string]$InstallRoot)
 $ErrorActionPreference='Stop'
+$env:PSModulePath=[IO.Path]::Combine([Environment]::GetFolderPath([Environment+SpecialFolder]::System),'WindowsPowerShell\v1.0\Modules')
 . (Join-Path $PSScriptRoot 'windows-maintenance-readiness.ps1')
 if(-not (Get-ProcessElevation $PID)){throw 'WINDOWS_ADMINISTRATOR_SETUP_REQUIRED'}
+Assert-MaintenanceCanonicalPath $InstallRoot
 if(-not (Test-AdministratorOwnedPath $InstallRoot)){throw 'MAINTENANCE_INSTALLATION_UNPROTECTED'}
-$manifest=ConvertFrom-Json -InputObject ([IO.File]::ReadAllText((Join-Path $InstallRoot 'broker-manifest.json')))
+$manifest=Read-MaintenanceJson (Join-Path $InstallRoot 'broker-manifest.json')
 $owner=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-if($manifest.version -ne 1 -or $manifest.ownerSid -cne $owner){throw 'MAINTENANCE_OWNER_MISMATCH'}
+if($manifest.version -ne 2 -or $manifest.processHostContractVersion -ne 2 -or $manifest.ownerSid -cne $owner){throw 'MAINTENANCE_OWNER_MISMATCH'}
 $state=[IO.Path]::GetFullPath($manifest.stateDirectory)
+Assert-MaintenanceCanonicalPath $state
 $queue=Join-Path $state 'maintenance'
+$jobs=Join-Path $InstallRoot 'runs'
+if(-not (Test-AdministratorOwnedPath $jobs)){throw 'MAINTENANCE_SPOOL_UNPROTECTED'}
 $helper=Join-Path $PSScriptRoot 'windows-maintenance.ps1'
-if((Get-FileHash -LiteralPath $helper -Algorithm SHA256).Hash.ToLowerInvariant() -cne $manifest.hashes.'windows-maintenance.ps1'){throw 'MAINTENANCE_HELPER_CHANGED'}
+$hostFile=Join-Path $InstallRoot 'bin\windows\ProcessHost.exe'
+foreach($name in @('windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1')){
+ $file=Join-Path $PSScriptRoot $name
+ if(-not (Test-AdministratorOwnedPath $file) -or (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() -cne $manifest.hashes.$name){throw 'MAINTENANCE_SOURCE_CHANGED'}
+}
+if(-not (Test-AdministratorOwnedPath $hostFile) -or (Get-FileHash -LiteralPath $hostFile -Algorithm SHA256).Hash.ToLowerInvariant() -cne $manifest.processHostSha256){throw 'MAINTENANCE_PROCESS_HOST_CHANGED'}
 $mutex=New-Object Threading.Mutex($false,('Global\PCMaintenanceBroker-'+$owner))
-$held=$false;$child=$null;$utf8=New-Object Text.UTF8Encoding($false)
+$held=$false;$child=$null;$activeJob=$null;$activeRequest=$null;$cursor=$null
 function Publish-Heartbeat {
-  $self=[Diagnostics.Process]::GetCurrentProcess()
-  $status=[ordered]@{version=1;ownerSid=$owner;pid=$PID;startTicks=$self.StartTime.ToUniversalTime().Ticks.ToString();observedAt=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()}
-  $temporary=Join-Path $InstallRoot ('status-'+[Guid]::NewGuid().ToString('N')+'.tmp')
-  [IO.File]::WriteAllText($temporary,($status|ConvertTo-Json -Compress),$utf8)
-  $acl=Get-Acl -LiteralPath $temporary;$acl.SetOwner([Security.Principal.SecurityIdentifier]'S-1-5-32-544');Set-Acl -LiteralPath $temporary -AclObject $acl
-  Move-Item -LiteralPath $temporary -Destination (Join-Path $InstallRoot 'status.json') -Force
+ $self=[Diagnostics.Process]::GetCurrentProcess()
+ $status=[ordered]@{version=1;ownerSid=$owner;pid=$PID;startTicks=$self.StartTime.ToUniversalTime().Ticks.ToString();observedAt=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()}
+ Write-MaintenanceProtectedJson -Path (Join-Path $InstallRoot 'status.json') -Value $status -ReaderSid $owner -Replace
+}
+function Publish-MissingReceipt {
+ if($null -eq $activeJob -or (Test-Path -LiteralPath (Join-Path $activeJob 'result.json'))){return}
+ $value=[ordered]@{version=1;id=$activeRequest.id;fingerprint=$activeRequest.fingerprint;plan=$activeRequest.plan;state='failed';reasonCode='MAINTENANCE_WORKER_EXIT_UNCONFIRMED';elevatedObserved=$true;steps=@();updatedAt=[DateTime]::UtcNow.ToString('o');requestedOutcomeVerified=$false}
+ Write-MaintenanceProtectedJson -Path (Join-Path $activeJob 'result.json') -Value $value -ReaderSid $owner
 }
 try {
-  try{$held=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$held=$true}
-  if(-not $held){exit 0}
-  while($true) {
-    Publish-Heartbeat
-    if($null -ne $child){$child.Refresh();if(-not $child.HasExited){Start-Sleep -Milliseconds 500;continue};$child.Dispose();$child=$null}
-    if(Test-Path -LiteralPath $queue){
-      $queueItem=Get-Item -LiteralPath $queue -Force
-      if(($queueItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){throw 'MAINTENANCE_QUEUE_INVALID'}
-      foreach($directory in @(Get-ChildItem -LiteralPath $queue -Directory -Force | Select-Object -First 1000)) {
-        if($directory.Name -notmatch '^[a-f0-9]{64}$' -or ($directory.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){continue}
-        $root=$directory.FullName
-        if(-not (Test-Path -LiteralPath (Join-Path $root 'dispatch.json')) -or (Test-Path -LiteralPath (Join-Path $root 'broker.claim')) -or (Test-Path -LiteralPath (Join-Path $root 'execution.claim'))){continue}
-        $requestFile=Join-Path $root 'request.json';$leaseFile=Join-Path $root 'lease.json'
-        try {
-          foreach($file in @($requestFile,$leaseFile)){$item=Get-Item -LiteralPath $file -Force;if($item.Length -gt 32768 -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){throw 'INVALID_REQUEST'}}
-          $request=ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($requestFile))
-          $lease=ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($leaseFile))
-          if($request.id -cne $directory.Name -or $request.helperSha256 -cne $manifest.hashes.'windows-maintenance.ps1' -or $lease.id -cne $request.id -or [long]$lease.expiresAt -le [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()){continue}
-          $claim=[IO.File]::Open((Join-Path $root 'broker.claim'),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None);$claim.Dispose()
-          $hash=(Get-FileHash -LiteralPath $requestFile -Algorithm SHA256).Hash.ToLowerInvariant()
-          $system=[Environment]::GetFolderPath([Environment+SpecialFolder]::System)
-          if($helper -match '["\r\n]' -or $root -match '["\r\n]'){throw 'INVALID_PATH'}
-          $arguments='-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'+$helper+'" -Mode Execute -TaskRoot "'+$root+'" -RequestSha256 '+$hash
-          $child=Start-Process -FilePath (Join-Path $system 'WindowsPowerShell\v1.0\powershell.exe') -ArgumentList $arguments -PassThru -WindowStyle Hidden
-          $null=$child.Handle
-          break
-        } catch { continue }
-      }
+ try{$held=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$held=$true}
+ if(-not $held){exit 0}
+ while($true) {
+  Publish-Heartbeat
+  if($null -ne $child){$child.Refresh();if(-not $child.HasExited){Start-Sleep -Milliseconds 500;continue};$child.Dispose();$child=$null;Publish-MissingReceipt;$activeJob=$null;$activeRequest=$null}
+  if(Test-Path -LiteralPath $queue){
+   Assert-MaintenanceCanonicalPath $queue
+   if($null -eq $cursor){$cursor=[IO.Directory]::EnumerateDirectories($queue).GetEnumerator()}
+   for($index=0;$index -lt 64;$index++) {
+    if(-not $cursor.MoveNext()){$cursor.Dispose();$cursor=$null;break}
+    $root=$cursor.Current;$id=[IO.Path]::GetFileName($root)
+    if($id -notmatch '^[a-f0-9]{64}$' -or -not (Test-Path -LiteralPath (Join-Path $root 'dispatch.json'))){continue}
+    $job=Join-Path $jobs $id
+    if(Test-Path -LiteralPath $job){continue}
+    try {
+     $request=Read-MaintenanceJson (Join-Path $root 'request.json')
+     $lease=Read-MaintenanceJson (Join-Path $root 'lease.json') 8192
+     $now=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+     if($request.version -ne 1 -or $request.id -cne $id -or $request.ownerHash -notmatch '^[a-f0-9]{64}$' -or $request.helperSha256 -cne $manifest.hashes.'windows-maintenance.ps1' -or $request.plan -notin @('probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset') -or $lease.id -cne $id -or [long]$lease.expiresAt -le $now -or [long]$lease.expiresAt -gt $now+6000 -or [long]$request.deadline -le $now -or [long]$request.deadline -gt $now+7260000){continue}
+     if($request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes($request.plan)))){continue}
+     # Claim and all privileged outputs are in administrator-owned storage.
+     # Never create/overwrite a result, claim, or log under a user-controlled queue.
+     New-MaintenanceProtectedDirectory -Path $job -ReaderSid $owner
+     $request | Add-Member -NotePropertyName authorityRoot -NotePropertyValue $root -Force
+     $request | Add-Member -NotePropertyName resultOwnerSid -NotePropertyValue $owner -Force
+     $request | Add-Member -NotePropertyName brokerPid -NotePropertyValue $PID -Force
+     $request | Add-Member -NotePropertyName brokerStartTicks -NotePropertyValue ([Diagnostics.Process]::GetCurrentProcess().StartTime.ToUniversalTime().Ticks.ToString()) -Force
+     $request.stopPaths=@((Join-Path $state 'KILL_SWITCH'),(Join-Path $state 'PRIVATE_HUMAN'))
+     $request.processHostSha256=$manifest.processHostSha256
+     $request.portableLibrarySha256=$manifest.hashes.'windows-portable-os.ps1'
+     Write-MaintenanceProtectedJson -Path (Join-Path $job 'request.json') -Value $request -ReaderSid $owner
+     $hash=Get-MaintenanceBytesHash (Read-MaintenanceBytes (Join-Path $job 'request.json'))
+     $system=[Environment]::GetFolderPath([Environment+SpecialFolder]::System)
+     if($helper -match '["\r\n]' -or $job -match '["\r\n]'){throw 'MAINTENANCE_PATH_INVALID'}
+     $arguments='-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'+$helper+'" -Mode Execute -TaskRoot "'+$job+'" -RequestSha256 '+$hash
+     $activeJob=$job;$activeRequest=$request
+     $child=Start-Process -FilePath (Join-Path $system 'WindowsPowerShell\v1.0\powershell.exe') -ArgumentList $arguments -PassThru -WindowStyle Hidden
+     $null=$child.Handle
+     break
+    } catch {
+     if($activeJob -eq $job){Publish-MissingReceipt;$activeJob=$null;$activeRequest=$null}
+     continue
     }
-    Start-Sleep -Milliseconds 500
+   }
   }
+  Start-Sleep -Milliseconds 500
+ }
 } finally {
-  if($null -ne $child){try{if(-not $child.HasExited){$child.Kill();$child.WaitForExit()}}catch{}}
-  if($held){$mutex.ReleaseMutex()};$mutex.Dispose()
+ if($null -ne $child){try{if(-not $child.HasExited){$child.Kill();$child.WaitForExit()}}catch{}}
+ if($null -ne $cursor){$cursor.Dispose()}
+ if($held){$mutex.ReleaseMutex()};$mutex.Dispose()
 }

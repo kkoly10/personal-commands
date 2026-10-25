@@ -50,6 +50,7 @@ export function classificationFromPowerShell(text,analysis,legacy){
 
 export async function classifyWindowsCommand(command,legacy,{inspect=inspectPowerShell}={}){
   const text=String(command??'');
+  if(!text.trim())return {...legacy(text),classificationBasis:'EMPTY_COMMAND'};
   if(text.length>65536)return {...legacy(text),classificationBasis:'CONSERVATIVE_TEXT_FALLBACK'};
   try{return classificationFromPowerShell(text,await inspect(text),legacy);}
   catch{return {...legacy(text),classificationBasis:'CONSERVATIVE_TEXT_FALLBACK'};}

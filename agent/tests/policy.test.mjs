@@ -21,7 +21,7 @@ test('developer mode denies raw host shell', async () => {
 test('full shell still blocks network commands and catastrophic commands by default', async () => {
   const config = await tempConfig({ mode: 'full', enableHostShell: true });
   await assert.rejects(() => authorize(config, { sideEffect: true, capability: 'shell' }, { command: 'curl https://example.com' }), /network-capable/);
-  await assert.rejects(() => authorize(config, { sideEffect: true, capability: 'shell' }, { command: 'rm -rf /' }), /catastrophic/);
+  await assert.rejects(() => authorize(config, { sideEffect: true, capability: 'shell' }, { command: 'rm -rf /' }), {code:'CATASTROPHIC_DISABLED'});
 });
 
 test('developer UI requires expected app and rejects dangerous semantic labels', async () => {
