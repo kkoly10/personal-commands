@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: command classifier catches catastrophic, privileged, network and remote write patterns
+ok 1 - command classifier catches catastrophic, privileged, network and remote write patterns
+  ---
+  duration_ms: 4.5437
+  type: 'test'
+  ...
+# Subtest: developer mode denies raw host shell
+ok 2 - developer mode denies raw host shell
+  ---
+  duration_ms: 11.7782
+  type: 'test'
+  ...
+# Subtest: full shell still blocks network commands and catastrophic commands by default
+ok 3 - full shell still blocks network commands and catastrophic commands by default
+  ---
+  duration_ms: 5.6024
+  type: 'test'
+  ...
+# Subtest: developer UI requires expected app and rejects dangerous semantic labels
+ok 4 - developer UI requires expected app and rejects dangerous semantic labels
+  ---
+  duration_ms: 7.1314
+  type: 'test'
+  ...
+# Subtest: kill switch blocks reads and writes except narrow health
+ok 5 - kill switch blocks reads and writes except narrow health
+  ---
+  duration_ms: 10.0374
+  type: 'test'
+  ...
+# Subtest: Private Human blocks reads and writes until the marker is removed locally
+ok 6 - Private Human blocks reads and writes until the marker is removed locally
+  ---
+  duration_ms: 7.3727
+  type: 'test'
+  ...
+# Subtest: filesystem write/read/edit/search work end-to-end
+ok 7 - filesystem write/read/edit/search work end-to-end
+  ---
+  duration_ms: 313.0807
+  type: 'test'
+  ...
+# Subtest: idempotent replay does not execute a write twice
+ok 8 - idempotent replay does not execute a write twice
+  ---
+  duration_ms: 105.9796
+  type: 'test'
+  ...
+# Subtest: process exec runs allowed executable and blocks non-allowlisted executable
+ok 9 - process exec runs allowed executable and blocks non-allowlisted executable
+  ---
+  duration_ms: 434.1283
+  type: 'test'
+  ...
+# Subtest: kill switch stops runtime writes
+ok 10 - kill switch stops runtime writes
+  ---
+  duration_ms: 67.1707
+  type: 'test'
+  ...
+# Subtest: registry carries MCP risk annotations
+ok 11 - registry carries MCP risk annotations
+  ---
+  duration_ms: 40.7707
+  type: 'test'
+  ...
+# Subtest: Full Windows host execution honors an explicitly allowlisted PowerShell
+ok 12 - Full Windows host execution honors an explicitly allowlisted PowerShell
+  ---
+  duration_ms: 25.715
+  type: 'test'
+  ...
+# Subtest: PowerShell is not silently allowlisted or enabled in Restricted mode
+ok 13 - PowerShell is not silently allowlisted or enabled in Restricted mode
+  ---
+  duration_ms: 18.6822
+  type: 'test'
+  ...
+# Subtest: other shells and lookalike PowerShell paths keep their existing denial
+ok 14 - other shells and lookalike PowerShell paths keep their existing denial
+  ---
+  duration_ms: 14.3468
+  type: 'test'
+  ...
+# Subtest: direct and encoded PowerShell commands retain the existing command checks
+ok 15 - direct and encoded PowerShell commands retain the existing command checks
+  ---
+  duration_ms: 15.4216
+  type: 'test'
+  ...
+# Subtest: ambiguous flags, stdin and interactive input cannot escape command inspection
+ok 16 - ambiguous flags, stdin and interactive input cannot escape command inspection
+  ---
+  duration_ms: 11.8747
+  type: 'test'
+  ...
+# Subtest: Stop and Private Human still block an allowlisted PowerShell
+ok 17 - Stop and Private Human still block an allowlisted PowerShell
+  ---
+  duration_ms: 11.4884
+  type: 'test'
+  ...
+# Subtest: the saved executable policy is visible in policy.status
+ok 18 - the saved executable policy is visible in policy.status
+  ---
+  duration_ms: 5.4424
+  type: 'test'
+  ...
+# Subtest: PowerShell script files receive the same command and path checks
+ok 19 - PowerShell script files receive the same command and path checks
+  ---
+  duration_ms: 26.5126
+  type: 'test'
+  ...
+# Subtest: native process tools execute a real PowerShell command, encoded command and script with independent file evidence
+ok 20 - native process tools execute a real PowerShell command, encoded command and script with independent file evidence
+  ---
+  duration_ms: 1652.1301
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2223.2744

@@ -1,0 +1,97 @@
+{
+  "scopeId": "SCOPE-050",
+  "implementationSource": "30a7699c72ae131287a018f59defb38734282174",
+  "preservedNativeBase": "b6785610806f447bde2aee0b91abebc6e3dd5d17",
+  "target": {
+    "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+    "hostname": "DESKTOP-MROET3A",
+    "workerPid": 7308,
+    "mode": "full",
+    "stopActive": false,
+    "sourceCommit": "30a7699c72ae131287a018f59defb38734282174",
+    "releaseTreeDigest": "8bd470a6615f237f29a004b0195e905d2d63ea08aa19e35770527dcf431ede04"
+  },
+  "code": [
+    {
+      "path": "agent/src/policy.mjs",
+      "gitBlob": "24ac48f34d103703ffd583c8e94a8c24a031ff8d",
+      "installedSourceBlob": "24ac48f34d103703ffd583c8e94a8c24a031ff8d"
+    },
+    {
+      "path": "agent/src/platform/windows-powershell-process.mjs",
+      "gitBlob": "dc0e5c5f3434ebb785cda1ed23b2304de3dd9a6c",
+      "installedSourceBlob": "dc0e5c5f3434ebb785cda1ed23b2304de3dd9a6c"
+    }
+  ],
+  "originalRegression": {
+    "total": 8,
+    "passed": 2,
+    "failed": 6
+  },
+  "windowsRegression": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0
+  },
+  "macRegression": {
+    "total": 20,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 2,
+    "source": "30a7699c72ae131287a018f59defb38734282174",
+    "capture": {
+      "file": "docs/evidence/2026-10-25/powershell/mac-source.txt",
+      "bytes": 1788,
+      "sha256": "d8e7a3dfc5cca855480f4b0fefc489fc5c851845b19d4f929832ad9a2a00a525",
+      "outputComplete": true,
+      "captureTruncated": false
+    }
+  },
+  "rollout": {
+    "frozenSourceFiles": 264,
+    "sourceManifestSha256": "34d4e7de6fd9c7fc30fa04a48d06448095efd9c587bcee8c020780ed504157bf",
+    "transferBytes": 594589,
+    "transferSha256": "97d51fc3c9d6ebbbf13a996f1bbc93548df08ce1e4f211e2f57bc91401d7369f",
+    "verifiedAt": "2026-10-25T15:32:39.2686673Z",
+    "savedAllowlistInheritedByIndependentScheduler": true,
+    "allowlistRetainedByReplacementWorker": true,
+    "initialAllowlistBackup": "owner-local Downloads maintenance setup directory"
+  },
+  "live": {
+    "direct": {
+      "requestId": "745b0c96-1971-4fc3-87d1-7870d43d8480",
+      "sessionId": "ba494d6f-fb51-4347-b075-c953b00ff752",
+      "exitCode": 0,
+      "replaySamePidAndSession": true
+    },
+    "script": {
+      "requestId": "5c242dd5-841f-410a-a8eb-327c5a921b43",
+      "sessionId": "83e5f150-114e-491d-95df-7c50330611d8",
+      "exitCode": 0
+    },
+    "encoded": {
+      "requestId": "1f6452df-bd88-4007-a69f-9de11eeb9094",
+      "sessionId": "2c003a83-cbd1-4eb7-b050-3a4745b7544a",
+      "exitCode": 0
+    },
+    "independentEffects": [
+      "command",
+      "file",
+      "encoded"
+    ],
+    "rawCountFileBytes": 24,
+    "rawCountFileSha256": "e354b239b2ce472aa178f81e2af1980334281a64e91a3e9cee6ca99b85682eec"
+  },
+  "maintenance": {
+    "sourcePr": 30,
+    "sourceCommit": "8c746f91e5e307de7159087b7e53db8b4e2d9a3b",
+    "prepared": true,
+    "launchedRequestId": "df7fd817-290d-4acf-879e-0fdb9a044d97",
+    "sessionId": "486ea7f7-1b6d-4461-9115-bd143c142672",
+    "administratorEnrollmentVerified": false,
+    "globalUacChanged": false,
+    "actualRepairDispatched": false
+  },
+  "hostedCiUsed": false
+}
