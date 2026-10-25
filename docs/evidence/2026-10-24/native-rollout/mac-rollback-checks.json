@@ -1,0 +1,9 @@
+{
+  "requestId": "e53a8f41-e461-4c15-b686-c2adad4cb4a0",
+  "sessionId": "6634d4ad-8bea-4a5e-a9bd-d4372db74377",
+  "exitCode": 0,
+  "startedAt": "2026-10-25T02:17:58.165Z",
+  "endedAt": "2026-10-25T02:17:58.370Z",
+  "stdout": "✔ new brand release preserves human-selected Full without asking again (0.622458ms)\n✔ ordinary restricted deployment stays restricted (0.065709ms)\n✔ update refuses to silently elevate a restricted user (0.218375ms)\n✔ update refuses to silently disable selected Full (0.067291ms)\n✔ a forged config profile cannot stand in for actual verified local choice (0.085292ms)\n✔ candidate mode cannot start already elevated in its base configuration (0.06125ms)\n✔ release verification detects changed source bytes (14.77425ms)\n✔ release verification rejects an unlisted new file (2.220292ms)\n✔ profile selection preserves unrelated options and still requires verified owner authority (0.514708ms)\n✔ readiness rejects the old release and requires three matching responses (0.265416ms)\n✔ a healthy but incorrect release does not pass readiness (0.121292ms)\n✔ failed verification invokes rollback and records recovery (0.759833ms)\n✔ failure during rollback is reported as requiring recovery (0.117292ms)\n✔ successful switch never calls rollback (0.10275ms)\n✔ source checkouts do not pretend to be installed releases (1.697167ms)\n✔ Finder metadata does not masquerade as application code drift (2.126167ms)\n✔ the native status code disables interaction and verifies with only the public key (0.731875ms)\n✔ AI interaction cannot press native owner-control buttons (3.049709ms)\n✔ transient bootstrap I/O failure gets only bounded same-operation retries (0.971041ms)\n✔ bootstrap permission failure is not retried or converted to an elevation (0.091ms)\nℹ tests 20\nℹ suites 0\nℹ pass 20\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 136.37675",
+  "stderr": ""
+}

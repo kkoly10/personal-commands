@@ -1,0 +1,23 @@
+{
+  "At": "2026-10-25T02:12:32.7928542Z",
+  "InstallRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\5167ad4b0d7b-private\\agent",
+  "SourceCommit": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+  "NativeFiles": [
+    {
+      "Name": "DesktopAgent.exe",
+      "Sha256": "fed9eae9b928a4c100d05174739836e05c73c240595ec44b95435b8563bf3a64"
+    },
+    {
+      "Name": "NATIVE-FEATURES.json",
+      "Sha256": "43f2f464c26b63cdb3b18811349676c42131a321f5c3d7ef66b3f8908dfdb288"
+    },
+    {
+      "Name": "ProcessHost.exe",
+      "Sha256": "c6f8c3fd8c5b9e9fd18eebb46d7d9db7213b72267fe5ca9572ce29c9ad84e259"
+    },
+    {
+      "Name": "UtilityAgent.exe",
+      "Sha256": "99f66d283041006362ab80efa9f6b08f5b2af1bf9f03d7bfc2b657c503aa39b8"
+    }
+  ]
+}

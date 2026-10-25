@@ -1,0 +1,7 @@
+{
+  "finding": "Functions orchestration runtime did not provide URL; the first page-catalog filter caught that exception and incorrectly reported POPUP_NOT_LISTED while the actual catalog contained the popup.",
+  "productFailure": false,
+  "remediation": "Read the existing catalog and select the already-open fixture popup by its known URL string. No popup-opening action was repeated.",
+  "windows": "Error: POPUP_NOT_LISTED:[{\"url\":\"http://127.0.0.1:64549/\",\"title\":\"Installed native additions acceptance\",\"pageId\":\"7359A7CC8AEDA5AD1B2D4768B9B69BE5\",\"selected\":true},{\"url\":\"http://127.0.0.1:64549/popup\",\"title\":\"Disposable authorization popup\",\"pageId\":\"2EC08AB2FCE561D9FE2462D3BB74D6F7\",\"selected\":false,\"openerPageId\":\"7359A7CC8AEDA5AD1B2D4768B9B69BE5\"}]",
+  "mac": "Error: POPUP_NOT_LISTED:[{\"url\":\"http://127.0.0.1:50855/popup\",\"title\":\"Disposable authorization popup\",\"pageId\":\"FFDC664497C1E94F1A360880B331A568\",\"selected\":false,\"openerPageId\":\"B0E4389193C0F6F0351341F6AC83C53A\"},{\"url\":\"http://127.0.0.1:50855/\",\"title\":\"Installed native additions acceptance\",\"pageId\":\"B0E4389193C0F6F0351341F6AC83C53A\",\"selected\":true}]"
+}

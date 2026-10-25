@@ -1,0 +1,184 @@
+[
+  {
+    "device": "win",
+    "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+    "pid": 19512,
+    "sameBrowserProcess": true,
+    "explicitPopupSelected": true,
+    "mainStayedSelectedUntilExplicitSwitch": true,
+    "verified": true,
+    "nativeOperationReplayed": true,
+    "authenticatedContinuation": true,
+    "diagnosticEntries": 6,
+    "consoleCaptured": true,
+    "exceptionCaptured": true,
+    "queryHeadersBodiesAbsent": true,
+    "diagnosticKeys": [
+      {
+        "kind": "http_error",
+        "keys": [
+          "at",
+          "url",
+          "kind",
+          "pageId",
+          "status",
+          "resourceType",
+          "documentGeneration"
+        ]
+      },
+      {
+        "kind": "console",
+        "keys": [
+          "at",
+          "kind",
+          "level",
+          "pageId",
+          "message",
+          "documentGeneration"
+        ]
+      },
+      {
+        "kind": "exception",
+        "keys": [
+          "at",
+          "url",
+          "kind",
+          "line",
+          "column",
+          "pageId",
+          "message",
+          "documentGeneration"
+        ]
+      },
+      {
+        "kind": "http_error",
+        "keys": [
+          "at",
+          "url",
+          "kind",
+          "pageId",
+          "status",
+          "resourceType",
+          "documentGeneration"
+        ]
+      },
+      {
+        "kind": "console",
+        "keys": [
+          "at",
+          "kind",
+          "level",
+          "pageId",
+          "message",
+          "documentGeneration"
+        ]
+      },
+      {
+        "kind": "exception",
+        "keys": [
+          "at",
+          "url",
+          "kind",
+          "line",
+          "column",
+          "pageId",
+          "message",
+          "documentGeneration"
+        ]
+      }
+    ],
+    "closedShadowClickDelivered": true,
+    "closedShadowTypeObserved": true
+  },
+  {
+    "device": "mac",
+    "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+    "pid": 44370,
+    "sameBrowserProcess": true,
+    "explicitPopupSelected": true,
+    "mainStayedSelectedUntilExplicitSwitch": true,
+    "verified": true,
+    "nativeOperationReplayed": true,
+    "authenticatedContinuation": true,
+    "diagnosticEntries": 6,
+    "consoleCaptured": true,
+    "exceptionCaptured": true,
+    "queryHeadersBodiesAbsent": true,
+    "diagnosticKeys": [
+      {
+        "kind": "http_error",
+        "keys": [
+          "at",
+          "url",
+          "kind",
+          "pageId",
+          "status",
+          "resourceType",
+          "documentGeneration"
+        ]
+      },
+      {
+        "kind": "console",
+        "keys": [
+          "at",
+          "kind",
+          "level",
+          "pageId",
+          "message",
+          "documentGeneration"
+        ]
+      },
+      {
+        "kind": "exception",
+        "keys": [
+          "at",
+          "url",
+          "kind",
+          "line",
+          "column",
+          "pageId",
+          "message",
+          "documentGeneration"
+        ]
+      },
+      {
+        "kind": "http_error",
+        "keys": [
+          "at",
+          "url",
+          "kind",
+          "pageId",
+          "status",
+          "resourceType",
+          "documentGeneration"
+        ]
+      },
+      {
+        "kind": "console",
+        "keys": [
+          "at",
+          "kind",
+          "level",
+          "pageId",
+          "message",
+          "documentGeneration"
+        ]
+      },
+      {
+        "kind": "exception",
+        "keys": [
+          "at",
+          "url",
+          "kind",
+          "line",
+          "column",
+          "pageId",
+          "message",
+          "documentGeneration"
+        ]
+      }
+    ],
+    "closedShadowClickDelivered": true,
+    "closedShadowTypeObserved": true
+  }
+]

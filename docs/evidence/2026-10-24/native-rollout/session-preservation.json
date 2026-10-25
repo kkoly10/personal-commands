@@ -1,0 +1,71 @@
+[
+  {
+    "key": "macWorkspace",
+    "before": {
+      "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+      "pid": 87320,
+      "profileId": "workspace",
+      "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+      "state": "ready",
+      "controller": "human"
+    },
+    "after": {
+      "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+      "pid": 87320,
+      "profileId": "workspace",
+      "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+      "state": "ready",
+      "controller": "human"
+    },
+    "sameSession": true,
+    "sameBrowserProcess": true,
+    "sameSelectedPage": true,
+    "humanControlPreserved": true
+  },
+  {
+    "key": "macCost",
+    "before": {
+      "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "pid": 29483,
+      "profileId": "cost-chat-20261024",
+      "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+      "state": "ready",
+      "controller": "human"
+    },
+    "after": {
+      "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "pid": 29483,
+      "profileId": "cost-chat-20261024",
+      "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+      "state": "ready",
+      "controller": "human"
+    },
+    "sameSession": true,
+    "sameBrowserProcess": true,
+    "sameSelectedPage": true,
+    "humanControlPreserved": true
+  },
+  {
+    "key": "cloudOwner",
+    "before": {
+      "sessionId": "37339a48-4563-4d7f-92e0-460d6d18acb7",
+      "pid": 55421,
+      "profileId": "owner-workspace-20261024",
+      "pageId": "F9C43B438DD0541212CB2E0D118D499A",
+      "state": "ready",
+      "controller": "human"
+    },
+    "after": {
+      "sessionId": "37339a48-4563-4d7f-92e0-460d6d18acb7",
+      "pid": 55421,
+      "profileId": "owner-workspace-20261024",
+      "pageId": "F9C43B438DD0541212CB2E0D118D499A",
+      "state": "ready",
+      "controller": "human"
+    },
+    "sameSession": true,
+    "sameBrowserProcess": true,
+    "sameSelectedPage": true,
+    "humanControlPreserved": true
+  }
+]

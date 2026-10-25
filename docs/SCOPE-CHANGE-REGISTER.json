@@ -862,14 +862,18 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SOURCE_QUALIFIED_UI_PRODUCTION_VERIFIED_NATIVE_ROLLOUT_OPEN",
+      "status": "CONNECTED_WINDOWS_MAC_CLOUD_INSTALLED_SCOPED_ACCEPTANCE_VERIFIED_PRODUCT_GATES_OPEN",
       "acceptance": "Research primary TinyFish docs; adversarial tests before and after fixes; local Windows/Mac Chromium and output pipeline checks; preserve owner profiles and distinguish source from installed releases.",
       "report": "docs/DEVELOPER-BROWSER-WORKFLOWS-2026-10-24.md",
       "frozenCandidate": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
       "evidence": "docs/evidence/2026-10-24/developer-workflows/acceptance.json",
       "productionUiVerified": true,
-      "nativeAgentsInstalled": false,
-      "publication": "docs/evidence/2026-10-24/developer-workflows/publication.json"
+      "nativeAgentsInstalled": true,
+      "publication": "docs/evidence/2026-10-24/developer-workflows/publication.json",
+      "cloudWorkerInstalled": true,
+      "installedSourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
+      "nativeRolloutReport": "docs/NATIVE-ADDITIONS-ROLLOUT-2026-10-24.md",
+      "nativeRolloutEvidence": "docs/evidence/2026-10-24/native-rollout/acceptance.json"
     }
   ]
 }
