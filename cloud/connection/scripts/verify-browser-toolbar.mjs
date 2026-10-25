@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {randomUUID,randomBytes} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {AsyncLocalStorage} from 'node:async_hooks';
 import {build} from '../node_modules/esbuild/lib/main.js';
 import {AgentRuntime} from '../../../agent/src/runtime.mjs';
 import {ClientRegistry} from '../../../agent/src/client-registry.mjs';
@@ -23,7 +24,7 @@ const runtime=await new AgentRuntime(config,{authenticateClient:proof=>{if(!proo
 const allowedOrigins=[],secret=randomBytes(32).toString('base64url'),relay=createBrowserRelay({secret,allowedOrigins}),relayUrl=await relay.listen();attachBrowserMedia(runtime,{url:relayUrl,allowLoopback:true,connectHuman:relayHumanConnector(runtime,registry,proofs)});
 const deviceId=randomUUID(),store={list:async()=>[{id:deviceId,status:'online',platform:process.platform,label:'Disposable toolbar fixture',capabilities:runtime.listTools().map(t=>t.name)}],call:a=>runtime.call(a.tool,a.args)},service=createBrowserService(store,{ownerToken:'synthetic-toolbar-owner',relayUrl,relaySecret:secret,allowLoopback:true});
 const host=await build({entryPoints:[fileURLToPath(new URL('../../browser/agent-first-host-ui.mjs',import.meta.url))],nodePaths:[fileURLToPath(new URL('../node_modules',import.meta.url))],bundle:true,write:false,format:'esm',platform:'browser'}),html=await fs.readFile(new URL('../public/browser/app.html',import.meta.url));
-let bound,origin,loads=0,continuations=0;const captures=[],checks=[],errors=[],relayIssues=[];
+let bound,origin,loads=0,continuations=0;const captures=[],checks=[],errors=[],relayIssues=[],protocolFailures=[],trace=new AsyncLocalStorage();
 const server=http.createServer(async(req,res)=>{const send=(status,value,type='application/json')=>{res.writeHead(status,{'content-type':type,'cache-control':'no-store'});res.end(type==='application/json'?JSON.stringify(value):value);};try{
  const route=new URL(req.url,origin).pathname;
  if(route==='/favicon.ico')return send(204,'','image/x-icon');
@@ -46,6 +47,9 @@ let browser,activePage;
 try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));origin='http://127.0.0.1:'+server.address().port;allowedOrigins.push(origin);
  const opened=await service.workspace({execution:'local',deviceId,profileId:'uat-toolbar',operationId:'toolbar-fixture-open',url:origin+'/fixture/first',width:1000,height:700});bound={execution:'local',deviceId,sessionId:opened.structuredContent.sessionId};const pid=opened.structuredContent.pid,initialPage=opened.structuredContent.pageId;
+ const manager=runtime.registry.browserSessions,connection=manager.sessions.get(bound.sessionId).connection,send=connection.send.bind(connection),nativeInput=manager.input.bind(manager);
+ manager.input=(args,context)=>trace.run({inputKind:args.event.kind},()=>nativeInput(args,context));
+ connection.send=async(method,...args)=>{try{return await send(method,...args);}catch(error){protocolFailures.push({method,inputKind:trace.getStore()?.inputKind,code:error.code});throw error;}};
  for(const engine of engines){
   browser=await (engine==='webkit'?webkit:chromium).launch({headless:true,...(engine==='chromium'?{channel:'chrome'}:{})});
   console.log(JSON.stringify({phase:'engine_started',engine}));
@@ -82,5 +86,5 @@ try{
  }
  const final=await runtime.call('browser.session.status',{sessionId:bound.sessionId});assert.equal(final.pid,pid);assert.equal(final.pageId,initialPage);assert.equal(final.sessionId,bound.sessionId);assert.deepEqual(errors,[]);assert.deepEqual(relayIssues.filter(e=>e.action==='input'),[],'No human input failure is hidden by a successful page load');
  const evidence={passed:true,at:new Date().toISOString(),realNativeBrowser:true,realAuthenticatedRelay:true,emulatedChatHost:true,physicalPhone:false,checks,captures,loads,continuations,sameBrowserPid:true,samePageId:true,pageErrors:errors,relayIssues};await fs.writeFile(path.join(root,'acceptance.json'),JSON.stringify(evidence,null,2)+'\n');console.log(JSON.stringify(evidence));
-}catch(error){let ui;try{const f=activePage.frameLocator('#app');ui={message:await f.locator('#message').textContent(),state:await f.locator('#state').textContent()};await activePage.screenshot({path:path.join(root,'failure.png')});}catch{}await fs.writeFile(path.join(root,'failure.json'),JSON.stringify({error:error.message,ui,checks,captures,errors},null,2)+'\n');throw error;}
+}catch(error){let ui;try{const f=activePage.frameLocator('#app');ui={message:await f.locator('#message').textContent(),state:await f.locator('#state').textContent()};await activePage.screenshot({path:path.join(root,'failure.png')});}catch{}await fs.writeFile(path.join(root,'failure.json'),JSON.stringify({error:error.message,ui,checks,captures,errors,relayIssues,protocolFailures},null,2)+'\n');throw error;}
 finally{await browser?.close();await runtime.close();await relay.close();server.closeAllConnections();await new Promise(r=>server.close(r));await fs.rm(config.__root,{recursive:true,force:true});}
