@@ -1,5 +1,7 @@
 # Agent-first developer browser workflows
 
+> Subsequent installed rollout is verified on the connected Windows PC, Mac and cloud worker at `9a1c158`; see the [installed report](NATIVE-ADDITIONS-ROLLOUT-2026-10-24.md). Native-open statements below describe the earlier source/publication checkpoint. Physical iOS/provider and commercial gates remain open.
+
 SCOPE-044. Base: `6f4ced8b9d4150cacb8ec8e4d08310f3f1bca1e1` on the separate
 `fix/developer-browser-workflows-20261024` branch. This follows SCOPE-043;
 historical acceptance and the original product gates remain unchanged.

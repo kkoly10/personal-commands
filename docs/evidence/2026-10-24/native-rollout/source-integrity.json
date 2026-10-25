@@ -1,0 +1,29 @@
+{
+  "windows": {
+    "result": {
+      "RawSha256": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+      "ActualReturnedTextSha256": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+      "DeclaredReturnedTextSha256": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+      "Matches": true
+    },
+    "declaredReturnedTextSha256": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+    "sourceSha256": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+    "transformed": false
+  },
+  "mac": {
+    "rawSha256": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+    "actualReturnedTextSha256": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+    "declaredReturnedTextSha256": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+    "matches": true,
+    "outputTransformed": false,
+    "execution": {
+      "requestId": "478058fd-3187-4e72-9630-e7e969c5fe71",
+      "sessionId": "62522204-0be1-44dd-ad62-df790061c7da",
+      "exitCode": 0,
+      "startedAt": "2026-10-25T02:35:19.846Z",
+      "endedAt": "2026-10-25T02:35:19.907Z",
+      "stdout": "{\"rawSha256\":\"a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8\",\"actualReturnedTextSha256\":\"a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8\",\"declaredReturnedTextSha256\":\"a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8\",\"matches\":true,\"outputTransformed\":false}",
+      "stderr": ""
+    }
+  }
+}

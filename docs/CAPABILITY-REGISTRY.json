@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-23",
+  "asOf": "2026-10-24",
   "source": "Source catalog includes saved deterministic routines. Installed acceptance and actual ChatGPT bindings are recorded separately; do not infer live availability from this list.",
   "mcpTools": [
     {
@@ -1110,7 +1110,7 @@
   "latestRefreshEvidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
   "latestMessagesToolEvidence": "docs/evidence/2026-10-16/communications-desktop-qa.json",
   "latestAcceptanceEvidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
-  "latestInstalledLiveSourceCommit": "a42d97992fe1c6d5ed623e66c5fb97ccfdcfaa6a",
+  "latestInstalledLiveSourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
   "latestFlagshipFS9Evidence": "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
   "latestFlagshipFS9Status": "FS9_ACCEPTED_REPRESENTATIVE_WORKFLOW_G2_OWNER_DEFERRED",
   "latestFS6FS8Evidence": "docs/evidence/2026-10-17/fs6-fs8-live-reliability-and-git-secret-guard.json",
@@ -1125,7 +1125,7 @@
     "discoveryGaps": 0,
     "evidence": "docs/evidence/2026-10-16/operational-refresh-live-verification.json"
   },
-  "installedCatalogCount": 122,
+  "installedCatalogCount": 148,
   "currentCodexConversationCachedCatalogCount": 128,
   "freshChatGptBindingVerification": {
     "evidence": "docs/evidence/2026-10-17/g3-g4-chatgpt-routines-installed.json",
@@ -1157,5 +1157,22 @@
     "windowsAdvertisedToolCount": 94,
     "allToolsFunctionallyCertified": false,
     "evidence": "docs/evidence/2026-10-19/desktop-control-installed.json"
+  },
+  "installedCatalogCountMeaning": "Current connected Mac announcement. Per-device counts below; this is not a fresh-host binding count or full tool certification.",
+  "installedCatalogCountsByDevice": {
+    "windows": 127,
+    "mac": 148,
+    "cloud": 13
+  },
+  "latestNativeRolloutEvidence": "docs/evidence/2026-10-24/native-rollout/acceptance.json",
+  "latestNativeRolloutReport": "docs/NATIVE-ADDITIONS-ROLLOUT-2026-10-24.md",
+  "latestNativeRolloutQualification": {
+    "sourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
+    "windowsMacLivePopupDiagnosticsInputSourceChecks": true,
+    "cloudSourceAndStartupChecks": true,
+    "physicalPhoneQualified": false,
+    "allToolsFunctionallyCertified": false,
+    "generalAutomaticUpgradeHandoff": false,
+    "offlineWindows10Updated": false
   }
 }

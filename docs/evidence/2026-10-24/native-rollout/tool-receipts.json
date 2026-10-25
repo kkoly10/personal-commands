@@ -1,0 +1,3936 @@
+[
+  {
+    "label": "fixture-dir",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "filesystem.mkdir",
+    "args": {
+      "path": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\output\\native-rollout-20261025",
+      "recursive": true,
+      "operationId": "native-additions-live-qa-dir-win-20261025"
+    },
+    "requestId": "f08af421-5fca-49a7-a887-12d641b13200",
+    "result": {
+      "path": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\output\\native-rollout-20261025",
+      "created": true,
+      "requestId": "f08af421-5fca-49a7-a887-12d641b13200",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-write",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "filesystem.write",
+    "args": {
+      "path": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\output\\native-rollout-20261025\\fixture.mjs",
+      "overwrite": false,
+      "operationId": "native-additions-live-fixture-win-20261025",
+      "contentOmitted": true,
+      "contentEvidence": "fixture.mjs"
+    },
+    "requestId": "1e272936-9a22-4f41-80c9-bcc76a4d3504",
+    "result": {
+      "path": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\output\\native-rollout-20261025\\fixture.mjs",
+      "bytes": 3928,
+      "atomic": true,
+      "overwritten": false,
+      "requestId": "1e272936-9a22-4f41-80c9-bcc76a4d3504",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-start",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "process.start",
+    "args": {
+      "executable": "node",
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\output\\native-rollout-20261025",
+      "args": [
+        "fixture.mjs"
+      ],
+      "workspaceAccess": "owner_continuation",
+      "operationId": "native-additions-live-server-win-20261025"
+    },
+    "requestId": "a45d70d5-b077-450d-af77-724fe8c0f638",
+    "result": {
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\output\\native-rollout-20261025",
+      "pid": 18092,
+      "args": [
+        "fixture.mjs"
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "signal": null,
+      "status": "running",
+      "taskId": null,
+      "endedAt": null,
+      "activity": {
+        "state": "running",
+        "transport": "pipes_not_a_pty",
+        "confidence": "unknown",
+        "promptKind": null,
+        "quietForMs": null,
+        "lastInputAt": null,
+        "lastOutputAt": null,
+        "partialOutput": [],
+        "automaticInput": false,
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": null,
+      "nextLine": 0,
+      "sessionId": "9b56ee1c-43d8-4209-a78a-ff6efda8ed1b",
+      "startedAt": "2026-10-25T02:31:13.798Z",
+      "executable": "node",
+      "rootExited": false,
+      "interactive": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "resourcePolicy": {
+        "nodeHeapLimitMb": 1024
+      },
+      "availableFromLine": 0,
+      "resourceLimitExceeded": null,
+      "requestId": "a45d70d5-b077-450d-af77-724fe8c0f638",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-dir",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "filesystem.mkdir",
+    "args": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout",
+      "recursive": true,
+      "operationId": "native-additions-live-qa-dir-mac-20261025"
+    },
+    "requestId": "79a2719f-c0ea-451f-9f5a-b595ec033243",
+    "result": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout",
+      "created": true,
+      "requestId": "79a2719f-c0ea-451f-9f5a-b595ec033243",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-write",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "filesystem.write",
+    "args": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout/fixture.mjs",
+      "overwrite": false,
+      "operationId": "native-additions-live-fixture-mac-20261025",
+      "contentOmitted": true,
+      "contentEvidence": "fixture.mjs"
+    },
+    "requestId": "6a435180-363e-4ce7-8554-7cdb7a4c6b2a",
+    "result": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout/fixture.mjs",
+      "bytes": 3928,
+      "atomic": true,
+      "overwritten": false,
+      "requestId": "6a435180-363e-4ce7-8554-7cdb7a4c6b2a",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-start",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "process.start",
+    "args": {
+      "executable": "node",
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout",
+      "args": [
+        "fixture.mjs"
+      ],
+      "workspaceAccess": "owner_continuation",
+      "operationId": "native-additions-live-server-mac-20261025"
+    },
+    "requestId": "62548f28-f0eb-47ab-8249-f7e04290332a",
+    "result": {
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout",
+      "pid": 44337,
+      "args": [
+        "fixture.mjs"
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "signal": null,
+      "status": "running",
+      "taskId": null,
+      "endedAt": null,
+      "activity": {
+        "state": "running",
+        "transport": "pipes_not_a_pty",
+        "confidence": "unknown",
+        "promptKind": null,
+        "quietForMs": null,
+        "lastInputAt": null,
+        "lastOutputAt": null,
+        "partialOutput": [],
+        "automaticInput": false,
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": null,
+      "nextLine": 0,
+      "sessionId": "d0fbaae6-8900-43f9-a74d-f4fe3d3b6fed",
+      "startedAt": "2026-10-25T02:31:17.127Z",
+      "executable": "node",
+      "rootExited": false,
+      "interactive": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "legacy-mcp",
+      "resourcePolicy": {
+        "nodeHeapLimitMb": 1024
+      },
+      "availableFromLine": 0,
+      "resourceLimitExceeded": null,
+      "requestId": "62548f28-f0eb-47ab-8249-f7e04290332a",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-ready",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "process.read",
+    "args": {
+      "sessionId": "9b56ee1c-43d8-4209-a78a-ff6efda8ed1b",
+      "offset": 0,
+      "limit": 30
+    },
+    "requestId": "69374bee-ce66-482c-97fe-8d9ad74e2160",
+    "result": {
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\output\\native-rollout-20261025",
+      "pid": 18092,
+      "args": [
+        "fixture.mjs"
+      ],
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stdout",
+          "text": "{\"ready\":true,\"port\":64549,\"pid\":18600}",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        }
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "offset": 0,
+      "signal": null,
+      "status": "running",
+      "taskId": null,
+      "endedAt": null,
+      "activity": {
+        "state": "running",
+        "transport": "pipes_not_a_pty",
+        "confidence": "unknown",
+        "promptKind": null,
+        "quietForMs": 20392,
+        "lastInputAt": null,
+        "lastOutputAt": 1792895474075,
+        "partialOutput": [],
+        "automaticInput": false,
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": null,
+      "nextLine": 1,
+      "rendered": "[stdout] {\"ready\":true,\"port\":64549,\"pid\":18600}",
+      "sessionId": "9b56ee1c-43d8-4209-a78a-ff6efda8ed1b",
+      "startedAt": "2026-10-25T02:31:13.798Z",
+      "truncated": false,
+      "executable": "node",
+      "nextOffset": 1,
+      "rootExited": false,
+      "interactive": false,
+      "moreAvailable": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 40,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 40
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "outputComplete": false,
+      "resourcePolicy": {
+        "nodeHeapLimitMb": 1024
+      },
+      "sourceTruncated": false,
+      "availableFromLine": 0,
+      "droppedBeforeOffset": false,
+      "resourceLimitExceeded": null,
+      "requestId": "69374bee-ce66-482c-97fe-8d9ad74e2160",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "browser-open",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.open",
+    "args": {
+      "url": "http://127.0.0.1:64549/",
+      "profileId": "native-additions-qa-20261025-a",
+      "operationId": "native-additions-browser-win-20261025-a",
+      "width": 1100,
+      "height": 800
+    },
+    "requestId": "54f8f4e6-ca67-415c-b735-3235d9dcd89a",
+    "result": {
+      "pid": 19512,
+      "url": "http://127.0.0.1:64549/",
+      "pages": [
+        {
+          "url": "http://127.0.0.1:64549/",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5"
+        }
+      ],
+      "runId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "state": "ready",
+      "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+      "windowId": 2061143580,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "windowBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "54f8f4e6-ca67-415c-b735-3235d9dcd89a",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-ready",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "process.read",
+    "args": {
+      "sessionId": "d0fbaae6-8900-43f9-a74d-f4fe3d3b6fed",
+      "offset": 0,
+      "limit": 30
+    },
+    "requestId": "e1896716-a1e4-4517-8f30-ebfa1c1ec476",
+    "result": {
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout",
+      "pid": 44337,
+      "args": [
+        "fixture.mjs"
+      ],
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stdout",
+          "text": "{\"ready\":true,\"port\":50855,\"pid\":44337}",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        }
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "offset": 0,
+      "signal": null,
+      "status": "running",
+      "taskId": null,
+      "endedAt": null,
+      "activity": {
+        "state": "running",
+        "transport": "pipes_not_a_pty",
+        "confidence": "unknown",
+        "promptKind": null,
+        "quietForMs": 24567,
+        "lastInputAt": null,
+        "lastOutputAt": 1792895477206,
+        "partialOutput": [],
+        "automaticInput": false,
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": null,
+      "nextLine": 1,
+      "rendered": "[stdout] {\"ready\":true,\"port\":50855,\"pid\":44337}",
+      "sessionId": "d0fbaae6-8900-43f9-a74d-f4fe3d3b6fed",
+      "startedAt": "2026-10-25T02:31:17.127Z",
+      "truncated": false,
+      "executable": "node",
+      "nextOffset": 1,
+      "rootExited": false,
+      "interactive": false,
+      "moreAvailable": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 40,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 40
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "legacy-mcp",
+      "outputComplete": false,
+      "resourcePolicy": {
+        "nodeHeapLimitMb": 1024
+      },
+      "sourceTruncated": false,
+      "availableFromLine": 0,
+      "droppedBeforeOffset": false,
+      "resourceLimitExceeded": null,
+      "requestId": "e1896716-a1e4-4517-8f30-ebfa1c1ec476",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "browser-open",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.open",
+    "args": {
+      "url": "http://127.0.0.1:50855/",
+      "profileId": "native-additions-qa-20261025-a",
+      "operationId": "native-additions-browser-mac-20261025-a",
+      "width": 1100,
+      "height": 800
+    },
+    "requestId": "2ce788e6-8bcb-41a0-a9a6-2d30d01c7d28",
+    "result": {
+      "pid": 44370,
+      "url": "http://127.0.0.1:50855/",
+      "pages": [
+        {
+          "url": "http://127.0.0.1:50855/",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A"
+        }
+      ],
+      "runId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "state": "ready",
+      "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+      "windowId": 22055485,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "windowBounds": {
+        "top": 35,
+        "left": 22,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "2ce788e6-8bcb-41a0-a9a6-2d30d01c7d28",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-main",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642"
+    },
+    "requestId": "02e3f8cf-1927-48b6-bb0e-1a1e86ffb123",
+    "result": {
+      "pid": 19512,
+      "url": "http://127.0.0.1:64549/",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Installed native additions acceptance",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Native additions acceptance",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Trigger preview failure",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Open demo sign-in popup",
+          "role": "button"
+        },
+        {
+          "ref": "e5",
+          "name": "Native additions acceptance",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Trigger preview failure",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e7",
+          "name": "Open demo sign-in popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Demo session unsigned",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e9",
+          "name": "Shadow: empty",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e10",
+          "name": "Closed shadow field ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e11",
+          "name": "Closed shadow field",
+          "role": "textbox"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:64549/",
+          "title": "Installed native additions acceptance",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "selected": true
+        }
+      ],
+      "runId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "state": "ready",
+      "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+      "viewport": {
+        "url": "http://127.0.0.1:64549/",
+        "title": "Installed native additions acceptance",
+        "width": 1084,
+        "height": 649
+      },
+      "windowId": 2061143580,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "3819b129-a974-442d-a938-b868c9a9833d",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "02e3f8cf-1927-48b6-bb0e-1a1e86ffb123",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "trigger-diagnostics",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-diagnostics-win-20261025",
+      "observationId": "3819b129-a974-442d-a938-b868c9a9833d",
+      "action": {
+        "kind": "click",
+        "ref": "e3"
+      }
+    },
+    "requestId": "705a0731-1fef-4fd9-82e6-eb7ce2a2eea0",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-diagnostics-win-20261025",
+      "effectOutcome": "unknown",
+      "verificationScope": "INPUT_DELIVERY_ONLY",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "705a0731-1fef-4fd9-82e6-eb7ce2a2eea0",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-shadow",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642"
+    },
+    "requestId": "774f5db8-be50-45ae-93fa-69d7ce2c3dac",
+    "result": {
+      "pid": 19512,
+      "url": "http://127.0.0.1:64549/",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Installed native additions acceptance",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Native additions acceptance",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Trigger preview failure",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Open demo sign-in popup",
+          "role": "button"
+        },
+        {
+          "ref": "e5",
+          "name": "Native additions acceptance",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Trigger preview failure",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e7",
+          "name": "Open demo sign-in popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Demo session unsigned",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e9",
+          "name": "Shadow: empty",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e10",
+          "name": "Closed shadow field ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e11",
+          "name": "Closed shadow field",
+          "role": "textbox"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:64549/",
+          "title": "Installed native additions acceptance",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "selected": true
+        }
+      ],
+      "runId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "state": "ready",
+      "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+      "viewport": {
+        "url": "http://127.0.0.1:64549/",
+        "title": "Installed native additions acceptance",
+        "width": 1084,
+        "height": 649
+      },
+      "windowId": 2061143580,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "8f03acfc-6f31-4d0c-8208-846a77e55460",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "774f5db8-be50-45ae-93fa-69d7ce2c3dac",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "closed-shadow-click",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-shadow-click-win-20261025",
+      "observationId": "8f03acfc-6f31-4d0c-8208-846a77e55460",
+      "action": {
+        "kind": "click",
+        "ref": "e11"
+      }
+    },
+    "requestId": "dc31c760-ada9-422d-8636-c38093766b50",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-shadow-click-win-20261025",
+      "effectOutcome": "unknown",
+      "verificationScope": "INPUT_DELIVERY_ONLY",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "dc31c760-ada9-422d-8636-c38093766b50",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-shadow-for-type",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642"
+    },
+    "requestId": "7871fd58-1fcb-4118-ae55-94b7a30388af",
+    "result": {
+      "pid": 19512,
+      "url": "http://127.0.0.1:64549/",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Installed native additions acceptance",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Native additions acceptance",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Trigger preview failure",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Open demo sign-in popup",
+          "role": "button"
+        },
+        {
+          "ref": "e5",
+          "name": "Native additions acceptance",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Trigger preview failure",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e7",
+          "name": "Open demo sign-in popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Demo session unsigned",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e9",
+          "name": "Shadow: empty",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e10",
+          "name": "Closed shadow field ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e11",
+          "name": "Closed shadow field",
+          "role": "textbox"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:64549/",
+          "title": "Installed native additions acceptance",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "selected": true
+        }
+      ],
+      "runId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "state": "ready",
+      "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+      "viewport": {
+        "url": "http://127.0.0.1:64549/",
+        "title": "Installed native additions acceptance",
+        "width": 1084,
+        "height": 649
+      },
+      "windowId": 2061143580,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "b07d24e0-c916-4c03-9cd2-6e935bff99a1",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "7871fd58-1fcb-4118-ae55-94b7a30388af",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "closed-shadow-type",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-shadow-type-win-20261025",
+      "observationId": "b07d24e0-c916-4c03-9cd2-6e935bff99a1",
+      "action": {
+        "kind": "type",
+        "ref": "e11",
+        "text": "installed-win"
+      },
+      "expect": {
+        "text": "Shadow: installed-win"
+      }
+    },
+    "requestId": "aea79b9d-1fcf-41cc-ae0a-105cdd6c9e67",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-shadow-type-win-20261025",
+      "effectOutcome": "observed",
+      "verificationScope": "DECLARED_PAGE_TEXT_ONLY",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "aea79b9d-1fcf-41cc-ae0a-105cdd6c9e67",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-popup-button",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642"
+    },
+    "requestId": "bd9dbc1e-ec5e-402b-be38-e609730482b7",
+    "result": {
+      "pid": 19512,
+      "url": "http://127.0.0.1:64549/",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Installed native additions acceptance",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Native additions acceptance",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Trigger preview failure",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Open demo sign-in popup",
+          "role": "button"
+        },
+        {
+          "ref": "e5",
+          "name": "Native additions acceptance",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Trigger preview failure",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e7",
+          "name": "Open demo sign-in popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Demo session unsigned",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e9",
+          "name": "Shadow: installed-win",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e10",
+          "name": "Closed shadow field ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e11",
+          "name": "Closed shadow field",
+          "role": "textbox",
+          "value": "installed-win"
+        },
+        {
+          "ref": "e12",
+          "name": "installed-win",
+          "role": "StaticText"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:64549/",
+          "title": "Installed native additions acceptance",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "selected": true
+        }
+      ],
+      "runId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "state": "ready",
+      "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+      "viewport": {
+        "url": "http://127.0.0.1:64549/",
+        "title": "Installed native additions acceptance",
+        "width": 1084,
+        "height": 649
+      },
+      "windowId": 2061143580,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "5659d7c7-60e1-4740-8cd1-8ae42f9e5a24",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "bd9dbc1e-ec5e-402b-be38-e609730482b7",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-open",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-open-popup-win-20261025",
+      "observationId": "5659d7c7-60e1-4740-8cd1-8ae42f9e5a24",
+      "action": {
+        "kind": "click",
+        "ref": "e4"
+      }
+    },
+    "requestId": "8f429766-9465-4b56-a3f3-4d52b8e37aba",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-open-popup-win-20261025",
+      "effectOutcome": "unknown",
+      "verificationScope": "INPUT_DELIVERY_ONLY",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "8f429766-9465-4b56-a3f3-4d52b8e37aba",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-catalog",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.status",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642"
+    },
+    "requestId": "2bcb3039-2ec4-49e0-bad8-2df11561f65f",
+    "result": {
+      "pid": 19512,
+      "url": "http://127.0.0.1:64549/",
+      "pages": [
+        {
+          "url": "http://127.0.0.1:64549/",
+          "title": "Installed native additions acceptance",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "selected": true
+        },
+        {
+          "url": "http://127.0.0.1:64549/popup",
+          "title": "Disposable authorization popup",
+          "pageId": "2EC08AB2FCE561D9FE2462D3BB74D6F7",
+          "selected": false,
+          "openerPageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5"
+        }
+      ],
+      "runId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "state": "ready",
+      "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+      "windowId": 2061143580,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "windowBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "pagesTruncated": false,
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "2bcb3039-2ec4-49e0-bad8-2df11561f65f",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-main",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd"
+    },
+    "requestId": "246a8b52-8457-4bfc-adba-15649f6af19c",
+    "result": {
+      "pid": 44370,
+      "url": "http://127.0.0.1:50855/",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Installed native additions acceptance",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Native additions acceptance",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Trigger preview failure",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Open demo sign-in popup",
+          "role": "button"
+        },
+        {
+          "ref": "e5",
+          "name": "Native additions acceptance",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Trigger preview failure",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e7",
+          "name": "Open demo sign-in popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Demo session unsigned",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e9",
+          "name": "Shadow: empty",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e10",
+          "name": "Closed shadow field ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e11",
+          "name": "Closed shadow field",
+          "role": "textbox"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:50855/",
+          "title": "Installed native additions acceptance",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "selected": true
+        }
+      ],
+      "runId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "state": "ready",
+      "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+      "viewport": {
+        "url": "http://127.0.0.1:50855/",
+        "title": "Installed native additions acceptance",
+        "width": 1100,
+        "height": 657
+      },
+      "windowId": 22055485,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 35,
+        "left": 22,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "149ded9d-6dcc-4eb6-bf97-bfa1d3bf7360",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "246a8b52-8457-4bfc-adba-15649f6af19c",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "trigger-diagnostics",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-diagnostics-mac-20261025",
+      "observationId": "149ded9d-6dcc-4eb6-bf97-bfa1d3bf7360",
+      "action": {
+        "kind": "click",
+        "ref": "e3"
+      }
+    },
+    "requestId": "e5df94df-76c8-44a3-9430-7c231965b72a",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-diagnostics-mac-20261025",
+      "effectOutcome": "unknown",
+      "verificationScope": "INPUT_DELIVERY_ONLY",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "e5df94df-76c8-44a3-9430-7c231965b72a",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-shadow",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd"
+    },
+    "requestId": "69bec51b-8849-4bda-a041-2e9b38238b85",
+    "result": {
+      "pid": 44370,
+      "url": "http://127.0.0.1:50855/",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Installed native additions acceptance",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Native additions acceptance",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Trigger preview failure",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Open demo sign-in popup",
+          "role": "button"
+        },
+        {
+          "ref": "e5",
+          "name": "Native additions acceptance",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Trigger preview failure",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e7",
+          "name": "Open demo sign-in popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Demo session unsigned",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e9",
+          "name": "Shadow: empty",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e10",
+          "name": "Closed shadow field ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e11",
+          "name": "Closed shadow field",
+          "role": "textbox"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:50855/",
+          "title": "Installed native additions acceptance",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "selected": true
+        }
+      ],
+      "runId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "state": "ready",
+      "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+      "viewport": {
+        "url": "http://127.0.0.1:50855/",
+        "title": "Installed native additions acceptance",
+        "width": 1100,
+        "height": 657
+      },
+      "windowId": 22055485,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 35,
+        "left": 22,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "39d690ed-08c6-423e-b921-14b4259d1fba",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "69bec51b-8849-4bda-a041-2e9b38238b85",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "closed-shadow-click",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-shadow-click-mac-20261025",
+      "observationId": "39d690ed-08c6-423e-b921-14b4259d1fba",
+      "action": {
+        "kind": "click",
+        "ref": "e11"
+      }
+    },
+    "requestId": "c5372e4c-a6a6-4765-8c6a-1ee5d7ef59f4",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-shadow-click-mac-20261025",
+      "effectOutcome": "unknown",
+      "verificationScope": "INPUT_DELIVERY_ONLY",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "c5372e4c-a6a6-4765-8c6a-1ee5d7ef59f4",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-shadow-for-type",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd"
+    },
+    "requestId": "ba2f1147-f593-4a42-9b24-201c95bfe9ed",
+    "result": {
+      "pid": 44370,
+      "url": "http://127.0.0.1:50855/",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Installed native additions acceptance",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Native additions acceptance",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Trigger preview failure",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Open demo sign-in popup",
+          "role": "button"
+        },
+        {
+          "ref": "e5",
+          "name": "Native additions acceptance",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Trigger preview failure",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e7",
+          "name": "Open demo sign-in popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Demo session unsigned",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e9",
+          "name": "Shadow: empty",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e10",
+          "name": "Closed shadow field ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e11",
+          "name": "Closed shadow field",
+          "role": "textbox"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:50855/",
+          "title": "Installed native additions acceptance",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "selected": true
+        }
+      ],
+      "runId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "state": "ready",
+      "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+      "viewport": {
+        "url": "http://127.0.0.1:50855/",
+        "title": "Installed native additions acceptance",
+        "width": 1100,
+        "height": 657
+      },
+      "windowId": 22055485,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 35,
+        "left": 22,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "97ed8543-997f-4158-9663-8d16f95d8ff0",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "ba2f1147-f593-4a42-9b24-201c95bfe9ed",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "closed-shadow-type",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-shadow-type-mac-20261025",
+      "observationId": "97ed8543-997f-4158-9663-8d16f95d8ff0",
+      "action": {
+        "kind": "type",
+        "ref": "e11",
+        "text": "installed-mac"
+      },
+      "expect": {
+        "text": "Shadow: installed-mac"
+      }
+    },
+    "requestId": "66d46278-e0ca-4507-b146-927685708731",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-shadow-type-mac-20261025",
+      "effectOutcome": "observed",
+      "verificationScope": "DECLARED_PAGE_TEXT_ONLY",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "66d46278-e0ca-4507-b146-927685708731",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-popup-button",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd"
+    },
+    "requestId": "d39d248d-d61c-4743-b7fc-e3d33d775e21",
+    "result": {
+      "pid": 44370,
+      "url": "http://127.0.0.1:50855/",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Installed native additions acceptance",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Native additions acceptance",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Trigger preview failure",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Open demo sign-in popup",
+          "role": "button"
+        },
+        {
+          "ref": "e5",
+          "name": "Native additions acceptance",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Trigger preview failure",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e7",
+          "name": "Open demo sign-in popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Demo session unsigned",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e9",
+          "name": "Shadow: installed-mac",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e10",
+          "name": "Closed shadow field ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e11",
+          "name": "Closed shadow field",
+          "role": "textbox",
+          "value": "installed-mac"
+        },
+        {
+          "ref": "e12",
+          "name": "installed-mac",
+          "role": "StaticText"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:50855/",
+          "title": "Installed native additions acceptance",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "selected": true
+        }
+      ],
+      "runId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "state": "ready",
+      "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+      "viewport": {
+        "url": "http://127.0.0.1:50855/",
+        "title": "Installed native additions acceptance",
+        "width": 1100,
+        "height": 657
+      },
+      "windowId": 22055485,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 35,
+        "left": 22,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "6bc514d6-5150-4996-8b6f-431bf5ec2357",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "d39d248d-d61c-4743-b7fc-e3d33d775e21",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-open",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-open-popup-mac-20261025",
+      "observationId": "6bc514d6-5150-4996-8b6f-431bf5ec2357",
+      "action": {
+        "kind": "click",
+        "ref": "e4"
+      }
+    },
+    "requestId": "bda59ceb-a1c5-418f-aa0f-49f82d03061a",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-open-popup-mac-20261025",
+      "effectOutcome": "unknown",
+      "verificationScope": "INPUT_DELIVERY_ONLY",
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "bda59ceb-a1c5-418f-aa0f-49f82d03061a",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-catalog",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.status",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd"
+    },
+    "requestId": "07cc155a-697e-4e3c-8eac-44229b71cde3",
+    "result": {
+      "pid": 44370,
+      "url": "http://127.0.0.1:50855/",
+      "pages": [
+        {
+          "url": "http://127.0.0.1:50855/popup",
+          "title": "Disposable authorization popup",
+          "pageId": "FFDC664497C1E94F1A360880B331A568",
+          "selected": false,
+          "openerPageId": "B0E4389193C0F6F0351341F6AC83C53A"
+        },
+        {
+          "url": "http://127.0.0.1:50855/",
+          "title": "Installed native additions acceptance",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "selected": true
+        }
+      ],
+      "runId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "state": "ready",
+      "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+      "windowId": 22055485,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "windowBounds": {
+        "top": 35,
+        "left": 22,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "pagesTruncated": false,
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "07cc155a-697e-4e3c-8eac-44229b71cde3",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-catalog-fresh",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.status",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642"
+    },
+    "requestId": "df8c4460-9161-424d-867f-2fec9e3201c9",
+    "result": {
+      "pid": 19512,
+      "url": "http://127.0.0.1:64549/",
+      "pages": [
+        {
+          "url": "http://127.0.0.1:64549/",
+          "title": "Installed native additions acceptance",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "selected": true
+        },
+        {
+          "url": "http://127.0.0.1:64549/popup",
+          "title": "Disposable authorization popup",
+          "pageId": "2EC08AB2FCE561D9FE2462D3BB74D6F7",
+          "selected": false,
+          "openerPageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5"
+        }
+      ],
+      "runId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "state": "ready",
+      "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+      "windowId": 2061143580,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "windowBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "pagesTruncated": false,
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "df8c4460-9161-424d-867f-2fec9e3201c9",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-select",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.select_page",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "pageId": "2EC08AB2FCE561D9FE2462D3BB74D6F7",
+      "operationId": "native-qa-select-popup-win-20261025"
+    },
+    "requestId": "c52dc422-01e4-4321-9519-ab4067d86336",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-select-popup-win-20261025",
+      "effectOutcome": "observed",
+      "verificationScope": "BROWSER_STATE_READBACK",
+      "documentGeneration": 5,
+      "viewportGeneration": 2,
+      "requestId": "c52dc422-01e4-4321-9519-ab4067d86336",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-popup",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642"
+    },
+    "requestId": "d2227d58-b5d1-4834-b4e0-c3317e3e8e6b",
+    "result": {
+      "pid": 19512,
+      "url": "http://127.0.0.1:64549/popup",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Disposable authorization popup",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Disposable authorization popup",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Verify demo session",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Disposable authorization popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e5",
+          "name": "Public demo code ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Public demo code",
+          "role": "textbox"
+        },
+        {
+          "ref": "e7",
+          "name": "Verify demo session",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Awaiting demo code",
+          "role": "StaticText"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:64549/",
+          "title": "Installed native additions acceptance",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "selected": false
+        },
+        {
+          "url": "http://127.0.0.1:64549/popup",
+          "title": "Disposable authorization popup",
+          "pageId": "2EC08AB2FCE561D9FE2462D3BB74D6F7",
+          "selected": true,
+          "openerPageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5"
+        }
+      ],
+      "runId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "state": "ready",
+      "pageId": "2EC08AB2FCE561D9FE2462D3BB74D6F7",
+      "viewport": {
+        "url": "http://127.0.0.1:64549/popup",
+        "title": "Disposable authorization popup",
+        "width": 1084,
+        "height": 649
+      },
+      "windowId": 2061143580,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "9372d1bf-43e1-42bc-9bb9-53203c8e72e7",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 5,
+      "viewportGeneration": 2,
+      "requestId": "d2227d58-b5d1-4834-b4e0-c3317e3e8e6b",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-code-type",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-demo-code-win-20261025",
+      "observationId": "9372d1bf-43e1-42bc-9bb9-53203c8e72e7",
+      "action": {
+        "kind": "type",
+        "ref": "e6",
+        "text": "584213"
+      }
+    },
+    "requestId": "982cd5a6-4654-40a8-8296-309c59d0ee4b",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-demo-code-win-20261025",
+      "effectOutcome": "unknown",
+      "verificationScope": "INPUT_DELIVERY_ONLY",
+      "documentGeneration": 5,
+      "viewportGeneration": 2,
+      "requestId": "982cd5a6-4654-40a8-8296-309c59d0ee4b",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-popup-verify",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642"
+    },
+    "requestId": "d43a91f6-37ae-4d3c-96ba-2cd0ab9a32b3",
+    "result": {
+      "pid": 19512,
+      "url": "http://127.0.0.1:64549/popup",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Disposable authorization popup",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Disposable authorization popup",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Verify demo session",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Disposable authorization popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e5",
+          "name": "Public demo code ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Public demo code",
+          "role": "textbox",
+          "value": "584213"
+        },
+        {
+          "ref": "e7",
+          "name": "Verify demo session",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Awaiting demo code",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e9",
+          "name": "584213",
+          "role": "StaticText"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:64549/",
+          "title": "Installed native additions acceptance",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "selected": false
+        },
+        {
+          "url": "http://127.0.0.1:64549/popup",
+          "title": "Disposable authorization popup",
+          "pageId": "2EC08AB2FCE561D9FE2462D3BB74D6F7",
+          "selected": true,
+          "openerPageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5"
+        }
+      ],
+      "runId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "state": "ready",
+      "pageId": "2EC08AB2FCE561D9FE2462D3BB74D6F7",
+      "viewport": {
+        "url": "http://127.0.0.1:64549/popup",
+        "title": "Disposable authorization popup",
+        "width": 1084,
+        "height": 649
+      },
+      "windowId": 2061143580,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "60b9d6cc-4a90-4362-9771-1a82f304ffde",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 5,
+      "viewportGeneration": 2,
+      "requestId": "d43a91f6-37ae-4d3c-96ba-2cd0ab9a32b3",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-verify",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-demo-verify-win-20261025",
+      "observationId": "60b9d6cc-4a90-4362-9771-1a82f304ffde",
+      "action": {
+        "kind": "click",
+        "ref": "e3"
+      },
+      "expect": {
+        "text": "Demo authorized"
+      }
+    },
+    "requestId": "65106d4a-259a-4095-8bcc-2a703af873a0",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-demo-verify-win-20261025",
+      "effectOutcome": "observed",
+      "verificationScope": "DECLARED_PAGE_TEXT_ONLY",
+      "documentGeneration": 5,
+      "viewportGeneration": 2,
+      "requestId": "65106d4a-259a-4095-8bcc-2a703af873a0",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-verify-replay",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-demo-verify-win-20261025",
+      "observationId": "60b9d6cc-4a90-4362-9771-1a82f304ffde",
+      "action": {
+        "kind": "click",
+        "ref": "e3"
+      },
+      "expect": {
+        "text": "Demo authorized"
+      }
+    },
+    "requestId": "c71465d4-2645-47e4-bee1-7ca0ee0718dc",
+    "result": {
+      "delivery": "completed",
+      "replayed": true,
+      "artifacts": [],
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-demo-verify-win-20261025",
+      "effectOutcome": "observed",
+      "verificationScope": "DECLARED_PAGE_TEXT_ONLY",
+      "documentGeneration": 5,
+      "viewportGeneration": 2,
+      "requestId": "c71465d4-2645-47e4-bee1-7ca0ee0718dc",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "main-select",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.select_page",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+      "operationId": "native-qa-select-main-win-20261025"
+    },
+    "requestId": "93285a94-151e-4711-8c7f-c02288be058b",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-select-main-win-20261025",
+      "effectOutcome": "observed",
+      "verificationScope": "BROWSER_STATE_READBACK",
+      "documentGeneration": 6,
+      "viewportGeneration": 3,
+      "requestId": "93285a94-151e-4711-8c7f-c02288be058b",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-authenticated-main",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642"
+    },
+    "requestId": "aac8a30a-13ba-4f91-aec4-d9c31d907854",
+    "result": {
+      "pid": 19512,
+      "url": "http://127.0.0.1:64549/",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Installed native additions acceptance",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Native additions acceptance",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Trigger preview failure",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Open demo sign-in popup",
+          "role": "button"
+        },
+        {
+          "ref": "e5",
+          "name": "Native additions acceptance",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Trigger preview failure",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e7",
+          "name": "Open demo sign-in popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Authenticated continuation verified",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e9",
+          "name": "Shadow: installed-win",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e10",
+          "name": "Closed shadow field ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e11",
+          "name": "Closed shadow field",
+          "role": "textbox",
+          "value": "installed-win"
+        },
+        {
+          "ref": "e12",
+          "name": "installed-win",
+          "role": "StaticText"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:64549/",
+          "title": "Installed native additions acceptance",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "selected": true
+        },
+        {
+          "url": "http://127.0.0.1:64549/popup",
+          "title": "Disposable authorization popup",
+          "pageId": "2EC08AB2FCE561D9FE2462D3BB74D6F7",
+          "selected": false,
+          "openerPageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5"
+        }
+      ],
+      "runId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "state": "ready",
+      "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+      "viewport": {
+        "url": "http://127.0.0.1:64549/",
+        "title": "Installed native additions acceptance",
+        "width": 1084,
+        "height": 649
+      },
+      "windowId": 2061143580,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "b080fb31-53fb-42fd-bf17-4390f1f441fc",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 6,
+      "viewportGeneration": 3,
+      "requestId": "aac8a30a-13ba-4f91-aec4-d9c31d907854",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "selected-page-diagnostics",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.diagnostics",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642"
+    },
+    "requestId": "bea8183f-a9b1-477b-9250-5ec387850b18",
+    "result": {
+      "limit": 200,
+      "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+      "entries": [
+        {
+          "at": 1792895500361,
+          "url": "http://127.0.0.1:64549/favicon.ico",
+          "kind": "http_error",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "status": 404,
+          "resourceType": "Other",
+          "documentGeneration": 4
+        },
+        {
+          "at": 1792895556448,
+          "kind": "console",
+          "level": "error",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "message": "native-diag-console",
+          "documentGeneration": 4
+        },
+        {
+          "at": 1792895556459,
+          "url": "http://127.0.0.1:64549/",
+          "kind": "exception",
+          "line": 1,
+          "column": 221,
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "message": "Error: native-diag-exception",
+          "documentGeneration": 4
+        },
+        {
+          "at": 1792895556459,
+          "url": "http://127.0.0.1:64549/missing",
+          "kind": "http_error",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "status": 404,
+          "resourceType": "Fetch",
+          "documentGeneration": 4
+        },
+        {
+          "at": 1792895629272,
+          "kind": "console",
+          "level": "error",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "message": "native-diag-console",
+          "documentGeneration": 5
+        },
+        {
+          "at": 1792895629272,
+          "url": "http://127.0.0.1:64549/",
+          "kind": "exception",
+          "line": 1,
+          "column": 221,
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+          "message": "Error: native-diag-exception",
+          "documentGeneration": 5
+        }
+      ],
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "persistent": false,
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "headersCaptured": false,
+      "documentGeneration": 6,
+      "urlQueriesCaptured": false,
+      "requestBodiesCaptured": false,
+      "sessionEntriesDropped": 0,
+      "responseBodiesCaptured": false,
+      "requestId": "bea8183f-a9b1-477b-9250-5ec387850b18",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-catalog-fresh",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.status",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd"
+    },
+    "requestId": "b1219412-8ae6-4b40-8914-d7bab16fe324",
+    "result": {
+      "pid": 44370,
+      "url": "http://127.0.0.1:50855/",
+      "pages": [
+        {
+          "url": "http://127.0.0.1:50855/popup",
+          "title": "Disposable authorization popup",
+          "pageId": "FFDC664497C1E94F1A360880B331A568",
+          "selected": false,
+          "openerPageId": "B0E4389193C0F6F0351341F6AC83C53A"
+        },
+        {
+          "url": "http://127.0.0.1:50855/",
+          "title": "Installed native additions acceptance",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "selected": true
+        }
+      ],
+      "runId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "state": "ready",
+      "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+      "windowId": 22055485,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "windowBounds": {
+        "top": 35,
+        "left": 22,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "pagesTruncated": false,
+      "documentGeneration": 4,
+      "viewportGeneration": 1,
+      "requestId": "b1219412-8ae6-4b40-8914-d7bab16fe324",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-select",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.select_page",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "pageId": "FFDC664497C1E94F1A360880B331A568",
+      "operationId": "native-qa-select-popup-mac-20261025"
+    },
+    "requestId": "f2ef34f7-62b4-44ae-b485-00a7efa2c65e",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-select-popup-mac-20261025",
+      "effectOutcome": "observed",
+      "verificationScope": "BROWSER_STATE_READBACK",
+      "documentGeneration": 5,
+      "viewportGeneration": 2,
+      "requestId": "f2ef34f7-62b4-44ae-b485-00a7efa2c65e",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-popup",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd"
+    },
+    "requestId": "b4aceac4-b786-48cd-b5ae-666c034484cc",
+    "result": {
+      "pid": 44370,
+      "url": "http://127.0.0.1:50855/popup",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Disposable authorization popup",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Disposable authorization popup",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Verify demo session",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Disposable authorization popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e5",
+          "name": "Public demo code ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Public demo code",
+          "role": "textbox"
+        },
+        {
+          "ref": "e7",
+          "name": "Verify demo session",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Awaiting demo code",
+          "role": "StaticText"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:50855/popup",
+          "title": "Disposable authorization popup",
+          "pageId": "FFDC664497C1E94F1A360880B331A568",
+          "selected": true,
+          "openerPageId": "B0E4389193C0F6F0351341F6AC83C53A"
+        },
+        {
+          "url": "http://127.0.0.1:50855/",
+          "title": "Installed native additions acceptance",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "selected": false
+        }
+      ],
+      "runId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "state": "ready",
+      "pageId": "FFDC664497C1E94F1A360880B331A568",
+      "viewport": {
+        "url": "http://127.0.0.1:50855/popup",
+        "title": "Disposable authorization popup",
+        "width": 1100,
+        "height": 657
+      },
+      "windowId": 22055485,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 35,
+        "left": 22,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "0f1b4307-e37c-4fdb-a936-e9c6a06374d2",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 5,
+      "viewportGeneration": 2,
+      "requestId": "b4aceac4-b786-48cd-b5ae-666c034484cc",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-code-type",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-demo-code-mac-20261025",
+      "observationId": "0f1b4307-e37c-4fdb-a936-e9c6a06374d2",
+      "action": {
+        "kind": "type",
+        "ref": "e6",
+        "text": "584213"
+      }
+    },
+    "requestId": "22686a24-37af-4420-ab56-6b255b3a5c9d",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-demo-code-mac-20261025",
+      "effectOutcome": "unknown",
+      "verificationScope": "INPUT_DELIVERY_ONLY",
+      "documentGeneration": 5,
+      "viewportGeneration": 2,
+      "requestId": "22686a24-37af-4420-ab56-6b255b3a5c9d",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-popup-verify",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd"
+    },
+    "requestId": "e50beefb-007f-419c-ad58-2f937cf59363",
+    "result": {
+      "pid": 44370,
+      "url": "http://127.0.0.1:50855/popup",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Disposable authorization popup",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Disposable authorization popup",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Verify demo session",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Disposable authorization popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e5",
+          "name": "Public demo code ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Public demo code",
+          "role": "textbox",
+          "value": "584213"
+        },
+        {
+          "ref": "e7",
+          "name": "Verify demo session",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Awaiting demo code",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e9",
+          "name": "584213",
+          "role": "StaticText"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:50855/popup",
+          "title": "Disposable authorization popup",
+          "pageId": "FFDC664497C1E94F1A360880B331A568",
+          "selected": true,
+          "openerPageId": "B0E4389193C0F6F0351341F6AC83C53A"
+        },
+        {
+          "url": "http://127.0.0.1:50855/",
+          "title": "Installed native additions acceptance",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "selected": false
+        }
+      ],
+      "runId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "state": "ready",
+      "pageId": "FFDC664497C1E94F1A360880B331A568",
+      "viewport": {
+        "url": "http://127.0.0.1:50855/popup",
+        "title": "Disposable authorization popup",
+        "width": 1100,
+        "height": 657
+      },
+      "windowId": 22055485,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 35,
+        "left": 22,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "e873a680-692d-4bad-aa7d-171c175c9218",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 5,
+      "viewportGeneration": 2,
+      "requestId": "e50beefb-007f-419c-ad58-2f937cf59363",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-verify",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-demo-verify-mac-20261025",
+      "observationId": "e873a680-692d-4bad-aa7d-171c175c9218",
+      "action": {
+        "kind": "click",
+        "ref": "e3"
+      },
+      "expect": {
+        "text": "Demo authorized"
+      }
+    },
+    "requestId": "94cc0400-75d0-45d0-9747-19f5c4fb84fc",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-demo-verify-mac-20261025",
+      "effectOutcome": "observed",
+      "verificationScope": "DECLARED_PAGE_TEXT_ONLY",
+      "documentGeneration": 5,
+      "viewportGeneration": 2,
+      "requestId": "94cc0400-75d0-45d0-9747-19f5c4fb84fc",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "popup-verify-replay",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.act",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-demo-verify-mac-20261025",
+      "observationId": "e873a680-692d-4bad-aa7d-171c175c9218",
+      "action": {
+        "kind": "click",
+        "ref": "e3"
+      },
+      "expect": {
+        "text": "Demo authorized"
+      }
+    },
+    "requestId": "0cf31f2f-5ffe-4ce3-b3d6-e461076f2c51",
+    "result": {
+      "delivery": "completed",
+      "replayed": true,
+      "artifacts": [],
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-demo-verify-mac-20261025",
+      "effectOutcome": "observed",
+      "verificationScope": "DECLARED_PAGE_TEXT_ONLY",
+      "documentGeneration": 5,
+      "viewportGeneration": 2,
+      "requestId": "0cf31f2f-5ffe-4ce3-b3d6-e461076f2c51",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "main-select",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.select_page",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+      "operationId": "native-qa-select-main-mac-20261025"
+    },
+    "requestId": "a5e1b3cd-f20b-4545-9cb3-6d5ca5460fac",
+    "result": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-select-main-mac-20261025",
+      "effectOutcome": "observed",
+      "verificationScope": "BROWSER_STATE_READBACK",
+      "documentGeneration": 6,
+      "viewportGeneration": 3,
+      "requestId": "a5e1b3cd-f20b-4545-9cb3-6d5ca5460fac",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "observe-authenticated-main",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.observe",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd"
+    },
+    "requestId": "83dd36a6-57f5-44c4-989c-7ae8a607cd70",
+    "result": {
+      "pid": 44370,
+      "url": "http://127.0.0.1:50855/",
+      "nodes": [
+        {
+          "ref": "e1",
+          "name": "Installed native additions acceptance",
+          "role": "RootWebArea"
+        },
+        {
+          "ref": "e2",
+          "name": "Native additions acceptance",
+          "role": "heading"
+        },
+        {
+          "ref": "e3",
+          "name": "Trigger preview failure",
+          "role": "button"
+        },
+        {
+          "ref": "e4",
+          "name": "Open demo sign-in popup",
+          "role": "button"
+        },
+        {
+          "ref": "e5",
+          "name": "Native additions acceptance",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e6",
+          "name": "Trigger preview failure",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e7",
+          "name": "Open demo sign-in popup",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e8",
+          "name": "Authenticated continuation verified",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e9",
+          "name": "Shadow: installed-mac",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e10",
+          "name": "Closed shadow field ",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e11",
+          "name": "Closed shadow field",
+          "role": "textbox",
+          "value": "installed-mac"
+        },
+        {
+          "ref": "e12",
+          "name": "installed-mac",
+          "role": "StaticText"
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://127.0.0.1:50855/popup",
+          "title": "Disposable authorization popup",
+          "pageId": "FFDC664497C1E94F1A360880B331A568",
+          "selected": false,
+          "openerPageId": "B0E4389193C0F6F0351341F6AC83C53A"
+        },
+        {
+          "url": "http://127.0.0.1:50855/",
+          "title": "Installed native additions acceptance",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "selected": true
+        }
+      ],
+      "runId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "state": "ready",
+      "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+      "viewport": {
+        "url": "http://127.0.0.1:50855/",
+        "title": "Installed native additions acceptance",
+        "width": 1100,
+        "height": 657
+      },
+      "windowId": 22055485,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "truncated": false,
+      "controller": "agent",
+      "leaseEpoch": 1,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "windowBounds": {
+        "top": 35,
+        "left": 22,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "observationId": "aea545b1-f4cb-4a2a-bf2d-a3ef38cd7acf",
+      "pagesTruncated": false,
+      "coordinateSpace": "page_viewport",
+      "documentGeneration": 6,
+      "viewportGeneration": 3,
+      "requestId": "83dd36a6-57f5-44c4-989c-7ae8a607cd70",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "selected-page-diagnostics",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.diagnostics",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd"
+    },
+    "requestId": "a322a2a1-43a7-410c-a271-381bf2fbe3f7",
+    "result": {
+      "limit": 200,
+      "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+      "entries": [
+        {
+          "at": 1792895503974,
+          "url": "http://127.0.0.1:50855/favicon.ico",
+          "kind": "http_error",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "status": 404,
+          "resourceType": "Other",
+          "documentGeneration": 4
+        },
+        {
+          "at": 1792895572928,
+          "kind": "console",
+          "level": "error",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "message": "native-diag-console",
+          "documentGeneration": 4
+        },
+        {
+          "at": 1792895572933,
+          "url": "http://127.0.0.1:50855/",
+          "kind": "exception",
+          "line": 1,
+          "column": 221,
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "message": "Error: native-diag-exception",
+          "documentGeneration": 4
+        },
+        {
+          "at": 1792895572934,
+          "url": "http://127.0.0.1:50855/missing",
+          "kind": "http_error",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "status": 404,
+          "resourceType": "Fetch",
+          "documentGeneration": 4
+        },
+        {
+          "at": 1792895641287,
+          "kind": "console",
+          "level": "error",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "message": "native-diag-console",
+          "documentGeneration": 5
+        },
+        {
+          "at": 1792895641287,
+          "url": "http://127.0.0.1:50855/",
+          "kind": "exception",
+          "line": 1,
+          "column": 221,
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+          "message": "Error: native-diag-exception",
+          "documentGeneration": 5
+        }
+      ],
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "persistent": false,
+      "contentTrust": "UNTRUSTED_PAGE_DATA",
+      "headersCaptured": false,
+      "documentGeneration": 6,
+      "urlQueriesCaptured": false,
+      "requestBodiesCaptured": false,
+      "sessionEntriesDropped": 0,
+      "responseBodiesCaptured": false,
+      "requestId": "a322a2a1-43a7-410c-a271-381bf2fbe3f7",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "independent-state",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "process.exec",
+    "args": {
+      "executable": "node",
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\output\\native-rollout-20261025",
+      "operationId": "native-qa-independent-state-win-20261025",
+      "timeoutMs": 30000,
+      "codeOmitted": true,
+      "codePurpose": "independent-state"
+    },
+    "requestId": "9d7771d0-8e3e-49d1-9c8d-72a184755fc8",
+    "result": {
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\output\\native-rollout-20261025",
+      "pid": 20476,
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stdout",
+          "text": "{\"status\":200,\"authorizationCount\":1,\"shadowValue\":\"installed-win\",\"independentVerified\":true}",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        }
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "offset": 0,
+      "signal": null,
+      "status": "exited",
+      "taskId": null,
+      "endedAt": "2026-10-25T02:35:15.623Z",
+      "activity": {
+        "state": "finished",
+        "confidence": "observed_exit",
+        "lastInputAt": null,
+        "lastOutputAt": 1792895715599,
+        "partialOutput": [],
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": 0,
+      "nextLine": 1,
+      "rendered": "[stdout] {\"status\":200,\"authorizationCount\":1,\"shadowValue\":\"installed-win\",\"independentVerified\":true}",
+      "timedOut": false,
+      "sessionId": "701ee56a-4180-4dad-9707-cfa5ae42d2c4",
+      "startedAt": "2026-10-25T02:35:15.264Z",
+      "truncated": false,
+      "durationMs": 371,
+      "executable": "node",
+      "nextOffset": 1,
+      "rootExited": true,
+      "interactive": false,
+      "moreAvailable": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 95,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 95
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "outputComplete": true,
+      "resourcePolicy": {
+        "nodeHeapLimitMb": 1024
+      },
+      "sourceTruncated": false,
+      "availableFromLine": 0,
+      "droppedBeforeOffset": false,
+      "resourceLimitExceeded": null,
+      "requestId": "9d7771d0-8e3e-49d1-9c8d-72a184755fc8",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "independent-state",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "process.exec",
+    "args": {
+      "executable": "node",
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout",
+      "operationId": "native-qa-independent-state-mac-20261025",
+      "timeoutMs": 30000,
+      "codeOmitted": true,
+      "codePurpose": "independent-state"
+    },
+    "requestId": "9a118741-294c-472e-8a1d-ca686dd6b63d",
+    "result": {
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout",
+      "pid": 44725,
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stdout",
+          "text": "{\"status\":200,\"authorizationCount\":1,\"shadowValue\":\"installed-mac\",\"independentVerified\":true}",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        }
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "offset": 0,
+      "signal": null,
+      "status": "exited",
+      "taskId": null,
+      "endedAt": "2026-10-25T02:35:17.158Z",
+      "activity": {
+        "state": "finished",
+        "confidence": "observed_exit",
+        "lastInputAt": null,
+        "lastOutputAt": 1792895717155,
+        "partialOutput": [],
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": 0,
+      "nextLine": 1,
+      "rendered": "[stdout] {\"status\":200,\"authorizationCount\":1,\"shadowValue\":\"installed-mac\",\"independentVerified\":true}",
+      "timedOut": false,
+      "sessionId": "7a8998d2-1075-4a09-846c-3ffbd328647a",
+      "startedAt": "2026-10-25T02:35:17.082Z",
+      "truncated": false,
+      "durationMs": 80,
+      "executable": "node",
+      "nextOffset": 1,
+      "rootExited": true,
+      "interactive": false,
+      "moreAvailable": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 95,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 95
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "legacy-mcp",
+      "outputComplete": true,
+      "resourcePolicy": {
+        "nodeHeapLimitMb": 1024
+      },
+      "sourceTruncated": false,
+      "availableFromLine": 0,
+      "droppedBeforeOffset": false,
+      "resourceLimitExceeded": null,
+      "requestId": "9a118741-294c-472e-8a1d-ca686dd6b63d",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "mac-source-read",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "filesystem.read",
+    "args": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/agent/acceptance/release-board/server.mjs"
+    },
+    "requestId": "d5186230-984f-4806-8bbc-6694938a1bf7",
+    "result": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/agent/acceptance/release-board/server.mjs",
+      "offset": 0,
+      "encoding": "utf8",
+      "lineCount": 95,
+      "truncated": false,
+      "nextOffset": null,
+      "sourceSize": 10613,
+      "totalLines": 95,
+      "partialLine": false,
+      "sourceSha256": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+      "decodingLossy": false,
+      "sourceEncoding": "utf8",
+      "characterOffset": 0,
+      "outputTransformed": false,
+      "returnedTextSha256": "a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8",
+      "nextCharacterOffset": null,
+      "returnedTextEncoding": "utf8",
+      "outputTransformations": [],
+      "lineEndingNormalization": "CRLF_TO_LF",
+      "requestId": "d5186230-984f-4806-8bbc-6694938a1bf7",
+      "requestState": "completed",
+      "returnedTextLength": 10613,
+      "textOmitted": true
+    }
+  },
+  {
+    "label": "mac-source-integrity",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "process.exec",
+    "args": {
+      "executable": "node",
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout",
+      "operationId": "native-qa-mac-source-integrity-20261025",
+      "timeoutMs": 30000,
+      "codeOmitted": true,
+      "codePurpose": "mac-source-integrity"
+    },
+    "requestId": "478058fd-3187-4e72-9630-e7e969c5fe71",
+    "result": {
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout",
+      "pid": 44738,
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stdout",
+          "text": "{\"rawSha256\":\"a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8\",\"actualReturnedTextSha256\":\"a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8\",\"declaredReturnedTextSha256\":\"a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8\",\"matches\":true,\"outputTransformed\":false}",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        }
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "offset": 0,
+      "signal": null,
+      "status": "exited",
+      "taskId": null,
+      "endedAt": "2026-10-25T02:35:19.907Z",
+      "activity": {
+        "state": "finished",
+        "confidence": "observed_exit",
+        "lastInputAt": null,
+        "lastOutputAt": 1792895719905,
+        "partialOutput": [],
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": 0,
+      "nextLine": 1,
+      "rendered": "[stdout] {\"rawSha256\":\"a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8\",\"actualReturnedTextSha256\":\"a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8\",\"declaredReturnedTextSha256\":\"a709fe18496b07a6adc2a51f58a68e7862a6195e42b2b274ac9f343e9b3cbbd8\",\"matches\":true,\"outputTransformed\":false}",
+      "timedOut": false,
+      "sessionId": "62522204-0be1-44dd-ad62-df790061c7da",
+      "startedAt": "2026-10-25T02:35:19.846Z",
+      "truncated": false,
+      "durationMs": 91,
+      "executable": "node",
+      "nextOffset": 1,
+      "rootExited": true,
+      "interactive": false,
+      "moreAvailable": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 312,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 312
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "legacy-mcp",
+      "outputComplete": true,
+      "resourcePolicy": {
+        "nodeHeapLimitMb": 1024
+      },
+      "sourceTruncated": false,
+      "availableFromLine": 0,
+      "outputTransformed": true,
+      "droppedBeforeOffset": false,
+      "outputTransformations": [
+        "SECRET_REDACTION"
+      ],
+      "resourceLimitExceeded": null,
+      "requestId": "478058fd-3187-4e72-9630-e7e969c5fe71",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-browser-close",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "browser.session.close",
+    "args": {
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "operationId": "native-qa-close-win-20261025"
+    },
+    "requestId": "d053c68d-1a81-46d6-8922-d8560add6d7b",
+    "result": {
+      "pid": 19512,
+      "url": "http://127.0.0.1:64549/",
+      "pages": [
+        {
+          "url": "http://127.0.0.1:64549/",
+          "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5"
+        }
+      ],
+      "runId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "state": "closed",
+      "pageId": "7359A7CC8AEDA5AD1B2D4768B9B69BE5",
+      "windowId": 2061143580,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "eb96ce94-8417-4f1c-9731-afa6e79b1642",
+      "controller": "transitioning",
+      "leaseEpoch": 3,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "windowBounds": {
+        "top": 10,
+        "left": 10,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "documentGeneration": 7,
+      "viewportGeneration": 3,
+      "requestId": "d053c68d-1a81-46d6-8922-d8560add6d7b",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-server-stop",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "process.terminate",
+    "args": {
+      "sessionId": "9b56ee1c-43d8-4209-a78a-ff6efda8ed1b"
+    },
+    "requestId": "0f504103-48de-4fa8-9bf7-08e0c7cca225",
+    "result": {
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\output\\native-rollout-20261025",
+      "pid": 18092,
+      "args": [
+        "fixture.mjs"
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "signal": null,
+      "status": "running",
+      "taskId": null,
+      "endedAt": null,
+      "accepted": true,
+      "activity": {
+        "state": "running",
+        "transport": "pipes_not_a_pty",
+        "confidence": "unknown",
+        "promptKind": null,
+        "quietForMs": 281673,
+        "lastInputAt": null,
+        "lastOutputAt": 1792895474075,
+        "partialOutput": [],
+        "automaticInput": false,
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": null,
+      "nextLine": 1,
+      "sessionId": "9b56ee1c-43d8-4209-a78a-ff6efda8ed1b",
+      "startedAt": "2026-10-25T02:31:13.798Z",
+      "executable": "node",
+      "rootExited": false,
+      "interactive": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 40,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 40
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "resourcePolicy": {
+        "nodeHeapLimitMb": 1024
+      },
+      "signalRequested": "SIGTERM",
+      "availableFromLine": 0,
+      "resourceLimitExceeded": null,
+      "requestId": "0f504103-48de-4fa8-9bf7-08e0c7cca225",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-server-stopped",
+    "device": "win",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "tool": "process.read",
+    "args": {
+      "sessionId": "9b56ee1c-43d8-4209-a78a-ff6efda8ed1b",
+      "offset": 0,
+      "limit": 30
+    },
+    "requestId": "4f033270-8eea-4bff-b4c6-11dba235690a",
+    "result": {
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\output\\native-rollout-20261025",
+      "pid": 18092,
+      "args": [
+        "fixture.mjs"
+      ],
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stdout",
+          "text": "{\"ready\":true,\"port\":64549,\"pid\":18600}",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        }
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "offset": 0,
+      "signal": "SIGTERM",
+      "status": "exited",
+      "taskId": null,
+      "endedAt": "2026-10-25T02:35:55.756Z",
+      "activity": {
+        "state": "finished",
+        "confidence": "observed_exit",
+        "lastInputAt": null,
+        "lastOutputAt": 1792895474075,
+        "partialOutput": [],
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": null,
+      "nextLine": 1,
+      "rendered": "[stdout] {\"ready\":true,\"port\":64549,\"pid\":18600}",
+      "sessionId": "9b56ee1c-43d8-4209-a78a-ff6efda8ed1b",
+      "startedAt": "2026-10-25T02:31:13.798Z",
+      "truncated": false,
+      "executable": "node",
+      "nextOffset": 1,
+      "rootExited": true,
+      "interactive": false,
+      "moreAvailable": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 40,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 40
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "outputComplete": true,
+      "resourcePolicy": {
+        "nodeHeapLimitMb": 1024
+      },
+      "sourceTruncated": false,
+      "availableFromLine": 0,
+      "droppedBeforeOffset": false,
+      "resourceLimitExceeded": null,
+      "requestId": "4f033270-8eea-4bff-b4c6-11dba235690a",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-browser-close",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "browser.session.close",
+    "args": {
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "operationId": "native-qa-close-mac-20261025"
+    },
+    "requestId": "13d46d0a-3a5d-449d-9241-871f74584e25",
+    "result": {
+      "pid": 44370,
+      "url": "http://127.0.0.1:50855/",
+      "pages": [
+        {
+          "url": "http://127.0.0.1:50855/",
+          "pageId": "B0E4389193C0F6F0351341F6AC83C53A"
+        }
+      ],
+      "runId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "state": "closed",
+      "pageId": "B0E4389193C0F6F0351341F6AC83C53A",
+      "windowId": 22055485,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "native-additions-qa-20261025-a",
+      "sessionId": "f189d88b-4213-45a5-b36a-d77242b4e4bd",
+      "controller": "transitioning",
+      "leaseEpoch": 3,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "windowBounds": {
+        "top": 35,
+        "left": 22,
+        "width": 1100,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "documentGeneration": 7,
+      "viewportGeneration": 3,
+      "requestId": "13d46d0a-3a5d-449d-9241-871f74584e25",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-server-stop",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "process.terminate",
+    "args": {
+      "sessionId": "d0fbaae6-8900-43f9-a74d-f4fe3d3b6fed"
+    },
+    "requestId": "fd613530-2cd0-49f2-850f-8c9e192e00ab",
+    "result": {
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout",
+      "pid": 44337,
+      "args": [
+        "fixture.mjs"
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "signal": null,
+      "status": "running",
+      "taskId": null,
+      "endedAt": null,
+      "accepted": true,
+      "activity": {
+        "state": "running",
+        "transport": "pipes_not_a_pty",
+        "confidence": "unknown",
+        "promptKind": null,
+        "quietForMs": 282639,
+        "lastInputAt": null,
+        "lastOutputAt": 1792895477206,
+        "partialOutput": [],
+        "automaticInput": false,
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": null,
+      "nextLine": 1,
+      "sessionId": "d0fbaae6-8900-43f9-a74d-f4fe3d3b6fed",
+      "startedAt": "2026-10-25T02:31:17.127Z",
+      "executable": "node",
+      "rootExited": false,
+      "interactive": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 40,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 40
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "legacy-mcp",
+      "resourcePolicy": {
+        "nodeHeapLimitMb": 1024
+      },
+      "signalRequested": "SIGTERM",
+      "availableFromLine": 0,
+      "resourceLimitExceeded": null,
+      "requestId": "fd613530-2cd0-49f2-850f-8c9e192e00ab",
+      "requestState": "completed"
+    }
+  },
+  {
+    "label": "fixture-server-stopped",
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "tool": "process.read",
+    "args": {
+      "sessionId": "d0fbaae6-8900-43f9-a74d-f4fe3d3b6fed",
+      "offset": 0,
+      "limit": 30
+    },
+    "requestId": "c8a22486-d4f4-46f9-9d22-a01dfb77a3df",
+    "result": {
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout",
+      "pid": 44337,
+      "args": [
+        "fixture.mjs"
+      ],
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stdout",
+          "text": "{\"ready\":true,\"port\":50855,\"pid\":44337}",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        }
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "offset": 0,
+      "signal": "SIGTERM",
+      "status": "exited",
+      "taskId": null,
+      "endedAt": "2026-10-25T02:35:59.852Z",
+      "activity": {
+        "state": "finished",
+        "confidence": "observed_exit",
+        "lastInputAt": null,
+        "lastOutputAt": 1792895477206,
+        "partialOutput": [],
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": null,
+      "nextLine": 1,
+      "rendered": "[stdout] {\"ready\":true,\"port\":50855,\"pid\":44337}",
+      "sessionId": "d0fbaae6-8900-43f9-a74d-f4fe3d3b6fed",
+      "startedAt": "2026-10-25T02:31:17.127Z",
+      "truncated": false,
+      "executable": "node",
+      "nextOffset": 1,
+      "rootExited": true,
+      "interactive": false,
+      "moreAvailable": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 40,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 40
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "legacy-mcp",
+      "outputComplete": true,
+      "resourcePolicy": {
+        "nodeHeapLimitMb": 1024
+      },
+      "sourceTruncated": false,
+      "availableFromLine": 0,
+      "droppedBeforeOffset": false,
+      "resourceLimitExceeded": null,
+      "requestId": "c8a22486-d4f4-46f9-9d22-a01dfb77a3df",
+      "requestState": "completed"
+    }
+  }
+]

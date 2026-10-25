@@ -1,0 +1,38 @@
+{
+  "firstCleanupRace": {
+    "requestId": "492dd564-7194-494d-951a-d782e4e778fe",
+    "sessionId": "357ecf06-6f55-4160-a4fc-860536b36ff0",
+    "exitCode": 1,
+    "startedAt": "2026-10-25T02:23:51.395Z",
+    "endedAt": "2026-10-25T02:23:57.990Z",
+    "stdout": "",
+    "stderr": "Bad request.\nCould not find service \"com.personalcommands.nativehandoff.qa.20261025\" in domain for user gui: 501\nfile:///Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout/qualify-launchd-handoff.mjs:42\n try{run(['print',target]);throw Error('QA_SERVICE_CLEANUP_UNCONFIRMED');}catch(e){if(!e.status)throw e;}\n                                 ^\n\nError: QA_SERVICE_CLEANUP_UNCONFIRMED\n    at file:///Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout/qualify-launchd-handoff.mjs:42:34\n\nNode.js v26.7.0"
+  },
+  "restartRace": {
+    "requestId": "62a9536a-e1c7-411f-a888-7d90ed0b44b3",
+    "sessionId": "46624cbe-7c5c-4513-9e48-b1c29fb6d8fa",
+    "exitCode": 1,
+    "startedAt": "2026-10-25T02:25:07.364Z",
+    "endedAt": "2026-10-25T02:25:10.570Z",
+    "stdout": "",
+    "stderr": "file:///Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout/qualify-launchd-handoff.mjs:33\n if(await fs.stat(path.join(work,'graceful-handler.json')).catch(()=>null))throw Error('QA_GRACEFUL_HANDLER_RAN');\n                                                                                 ^\n\nError: QA_GRACEFUL_HANDLER_RAN\n    at file:///Users/komlankouhikocrecyolympe/Documents/PC-Native-Additions-20261025/output/native-rollout/qualify-launchd-handoff.mjs:33:82\n\nNode.js v26.7.0"
+  },
+  "corrected": {
+    "requestId": "8085e949-cfee-4ddb-a924-e5004b311742",
+    "sessionId": "b6e990e7-bb97-464a-aa3b-2bc674d88652",
+    "exitCode": 0,
+    "startedAt": "2026-10-25T02:26:12.167Z",
+    "endedAt": "2026-10-25T02:26:14.643Z",
+    "stdout": "{\"at\":\"2026-10-25T02:26:14.390Z\",\"qualified\":true,\"sameSession\":true,\"sameBrowserProcess\":true,\"samePage\":true,\"humanOwnershipPreserved\":true,\"syntheticCookieAndLocalStoragePreserved\":true,\"gracefulShutdownSkippedOnlyDuringHandoff\":true,\"cleanupVerified\":true}",
+    "stderr": ""
+  },
+  "repeated": {
+    "requestId": "0152645b-4443-461a-bec1-0fc1aa1135ee",
+    "sessionId": "37b67f9a-f756-4625-a6d5-c2b885433c6a",
+    "exitCode": 0,
+    "startedAt": "2026-10-25T02:27:38.473Z",
+    "endedAt": "2026-10-25T02:27:42.603Z",
+    "stdout": "{\"at\":\"2026-10-25T02:27:42.240Z\",\"qualified\":true,\"sameSession\":true,\"sameBrowserProcess\":true,\"samePage\":true,\"humanOwnershipPreserved\":true,\"syntheticCookieAndLocalStoragePreserved\":true,\"gracefulShutdownSkippedOnlyDuringHandoff\":true,\"cleanupVerified\":true}",
+    "stderr": ""
+  }
+}

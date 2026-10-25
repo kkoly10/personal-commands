@@ -1,0 +1,81 @@
+[
+  {
+    "device": "windows",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "ok": true,
+    "mode": "full",
+    "workerPid": 3628,
+    "release": null,
+    "runtimeProvenance": {
+      "state": "verified",
+      "createdAt": "2026-10-25T02:12:46.504Z",
+      "composition": "source-overlay-with-preserved-native",
+      "sourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
+      "integrityBasis": "local_install_record",
+      "nativeVerified": true,
+      "sourceVerified": true,
+      "nativeFileCount": 23,
+      "sourceFileCount": 259,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "catalogCount": 127,
+    "catalogSha256": "774bcb75012782722e76e62709af5c0c231ff7300de97031142468da90980f93",
+    "additions": [
+      "browser.session.diagnostics",
+      "browser.session.select_page"
+    ],
+    "emergencyStop": false,
+    "safetyHold": false
+  },
+  {
+    "device": "mac",
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "ok": true,
+    "mode": "full",
+    "workerPid": 44136,
+    "release": {
+      "createdAt": "2026-10-25T02:17:08.148Z",
+      "treeDigest": "ef4f577c97856541c4a7847249013fcfe5a91e2f330fe3eaf64aeddbafcf6b83",
+      "sourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170"
+    },
+    "runtimeProvenance": {
+      "state": "unrecorded",
+      "nativeVerified": false,
+      "sourceVerified": false,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "catalogCount": 148,
+    "catalogSha256": "2ab926cf69825b1fe945a30c7840193986e3d362b5c55550ddbbd539337aa37e",
+    "additions": [
+      "browser.session.diagnostics",
+      "browser.session.select_page"
+    ],
+    "emergencyStop": false,
+    "safetyHold": false
+  },
+  {
+    "device": "cloud",
+    "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+    "ok": true,
+    "mode": "full",
+    "workerPid": 84113,
+    "release": null,
+    "runtimeProvenance": {
+      "state": "unrecorded",
+      "nativeVerified": false,
+      "sourceVerified": false,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "catalogCount": 13,
+    "catalogSha256": "d3554173e65571b35f6eb29acef55086a431114c3d52dd10728957934488e43d",
+    "additions": [
+      "browser.session.diagnostics",
+      "browser.session.select_page"
+    ],
+    "emergencyStop": false,
+    "safetyHold": false
+  }
+]

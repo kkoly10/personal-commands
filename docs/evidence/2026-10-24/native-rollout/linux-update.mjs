@@ -1,0 +1,34 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {execFileSync} from 'node:child_process';import {createHash} from 'node:crypto';import {setTimeout as delay} from 'node:timers/promises';import {pathToFileURL} from 'node:url';
+const unit='pc-browser-worker.service',root='/opt/personal-commands-browser-9a1c158',oldRoot='/opt/personal-commands-browser-5167ad4',commit='9a1c158205a8e0a6c8f2fff139905b9ba73ff170',records='/root/pc-native-rollout-20261025',journal=records+'/cloud-update.json';
+const sourceOverride='/etc/systemd/system/'+unit+'.d/zz-native-additions-20261025.conf',handoffOverride='/run/systemd/system/'+unit+'.d/zzzz-native-handoff-20261025.conf';
+const run=a=>execFileSync('/usr/bin/systemctl',a,{encoding:'utf8',stdio:'pipe',timeout:20000,maxBuffer:65536});
+const show=()=>Object.fromEntries(run(['show',unit,'-p','MainPID','-p','ActiveState','-p','WorkingDirectory','-p','KillMode','-p','RestartKillSignal']).trim().split('\n').map(l=>{const i=l.indexOf('=');return[l.slice(0,i),l.slice(i+1)];}));
+const sha=b=>createHash('sha256').update(b).digest('hex'),statusFile='/var/lib/personal-commands-browser/device/connection-status.json';
+const configFiles=['/var/lib/personal-commands-browser/device/connection.json','/var/lib/personal-commands-browser/runtime/browser-relay.json'];
+const configHashes=async()=>Object.fromEntries(await Promise.all(configFiles.map(async f=>[f,await fs.readFile(f).then(sha,e=>{if(e.code==='ENOENT')return null;throw e;})])));
+const existing=await fs.readFile(journal,'utf8').then(JSON.parse,e=>{if(e.code==='ENOENT')return null;throw e;});if(existing){if(existing.phase==='verified'&&show().WorkingDirectory===root+'/agent'){console.log(JSON.stringify(existing));process.exit(0);}throw Error('ROLLOUT_RECEIPT_RECONCILIATION_REQUIRED');}
+const before=show();if(before.ActiveState!=='active'||Number(before.MainPID)!==42155||before.WorkingDirectory!==oldRoot+'/agent'||before.KillMode!=='control-group')throw Error('CURRENT_SERVICE_CHANGED');
+const {inventory}=await import(pathToFileURL(root+'/agent/src/installation/release-kit.mjs')),metadata=JSON.parse(await fs.readFile(root+'/BROWSER-WORKER.json','utf8')),actual=(await inventory(root)).filter(f=>f.path!=='BROWSER-WORKER.json');if(metadata.sourceCommit!==commit||JSON.stringify(actual)!==JSON.stringify(metadata.files)||sha(JSON.stringify(actual))!==metadata.treeDigest)throw Error('CANDIDATE_CONTENT_CHANGED');
+let stable=0;for(let i=0;i<50&&stable<3;i++){const status=JSON.parse(await fs.readFile(statusFile,'utf8'));stable=status.processId===Number(before.MainPID)&&status.activeCommands===0&&status.status==='connected'?stable+1:0;if(stable<3)await delay(100);}if(stable!==3)throw Error('CURRENT_COMMANDS_BUSY');
+const browserRoot='/var/lib/personal-commands-browser/runtime/managed-browser',sessionId='37339a48-4563-4d7f-92e0-460d6d18acb7',row=JSON.parse(await fs.readFile(browserRoot+'/receipts/'+sessionId+'.json','utf8')),directory=browserRoot+'/'+sha(row.owner+'\0'+row.profileId),processRecord=JSON.parse(await fs.readFile(directory+'/process.json','utf8'));
+const browserValid=async()=>{try{return(await fs.readFile('/proc/'+processRecord.pid+'/cmdline','utf8')).split('\0').includes('--user-data-dir='+directory+'/profile');}catch(e){if(e.code==='ENOENT')return false;throw e;}};
+if(row.state!=='ready'||row.controller!=='human'||processRecord.pid!==55421||!await browserValid())throw Error('OWNER_BROWSER_CHANGED');
+const configsBefore=await configHashes();let sourceWritten=false,handoffWritten=false,serviceReady=false,phase='applying',failure;
+const save=async value=>{const tmp=journal+'.tmp';await fs.writeFile(tmp,JSON.stringify(value,null,2)+'\n',{mode:0o600});await fs.rename(tmp,journal);};
+const waitReady=async working=>{let consecutive=0,last;for(let i=0;i<450;i++){try{last=show();const status=JSON.parse(await fs.readFile(statusFile,'utf8'));if(last.ActiveState==='active'&&last.WorkingDirectory===working&&status.processId===Number(last.MainPID)&&status.processId!==Number(before.MainPID)&&status.status==='connected'){if(++consecutive===3)return last;}else consecutive=0;}catch{consecutive=0;}await delay(100);}throw Error('CLOUD_RECONNECT_UNCONFIRMED');};
+await save({schemaVersion:1,at:new Date().toISOString(),phase,sourceCommit:commit,previousWorkerPid:Number(before.MainPID),browserPid:processRecord.pid});
+try{
+ await fs.mkdir(path.dirname(sourceOverride),{recursive:true,mode:0o755});await fs.mkdir(path.dirname(handoffOverride),{recursive:true,mode:0o755});
+ await fs.writeFile(sourceOverride,'[Service]\nWorkingDirectory='+root+'/agent\n',{flag:'wx',mode:0o644});sourceWritten=true;
+ await fs.writeFile(handoffOverride,'[Service]\nKillMode=process\nRestartKillSignal=SIGKILL\n',{flag:'wx',mode:0o644});handoffWritten=true;run(['daemon-reload']);
+ const prepared=show();if(prepared.WorkingDirectory!==root+'/agent'||prepared.KillMode!=='process'||!['9','SIGKILL'].includes(prepared.RestartKillSignal))throw Error('HANDOFF_PROPERTIES_NOT_APPLIED');
+ run(['restart',unit]);await waitReady(root+'/agent');serviceReady=true;
+ if(!await browserValid())throw Error('OWNER_BROWSER_PROCESS_CHANGED');if(JSON.stringify(await configHashes())!==JSON.stringify(configsBefore))throw Error('PRIVATE_CONFIGURATION_CHANGED');phase='verified';
+}catch(error){
+ failure=error.code??error.message??'CLOUD_UPDATE_FAILED';
+ if(sourceWritten){await fs.unlink(sourceOverride);sourceWritten=false;run(['daemon-reload']);run(['restart',unit]);await waitReady(oldRoot+'/agent');serviceReady=true;}
+ phase='rolled_back';
+}finally{
+ if(handoffWritten&&serviceReady){await fs.unlink(handoffOverride);handoffWritten=false;run(['daemon-reload']);}
+}
+const after=show(),result={schemaVersion:1,at:new Date().toISOString(),phase,sourceCommit:phase==='verified'?commit:'5167ad4b0d7b86c489200142226d17abbbe8911c',sourceRoot:after.WorkingDirectory,packageTreeDigest:phase==='verified'?metadata.treeDigest:null,previousWorkerPid:Number(before.MainPID),workerPid:Number(after.MainPID),browserSessionId:sessionId,browserPid:processRecord.pid,browserProcessPreserved:await browserValid(),humanControlPreservedInJournal:row.controller==='human',configurationPreserved:JSON.stringify(await configHashes())===JSON.stringify(configsBefore),temporaryHandoffRemoved:!handoffWritten,normalKillModeRestored:after.KillMode===before.KillMode,normalRestartSignalRestored:after.RestartKillSignal===before.RestartKillSignal,requiresExplicitSessionRecovery:true,websiteActionsReplayed:false,paidResourcesChanged:false,...(failure?{failure}:{} )};await save(result);console.log(JSON.stringify(result));if(phase!=='verified')process.exitCode=1;

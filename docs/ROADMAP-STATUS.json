@@ -5596,7 +5596,7 @@
   },
   "developerBrowserWorkflows20261024": {
     "scope": "SCOPE-044",
-    "status": "SOURCE_QUALIFIED_UI_PRODUCTION_VERIFIED_NATIVE_ROLLOUT_OPEN",
+    "status": "CONNECTED_WINDOWS_MAC_CLOUD_INSTALLED_SCOPED_ACCEPTANCE_VERIFIED_PRODUCT_GATES_OPEN",
     "report": "docs/DEVELOPER-BROWSER-WORKFLOWS-2026-10-24.md",
     "base": "6f4ced8b9d4150cacb8ec8e4d08310f3f1bca1e1",
     "branch": "fix/developer-browser-workflows-20261024",
@@ -5606,12 +5606,24 @@
     "realProviderAuthenticationQualified": false,
     "frozenCandidate": "53abdaf375cb9c7beaf6d74a73931bc64f782bd2",
     "evidence": "docs/evidence/2026-10-24/developer-workflows/acceptance.json",
-    "nativeAgentsInstalled": false,
+    "nativeAgentsInstalled": true,
     "sourceOutputFidelityQualified": true,
     "originalFullstackFixtureSourcePreserved": true,
     "localWindowsMacLinuxTestsPassed": true,
     "realInternetRelayEmulatedPhonePassed": true,
     "productionUiVerified": true,
-    "publication": "docs/evidence/2026-10-24/developer-workflows/publication.json"
+    "publication": "docs/evidence/2026-10-24/developer-workflows/publication.json",
+    "cloudWorkerInstalled": true,
+    "installedSourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
+    "nativeRolloutReport": "docs/NATIVE-ADDITIONS-ROLLOUT-2026-10-24.md",
+    "nativeRolloutEvidence": "docs/evidence/2026-10-24/native-rollout/acceptance.json",
+    "nativeRolloutVerifiedAt": "2026-10-25T02:56:21.000Z",
+    "installedDeviceCatalogCounts": {
+      "windows": 127,
+      "mac": 148,
+      "cloud": 13
+    },
+    "existingHumanBrowserSessionsPreserved": 3,
+    "automaticUpgradeHandoffQualified": false
   }
 }

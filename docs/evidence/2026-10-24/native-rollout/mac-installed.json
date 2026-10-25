@@ -1,0 +1,54 @@
+{
+  "at": "2026-10-25T02:37:53.359Z",
+  "verified": {
+    "sourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
+    "treeDigest": "ef4f577c97856541c4a7847249013fcfe5a91e2f330fe3eaf64aeddbafcf6b83",
+    "createdAt": "2026-10-25T02:17:08.148Z",
+    "fileCount": 1906
+  },
+  "rolloutPhase": "verified",
+  "configurationPreserved": true,
+  "nativeArtifactsIdentical": true,
+  "nativeFileCount": 13,
+  "nativeDigest": "698d6705c713274cce71fc1e6f00a2067920678810437a93bbcef064d5f68ccd",
+  "handoff": {
+    "schemaVersion": 1,
+    "at": "2026-10-25T02:28:01.950Z",
+    "sourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
+    "previousSource": "5167ad4b0d7b86c489200142226d17abbbe8911c",
+    "previousWorkerPid": 55583,
+    "sequence": "suspend-unload-kill",
+    "agentCommandsQuiescent": true,
+    "browsers": [
+      {
+        "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+        "profileId": "cost-chat-20261024",
+        "state": "ready",
+        "controller": "human",
+        "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+        "pid": 29483
+      },
+      {
+        "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+        "profileId": "workspace",
+        "state": "ready",
+        "controller": "human",
+        "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+        "pid": 87320
+      }
+    ],
+    "browserProcessesPreserved": true,
+    "websiteActionsReplayed": false,
+    "permissionsChanged": false
+  },
+  "qaServicesCleaned": true,
+  "execution": {
+    "requestId": "6527a9fe-0021-4c54-bac2-e8406d0f1dc1",
+    "sessionId": "21df7803-a09b-42cd-89be-ef316c893347",
+    "exitCode": 0,
+    "startedAt": "2026-10-25T02:37:52.979Z",
+    "endedAt": "2026-10-25T02:37:53.388Z",
+    "stdout": "{\"at\":\"2026-10-25T02:37:53.359Z\",\"verified\":{\"sourceCommit\":\"9a1c158205a8e0a6c8f2fff139905b9ba73ff170\",\"treeDigest\":\"ef4f577c97856541c4a7847249013fcfe5a91e2f330fe3eaf64aeddbafcf6b83\",\"createdAt\":\"2026-10-25T02:17:08.148Z\",\"fileCount\":1906},\"rolloutPhase\":\"verified\",\"configurationPreserved\":true,\"nativeArtifactsIdentical\":true,\"nativeFileCount\":13,\"nativeDigest\":\"698d6705c713274cce71fc1e6f00a2067920678810437a93bbcef064d5f68ccd\",\"handoff\":{\"schemaVersion\":1,\"at\":\"2026-10-25T02:28:01.950Z\",\"sourceCommit\":\"9a1c158205a8e0a6c8f2fff139905b9ba73ff170\",\"previousSource\":\"5167ad4b0d7b86c489200142226d17abbbe8911c\",\"previousWorkerPid\":55583,\"sequence\":\"suspend-unload-kill\",\"agentCommandsQuiescent\":true,\"browsers\":[{\"sessionId\":\"3bbb92eb-25bb-4141-a9c2-10660cc696b2\",\"profileId\":\"cost-chat-20261024\",\"state\":\"ready\",\"controller\":\"human\",\"pageId\":\"A8CADE9ABB1308BEEFC26B785D315068\",\"pid\":29483},{\"sessionId\":\"875f0f7a-3f2c-4117-ba5e-a3216d539866\",\"profileId\":\"workspace\",\"state\":\"ready\",\"controller\":\"human\",\"pageId\":\"A3000DC01B6C5022BAC307C27B5AE297\",\"pid\":87320}],\"browserProcessesPreserved\":true,\"websiteActionsReplayed\":false,\"permissionsChanged\":false},\"qaServicesCleaned\":true}",
+    "stderr": ""
+  }
+}
