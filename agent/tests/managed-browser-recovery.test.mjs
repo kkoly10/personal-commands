@@ -81,5 +81,11 @@ test('a substituted browser record cannot close or adopt an unrelated owned test
     assert((await b.connection.send('Browser.getVersion')).product);
     await fs.writeFile(path.join(aDir,'process.json'),record);adopted=await launchChromium({directory:aDir,headless:true,resume:true});
     assert.equal(adopted.pid,a.pid);assert.equal(adopted.reconnected,true);
-  }finally{await adopted?.close();await b?.close();await fs.rm(root,{recursive:true,force:true});}
+  }finally{
+    // A failure closing one fixture must not strand the other fixture or keep
+    // the test worker alive. Preserve every cleanup failure in the report.
+    const cleanup=await Promise.allSettled([adopted?.close(),b?.close()]);
+    await fs.rm(root,{recursive:true,force:true});
+    const failures=cleanup.filter(r=>r.status==='rejected');if(failures.length)throw new AggregateError(failures.map(r=>r.reason),'Fixture cleanup incomplete');
+  }
 });

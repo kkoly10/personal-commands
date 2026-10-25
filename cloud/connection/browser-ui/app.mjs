@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),canvas=$('screen'),ctx=canvas.getContext
 let bridge,ws,binding,session,frame,lastFrameAt=0,requestId=0,sequence=0,composing=false,inputTail=Promise.resolve(),frameGeneration=0,rendering=0,paintId=0,latestFrame,connectionGeneration=0,stopped=false,renewing=false,connectionTimer,connectionError,connectedHint,useImageDecoder=false,sending=false,handingBack=false,expanded=false,zoom=1,selectedExecutor='',interacted=false,hostRestored=false;
 let webAccountScope=null,webAccountInvalidated=false;
 let pendingInputCount=0,typingOpen=false,presentationContext={},messageTimer,reconnectTimer,refreshTimer,automaticViewer=false,autoReconnectPaused=false;
-let navigating=false,addressDirty=false,addressPointer;
+let navigating=false,addressDirty=false,addressPointer,addressSelectionTimer;
 const viewRetryBudgets=new Map();
 const requests=new Map(),sessions=new Map(),pendingOpens=new Map(),pendingRecoveries=new Map(),openingExecutors=new Set(),recoveringExecutors=new Set(),profileDrafts=new Map(),addressDrafts=new Map();
 const profileLoads=new Map(),availableProfiles=new Map(),profileChoices=new Map();
@@ -220,13 +220,19 @@ async function navigateFromAddress(){try{const url=browserAddress($('url').value
 for(const direction of ['back','forward'])$(''+direction).onclick=()=>{if($(''+direction).disabled)return;const entryId=session?.navigation?.[direction+'EntryId'];if(Number.isInteger(entryId))return browserNavigation({kind:'history',direction,entryId});};
 $('reload').onclick=()=>{if(!$('reload').disabled)return browserNavigation({kind:'reload'});};
 $('go').onclick=navigateFromAddress;
-$('url').onpointerdown=e=>{addressPointer={first:document.activeElement!==$('url'),x:e.clientX,y:e.clientY};};
-$('url').onpointermove=e=>{if(addressPointer&&Math.hypot(e.clientX-addressPointer.x,e.clientY-addressPointer.y)>8)addressPointer.first=false;};
-$('url').onpointercancel=()=>{addressPointer=undefined;};
-$('url').onfocus=()=>{$('url').select();};
-$('url').onclick=()=>{if(addressPointer?.first)$('url').select();addressPointer=undefined;};
-$('url').oninput=()=>{addressDirty=true;addressPointer=undefined;};
-$('url').onblur=()=>{addressPointer=undefined;syncAddress();};
+function selectAddress(){
+ const field=$('url'),value=field.value;field.select();clearTimeout(addressSelectionTimer);
+ // WKWebView may place its caret after focus/click handlers. Run once after
+ // that native default; later gestures, edits and blur cancel this selection.
+ addressSelectionTimer=setTimeout(()=>{if(document.activeElement===field&&field.value===value)field.setSelectionRange(0,value.length);},0);
+}
+$('url').onpointerdown=e=>{clearTimeout(addressSelectionTimer);addressPointer={first:document.activeElement!==$('url'),x:e.clientX,y:e.clientY};};
+$('url').onpointermove=e=>{if(addressPointer&&Math.hypot(e.clientX-addressPointer.x,e.clientY-addressPointer.y)>8){addressPointer.first=false;clearTimeout(addressSelectionTimer);}};
+$('url').onpointercancel=()=>{addressPointer=undefined;clearTimeout(addressSelectionTimer);};
+$('url').onfocus=selectAddress;
+$('url').onclick=()=>{if(addressPointer?.first)selectAddress();addressPointer=undefined;};
+$('url').oninput=()=>{addressDirty=true;addressPointer=undefined;clearTimeout(addressSelectionTimer);};
+$('url').onblur=()=>{addressPointer=undefined;clearTimeout(addressSelectionTimer);syncAddress();};
 $('url').onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();void navigateFromAddress();}else if(e.key==='Escape'){e.preventDefault();addressDirty=false;$('url').blur();syncAddress();}};
 $('enter').onclick=()=>sendKey('Enter');
 window.addEventListener('pagehide',()=>{stopped=true;closeView();});
