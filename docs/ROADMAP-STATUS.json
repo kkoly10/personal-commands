@@ -5685,6 +5685,16 @@
     },
     "knownWindowsBaselineFailure": true
   },
+  "windowsMaintenanceHeartbeat20261025": {
+    "scopeId": "SCOPE-051",
+    "status": "SOURCE_CORRECTED_WINDOWS_NATIVE_REGRESSION_PASSED_PRIVILEGED_REPAIR_PENDING",
+    "report": "docs/WINDOWS-MAINTENANCE-HEARTBEAT-2026-10-25.md",
+    "evidence": "docs/evidence/2026-10-25/maintenance-heartbeat/acceptance.json",
+    "administratorEnrollmentVerified": true,
+    "fixedWorkerReady": false,
+    "globalUacChanged": false,
+    "routineTaskPrompt": false
+  },
   "windowsExecutionRepair20261025": {
     "scope": "SCOPE-046",
     "report": "docs/WINDOWS-EXECUTION-RELEASE-REVIEW-2026-10-25.md",

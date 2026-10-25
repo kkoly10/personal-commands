@@ -32,3 +32,8 @@ docs/evidence/2026-10-24/native-rollout/*.log text eol=lf
 docs/evidence/2026-10-24/native-rollout/*.gz binary
 docs/evidence/2026-10-24/browser-toolbar/*.log text eol=lf
 docs/evidence/2026-10-24/browser-toolbar/*.png binary
+
+# Hash-bound heartbeat repair payloads must retain their frozen Git bytes.
+agent/src/platform/windows-maintenance-readiness.ps1 text eol=lf
+agent/scripts/repair-windows-maintenance-heartbeat.ps1 text eol=lf
+agent/tests/fixtures/windows-maintenance-heartbeat.ps1 text eol=lf
