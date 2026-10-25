@@ -1,0 +1,14 @@
+{
+  "startedAt": "2026-10-25T13:48:01.707Z",
+  "sourceCommit": "2ef5d4386df4029738836ceb6f4cb2eb4ae024a6",
+  "exeSha256": "30599cfa800508b9aad926a0a6f42b656045f0f3e71db2fff972706a34694b3d",
+  "target": "C:/Users/Komlan/PersonalCommands/qa/win10-compiled-2ef5d43/staged",
+  "platform": {
+    "platform": "win32",
+    "version": "10.0.18363",
+    "node": "v24.15.0"
+  },
+  "ok": false,
+  "error": "Error: ENOENT: no such file or directory, open 'C:\\Users\\Komlan\\PersonalCommands\\qa\\win10-compiled-2ef5d43\\staged\\agent\\RELEASE.json'",
+  "endedAt": "2026-10-25T13:48:25.925Z"
+}
