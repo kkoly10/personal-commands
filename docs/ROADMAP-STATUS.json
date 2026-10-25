@@ -5657,5 +5657,30 @@
     "historicalCode1Cause": "UNPROVEN",
     "newHandoffStopAdversarial": "FAILED_UNDER_REPAIR",
     "controls": "PRESERVED"
+  },
+  "windowsRecoveryMissingPayload20261025": {
+    "report": "docs/WINDOWS-RECOVERY-MISSING-PAYLOAD-2026-10-25.md",
+    "status": "COMPILED_DISPOSABLE_WINDOWS_ACCEPTANCE_PASSED_OWNER_RECOVERY_PENDING",
+    "rootCause": "Recovery v1 unconditionally Get-Item on absent previous install path, and had no bundled runtime to restore it",
+    "artifact": "PersonalCommands-Recover-20261025-v2-x64.exe",
+    "sha256": "5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf",
+    "bytes": 24879663,
+    "compiledTests": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "layouts": [
+      "existing",
+      "missing",
+      "partial"
+    ],
+    "independentlyVerifiedFilesPerLayout": 1589,
+    "pairingAndOwnerControlBytes": "PRESERVED",
+    "ownedFixtureRootsAndTasks": "INDEPENDENTLY_ABSENT_AFTER_TESTS",
+    "actualWindows10Recovery": "PENDING_LOCAL_LAUNCH_AND_AUTHENTICATED_READBACK",
+    "missingDirectoryHistoricalOrigin": "UNKNOWN_WHILE_OFFLINE",
+    "runtimeHandoffRepair": "SEPARATE_DEVELOPMENT_BRANCH_NOT_PART_OF_THIS_RECOVERY_RELEASE"
   }
 }
