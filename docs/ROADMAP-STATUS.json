@@ -5837,7 +5837,10 @@
     "target": "home desktop windows 10",
     "configuredPowerShellUserAllowlist": true,
     "installedLaunchAcceptance": true,
-    "administratorExecutorEnrolled": false,
+    "administratorExecutorEnrolled": true,
+    "administratorExecutorReady": false,
+    "maintenanceStatus": "HEARTBEAT_SOURCE_FIXED_IN_DRAFT_PR30_AWAITING_WINDOWS_REPAIR_APPROVAL",
+    "maintenanceFixPullRequest": "https://github.com/kkoly10/personal-commands/pull/34",
     "globalUacChanged": false,
     "installedSourceCommit": "30a7699c72ae131287a018f59defb38734282174",
     "evidence": "docs/evidence/2026-10-25/powershell/acceptance.json"
