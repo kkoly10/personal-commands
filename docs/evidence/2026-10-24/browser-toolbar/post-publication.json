@@ -1,0 +1,44 @@
+{
+  "at": "2026-10-25T04:09:34.323Z",
+  "states": [
+    {
+      "name": "windows",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "ok": true,
+      "mode": "full",
+      "pid": 19092,
+      "sourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+      "killSwitchActive": false
+    },
+    {
+      "name": "mac",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+      "state": "ready",
+      "pid": 87320,
+      "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+      "controller": "human",
+      "navigation": true
+    },
+    {
+      "name": "mac-cost",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "state": "ready",
+      "pid": 29483,
+      "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+      "controller": "human",
+      "navigation": true
+    },
+    {
+      "name": "cloud",
+      "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "sessionId": "37339a48-4563-4d7f-92e0-460d6d18acb7",
+      "state": "ready",
+      "pid": 55421,
+      "pageId": "F9C43B438DD0541212CB2E0D118D499A",
+      "controller": "human",
+      "navigation": true
+    }
+  ]
+}

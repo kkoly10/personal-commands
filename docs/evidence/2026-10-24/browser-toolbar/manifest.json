@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+  "files": [
+    {
+      "path": "acceptance.json",
+      "size": 2925,
+      "sha256": "58f62003e357e683803d415a3e21af2e4c3c08f872f0c437feaf943d5cd1a837"
+    },
+    {
+      "path": "cloud-installed.json",
+      "size": 691,
+      "sha256": "c32f524254574c7097defdd75fd8f16f4ac27d77f84cb375f471242307e7e20d"
+    },
+    {
+      "path": "cloud-staged.json",
+      "size": 379,
+      "sha256": "48bcfe3d2eda04d111e56ad95a5b94e44d555bedddd93063da6581a1e960ec28"
+    },
+    {
+      "path": "history-acknowledgement-red.json",
+      "size": 1865,
+      "sha256": "5f0c758affb563a759b3308f317add2c8ae4109f17d44c16c491cc1aa79ba3cf"
+    },
+    {
+      "path": "installed-acceptance.json",
+      "size": 7530,
+      "sha256": "32702445d6ed69bab8b7a120ebb398f1245471b83c3306126eae5ae8f5f75da6"
+    },
+    {
+      "path": "linux-native.log",
+      "size": 2110,
+      "sha256": "45a65270e2e17336116aa75922e9df897d5e5ef309fc39d4409202379cf6031e"
+    },
+    {
+      "path": "mac-cloud.log",
+      "size": 33791,
+      "sha256": "7ae6e717f9e16dc4fd98602231e465ef364314d3c4fb1092e441bf54395278c2"
+    },
+    {
+      "path": "mac-installed.json",
+      "size": 1075,
+      "sha256": "8adde69d188d526f0d154298de41ec1e1c003c16335f2e48000d519402d0ab91"
+    },
+    {
+      "path": "mac-native.log",
+      "size": 2130,
+      "sha256": "95603eee11b5cfbffab7d7cb8d7ed06d6f7f1902b5460b60a3b37500ad2b4343"
+    },
+    {
+      "path": "phone-desktop.json",
+      "size": 1209,
+      "sha256": "6a3f78aaff7bed1e555753a6cd4fad1b05d3534bdb4a371a70d58f4902d2d641"
+    },
+    {
+      "path": "post-publication.json",
+      "size": 1221,
+      "sha256": "e76058bffa9d2d9d1a59c6146c59a6e80662c021a6a61a64b0fb1f82bb704416"
+    },
+    {
+      "path": "publication.json",
+      "size": 1081,
+      "sha256": "168ecff9421bfd4b26e6ba254bff78d93d94f57ea1feab908f4b4711749a1fed"
+    },
+    {
+      "path": "qa-cleanup.json",
+      "size": 632,
+      "sha256": "75cffcbe7171ef2e7f59520c0a2aa1763da793a1c8004a116157d7f717ecd61d"
+    },
+    {
+      "path": "source-integrity.json",
+      "size": 1524,
+      "sha256": "c0c6f195e0d41863979a5f196582e61b8cb60965542d1294602adac862a9ad0d"
+    },
+    {
+      "path": "staged-publication.json",
+      "size": 937,
+      "sha256": "939f2960a3af15f438a326ba84df42c0a058efd9a1a972d9c03dd09c65cffd9c"
+    },
+    {
+      "path": "webkit-expanded.png",
+      "size": 150465,
+      "sha256": "03b4b5329012d4632d6e70fa6fd6b5240e858ec280e1e84cdc20db7aa2286b12"
+    },
+    {
+      "path": "webkit-keyboard-height.png",
+      "size": 116649,
+      "sha256": "7d99316e536d323ab029663194f96c3590afbde3e2c7f5c65caea282f6b08c1d"
+    },
+    {
+      "path": "webkit-landscape.png",
+      "size": 133772,
+      "sha256": "982f429e7d02e23a2132243dc3d8255490ef87d8cab53c1a0f41af9907638065"
+    },
+    {
+      "path": "windows-cloud.log",
+      "size": 30689,
+      "sha256": "fdf1894ebf4f2fecb435c08c8a139bd17a2629db0cd72d19e504c2633a5ff873"
+    },
+    {
+      "path": "windows-native-initial-recheck.log",
+      "size": 215,
+      "sha256": "22a9ba0e89bd31e850b6a6606e75f64b8f55fe7c539f4c7f94a8e5df91c250c1"
+    },
+    {
+      "path": "windows-native-initial-red.log",
+      "size": 2991,
+      "sha256": "3c1a4081e4990ad68f61210e51ddccfebe9efb5d56504d0d700c4d397872a350"
+    },
+    {
+      "path": "windows-native.log",
+      "size": 2092,
+      "sha256": "867a3edb6f0f219d647c36f287e8fe2b224dbe3d2483c97aa57adcfc9ee8ff64"
+    },
+    {
+      "path": "windows-reconciled-affected.log",
+      "size": 2326,
+      "sha256": "5866e51aadeeb57117bbb06976e815f92d75310d5e86fd6d393a7001617f1613"
+    },
+    {
+      "path": "windows-update.json",
+      "size": 349,
+      "sha256": "31428ca02b59019fe72e9f8f04936d72d7c0d2ddd2e38a7e4d4a58a2e87f34a0"
+    },
+    {
+      "path": "windows-webkit-unavailable.json",
+      "size": 1057,
+      "sha256": "8e84e63b56765992df154e593ce216b27549c12542f36439b9bd3878509584e9"
+    }
+  ]
+}

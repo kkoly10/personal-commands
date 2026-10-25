@@ -1,0 +1,241 @@
+{
+  "frozenCandidate": "dac7ae2db8c20bc46f86b433b4c28978fda15ed7",
+  "reconciledCandidate": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+  "at": "2026-10-25T04:04:38.342Z",
+  "fixtures": [
+    {
+      "kind": "windows",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "exe": "C:\\Program Files\\nodejs\\node.exe",
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance",
+      "processSessionId": "19e56f76-7bff-4c9d-993c-0ad470add950",
+      "processPid": 364,
+      "port": 64386,
+      "sessionId": "019bb48a-9cbd-48f1-9a0a-17277b083fef",
+      "pid": 4792,
+      "pageId": "6948850EFAF6CF085436C884DCA3F6A4",
+      "checks": [
+        {
+          "backVerified": true,
+          "replayPreventedSecondTraversal": true
+        },
+        {
+          "forwardVerified": true
+        },
+        {
+          "reloadVerified": true,
+          "nativeReplay": true,
+          "independentBefore": {
+            "first": 1,
+            "second": 1
+          },
+          "independentAfter": {
+            "first": 1,
+            "second": 2
+          },
+          "samePid": true,
+          "samePageId": true
+        }
+      ],
+      "closed": true,
+      "serverStopped": true,
+      "cleanupReceipt": {
+        "closedState": "closed",
+        "processStatus": "running",
+        "processExitCode": null,
+        "finalStatus": "exited",
+        "exitCode": null,
+        "signal": "SIGTERM",
+        "rootExited": true
+      }
+    },
+    {
+      "kind": "mac",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "exe": "/opt/homebrew/bin/node",
+      "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Browser-Toolbar-20261025",
+      "processSessionId": "e8fd5c7d-a0b8-483c-ba6e-4a5041940745",
+      "processPid": 67162,
+      "port": 58955,
+      "sessionId": "aa774395-453b-45f0-a940-30b17e895f24",
+      "pid": 67172,
+      "pageId": "CAFFF271849B1AD8FF30FB63C343756E",
+      "checks": [
+        {
+          "backVerified": true,
+          "replayPreventedSecondTraversal": true
+        },
+        {
+          "forwardVerified": true
+        },
+        {
+          "reloadVerified": true,
+          "nativeReplay": true,
+          "independentBefore": {
+            "first": 1,
+            "second": 1
+          },
+          "independentAfter": {
+            "first": 1,
+            "second": 2
+          },
+          "samePid": true,
+          "samePageId": true
+        }
+      ],
+      "closed": true,
+      "serverStopped": true,
+      "cleanupReceipt": {
+        "closedState": "closed",
+        "processStatus": "running",
+        "processExitCode": null,
+        "finalStatus": "exited",
+        "exitCode": 0,
+        "signal": null,
+        "rootExited": true
+      }
+    }
+  ],
+  "devices": [
+    {
+      "kind": "windows",
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "ok": true,
+      "sourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+      "processId": 19092,
+      "mode": "full",
+      "killSwitchActive": false,
+      "runtimeProvenance": {
+        "state": "verified",
+        "createdAt": "2026-10-25T03:59:05.189Z",
+        "composition": "source-overlay-with-preserved-native",
+        "sourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+        "integrityBasis": "local_install_record",
+        "nativeVerified": true,
+        "sourceVerified": true,
+        "nativeFileCount": 23,
+        "sourceFileCount": 259,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      },
+      "at": "2026-10-25T04:02:25.393Z"
+    },
+    {
+      "kind": "mac",
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "ok": true,
+      "sourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+      "treeDigest": "f64d47be4b85f20b4e2aa089cba4a10e813214575d304dd7a985d680bb439b9c",
+      "processId": 66617,
+      "mode": "full",
+      "killSwitchActive": false,
+      "runtimeProvenance": {
+        "state": "unrecorded",
+        "nativeVerified": false,
+        "sourceVerified": false,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      },
+      "at": "2026-10-25T04:02:26.635Z"
+    },
+    {
+      "kind": "cloud",
+      "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "ok": true,
+      "sourceCommit": null,
+      "processId": 90380,
+      "mode": "full",
+      "runtimeProvenance": {
+        "state": "unrecorded",
+        "nativeVerified": false,
+        "sourceVerified": false,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      },
+      "at": "2026-10-25T04:02:27.745Z"
+    }
+  ],
+  "ownerSessions": [
+    {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+      "state": "ready",
+      "pid": 87320,
+      "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+      "controller": "human",
+      "recovery": {
+        "reconnected": true,
+        "inputRelease": "No website outcome inferred",
+        "targetReplaced": false,
+        "needsNavigation": false,
+        "navigationReplayed": false,
+        "websiteOperationsReplayed": false
+      },
+      "navigation": true
+    },
+    {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "state": "ready",
+      "pid": 29483,
+      "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+      "controller": "human",
+      "recovery": {
+        "reconnected": true,
+        "inputRelease": "No website outcome inferred",
+        "targetReplaced": false,
+        "needsNavigation": false,
+        "navigationReplayed": false,
+        "websiteOperationsReplayed": false
+      },
+      "navigation": true
+    },
+    {
+      "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "sessionId": "37339a48-4563-4d7f-92e0-460d6d18acb7",
+      "state": "ready",
+      "pid": 55421,
+      "pageId": "F9C43B438DD0541212CB2E0D118D499A",
+      "controller": "human",
+      "recovery": {
+        "reconnected": true,
+        "inputRelease": "No website outcome inferred",
+        "targetReplaced": false,
+        "needsNavigation": false,
+        "navigationReplayed": false,
+        "websiteOperationsReplayed": false
+      },
+      "navigation": true
+    }
+  ],
+  "transfers": {
+    "mac-native.log": {
+      "sourceSha256": "95603eee11b5cfbffab7d7cb8d7ed06d6f7f1902b5460b60a3b37500ad2b4343",
+      "returnedTextSha256": "95603eee11b5cfbffab7d7cb8d7ed06d6f7f1902b5460b60a3b37500ad2b4343",
+      "sourceSize": 2130,
+      "outputTransformed": false,
+      "sourceTruncated": false
+    },
+    "mac-cloud.log": {
+      "sourceSha256": "7ae6e717f9e16dc4fd98602231e465ef364314d3c4fb1092e441bf54395278c2",
+      "returnedTextSha256": "7ae6e717f9e16dc4fd98602231e465ef364314d3c4fb1092e441bf54395278c2",
+      "sourceSize": 33791,
+      "outputTransformed": false,
+      "sourceTruncated": false
+    },
+    "phone-desktop.json": {
+      "sourceSha256": "6a3f78aaff7bed1e555753a6cd4fad1b05d3534bdb4a371a70d58f4902d2d641",
+      "returnedTextSha256": "6a3f78aaff7bed1e555753a6cd4fad1b05d3534bdb4a371a70d58f4902d2d641",
+      "sourceSize": 1209,
+      "outputTransformed": false,
+      "sourceTruncated": false
+    },
+    "history-acknowledgement-red.json": {
+      "sourceSha256": "5f0c758affb563a759b3308f317add2c8ae4109f17d44c16c491cc1aa79ba3cf",
+      "returnedTextSha256": "5f0c758affb563a759b3308f317add2c8ae4109f17d44c16c491cc1aa79ba3cf",
+      "sourceSize": 1865,
+      "outputTransformed": false,
+      "sourceTruncated": false
+    }
+  }
+}

@@ -1,0 +1,21 @@
+✔ bootstrap dependency failure creates a code-only first-party startup record (160.5488ms)
+✔ bootstrap preserves terminal exit mapping and omits unsafe failure text (1168.5627ms)
+✔ safe health diagnostics retain known startup categories but exclude unknown text and credentials (93.2566ms)
+✔ Windows Google Chrome: native tab navigation, stable targets and recovery (13926.5138ms)
+✔ Windows Microsoft Edge: native tab navigation, stable targets and recovery (15374.4891ms)
+{"ownedPanelErrorProbe":{"button":"restartButton","attempts":2,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: \r\nControl error: Could not reconnect. Owned scheduler request refused","afterSuccess":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: ","after":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: \r\nControl error: Could not reconnect. Owned scheduler request refused"}}
+✔ Windows restartButton failure survives the next real panel refresh (4993.8145ms)
+{"ownedPanelErrorProbe":{"button":"disconnectButton","attempts":2,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: \r\nControl error: Could not disconnect. Owned scheduler request refused","afterSuccess":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: ","after":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: \r\nControl error: Could not disconnect. Owned scheduler request refused"}}
+✔ Windows disconnectButton failure survives the next real panel refresh (4046.892ms)
+✔ all first-party Windows replacement and uninstall paths share verified task retirement (11.5805ms)
+✔ Reconnect waits for asynchronous task stop before issuing its start (1532.0061ms)
+✔ a stop failure preserves connection evidence and never issues a replacement start (840.6589ms)
+✔ a stop deadline reports failure without issuing a replacement or clearing status (2567.4815ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29552.8791

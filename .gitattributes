@@ -30,3 +30,5 @@ docs/evidence/2026-10-24/agent-first/*.png binary
 docs/evidence/2026-10-24/developer-workflows/*.png binary
 docs/evidence/2026-10-24/native-rollout/*.log text eol=lf
 docs/evidence/2026-10-24/native-rollout/*.gz binary
+docs/evidence/2026-10-24/browser-toolbar/*.log text eol=lf
+docs/evidence/2026-10-24/browser-toolbar/*.png binary

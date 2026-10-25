@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "at": "2026-10-25T03:52:56.594Z",
+  "realNativeBrowser": true,
+  "realAuthenticatedRelay": true,
+  "emulatedChatHost": true,
+  "physicalPhone": false,
+  "checks": [
+    {
+      "engine": "webkit",
+      "firstTapSelectsAll": true,
+      "typingReplacesLongAddress": true,
+      "nativeBackAndForward": true,
+      "oneReload": true,
+      "iconDisclosure": true
+    },
+    {
+      "engine": "webkit",
+      "selectAllAndCaretEditing": true,
+      "dirtyAddressRetained": true,
+      "escapeRestoresCurrentUrl": true,
+      "escapeClosesOptionsAndRestoresFocus": true,
+      "expandedControlsReachable": true
+    },
+    {
+      "engine": "chromium",
+      "selectAllAndCaretEditing": true,
+      "dirtyAddressRetained": true,
+      "escapeRestoresCurrentUrl": true,
+      "escapeClosesOptionsAndRestoresFocus": true,
+      "expandedControlsReachable": true
+    }
+  ],
+  "captures": [
+    "webkit-expanded.png",
+    "webkit-width-320.png",
+    "webkit-width-390.png",
+    "webkit-keyboard-height.png",
+    "webkit-landscape.png",
+    "chromium-expanded.png"
+  ],
+  "loads": 5,
+  "continuations": 0,
+  "sameBrowserPid": true,
+  "samePageId": true,
+  "pageErrors": [],
+  "relayIssues": []
+}
