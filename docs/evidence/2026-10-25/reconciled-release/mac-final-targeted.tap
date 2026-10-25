@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: explicit nested operation ID is honored across different task wrappers
+ok 1 - explicit nested operation ID is honored across different task wrappers
+  ---
+  duration_ms: 242.712292
+  type: 'test'
+  ...
+# Subtest: direct command and wrapped command share an explicitly selected operation ID
+ok 2 - direct command and wrapped command share an explicitly selected operation ID
+  ---
+  duration_ms: 127.031458
+  type: 'test'
+  ...
+# Subtest: explicit key with changed arguments cannot repeat or replace an earlier effect
+ok 3 - explicit key with changed arguments cannot repeat or replace an earlier effect
+  ---
+  duration_ms: 212.28275
+  type: 'test'
+  ...
+# Subtest: omitted nested keys remain task-local and repeat of the same task does not duplicate
+ok 4 - omitted nested keys remain task-local and repeat of the same task does not duplicate
+  ---
+  duration_ms: 238.899166
+  type: 'test'
+  ...
+# Subtest: the key-strategy checkpoint is explicit and immutable after a task begins
+ok 5 - the key-strategy checkpoint is explicit and immutable after a task begins
+  ---
+  duration_ms: 121.771333
+  type: 'test'
+  ...
+# Subtest: a failed real command preserves its actual session and exit code without persisting stdout
+ok 6 - a failed real command preserves its actual session and exit code without persisting stdout
+  ---
+  duration_ms: 190.052083
+  type: 'test'
+  ...
+# Subtest: failure evidence survives runtime restart without claiming that old process output survived
+ok 7 - failure evidence survives runtime restart without claiming that old process output survived
+  ---
+  duration_ms: 206.165458
+  type: 'test'
+  ...
+# Subtest: legacy interrupted checkpoint reconciles the original effect key without replay
+ok 8 - legacy interrupted checkpoint reconciles the original effect key without replay
+  ---
+  duration_ms: 133.914917
+  type: 'test'
+  ...
+# Subtest: current interrupted checkpoint reconciles the original effect key without replay
+ok 9 - current interrupted checkpoint reconciles the original effect key without replay
+  ---
+  duration_ms: 146.073083
+  type: 'test'
+  ...
+# Subtest: operation IDs remain isolated by authenticated client
+ok 10 - operation IDs remain isolated by authenticated client
+  ---
+  duration_ms: 136.9095
+  type: 'test'
+  ...
+# Subtest: corrupt strategy metadata fails closed instead of selecting a different effect key
+ok 11 - corrupt strategy metadata fails closed instead of selecting a different effect key
+  ---
+  duration_ms: 43.103584
+  type: 'test'
+  ...
+# Subtest: a failed process with partial side effects cannot be marked successful or silently retried
+ok 12 - a failed process with partial side effects cannot be marked successful or silently retried
+  ---
+  duration_ms: 185.966917
+  type: 'test'
+  ...
+# Subtest: reading an exited failure is an observation, not another failed execution
+ok 13 - reading an exited failure is an observation, not another failed execution
+  ---
+  duration_ms: 127.968416
+  type: 'test'
+  ...
+# Subtest: requesting termination of an owned process is not a failed command solely because SIGTERM was used
+ok 14 - requesting termination of an owned process is not a failed command solely because SIGTERM was used
+  ---
+  duration_ms: 86.710042
+  type: 'test'
+  ...
+# Subtest: command failure with lost task checkpoint cannot resume into the next mutation
+ok 15 - command failure with lost task checkpoint cannot resume into the next mutation
+  ---
+  duration_ms: 138.586792
+  type: 'test'
+  ...
+# Subtest: original chat instruction completes several real fixture steps under one authenticated client
+ok 16 - original chat instruction completes several real fixture steps under one authenticated client
+  ---
+  duration_ms: 281.561041
+  type: 'test'
+  ...
+# Subtest: request receipts retain only a digest, not the conversation text or a new credential
+ok 17 - request receipts retain only a digest, not the conversation text or a new credential
+  ---
+  duration_ms: 0.778375
+  type: 'test'
+  ...
+# Subtest: a continuation can omit the original instruction without another authentication or write
+ok 18 - a continuation can omit the original instruction without another authentication or write
+  ---
+  duration_ms: 121.643625
+  type: 'test'
+  ...
+# Subtest: ordinary correction batches can retain the same original request reference
+ok 19 - ordinary correction batches can retain the same original request reference
+  ---
+  duration_ms: 194.890375
+  type: 'test'
+  ...
+# Subtest: request context survives an independent journal read without retaining its plaintext
+ok 20 - request context survives an independent journal read without retaining its plaintext
+  ---
+  duration_ms: 135.54025
+  type: 'test'
+  ...
+# Subtest: an existing task cannot silently substitute a different owner instruction
+ok 21 - an existing task cannot silently substitute a different owner instruction
+  ---
+  duration_ms: 100.692834
+  type: 'test'
+  ...
+# Subtest: an earlier legacy task cannot be retroactively attributed to a new request
+ok 22 - an earlier legacy task cannot be retroactively attributed to a new request
+  ---
+  duration_ms: 101.577792
+  type: 'test'
+  ...
+# Subtest: request metadata never accepts owner identities, privilege flags or approval assertions
+ok 23 - request metadata never accepts owner identities, privilege flags or approval assertions
+  ---
+  duration_ms: 0.845375
+  type: 'test'
+  ...
+# Subtest: invalid context is rejected before any task effect
+ok 24 - invalid context is rejected before any task effect
+  ---
+  duration_ms: 17.461667
+  type: 'test'
+  ...
+# Subtest: another authenticated client cannot read the original client task
+ok 25 - another authenticated client cannot read the original client task
+  ---
+  duration_ms: 81.11775
+  type: 'test'
+  ...
+# Subtest: a revoked client cannot reuse its original instruction
+ok 26 - a revoked client cannot reuse its original instruction
+  ---
+  duration_ms: 90.543542
+  type: 'test'
+  ...
+# Subtest: context does not change Restricted read-only mode into Full mode
+ok 27 - context does not change Restricted read-only mode into Full mode
+  ---
+  duration_ms: 102.781709
+  type: 'test'
+  ...
+# Subtest: existing capability restrictions are not approval prompts and remain effective
+ok 28 - existing capability restrictions are not approval prompts and remain effective
+  ---
+  duration_ms: 65.177625
+  type: 'test'
+  ...
+# Subtest: Private Human still prevents effects after the task request
+ok 29 - Private Human still prevents effects after the task request
+  ---
+  duration_ms: 17.419
+  type: 'test'
+  ...
+# Subtest: stop state still prevents effects regardless of the earlier request
+ok 30 - stop state still prevents effects regardless of the earlier request
+  ---
+  duration_ms: 66.776375
+  type: 'test'
+  ...
+# Subtest: journal progress updates cannot replace the original request metadata
+ok 31 - journal progress updates cannot replace the original request metadata
+  ---
+  duration_ms: 51.794917
+  type: 'test'
+  ...
+# Subtest: corrupt on-disk request metadata fails closed rather than inventing owner consent
+ok 32 - corrupt on-disk request metadata fails closed rather than inventing owner consent
+  ---
+  duration_ms: 39.216833
+  type: 'test'
+  ...
+# Subtest: the original task context never authorizes changed steps on a replay
+ok 33 - the original task context never authorizes changed steps on a replay
+  ---
+  duration_ms: 102.230583
+  type: 'test'
+  ...
+# Subtest: request references are bounded identifiers rather than arbitrary conversation text
+ok 34 - request references are bounded identifiers rather than arbitrary conversation text
+  ---
+  duration_ms: 0.479459
+  type: 'test'
+  ...
+# Subtest: native policy code 4551 is retained without retry or raw data
+ok 35 - native policy code 4551 is retained without retry or raw data
+  ---
+  duration_ms: 1.154083
+  type: 'test'
+  ...
+# Subtest: native policy code 1260 is retained without retry or raw data
+ok 36 - native policy code 1260 is retained without retry or raw data
+  ---
+  duration_ms: 0.145
+  type: 'test'
+  ...
+# Subtest: native policy code 577 is retained without retry or raw data
+ok 37 - native policy code 577 is retained without retry or raw data
+  ---
+  duration_ms: 0.083583
+  type: 'test'
+  ...
+# Subtest: missing, denied and unknown launch errors remain distinct
+ok 38 - missing, denied and unknown launch errors remain distinct
+  ---
+  duration_ms: 0.627667
+  type: 'test'
+  ...
+# Subtest: timeout is uncertain even when partial output resembles a native denial
+ok 39 - timeout is uncertain even when partial output resembles a native denial
+  ---
+  duration_ms: 0.104042
+  type: 'test'
+  ...
+# Subtest: unrelated stdout, malformed markers and exit statuses cannot claim a typed native policy decision
+ok 40 - unrelated stdout, malformed markers and exit statuses cannot claim a typed native policy decision
+  ---
+  duration_ms: 0.148125
+  type: 'test'
+  ...
+# Subtest: valid structured native errors and successful responses retain their original semantics
+ok 41 - valid structured native errors and successful responses retain their original semantics
+  ---
+  duration_ms: 0.437208
+  type: 'test'
+  ...
+# Subtest: installer policy refusal is returned without a second dispatch
+ok 42 - installer policy refusal is returned without a second dispatch
+  ---
+  duration_ms: 0.566625
+  type: 'test'
+  ...
+# Subtest: native startup diagnostics preserve exact component and OS code without raw message or secret path
+ok 43 - native startup diagnostics preserve exact component and OS code without raw message or secret path
+  ---
+  duration_ms: 0.874542
+  type: 'test'
+  ...
+# Subtest: asynchronous native launch failures preserve typed missing/denied distinction and never retry
+ok 44 - asynchronous native launch failures preserve typed missing/denied distinction and never retry
+  ---
+  duration_ms: 2.881709
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2492.098334

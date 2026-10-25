@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "runId": "pcq-20261025-2037-win",
+  "target": "windows",
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "expectedSha": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+  "root": "C:\\Users\\Komlan\\Documents\\PC-Qualified-pcq-20261025-2037-win",
+  "startedAt": "2026-10-25T20:37:10.053Z",
+  "status": "failed",
+  "calls": [
+    {
+      "tool": "system.info",
+      "label": "system.info",
+      "requestId": "00a0ead7-c64a-40a7-9e8a-d8730d08e67c",
+      "startedAt": "2026-10-25T20:37:10.249Z",
+      "completedAt": "2026-10-25T20:37:10.865Z",
+      "result": {}
+    },
+    {
+      "tool": "system.health",
+      "label": "system.health",
+      "requestId": "48c6cf73-7565-41e6-9f42-fae1d3c05aba",
+      "startedAt": "2026-10-25T20:37:10.869Z",
+      "completedAt": "2026-10-25T20:37:12.450Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.mkdir",
+      "label": "filesystem.mkdir",
+      "requestId": "cfab6ed2-d78d-46fc-ae17-ade9bf95e52b",
+      "startedAt": "2026-10-25T20:37:12.660Z",
+      "completedAt": "2026-10-25T20:37:13.656Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-.gitignore",
+      "requestId": "db5ffc1d-77c6-41b6-86c1-60f88d63e2e6",
+      "startedAt": "2026-10-25T20:37:13.657Z",
+      "completedAt": "2026-10-25T20:37:14.608Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-target.json",
+      "requestId": "0d5be2d9-120d-41f3-a98f-989a9ceef547",
+      "startedAt": "2026-10-25T20:37:14.609Z",
+      "completedAt": "2026-10-25T20:37:15.521Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-pricing.mjs",
+      "requestId": "41992f3a-d945-409b-94d5-46f206600de6",
+      "startedAt": "2026-10-25T20:37:15.523Z",
+      "completedAt": "2026-10-25T20:37:16.552Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-pricing.test.mjs",
+      "requestId": "a45b9ef6-f150-4230-9b86-6f5298992efa",
+      "startedAt": "2026-10-25T20:37:16.553Z",
+      "completedAt": "2026-10-25T20:37:17.502Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-release.json",
+      "requestId": "43ad1d34-e2b5-4b7e-a82d-c6db45488289",
+      "startedAt": "2026-10-25T20:37:17.502Z",
+      "completedAt": "2026-10-25T20:37:18.404Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-migrate.mjs",
+      "requestId": "03598e42-ecb4-4e4d-861f-f3ec0ac3dde2",
+      "startedAt": "2026-10-25T20:37:18.404Z",
+      "completedAt": "2026-10-25T20:37:19.144Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-inspect.mjs",
+      "requestId": "e5ad1027-3969-4baa-b649-eeafe133dd8b",
+      "startedAt": "2026-10-25T20:37:19.144Z",
+      "completedAt": "2026-10-25T20:37:20.039Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-server.mjs",
+      "requestId": "608c95d5-3751-41d5-bb55-c4bcc10eb29a",
+      "startedAt": "2026-10-25T20:37:20.040Z",
+      "completedAt": "2026-10-25T20:37:20.955Z",
+      "result": {}
+    },
+    {
+      "tool": "process.exec",
+      "label": "red-test",
+      "requestId": "23c7c062-37e1-45dd-8c27-524582e5bfef",
+      "startedAt": "2026-10-25T20:37:20.955Z",
+      "completedAt": "2026-10-25T20:37:22.319Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 1,
+        "sessionId": "57242ca9-aebf-4ad5-b60b-29c441b97294"
+      }
+    },
+    {
+      "tool": "task.run",
+      "label": "repair-and-test",
+      "requestId": "c1f9db1d-66b4-4ac2-ba11-aa1033f22a76",
+      "startedAt": "2026-10-25T20:37:22.320Z",
+      "completedAt": "2026-10-25T20:37:23.398Z",
+      "result": {
+        "status": "completed",
+        "declaredOutcomeVerified": true
+      }
+    },
+    {
+      "tool": "task.run",
+      "label": "migration-first",
+      "requestId": "1bd5fcb6-a031-46f2-b023-2066439511d8",
+      "startedAt": "2026-10-25T20:37:23.399Z",
+      "completedAt": "2026-10-25T20:37:24.981Z",
+      "result": {
+        "status": "completed",
+        "declaredOutcomeVerified": false
+      }
+    },
+    {
+      "tool": "task.run",
+      "label": "migration-wrapper-retry",
+      "requestId": "b5ca20dd-4c18-4a8a-9282-1ad21bf0911d",
+      "startedAt": "2026-10-25T20:37:24.981Z",
+      "completedAt": "2026-10-25T20:37:25.371Z",
+      "result": {
+        "status": "completed",
+        "declaredOutcomeVerified": false
+      }
+    },
+    {
+      "tool": "process.exec",
+      "label": "db-after-migration",
+      "requestId": "0929bfe3-90ed-4b5e-8c3b-4453d8efe426",
+      "startedAt": "2026-10-25T20:37:25.371Z",
+      "completedAt": "2026-10-25T20:37:26.508Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "778ff328-ec6e-4380-be81-aaf3af58a481"
+      }
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-db-observed.json",
+      "requestId": "6af49b23-b1af-424b-8096-998a68c36974",
+      "startedAt": "2026-10-25T20:37:26.508Z",
+      "completedAt": "2026-10-25T20:37:27.250Z",
+      "result": {}
+    },
+    {
+      "tool": "process.exec",
+      "label": "git-init",
+      "requestId": "27671236-9174-4635-86c1-b0db1c425ad1",
+      "startedAt": "2026-10-25T20:37:27.250Z",
+      "completedAt": "2026-10-25T20:37:28.637Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "b8d04970-c331-4048-a0c0-251de7116e7b"
+      }
+    },
+    {
+      "tool": "git.add",
+      "label": "git.add",
+      "requestId": "665cfdb3-e619-48c3-93ea-523d5f0f0c5d",
+      "startedAt": "2026-10-25T20:37:28.641Z",
+      "completedAt": "2026-10-25T20:37:30.479Z",
+      "result": {
+        "exitCode": 0,
+        "sessionId": "1f1a33ae-a3a2-4a37-8612-938e3e029a45"
+      }
+    },
+    {
+      "tool": "git.commit",
+      "label": "git.commit",
+      "requestId": "45e82ca4-ee03-4389-8457-48ca0d590316",
+      "startedAt": "2026-10-25T20:37:30.479Z",
+      "completedAt": "2026-10-25T20:37:34.035Z",
+      "result": {
+        "exitCode": 0,
+        "sessionId": "bd7245f3-6c60-4f17-9106-18cabe7171ed"
+      }
+    },
+    {
+      "tool": "process.start",
+      "label": "server-v1",
+      "requestId": "312af68c-da26-4677-8b46-5206dafe93c2",
+      "startedAt": "2026-10-25T20:37:34.035Z",
+      "completedAt": "2026-10-25T20:37:34.983Z",
+      "result": {
+        "status": "running",
+        "exitCode": null,
+        "sessionId": "9af1de7e-66c5-4b8d-9109-6aae98b218a8"
+      }
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-server-info.json",
+      "requestId": "1cbf948a-1492-423a-97c1-6f91aa6b97c6",
+      "startedAt": "2026-10-25T20:37:35.136Z",
+      "completedAt": "2026-10-25T20:37:35.606Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-server-info.json",
+      "requestId": "2f5604fe-f1ad-457a-a4c3-e3f1ede7acea",
+      "startedAt": "2026-10-25T20:37:35.758Z",
+      "completedAt": "2026-10-25T20:37:36.623Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-server-info.json",
+      "requestId": "beb0355f-cb01-4be0-b770-c0c050d7435c",
+      "startedAt": "2026-10-25T20:37:36.776Z",
+      "completedAt": "2026-10-25T20:37:37.545Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-server-info.json",
+      "requestId": "de9fc719-7ae9-484a-854a-7417e4828049",
+      "startedAt": "2026-10-25T20:37:37.697Z",
+      "completedAt": "2026-10-25T20:37:38.305Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-server-info.json",
+      "requestId": "38632002-7ae5-4eb5-b289-90498068f05a",
+      "startedAt": "2026-10-25T20:37:38.458Z",
+      "completedAt": "2026-10-25T20:37:39.307Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-server-info.json",
+      "requestId": "8dad6174-9d55-4b84-9491-a18a8cbb85cc",
+      "startedAt": "2026-10-25T20:37:39.463Z",
+      "completedAt": "2026-10-25T20:37:40.098Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-server-info.json",
+      "requestId": "884dd481-57ec-471a-9622-09ab5b133839",
+      "startedAt": "2026-10-25T20:37:40.251Z",
+      "completedAt": "2026-10-25T20:37:41.240Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-server-info.json",
+      "requestId": "a7829c39-f891-4a42-ae1f-80ec5e852732",
+      "startedAt": "2026-10-25T20:37:41.397Z",
+      "completedAt": "2026-10-25T20:37:42.013Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-server-info.json",
+      "requestId": "1c0fd7b8-4f2d-4f95-901f-789369dcf0d0",
+      "startedAt": "2026-10-25T20:37:42.165Z",
+      "completedAt": "2026-10-25T20:37:42.734Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-server-info.json",
+      "requestId": "e184405b-5aba-4d91-9e20-6cd3a726a06b",
+      "startedAt": "2026-10-25T20:37:42.888Z",
+      "completedAt": "2026-10-25T20:37:43.744Z",
+      "result": {}
+    },
+    {
+      "tool": "process.exec",
+      "label": "cleanup-server",
+      "requestId": "8c45216e-11b9-4047-a96e-b911eb6fce90",
+      "startedAt": "2026-10-25T20:37:43.750Z",
+      "completedAt": "2026-10-25T20:37:44.934Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "ba580f8a-8bf7-4bc0-890b-4bc0ffcf8091"
+      }
+    },
+    {
+      "tool": "process.read",
+      "label": "cleanup-server-read",
+      "requestId": "d409a612-98cb-41e0-b748-09a72b02f5ba",
+      "startedAt": "2026-10-25T20:37:44.935Z",
+      "completedAt": "2026-10-25T20:37:45.444Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "9af1de7e-66c5-4b8d-9109-6aae98b218a8"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "exact-device-and-installed-version",
+      "pass": true,
+      "detail": {
+        "hostname": "DESKTOP-GK1O0VJ",
+        "platform": "win32",
+        "sha": "f30ca0a04aa87ab9fa418666611f168329e8df38"
+      }
+    },
+    {
+      "name": "test-detects-seeded-defect",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "code-repair-and-test",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "database-migration-replay-count",
+      "pass": true,
+      "detail": 1
+    }
+  ],
+  "workflows": [],
+  "cleanup": [
+    {
+      "server": "exited-naturally"
+    }
+  ],
+  "installedSource": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+  "provenance": {
+    "state": "verified",
+    "createdAt": "2026-10-25T20:36:34.561Z",
+    "composition": "source-overlay-with-preserved-native",
+    "sourceCommit": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+    "integrityBasis": "local_install_record",
+    "nativeVerified": true,
+    "sourceVerified": true,
+    "nativeFileCount": 26,
+    "sourceFileCount": 280,
+    "immutableRelease": false,
+    "publisherAuthenticated": false
+  },
+  "failure": {
+    "code": "Error",
+    "message": "Server readiness unverified"
+  },
+  "finishedAt": "2026-10-25T20:37:45.445Z"
+}

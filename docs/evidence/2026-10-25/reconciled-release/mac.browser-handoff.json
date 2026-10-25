@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-25T20:48:01.920Z",
+  "sourceCommit": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+  "previousSource": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+  "previousWorkerPid": 66617,
+  "sequence": "suspend-unload-kill",
+  "agentCommandsQuiescent": true,
+  "browsers": [
+    {
+      "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "profileId": "cost-chat-20261024",
+      "state": "ready",
+      "controller": "human",
+      "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+      "pid": 29483
+    },
+    {
+      "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+      "profileId": "workspace",
+      "state": "ready",
+      "controller": "human",
+      "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+      "pid": 87320
+    }
+  ],
+  "browserProcessesPreserved": true,
+  "websiteActionsReplayed": false,
+  "permissionsChanged": false
+}

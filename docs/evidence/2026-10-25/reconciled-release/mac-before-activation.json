@@ -1,0 +1,41 @@
+{
+  "at": "2026-10-25T20:46:51.991Z",
+  "source": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+  "pid": 66617,
+  "mode": "full",
+  "stop": false,
+  "browsers": [
+    {
+      "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "profileId": "cost-chat-20261024",
+      "controller": "human",
+      "state": "ready",
+      "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+      "pid": 29483,
+      "pages": [
+        {
+          "pageId": "C08DAF620AE1DFD1746FFE2BCBA8CE79",
+          "selected": false
+        },
+        {
+          "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+          "selected": true
+        }
+      ]
+    },
+    {
+      "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+      "profileId": "workspace",
+      "controller": "human",
+      "state": "ready",
+      "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+      "pid": 87320,
+      "pages": [
+        {
+          "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+          "selected": true
+        }
+      ]
+    }
+  ]
+}

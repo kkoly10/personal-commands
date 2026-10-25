@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "scope": "EXISTING_OWNED_MAC_AND_WINDOWS_SOURCE_RELEASE",
+  "runtimeSource": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+  "at": "2026-10-25T20:56:04.589Z",
+  "devices": {
+    "mac": {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "source": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+      "pid": 71537,
+      "mode": "full",
+      "stop": false,
+      "connection": {
+        "state": "connected",
+        "failures": 0,
+        "processId": 71537,
+        "telemetry": {
+          "failedWrites": 0
+        },
+        "updatedAt": "2026-10-25T20:56:05.403Z",
+        "ageSeconds": 0,
+        "activeCommands": 0,
+        "matchesCurrentProcess": true
+      },
+      "provenance": {
+        "state": "unrecorded",
+        "nativeVerified": false,
+        "sourceVerified": false,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      },
+      "release": {
+        "createdAt": "2026-10-25T20:39:06.416Z",
+        "treeDigest": "73abce975e984b74659fcbbe1eff85fa89defd4e5e58631690e28f385d995fb8",
+        "sourceCommit": "f30ca0a04aa87ab9fa418666611f168329e8df38"
+      },
+      "healthRequestId": "44b669d8-9ced-419c-86a7-14d9362fb103"
+    },
+    "windows": {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "source": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+      "pid": 1948,
+      "mode": "full",
+      "stop": false,
+      "connection": {
+        "state": "connected",
+        "failures": 0,
+        "processId": 1948,
+        "telemetry": {
+          "failedWrites": 0
+        },
+        "updatedAt": "2026-10-25T20:56:07.800Z",
+        "ageSeconds": 0,
+        "activeCommands": 0,
+        "matchesCurrentProcess": true
+      },
+      "provenance": {
+        "state": "verified",
+        "createdAt": "2026-10-25T20:36:34.561Z",
+        "composition": "source-overlay-with-preserved-native",
+        "sourceCommit": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+        "integrityBasis": "local_install_record",
+        "nativeVerified": true,
+        "sourceVerified": true,
+        "nativeFileCount": 26,
+        "sourceFileCount": 280,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      },
+      "release": null,
+      "healthRequestId": "2c454a57-a1a6-47e0-b6da-c60d1e8e73c8"
+    }
+  },
+  "workflows": {
+    "mac": {
+      "runId": "pcq-20261025-2050-mac",
+      "passed": 3,
+      "trialFile": "pcq-20261025-2050-mac-mac.json",
+      "checks": 9,
+      "independent": {
+        "requestId": "ca0fab5d-de5f-4e18-807b-acc1b3d9644b",
+        "value": {
+          "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Qualified-pcq-20261025-2050-mac",
+          "pid": 72073,
+          "args": [
+            "-e",
+            "const {DatabaseSync}=require('node:sqlite');const {execFileSync}=require('node:child_process');const fs=require('node:fs');const os=require('node:os');const t=JSON.parse(fs.readFileSync('target.json'));if(os.hostname()!==t.hostname||process.platform!==t.platform)throw Error('WRONG_DEVICE');const db=new DatabaseSync('orders.sqlite',{readOnly:true});const result={hostname:os.hostname(),deviceId:t.deviceId,migrations:db.prepare('SELECT count(*) n FROM migrations').get().n,orders:db.prepare('SELECT note,total FROM orders').all(),version:JSON.parse(fs.readFileSync('release.json')).version,commits:Number(execFileSync('git',['rev-list','--count','HEAD'],{encoding:'utf8'}).trim()),clean:!execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim(),append:fs.readFileSync('once.txt','utf8'),partial:fs.readFileSync('partial-effect.txt','utf8'),sentinelExists:fs.existsSync('sentinel.txt')};db.close();console.log(JSON.stringify(result));"
+          ],
+          "lines": [
+            {
+              "n": 0,
+              "kind": "stdout",
+              "text": "{\"hostname\":\"komlans-MacBook-Air.local\",\"deviceId\":\"944ba56a-aa36-4e55-90d5-e3c143c5f5d5\",\"migrations\":1,\"orders\":[{\"note\":\"Cotonou à Québec 🚀\",\"total\":154}],\"version\":2,\"commits\":2,\"clean\":true,\"append\":\"start\\nonce\\n\",\"partial\":\"once\",\"sentinelExists\":false}",
+              "bytesOmitted": 0,
+              "lineTruncated": false
+            }
+          ],
+          "stdin": {
+            "closed": false,
+            "available": false,
+            "errorCode": null,
+            "eofRequested": false,
+            "writableEnded": false,
+            "writableFinished": false
+          },
+          "offset": 0,
+          "signal": null,
+          "status": "exited",
+          "taskId": null,
+          "endedAt": "2026-10-25T20:56:06.482Z",
+          "activity": {
+            "state": "finished",
+            "confidence": "observed_exit",
+            "lastInputAt": null,
+            "lastOutputAt": 1792961766480,
+            "partialOutput": [],
+            "waitingForInput": "not_observed"
+          },
+          "exitCode": 0,
+          "nextLine": 1,
+          "rendered": "[stdout] {\"hostname\":\"komlans-MacBook-Air.local\",\"deviceId\":\"944ba56a-aa36-4e55-90d5-e3c143c5f5d5\",\"migrations\":1,\"orders\":[{\"note\":\"Cotonou à Québec 🚀\",\"total\":154}],\"version\":2,\"commits\":2,\"clean\":true,\"append\":\"start\\nonce\\n\",\"partial\":\"once\",\"sentinelExists\":false}",
+          "timedOut": false,
+          "sessionId": "85cb00e5-3675-4d3b-bd90-aa6b3b24f1e5",
+          "startedAt": "2026-10-25T20:56:06.374Z",
+          "truncated": false,
+          "durationMs": 106,
+          "executable": "node",
+          "nextOffset": 1,
+          "rootExited": true,
+          "interactive": false,
+          "moreAvailable": false,
+          "outputCapture": {
+            "streams": {
+              "stderr": {
+                "bytes": 0,
+                "truncated": false,
+                "unavailable": false,
+                "observedBytes": 0
+              },
+              "stdout": {
+                "bytes": 266,
+                "truncated": false,
+                "unavailable": false,
+                "observedBytes": 266
+              }
+            },
+            "available": true,
+            "maximumBytesPerStream": 8388608
+          },
+          "ownerClientId": "legacy-mcp",
+          "outputComplete": true,
+          "resourcePolicy": {
+            "nodeHeapLimitMb": 1024
+          },
+          "sourceTruncated": false,
+          "availableFromLine": 0,
+          "droppedBeforeOffset": false,
+          "resourceLimitExceeded": null,
+          "requestId": "ca0fab5d-de5f-4e18-807b-acc1b3d9644b",
+          "requestState": "completed"
+        }
+      },
+      "value": {
+        "hostname": "komlans-MacBook-Air.local",
+        "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+        "migrations": 1,
+        "orders": [
+          {
+            "note": "Cotonou à Québec 🚀",
+            "total": 154
+          }
+        ],
+        "version": 2,
+        "commits": 2,
+        "clean": true,
+        "append": "start\nonce\n",
+        "partial": "once",
+        "sentinelExists": false
+      },
+      "cleanup": [
+        {
+          "browserId": "f1f7b8db-eafa-4ff2-bbef-1c1d29f6a8ed",
+          "closed": true
+        },
+        {
+          "server": "exited-naturally",
+          "exitCode": 0
+        }
+      ]
+    },
+    "windows": {
+      "runId": "pcq-20261025-2046-win",
+      "passed": 3,
+      "trialFile": "pcq-20261025-2046-win-windows.json",
+      "checks": 9,
+      "independent": {
+        "requestId": "dc667087-49f0-4cbe-ac95-7e9967c2f21c",
+        "value": {
+          "cwd": "C:\\Users\\Komlan\\Documents\\PC-Qualified-pcq-20261025-2046-win",
+          "pid": 15924,
+          "args": [
+            "-e",
+            "const {DatabaseSync}=require('node:sqlite');const {execFileSync}=require('node:child_process');const fs=require('node:fs');const os=require('node:os');const t=JSON.parse(fs.readFileSync('target.json'));if(os.hostname()!==t.hostname||process.platform!==t.platform)throw Error('WRONG_DEVICE');const db=new DatabaseSync('orders.sqlite',{readOnly:true});const result={hostname:os.hostname(),deviceId:t.deviceId,migrations:db.prepare('SELECT count(*) n FROM migrations').get().n,orders:db.prepare('SELECT note,total FROM orders').all(),version:JSON.parse(fs.readFileSync('release.json')).version,commits:Number(execFileSync('git',['rev-list','--count','HEAD'],{encoding:'utf8'}).trim()),clean:!execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim(),append:fs.readFileSync('once.txt','utf8'),partial:fs.readFileSync('partial-effect.txt','utf8'),sentinelExists:fs.existsSync('sentinel.txt')};db.close();console.log(JSON.stringify(result));"
+          ],
+          "lines": [
+            {
+              "n": 0,
+              "kind": "stdout",
+              "text": "{\"hostname\":\"DESKTOP-GK1O0VJ\",\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\",\"migrations\":1,\"orders\":[{\"note\":\"Cotonou à Québec 🚀\",\"total\":154}],\"version\":2,\"commits\":2,\"clean\":true,\"append\":\"start\\nonce\\n\",\"partial\":\"once\",\"sentinelExists\":false}",
+              "bytesOmitted": 0,
+              "lineTruncated": false
+            }
+          ],
+          "stdin": {
+            "closed": false,
+            "available": false,
+            "errorCode": null,
+            "eofRequested": false,
+            "writableEnded": false,
+            "writableFinished": false
+          },
+          "offset": 0,
+          "signal": null,
+          "status": "exited",
+          "taskId": null,
+          "endedAt": "2026-10-25T20:56:11.666Z",
+          "activity": {
+            "state": "finished",
+            "confidence": "observed_exit",
+            "lastInputAt": null,
+            "lastOutputAt": 1792961771646,
+            "partialOutput": [],
+            "waitingForInput": "not_observed"
+          },
+          "exitCode": 0,
+          "nextLine": 1,
+          "rendered": "[stdout] {\"hostname\":\"DESKTOP-GK1O0VJ\",\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\",\"migrations\":1,\"orders\":[{\"note\":\"Cotonou à Québec 🚀\",\"total\":154}],\"version\":2,\"commits\":2,\"clean\":true,\"append\":\"start\\nonce\\n\",\"partial\":\"once\",\"sentinelExists\":false}",
+          "timedOut": false,
+          "sessionId": "8dabcf40-9141-46c6-8b04-588e68ead0cf",
+          "startedAt": "2026-10-25T20:56:11.231Z",
+          "truncated": false,
+          "durationMs": 457,
+          "executable": "node",
+          "nextOffset": 1,
+          "rootExited": true,
+          "interactive": false,
+          "moreAvailable": false,
+          "outputCapture": {
+            "streams": {
+              "stderr": {
+                "bytes": 0,
+                "truncated": false,
+                "unavailable": false,
+                "observedBytes": 0
+              },
+              "stdout": {
+                "bytes": 256,
+                "truncated": false,
+                "unavailable": false,
+                "observedBytes": 256
+              }
+            },
+            "available": true,
+            "maximumBytesPerStream": 8388608
+          },
+          "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+          "outputComplete": true,
+          "resourcePolicy": {
+            "nodeHeapLimitMb": 1024
+          },
+          "sourceTruncated": false,
+          "availableFromLine": 0,
+          "droppedBeforeOffset": false,
+          "resourceLimitExceeded": null,
+          "requestId": "dc667087-49f0-4cbe-ac95-7e9967c2f21c",
+          "requestState": "completed"
+        }
+      },
+      "value": {
+        "hostname": "DESKTOP-GK1O0VJ",
+        "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+        "migrations": 1,
+        "orders": [
+          {
+            "note": "Cotonou à Québec 🚀",
+            "total": 154
+          }
+        ],
+        "version": 2,
+        "commits": 2,
+        "clean": true,
+        "append": "start\nonce\n",
+        "partial": "once",
+        "sentinelExists": false
+      },
+      "cleanup": [
+        {
+          "browserId": "bd6346e2-e613-4479-84b1-b5f5bc0b4fae",
+          "closed": true
+        },
+        {
+          "server": "exited-naturally",
+          "exitCode": 0
+        }
+      ]
+    }
+  },
+  "logs": {
+    "mac-final-source-full.txt": {
+      "bytes": 111753,
+      "sha256": "46f1e2cc782f283c48f642864d4918d3e78acb29e3fbd3ec978c3216eaeb94d6",
+      "counts": {
+        "tests": 1093,
+        "pass": 941,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 152
+      }
+    },
+    "mac-final-targeted.tap": {
+      "bytes": 9995,
+      "sha256": "4be013b8f7e53f388cf6d3addbc270293cafd0f0b5e698b39264c9573e715516",
+      "counts": {
+        "tests": 44,
+        "pass": 44,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "mac-cloud-full.txt": {
+      "bytes": 34729,
+      "sha256": "3b37e11ce2c647b5c607bc72b77ce590aeb1e62fdf431bd69d2c6a25e7bdb100",
+      "counts": {
+        "tests": 299,
+        "pass": 287,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 12
+      }
+    },
+    "harness-observer-tests.tap": {
+      "bytes": 1454,
+      "sha256": "92d70173b95ca47a9eec1407426cc6b401b4f5e4a89aeefe63af05c2a6051bb2",
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "historicalFailuresPreserved": true,
+  "otherWindowsUpgradeDeviceModified": false,
+  "permissionsChanged": false,
+  "newInfrastructure": false,
+  "windows": {
+    "logs": {
+      "windows-full.txt": {
+        "sha256": "1f8a70fe741ed3e3e2c67318521370b6f2964d91c19b167342258ece73ddb82b",
+        "bytes": 118120,
+        "counts": {
+          "tests": 1076,
+          "pass": 910,
+          "fail": 4,
+          "cancelled": 0,
+          "skipped": 162
+        }
+      },
+      "windows-final-targeted.tap": {
+        "sha256": "0ffba092a45879a247af3485ad3ccaa6df68b11e77138ae3744eb0c811d7f038",
+        "bytes": 26596,
+        "counts": {
+          "tests": 58,
+          "pass": 58,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "nativeHashes": {
+      "DesktopAgent.exe": {
+        "before": "661826d0fda751c1c623e8ecd5b74ac7ed4c2a1d13e403782a58679d73d5c842",
+        "after": "661826d0fda751c1c623e8ecd5b74ac7ed4c2a1d13e403782a58679d73d5c842"
+      },
+      "ProcessHost.exe": {
+        "before": "c6f8c3fd8c5b9e9fd18eebb46d7d9db7213b72267fe5ca9572ce29c9ad84e259",
+        "after": "c6f8c3fd8c5b9e9fd18eebb46d7d9db7213b72267fe5ca9572ce29c9ad84e259"
+      },
+      "UtilityAgent.exe": {
+        "before": "99f66d283041006362ab80efa9f6b08f5b2af1bf9f03d7bfc2b657c503aa39b8",
+        "after": "99f66d283041006362ab80efa9f6b08f5b2af1bf9f03d7bfc2b657c503aa39b8"
+      }
+    },
+    "update": {
+      "installDependencies": false,
+      "installRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\f30ca0a04aa8-private\\agent",
+      "at": "2026-10-25T20:36:38.8009294Z",
+      "sourceCommit": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+      "phase": "verified",
+      "reason": "",
+      "taskName": "PersonalCommands.PrivateUpdate.f30ca0a04aa8",
+      "nativeComponent": "preserve",
+      "schemaVersion": 1
+    },
+    "nativeEvidenceRequestId": "315d6982-1743-48a2-8d05-353a03c4a82e"
+  },
+  "macBrowserPreservation": {
+    "preserved": true,
+    "browsers": [
+      {
+        "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+        "profileId": "cost-chat-20261024",
+        "controller": "human",
+        "state": "ready",
+        "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+        "pid": 29483,
+        "pages": [
+          {
+            "pageId": "C08DAF620AE1DFD1746FFE2BCBA8CE79",
+            "selected": false
+          },
+          {
+            "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+            "selected": true
+          }
+        ]
+      },
+      {
+        "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+        "profileId": "workspace",
+        "controller": "human",
+        "state": "ready",
+        "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+        "pid": 87320,
+        "pages": [
+          {
+            "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+            "selected": true
+          }
+        ]
+      }
+    ],
+    "websiteActionsReplayed": false
+  },
+  "limitations": [
+    "Freshly compiled Windows UtilityAgent and installer fixtures were denied by Windows Application Control (4551, CodeIntegrity 3077/3033). Those four earlier failures remain a native signing/distribution gate, not a successful test result.",
+    "Installed Windows update preserved existing native executable bytes and passed their supported launch preflight. No policy was disabled.",
+    "This qualifies three owned local full-stack workflows per platform, not every external provider, clean-machine installation, or physical-phone network transition.",
+    "The initial three observer failures are retained; a PID assumption, ambiguous label selection, and cleanup ordering were corrected before final passing runs.",
+    "Earlier cloud database timeout recovered; no cause or repair is claimed.",
+    "Counts overlap; skipped tests are not passes."
+  ],
+  "status": "INSTALLED_AND_THREE_WORKFLOWS_QUALIFIED_ON_BOTH_DEVICES"
+}
