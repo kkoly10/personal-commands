@@ -19,6 +19,7 @@ The targeted repair requires Windows approval because the failed worker cannot u
 - Native original regression: 0 passed / 1 failed with the exact replacement error.
 - Corrected heartbeat regression: 1 passed, including 20 native replacements and independent readbacks.
 - Maintenance manager plus heartbeat selection on Windows: 29 passed, zero failed/skipped. The initial run exposed an unbuilt development ProcessHost and inherited PowerShell 7 module paths; those harness prerequisites were corrected without changing the product command policy. The original harness log is retained separately.
+- The same frozen source `8a65b50` on the Mac passes 24 tests with five explicit Windows-native skips and zero failures. The original complete stdout capture is retained as `mac-focused-green.tap`; the Mac runtime and human browser sessions are untouched.
 - The three candidate PowerShell files parse successfully. Actual elevated repair, persistent standard-token readiness, read-only privileged probe and restart/replay acceptance remain pending until observed.
 - Raw evidence is retained under `docs/evidence/2026-10-25/maintenance-heartbeat/`. No hosted GitHub CI or global UAC setting change is used.
 
