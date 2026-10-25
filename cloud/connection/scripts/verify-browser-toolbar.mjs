@@ -23,7 +23,7 @@ const runtime=await new AgentRuntime(config,{authenticateClient:proof=>{if(!proo
 const allowedOrigins=[],secret=randomBytes(32).toString('base64url'),relay=createBrowserRelay({secret,allowedOrigins}),relayUrl=await relay.listen();attachBrowserMedia(runtime,{url:relayUrl,allowLoopback:true,connectHuman:relayHumanConnector(runtime,registry,proofs)});
 const deviceId=randomUUID(),store={list:async()=>[{id:deviceId,status:'online',platform:process.platform,label:'Disposable toolbar fixture',capabilities:runtime.listTools().map(t=>t.name)}],call:a=>runtime.call(a.tool,a.args)},service=createBrowserService(store,{ownerToken:'synthetic-toolbar-owner',relayUrl,relaySecret:secret,allowLoopback:true});
 const host=await build({entryPoints:[fileURLToPath(new URL('../../browser/agent-first-host-ui.mjs',import.meta.url))],nodePaths:[fileURLToPath(new URL('../node_modules',import.meta.url))],bundle:true,write:false,format:'esm',platform:'browser'}),html=await fs.readFile(new URL('../public/browser/app.html',import.meta.url));
-let bound,origin,loads=0,continuations=0;const captures=[],checks=[],errors=[];
+let bound,origin,loads=0,continuations=0;const captures=[],checks=[],errors=[],relayIssues=[];
 const server=http.createServer(async(req,res)=>{const send=(status,value,type='application/json')=>{res.writeHead(status,{'content-type':type,'cache-control':'no-store'});res.end(type==='application/json'?JSON.stringify(value):value);};try{
  const route=new URL(req.url,origin).pathname;
  if(route==='/favicon.ico')return send(204,'','image/x-icon');
@@ -50,6 +50,7 @@ try{
   browser=await (engine==='webkit'?webkit:chromium).launch({headless:true,...(engine==='chromium'?{channel:'chrome'}:{})});
   console.log(JSON.stringify({phase:'engine_started',engine}));
   const context=await browser.newContext(engine==='webkit'?{...devices['iPhone 13'],viewport:{width:390,height:844}}:{viewport:{width:1024,height:800}}),page=await context.newPage();activePage=page;page.on('pageerror',e=>errors.push({engine,message:e.message}));page.on('console',e=>{if(e.type()==='error')errors.push({engine,message:e.text().slice(0,400)});});
+  page.on('websocket',socket=>{const actions=new Map();socket.on('framesent',e=>{try{const m=JSON.parse(e.payload);if(m.type==='request')actions.set(m.id,m.action);}catch{}});socket.on('framereceived',e=>{try{const m=JSON.parse(e.payload);if(m.error)relayIssues.push({engine,type:m.type,action:actions.get(m.id),code:m.error.code});}catch{}});});
   await page.goto(origin);const f=page.frameLocator('#app');await f.locator('#screen').waitFor({state:'visible',timeout:30000});
   const press=async selector=>{const el=f.locator(selector);await el.waitFor({state:'visible'});if(engine==='webkit')await el.tap();else await el.click();};
   const address=()=>f.locator('#url'),native=()=>runtime.call('browser.session.status',{sessionId:bound.sessionId});
@@ -68,8 +69,8 @@ try{
   await page.keyboard.press('Escape');assert.equal(await f.locator('#more').getAttribute('aria-expanded'),'false');assert.equal(await f.locator('#more').evaluate(e=>e===document.activeElement),true);
   await press('#url');await page.keyboard.press('Escape');assert.equal(await address().inputValue(),origin+'/fixture/changed-by-page');
   await press('#expand');
-  const capture=async name=>{const file=engine+'-'+name+'.png';await page.screenshot({path:path.join(root,file)});captures.push(file);};
-  const reachable=async id=>{const el=f.locator('#'+id);await el.scrollIntoViewIfNeeded();const b=await el.boundingBox();assert(b&&b.width>=43&&b.height>=43,id+' keeps a touch target');const vp=page.viewportSize();assert(b.x>=-1&&b.x+b.width<=vp.width+1,id+' fits width');if(engine==='webkit')assert(b.y>=58&&b.y+b.height<=vp.height-111,id+' fits protected phone area');};
+  const capture=async name=>{assert(!await f.locator('#message').isVisible()||!/^BROWSER_/.test(await f.locator('#message').textContent()),'No raw protocol warning remains in a healthy view');const file=engine+'-'+name+'.png';await page.screenshot({path:path.join(root,file)});captures.push(file);};
+  const reachable=async id=>{const el=f.locator('#'+id);await el.scrollIntoViewIfNeeded();const b=await el.boundingBox();assert(b&&b.width>=43&&b.height>=43,id+' keeps a touch target');const vp=page.viewportSize();assert(b.x>=-1&&b.x+b.width<=vp.width+1,id+' fits width');if(engine==='webkit')assert(b.y>=58&&b.y+b.height<=vp.height-111,id+' fits protected phone area');assert(await el.evaluate(el=>{const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return hit===el||el.contains(hit);}),id+' is actually clickable, not underneath a sticky control');};
   for(const id of ['url','back','forward','more','expand'])await reachable(id);await capture('expanded');
   if(engine==='webkit'){
    for(const width of [320,390]){await page.setViewportSize({width,height:844});for(const id of ['url','back','forward','more'])await reachable(id);assert(await f.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No sideways panel overflow');await capture('width-'+width);}
@@ -79,7 +80,7 @@ try{
   checks.push({engine,selectAllAndCaretEditing:true,dirtyAddressRetained:true,escapeRestoresCurrentUrl:true,escapeClosesOptionsAndRestoresFocus:true,expandedControlsReachable:true});
   await context.close();await browser.close();browser=null;
  }
- const final=await runtime.call('browser.session.status',{sessionId:bound.sessionId});assert.equal(final.pid,pid);assert.equal(final.pageId,initialPage);assert.equal(final.sessionId,bound.sessionId);assert.deepEqual(errors,[]);
- const evidence={passed:true,at:new Date().toISOString(),realNativeBrowser:true,realAuthenticatedRelay:true,emulatedChatHost:true,physicalPhone:false,checks,captures,loads,continuations,sameBrowserPid:true,samePageId:true,pageErrors:errors};await fs.writeFile(path.join(root,'acceptance.json'),JSON.stringify(evidence,null,2)+'\n');console.log(JSON.stringify(evidence));
+ const final=await runtime.call('browser.session.status',{sessionId:bound.sessionId});assert.equal(final.pid,pid);assert.equal(final.pageId,initialPage);assert.equal(final.sessionId,bound.sessionId);assert.deepEqual(errors,[]);assert.deepEqual(relayIssues.filter(e=>e.action==='input'),[],'No human input failure is hidden by a successful page load');
+ const evidence={passed:true,at:new Date().toISOString(),realNativeBrowser:true,realAuthenticatedRelay:true,emulatedChatHost:true,physicalPhone:false,checks,captures,loads,continuations,sameBrowserPid:true,samePageId:true,pageErrors:errors,relayIssues};await fs.writeFile(path.join(root,'acceptance.json'),JSON.stringify(evidence,null,2)+'\n');console.log(JSON.stringify(evidence));
 }catch(error){let ui;try{const f=activePage.frameLocator('#app');ui={message:await f.locator('#message').textContent(),state:await f.locator('#state').textContent()};await activePage.screenshot({path:path.join(root,'failure.png')});}catch{}await fs.writeFile(path.join(root,'failure.json'),JSON.stringify({error:error.message,ui,checks,captures,errors},null,2)+'\n');throw error;}
 finally{await browser?.close();await runtime.close();await relay.close();server.closeAllConnections();await new Promise(r=>server.close(r));await fs.rm(config.__root,{recursive:true,force:true});}
