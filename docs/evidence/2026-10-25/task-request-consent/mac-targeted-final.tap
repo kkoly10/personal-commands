@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: CAP-09 a completed tool sequence states its actual verification scope
+ok 1 - CAP-09 a completed tool sequence states its actual verification scope
+  ---
+  duration_ms: 124.77825
+  type: 'test'
+  ...
+# Subtest: CAP-09 complete owned file outcome is verified from a fresh actual read
+ok 2 - CAP-09 complete owned file outcome is verified from a fresh actual read
+  ---
+  duration_ms: 146.234959
+  type: 'test'
+  ...
+# Subtest: CAP-09 wrong final data cannot complete and resume does not repeat the committed write
+ok 3 - CAP-09 wrong final data cannot complete and resume does not repeat the committed write
+  ---
+  duration_ms: 195.53225
+  type: 'test'
+  ...
+# Subtest: CAP-09 a completion observer cannot sneak in a mutating tool
+ok 4 - CAP-09 a completion observer cannot sneak in a mutating tool
+  ---
+  duration_ms: 30.057625
+  type: 'test'
+  ...
+# Subtest: verified human can use a direct non-AI action in Private Human while AI is denied
+ok 5 - verified human can use a direct non-AI action in Private Human while AI is denied
+  ---
+  duration_ms: 73.397209
+  type: 'test'
+  ...
+# Subtest: private state remains latched across a runtime restart and a fresh nonprivate pairing
+ok 6 - private state remains latched across a runtime restart and a fresh nonprivate pairing
+  ---
+  duration_ms: 67.627333
+  type: 'test'
+  ...
+# Subtest: removing a persisted privacy file is not treated as a handback
+ok 7 - removing a persisted privacy file is not treated as a handback
+  ---
+  duration_ms: 58.878958
+  type: 'test'
+  ...
+# Subtest: a whole task keeps foreground ownership between fill and submit
+ok 8 - a whole task keeps foreground ownership between fill and submit
+  ---
+  duration_ms: 218.474875
+  type: 'test'
+  ...
+# Subtest: task completion metadata prevents duplicate execution after a runtime restart
+ok 9 - task completion metadata prevents duplicate execution after a runtime restart
+  ---
+  duration_ms: 145.178417
+  type: 'test'
+  ...
+# Subtest: uncertain task does not blindly repeat completed earlier steps
+ok 10 - uncertain task does not blindly repeat completed earlier steps
+  ---
+  duration_ms: 148.609083
+  type: 'test'
+  ...
+# Subtest: long-running process retains workspace while unrelated work and stop can proceed
+ok 11 - long-running process retains workspace while unrelated work and stop can proceed
+  ---
+  duration_ms: 73.71775
+  type: 'test'
+  ...
+# Subtest: another authenticated client cannot terminate an owned process
+ok 12 - another authenticated client cannot terminate an owned process
+  ---
+  duration_ms: 33.811625
+  type: 'test'
+  ...
+# Subtest: private in-flight result is not later disclosed through the replay cache
+ok 13 - private in-flight result is not later disclosed through the replay cache
+  ---
+  duration_ms: 63.290542
+  type: 'test'
+  ...
+# Subtest: shutdown does not release device authority while a tracked action remains in flight
+ok 14 - shutdown does not release device authority while a tracked action remains in flight
+  ---
+  duration_ms: 49.477916
+  type: 'test'
+  ...
+# Subtest: original chat instruction completes several real fixture steps under one authenticated client
+ok 15 - original chat instruction completes several real fixture steps under one authenticated client
+  ---
+  duration_ms: 304.022375
+  type: 'test'
+  ...
+# Subtest: request receipts retain only a digest, not the conversation text or a new credential
+ok 16 - request receipts retain only a digest, not the conversation text or a new credential
+  ---
+  duration_ms: 0.521959
+  type: 'test'
+  ...
+# Subtest: a continuation can omit the original instruction without another authentication or write
+ok 17 - a continuation can omit the original instruction without another authentication or write
+  ---
+  duration_ms: 168.259292
+  type: 'test'
+  ...
+# Subtest: ordinary correction batches can retain the same original request reference
+ok 18 - ordinary correction batches can retain the same original request reference
+  ---
+  duration_ms: 158.740917
+  type: 'test'
+  ...
+# Subtest: request context survives an independent journal read without retaining its plaintext
+ok 19 - request context survives an independent journal read without retaining its plaintext
+  ---
+  duration_ms: 91.502459
+  type: 'test'
+  ...
+# Subtest: an existing task cannot silently substitute a different owner instruction
+ok 20 - an existing task cannot silently substitute a different owner instruction
+  ---
+  duration_ms: 70.792
+  type: 'test'
+  ...
+# Subtest: an earlier legacy task cannot be retroactively attributed to a new request
+ok 21 - an earlier legacy task cannot be retroactively attributed to a new request
+  ---
+  duration_ms: 63.008333
+  type: 'test'
+  ...
+# Subtest: request metadata never accepts owner identities, privilege flags or approval assertions
+ok 22 - request metadata never accepts owner identities, privilege flags or approval assertions
+  ---
+  duration_ms: 0.668583
+  type: 'test'
+  ...
+# Subtest: invalid context is rejected before any task effect
+ok 23 - invalid context is rejected before any task effect
+  ---
+  duration_ms: 15.102583
+  type: 'test'
+  ...
+# Subtest: another authenticated client cannot read the original client task
+ok 24 - another authenticated client cannot read the original client task
+  ---
+  duration_ms: 59.677167
+  type: 'test'
+  ...
+# Subtest: a revoked client cannot reuse its original instruction
+ok 25 - a revoked client cannot reuse its original instruction
+  ---
+  duration_ms: 57.104708
+  type: 'test'
+  ...
+# Subtest: context does not change Restricted read-only mode into Full mode
+ok 26 - context does not change Restricted read-only mode into Full mode
+  ---
+  duration_ms: 50.918334
+  type: 'test'
+  ...
+# Subtest: existing capability restrictions are not approval prompts and remain effective
+ok 27 - existing capability restrictions are not approval prompts and remain effective
+  ---
+  duration_ms: 49.9815
+  type: 'test'
+  ...
+# Subtest: Private Human still prevents effects after the task request
+ok 28 - Private Human still prevents effects after the task request
+  ---
+  duration_ms: 13.437333
+  type: 'test'
+  ...
+# Subtest: stop state still prevents effects regardless of the earlier request
+ok 29 - stop state still prevents effects regardless of the earlier request
+  ---
+  duration_ms: 64.260333
+  type: 'test'
+  ...
+# Subtest: journal progress updates cannot replace the original request metadata
+ok 30 - journal progress updates cannot replace the original request metadata
+  ---
+  duration_ms: 34.228333
+  type: 'test'
+  ...
+# Subtest: corrupt on-disk request metadata fails closed rather than inventing owner consent
+ok 31 - corrupt on-disk request metadata fails closed rather than inventing owner consent
+  ---
+  duration_ms: 19.982125
+  type: 'test'
+  ...
+# Subtest: the original task context never authorizes changed steps on a replay
+ok 32 - the original task context never authorizes changed steps on a replay
+  ---
+  duration_ms: 64.946375
+  type: 'test'
+  ...
+# Subtest: request references are bounded identifiers rather than arbitrary conversation text
+ok 33 - request references are bounded identifiers rather than arbitrary conversation text
+  ---
+  duration_ms: 0.250625
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1445.997792

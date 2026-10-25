@@ -25,6 +25,7 @@ import {VerifiedTargetRegistry} from './authorization/target-registry.mjs';
 import {readRuntimeProvenance} from './installation/runtime-provenance.mjs';
 import {policyReadiness} from './capability-contracts.mjs';
 import {taskSchema,expectationsMatch} from './tasks/task-schema.mjs';
+import {taskRequestReceipt,taskConsentContract} from './tasks/task-request-context.mjs';
 
 export class AgentRuntime {
   #principals=new WeakMap();
@@ -204,8 +205,9 @@ export class AgentRuntime {
     const fingerprint=sha256(jsonStable(checks.length?{steps:parsed.data.steps,completionChecks:parsed.data.completionChecks}:parsed.data.steps));
     const taskPrivacy=context.kind!=='human'?this.privacy.begin('task.run'):null;
     if(context.kind!=='human')this.remoteSessions.assertAiToolAllowed('task.run');
-    const record=await this.tasks.begin({clientId:context.clientId,operationId:parsed.data.operationId,fingerprint,steps:steps.length,resume:invocation.resume===true});
-    if(record.replay&&!checks.length){context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {taskId:record.id,status:'completed',completionScope:'TOOL_STEPS',declaredOutcomeVerified:false,idempotentReplay:true,priorResultUnavailable:true};}
+    const record=await this.tasks.begin({clientId:context.clientId,operationId:parsed.data.operationId,fingerprint,steps:steps.length,resume:invocation.resume===true,requestContext:taskRequestReceipt(parsed.data.requestContext)});
+    const requestSummary={taskConsent:taskConsentContract,...(record.requestContext?{requestContext:record.requestContext}:{})};
+    if(record.replay&&!checks.length){context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {...requestSummary,taskId:record.id,status:'completed',completionScope:'TOOL_STEPS',declaredOutcomeVerified:false,idempotentReplay:true,priorResultUnavailable:true};}
     if(this.activeTasks.has(record.id))throw new AgentError('Task is already active.','TASK_ALREADY_RUNNING');
     const controller=new AbortController(),abort=()=>controller.abort();invocation.signal?.addEventListener('abort',abort,{once:true});if(invocation.signal?.aborted)abort();
     this.activeTasks.set(record.id,{controller,clientId:context.clientId});context.signal=controller.signal;context.taskId=record.id;
@@ -242,7 +244,7 @@ export class AgentRuntime {
         if(!expectationsMatch(actual,check.expect))throw new AgentError('Fresh target readback did not match the declared final outcome. Previously committed effects were not repeated.','TASK_OUTCOME_UNVERIFIED');
         observed.push({tool:check.tool.name,verified:true,resultHash:sha256(jsonStable(actual)),expectationsHash:sha256(jsonStable(check.expect))});
       }
-      await this.tasks.update(record.id,{status:'completed',completionScope:checks.length?'DECLARED_FINAL_STATE_CHECKS':'TOOL_STEPS',verification:observed,verificationObservedAt:new Date().toISOString()});context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {taskId:record.id,status:'completed',completionScope:checks.length?'DECLARED_FINAL_STATE_CHECKS':'TOOL_STEPS',declaredOutcomeVerified:checks.length>0,verification:{checks:observed},...(record.replay?{idempotentReplay:true,priorResultUnavailable:true}:{}),results};
+      await this.tasks.update(record.id,{status:'completed',completionScope:checks.length?'DECLARED_FINAL_STATE_CHECKS':'TOOL_STEPS',verification:observed,verificationObservedAt:new Date().toISOString()});context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {...requestSummary,taskId:record.id,status:'completed',completionScope:checks.length?'DECLARED_FINAL_STATE_CHECKS':'TOOL_STEPS',declaredOutcomeVerified:checks.length>0,verification:{checks:observed},...(record.replay?{idempotentReplay:true,priorResultUnavailable:true}:{}),results};
     });}catch(error){const current=await this.tasks.status({clientId:context.clientId,operationId:parsed.data.operationId}).catch(()=>null);await this.tasks.update(record.id,{status:current?.inFlight?.sideEffect?'uncertain':controller.signal.aborted?'paused':'failed',reasonCode:error.code??'TASK_FAILED'}).catch(()=>{});throw error;}
     finally{invocation.signal?.removeEventListener('abort',abort);this.activeTasks.delete(record.id);}
   }
