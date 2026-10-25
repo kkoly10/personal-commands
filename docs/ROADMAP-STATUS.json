@@ -5681,8 +5681,9 @@
     "correctedFixtures": {
       "recoveryRoot": "ACTUAL_COMPILED_V2_LAYOUTS_PASS_4_OF_4",
       "scheduledTimer": "PASSED_ACTUAL_61066_MS_RECOVERY",
-      "completeWindowsRerun": "PENDING"
-    }
+      "completeWindowsRerun": "RUNNING_SOURCE_2b56fad_NOT_YET_ACCEPTED"
+    },
+    "finalQualification": "docs/evidence/2026-10-25/installer-handoff/final-qualification-running.json"
   },
   "windowsRecoveryMissingPayload20261025": {
     "report": "docs/WINDOWS-RECOVERY-MISSING-PAYLOAD-2026-10-25.md",

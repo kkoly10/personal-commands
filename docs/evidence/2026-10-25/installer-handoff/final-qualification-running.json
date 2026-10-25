@@ -1,0 +1,24 @@
+{
+  "state": "RUNNING_NOT_ACCEPTED",
+  "sourceCommit": "2b56fad3a2bedd6d45da0b1c73a594860dc9c226",
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "task": "PC Owned Full Handoff 2b56fad",
+  "sourceRoot": "C:/Users/Komlan/PersonalCommands/qa/windows-handoff-final-2b56fad/agent",
+  "status": "C:/Users/Komlan/PersonalCommands/qa/handoff-full-2b56fad/status.json",
+  "tap": "C:/Users/Komlan/PersonalCommands/qa/handoff-full-2b56fad/agent.tap",
+  "controller": "C:/Users/Komlan/PersonalCommands/qa/run-handoff-full-2b56fad.mjs",
+  "startedAt": "2026-10-25T06:00:51.782Z",
+  "controllerPid": 3292,
+  "compiledRecoveryExe": "C:/Users/Komlan/PersonalCommands/qa/PersonalCommands-Recover-20261025-v2-x64.exe",
+  "payload": {
+    "path": "C:/Users/Komlan/PersonalCommands/qa/windows-handoff-payload-2b56fad",
+    "files": 1605,
+    "treeDigest": "a1c648860ce404c67e9a4728682af62a45b75d9782dcaeacb5b94c5caafdaef1",
+    "sourceDirty": false,
+    "archiveBytes": 37651324,
+    "archiveSha256": "42db911e7c30fed1d8608ac9702d20b0894183891b9449944ba9e9463abcc54f"
+  },
+  "installedWindows11": "abf91f4_UNCHANGED",
+  "windows10": "OFFLINE_LOCAL_V2_LAUNCH_PENDING",
+  "next": "Read actual status and complete log; fix reproduced failures before handoff runtime publication/installation. Do not restart a running suite or treat this snapshot as completion."
+}
