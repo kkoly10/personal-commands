@@ -1,0 +1,2685 @@
+{
+  "schemaVersion": 1,
+  "applicationSourceCommit": "b6785610806f447bde2aee0b91abebc6e3dd5d17",
+  "installer": {
+    "file": "PersonalCommands-Setup-b6785610806f-x64.exe",
+    "bytes": 24578936,
+    "sha256": "71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3",
+    "payloadTreeDigest": "3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6",
+    "files": 1605
+  },
+  "records": {
+    "finalFullSuiteStatus": [
+      {
+        "path": "C:\\Users\\Komlan\\PersonalCommands\\qa\\handoff-full-b678561\\status.json",
+        "offset": 0,
+        "encoding": "utf8",
+        "lineCount": 1,
+        "truncated": false,
+        "nextOffset": null,
+        "sourceSize": 3897,
+        "totalLines": 1,
+        "partialLine": false,
+        "sourceSha256": "c66ff8a2e2b4a4247f7278d2c3be77cd5bb9cf5e43703f7bb99fbb1b2f8c5af1",
+        "decodingLossy": false,
+        "sourceEncoding": "utf8",
+        "characterOffset": 0,
+        "outputTransformed": false,
+        "returnedTextSha256": "c66ff8a2e2b4a4247f7278d2c3be77cd5bb9cf5e43703f7bb99fbb1b2f8c5af1",
+        "nextCharacterOffset": null,
+        "returnedTextEncoding": "utf8",
+        "outputTransformations": [],
+        "lineEndingNormalization": "CRLF_TO_LF",
+        "requestId": "8efd2adc-345b-4b26-bc57-c7ed4beb2eb8",
+        "requestState": "completed",
+        "text": "{\"state\":\"finished\",\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"startedAt\":\"2026-10-25T14:37:24.336Z\",\"endedAt\":\"2026-10-25T14:52:13.855Z\",\"exitCode\":0,\"signal\":null,\"bytes\":110735,\"sha256\":\"81480fe4b7d1853ed70935b35146c66004c7fe3e7d7bdf96058ed4ddd5bf1d1a\",\"tail\":\"nch failures preserve typed missing/denied distinction and never retry (5.242ms)\\n✔ Windows command ownership retains descendants and cancellation spares unrelated work (770.6225ms)\\n✔ Windows terminal executes long Unicode scripts and accepts interactive input (1231.1141ms)\\n✔ all first-party Windows replacement and uninstall paths share verified task retirement (8.4533ms)\\n✔ Reconnect waits for asynchronous task stop before issuing its start (692.0903ms)\\n✔ a stop failure preserves connection evidence and never issues a replacement start (468.3993ms)\\n✔ a stop deadline reports failure without issuing a replacement or clearing status (1261.8168ms)\\n✔ Windows recovery accepts inventory executable identities without changing exact PID or requested action (2.0661ms)\\n✔ Windows native recovery terminates the exact owned executable-name target and spares another process (452.3628ms)\\n✔ Windows shell reports actual command failure and preserves later recovery (3338.973ms)\\n✔ native snapshot retains controls after optional geometry failure, excludes passwords, and rejects changed targets (6010.2309ms)\\n✔ Windows task has independent indefinite recovery plus owner session triggers (402.5747ms)\\n✔ Windows supervisor recovers both clean and failed worker exits, avoids duplicates, and preserves privacy (5648.4212ms)\\n✔ Windows persistent disconnect blocks timer/manual starts until explicit resume (3044.405ms)\\n✔ Windows connection view rejects cached, malformed, future and reused-process status (4520.4145ms)\\n✔ Windows revoked or superseded worker stops automatic retry without erasing enrollment (1884.8445ms)\\n✔ Windows supervisor recovers an unresponsive worker and caps its local event log (17513.666ms)\\n✔ Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly (75898.5646ms)\\nℹ Independent timer recovery after launcher kill: 60981ms\\n✔ Windows private updater survives agent retirement without creating a privileged permanent service (6.1847ms)\\n✔ Windows updater scripts parse on Windows before handoff (348.9003ms)\\n✔ Windows ZIP transactions preserve Unicode/hidden/empty entries and never overwrite destinations (1041.3814ms)\\n✔ Windows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing (2621.0661ms)\\n✔ Windows native stdin preserves Unicode and volume no-op preserves mute state (1106.946ms)\\n✔ Visible Windows terminal returns the real exit code and independently observed Unicode file effect (894.6296ms)\\n✔ Windows package operations reject non-Windows managers and ambiguous/injected IDs (9.7356ms)\\n✔ Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID (7011.9556ms)\\n﹣ native Excel numeric patch preserves QName-only namespace declarations and unrelated package bytes (3.431ms) # Requires the explicit pinned Python document runtime.\\n﹣ PDF projection preserves namespaces and schema order without changing the editable workbook (0.1666ms) # Requires the explicit pinned Python document runtime.\\n﹣ malformed ignorable prefixes are rejected while valid future namespace declarations remain allowed (0.1417ms) # Requires the explicit pinned Python document runtime.\\n﹣ independent displayed pivot check rejects stale output even when the cache and input remain valid (0.1355ms) # Requires the explicit pinned Python document runtime.\\nℹ tests 972\\nℹ suites 0\\nℹ pass 817\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 155\\nℹ todo 0\\nℹ duration_ms 889231.4927\\n\"}"
+      }
+    ],
+    "finalWin11CompiledPreflight": [
+      {
+        "cwd": "C:\\Users\\Komlan\\PersonalCommands\\qa",
+        "pid": 13344,
+        "args": [
+          "compiled-stageonly-b678561.mjs"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "{\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"exeSha256\":\"71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3\",\"owned\":\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-compiled-b678561-a71c7218-66f7-4117-b519-78bb19da97b5\",\"startedAt\":\"2026-10-25T14:55:12.903Z\",\"ok\":true,\"exitCode\":0,\"payload\":{\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"treeDigest\":\"3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6\",\"createdAt\":\"2026-10-25T14:29:40.483Z\",\"fileCount\":1605},\"ownerTaskPreserved\":true,\"activationResourcesAbsent\":true,\"cleanupAbsent\":true,\"endedAt\":\"2026-10-25T14:55:44.467Z\"}",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": false,
+          "available": false,
+          "errorCode": null,
+          "eofRequested": false,
+          "writableEnded": false,
+          "writableFinished": false
+        },
+        "offset": 0,
+        "signal": null,
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T14:55:44.507Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": null,
+          "lastOutputAt": 1792940144470,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": 0,
+        "nextLine": 1,
+        "rendered": "[stdout] {\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"exeSha256\":\"71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3\",\"owned\":\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-compiled-b678561-a71c7218-66f7-4117-b519-78bb19da97b5\",\"startedAt\":\"2026-10-25T14:55:12.903Z\",\"ok\":true,\"exitCode\":0,\"payload\":{\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"treeDigest\":\"3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6\",\"createdAt\":\"2026-10-25T14:29:40.483Z\",\"fileCount\":1605},\"ownerTaskPreserved\":true,\"activationResourcesAbsent\":true,\"cleanupAbsent\":true,\"endedAt\":\"2026-10-25T14:55:44.467Z\"}",
+        "sessionId": "a1bd574b-088a-4476-b2bb-ea82ef062025",
+        "startedAt": "2026-10-25T14:55:11.665Z",
+        "truncated": false,
+        "executable": "C:\\Program Files\\nodejs\\node.exe",
+        "nextOffset": 1,
+        "rootExited": true,
+        "interactive": false,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 632,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 632
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": {
+          "nodeHeapLimitMb": 1024
+        },
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "72ca552e-9e9c-45b6-8543-8812df291878",
+        "requestState": "completed"
+      }
+    ],
+    "finalWin10CompiledPreflight": [
+      {
+        "cwd": "C:\\Users\\Komlan\\Downloads",
+        "pid": 19792,
+        "args": [
+          "-e",
+          "const fs=require('fs'),p=require('path'),cp=require('child_process'),crypto=require('crypto');const exe='C:/Users/Komlan/Downloads/PersonalCommands-Setup-b6785610806f-x64.exe',out='C:/Users/Komlan/PersonalCommands/qa/win10-final-b678561-verified',target=out+'/staged',sha=b=>crypto.createHash('sha256').update(b).digest('hex'),ps=process.env.SystemRoot+'/System32/WindowsPowerShell/v1.0/powershell.exe',pwa='C:/Users/Komlan/Desktop/Personal Commands.lnk';const runPS=code=>{const r=cp.spawnSync(ps,['-NoProfile','-NonInteractive','-Command',code],{encoding:'utf8',windowsHide:true,timeout:30000});if(r.status!==0)throw Error(r.stderr);return r.stdout};fs.mkdirSync(out,{recursive:true});if(fs.existsSync(target))throw Error('Stage fixture already exists');const taskBefore=sha(runPS(\"Export-ScheduledTask -TaskName 'Personal Commands Device'\")),pwaBefore=sha(fs.readFileSync(pwa)),b=fs.readFileSync(exe);if(b.length!==24578936||sha(b)!=='71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3')throw Error('EXE drift');let report={startedAt:new Date().toISOString(),sourceCommit:'b6785610806f447bde2aee0b91abebc6e3dd5d17',exeSha256:sha(b),target,platform:osInfo()};function osInfo(){return {platform:process.platform,version:require('os').release(),node:process.version}}try{const r=cp.spawnSync(exe,['/S','/STAGEONLY','/D='+p.resolve(target)],{windowsHide:true,encoding:'utf8',timeout:180000});if(r.status!==0)throw Error('StageOnly exit '+r.status+' '+r.stderr);const root=target+'/agent',m=JSON.parse(fs.readFileSync(root+'/RELEASE.json','utf8'));if(m.sourceCommit!==report.sourceCommit||m.files.length!==1605||m.treeDigest!=='3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6'||sha(JSON.stringify(m.files))!==m.treeDigest)throw Error('manifest drift');for(const f of m.files){if(f.kind!=='file'||f.path.split(/[\\\\/]/).includes('..'))throw Error('bad row');const file=p.join(root,f.path),s=fs.lstatSync(file);if(!s.isFile()||s.isSymbolicLink()||s.size!==f.size||sha(fs.readFileSync(file))!==f.sha256)throw Error('file drift '+f.path)}const taskAfter=sha(runPS(\"Export-ScheduledTask -TaskName 'Personal Commands Device'\")),pwaAfter=sha(fs.readFileSync(pwa));if(taskBefore!==taskAfter||pwaBefore!==pwaAfter||fs.existsSync(target+'/Uninstall.exe'))throw Error('activation side effect');report={...report,ok:true,fileCount:m.files.length,treeDigest:m.treeDigest,ownerTaskPreserved:true,pwaShortcutPreserved:true,pwaSha256:pwaAfter,activationResourcesAbsent:true};}catch(e){report={...report,ok:false,error:String(e)};process.exitCode=1}finally{report.endedAt=new Date().toISOString();fs.writeFileSync(out+'/acceptance.json',JSON.stringify(report,null,2)+'\\n');console.log(JSON.stringify(report))}"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "{\"startedAt\":\"2026-10-25T14:53:53.554Z\",\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"exeSha256\":\"71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3\",\"target\":\"C:/Users/Komlan/PersonalCommands/qa/win10-final-b678561-verified/staged\",\"platform\":{\"platform\":\"win32\",\"version\":\"10.0.18363\",\"node\":\"v24.15.0\"},\"ok\":true,\"fileCount\":1605,\"treeDigest\":\"3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6\",\"ownerTaskPreserved\":true,\"pwaShortcutPreserved\":true,\"pwaSha256\":\"1e6b85bfb378db10e6b4ff36cdd9175b49a84aafa356689c348c08f57a9a7669\",\"activationResourcesAbsent\":true,\"endedAt\":\"2026-10-25T14:54:06.287Z\"}",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": false,
+          "available": false,
+          "errorCode": null,
+          "eofRequested": false,
+          "writableEnded": false,
+          "writableFinished": false
+        },
+        "offset": 0,
+        "signal": null,
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T14:54:06.297Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": null,
+          "lastOutputAt": 1792940046274,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": 0,
+        "nextLine": 1,
+        "rendered": "[stdout] {\"startedAt\":\"2026-10-25T14:53:53.554Z\",\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"exeSha256\":\"71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3\",\"target\":\"C:/Users/Komlan/PersonalCommands/qa/win10-final-b678561-verified/staged\",\"platform\":{\"platform\":\"win32\",\"version\":\"10.0.18363\",\"node\":\"v24.15.0\"},\"ok\":true,\"fileCount\":1605,\"treeDigest\":\"3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6\",\"ownerTaskPreserved\":true,\"pwaShortcutPreserved\":true,\"pwaSha256\":\"1e6b85bfb378db10e6b4ff36cdd9175b49a84aafa356689c348c08f57a9a7669\",\"activationResourcesAbsent\":true,\"endedAt\":\"2026-10-25T14:54:06.287Z\"}",
+        "sessionId": "719ec31e-30c9-41c5-9ef8-f2f8074375b5",
+        "startedAt": "2026-10-25T14:53:52.700Z",
+        "truncated": false,
+        "executable": "C:\\Users\\Komlan\\PersonalCommands\\releases\\2ef5d4386df4029738836ceb6f4cb2eb4ae024a6\\agent\\runtime\\node.exe",
+        "nextOffset": 1,
+        "rootExited": true,
+        "interactive": false,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 644,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 644
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": {
+          "nodeHeapLimitMb": 2048
+        },
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "255e3ca9-16fa-4c04-b28e-01e4f2d1852a",
+        "requestState": "completed"
+      }
+    ],
+    "finalPreflightCallerRed": [
+      {
+        "cwd": "C:\\Users\\Komlan\\Downloads",
+        "pid": 14228,
+        "args": [
+          "-e",
+          "const fs=require('fs'),p=require('path'),cp=require('child_process'),crypto=require('crypto');const exe='C:/Users/Komlan/Downloads/PersonalCommands-Setup-b6785610806f-x64.exe',out='C:/Users/Komlan/PersonalCommands/qa/win10-final-b678561',target=out+'/staged',sha=b=>crypto.createHash('sha256').update(b).digest('hex'),ps=process.env.SystemRoot+'/System32/WindowsPowerShell/v1.0/powershell.exe',pwa='C:/Users/Komlan/Desktop/Personal Commands.lnk';const runPS=code=>{const r=cp.spawnSync(ps,['-NoProfile','-NonInteractive','-Command',code],{encoding:'utf8',windowsHide:true,timeout:30000});if(r.status!==0)throw Error(r.stderr);return r.stdout};fs.mkdirSync(out,{recursive:true});if(fs.existsSync(target))throw Error('Stage fixture already exists');const taskBefore=sha(runPS(\"Export-ScheduledTask -TaskName 'Personal Commands Device'\")),pwaBefore=sha(fs.readFileSync(pwa)),b=fs.readFileSync(exe);if(b.length!==24578936||sha(b)!=='71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3')throw Error('EXE drift');let report={startedAt:new Date().toISOString(),sourceCommit:'b6785610806f029738836ceb6f4cb2eb4ae024a6',exeSha256:sha(b),target,platform:osInfo()};function osInfo(){return {platform:process.platform,version:require('os').release(),node:process.version}}try{const r=cp.spawnSync(exe,['/S','/STAGEONLY','/D='+p.resolve(target)],{windowsHide:true,encoding:'utf8',timeout:180000});if(r.status!==0)throw Error('StageOnly exit '+r.status+' '+r.stderr);const root=target+'/agent',m=JSON.parse(fs.readFileSync(root+'/RELEASE.json','utf8'));if(m.sourceCommit!==report.sourceCommit||m.files.length!==1605||m.treeDigest!=='3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6'||sha(JSON.stringify(m.files))!==m.treeDigest)throw Error('manifest drift');for(const f of m.files){if(f.kind!=='file'||f.path.split(/[\\\\/]/).includes('..'))throw Error('bad row');const file=p.join(root,f.path),s=fs.lstatSync(file);if(!s.isFile()||s.isSymbolicLink()||s.size!==f.size||sha(fs.readFileSync(file))!==f.sha256)throw Error('file drift '+f.path)}const taskAfter=sha(runPS(\"Export-ScheduledTask -TaskName 'Personal Commands Device'\")),pwaAfter=sha(fs.readFileSync(pwa));if(taskBefore!==taskAfter||pwaBefore!==pwaAfter||fs.existsSync(target+'/Uninstall.exe'))throw Error('activation side effect');report={...report,ok:true,fileCount:m.files.length,treeDigest:m.treeDigest,ownerTaskPreserved:true,pwaShortcutPreserved:true,pwaSha256:pwaAfter,activationResourcesAbsent:true};}catch(e){report={...report,ok:false,error:String(e)};process.exitCode=1}finally{report.endedAt=new Date().toISOString();fs.writeFileSync(out+'/acceptance.json',JSON.stringify(report,null,2)+'\\n');console.log(JSON.stringify(report))}"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "{\"startedAt\":\"2026-10-25T14:52:29.012Z\",\"sourceCommit\":\"b6785610806f029738836ceb6f4cb2eb4ae024a6\",\"exeSha256\":\"71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3\",\"target\":\"C:/Users/Komlan/PersonalCommands/qa/win10-final-b678561/staged\",\"platform\":{\"platform\":\"win32\",\"version\":\"10.0.18363\",\"node\":\"v24.15.0\"},\"ok\":false,\"error\":\"Error: manifest drift\",\"endedAt\":\"2026-10-25T14:52:41.661Z\"}",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": false,
+          "available": false,
+          "errorCode": null,
+          "eofRequested": false,
+          "writableEnded": false,
+          "writableFinished": false
+        },
+        "offset": 0,
+        "signal": null,
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T14:52:41.726Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": null,
+          "lastOutputAt": 1792939961656,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": 1,
+        "nextLine": 1,
+        "rendered": "[stdout] {\"startedAt\":\"2026-10-25T14:52:29.012Z\",\"sourceCommit\":\"b6785610806f029738836ceb6f4cb2eb4ae024a6\",\"exeSha256\":\"71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3\",\"target\":\"C:/Users/Komlan/PersonalCommands/qa/win10-final-b678561/staged\",\"platform\":{\"platform\":\"win32\",\"version\":\"10.0.18363\",\"node\":\"v24.15.0\"},\"ok\":false,\"error\":\"Error: manifest drift\",\"endedAt\":\"2026-10-25T14:52:41.661Z\"}",
+        "sessionId": "27b2e0d5-148f-46bd-b41f-eb21d95da3ca",
+        "startedAt": "2026-10-25T14:52:28.116Z",
+        "truncated": false,
+        "executable": "C:\\Users\\Komlan\\PersonalCommands\\releases\\2ef5d4386df4029738836ceb6f4cb2eb4ae024a6\\agent\\runtime\\node.exe",
+        "nextOffset": 1,
+        "rootExited": true,
+        "interactive": false,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 405,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 405
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": {
+          "nodeHeapLimitMb": 2048
+        },
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "b55c2245-09cf-4d1f-961d-b4a2e52f1729",
+        "requestState": "completed"
+      }
+    ],
+    "delivery-win10-health": [
+      {
+        "ok": true,
+        "mode": "full",
+        "release": {
+          "createdAt": "2026-10-25T14:29:40.483Z",
+          "treeDigest": "3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6",
+          "sourceCommit": "b6785610806f447bde2aee0b91abebc6e3dd5d17"
+        },
+        "processId": 3756,
+        "timestamp": "2026-10-25T15:08:52.268Z",
+        "killSwitch": {
+          "active": false,
+          "reason": "MARKER_ABSENT",
+          "safetyHoldActive": false,
+          "ownerEmergencyStopActive": false
+        },
+        "controlLimits": {
+          "keyboard": {
+            "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+          },
+          "mouseFallback": {
+            "enabled": true,
+            "reasonCode": "ENABLED"
+          },
+          "screenCapture": {
+            "enabled": true,
+            "osPermission": "NOT_PROBED_BY_HEALTH",
+            "maximumInlineBytes": 2097152
+          },
+          "systemDialogs": {
+            "cancelTool": null,
+            "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+            "discoveryTool": null,
+            "authentication": "HUMAN_REQUIRED",
+            "allSystemScreensSupported": false
+          }
+        },
+        "policyProfile": "personal_trusted_owner",
+        "configuredMode": "full",
+        "processSessions": 11,
+        "killSwitchActive": false,
+        "ownerTrustActive": true,
+        "safetyHoldActive": false,
+        "runtimeProvenance": {
+          "state": "unrecorded",
+          "nativeVerified": false,
+          "sourceVerified": false,
+          "immutableRelease": false,
+          "publisherAuthenticated": false
+        },
+        "authorizationBasis": "local_user_consent",
+        "localConsentStatus": "LOCAL_USER_FULL_CONTROL",
+        "processUptimeSeconds": 777,
+        "connectionDiagnostics": {
+          "state": "observed",
+          "source": "fixed_first_party_lifecycle_fields",
+          "status": {
+            "state": "connected",
+            "failures": 0,
+            "processId": 3756,
+            "telemetry": {
+              "failedWrites": 0
+            },
+            "updatedAt": "2026-10-25T15:08:52.260Z",
+            "ageSeconds": 0,
+            "activeCommands": 0,
+            "matchesCurrentProcess": true
+          },
+          "supervisor": {
+            "state": "read",
+            "events": [
+              {
+                "at": "2026-10-25T02:38:12.242Z",
+                "event": "worker_started",
+                "workerPid": 7072,
+                "supervisorPid": 9760
+              },
+              {
+                "at": "2026-10-25T02:38:14.041Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 7072,
+                "supervisorPid": 9760
+              },
+              {
+                "at": "2026-10-25T02:38:14.044Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 30,
+                "supervisorPid": 9760
+              },
+              {
+                "at": "2026-10-25T02:38:44.084Z",
+                "event": "worker_started",
+                "workerPid": 12924,
+                "supervisorPid": 9760
+              },
+              {
+                "at": "2026-10-25T02:38:46.874Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 12924,
+                "supervisorPid": 9760
+              },
+              {
+                "at": "2026-10-25T02:38:46.877Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 30,
+                "supervisorPid": 9760
+              },
+              {
+                "at": "2026-10-25T02:39:09.689Z",
+                "event": "supervisor_started",
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:10.880Z",
+                "event": "worker_started",
+                "workerPid": 20000,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:13.190Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 20000,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:13.199Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 1,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:14.225Z",
+                "event": "worker_started",
+                "workerPid": 10012,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:15.920Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 10012,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:15.923Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 2,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:17.938Z",
+                "event": "worker_started",
+                "workerPid": 17536,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:19.787Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 17536,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:19.789Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 4,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:23.804Z",
+                "event": "worker_started",
+                "workerPid": 8088,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:25.432Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 8088,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:25.435Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 8,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:33.453Z",
+                "event": "worker_started",
+                "workerPid": 9128,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:35.103Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 9128,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:35.105Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 16,
+                "supervisorPid": 7284
+              },
+              {
+                "at": "2026-10-25T02:39:50.370Z",
+                "event": "supervisor_started",
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:39:50.894Z",
+                "event": "worker_started",
+                "workerPid": 15288,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:39:52.614Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 15288,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:39:52.622Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 1,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:39:53.642Z",
+                "event": "worker_started",
+                "workerPid": 14360,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:39:55.006Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 14360,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:39:55.008Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 2,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:39:57.022Z",
+                "event": "worker_started",
+                "workerPid": 20080,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:39:58.719Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 20080,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:39:58.721Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 4,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:40:02.735Z",
+                "event": "worker_started",
+                "workerPid": 5140,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:40:04.467Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 5140,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:40:04.470Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 8,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:40:12.488Z",
+                "event": "worker_started",
+                "workerPid": 4232,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:40:14.189Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 4232,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:40:14.190Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 16,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:40:30.262Z",
+                "event": "worker_started",
+                "workerPid": 18292,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:40:31.951Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 18292,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:40:31.954Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 30,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:41:02.035Z",
+                "event": "worker_started",
+                "workerPid": 3576,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:41:04.273Z",
+                "event": "worker_exited",
+                "exitCode": 1,
+                "workerPid": 3576,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:41:04.276Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 30,
+                "supervisorPid": 16340
+              },
+              {
+                "at": "2026-10-25T02:46:39.523Z",
+                "event": "supervisor_started",
+                "supervisorPid": 11880
+              },
+              {
+                "at": "2026-10-25T02:46:39.781Z",
+                "event": "worker_started",
+                "workerPid": 8212,
+                "supervisorPid": 11880
+              },
+              {
+                "at": "2026-10-25T04:36:41.541Z",
+                "event": "supervisor_started",
+                "supervisorPid": 476
+              },
+              {
+                "at": "2026-10-25T04:36:41.809Z",
+                "event": "worker_started",
+                "workerPid": 20380,
+                "supervisorPid": 476
+              },
+              {
+                "at": "2026-10-25T04:36:43.782Z",
+                "event": "supervisor_started",
+                "supervisorPid": 13124
+              },
+              {
+                "at": "2026-10-25T04:36:43.995Z",
+                "event": "worker_started",
+                "workerPid": 11532,
+                "supervisorPid": 13124
+              },
+              {
+                "at": "2026-10-25T04:36:47.754Z",
+                "event": "supervisor_started",
+                "supervisorPid": 484
+              },
+              {
+                "at": "2026-10-25T04:36:47.908Z",
+                "event": "worker_started",
+                "workerPid": 15032,
+                "supervisorPid": 484
+              },
+              {
+                "at": "2026-10-25T04:36:49.129Z",
+                "event": "supervisor_started",
+                "supervisorPid": 9312
+              },
+              {
+                "at": "2026-10-25T04:36:49.288Z",
+                "event": "worker_started",
+                "workerPid": 18580,
+                "supervisorPid": 9312
+              },
+              {
+                "at": "2026-10-25T04:36:51.833Z",
+                "event": "supervisor_started",
+                "supervisorPid": 9760
+              },
+              {
+                "at": "2026-10-25T04:36:51.995Z",
+                "event": "worker_started",
+                "workerPid": 12684,
+                "supervisorPid": 9760
+              },
+              {
+                "at": "2026-10-25T12:58:13.062Z",
+                "event": "supervisor_started",
+                "supervisorPid": 7584
+              },
+              {
+                "at": "2026-10-25T12:58:13.327Z",
+                "event": "worker_started",
+                "workerPid": 6632,
+                "supervisorPid": 7584
+              },
+              {
+                "at": "2026-10-25T13:55:28.414Z",
+                "event": "supervisor_started",
+                "supervisorPid": 460
+              },
+              {
+                "at": "2026-10-25T13:55:28.981Z",
+                "event": "worker_started",
+                "workerPid": 18588,
+                "supervisorPid": 460
+              },
+              {
+                "at": "2026-10-25T14:18:55.888Z",
+                "event": "supervisor_started",
+                "supervisorPid": 2020
+              },
+              {
+                "at": "2026-10-25T14:18:56.406Z",
+                "event": "worker_started",
+                "workerPid": 16960,
+                "supervisorPid": 2020
+              },
+              {
+                "at": "2026-10-25T14:55:54.974Z",
+                "event": "supervisor_started",
+                "supervisorPid": 5752
+              },
+              {
+                "at": "2026-10-25T14:55:55.131Z",
+                "event": "worker_started",
+                "workerPid": 3756,
+                "supervisorPid": 5752
+              }
+            ],
+            "malformedRows": 0,
+            "historyLimited": true
+          },
+          "nativeCrashes": {
+            "state": "no_supervised_crash_in_retained_history"
+          },
+          "interpretation": "Historical records are evidence, not proof of the current process cause. A stale or unreadable telemetry file alone does not establish that the connected agent is offline.",
+          "lastWorkerFailure": {
+            "at": "2026-10-25T02:41:04.248Z",
+            "code": "UNCLASSIFIED_FAILURE",
+            "phase": "startup_or_worker",
+            "state": "recorded",
+            "processId": 3576
+          }
+        },
+        "ownerEmergencyStopActive": false,
+        "requestId": "37e48993-c33e-4b98-99f1-97ac70a7f9a5",
+        "requestState": "completed"
+      }
+    ],
+    "delivery-win11-health": [
+      {
+        "ok": true,
+        "mode": "full",
+        "release": null,
+        "processId": 11260,
+        "timestamp": "2026-10-25T15:08:55.098Z",
+        "killSwitch": {
+          "active": false,
+          "reason": "MARKER_ABSENT",
+          "safetyHoldActive": false,
+          "ownerEmergencyStopActive": false
+        },
+        "controlLimits": {
+          "keyboard": {
+            "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+          },
+          "mouseFallback": {
+            "enabled": true,
+            "reasonCode": "ENABLED"
+          },
+          "screenCapture": {
+            "enabled": true,
+            "osPermission": "NOT_PROBED_BY_HEALTH",
+            "maximumInlineBytes": 2097152
+          },
+          "systemDialogs": {
+            "cancelTool": null,
+            "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+            "discoveryTool": null,
+            "authentication": "HUMAN_REQUIRED",
+            "allSystemScreensSupported": false
+          }
+        },
+        "policyProfile": "developer",
+        "configuredMode": "full",
+        "processSessions": 7,
+        "killSwitchActive": false,
+        "ownerTrustActive": false,
+        "safetyHoldActive": false,
+        "runtimeProvenance": {
+          "state": "verified",
+          "createdAt": "2026-10-25T14:35:44.165Z",
+          "composition": "source-overlay-with-preserved-native",
+          "sourceCommit": "b6785610806f447bde2aee0b91abebc6e3dd5d17",
+          "integrityBasis": "local_install_record",
+          "nativeVerified": true,
+          "sourceVerified": true,
+          "nativeFileCount": 26,
+          "sourceFileCount": 262,
+          "immutableRelease": false,
+          "publisherAuthenticated": false
+        },
+        "authorizationBasis": "owner_selected_windows_install",
+        "localConsentStatus": "LOCAL_CONTROL_NOT_SELECTED",
+        "processUptimeSeconds": 1988,
+        "connectionDiagnostics": {
+          "state": "observed",
+          "source": "fixed_first_party_lifecycle_fields",
+          "status": {
+            "state": "connected",
+            "failures": 0,
+            "processId": 11260,
+            "telemetry": {
+              "failedWrites": 0
+            },
+            "updatedAt": "2026-10-25T15:08:54.573Z",
+            "ageSeconds": 0,
+            "activeCommands": 0,
+            "matchesCurrentProcess": true
+          },
+          "supervisor": {
+            "state": "read",
+            "events": [
+              {
+                "at": "2026-10-19T22:40:43.570Z",
+                "event": "worker_started",
+                "workerPid": 8768,
+                "supervisorPid": 12196
+              },
+              {
+                "at": "2026-10-20T22:00:02.320Z",
+                "event": "supervisor_started",
+                "supervisorPid": 11860
+              },
+              {
+                "at": "2026-10-20T22:00:09.877Z",
+                "event": "worker_started",
+                "workerPid": 13300,
+                "supervisorPid": 11860
+              },
+              {
+                "at": "2026-10-20T23:00:44.201Z",
+                "event": "supervisor_started",
+                "supervisorPid": 6212
+              },
+              {
+                "at": "2026-10-20T23:00:44.729Z",
+                "event": "worker_started",
+                "workerPid": 9212,
+                "supervisorPid": 6212
+              },
+              {
+                "at": "2026-10-21T17:43:38.193Z",
+                "event": "supervisor_started",
+                "supervisorPid": 8028
+              },
+              {
+                "at": "2026-10-21T17:43:38.453Z",
+                "event": "worker_started",
+                "workerPid": 3788,
+                "supervisorPid": 8028
+              },
+              {
+                "at": "2026-10-21T18:28:59.045Z",
+                "event": "supervisor_started",
+                "supervisorPid": 18476
+              },
+              {
+                "at": "2026-10-21T18:28:59.309Z",
+                "event": "worker_started",
+                "workerPid": 17452,
+                "supervisorPid": 18476
+              },
+              {
+                "at": "2026-10-21T22:04:07.280Z",
+                "event": "supervisor_started",
+                "supervisorPid": 5624
+              },
+              {
+                "at": "2026-10-21T22:04:07.736Z",
+                "event": "worker_started",
+                "workerPid": 18468,
+                "supervisorPid": 5624
+              },
+              {
+                "at": "2026-10-21T22:17:29.891Z",
+                "event": "supervisor_started",
+                "supervisorPid": 18796
+              },
+              {
+                "at": "2026-10-21T22:17:30.150Z",
+                "event": "worker_started",
+                "workerPid": 1908,
+                "supervisorPid": 18796
+              },
+              {
+                "at": "2026-10-21T22:42:23.670Z",
+                "event": "supervisor_started",
+                "supervisorPid": 16216
+              },
+              {
+                "at": "2026-10-21T22:42:23.914Z",
+                "event": "worker_started",
+                "workerPid": 15196,
+                "supervisorPid": 16216
+              },
+              {
+                "at": "2026-10-21T22:52:57.669Z",
+                "event": "supervisor_started",
+                "supervisorPid": 8392
+              },
+              {
+                "at": "2026-10-21T22:52:57.932Z",
+                "event": "worker_started",
+                "workerPid": 2612,
+                "supervisorPid": 8392
+              },
+              {
+                "at": "2026-10-22T05:45:20.946Z",
+                "event": "supervisor_started",
+                "supervisorPid": 1312
+              },
+              {
+                "at": "2026-10-22T05:45:21.198Z",
+                "event": "worker_started",
+                "workerPid": 18228,
+                "supervisorPid": 1312
+              },
+              {
+                "at": "2026-10-22T14:15:15.431Z",
+                "event": "supervisor_started",
+                "supervisorPid": 18808
+              },
+              {
+                "at": "2026-10-22T14:15:15.774Z",
+                "event": "worker_started",
+                "workerPid": 13748,
+                "supervisorPid": 18808
+              },
+              {
+                "at": "2026-10-22T17:08:33.140Z",
+                "event": "supervisor_started",
+                "supervisorPid": 13452
+              },
+              {
+                "at": "2026-10-22T17:08:35.745Z",
+                "event": "worker_started",
+                "workerPid": 18508,
+                "supervisorPid": 13452
+              },
+              {
+                "at": "2026-10-22T22:10:46.436Z",
+                "event": "supervisor_started",
+                "supervisorPid": 12680
+              },
+              {
+                "at": "2026-10-22T22:10:46.853Z",
+                "event": "worker_started",
+                "workerPid": 14804,
+                "supervisorPid": 12680
+              },
+              {
+                "at": "2026-10-22T22:31:41.004Z",
+                "event": "supervisor_started",
+                "supervisorPid": 5520
+              },
+              {
+                "at": "2026-10-22T22:31:41.266Z",
+                "event": "worker_started",
+                "workerPid": 9676,
+                "supervisorPid": 5520
+              },
+              {
+                "at": "2026-10-22T23:49:37.869Z",
+                "event": "supervisor_started",
+                "supervisorPid": 3596
+              },
+              {
+                "at": "2026-10-22T23:49:38.113Z",
+                "event": "worker_started",
+                "workerPid": 3196,
+                "supervisorPid": 3596
+              },
+              {
+                "at": "2026-10-23T00:04:38.043Z",
+                "event": "supervisor_started",
+                "supervisorPid": 5624
+              },
+              {
+                "at": "2026-10-23T00:04:38.285Z",
+                "event": "worker_started",
+                "workerPid": 16912,
+                "supervisorPid": 5624
+              },
+              {
+                "at": "2026-10-23T00:51:06.830Z",
+                "event": "worker_exited",
+                "exitCode": -1073740791,
+                "workerPid": 16912,
+                "supervisorPid": 5624
+              },
+              {
+                "at": "2026-10-23T00:51:06.858Z",
+                "event": "retry_scheduled",
+                "delaySeconds": 1,
+                "supervisorPid": 5624
+              },
+              {
+                "at": "2026-10-23T00:51:07.895Z",
+                "event": "worker_started",
+                "workerPid": 13652,
+                "supervisorPid": 5624
+              },
+              {
+                "at": "2026-10-23T01:03:45.577Z",
+                "event": "supervisor_started",
+                "supervisorPid": 18604
+              },
+              {
+                "at": "2026-10-23T01:03:45.820Z",
+                "event": "worker_started",
+                "workerPid": 17316,
+                "supervisorPid": 18604
+              },
+              {
+                "at": "2026-10-23T04:33:10.509Z",
+                "event": "supervisor_started",
+                "supervisorPid": 18500
+              },
+              {
+                "at": "2026-10-23T04:33:10.750Z",
+                "event": "worker_started",
+                "workerPid": 3628,
+                "supervisorPid": 18500
+              },
+              {
+                "at": "2026-10-23T07:20:09.326Z",
+                "event": "supervisor_started",
+                "supervisorPid": 16520
+              },
+              {
+                "at": "2026-10-23T07:20:09.561Z",
+                "event": "worker_started",
+                "workerPid": 3792,
+                "supervisorPid": 16520
+              },
+              {
+                "at": "2026-10-23T07:53:31.061Z",
+                "event": "supervisor_started",
+                "supervisorPid": 19304
+              },
+              {
+                "at": "2026-10-23T07:53:31.493Z",
+                "event": "worker_started",
+                "workerPid": 17772,
+                "supervisorPid": 19304
+              },
+              {
+                "at": "2026-10-23T17:51:18.663Z",
+                "event": "supervisor_started",
+                "supervisorPid": 6928
+              },
+              {
+                "at": "2026-10-23T17:51:18.941Z",
+                "event": "worker_started",
+                "workerPid": 7128,
+                "supervisorPid": 6928
+              },
+              {
+                "at": "2026-10-23T18:02:44.384Z",
+                "event": "supervisor_started",
+                "supervisorPid": 17788
+              },
+              {
+                "at": "2026-10-23T18:02:44.910Z",
+                "event": "worker_started",
+                "workerPid": 7324,
+                "supervisorPid": 17788
+              },
+              {
+                "at": "2026-10-23T18:45:06.976Z",
+                "event": "supervisor_started",
+                "supervisorPid": 8448
+              },
+              {
+                "at": "2026-10-23T18:45:07.224Z",
+                "event": "worker_started",
+                "workerPid": 17072,
+                "supervisorPid": 8448
+              },
+              {
+                "at": "2026-10-24T00:56:00.144Z",
+                "event": "supervisor_started",
+                "supervisorPid": 6796
+              },
+              {
+                "at": "2026-10-24T00:56:00.564Z",
+                "event": "worker_started",
+                "workerPid": 17404,
+                "supervisorPid": 6796
+              },
+              {
+                "at": "2026-10-25T02:12:48.253Z",
+                "event": "supervisor_started",
+                "supervisorPid": 16788
+              },
+              {
+                "at": "2026-10-25T02:12:48.855Z",
+                "event": "worker_started",
+                "workerPid": 3628,
+                "supervisorPid": 16788
+              },
+              {
+                "at": "2026-10-25T03:44:29.730Z",
+                "event": "supervisor_started",
+                "supervisorPid": 3292
+              },
+              {
+                "at": "2026-10-25T03:44:30.180Z",
+                "event": "worker_started",
+                "workerPid": 1608,
+                "supervisorPid": 3292
+              },
+              {
+                "at": "2026-10-25T03:54:56.034Z",
+                "event": "supervisor_started",
+                "supervisorPid": 17748
+              },
+              {
+                "at": "2026-10-25T03:54:56.320Z",
+                "event": "worker_started",
+                "workerPid": 4680,
+                "supervisorPid": 17748
+              },
+              {
+                "at": "2026-10-25T03:59:07.244Z",
+                "event": "supervisor_started",
+                "supervisorPid": 14200
+              },
+              {
+                "at": "2026-10-25T03:59:07.649Z",
+                "event": "worker_started",
+                "workerPid": 19092,
+                "supervisorPid": 14200
+              },
+              {
+                "at": "2026-10-25T13:54:38.557Z",
+                "event": "supervisor_started",
+                "supervisorPid": 13424
+              },
+              {
+                "at": "2026-10-25T13:54:39.014Z",
+                "event": "worker_started",
+                "workerPid": 16668,
+                "supervisorPid": 13424
+              },
+              {
+                "at": "2026-10-25T14:16:09.356Z",
+                "event": "supervisor_started",
+                "supervisorPid": 8856
+              },
+              {
+                "at": "2026-10-25T14:16:09.722Z",
+                "event": "worker_started",
+                "workerPid": 5796,
+                "supervisorPid": 8856
+              },
+              {
+                "at": "2026-10-25T14:35:46.198Z",
+                "event": "supervisor_started",
+                "supervisorPid": 1848
+              },
+              {
+                "at": "2026-10-25T14:35:46.460Z",
+                "event": "worker_started",
+                "workerPid": 11260,
+                "supervisorPid": 1848
+              }
+            ],
+            "malformedRows": 0,
+            "historyLimited": true
+          },
+          "nativeCrashes": {
+            "log": "Application",
+            "state": "observed",
+            "events": [],
+            "limited": false,
+            "queryCount": 1,
+            "pidMismatches": 0,
+            "scannedEvents": 0,
+            "interpretation": "Application Error PID/time matches identify a supervised process. WER application/time-only candidates are not proof of that process or a root cause. Exception codes alone do not identify a fail-fast subcode or stack.",
+            "nodeCandidates": 0
+          },
+          "interpretation": "Historical records are evidence, not proof of the current process cause. A stale or unreadable telemetry file alone does not establish that the connected agent is offline.",
+          "lastWorkerFailure": {
+            "state": "absent"
+          }
+        },
+        "ownerEmergencyStopActive": false,
+        "requestId": "6bb9941c-18dd-48c9-9e2b-5142c20f05c2",
+        "requestState": "completed"
+      }
+    ],
+    "final-win10-ui": [
+      {
+        "app": "powershell.exe",
+        "dpi": 96,
+        "pid": 9504,
+        "bounds": {
+          "x": 650,
+          "y": 325,
+          "width": 620,
+          "height": 430
+        },
+        "window": "Personal Commands - Control - This Windows PC",
+        "enabled": true,
+        "partial": false,
+        "elements": [
+          {
+            "name": "Personal Commands - Control - This Windows PC",
+            "role": "Window",
+            "bounds": {
+              "x": 650,
+              "y": 325,
+              "width": 620,
+              "height": 430
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.1902006",
+            "offscreen": false,
+            "runtimeId": "42.1902006",
+            "secureInput": false,
+            "automationId": ""
+          },
+          {
+            "name": "Connection: connected\r\nFull Control is enabled.\r\nLast update: 2026-10-25T15:02:19.967Z\r\nDevice: 168acccf-016e-492c-8543-26b8b33c7049",
+            "role": "Text",
+            "bounds": {
+              "x": 678,
+              "y": 376,
+              "width": 570,
+              "height": 125
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.1246636",
+            "offscreen": false,
+            "runtimeId": "42.1246636",
+            "secureInput": false,
+            "automationId": "1246636"
+          },
+          {
+            "name": "Choose Full Control to run computer commands through your connected AI. Restricted limits commands. Stop and Private mode stay independent. Disconnect stays disconnected until Reconnect. Desktop control needs an awake, signed-in, unlocked Windows session.",
+            "role": "Text",
+            "bounds": {
+              "x": 678,
+              "y": 641,
+              "width": 570,
+              "height": 95
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.1115556",
+            "offscreen": false,
+            "runtimeId": "42.1115556",
+            "secureInput": false,
+            "automationId": "1115556"
+          },
+          {
+            "name": "Enable Full Control",
+            "role": "Button",
+            "bounds": {
+              "x": 678,
+              "y": 511,
+              "width": 270,
+              "height": 34
+            },
+            "enabled": true,
+            "focused": true,
+            "elementId": "42.3868064",
+            "offscreen": false,
+            "runtimeId": "42.3868064",
+            "secureInput": false,
+            "automationId": "3868064"
+          },
+          {
+            "name": "Use Restricted Mode",
+            "role": "Button",
+            "bounds": {
+              "x": 968,
+              "y": 511,
+              "width": 270,
+              "height": 34
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.3081506",
+            "offscreen": false,
+            "runtimeId": "42.3081506",
+            "secureInput": false,
+            "automationId": "3081506"
+          },
+          {
+            "name": "Private mode",
+            "role": "Button",
+            "bounds": {
+              "x": 678,
+              "y": 571,
+              "width": 170,
+              "height": 32
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.4064540",
+            "offscreen": false,
+            "runtimeId": "42.4064540",
+            "secureInput": false,
+            "automationId": "4064540"
+          },
+          {
+            "name": "Reconnect",
+            "role": "Button",
+            "bounds": {
+              "x": 888,
+              "y": 571,
+              "width": 130,
+              "height": 32
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.3671262",
+            "offscreen": false,
+            "runtimeId": "42.3671262",
+            "secureInput": false,
+            "automationId": "3671262"
+          },
+          {
+            "name": "Disconnect",
+            "role": "Button",
+            "bounds": {
+              "x": 1078,
+              "y": 571,
+              "width": 130,
+              "height": 32
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.23986912",
+            "offscreen": false,
+            "runtimeId": "42.23986912",
+            "secureInput": false,
+            "automationId": "23986912"
+          },
+          {
+            "name": "Personal Commands - Control - This Windows PC",
+            "role": "TitleBar",
+            "bounds": {
+              "x": 658,
+              "y": 333,
+              "width": 604,
+              "height": 23
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "4.1902006.0",
+            "offscreen": false,
+            "runtimeId": "4.1902006.0",
+            "secureInput": false,
+            "automationId": "TitleBar"
+          },
+          {
+            "name": "System Menu Bar",
+            "role": "MenuBar",
+            "bounds": {
+              "x": 658,
+              "y": 333,
+              "width": 22,
+              "height": 22
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "1.1902006.77006439",
+            "offscreen": false,
+            "runtimeId": "1.1902006.77006439",
+            "secureInput": false,
+            "automationId": ""
+          },
+          {
+            "name": "Minimize",
+            "role": "Button",
+            "bounds": {
+              "x": 1123,
+              "y": 326,
+              "width": 47,
+              "height": 30
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "4.1902006.0.2",
+            "offscreen": false,
+            "runtimeId": "4.1902006.0.2",
+            "secureInput": false,
+            "automationId": "Minimize"
+          },
+          {
+            "name": "Maximize",
+            "role": "Button",
+            "bounds": {
+              "x": 1170,
+              "y": 326,
+              "width": 46,
+              "height": 30
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "4.1902006.0.3",
+            "offscreen": false,
+            "runtimeId": "4.1902006.0.3",
+            "secureInput": false,
+            "automationId": "Maximize"
+          },
+          {
+            "name": "Close",
+            "role": "Button",
+            "bounds": {
+              "x": 1216,
+              "y": 326,
+              "width": 47,
+              "height": 30
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "4.1902006.0.5",
+            "offscreen": false,
+            "runtimeId": "4.1902006.0.5",
+            "secureInput": false,
+            "automationId": "Close"
+          },
+          {
+            "name": "System",
+            "role": "MenuItem",
+            "bounds": {
+              "x": 658,
+              "y": 333,
+              "width": 22,
+              "height": 22
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "1.1902006.77006439.0",
+            "offscreen": false,
+            "runtimeId": "1.1902006.77006439.0",
+            "secureInput": false,
+            "automationId": "Item 1"
+          }
+        ],
+        "provider": "windows-uia",
+        "maximized": false,
+        "minimized": false,
+        "truncated": false,
+        "windowNumber": 1902006,
+        "providerIssues": [],
+        "coordinateSpace": "physical_screen_pixels",
+        "skippedElements": 0,
+        "ownerWindowNumber": 0,
+        "providerIssueCount": 0,
+        "requestId": "12194809-4a6c-43d4-89c9-71dd76604c79",
+        "requestState": "completed"
+      }
+    ],
+    "final-win11-ui": [
+      {
+        "app": "powershell.exe",
+        "dpi": 96,
+        "pid": 5160,
+        "bounds": {
+          "x": 650,
+          "y": 301,
+          "width": 620,
+          "height": 430
+        },
+        "window": "Personal Commands - Control - This Windows PC",
+        "enabled": true,
+        "partial": false,
+        "elements": [
+          {
+            "name": "Personal Commands - Control - This Windows PC",
+            "role": "Window",
+            "bounds": {
+              "x": 650,
+              "y": 301,
+              "width": 620,
+              "height": 430
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.102369194",
+            "offscreen": false,
+            "runtimeId": "42.102369194",
+            "secureInput": false,
+            "automationId": ""
+          },
+          {
+            "name": "Connection: connected\r\nFull Control is enabled by this existing installation.\r\nLast update: 2026-10-25T15:02:24.872Z\r\nDevice: cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+            "role": "Text",
+            "bounds": {
+              "x": 678,
+              "y": 352,
+              "width": 570,
+              "height": 125
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.79627754",
+            "offscreen": false,
+            "runtimeId": "42.79627754",
+            "secureInput": false,
+            "automationId": "79627754"
+          },
+          {
+            "name": "Choose Full Control to run computer commands through your connected AI. Restricted limits commands. Stop and Private mode stay independent. Disconnect stays disconnected until Reconnect. Desktop control needs an awake, signed-in, unlocked Windows session.",
+            "role": "Text",
+            "bounds": {
+              "x": 678,
+              "y": 617,
+              "width": 570,
+              "height": 95
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.52168612",
+            "offscreen": false,
+            "runtimeId": "42.52168612",
+            "secureInput": false,
+            "automationId": "52168612"
+          },
+          {
+            "name": "Enable Full Control",
+            "role": "Button",
+            "bounds": {
+              "x": 678,
+              "y": 487,
+              "width": 270,
+              "height": 34
+            },
+            "enabled": true,
+            "focused": true,
+            "elementId": "42.114230490",
+            "offscreen": false,
+            "runtimeId": "42.114230490",
+            "secureInput": false,
+            "automationId": "114230490"
+          },
+          {
+            "name": "Use Restricted Mode",
+            "role": "Button",
+            "bounds": {
+              "x": 968,
+              "y": 487,
+              "width": 270,
+              "height": 34
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.18286464",
+            "offscreen": false,
+            "runtimeId": "42.18286464",
+            "secureInput": false,
+            "automationId": "18286464"
+          },
+          {
+            "name": "Private mode",
+            "role": "Button",
+            "bounds": {
+              "x": 678,
+              "y": 547,
+              "width": 170,
+              "height": 32
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.125568464",
+            "offscreen": false,
+            "runtimeId": "42.125568464",
+            "secureInput": false,
+            "automationId": "125568464"
+          },
+          {
+            "name": "Reconnect",
+            "role": "Button",
+            "bounds": {
+              "x": 888,
+              "y": 547,
+              "width": 130,
+              "height": 32
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.116327834",
+            "offscreen": false,
+            "runtimeId": "42.116327834",
+            "secureInput": false,
+            "automationId": "116327834"
+          },
+          {
+            "name": "Disconnect",
+            "role": "Button",
+            "bounds": {
+              "x": 1078,
+              "y": 547,
+              "width": 130,
+              "height": 32
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "42.56819820",
+            "offscreen": false,
+            "runtimeId": "42.56819820",
+            "secureInput": false,
+            "automationId": "56819820"
+          },
+          {
+            "name": "Personal Commands - Control - This Windows PC",
+            "role": "TitleBar",
+            "bounds": {
+              "x": 658,
+              "y": 309,
+              "width": 604,
+              "height": 23
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "4.102369194.0",
+            "offscreen": false,
+            "runtimeId": "4.102369194.0",
+            "secureInput": false,
+            "automationId": "TitleBar"
+          },
+          {
+            "name": "System Menu Bar",
+            "role": "MenuBar",
+            "bounds": {
+              "x": 658,
+              "y": 309,
+              "width": 22,
+              "height": 22
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "1.102369194.423887549",
+            "offscreen": false,
+            "runtimeId": "1.102369194.423887549",
+            "secureInput": false,
+            "automationId": ""
+          },
+          {
+            "name": "Minimize",
+            "role": "Button",
+            "bounds": {
+              "x": 1123,
+              "y": 302,
+              "width": 47,
+              "height": 30
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "4.102369194.0.2",
+            "offscreen": false,
+            "runtimeId": "4.102369194.0.2",
+            "secureInput": false,
+            "automationId": "Minimize"
+          },
+          {
+            "name": "Maximize",
+            "role": "Button",
+            "bounds": {
+              "x": 1170,
+              "y": 302,
+              "width": 46,
+              "height": 30
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "4.102369194.0.3",
+            "offscreen": false,
+            "runtimeId": "4.102369194.0.3",
+            "secureInput": false,
+            "automationId": "Maximize"
+          },
+          {
+            "name": "Close",
+            "role": "Button",
+            "bounds": {
+              "x": 1216,
+              "y": 302,
+              "width": 47,
+              "height": 30
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "4.102369194.0.5",
+            "offscreen": false,
+            "runtimeId": "4.102369194.0.5",
+            "secureInput": false,
+            "automationId": "Close"
+          },
+          {
+            "name": "System",
+            "role": "MenuItem",
+            "bounds": {
+              "x": 658,
+              "y": 309,
+              "width": 22,
+              "height": 22
+            },
+            "enabled": true,
+            "focused": false,
+            "elementId": "1.102369194.423887549.0",
+            "offscreen": false,
+            "runtimeId": "1.102369194.423887549.0",
+            "secureInput": false,
+            "automationId": "Item 1"
+          }
+        ],
+        "provider": "windows-uia",
+        "maximized": false,
+        "minimized": false,
+        "truncated": false,
+        "windowNumber": 102369194,
+        "providerIssues": [],
+        "coordinateSpace": "physical_screen_pixels",
+        "skippedElements": 0,
+        "ownerWindowNumber": 0,
+        "providerIssueCount": 0,
+        "requestId": "5a61e02f-b73d-4757-a16e-99f42bb53ee4",
+        "requestState": "completed"
+      }
+    ],
+    "final-win10-shell": [
+      {
+        "cwd": "C:\\",
+        "pid": 6148,
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-NonInteractive",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\10b1b7d8-9f60-4963-ac59-e2c1d67b514f.ps1"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "{\"Path\":\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\final-b678561-acceptance\\\\shell-proof.txt\",\"Hash\":\"9AABEF1CCFDBED8EB97ADFEA1BD8C2F1C6E1D6062DC906A518DCDFE3E46FA110\"}",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": false,
+          "available": false,
+          "errorCode": null,
+          "eofRequested": false,
+          "writableEnded": false,
+          "writableFinished": false
+        },
+        "offset": 0,
+        "signal": null,
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T14:59:17.926Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": null,
+          "lastOutputAt": 1792940357905,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": 0,
+        "nextLine": 1,
+        "rendered": "[stdout] {\"Path\":\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\final-b678561-acceptance\\\\shell-proof.txt\",\"Hash\":\"9AABEF1CCFDBED8EB97ADFEA1BD8C2F1C6E1D6062DC906A518DCDFE3E46FA110\"}",
+        "timedOut": false,
+        "sessionId": "cd11eefc-4996-4de7-a2c1-06202221c5e6",
+        "startedAt": "2026-10-25T14:59:17.338Z",
+        "truncated": false,
+        "durationMs": 628,
+        "executable": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "nextOffset": 1,
+        "rootExited": true,
+        "interactive": false,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 169,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 169
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": null,
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "399a7854-a375-4c87-a3fc-0985ba62fe9c",
+        "requestState": "completed"
+      }
+    ],
+    "final-win10-process": [
+      {
+        "cwd": "C:\\Users\\Komlan\\PersonalCommands\\qa\\final-b678561-acceptance",
+        "pid": 19616,
+        "args": [
+          "-e",
+          "const fs=require('fs'),cp=require('child_process'),crypto=require('crypto');const text=fs.readFileSync('shell-proof.txt','utf8');if(text!=='FINAL_FULL_COMMAND_B678561_20261025_cafe')throw Error('shell effect absent');const c=cp.spawnSync(process.execPath,['-e','process.exit(7)']);if(c.status!==7)throw Error('wrong child status');const git=cp.spawnSync('C:/Program Files/Git/cmd/git.exe',['init','-b','qa','owned-git'],{encoding:'utf8',windowsHide:true});if(git.status!==0)throw Error(git.stderr);const report={ok:true,sourceCommit:'b6785610806f447bde2aee0b91abebc6e3dd5d17',text,sha256:crypto.createHash('sha256').update(text).digest('hex'),node:process.version,childExitCode:c.status,pid:process.pid};fs.writeFileSync('process-proof.json',JSON.stringify(report));console.log(JSON.stringify(report))"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "{\"ok\":true,\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"text\":\"FINAL_FULL_COMMAND_B678561_20261025_cafe\",\"sha256\":\"9aabef1ccfdbed8eb97adfea1bd8c2f1c6e1d6062dc906a518dcdfe3e46fa110\",\"node\":\"v24.15.0\",\"childExitCode\":7,\"pid\":2840}",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": false,
+          "available": false,
+          "errorCode": null,
+          "eofRequested": false,
+          "writableEnded": false,
+          "writableFinished": false
+        },
+        "offset": 0,
+        "signal": null,
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T14:59:19.489Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": null,
+          "lastOutputAt": 1792940359413,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": 0,
+        "nextLine": 1,
+        "rendered": "[stdout] {\"ok\":true,\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"text\":\"FINAL_FULL_COMMAND_B678561_20261025_cafe\",\"sha256\":\"9aabef1ccfdbed8eb97adfea1bd8c2f1c6e1d6062dc906a518dcdfe3e46fa110\",\"node\":\"v24.15.0\",\"childExitCode\":7,\"pid\":2840}",
+        "timedOut": false,
+        "sessionId": "9c832ca9-93cb-436f-a5c7-9864350169c1",
+        "startedAt": "2026-10-25T14:59:19.005Z",
+        "truncated": false,
+        "durationMs": 526,
+        "executable": "C:\\Users\\Komlan\\PersonalCommands\\releases\\b6785610806f447bde2aee0b91abebc6e3dd5d17\\agent\\runtime\\node.exe",
+        "nextOffset": 1,
+        "rootExited": true,
+        "interactive": false,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 243,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 243
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": {
+          "nodeHeapLimitMb": 2048
+        },
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "0fb85e6a-5dd8-400a-ad62-1771efda4ffa",
+        "requestState": "completed"
+      }
+    ],
+    "final-win10-git": [
+      {
+        "cwd": "C:\\Users\\Komlan\\PersonalCommands\\qa\\final-b678561-acceptance\\owned-git",
+        "output": "[stdout] ## No commits yet on qa",
+        "exitCode": 0,
+        "sessionId": "9fb7068e-4eaa-4489-9695-7ef15a244f32",
+        "truncated": false,
+        "nextOffset": 1,
+        "outputComplete": true,
+        "requestId": "b1054aa4-044c-4b78-9aac-103c29dd6106",
+        "requestState": "completed"
+      }
+    ],
+    "final-win11-shell": [
+      {
+        "cwd": "C:\\",
+        "pid": 19704,
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-NonInteractive",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\f0d93726-fbdb-41be-bbaf-343bcc93164d.ps1"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "{\"Path\":\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\final-b678561-acceptance\\\\shell-proof.txt\",\"Hash\":\"9AABEF1CCFDBED8EB97ADFEA1BD8C2F1C6E1D6062DC906A518DCDFE3E46FA110\"}",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": false,
+          "available": false,
+          "errorCode": null,
+          "eofRequested": false,
+          "writableEnded": false,
+          "writableFinished": false
+        },
+        "offset": 0,
+        "signal": null,
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T14:59:25.968Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": null,
+          "lastOutputAt": 1792940365929,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": 0,
+        "nextLine": 1,
+        "rendered": "[stdout] {\"Path\":\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\final-b678561-acceptance\\\\shell-proof.txt\",\"Hash\":\"9AABEF1CCFDBED8EB97ADFEA1BD8C2F1C6E1D6062DC906A518DCDFE3E46FA110\"}",
+        "timedOut": false,
+        "sessionId": "ee4c9786-fba9-4964-84be-8835277ec6dd",
+        "startedAt": "2026-10-25T14:59:25.293Z",
+        "truncated": false,
+        "durationMs": 698,
+        "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "nextOffset": 1,
+        "rootExited": true,
+        "interactive": false,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 169,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 169
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": null,
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "43d6fa5e-30ef-4b9e-be81-85c0690c6128",
+        "requestState": "completed"
+      }
+    ],
+    "final-win11-process": [
+      {
+        "cwd": "C:\\Users\\Komlan\\PersonalCommands\\qa\\final-b678561-acceptance",
+        "pid": 21108,
+        "args": [
+          "-e",
+          "const fs=require('fs'),cp=require('child_process'),crypto=require('crypto');const text=fs.readFileSync('shell-proof.txt','utf8');if(text!=='FINAL_FULL_COMMAND_B678561_20261025_cafe')throw Error('shell effect absent');const c=cp.spawnSync(process.execPath,['-e','process.exit(7)']);if(c.status!==7)throw Error('wrong child status');const git=cp.spawnSync('C:/Program Files/Git/cmd/git.exe',['init','-b','qa','owned-git'],{encoding:'utf8',windowsHide:true});if(git.status!==0)throw Error(git.stderr);const report={ok:true,sourceCommit:'b6785610806f447bde2aee0b91abebc6e3dd5d17',text,sha256:crypto.createHash('sha256').update(text).digest('hex'),node:process.version,childExitCode:c.status,pid:process.pid};fs.writeFileSync('process-proof.json',JSON.stringify(report));console.log(JSON.stringify(report))"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "{\"ok\":true,\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"text\":\"FINAL_FULL_COMMAND_B678561_20261025_cafe\",\"sha256\":\"9aabef1ccfdbed8eb97adfea1bd8c2f1c6e1d6062dc906a518dcdfe3e46fa110\",\"node\":\"v24.15.0\",\"childExitCode\":7,\"pid\":12272}",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": false,
+          "available": false,
+          "errorCode": null,
+          "eofRequested": false,
+          "writableEnded": false,
+          "writableFinished": false
+        },
+        "offset": 0,
+        "signal": null,
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T14:59:27.382Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": null,
+          "lastOutputAt": 1792940367362,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": 0,
+        "nextLine": 1,
+        "rendered": "[stdout] {\"ok\":true,\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"text\":\"FINAL_FULL_COMMAND_B678561_20261025_cafe\",\"sha256\":\"9aabef1ccfdbed8eb97adfea1bd8c2f1c6e1d6062dc906a518dcdfe3e46fa110\",\"node\":\"v24.15.0\",\"childExitCode\":7,\"pid\":12272}",
+        "timedOut": false,
+        "sessionId": "40f661cb-7080-49d7-9dee-da5a3f244ebb",
+        "startedAt": "2026-10-25T14:59:26.922Z",
+        "truncated": false,
+        "durationMs": 477,
+        "executable": "C:\\Program Files\\nodejs\\node.exe",
+        "nextOffset": 1,
+        "rootExited": true,
+        "interactive": false,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 244,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 244
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": {
+          "nodeHeapLimitMb": 1024
+        },
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "e84180f6-388f-4d33-813e-705ebb80a845",
+        "requestState": "completed"
+      }
+    ],
+    "final-win11-git": [
+      {
+        "cwd": "C:\\Users\\Komlan\\PersonalCommands\\qa\\final-b678561-acceptance\\owned-git",
+        "output": "[stdout] ## No commits yet on qa",
+        "exitCode": 0,
+        "sessionId": "52d2f9ae-f039-4b13-8aaa-13921b0c536f",
+        "truncated": false,
+        "nextOffset": 1,
+        "outputComplete": true,
+        "requestId": "045df618-27da-4cf1-af82-992d3329f5dd",
+        "requestState": "completed"
+      }
+    ],
+    "finalTerminalResult": [
+      {
+        "cwd": "C:\\Users\\Komlan\\PersonalCommands\\qa\\final-b678561-acceptance",
+        "pid": 18480,
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-Command",
+          "-"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "PC_TERMINAL_FINAL_B678561",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": true,
+          "available": true,
+          "errorCode": null,
+          "eofRequested": true,
+          "writableEnded": true,
+          "writableFinished": true
+        },
+        "offset": 0,
+        "signal": null,
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T15:00:14.802Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": 1792940414773,
+          "lastOutputAt": 1792940414782,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": 0,
+        "nextLine": 1,
+        "rendered": "[stdout] PC_TERMINAL_FINAL_B678561",
+        "sessionId": "11ee4b54-3e65-4f73-872d-818e71ab0531",
+        "startedAt": "2026-10-25T15:00:11.851Z",
+        "truncated": false,
+        "executable": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "nextOffset": 1,
+        "rootExited": true,
+        "interactive": true,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 27,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 27
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": null,
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "f1133346-bbcd-442f-ba6a-179494eedb88",
+        "requestState": "completed"
+      }
+    ],
+    "finalBrowserOutcome": [
+      {
+        "path": "C:\\Users\\Komlan\\PersonalCommands\\qa\\final-b678561-acceptance\\browser-server-state.json",
+        "offset": 0,
+        "encoding": "utf8",
+        "lineCount": 1,
+        "truncated": false,
+        "nextOffset": null,
+        "sourceSize": 152,
+        "totalLines": 1,
+        "partialLine": false,
+        "sourceSha256": "dd7a807aff7fd7ad8684f995516028390ef38b52145c9187d8a0d9cfc7f3005d",
+        "decodingLossy": false,
+        "sourceEncoding": "utf8",
+        "characterOffset": 0,
+        "outputTransformed": false,
+        "returnedTextSha256": "dd7a807aff7fd7ad8684f995516028390ef38b52145c9187d8a0d9cfc7f3005d",
+        "nextCharacterOffset": null,
+        "returnedTextEncoding": "utf8",
+        "outputTransformations": [],
+        "lineEndingNormalization": "CRLF_TO_LF",
+        "requestId": "00e0e089-c57a-435e-9930-b18eeceac9f6",
+        "requestState": "completed",
+        "text": "{\"mutations\":1,\"value\":\"Final b678561 browser effect — cafe — 20261025\",\"sha256\":\"7d18ca194d3a833a54a8a90b6dd79b4fb6788c0257b57e4f97ad1a00b3831fa2\"}"
+      }
+    ],
+    "finalBrowserServerClosed": [
+      {
+        "cwd": "C:\\Users\\Komlan\\PersonalCommands\\qa\\final-b678561-acceptance",
+        "pid": 18836,
+        "args": [
+          "-e",
+          "const http=require('http'),fs=require('fs'),crypto=require('crypto');const root='C:/Users/Komlan/PersonalCommands/qa/final-b678561-acceptance';let mutations=0;const html='<!doctype html><meta charset=\"utf-8\"><title>Owned Personal Commands Acceptance</title><h1>Restored command path</h1><label>Acceptance value <input id=\"value\" placeholder=\"Acceptance value\"></label><button id=\"save\">Save to fixture</button><p id=\"status\">Ready</p><script>document.getElementById(\"save\").onclick=async()=>{const r=await fetch(\"/save\",{method:\"POST\",body:document.getElementById(\"value\").value});document.getElementById(\"status\").textContent=r.ok?\"Saved\":\"Failed\"}</script>';const s=http.createServer((req,res)=>{fs.appendFileSync(root+'/browser-requests.jsonl',JSON.stringify({method:req.method,url:req.url,at:new Date().toISOString()})+'\\n');if(req.method==='GET'&&req.url==='/'){res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html)}else if(req.method==='POST'&&req.url==='/save'){let b='';req.on('data',x=>{b+=x;if(b.length>2048)req.destroy()});req.on('end',()=>{mutations++;fs.writeFileSync(root+'/browser-effect.txt',b);fs.writeFileSync(root+'/browser-server-state.json',JSON.stringify({mutations,value:b,sha256:crypto.createHash('sha256').update(b).digest('hex')}));res.end('saved')})}else{res.writeHead(404);res.end('not found')}});s.listen(0,'127.0.0.1',()=>{const report={port:s.address().port,pid:process.pid,url:'http://127.0.0.1:'+s.address().port+'/'};fs.writeFileSync(root+'/browser-server.json',JSON.stringify(report));console.log(JSON.stringify(report))});"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "{\"port\":54102,\"pid\":6360,\"url\":\"http://127.0.0.1:54102/\"}",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": false,
+          "available": false,
+          "errorCode": null,
+          "eofRequested": false,
+          "writableEnded": false,
+          "writableFinished": false
+        },
+        "offset": 0,
+        "signal": "SIGTERM",
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T15:02:16.703Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": null,
+          "lastOutputAt": 1792940416716,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": null,
+        "nextLine": 1,
+        "rendered": "[stdout] {\"port\":54102,\"pid\":6360,\"url\":\"http://127.0.0.1:54102/\"}",
+        "sessionId": "c4ce6c6f-ed82-43bb-a67f-6a84790c2d86",
+        "startedAt": "2026-10-25T15:00:16.518Z",
+        "truncated": false,
+        "executable": "C:\\Users\\Komlan\\PersonalCommands\\releases\\b6785610806f447bde2aee0b91abebc6e3dd5d17\\agent\\runtime\\node.exe",
+        "nextOffset": 1,
+        "rootExited": true,
+        "interactive": false,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 58,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 58
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": {
+          "nodeHeapLimitMb": 2048
+        },
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "adae322e-a868-40f4-8631-ec49a318b677",
+        "requestState": "completed"
+      }
+    ],
+    "finalWin10IntegrityAndShortcut": [
+      {
+        "cwd": "C:\\",
+        "pid": 14104,
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-NonInteractive",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\92ff9504-5258-4de9-a78f-6a6432f91768.ps1"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "{\"ok\":true,\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"treeDigest\":\"3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6\",\"createdAt\":\"2026-10-25T14:29:40.483Z\",\"fileCount\":1605,\"distribution\":\"development\",\"publisherAuthenticated\":false,\"sourceDirty\":false,\"platform\":\"win32\",\"arch\":\"x64\",\"nodeVersion\":\"v24.15.0\"}",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          },
+          {
+            "n": 1,
+            "kind": "stdout",
+            "text": "{\"pwaSha256\":\"1e6b85bfb378db10e6b4ff36cdd9175b49a84aafa356689c348c08f57a9a7669\",\"selfCheckExitCode\":0,\"controlArguments\":\"-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \\\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\releases\\\\b6785610806f447bde2aee0b91abebc6e3dd5d17\\\\agent\\\\scripts\\\\device-control.ps1\\\" -StateDir \\\"C:\\\\Users\\\\Komlan\\\\.personal-commands-device\\\" -TaskName \\\"Personal Commands Device\\\"\",\"ownedUpdateTaskAbsent\":true}",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": false,
+          "available": false,
+          "errorCode": null,
+          "eofRequested": false,
+          "writableEnded": false,
+          "writableFinished": false
+        },
+        "offset": 0,
+        "signal": null,
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T15:08:51.045Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": null,
+          "lastOutputAt": 1792940931021,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": 0,
+        "nextLine": 2,
+        "rendered": "[stdout] {\"ok\":true,\"sourceCommit\":\"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\"treeDigest\":\"3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6\",\"createdAt\":\"2026-10-25T14:29:40.483Z\",\"fileCount\":1605,\"distribution\":\"development\",\"publisherAuthenticated\":false,\"sourceDirty\":false,\"platform\":\"win32\",\"arch\":\"x64\",\"nodeVersion\":\"v24.15.0\"}\n[stdout] {\"pwaSha256\":\"1e6b85bfb378db10e6b4ff36cdd9175b49a84aafa356689c348c08f57a9a7669\",\"selfCheckExitCode\":0,\"controlArguments\":\"-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \\\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\releases\\\\b6785610806f447bde2aee0b91abebc6e3dd5d17\\\\agent\\\\scripts\\\\device-control.ps1\\\" -StateDir \\\"C:\\\\Users\\\\Komlan\\\\.personal-commands-device\\\" -TaskName \\\"Personal Commands Device\\\"\",\"ownedUpdateTaskAbsent\":true}",
+        "timedOut": false,
+        "sessionId": "0b39da4a-14c3-4af1-bcfb-519fafa0efe8",
+        "startedAt": "2026-10-25T15:08:48.277Z",
+        "truncated": false,
+        "durationMs": 2797,
+        "executable": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "nextOffset": 2,
+        "rootExited": true,
+        "interactive": false,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 784,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 784
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": null,
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "189e5412-5e99-43c4-9f11-1fdfdefbf0d3",
+        "requestState": "completed"
+      }
+    ],
+    "finalTaskCleanup": [
+      {
+        "cwd": "C:\\",
+        "pid": 752,
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-NonInteractive",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\31f76f72-b8fd-4f38-a0ed-212bf56eada3.ps1"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "[{\"exists\":false,\"name\":\"PC Owned Full Handoff b678561\"},{\"exists\":false,\"name\":\"PC Owned Full Handoff d0dcf71\"},{\"exists\":false,\"name\":\"PC Owned Full Handoff 2ef5d43\"},{\"exists\":false,\"name\":\"PersonalCommands.PrivateUpdate.b6785610806f\"},{\"exists\":false,\"name\":\"PersonalCommands.PrivateUpdate.d0dcf71c2373\"},{\"exists\":false,\"name\":\"PersonalCommands.PrivateUpdate.6016076c8bf9\"},{\"exists\":false,\"name\":\"PersonalCommands.PrivateUpdate.2ef5d4386df4\"}]",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": false,
+          "available": false,
+          "errorCode": null,
+          "eofRequested": false,
+          "writableEnded": false,
+          "writableFinished": false
+        },
+        "offset": 0,
+        "signal": null,
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T15:12:37.882Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": null,
+          "lastOutputAt": 1792941157833,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": 0,
+        "nextLine": 1,
+        "rendered": "[stdout] [{\"exists\":false,\"name\":\"PC Owned Full Handoff b678561\"},{\"exists\":false,\"name\":\"PC Owned Full Handoff d0dcf71\"},{\"exists\":false,\"name\":\"PC Owned Full Handoff 2ef5d43\"},{\"exists\":false,\"name\":\"PersonalCommands.PrivateUpdate.b6785610806f\"},{\"exists\":false,\"name\":\"PersonalCommands.PrivateUpdate.d0dcf71c2373\"},{\"exists\":false,\"name\":\"PersonalCommands.PrivateUpdate.6016076c8bf9\"},{\"exists\":false,\"name\":\"PersonalCommands.PrivateUpdate.2ef5d4386df4\"}]",
+        "timedOut": false,
+        "sessionId": "d015bc01-b92b-4e02-bf5d-269b5725a427",
+        "startedAt": "2026-10-25T15:12:32.988Z",
+        "truncated": false,
+        "durationMs": 4920,
+        "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "nextOffset": 1,
+        "rootExited": true,
+        "interactive": false,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 451,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 451
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": null,
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "2c5cc049-25b0-4891-a2fe-e4be11bfb46f",
+        "requestState": "completed"
+      }
+    ],
+    "finalFixtureCleanup": [
+      {
+        "cwd": "C:\\Users\\Komlan\\PersonalCommands\\qa",
+        "pid": 13336,
+        "args": [
+          "-e",
+          "const fs=require('fs');const roots=[\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-setup-owned-2FQku6\",\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-task-install-owned-56LMcs\",\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-task-rollback-owned-fKLrOz\",\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-windows-control-owned-yci24Q\",\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-windows-control-owned-KLl8Z8\",\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-windows-control-owned-WZwPnD\",\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-windows-control-owned-KEKHj0\",\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-windows-control-owned-Id9yP0\",\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-windows-control-owned-5MvQtZ\"];if(roots.some(p=>!p.toLowerCase().startsWith('c:\\\\users\\\\komlan\\\\appdata\\\\local\\\\temp\\\\pc-')))throw Error('unowned diagnostic path');const remaining=roots.filter(p=>fs.existsSync(p));console.log(JSON.stringify({checked:roots.length,remaining}));if(remaining.length)process.exitCode=1;"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "{\"checked\":9,\"remaining\":[]}",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": false,
+          "available": false,
+          "errorCode": null,
+          "eofRequested": false,
+          "writableEnded": false,
+          "writableFinished": false
+        },
+        "offset": 0,
+        "signal": null,
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T15:12:31.573Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": null,
+          "lastOutputAt": 1792941151553,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": 0,
+        "nextLine": 1,
+        "rendered": "[stdout] {\"checked\":9,\"remaining\":[]}",
+        "timedOut": false,
+        "sessionId": "027f655e-4442-45fc-a0c1-926c186bb054",
+        "startedAt": "2026-10-25T15:12:31.314Z",
+        "truncated": false,
+        "durationMs": 250,
+        "executable": "C:\\Program Files\\nodejs\\node.exe",
+        "nextOffset": 1,
+        "rootExited": true,
+        "interactive": false,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 29,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 29
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": {
+          "nodeHeapLimitMb": 1024
+        },
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "9c03c43d-347a-46eb-99e9-af055badd090",
+        "requestState": "completed"
+      }
+    ],
+    "finalWin10ActualInstallResult": [
+      {
+        "path": "C:\\Users\\Komlan\\PersonalCommands\\qa\\win10-final-b678561-verified\\live-install-result.json",
+        "offset": 0,
+        "encoding": "utf8",
+        "lineCount": 13,
+        "truncated": false,
+        "nextOffset": null,
+        "sourceSize": 1431,
+        "totalLines": 13,
+        "partialLine": false,
+        "sourceSha256": "6f030870db6e3031f9399543bce301ca668b1bed169cad69c9c5f8ea20033306",
+        "decodingLossy": false,
+        "sourceEncoding": "utf8",
+        "characterOffset": 0,
+        "outputTransformed": false,
+        "returnedTextSha256": "6f030870db6e3031f9399543bce301ca668b1bed169cad69c9c5f8ea20033306",
+        "nextCharacterOffset": null,
+        "returnedTextEncoding": "utf8",
+        "outputTransformations": [],
+        "lineEndingNormalization": "CRLF_TO_LF",
+        "requestId": "c955a50a-dece-438c-9421-4788eda27a9d",
+        "requestState": "completed",
+        "text": "{\n  \"sourceCommit\": \"b6785610806f447bde2aee0b91abebc6e3dd5d17\",\n  \"source\": \"C:/Users/Komlan/PersonalCommands/qa/win10-final-b678561-verified/staged/agent\",\n  \"target\": \"C:/Users/Komlan/PersonalCommands/releases/b6785610806f447bde2aee0b91abebc6e3dd5d17/agent\",\n  \"startedAt\": \"2026-10-25T14:55:46.516Z\",\n  \"endedAt\": \"2026-10-25T14:55:56.847Z\",\n  \"exitCode\": 0,\n  \"signal\": null,\n  \"errorCode\": null,\n  \"output\": \"{\\\"ok\\\":true,\\\"sourceCommit\\\":\\\"b6785610806f447bde2aee0b91abebc6e3dd5d17\\\",\\\"treeDigest\\\":\\\"3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6\\\",\\\"createdAt\\\":\\\"2026-10-25T14:29:40.483Z\\\",\\\"fileCount\\\":1605,\\\"distribution\\\":\\\"development\\\",\\\"publisherAuthenticated\\\":false,\\\"sourceDirty\\\":false,\\\"platform\\\":\\\"win32\\\",\\\"arch\\\":\\\"x64\\\",\\\"nodeVersion\\\":\\\"v24.15.0\\\"}\\n{\\\"ok\\\":true,\\\"sourceCommit\\\":\\\"b6785610806f447bde2aee0b91abebc6e3dd5d17\\\",\\\"treeDigest\\\":\\\"3a506ddae6e95d2eeb70a681ba8896f62ef3574efd0861cefb732203d6b610f6\\\",\\\"createdAt\\\":\\\"2026-10-25T14:29:40.483Z\\\",\\\"fileCount\\\":1605,\\\"distribution\\\":\\\"development\\\",\\\"publisherAuthenticated\\\":false,\\\"sourceDirty\\\":false,\\\"platform\\\":\\\"win32\\\",\\\"arch\\\":\\\"x64\\\",\\\"nodeVersion\\\":\\\"v24.15.0\\\"}\\n{\\\"configured\\\":true,\\\"deviceId\\\":\\\"168acccf-016e-492c-8543-26b8b33c7049\\\",\\\"reachability\\\":\\\"not_probed\\\"}\\nPersonal Commands installed. Connection: connected. The browser may be closed. Desktop control requires an unlocked session.\\r\\n\",\n  \"stderr\": \"\"\n}\n"
+      }
+    ],
+    "win10SelfCheck": [
+      {
+        "path": "C:\\Users\\Komlan\\PersonalCommands\\qa\\win10-compiled-2ef5d43-green\\self-check-diagnostics.json",
+        "offset": 0,
+        "encoding": "utf8",
+        "lineCount": 5,
+        "truncated": false,
+        "nextOffset": null,
+        "sourceSize": 606,
+        "totalLines": 5,
+        "partialLine": false,
+        "sourceSha256": "0a72a98b577b212351a29be731c256bafc9a959311d9dddebb42b1db3e5b1323",
+        "decodingLossy": false,
+        "sourceEncoding": "utf8",
+        "characterOffset": 0,
+        "nextCharacterOffset": null,
+        "lineEndingNormalization": "CRLF_TO_LF",
+        "requestId": "7eb42924-b93e-4a46-95d5-df99b8018757",
+        "requestState": "completed",
+        "text": "{\n    \"output\":  \"node.exe : {\\\"ok\\\":false,\\\"code\\\":\\\"RELEASE_CONTENT_DRIFT\\\"}\\r\\nAt C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\win10-compiled-2ef5d43-green\\\\self-check-diagnostics.ps1:4 char:10\\r\\n+ $output=(\\u0026 $node \\u0027C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\releases\\\\recovered ...\\r\\n+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\\r\\n    + CategoryInfo          : NotSpecified: ({\\\"ok\\\":false,\\\"co...CONTENT_DRIFT\\\"}:String) [], RemoteException\\r\\n    + FullyQualifiedErrorId : NativeCommandError\\r\\n \\r\\n\",\n    \"exitCode\":  1,\n    \"at\":  \"2026-10-25T14:15:42.2717469Z\"\n}"
+      }
+    ],
+    "win10EventDiagnosis": [
+      {
+        "cwd": "C:\\",
+        "pid": 17872,
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-NonInteractive",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\2f6a0518-00d2-4407-bff8-8e041ee20cbd.ps1"
+        ],
+        "lines": [
+          {
+            "n": 0,
+            "kind": "stdout",
+            "text": "{\"logs\":[{\"events\":[],\"name\":\"Application\"},{\"name\":\"Microsoft-Windows-Windows Defender/Operational\",\"queryError\":\"NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand\"}],\"at\":\"2026-10-25T14:30:30.9364651Z\"}",
+            "bytesOmitted": 0,
+            "lineTruncated": false
+          }
+        ],
+        "stdin": {
+          "closed": false,
+          "available": false,
+          "errorCode": null,
+          "eofRequested": false,
+          "writableEnded": false,
+          "writableFinished": false
+        },
+        "offset": 0,
+        "signal": null,
+        "status": "exited",
+        "taskId": null,
+        "endedAt": "2026-10-25T14:30:31.198Z",
+        "activity": {
+          "state": "finished",
+          "confidence": "observed_exit",
+          "lastInputAt": null,
+          "lastOutputAt": 1792938631171,
+          "partialOutput": [],
+          "waitingForInput": "not_observed"
+        },
+        "exitCode": 0,
+        "nextLine": 1,
+        "rendered": "[stdout] {\"logs\":[{\"events\":[],\"name\":\"Application\"},{\"name\":\"Microsoft-Windows-Windows Defender/Operational\",\"queryError\":\"NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand\"}],\"at\":\"2026-10-25T14:30:30.9364651Z\"}",
+        "timedOut": false,
+        "sessionId": "9f7cbfff-d13a-4842-a38a-b1f3163a1b31",
+        "startedAt": "2026-10-25T14:30:30.461Z",
+        "truncated": false,
+        "durationMs": 752,
+        "executable": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "nextOffset": 1,
+        "rootExited": true,
+        "interactive": false,
+        "moreAvailable": false,
+        "outputCapture": {
+          "streams": {
+            "stderr": {
+              "bytes": 0,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 0
+            },
+            "stdout": {
+              "bytes": 227,
+              "truncated": false,
+              "unavailable": false,
+              "observedBytes": 227
+            }
+          },
+          "available": true,
+          "maximumBytesPerStream": 8388608
+        },
+        "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+        "outputComplete": true,
+        "resourcePolicy": null,
+        "sourceTruncated": false,
+        "availableFromLine": 0,
+        "droppedBeforeOffset": false,
+        "resourceLimitExceeded": null,
+        "requestId": "39322ec4-dcc0-45e3-9375-853c864fd438",
+        "requestState": "completed"
+      }
+    ]
+  }
+}

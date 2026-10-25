@@ -89,9 +89,43 @@
     "prepared": true,
     "launchedRequestId": "df7fd817-290d-4acf-879e-0fdb9a044d97",
     "sessionId": "486ea7f7-1b6d-4461-9115-bd143c142672",
-    "administratorEnrollmentVerified": false,
+    "administratorEnrollmentVerified": true,
     "globalUacChanged": false,
-    "actualRepairDispatched": false
+    "actualRepairDispatched": false,
+    "launchExitCode": 1,
+    "launchReasonCode": "WINDOWS_ELEVATION_NOT_COMPLETED",
+    "launchEndedAt": "2026-10-25T15:37:31.207Z",
+    "nativeReadinessObservedAt": "2026-10-25T15:49:07Z",
+    "nativeReadiness": false,
+    "nativeReadinessReason": "WINDOWS_ADMINISTRATOR_EXECUTOR_NOT_RUNNING",
+    "desktopShortcutRetained": true,
+    "earlierInspection": {
+      "observedAt": "2026-10-25T15:41:55Z",
+      "reasonCode": "WINDOWS_ADMINISTRATOR_EXECUTOR_NOT_ENROLLED"
+    },
+    "ownerApprovedEnrollment": {
+      "startedAt": "2026-10-25T15:43:38.0779048Z",
+      "completedAt": "2026-10-25T15:43:49.5988102Z",
+      "state": "enrolled_not_ready",
+      "taskHighestPrivilege": true,
+      "taskLogonType": "InteractiveToken",
+      "taskExecutionTimeLimit": "PT0S",
+      "taskLastResult": 1,
+      "protectedStorageVerified": true,
+      "heartbeatObservedAt": "2026-10-25T15:43:39.524Z",
+      "startupEvent": {
+        "log": "Microsoft-Windows-PowerShell/Operational",
+        "id": 4100,
+        "observedAt": "2026-10-25T15:43:40.1536746Z",
+        "error": "Exception calling Replace with 3 arguments: The path is not of a legal form.",
+        "source": "windows-maintenance-broker.ps1"
+      },
+      "independentReproduction": {
+        "nullBackupArgument": "failed: empty path",
+        "NullStringBackupArgument": "succeeded: destination contains new bytes"
+      },
+      "positivePrivilegedAcceptance": "PENDING_CORRECTED_HEARTBEAT_AND_REPAIR"
+    }
   },
   "hostedCiUsed": false
 }

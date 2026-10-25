@@ -4,7 +4,7 @@ The owner explicitly requested a persistent Windows 10 PowerShell allowlist entr
 
 ## Reconciliation and design review
 
-The live source was `b6785610806f447bde2aee0b91abebc6e3dd5d17`. Preserve its installer/reconnect, control-shortcut and native-job repairs. Draft PR 30 at `8c746f91e5e307de7159087b7e53db8b4e2d9a3b` separately owns fixed administrator-maintenance execution. Its modules were prepared and hash-verified on the target, but its elevated installer has not run and its MCP tools are not in the target runtime.
+The initial live source was `b6785610806f447bde2aee0b91abebc6e3dd5d17`. Preserve its installer/reconnect, control-shortcut and native-job repairs, since merged through PR 32. Draft PR 30 at `8c746f91e5e307de7159087b7e53db8b4e2d9a3b` separately owns fixed administrator-maintenance execution. Its modules were prepared and hash-verified on the target; its MCP tools are not in the target runtime. The owner subsequently approved its initial elevated enrollment; the startup failure discovered below remains separate from successful PowerShell process execution.
 
 Two independent conditions caused the launch refusal: PowerShell was absent from the configured executable list, and `policy.mjs` unconditionally rejected general-purpose shells even when listed. Merely adding an environment variable would therefore not enable the requested process route. PowerShell was already the implementation of the separate Full-mode shell/terminal adapters.
 
@@ -26,13 +26,13 @@ This remains trusted-owner host execution, not a PowerShell sandbox. Existing ar
 
 ## Installed Windows 10 acceptance
 
-Installed composed source `30a7699c72ae131287a018f59defb38734282174` retains the existing private `b678561` native/installer repairs. The public PowerShell patch is kept separate so merging it does not accidentally publish the other workstream's pending installer changes. Both PowerShell implementation files have identical Git blobs in the composed and public patch.
+Installed composed source `30a7699c72ae131287a018f59defb38734282174` retains the existing `b678561` native/installer repairs. The PowerShell patch was initially isolated from those then-pending changes and later reconciled with their PR 32 merge. Both PowerShell implementation files have identical Git blobs in the installed composition and public patch.
 
 The target independently verified all 264 exported JavaScript/PowerShell/protocol/CLI source files against the frozen Git manifest. The existing companion builder verified the preceding release and retained its native components and locked dependencies. The standard first-party bundled installer then activated the new immutable package. The update completed at `2026-10-25T15:32:39Z`; the new connected worker is PID 7308, source `30a7699`, Full mode, Stop inactive. Its `policy.status.allowedExecutables` contains `powershell`. A fresh scheduler process inherited the saved Windows user allowlist before the update, and the replacement worker retained it.
 
 Actual connected `process.exec` and `process.start/read` successfully ran direct, UTF-16 encoded and `.ps1` commands. Independent file readback contains exactly `command`, `file`, `encoded`, each once. Reusing the identical direct request ID returned the same process/session receipt without a fourth append. The dedicated native Control shortcut was rebound to the new release using the existing helper; the PWA shortcut was preserved. Windows 10 had only closed managed browser sessions before activation; no Mac or cloud runtime or human browser was changed.
 
-The PowerShell process route is live. The separately prepared PR 30 maintenance setup launcher could now start using this route, but its initial Windows elevation/enrollment and positive privileged acceptance remain pending. No global UAC setting was changed. No actual system repair is implied. See [acceptance evidence](evidence/2026-10-25/powershell/acceptance.json).
+The PowerShell process route is live. The first maintenance launcher ended at 15:37:31 UTC without enrollment. After the owner completed the Windows approval, the elevated setup ran at 15:43:38 UTC and installed the administrator-owned payload plus highest-privilege logon task. Its protected receipt reports `enrolled_not_ready`; native inspection confirms protected storage but a stopped worker. Windows event 4100 at 15:43:40 records `Exception calling Replace ... The path is not of a legal form.` The heartbeat calls `File.Replace` with PowerShell `$null`, which binds as an empty backup path. A disposable native reproduction fails with `$null` and succeeds with `[NullString]::Value`. Corrected startup and positive privileged acceptance remain pending; successful enrollment alone does not close them. No global UAC setting was changed and no actual system repair was dispatched. See [acceptance evidence](evidence/2026-10-25/powershell/acceptance.json).
 
 ## What one-time maintenance approval means
 

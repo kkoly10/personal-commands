@@ -59,6 +59,12 @@ function Get-PcControlView([string]$StateDir,$Connection) {
   $out.message=if($selection.mode -eq 'full'){'Full Control selected; running-agent verification is pending.'}else{'Restricted selected; running-agent verification is pending.'}
   return $out
  }
+ # An older source installation can already have an owner-selected Full
+ # configuration without this newer local selector. Report that observed
+ # state without creating consent or confusing it with an unapplied choice.
+ if($selection.reason -eq 'LOCAL_CONTROL_NOT_SELECTED' -and $observed.selectionReason -eq 'LOCAL_CONTROL_NOT_SELECTED' -and $observed.configuredMode -eq 'full' -and $observed.effectiveMode -eq 'full') {
+  $out.selectedMode=$null;$out.verified=$true;$out.message='Full Control is enabled by this existing installation.';return $out
+ }
  if(($selection.mode -eq 'full' -and $observed.effectiveMode -eq 'full') -or ($selection.mode -eq 'restricted' -and $observed.effectiveMode -eq 'developer')) {
   $out.verified=$true;$out.message=if($observed.effectiveMode -eq 'full'){'Full Control is enabled.'}else{'Restricted mode is active.'}
  }else{$out.message='Control selection saved; agent restart or mode verification is pending.'}

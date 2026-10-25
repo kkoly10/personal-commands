@@ -32,3 +32,6 @@ docs/evidence/2026-10-24/native-rollout/*.log text eol=lf
 docs/evidence/2026-10-24/native-rollout/*.gz binary
 docs/evidence/2026-10-24/browser-toolbar/*.log text eol=lf
 docs/evidence/2026-10-24/browser-toolbar/*.png binary
+
+# Preserve the independently hashed Mac PowerShell regression capture.
+docs/evidence/2026-10-25/powershell/mac-source.txt text eol=lf

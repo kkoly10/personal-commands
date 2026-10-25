@@ -1,0 +1,13 @@
+✔ overlay stages every supervisor and installer script dependency before activation (2.456833ms)
+﹣ actual overlay copy stages new helpers and preserves unrelated old native bytes (0.106ms) # SKIP
+✔ actual native preflight CLI rejects split, duplicate and conflicting flags without launching helpers (176.846792ms)
+﹣ real PowerShell forwards the overlay singleton flags as whole arguments and requalifies preserved extended helpers (0.0695ms) # SKIP
+﹣ real updater preserve/rebuild options bind the actual native parameter contract without null collections (0.056708ms) # SKIP
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 3
+ℹ todo 0
+ℹ duration_ms 239.410041
