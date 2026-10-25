@@ -31,28 +31,44 @@ for(const browserName of ['Google Chrome','Microsoft Edge'])test(`Windows ${brow
     assert(resolved.startsWith(prefix));
     for(let i=0;i<30;i++){try{await fs.rm(resolved,{recursive:true,force:true});break;}catch(e){if(i===29)throw e;await delay(200);}}
   });
+  let phase='initial unopened checks';
+  try{
   await assert.rejects(browser.call('listTabs',{browser:browserName}),{code:'BROWSER_NOT_OPEN'});
   await assert.rejects(browser.call('openUrl',{browser:browserName,url:'file:///C:/Windows/win.ini'}),{code:'URL_SCHEME_DENIED'});
+  phase='first launch and navigation';
   const one=await browser.call('openUrl',{browser:browserName,url:origin+'/one'});
   assert.equal(one.url,origin+'/one');assert.equal(one.verified,true);
   await assert.rejects(browser.call('navigate',{browser:browserName,url:origin+'/two'}),{code:'BROWSER_TAB_ID_REQUIRED'});
+  phase='second tab and foreground readback';
   const two=await browser.call('openUrl',{browser:browserName,url:origin+'/two'});
   const listed=await browser.call('listTabs',{browser:browserName});assert(listed.tabs.some(t=>t.tabId===one.tabId));assert(listed.tabs.some(t=>t.tabId===two.tabId));
   assert.equal((await browser.call('frontUrl',{browser:browserName})).tabId,two.tabId);
+  phase='switch and title readback';
   const switched=await browser.call('switchTab',{browser:browserName,tabIndex:one.tabIndex,windowIndex:one.windowIndex,tabId:one.tabId});
   assert.equal(switched.activeUrl,origin+'/one');assert.equal(switched.verified,true);
   assert.equal((await browser.call('frontTitle',{browser:browserName})).title,'Fixture One café');
   await assert.rejects(browser.call('switchTab',{browser:browserName,tabIndex:one.tabIndex,windowIndex:one.windowIndex,tabId:two.tabId}),{code:'BROWSER_TAB_STALE'});
+  phase='slow document navigation';
   const start=Date.now(),navigated=await browser.call('navigate',{browser:browserName,tabId:one.tabId,url:origin+'/slow'});
   assert.equal(navigated.url,origin+'/slow');assert(Date.now()-start>=300,'Navigation claimed completion from the previous document');
   assert(slowCommitted,'Navigation returned before the fixture served its new document');
+  phase='provider reconnect and stale endpoint';
   const recovered=new WindowsBrowser(config,{processIdentity});
   assert((await recovered.call('listTabs',{browser:browserName})).tabs.some(t=>t.tabId===one.tabId),'A new provider failed to reconnect to its existing browser');
   const recordFile=path.join(directory,'browsers',browserName==='Google Chrome'?'chrome':'edge','connection.json');
   const original=await fs.readFile(recordFile,'utf8'),wrongEndpoint={...JSON.parse(original),endpoint:'ws://127.0.0.1:1/devtools/browser/fixture'};
   try{await fs.writeFile(recordFile,JSON.stringify(wrongEndpoint));await assert.rejects(recovered.call('listTabs',{browser:browserName}),{code:'BROWSER_CONNECTION_STATE_INVALID'});}finally{await fs.writeFile(recordFile,original);}
+  phase='closed target and verification readback';
   const {connection}=await browser.connect(browserName==='Google Chrome'?'chrome':'edge');
   try{await connection.send('Target.closeTarget',{targetId:one.tabId});}finally{connection.close();}
   await assert.rejects(browser.call('navigate',{browser:browserName,tabId:one.tabId,url:origin+'/two'}),{code:'BROWSER_TAB_STALE'});
   const status=await browser.call('verificationStatus',{browser:browserName,tabId:two.tabId});assert.equal(status.detected,false);assert(!JSON.stringify(status).includes('fixture-password'));
+  }catch(error){
+   // Emit the actual stage/code before later files or an agent retirement can
+   // lose the runner's end-of-suite failure summary. No private page data.
+   const failure={browserName,phase,code:error.code??'ASSERTION_FAILURE',at:new Date().toISOString()};
+   console.log(JSON.stringify({ownedBrowserFailure:failure}));
+   if(process.env.PC_WINDOWS_BROWSER_EVIDENCE){await fs.mkdir(process.env.PC_WINDOWS_BROWSER_EVIDENCE,{recursive:true});await fs.writeFile(path.join(process.env.PC_WINDOWS_BROWSER_EVIDENCE,path.basename(directory)+'.json'),JSON.stringify(failure)+'\n',{flag:'wx'});}
+   throw error;
+  }
 });
