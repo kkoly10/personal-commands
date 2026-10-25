@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: owned browser-child cleanup observes actual exit and escalates an ignored graceful stop
+ok 1 - owned browser-child cleanup observes actual exit and escalates an ignored graceful stop
+  ---
+  duration_ms: 177.032833
+  type: 'test'
+  ...
+# Subtest: owned browser-child cleanup accepts graceful exit without unnecessary force
+ok 2 - owned browser-child cleanup accepts graceful exit without unnecessary force
+  ---
+  duration_ms: 83.15625
+  type: 'test'
+  ...
+# Subtest: owned cleanup never claims exit when both signals lack an observed process outcome
+ok 3 - owned cleanup never claims exit when both signals lack an observed process outcome
+  ---
+  duration_ms: 0.587125
+  type: 'test'
+  ...
+# Subtest: owned cleanup never signals a child whose exit was already observed
+ok 4 - owned cleanup never signals a child whose exit was already observed
+  ---
+  duration_ms: 0.073208
+  type: 'test'
+  ...
+# Subtest: lost CDP connection still cleans up the exact browser child owned by this launcher
+ok 5 - lost CDP connection still cleans up the exact browser child owned by this launcher
+  ---
+  duration_ms: 3306.691166
+  type: 'test'
+  ...
+# Subtest: real CDP loss during close verification still settles only the original owned child
+ok 6 - real CDP loss during close verification still settles only the original owned child
+  ---
+  duration_ms: 3072.690792
+  type: 'test'
+  ...
+# Subtest: owned-child cleanup does not suppress a contradictory browser identity
+ok 7 - owned-child cleanup does not suppress a contradictory browser identity
+  ---
+  duration_ms: 586.303667
+  type: 'test'
+  ...
+# Subtest: an adopted browser with lost CDP is reverified and closed without signaling a persisted PID
+ok 8 - an adopted browser with lost CDP is reverified and closed without signaling a persisted PID
+  ---
+  duration_ms: 581.70575
+  type: 'test'
+  ...
+# Subtest: self-installer selection and receipt verification reject contradictory acknowledgements
+ok 9 - self-installer selection and receipt verification reject contradictory acknowledgements
+  ---
+  duration_ms: 2.192375
+  type: 'test'
+  ...
+# Subtest: a companion installer survives agent retirement and reconciles its descendants for custom-stop
+ok 10 - a companion installer survives agent retirement and reconciles its descendants for custom-stop # SKIP
+  ---
+  duration_ms: 0.10325
+  type: 'test'
+  ...
+# Subtest: a companion installer survives agent retirement and reconciles its descendants for remote-privacy
+ok 11 - a companion installer survives agent retirement and reconciles its descendants for remote-privacy # SKIP
+  ---
+  duration_ms: 0.058792
+  type: 'test'
+  ...
+# Subtest: a companion installer survives agent retirement and reconciles its descendants for normal-exit
+ok 12 - a companion installer survives agent retirement and reconciles its descendants for normal-exit # SKIP
+  ---
+  duration_ms: 0.061042
+  type: 'test'
+  ...
+# Subtest: native launch preserves active, malformed and incorrectly typed privacy records
+ok 13 - native launch preserves active, malformed and incorrectly typed privacy records # SKIP
+  ---
+  duration_ms: 0.060417
+  type: 'test'
+  ...
+# Subtest: native installer reader survives concurrent receipt replacement without a false handoff failure
+ok 14 - native installer reader survives concurrent receipt replacement without a false handoff failure # SKIP
+  ---
+  duration_ms: 0.689708
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 5
+# todo 0
+# duration_ms 7965.1625

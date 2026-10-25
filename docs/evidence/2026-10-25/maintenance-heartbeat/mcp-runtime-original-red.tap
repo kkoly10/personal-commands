@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: authenticated cloud maintenance cancel targets the existing run without a cross-tool idempotency conflict
+not ok 1 - authenticated cloud maintenance cancel targets the existing run without a cross-tool idempotency conflict
+  ---
+  duration_ms: 240.2225
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\agent\\tests\\windows-maintenance-runtime.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: 'operationId 17af63a27372d5e60d24b0a8bea09271d9c3319cfb34aff3601d27b6f9ddded5 was already used for a different operation.'
+  code: 'IDEMPOTENCY_CONFLICT'
+  name: 'AgentError'
+  stack: |-
+    IdempotencyStore._validateExisting (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/idempotency.mjs:34:13)
+    file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/idempotency.mjs:124:14
+    async IdempotencyStore._withLock (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/idempotency.mjs:105:14)
+    async AgentRuntime._execute (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:272:84)
+    async file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:169:20
+    async ResourceArbiter.run (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/coordination/resource-arbiter.mjs:257:14)
+    async AgentRuntime.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:166:16)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-maintenance-runtime.test.mjs:16:18)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: authenticated maintenance replay observes completion rather than returning the first submitted snapshot
+not ok 2 - authenticated maintenance replay observes completion rather than returning the first submitted snapshot
+  ---
+  duration_ms: 174.7315
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\agent\\tests\\windows-maintenance-runtime.test.mjs:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'submitted'
+    - 'completed'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'completed'
+  actual: 'submitted'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-maintenance-runtime.test.mjs:25:66)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: authenticated background authority survives a returned call and still cancels on client revocation
+ok 3 - authenticated background authority survives a returned call and still cancels on client revocation
+  ---
+  duration_ms: 154.6948
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 963.3325

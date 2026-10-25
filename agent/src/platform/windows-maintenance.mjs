@@ -34,18 +34,27 @@ export async function readWindowsPrivileges({runtimePid=process.pid,platform=pro
  return {...result,platform:'win32',fixedMaintenanceReady:result.broker?.ready===true,
   administratorExecution:result.broker?.ready===true?'ready':result.elevated?'elevated_token_without_fixed_executor':'executor_not_enrolled_or_unverified',connectionLoginGrantsAdministrator:false};
 }
-async function readObject(file){
- let handle;
- try{
-  const before=await fs.lstat(file);
-  if(!before.isFile()||before.isSymbolicLink()||before.size>32768)throw Error('invalid receipt');
-  handle=await fs.open(file,constants.O_RDONLY|(constants.O_NOFOLLOW??0));
-  const after=await handle.stat();
-  if(after.dev!==before.dev||after.ino!==before.ino||after.size>32768)throw Error('receipt changed');
-  const bytes=await handle.readFile();if(bytes.length>32768)throw Error('oversized receipt');
-  return JSON.parse(bytes.toString('utf8'));
- }catch(error){if(error.code==='ENOENT')return null;throw fail('MAINTENANCE_RECEIPT_INVALID');}
- finally{await handle?.close();}
+const transientReadCodes=new Set(['EPERM','EACCES','EBUSY']);
+export async function readMaintenanceReceipt(file,{io=fs,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}){
+ // ReplaceFile can switch the named snapshot between lstat and open, and a
+ // Windows writer can briefly deny sharing. Retry the read only, never dispatch.
+ for(let attempt=0;attempt<4;attempt++){
+  let handle,stage='lstat',changed=false;
+  try{
+   const before=await io.lstat(file);
+   if(!before.isFile()||before.isSymbolicLink()||before.size>32768)throw Error('invalid receipt');
+   stage='open';handle=await io.open(file,constants.O_RDONLY|(constants.O_NOFOLLOW??0));
+   stage='snapshot';const after=await handle.stat();
+   if(!after.isFile()||after.size>32768)throw Error('invalid receipt');
+   if(after.dev!==before.dev||after.ino!==before.ino){changed=true;throw Error('receipt changed');}
+   stage='read';const bytes=await handle.readFile();if(bytes.length>32768)throw Error('oversized receipt');
+   stage='parse';return JSON.parse(bytes.toString('utf8'));
+  }catch(error){
+   if(error.code==='ENOENT')return null;
+   if(attempt===3||!changed&&!transientReadCodes.has(error.code))throw new AgentError('MAINTENANCE_RECEIPT_INVALID','MAINTENANCE_RECEIPT_INVALID',{receiptStage:stage,systemCode:transientReadCodes.has(error.code)?error.code:null,snapshotChanged:changed});
+  }finally{await handle?.close();}
+  await wait(25);
+ }
 }
 async function writeNew(file,value){const handle=await fs.open(file,'wx',0o600);try{await handle.writeFile(JSON.stringify(value));await handle.sync();}finally{await handle.close();}}
 function verifiedStorage(broker){
@@ -85,8 +94,8 @@ function validReceipt(result,request,id){
 // Existing connection consent and policy authorize the request. A separately
 // provisioned OS executor supplies privileges; caller assertions never do.
 export class WindowsMaintenance {
- constructor(config,{probe=readWindowsPrivileges,launch=defaultLaunch,wake=defaultWake,hostPath=windowsProcessHostPath}={}){
-  this.config=config;this.probe=probe;this.launch=launch;this.wake=wake;this.hostPath=hostPath;
+ constructor(config,{probe=readWindowsPrivileges,launch=defaultLaunch,wake=defaultWake,hostPath=windowsProcessHostPath,readReceipt=readMaintenanceReceipt}={}){
+  this.config=config;this.probe=probe;this.launch=launch;this.wake=wake;this.hostPath=hostPath;this.readReceipt=readReceipt;
   this.active=new Map();this.closed=false;this.checking=false;
   this.monitor=setInterval(()=>this.renewLeases(),750);this.monitor.unref();
  }
@@ -100,14 +109,15 @@ export class WindowsMaintenance {
  async writeLease(root,id){const temp=path.join(root,'lease-'+randomUUID()+'.tmp');await writeNew(temp,{version:1,id,expiresAt:Date.now()+5000});try{await fs.rename(temp,path.join(root,'lease.json'));}finally{await fs.rm(temp,{force:true}).catch(()=>{});}}
  async renewLeases(){
   if(this.closed||this.checking)return;this.checking=true;
-  try{for(const [id,task] of this.active){try{
-   const result=await readObject(path.join(task.resultRoot,'result.json'));
+  try{for(const [id,task] of this.active){let stage='receipt_read';try{
+   const result=await this.readReceipt(path.join(task.resultRoot,'result.json'));
    if(result&&terminalStates.has(result.state)){this.active.delete(id);continue;}
-   await task.check();if(this.closed){task.cancel();continue;}await this.writeLease(task.root,id);
-  }catch{task.cancel();this.active.delete(id);}}}finally{this.checking=false;}
+   stage='authority_recheck';await task.check();if(this.closed){task.cancel({stage:'runtime_closed',code:'AGENT_CLOSED'});continue;}
+   stage='lease_write';await this.writeLease(task.root,id);
+  }catch(error){task.cancel({stage,code:error.code,receiptStage:error.details?.receiptStage,systemCode:error.details?.systemCode,snapshotChanged:error.details?.snapshotChanged});this.active.delete(id);}}}finally{this.checking=false;}
  }
  async request(operationId,context){
-  const id=this.key(operationId,context),root=this.root(id),request=await readObject(path.join(root,'request.json'));
+  const id=this.key(operationId,context),root=this.root(id),request=await this.readReceipt(path.join(root,'request.json'));
   if(!request)throw fail('MAINTENANCE_NOT_FOUND');
   if(request.id!==id||request.version!==1||request.ownerHash!==hash(context.ownerClientId)||!maintenancePlans.includes(request.plan)||request.fingerprint!==hash(request.plan)||!bases.has(request.executorBasis)||request.plan!=='probe'&&request.executorBasis!=='existing_enrolled_executor')throw fail('MAINTENANCE_RECEIPT_INVALID');
   return {id,root,request};
@@ -119,18 +129,21 @@ export class WindowsMaintenance {
  }
  async status({operationId},context){
   const {id,root,request}=await this.request(operationId,context);
-  const result=await readObject(path.join(await this.receiptRoot(request,id),'result.json'));
+  const result=await this.readReceipt(path.join(await this.receiptRoot(request,id),'result.json'));
+  const diagnostic=await this.readReceipt(path.join(root,'monitor-observation.json')).catch(()=>null);
+  // User-owned diagnostics explain monitor decisions, never certify OS effects.
+  const localMonitorObservation=diagnostic?.version===1&&diagnostic.id===id&&['receipt_read','authority_recheck','lease_write','runtime_closed'].includes(diagnostic.stage)?{authoritative:false,source:'local_runtime_monitor',stage:diagnostic.stage,reasonCode:/^[A-Z][A-Z0-9_]{1,79}$/.test(diagnostic.reasonCode)?diagnostic.reasonCode:'MAINTENANCE_MONITOR_FAILED',receiptStage:['lstat','open','snapshot','read','parse'].includes(diagnostic.receiptStage)?diagnostic.receiptStage:null,systemCode:transientReadCodes.has(diagnostic.systemCode)?diagnostic.systemCode:null,snapshotChanged:diagnostic.snapshotChanged===true}:null;
   if(result){
    if(!validReceipt(result,request,id))throw fail('MAINTENANCE_RECEIPT_INVALID');
    if(terminalStates.has(result.state))this.active.delete(id);
    return {operationId,plan:request.plan,state:result.state,pending:!terminalStates.has(result.state),reasonCode:result.reasonCode??null,elevatedObserved:result.elevatedObserved,
     steps:result.steps.map(s=>({index:s.index,command:s.command,exitCode:s.exitCode,restartRequired:s.restartRequired===true,...(s.command==='registry.portable_os_reset'?{registryValueVerified:s.registryValueVerified===true,changed:s.changed===true,before:s.before,after:s.after,backupCreated:s.backupCreated===true,backupSha256:s.backupSha256??null}:{})})),
-    completionScope:request.plan==='portable_os_reset'?'REGISTRY_VALUE_READBACK':'OS_COMMAND_EXIT',requestedOutcomeVerified:false,
+    completionScope:request.plan==='portable_os_reset'?'REGISTRY_VALUE_READBACK':'OS_COMMAND_EXIT',requestedOutcomeVerified:false,...(localMonitorObservation?{localMonitorObservation}:{}),
     ...(['failed','cancelled'].includes(result.state)?{instruction:'Inspect the original task and target before any new repair. Earlier effects may have committed; cancellation is not rollback.'}:{})};
   }
-  const launch=await readObject(path.join(root,'launcher.json'));
+  const launch=await this.readReceipt(path.join(root,'launcher.json'));
   if(launch&&(launch.exitCode!==0||launch.reasonCode))return {operationId,plan:request.plan,state:'failed',pending:false,reasonCode:launch.reasonCode??'MAINTENANCE_LAUNCH_FAILED',requestedOutcomeVerified:false};
-  return {operationId,plan:request.plan,state:'submitted',pending:true,effectOutcome:'unconfirmed',elevation:request.executorBasis,requestedOutcomeVerified:false,instruction:'Inspect this same operation with system.maintenance.status. Do not submit a new operation to retry an unconfirmed result.'};
+  return {operationId,plan:request.plan,state:'submitted',pending:true,effectOutcome:'unconfirmed',elevation:request.executorBasis,requestedOutcomeVerified:false,...(localMonitorObservation?{localMonitorObservation}:{}),instruction:'Inspect this same operation with system.maintenance.status. Do not submit a new operation to retry an unconfirmed result.'};
  }
  async run({operationId,plan,expectedHostname},context){
   if((this.config.platform??process.platform)!=='win32')throw fail('WINDOWS_REQUIRED');
@@ -138,7 +151,7 @@ export class WindowsMaintenance {
   if(!maintenancePlans.includes(plan))throw fail('INVALID_ARGUMENT');
   if(['image_repair','system_repair'].includes(plan)&&(context.effectiveConfig??this.config).allowNetworkCommands!==true)throw fail('NETWORK_COMMANDS_DISABLED','Image repair can access Windows Update; the existing network policy does not allow it.');
   if(plan==='portable_os_reset'&&(typeof expectedHostname!=='string'||expectedHostname.toLowerCase()!==String(this.config.hostname).toLowerCase()))throw fail('MAINTENANCE_TARGET_REQUIRED');
-  const id=this.key(operationId,context),root=this.root(id),existing=await readObject(path.join(root,'request.json'));
+  const id=this.key(operationId,context),root=this.root(id),existing=await this.readReceipt(path.join(root,'request.json'));
   if(existing){if(existing.plan!==plan)throw fail('MAINTENANCE_CONFLICT');return {...await this.status({operationId},context),idempotentReplay:true};}
   await context.assertActive?.();assertWindowsProcessHost(this.hostPath);
   let observed=await this.privileges();
@@ -161,7 +174,10 @@ export class WindowsMaintenance {
   // Durable dispatch precedes notification. A crash or lost reply does not
   // permit another repair attempt; the protected worker has a durable claim.
   await writeNew(path.join(root,'dispatch.json'),{version:1,id,createdAt:new Date().toISOString()});
-  const cancel=()=>{try{fsSync.writeFileSync(path.join(root,'cancel'),'cancelled',{flag:'wx',mode:0o600});}catch{}};
+  const cancel=diagnostic=>{
+   if(diagnostic)try{fsSync.writeFileSync(path.join(root,'monitor-observation.json'),JSON.stringify({version:1,id,stage:diagnostic.stage,reasonCode:/^[A-Z][A-Z0-9_]{1,79}$/.test(diagnostic.code)?diagnostic.code:'MAINTENANCE_MONITOR_FAILED',receiptStage:diagnostic.receiptStage,systemCode:diagnostic.systemCode,snapshotChanged:diagnostic.snapshotChanged===true}),{flag:'wx',mode:0o600});}catch{}
+   try{fsSync.writeFileSync(path.join(root,'cancel'),'cancelled',{flag:'wx',mode:0o600});}catch{}
+  };
   try{
    await context.assertActive?.();
    const launcher=this.launch({taskRoot:root,brokerReady,requestSha256:hash(JSON.stringify(request)),onExit:record=>writeNew(path.join(root,'launcher.json'),record).catch(()=>{})});

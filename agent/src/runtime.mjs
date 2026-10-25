@@ -252,6 +252,10 @@ export class AgentRuntime {
   async _execute(tool,args,context){
     const started=performance.now();let ok=false,reserved=false,error,local,remote;
     const toolName=tool.name,isAi=context.kind!=='human';
+    // Session/job managers own durable dispatch and fresh receipt reconciliation.
+    // Wrapping their operation IDs caches stale submissions and makes cancel
+    // collide with the run it is meant to target.
+    const genericReceipt=tool.meta.sideEffect&&!tool.meta.browserSessionReceipt&&!tool.meta.maintenanceReceipt;
     const fence=async()=>{
       context.assertActive?.();
       if(context.signal?.aborted)throw new AgentError('Task was cancelled during execution.','TASK_CANCELLED');
@@ -269,7 +273,7 @@ export class AgentRuntime {
         privateHuman:isAi&&(this.privacy.refresh().privateHuman||this.remoteSessions.privateHumanActive()),killSwitch:await killSwitchActive(this.config)});
       await fence();
       const effectArgs=this._effectArgs(args,context);
-      if(tool.meta.sideEffect&&!tool.meta.browserSessionReceipt){const reservation=await this.idempotency.reserve(toolName,effectArgs);reserved=reservation.reserved;
+      if(genericReceipt){const reservation=await this.idempotency.reserve(toolName,effectArgs);reserved=reservation.reserved;
         if(reservation.replay!=null){await fence();ok=true;return publicOutput({...reservation.replay,idempotentReplay:true});}}
       await fence();
       const handlerContext={effectiveConfig:effective,actorKind:context.kind,ownerClientId:context.clientId,taskId:context.taskId,signal:context.signal,assertActive:fence,recheckAuthorization:async()=>{const current=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);await authorize(current,{...tool.meta,toolName},args,{actorKind:context.kind});await fence();},
@@ -279,8 +283,8 @@ export class AgentRuntime {
       if(context.kind!=='human'&&toolName==='download.list')raw={...raw,downloads:raw.downloads.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};
       const result=publicToolOutput(toolName,raw);
       if(toolName==='download.start'&&result?.id)this.downloadOwners.set(result.id,context);
-      try{await fence();}catch(barrier){if(tool.meta.sideEffect&&!tool.meta.browserSessionReceipt){if(context.signal?.aborted)await this.idempotency.fail(toolName,effectArgs,barrier);else await this.idempotency.complete(toolName,effectArgs,{}, {storeResult:false});}throw barrier;}
-      if(tool.meta.sideEffect&&!tool.meta.browserSessionReceipt)await this.idempotency.complete(toolName,effectArgs,result,{storeResult:tool.meta.idempotencyStoreResult===true});
+      try{await fence();}catch(barrier){if(genericReceipt){if(context.signal?.aborted)await this.idempotency.fail(toolName,effectArgs,barrier);else await this.idempotency.complete(toolName,effectArgs,{}, {storeResult:false});}throw barrier;}
+      if(genericReceipt)await this.idempotency.complete(toolName,effectArgs,result,{storeResult:tool.meta.idempotencyStoreResult===true});
       await fence();ok=true;
       if(['system.health','policy.status'].includes(toolName)){
         const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowUnsignedApps','allowCatastrophic'].map(key=>[key,effective[key]])):{};
