@@ -1,0 +1,9 @@
+{
+  "agent/scripts/repair-windows-connection.ps1": "7238a8757301fd157145883dc7f3c7b04628cd0589c4173f091c735e895e3eb6",
+  "agent/tests/windows-connection-recovery.test.mjs": "eb6f8be9528199c3cdd3bbd8f85bcb28ad841bf63b8b1daae05406faf2a11ecc",
+  "cloud/connection/installer/windows/RecoverConnection.nsi": "f2e49cc2e4b4942310fd9cff75897805204022c1ea39542c8f1d3ac610d99151",
+  "cloud/connection/public/setup/PersonalCommands-Recover-20261025-v2-x64.exe": "5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf",
+  "cloud/connection/public/setup/windows-recovery-20261025-v2.json": "8c7ba4333bc4b5c6cf3a89da39b9d239a9a98831abcbf2d44d0df2f1a0a14881",
+  "cloud/connection/public/download/windows/index.html": "f8b5fbfb1ab37353eb6e1718bc11721878d39172fbc637dbd2fbc7ebb35f940a",
+  "cloud/connection/tests/windows-download.test.mjs": "d5cff7f9b67cdf8997adabc5293ba0bc5a8d2e1185f452d81d2a27710967f64c"
+}

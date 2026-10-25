@@ -1,0 +1,7 @@
+# Recovery v2 design challenge before implementation
+
+Observed v1 failure: existing-directory check runs Get-Item on absent old release. Owner screenshot retained; actual compiled v1 with absent disposable target exits 1. Missing payload is not repaired by fixing Test-Path alone.
+
+Correction: embedded immutable previous installer verified by SHA256; StageOnly to fresh unique sibling directory if old payload absent or invalid; independently verify all frozen runtime bytes. Never overwrite partial releases. Read/validate existing task and check actual healthy worker first, before runtime discovery. Snapshot task XML; check again under activation mutex after staging. StageOnly takes the same global mutex, so stage before acquiring activation mutex. Restore only exact same-user task, encrypted pairing and owner control bytes preserved. Preserve rollback. Report connected only after actual worker readback, not scheduler state. No live Windows 11 installation changes.
+
+Challenges: missing/partial paths; corrupt bundled installer; task changed concurrently; healthy newer task; alias path; pairing absent; Stop/private/disconnect; normal network wait; update-disabled task; stale status; unrelated desktop shortcut. Tests must invoke actual compiled executable for missing payload and verify complete independent bytes, task, controls and cleanup. Installer handoff repair is separate and must not be mistaken for restored owner connection.

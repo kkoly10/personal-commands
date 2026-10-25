@@ -4,6 +4,7 @@ Unicode true
 Name "Personal Commands - Restore connection"
 OutFile "${OUTPUT}"
 RequestExecutionLevel user
+SetCompressor /SOLID lzma
 ShowInstDetails show
 !define MUI_WELCOMEPAGE_TITLE "Restore your previous connection"
 !define MUI_WELCOMEPAGE_TEXT "This restores the verified previous Personal Commands runtime on this computer. It keeps your saved connection, Full Control selection, privacy and emergency Stop files. No administrator access or new account is needed.$\r$\n$\r$\nRun this app directly from Downloads. Close any other Personal Commands setup first."
@@ -37,6 +38,7 @@ Section "Restore connection"
  File "${SCRIPTS}\repair-windows-connection.ps1"
  File "${SCRIPTS}\verify-windows-recovery.mjs"
  File "${SCRIPTS}\device-lifecycle.ps1"
+ File /oname=previous-verified-setup.exe "${PREVIOUS_INSTALLER}"
  nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\repair-windows-connection.ps1" -InstallRoot "$RepairRoot" -StateDir "$RepairState" -TaskName "$RepairTask"'
  Pop $0
  StrCmp $0 "0" +4

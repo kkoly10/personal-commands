@@ -2,10 +2,15 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {installerDownload} from '../public/setup/windows-release.mjs';
 const manifest=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release.json',import.meta.url),'utf8'));
 const expected='7594559b3c961d07c17b1f65aa5e671cda4dd9141e88b405555d1792f5453024'; // Independently frozen Windows build, Mac download and GitHub asset digest, before web publication.
-test('recovery download matches the independently tested executable and discloses the live recovery boundary',async()=>{
+test('previous recovery download stays immutable and is no longer selected',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-recovery-20261025.json',import.meta.url),'utf8')),data=await fs.readFile(new URL('../public/setup/PersonalCommands-Recover-20261025-x64.exe',import.meta.url));
  assert.equal(data.length,80351);assert.equal(meta.bytes,data.length);assert.equal(createHash('sha256').update(data).digest('hex'),'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.sha256,'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.publisherAuthenticated,false);assert.match(meta.qualification,/live Windows 10 recovery pending/);
- const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/must not be launched remotely/);assert.match(page,/Source 154ac1013530/);
+ const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(!page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/must not be launched remotely/);assert.match(page,/Source 154ac1013530/);
+});
+test('v2 recovery download binds actual missing and partial payload qualification to exact executable bytes',async()=>{
+ const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-recovery-20261025-v2.json',import.meta.url),'utf8')),data=await fs.readFile(new URL('../public/setup/PersonalCommands-Recover-20261025-v2-x64.exe',import.meta.url));
+ assert.equal(meta.schemaVersion,2);assert.equal(data.length,24879663);assert.equal(meta.bytes,data.length);assert.equal(createHash('sha256').update(data).digest('hex'),'5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf');assert.equal(meta.sha256,'5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf');assert.equal(meta.publisherAuthenticated,false);assert.match(meta.qualification,/live Windows 10 recovery pending/);assert.match(meta.qualification,/missing.*partial/);
+ const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/missing or incomplete/);assert.match(page,/24\.9 MB/);assert.doesNotMatch(page,/80 KB/);
 });
 test('published executable matches the frozen real Windows artifact, manifest and public page',async()=>{
  const release=installerDownload(manifest),bytes=await fs.readFile(new URL('../public'+release.url,import.meta.url));

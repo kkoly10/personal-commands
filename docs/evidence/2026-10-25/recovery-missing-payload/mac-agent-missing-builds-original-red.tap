@@ -1,0 +1,1086 @@
+
+> komlan-computer-agent-personal@0.4.0 test
+> node scripts/run-tests.mjs
+
+✔ recursive search/list cannot expose protected descendants; copy/move/trash parent denied (66.430041ms)
+✔ dangerous menu items and full-mode coordinate override fail policy (1.20675ms)
+✔ ZIP traversal and symlinks denied before extraction (115.422792ms)
+✔ failed duplicate reservation does not poison completed replay (31.619709ms)
+✔ kill switch terminates already running processes (372.5175ms)
+✔ download replies omit signed query; redirects cannot downgrade HTTPS (143.022791ms)
+✔ old destination cannot be misreported as recovered interrupted download (3.847167ms)
+✔ unterminated process output stays bounded (91.539417ms)
+✔ failed assessment restores disposable existing bundle on Mac filesystem (49.003958ms)
+✔ single-file archive preserves basename (168.444958ms)
+✔ tool invocation audit records transport-derived client identity without logging URL secrets (48.397209ms)
+✔ untrusted tool args do not impersonate another actor in top-level audit identity (18.069542ms)
+✔ queue timeout is visible in audit with no accidental second send (36.740083ms)
+✔ malformed client identity cannot be embedded in the audit log (17.983875ms)
+✔ the requested Personal Commands app is a known target, not an accidental substring match (0.61775ms)
+✔ an AI can launch, focus, and read-only inspect the settings window (5.877167ms)
+✔ an AI cannot select Full Control or manipulate settings even after opening (1.503667ms)
+✔ Private Human and emergency stop still prevent app launch when active (2.984459ms)
+✔ installed control launch uses exact versioned release, not an arbitrary app path (3.653417ms)
+✔ a safe launch exception never grants general filesystem access to release files (1.317959ms)
+✔ unrelated app launch retains ordinary policy behavior (1.490375ms)
+✔ an Apple-signed built-in .app is a valid app installer source even outside ordinary project roots (2.039625ms)
+✔ ZIP/DMG/PKG outside ordinary filesystem roots do not inherit the signed-app exception (1.287042ms)
+✔ symlinks in allowed roots cannot use an .app extension to escape to system app data (0.889792ms)
+✔ existing local package files inside the fixture root remain valid candidates (1.341583ms)
+✔ all roadmap workstreams have architectural dependency coverage (33.98725ms)
+✔ missing architectural ownership cannot silently pass roadmap validation (26.591ms)
+✔ unimplemented or misspelled contract identities cannot enter the map unnoticed (23.62ms)
+✔ CAP-05 failed archive creation leaves existing output byte-for-byte intact (10.216125ms)
+✔ CAP-05 a creation failure before publication never creates a destination (3.768833ms)
+✔ CAP-05 archive publication rejects replacing its own input or writing inside the captured source tree (2.045209ms)
+✔ CAP-05 real Mac ZIP generation/extraction verifies Unicode, hidden bytes and preserved unrelated output (213.119417ms)
+✔ typed text is hashed and never recorded verbatim (1.537417ms)
+✔ common token patterns and secret keys are redacted (0.291542ms)
+✔ raw shell command body is hashed instead of logged (0.119583ms)
+✔ process token flag values are redacted (0.0825ms)
+✔ unrelated TCP occupancy cannot block an isolated browser/helper authority (11.378458ms)
+✔ a stale regular lock artifact is never mistaken for a held lock or removed (8.297583ms)
+✔ canonical state aliases share exactly one kernel authority (5.785875ms)
+✔ abrupt owner-process death releases isolated authority without deleting stale state (46.60425ms)
+✔ explicit owner-service keys preserve the installed legacy guard instead of bypassing it (2.9585ms)
+✔ abnormal Mac lock artifacts fail explicitly and remain untouched (0.906708ms)
+✔ release during initialization cannot leave a hidden held authority (4.439958ms)
+✔ normal personal full-stack development is allowed without repeated prompts (2.005209ms)
+✔ owner profile alone cannot self-authorize Full access (0.226125ms)
+✔ developer mode still restricts ordinary raw shell and external operations (0.096458ms)
+✔ dev-only verified cloud resource changes are allowed for Trusted Owner (0.074375ms)
+✔ unknown cloud targets never gain permissions from model-supplied labels (0.080583ms)
+✔ production external effects and protected deletion demand approval (0.108958ms)
+✔ ordinary remote Git pushes may be allowed but protected/force pushes escalate (0.098625ms)
+✔ untrusted external content cannot authorize new outbound actions (0.114417ms)
+✔ large outbound messages prompt even for Trusted Owner (0.086708ms)
+✔ Private Human and kill switch win over Full, including file reads (0.118041ms)
+✔ CAPTCHA/passkeys are human handoffs and credential disclosure is blocked (0.075667ms)
+✔ organization hard deny wins over Trusted Owner and standing allow (0.057667ms)
+✔ commercial guarded mode cannot use unsandboxed terminal just because approval was granted (0.056875ms)
+✔ manifests do not copy secrets, recipient addresses, email bodies or shell text (0.137042ms)
+✔ changing a claimed browser origin does not create a verified origin (0.237125ms)
+✔ unknown profiles and corrupt manifests fail closed (0.05675ms)
+✔ runtime cannot enable owner Full from a profile string alone (37.805542ms)
+✔ a runtime-provided verified authority allows ordinary local writes (34.33525ms)
+✔ new profile policy blocks AI reads under a kill switch even when owner is trusted (18.977416ms)
+✔ Private Human remains authoritative even with a verified Trusted Owner (23.80875ms)
+✔ target resolution is trusted-source-only and tool arguments cannot fake Development (0.325083ms)
+✔ the default runtime remains backward-compatible until owner native activation exists (28.970833ms)
+✔ background job owner can continue development; another client cannot borrow that ownership (65.881417ms)
+✔ owner continuation makes progress behind a waiter blocked by its own background job (1.233875ms)
+✔ ordinary same-owner foreground calls remain serialized and retained leases default to exclusive (54.679ms)
+✔ runtime wires explicit cooperative server mode without accepting client identity in arguments (123.1505ms)
+✔ new brand release preserves human-selected Full without asking again (0.482166ms)
+✔ ordinary restricted deployment stays restricted (0.065709ms)
+✔ update refuses to silently elevate a restricted user (0.203333ms)
+✔ update refuses to silently disable selected Full (0.073ms)
+✔ a forged config profile cannot stand in for actual verified local choice (0.090917ms)
+✔ candidate mode cannot start already elevated in its base configuration (0.47325ms)
+✔ branded, stable Applications location is installed without altering owner settings (10.339709ms)
+✔ updating Dock launcher leaves previous signed app in backup (9.32675ms)
+✔ existing unrecognized app is never overwritten (2.7645ms)
+✔ symlink to another app is never overwritten (2.30075ms)
+✔ a release with a corrupted launcher build manifest does not install (2.202542ms)
+✔ native builder has a bundled macOS Dock icon, no Apple developer enrollment (0.773541ms)
+✔ owner app builder includes icon and source-mark hashes (0.984208ms)
+✔ browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch (2449.210625ms)
+✔ failed actual browser startup does not announce ready or leave the runtime mutex held (1197.227667ms)
+✔ owned browser-child cleanup observes actual exit and escalates an ignored graceful stop (179.539292ms)
+✔ owned browser-child cleanup accepts graceful exit without unnecessary force (77.673834ms)
+✔ owned cleanup never claims exit when both signals lack an observed process outcome (0.696584ms)
+✔ owned cleanup never signals a child whose exit was already observed (0.086792ms)
+✔ lost CDP connection still cleans up the exact browser child owned by this launcher (3274.9465ms)
+✔ real CDP loss during close verification still settles only the original owned child (3214.532834ms)
+✔ owned-child cleanup does not suppress a contradictory browser identity (793.263708ms)
+✔ an adopted browser with lost CDP is reverified and closed without signaling a persisted PID (876.153125ms)
+✔ browser fixture uses unique page titles and filenames and requires a session cookie (33.225166ms)
+✔ actual HTML form navigation verifies final outcome without resubmitting: natural (1122.815791ms)
+✔ actual HTML form navigation verifies final outcome without resubmitting: one-context-loss (1112.838208ms)
+✔ actual HTML form navigation verifies final outcome without resubmitting: permanent-context-loss (3324.249916ms)
+✔ actual HTML form navigation verifies final outcome without resubmitting: wrong-final-text (3437.48275ms)
+✔ actual HTML form navigation verifies final outcome without resubmitting: sensitive-destination (959.454583ms)
+✔ persistent operator relay configuration survives a new process and rejects website-selected endpoints (334.690125ms)
+✔ malformed, oversized and extra-key relay settings cannot silently redirect the worker (2.635084ms)
+✔ switching an existing Chrome tab verifies window, index, and exact destination URL (1.372333ms)
+✔ stale indices fail before activation instead of switching to another tab (0.366333ms)
+✔ browser changing or redirecting selected tab must not yield verified success (0.158333ms)
+✔ a successful Apple Events set command without a changed active index fails verification (0.123416ms)
+✔ invalid browser tab indices are rejected before running OS events (0.090375ms)
+✔ targeted lookup supports a valid tab outside the 200-row enumeration limit (0.168041ms)
+✔ browser tab lookup preserves timeout and permission errors instead of misreporting stale indices (0.258458ms)
+✔ CAP-08 stable Chrome tab identity survives unrelated index reorder (1.293583ms)
+✔ CAP-08 changed URL or wrong native ID is refused before any mutation (1.070792ms)
+✔ CAP-07 browser list pages expose total, continuation and stable snapshot (0.876667ms)
+✔ viewer disconnect during queued takeover fences the old transition and retains human ownership (1.749417ms)
+✔ relocated browser package retains UI/protocol/source hashes and excludes private local state (370.872042ms)
+✔ Calc refresh initializes a fresh owned profile then refreshes actual pivots with document macros/updates disabled (6.184834ms)
+✔ Calc macro failure cannot be accepted because the process returned exit zero (2.958792ms)
+✔ Calc initialization failure never proceeds to application effects (0.875833ms)
+✔ CAP-01 effective policy readiness distinguishes supported but disabled tools (36.893208ms)
+✔ CAP-01 observe readiness rejects side effects without pretending OS permission was probed (17.788833ms)
+✔ CAP-03 Windows shell description matches the actual PowerShell contract (12.764541ms)
+✔ CAP-13 mutating broad executors and overwrite operations carry truthful risk hints (15.663375ms)
+✔ CAP-03 Mac browser schemas declare the actual accepted native application names (15.393167ms)
+✔ CAP-07 a long Unicode line is resumed at the actual delivered character (12.963709ms)
+✔ CAP-07 stale file continuation fails against an independent source hash (1.892958ms)
+✔ CAP-07 listing exposes all pages and rejects a changed snapshot (7.17ms)
+✔ CAP-12 read_multiple obeys an aggregate JSON byte budget and discloses remaining files (2.073333ms)
+✔ CAP-05 same-path overwrite is a verified no-op and preserves bytes (5.1915ms)
+✔ CAP-05 replacing an ancestor never deletes the source (3.361625ms)
+✔ CAP-06 completed long lines retain the irreversible truncation warning (3.11875ms)
+✔ CAP-06 existing truncation flags survive managed readback (0.949625ms)
+✔ CAP-06 split UTF-8 stream chunks decode without replacement or corruption (1.0405ms)
+✔ CAP-10 corrupt persisted download history is distinct from an unknown ID (2.165083ms)
+✔ CAP-05 failed cross-device publication restores the original destination (42.921625ms)
+✔ CAP-05 a concurrently created destination is never overwritten by file publication (17.886167ms)
+✔ CAP-05 post-publication ACK loss reconciles actual target without moving twice (29.496875ms)
+✔ CAP-05 crash after exclusive link resumes without duplicating the effect (18.062416ms)
+✔ CAP-05 directory move rollback preserves both complete trees (32.318708ms)
+✔ CAP-06 a bounded process page exposes continuation and ring-buffer loss (1.437667ms)
+✔ CAP-10 oversize is a transfer failure, not an owner cancellation (57.239708ms)
+✔ CAP-05 staged directory overwrite preserves unrelated destination entries (38.810167ms)
+✔ CAP-05 partial staged-copy failure never changes the original destination (3.599625ms)
+✔ file text reads decode real BOM-marked UTF-16 LE/BE with Unicode, pagination and byte-bound hashes (10.80575ms)
+✔ binary NUL text returns an explicit encoding error and existing base64 reads preserve every byte (1.905417ms)
+✔ cloud results reject actual NUL and malformed surrogate values or keys, preserving valid emoji, literal escapes and safe recovery identity (0.423208ms)
+✔ a real executed process with an undeliverable NUL result receives an explicit receipt, never re-executes the effect (85.98625ms)
+✔ legacy literal search advertises live regex/streaming discovery without changing literal semantics (35.745958ms)
+✔ cancel receipt distinguishes requested stop from observed worker termination (6.542875ms)
+✔ interactive input can explicitly end stdin, flush once and let the actual process exit naturally (41.310458ms)
+✔ Word insertion supports an explicit source paragraph style (2.087167ms)
+✔ historical session readback with no child reports unavailable stdin and rejects new input (1.2445ms)
+﹣ actual XLSX structural read exposes comments, number formats, freeze panes and authored widths (0.059458ms) # Requires configured independent document Python and supported renderer.
+﹣ actual PDF structural read returns inherited geometry without changing its pages (0.031125ms) # Requires configured independent document Python and supported renderer.
+﹣ real Word insert after a Title can be Normal while explicit inheritance preserves Title (0.030958ms) # Requires configured independent document Python and supported renderer.
+✔ EOF retains authenticated session ownership and replay never submits the payload twice (93.652833ms)
+✔ POSIX closed-pipe and Windows injected stream errors remain observable without crashing later operations (109.25875ms)
+﹣ XLSX metadata remains selected-range scoped and accepts multiple ordinary window views (0.100458ms) # Requires configured independent document Python and supported renderer.
+﹣ unknown or character-only Word styles fail before publication; explicit style does not inherit anchor direct formatting (0.032792ms) # Requires configured independent document Python and supported renderer.
+﹣ Word observation reports an unresolved declared style separately from its default rendering style (0.027042ms) # Requires configured independent document Python and supported renderer.
+﹣ Word style pagination is explicit and absent source style parts are never manufactured as available styles (0.02775ms) # Requires configured independent document Python and supported renderer.
+﹣ default Word insertion follows a declared next paragraph style instead of repeating a title (0.023083ms) # Requires configured independent document Python and supported renderer.
+✔ actual Mac terminal alias closes the same shell pipe and verifies a natural exit (28.414708ms)
+﹣ PDF geometry is selected-page scoped and resolves actual inherited page-tree attributes (0.139834ms) # Requires configured independent document Python and supported renderer.
+✔ explicit Mac owner migration preserves legacy task and routine ownership without creating a human actor (0.66475ms)
+✔ cloud executor announces after runtime startup without any local MCP request (173.667417ms)
+✔ Vercel linked disposable Development env change is allowed without prompting (6.117291ms)
+✔ Vercel Production changes ask, even when linked to the correct project (1.804917ms)
+✔ wrong Vercel project link refuses claimed development target (1.500333ms)
+✔ ambiguous or unspecified Vercel env scopes do not silently become development (1.1965ms)
+✔ Supabase project-ref binding distinguishes safe dev from production (1.527417ms)
+✔ unknown Supabase project cannot inherit credentials of a registered project (1.252375ms)
+✔ GitHub known repository may accept normal PR workflow but unknown targets ask (1.585917ms)
+✔ read-only CLI identity and listing work without a registered project (1.217792ms)
+✔ lookalike workspace path does not match trusted target (1.026833ms)
+✔ Vercel project deletion cannot be hidden behind a read-only projects prefix (1.260167ms)
+✔ Supabase project deletion is always an exceptional action, including dev (0.912042ms)
+✔ GitHub repo deletion is never auto-approved merely because repo is known (0.988334ms)
+✔ mutating commands are not treated as read-only by a list-like prefix (1.391542ms)
+✔ the Supabase CLI must match a linked project when a workspace binding exists (1.182625ms)
+✔ new install, update and rollback use actual retained bytes and one stable launcher (710.326792ms)
+ℹ Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-LMWoTK
+✔ corrupt candidate and failed startup preserve the current selection (378.1455ms)
+ℹ Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-UwNrRR
+✔ unmanaged data, nested output, symlink roots and unknown selectors are preserved (60.531959ms)
+ℹ Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-VTTdbg
+✔ idempotent install and competing installers never overwrite a different selection (106.313833ms)
+ℹ Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-uWMfkx
+✔ failure after selector commit rolls back executable selection without restoring runtime state (434.565459ms)
+ℹ Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-8bFta6
+✔ recovery observes a prepared transition instead of guessing or running a task (101.649875ms)
+ℹ Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-08QVpq
+✔ an interrupted initial layout can finish without deleting or replacing owned files (336.562417ms)
+ℹ Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-DVkt5x
+✔ a concurrent unexpected valid selector is preserved, not overwritten by rollback (389.826875ms)
+ℹ Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-PvpRWB
+✔ crashes before and after selector publication reconcile the actual files and release the mutex (957.816709ms)
+ℹ Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-CScIxe
+✔ copied bytes must match the independent source identity before selector publication (417.3245ms)
+ℹ Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-g0VO6u
+✔ a missing installation package does not incorrectly request cloud pairing (183.1045ms)
+ℹ Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-MVVRhc
+✔ an already-starting process stays bound to its immutable version during an update (713.647958ms)
+ℹ Owned installer fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-install-model-5PWkoY
+✔ packaging refuses source-contained output before copying or building (3.959875ms)
+✖ actual relocatable Mac package needs no recipient Node/npm/Git/Swift and preserves its runtime boundary (39.842958ms)
+ℹ Owned package fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-companion-package-vGDgeo
+﹣ actual Windows companion relocates and runs MCP without recipient developer PATH (0.62275ms) # Requires Windows Node 24 and its real license.
+✔ one connection file pairs once, saves private credentials and reuses them without another enrollment (33.136625ms)
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-Upte3B
+✔ bad, expired, wrong-platform and non-TLS invitations never enroll or touch emergency stop (4.87675ms)
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-gayQeE
+✔ a lost pairing ACK remains uncertain across restart and is never blindly repeated (12.037416ms)
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-RzXyRK
+✔ status separates cached connection observations from current reachability (15.236417ms)
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-WEHEVx
+✔ concurrent pairing has one enrollment and symlinked state is refused (69.820666ms)
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-rUC8zz
+✔ enrollment never overwrites a connection concurrently saved by another existing entry point (16.340417ms)
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-CAeV06
+✔ packaged cloud execution reuses authenticated runtime, policy, stop and durable task outcomes (178.308584ms)
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-b639OP
+✔ connection telemetry failure cannot discard a claimed command or replay its effect (10.493042ms)
+✔ startup and retry-loop status failures do not terminate a connected worker (1501.229667ms)
+✔ concurrent status writers preserve a complete last snapshot and clean temporary files (36.966334ms)
+﹣ Windows sharing lock cannot discard a claimed command (0.211ms) # SKIP
+✔ connection diagnostics expose only typed first-party lifecycle fields, not private logs or messages (5.248584ms)
+✔ diagnostic history is bounded and malformed, oversized and nonregular state is explicit (9.705292ms)
+✔ diagnostics refuse aliased state and never touch credential artifacts (2.362958ms)
+✔ health includes safe diagnostics without allowing protected filesystem access or changing stop/full control (36.184542ms)
+✔ terminal authentication loss during background result delivery is preserved for the supervisor (45.797291ms)
+✔ terminal states survive late heartbeats and map to explicit supervisor exit codes (2.951458ms)
+✔ terminal loss closes dispatch before waiting on slow diagnostic publication (8.653167ms)
+▶ native Control uses installed loopback configuration without touching owner state
+  ✔ defaults, quoted settings, first assignment and all existing routes (247.252042ms)
+  ✔ port parsing agrees with the actual Node configuration clamp (59.586792ms)
+  ✔ download query remains a query and cannot change the destination (10.641584ms)
+  ✔ remote hosts, URL injection, and malformed routes fail closed (67.032584ms)
+  ✔ settings come from the supplied release, and unreadable config cannot fall back to another agent (11.2185ms)
+  ✔ production request validates config before credential enrollment (0.388875ms)
+  ✔ compiled Swift sends real HTTP to custom 127.0.0.1 port (35.697375ms)
+  ✔ compiled Swift sends real HTTP to custom ::1 port (18.331792ms)
+  ✔ a redirect cannot forward a human credential to another listener (18.160708ms)
+✔ native Control uses installed loopback configuration without touching owner state (1862.262166ms)
+✔ real runtime coordinates mocked mail and download tool handlers independently (44.97325ms)
+✔ two concurrent browser-controller calls never run their mocked handlers together (24.109042ms)
+✔ switching to PRIVATE_HUMAN cancels queued AI work and suppresses in-flight result (37.805833ms)
+✔ client-selected identity in tool args does not bypass common UI resource lock (51.54875ms)
+✔ POSIX/Windows CLI aliases have identical policy identities (1.25325ms)
+✔ Windows drive, case and sibling boundaries are handled explicitly (0.37875ms)
+✔ Windows device paths, ADS, reserved devices and ambiguous names are rejected (0.220583ms)
+✔ shell provider selects platform command without pretending Mac tools work on Windows (0.561875ms)
+✔ local HTTP probe reaches its portable runtime handler on darwin (59.254625ms)
+✔ local HTTP probe reaches its portable runtime handler on win32 (20.684708ms)
+✔ local HTTP probe reaches its portable runtime handler on linux (23.735042ms)
+✔ all outbound recipients count and explicit standing block precedes read allow (0.61575ms)
+✔ ordinary Proton inbox is available while the password vault remains blocked (1.151417ms)
+✔ session wire adapter conforms without returning internal credentials (3.57ms)
+✔ synthetic process output and errors cross the shared redaction boundary (79.812375ms)
+✔ restoring only an approved file cannot restore consumed authority (11.805167ms)
+✔ a trusted Windows provider uses the common validation and privacy boundary (15.900083ms)
+✔ unimplemented Windows UI reports a missing provider without invoking Mac automation (16.400583ms)
+✔ native browser arguments require a stable target before an action reaches its provider (13.069166ms)
+✔ upgrade replaces only the owned Desktop shortcut, leaving app bundles untouched (5.838708ms)
+✔ rollback restores the previous app shortcut (3.694459ms)
+✔ a nonmanaged Desktop item is never overwritten or deleted (2.764834ms)
+✔ first installation creates a shortcut, and rollback removes only that new shortcut if no prior app exists (2.648958ms)
+✔ the exact legacy Owner app shortcut can be retired without deleting its target (2.292958ms)
+✔ a legacy-named shortcut pointing anywhere else is preserved (2.413ms)
+✔ PWA can invoke a deterministic email action with no AI model involved (1.078958ms)
+✔ routine credentials must be verified independently of form input (0.270333ms)
+✔ only locally registered deterministic workflows are executable (0.141083ms)
+✔ unknown form fields cannot bypass the deterministic routine template (0.138833ms)
+✔ email recipient count, malformed recipients, and attachments are bounded (0.225166ms)
+✔ deterministic downloads reject HTTP, relative paths, and bad digests (0.216417ms)
+✔ download workflow calls the same download.start tool with a fixed idempotency key (0.074667ms)
+✔ external side effects require a stable operation identifier (0.099667ms)
+✔ real agent idempotency prevents repeating a deterministic send after completion (50.8245ms)
+✔ an unauthorized PWA cannot send via the same engine in Developer mode (16.20925ms)
+✔ generated device catalog preserves every actual native MCP entry point and schema (97.086083ms)
+✔ catalog generation refuses duplicate runtime and extra entry points (0.314833ms)
+✔ one-use invitations and hashed credentials survive hub restart (6.306458ms)
+✔ expired or wrong-platform invitations never enroll (1.327625ms)
+✔ wrong tokens cannot poll, return results or impersonate another device (1.579125ms)
+✔ explicit offline targets never fall back (1.309125ms)
+✔ only the dispatched device and session can complete one request (2.100375ms)
+✔ disconnect after delivery reports unknown and never requeues (28.800625ms)
+✔ reconnecting a worker invalidates its old in-flight command (1.631625ms)
+✔ revocation terminates polling and pending work and persists (2.309625ms)
+✔ unsupported tools and bounded queues fail explicitly (1.81575ms)
+✔ worker preserves caller identity and runtime privacy denial (3.342375ms)
+✔ worker never retries an uncertain result upload (1.926625ms)
+✔ stale presence expires without deleting the enrolled device (1.109667ms)
+✔ bootstrap dependency failure creates a code-only first-party startup record (40.546291ms)
+✔ bootstrap preserves terminal exit mapping and omits unsafe failure text (141.074834ms)
+✔ safe health diagnostics retain known startup categories but exclude unknown text and credentials (9.589333ms)
+✔ real TLS enrollment, dispatch, completion, invalid trust and revocation (50.481542ms)
+✔ device MCP tools keep explicit targets and original tool policy (5.6585ms)
+✔ a real managed process does not prevent independent cloud health from completing (452.668583ms)
+✔ dispatch concurrency is bounded and every completion is uploaded once (83.443166ms)
+✔ a stop arriving during a poll prevents new runtime execution (5.198791ms)
+✔ a lost result ACK is retained as uncertain, never repeats an effect, and does not starve another command (14.590042ms)
+✔ absent backend selection preserves optional document dependencies (3.040708ms)
+✔ local backend paths survive versioned releases without changing control state (2.992917ms)
+✔ malformed, unknown, relative and injected backend selections fail locally without blocking core health (2.178958ms)
+✔ backend selection rejects aliases rather than silently following mutable metadata (1.170958ms)
+✔ LibreOffice private Python helpers are rejected before any dependency probe, including environment overrides (2.847583ms)
+✔ an innocently named symlink cannot select the same unsupported LibreOffice helper (2.875834ms)
+✔ normal Homebrew framework Python and a separate virtual environment remain valid choices (0.676ms)
+✔ OCR build binding rejects missing, stale source, stale binary and wrong manifest version (8.230459ms)
+✔ document environment removes foreign runtimes without changing the caller or ordinary settings (0.919625ms)
+✔ ProcessManager merge cannot reintroduce stripped document environment variables (34.671458ms)
+✔ isolated invocation preserves direct-code arguments and rejects ambiguous script paths (0.373542ms)
+✔ configuration refuses a private helper before dependency execution or file creation (42.220291ms)
+✔ PATH lookup follows the executable helper alias after a non-executable decoy (4.917042ms)
+﹣ real isolated Python ignores a poisoned cwd and PYTHONPATH while trusted codec siblings and Unicode argv work (0.140125ms) # Supply PC_DOCUMENT_TEST_PYTHON for real interpreter acceptance
+﹣ worksheet reads derive real bounds when dimensions are missing, undersized or oversized, including an empty sheet (0.389833ms) # Requires the configured independent document Python.
+﹣ real wide worksheet bounds preserve default truncation and explicit range continuation without trusting dimension hints (0.116125ms) # Requires the configured independent document Python.
+﹣ worksheet bounds handle implicit coordinates and sparse rows, while invalid physical addresses fail without modifying the source (0.052542ms) # Requires the configured independent document Python.
+﹣ installed distributable Word backend exports, reopens and reconciles actual Unicode document/PDF (0.390959ms) # Requires explicit real installed document backend paths.
+﹣ installed distributable workbook backend calculates varied formulas and preserves editable charts/literals (0.063917ms) # Requires explicit real installed document backend paths.
+﹣ actual native-origin pivot workbook refresh preserves source and independently calculated totals through the selected application (0.052042ms) # Requires explicit real installed document backend paths.
+✔ document tools are registered on Mac and Windows; missing dependencies are explicit and permissions remain enforced (146.764917ms)
+﹣ real Word/PDF generation, format-aware reads, independent content readback and tamper reconciliation (0.113541ms) # Requires explicitly configured independent Python and document renderer.
+﹣ real workbook formulas recalculate and range pagination handles more than one process-output line (0.040125ms) # Requires explicitly configured independent Python and document renderer.
+﹣ existing Word edits preserve source bytes and historical outputs remain verifiable after source edits (0.034125ms) # Requires explicitly configured independent Python and document renderer.
+﹣ committed output survives a real worker ACK-loss exit and is reconciled without rewriting (0.042875ms) # Requires explicitly configured independent Python and document renderer.
+﹣ real PDF form fill and flatten preserve source bytes and expose actual page/field readback (0.05175ms) # Requires explicitly configured independent Python and document renderer.
+﹣ native XLSX pivot refresh uses actual cache/source readback through the registered runtime tool (0.042ms) # Requires explicitly configured independent Python and document renderer.
+﹣ document sources and targets respect existing path boundaries and client-owned operation records (0.028791ms) # Requires explicitly configured independent Python and document renderer.
+﹣ OCR returns raw text, word evidence, explicit accuracy status and bounded geometry (0.578834ms) # Requires explicit independent Python and native OCR.
+﹣ multi-page TIFF pagination binds every page to the unchanged source and reports blank/no-OCR pages honestly (0.060625ms) # Requires explicit independent Python and native OCR.
+﹣ explicit clockwise OCR rotation reads sideways scans without modifying their source (0.045375ms) # Requires explicit independent Python and native OCR.
+﹣ source-preserving searchable PDF export reopens, keeps page appearance and reconciles retry and historical source edits (0.043959ms) # Requires explicit independent Python and native OCR.
+﹣ searchable export retains every original image/frame: scan.png (0.049209ms) # Requires explicit independent Python and native OCR.
+﹣ searchable export retains every original image/frame: pages.tiff (0.038584ms) # Requires explicit independent Python and native OCR.
+﹣ OCR export reconciles actual artifacts after before-publish (0.051125ms) # Requires explicit independent Python and native OCR.
+﹣ OCR export reconciles actual artifacts after partial-publish (0.036791ms) # Requires explicit independent Python and native OCR.
+﹣ OCR export reconciles actual artifacts after after-publish (0.051417ms) # Requires explicit independent Python and native OCR.
+﹣ PDF crop, stored rotation and an upside-down page retain appearance with explicit per-page OCR orientation (0.083291ms) # Requires explicit independent Python and native OCR.
+﹣ OCR native result validator rejects omitted, contradictory, nonfinite and malformed evidence (0.047541ms) # Requires explicit independent Python and native OCR.
+﹣ export readback rejects corrupted clones and accepts harmless JSON serialization (0.045791ms) # Requires explicit independent Python and native OCR.
+﹣ encrypted and unsupported export inputs fail specifically without publishing any destination (0.035208ms) # Requires explicit independent Python and native OCR.
+﹣ independent readback rejects a searchable but incorrectly positioned invisible text layer (0.030125ms) # Requires explicit independent Python and native OCR.
+﹣ EXIF orientation and transparent scans normalize privately and preserve the original byte hashes (0.054625ms) # Requires explicit independent Python and native OCR.
+﹣ language readiness, supported Unicode glyphs and unsupported export scripts are explicit (0.029584ms) # Requires explicit independent Python and native OCR.
+﹣ WinRT recognition-plane boxes rotate into independently frozen source-image coordinates (0.036833ms) # Requires explicit independent Python and native OCR.
+﹣ native OCR reads an owned raster and returns source-bound text and real line geometry (0.448458ms) # Requires the explicit pinned Python runtime and a native OCR platform.
+﹣ mixed PDF keeps digital text and OCRs only the scanned page, with pagination and explicit no-OCR control (0.104417ms) # Requires the explicit pinned Python runtime and a native OCR platform.
+﹣ OCR pixel bounds, blank pages, malformed images and multi-frame reads retain honest results (0.053042ms) # Requires the explicit pinned Python runtime and a native OCR platform.
+﹣ hybrid PDF auto mode preserves digital text and also recognizes raster text on the same page (0.05125ms) # Requires the explicit pinned Python runtime and a native OCR platform.
+﹣ new native pivot: filters, measures and column groups [] (0.492458ms) # Requires the explicit pinned Python and real spreadsheet application.
+﹣ new native pivot: filters, measures and column groups ["Channel"] (0.05775ms) # Requires the explicit pinned Python and real spreadsheet application.
+﹣ broader native pivot: two row dimensions (0.04475ms) # Requires the explicit pinned Python and real spreadsheet application.
+﹣ broader native pivot: one measure and column groups (0.043083ms) # Requires the explicit pinned Python and real spreadsheet application.
+﹣ broader native pivot: multiple selected page members and minimum (0.051708ms) # Requires the explicit pinned Python and real spreadsheet application.
+﹣ broader native pivot: repeated count with blank and zero (0.040541ms) # Requires the explicit pinned Python and real spreadsheet application.
+﹣ broader native pivot: two column dimensions (0.046791ms) # Requires the explicit pinned Python and real spreadsheet application.
+﹣ new pivot durable recovery: before-publish (0.037ms) # Requires the explicit pinned Python and real spreadsheet application.
+﹣ new pivot durable recovery: partial-publish (0.058167ms) # Requires the explicit pinned Python and real spreadsheet application.
+﹣ new pivot durable recovery: after-publish (0.093791ms) # Requires the explicit pinned Python and real spreadsheet application.
+﹣ source-bound filtered multi-measure pivot refresh rejects self-consistent stale results and labels (0.404291ms) # Requires explicit independent Python and actual spreadsheet application.
+﹣ actual existing pivot refresh, independent totals, replay and partial publication: filtered-column-measures (0.066333ms) # Requires explicit independent Python and actual spreadsheet application.
+﹣ actual existing pivot refresh, independent totals, replay and partial publication: two-row-dimensions (0.053875ms) # Requires explicit independent Python and actual spreadsheet application.
+﹣ portable authenticated DOCX/XLSX/PDF reads preserve Unicode, formula identity, dates and pagination (0.375666ms) # Supply PC_DOCUMENT_TEST_PYTHON with the existing pinned document codecs.
+﹣ portable PDF fill/flatten publishes real outputs once and independently rejects damaged output (0.055209ms) # Supply PC_DOCUMENT_TEST_PYTHON with the existing pinned document codecs.
+﹣ portable document validation rejects wrong ranges and sheets without altering the source (0.050125ms) # Supply PC_DOCUMENT_TEST_PYTHON with the existing pinned document codecs.
+﹣ portable publication reconciles a crash after the actual output but before its manifest (0.047166ms) # Supply PC_DOCUMENT_TEST_PYTHON with the existing pinned document codecs.
+✔ download size describes saved bytes: gzip (70.4345ms)
+✔ download size describes saved bytes: identity (45.989667ms)
+✔ download size describes saved bytes: gzip-over-limit (33.242791ms)
+✔ preparing an unsent FaceTime recipient is allowed under Full even when calls are disabled (3.261709ms)
+✔ preparation still respects FaceTime disabled and no-Full settings (3.21425ms)
+✔ placing or answering a FaceTime call still requires separate call authorization (1.217916ms)
+✔ only fixed registry preparation metadata can identify the non-calling action (3.192791ms)
+✔ FaceTime requires exact sole recipient, not substring or four digits (0.972667ms)
+✔ FaceTime confirm without prepare cannot call (1.416875ms)
+✔ FaceTime missing live controls fail closed (0.202667ms)
+✔ FaceTime changed recipient blocks confirm after preparation (0.346292ms)
+✔ FaceTime phone chip duplicate representations and call-options menu preserve exact identity (0.222ms)
+✔ concurrent FaceTime confirmations consume preparation once (65.792458ms)
+✔ new edit schemas require typed values and explicit targets (4.362958ms)
+﹣ actual rectangular Excel edits calculate formulas and preserve source, literal types, comments and structure (0.084083ms) # Requires configured independent Python and supported renderer.
+﹣ Excel edits compose with the actual workbook generator and preserve normal formula calculation metadata (0.05ms) # Requires configured independent Python and supported renderer.
+﹣ real Word structural edits use frozen indices and preserve unrelated header/package parts (0.053291ms) # Requires configured independent Python and supported renderer.
+﹣ actual PDF merge/reorder/duplicate/rotate/crop reads back geometry and preserved pixels (0.087ms) # Requires configured independent Python and supported renderer.
+﹣ Word wrong text, conflicting targets and complex protected content fail before publishing (0.056ms) # Requires configured independent Python and supported renderer.
+﹣ Excel wrong shape, overlapping ranges, invalid formula and merged cells refuse publication (0.046458ms) # Requires configured independent Python and supported renderer.
+﹣ PDF invalid page/source/crop never publishes an incorrect copy (0.053375ms) # Requires configured independent Python and supported renderer.
+﹣ independent codec probes reject a fabricated formula cache, changed Word block, PDF font/resource and wrong crop (0.058542ms) # Requires configured independent Python and supported renderer.
+﹣ word_patch reconciles actual commit after lost ACK without republishing, and detects disappeared output (0.094292ms) # Requires configured independent Python and supported renderer.
+﹣ workbook_edit reconciles actual commit after lost ACK without republishing, and detects disappeared output (0.050458ms) # Requires configured independent Python and supported renderer.
+﹣ pdf_pages reconciles actual commit after lost ACK without republishing, and detects disappeared output (0.044292ms) # Requires configured independent Python and supported renderer.
+✔ F08: Private Human remains active after the viewer session expires (2.062375ms)
+✔ F09: result delivery rechecks local privacy even when work started earlier (35.708042ms)
+✔ F12: uncertain effect is not forgotten when ordinary replay cache expires (15.553708ms)
+✔ F13: corrupt journal fails closed rather than treating a send as new (16.361083ms)
+✔ AF02: direct runtime enforces the same schema as its MCP adapter (17.359875ms)
+✔ AF01: a second runtime cannot become authority for the same state directory (24.714334ms)
+✔ F06: application focus cannot overlap foreground text entry (1.123042ms)
+✔ agent state directory stays protected even when parent home/root is allowed (5.732958ms)
+✔ human-verification UI clicks are blocked, but merely searching code for captcha is not (2.029041ms)
+✔ FaceTime side effects require both full mode and explicit local enablement (1.620667ms)
+✔ new full-laptop tool families are registered (2.817958ms)
+✔ new sensitive arguments are redacted from audit records (1.453208ms)
+✔ visible Terminal.app cannot bypass the host-shell kill switch (1.027875ms)
+✔ generic AppleScript cannot use do shell script to bypass shell restrictions (1.56475ms)
+✔ G2 catalog counts distinct task requests rather than tool calls or substeps (1.568125ms)
+✔ every task program is syntactically runnable before any live benchmark operation (2986.367083ms)
+✔ catalog creation performs no live operation and does not depend on owner state paths (0.269292ms)
+✔ Vercel project inspection adapter accepts successful identity details on stderr (253.803792ms)
+✔ transport credentials select immutable identities, not proof object fields (72.970166ms)
+✔ registry loss cannot silently reenroll a revoked legacy credential (66.002875ms)
+✔ registry corruption denies identity (58.776083ms)
+✔ POSIX unsafe registry mode denies identity (58.809458ms)
+✔ registry symlinks deny identity (53.318167ms)
+✔ operation IDs are isolated by authenticated client with legacy replay preserved (108.255375ms)
+✔ process and terminal read/list/cancel enforce ownership (65.873208ms)
+✔ credential revocation kills only that client’s process group (181.299625ms)
+✔ root exit retains the workspace lease until unref-ed descendants exit (1559.770333ms)
+✔ revocation can terminate an orphaned descendant after its root exited (259.017334ms)
+✔ safe resume skips completed effects and retries only the interrupted read (197.760042ms)
+✔ unknown in-flight side effects remain uncertain on deliberate resume (138.630125ms)
+✔ a committed receipt repairs a checkpoint lost immediately after the effect (162.723208ms)
+✔ task status and cancellation are client-owned and private-state gated (137.674834ms)
+✔ direct authenticated human workflow retains its principal in Private Human (108.927125ms)
+✔ HTTP binds identity and denies AI access to the human-only command route (166.128208ms)
+✔ download verification remains a path-based read and does not require a job ID (54.097708ms)
+✔ interactive terminal input does not deadlock against its own workspace lease (77.470292ms)
+✔ completed-step counters outside journal bounds are refused before effects (94.487833ms)
+✔ duplicate credential enrollment is rejected without corrupting the old registry (64.378875ms)
+✔ download ownership persists through manager restart and prevents cross-client control (57.90425ms)
+✔ task cancellation kills the owned managed process and leaves unknown external effects uncertain (143.4625ms)
+✔ configured email sender is validated before Mail creates the outgoing message (2.506541ms)
+✔ task snapshot detects a same-title app replacement before the next effect (128.234625ms)
+✔ task browser origin changes are denied even when the window title is unchanged (143.972333ms)
+✔ orphaned process-group memory remains attributed after root reparenting (0.911875ms)
+✔ a failed command never advances a task or resumes past the failed prerequisite (217.83375ms)
+✔ cancelled process effects remain uncertain and cannot be silently skipped on resume (150.647916ms)
+✔ draft attachments are created inside the outgoing rich-text content (3.422333ms)
+✔ same-title same-process window replacement is detected by stable window ID (128.326583ms)
+✔ task UI actions refuse an unverified window identity before any effect (95.133333ms)
+✔ entering Private Human preserves queued authenticated human work while cancelling queued AI (91.178041ms)
+✔ local human status reflects a still-private remote human session (82.798917ms)
+✔ client enrollment grants the designated Keychain reader and sends secret only on stdin (0.760208ms)
+✔ repeating enrollment with the active credential does not revoke its running principal (74.118542ms)
+✔ CAP-06 large NUL path inventories remain usable and inspect the final credential candidate (638.796041ms)
+✔ Git staging preserves configured protected roots even inside the selected repository (89.647166ms)
+✔ Git push independently verifies the exact remote branch SHA using a bare remote (312.738958ms)
+✔ A changed remote readback cannot be mistaken for successful verified push (262.544792ms)
+✔ A remote readback exception is reported uncertain without retrying push (246.292709ms)
+✔ No explicit target does not falsely claim an independently verified remote (259.297083ms)
+✔ Wrong, missing, or option-like branch is rejected before pushing anything (167.881875ms)
+✔ Nonzero Git push is not reported as verified success (528.7165ms)
+✔ common credential-bearing file names are guarded without blocking templates (0.690166ms)
+✔ candidate filename inventory never accepts truncated or incomplete output (0.58325ms)
+✔ Personal Commands git.add rejects fake secrets before staging and accepts normal files (1068.982084ms)
+✔ actual linked Git worktrees share metadata ownership while unrelated repositories progress (119.098084ms)
+✔ linked-worktree aliases resolve the same common metadata and preserve distinct workspace locks (111.658583ms)
+✔ an alias pointing into a nested worktree directory still finds the real repository root (124.749459ms)
+✔ relative gitdir and absolute commondir resolve the actual shared repository (140.6445ms)
+✔ malformed or oversized Git pointer metadata cannot create an under-scoped Git lock (110.060292ms)
+✔ ordinary file edits in separate worktrees remain independent (110.500834ms)
+✔ a queued Git action refuses a changed repository pointer before invoking its handler (109.714916ms)
+✔ invalid shared-metadata pointers are bounded and conservatively coordinated (128.760166ms)
+✔ a FIFO substituted for common metadata cannot hang resource selection (165.895458ms)
+✔ a task revalidates repository metadata between Git steps (214.605084ms)
+✔ semantic git status/diff/commit work locally while push remains denied (473.257083ms)
+✔ semantic git refuses a repository whose top-level escapes ALLOWED_ROOTS (60.786333ms)
+✔ authenticated health handles Private Human denial without rejecting or exposing internal errors (1.679042ms)
+✔ absent OAuth metadata returns 404 without affecting MCP or health authentication (4.134875ms)
+✔ Chrome page buttons choose one guarded semantic keyboard activation before generic AXPress (2.517667ms)
+✔ unnamed Chrome login inputs can be selected by visible placeholder without disclosing a secure field (0.555416ms)
+✔ same operation id and arguments replays stored safe result (23.090084ms)
+✔ completed marker prevents replay without persisting potentially sensitive result (17.22175ms)
+✔ operation id cannot be reused for different arguments (16.188167ms)
+✔ reserved/uncertain operation refuses automatic re-execution after interruption (9.798166ms)
+✔ download publication cannot overwrite a destination created while streaming (72.5285ms)
+✔ interrupted download cancellation removes only its validated partial file (13.5965ms)
+✔ credential insertion is paused by the browser human-verification guard (2.6045ms)
+✔ expired idempotency entries do not replay stale actions (15.483208ms)
+✔ interpreter payload and replacement content stay out of audit (1.592458ms)
+✔ formatted full phone recipient can be confirmed; suffix alone cannot (1.130375ms)
+﹣ installed native keyboard and credential actions refuse the wrong foreground app (0.057375ms) # SKIP
+✔ malformed human verification state fails closed for browser side effects (1.765084ms)
+✔ browser tab metadata uses structured JSON and preserves tabs/newlines in titles (0.266792ms)
+✔ concurrent filesystem writes without overwrite publish exactly one complete file (5.900458ms)
+✔ config rejects a symlinked state directory and canonicalizes its parent (2.976917ms)
+✔ live validation reports failures through a nonzero command exit code (0.180083ms)
+✔ filtered live validators remove only the Keychain item they created (0.118417ms)
+✔ a failed validation Keychain creation does not authorize deletion (0.074459ms)
+✔ notification acceptance does not claim visible delivery (0.188166ms)
+✔ native source and binary drift are rejected instead of testing a stale helper (3.253084ms)
+✔ independent idempotency stores synchronize through the shared on-disk lock (15.686416ms)
+✔ absent emergency marker means the owner stop was never triggered (8.842333ms)
+✔ valid local-Control-UI record alone is reported as owner stop (3.226709ms)
+✔ orphaned QA marker is abnormal safety hold, NEVER a human activation (1.64625ms)
+✔ old empty shell marker remains a SAFETY HOLD rather than false owner stop (1.09975ms)
+✔ forged or malformed UI records do not establish a human stop (2.114458ms)
+✔ symlinks are abnormal markers on POSIX (0.92825ms)
+✔ unexpectedly large markers and unreadable states fail closed (1.739083ms)
+✔ missing marker parents are normal but a file obstructing an ancestor is abnormal (1.286042ms)
+✔ automated live-validation and legacy CLI scripts cannot toggle owner marker (1.170916ms)
+✔ first-party control UI is the only implemented normal stop trigger (0.801916ms)
+✔ startup, restart, stop, managed cancellation and resume preserve independent Full selection (176.436458ms)
+✔ live validator follows MCP text presentation and preserves Full target-verification denial (0.5815ms)
+✔ native stop diagnostics use bounded no-follow reads and optional audit cannot block on FIFO (0.408667ms)
+✔ read-only local GET returns bounded API response without cookies (20.909125ms)
+✔ local HTTP probe refuses nonlocal targets and URL credentials (0.610333ms)
+✔ local HTTP redirect is not followed and oversized reply fails closed (6.348416ms)
+✔ long-running managed server does not block independent localhost read-only probe (65.131375ms)
+✔ native command returns bounded normal output and preserves the caller status (34.532583ms)
+✔ native command timeout terminates an unresponsive helper and returns a specific reason (581.962792ms)
+✔ huge subprocess output is bounded instead of accumulating in agent memory (62.479708ms)
+✔ nonzero app helper exit returns MAC_COMMAND_FAILED, not a false success (38.668166ms)
+✔ stdin rejection from a process that exits early never crashes the agent (31.724833ms)
+✔ bounded helper can report expected nonzero exits without treating them as successful commands (31.930291ms)
+✔ bounded helper passes only explicit environment variables to its child (34.055875ms)
+✔ system and app-management readers still operate using bounded process runner (301.756709ms)
+✔ CAP-04 scoped Mail reads are actually registered as private read-only operations (26.353709ms)
+✔ CAP-04 owned message body is paged intact and bound to immutable source evidence (3.712834ms)
+✔ CAP-04 wrong account, mailbox or message identity cannot supply a plausible body (1.621875ms)
+✔ CAP-04 search excludes display-name spoofing and advances over examined candidates (1.236083ms)
+✔ CAP-04 Mail policy and human stop are enforced before the read handler (24.641083ms)
+✔ CAP-04 fixed native reader contains no Mail send/delete/make/set operation (0.2195ms)
+✔ Mail open verifies an existing actionable window without creating another (0.598084ms)
+✔ Mail open waits for a late startup window and does not duplicate it (0.114ms)
+✔ Mail open invokes New Viewer Window once when activation leaves no window (0.137625ms)
+✔ Mail open rejects a permanently blank window after one viewer attempt (0.419541ms)
+✔ Mail open refuses to interact with the wrong foreground application (0.236042ms)
+✔ Mail open does not retry an uncertain viewer click (0.223459ms)
+✔ Mail open does not report success when activation throws (0.090834ms)
+✔ Mail open rejects a generic alert window containing normal buttons (0.176708ms)
+✔ Mail open accepts a real mail message-list control (0.071375ms)
+✔ Mail open recognizes a live composer by a Mail-specific subject field (0.104542ms)
+✔ CDP notifications are delivered and disconnect fences pending work (1.339833ms)
+✔ headed browser effects retain foreground protection; isolated headless actions use exact session locks (0.5605ms)
+✔ two exact windows, takeover during press, durable receipts and second-writer exclusion (2341.939125ms)
+✔ developer diagnostics explain a broken preview without returning request credentials or bodies (1040.750541ms)
+✔ browser upload and download preserve actual bytes, path scope and owner binding (1008.840417ms)
+✔ large artifact chunks have an independent full-file hash and detect modification between chunks (75.450042ms)
+✔ real registry credentials gate HTTP viewer frames, controls, input and revocation (1121.215916ms)
+✔ human text refuses a missing or read-only target, then reaches an explicitly focused editable field (1319.308583ms)
+✔ human history uses native entries across pages and SPA state, rejects stale targets, and reload never repeats input (1495.809083ms)
+✔ agent completes a popup authentication fixture, returns to its opener, and preserves exact page identity (1474.180125ms)
+✔ the native tool catalog exposes explicit page selection with a durable operation ID (0.763709ms)
+✔ hard manager crash preserves the exact browser, unknown effects and human ownership (2181.256333ms)
+✔ a substituted browser record cannot close or adopt an unrelated owned test browser (2093.992834ms)
+✔ managed tools use authenticated runtime, per-effect privacy fences and real human routes (1599.243ms)
+✔ visible owned Chromium submits trusted input exactly once: fresh (1581.722625ms)
+✔ visible owned Chromium submits trusted input exactly once: recovered (1572.1045ms)
+✔ visible owned Chromium submits trusted input exactly once: human-handback (1555.776708ms)
+✔ visible owned Chromium submits trusted input exactly once: wrong-final-text (3761.2525ms)
+✔ real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup (1404.537042ms)
+✔ SDK wire preserves Unicode, HTML-looking text and JSON delimiters as inert UTF-8 data (17.225166ms)
+✔ SDK wire treats nested content and widget-looking JSON keys as ordinary text data (2.251958ms)
+✔ SDK task handler preserves read metadata and text without changing its source receipt (2.931084ms)
+✔ SDK wire separates screen image data from JSON text without adding a widget (1.894208ms)
+✔ SDK wire reports execution errors as valid redacted text results (1.511709ms)
+✔ Messages tool rejects ambiguous, multi-recipient and malformed identities (1.4275ms)
+✔ Messages status does not expose chat body or recipients (0.414834ms)
+✔ Messages prepare verifies exact recipient, iMessage channel and text without sending (1.029209ms)
+✔ Messages send actually activates compose, submits once and observes conversation/delivery (0.543042ms)
+✔ Messages refuses SMS or a mismatched sole recipient before sending anything (0.467208ms)
+✔ a send UI error must not automatically send twice (0.239041ms)
+✔ a send with no confirmed bubble is accurately unverified, never retried (0.293709ms)
+✔ Messages audit redacts recipient and text and policy classifies send as one external communication (6.683834ms)
+✔ registry includes dedicated Messages tools with no new local approval enrollment (5.5655ms)
+✔ iMessage Delivered indicator immediately preceding the outgoing bubble is recognized (0.287209ms)
+✔ unrelated old Delivered indicator is not attributed to a newly observed message (0.111958ms)
+✔ unsent text still in message input does not count as delivered (0.0565ms)
+✔ Messages.open retries transient missing windows then verifies actual GUI readiness (0.3105ms)
+✔ Messages.open reports a genuine persistent startup failure without falsely claiming success (0.28875ms)
+✔ Messages.open does not take action on a different foreground app (0.154583ms)
+✔ Messages.open waits until an actual compose control appears in a blank window (0.103625ms)
+✔ Messages.open refuses to claim success for a persistently blank AX window (0.144416ms)
+✔ old identical text does not falsely prove that a new send occurred (0.251042ms)
+✔ a new identical bubble beyond the old matching message proves a new send (0.135625ms)
+✔ fresh Chrome page accessibility requests the exact application role without toggling permissions (3.512541ms)
+✔ semantic native actions can locate deep SQL editors after result panes render (0.884709ms)
+✔ semantic deep-tree traversal does not relax exact role/name matching or ambiguous-target refusal (1.234584ms)
+✔ audio-state parser rejects incomplete or misleading Apple Events data (1.195583ms)
+✔ volume adjustment preserves existing mute despite AppleScript automatically unmuting (0.375791ms)
+✔ unmuted systems stay unmuted and achieve the new requested output volume (0.135042ms)
+✔ tool refuses false-success when audio level change did not take effect and restores state (0.192125ms)
+✔ invalid percentages are rejected without sending Apple Events (0.160208ms)
+✔ a no-op volume request leaves mute untouched without unnecessary writes (0.120792ms)
+✔ FaceTime status distinguishes app not running from an app without a ready window (0.717792ms)
+✔ FaceTime call preparation tolerates transient no-window startup without placing a call (207.579542ms)
+✔ Mail uses the bounded runner without including message contents in errors (1.374166ms)
+✔ Cancel outside the tool immediately invalidates FaceTime preparation and prevents confirmation (1.16275ms)
+✔ v0.4 operations tool families are registered (5.276208ms)
+✔ app updates and installs are policy-gated (4.466541ms)
+✔ mail send and Keychain filling are policy-gated (1.276833ms)
+✔ sensitive v0.4 audit fields are redacted (1.545542ms)
+✔ download verify computes SHA-256 inside allowed scope (2.034417ms)
+✔ direct download refuses insecure HTTP by default before network access (0.645584ms)
+✔ snapshot exposes only typed secure-input metadata without changing its native input (1.524708ms)
+✔ generic secret fields remain masked for every type, including boolean flags (0.097417ms)
+✔ snapshot projection is tool-specific and never turns malformed or forged metadata into a safe flag (0.112833ms)
+✔ runtime projects native control metadata after the provider and keeps secret values masked (37.301542ms)
+✔ Swift verification accepts genuine local signature and rejects tampering without Keychain (1832.903708ms)
+✔ Silent owner status needs a public verification anchor, not a noninteractive private-key login (1.344833ms)
+✔ A failed silent native status returns a stable, sanitized diagnostic reason (4.470666ms)
+✔ The native UI can finish a previously authenticated record without repeating the password dialog (0.945208ms)
+✔ upgrades preserve the active managed installation as configuration source (0.7135ms)
+✔ registered ordinary Git target is allowed but changed remote is denied without a real push (202.55825ms)
+✔ unverified CLI routing override cannot inherit a workspace standing grant (2.322125ms)
+✔ owner settings validate locally and malformed authority data fails closed (2.165625ms)
+✔ revoking an authenticated client suppresses its already pending result (16.850917ms)
+✔ verified owner effective mode reaches filesystem move handler without a global mode mutation (63.727208ms)
+✖ the simple local control panel matches its locally built manifest (2.727292ms)
+✔ helper drift fails closed before its status result is trusted (8.113875ms)
+✔ native status rejects malformed or merely claimed owner proof (3.364125ms)
+✔ unverified owner profile cannot elevate developer mode or add cloud CLIs (0.502792ms)
+✔ verified persistent owner grants routine full-stack tools, never catastrophic privileges (0.378791ms)
+✔ explicit Observe mode wins over a remembered owner trust record (0.3445ms)
+✔ policy enforcement defaults off until native activation and migration (0.51075ms)
+✔ runtime health reports effective mode when verified-owner enforcement is active (27.487292ms)
+✔ an untrusted owner profile cannot execute raw terminal commands (17.484041ms)
+✔ allowed path stays in configured root (2.400041ms)
+✔ parent traversal is rejected (0.8755ms)
+✔ symlink escape is rejected (1.419916ms)
+✖ phone app inventory uses native NSWorkspace without Apple Events (1.60125ms)
+✖ Control GUI is not required for native phone app inventory (0.800583ms)
+✔ phone-first owner GitHub verification requires the exact authenticated account and repo (4.037125ms)
+✔ no owner approval is inferred from a lookalike URL or a spoofed Github login (1.5565ms)
+✔ remote branch protection, archived repo, missing push rights and API failure fail closed (2.305958ms)
+✔ a branch change or non-origin remote cannot inherit owner grant (1.050875ms)
+✔ explicit workspace grants cannot be widened by automatic verification (45.235208ms)
+✔ shared core really writes, reads, edits, and runs Node on the executing OS (132.769ms)
+✔ an independent Node process cannot take the same device authority (59.801291ms)
+✔ native shell provider smoke uses the executing OS rather than a hardcoded Mac shell (45.245375ms)
+✔ command classifier catches catastrophic, privileged, network and remote write patterns (1.469541ms)
+✔ developer mode denies raw host shell (3.206416ms)
+✔ full shell still blocks network commands and catastrophic commands by default (1.119541ms)
+✔ developer UI requires expected app and rejects dangerous semantic labels (1.611583ms)
+✔ kill switch blocks reads and writes except narrow health (2.310792ms)
+✔ Private Human blocks reads and writes until the marker is removed locally (1.082708ms)
+✔ filename-less watcher event without state change does not falsely suppress an AI result (5.486916ms)
+✔ real privacy activation fences an in-flight result even when filename is missing (1.785417ms)
+✔ duplicate named marker notifications without a real state change do not block work (1.132459ms)
+✔ a real named marker change still blocks an in-flight result (1.187167ms)
+✔ known unrelated audit and task filenames do not introduce a privacy transition (0.870208ms)
+✔ macOS GUI launches get a UTF-8 CLI locale only when no locale preference is available (0.589125ms)
+✔ explicit requested and inherited locale choices remain authoritative (0.398833ms)
+✔ locale fallback does not alter Windows/Linux or mutate caller dictionaries (0.0855ms)
+✔ actual Mac managed process starts PostgreSQL from a GUI-like environment and completes owned UTF-8 SQL (987.529417ms)
+✔ long single-line output is recoverable exactly from its original session without rerunning the command (89.277459ms)
+✔ capture limits remain explicit and session pruning removes only owned transcripts (57.822875ms)
+✔ altered capture bytes never become a complete original process transcript (59.1565ms)
+✔ next start removes only expired named capture artifacts after a prior runtime exits (58.089458ms)
+✔ capture expiry never terminates the still-running managed process (3.259333ms)
+✔ release verification detects changed source bytes (14.98175ms)
+✔ release verification rejects an unlisted new file (2.195875ms)
+✔ profile selection preserves unrelated options and still requires verified owner authority (0.587125ms)
+✔ readiness rejects the old release and requires three matching responses (0.290541ms)
+✔ a healthy but incorrect release does not pass readiness (0.127416ms)
+✔ failed verification invokes rollback and records recovery (0.603333ms)
+✔ failure during rollback is reported as requiring recovery (0.133417ms)
+✔ successful switch never calls rollback (0.131667ms)
+✔ source checkouts do not pretend to be installed releases (2.682792ms)
+✔ Finder metadata does not masquerade as application code drift (1.698042ms)
+✔ the native status code disables interaction and verifies with only the public key (0.449709ms)
+✔ AI interaction cannot press native owner-control buttons (1.781417ms)
+✔ transient bootstrap I/O failure gets only bounded same-operation retries (1.39175ms)
+✔ bootstrap permission failure is not retried or converted to an elevation (0.214125ms)
+✔ MCP single UTF-8 file read preserves the established text presentation (1.749875ms)
+✔ read multiple keeps its current files array and encoded reads keep data (0.168166ms)
+✔ disk accounting uses exact Data volume and refuses misleading mount (0.427125ms)
+✔ Stripe version is owner-allowed but provider writes cannot inherit approval (3.051833ms)
+✔ menu actions bind the verified front PID and recheck focus instead of selecting another same-name app (0.246458ms)
+✔ app diagnostic targets only the exact main app and detects SIGSTOP/T (0.404833ms)
+✔ explicit force quit is a protected destructive action before any PID signal (0.152167ms)
+✔ explicit PID signal recovery can identify one Chrome profile without authorizing a name-based quit (0.129667ms)
+✔ node heap cap applies to managed sessions and rejects larger direct overrides (0.265125ms)
+✔ process concurrency limit and managed heap are enforced before spawning additional work (8.420709ms)
+✔ new diagnostics and recovery tools are registered without owner setting mutation (26.567416ms)
+✔ RSS watcher considers only agent-owned child tree, never an unrelated heavy process (0.432ms)
+✔ resource snapshot parsers distinguish swap from top reported memory (0.6495ms)
+✔ macOS storage and resource snapshots use the user Data mount on an actual Mac (578.720416ms)
+✔ owner-approved Git target is exact to workspace, push URL and branch (119.383916ms)
+✔ AI cannot click the owner-only Git trust button inside Personal Commands Control (16.9595ms)
+✔ human remote session without AI scope does not silently grant filesystem access (2.341208ms)
+✔ human has foreground control by default; AI needs both scope and explicit input lease (0.415166ms)
+✔ human takeover invalidates a previously authorized AI foreground result (0.324042ms)
+✔ invalid scope update does not mutate session state or input-lease epoch (0.81025ms)
+✔ human retains foreground while an authorized background download can proceed (0.424291ms)
+✔ pairing a new human viewer invalidates an already running AI foreground lease (0.148125ms)
+✔ human remote session cannot change client privilege through a malicious future scope (0.164792ms)
+✔ human takeover hook runs on pairing and on explicit AI-to-human handback (0.167792ms)
+✔ pairing token is single-use and credentials are required (2.140125ms)
+✔ human takeover invalidates stale AI input leases (0.710041ms)
+✔ Private Human is an AI access barrier and invokes cleanup (0.302333ms)
+✔ expired pairing tokens fail closed (0.123042ms)
+✔ AI results that cross into Private Human mode are suppressed (0.300291ms)
+✔ non-sensitive system status may finish across a privacy transition (0.134542ms)
+✔ unknown AI scopes are rejected before they can become future permissions (0.123333ms)
+✔ cloud input UTF-8 budget rejects before any queue mutation and distinguishes invalid arguments (1.935958ms)
+✔ oversized committed result retains recovery identity without a retry invitation (24.381875ms)
+✔ corrupt download records are reported rather than silently omitted (3.449416ms)
+✔ file cursors reject split code points and report lossy UTF-8 instead of pretending exact text (3.607791ms)
+✔ draft reconciliation rejects another handle and changing payload versions (0.921916ms)
+✔ draft creation independently checks exact recipients, body and handle; it never sends (1.297916ms)
+✔ ChatGPT email and Claude headless download can run concurrently (2.092542ms)
+✔ two clients cannot simultaneously click the global foreground UI (0.188917ms)
+✔ independent repositories operate concurrently, same repository serializes (1.208292ms)
+✔ Git repository subtree lock conflicts with edit inside that repository (0.6695ms)
+✔ resource queue times out with no unintended second action (17.440209ms)
+✔ Private Human cancels queued AI operations, leaving active ownership for runtime cancellation (0.289959ms)
+✔ opaque terminal operation cannot race a semantic side-effect (0.156375ms)
+✔ a failing operation releases its resource lock for the next client (0.1535ms)
+✔ AI identity in tool arguments has no effect on resource selection (0.119292ms)
+✔ many unrelated downloads may progress in parallel (0.594959ms)
+✔ git actions from nested folders and symlink aliases share one real repository lock (2.996584ms)
+✔ browser tab metadata waits for a competing agent foreground UI change (0.180334ms)
+✔ stress: many competing UI operations execute exactly once without overlapping (120.196542ms)
+✔ aborted queued request never invokes its target handler (0.532542ms)
+✔ human takeover cancels queued foreground work without cancelling headless downloads (0.618708ms)
+✔ realigned roadmap preserves all archived requirements, workstreams and evidence (37.212625ms)
+✔ deleting an original full-stack phase fails the roadmap gate (24.985042ms)
+✔ dropping a retained source requirement fails traceability (23.834333ms)
+✔ unsupported installed or completed claims are rejected (21.15075ms)
+✔ new functionality cannot bypass the scope-change register (23.046ms)
+✔ a finding cannot be closed merely because a report exists (21.272917ms)
+✔ personal low-friction and no-timeout decisions cannot silently change (20.704708ms)
+✔ displacing older work requires explicit decision evidence (22.672334ms)
+✔ missing evidence cannot substantiate a completed feature (22.846375ms)
+✔ a tool missing from the documented inventory fails capability tracking (19.646875ms)
+✔ a deterministic workflow must have a roadmap owner (22.355667ms)
+✔ prototype property names are invalid triggers with a stable input error (0.984042ms)
+✔ MCP task read results preserve text presentation without mutating runtime data (0.7965ms)
+✔ routine definitions reject executable templates, short intervals and owner spoofing (0.173792ms)
+✔ save replay, client ownership and metadata omit saved private inputs (59.905333ms)
+✔ manual run is durable and same operation ID never repeats an effect (37.150333ms)
+✔ one-time and missed interval triggers coalesce without catchup storms (78.501583ms)
+✔ file-change trigger and file-exists condition run only after actual matching changes (73.252334ms)
+✔ authenticated events isolate clients and duplicate event IDs do not repeat effects (61.962416ms)
+✔ paused routine does not schedule; removing it cancels its queued occurrence (46.416417ms)
+✔ pending routine survives restart without model inference (54.314084ms)
+✔ crashed running effect becomes uncertain and never automatically retries (42.118083ms)
+✔ unknown execution errors pause future sends without persisting private error text (41.928875ms)
+✔ queue capacity and retained occurrence receipts prevent replay eviction (71.920875ms)
+✔ corrupt saved state stops only the routine runner (12.743625ms)
+✔ POSIX unsafe saved state stops only the routine runner (12.838542ms)
+✔ state symlinks cannot redirect routine reads or replace another file (3.562958ms)
+✔ pause cancels pending work and removal during awaited preflight cannot resurrect it (74.884084ms)
+✔ closing while preflight waits prevents an effect from starting afterward (32.794667ms)
+✔ downloads remain submitted until actual completion and do not overlap the next run (93.616042ms)
+✔ file-exists conditions exclude directories (24.6845ms)
+✔ a missing submitted download receipt becomes uncertain without blind retry or permanent submitted status (51.252167ms)
+✔ installed-style runtime refuses owner spoofing and restores only exact credential generations (139.0075ms)
+✔ Private Human blocks AI scheduled work while authenticated human routine still executes (178.318333ms)
+✔ emergency stop blocks all scheduled effects and never changes Full selection or marker (180.198958ms)
+✔ HTTP personal routines reject AI credentials and forged owner fields (114.702375ms)
+✔ actual provenance CLI preserves rebuilt/preserved composition and rejects split or unknown flags before writing (232.126083ms)
+✔ unrecorded and legacy composed runtimes are never falsely called verified releases (5.500917ms)
+✔ recorded composition checks the actual source and native bytes, including added/deleted files (19.497958ms)
+✔ metadata wrong types, missing bindings, duplicates, symlinks and contradictory hashes remain abnormal (13.690625ms)
+✔ a provenance record cannot replace a concurrent record or alter any consent state (6.104125ms)
+✔ rebuilt native composition is distinguished and verifies actual source and executable bytes (7.064291ms)
+✔ actual runtime health rereads drift and preserves existing Full mode and emergency-stop selection (33.559542ms)
+✔ filesystem write/read/edit/search work end-to-end (103.934042ms)
+✔ idempotent replay does not execute a write twice (28.550333ms)
+✔ process exec runs allowed executable and blocks non-allowlisted executable (83.70375ms)
+✔ kill switch stops runtime writes (18.085959ms)
+✔ registry carries MCP risk annotations (12.400208ms)
+✔ a remotely asserted success cannot impersonate local owner authentication (5.468208ms)
+✔ owner-signed exact challenge can be used only once (10.312959ms)
+✔ recipient or payload changes invalidate the exact approval (3.301ms)
+✔ forged disk status without a valid signature cannot be consumed (1.53575ms)
+✔ concurrent attempts never consume one receipt twice (8.151292ms)
+✔ approvals survive a process-style store re-instantiation but are still verified (8.61425ms)
+✔ cancelled approvals remain cancelled (1.700292ms)
+✔ request and consume are denied when the kill switch is active (3.365334ms)
+✔ Private Human blocks pending approvals even if the signer was already present (1.3755ms)
+✔ approval state and public status omit email body, signing proof, and secrets (1.951292ms)
+✔ oversized Retina capture returns bounded preview and preserves the original file (6.356333ms)
+✔ small image and path-only capture do not invoke conversions (1.305292ms)
+✔ preview attempts and failures stay bounded and remove only their temporary file (2.196542ms)
+✔ Full mode diagnostics truthfully retain disabled controls and unprobed OS permissions (0.162416ms)
+✔ regex and Unicode context are source-hashed with exact lines (32.017834ms)
+✔ literal mode does not reinterpret metacharacters (23.034875ms)
+✔ regex lines exclude phantom lines from empty files and trailing terminators (24.19275ms)
+✔ stream pages are stable, non-destructive and accumulate before completion (24.633916ms)
+✔ invalid regex is rejected without a live worker (1.943916ms)
+✔ catastrophic regex times out without blocking agent event loop (154.213291ms)
+✔ cancellation terminates regex work and retains observed results (4.729292ms)
+✔ searches cannot be read or cancelled by another client (4.276041ms)
+✔ generated, binary, oversized, protected and symlink inputs are reported skipped (24.466333ms)
+✔ result limit is explicit and single-file roots are rejected honestly (22.150125ms)
+✔ runtime exposes schema, authenticated ownership, and stops active search on close (27.830208ms)
+✔ authenticated search ownership and revoke retain existing policy boundaries (50.9335ms)
+✔ Git refuses a generated credential in an innocent filename before staging (136.991833ms)
+✔ Mail rejects a credential attachment before creating a composer (1.24575ms)
+✔ Git commit scans staged bytes rather than a sanitized working copy, including from a subdirectory (198.592959ms)
+✔ credential cleanup by deleting an already tracked file is permitted (400.754167ms)
+✔ archive inspection finds renamed credentials, nested ZIPs, gzip and credential member names (3.420458ms)
+✔ bounded archive inspection refuses corrupt, unsupported, encrypted and oversized material without leaking bytes (0.390625ms)
+✔ renamed private keys, JSON credentials, recovery codes and UTF-16 credentials are detected; references remain usable (0.826917ms)
+✔ Mail content/archive guard is before composer creation, while a safe attachment still works (1.857167ms)
+✔ file scanner does not follow links or block on FIFOs (4.702875ms)
+✔ database URL credentials are refused while password placeholders and publishable JWTs remain usable (0.751541ms)
+✔ model output redacts database passwords, quoted credential assignments and recovery-code fields (0.135334ms)
+✔ output redaction covers credential header formats and hyphenated structured field names (0.135041ms)
+✔ content guard permits source credential generators and references while still rejecting inline credentials (0.161208ms)
+✔ Markdown generator examples are allowed without allowing quoted or env-style credential literals (0.110792ms)
+✔ password-manager applications are blocked even when the window title changes (1.274042ms)
+✔ request-side app identity cannot override actual password-manager app (0.075125ms)
+✔ password-manager windows and recovery/API key screens are denied (0.344042ms)
+✔ browser origins, internal password pages and secret-setting URLs are blocked (0.539583ms)
+✔ secret-bearing labels and leaked key-like text fail closed (0.435583ms)
+✔ normal full-stack app remains inspectable (0.085417ms)
+✔ a normal login form secure-field marker is not confused with a password vault (0.06225ms)
+✔ native non-inspection actions are unchanged by the snapshot interceptor (0.048333ms)
+✔ release copying excludes generated Python bytecode on both path styles (0.526667ms)
+✔ no consent yields Restricted by default with no Keychain or Secure Enclave dependency (7.707125ms)
+✔ one persistent on-device Full selection activates the existing profile automatically at startup (30.799709ms)
+✔ Restricted is durable and wins over manually configured Full until user changes selection (1.843167ms)
+✔ Observe remains an override even when a user has previously chosen Full (17.030916ms)
+✔ malformed, forged-flag, oversized, or group-writable preference fails closed (1.863292ms)
+✔ POSIX group-writable Full preference fails closed (0.764583ms)
+✔ symlinks to other locations never become an accepted Full preference (1.280584ms)
+✔ revocation takes effect on the very next capability, before agent restart (50.658042ms)
+✔ private human and emergency stop override Full as before (27.964375ms)
+✔ isolated Full fixtures do not depend on unrelated legacy TCP port occupancy (18.666ms)
+✔ AI cannot use normal UI tools to press local Full Control settings (0.184875ms)
+✔ no timed expiration or developer-profile requirement in the active selector (0.819375ms)
+✔ source references survive output redaction byte for byte with a returned-content digest (4.601333ms)
+✔ the original full-stack fixture source crosses every output boundary without corruption (22.827291ms)
+✔ a source extension never exempts literal credentials, comments, headers or recognized formats (0.816083ms)
+✔ partial, malformed and non-JavaScript source falls back to explicit redaction (0.375959ms)
+✔ batch reads bind each returned text independently; input is never mutated (0.264958ms)
+✔ only source text receives syntax handling; typed secret fields and process output stay masked (0.143042ms)
+✔ repeated transport filtering preserves source, returned hashes and prior redaction declarations (0.600083ms)
+✔ source aliases, computed keys, concatenated literals and nonempty fallbacks remain masked (0.395666ms)
+✔ real runtime -> device worker -> MCP text presentation retains the exact synthetic source and digest (32.295209ms)
+✔ batch text-integrity metadata fits the declared output budget without losing continuation (24.613375ms)
+✔ malformed cyclic provider output stays bounded without breaking the transport boundary (0.516084ms)
+✔ updater inserts literal code containing replacement metacharacters without corrupting schemas (37.3875ms)
+✔ changed, duplicated or empty updater anchors fail before a candidate is changed (0.636667ms)
+✔ state platform handling preserves POSIX owner checks without mistaking Windows mode bits for ACLs (0.68325ms)
+✔ client records persist revocation and fail on corrupt state rather than reseeding an owner (44.032791ms)
+﹣ static pivot render copy drops orphan cache parts and relationships while preserving unrelated data (0.465709ms) # SKIP
+﹣ static footer has unique ordered rows with no pre-existing footer row (0.059958ms) # SKIP
+﹣ static footer has unique ordered rows with native retained blank rows (0.048542ms) # SKIP
+﹣ static row insertion rejects contradictory input and preserves ordered gaps (0.048375ms) # SKIP
+✖ actual compiled system-dialog helper reports permissions and geometry without changing UI (1.839125ms)
+✖ actual native helper rejects unsupported actions and honors disposable stop/privacy markers (1.516167ms)
+✔ dialog cancellation passes only the exact inspected identity and existing stop/privacy markers (6.179959ms)
+✔ invalid targets and unsupported platforms never invoke native input (1.667ms)
+✔ accepted events without disappearance remain unverified and native refusal stays explicit (1.005792ms)
+✔ separate helper consistency refuses missing, changed source and changed binary (3.962125ms)
+✔ new dialog actions use the normal runtime full-mode, privacy and stop checks (39.691291ms)
+✔ Restricted mode rejects cancellation and unsupported Windows dialog tools are not advertised as native (25.701084ms)
+✔ CAP-09 a completed tool sequence states its actual verification scope (92.609834ms)
+✔ CAP-09 complete owned file outcome is verified from a fresh actual read (88.952791ms)
+✔ CAP-09 wrong final data cannot complete and resume does not repeat the committed write (99.388ms)
+✔ CAP-09 a completion observer cannot sneak in a mutating tool (20.49925ms)
+✔ verified human can use a direct non-AI action in Private Human while AI is denied (44.695209ms)
+✔ private state remains latched across a runtime restart and a fresh nonprivate pairing (40.416958ms)
+✔ removing a persisted privacy file is not treated as a handback (19.268209ms)
+✔ a whole task keeps foreground ownership between fill and submit (116.40625ms)
+✔ task completion metadata prevents duplicate execution after a runtime restart (97.501708ms)
+✔ uncertain task does not blindly repeat completed earlier steps (101.391583ms)
+✔ long-running process retains workspace while unrelated work and stop can proceed (58.354542ms)
+✔ another authenticated client cannot terminate an owned process (17.395417ms)
+✔ private in-flight result is not later disclosed through the replay cache (57.182709ms)
+✔ shutdown does not release device authority while a tracked action remains in flight (50.626125ms)
+✔ completion marker is not confused with input echo containing %d (0.901083ms)
+✔ healthy Terminal executes user command once and confirms actual shell exit code (3.089709ms)
+✔ stale GUI triggers a new normal Terminal instance and executes the command after recovery (1.142041ms)
+✔ failure to create a new working Terminal window does not submit any command (0.579166ms)
+✔ Terminal new instance launched but not ready is not falsely reported as operational (0.595458ms)
+✔ submission-timeout uncertainty never causes blind duplicate command execution (0.534042ms)
+✔ long-running commands report pending rather than falsely complete (0.521458ms)
+✔ nonzero shell exit is verified as an actual failure, not a successful app_run task (0.478625ms)
+✔ empty commands are rejected before opening a Terminal instance (0.751583ms)
+✔ unterminated real prompt is visible; input clears candidate; exit verifies outcome (55.555333ms)
+✔ bounded prompt grammar "Password: " (0.21125ms)
+✔ bounded prompt grammar "Continue? [Y/n] " (0.148125ms)
+✔ bounded prompt grammar "user@host % " (0.109416ms)
+✔ bounded prompt grammar "Choose item: " (0.112167ms)
+✔ bounded prompt grammar "working... " (0.066792ms)
+✔ quiet process is never proof of waiting; stale and non-interactive prompts do not qualify (0.122167ms)
+✔ ANSI color does not hide a split prompt; output is always a fallible candidate (0.107042ms)
+✔ event ordering handles input and a new prompt within the same millisecond (0.160125ms)
+✔ actual host terminal question/input/exit works through terminal.start, not just a generic Node child (90.643667ms)
+✔ two long partial streams respect the complete tool output budget and remain recoverable (49.894917ms)
+✔ Windows complete suite preserves isolation and serializes the physical foreground desktop (0.674042ms)
+✔ Mac and Linux complete suites retain every file within the managed process-tree budget (0.100125ms)
+✔ entire consent suite survives installed-style inherited owner paths without touching them (330.942875ms)
+✔ retired experimental stdio wrapper cannot start a parallel runtime or proxy (6.434625ms)
+✔ single-instance tunnel lock rejects duplicate without deleting live health and releases after exit (472.805917ms)
+✔ tunnel LaunchAgent uses explicit zsh and secret store never passes key in argv (1.48375ms)
+✔ standalone stdio is usable without an existing device authority and fails closed otherwise (157.897666ms)
+✔ native HTTP runner keeps local authentication on MCP-only header references (591.895833ms)
+✔ semantic text focuses once before one write and returns actual field readback (1.991833ms)
+✔ an ACK without an actual value is uncertain, never a successful edit or blind retry (0.467125ms)
+✔ a changed target before the write emits no write (0.12375ms)
+✔ a later wrong window with a matching value is not proof of this edit (0.110167ms)
+✔ ambiguous fields are rejected before focus or mutation (0.096041ms)
+✔ readback can settle without repeating the write; harmless title change keeps a stable window identity (0.111417ms)
+✔ browser readback waits through transient ambiguity and confirms two matching exact-target observations (105.745542ms)
+✔ permanent ambiguity and a stable wrong selection never become verified activation (1974.492459ms)
+✔ a stable explicitly scoped tab does not need a fabricated foreground claim and stale IDs are refused (0.616958ms)
+﹣ Windows Google Chrome: native tab navigation, stable targets and recovery (0.413042ms) # SKIP
+﹣ Windows Microsoft Edge: native tab navigation, stable targets and recovery (0.067958ms) # SKIP
+✔ large saved capture stays successful and supplies a source-bound chunk continuation (6.175ms)
+✔ capture at or below the actual byte limit returns exact original bytes: 3 (1.16725ms)
+✔ capture at or below the actual byte limit returns exact original bytes: 1024 (1.21575ms)
+✔ path-only capture returns digest without pretending inline data was requested (2.091167ms)
+✔ empty, nonregular, missing capture and invalid limits never claim success (1.874709ms)
+✔ symlink capture is not followed (1.042375ms)
+✔ large capture continuation is consumable through the real scoped filesystem reader (8.665125ms)
+✔ explicit byte ranges keep EOF, output, cancellation and isolated stop bounds (5.434667ms)
+✔ explicit byte ranges reject sources outside the finite hashing envelope (1.960209ms)
+✔ Windows cloud principal supports persistent task receipts and owner-isolated replay after restart (184.803834ms)
+✔ Windows cloud routines recover their actual owner after restart and never reenroll a revoked principal (127.631625ms)
+✔ recovery oracle independently binds manifest rows and actual bytes (6.44775ms)
+﹣ actual existing-payload recovery restores only its isolated task, preserves controls and reports the existing-owner guard without claiming connection (0.140625ms) # SKIP
+﹣ actual missing-payload recovery restores only its isolated task, preserves controls and reports the existing-owner guard without claiming connection (0.049208ms) # SKIP
+﹣ actual partial-payload recovery restores only its isolated task, preserves controls and reports the existing-owner guard without claiming connection (0.049583ms) # SKIP
+﹣ Windows restartButton failure survives the next real panel refresh (0.478584ms) # SKIP
+﹣ Windows disconnectButton failure survives the next real panel refresh (0.096833ms) # SKIP
+✔ only bounded supervised abnormal exits can select native Application crash queries (1.98425ms)
+✔ crash signatures require supervised PID/time, retain useful fields, and exclude private event content (0.519375ms)
+✔ WER time-only candidates are explicitly weaker, malformed or injected fields never escape (0.232083ms)
+✔ absent history avoids native reads; OS denial and malformed output remain diagnostic states (0.231416ms)
+✔ overlapping crash windows cannot duplicate one event, and excessive native output stays bounded (0.730333ms)
+✔ concurrent health reads coalesce native work and briefly cache failures without hiding a clock reversal (37.14925ms)
+﹣ native Windows crash reader can query Application without arbitrary query arguments or elevation (0.203375ms) # SKIP
+﹣ Windows generic credential reaches only the focused fixture password field without entering results or clipboard (0.384959ms) # SKIP
+﹣ Windows launcher stop closes only its owned worker and descendant (0.889417ms) # SKIP
+﹣ Windows supervisor stops retrying terminal worker exits even if telemetry is unavailable (0.090208ms) # SKIP
+﹣ Windows supervisor recovers ordinary clean and failed worker exits with fresh owned PIDs (0.065959ms) # SKIP
+﹣ exact packaged Windows worker survives local Full selection and repeated actual scheduled reconnects (0.465875ms) # SKIP
+✔ packaged installer verifies before switching; StageOnly cannot pair or change a task (3.548708ms)
+✔ single executable is per-user, Unicode and has nonactivating owned staging (1.033208ms)
+✔ installed enrollment reuses durable one-use pairing instead of a second enrollment implementation (0.596375ms)
+✔ uninstall is version-bound and preserves other task and shared state (0.580875ms)
+✔ controls use selected task and state; supervisor has bundled Node on PATH (0.830834ms)
+﹣ Windows parses installer and lifecycle scripts without executing them (0.081584ms) # SKIP
+﹣ actual uninstall preserves a different task and refuses wrong source before task access (0.042875ms) # SKIP
+﹣ actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision (0.088167ms) # SKIP
+﹣ actual isolated task install and uninstall preserve encrypted connection and all local controls (0.064167ms) # SKIP
+﹣ actual failed candidate activation restores the previous isolated task without clearing shared state (0.122958ms) # SKIP
+﹣ actual uninstall removes only its own local shortcut and preserves a newer target (0.064875ms) # SKIP
+✔ Windows panel supplies a local Full/Restricted choice, honest readback and no command-line activation (3.169042ms)
+✔ worker publishes only observed local control metadata without replacing connection identity (3.011458ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-L2xaRs
+✔ local control telemetry failure remains unknown without interrupting the connected worker (2.093834ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-l3ImFU
+✔ Windows Full/Restricted controls remain human-local while opening and inspecting the panel are permitted (0.883333ms)
+﹣ Windows native selector emits the existing runtime record, preserves Stop/privacy/disconnect and rejects unsafe destinations (0.059125ms) # SKIP
+﹣ native view refuses stale/absent/contradictory mode receipts and does not reconnect a deliberately disconnected computer (0.042875ms) # SKIP
+✔ packaged actual config and runtime honor a native record after restart, and preserve Restricted across updates (825.265167ms)
+ℹ Owned Windows control fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-windows-control-owned-Fgy6Sq
+✔ extended native providers require every qualified binary to match the recorded bundle (5.878792ms)
+✔ native release preflight requires both component contracts and an owned process launch (3.969916ms)
+✔ a blocked native component stops qualification before process activation (0.354667ms)
+✔ runtime-only preflight never attempts to execute an unqualified extended native component (1.009709ms)
+✔ actual native preflight CLI rejects split, duplicate and conflicting flags without launching helpers (149.287ms)
+﹣ real PowerShell forwards the overlay singleton flags as whole arguments and requalifies preserved extended helpers (0.084458ms) # SKIP
+﹣ real updater preserve/rebuild options bind the actual native parameter contract without null collections (0.112833ms) # SKIP
+﹣ real PowerShell stages locked dependencies without changing the old release and stops failed installs before activation (0.35ms) # SKIP
+﹣ native actual-window guard rejects omitted title, keyboard, semantic and modal input to local controls (0.41825ms) # SKIP
+﹣ actual Windows panel renders its two mode choices with no selection on mere launch (0.07175ms) # SKIP
+✔ native startup diagnostics preserve exact component and OS code without raw message or secret path (0.714041ms)
+✔ asynchronous native launch failures preserve typed missing/denied distinction and never retry (2.500667ms)
+﹣ Windows command ownership retains descendants and cancellation spares unrelated work (0.56775ms) # SKIP
+﹣ Windows terminal executes long Unicode scripts and accepts interactive input (0.068875ms) # SKIP
+✔ all first-party Windows replacement and uninstall paths share verified task retirement (2.840625ms)
+﹣ Reconnect waits for asynchronous task stop before issuing its start (0.129125ms) # SKIP
+﹣ a stop failure preserves connection evidence and never issues a replacement start (0.049667ms) # SKIP
+﹣ a stop deadline reports failure without issuing a replacement or clearing status (0.045958ms) # SKIP
+✔ Windows recovery accepts inventory executable identities without changing exact PID or requested action (1.014083ms)
+﹣ Windows native recovery terminates the exact owned executable-name target and spares another process (0.14775ms) # SKIP
+﹣ Windows shell reports actual command failure and preserves later recovery (0.416583ms) # SKIP
+﹣ native snapshot retains controls after optional geometry failure, excludes passwords, and rejects changed targets (0.412167ms) # SKIP
+﹣ Windows task has independent indefinite recovery plus owner session triggers (0.488291ms) # SKIP
+﹣ Windows supervisor recovers both clean and failed worker exits, avoids duplicates, and preserves privacy (0.122791ms) # SKIP
+﹣ Windows persistent disconnect blocks timer/manual starts until explicit resume (0.076333ms) # SKIP
+﹣ Windows connection view rejects cached, malformed, future and reused-process status (0.082125ms) # SKIP
+﹣ Windows revoked or superseded worker stops automatic retry without erasing enrollment (0.073958ms) # SKIP
+﹣ Windows supervisor recovers an unresponsive worker and caps its local event log (0.052958ms) # SKIP
+﹣ Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly (0.052458ms) # SKIP
+✔ Windows private updater survives agent retirement without creating a privileged permanent service (2.949917ms)
+﹣ Windows updater scripts parse on Windows before handoff (0.146833ms) # SKIP
+﹣ Windows ZIP transactions preserve Unicode/hidden/empty entries and never overwrite destinations (0.494292ms) # SKIP
+﹣ Windows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing (0.074416ms) # SKIP
+﹣ Windows native stdin preserves Unicode and volume no-op preserves mute state (0.066042ms) # SKIP
+﹣ Visible Windows terminal returns the real exit code and independently observed Unicode file effect (0.055667ms) # SKIP
+﹣ Windows package operations reject non-Windows managers and ambiguous/injected IDs (0.058667ms) # SKIP
+﹣ Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID (0.050834ms) # SKIP
+﹣ native Excel numeric patch preserves QName-only namespace declarations and unrelated package bytes (0.897958ms) # Requires the explicit pinned Python document runtime.
+﹣ PDF projection preserves namespaces and schema order without changing the editable workbook (0.084083ms) # Requires the explicit pinned Python document runtime.
+﹣ malformed ignorable prefixes are rejected while valid future namespace declarations remain allowed (0.055458ms) # Requires the explicit pinned Python document runtime.
+﹣ independent displayed pivot check rejects stale output even when the cache and input remain valid (0.049542ms) # Requires the explicit pinned Python document runtime.
+ℹ tests 971
+ℹ suites 0
+ℹ pass 834
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 131
+ℹ todo 0
+ℹ duration_ms 105869.29575
+
+✖ failing tests:
+
+test at tests/companion-package.test.mjs:20:1
+✖ actual relocatable Mac package needs no recipient Node/npm/Git/Swift and preserves its runtime boundary (39.842958ms)
+  Error [AgentError]: Native helper build is missing or stale. Run npm run build:native before installation or UI validation.
+      at assertNativeBuild (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/src/native-build-state.mjs:4:290)
+      at async buildCompanion (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/src/companion/package.mjs:61:7)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/tests/companion-package.test.mjs:27:14)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'NATIVE_BUILD_STALE',
+    details: undefined
+  }
+
+test at tests/owner-trust.test.mjs:31:1
+✖ the simple local control panel matches its locally built manifest (2.727292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/tests/owner-trust.test.mjs:33:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phone-first-app-list.test.mjs:5:1
+✖ phone app inventory uses native NSWorkspace without Apple Events (1.60125ms)
+  Error [AgentError]: Native helper build is missing or stale. Run npm run build:native before installation or UI validation.
+      at assertNativeBuild (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/src/native-build-state.mjs:4:290)
+      at async nativeUI (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/src/native-ui.mjs:11:2)
+      at async Object.appList (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/src/tools/mac.mjs:130:18)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/tests/phone-first-app-list.test.mjs:8:16)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'NATIVE_BUILD_STALE',
+    details: undefined
+  }
+
+test at tests/phone-first-app-list.test.mjs:16:1
+✖ Control GUI is not required for native phone app inventory (0.800583ms)
+  Error [AgentError]: Native helper build is missing or stale. Run npm run build:native before installation or UI validation.
+      at assertNativeBuild (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/src/native-build-state.mjs:4:290)
+      at async nativeUI (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/src/native-ui.mjs:11:2)
+      at async Object.appList (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/src/tools/mac.mjs:130:18)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/tests/phone-first-app-list.test.mjs:20:16)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'NATIVE_BUILD_STALE',
+    details: undefined
+  }
+
+test at tests/system-dialogs-native.test.mjs:5:1
+✖ actual compiled system-dialog helper reports permissions and geometry without changing UI (1.839125ms)
+  Error [AgentError]: System-dialog helper is missing or stale; build and qualify it before use.
+      at verifyDialogBuild (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/src/tools/system-dialogs.mjs:14:15)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/tests/system-dialogs-native.test.mjs:6:2)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'SYSTEM_DIALOG_BUILD_REQUIRED',
+    details: undefined
+  }
+
+test at tests/system-dialogs-native.test.mjs:9:1
+✖ actual native helper rejects unsupported actions and honors disposable stop/privacy markers (1.516167ms)
+  Error [AgentError]: System-dialog helper is missing or stale; build and qualify it before use.
+      at verifyDialogBuild (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/src/tools/system-dialogs.mjs:14:15)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Recovery-Publish-20261025/agent/tests/system-dialogs-native.test.mjs:10:2)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'SYSTEM_DIALOG_BUILD_REQUIRED',
+    details: undefined
+  }
