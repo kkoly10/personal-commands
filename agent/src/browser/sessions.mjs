@@ -32,7 +32,7 @@ export class BrowserSessions{
   get activeCount(){return [...this.sessions.values()].filter(s=>s.state!=='closed').length;}
   async fence(c={}){if(this.closed||this.closing)throw browserError('BROWSER_RUNTIME_CLOSED');await this.init();if(this.closed||this.closing)throw browserError('BROWSER_RUNTIME_CLOSED');if(c.signal?.aborted)throw browserError('TASK_CANCELLED');await c.assertActive?.();}
   session(args,c){const s=this.sessions.get(args.sessionId);if(!s)throw browserError('BROWSER_SESSION_NOT_FOUND');if(s.owner!==owner(c)&&c.actorKind!=='human')throw browserError('BROWSER_OWNER_MISMATCH');return s;}
-  summary(s){return {sessionId:s.id,runId:s.id,execution:'local',profileId:s.profileId,state:s.state,controller:s.controller,leaseEpoch:s.epoch,pageId:s.pageId,windowId:s.windowId,windowBounds:s.windowBounds,documentGeneration:s.documentGeneration,viewportGeneration:s.viewportGeneration,url:s.url,pid:s.browser?.pid,capabilities:{semantic:true,viewportCapture:true,localViewer:true,uploads:!!this.config.sourceConfig,downloads:true,mainFrameOnly:true,localRecovery:true,cloudRecovery:false,wholeDesktop:false},pages:[{pageId:s.pageId,url:s.url}],artifacts:[...(s.downloads?.values()??[])].map(({guid,urlHash,digestCache,...d})=>d)};}
+  summary(s){return {sessionId:s.id,runId:s.id,execution:'local',profileId:s.profileId,state:s.state,controller:s.controller,leaseEpoch:s.epoch,pageId:s.pageId,windowId:s.windowId,windowBounds:s.windowBounds,documentGeneration:s.documentGeneration,viewportGeneration:s.viewportGeneration,url:s.url,pid:s.browser?.pid,navigation:s.navigation,capabilities:{navigation:true,semantic:true,viewportCapture:true,localViewer:true,uploads:!!this.config.sourceConfig,downloads:true,mainFrameOnly:true,localRecovery:true,cloudRecovery:false,wholeDesktop:false},pages:[{pageId:s.pageId,url:s.url}],artifacts:[...(s.downloads?.values()??[])].map(({guid,urlHash,digestCache,...d})=>d)};}
   async window(s){const actual=await s.connection.send('Browser.getWindowForTarget',{targetId:s.pageId});if(s.windowId!==undefined&&actual.windowId!==s.windowId){s.viewportGeneration++;s.observations.clear();}s.windowId=actual.windowId;s.windowBounds=actual.bounds;return actual;}
   save(s){const promise=(s.persistenceTail??Promise.resolve()).then(async()=>{const value={sessionId:s.id,owner:s.owner,profileId:s.profileId,state:s.state,controller:s.controller,humanOwner:s.humanOwner,barrierController:s.barrierController,epoch:s.epoch,held:[...s.held],openOperationId:s.openOperationId,openFingerprint:s.openFingerprint,pageId:s.pageId,documentGeneration:s.documentGeneration,viewportGeneration:s.viewportGeneration,downloads:[...(s.downloads?.values()??[])].map(({digestCache,...record})=>record),operations:[...s.operations.values()].map(({promise,...record})=>record)};for(const file of [path.join(this.archive,s.id+'.json'),path.join(s.directory,'session.json')]){const temporary=file+'.'+randomUUID()+'.tmp';await fs.writeFile(temporary,JSON.stringify(value),{mode:0o600,flag:'wx'});await fs.rename(temporary,file);}});s.persistenceTail=promise.catch(()=>{});return promise;}
   async open(args,c={}){
@@ -141,7 +141,47 @@ export class BrowserSessions{
     const targets=(await s.connection.send('Target.getTargets')).targetInfos.filter(t=>t.type==='page'&&(t.url==='about:blank'||/^https?:\/\//i.test(t.url)));
     return {pages:targets.slice(0,32).map(t=>({pageId:t.targetId,url:t.url,title:String(t.title??'').slice(0,300),selected:t.targetId===s.pageId,...(t.openerId?{openerPageId:t.openerId}:{})})),pagesTruncated:targets.length>32};
   }
-  async status(args,c={}){await this.fence(c);const s=this.session(args,c);return {...this.summary(s),...await this.pageCatalog(s)};}
+  async navigationState(s){
+    const history=await s.send('Page.getNavigationHistory'),index=history.currentIndex;
+    const entry=history.entries[index],back=history.entries[index-1],forward=history.entries[index+1];
+    s.navigation={currentEntryId:entry?.id??null,canGoBack:!!back,canGoForward:!!forward,backEntryId:back?.id??null,forwardEntryId:forward?.id??null};
+    return history;
+  }
+  async navigateHistory(s,event,guard){
+    if(!['back','forward'].includes(event.direction)||!Number.isInteger(event.entryId))throw browserError('BROWSER_HISTORY_INVALID');
+    const history=await this.navigationState(s),entry=history.entries[history.currentIndex+(event.direction==='back'?-1:1)];
+    // The viewer chooses an adjacent entry from fresh native state, not a URL
+    // stack or a keyboard shortcut that could reach the wrong app or page.
+    if(!entry||entry.id!==event.entryId)throw browserError('BROWSER_HISTORY_STALE');
+    await guard();await s.send('Page.navigateToHistoryEntry',{entryId:entry.id});
+    s.documentGeneration++;s.observations.clear();
+    for(let i=0;i<80;i++){
+      await guard();const actual=await this.navigationState(s),frame=(await s.send('Page.getFrameTree')).frameTree.frame;
+      const ready=await this.evaluate(s,'document.readyState').catch(()=>null);
+      if(actual.entries[actual.currentIndex]?.id===entry.id&&ready==='complete'&&frame.url===actual.entries[actual.currentIndex].url){s.url=frame.url;return;}
+      await delay(75);
+    }
+    throw browserError('BROWSER_NAVIGATION_OUTCOME_UNCERTAIN');
+  }
+  async reload(s,guard){
+    const before=(await s.send('Page.getFrameTree')).frameTree.frame.loaderId;
+    await guard();await s.send('Page.reload');s.documentGeneration++;s.observations.clear();
+    for(let i=0;i<80;i++){
+      await guard();const frame=(await s.send('Page.getFrameTree')).frameTree.frame,ready=await this.evaluate(s,'document.readyState').catch(()=>null);
+      if(frame.loaderId!==before&&ready==='complete'){s.url=frame.url;await this.navigationState(s);return;}
+      await delay(75);
+    }
+    throw browserError('BROWSER_NAVIGATION_OUTCOME_UNCERTAIN');
+  }
+  async status(args,c={}){
+    await this.fence(c);const s=this.session(args,c),catalog=await this.pageCatalog(s);
+    // An authorization popup may close itself. Status must still list the
+    // opener so the agent can select it, rather than failing on the dead tab.
+    if(s.state==='ready'&&catalog.pages.some(p=>p.pageId===s.pageId)){
+      try{await this.navigationState(s);}catch(error){if((await this.pageCatalog(s)).pages.some(p=>p.pageId===s.pageId))throw error;s.navigation=undefined;}
+    }else s.navigation=undefined;
+    return {...this.summary(s),...catalog};
+  }
   async diagnostics(args,c={}){
     await this.fence(c);const s=this.session(args,c);if(s.state!=='ready')throw browserError('BROWSER_SESSION_NOT_READY');
     if(c.actorKind!=='human')await this.observe(args,c);await this.fence(c);
@@ -158,7 +198,7 @@ export class BrowserSessions{
     if(c.actorKind!=='human')assertNativeSnapshotSafe({action:'snapshot'},{window:viewport.title,document:viewport.url,elements:nodes});
     if(generation!==s.documentGeneration||viewportGeneration!==s.viewportGeneration)throw browserError('BROWSER_OBSERVATION_STALE');
     s.observations.set(id,{generation,viewportGeneration,refs,at:Date.now()});while(s.observations.size>8)s.observations.delete(s.observations.keys().next().value);
-    return {...this.summary(s),...await this.pageCatalog(s),observationId:id,viewport,nodes,truncated:result.nodes.length>300,contentTrust:'UNTRUSTED_PAGE_DATA',coordinateSpace:'page_viewport'};
+    await this.navigationState(s);return {...this.summary(s),...await this.pageCatalog(s),observationId:id,viewport,nodes,truncated:result.nodes.length>300,contentTrust:'UNTRUSTED_PAGE_DATA',coordinateSpace:'page_viewport'};
   }
   enqueue(s,fn){const promise=s.tail.then(fn);s.tail=promise.catch(()=>{});return promise;}
   assertBinding(s,args){const o=s.observations.get(args.observationId);if(!o||o.generation!==s.documentGeneration||o.viewportGeneration!==s.viewportGeneration||Date.now()-o.at>60000)throw browserError('BROWSER_OBSERVATION_STALE');return o;}
@@ -193,7 +233,7 @@ export class BrowserSessions{
           }
           if(observed)break;await delay(50);
         }}
-        else observed=['navigate','resize','window_resize','page_select'].includes(args.action.kind);
+        else observed=['navigate','history','reload','resize','window_resize','page_select'].includes(args.action.kind);
         record.state=observed?'observed':'unknown';record.result={sessionId:s.id,operationId:args.operationId,effectOutcome:observed?'observed':'unknown',delivery:'completed',verificationScope:args.expect?.text?'DECLARED_PAGE_TEXT_ONLY':observed?'BROWSER_STATE_READBACK':'INPUT_DELIVERY_ONLY',...(verificationReadRetries?{verificationReadRetries,lastVerificationReadError}:{}),artifacts:[...s.downloads.values()].filter(d=>d.operationId===args.operationId).map(d=>({artifactId:d.artifactId,state:d.state})),documentGeneration:s.documentGeneration,viewportGeneration:s.viewportGeneration};await this.save(s);return record.result;
       }catch(error){record.state=record.state==='not_started'?'not_started':'unknown';record.result={operationId:args.operationId,effectOutcome:record.state,error:{code:error.code??'BROWSER_ACTION_FAILED'}};await this.save(s).catch(()=>{});throw error;}
       finally{delete record.promise;s.currentOperationId=null;await this.releaseInputs(s);}
@@ -210,6 +250,8 @@ export class BrowserSessions{
       s.documentGeneration++;s.viewportGeneration++;s.observations.clear();await guard();return;
     }
     if(action.kind==='navigate'){await this.navigate(s,action.url,{...c,assertActive:guard});return;}
+    if(action.kind==='history'){await this.navigateHistory(s,action,guard);return;}
+    if(action.kind==='reload'){await this.reload(s,guard);return;}
     if(action.kind==='resize'){if(!Number.isInteger(action.width)||action.width<320||action.width>3840||!Number.isInteger(action.height)||action.height<240||action.height>2160)throw browserError('BROWSER_VIEWPORT_INVALID');await guard();await s.send('Emulation.setDeviceMetricsOverride',{width:action.width,height:action.height,deviceScaleFactor:1,mobile:false});s.viewportGeneration++;s.observations.clear();return;}
     if(action.kind==='window_resize'){if(!Number.isInteger(action.width)||action.width<400||action.width>3840||!Number.isInteger(action.height)||action.height<300||action.height>2160)throw browserError('BROWSER_VIEWPORT_INVALID');await guard();const w=await this.window(s);await guard();await s.connection.send('Browser.setWindowBounds',{windowId:w.windowId,bounds:{windowState:'normal'}});await guard();await s.connection.send('Browser.setWindowBounds',{windowId:w.windowId,bounds:{width:action.width,height:action.height}});for(let i=0;i<40;i++){await guard();const actual=await this.window(s);if(actual.bounds.width===action.width&&actual.bounds.height===action.height){s.viewportGeneration++;s.observations.clear();return;}await delay(50);}throw browserError('BROWSER_WINDOW_RESIZE_UNVERIFIED');}
     if(action.kind==='key'){await this.key(s,action.key,guard);return;}
@@ -260,7 +302,7 @@ export class BrowserSessions{
   async input(args,c={}){
     await this.fence(c);if(c.actorKind!=='human')throw browserError('HUMAN_REQUIRED');if(!parseInput.safeParse(args).success)throw browserError('BROWSER_INPUT_INVALID');const s=this.session(args,c),epoch=s.epoch;
     const guard=async()=>{await this.fence(c);if(s.state!=='ready')throw browserError('BROWSER_SESSION_NOT_READY');if(s.controller!=='human'||s.humanOwner!==owner(c)||args.leaseEpoch!==epoch||s.epoch!==epoch)throw browserError('BROWSER_CONTROL_DENIED');if(args.pageId!==s.pageId||args.documentGeneration!==s.documentGeneration||args.viewportGeneration!==s.viewportGeneration||!Number.isInteger(args.sequence)||args.sequence<=s.inputSequence||!Number.isSafeInteger(args.deadline)||args.deadline<Date.now()||args.deadline>Date.now()+5000)throw browserError('BROWSER_INPUT_STALE');};
-    return this.enqueue(s,async()=>{await guard();const event=args.event;if(event.kind==='navigate'){await this.navigate(s,event.url,{...c,assertActive:async()=>{await this.fence(c);if(s.epoch!==epoch||s.controller!=='human')throw browserError('BROWSER_CONTROL_DENIED');}});}else if(event.kind==='key')await this.key(s,event.key,guard);else if(event.kind==='text'){if(typeof event.text!=='string'||event.text.length>16000)throw browserError('BROWSER_TEXT_INVALID');await this.humanText(s,event.text,guard);}else if(event.kind==='click'){const size=await this.evaluate(s,'({width:innerWidth,height:innerHeight})');if(!Number.isFinite(event.x)||!Number.isFinite(event.y)||event.x<0||event.y<0||event.x>=size.width||event.y>=size.height)throw browserError('BROWSER_INPUT_INVALID');await guard();s.held.add('left');await this.save(s);await guard();await s.send('Input.dispatchMouseEvent',{type:'mousePressed',x:event.x,y:event.y,button:'left',clickCount:1});await guard();await s.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:event.x,y:event.y,button:'left',clickCount:1});s.held.delete('left');}else if(event.kind==='scroll'){await s.send('Input.dispatchMouseEvent',{type:'mouseWheel',x:100,y:100,deltaX:0,deltaY:bound(event.deltaY,-10000,10000,500)});}else throw browserError('BROWSER_INPUT_INVALID');s.inputSequence=args.sequence;return {delivered:true,sequence:args.sequence};}).finally(()=>this.releaseInputs(s));
+    return this.enqueue(s,async()=>{await guard();const active=async()=>{await this.fence(c);if(s.state!=='ready'||s.epoch!==epoch||s.controller!=='human'||s.humanOwner!==owner(c))throw browserError('BROWSER_CONTROL_DENIED');};const event=args.event;if(event.kind==='history'){await this.navigateHistory(s,event,active);}else if(event.kind==='reload'){await this.reload(s,active);}else if(event.kind==='navigate'){await this.navigate(s,event.url,{...c,assertActive:async()=>{await this.fence(c);if(s.epoch!==epoch||s.controller!=='human')throw browserError('BROWSER_CONTROL_DENIED');}});}else if(event.kind==='key')await this.key(s,event.key,guard);else if(event.kind==='text'){if(typeof event.text!=='string'||event.text.length>16000)throw browserError('BROWSER_TEXT_INVALID');await this.humanText(s,event.text,guard);}else if(event.kind==='click'){const size=await this.evaluate(s,'({width:innerWidth,height:innerHeight})');if(!Number.isFinite(event.x)||!Number.isFinite(event.y)||event.x<0||event.y<0||event.x>=size.width||event.y>=size.height)throw browserError('BROWSER_INPUT_INVALID');await guard();s.held.add('left');await this.save(s);await guard();await s.send('Input.dispatchMouseEvent',{type:'mousePressed',x:event.x,y:event.y,button:'left',clickCount:1});await guard();await s.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:event.x,y:event.y,button:'left',clickCount:1});s.held.delete('left');}else if(event.kind==='scroll'){await s.send('Input.dispatchMouseEvent',{type:'mouseWheel',x:100,y:100,deltaX:0,deltaY:bound(event.deltaY,-10000,10000,500)});}else throw browserError('BROWSER_INPUT_INVALID');s.inputSequence=args.sequence;return {delivered:true,sequence:args.sequence};}).finally(()=>this.releaseInputs(s));
   }
   async close(args,c={}){if(!c.cleanup)await this.fence(c);const s=this.session(args,c);if(s.state==='closed')return this.summary(s);if(s.state==='recovery_required')throw browserError('BROWSER_RESTART_RECOVERY_REQUIRED');await this.media?.disconnect(s.id);s.controller='transitioning';s.epoch++;await s.tail;await this.releaseInputs(s);await s.browser?.close();s.state='closed';this.profiles.delete(s.profileKey);await this.save(s);return this.summary(s);}
   async viewerDisconnected(sessionId){const s=this.sessions.get(sessionId);if(!s||s.state!=='ready'||s.controller!=='human'&&!(s.controller==='transitioning'&&s.transitionHumanOwner))return;s.controller='human';s.humanOwner=s.transitionHumanOwner??s.humanOwner;delete s.transitionHumanOwner;s.epoch++;s.inputSequence=0;s.observations.clear();await this.save(s);await s.tail;await this.releaseInputs(s);}

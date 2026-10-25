@@ -5,12 +5,39 @@ import vm from 'node:vm';
 import {webcrypto} from 'node:crypto';
 import * as state from '../browser-ui/state.mjs';
 
+test('address selects on first pointer focus, retains later caret placement and preserves a dirty draft during status updates',async t=>{
+ const p=await panel(t);p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();
+ const url=p.$('url');url.value='https://example.com/a/very/long/path?public=fixture';
+ url.onpointerdown({clientX:5,clientY:5});url.focus();url.onfocus();url.onclick();assert.equal(url.selectionStart,0);assert.equal(url.selectionEnd,url.value.length);
+ url.onpointerdown({clientX:8,clientY:5});url.selectionStart=url.selectionEnd=12;url.onclick();p.advance(1);assert.equal(url.selectionStart,12,'Later taps can edit within the URL');
+ url.value='example.org/draft';url.oninput();url.blur();url.onblur();
+ p.sockets.at(-1).emit({type:'status',value:{sessionId:'owned-session',state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com/agent-updated'}});
+ assert.equal(url.value,'example.org/draft','An in-flight frame/status cannot replace an unsent URL');
+ url.onkeydown({key:'Escape',preventDefault(){}});assert.equal(url.value,'https://example.com/agent-updated');
+});
+
+test('history is capability-aware, single-flight, binds an actual entry and never repeats on reconnect',async t=>{
+ let release;const gate=new Promise(r=>{release=r;});const p=await panel(t,{inputHook:m=>m.action==='input'?gate:undefined});
+ p.$('executor').value='local:mac';await p.$('executor').onchange();await p.$('open').onclick();await p.settle();
+ assert.equal(p.$('back').disabled,true,'Older devices cannot receive unsupported input');
+ p.sockets.at(-1).emit({type:'status',value:{sessionId:'owned-session',state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com',pageId:'page',documentGeneration:1,viewportGeneration:1,capabilities:{navigation:true},navigation:{currentEntryId:4,backEntryId:3,forwardEntryId:null,canGoBack:true,canGoForward:false}}});
+ assert.equal(p.$('back').disabled,false);assert.equal(p.$('forward').disabled,true);
+ const first=p.$('back').onclick();await p.settle();assert.equal(p.$('back').disabled,true);await p.$('back').onclick();
+ assert.equal(p.calls.filter(c=>c.action==='input').length,1);assert.equal(p.calls.filter(c=>c.action==='input')[0].args.event.entryId,3);
+ release();await first;await p.settle();p.sockets.at(-1).disconnect();p.advance(1000);await p.settle();assert.equal(p.calls.filter(c=>c.action==='input').length,1);
+});
+
+test('options is a compact disclosure; Escape closes it and restores keyboard focus',async t=>{
+ const p=await panel(t);p.$('options').hidden=true;p.$('more').onclick();assert.equal(p.$('options').hidden,false);assert.equal(p.$('more')['aria-expanded'],'true');
+ p.listeners.get('keydown')({key:'Escape',preventDefault(){}});assert.equal(p.$('options').hidden,true);assert.equal(p.document.activeElement,p.$('more'));
+});
+
 // Exercise the real UI module and its event handlers. This bounded DOM/relay
 // fixture tests wiring and races, not Safari rendering or Internet media.
 async function panel(t,{embedded=false,initialResult,call,profiles=[],bitmap=async()=>({close(){}}),autoFrame=true,inputHook,messageHook,displayMode='fullscreen',hostContext={},messageFailure=false,authSession={authenticated:true,access:'connection_key'}}={}){
  const elements=new Map(),listeners=new Map(),calls=[],sockets=[],timers=new Set(),scheduled=new Map(),clock={now:Date.now()},intervals=[];let host;
  const classes=()=>{const values=new Set();return {toggle(name,on){if(on===undefined)on=!values.has(name);on?values.add(name):values.delete(name);return on;},contains:name=>values.has(name)};},style=()=>({setProperty(name,value){this[name]=value;},removeProperty(name){delete this[name];}});
- const document={documentElement:{style:style(),clientWidth:393,clientHeight:852},body:{classList:classes()},activeElement:null,getElementById(id){if(!elements.has(id))elements.set(id,{id,value:id==='profile'?'workspace':id==='url'?'https://example.com':'',disabled:['go','take','return','text','reconnect','recover','enter'].includes(id),hidden:id==='screen',style:style(),dataset:{},classList:classes(),options:[],textContent:'',scrollLeft:0,scrollTop:0,clientWidth:350,clientHeight:250,setAttribute(name,value){this[name]=value;},focus(){document.activeElement=this;},blur(){if(document.activeElement===this)document.activeElement=null;},scrollIntoView(){calls.push({localScroll:id});},replaceChildren(...v){this.options=v;this.value=v[0]?.value??'';},add(v){this.options.push(v);},getBoundingClientRect(){return {left:0,top:0,width:350,height:250};},getContext(){return {drawImage(){},clearRect(){calls.push({action:"clear_view"});}};},setPointerCapture(){},releasePointerCapture(){}});return elements.get(id);}};
+ const document={documentElement:{style:style(),clientWidth:393,clientHeight:852},body:{classList:classes()},activeElement:null,getElementById(id){if(!elements.has(id))elements.set(id,{id,value:id==='profile'?'workspace':id==='url'?'https://example.com':'',disabled:['go','take','return','text','reconnect','recover','enter'].includes(id),hidden:id==='screen',style:style(),dataset:{},classList:classes(),options:[],textContent:'',scrollLeft:0,scrollTop:0,clientWidth:350,clientHeight:250,setAttribute(name,value){this[name]=value;},contains(target){return target===this;},setSelectionRange(start,end){this.selectionStart=start;this.selectionEnd=end;},select(){this.selectionStart=0;this.selectionEnd=this.value.length;},focus(){document.activeElement=this;},blur(){if(document.activeElement===this)document.activeElement=null;},scrollIntoView(){calls.push({localScroll:id});},replaceChildren(...v){this.options=v;this.value=v[0]?.value??'';},add(v){this.options.push(v);},getBoundingClientRect(){return {left:0,top:0,width:350,height:250};},getContext(){return {drawImage(){},clearRect(){calls.push({action:"clear_view"});}};},setPointerCapture(){},releasePointerCapture(){}});return elements.get(id);}};
  document.hidden=false;document.addEventListener=(name,fn)=>listeners.set(name,fn);
  class FixtureDate extends Date{static now(){return clock.now;}}
  const nativeProfiles=new Map(),result=(id='owned-session',where={execution:'local',deviceId:'mac'},profileId='workspace')=>({structuredContent:{sessionId:id,profileId,state:'ready',controller:'agent',leaseEpoch:1,url:'https://example.com'},_meta:{'pc/browser':{...where,sessionId:id,url:'wss://synthetic.invalid/'+where.deviceId+'/'+id,viewerToken:'synthetic-ticket',expiresAt:clock.now+600000}}});

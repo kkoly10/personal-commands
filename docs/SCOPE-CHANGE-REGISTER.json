@@ -874,6 +874,27 @@
       "installedSourceCommit": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
       "nativeRolloutReport": "docs/NATIVE-ADDITIONS-ROLLOUT-2026-10-24.md",
       "nativeRolloutEvidence": "docs/evidence/2026-10-24/native-rollout/acceptance.json"
+    },
+    {
+      "id": "SCOPE-045",
+      "title": "Human browser navigation and address editing polish",
+      "origin": "Owner: document work and fix missing Back, verbose More and long address selection, October 24, 2026",
+      "reason": "Make the same-browser human fallback usable with familiar history, address editing and ergonomic controls.",
+      "workstreams": [
+        "FS-3",
+        "FS-7",
+        "FS-8",
+        "FS-9",
+        "REMOTE-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_IMPLEMENTED_LOCAL_VERIFICATION_IN_PROGRESS",
+      "acceptance": "Adversarial regressions before and after implementation; actual native history/relay; compact/enlarged phone touch and keyboard geometry; preserve owner sessions; locally verify Windows and Mac; publish v11 separately from source merge.",
+      "report": "docs/BROWSER-TOOLBAR-POLISH-2026-10-24.md",
+      "physicalPhoneQualified": false,
+      "nativeAgentsInstalled": false,
+      "productionUiVerified": false
     }
   ]
 }
