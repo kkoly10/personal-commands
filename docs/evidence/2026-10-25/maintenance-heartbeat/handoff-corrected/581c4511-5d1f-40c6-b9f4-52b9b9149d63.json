@@ -1,0 +1,28 @@
+{
+  "nonce": "581c4511-5d1f-40c6-b9f4-52b9b9149d63",
+  "control": "normal-exit",
+  "fixturePid": 16496,
+  "childPid": 3164,
+  "launcherPid": 20576,
+  "aliveAfterRetirement": true,
+  "childAliveAfterRetirement": true,
+  "heartbeatAdvanced": true,
+  "launched": {
+    "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-7b931s\\PersonalCommands-Setup-581c45115d1f-x64.exe",
+    "installerOpened": true,
+    "launchPending": false,
+    "installationVerified": false,
+    "agentRestartIndependent": true,
+    "handoff": {
+      "taskName": "PersonalCommands.Installer.2ff93aded81fed172ace538a27350e576b7cced45f580ce837ef6f83670a915a",
+      "operationKey": "2ff93aded81fed172ace538a27350e576b7cced45f580ce837ef6f83670a915a",
+      "installationVerified": false,
+      "at": "2026-10-25T16:54:31.9425524Z",
+      "phase": "running",
+      "processId": 16496,
+      "exitCode": null,
+      "reason": "",
+      "schemaVersion": 1
+    }
+  }
+}

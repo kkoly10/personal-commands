@@ -1,5 +1,7 @@
 # Windows PowerShell process launch and maintenance enrollment
 
+Latest follow-up: the approved maintenance repair and installed MCP activation are complete on Windows 10 at source `6ca8430`. Persistent PowerShell, elevated read-only diagnostics, replay/cancellation and automatic recovery without another task-time approval are verified in [SCOPE-051](WINDOWS-MAINTENANCE-HEARTBEAT-2026-10-25.md). Earlier pending-enrollment/startup paragraphs below are historical checkpoints, superseded by that installed evidence.
+
 The owner explicitly requested a persistent Windows 10 PowerShell allowlist entry after request `d941d9b7-f47c-41bb-a032-5cde27c7ba8b` failed with `EXECUTABLE_DENIED`. The target is `home desktop windows 10`, device `168acccf-016e-492c-8543-26b8b33c7049`, hostname `DESKTOP-MROET3A`.
 
 ## Reconciliation and design review

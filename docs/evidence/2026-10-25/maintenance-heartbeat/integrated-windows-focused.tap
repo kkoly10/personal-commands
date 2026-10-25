@@ -1,0 +1,376 @@
+TAP version 13
+# Subtest: original chat instruction completes several real fixture steps under one authenticated client
+ok 1 - original chat instruction completes several real fixture steps under one authenticated client
+  ---
+  duration_ms: 464.9505
+  type: 'test'
+  ...
+# Subtest: request receipts retain only a digest, not the conversation text or a new credential
+ok 2 - request receipts retain only a digest, not the conversation text or a new credential
+  ---
+  duration_ms: 1.0811
+  type: 'test'
+  ...
+# Subtest: a continuation can omit the original instruction without another authentication or write
+ok 3 - a continuation can omit the original instruction without another authentication or write
+  ---
+  duration_ms: 196.5426
+  type: 'test'
+  ...
+# Subtest: ordinary correction batches can retain the same original request reference
+ok 4 - ordinary correction batches can retain the same original request reference
+  ---
+  duration_ms: 242.1674
+  type: 'test'
+  ...
+# Subtest: request context survives an independent journal read without retaining its plaintext
+ok 5 - request context survives an independent journal read without retaining its plaintext
+  ---
+  duration_ms: 167.2085
+  type: 'test'
+  ...
+# Subtest: an existing task cannot silently substitute a different owner instruction
+ok 6 - an existing task cannot silently substitute a different owner instruction
+  ---
+  duration_ms: 141.2147
+  type: 'test'
+  ...
+# Subtest: an earlier legacy task cannot be retroactively attributed to a new request
+ok 7 - an earlier legacy task cannot be retroactively attributed to a new request
+  ---
+  duration_ms: 129.3748
+  type: 'test'
+  ...
+# Subtest: request metadata never accepts owner identities, privilege flags or approval assertions
+ok 8 - request metadata never accepts owner identities, privilege flags or approval assertions
+  ---
+  duration_ms: 0.7461
+  type: 'test'
+  ...
+# Subtest: invalid context is rejected before any task effect
+ok 9 - invalid context is rejected before any task effect
+  ---
+  duration_ms: 54.1452
+  type: 'test'
+  ...
+# Subtest: another authenticated client cannot read the original client task
+ok 10 - another authenticated client cannot read the original client task
+  ---
+  duration_ms: 121.8058
+  type: 'test'
+  ...
+# Subtest: a revoked client cannot reuse its original instruction
+ok 11 - a revoked client cannot reuse its original instruction
+  ---
+  duration_ms: 112.4261
+  type: 'test'
+  ...
+# Subtest: context does not change Restricted read-only mode into Full mode
+ok 12 - context does not change Restricted read-only mode into Full mode
+  ---
+  duration_ms: 123.6518
+  type: 'test'
+  ...
+# Subtest: existing capability restrictions are not approval prompts and remain effective
+ok 13 - existing capability restrictions are not approval prompts and remain effective
+  ---
+  duration_ms: 138.8981
+  type: 'test'
+  ...
+# Subtest: Private Human still prevents effects after the task request
+ok 14 - Private Human still prevents effects after the task request
+  ---
+  duration_ms: 47.1721
+  type: 'test'
+  ...
+# Subtest: stop state still prevents effects regardless of the earlier request
+ok 15 - stop state still prevents effects regardless of the earlier request
+  ---
+  duration_ms: 105.6078
+  type: 'test'
+  ...
+# Subtest: journal progress updates cannot replace the original request metadata
+ok 16 - journal progress updates cannot replace the original request metadata
+  ---
+  duration_ms: 75.9713
+  type: 'test'
+  ...
+# Subtest: corrupt on-disk request metadata fails closed rather than inventing owner consent
+ok 17 - corrupt on-disk request metadata fails closed rather than inventing owner consent
+  ---
+  duration_ms: 48.2592
+  type: 'test'
+  ...
+# Subtest: the original task context never authorizes changed steps on a replay
+ok 18 - the original task context never authorizes changed steps on a replay
+  ---
+  duration_ms: 110.7312
+  type: 'test'
+  ...
+# Subtest: request references are bounded identifiers rather than arbitrary conversation text
+ok 19 - request references are bounded identifiers rather than arbitrary conversation text
+  ---
+  duration_ms: 0.6961
+  type: 'test'
+  ...
+# Subtest: native Windows maintenance heartbeat atomically replaces an existing status repeatedly
+ok 20 - native Windows maintenance heartbeat atomically replaces an existing status repeatedly
+  ---
+  duration_ms: 1546.8994
+  type: 'test'
+  ...
+# Subtest: a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+ok 21 - a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+  ---
+  duration_ms: 95.0488
+  type: 'test'
+  ...
+# Subtest: changed plans and invalid identities fail before another elevation
+ok 22 - changed plans and invalid identities fail before another elevation
+  ---
+  duration_ms: 46.1997
+  type: 'test'
+  ...
+# Subtest: another client cannot read or cancel the original repair receipt
+ok 23 - another client cannot read or cancel the original repair receipt
+  ---
+  duration_ms: 57.6075
+  type: 'test'
+  ...
+# Subtest: request status never replays an unconfirmed operation or elevation
+ok 24 - request status never replays an unconfirmed operation or elevation
+  ---
+  duration_ms: 47.6071
+  type: 'test'
+  ...
+# Subtest: cancellation remains a request until the elevated worker confirms it
+ok 25 - cancellation remains a request until the elevated worker confirms it
+  ---
+  duration_ms: 73.4064
+  type: 'test'
+  ...
+# Subtest: revocation and runtime close write only owned task cancellation markers
+ok 26 - revocation and runtime close write only owned task cancellation markers
+  ---
+  duration_ms: 57.3734
+  type: 'test'
+  ...
+# Subtest: a control-state change during preflight prevents any repair launch
+ok 27 - a control-state change during preflight prevents any repair launch
+  ---
+  duration_ms: 8.9164
+  type: 'test'
+  ...
+# Subtest: forged completion data cannot certify a repair
+ok 28 - forged completion data cannot certify a repair
+  ---
+  duration_ms: 48.1402
+  type: 'test'
+  ...
+# Subtest: a valid OS receipt reports command exit scope, not problem resolution
+ok 29 - a valid OS receipt reports command exit scope, not problem resolution
+  ---
+  duration_ms: 57.8575
+  type: 'test'
+  ...
+# Subtest: Restricted mode and forged schema privileges cannot launch the administrative tool
+ok 30 - Restricted mode and forged schema privileges cannot launch the administrative tool
+  ---
+  duration_ms: 103.3762
+  type: 'test'
+  ...
+# Subtest: privilege observation on other platforms never pretends Windows elevation exists
+ok 31 - privilege observation on other platforms never pretends Windows elevation exists
+  ---
+  duration_ms: 0.7281
+  type: 'test'
+  ...
+# Subtest: native Windows token inspection and fixed helper execution preserve actual OS elevation requirements
+ok 32 - native Windows token inspection and fixed helper execution preserve actual OS elevation requirements
+  ---
+  duration_ms: 2838.0535
+  type: 'test'
+  ...
+# Subtest: an unenrolled standard token never launches a repair, UAC, or a second login
+ok 33 - an unenrolled standard token never launches a repair, UAC, or a second login
+  ---
+  duration_ms: 11.1629
+  type: 'test'
+  ...
+# Subtest: an existing verified executor is reused without prompting or forging a process token
+ok 34 - an existing verified executor is reused without prompting or forging a process token
+  ---
+  duration_ms: 42.7802
+  type: 'test'
+  ...
+# Subtest: an enrolled but mismatched executor cannot run a different source version
+ok 35 - an enrolled but mismatched executor cannot run a different source version
+  ---
+  duration_ms: 11.1635
+  type: 'test'
+  ...
+# Subtest: permission revalidation revokes the live authority lease and requests owned cancellation
+ok 36 - permission revalidation revokes the live authority lease and requests owned cancellation
+  ---
+  duration_ms: 44.1242
+  type: 'test'
+  ...
+# Subtest: portable OS repair requires the exact selected computer, not an arbitrary registry target
+ok 37 - portable OS repair requires the exact selected computer, not an arbitrary registry target
+  ---
+  duration_ms: 43.3496
+  type: 'test'
+  ...
+# Subtest: asynchronous maintenance cannot be hidden inside a synchronous task sequence
+ok 38 - asynchronous maintenance cannot be hidden inside a synchronous task sequence
+  ---
+  duration_ms: 55.221
+  type: 'test'
+  ...
+# Subtest: the runtime and installer contain no task-time RunAs handoff
+ok 39 - the runtime and installer contain no task-time RunAs handoff
+  ---
+  duration_ms: 1.9966
+  type: 'test'
+  ...
+# Subtest: native registry fixture backs up and verifies a single owned value without touching HKLM
+ok 40 - native registry fixture backs up and verifies a single owned value without touching HKLM
+  ---
+  duration_ms: 741.2056
+  type: 'test'
+  ...
+# Subtest: native setup refuses an unprivileged token before changing system enrollment
+ok 41 - native setup refuses an unprivileged token before changing system enrollment
+  ---
+  duration_ms: 1294.4781
+  type: 'test'
+  ...
+# Subtest: forged queue output is ignored when the task uses protected receipt storage
+ok 42 - forged queue output is ignored when the task uses protected receipt storage
+  ---
+  duration_ms: 54.6289
+  type: 'test'
+  ...
+# Subtest: a stopped broker can expose verified historical storage without authorizing new repairs
+ok 43 - a stopped broker can expose verified historical storage without authorizing new repairs
+  ---
+  duration_ms: 49.1495
+  type: 'test'
+  ...
+# Subtest: unverified protected storage cannot produce success but still permits a cancellation request
+ok 44 - unverified protected storage cannot produce success but still permits a cancellation request
+  ---
+  duration_ms: 45.5413
+  type: 'test'
+  ...
+# Subtest: a bare elevated token cannot dispatch a repair through an unprotected spool
+ok 45 - a bare elevated token cannot dispatch a repair through an unprotected spool
+  ---
+  duration_ms: 8.1398
+  type: 'test'
+  ...
+# Subtest: portable repair completion must contain the original backup and exact readback
+ok 46 - portable repair completion must contain the original backup and exact readback
+  ---
+  duration_ms: 46.2569
+  type: 'test'
+  ...
+# Subtest: image repair cannot silently obtain network access through the maintenance tool
+ok 47 - image repair cannot silently obtain network access through the maintenance tool
+  ---
+  duration_ms: 7.712
+  type: 'test'
+  ...
+# Subtest: native parser, bounded file reads and ACL construction qualify without installing an executor
+ok 48 - native parser, bounded file reads and ACL construction qualify without installing an executor
+  ---
+  duration_ms: 866.6511
+  type: 'test'
+  ...
+# Subtest: a verified stopped enrollment restarts its existing task once without another approval
+ok 49 - a verified stopped enrollment restarts its existing task once without another approval
+  ---
+  duration_ms: 46.8802
+  type: 'test'
+  ...
+# Subtest: unverified enrollment cannot invoke task restart or dispatch
+ok 50 - unverified enrollment cannot invoke task restart or dispatch
+  ---
+  duration_ms: 7.7871
+  type: 'test'
+  ...
+# Subtest: a failed restart never creates a maintenance dispatch
+ok 51 - a failed restart never creates a maintenance dispatch
+  ---
+  duration_ms: 8.5075
+  type: 'test'
+  ...
+# Subtest: revoked task authority stops automatic restart before touching the registered task
+ok 52 - revoked task authority stops automatic restart before touching the registered task
+  ---
+  duration_ms: 8.3251
+  type: 'test'
+  ...
+# Subtest: Full Windows host execution honors an explicitly allowlisted PowerShell
+ok 53 - Full Windows host execution honors an explicitly allowlisted PowerShell
+  ---
+  duration_ms: 876.4018
+  type: 'test'
+  ...
+# Subtest: PowerShell is not silently allowlisted or enabled in Restricted mode
+ok 54 - PowerShell is not silently allowlisted or enabled in Restricted mode
+  ---
+  duration_ms: 30.1969
+  type: 'test'
+  ...
+# Subtest: other shells and lookalike PowerShell paths keep their existing denial
+ok 55 - other shells and lookalike PowerShell paths keep their existing denial
+  ---
+  duration_ms: 24.2185
+  type: 'test'
+  ...
+# Subtest: direct and encoded PowerShell commands retain the existing command checks
+ok 56 - direct and encoded PowerShell commands retain the existing command checks
+  ---
+  duration_ms: 4080.0017
+  type: 'test'
+  ...
+# Subtest: ambiguous flags, stdin and interactive input cannot escape command inspection
+ok 57 - ambiguous flags, stdin and interactive input cannot escape command inspection
+  ---
+  duration_ms: 12.6927
+  type: 'test'
+  ...
+# Subtest: Stop and Private Human still block an allowlisted PowerShell
+ok 58 - Stop and Private Human still block an allowlisted PowerShell
+  ---
+  duration_ms: 13.8831
+  type: 'test'
+  ...
+# Subtest: the saved executable policy is visible in policy.status
+ok 59 - the saved executable policy is visible in policy.status
+  ---
+  duration_ms: 5.3057
+  type: 'test'
+  ...
+# Subtest: PowerShell script files receive the same command and path checks
+ok 60 - PowerShell script files receive the same command and path checks
+  ---
+  duration_ms: 2223.0697
+  type: 'test'
+  ...
+# Subtest: native process tools execute a real PowerShell command, encoded command and script with independent file evidence
+ok 61 - native process tools execute a real PowerShell command, encoded command and script with independent file evidence
+  ---
+  duration_ms: 3514.2782
+  type: 'test'
+  ...
+1..61
+# tests 61
+# suites 0
+# pass 61
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11442.3909

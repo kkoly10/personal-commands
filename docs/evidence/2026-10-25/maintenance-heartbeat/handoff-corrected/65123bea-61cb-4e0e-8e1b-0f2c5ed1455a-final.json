@@ -1,0 +1,33 @@
+{
+  "nonce": "65123bea-61cb-4e0e-8e1b-0f2c5ed1455a",
+  "control": "remote-privacy",
+  "fixturePid": 17744,
+  "childPid": 14980,
+  "launcherPid": 18576,
+  "aliveAfterRetirement": true,
+  "childAliveAfterRetirement": true,
+  "heartbeatAdvanced": true,
+  "launched": {
+    "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-9rYFXG\\PersonalCommands-Setup-65123bea61cb-x64.exe",
+    "installerOpened": true,
+    "launchPending": false,
+    "installationVerified": false,
+    "agentRestartIndependent": true,
+    "handoff": {
+      "taskName": "PersonalCommands.Installer.c790eabd78dbc82a3d968c897e1bcc701a9f1ccdd7b597f20f46efb1bc78bd27",
+      "operationKey": "c790eabd78dbc82a3d968c897e1bcc701a9f1ccdd7b597f20f46efb1bc78bd27",
+      "installationVerified": false,
+      "at": "2026-10-25T16:54:17.7277463Z",
+      "phase": "running",
+      "processId": 17744,
+      "exitCode": null,
+      "reason": "",
+      "schemaVersion": 1
+    }
+  },
+  "installerStopped": true,
+  "descendantStopped": true,
+  "controlBytesPreserved": true,
+  "changedRetryPreservedReceipt": true,
+  "duplicateLaunchPrevented": true
+}

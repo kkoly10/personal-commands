@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: native Windows maintenance heartbeat atomically replaces an existing status repeatedly
+ok 1 - native Windows maintenance heartbeat atomically replaces an existing status repeatedly
+  ---
+  duration_ms: 1191.1118
+  type: 'test'
+  ...
+# Subtest: a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+ok 2 - a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+  ---
+  duration_ms: 74.9703
+  type: 'test'
+  ...
+# Subtest: changed plans and invalid identities fail before another elevation
+ok 3 - changed plans and invalid identities fail before another elevation
+  ---
+  duration_ms: 49.0978
+  type: 'test'
+  ...
+# Subtest: another client cannot read or cancel the original repair receipt
+ok 4 - another client cannot read or cancel the original repair receipt
+  ---
+  duration_ms: 44.352
+  type: 'test'
+  ...
+# Subtest: request status never replays an unconfirmed operation or elevation
+ok 5 - request status never replays an unconfirmed operation or elevation
+  ---
+  duration_ms: 55.3757
+  type: 'test'
+  ...
+# Subtest: cancellation remains a request until the elevated worker confirms it
+ok 6 - cancellation remains a request until the elevated worker confirms it
+  ---
+  duration_ms: 48.8855
+  type: 'test'
+  ...
+# Subtest: revocation and runtime close write only owned task cancellation markers
+ok 7 - revocation and runtime close write only owned task cancellation markers
+  ---
+  duration_ms: 43.879
+  type: 'test'
+  ...
+# Subtest: a control-state change during preflight prevents any repair launch
+ok 8 - a control-state change during preflight prevents any repair launch
+  ---
+  duration_ms: 9.1636
+  type: 'test'
+  ...
+# Subtest: forged completion data cannot certify a repair
+ok 9 - forged completion data cannot certify a repair
+  ---
+  duration_ms: 66.9374
+  type: 'test'
+  ...
+# Subtest: a valid OS receipt reports command exit scope, not problem resolution
+ok 10 - a valid OS receipt reports command exit scope, not problem resolution
+  ---
+  duration_ms: 50.1582
+  type: 'test'
+  ...
+# Subtest: Restricted mode and forged schema privileges cannot launch the administrative tool
+ok 11 - Restricted mode and forged schema privileges cannot launch the administrative tool
+  ---
+  duration_ms: 76.9348
+  type: 'test'
+  ...
+# Subtest: privilege observation on other platforms never pretends Windows elevation exists
+ok 12 - privilege observation on other platforms never pretends Windows elevation exists
+  ---
+  duration_ms: 0.5197
+  type: 'test'
+  ...
+# Subtest: native Windows token inspection and fixed helper execution preserve actual OS elevation requirements
+ok 13 - native Windows token inspection and fixed helper execution preserve actual OS elevation requirements
+  ---
+  duration_ms: 2503.8375
+  type: 'test'
+  ...
+# Subtest: an unenrolled standard token never launches a repair, UAC, or a second login
+ok 14 - an unenrolled standard token never launches a repair, UAC, or a second login
+  ---
+  duration_ms: 11.5352
+  type: 'test'
+  ...
+# Subtest: an existing verified executor is reused without prompting or forging a process token
+ok 15 - an existing verified executor is reused without prompting or forging a process token
+  ---
+  duration_ms: 55.0117
+  type: 'test'
+  ...
+# Subtest: an enrolled but mismatched executor cannot run a different source version
+ok 16 - an enrolled but mismatched executor cannot run a different source version
+  ---
+  duration_ms: 10.8284
+  type: 'test'
+  ...
+# Subtest: permission revalidation revokes the live authority lease and requests owned cancellation
+ok 17 - permission revalidation revokes the live authority lease and requests owned cancellation
+  ---
+  duration_ms: 49.8954
+  type: 'test'
+  ...
+# Subtest: portable OS repair requires the exact selected computer, not an arbitrary registry target
+ok 18 - portable OS repair requires the exact selected computer, not an arbitrary registry target
+  ---
+  duration_ms: 53.0387
+  type: 'test'
+  ...
+# Subtest: asynchronous maintenance cannot be hidden inside a synchronous task sequence
+ok 19 - asynchronous maintenance cannot be hidden inside a synchronous task sequence
+  ---
+  duration_ms: 55.4106
+  type: 'test'
+  ...
+# Subtest: the runtime and installer contain no task-time RunAs handoff
+ok 20 - the runtime and installer contain no task-time RunAs handoff
+  ---
+  duration_ms: 2.807
+  type: 'test'
+  ...
+# Subtest: native registry fixture backs up and verifies a single owned value without touching HKLM
+ok 21 - native registry fixture backs up and verifies a single owned value without touching HKLM
+  ---
+  duration_ms: 737.5844
+  type: 'test'
+  ...
+# Subtest: native setup refuses an unprivileged token before changing system enrollment
+ok 22 - native setup refuses an unprivileged token before changing system enrollment
+  ---
+  duration_ms: 1206.5138
+  type: 'test'
+  ...
+# Subtest: forged queue output is ignored when the task uses protected receipt storage
+ok 23 - forged queue output is ignored when the task uses protected receipt storage
+  ---
+  duration_ms: 62.6953
+  type: 'test'
+  ...
+# Subtest: a stopped broker can expose verified historical storage without authorizing new repairs
+ok 24 - a stopped broker can expose verified historical storage without authorizing new repairs
+  ---
+  duration_ms: 53.2192
+  type: 'test'
+  ...
+# Subtest: unverified protected storage cannot produce success but still permits a cancellation request
+ok 25 - unverified protected storage cannot produce success but still permits a cancellation request
+  ---
+  duration_ms: 55.1583
+  type: 'test'
+  ...
+# Subtest: a bare elevated token cannot dispatch a repair through an unprotected spool
+ok 26 - a bare elevated token cannot dispatch a repair through an unprotected spool
+  ---
+  duration_ms: 13.2467
+  type: 'test'
+  ...
+# Subtest: portable repair completion must contain the original backup and exact readback
+ok 27 - portable repair completion must contain the original backup and exact readback
+  ---
+  duration_ms: 58.2999
+  type: 'test'
+  ...
+# Subtest: image repair cannot silently obtain network access through the maintenance tool
+ok 28 - image repair cannot silently obtain network access through the maintenance tool
+  ---
+  duration_ms: 8.7915
+  type: 'test'
+  ...
+# Subtest: native parser, bounded file reads and ACL construction qualify without installing an executor
+ok 29 - native parser, bounded file reads and ACL construction qualify without installing an executor
+  ---
+  duration_ms: 893.9573
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6812.0166

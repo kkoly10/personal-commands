@@ -1,0 +1,27 @@
+{
+  "source": "6ab24b393343f070d02fe42b50be405f0f0ceda0",
+  "requestId": "ecbe2623-33b0-41f8-a87a-af9cecae04fa",
+  "sessionId": "762b2bfe-6bf0-44a4-a499-6cafd07b9990",
+  "exitCode": 0,
+  "result": {
+    "observedAt": "2026-10-25T16:34:12.0273707Z",
+    "standardCallerToken": true,
+    "beforePid": 18572,
+    "stoppedObserved": true,
+    "wake": {
+      "ready": true,
+      "startRequested": true,
+      "newElevationRequested": false,
+      "reasonCode": "VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR"
+    },
+    "after": {
+      "ready": true,
+      "storageVerified": true,
+      "installRoot": "C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-4243150031-2098890406-1660630528-1002",
+      "reasonCode": "VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR",
+      "pid": 9492,
+      "sourceSha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59"
+    },
+    "newElevationRequested": false
+  }
+}

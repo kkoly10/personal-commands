@@ -5861,6 +5861,118 @@
     }
   },
   {
+    "name": "system.privileges",
+    "description": "Inspect the actual inherited Windows execution token. Connection login and Full mode do not imply Windows administrator elevation.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.maintenance.run",
+    "description": "Run one fixed Windows DISM/SFC diagnostic batch or exact PortableOperatingSystem repair under a real administrator token. Reuse the original task instruction. Repair plans require a separately owner-enrolled, OS-verified fixed executor and administrator-owned receipts. The read-only probe may use an existing elevated token. Never requests a per-task login, UAC prompt or desktop approval. Missing administrator capability is reported without dispatch. No arbitrary elevated commands. The fixed executor is provisioned once by an OS-authorized setup process, not by a task. Stable operationId; inspect status after uncertain replies. Completion proves OS command exits, not the entire user goal.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9:_.-]*$"
+        },
+        "plan": {
+          "type": "string",
+          "enum": [
+            "probe",
+            "image_check",
+            "image_scan",
+            "image_repair",
+            "system_verify",
+            "system_repair",
+            "portable_os_reset"
+          ]
+        },
+        "expectedHostname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "operationId",
+        "plan"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.maintenance.status",
+    "description": "Read this authenticated client-owned Windows maintenance receipt without repeating the repair or elevation prompt. A completed OS command is not proof the original problem is fixed.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9:_.-]*$"
+        }
+      },
+      "required": [
+        "operationId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "system.maintenance.cancel",
+    "description": "Request cancellation of this client-owned Windows maintenance batch. The elevated helper stops its owned process job and checks Stop and Private Human. Inspect status for actual cancellation; committed effects are not rolled back.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9:_.-]*$"
+        }
+      },
+      "required": [
+        "operationId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "agent.capabilities",
     "title": "agent.capabilities",
     "description": "List the tools exposed by this personal computer agent and their MCP risk annotations.",
@@ -5877,7 +5989,7 @@
   },
   {
     "name": "task.run",
-    "description": "Run a coordinated task with durable metadata checkpoints. Resubmit identical steps to task.resume after a safe interruption. Optional completionChecks read actual targets and compare declared fields. Completed steps alone do not verify a human goal. Replays with checks reobserve current targets without repeating effects.",
+    "description": "Run steps for the existing user-authorized task through this authenticated connection. Do not ask for a separate approval for each ordinary in-scope step. Optional requestContext records the original instruction without granting permissions. Existing policy, Stop and privacy checks apply. Resubmit identical steps to task.resume after a safe interruption.",
     "inputSchema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -5886,6 +5998,35 @@
           "type": "string",
           "minLength": 8,
           "maxLength": 128
+        },
+        "requestContext": {
+          "type": "object",
+          "properties": {
+            "requestId": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128,
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9:_.-]*$"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "channel": {
+              "type": "string",
+              "enum": [
+                "chat",
+                "web"
+              ]
+            }
+          },
+          "required": [
+            "requestId",
+            "instruction",
+            "channel"
+          ],
+          "additionalProperties": false
         },
         "steps": {
           "minItems": 1,
@@ -6005,7 +6146,7 @@
   },
   {
     "name": "task.resume",
-    "description": "Resume only confirmed checkpoints. Unknown external effects are never retried automatically. Optional completionChecks read actual targets and compare declared fields. Completed steps alone do not verify a human goal. Replays with checks reobserve current targets without repeating effects.",
+    "description": "Continue the same user-authorized task without repeating its consent prompt. Omitted requestContext reuses the recorded original instruction. Resume only confirmed checkpoints; unknown effects require reconciliation, not blind retry. Existing permissions still apply.",
     "inputSchema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -6014,6 +6155,35 @@
           "type": "string",
           "minLength": 8,
           "maxLength": 128
+        },
+        "requestContext": {
+          "type": "object",
+          "properties": {
+            "requestId": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128,
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9:_.-]*$"
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "channel": {
+              "type": "string",
+              "enum": [
+                "chat",
+                "web"
+              ]
+            }
+          },
+          "required": [
+            "requestId",
+            "instruction",
+            "channel"
+          ],
+          "additionalProperties": false
         },
         "steps": {
           "minItems": 1,

@@ -105,6 +105,8 @@ export function resourcesForAction(toolName, meta = {}, args = {}) {
   if (/^mail\.(?:accounts|mailboxes|search|read)$/.test(tool))return [resource('named','mail:read')];
   if (/^mail\./.test(tool)) return [foreground(), resource('named', 'mail:outbox')];
   if (readOnly) return [];
+  if(tool==='system.maintenance.cancel')return [];
+  if(tool==='system.maintenance.run')return [resource('named','device:maintenance')];
   if(tool==='documents.generate')return [opaqueHost(),...([args.outputDirectory,args.spec?.template].map(canonicalPath).filter(Boolean).map(p=>resource('path',p,'subtree')))];
   // Actual ownership is checked in AgentRuntime before these control calls.
   if(['process.input','process.terminate','terminal.input','terminal.terminate'].includes(tool))return [];

@@ -1,0 +1,22 @@
+{
+  "source": "6ab24b393343f070d02fe42b50be405f0f0ceda0",
+  "exitCode": 1,
+  "failed": 9,
+  "skipped": 162,
+  "nativeComponentsPresentBeforeRun": ["ProcessHost.exe"],
+  "observedErrors": ["WINDOWS_PROVIDER_NOT_BUILT", "WINDOWS_OPERATION_FAILED"],
+  "affectedTests": [
+    "Windows generic credential reaches only the focused fixture password field without entering results or clipboard",
+    "native actual-window guard rejects omitted title, keyboard, semantic and modal input to local controls",
+    "actual Windows panel renders its two mode choices with no selection on mere launch",
+    "Windows native recovery terminates the exact owned executable-name target and spares another process",
+    "native snapshot retains controls after optional geometry failure, excludes passwords, and rejects changed targets",
+    "Windows ZIP transactions preserve Unicode/hidden/empty entries and never overwrite destinations",
+    "Windows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing",
+    "Windows native stdin preserves Unicode and volume no-op preserves mute state",
+    "Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID"
+  ],
+  "rawFullLogRetained": false,
+  "evidenceLimit": "An incorrect relative move path left the original log at its old location; the subsequent run overwrote it. This receipt records the actually observed excerpt, not a reconstructed raw log.",
+  "correction": "Built all three first-party native components from the same frozen source before repeating the full suite."
+}

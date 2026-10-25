@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "sourceCommit": "10868dc6bfad42649994c6cf713c3cb1b87ead5b",
+  "baseCommit": "3dc7cec3ce98247fdd078edab6b5ad536dcecc8b",
+  "installed": false,
+  "mergedToMain": false,
+  "mac": {
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "nodeVersion": "v26.7.0",
+    "fullAgentSuite": {
+      "sessionId": "b8ff2a8b-b852-4404-92c1-cbf9a2be4c65",
+      "exitCode": 0,
+      "signal": null,
+      "tests": 988,
+      "passed": 859,
+      "failed": 0,
+      "skipped": 129,
+      "cancelled": 0,
+      "log": "mac-agent-final.txt"
+    },
+    "webIntegrationAndRegression": {"tests": 20, "passed": 20, "failed": 0, "skipped": 0, "log": "mac-web-final.tap"},
+    "targetedTaskAndLifecycle": {"tests": 33, "passed": 33, "failed": 0, "skipped": 0, "log": "mac-targeted-final.tap"},
+    "catalogConsistency": {"tests": 2, "passed": 2, "failed": 0, "skipped": 0, "log": "mac-catalog-final.tap"},
+    "sourceCheck": {"modules": 410, "result": "passed"}
+  },
+  "windows": {
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "hostname": "DESKTOP-GK1O0VJ",
+    "nodeVersion": "v24.15.0",
+    "sessionId": "778bfcb6-605e-483e-a1fe-8112a808efd7",
+    "exitCode": 0,
+    "targetedFeatureOutcomeAndCatalog": {"tests": 25, "passed": 25, "failed": 0, "skipped": 0},
+    "webIntegrationAndRegression": {"tests": 20, "passed": 20, "failed": 0, "skipped": 0},
+    "sourceCheck": {"modules": 410, "result": "passed"},
+    "rawLogDirectory": "C:\\Users\\Komlan\\Documents\\PC-Task-Consent-20261025\\docs\\evidence\\2026-10-25\\task-request-consent",
+    "rawLogSha256": {
+      "windows-targeted-final.tap": "0b737bcce797c398bb78e320b7f6e86c77c6ff94cfbc662284441b8fdce64b6e",
+      "windows-web-final.tap": "3bc0acda4e027365e66a71f0e0375ea0bcdc6708e9f80ed790730a5b432e973d",
+      "windows-baseline-privacy.tap": "b4e5442fa4196effd66986ffd11113e3f601798f148afb3bb4f65072905d21de",
+      "windows-targeted.tap": "2867fbe89ee7e9c251f7754d39727463c8423b1a8cc939c876964c8560c58627"
+    },
+    "knownPreExistingFailure": "The existing long-running workspace-lock lifecycle assertion fails on both the feature and unchanged main in separate Windows worktrees. It was not included in the final 25 targeted tests. Original failure and baseline comparison are preserved in initial-failures.json. Its cause remains unestablished; the full Windows suite is not claimed green."
+  },
+  "coverageLimits": [
+    "Mac skips are explicit platform or unavailable document-runtime requirements, not passes.",
+    "Web tests use the real HTTP handler and runtime with synthetic authenticated sessions and a test hub adapter; they are not installed ChatGPT production acceptance.",
+    "Request context records the instruction digest and existing connection identity; it does not independently prove chat authorship or infer natural-language scope.",
+    "No change to execution permission policy, administrator tokens, UAC, Stop, Private Human or the catastrophic command classifier.",
+    "The Windows 10 repair machine DESKTOP-MROET3A was not used for this source validation."
+  ]
+}

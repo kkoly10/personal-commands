@@ -1,3 +1,4 @@
+import {classifyWindowsCommand} from './platform/windows-command-policy.mjs';
 import fs from 'node:fs/promises';
 import {constants as fsConstants} from 'node:fs';
 import path from 'node:path';
@@ -128,6 +129,10 @@ async function verificationGuard(config) {
   } catch(e) { if(e.code==='ENOENT')return null;return {reason:'Human-verification state could not be read; resolve it locally before browser automation.'}; }
 }
 
+export async function classifyHostCommand(command,platform=process.platform){
+  return platform==='win32'?classifyWindowsCommand(command,classifyCommand):classifyCommand(command);
+}
+
 export async function authorize(config, meta, args = {}, context = {}) {
   // An AI may LAUNCH, FOCUS, or INSPECT the user-facing settings app when
   // asked. Only changing its permissions/credentials is a human action.
@@ -172,7 +177,7 @@ export async function authorize(config, meta, args = {}, context = {}) {
 
   if (meta.capability === 'terminal_app') {
     if (config.mode !== 'full') throw new PolicyError('Visible Terminal.app execution requires AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
-    const classification = classifyCommand(args.command ?? '');
+    const classification = await classifyHostCommand(args.command ?? '',(config.platform??process.platform));
     if (classification.level === 'human_verification') throw new PolicyError(`Blocked: ${classification.reason}.`, 'HUMAN_VERIFICATION_REQUIRES_HUMAN');
     if (classification.level === 'catastrophic' && !config.allowCatastrophic) throw new PolicyError(`Blocked: ${classification.reason}.`, 'CATASTROPHIC_DISABLED');
     if (classification.level === 'network' && !config.allowNetworkCommands) throw new PolicyError(`Blocked: ${classification.reason}.`, 'NETWORK_COMMAND_DISABLED');
@@ -182,7 +187,7 @@ export async function authorize(config, meta, args = {}, context = {}) {
 
   if (meta.capability === 'shell') {
     if (config.mode !== 'full') throw new PolicyError('Raw host shell is available only in AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
-    const classification = classifyCommand(args.command ?? args.text ?? '');
+    const classification = await classifyHostCommand(args.command ?? args.text ?? '',(config.platform??process.platform));
     if (classification.level === 'human_verification') throw new PolicyError(`Blocked: ${classification.reason}.`, 'HUMAN_VERIFICATION_REQUIRES_HUMAN');
     if (classification.level === 'catastrophic' && !config.allowCatastrophic) throw new PolicyError(`Blocked: ${classification.reason}.`, 'CATASTROPHIC_DISABLED');
     if (classification.level === 'network' && !config.allowNetworkCommands) throw new PolicyError(`Blocked: ${classification.reason}.`, 'NETWORK_COMMAND_DISABLED');

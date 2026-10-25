@@ -20,6 +20,7 @@ test('self-installer selection and receipt verification reject contradictory ack
   assert.equal((await invoke(valid)).installationVerified,false);
   for(const change of [{schemaVersion:2},{operationKey:'f'.repeat(64)},{taskName:'unrelated'},{phase:'unknown'},{processId:'123'},{processId:0},{phase:'exited',exitCode:null}])await assert.rejects(invoke({...valid,...change}),{code:'INSTALLER_HANDOFF_INVALID'});
   await assert.rejects(invoke({...valid,phase:'blocked'}),{code:'CONTROL_STATE_HOLD_ACTIVE'});await assert.rejects(invoke(valid,{timedOut:true}),{code:'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'});
+  await assert.rejects(invoke({error:{code:'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'}}),e=>e.code==='INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'&&e.details.effectOutcome==='unknown'&&e.details.operationKey===key);
  }finally{if(previous===undefined)delete process.env.SystemRoot;else process.env.SystemRoot=previous;}
 });
 

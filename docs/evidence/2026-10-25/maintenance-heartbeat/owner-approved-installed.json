@@ -1,0 +1,98 @@
+{
+  "scopeId": "SCOPE-051",
+  "repair": {
+    "observedAt": "2026-10-25T16:10:47.1513352Z",
+    "taskState": "Ready",
+    "lastTaskResult": 3221225786,
+    "lastRunTime": "2026-10-25T16:09:09.0000000Z",
+    "repairReceiptPresent": true,
+    "receipt": {
+      "version": 1,
+      "repair": "heartbeat-null-backup-v1",
+      "ownerSid": "S-1-5-21-4243150031-2098890406-1660630528-1002",
+      "startedAt": "2026-10-25T16:09:16.5309299Z",
+      "oldSha256": "b43664d0ed73beb3345ca963ea52496d8bc2a03addc4c6f333259d601665cd63",
+      "newSha256": "c7aaeb0ca21551ecf2b8196eae359e0e19ef16d893e4d4948df6ebb0ccf2955c",
+      "ready": true,
+      "rollbackAttempted": false,
+      "globalUacChanged": false,
+      "pid": 9404,
+      "reasonCode": "VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR",
+      "heartbeatAdvanced": true,
+      "completedAt": "2026-10-25T16:09:19.7214799Z"
+    }
+  },
+  "standardTokenInspection": {
+    "version": 1,
+    "elevated": false,
+    "subjectPid": 7308,
+    "subjectStartTicks": "639285391574605327",
+    "observation": "OS_PROCESS_TOKEN",
+    "broker": {
+      "ready": true,
+      "storageVerified": true,
+      "installRoot": "C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-4243150031-2098890406-1660630528-1002",
+      "reasonCode": "VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR",
+      "pid": 18572,
+      "sourceSha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59"
+    }
+  },
+  "probeRequestId": "33376ec0-24c5-4659-991a-668d21f67ea0",
+  "probeSessionId": "b6207b63-4445-4572-9c2c-863c75801b2f",
+  "probe": [
+    {
+      "stage": "privileges",
+      "elevated": false,
+      "fixedMaintenanceReady": true,
+      "broker": {
+        "ready": true,
+        "storageVerified": true,
+        "installRoot": "C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-4243150031-2098890406-1660630528-1002",
+        "reasonCode": "VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR",
+        "pid": 18572,
+        "sourceSha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59"
+      }
+    },
+    {
+      "stage": "completed",
+      "operationId": "owner-fixed-probe-20261025-01",
+      "result": {
+        "operationId": "owner-fixed-probe-20261025-01",
+        "plan": "probe",
+        "state": "completed",
+        "pending": false,
+        "reasonCode": "",
+        "elevatedObserved": true,
+        "steps": [],
+        "completionScope": "OS_COMMAND_EXIT",
+        "requestedOutcomeVerified": false
+      },
+      "replay": {
+        "operationId": "owner-fixed-probe-20261025-01",
+        "plan": "probe",
+        "state": "completed",
+        "pending": false,
+        "reasonCode": "",
+        "elevatedObserved": true,
+        "steps": [],
+        "completionScope": "OS_COMMAND_EXIT",
+        "requestedOutcomeVerified": false,
+        "idempotentReplay": true
+      },
+      "protectedResultSha256": "f9515cd612e3b5e1b697831185a2b0e7329eec7183c8abfd918355148f6d2641",
+      "protectedReceiptUnchanged": true,
+      "jobId": "a408c4e59075437e49e6cd4a8546f8f121ddd89cd7645279e3b9610d89561ab0",
+      "executionClaim": "a408c4e59075437e49e6cd4a8546f8f121ddd89cd7645279e3b9610d89561ab0",
+      "newElevationRequested": false,
+      "verificationTransport": "OWNER_PROCESS_USING_FROZEN_FIRST_PARTY_MANAGER",
+      "installedMaintenanceMcpTools": false
+    }
+  ],
+  "taskRestartRequestId": "f796d424-3426-44c5-a21d-736eecc715de",
+  "additionalElevationForTaskRestart": false,
+  "terminationDuringHandoff": {
+    "code": 3221225786,
+    "preciseCause": "UNVERIFIED",
+    "recoveredByExistingTaskRun": true
+  }
+}

@@ -1,3 +1,4 @@
+import {assertWindowsProcessHost} from './platform/windows-process-preflight.mjs';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {StringDecoder} from 'node:string_decoder';
 import crypto from 'node:crypto';
@@ -190,6 +191,7 @@ export class ProcessManager {
       this.config.processNodeHeapLimitMb??recommendedNodeHeapLimitMb());
     const sessionId = crypto.randomUUID();
     const windows=process.platform==='win32';
+    if(windows)assertWindowsProcessHost();
     const launchExecutable=windows?fileURLToPath(new URL('../bin/windows/ProcessHost.exe',import.meta.url)):executable;
     let launchRequestFile;
     if(windows){const dir=path.join(this.config.stateDir,'process-launch');fs.mkdirSync(dir,{recursive:true,mode:0o700});launchRequestFile=path.join(dir,sessionId+'.json');fs.writeFileSync(launchRequestFile,JSON.stringify({executable,args,visible,memoryLimitMb:this.config.processMemoryLimitMb??2457}),{mode:0o600,flag:'wx'});}

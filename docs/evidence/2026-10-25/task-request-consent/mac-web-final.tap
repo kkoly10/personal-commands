@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: existing web login carries one owner request through real edits, verification and resume without another approval
+ok 1 - existing web login carries one owner request through real edits, verification and resume without another approval
+  ---
+  duration_ms: 231.561209
+  type: 'test'
+  ...
+# Subtest: the instruction alone is not a substitute for the existing authenticated web connection
+ok 2 - the instruction alone is not a substitute for the existing authenticated web connection
+  ---
+  duration_ms: 35.243083
+  type: 'test'
+  ...
+# Subtest: web request context cannot forge ownership or skip native mode restrictions
+ok 3 - web request context cannot forge ownership or skip native mode restrictions
+  ---
+  duration_ms: 76.077625
+  type: 'test'
+  ...
+# Subtest: an active Stop remains effective on the existing web task route without opening an approval flow
+ok 4 - an active Stop remains effective on the existing web task route without opening an approval flow
+  ---
+  duration_ms: 78.981375
+  type: 'test'
+  ...
+# Subtest: a new instruction is not silently substituted when the web task resumes
+ok 5 - a new instruction is not silently substituted when the web task resumes
+  ---
+  duration_ms: 127.758458
+  type: 'test'
+  ...
+# Subtest: browser session is signed, expires, rejects tampering, duplicates and owner-key rotation
+ok 6 - browser session is signed, expires, rejects tampering, duplicates and owner-key rotation
+  ---
+  duration_ms: 2.311833
+  type: 'test'
+  ...
+# Subtest: unauthenticated private endpoints never query devices or dispatch work
+ok 7 - unauthenticated private endpoints never query devices or dispatch work
+  ---
+  duration_ms: 51.485875
+  type: 'test'
+  ...
+# Subtest: the standalone browser lists owned open sessions for the explicit computer without attaching or opening a viewer
+ok 8 - the standalone browser lists owned open sessions for the explicit computer without attaching or opening a viewer
+  ---
+  duration_ms: 13.968125
+  type: 'test'
+  ...
+# Subtest: owner login sets an HttpOnly bounded session without returning the connection key
+ok 9 - owner login sets an HttpOnly bounded session without returning the connection key
+  ---
+  duration_ms: 3.394708
+  type: 'test'
+  ...
+# Subtest: cross-origin mutations fail before login, dispatch or invitation creation
+ok 10 - cross-origin mutations fail before login, dispatch or invitation creation
+  ---
+  duration_ms: 4.402333
+  type: 'test'
+  ...
+# Subtest: device listing strips credentials, retains exact identities and never fabricates online status
+ok 11 - device listing strips credentials, retains exact identities and never fabricates online status
+  ---
+  duration_ms: 1.820208
+  type: 'test'
+  ...
+# Subtest: fresh native schema and explicit device/principal bind a Unicode write
+ok 12 - fresh native schema and explicit device/principal bind a Unicode write
+  ---
+  duration_ms: 6.499167
+  type: 'test'
+  ...
+# Subtest: forged principal, actor, malformed native arguments and unavailable tools are never dispatched
+ok 13 - forged principal, actor, malformed native arguments and unavailable tools are never dispatched
+  ---
+  duration_ms: 6.21575
+  type: 'test'
+  ...
+# Subtest: offline, revoked and unknown targets never fall back to another computer
+ok 14 - offline, revoked and unknown targets never fall back to another computer
+  ---
+  duration_ms: 3.045958
+  type: 'test'
+  ...
+# Subtest: missing, malformed or stale native catalogs are unavailable rather than guessed
+ok 15 - missing, malformed or stale native catalogs are unavailable rather than guessed
+  ---
+  duration_ms: 6.242625
+  type: 'test'
+  ...
+# Subtest: lost dispatch replies preserve the same request ID and a receipt route without replay
+ok 16 - lost dispatch replies preserve the same request ID and a receipt route without replay
+  ---
+  duration_ms: 2.893625
+  type: 'test'
+  ...
+# Subtest: pending commands return pending and native privacy/Stop refusals remain refusals
+ok 17 - pending commands return pending and native privacy/Stop refusals remain refusals
+  ---
+  duration_ms: 4.806417
+  type: 'test'
+  ...
+# Subtest: request sizes and rewrite captures are bounded without performing effects
+ok 18 - request sizes and rewrite captures are bounded without performing effects
+  ---
+  duration_ms: 4.702917
+  type: 'test'
+  ...
+# Subtest: device setup reuses the existing invitation, expires and keeps its secret in the fragment
+ok 19 - device setup reuses the existing invitation, expires and keeps its secret in the fragment
+  ---
+  duration_ms: 2.196334
+  type: 'test'
+  ...
+# Subtest: connection metadata describes implemented browsing while retaining desktop and authority limits
+ok 20 - connection metadata describes implemented browsing while retaining desktop and authority limits
+  ---
+  duration_ms: 1.68025
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 834.992708

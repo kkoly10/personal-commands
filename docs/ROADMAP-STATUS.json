@@ -5831,18 +5831,127 @@
   },
   "windowsPowerShellProcess20261025": {
     "scopeId": "SCOPE-050",
-    "status": "WINDOWS_10_ALLOWLIST_AND_PROCESS_EXECUTION_LIVE_VERIFIED_MAINTENANCE_SETUP_PENDING",
+    "status": "WINDOWS_10_POWERSHELL_AND_PERSISTENT_MAINTENANCE_LIVE_VERIFIED",
     "report": "docs/WINDOWS-POWERSHELL-LAUNCH-2026-10-25.md",
     "sourceBase": "b6785610806f447bde2aee0b91abebc6e3dd5d17",
     "target": "home desktop windows 10",
     "configuredPowerShellUserAllowlist": true,
     "installedLaunchAcceptance": true,
     "administratorExecutorEnrolled": true,
-    "administratorExecutorReady": false,
-    "maintenanceStatus": "HEARTBEAT_SOURCE_FIXED_IN_DRAFT_PR30_AWAITING_WINDOWS_REPAIR_APPROVAL",
-    "maintenanceFixPullRequest": "https://github.com/kkoly10/personal-commands/pull/34",
+    "administratorExecutorReady": true,
+    "maintenanceStatus": "INSTALLED_MCP_PROBE_READ_ONLY_DISM_REPLAY_CANCEL_AUTOMATIC_WAKE_VERIFIED",
+    "maintenanceFixPullRequest": "https://github.com/kkoly10/personal-commands/pull/30",
     "globalUacChanged": false,
-    "installedSourceCommit": "30a7699c72ae131287a018f59defb38734282174",
+    "installedSourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
     "evidence": "docs/evidence/2026-10-25/powershell/acceptance.json"
+  },
+  "taskRequestConsent20261025": {
+    "scope": "SCOPE-046",
+    "status": "SOURCE_INTEGRATED_WINDOWS_10_ACTIVATED_ORIGINAL_TASK_GOAL_OPEN",
+    "report": "docs/TASK-REQUEST-CONSENT-2026-10-25.md",
+    "existingAuthenticationReused": true,
+    "perCommandApprovalAdded": false,
+    "newAuthenticationProtocolAdded": false,
+    "executionPermissionsChanged": false,
+    "installed": true,
+    "evidence": "docs/evidence/2026-10-25/task-request-consent/final-verification.json",
+    "macFull": {
+      "passed": 859,
+      "failed": 0,
+      "skipped": 129
+    },
+    "windowsTargeted": {
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0
+    },
+    "webPerPlatform": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    },
+    "knownWindowsBaselineFailure": true,
+    "installedDevices": [
+      "168acccf-016e-492c-8543-26b8b33c7049"
+    ],
+    "installedSourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
+    "installedAcceptanceReport": "docs/WINDOWS-MAINTENANCE-HEARTBEAT-2026-10-25.md",
+    "remaining": "This activation verifies fixed maintenance through MCP, not a new full-stack task outcome or Mac rollout."
+  },
+  "windowsMaintenanceHeartbeat20261025": {
+    "scopeId": "SCOPE-051",
+    "status": "INSTALLED_WINDOWS_10_PROTECTED_WORKER_MCP_ACCEPTANCE_VERIFIED",
+    "report": "docs/WINDOWS-MAINTENANCE-HEARTBEAT-2026-10-25.md",
+    "evidence": "docs/evidence/2026-10-25/maintenance-heartbeat/acceptance.json",
+    "administratorEnrollmentVerified": true,
+    "fixedWorkerReady": true,
+    "globalUacChanged": false,
+    "routineTaskPrompt": false,
+    "sourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
+    "readOnlyDismVerified": true,
+    "automaticRestartVerified": true,
+    "duplicateDispatchPrevented": true,
+    "windowsFull": {
+      "source": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
+      "log": "docs/evidence/2026-10-25/maintenance-heartbeat/exact-id-windows-full.log",
+      "tests": 1061,
+      "passed": 899,
+      "failed": 0,
+      "skipped": 162,
+      "sha256": "dffa591ef3a304d6c6bb43c493972329d0736a5de293b4f98de691cbf834431d"
+    },
+    "macFull": {
+      "source": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
+      "log": "docs/evidence/2026-10-25/maintenance-heartbeat/exact-id-mac-full.log",
+      "tests": 1070,
+      "passed": 918,
+      "failed": 0,
+      "skipped": 152,
+      "sha256": "180a2290b25146ce313a55d2203d6602aa8763499fb896e54d7092c311741b28"
+    },
+    "remaining": "No mutating Windows system repair was performed; protected upgrades and original commercial/product gates remain separate."
+  },
+  "windowsExecutionRepair20261025": {
+    "scope": "SCOPE-046",
+    "report": "docs/WINDOWS-EXECUTION-RELEASE-REVIEW-2026-10-25.md",
+    "status": "WINDOWS_10_EXECUTOR_AND_READ_ONLY_DIAGNOSTIC_INSTALLED_SYSTEM_MUTATION_OPEN",
+    "installerReconnectOwnedByOtherAgent": true,
+    "windowsWorkspaceFailureCause": "MISSING_DEVELOPMENT_PROCESS_HOST",
+    "windowsWorkspaceControl": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "actualElevatedRepairVerified": false,
+    "installed": true,
+    "evidence": "docs/evidence/2026-10-25/windows-execution-repairs/final-verification.json",
+    "testedImplementationCommit": "d8e8283b74ad5d59ed4d287a10b223cab601f799",
+    "installerHandoff": "docs/WINDOWS-MAINTENANCE-INSTALLER-HANDOFF-2026-10-25.md",
+    "macFull": {
+      "passed": 894,
+      "failed": 0,
+      "skipped": 139
+    },
+    "macCloud": {
+      "passed": 286,
+      "failed": 0,
+      "skipped": 12
+    },
+    "windowsTargeted": {
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0
+    },
+    "windowsAffectedArea": {
+      "passed": 141,
+      "failed": 0,
+      "skipped": 12
+    },
+    "installedDevices": [
+      "168acccf-016e-492c-8543-26b8b33c7049"
+    ],
+    "installedSourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
+    "actualElevatedDiagnosticVerified": true,
+    "remaining": "Actual mutating OS repair remains open; ordinary execution/native corrections and fixed diagnostic are installed."
   }
 }

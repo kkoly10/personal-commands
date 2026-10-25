@@ -903,6 +903,33 @@
       "pullRequest": "https://github.com/kkoly10/personal-commands/pull/27"
     },
     {
+      "id": "SCOPE-046",
+      "title": "Reuse the original authenticated task instruction without repeated approvals",
+      "origin": "Owner chat, October 25, 2026: the existing authenticated instruction is task consent; no new interactive authentication or per-command approval.",
+      "reason": "Record and retain task context across diagnosis, corrections and verification while preserving actual execution permissions.",
+      "workstreams": [
+        "AUTH-03",
+        "MULTI-01",
+        "MULTI-03"
+      ],
+      "displaces": [],
+      "status": "SOURCE_INTEGRATED_WINDOWS_10_ACTIVATED_ORIGINAL_TASK_GOAL_OPEN",
+      "acceptance": "Real owned file effects through one authenticated runtime client and the existing web route; continuation reuses context; changed requests, revoked clients and Stop remain enforced; no new approval UI or identity grant.",
+      "report": "docs/TASK-REQUEST-CONSENT-2026-10-25.md",
+      "installed": true,
+      "evidence": "docs/evidence/2026-10-25/task-request-consent/final-verification.json",
+      "remaining": "Windows 10 integrated activation and fixed maintenance route pass; original task-level/full-stack goals and other runtime rollouts are separate.",
+      "windowsExecutionRepair": {
+        "status": "WINDOWS_10_EXECUTOR_AND_READ_ONLY_DIAGNOSTIC_INSTALLED_SYSTEM_MUTATION_OPEN",
+        "report": "docs/WINDOWS-EXECUTION-RELEASE-REVIEW-2026-10-25.md",
+        "evidence": "docs/evidence/2026-10-25/windows-execution-repairs/final-verification.json",
+        "installed": true
+      },
+      "installedDevices": [
+        "168acccf-016e-492c-8543-26b8b33c7049"
+      ]
+    },
+    {
       "id": "SCOPE-050",
       "title": "Persistent Windows PowerShell development launch",
       "origin": "Owner explicitly requested adding PowerShell to the Windows 10 executable list and persistent maintenance enrollment, October 25, 2026",
@@ -914,10 +941,27 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "WINDOWS_10_ALLOWLIST_AND_PROCESS_EXECUTION_LIVE_VERIFIED_MAINTENANCE_SETUP_PENDING",
+      "status": "WINDOWS_10_POWERSHELL_AND_PERSISTENT_MAINTENANCE_LIVE_VERIFIED",
       "acceptance": "Serial red/green adversarial cases; Windows and Mac source checks; actual selected Windows 10 process effects and persistence; administrator enrollment reported separately.",
       "report": "docs/WINDOWS-POWERSHELL-LAUNCH-2026-10-25.md",
       "evidence": "docs/evidence/2026-10-25/powershell/acceptance.json"
+    },
+    {
+      "id": "SCOPE-051",
+      "title": "Repair the owner-enrolled Windows maintenance heartbeat",
+      "origin": "Owner completed the initial Windows maintenance administrator approval on October 25, 2026.",
+      "reason": "Actual enrolled startup reproduced an invalid File.Replace backup path on the second heartbeat; ordinary requests must reuse the persistent executor.",
+      "workstreams": [
+        "AUTH-03",
+        "MULTI-03"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_WINDOWS_10_PROTECTED_WORKER_MCP_ACCEPTANCE_VERIFIED",
+      "acceptance": "Advancing protected heartbeat, real elevated process identity, standard-token readback, fixed probe and same-operation reconciliation; no task-time approval.",
+      "report": "docs/WINDOWS-MAINTENANCE-HEARTBEAT-2026-10-25.md",
+      "evidence": "docs/evidence/2026-10-25/maintenance-heartbeat/acceptance.json",
+      "installedSourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
+      "remaining": "Actual mutating OS repair, protected-upgrade lifecycle and original product gates remain open."
     }
   ]
 }

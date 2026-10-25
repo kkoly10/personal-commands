@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: self-installer selection and receipt verification reject contradictory acknowledgements
+ok 1 - self-installer selection and receipt verification reject contradictory acknowledgements
+  ---
+  duration_ms: 5.5025
+  type: 'test'
+  ...
+# Subtest: a companion installer survives agent retirement and reconciles its descendants for custom-stop
+ok 2 - a companion installer survives agent retirement and reconciles its descendants for custom-stop
+  ---
+  duration_ms: 14736.2412
+  type: 'test'
+  ...
+# {"nonce":"d116777c-69d9-421d-b5ab-5416d1c32d8f","control":"custom-stop","fixturePid":10672,"childPid":12908,"launcherPid":10048,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-AaYmQj\\\\PersonalCommands-Setup-d116777c69d9-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.a1bca73f3ee62f20a1bcbe12028d9c1277017c89dbca9c3a762eed1622438d97","operationKey":"a1bca73f3ee62f20a1bcbe12028d9c1277017c89dbca9c3a762eed1622438d97","installationVerified":false,"at":"2026-10-25T16:54:03.6355725Z","phase":"running","processId":10672,"exitCode":null,"reason":"","schemaVersion":1}}}
+# {"nonce":"d116777c-69d9-421d-b5ab-5416d1c32d8f","control":"custom-stop","fixturePid":10672,"childPid":12908,"launcherPid":10048,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-AaYmQj\\\\PersonalCommands-Setup-d116777c69d9-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.a1bca73f3ee62f20a1bcbe12028d9c1277017c89dbca9c3a762eed1622438d97","operationKey":"a1bca73f3ee62f20a1bcbe12028d9c1277017c89dbca9c3a762eed1622438d97","installationVerified":false,"at":"2026-10-25T16:54:03.6355725Z","phase":"running","processId":10672,"exitCode":null,"reason":"","schemaVersion":1}},"installerStopped":true,"descendantStopped":true,"controlBytesPreserved":true,"changedRetryPreservedReceipt":true,"duplicateLaunchPrevented":true}
+# Subtest: a companion installer survives agent retirement and reconciles its descendants for remote-privacy
+ok 3 - a companion installer survives agent retirement and reconciles its descendants for remote-privacy
+  ---
+  duration_ms: 14090.0207
+  type: 'test'
+  ...
+# {"nonce":"65123bea-61cb-4e0e-8e1b-0f2c5ed1455a","control":"remote-privacy","fixturePid":17744,"childPid":14980,"launcherPid":18576,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-9rYFXG\\\\PersonalCommands-Setup-65123bea61cb-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.c790eabd78dbc82a3d968c897e1bcc701a9f1ccdd7b597f20f46efb1bc78bd27","operationKey":"c790eabd78dbc82a3d968c897e1bcc701a9f1ccdd7b597f20f46efb1bc78bd27","installationVerified":false,"at":"2026-10-25T16:54:17.7277463Z","phase":"running","processId":17744,"exitCode":null,"reason":"","schemaVersion":1}}}
+# {"nonce":"65123bea-61cb-4e0e-8e1b-0f2c5ed1455a","control":"remote-privacy","fixturePid":17744,"childPid":14980,"launcherPid":18576,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-9rYFXG\\\\PersonalCommands-Setup-65123bea61cb-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.c790eabd78dbc82a3d968c897e1bcc701a9f1ccdd7b597f20f46efb1bc78bd27","operationKey":"c790eabd78dbc82a3d968c897e1bcc701a9f1ccdd7b597f20f46efb1bc78bd27","installationVerified":false,"at":"2026-10-25T16:54:17.7277463Z","phase":"running","processId":17744,"exitCode":null,"reason":"","schemaVersion":1}},"installerStopped":true,"descendantStopped":true,"controlBytesPreserved":true,"changedRetryPreservedReceipt":true,"duplicateLaunchPrevented":true}
+# Subtest: a companion installer survives agent retirement and reconciles its descendants for normal-exit
+ok 4 - a companion installer survives agent retirement and reconciles its descendants for normal-exit
+  ---
+  duration_ms: 14119.5839
+  type: 'test'
+  ...
+# {"nonce":"581c4511-5d1f-40c6-b9f4-52b9b9149d63","control":"normal-exit","fixturePid":16496,"childPid":3164,"launcherPid":20576,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-7b931s\\\\PersonalCommands-Setup-581c45115d1f-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.2ff93aded81fed172ace538a27350e576b7cced45f580ce837ef6f83670a915a","operationKey":"2ff93aded81fed172ace538a27350e576b7cced45f580ce837ef6f83670a915a","installationVerified":false,"at":"2026-10-25T16:54:31.9425524Z","phase":"running","processId":16496,"exitCode":null,"reason":"","schemaVersion":1}}}
+# {"nonce":"581c4511-5d1f-40c6-b9f4-52b9b9149d63","control":"normal-exit","fixturePid":16496,"childPid":3164,"launcherPid":20576,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-7b931s\\\\PersonalCommands-Setup-581c45115d1f-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.2ff93aded81fed172ace538a27350e576b7cced45f580ce837ef6f83670a915a","operationKey":"2ff93aded81fed172ace538a27350e576b7cced45f580ce837ef6f83670a915a","installationVerified":false,"at":"2026-10-25T16:54:31.9425524Z","phase":"running","processId":16496,"exitCode":null,"reason":"","schemaVersion":1}},"installerStopped":true,"descendantStopped":true,"controlBytesPreserved":true,"changedRetryPreservedReceipt":true,"duplicateLaunchPrevented":true}
+# Subtest: native launch preserves active, malformed and incorrectly typed privacy records
+ok 5 - native launch preserves active, malformed and incorrectly typed privacy records
+  ---
+  duration_ms: 2380.1594
+  type: 'test'
+  ...
+# Subtest: native installer reader survives concurrent receipt replacement without a false handoff failure
+ok 6 - native installer reader survives concurrent receipt replacement without a false handoff failure
+  ---
+  duration_ms: 5163.2224
+  type: 'test'
+  ...
+# {"reads":733,"runningObserved":true,"finalPhase":"exited","productionReader":true}
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50724.5988

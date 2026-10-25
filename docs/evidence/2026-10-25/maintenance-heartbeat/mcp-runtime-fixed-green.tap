@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: authenticated cloud maintenance cancel targets the existing run without a cross-tool idempotency conflict
+ok 1 - authenticated cloud maintenance cancel targets the existing run without a cross-tool idempotency conflict
+  ---
+  duration_ms: 201.9634
+  type: 'test'
+  ...
+# Subtest: authenticated maintenance replay observes completion rather than returning the first submitted snapshot
+ok 2 - authenticated maintenance replay observes completion rather than returning the first submitted snapshot
+  ---
+  duration_ms: 136.7824
+  type: 'test'
+  ...
+# Subtest: authenticated background authority survives a returned call and still cancels on client revocation
+ok 3 - authenticated background authority survives a returned call and still cancels on client revocation
+  ---
+  duration_ms: 142.5752
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 858.5419
