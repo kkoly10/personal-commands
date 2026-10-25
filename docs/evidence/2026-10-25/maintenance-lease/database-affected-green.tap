@@ -1,0 +1,42 @@
+▶ whole local companion path: HTTPS MCP → real PostgreSQL queue → authenticated AgentRuntime → independently read owned files
+  ✔ two independently targeted specialist connections produce only their actual owned outcomes (745.193208ms)
+  ✔ real database dispatch completes health while an owned process is still waiting, then observes its file effect once (509.278792ms)
+  ✔ caller loses the actual response; stable submission replays only the receipt and never appends twice (429.7125ms)
+  ✔ worker result ACK loss after database commit preserves the confirmed receipt and effect once (354.76125ms)
+  ✔ durable invocation identifiers conflict on changed payload instead of creating another effect (357.107959ms)
+  ✔ process loss after the local effect but before result submission remains uncertain after reconnect and cannot rerun (439.365042ms)
+  ✔ disposable Private Human blocks native calls while another authorized fixture remains usable (621.592333ms)
+  ✔ only disposable human Stop is honored through this new interface with no fallback (313.690833ms)
+✔ whole local companion path: HTTPS MCP → real PostgreSQL queue → authenticated AgentRuntime → independently read owned files (5136.57375ms)
+ℹ Owned full-path fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-companion-e2e-ZU44bp
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-TeIsNg
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-Tnsfah
+ℹ {"actualQueuedRequests":12,"files":[{"sha256":"d04dc94dc043108277b22606d40328a0e03ca06fde0179504f2579d4685ad9fe","bytes":145},{"sha256":"372df552e37489b32b7a55c51af103c38bc241ad2927c33cd1355ada12321ca8","bytes":82}],"provider":"owned local PostgreSQL transport bridge; no hosted service touched","nativeGui":"not exercised"}
+▶ actual PostgreSQL cleanup cannot couple unrelated device requests through locked expired rows
+  ✔ locked expired queued cannot block another device or discovery (72.558667ms)
+  ✔ locked expired dispatched cannot block another device or discovery (71.364042ms)
+  ✔ locked expired completed cannot block another device or discovery (71.839958ms)
+  ✔ locked expired invitation cannot block a current device (63.606125ms)
+  ✔ a held device lock cannot block discovery or a peer heartbeat (39.051041ms)
+  ✔ global cleanup is bounded and device expiry preserves no-replay outcomes (102.548709ms)
+  ✔ migration and rollback are exact, idempotent, preserve grants and reject drift (239.98425ms)
+✔ actual PostgreSQL cleanup cannot couple unrelated device requests through locked expired rows (1721.193167ms)
+ℹ Owned PostgreSQL fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-cleanup-FliDgj
+▶ actual disposable PostgreSQL preserves polling behavior without empty presence writes
+  ✔ same-session internal checks produce zero actual row updates (165.200792ms)
+  ✔ real and legacy device polls still update presence (139.588375ms)
+  ✔ first session binding remains possible without inventing fresh presence (53.133958ms)
+  ✔ an unchanged presence check still dispatches queued work once (77.773084ms)
+  ✔ wrong credentials and superseded sessions leave owned rows untouched (78.735125ms)
+  ✔ concurrent internal checks cannot dispatch the same queued request twice (56.145542ms)
+  ✔ exact forward migration, idempotent replay and rollback preserve the dispatcher (266.921709ms)
+✔ actual disposable PostgreSQL preserves polling behavior without empty presence writes (1866.576625ms)
+ℹ Owned PostgreSQL fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-poll-VssI31
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5341.288792

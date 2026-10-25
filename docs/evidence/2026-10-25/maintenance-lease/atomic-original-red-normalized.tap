@@ -1,0 +1,29 @@
+✖ host termination immediately after CreateProcess leaves no suspended child outside its job (1694.9981ms)
+ℹ Owned native launch-boundary fixture: C:\Users\Komlan\AppData\Local\Temp\pc-create-job-t5TQ5Z
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1796.2665
+
+✖ failing tests:
+
+test at tests\windows-process-creation-job.test.mjs:10:1
+✖ host termination immediately after CreateProcess leaves no suspended child outside its job (1694.9981ms)
+  AssertionError [ERR_ASSERTION]: {"childRetired":false,"childPid":3824,"startTicks":639285571256283500,"hostExited":true,"payloadCreated":false}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/maintenance-lease-tested-408f0d8/agent/tests/windows-process-creation-job.test.mjs:34:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

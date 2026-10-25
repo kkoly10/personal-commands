@@ -1,0 +1,139 @@
+-- Bound cleanup and isolate device request expiry; preserve existing function ownership and grants.
+-- Change only the independently frozen dispatcher; reject concurrent drift.
+do $migration$
+declare
+  definition text := pg_get_functiondef('public.pc_connection_dispatch(text,text,jsonb)'::regprocedure);
+  observed text;
+begin
+  observed:=encode(sha256(convert_to(definition,'UTF8')),'hex');
+  if observed='ca2c56bbc08baafa34de204c00062830e402a58c1e403789fc22055d827686bd' then return;end if;
+  if observed<>'821e0add45fe9d4ad883d4ad84607aa9af7990855e2d714963a875c7dff2a52b' then raise exception 'PC_CONNECTION_SOURCE_CHANGED';end if;
+  execute $dispatcher$CREATE OR REPLACE FUNCTION public.pc_connection_dispatch(p_transport text, p_action text, p_body jsonb DEFAULT '{}'::jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'pg_catalog', 'pc_connection'
+AS $function$
+declare d pc_connection.devices; inv pc_connection.invitations; j pc_connection.requests;
+  out_value jsonb; did uuid; clock_now timestamptz:=clock_timestamp();
+begin
+  if not exists(select 1 from pc_connection.config where transport_hash=encode(sha256(convert_to(p_transport,'UTF8')),'hex')) then
+    raise exception 'CONNECTION_TRANSPORT_REQUIRED';
+  end if;
+  -- Garbage collection must not wait on an unrelated invitation owner.
+  with expired as (
+    select token_hash from pc_connection.invitations where expires_at<clock_now
+      order by expires_at,token_hash for update skip locked limit 128
+  ) delete from pc_connection.invitations i using expired e where i.token_hash=e.token_hash;
+
+  if p_action='invite' then
+    insert into pc_connection.invitations values(p_body->>'tokenHash',p_body->>'label',p_body->>'platform',to_timestamp((p_body->>'expiresAt')::double precision/1000));
+    return jsonb_build_object('created',true);
+  elsif p_action='enroll' then
+    delete from pc_connection.invitations where token_hash=p_body->>'invitationHash'
+      and expires_at>clock_now and platform=p_body->>'platform' returning * into inv;
+    if not found then raise exception 'PAIRING_INVALID_OR_EXPIRED';end if;
+    insert into pc_connection.devices(id,label,platform,hostname,capabilities,token_hash)
+      values((p_body->>'deviceId')::uuid,inv.label,inv.platform,p_body->>'hostname',p_body->'capabilities',p_body->>'tokenHash');
+    update pc_connection.devices set tool_catalog=coalesce(p_body->'tools','[]') where id=(p_body->>'deviceId')::uuid;
+    return jsonb_build_object('deviceId',p_body->>'deviceId');
+  elsif p_action='list' then
+    -- Discovery owns no device lock. Skip locked rows and bound each global
+    -- batch; never hold another device's request while waiting for its lock.
+    with expired as (
+      select id from pc_connection.requests
+        where (state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now)
+        order by deadline,id for update skip locked limit 128
+    ) update pc_connection.requests r set
+      result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when r.state='queued' then 'not_started' else 'unknown' end,'retrySafe',r.state='queued')),
+      state=case when r.state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb
+      from expired e where r.id=e.id;
+    with expired as (
+      select id from pc_connection.requests where deadline<clock_now-interval '1 day'
+        order by deadline,id for update skip locked limit 128
+    ) delete from pc_connection.requests r using expired e where r.id=e.id;
+    select coalesce(jsonb_agg(jsonb_build_object('id',id,'label',label,'platform',platform,'hostname',hostname,
+      'capabilities',capabilities,'createdAt',created_at,'lastSeen',last_seen,
+      'status',case when revoked then 'revoked' when last_seen>clock_now-interval '45 seconds' then 'online' else 'offline' end)
+      order by created_at),'[]'::jsonb) into out_value from pc_connection.devices;
+    return out_value;
+  end if;
+
+  did:=(p_body->>'deviceId')::uuid;
+  -- Serialize changes to one device, while other devices continue independently.
+  select * into d from pc_connection.devices where id=did for update;
+  if not found or d.revoked then raise exception 'DEVICE_UNKNOWN_OR_REVOKED';end if;
+  if p_action in ('poll','complete','announce','heartbeat') and d.token_hash<>p_body->>'tokenHash' then raise exception 'DEVICE_AUTHENTICATION_REQUIRED';end if;
+
+  -- Device lock first, then only this device's requests. Expiry retains the
+  -- original no-replay distinction; one blocked device cannot stall all peers.
+  update pc_connection.requests set
+    result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when state='queued' then 'not_started' else 'unknown' end,'retrySafe',state='queued')),
+    state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb
+    where device_id=did and ((state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now));
+  delete from pc_connection.requests where device_id=did and deadline<clock_now-interval '1 day';
+
+  if p_action='revoke' then
+    update pc_connection.devices set revoked=true,last_seen=null where id=did;
+    update pc_connection.requests set result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REVOKED','outcome',case when state='dispatched' then 'unknown' else 'not_started' end)),state=case when state='dispatched' then 'unknown' else 'not_started' end,args='{}' where device_id=did and state in ('queued','dispatched');
+    return jsonb_build_object('id',did,'revoked',true);
+  elsif p_action='announce' then
+    if p_body ? 'session' then
+      if d.session is not null and d.session<>p_body->>'session' then
+        update pc_connection.requests set result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_RECONNECTED','outcome',case when state='dispatched' then 'unknown' else 'not_started' end)),state=case when state='dispatched' then 'unknown' else 'not_started' end,args='{}' where device_id=did and state in ('queued','dispatched');
+      end if;
+      update pc_connection.devices set session=p_body->>'session',last_seen=clock_now where id=did;
+    end if;
+    update pc_connection.devices set capabilities=p_body->'capabilities',hostname=p_body->>'hostname',tool_catalog=coalesce(p_body->'tools',tool_catalog) where id=did;
+    return jsonb_build_object('accepted',true);
+  elsif p_action='describe' then
+    return d.tool_catalog;
+  elsif p_action='heartbeat' then
+    if d.session is distinct from p_body->>'session' then raise exception 'DEVICE_SESSION_SUPERSEDED';end if;
+    update pc_connection.devices set last_seen=clock_now where id=did;
+    return jsonb_build_object('accepted',true);
+  elsif p_action='poll' then
+    if d.session is not null and d.session<>p_body->>'session' then
+      raise exception 'DEVICE_SESSION_SUPERSEDED';
+    end if;
+    -- Only an incoming device poll proves presence. Repeated database checks
+    -- inside the same HTTP request must not extend a disconnected device's life.
+    -- PostgreSQL still writes a new row version when assigned values match.
+    -- An internal queue check retains the row lock but needs no presence write.
+    update pc_connection.devices set session=p_body->>'session',last_seen=case when coalesce((p_body->>'presence')::boolean,true) then clock_now else last_seen end
+      where id=did and (coalesce((p_body->>'presence')::boolean,true) or session is distinct from p_body->>'session');
+    select * into j from pc_connection.requests where device_id=did and state='queued' and deadline>clock_now order by created_at for update skip locked limit 1;
+    if not found then return null;end if;
+    update pc_connection.requests set state='dispatched',session=p_body->>'session' where id=j.id;
+    return jsonb_build_object('id',j.id,'tool',j.tool,'args',j.args,'principal',j.principal,'deadline',extract(epoch from j.deadline)*1000);
+  elsif p_action='submit' then
+    select * into j from pc_connection.requests where id=(p_body->>'id')::uuid;
+    if found then
+      if j.device_id<>did or j.principal<>p_body->>'principal' or j.fingerprint is distinct from p_body->>'fingerprint' then raise exception 'DEVICE_REQUEST_ID_CONFLICT';end if;
+      return jsonb_build_object('accepted',true,'existing',true);
+    end if;
+    if d.last_seen is null or d.last_seen<clock_now-interval '45 seconds' then raise exception 'DEVICE_OFFLINE';end if;
+    if not d.capabilities ? (p_body->>'tool') then raise exception 'DEVICE_CAPABILITY_UNAVAILABLE';end if;
+    if (select count(*) from pc_connection.requests where device_id=did and state in ('queued','dispatched'))>=8 then raise exception 'DEVICE_BUSY';end if;
+    insert into pc_connection.requests(id,device_id,principal,tool,args,state,deadline,fingerprint,dispatch_deadline)
+      values((p_body->>'id')::uuid,did,p_body->>'principal',p_body->>'tool',p_body->'args','queued',to_timestamp((p_body->>'deadline')::double precision/1000),p_body->>'fingerprint',to_timestamp(coalesce((p_body->>'dispatchDeadline')::double precision,(p_body->>'deadline')::double precision)/1000));
+    return jsonb_build_object('accepted',true);
+  elsif p_action='complete' then
+    update pc_connection.requests set state='completed',result=p_body->'result',args='{}'
+      where id=(p_body->>'id')::uuid and device_id=did and state='dispatched' and session=p_body->>'session' and deadline>=clock_now;
+    if not found then raise exception 'DEVICE_RESULT_STALE';end if;
+    return jsonb_build_object('accepted',true);
+  elsif p_action='result' then
+    select * into j from pc_connection.requests where id=(p_body->>'id')::uuid and device_id=did;
+    if not found then raise exception 'DEVICE_REQUEST_UNKNOWN';end if;
+    if p_body ? 'principal' and j.principal<>p_body->>'principal' then raise exception 'DEVICE_REQUEST_OWNER_MISMATCH';end if;
+    return jsonb_build_object('requestId',j.id,'state',j.state,'result',j.result,'deadline',extract(epoch from j.deadline)*1000);
+  elsif p_action='ack' then
+    update pc_connection.requests set result=null,args='{}' where id=(p_body->>'id')::uuid and device_id=did and state not in ('queued','dispatched');
+    return jsonb_build_object('accepted',true);
+  end if;
+  raise exception 'CONNECTION_ACTION_UNKNOWN';
+end $function$
+$dispatcher$;
+end
+$migration$;

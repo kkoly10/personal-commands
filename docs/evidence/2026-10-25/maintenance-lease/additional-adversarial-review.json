@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "protocol": "serial design and implementation adversarial review",
+  "base": "408f0d852882bb36fddfc193bc9a3fd100768c8c",
+  "findings": [
+    {
+      "id": "LEASE-01",
+      "proven": "A real transient Windows handle without delete sharing defeats the original one-shot lease replacement.",
+      "historicalCauseProven": false,
+      "correction": "Bounded same-snapshot retry; authority and original expiry rechecked; permanent denial still cancels."
+    },
+    {
+      "id": "LEASE-02",
+      "proven": "Preparation failure before durable dispatch otherwise remains submitted forever.",
+      "correction": "Record not_dispatched only before any dispatch attempt. Preserve uncertainty after writing begins."
+    },
+    {
+      "id": "NATIVE-01",
+      "proven": "A controlled barrier immediately after actual CreateProcess allows a suspended child to survive host termination before separate job assignment.",
+      "historicalG3CauseProven": false,
+      "correction": "Windows JOB_LIST attribute assigns the child at creation. No non-atomic fallback.",
+      "adversarialControls": [
+        "Retained process handle prevents PID substitution in cleanup.",
+        "Child remains suspended and payload marker must remain absent.",
+        "Actual parent-lifetime and descendant cancellation tests.",
+        "30 rapid cancellations spare an unrelated process."
+      ],
+      "evidence": "atomic-original-red-normalized.tap"
+    },
+    {
+      "id": "DB-01",
+      "proven": "Real PostgreSQL locks on expired queued, dispatched and completed requests or expired invitations time out another device's heartbeat and discovery.",
+      "liveEvidence": "SQLSTATE 57014 on original dispatcher lines 10 and 14; exact historical lock holder remains unknown.",
+      "rejectedProposal": "Only adding SKIP LOCKED globally before acquiring a device lock retains a possible cross-device lock-order cycle.",
+      "correction": "Acquire device before only its requests. Global discovery cleanup owns no device lock, uses bounded SKIP LOCKED batches. Invitation cleanup also skips locked rows.",
+      "controls": [
+        "Expired queued means not_started; dispatched means unknown, never queued again.",
+        "Global cleanup bound is 128; per-device expiry still handles all its pending work.",
+        "Wrong credential and stale-session controls remain passing.",
+        "Exact SHA-256 guarded migration, idempotency, rollback, grant/owner/search_path preservation and concurrent-drift refusal."
+      ]
+    }
+  ],
+  "verification": {
+    "mac": {
+      "tests": 1092,
+      "pass": 936,
+      "skipped": 156,
+      "fail": 0
+    },
+    "cloud": {
+      "tests": 307,
+      "pass": 295,
+      "skipped": 12,
+      "fail": 0
+    },
+    "nativeAffected": {
+      "tests": 98,
+      "pass": 94,
+      "skipped": 4,
+      "fail": 0
+    },
+    "fullFrozenWindows": "pending"
+  },
+  "preservation": {
+    "originalReviewAndWorktrees": "unchanged",
+    "originalCancelledSfc": "unchanged",
+    "ownerScope": "Owner clicked the presented local confirmation; saved receipt 20261025T203252; native filesystem.info of exact D: backup subsequently succeeded.",
+    "ownerControls": "Full and Stop/privacy selections unchanged"
+  },
+  "remaining": [
+    "Fresh frozen full suites, immutable rebuilt package, installed SFC and publication acceptance.",
+    "Backup completion and independent verification.",
+    "Original DB host pressure/lock holder unknown; no permanent infrastructure availability guarantee.",
+    "Windows 11 fresh native launch denied by actual Code Integrity; no protection changes."
+  ]
+}

@@ -38,14 +38,11 @@ begin
   if not exists(select 1 from pc_connection.config where transport_hash=encode(sha256(convert_to(p_transport,'UTF8')),'hex')) then
     raise exception 'CONNECTION_TRANSPORT_REQUIRED';
   end if;
-  -- Bound operational content retention. A dispatched effect is never turned
-  -- back into queued work, even after a deployment or a device reconnect.
-  update pc_connection.requests set
-    result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when state='queued' then 'not_started' else 'unknown' end,'retrySafe',state='queued')),
-    state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb
-    where (state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now);
-  delete from pc_connection.requests where deadline<clock_now-interval '1 day';
-  delete from pc_connection.invitations where expires_at<clock_now;
+  -- Garbage collection must not wait on an unrelated invitation owner.
+  with expired as (
+    select token_hash from pc_connection.invitations where expires_at<clock_now
+      order by expires_at,token_hash for update skip locked limit 128
+  ) delete from pc_connection.invitations i using expired e where i.token_hash=e.token_hash;
 
   if p_action='invite' then
     insert into pc_connection.invitations values(p_body->>'tokenHash',p_body->>'label',p_body->>'platform',to_timestamp((p_body->>'expiresAt')::double precision/1000));
@@ -59,6 +56,20 @@ begin
     update pc_connection.devices set tool_catalog=coalesce(p_body->'tools','[]') where id=(p_body->>'deviceId')::uuid;
     return jsonb_build_object('deviceId',p_body->>'deviceId');
   elsif p_action='list' then
+    -- Discovery owns no device lock. Skip locked rows and bound each global
+    -- batch; never hold another device's request while waiting for its lock.
+    with expired as (
+      select id from pc_connection.requests
+        where (state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now)
+        order by deadline,id for update skip locked limit 128
+    ) update pc_connection.requests r set
+      result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when r.state='queued' then 'not_started' else 'unknown' end,'retrySafe',r.state='queued')),
+      state=case when r.state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb
+      from expired e where r.id=e.id;
+    with expired as (
+      select id from pc_connection.requests where deadline<clock_now-interval '1 day'
+        order by deadline,id for update skip locked limit 128
+    ) delete from pc_connection.requests r using expired e where r.id=e.id;
     select coalesce(jsonb_agg(jsonb_build_object('id',id,'label',label,'platform',platform,'hostname',hostname,
       'capabilities',capabilities,'createdAt',created_at,'lastSeen',last_seen,
       'status',case when revoked then 'revoked' when last_seen>clock_now-interval '45 seconds' then 'online' else 'offline' end)
@@ -71,6 +82,14 @@ begin
   select * into d from pc_connection.devices where id=did for update;
   if not found or d.revoked then raise exception 'DEVICE_UNKNOWN_OR_REVOKED';end if;
   if p_action in ('poll','complete','announce','heartbeat') and d.token_hash<>p_body->>'tokenHash' then raise exception 'DEVICE_AUTHENTICATION_REQUIRED';end if;
+
+  -- Device lock first, then only this device's requests. Expiry retains the
+  -- original no-replay distinction; one blocked device cannot stall all peers.
+  update pc_connection.requests set
+    result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when state='queued' then 'not_started' else 'unknown' end,'retrySafe',state='queued')),
+    state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb
+    where device_id=did and ((state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now));
+  delete from pc_connection.requests where device_id=did and deadline<clock_now-interval '1 day';
 
   if p_action='revoke' then
     update pc_connection.devices set revoked=true,last_seen=null where id=did;

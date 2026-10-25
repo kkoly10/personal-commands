@@ -12,7 +12,7 @@ function capture(executable,args){return new Promise((resolve,reject)=>{const p=
 const alive=pid=>{try{process.kill(pid,0);return true;}catch{return false;}};
 const idle=()=>spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:'ignore',windowsHide:true});
 async function until(predicate,label){for(let i=0;i<100;i++){if(await predicate())return;await delay(50);}assert.fail(label);}
-test('the compiled process host advertises parent lifetime enforcement',native,async()=>{const result=JSON.parse(await capture(windowsProcessHostPath,['--capabilities']));assert.equal(result.version,2);assert.equal(result.ownerLifetimeBinding,true);});
+test('the compiled process host advertises parent lifetime enforcement',native,async()=>{const result=JSON.parse(await capture(windowsProcessHostPath,['--capabilities']));assert.equal(result.version,2);assert.equal(result.ownerLifetimeBinding,true);assert.equal(result.atomicJobAssignment,true);});
 test('a dead parent retires only its actual process job including descendants',native,async t=>{
  const config=await tempConfig(),owner=idle(),unrelated=idle();let host,childPid,descendantPid;
  t.after(async()=>{owner.kill();host?.kill();unrelated.kill();await delay(150);await fs.rm(config.__root,{recursive:true,force:true});});
