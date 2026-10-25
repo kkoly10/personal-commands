@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: browser labels cannot replace the unique editable control
+ok 1 - browser labels cannot replace the unique editable control
+  ---
+  duration_ms: 1.655833
+  type: 'test'
+  ...
+# Subtest: Windows wrapper PID can differ from the application while independent readiness still binds its device
+ok 2 - Windows wrapper PID can differ from the application while independent readiness still binds its device
+  ---
+  duration_ms: 0.577708
+  type: 'test'
+  ...
+# Subtest: an API belonging to another computer cannot pass the readiness observer
+ok 3 - an API belonging to another computer cannot pass the readiness observer
+  ---
+  duration_ms: 0.740417
+  type: 'test'
+  ...
+# Subtest: missing process readiness cannot be replaced by a healthy unrelated URL
+ok 4 - missing process readiness cannot be replaced by a healthy unrelated URL
+  ---
+  duration_ms: 0.965208
+  type: 'test'
+  ...
+# Subtest: cleanup observes an already-exited session without repeating its effect
+ok 5 - cleanup observes an already-exited session without repeating its effect
+  ---
+  duration_ms: 0.439667
+  type: 'test'
+  ...
+# Subtest: final cleanup releases the owned browser before waiting for its API process to exit
+ok 6 - final cleanup releases the owned browser before waiting for its API process to exit
+  ---
+  duration_ms: 0.069209
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68.892875

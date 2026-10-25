@@ -1,0 +1,745 @@
+{
+  "version": 1,
+  "runId": "pcq-20261025-2050-mac",
+  "target": "mac",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "expectedSha": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+  "root": "/Users/komlankouhikocrecyolympe/Documents/PC-Qualified-pcq-20261025-2050-mac",
+  "startedAt": "2026-10-25T20:50:09.859Z",
+  "status": "passed",
+  "calls": [
+    {
+      "tool": "system.info",
+      "label": "system.info",
+      "requestId": "2439567e-c8fa-4fe8-ad18-ba5c6b799c74",
+      "startedAt": "2026-10-25T20:50:09.965Z",
+      "completedAt": "2026-10-25T20:50:10.756Z",
+      "result": {}
+    },
+    {
+      "tool": "system.health",
+      "label": "system.health",
+      "requestId": "7a2060e1-a85a-4f89-a00b-4665542665b5",
+      "startedAt": "2026-10-25T20:50:10.758Z",
+      "completedAt": "2026-10-25T20:50:12.037Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.mkdir",
+      "label": "filesystem.mkdir",
+      "requestId": "87bd923c-6433-476f-9d5d-a8b165511ed2",
+      "startedAt": "2026-10-25T20:50:12.228Z",
+      "completedAt": "2026-10-25T20:50:12.881Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-.gitignore",
+      "requestId": "8437e607-7c55-414f-b298-0a8698b59613",
+      "startedAt": "2026-10-25T20:50:12.882Z",
+      "completedAt": "2026-10-25T20:50:14.018Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-target.json",
+      "requestId": "3208a457-c3a9-408a-b95f-ef0d96cfc922",
+      "startedAt": "2026-10-25T20:50:14.020Z",
+      "completedAt": "2026-10-25T20:50:14.880Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-pricing.mjs",
+      "requestId": "03f4f565-a9f0-4aa8-b4d7-14d1888f57f3",
+      "startedAt": "2026-10-25T20:50:14.882Z",
+      "completedAt": "2026-10-25T20:50:15.699Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-pricing.test.mjs",
+      "requestId": "82ab1e18-8b2b-49e0-817e-b4da935d8e6b",
+      "startedAt": "2026-10-25T20:50:15.700Z",
+      "completedAt": "2026-10-25T20:50:16.798Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-release.json",
+      "requestId": "446675eb-785e-4d86-bc04-0ea4c089711b",
+      "startedAt": "2026-10-25T20:50:16.799Z",
+      "completedAt": "2026-10-25T20:50:17.635Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-migrate.mjs",
+      "requestId": "5142f959-ba95-4f3e-9e78-4c65706542bd",
+      "startedAt": "2026-10-25T20:50:17.636Z",
+      "completedAt": "2026-10-25T20:50:18.514Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-inspect.mjs",
+      "requestId": "1ced9a4e-617e-48de-9c80-4a6ac8dd3607",
+      "startedAt": "2026-10-25T20:50:18.515Z",
+      "completedAt": "2026-10-25T20:50:19.610Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "seed-server.mjs",
+      "requestId": "6a8e0060-f09d-4e74-8cf5-74a8cb9906e5",
+      "startedAt": "2026-10-25T20:50:19.612Z",
+      "completedAt": "2026-10-25T20:50:20.463Z",
+      "result": {}
+    },
+    {
+      "tool": "process.exec",
+      "label": "red-test",
+      "requestId": "8bd08291-8fb6-4c64-8428-1be7e72d4ce9",
+      "startedAt": "2026-10-25T20:50:20.465Z",
+      "completedAt": "2026-10-25T20:50:21.602Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 1,
+        "sessionId": "d8b0046e-ea15-41e4-9bbb-1d93f613cd5b"
+      }
+    },
+    {
+      "tool": "task.run",
+      "label": "repair-and-test",
+      "requestId": "fe20ea29-dbc2-4ce4-8968-dd01956450a9",
+      "startedAt": "2026-10-25T20:50:21.603Z",
+      "completedAt": "2026-10-25T20:50:22.853Z",
+      "result": {
+        "status": "completed",
+        "declaredOutcomeVerified": true
+      }
+    },
+    {
+      "tool": "task.run",
+      "label": "migration-first",
+      "requestId": "2a37c07a-3587-485d-b71b-78d4fb34d0c6",
+      "startedAt": "2026-10-25T20:50:22.854Z",
+      "completedAt": "2026-10-25T20:50:23.769Z",
+      "result": {
+        "status": "completed",
+        "declaredOutcomeVerified": false
+      }
+    },
+    {
+      "tool": "task.run",
+      "label": "migration-wrapper-retry",
+      "requestId": "a6e9eaaf-95dd-4153-9fcb-0ef3bdb148f6",
+      "startedAt": "2026-10-25T20:50:23.771Z",
+      "completedAt": "2026-10-25T20:50:24.640Z",
+      "result": {
+        "status": "completed",
+        "declaredOutcomeVerified": false
+      }
+    },
+    {
+      "tool": "process.exec",
+      "label": "db-after-migration",
+      "requestId": "07e25695-80c0-4064-bd2a-32ea38daaeac",
+      "startedAt": "2026-10-25T20:50:24.642Z",
+      "completedAt": "2026-10-25T20:50:25.485Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "c8296783-7ec1-4dd9-82f8-6053c50bfdd1"
+      }
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-db-observed.json",
+      "requestId": "a65cfa9d-d428-4ac4-984f-027def686ab7",
+      "startedAt": "2026-10-25T20:50:25.487Z",
+      "completedAt": "2026-10-25T20:50:26.226Z",
+      "result": {}
+    },
+    {
+      "tool": "process.exec",
+      "label": "git-init",
+      "requestId": "d8487ce2-9093-4505-9e29-7d22f342849a",
+      "startedAt": "2026-10-25T20:50:26.228Z",
+      "completedAt": "2026-10-25T20:50:27.365Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "1fc60276-2fdb-475d-b1eb-d91403a4a016"
+      }
+    },
+    {
+      "tool": "git.add",
+      "label": "git.add",
+      "requestId": "48ec3950-9b82-43b2-9286-72b8f5c754f1",
+      "startedAt": "2026-10-25T20:50:27.366Z",
+      "completedAt": "2026-10-25T20:50:28.323Z",
+      "result": {
+        "exitCode": 0,
+        "sessionId": "21785e78-604c-486a-bd30-587835b15e48"
+      }
+    },
+    {
+      "tool": "git.commit",
+      "label": "git.commit",
+      "requestId": "2ade9342-bd2f-4513-a355-c4af3cf30ffb",
+      "startedAt": "2026-10-25T20:50:28.325Z",
+      "completedAt": "2026-10-25T20:50:29.470Z",
+      "result": {
+        "exitCode": 0,
+        "sessionId": "679aa416-39ef-4cd9-816c-e360540fa3f7"
+      }
+    },
+    {
+      "tool": "process.start",
+      "label": "server-v1",
+      "requestId": "02f03d1d-0adc-4851-bbe8-12d25c3ac46c",
+      "startedAt": "2026-10-25T20:50:29.472Z",
+      "completedAt": "2026-10-25T20:50:30.117Z",
+      "result": {
+        "status": "running",
+        "exitCode": null,
+        "sessionId": "d12ccddd-7e64-411c-91f8-8aac255dd6f0"
+      }
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-server-info.json",
+      "requestId": "57507b1c-bf8f-435e-9dd0-2ad5442630a5",
+      "startedAt": "2026-10-25T20:50:30.269Z",
+      "completedAt": "2026-10-25T20:50:30.952Z",
+      "result": {}
+    },
+    {
+      "tool": "process.read",
+      "label": "server-v1-readiness",
+      "requestId": "bde60ac4-7f9b-4af6-97dc-6eb1193ee31f",
+      "startedAt": "2026-10-25T20:50:30.953Z",
+      "completedAt": "2026-10-25T20:50:32.031Z",
+      "result": {
+        "status": "running",
+        "exitCode": null,
+        "sessionId": "d12ccddd-7e64-411c-91f8-8aac255dd6f0"
+      }
+    },
+    {
+      "tool": "dev.http_probe",
+      "label": "server-v1-identity",
+      "requestId": "42f841b3-347a-4e61-91c9-c380c2457993",
+      "startedAt": "2026-10-25T20:50:32.033Z",
+      "completedAt": "2026-10-25T20:50:32.964Z",
+      "result": {
+        "status": 200
+      }
+    },
+    {
+      "tool": "dev.http_probe",
+      "label": "dev.http_probe",
+      "requestId": "9878f19c-d25d-4975-bf9a-2786eb67b460",
+      "startedAt": "2026-10-25T20:50:32.967Z",
+      "completedAt": "2026-10-25T20:50:33.881Z",
+      "result": {
+        "status": 200
+      }
+    },
+    {
+      "tool": "browser.session.open",
+      "label": "open-browser",
+      "requestId": "7a64183f-28c3-45c1-91c9-8cf88569a1ef",
+      "startedAt": "2026-10-25T20:50:33.884Z",
+      "completedAt": "2026-10-25T20:50:36.306Z",
+      "result": {
+        "status": "ready",
+        "sessionId": "f1f7b8db-eafa-4ff2-bbef-1c1d29f6a8ed"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "browser-observe",
+      "requestId": "2618aca6-b50e-4040-928d-736043f66bad",
+      "startedAt": "2026-10-25T20:50:36.307Z",
+      "completedAt": "2026-10-25T20:50:37.286Z",
+      "result": {
+        "status": "ready",
+        "sessionId": "f1f7b8db-eafa-4ff2-bbef-1c1d29f6a8ed"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "type-note",
+      "requestId": "c5c5d8c3-fc7d-44c5-bc73-c70a7b38a876",
+      "startedAt": "2026-10-25T20:50:37.289Z",
+      "completedAt": "2026-10-25T20:50:38.166Z",
+      "result": {
+        "sessionId": "f1f7b8db-eafa-4ff2-bbef-1c1d29f6a8ed"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "browser-observe",
+      "requestId": "8a9f59fa-d3dc-4e30-be42-367166266d78",
+      "startedAt": "2026-10-25T20:50:38.167Z",
+      "completedAt": "2026-10-25T20:50:39.046Z",
+      "result": {
+        "status": "ready",
+        "sessionId": "f1f7b8db-eafa-4ff2-bbef-1c1d29f6a8ed"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "save-invoice",
+      "requestId": "4c262588-f3d9-488b-a23f-5478cb00a7ce",
+      "startedAt": "2026-10-25T20:50:39.049Z",
+      "completedAt": "2026-10-25T20:50:40.195Z",
+      "result": {
+        "sessionId": "f1f7b8db-eafa-4ff2-bbef-1c1d29f6a8ed"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "repeat-same-save",
+      "requestId": "eb15b3c7-ca0f-44bc-ab93-4afd70bbb107",
+      "startedAt": "2026-10-25T20:50:40.196Z",
+      "completedAt": "2026-10-25T20:50:40.845Z",
+      "result": {
+        "sessionId": "f1f7b8db-eafa-4ff2-bbef-1c1d29f6a8ed"
+      }
+    },
+    {
+      "tool": "process.exec",
+      "label": "db-after-browser",
+      "requestId": "254913a4-399c-4eae-99a8-1975854a3f59",
+      "startedAt": "2026-10-25T20:50:40.850Z",
+      "completedAt": "2026-10-25T20:50:41.704Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "b4fe3cd7-1899-4b48-bfb6-cfd76dc86040"
+      }
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-db-observed.json",
+      "requestId": "f687489f-d501-40c9-9bb2-2d79777f0259",
+      "startedAt": "2026-10-25T20:50:41.706Z",
+      "completedAt": "2026-10-25T20:50:42.618Z",
+      "result": {}
+    },
+    {
+      "tool": "filesystem.write",
+      "label": "filesystem.write",
+      "requestId": "01f7373f-fb54-40c1-b176-80670d2a3271",
+      "startedAt": "2026-10-25T20:50:42.620Z",
+      "completedAt": "2026-10-25T20:50:43.581Z",
+      "result": {}
+    },
+    {
+      "tool": "task.run",
+      "label": "append-first",
+      "requestId": "3f831b16-7c64-4129-8023-cded96926b0a",
+      "startedAt": "2026-10-25T20:50:43.583Z",
+      "completedAt": "2026-10-25T20:50:44.540Z",
+      "result": {
+        "status": "completed",
+        "declaredOutcomeVerified": false
+      }
+    },
+    {
+      "tool": "task.run",
+      "label": "append-second",
+      "requestId": "1a52c1ca-1147-4bff-ba3c-2552b36136cc",
+      "startedAt": "2026-10-25T20:50:44.542Z",
+      "completedAt": "2026-10-25T20:50:45.480Z",
+      "result": {
+        "status": "completed",
+        "declaredOutcomeVerified": false
+      }
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-once.txt",
+      "requestId": "b33544b4-906b-4763-ae46-d0a6964ca10c",
+      "startedAt": "2026-10-25T20:50:45.482Z",
+      "completedAt": "2026-10-25T20:50:46.349Z",
+      "result": {}
+    },
+    {
+      "tool": "task.run",
+      "label": "failure-first",
+      "requestId": "a97cbdae-0737-4d17-bb12-73568edeb851",
+      "startedAt": "2026-10-25T20:50:46.353Z",
+      "errorCode": "TASK_STEP_FAILED"
+    },
+    {
+      "tool": "task.status",
+      "label": "task.status",
+      "requestId": "466fdb01-8f49-4ed8-a1d4-27e6867390ac",
+      "startedAt": "2026-10-25T20:50:47.577Z",
+      "completedAt": "2026-10-25T20:50:48.235Z",
+      "result": {
+        "status": "uncertain"
+      }
+    },
+    {
+      "tool": "task.run",
+      "label": "read-known-failure",
+      "requestId": "c6a61d63-4f4f-4c58-99ea-fe918805724f",
+      "startedAt": "2026-10-25T20:50:48.235Z",
+      "completedAt": "2026-10-25T20:50:49.180Z",
+      "result": {
+        "status": "completed",
+        "declaredOutcomeVerified": false
+      }
+    },
+    {
+      "tool": "task.run",
+      "label": "failure-replay",
+      "requestId": "f40557cb-87f0-44da-ac1c-b9e21f3b0c3a",
+      "startedAt": "2026-10-25T20:50:49.181Z",
+      "errorCode": "TASK_STEP_FAILED"
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-partial-effect.txt",
+      "requestId": "95af7fed-abe3-4459-b130-007cb49eab65",
+      "startedAt": "2026-10-25T20:50:50.144Z",
+      "completedAt": "2026-10-25T20:50:51.312Z",
+      "result": {}
+    },
+    {
+      "tool": "process.exec",
+      "label": "no-false-next-step",
+      "requestId": "36fd7f11-1083-4e7e-9278-29aea2732381",
+      "startedAt": "2026-10-25T20:50:51.314Z",
+      "completedAt": "2026-10-25T20:50:52.485Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "a948d336-a236-4732-b02d-9a07e4e95539"
+      }
+    },
+    {
+      "tool": "process.read",
+      "label": "stop-v1-before",
+      "requestId": "4766e251-9f71-498b-ada9-6f2bffde64d8",
+      "startedAt": "2026-10-25T20:50:52.486Z",
+      "completedAt": "2026-10-25T20:50:53.164Z",
+      "result": {
+        "status": "running",
+        "exitCode": null,
+        "sessionId": "d12ccddd-7e64-411c-91f8-8aac255dd6f0"
+      }
+    },
+    {
+      "tool": "process.exec",
+      "label": "stop-v1",
+      "requestId": "54bcf1dc-98f0-48df-b053-da17abe04867",
+      "startedAt": "2026-10-25T20:50:53.166Z",
+      "completedAt": "2026-10-25T20:50:54.299Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "9f5f7575-901d-443e-a232-3759bec975e8"
+      }
+    },
+    {
+      "tool": "process.read",
+      "label": "stop-v1-read",
+      "requestId": "703052c6-43cd-47e6-a046-aa7ab3c11bc0",
+      "startedAt": "2026-10-25T20:50:54.299Z",
+      "completedAt": "2026-10-25T20:50:55.018Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "d12ccddd-7e64-411c-91f8-8aac255dd6f0"
+      }
+    },
+    {
+      "tool": "filesystem.replace_exact",
+      "label": "filesystem.replace_exact",
+      "requestId": "4e35b14f-de76-4a5d-a00c-6b09118ac83f",
+      "startedAt": "2026-10-25T20:50:55.020Z",
+      "completedAt": "2026-10-25T20:50:55.916Z",
+      "result": {}
+    },
+    {
+      "tool": "process.start",
+      "label": "server-v2",
+      "requestId": "fc5c98dc-4a0c-4716-b9c4-d282a6c0d060",
+      "startedAt": "2026-10-25T20:50:55.917Z",
+      "completedAt": "2026-10-25T20:50:57.097Z",
+      "result": {
+        "status": "running",
+        "exitCode": null,
+        "sessionId": "74096486-6c4a-49dd-91a0-c72f2622d105"
+      }
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-server-info.json",
+      "requestId": "5df15bf6-5c2d-4008-85f4-011277c479f1",
+      "startedAt": "2026-10-25T20:50:57.250Z",
+      "completedAt": "2026-10-25T20:50:57.936Z",
+      "result": {}
+    },
+    {
+      "tool": "process.read",
+      "label": "server-v2-readiness",
+      "requestId": "4739950d-b5b5-47e0-922a-526c77f36f58",
+      "startedAt": "2026-10-25T20:50:57.938Z",
+      "completedAt": "2026-10-25T20:50:58.827Z",
+      "result": {
+        "status": "running",
+        "exitCode": null,
+        "sessionId": "74096486-6c4a-49dd-91a0-c72f2622d105"
+      }
+    },
+    {
+      "tool": "dev.http_probe",
+      "label": "server-v2-identity",
+      "requestId": "d631259f-3c74-4d22-9976-468b05dddc55",
+      "startedAt": "2026-10-25T20:50:58.829Z",
+      "completedAt": "2026-10-25T20:50:59.840Z",
+      "result": {
+        "status": 200
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "browser-observe",
+      "requestId": "1a725b3c-b750-430f-83e2-2dd4109a7d7e",
+      "startedAt": "2026-10-25T20:50:59.842Z",
+      "completedAt": "2026-10-25T20:51:00.721Z",
+      "result": {
+        "status": "ready",
+        "sessionId": "f1f7b8db-eafa-4ff2-bbef-1c1d29f6a8ed"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "navigate-v2",
+      "requestId": "82e97641-ac56-4749-9bdd-cd44a4966f28",
+      "startedAt": "2026-10-25T20:51:00.722Z",
+      "completedAt": "2026-10-25T20:51:01.888Z",
+      "result": {
+        "sessionId": "f1f7b8db-eafa-4ff2-bbef-1c1d29f6a8ed"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "browser-observe",
+      "requestId": "7e9a9cd1-932b-47f1-90ce-846bd8571364",
+      "startedAt": "2026-10-25T20:51:01.890Z",
+      "completedAt": "2026-10-25T20:51:02.828Z",
+      "result": {
+        "status": "ready",
+        "sessionId": "f1f7b8db-eafa-4ff2-bbef-1c1d29f6a8ed"
+      }
+    },
+    {
+      "tool": "process.exec",
+      "label": "db-after-restart",
+      "requestId": "6055641a-07c3-45c2-8344-897b916c9b86",
+      "startedAt": "2026-10-25T20:51:02.830Z",
+      "completedAt": "2026-10-25T20:51:03.722Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "a3c5b30c-506f-4e17-813d-3452b822309a"
+      }
+    },
+    {
+      "tool": "filesystem.read",
+      "label": "read-db-observed.json",
+      "requestId": "1e6ac310-daec-4bf1-8e36-6e84baa2f5b2",
+      "startedAt": "2026-10-25T20:51:03.723Z",
+      "completedAt": "2026-10-25T20:51:04.670Z",
+      "result": {}
+    },
+    {
+      "tool": "git.add",
+      "label": "git.add",
+      "requestId": "924c02fd-7bb1-4ed3-bbee-e2b1435cef8b",
+      "startedAt": "2026-10-25T20:51:04.674Z",
+      "completedAt": "2026-10-25T20:51:05.556Z",
+      "result": {
+        "exitCode": 0,
+        "sessionId": "9ff16b3f-418b-40f9-bc26-231a59f2499a"
+      }
+    },
+    {
+      "tool": "git.commit",
+      "label": "git.commit",
+      "requestId": "3a5c721e-8d2d-4b70-9469-bede559a26ec",
+      "startedAt": "2026-10-25T20:51:05.558Z",
+      "completedAt": "2026-10-25T20:51:06.431Z",
+      "result": {
+        "exitCode": 0,
+        "sessionId": "ac4c0ad2-8497-459b-b575-1e50328853a9"
+      }
+    },
+    {
+      "tool": "process.exec",
+      "label": "git-final-check",
+      "requestId": "0376b3d0-0f5f-44ea-8a46-1fb118d70306",
+      "startedAt": "2026-10-25T20:51:06.432Z",
+      "completedAt": "2026-10-25T20:51:07.642Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "81e8d81e-b756-45fa-9ecb-1959ff98f8b8"
+      }
+    },
+    {
+      "tool": "browser.session.close",
+      "label": "close-browser",
+      "requestId": "8cdd131a-0fb3-4edd-9e61-5470e97f1d07",
+      "startedAt": "2026-10-25T20:51:07.644Z",
+      "completedAt": "2026-10-25T20:51:08.501Z",
+      "result": {
+        "status": "closed",
+        "sessionId": "f1f7b8db-eafa-4ff2-bbef-1c1d29f6a8ed"
+      }
+    },
+    {
+      "tool": "process.read",
+      "label": "stop-v2-before",
+      "requestId": "623dae64-95aa-4f75-84f6-9a465de0da14",
+      "startedAt": "2026-10-25T20:51:08.501Z",
+      "completedAt": "2026-10-25T20:51:09.216Z",
+      "result": {
+        "status": "running",
+        "exitCode": null,
+        "sessionId": "74096486-6c4a-49dd-91a0-c72f2622d105"
+      }
+    },
+    {
+      "tool": "process.exec",
+      "label": "stop-v2",
+      "requestId": "dd8939da-340c-478c-b254-85f66e3fdf3b",
+      "startedAt": "2026-10-25T20:51:09.218Z",
+      "completedAt": "2026-10-25T20:51:10.355Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "891b3c52-558e-41cf-99d9-c78896f6a099"
+      }
+    },
+    {
+      "tool": "process.read",
+      "label": "stop-v2-read",
+      "requestId": "f8b4905c-9b0d-444a-b1ae-a21b77b3300e",
+      "startedAt": "2026-10-25T20:51:10.357Z",
+      "completedAt": "2026-10-25T20:51:10.994Z",
+      "result": {
+        "status": "exited",
+        "exitCode": 0,
+        "sessionId": "74096486-6c4a-49dd-91a0-c72f2622d105"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "exact-device-and-installed-version",
+      "pass": true,
+      "detail": {
+        "hostname": "komlans-MacBook-Air.local",
+        "platform": "darwin",
+        "sha": "f30ca0a04aa87ab9fa418666611f168329e8df38"
+      }
+    },
+    {
+      "name": "test-detects-seeded-defect",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "code-repair-and-test",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "database-migration-replay-count",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "api-server-readiness",
+      "pass": true,
+      "detail": {
+        "version": 1,
+        "hostname": "komlans-MacBook-Air.local",
+        "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+      }
+    },
+    {
+      "name": "cross-task-duplicate-write-prevented",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "failure-first",
+      "pass": true,
+      "detail": "TASK_STEP_FAILED"
+    },
+    {
+      "name": "failure-replay",
+      "pass": true,
+      "detail": "TASK_STEP_FAILED"
+    },
+    {
+      "name": "two-local-commits-clean-tree",
+      "pass": true,
+      "detail": true
+    }
+  ],
+  "workflows": [
+    {
+      "id": "WF1",
+      "name": "code-test-Git-browser-API-SQLite",
+      "pass": true,
+      "rows": 1,
+      "total": 154
+    },
+    {
+      "id": "WF2",
+      "name": "one-time migration and partial-failure diagnosis/replay",
+      "pass": true,
+      "partialEffectCount": 1,
+      "exitCode": 7,
+      "falseNextStep": false
+    },
+    {
+      "id": "WF3",
+      "name": "local application rollout and durable database readback",
+      "pass": true,
+      "version": 2,
+      "rows": 1,
+      "total": 154
+    }
+  ],
+  "cleanup": [
+    {
+      "browserId": "f1f7b8db-eafa-4ff2-bbef-1c1d29f6a8ed",
+      "closed": true
+    },
+    {
+      "server": "exited-naturally",
+      "exitCode": 0
+    }
+  ],
+  "installedSource": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+  "provenance": {
+    "state": "unrecorded",
+    "nativeVerified": false,
+    "sourceVerified": false,
+    "immutableRelease": false,
+    "publisherAuthenticated": false
+  },
+  "finishedAt": "2026-10-25T20:51:10.996Z"
+}

@@ -1,3 +1,5 @@
+import {isCommandTool,replayCommandOutcome} from './command-outcome.mjs';
+import {STEP_KEY_STRATEGY,taskStepOperationId,taskFailureEvidence,taskStepFailed} from './tasks/task-execution-evidence.mjs';
 import {prepareWorkflow} from './workflows/deterministic-engine.mjs';
 import {performance} from 'node:perf_hooks';
 import * as z from 'zod/v4';
@@ -205,7 +207,7 @@ export class AgentRuntime {
     const fingerprint=sha256(jsonStable(checks.length?{steps:parsed.data.steps,completionChecks:parsed.data.completionChecks}:parsed.data.steps));
     const taskPrivacy=context.kind!=='human'?this.privacy.begin('task.run'):null;
     if(context.kind!=='human')this.remoteSessions.assertAiToolAllowed('task.run');
-    const record=await this.tasks.begin({clientId:context.clientId,operationId:parsed.data.operationId,fingerprint,steps:steps.length,resume:invocation.resume===true,requestContext:taskRequestReceipt(parsed.data.requestContext)});
+    const record=await this.tasks.begin({clientId:context.clientId,operationId:parsed.data.operationId,fingerprint,steps:steps.length,resume:invocation.resume===true,requestContext:taskRequestReceipt(parsed.data.requestContext),stepKeyStrategy:STEP_KEY_STRATEGY});
     const requestSummary={taskConsent:taskConsentContract,...(record.requestContext?{requestContext:record.requestContext}:{})};
     if(record.replay&&!checks.length){context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {...requestSummary,taskId:record.id,status:'completed',completionScope:'TOOL_STEPS',declaredOutcomeVerified:false,idempotentReplay:true,priorResultUnavailable:true};}
     if(this.activeTasks.has(record.id))throw new AgentError('Task is already active.','TASK_ALREADY_RUNNING');
@@ -213,8 +215,9 @@ export class AgentRuntime {
     this.activeTasks.set(record.id,{controller,clientId:context.clientId});context.signal=controller.signal;context.taskId=record.id;
     try{
     if(record.inFlight?.uncertainOutcome)throw new AgentError('The interrupted step did not confirm success; reconcile before resuming.','TASK_RECONCILIATION_REQUIRED');
-    if(record.inFlight?.sideEffect){const i=record.inFlight.index,step=steps[i];const operationId=sha256(context.clientId+'\0'+parsed.data.operationId+'\0'+i);const receipt=await this.idempotency.receipt(step.tool.name,this._effectArgs({...step.args,operationId},context));
-      if(receipt?.status!=='completed')throw new AgentError('Interrupted external effect needs reconciliation; it was not retried.','TASK_RECONCILIATION_REQUIRED');
+    if(record.inFlight?.sideEffect){const i=record.inFlight.index,step=steps[i];const operationId=taskStepOperationId(record,context.clientId,parsed.data.operationId,i,step.args.operationId);const receipt=await this.idempotency.receipt(step.tool.name,this._effectArgs({...step.args,operationId},context));
+      if(isCommandTool(step.tool.name)&&receipt?.executionOutcome?.successful===false){const failure=taskFailureEvidence(step.tool.name,i,replayCommandOutcome(receipt.executionOutcome));await this.tasks.update(record.id,{failure,inFlight:{index:i,tool:step.tool.name,sideEffect:true,uncertainOutcome:true}});}
+      if(receipt?.status!=='completed'||isCommandTool(step.tool.name)&&receipt.executionOutcome?.successful!==true)throw new AgentError('Interrupted external effect needs reconciliation; it was not retried.','TASK_RECONCILIATION_REQUIRED');
       record.completedSteps=i+1;record.receipts=[...(record.receipts??[]),{index:i,tool:step.tool.name,resultHash:receipt.resultHash,reconciled:true}];record.inFlight=null;await this.tasks.update(record.id,{completedSteps:record.completedSteps,receipts:record.receipts,inFlight:null});
     }
     const currentResources=()=>[...steps,...checks].flatMap(step=>resourcesForAction(step.tool.name,step.tool.meta,step.args));
@@ -227,11 +230,11 @@ export class AgentRuntime {
         if(controller.signal.aborted)throw new AgentError('Task cancelled.','TASK_CANCELLED');
         this._context(invocation);
         assertResources();
-        const {tool,args}=steps[i];const key=sha256(context.clientId+'\0'+parsed.data.operationId+'\0'+i);
+        const {tool,args}=steps[i];const key=taskStepOperationId(record,context.clientId,parsed.data.operationId,i,args.operationId);
         targetSnapshots=await this._taskTarget(tool,args,targetSnapshots);
         await this.tasks.update(record.id,{targetSnapshots,status:tool.meta.sideEffect?'committing':'running',inFlight:{index:i,tool:tool.name,sideEffect:Boolean(tool.meta.sideEffect)}});
         const result=await this._execute(tool,{...args,...(tool.meta.sideEffect?{operationId:key}:{})},context);
-        if(result?.timedOut===true||result?.signal||result?.pending===true||result?.success===false||result?.executionVerified===false||result?.verified===false&&['ui.set_text','filesystem.move','browser.navigate','browser.switch_tab','git.push'].includes(tool.name)||typeof result?.exitCode==='number'&&result.exitCode!==0){await this.tasks.update(record.id,{inFlight:{index:i,tool:tool.name,sideEffect:Boolean(tool.meta.sideEffect),uncertainOutcome:true}});throw new AgentError('Task step did not confirm successful completion; remaining steps were not executed.','TASK_STEP_FAILED');}
+        if(taskStepFailed(tool.name,result)){const failure=taskFailureEvidence(tool.name,i,result);await this.tasks.update(record.id,{failure,inFlight:{index:i,tool:tool.name,sideEffect:Boolean(tool.meta.sideEffect),uncertainOutcome:true}});throw new AgentError('Task step did not confirm successful completion; remaining steps were not executed. Inspect task.status with the original operationId for observed failure metadata and retained output recovery.','TASK_STEP_FAILED',{taskId:record.id,failure});}
         const bytes=Buffer.byteLength(JSON.stringify(result));outputBytes+=bytes;results.push(outputBytes<=this.config.maxToolOutputBytes?result:{resultOmitted:true,index:i,reason:'TASK_OUTPUT_LIMIT'});
         receipts=[...receipts,{index:i,tool:tool.name,resultHash:sha256(jsonStable(result)),completedAt:new Date().toISOString()}];
         await this.tasks.update(record.id,{status:'running',completedSteps:i+1,inFlight:null,receipts});
