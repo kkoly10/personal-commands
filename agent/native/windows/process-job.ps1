@@ -32,7 +32,7 @@ public static class PcWorkerJob {
   }
   static Process LaunchProcess(IntPtr job,string executable,StringBuilder command,string cwd,uint flags) {
     var startup=new Startup();startup.cb=(uint)Marshal.SizeOf(typeof(Startup));Child child;
-    if(!CreateProcess(executable,command,IntPtr.Zero,IntPtr.Zero,false,flags,IntPtr.Zero,cwd,ref startup,out child))throw new Exception("Owned process launch failed");
+    if(!CreateProcess(executable,command,IntPtr.Zero,IntPtr.Zero,false,flags,IntPtr.Zero,cwd,ref startup,out child))throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(),"Owned process launch denied.");
     try {
       if(!AssignProcessToJobObject(job,child.process)){TerminateProcess(child.process,125);throw new Exception("Worker job assignment failed");}
       var process=Process.GetProcessById((int)child.pid);var held=process.Handle;
