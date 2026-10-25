@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "observedAt": "2026-10-25T14:39:28-04:00",
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "hostname": "DESKTOP-MROET3A",
+  "installedAgentSourceReported": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
+  "os": {"caption": "Microsoft Windows 10 Pro", "releaseId": "1909", "build": "18363", "ubr": 1556, "architecture": "64-bit", "uiLanguage": "en-US"},
+  "administratorMaintenance": {"verifiedReady": true, "brokerPid": 1208, "ordinaryAgentElevated": false},
+  "portableOsRepair": {
+    "operationId": "win11-20261025-1830-portable-reset",
+    "state": "completed",
+    "before": 1,
+    "after": 0,
+    "backupCreated": true,
+    "backupSha256": "8207f71ecad59ca5fece760e4eed655924c3bdd677454683f527e005f21344f2",
+    "independentRegistryReadback": 0,
+    "restartRequiredByReceipt": true,
+    "restartPerformed": false
+  },
+  "componentStore": {
+    "checkOperationId": "win11-20261025-1830-image-check",
+    "scanOperationId": "win11-20261025-1830-image-scan",
+    "checkExitCode": 0,
+    "scanExitCode": 0,
+    "scanState": "completed",
+    "independentLog": "C:\\Windows\\Logs\\CBS\\CBS.log",
+    "logSummaryTimeLocal": "2026-10-25 14:36:06",
+    "detectedCorruption": 0,
+    "repairedCorruption": 0,
+    "completedHRESULT": "0x00000000"
+  },
+  "systemFileVerification": {
+    "operationId": "win11-20261025-1830-system-verify",
+    "state": "cancelled",
+    "reasonCode": "TASK_CANCELLED",
+    "localMonitorObservation": {"stage": "lease_write", "source": "local_runtime_monitor", "reasonCode": "EPERM", "authoritative": false, "snapshotChanged": false},
+    "sfcProcessStillRunningAtFinalReadback": false,
+    "lastBoundedCBSVerifyEntry": "2026-10-25 14:38:35 [SR] Verify complete",
+    "boundedSFCIssueCount": 0,
+    "overallPassEstablished": false,
+    "note": "Do not equate partial/bounded log evidence with a completed SFC pass. Cancellation receipt and non-authoritative lease-write observation are retained without claiming a proven underlying cause. No blind re-execution occurred."
+  },
+  "backup": {
+    "destination": "D:\\Win11-Upgrade-Backup-20261025-1309",
+    "localReceipt": "C:\\Users\\Komlan\\Win11-Upgrade-20261025\\backup-state.json",
+    "historicalReceiptUpdated": "2026-10-25T09:12:48.4446723-04:00",
+    "historicalReceiptState": "copying",
+    "historicalActiveFolder": "Documents",
+    "historicallyVerifiedFolders": ["Pictures", "Music", "Videos", "Favorites"],
+    "foldersWithoutCompletionReceipts": ["Documents", "Desktop", "Downloads"],
+    "robocopyRunningAtFinalReadback": false,
+    "freshDestinationInspection": "DENIED_PATH_OUTSIDE_ROOT",
+    "currentAllowedRoots": ["C:\\"],
+    "permissionModified": false,
+    "verificationComplete": false,
+    "note": "The earlier backup is not complete. Do not launch OS installation before completing and verifying it. D: was not accessed via an alternative executor after the native path restriction."
+  },
+  "storage": {
+    "systemDisk": {"number": 1, "model": "INTEL SSDPEKNW512G8", "bus": "NVMe", "partitionStyle": "GPT", "reportedHealth": "Healthy"},
+    "mediaDisk": {"number": 0, "model": "ST1000LM035-1RK172", "drive": "D:", "partitionStyle": "MBR", "partitionChangesPerformed": false},
+    "partitionChangesPerformed": false
+  },
+  "upgrade": {
+    "started": false,
+    "setupProcessesAtFinalReadback": 0,
+    "filesAndAppsPreservationRequired": true,
+    "backupRequiredBeforeInstallation": true,
+    "oldUEFISetupError": "0x80070003 from 2026-10-23",
+    "oldUEFISetupErrorRetestedAfterRepair": false,
+    "windows11InstallationAssistantMinimumWindows10Version": "2004",
+    "routeNote": "Current 1909 is below the Installation Assistant minimum. Assess a supported Windows 10 22H2 intermediate update or verified in-place setup compatibility after backup and restart; do not bypass hardware checks or use a clean-install route."
+  },
+  "nextRequiredOwnerAction": "Allow the exact existing backup directory D:\\Win11-Upgrade-Backup-20261025-1309 in this device's Personal Commands filesystem scope, then finish and verify the backup.",
+  "maintenanceFollowup": "Investigate the cancelled system_verify operation and its EPERM lease_write observation while preserving current owner permissions, Stop/Private Human checks, and operation receipts.",
+  "otherComputersModified": false
+}
+

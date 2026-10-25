@@ -1,0 +1,298 @@
+{
+  "cwd": "C:\\Users\\Komlan\\PersonalCommands\\qa\\maintenance-lease-source-20261025\\agent",
+  "pid": 9360,
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "tests/windows-maintenance-lease.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "TAP version 13",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "# Subtest: native transient Windows lease sharing does not cancel an authorized renewal",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "not ok 1 - native transient Windows lease sharing does not cancel an authorized renewal",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "  ---",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "  duration_ms: 556.1527",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "  type: 'test'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "  location: 'C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\maintenance-lease-source-20261025\\\\agent\\\\tests\\\\windows-maintenance-lease.test.mjs:34:1'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "  failureType: 'testCodeFailure'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "  error: \"EPERM: operation not permitted, rename 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-maintenance-lease-LlFp28\\\\lease-289edb35-ad09-43a6-9058-3b5c6dcddecf.tmp' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-maintenance-lease-LlFp28\\\\lease.json'\"",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "  code: 'EPERM'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "  stack: |-",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "    async Object.rename (node:internal/fs/promises:785:10)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "    async Object.writeLease (file:///C:/Users/Komlan/PersonalCommands/qa/maintenance-lease-source-20261025/agent/src/platform/windows-maintenance.mjs:109:150)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "    async TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/maintenance-lease-source-20261025/agent/tests/windows-maintenance-lease.test.mjs:36:2)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "    async Test.run (node:internal/test_runner/test:1208:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "  ...",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "# Subtest: native persistent Windows lease sharing fails without deleting the previous lease",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "ok 2 - native persistent Windows lease sharing fails without deleting the previous lease",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "  ---",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 20,
+      "kind": "stdout",
+      "text": "  duration_ms: 463.0994",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 21,
+      "kind": "stdout",
+      "text": "  type: 'test'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 22,
+      "kind": "stdout",
+      "text": "  ...",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 23,
+      "kind": "stdout",
+      "text": "1..2",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 24,
+      "kind": "stdout",
+      "text": "# tests 2",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 25,
+      "kind": "stdout",
+      "text": "# suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 26,
+      "kind": "stdout",
+      "text": "# pass 1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 27,
+      "kind": "stdout",
+      "text": "# fail 1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 28,
+      "kind": "stdout",
+      "text": "# cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 29,
+      "kind": "stdout",
+      "text": "# skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 30,
+      "kind": "stdout",
+      "text": "# todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 31,
+      "kind": "stdout",
+      "text": "# duration_ms 1144.9731",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-25T18:58:59.093Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1792954739062,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 1,
+  "nextLine": 32,
+  "rendered": "[stdout] TAP version 13\n[stdout] # Subtest: native transient Windows lease sharing does not cancel an authorized renewal\n[stdout] not ok 1 - native transient Windows lease sharing does not cancel an authorized renewal\n[stdout]   ---\n[stdout]   duration_ms: 556.1527\n[stdout]   type: 'test'\n[stdout]   location: 'C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\maintenance-lease-source-20261025\\\\agent\\\\tests\\\\windows-maintenance-lease.test.mjs:34:1'\n[stdout]   failureType: 'testCodeFailure'\n[stdout]   error: \"EPERM: operation not permitted, rename 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-maintenance-lease-LlFp28\\\\lease-289edb35-ad09-43a6-9058-3b5c6dcddecf.tmp' -> 'C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-maintenance-lease-LlFp28\\\\lease.json'\"\n[stdout]   code: 'EPERM'\n[stdout]   stack: |-\n[stdout]     async Object.rename (node:internal/fs/promises:785:10)\n[stdout]     async Object.writeLease (file:///C:/Users/Komlan/PersonalCommands/qa/maintenance-lease-source-20261025/agent/src/platform/windows-maintenance.mjs:109:150)\n[stdout]     async TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/maintenance-lease-source-20261025/agent/tests/windows-maintenance-lease.test.mjs:36:2)\n[stdout]     async Test.run (node:internal/test_runner/test:1208:7)\n[stdout]     async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\n[stdout]   ...\n[stdout] # Subtest: native persistent Windows lease sharing fails without deleting the previous lease\n[stdout] ok 2 - native persistent Windows lease sharing fails without deleting the previous lease\n[stdout]   ---\n[stdout]   duration_ms: 463.0994\n[stdout]   type: 'test'\n[stdout]   ...\n[stdout] 1..2\n[stdout] # tests 2\n[stdout] # suites 0\n[stdout] # pass 1\n[stdout] # fail 1\n[stdout] # cancelled 0\n[stdout] # skipped 0\n[stdout] # todo 0\n[stdout] # duration_ms 1144.9731",
+  "timedOut": false,
+  "sessionId": "c4402592-1ebc-4e2d-a770-ddc310af17ac",
+  "startedAt": "2026-10-25T18:58:57.691Z",
+  "truncated": false,
+  "durationMs": 1431,
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "nextOffset": 32,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 1560,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 1560
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "c3af122c-3701-4b1e-b7e6-f42f812aaa13",
+  "requestState": "completed"
+}

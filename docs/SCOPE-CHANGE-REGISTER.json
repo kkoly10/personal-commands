@@ -961,7 +961,13 @@
       "report": "docs/WINDOWS-MAINTENANCE-HEARTBEAT-2026-10-25.md",
       "evidence": "docs/evidence/2026-10-25/maintenance-heartbeat/acceptance.json",
       "installedSourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
-      "remaining": "Actual mutating OS repair, protected-upgrade lifecycle and original product gates remain open."
+      "remaining": "Actual mutating OS repair, protected-upgrade lifecycle and original product gates remain open.",
+      "leaseFollowup": {
+        "status": "SOURCE_NATIVE_TARGETED_VERIFIED_FULL_SUITES_AND_ACTIVATION_PENDING",
+        "report": "docs/WINDOWS-MAINTENANCE-LEASE-2026-10-25.md",
+        "originalSfcCancelled": true,
+        "backupScopePending": true
+      }
     }
   ]
 }

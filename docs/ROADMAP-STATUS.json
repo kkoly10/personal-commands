@@ -5912,7 +5912,15 @@
     "remaining": "No mutating Windows system repair was performed; protected upgrades and original commercial/product gates remain separate.",
     "pullRequest": "https://github.com/kkoly10/personal-commands/pull/30",
     "mainMergeCommit": "ed95e527a6e417342fdadd58f4a51ea5ef57e955",
-    "publication": "MERGED_INSTALLED_APPLICATION_CODE_MATCHES_MAIN"
+    "publication": "MERGED_INSTALLED_APPLICATION_CODE_MATCHES_MAIN",
+    "leaseFollowup": {
+      "status": "SOURCE_NATIVE_TARGETED_VERIFIED_FULL_SUITES_AND_ACTIVATION_PENDING",
+      "report": "docs/WINDOWS-MAINTENANCE-LEASE-2026-10-25.md",
+      "incident": "win11-20261025-1830-system-verify",
+      "nativeOriginalRedReproduced": true,
+      "originalHistoricalLockerProven": false,
+      "ownerFolderGrantPending": true
+    }
   },
   "windowsExecutionRepair20261025": {
     "scope": "SCOPE-046",
