@@ -5967,5 +5967,56 @@
     "installedSourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
     "actualElevatedDiagnosticVerified": true,
     "remaining": "Actual mutating OS repair remains open; ordinary execution/native corrections and fixed diagnostic are installed."
+  },
+  "reconciledReliabilityRelease20261025": {
+    "status": "INSTALLED_AND_THREE_WORKFLOWS_QUALIFIED_ON_BOTH_DEVICES",
+    "base": "5e69cba4d5b628078ea714ebc42837a912fba7b0",
+    "originFixes": "8f0be72531bb8be319655da2bce093d67b4d768c",
+    "scope": "EXISTING_WORKFLOWS_ONLY",
+    "preservesPR30": true,
+    "macFull": {
+      "pass": 933,
+      "fail": 0,
+      "skip": 152
+    },
+    "macFocused": {
+      "pass": 48,
+      "fail": 0,
+      "skip": 0
+    },
+    "installed": true,
+    "report": "docs/RECONCILED-RELIABILITY-ACCEPTANCE-2026-10-25.md",
+    "runtimeSource": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+    "installedDevices": [
+      "mac",
+      "windows-development"
+    ],
+    "connectedWorkflows": {
+      "mac": 3,
+      "windows": 3
+    },
+    "fullMac": {
+      "pass": 941,
+      "fail": 0,
+      "skip": 152
+    },
+    "windowsFinalAffectedSelection": {
+      "pass": 58,
+      "fail": 0,
+      "skip": 0
+    },
+    "cloudWeb": {
+      "pass": 287,
+      "fail": 0,
+      "skip": 12
+    },
+    "observerRegressions": {
+      "pass": 6,
+      "fail": 0,
+      "skip": 0
+    },
+    "publicNativeInstallerQualified": false,
+    "remainingNativeDistributionGate": "WINDOWS_APPLICATION_CONTROL_SIGNING",
+    "evidence": "docs/evidence/2026-10-25/reconciled-release/final-acceptance.json"
   }
 }

@@ -1,0 +1,32 @@
+{
+  "originalCleanupFailure": {
+    "run": "pcq-20261025-2041-win",
+    "retained": true,
+    "sessionId": "a34963f8-7da4-4544-8af4-4977522bdd24",
+    "finalReadRequestId": "b8c01ea3-7fd4-4568-a283-e31a72260038",
+    "naturalExitCode": 0,
+    "signal": null,
+    "endedAt": "2026-10-25T20:42:50.766Z"
+  },
+  "installedWindowsUtilitySmoke": {
+    "sourceAndExtractedByteSha256": "7479ba174b3ea4b865960991b9e33ba2a439647801710d1a135dc5d255d347d8",
+    "bytes": 35,
+    "unicodePreserved": true,
+    "emptyDirectoryPreserved": true,
+    "dotPrefixedEntryPreserved": true,
+    "extractedRoot": "extracted/source",
+    "originalWrongPathAssertionRetained": true,
+    "initialRequestId": "b8c01ea3-7fd4-4568-a283-e31a72260053",
+    "treeReadRequestId": "b8c01ea3-7fd4-4568-a283-e31a72260054",
+    "byteHashReadRequestId": "b8c01ea3-7fd4-4568-a283-e31a72260057",
+    "readOnlyVolumeRequestId": "b8c01ea3-7fd4-4568-a283-e31a72260058",
+    "compressionOrExtractionRepeated": false
+  },
+  "rejectedDevelopmentShell": {
+    "requestId": "b8c01ea3-7fd4-4568-a283-e31a72260039",
+    "code": "CATASTROPHIC_DISABLED",
+    "sideEffects": false,
+    "installedPolicyChanged": false
+  },
+  "runtimeChangesAfterInstalledAcceptance": false
+}

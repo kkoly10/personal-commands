@@ -1,3 +1,4 @@
+import {commandOutcome,validCommandOutcome,replayCommandOutcome} from './command-outcome.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -47,6 +48,7 @@ export class IdempotencyStore {
       try {
         const e = JSON.parse(line);
         if(typeof e?.operationId!=='string'||typeof e.tool!=='string'||typeof e.fingerprint!=='string'||!Number.isFinite(Date.parse(e.ts))||!['reserved','completed','failed_or_uncertain'].includes(e.status))throw Error('Invalid journal record');
+        if(e.executionOutcome!==undefined&&!validCommandOutcome(e.executionOutcome))throw Error('Invalid command outcome');
         if(now-new Date(e.ts).getTime()>this.ttlMs&&e.status==='completed'){delete e.result;e.resultStored=false;}
         fresh.set(e.operationId,e);
       } catch {throw new AgentError('Execution history is corrupt; reconcile before further effects.','IDEMPOTENCY_HISTORY_CORRUPT');}
@@ -110,7 +112,7 @@ export class IdempotencyStore {
   }
 
   async receipt(tool,args) {
-    return this._withLock(async()=>{await this._reloadUnlocked();const e=this.entries.get(args.operationId);if(!e)return null;this._validateExisting(e,tool,args);return {status:e.status,resultHash:e.resultHash??null};});
+    return this._withLock(async()=>{await this._reloadUnlocked();const e=this.entries.get(args.operationId);if(!e)return null;this._validateExisting(e,tool,args);return {status:e.status,resultHash:e.resultHash??null,...(e.executionOutcome?{executionOutcome:e.executionOutcome}:{})};});
   }
 
   async reserve(tool, args) {
@@ -123,7 +125,7 @@ export class IdempotencyStore {
       if (existing) {
         this._validateExisting(existing, tool, args);
         if (existing.status === 'completed') {
-          return { reserved: false, replay: existing.resultStored ? existing.result : { operationId, idempotentReplay: true, priorResultUnavailable: true } };
+          return { reserved: false, replay: existing.resultStored ? existing.result : { operationId, idempotentReplay: true, priorResultUnavailable: true, ...replayCommandOutcome(existing.executionOutcome) } };
         }
         throw new AgentError(`operationId ${operationId} has prior state "${existing.status}". Refusing automatic re-execution because the previous side effect may be uncertain. Use a new operationId only after checking state.`, 'IDEMPOTENCY_UNCERTAIN');
       }
@@ -147,7 +149,8 @@ export class IdempotencyStore {
         status: 'completed',
         resultStored: Boolean(storeResult),
         result: storeResult ? result : undefined,
-        resultHash: sha256(result)
+        resultHash: sha256(result),
+        executionOutcome: commandOutcome(tool,result)
       };
       await this._appendUnlocked(entry);
     });

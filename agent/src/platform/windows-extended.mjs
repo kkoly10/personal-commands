@@ -1,3 +1,4 @@
+import {assertWindowsNativeResult} from './windows-managed-result.mjs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -18,8 +19,8 @@ function resultError(result){if(result.timedOut||result.status==='running')throw
 export async function managedNative(name,input,context,{timeoutMs=120000}={}){
  const executable=fileURLToPath(new URL(`../../bin/windows/${name}.exe`,import.meta.url));
  const r=await context.processManager.exec({executable,args:[],cwd:os.homedir(),initialInput:JSON.stringify(input),timeoutMs,signal:context.signal});
- let value;try{value=JSON.parse(output(r));}catch{resultError(r);throw fail('WINDOWS_NATIVE_OUTPUT_INVALID');}
- if(value.error)throw fail(value.error.code);resultError(r);return value;
+ let value;try{value=JSON.parse(output(r));}catch{assertWindowsNativeResult(r,name);throw fail('WINDOWS_NATIVE_OUTPUT_INVALID');}
+ if(value.error)throw fail(value.error.code);assertWindowsNativeResult(r,name);return value;
 }
 async function powershell(config,script,context,{timeoutMs=120000,visible=false}={}){
  const dir=path.join(config.stateDir,'native-requests');await fs.mkdir(dir,{recursive:true});const file=path.join(dir,randomUUID()+'.ps1');
