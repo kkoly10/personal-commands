@@ -108,7 +108,10 @@ export async function launchChromium({directory,executable,headless=false,width=
           }
           connection.close();
         }
-        for(let i=0;i<50&&!gone();i++)await delay(50);
+        // Windows can retain a just-closed adopted process beyond 2.5 seconds.
+        // Allow its native shutdown to settle; an adopted PID is never signaled.
+        const exitPolls=process.platform==='win32'&&!child?200:50;
+        for(let i=0;i<exitPolls&&!gone();i++)await delay(50);
         // The live ChildProcess is ours even when CDP has gone away. Previously
         // this fallback was unreachable after a disconnected socket.
         if(child&&!gone())await settleOwnedBrowserChild(child);

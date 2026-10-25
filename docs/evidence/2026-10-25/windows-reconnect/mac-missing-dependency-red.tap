@@ -1,0 +1,36 @@
+﹣ Windows restartButton failure survives the next real panel refresh (0.463375ms) # SKIP
+﹣ Windows disconnectButton failure survives the next real panel refresh (0.0735ms) # SKIP
+node:internal/modules/package_json_reader:301
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'acorn' imported from /Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/src/output-boundary.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+    at #resolve (node:internal/modules/esm/loader:690:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v26.7.0
+✖ agent/tests/windows-local-control.test.mjs (52.189625ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 60.640709
+
+✖ failing tests:
+
+test at agent/tests/windows-local-control.test.mjs:1:1
+✖ agent/tests/windows-local-control.test.mjs (52.189625ms)
+  'test failed'

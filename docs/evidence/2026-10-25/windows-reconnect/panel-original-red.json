@@ -1,0 +1,304 @@
+{
+  "device": "DESKTOP-GK1O0VJ",
+  "platform": "Windows 11 PowerShell 5.1; owned fixture, no live selection",
+  "base": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
+  "exitCode": 1,
+  "timedOut": false,
+  "outputComplete": true,
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "{\"ownedPanelErrorProbe\":{\"button\":\"restartButton\",\"before\":\"Could not reconnect. Owned scheduler request refused\",\"after\":\"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: \"}}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "✖ Windows restartButton failure survives the next real panel refresh (3964.828ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "{\"ownedPanelErrorProbe\":{\"button\":\"disconnectButton\",\"before\":\"Could not disconnect. Owned scheduler request refused\",\"after\":\"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: \"}}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "✖ Windows disconnectButton failure survives the next real panel refresh (3541.3476ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "ℹ tests 2",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "ℹ pass 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "ℹ fail 2",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 7620.2492",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "✖ failing tests:",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "test at Users\\Komlan\\PersonalCommands\\qa\\reconnect-diagnostics-20261025\\tests\\windows-control-errors.test.mjs:15:58",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "✖ Windows restartButton failure survives the next real panel refresh (3964.828ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "  AssertionError [ERR_ASSERTION]: refresh erased the actual failure",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/reconnect-diagnostics-20261025/tests/windows-control-errors.test.mjs:40:10)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "      at async Test.run (node:internal/test_runner/test:1208:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 20,
+      "kind": "stdout",
+      "text": "      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 21,
+      "kind": "stdout",
+      "text": "    generatedMessage: false,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 22,
+      "kind": "stdout",
+      "text": "    code: 'ERR_ASSERTION',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 23,
+      "kind": "stdout",
+      "text": "    actual: 'Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: ',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 24,
+      "kind": "stdout",
+      "text": "    expected: /Owned scheduler request refused/,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 25,
+      "kind": "stdout",
+      "text": "    operator: 'match',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 26,
+      "kind": "stdout",
+      "text": "    diff: 'simple'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 27,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 28,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 29,
+      "kind": "stdout",
+      "text": "test at Users\\Komlan\\PersonalCommands\\qa\\reconnect-diagnostics-20261025\\tests\\windows-control-errors.test.mjs:15:58",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 30,
+      "kind": "stdout",
+      "text": "✖ Windows disconnectButton failure survives the next real panel refresh (3541.3476ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 31,
+      "kind": "stdout",
+      "text": "  AssertionError [ERR_ASSERTION]: refresh erased the actual failure",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 32,
+      "kind": "stdout",
+      "text": "      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/reconnect-diagnostics-20261025/tests/windows-control-errors.test.mjs:40:10)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 33,
+      "kind": "stdout",
+      "text": "      at async Test.run (node:internal/test_runner/test:1208:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 34,
+      "kind": "stdout",
+      "text": "      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 35,
+      "kind": "stdout",
+      "text": "    generatedMessage: false,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 36,
+      "kind": "stdout",
+      "text": "    code: 'ERR_ASSERTION',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 37,
+      "kind": "stdout",
+      "text": "    actual: 'Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: ',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 38,
+      "kind": "stdout",
+      "text": "    expected: /Owned scheduler request refused/,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 39,
+      "kind": "stdout",
+      "text": "    operator: 'match',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 40,
+      "kind": "stdout",
+      "text": "    diff: 'simple'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 41,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+✔ browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch (3166.437406ms)
+✔ failed actual browser startup does not announce ready or leave the runtime mutex held (1737.24125ms)
+✔ developer diagnostics explain a broken preview without returning request credentials or bodies (1709.771655ms)
+✔ human text refuses a missing or read-only target, then reaches an explicitly focused editable field (2014.752945ms)
+✔ human history uses native entries across pages and SPA state, rejects stale targets, and reload never repeats input (2125.914734ms)
+✔ agent completes a popup authentication fixture, returns to its opener, and preserves exact page identity (2144.48059ms)
+✔ the native tool catalog exposes explicit page selection with a durable operation ID (1.643733ms)
+✔ source references survive output redaction byte for byte with a returned-content digest (13.522056ms)
+✔ the original full-stack fixture source crosses every output boundary without corruption (105.769735ms)
+✔ a source extension never exempts literal credentials, comments, headers or recognized formats (2.844784ms)
+✔ partial, malformed and non-JavaScript source falls back to explicit redaction (1.222983ms)
+✔ batch reads bind each returned text independently; input is never mutated (1.225103ms)
+✔ only source text receives syntax handling; typed secret fields and process output stay masked (1.038006ms)
+✔ repeated transport filtering preserves source, returned hashes and prior redaction declarations (2.340466ms)
+✔ source aliases, computed keys, concatenated literals and nonempty fallbacks remain masked (1.750319ms)
+✔ real runtime -> device worker -> MCP text presentation retains the exact synthetic source and digest (125.338536ms)
+✔ batch text-integrity metadata fits the declared output budget without losing continuation (150.38426ms)
+✔ malformed cyclic provider output stays bounded without breaking the transport boundary (1.940379ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15320.170905

@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-25T04:09:34.323Z",
+  "method": "Reversible Windows Recycle Bin",
+  "browsersAndFixtureServersClosed": true,
+  "fixtures": [
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-browser-identity-2s2MeW",
+      "trashed": true,
+      "existsAfter": false,
+      "requestId": "27b35541-fd37-43ac-89ac-25e98854cf9a",
+      "requestState": "completed"
+    },
+    {
+      "path": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-browser-identity-iivC9x",
+      "trashed": true,
+      "existsAfter": false,
+      "requestId": "b616cfd1-2b5e-40c2-a984-3c0aad082df0",
+      "requestState": "completed"
+    }
+  ]
+}

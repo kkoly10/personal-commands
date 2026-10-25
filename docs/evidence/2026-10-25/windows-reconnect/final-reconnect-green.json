@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "root": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-installed-full-owned-JNp2Km",
+  "payload": "C:\\Users\\Komlan\\PersonalCommands\\qa\\windows-local-control-20261024\\payload-0622e00860d5",
+  "stages": [
+    {
+      "label": "fresh packaged Restricted",
+      "mode": "developer",
+      "pid": 16072,
+      "source": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "ownerTrustActive": false
+    },
+    {
+      "label": "same state after owned Full selection",
+      "mode": "full",
+      "pid": 19384,
+      "source": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "ownerTrustActive": true
+    },
+    {
+      "label": "actual scheduled Full supervisor",
+      "mode": "full",
+      "pid": 1956,
+      "source": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "ownerTrustActive": true
+    },
+    {
+      "label": "actual scheduled Reconnect 1",
+      "mode": "full",
+      "pid": 19152,
+      "source": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "ownerTrustActive": true
+    },
+    {
+      "label": "actual scheduled Reconnect 2",
+      "mode": "full",
+      "pid": 20116,
+      "source": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "ownerTrustActive": true
+    },
+    {
+      "label": "actual scheduled Reconnect 3",
+      "mode": "full",
+      "pid": 3832,
+      "source": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "ownerTrustActive": true
+    }
+  ],
+  "transport": "real loopback HTTPS; existing DeviceHub; synthetic DPAPI connection",
+  "isolation": "owned state and process-local USERPROFILE; actual Windows account unchanged",
+  "taskName": "PC Owned Full Runtime e9323a3d-b7c9-4fb8-a17d-0224a89575ef",
+  "package": {
+    "sourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+    "treeDigest": "e83abab6ebafd19ea251243680724330e73d59f83e3b420e5b1addea37c7aa07",
+    "createdAt": "2026-10-24T13:21:26.643Z",
+    "fileCount": 1589,
+    "distribution": "development",
+    "publisherAuthenticated": false,
+    "sourceDirty": false,
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v24.15.0"
+  },
+  "lifecycle": {
+    "path": "C:\\Users\\Komlan\\PersonalCommands\\qa\\full-runtime-repro-20261025\\native\\windows\\device-lifecycle.ps1",
+    "sha256": "38e4c4f40c14fe7e51bf799e1259bbdfe55f56e6bfa4171c2f6000769ba172b3",
+    "sourceOverride": true
+  },
+  "effectSha256": "57db41b8fa6b74ac61d4acf589d338e10eba3c58220e4590f8c92fefe4564d02",
+  "outcome": "COMPLETE_VERIFIED",
+  "startupError": null,
+  "supervisorEvents": [
+    {
+      "supervisorPid": 5084,
+      "event": "supervisor_started",
+      "at": "2026-10-25T03:11:56.5725536Z"
+    },
+    {
+      "supervisorPid": 5084,
+      "workerPid": 1956,
+      "event": "worker_started",
+      "at": "2026-10-25T03:11:56.9896788Z"
+    },
+    {
+      "supervisorPid": 13164,
+      "event": "supervisor_started",
+      "at": "2026-10-25T03:12:01.0422598Z"
+    },
+    {
+      "supervisorPid": 13164,
+      "workerPid": 19152,
+      "event": "worker_started",
+      "at": "2026-10-25T03:12:01.4434810Z"
+    },
+    {
+      "supervisorPid": 20424,
+      "event": "supervisor_started",
+      "at": "2026-10-25T03:12:05.6062417Z"
+    },
+    {
+      "supervisorPid": 20424,
+      "workerPid": 20116,
+      "event": "worker_started",
+      "at": "2026-10-25T03:12:05.9982026Z"
+    },
+    {
+      "supervisorPid": 6488,
+      "event": "supervisor_started",
+      "at": "2026-10-25T03:12:10.1521177Z"
+    },
+    {
+      "supervisorPid": 6488,
+      "workerPid": 3832,
+      "event": "worker_started",
+      "at": "2026-10-25T03:12:10.5389811Z"
+    }
+  ],
+  "taskAbsent": true,
+  "rootAbsent": true
+}

@@ -71,7 +71,7 @@ function Write-InstallRecord([string]$Phase){
 if($previousXml){[IO.File]::WriteAllText((Join-Path $StateDir 'task-before-install.xml'),$previousXml)}
 Write-InstallRecord 'activating'
 try {
- if($previousTask){Disable-ScheduledTask -TaskName $TaskName | Out-Null;Stop-ScheduledTask -TaskName $TaskName}
+ if($previousTask){Disable-ScheduledTask -TaskName $TaskName | Out-Null;Stop-PcDeviceTaskAndWait -TaskName $TaskName}
  [IO.File]::WriteAllText($connectionStatus,'{"status":"installing"}')
  $taskXml=New-PcDeviceTaskXml -InstallRoot $InstallRoot -NodePath $nodePath -StateDir $StateDir -TaskName $TaskName
  if($keepDisconnected){$taskDocument=[xml]$taskXml;$taskDocument.Task.Settings.Enabled='false';$taskXml=$taskDocument.OuterXml}
@@ -90,7 +90,10 @@ try {
  Write-InstallRecord 'verified'
 }catch{
  $activationError=$_.Exception.Message
- Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
+ if(Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue){
+  try{Stop-PcDeviceTaskAndWait -TaskName $TaskName}
+  catch{Write-InstallRecord 'recovery_required';throw ('Setup could not stop its task before restoration. The saved task-before-install.xml and code are retained. '+$activationError)}
+ }
  if($previousXml){
   try{Register-ScheduledTask -TaskName $TaskName -Xml $previousXml -Force | Out-Null;if(-not $keepDisconnected){Start-ScheduledTask -TaskName $TaskName};Write-InstallRecord 'rolled_back'}
   catch{Write-InstallRecord 'recovery_required';throw ('Setup and automatic task restoration failed. Inspect the saved task-before-install.xml. '+$activationError)}

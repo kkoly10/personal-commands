@@ -16,12 +16,8 @@ try{
    return
   }
   Disable-ScheduledTask -TaskName $TaskName | Out-Null
-  Stop-ScheduledTask -TaskName $TaskName
-  $deadline=[DateTime]::UtcNow.AddSeconds(10)
-  while((Get-ScheduledTask -TaskName $TaskName).State -eq 'Running'){
-   if([DateTime]::UtcNow -ge $deadline){throw 'The version task did not stop; code was retained.'}
-   Start-Sleep -Milliseconds 100
-  }
+  . (Join-Path $PSScriptRoot '..\native\windows\device-lifecycle.ps1')
+  Stop-PcDeviceTaskAndWait -TaskName $TaskName
   Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false
  }
  if(-not $ShortcutPath){$ShortcutPath=Join-Path ([Environment]::GetFolderPath('Desktop')) 'Personal Commands.lnk'}

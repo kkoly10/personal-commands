@@ -1,0 +1,64 @@
+{
+  "error": "No human input failure is hidden by a successful page load\n+ actual - expected\n\n+ [\n+   {\n+     action: 'input',\n+     code: 'BROWSER_PROTOCOL_FAILED',\n+     engine: 'webkit',\n+     type: 'response'\n+   },\n+   {\n+     action: 'input',\n+     code: 'BROWSER_PROTOCOL_FAILED',\n+     engine: 'webkit',\n+     type: 'response'\n+   }\n+ ]\n- []\n",
+  "checks": [
+    {
+      "engine": "webkit",
+      "firstTapSelectsAll": true,
+      "typingReplacesLongAddress": true,
+      "nativeBackAndForward": true,
+      "oneReload": true,
+      "iconDisclosure": true
+    },
+    {
+      "engine": "webkit",
+      "selectAllAndCaretEditing": true,
+      "dirtyAddressRetained": true,
+      "escapeRestoresCurrentUrl": true,
+      "escapeClosesOptionsAndRestoresFocus": true,
+      "expandedControlsReachable": true
+    },
+    {
+      "engine": "chromium",
+      "selectAllAndCaretEditing": true,
+      "dirtyAddressRetained": true,
+      "escapeRestoresCurrentUrl": true,
+      "escapeClosesOptionsAndRestoresFocus": true,
+      "expandedControlsReachable": true
+    }
+  ],
+  "captures": [
+    "webkit-expanded.png",
+    "webkit-width-320.png",
+    "webkit-width-390.png",
+    "webkit-keyboard-height.png",
+    "webkit-landscape.png",
+    "chromium-expanded.png"
+  ],
+  "errors": [],
+  "relayIssues": [
+    {
+      "engine": "webkit",
+      "type": "response",
+      "action": "input",
+      "code": "BROWSER_PROTOCOL_FAILED"
+    },
+    {
+      "engine": "webkit",
+      "type": "response",
+      "action": "input",
+      "code": "BROWSER_PROTOCOL_FAILED"
+    }
+  ],
+  "protocolFailures": [
+    {
+      "method": "Page.getNavigationHistory",
+      "inputKind": "history",
+      "code": "BROWSER_PROTOCOL_FAILED"
+    },
+    {
+      "method": "Page.getNavigationHistory",
+      "inputKind": "history",
+      "code": "BROWSER_PROTOCOL_FAILED"
+    }
+  ]
+}

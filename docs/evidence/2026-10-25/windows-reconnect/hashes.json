@@ -1,0 +1,32 @@
+[
+  {
+    "path": "agent/scripts/device-control.ps1",
+    "bytes": 5063,
+    "sha256": "aabe108c0971546347bce182bb8049002c885e174ccab6adb44a4e15b1b4cf2e"
+  },
+  {
+    "path": "agent/tests/windows-control-errors.test.mjs",
+    "bytes": 3260,
+    "sha256": "8b3ef5a86b7d2d7783e755eadbfa176d094c3997727e3699e86d45c529b3eda3"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/mac-focused-green.tap",
+    "bytes": 1523,
+    "sha256": "db43121dc2f4b478a71dc30d1cc9c32566414dc05514bd81e0fb8caf46f65bc4"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/mac-missing-dependency-red.tap",
+    "bytes": 1588,
+    "sha256": "1c8803824d161f86e7e0952fdeb6ad895fadd6866c5c6adceb9aea04d3628e2f"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/panel-corrected-green.json",
+    "bytes": 3250,
+    "sha256": "14a4062feeb737beb9b5bd5a0f2390065a8c7be9e0eade6f6b5059c301bfe352"
+  },
+  {
+    "path": "docs/evidence/2026-10-25/windows-reconnect/panel-original-red.json",
+    "bytes": 7956,
+    "sha256": "7d537045a3d9b23c90dceb197f20c463715047aeca9f19724302414797737b9e"
+  }
+]

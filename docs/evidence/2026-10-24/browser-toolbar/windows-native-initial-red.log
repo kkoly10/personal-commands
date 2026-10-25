@@ -1,0 +1,41 @@
+✔ CDP notifications are delivered and disconnect fences pending work (2.6975ms)
+✔ headed browser effects retain foreground protection; isolated headless actions use exact session locks (1.0988ms)
+✔ two exact windows, takeover during press, durable receipts and second-writer exclusion (3327.6616ms)
+✔ developer diagnostics explain a broken preview without returning request credentials or bodies (1230.4843ms)
+✔ browser upload and download preserve actual bytes, path scope and owner binding (1640.7988ms)
+✔ large artifact chunks have an independent full-file hash and detect modification between chunks (357.6822ms)
+✔ real registry credentials gate HTTP viewer frames, controls, input and revocation (1713.2944ms)
+✔ human text refuses a missing or read-only target, then reaches an explicitly focused editable field (1562.003ms)
+✔ human history uses native entries across pages and SPA state, rejects stale targets, and reload never repeats input (1481.995ms)
+✔ agent completes a popup authentication fixture, returns to its opener, and preserves exact page identity (1959.1374ms)
+✔ the native tool catalog exposes explicit page selection with a durable operation ID (1.7332ms)
+✔ hard manager crash preserves the exact browser, unknown effects and human ownership (2926.0607ms)
+✖ a substituted browser record cannot close or adopt an unrelated owned test browser (5912.8785ms)
+✔ managed tools use authenticated runtime, per-effect privacy fences and real human routes (2029.1255ms)
+✔ visible owned Chromium submits trusted input exactly once: fresh (1618.5017ms)
+✔ visible owned Chromium submits trusted input exactly once: recovered (1681.1488ms)
+✔ visible owned Chromium submits trusted input exactly once: human-handback (1748.594ms)
+✔ visible owned Chromium submits trusted input exactly once: wrong-final-text (4297.0686ms)
+✔ real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup (1989.3354ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86359.0321
+
+✖ failing tests:
+
+test at agent\tests\managed-browser-recovery.test.mjs:73:1
+✖ a substituted browser record cannot close or adopt an unrelated owned test browser (5912.8785ms)
+  Error [AgentError]: BROWSER CLEANUP UNCONFIRMED.
+      at browserError (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/browser/chromium.mjs:9:33)
+      at file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/browser/chromium.mjs:116:24
+      at async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/managed-browser-recovery.test.mjs:84:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'BROWSER_CLEANUP_UNCONFIRMED',
+    details: undefined
+  }

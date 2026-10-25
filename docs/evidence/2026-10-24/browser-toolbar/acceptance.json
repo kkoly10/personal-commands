@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-25T04:13:00.667Z",
+  "status": "SCOPED_TOOLBAR_PUBLISHED_CONNECTED_NATIVE_ACCEPTANCE_VERIFIED_PHYSICAL_PHONE_OPEN",
+  "scope": "SCOPE-045",
+  "frozenBrowserSource": "dac7ae2db8c20bc46f86b433b4c28978fda15ed7",
+  "reconciledInstalledSource": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+  "pullRequest": "https://github.com/kkoly10/personal-commands/pull/27",
+  "tests": {
+    "windowsNative": {
+      "file": "docs/evidence/2026-10-24/browser-toolbar/windows-native.log",
+      "passed": 19,
+      "skipped": 0,
+      "failed": 0
+    },
+    "macNative": {
+      "file": "docs/evidence/2026-10-24/browser-toolbar/mac-native.log",
+      "passed": 19,
+      "skipped": 0,
+      "failed": 0
+    },
+    "windowsCloud": {
+      "file": "docs/evidence/2026-10-24/browser-toolbar/windows-cloud.log",
+      "passed": 259,
+      "skipped": 14,
+      "failed": 0
+    },
+    "macCloud": {
+      "file": "docs/evidence/2026-10-24/browser-toolbar/mac-cloud.log",
+      "passed": 280,
+      "skipped": 12,
+      "failed": 0
+    },
+    "linux": {
+      "file": "docs/evidence/2026-10-24/browser-toolbar/linux-native.log",
+      "passed": 18,
+      "skipped": 0,
+      "failed": 0
+    },
+    "windowsReconciliation": {
+      "file": "docs/evidence/2026-10-24/browser-toolbar/windows-reconciled-affected.log",
+      "passed": 11,
+      "skipped": 0,
+      "failed": 0
+    }
+  },
+  "macReconciliation": {
+    "passed": 4,
+    "skipped": 7,
+    "platform": "Windows skips"
+  },
+  "actualInstalledWindowsMacHistoryAndReload": true,
+  "independentReloadCountVerified": true,
+  "operationReplayPreventedDuplicateEffects": true,
+  "emulatedWebKitPhonePassed": true,
+  "zeroRelayInputErrors": true,
+  "sourceEquivalentAfterConcurrentMerge": true,
+  "ownerHumanBrowsersPreserved": 3,
+  "allFixtureBrowsersAndServersClosed": true,
+  "qaFoldersRecycled": true,
+  "productionV11BytesVerified": true,
+  "imageHashes": {
+    "webkit-expanded.png": "03b4b5329012d4632d6e70fa6fd6b5240e858ec280e1e84cdc20db7aa2286b12",
+    "webkit-keyboard-height.png": "7d99316e536d323ab029663194f96c3590afbde3e2c7f5c65caea282f6b08c1d",
+    "webkit-landscape.png": "982f429e7d02e23a2132243dc3d8255490ef87d8cab53c1a0f41af9907638065"
+  },
+  "githubHostedCiUsed": false,
+  "additionalPaidInfrastructure": false,
+  "physicalChatGptIPhoneQualified": false,
+  "realProviderAuthenticationQualified": false,
+  "otherWindows10Updated": false,
+  "publicInstallerChanged": false,
+  "originalCommercialGatesRemainOpen": true,
+  "textEvidenceNormalization": "LF line endings with one terminating newline; transfer receipts retain raw source hashes",
+  "limitations": [
+    "Generic Mac/cloud runtime provenance remains separately qualified through release/package manifests.",
+    "Existing open host panels may retain older cached code.",
+    "No general automatic upgrade handoff, whole-tool certification or commercial-load qualification."
+  ]
+}

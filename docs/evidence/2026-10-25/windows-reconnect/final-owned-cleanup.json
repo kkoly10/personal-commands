@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"cwd\":\"C:\\\\\",\"pid\":8140,\"args\":[\"-NoLogo\",\"-NoProfile\",\"-NonInteractive\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"C:\\\\Users\\\\Komlan\\\\.personal-commands-device\\\\runtime\\\\shell-scripts\\\\9a001686-7f95-4b63-8585-3df3d8569b5d.ps1\"],\"lines\":[{\"n\":0,\"kind\":\"stdout\",\"text\":\"{\\\"ExactOwnedResidualAbsent\\\":true,\\\"OwnedRoots\\\":[],\\\"OwnedTasks\\\":[],\\\"At\\\":\\\"2026-10-25T03:16:32.2178580Z\\\"}\",\"bytesOmitted\":0,\"lineTruncated\":false}],\"stdin\":{\"closed\":false,\"available\":false,\"errorCode\":null,\"eofRequested\":false,\"writableEnded\":false,\"writableFinished\":false},\"offset\":0,\"signal\":null,\"status\":\"exited\",\"taskId\":null,\"endedAt\":\"2026-10-25T03:16:32.266Z\",\"activity\":{\"state\":\"finished\",\"confidence\":\"observed_exit\",\"lastInputAt\":null,\"lastOutputAt\":1792898192228,\"partialOutput\":[],\"waitingForInput\":\"not_observed\"},\"exitCode\":0,\"nextLine\":1,\"rendered\":\"[stdout] {\\\"ExactOwnedResidualAbsent\\\":true,\\\"OwnedRoots\\\":[],\\\"OwnedTasks\\\":[],\\\"At\\\":\\\"2026-10-25T03:16:32.2178580Z\\\"}\",\"timedOut\":false,\"sessionId\":\"1b433ae5-fd29-4e23-9da9-784d4bdec7f1\",\"startedAt\":\"2026-10-25T03:16:30.316Z\",\"truncated\":false,\"durationMs\":1965,\"executable\":\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\",\"nextOffset\":1,\"rootExited\":true,\"interactive\":false,\"moreAvailable\":false,\"outputCapture\":{\"streams\":{\"stderr\":{\"bytes\":0,\"truncated\":false,\"unavailable\":false,\"observedBytes\":0},\"stdout\":{\"bytes\":103,\"truncated\":false,\"unavailable\":false,\"observedBytes\":103}},\"available\":true,\"maximumBytesPerStream\":8388608},\"ownerClientId\":\"hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b\",\"outputComplete\":true,\"resourcePolicy\":null,\"sourceTruncated\":false,\"availableFromLine\":0,\"droppedBeforeOffset\":false,\"resourceLimitExceeded\":null,\"requestId\":\"b6b86206-8c64-4536-af7f-06cae75a93ba\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

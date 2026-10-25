@@ -1,0 +1,26 @@
+{
+  "frozen": "dac7ae2db8c20bc46f86b433b4c28978fda15ed7",
+  "reconciled": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+  "concurrentParent": "78cfbce7af59672c2c4744c0b70e805a8522a6da",
+  "compared": [
+    "agent/src/browser",
+    "agent/protocol",
+    "agent/package.json",
+    "agent/package-lock.json",
+    "cloud/connection",
+    "shared"
+  ],
+  "changedBrowserPaths": [],
+  "sourceHashes": {
+    "agent/src/browser/sessions.mjs": "0d63fc7e5fc7b17cf16f5f4496e8dcb121897df3f63d5e4b8b43df63fad8e312",
+    "agent/src/browser/chromium.mjs": "4fd3bced3e688879e8fc05e6196da2998de2df0e085cd6c3b5b4221c0955812f",
+    "agent/src/browser/tools.mjs": "fa0c81e189db6b40e20d66835bcec0d11bff448887a70efd1a5fcb51505c2f9a",
+    "agent/protocol/browser-input.v2.schema.json": "ea099c58eada9edde31bf53432d19a745c339c12cd8e9d1b36389b47913ee4a5",
+    "cloud/connection/browser-ui/app.mjs": "891de4e46224ae0cc1a710be78f185ff2e0c0586d2a54362340c7d5d70d8f3aa",
+    "cloud/connection/browser-ui/view.html": "c415c79d35ecb4726c3e6fbc60154033cab9e51a13df7493beb2208a0403f24b",
+    "cloud/connection/browser-ui/style.css": "690ac56273938ef09646e9a27a106099f7f300063f84ade9db9cda59b3f7539c",
+    "cloud/connection/public/browser/app.html": "e960f0ea09118930d3ce2d8d2e4d75048c6982146a920be112d93c63438158b7",
+    "cloud/connection/public/browser/browser.js": "231ec485ab1321951f7ae015db7dc915d4374c73a2ed506d061190f660a02fb0",
+    "cloud/connection/public/browser/browser.css": "690ac56273938ef09646e9a27a106099f7f300063f84ade9db9cda59b3f7539c"
+  }
+}

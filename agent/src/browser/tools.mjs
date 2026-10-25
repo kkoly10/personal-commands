@@ -6,6 +6,8 @@ const object=(properties,required=[])=>({type:'object',properties,required,addit
 const operationId={...id,minLength:8};
 const action={oneOf:[
   object({kind:{const:'navigate'},url:{type:'string',format:'uri'}},['kind','url']),
+  object({kind:{const:'history'},direction:{enum:['back','forward']},entryId:{type:'integer'}},['kind','direction','entryId']),
+  object({kind:{const:'reload'}},['kind']),
   object({kind:{const:'click'},ref:id},['kind','ref']),
   object({kind:{const:'type'},ref:id,text:{type:'string',maxLength:16000}},['kind','ref','text']),
   object({kind:{const:'select'},ref:id,value:{type:'string',maxLength:2000}},['kind','ref','value']),

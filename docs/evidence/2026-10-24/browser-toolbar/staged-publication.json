@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-25T04:05:23.456Z",
+  "origin": "https://personal-commands-connection-adflj3hvs-komlan-kouhikos-projects.vercel.app",
+  "uiResource": "ui://personal-commands/browser/v11.html",
+  "frozenApplication": "dac7ae2db8c20bc46f86b433b4c28978fda15ed7",
+  "reconciledSource": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+  "routes": [
+    {
+      "route": "/mcp",
+      "resourceMatches": true
+    },
+    {
+      "route": "/mcp/hub",
+      "resourceMatches": true
+    },
+    {
+      "route": "/mcp/browser",
+      "resourceMatches": true
+    }
+  ],
+  "viewerOpened": false,
+  "ownerBrowserTouched": false,
+  "jsSha256": "231ec485ab1321951f7ae015db7dc915d4374c73a2ed506d061190f660a02fb0",
+  "cssSha256": "690ac56273938ef09646e9a27a106099f7f300063f84ade9db9cda59b3f7539c",
+  "htmlSha256": "e960f0ea09118930d3ce2d8d2e4d75048c6982146a920be112d93c63438158b7",
+  "oldResourceFreshReadMatches": true,
+  "standaloneHasNavigation": true
+}

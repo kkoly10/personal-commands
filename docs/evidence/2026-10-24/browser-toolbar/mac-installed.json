@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+  "at": "2026-10-25T04:01:06.863Z",
+  "phase": "verified",
+  "result": {
+    "ok": true,
+    "mode": "full",
+    "sourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+    "ownerTrustActive": true,
+    "cloudConnection": {
+      "configured": true,
+      "verified": true,
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+    },
+    "desktopShortcut": "updated",
+    "legacyShortcut": "already_absent"
+  },
+  "history": [
+    {
+      "at": "2026-10-25T04:01:02.590Z",
+      "phase": "applying"
+    },
+    {
+      "at": "2026-10-25T04:01:06.863Z",
+      "phase": "verified",
+      "result": {
+        "ok": true,
+        "mode": "full",
+        "sourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+        "ownerTrustActive": true,
+        "cloudConnection": {
+          "configured": true,
+          "verified": true,
+          "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+        },
+        "desktopShortcut": "updated",
+        "legacyShortcut": "already_absent"
+      }
+    }
+  ]
+}

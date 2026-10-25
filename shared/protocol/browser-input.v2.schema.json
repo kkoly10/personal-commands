@@ -160,6 +160,41 @@
               "format": "uri"
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "direction",
+            "entryId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "history"
+            },
+            "direction": {
+              "enum": [
+                "back",
+                "forward"
+              ]
+            },
+            "entryId": {
+              "type": "integer"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "reload"
+            }
+          }
         }
       ]
     }
