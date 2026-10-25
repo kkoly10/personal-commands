@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Restore the exact previous per-user connection task; preserve all owner controls",
+  "file": "PersonalCommands-Recover-20261025-x64.exe",
+  "sha256": "629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1",
+  "bytes": 80351,
+  "sourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+  "payloadTree": "e83abab6ebafd19ea251243680724330e73d59f83e3b420e5b1addea37c7aa07",
+  "publisherAuthenticated": false,
+  "qualification": "Actual compiled Windows 11 disposable task/control preservation; live Windows 10 recovery pending"
+}

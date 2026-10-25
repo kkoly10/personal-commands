@@ -2,6 +2,11 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {installerDownload} from '../public/setup/windows-release.mjs';
 const manifest=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release.json',import.meta.url),'utf8'));
 const expected='7594559b3c961d07c17b1f65aa5e671cda4dd9141e88b405555d1792f5453024'; // Independently frozen Windows build, Mac download and GitHub asset digest, before web publication.
+test('recovery download matches the independently tested executable and discloses the live recovery boundary',async()=>{
+ const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-recovery-20261025.json',import.meta.url),'utf8')),data=await fs.readFile(new URL('../public/setup/PersonalCommands-Recover-20261025-x64.exe',import.meta.url));
+ assert.equal(data.length,80351);assert.equal(meta.bytes,data.length);assert.equal(createHash('sha256').update(data).digest('hex'),'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.sha256,'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.publisherAuthenticated,false);assert.match(meta.qualification,/live Windows 10 recovery pending/);
+ const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/must not be launched remotely/);assert.match(page,/Source 154ac1013530/);
+});
 test('published executable matches the frozen real Windows artifact, manifest and public page',async()=>{
  const release=installerDownload(manifest),bytes=await fs.readFile(new URL('../public'+release.url,import.meta.url));
  assert.equal(bytes.length,24568697);assert.equal(bytes.length,manifest.bytes);assert.equal(manifest.sourceCommit,'154ac10135305105d888b50e3b94e67b67b6aa63');assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);assert.equal(manifest.sha256,expected);
