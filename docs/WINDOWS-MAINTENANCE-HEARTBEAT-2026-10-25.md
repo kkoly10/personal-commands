@@ -24,3 +24,9 @@ The targeted repair requires Windows approval because the failed worker cannot u
 - Raw evidence is retained under `docs/evidence/2026-10-25/maintenance-heartbeat/`. No hosted GitHub CI or global UAC setting change is used.
 
 The targeted updater is not a complete fleet updater. It refuses unknown versions and partial/interrupted prior repairs for explicit reconciliation. It does not merge PR 30, install its JavaScript tools into the connected agent, repair Windows system files, or close the original commercial/full-stack gates.
+
+## Publication and final installed state
+
+[PR 34](https://github.com/kkoly10/personal-commands/pull/34) merged the correction into the existing draft PR 30 branch at `3d6da7f24d6b70c13c9a961e6dfd8b59746e41f5`. That draft remains separate from default main. [PR 33](https://github.com/kkoly10/personal-commands/pull/33) separately merged the installed PowerShell execution correction to main.
+
+The repair launcher exited with `WINDOWS_REPAIR_ELEVATION_NOT_COMPLETED`; cancellation versus timeout was not independently established. Subsequent native inspection still reports `storageVerified:true`, `ready:false`, `WINDOWS_ADMINISTRATOR_EXECUTOR_NOT_RUNNING`. The target desktop shortcut **Repair Personal Commands maintenance** points to the hash-verified frozen repair launcher. Owner completion of that Windows elevation and the subsequent live probe/restart/replay checks remain required. No recurring model-side approval was added.
