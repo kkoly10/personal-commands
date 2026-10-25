@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "sourceCommit": "4f65378ea5d2d391cb80c938e8683db902f80fcf",
+  "macFullInitial": {
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "sessionId": "9ba2133c-3bb8-4723-bb9b-cd029b1bea6a",
+    "exitCode": 1,
+    "tests": 988,
+    "passed": 852,
+    "failed": 6,
+    "skipped": 130,
+    "capturedStdoutBytes": 107672,
+    "captureTruncated": false,
+    "failures": [
+      {"test": "generated device catalog preserves every actual native MCP entry point and schema", "causeObserved": "requestContext missing from generated task schema", "correction": "Updated native extra descriptors and regenerated retained catalog; two catalog tests subsequently passed."},
+      {"test": "the simple local control panel matches its locally built manifest", "causeObserved": "Fresh development worktree lacked the local native build."},
+      {"test": "phone app inventory uses native NSWorkspace without Apple Events", "code": "NATIVE_BUILD_STALE"},
+      {"test": "Control GUI is not required for native phone app inventory", "code": "NATIVE_BUILD_STALE"},
+      {"test": "actual compiled system-dialog helper reports permissions and geometry without changing UI", "code": "SYSTEM_DIALOG_BUILD_REQUIRED"},
+      {"test": "actual native helper rejects unsupported actions and honors disposable stop/privacy markers", "code": "SYSTEM_DIALOG_BUILD_REQUIRED"}
+    ]
+  },
+  "windowsInitial": {
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "nodeVersion": "v24.15.0",
+    "combinedTargeted": {"tests": 33, "passed": 32, "failed": 1, "skipped": 0},
+    "newFeatureOnly": {"tests": 19, "passed": 19, "failed": 0, "skipped": 0},
+    "webIntegrationAndRegression": {"tests": 20, "passed": 20, "failed": 0, "skipped": 0},
+    "existingFailure": {
+      "test": "long-running process retains workspace while unrelated work and stop can proceed",
+      "file": "agent/tests/task-privacy-lifecycle.test.mjs",
+      "line": 81,
+      "actual": true,
+      "expected": false,
+      "baselineCommit": "3dc7cec3ce98247fdd078edab6b5ad536dcecc8b",
+      "baselineReproduced": true,
+      "baselineSuite": {"tests": 10, "passed": 9, "failed": 1, "skipped": 0},
+      "rootCause": "Not established by this comparison. The assertion also fails on unchanged main in a separate Windows worktree."
+    }
+  },
+  "nativeBuildCorrection": {
+    "sessionId": "288ff636-3ec5-4570-bd0b-4645e45c719b",
+    "exitCode": 0,
+    "scope": "Compiled native helpers and control app only in the development worktree; no installation or permission changes."
+  },
+  "uncertainReply": {
+    "requestId": "61464173-7a43-4d76-8a6d-b049f0f753c2",
+    "error": "CONNECTION_DATABASE_TIMEOUT",
+    "reconciledUsing": "devices.receipt",
+    "receiptState": "completed",
+    "exitCode": 0,
+    "replayed": false,
+    "observed": "Web integration final run 20/20; source check 410 modules passed."
+  }
+}

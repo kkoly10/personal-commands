@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "testedImplementationCommit": "d8e8283b74ad5d59ed4d287a10b223cab601f799",
+  "reviewedAt": "2026-10-25T07:09:10.148Z",
+  "status": "SOURCE_TESTED_OS_INSTALLATION_ACCEPTANCE_OPEN",
+  "mac": {
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "nodeVersion": "v26.7.0",
+    "logs": {
+      "mac-final-full.txt": {
+        "sha256": "ecc221584bdef934b6652bfc93203a03e60bfd96a53b28331aaee06f3d08e4ef",
+        "bytes": 105753,
+        "counts": {
+          "tests": 1033,
+          "pass": 894,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 139
+        },
+        "sourceCheck": "check ok: 418 JavaScript modules; dependencies exactly pinned"
+      },
+      "mac-final-cloud.txt": {
+        "sha256": "b9d2d5ff55b2b1dcee92fbcd2dc2419b3637a1ee5c28290696256df6b9eca6f6",
+        "bytes": 34622,
+        "counts": {
+          "tests": 298,
+          "pass": 286,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 12
+        },
+        "sourceCheck": null
+      },
+      "mac-protected-worker.tap": {
+        "sha256": "10c25c2f654eb172730c538992c92726a3407ad17d507b49c1424b30bcb44414",
+        "bytes": 14206,
+        "counts": {
+          "tests": 63,
+          "pass": 53,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 10
+        },
+        "sourceCheck": null
+      }
+    }
+  },
+  "windows": {
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "hostname": "DESKTOP-GK1O0VJ",
+    "nodeVersion": "v24.15.0",
+    "rawLogDirectory": "C:\\Users\\Komlan\\Documents\\PC-Task-Consent-20261025\\docs\\evidence\\2026-10-25\\windows-execution-repairs",
+    "sourceCheck": "check ok: 418 JavaScript modules; dependencies exactly pinned",
+    "nativeBuild": "ALL_WINDOWS_NATIVE_COMPONENTS_REBUILT",
+    "logs": {
+      "windows-protected-worker.tap": {
+        "sha256": "dc70f9df2770a36b3a08fe13eda597ff416cdebcad7063239846ed7e1d0e86f6",
+        "bytes": 29846,
+        "encoding": "utf16le",
+        "counts": {
+          "tests": 65,
+          "pass": 65,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "windows-final-regression.txt": {
+        "sha256": "79ed417e820729e70f730aef38b34f834235449d2f011e72f6246a533a191d03",
+        "bytes": 15008,
+        "encoding": "utf8",
+        "counts": {
+          "tests": 153,
+          "pass": 141,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 12
+        },
+        "selectedFiles": 21,
+        "installerReconnectSuitesIncluded": false
+      }
+    },
+    "privilegeObservation": {
+      "observedAt": "2026-10-25T07:04:46.495Z",
+      "subjectPid": 15060,
+      "elevated": false,
+      "fixedMaintenanceReady": false,
+      "reasonCode": "WINDOWS_ADMINISTRATOR_EXECUTOR_NOT_ENROLLED"
+    }
+  },
+  "originalRepairTarget": {
+    "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+    "hostname": "DESKTOP-MROET3A",
+    "statusObserved": "offline",
+    "lastSeen": "2026-10-25T04:37:31.653613+00:00",
+    "realRegistryRepairPerformed": false
+  },
+  "actualElevatedInstallationTested": false,
+  "actualPrivilegedRepairTested": false,
+  "installedAgentChanged": false,
+  "mergedToMain": false,
+  "productionDeployed": false,
+  "otherAgentInstallerWorkPreserved": true,
+  "knownHistoricalFailures": {
+    "source": "9a500c513f87fdcb9b5ed535789beea0e8da7abb",
+    "windowsFull": {
+      "tests": 1005,
+      "pass": 842,
+      "fail": 3,
+      "skipped": 160,
+      "sha256": "0ca170d44348349831014b80dad004b7a83695e48d3656e76849d106c2141209"
+    },
+    "disposition": [
+      "English-message assertion corrected to stable error code and passed current native tests.",
+      "Two installer tests observed the global setup lock held during other-agent work; lock and owned processes left intact."
+    ]
+  },
+  "limitations": [
+    "Test selections overlap; do not sum them as unique tests.",
+    "Skipped cases are not passes.",
+    "Latest Windows qualification is targeted plus affected-area regression, not a complete Windows suite.",
+    "Positive elevated executor installation and protected privileged execution remain unobserved.",
+    "Real registry changes were limited to disposable HKCU fixtures.",
+    "PowerShell classification is not an arbitrary-code sandbox; opaque interpreters keep conservative fallback.",
+    "Mac raw-text shell classifier and installed agent releases remain unchanged."
+  ],
+  "report": "docs/WINDOWS-EXECUTION-RELEASE-REVIEW-2026-10-25.md",
+  "installerHandoff": "docs/WINDOWS-MAINTENANCE-INSTALLER-HANDOFF-2026-10-25.md"
+}

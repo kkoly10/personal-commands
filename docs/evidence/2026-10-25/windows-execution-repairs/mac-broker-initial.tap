@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: generated device catalog preserves every actual native MCP entry point and schema
+ok 1 - generated device catalog preserves every actual native MCP entry point and schema
+  ---
+  duration_ms: 99.984791
+  type: 'test'
+  ...
+# Subtest: catalog generation refuses duplicate runtime and extra entry points
+ok 2 - catalog generation refuses duplicate runtime and extra entry points
+  ---
+  duration_ms: 0.361667
+  type: 'test'
+  ...
+# Subtest: verified human can use a direct non-AI action in Private Human while AI is denied
+ok 3 - verified human can use a direct non-AI action in Private Human while AI is denied
+  ---
+  duration_ms: 56.739084
+  type: 'test'
+  ...
+# Subtest: private state remains latched across a runtime restart and a fresh nonprivate pairing
+ok 4 - private state remains latched across a runtime restart and a fresh nonprivate pairing
+  ---
+  duration_ms: 59.437916
+  type: 'test'
+  ...
+# Subtest: removing a persisted privacy file is not treated as a handback
+ok 5 - removing a persisted privacy file is not treated as a handback
+  ---
+  duration_ms: 27.669417
+  type: 'test'
+  ...
+# Subtest: a whole task keeps foreground ownership between fill and submit
+ok 6 - a whole task keeps foreground ownership between fill and submit
+  ---
+  duration_ms: 129.085291
+  type: 'test'
+  ...
+# Subtest: task completion metadata prevents duplicate execution after a runtime restart
+ok 7 - task completion metadata prevents duplicate execution after a runtime restart
+  ---
+  duration_ms: 90.562459
+  type: 'test'
+  ...
+# Subtest: uncertain task does not blindly repeat completed earlier steps
+ok 8 - uncertain task does not blindly repeat completed earlier steps
+  ---
+  duration_ms: 93.960958
+  type: 'test'
+  ...
+# Subtest: long-running process retains workspace while unrelated work and stop can proceed
+ok 9 - long-running process retains workspace while unrelated work and stop can proceed
+  ---
+  duration_ms: 110.087333
+  type: 'test'
+  ...
+# Subtest: another authenticated client cannot terminate an owned process
+ok 10 - another authenticated client cannot terminate an owned process
+  ---
+  duration_ms: 20.141958
+  type: 'test'
+  ...
+# Subtest: private in-flight result is not later disclosed through the replay cache
+ok 11 - private in-flight result is not later disclosed through the replay cache
+  ---
+  duration_ms: 48.033084
+  type: 'test'
+  ...
+# Subtest: shutdown does not release device authority while a tracked action remains in flight
+ok 12 - shutdown does not release device authority while a tracked action remains in flight
+  ---
+  duration_ms: 34.948125
+  type: 'test'
+  ...
+# Subtest: a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+ok 13 - a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+  ---
+  duration_ms: 32.12175
+  type: 'test'
+  ...
+# Subtest: changed plans and invalid identities fail before another elevation
+ok 14 - changed plans and invalid identities fail before another elevation
+  ---
+  duration_ms: 23.869125
+  type: 'test'
+  ...
+# Subtest: another client cannot read or cancel the original repair receipt
+ok 15 - another client cannot read or cancel the original repair receipt
+  ---
+  duration_ms: 19.803792
+  type: 'test'
+  ...
+# Subtest: request status never replays an unconfirmed operation or elevation
+ok 16 - request status never replays an unconfirmed operation or elevation
+  ---
+  duration_ms: 25.81975
+  type: 'test'
+  ...
+# Subtest: cancellation remains a request until the elevated worker confirms it
+ok 17 - cancellation remains a request until the elevated worker confirms it
+  ---
+  duration_ms: 20.771584
+  type: 'test'
+  ...
+# Subtest: revocation and runtime close write only owned task cancellation markers
+ok 18 - revocation and runtime close write only owned task cancellation markers
+  ---
+  duration_ms: 21.13475
+  type: 'test'
+  ...
+# Subtest: a control-state change during preflight prevents any repair launch
+ok 19 - a control-state change during preflight prevents any repair launch
+  ---
+  duration_ms: 1.243792
+  type: 'test'
+  ...
+# Subtest: forged completion data cannot certify a repair
+ok 20 - forged completion data cannot certify a repair
+  ---
+  duration_ms: 34.121375
+  type: 'test'
+  ...
+# Subtest: a valid OS receipt reports command exit scope, not problem resolution
+ok 21 - a valid OS receipt reports command exit scope, not problem resolution
+  ---
+  duration_ms: 31.677792
+  type: 'test'
+  ...
+# Subtest: Restricted mode and forged schema privileges cannot launch the administrative tool
+ok 22 - Restricted mode and forged schema privileges cannot launch the administrative tool
+  ---
+  duration_ms: 31.773375
+  type: 'test'
+  ...
+# Subtest: privilege observation on other platforms never pretends Windows elevation exists
+ok 23 - privilege observation on other platforms never pretends Windows elevation exists
+  ---
+  duration_ms: 0.155
+  type: 'test'
+  ...
+# Subtest: native Windows token inspection and fixed helper execution preserve actual OS elevation requirements
+ok 24 - native Windows token inspection and fixed helper execution preserve actual OS elevation requirements # SKIP
+  ---
+  duration_ms: 0.032208
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 794.768833

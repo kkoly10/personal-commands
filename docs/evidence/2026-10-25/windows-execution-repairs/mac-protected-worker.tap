@@ -1,0 +1,388 @@
+TAP version 13
+# Subtest: generated device catalog preserves every actual native MCP entry point and schema
+ok 1 - generated device catalog preserves every actual native MCP entry point and schema
+  ---
+  duration_ms: 97.773708
+  type: 'test'
+  ...
+# Subtest: catalog generation refuses duplicate runtime and extra entry points
+ok 2 - catalog generation refuses duplicate runtime and extra entry points
+  ---
+  duration_ms: 0.30625
+  type: 'test'
+  ...
+# Subtest: command classifier catches catastrophic, privileged, network and remote write patterns
+ok 3 - command classifier catches catastrophic, privileged, network and remote write patterns
+  ---
+  duration_ms: 1.229625
+  type: 'test'
+  ...
+# Subtest: developer mode denies raw host shell
+ok 4 - developer mode denies raw host shell
+  ---
+  duration_ms: 2.723083
+  type: 'test'
+  ...
+# Subtest: full shell still blocks network commands and catastrophic commands by default
+ok 5 - full shell still blocks network commands and catastrophic commands by default
+  ---
+  duration_ms: 1.147333
+  type: 'test'
+  ...
+# Subtest: developer UI requires expected app and rejects dangerous semantic labels
+ok 6 - developer UI requires expected app and rejects dangerous semantic labels
+  ---
+  duration_ms: 1.552375
+  type: 'test'
+  ...
+# Subtest: kill switch blocks reads and writes except narrow health
+ok 7 - kill switch blocks reads and writes except narrow health
+  ---
+  duration_ms: 2.47325
+  type: 'test'
+  ...
+# Subtest: Private Human blocks reads and writes until the marker is removed locally
+ok 8 - Private Human blocks reads and writes until the marker is removed locally
+  ---
+  duration_ms: 1.19175
+  type: 'test'
+  ...
+# Subtest: verified human can use a direct non-AI action in Private Human while AI is denied
+ok 9 - verified human can use a direct non-AI action in Private Human while AI is denied
+  ---
+  duration_ms: 47.8135
+  type: 'test'
+  ...
+# Subtest: private state remains latched across a runtime restart and a fresh nonprivate pairing
+ok 10 - private state remains latched across a runtime restart and a fresh nonprivate pairing
+  ---
+  duration_ms: 37.320042
+  type: 'test'
+  ...
+# Subtest: removing a persisted privacy file is not treated as a handback
+ok 11 - removing a persisted privacy file is not treated as a handback
+  ---
+  duration_ms: 21.593083
+  type: 'test'
+  ...
+# Subtest: a whole task keeps foreground ownership between fill and submit
+ok 12 - a whole task keeps foreground ownership between fill and submit
+  ---
+  duration_ms: 101.109167
+  type: 'test'
+  ...
+# Subtest: task completion metadata prevents duplicate execution after a runtime restart
+ok 13 - task completion metadata prevents duplicate execution after a runtime restart
+  ---
+  duration_ms: 81.596958
+  type: 'test'
+  ...
+# Subtest: uncertain task does not blindly repeat completed earlier steps
+ok 14 - uncertain task does not blindly repeat completed earlier steps
+  ---
+  duration_ms: 84.388667
+  type: 'test'
+  ...
+# Subtest: long-running process retains workspace while unrelated work and stop can proceed
+ok 15 - long-running process retains workspace while unrelated work and stop can proceed
+  ---
+  duration_ms: 115.413709
+  type: 'test'
+  ...
+# Subtest: another authenticated client cannot terminate an owned process
+ok 16 - another authenticated client cannot terminate an owned process
+  ---
+  duration_ms: 16.6665
+  type: 'test'
+  ...
+# Subtest: private in-flight result is not later disclosed through the replay cache
+ok 17 - private in-flight result is not later disclosed through the replay cache
+  ---
+  duration_ms: 48.817333
+  type: 'test'
+  ...
+# Subtest: shutdown does not release device authority while a tracked action remains in flight
+ok 18 - shutdown does not release device authority while a tracked action remains in flight
+  ---
+  duration_ms: 39.560542
+  type: 'test'
+  ...
+# Subtest: legacy reboot-pending false positive is reproduced before native syntax refinement
+ok 19 - legacy reboot-pending false positive is reproduced before native syntax refinement
+  ---
+  duration_ms: 1.468958
+  type: 'test'
+  ...
+# Subtest: data and comments do not become executable operations
+ok 20 - data and comments do not become executable operations
+  ---
+  duration_ms: 0.155333
+  type: 'test'
+  ...
+# Subtest: literal invocation, module-qualified command and embedded executable paths remain classified
+ok 21 - literal invocation, module-qualified command and embedded executable paths remain classified
+  ---
+  duration_ms: 0.393292
+  type: 'test'
+  ...
+# Subtest: code-bearing arguments and dynamic evaluation keep conservative protection
+ok 22 - code-bearing arguments and dynamic evaluation keep conservative protection
+  ---
+  duration_ms: 0.131959
+  type: 'test'
+  ...
+# Subtest: mismatched, failed, missing or malformed parser facts cannot relax the legacy result
+ok 23 - mismatched, failed, missing or malformed parser facts cannot relax the legacy result
+  ---
+  duration_ms: 0.09175
+  type: 'test'
+  ...
+# Subtest: parser failure keeps the prior guard and never evaluates input
+ok 24 - parser failure keeps the prior guard and never evaluates input
+  ---
+  duration_ms: 0.116667
+  type: 'test'
+  ...
+# Subtest: human verification protection is not relaxed by a syntax receipt
+ok 25 - human verification protection is not relaxed by a syntax receipt
+  ---
+  duration_ms: 0.052375
+  type: 'test'
+  ...
+# Subtest: network and remote writes are classified as invocations rather than log text
+ok 26 - network and remote writes are classified as invocations rather than log text
+  ---
+  duration_ms: 0.075708
+  type: 'test'
+  ...
+# Subtest: native PowerShell parser distinguishes data/comment positions and never executes submitted commands
+ok 27 - native PowerShell parser distinguishes data/comment positions and never executes submitted commands # SKIP
+  ---
+  duration_ms: 0.058208
+  type: 'test'
+  ...
+# Subtest: native PowerShell parser retains actual operations in nested expressions and quoted invocations
+ok 28 - native PowerShell parser retains actual operations in nested expressions and quoted invocations # SKIP
+  ---
+  duration_ms: 0.086042
+  type: 'test'
+  ...
+# Subtest: native policy allows the diagnostic text while retaining the ordinary catastrophic restriction
+ok 29 - native policy allows the diagnostic text while retaining the ordinary catastrophic restriction # SKIP
+  ---
+  duration_ms: 0.04375
+  type: 'test'
+  ...
+# Subtest: a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+ok 30 - a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+  ---
+  duration_ms: 25.240208
+  type: 'test'
+  ...
+# Subtest: changed plans and invalid identities fail before another elevation
+ok 31 - changed plans and invalid identities fail before another elevation
+  ---
+  duration_ms: 18.285417
+  type: 'test'
+  ...
+# Subtest: another client cannot read or cancel the original repair receipt
+ok 32 - another client cannot read or cancel the original repair receipt
+  ---
+  duration_ms: 19.341167
+  type: 'test'
+  ...
+# Subtest: request status never replays an unconfirmed operation or elevation
+ok 33 - request status never replays an unconfirmed operation or elevation
+  ---
+  duration_ms: 17.95125
+  type: 'test'
+  ...
+# Subtest: cancellation remains a request until the elevated worker confirms it
+ok 34 - cancellation remains a request until the elevated worker confirms it
+  ---
+  duration_ms: 19.017166
+  type: 'test'
+  ...
+# Subtest: revocation and runtime close write only owned task cancellation markers
+ok 35 - revocation and runtime close write only owned task cancellation markers
+  ---
+  duration_ms: 18.008209
+  type: 'test'
+  ...
+# Subtest: a control-state change during preflight prevents any repair launch
+ok 36 - a control-state change during preflight prevents any repair launch
+  ---
+  duration_ms: 2.091292
+  type: 'test'
+  ...
+# Subtest: forged completion data cannot certify a repair
+ok 37 - forged completion data cannot certify a repair
+  ---
+  duration_ms: 19.203166
+  type: 'test'
+  ...
+# Subtest: a valid OS receipt reports command exit scope, not problem resolution
+ok 38 - a valid OS receipt reports command exit scope, not problem resolution
+  ---
+  duration_ms: 18.636708
+  type: 'test'
+  ...
+# Subtest: Restricted mode and forged schema privileges cannot launch the administrative tool
+ok 39 - Restricted mode and forged schema privileges cannot launch the administrative tool
+  ---
+  duration_ms: 31.184583
+  type: 'test'
+  ...
+# Subtest: privilege observation on other platforms never pretends Windows elevation exists
+ok 40 - privilege observation on other platforms never pretends Windows elevation exists
+  ---
+  duration_ms: 0.156541
+  type: 'test'
+  ...
+# Subtest: native Windows token inspection and fixed helper execution preserve actual OS elevation requirements
+ok 41 - native Windows token inspection and fixed helper execution preserve actual OS elevation requirements # SKIP
+  ---
+  duration_ms: 0.032083
+  type: 'test'
+  ...
+# Subtest: an unenrolled standard token never launches a repair, UAC, or a second login
+ok 42 - an unenrolled standard token never launches a repair, UAC, or a second login
+  ---
+  duration_ms: 1.712208
+  type: 'test'
+  ...
+# Subtest: an existing verified executor is reused without prompting or forging a process token
+ok 43 - an existing verified executor is reused without prompting or forging a process token
+  ---
+  duration_ms: 17.945125
+  type: 'test'
+  ...
+# Subtest: an enrolled but mismatched executor cannot run a different source version
+ok 44 - an enrolled but mismatched executor cannot run a different source version
+  ---
+  duration_ms: 2.841292
+  type: 'test'
+  ...
+# Subtest: permission revalidation revokes the live authority lease and requests owned cancellation
+ok 45 - permission revalidation revokes the live authority lease and requests owned cancellation
+  ---
+  duration_ms: 16.219083
+  type: 'test'
+  ...
+# Subtest: portable OS repair requires the exact selected computer, not an arbitrary registry target
+ok 46 - portable OS repair requires the exact selected computer, not an arbitrary registry target
+  ---
+  duration_ms: 17.798125
+  type: 'test'
+  ...
+# Subtest: asynchronous maintenance cannot be hidden inside a synchronous task sequence
+ok 47 - asynchronous maintenance cannot be hidden inside a synchronous task sequence
+  ---
+  duration_ms: 16.75975
+  type: 'test'
+  ...
+# Subtest: the runtime and installer contain no task-time RunAs handoff
+ok 48 - the runtime and installer contain no task-time RunAs handoff
+  ---
+  duration_ms: 0.877917
+  type: 'test'
+  ...
+# Subtest: native registry fixture backs up and verifies a single owned value without touching HKLM
+ok 49 - native registry fixture backs up and verifies a single owned value without touching HKLM # SKIP
+  ---
+  duration_ms: 0.05925
+  type: 'test'
+  ...
+# Subtest: native setup refuses an unprivileged token before changing system enrollment
+ok 50 - native setup refuses an unprivileged token before changing system enrollment # SKIP
+  ---
+  duration_ms: 0.024292
+  type: 'test'
+  ...
+# Subtest: forged queue output is ignored when the task uses protected receipt storage
+ok 51 - forged queue output is ignored when the task uses protected receipt storage
+  ---
+  duration_ms: 17.501834
+  type: 'test'
+  ...
+# Subtest: a stopped broker can expose verified historical storage without authorizing new repairs
+ok 52 - a stopped broker can expose verified historical storage without authorizing new repairs
+  ---
+  duration_ms: 16.0305
+  type: 'test'
+  ...
+# Subtest: unverified protected storage cannot produce success but still permits a cancellation request
+ok 53 - unverified protected storage cannot produce success but still permits a cancellation request
+  ---
+  duration_ms: 17.9785
+  type: 'test'
+  ...
+# Subtest: a bare elevated token cannot dispatch a repair through an unprotected spool
+ok 54 - a bare elevated token cannot dispatch a repair through an unprotected spool
+  ---
+  duration_ms: 1.639708
+  type: 'test'
+  ...
+# Subtest: portable repair completion must contain the original backup and exact readback
+ok 55 - portable repair completion must contain the original backup and exact readback
+  ---
+  duration_ms: 20.170791
+  type: 'test'
+  ...
+# Subtest: image repair cannot silently obtain network access through the maintenance tool
+ok 56 - image repair cannot silently obtain network access through the maintenance tool
+  ---
+  duration_ms: 1.796708
+  type: 'test'
+  ...
+# Subtest: native parser, bounded file reads and ACL construction qualify without installing an executor
+ok 57 - native parser, bounded file reads and ACL construction qualify without installing an executor # SKIP
+  ---
+  duration_ms: 0.061083
+  type: 'test'
+  ...
+# Subtest: the compiled process host advertises parent lifetime enforcement
+ok 58 - the compiled process host advertises parent lifetime enforcement # SKIP
+  ---
+  duration_ms: 0.382625
+  type: 'test'
+  ...
+# Subtest: a dead parent retires only its actual process job including descendants
+ok 59 - a dead parent retires only its actual process job including descendants # SKIP
+  ---
+  duration_ms: 0.049959
+  type: 'test'
+  ...
+# Subtest: a substituted parent start identity fails before the command starts
+ok 60 - a substituted parent start identity fails before the command starts # SKIP
+  ---
+  duration_ms: 0.044333
+  type: 'test'
+  ...
+# Subtest: missing native process host is rejected before a command can be announced running
+ok 61 - missing native process host is rejected before a command can be announced running
+  ---
+  duration_ms: 3.082917
+  type: 'test'
+  ...
+# Subtest: empty and directory process-host substitutes are rejected
+ok 62 - empty and directory process-host substitutes are rejected
+  ---
+  duration_ms: 1.707833
+  type: 'test'
+  ...
+# Subtest: preflight is a dependency existence check, not an executable or publisher attestation
+ok 63 - preflight is a dependency existence check, not an executable or publisher attestation
+  ---
+  duration_ms: 1.413
+  type: 'test'
+  ...
+1..63
+# tests 63
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 10
+# todo 0
+# duration_ms 1606.485583

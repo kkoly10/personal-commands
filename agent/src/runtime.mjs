@@ -25,6 +25,7 @@ import {VerifiedTargetRegistry} from './authorization/target-registry.mjs';
 import {readRuntimeProvenance} from './installation/runtime-provenance.mjs';
 import {policyReadiness} from './capability-contracts.mjs';
 import {taskSchema,expectationsMatch} from './tasks/task-schema.mjs';
+import {taskRequestReceipt,taskConsentContract} from './tasks/task-request-context.mjs';
 
 export class AgentRuntime {
   #principals=new WeakMap();
@@ -71,8 +72,8 @@ export class AgentRuntime {
       finally{this.checkingKill=false;}
     },100);this.killWatcher.unref();return this;
   }
-  async _stopDownloads({includeHuman=false}={}){this.registry.browserSessions?.suspend({includeHuman});this.registry.searches?.stop({includeHuman});const jobs=await this.registry.get('download.list')?.handler({}).catch(()=>null);for(const job of jobs?.downloads??[])if(job.status==='running'&&(includeHuman||this.downloadOwners.get(job.id)?.kind!=='human'))await this.registry.get('download.cancel')?.handler({id:job.id}).catch(()=>{});}
-  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);const routinesClosed=this.routines.close();const searchesClosed=this.registry.searches?.close();const browsersClosed=Promise.resolve(this.registry.browserSessions?.media?.close()).then(()=>this.registry.browserSessions?.shutdown());this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));return this.closing=Promise.all([this.coordinator.whenIdle(),routinesClosed,processesClosed,searchesClosed,browsersClosed]).then(()=>this.authority.release());}
+  async _stopDownloads({includeHuman=false}={}){this.registry.maintenance?.cancelAll({includeHuman});this.registry.browserSessions?.suspend({includeHuman});this.registry.searches?.stop({includeHuman});const jobs=await this.registry.get('download.list')?.handler({}).catch(()=>null);for(const job of jobs?.downloads??[])if(job.status==='running'&&(includeHuman||this.downloadOwners.get(job.id)?.kind!=='human'))await this.registry.get('download.cancel')?.handler({id:job.id}).catch(()=>{});}
+  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);this.registry.maintenance?.close();const routinesClosed=this.routines.close();const searchesClosed=this.registry.searches?.close();const browsersClosed=Promise.resolve(this.registry.browserSessions?.media?.close()).then(()=>this.registry.browserSessions?.shutdown());this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));return this.closing=Promise.all([this.coordinator.whenIdle(),routinesClosed,processesClosed,searchesClosed,browsersClosed]).then(()=>this.authority.release());}
   async assertAiMetadataAccess(){this.privacy.begin('agent.capabilities');this.remoteSessions.assertAiToolAllowed('agent.capabilities');if(await killSwitchActive(this.config))throw new PolicyError('Kill switch active.','KILL_SWITCH_ACTIVE');}
   listTools(){return [...this.registry.values()].map(({name,description,meta,inputSchema})=>({name,description,annotations:meta.annotations,inputSchema,availability:this.nativeProviders.has(name)?{supported:true,provider:this.config.platform??process.platform,verification:'REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE'}:capabilityAvailability(name,this.config.platform??process.platform)}));}
   async describeTools(){const effective=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);return this.listTools().map(t=>({...t,readiness:policyReadiness(effective,this.registry.get(t.name).meta,t.availability)}));}
@@ -117,7 +118,7 @@ export class AgentRuntime {
   }
   resumeTask(request,invocation={}){return this.runTask(request,{...invocation,resume:true});}
   workflow(request,invocation={}){const {tool,args}=prepareWorkflow(request);return this.call(tool,args,invocation);}
-  revokeClient(clientId){this.liveClients.delete(clientId);this.registry.searches?.stop({owner:clientId});this.processManager.stopOwner(clientId);for(const task of this.activeTasks.values())if(task.clientId===clientId)task.controller.abort();for(const [id,owner]of this.downloadOwners)if(owner.clientId===clientId)this.registry.get('download.cancel')?.handler({id}).catch(()=>{});}
+  revokeClient(clientId){this.registry.maintenance?.cancelOwner(clientId);this.liveClients.delete(clientId);this.registry.searches?.stop({owner:clientId});this.processManager.stopOwner(clientId);for(const task of this.activeTasks.values())if(task.clientId===clientId)task.controller.abort();for(const [id,owner]of this.downloadOwners)if(owner.clientId===clientId)this.registry.get('download.cancel')?.handler({id}).catch(()=>{});}
   _metadataContext(invocation){const c=this._context(invocation);c.assertActive?.();if(c.kind!=='human'){this.privacy.begin('task.status');this.remoteSessions.assertAiToolAllowed('task.status');}return c;}
   async taskStatus(operationId,invocation={}){const c=this._metadataContext(invocation),epoch=c.kind!=='human'?this.privacy.begin('task.status'):null;const record=await this.tasks.status({clientId:c.clientId,operationId});c.assertActive?.();if(epoch)this.privacy.assertCurrent(epoch);if(await killSwitchActive(this.config))throw new PolicyError('Emergency stop active.','KILL_SWITCH_ACTIVE');return {...record,observationScope:'HISTORICAL_EXECUTION_RECORD',currentTargetsReobserved:false};}
   async cancelTask(operationId,invocation={}){const c=this._metadataContext(invocation),record=await this.taskStatus(operationId,invocation);const active=this.activeTasks.get(record.id);if(active){active.controller.abort();return {taskId:record.id,cancellationRequested:true};}if(record.status==='completed')return record;return this.tasks.update(record.id,{status:record.status==='committing'||record.inFlight?.sideEffect?'uncertain':'paused',reasonCode:'TASK_CANCELLED'});}
@@ -197,15 +198,16 @@ export class AgentRuntime {
     const parsed=schema.safeParse(request);if(!parsed.success)throw new AgentError('Invalid task request.','INVALID_ARGUMENT');
     const context=this._context(invocation);
     const steps=parsed.data.steps.map(step=>{const tool=this.registry.get(step.tool);if(!tool)throw new AgentError('Unknown task capability.','TOOL_NOT_FOUND');
-      if(['process.start','terminal.start','download.start'].includes(step.tool))throw new AgentError('Asynchronous jobs are separate task-lifetime operations.','TASK_ASYNC_STEP_UNSUPPORTED');
+      if(['process.start','terminal.start','download.start','system.maintenance.run'].includes(step.tool))throw new AgentError('Asynchronous jobs are separate task-lifetime operations.','TASK_ASYNC_STEP_UNSUPPORTED');
       const args=this.schemas.get(step.tool).safeParse(step.args);if(!args.success)throw new AgentError('Invalid task-step input.','INVALID_ARGUMENT');
       if(!this.nativeProviders.has(step.tool))assertPlatformCapability(step.tool,this.config.platform??process.platform);return {tool,args:args.data};});
     const checks=(parsed.data.completionChecks??[]).map(check=>{const tool=this.registry.get(check.tool);if(!tool)throw new AgentError('Unknown outcome observer.','TOOL_NOT_FOUND');if(tool.meta.sideEffect||tool.meta.annotations.readOnlyHint!==true)throw new AgentError('Final-state observers must be declared read-only.','TASK_OBSERVER_MUST_BE_READ_ONLY');const args=this.schemas.get(check.tool).safeParse(check.args);if(!args.success)throw new AgentError('Invalid observer input.','INVALID_ARGUMENT');if(!this.nativeProviders.has(check.tool))assertPlatformCapability(check.tool,this.config.platform??process.platform);return {tool,args:args.data,expect:check.expect};});
     const fingerprint=sha256(jsonStable(checks.length?{steps:parsed.data.steps,completionChecks:parsed.data.completionChecks}:parsed.data.steps));
     const taskPrivacy=context.kind!=='human'?this.privacy.begin('task.run'):null;
     if(context.kind!=='human')this.remoteSessions.assertAiToolAllowed('task.run');
-    const record=await this.tasks.begin({clientId:context.clientId,operationId:parsed.data.operationId,fingerprint,steps:steps.length,resume:invocation.resume===true});
-    if(record.replay&&!checks.length){context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {taskId:record.id,status:'completed',completionScope:'TOOL_STEPS',declaredOutcomeVerified:false,idempotentReplay:true,priorResultUnavailable:true};}
+    const record=await this.tasks.begin({clientId:context.clientId,operationId:parsed.data.operationId,fingerprint,steps:steps.length,resume:invocation.resume===true,requestContext:taskRequestReceipt(parsed.data.requestContext)});
+    const requestSummary={taskConsent:taskConsentContract,...(record.requestContext?{requestContext:record.requestContext}:{})};
+    if(record.replay&&!checks.length){context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {...requestSummary,taskId:record.id,status:'completed',completionScope:'TOOL_STEPS',declaredOutcomeVerified:false,idempotentReplay:true,priorResultUnavailable:true};}
     if(this.activeTasks.has(record.id))throw new AgentError('Task is already active.','TASK_ALREADY_RUNNING');
     const controller=new AbortController(),abort=()=>controller.abort();invocation.signal?.addEventListener('abort',abort,{once:true});if(invocation.signal?.aborted)abort();
     this.activeTasks.set(record.id,{controller,clientId:context.clientId});context.signal=controller.signal;context.taskId=record.id;
@@ -242,7 +244,7 @@ export class AgentRuntime {
         if(!expectationsMatch(actual,check.expect))throw new AgentError('Fresh target readback did not match the declared final outcome. Previously committed effects were not repeated.','TASK_OUTCOME_UNVERIFIED');
         observed.push({tool:check.tool.name,verified:true,resultHash:sha256(jsonStable(actual)),expectationsHash:sha256(jsonStable(check.expect))});
       }
-      await this.tasks.update(record.id,{status:'completed',completionScope:checks.length?'DECLARED_FINAL_STATE_CHECKS':'TOOL_STEPS',verification:observed,verificationObservedAt:new Date().toISOString()});context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {taskId:record.id,status:'completed',completionScope:checks.length?'DECLARED_FINAL_STATE_CHECKS':'TOOL_STEPS',declaredOutcomeVerified:checks.length>0,verification:{checks:observed},...(record.replay?{idempotentReplay:true,priorResultUnavailable:true}:{}),results};
+      await this.tasks.update(record.id,{status:'completed',completionScope:checks.length?'DECLARED_FINAL_STATE_CHECKS':'TOOL_STEPS',verification:observed,verificationObservedAt:new Date().toISOString()});context.assertActive?.();if(taskPrivacy)this.privacy.assertCurrent(taskPrivacy);return {...requestSummary,taskId:record.id,status:'completed',completionScope:checks.length?'DECLARED_FINAL_STATE_CHECKS':'TOOL_STEPS',declaredOutcomeVerified:checks.length>0,verification:{checks:observed},...(record.replay?{idempotentReplay:true,priorResultUnavailable:true}:{}),results};
     });}catch(error){const current=await this.tasks.status({clientId:context.clientId,operationId:parsed.data.operationId}).catch(()=>null);await this.tasks.update(record.id,{status:current?.inFlight?.sideEffect?'uncertain':controller.signal.aborted?'paused':'failed',reasonCode:error.code??'TASK_FAILED'}).catch(()=>{});throw error;}
     finally{invocation.signal?.removeEventListener('abort',abort);this.activeTasks.delete(record.id);}
   }
@@ -270,7 +272,7 @@ export class AgentRuntime {
       if(tool.meta.sideEffect&&!tool.meta.browserSessionReceipt){const reservation=await this.idempotency.reserve(toolName,effectArgs);reserved=reservation.reserved;
         if(reservation.replay!=null){await fence();ok=true;return publicOutput({...reservation.replay,idempotentReplay:true});}}
       await fence();
-      const handlerContext={effectiveConfig:effective,actorKind:context.kind,ownerClientId:context.clientId,taskId:context.taskId,signal:context.signal,assertActive:fence,
+      const handlerContext={effectiveConfig:effective,actorKind:context.kind,ownerClientId:context.clientId,taskId:context.taskId,signal:context.signal,assertActive:fence,recheckAuthorization:async()=>{const current=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);await authorize(current,{...tool.meta,toolName},args,{actorKind:context.kind});await fence();},
         canRunDiagnostics:()=>!this.closed&&!this.privacy.refresh().privateHuman&&!this.remoteSessions.privateHumanActive()};
       let raw=await this.processManager.runWithOwner(handlerContext,()=>tool.handler(args,handlerContext));
       if(context.kind!=='human'&&['process.list','terminal.list'].includes(toolName))raw={...raw,sessions:raw.sessions.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};

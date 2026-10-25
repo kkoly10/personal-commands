@@ -12,6 +12,7 @@ export function testArguments(platform,files){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
  const root=fileURLToPath(new URL('../',import.meta.url));
+ if(process.platform==='win32'){const {assertWindowsProcessHost}=await import('../src/platform/windows-process-preflight.mjs');assertWindowsProcessHost();}
  const files=fs.readdirSync(path.join(root,'tests')).filter(n=>n.endsWith('.test.mjs')).sort().map(n=>'tests/'+n);
  const r=spawnSync(process.execPath,testArguments(process.platform,files),{cwd:root,stdio:'inherit'});
  if(r.error)console.error(r.error.code??'TEST_RUNNER_FAILED');

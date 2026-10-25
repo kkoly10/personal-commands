@@ -1,0 +1,39 @@
+✔ CAP-09 a completed tool sequence states its actual verification scope (124.393167ms)
+✔ CAP-09 complete owned file outcome is verified from a fresh actual read (162.511333ms)
+✔ CAP-09 wrong final data cannot complete and resume does not repeat the committed write (202.7465ms)
+✔ CAP-09 a completion observer cannot sneak in a mutating tool (30.8205ms)
+✔ verified human can use a direct non-AI action in Private Human while AI is denied (79.158292ms)
+✔ private state remains latched across a runtime restart and a fresh nonprivate pairing (63.4395ms)
+✔ removing a persisted privacy file is not treated as a handback (48.353708ms)
+✔ a whole task keeps foreground ownership between fill and submit (235.45725ms)
+✔ task completion metadata prevents duplicate execution after a runtime restart (160.802208ms)
+✔ uncertain task does not blindly repeat completed earlier steps (143.84775ms)
+✔ long-running process retains workspace while unrelated work and stop can proceed (70.423ms)
+✔ another authenticated client cannot terminate an owned process (30.677333ms)
+✔ private in-flight result is not later disclosed through the replay cache (61.799125ms)
+✔ shutdown does not release device authority while a tracked action remains in flight (66.57225ms)
+✔ original chat instruction completes several real fixture steps under one authenticated client (297.25475ms)
+✔ request receipts retain only a digest, not the conversation text or a new credential (0.624125ms)
+✔ a continuation can omit the original instruction without another authentication or write (166.993041ms)
+✔ ordinary correction batches can retain the same original request reference (147.776292ms)
+✔ request context survives an independent journal read without retaining its plaintext (107.017959ms)
+✔ an existing task cannot silently substitute a different owner instruction (64.917375ms)
+✔ an earlier legacy task cannot be retroactively attributed to a new request (63.343125ms)
+✔ request metadata never accepts owner identities, privilege flags or approval assertions (0.388ms)
+✔ invalid context is rejected before any task effect (16.36675ms)
+✔ another authenticated client cannot read or continue the original client task (62.631042ms)
+✔ a revoked client cannot reuse its original instruction (65.027208ms)
+✔ context does not change Restricted read-only mode into Full mode (57.789541ms)
+✔ existing capability restrictions are not approval prompts and remain effective (51.368709ms)
+✔ Private Human still prevents effects after the task request (13.871667ms)
+✔ stop state still prevents effects regardless of the earlier request (62.7815ms)
+✔ journal progress updates cannot replace the original request metadata (28.744125ms)
+✔ corrupt on-disk request metadata fails closed rather than inventing owner consent (19.585292ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1386.45

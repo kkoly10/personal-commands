@@ -5838,11 +5838,85 @@
     "configuredPowerShellUserAllowlist": true,
     "installedLaunchAcceptance": true,
     "administratorExecutorEnrolled": true,
-    "administratorExecutorReady": false,
-    "maintenanceStatus": "HEARTBEAT_SOURCE_FIXED_IN_DRAFT_PR30_AWAITING_WINDOWS_REPAIR_APPROVAL",
+    "administratorExecutorReady": true,
+    "maintenanceStatus": "PROTECTED_WORKER_AND_OPERATOR_PROBE_VERIFIED_MCP_INTEGRATION_PENDING",
     "maintenanceFixPullRequest": "https://github.com/kkoly10/personal-commands/pull/34",
     "globalUacChanged": false,
     "installedSourceCommit": "30a7699c72ae131287a018f59defb38734282174",
     "evidence": "docs/evidence/2026-10-25/powershell/acceptance.json"
+  },
+  "taskRequestConsent20261025": {
+    "scope": "SCOPE-046",
+    "status": "SOURCE_IMPLEMENTED_TARGETED_MAC_WINDOWS_VERIFIED_NOT_INSTALLED",
+    "report": "docs/TASK-REQUEST-CONSENT-2026-10-25.md",
+    "existingAuthenticationReused": true,
+    "perCommandApprovalAdded": false,
+    "newAuthenticationProtocolAdded": false,
+    "executionPermissionsChanged": false,
+    "installed": false,
+    "evidence": "docs/evidence/2026-10-25/task-request-consent/final-verification.json",
+    "macFull": {
+      "passed": 859,
+      "failed": 0,
+      "skipped": 129
+    },
+    "windowsTargeted": {
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0
+    },
+    "webPerPlatform": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    },
+    "knownWindowsBaselineFailure": true
+  },
+  "windowsMaintenanceHeartbeat20261025": {
+    "scopeId": "SCOPE-051",
+    "status": "SOURCE_CORRECTED_WINDOWS_NATIVE_REGRESSION_PASSED_PRIVILEGED_REPAIR_PENDING",
+    "report": "docs/WINDOWS-MAINTENANCE-HEARTBEAT-2026-10-25.md",
+    "evidence": "docs/evidence/2026-10-25/maintenance-heartbeat/acceptance.json",
+    "administratorEnrollmentVerified": true,
+    "fixedWorkerReady": true,
+    "globalUacChanged": false,
+    "routineTaskPrompt": false
+  },
+  "windowsExecutionRepair20261025": {
+    "scope": "SCOPE-046",
+    "report": "docs/WINDOWS-EXECUTION-RELEASE-REVIEW-2026-10-25.md",
+    "status": "SOURCE_TESTED_OS_INSTALLATION_ACCEPTANCE_OPEN",
+    "installerReconnectOwnedByOtherAgent": true,
+    "windowsWorkspaceFailureCause": "MISSING_DEVELOPMENT_PROCESS_HOST",
+    "windowsWorkspaceControl": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "actualElevatedRepairVerified": false,
+    "installed": false,
+    "evidence": "docs/evidence/2026-10-25/windows-execution-repairs/final-verification.json",
+    "testedImplementationCommit": "d8e8283b74ad5d59ed4d287a10b223cab601f799",
+    "installerHandoff": "docs/WINDOWS-MAINTENANCE-INSTALLER-HANDOFF-2026-10-25.md",
+    "macFull": {
+      "passed": 894,
+      "failed": 0,
+      "skipped": 139
+    },
+    "macCloud": {
+      "passed": 286,
+      "failed": 0,
+      "skipped": 12
+    },
+    "windowsTargeted": {
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0
+    },
+    "windowsAffectedArea": {
+      "passed": 141,
+      "failed": 0,
+      "skipped": 12
+    }
   }
 }
