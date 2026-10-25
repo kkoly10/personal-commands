@@ -371,6 +371,9 @@
   "routineTaskPrompt": false,
   "publication": {
     "pullRequest": "https://github.com/kkoly10/personal-commands/pull/30",
-    "state": "READY_FOR_FINAL_DOCS_AND_MERGE"
+    "state": "MERGED",
+    "mainMergeCommit": "ed95e527a6e417342fdadd58f4a51ea5ef57e955",
+    "sourceCodeMatchesInstalled": true,
+    "receipt": "docs/evidence/2026-10-25/maintenance-heartbeat/main-merge.json"
   }
 }

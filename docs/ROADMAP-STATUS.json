@@ -5909,7 +5909,10 @@
       "skipped": 152,
       "sha256": "180a2290b25146ce313a55d2203d6602aa8763499fb896e54d7092c311741b28"
     },
-    "remaining": "No mutating Windows system repair was performed; protected upgrades and original commercial/product gates remain separate."
+    "remaining": "No mutating Windows system repair was performed; protected upgrades and original commercial/product gates remain separate.",
+    "pullRequest": "https://github.com/kkoly10/personal-commands/pull/30",
+    "mainMergeCommit": "ed95e527a6e417342fdadd58f4a51ea5ef57e955",
+    "publication": "MERGED_INSTALLED_APPLICATION_CODE_MATCHES_MAIN"
   },
   "windowsExecutionRepair20261025": {
     "scope": "SCOPE-046",

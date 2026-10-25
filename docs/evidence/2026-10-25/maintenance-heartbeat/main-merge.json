@@ -1,0 +1,59 @@
+{
+  "merge": {
+    "sha": "ed95e527a6e417342fdadd58f4a51ea5ef57e955",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "checkedAt": "2026-10-25T18:05:29Z",
+  "pullRequest": "https://github.com/kkoly10/personal-commands/pull/30",
+  "expectedHead": "b7db439ffefb9940b5e17d7415b41fe71f2191c5",
+  "installedApplicationSource": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
+  "applicationDirectoriesMatchInstalledSource": [
+    "agent",
+    "cloud",
+    "plugins"
+  ],
+  "postMergePolicy": {
+    "requestId": "44b36085-7d7d-4e0b-aefa-2176501d9cc7",
+    "release": {
+      "createdAt": "2026-10-25T17:53:56.455Z",
+      "treeDigest": "47a6dc7c259f13cf9dba06e96ce02c8bb24a7d5b9e36b0833c038d1a22b37d13",
+      "sourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2"
+    },
+    "processId": 13532,
+    "mode": "full",
+    "ownerTrustActive": true,
+    "allowedExecutables": [
+      "git",
+      "node",
+      "npm",
+      "npx",
+      "powershell",
+      "python",
+      "python3",
+      "rg"
+    ]
+  },
+  "postMergePrivileges": {
+    "broker": {
+      "pid": 1208,
+      "ready": true,
+      "reasonCode": "VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR",
+      "installRoot": "C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-4243150031-2098890406-1660630528-1002",
+      "sourceSha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59",
+      "storageVerified": true
+    },
+    "version": 1,
+    "elevated": false,
+    "platform": "win32",
+    "subjectPid": 13532,
+    "observation": "OS_PROCESS_TOKEN",
+    "subjectStartTicks": "639285476490110782",
+    "fixedMaintenanceReady": true,
+    "administratorExecution": "ready",
+    "connectionLoginGrantsAdministrator": false,
+    "requestId": "c62d33e9-cda9-4879-82dd-b2596071518c",
+    "requestState": "completed"
+  },
+  "hostedCiUsed": false
+}
