@@ -4,10 +4,9 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
-import * as z from 'zod/v4';
 import {handleWebApp,issueWebSession} from '../src/web-app.mjs';
 import {AgentRuntime} from '../../../agent/src/runtime.mjs';
-import {taskSchema} from '../../../agent/src/tasks/task-schema.mjs';
+import {sourceDeviceCatalog} from '../../../agent/src/devices/catalog.mjs';
 import {tempConfig} from '../../../agent/tests/helpers.mjs';
 
 // Real HTTP handler, real runtime and real owned files. The existing hub
@@ -21,7 +20,8 @@ async function fixture(t,overrides={}){
     authentications++;return supplied===proof?{verified:true,kind:'ai',clientId:'existing-web-client'}:null;
   }}).init();
   const client=await runtime.connectClient(proof),calls=[];
-  const schema=z.toJSONSchema(taskSchema),catalog=['task.run','task.resume'].map(name=>({name,description:'Existing task route',inputSchema:schema}));
+  const catalog=sourceDeviceCatalog(runtime).filter(tool=>['task.run','task.resume'].includes(tool.name));
+  assert.equal(catalog.length,2);
   const store={list:async()=>[{id:deviceId,label:'Owned test device',status:'online',platform:process.platform,capabilities:catalog.map(x=>x.name)}],describe:async()=>catalog,
     call:async a=>{calls.push(a);assert.equal(a.principal,createHash('sha256').update(ownerToken).digest('hex'));
       try{return {...await (a.tool==='task.run'?client.runTask(a.args):client.resumeTask(a.args)),requestId:a.requestId,requestState:'completed'};}
