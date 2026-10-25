@@ -5878,7 +5878,7 @@
   },
   {
     "name": "system.maintenance.run",
-    "description": "Run one fixed Windows DISM/SFC repair or diagnostic batch under a real administrator token. Reuse the original task instruction. Normal Windows UAC handoff occurs once per batch only when the existing token is not elevated; never auto-approve it. No arbitrary elevated commands or permanent service. Stable operationId; inspect status after uncertain replies. Completion proves OS command exits, not the entire user goal.",
+    "description": "Run one fixed Windows DISM/SFC diagnostic batch or exact PortableOperatingSystem repair under a real administrator token. Reuse the original task instruction. Requires an already-elevated token or a separately owner-enrolled, OS-verified fixed executor. Never requests a per-task login, UAC prompt or desktop approval. Missing administrator capability is reported without dispatch. No arbitrary elevated commands or permanent service. Stable operationId; inspect status after uncertain replies. Completion proves OS command exits, not the entire user goal.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -5903,8 +5903,14 @@
             "image_scan",
             "image_repair",
             "system_verify",
-            "system_repair"
+            "system_repair",
+            "portable_os_reset"
           ]
+        },
+        "expectedHostname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
         }
       },
       "required": [

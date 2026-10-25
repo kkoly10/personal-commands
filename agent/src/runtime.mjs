@@ -198,7 +198,7 @@ export class AgentRuntime {
     const parsed=schema.safeParse(request);if(!parsed.success)throw new AgentError('Invalid task request.','INVALID_ARGUMENT');
     const context=this._context(invocation);
     const steps=parsed.data.steps.map(step=>{const tool=this.registry.get(step.tool);if(!tool)throw new AgentError('Unknown task capability.','TOOL_NOT_FOUND');
-      if(['process.start','terminal.start','download.start'].includes(step.tool))throw new AgentError('Asynchronous jobs are separate task-lifetime operations.','TASK_ASYNC_STEP_UNSUPPORTED');
+      if(['process.start','terminal.start','download.start','system.maintenance.run'].includes(step.tool))throw new AgentError('Asynchronous jobs are separate task-lifetime operations.','TASK_ASYNC_STEP_UNSUPPORTED');
       const args=this.schemas.get(step.tool).safeParse(step.args);if(!args.success)throw new AgentError('Invalid task-step input.','INVALID_ARGUMENT');
       if(!this.nativeProviders.has(step.tool))assertPlatformCapability(step.tool,this.config.platform??process.platform);return {tool,args:args.data};});
     const checks=(parsed.data.completionChecks??[]).map(check=>{const tool=this.registry.get(check.tool);if(!tool)throw new AgentError('Unknown outcome observer.','TOOL_NOT_FOUND');if(tool.meta.sideEffect||tool.meta.annotations.readOnlyHint!==true)throw new AgentError('Final-state observers must be declared read-only.','TASK_OBSERVER_MUST_BE_READ_ONLY');const args=this.schemas.get(check.tool).safeParse(check.args);if(!args.success)throw new AgentError('Invalid observer input.','INVALID_ARGUMENT');if(!this.nativeProviders.has(check.tool))assertPlatformCapability(check.tool,this.config.platform??process.platform);return {tool,args:args.data,expect:check.expect};});
@@ -272,7 +272,7 @@ export class AgentRuntime {
       if(tool.meta.sideEffect&&!tool.meta.browserSessionReceipt){const reservation=await this.idempotency.reserve(toolName,effectArgs);reserved=reservation.reserved;
         if(reservation.replay!=null){await fence();ok=true;return publicOutput({...reservation.replay,idempotentReplay:true});}}
       await fence();
-      const handlerContext={effectiveConfig:effective,actorKind:context.kind,ownerClientId:context.clientId,taskId:context.taskId,signal:context.signal,assertActive:fence,
+      const handlerContext={effectiveConfig:effective,actorKind:context.kind,ownerClientId:context.clientId,taskId:context.taskId,signal:context.signal,assertActive:fence,recheckAuthorization:async()=>{const current=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);await authorize(current,{...tool.meta,toolName},args,{actorKind:context.kind});await fence();},
         canRunDiagnostics:()=>!this.closed&&!this.privacy.refresh().privateHuman&&!this.remoteSessions.privateHumanActive()};
       let raw=await this.processManager.runWithOwner(handlerContext,()=>tool.handler(args,handlerContext));
       if(context.kind!=='human'&&['process.list','terminal.list'].includes(toolName))raw={...raw,sessions:raw.sessions.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};

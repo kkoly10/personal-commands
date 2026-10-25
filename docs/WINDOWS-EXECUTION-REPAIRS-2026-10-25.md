@@ -27,3 +27,25 @@ Native Windows development machine: `DESKTOP-GK1O0VJ`, device `cdd440c8-12f0-4ef
 Initial Mac targeted selection: 38 tests, 34 passed, zero failed, four native-Windows skips. Windows host prerequisite control: 12 passed, zero failed/skipped, before any locking changes.
 
 This checkpoint is for native source testing. Actual UAC acceptance and elevated DISM/SFC execution have not been observed; no OS repair has been run on a user's system. Source, merged state, installation and actual administrator qualification remain distinct. Final results and release limits will be recorded alongside the preserved initial evidence.
+
+## Revision after original-task recovery — current candidate
+
+The earlier task-time UAC paragraph above describes the first implementation, not the current candidate. The owner requirement is no new desktop approval when requesting a task from the authenticated phone/chat session. The current source removes RunAs from task execution. It uses an already-elevated token or an existing, independently observed fixed maintenance worker. When neither exists, it reports `WINDOWS_ADMINISTRATOR_EXECUTOR_REQUIRED` before dispatch and does not open UAC or manufacture elevation.
+
+A separate source-only owner setup entry point, `agent/scripts/install-windows-maintenance.ps1`, requires an existing administrator token. It proposes a fixed, owner-bound, highest-run-level scheduled worker with administrator-owned code and no arbitrary elevated command input. This setup has not been run. It is not exposed as an agent tool and is not integrated into the concurrently edited ordinary installer.
+
+Recovered original repair: the exact `HKLM\SYSTEM\CurrentControlSet\Control\PortableOperatingSystem` DWORD, observed as 1 in prior owner context, to 0. `portable_os_reset` binds the selected hostname, checks for an internal fixed boot disk, preserves a create-only original-value backup, rechecks the type/current value, writes the one fixed value, and reads it back. This is not an arbitrary registry editor. Its disposable test exercises the same value-edit primitive only under a unique HKCU fixture; no real HKLM edit has been performed.
+
+The worker now requires a short-lived authority lease renewed by the existing authenticated runtime. Revocation, Stop, Private Human, runtime shutdown and effective mode changes stop lease renewal and request cancellation. Reconnecting cannot repeat a repair or invent a new elevation. An asynchronous maintenance run is explicitly excluded from synchronous `task.run` sequences.
+
+## Preserved broad-suite evidence before this revision
+
+At source `9a500c513f87fdcb9b5ed535789beea0e8da7abb`, the Mac agent suite completed with 881 passes, zero failures and 133 explicit skips (1014 total). The cloud suite completed with 286 passes, zero failures and 12 explicit skips (298 total). Those runs predate the no-prompt worker/registry additions and are not claimed as full-suite coverage of later source.
+
+The Windows full suite at the same source completed with 842 passes, three failures and 160 skips (1005 total). One failure expects the old English error wording even though the correct `CATASTROPHIC_DISABLED` rejection occurred. The other two installer tests observed the real global setup lock (`Another setup or connection action is running`) while another agent owned installation work. No lock was removed and no other agent's process was stopped.
+
+## Release-review blockers retained, not hidden
+
+The currently installed Mac guard rejected development request `e313c5bb-93e2-42a7-b4b4-9b24a86136c4` with `CATASTROPHIC_DISABLED` before execution because the command included test text for the known classifier case. That combined source edit did not run and was not reissued through another executor. It included review hardening for privileged module resolution, ancestor reparse paths and lease-input size, plus an assertion-wording correction. These remain review items; the source must not be represented as a qualified elevated release.
+
+No current native elevated maintenance success, one-time enrollment, protected-worker ACL acceptance or real repair of the offline Windows 10 target is established. The original target was offline when checked. Preserve the existing running agents and keep PR 30 a draft until source review and the OS-authorized executor acceptance are complete. The ordinary classifier/preflight changes have separate native test evidence and are not evidence that an administrator token exists.

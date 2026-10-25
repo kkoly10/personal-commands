@@ -2,20 +2,23 @@ param(
   [ValidateSet('Inspect','Start','Execute')][string]$Mode='Inspect',
   [string]$TaskRoot='',
   [ValidatePattern('^[a-f0-9]{64}$')][string]$RequestSha256,
-  [int]$RuntimePid=0
+  [int]$RuntimePid=0,
+  [string]$StateDirectory=''
 )
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=New-Object Text.UTF8Encoding($false)
 $utf8=New-Object Text.UTF8Encoding($false)
 function Is-Administrator { return ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) }
+. (Join-Path $PSScriptRoot 'windows-maintenance-readiness.ps1')
 if($Mode -eq 'Inspect') {
-  $parent=if($RuntimePid -gt 0){[Diagnostics.Process]::GetProcessById($RuntimePid)}else{[Diagnostics.Process]::GetCurrentProcess()}
-  [ordered]@{version=1;elevated=[bool](Is-Administrator);subjectPid=$parent.Id;subjectStartTicks=$parent.StartTime.ToUniversalTime().Ticks.ToString();observation='INHERITED_EXECUTOR_TOKEN'} | ConvertTo-Json -Compress
+  $subject=if($RuntimePid -gt 0){[Diagnostics.Process]::GetProcessById($RuntimePid)}else{[Diagnostics.Process]::GetCurrentProcess()}
+  $broker=Get-MaintenanceBrokerReadiness -StateDirectory $StateDirectory
+  [ordered]@{version=1;elevated=[bool](Get-ProcessElevation $subject.Id);subjectPid=$subject.Id;subjectStartTicks=$subject.StartTime.ToUniversalTime().Ticks.ToString();observation='OS_PROCESS_TOKEN';broker=$broker} | ConvertTo-Json -Depth 4 -Compress
   exit 0
 }
 # No caller-provided executable, command, script or credentials are accepted.
 # This helper performs one fixed maintenance batch, never elevates the main agent.
-$allowed=@('probe','image_check','image_scan','image_repair','system_verify','system_repair')
+$allowed=@('probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset')
 function Hash-Bytes([byte[]]$bytes) { $sha=[Security.Cryptography.SHA256]::Create();try{return ([BitConverter]::ToString($sha.ComputeHash($bytes))).Replace('-','').ToLowerInvariant()}finally{$sha.Dispose()} }
 function Check-Path([string]$value) {
   $item=Get-Item -LiteralPath $value -Force
@@ -50,6 +53,8 @@ function Save-Result([string]$state,[string]$reason='') {
   Move-Item -LiteralPath $temp -Destination $target -Force
 }
 function Stop-Reason {
+  $leaseFile=Join-Path $TaskRoot 'lease.json'
+  try {Check-Path $leaseFile;$lease=ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($leaseFile));$now=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds();if($request.leaseRequired -ne $true -or $lease.id -cne $request.id -or [long]$lease.expiresAt -le $now -or [long]$lease.expiresAt -gt $now+6000){return 'MAINTENANCE_AUTHORITY_LEASE_EXPIRED'}}catch{return 'MAINTENANCE_AUTHORITY_LEASE_UNAVAILABLE'}
   if(Test-Path -LiteralPath (Join-Path $TaskRoot 'cancel')){return 'TASK_CANCELLED'}
   if([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -ge [long]$request.deadline){return 'MAINTENANCE_DEADLINE_EXCEEDED'}
   foreach($marker in @($request.stopPaths)){if(Test-Path -LiteralPath $marker){return 'OWNER_CONTROL_STOPPED'}}
@@ -59,16 +64,7 @@ function Stop-Reason {
 function Quote-Path([string]$value) { if($value -match '["\r\n]'){throw 'MAINTENANCE_PATH_INVALID'}; return '"'+$value+'"' }
 try {
   $reason=Stop-Reason;if($reason){Save-Result 'cancelled' $reason;exit 0}
-  if($Mode -eq 'Start' -and -not (Is-Administrator)) {
-    # One native Windows consent prompt for the entire batch. A denial is final
-    # for this operation ID. Nothing answers the secure desktop automatically.
-    Save-Result 'elevation_requested' 'WINDOWS_ADMINISTRATOR_TOKEN_REQUIRED'
-    $shell=Join-Path $systemDirectory 'WindowsPowerShell\v1.0\powershell.exe'
-    $arguments='-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File '+(Quote-Path $PSCommandPath)+' -Mode Execute -TaskRoot '+(Quote-Path $TaskRoot)+' -RequestSha256 '+$RequestSha256
-    try {$elevated=Start-Process -FilePath $shell -Verb RunAs -ArgumentList $arguments -PassThru; if($null -eq $elevated){throw 'ELEVATION_RESULT_UNAVAILABLE'}}
-    catch { $code=if($_.Exception.NativeErrorCode -eq 1223 -or $_.Exception.InnerException.NativeErrorCode -eq 1223){'WINDOWS_ELEVATION_CANCELLED'}else{'WINDOWS_ELEVATION_FAILED'};Save-Result 'failed' $code }
-    exit 0
-  }
+  # Task execution never opens UAC; the executor must already hold its OS token.
   if(-not (Is-Administrator)){Save-Result 'failed' 'WINDOWS_ADMINISTRATOR_TOKEN_REQUIRED';exit 0}
   # Prevent two elevated helpers from running the same durable request.
   $claim=Join-Path $TaskRoot 'execution.claim'
@@ -81,6 +77,15 @@ try {
   if(@('image_repair','system_repair') -contains $request.plan -and $request.networkAllowed -ne $true){Save-Result 'failed' 'NETWORK_COMMANDS_DISABLED';exit 0}
   Save-Result 'running'
   if($request.plan -eq 'probe'){Save-Result 'completed';exit 0}
+  if($request.plan -eq 'portable_os_reset'){
+    $library=Join-Path $PSScriptRoot 'windows-portable-os.ps1'
+    if((Get-FileHash -LiteralPath $library -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.portableLibrarySha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
+    . $library
+    $assert={ $reason=Stop-Reason;if($reason){throw $reason} }
+    $value=Invoke-FixedPortableOsReset -ExpectedHostname $request.expectedHostname -TaskRoot $TaskRoot -AssertActive $assert
+    $script:stepsCompleted=@([ordered]@{index=0;command='registry.portable_os_reset';exitCode=0;restartRequired=$value.changed;registryValueVerified=$value.registryValueVerified;changed=$value.changed;before=$value.before;after=$value.after;backupCreated=$value.backupCreated;backupSha256=$value.backupSha256})
+    Save-Result 'completed';exit 0
+  }
   $plans=@{
     image_check=@(@{exe='dism.exe';args=@('/Online','/Cleanup-Image','/CheckHealth','/NoRestart')})
     image_scan=@(@{exe='dism.exe';args=@('/Online','/Cleanup-Image','/ScanHealth','/NoRestart')})
@@ -115,8 +120,12 @@ try {
   }
   Save-Result 'completed'
 } catch {
-  $code=if($_.Exception.Message -match '^MAINTENANCE_[A-Z_]+$'){$_.Exception.Message}else{'MAINTENANCE_EXECUTION_FAILED'}
+  $code=if($_.Exception.Message -match '^(MAINTENANCE|PORTABLE_OS|WINDOWS_ADMINISTRATOR)_[A-Z_]+$'){$_.Exception.Message}else{'MAINTENANCE_EXECUTION_FAILED'}
   Save-Result 'failed' $code
   exit 1
 }
-finally { if($null -ne $child){try{if(-not $child.HasExited){$child.Kill();$child.WaitForExit()}}catch{}};if($mutexHeld){try{$mutex.ReleaseMutex()}catch{}};if($null -ne $mutex){$mutex.Dispose()} }
+finally {
+  if($null -ne $child){try{if(-not $child.HasExited){$child.Kill();$child.WaitForExit()}}catch{}}
+  if($mutexHeld){try{$mutex.ReleaseMutex()}catch{}}
+  if($null -ne $mutex){$mutex.Dispose()}
+}
