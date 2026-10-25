@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"error\":{\"code\":\"EXECUTABLE_DENIED\",\"message\":\"Executable not in ALLOWED_EXECUTABLES: personalcommands-setup-6b29614f4815-x64\"},\"requestId\":\"393c119e-7305-4cba-b0c1-459d3326f756\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": {
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "isError": true
+}

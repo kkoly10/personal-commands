@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"path\":\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\nsis-stage-6b29614\",\"trashed\":true,\"existsAfter\":false,\"requestId\":\"3fa28d6c-3ff8-4b97-9b24-fd343f340128\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"id\":\"68a131e4-f693-4ae2-b806-56c6c142e642\",\"url\":\"https://personal-commands-connection-k0iggn8r3-komlan-kouhikos-projects.vercel.app/setup/PersonalCommands-Setup-6b29614f4815-x64.exe\",\"error\":null,\"sha256\":\"58c9993878e8858bfa55f91e96a5ef728c1ff0b69f391df41615c8e6132ce1de\",\"status\":\"completed\",\"taskId\":null,\"startedAt\":\"2026-10-25T21:46:45.556Z\",\"totalBytes\":24604627,\"completedAt\":\"2026-10-25T21:46:48.961Z\",\"contentType\":\"application/octet-stream\",\"destination\":\"C:\\\\Users\\\\Komlan\\\\Downloads\\\\PersonalCommands-Setup-6b29614f4815-x64.exe\",\"bytesReceived\":24604627,\"ownerClientId\":\"hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b\",\"contentEncoding\":\"br\",\"totalBytesBasis\":\"DECODED_BODY_BYTES\",\"quarantineApplied\":false,\"declaredContentLength\":null,\"requestId\":\"966b7f6a-90ad-44c1-82e7-ab8cdfc50135\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

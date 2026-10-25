@@ -1,0 +1,86 @@
+{
+  "mode": {
+    "before": "full",
+    "after": "full",
+    "unchanged": true
+  },
+  "configuredMode": {
+    "before": "full",
+    "after": "full",
+    "unchanged": true
+  },
+  "allowedRoots": {
+    "before": [
+      "C:\\",
+      "D:\\Win11-Upgrade-Backup-20261025-1309"
+    ],
+    "after": [
+      "C:\\",
+      "D:\\Win11-Upgrade-Backup-20261025-1309"
+    ],
+    "unchanged": true
+  },
+  "allowedExecutables": {
+    "before": [
+      "git",
+      "node",
+      "npm",
+      "npx",
+      "powershell",
+      "python",
+      "python3",
+      "rg"
+    ],
+    "after": [
+      "git",
+      "node",
+      "npm",
+      "npx",
+      "powershell",
+      "python",
+      "python3",
+      "rg"
+    ],
+    "unchanged": true
+  },
+  "allowGitPush": {
+    "before": true,
+    "after": true,
+    "unchanged": true
+  },
+  "allowMailSend": {
+    "before": true,
+    "after": true,
+    "unchanged": true
+  },
+  "enableHostShell": {
+    "before": true,
+    "after": true,
+    "unchanged": true
+  },
+  "enableProcessExecution": {
+    "before": true,
+    "after": true,
+    "unchanged": true
+  },
+  "allowAppInstalls": {
+    "before": true,
+    "after": true,
+    "unchanged": true
+  },
+  "enableUiAutomation": {
+    "before": true,
+    "after": true,
+    "unchanged": true
+  },
+  "killSwitchActive": {
+    "before": false,
+    "after": false,
+    "unchanged": true
+  },
+  "ownerEmergencyStopActive": {
+    "before": false,
+    "after": false,
+    "unchanged": true
+  }
+}

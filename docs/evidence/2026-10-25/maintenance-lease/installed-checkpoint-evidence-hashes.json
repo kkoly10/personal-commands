@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "basis": "retained evidence bytes, not a product completeness claim",
+  "files": {
+    "additional-adversarial-review.json": {
+      "bytes": 3625,
+      "sha256": "c664da05015a3f1c2070d911fa2e8e6b84729985deaafab6719ef438e9372969"
+    },
+    "additional-source-hashes.json": {
+      "bytes": 1765,
+      "sha256": "20f0d4a4592883ce84933427ed84ee4db0f0f980f677d33f0607558698f262c4"
+    },
+    "atomic-native-affected.tap": {
+      "bytes": 9428,
+      "sha256": "0adbdf0dfea25c93949f8d1d8ce61cfff0c36ba472cff2a3728c29b968bf98d4"
+    },
+    "atomic-original-red-normalized.tap": {
+      "bytes": 1141,
+      "sha256": "ff3328db043b1f00cacf43f787ced6cf81b5a530190d6a00524c0d18bbcd511e"
+    },
+    "backup-resume-copy-offline-readback.json": {
+      "bytes": 339,
+      "sha256": "09c9ea464a55ddd6baac88160e11cce87d8deee21be19a246ba3cac2d2e9bfd9"
+    },
+    "backup-resume-copy-started.json": {
+      "bytes": 1755,
+      "sha256": "5d0b96f97ec8030c80e6871caefd10c0c4f4021d3c03abd983838d74f3b2ea3d"
+    },
+    "cloud-full-green.tap": {
+      "bytes": 35468,
+      "sha256": "669f0310ebb44c2f65399dcb042e4ac975ec5f0f38f9e1c015df00262f847fc8"
+    },
+    "database-affected-green.tap": {
+      "bytes": 3824,
+      "sha256": "5beab23c960187a00b513193cf06a0f36eb847f00d38fb6576a3f165e9a307fe"
+    },
+    "database-original-red.tap": {
+      "bytes": 12670,
+      "sha256": "4b39cbb35ebbeeb9e1804a2a15eefe32cfd41fd96e2f40eaedf142169b30e41f"
+    },
+    "design-adversarial-review.json": {
+      "bytes": 2244,
+      "sha256": "1ee699de9bd32cfd2734fde5429f7ec3922b2f14bc28ea3dc7cf4ca7ed4dcf66"
+    },
+    "final-source-windows-file-verification.json": {
+      "bytes": 109041,
+      "sha256": "485bb16f126cd71be362f0a2a51ee54858cbe1e0cd391725b4af3ae66a974639"
+    },
+    "inactive-session-checkpoint.json": {
+      "bytes": 1986,
+      "sha256": "9e4e41a5073a59ba294bb86a69e1f9c655b226e68c53a935a7269144878b3b0e"
+    },
+    "initial-observations.json": {
+      "bytes": 5223,
+      "sha256": "3d4085c7b703be2aec4762c9598c92de7faa4fdd11219dc07a0e0dcca791e281"
+    },
+    "installed-delivery-checkpoint.json": {
+      "bytes": 6165,
+      "sha256": "9042cfe3201631dfe9aa72b3ca6e8cbdf209738b85bf8c06d289b1d44f0db212"
+    },
+    "installed-file-readback-6b29614.json": {
+      "bytes": 1019,
+      "sha256": "cd70998772a12006e77859bf02d72ed8869732a468466b9631c6cd6063891718"
+    },
+    "installed-git-6b29614.json": {
+      "bytes": 602,
+      "sha256": "a6366ef395e4c6d6294d778b9c3cf636553742740edc4aa1268d210c51ab7ad1"
+    },
+    "installed-health-6b29614.json": {
+      "bytes": 9498,
+      "sha256": "48114dd0374ecb75e302c0e482e2686821bb7dcf953d7b6362788f89d844bce0"
+    },
+    "installed-integrity-log-6b29614.json": {
+      "bytes": 2178,
+      "sha256": "ece23fb2eba0fb9152d28713599cab8b4fbf5cddab63f6f5b97b4535a5edc703"
+    },
+    "installed-maintenance-probe-6b29614.json": {
+      "bytes": 576,
+      "sha256": "fcd4f6637e391bb315e3d4304f57bddca0c8e15b41df281ccaf7407e0baabd22"
+    },
+    "installed-permission-comparison-6b29614.json": {
+      "bytes": 1455,
+      "sha256": "bb9584efe32c53c8ab8345820348d087f0df596b98fcc6e588592216914ae780"
+    },
+    "installed-policy-6b29614.json": {
+      "bytes": 28692,
+      "sha256": "5926e753d41a19de15c358ae82145eb6ec5327febf724cfcac26098f7dcffdb6"
+    },
+    "installed-powershell-6b29614.json": {
+      "bytes": 2540,
+      "sha256": "522057dee333f09d6deade1871966df54346da8a1534da725ce0575160ac10af"
+    },
+    "installed-sfc-6b29614.json": {
+      "bytes": 661,
+      "sha256": "5f1ce16bb7d2e91b24221b72795924beec976615bc39bc17af07626363cad252"
+    },
+    "installed-sfc-cbs-summary-6b29614.json": {
+      "bytes": 596,
+      "sha256": "cd4e7e47bf8b746bb9aca258b6adce013cd3b371fcabd363c4cf6e6398cd4a19"
+    },
+    "installed-update-status-6b29614.json": {
+      "bytes": 1391,
+      "sha256": "98f1eab1857392f61e102a087b40f415cced674bafd95631b2b00164595466f9"
+    },
+    "installer-6b29614.json": {
+      "bytes": 659,
+      "sha256": "67c4244b2806b0276138f8d6c21261846eae283f5c3d39a63c22d5fb9a530d4b"
+    },
+    "mac-full-green.tap": {
+      "bytes": 111712,
+      "sha256": "1e7c192a6d29fe1f40060073b220b7fb7e146fa5d35268ba14568ace54e634ff"
+    },
+    "mac-harness-full-green.tap": {
+      "bytes": 111819,
+      "sha256": "3441a003d6bba1353d82a7fa01ad739215a95c7ca06efde20b7cb7729c4aae0a"
+    },
+    "native-affected-green.tap": {
+      "bytes": 14455,
+      "sha256": "69c5424383a641bc3809b915f2329709aa7981236c2b516b1f40513b5d8b8eab"
+    },
+    "native-revocation-fixture-red.tap": {
+      "bytes": 15116,
+      "sha256": "5dafa074391cb4a6a9232b757b9fc81e1b8301b65eaa0ff5f01b83f41c4aea4f"
+    },
+    "original-native-red.json": {
+      "bytes": 9298,
+      "sha256": "68f8388676fc064c169eee1ebacb1cca1fcbe29fca33c2b60ce3c165ddfa78de"
+    },
+    "original-native-red.tap": {
+      "bytes": 1560,
+      "sha256": "b8529738b0044c3a92648a36f64a0dba352296c8628c2adb1c39d7892a7c603c"
+    },
+    "original-repair-result.json": {
+      "bytes": 4304,
+      "sha256": "7db3baa949710690607c4eb592d791af0d4a520f42ec468f78f56c9c45f672a5"
+    },
+    "package-reconstruction-6b29614.json": {
+      "bytes": 395,
+      "sha256": "2d55d0dcf3822989d6b35ffbd636fe32649daa035212905eb44340352ec8bc99"
+    },
+    "pre-dispatch-original-red.tap": {
+      "bytes": 1323,
+      "sha256": "a68ef694df6381c5a3e91dbb3e0ca843df422084c16477cbebee25b4ea377067"
+    },
+    "published-node24-cloud-full-green.tap": {
+      "bytes": 35509,
+      "sha256": "2497c366a2424a48e732201b9cb98b1a031ad9ca29eff0654f7e3d7d4bf9818b"
+    },
+    "reconciled-a2c2a79-mac-full-green.tap": {
+      "bytes": 114593,
+      "sha256": "3d65e6b1e80ac870746f5058042b2059f9492999eff774515fda9dd2c15a4b11"
+    },
+    "reconciled-a2c2a79-native-green.tap": {
+      "bytes": 15653,
+      "sha256": "340f49f48df895910233d2efcc62c7a4d48e49faf2f92b2a51dac97bf4e11abf"
+    },
+    "shared-launch-mac-full-green.tap": {
+      "bytes": 114686,
+      "sha256": "a986ccf0771263dbdab9e3f635746ba5fa29292e3d15fe58e862ee5043686f55"
+    },
+    "shared-launch-native-green.tap": {
+      "bytes": 7996,
+      "sha256": "418266ab04094cb1cb6490848cb3e8a0eae47233e27011a28b7e2ed95e349dc1"
+    },
+    "shared-launch-original-red.tap": {
+      "bytes": 1216,
+      "sha256": "9ebc02cd3640ca855e8ae7aba2f40dcf183cbcd33117b23b0bd6d145e87c2b9c"
+    },
+    "staged-download-6b29614.json": {
+      "bytes": 431,
+      "sha256": "20410438c37088dfbd5fa577355c3c5987a1371a4e9707d5ba7031e0bc295db5"
+    },
+    "staged-download-win10-6b29614.json": {
+      "bytes": 1152,
+      "sha256": "fd7d263dc95f8362b1cfafe61ade9b010016435e35f3830a4b77cd24fd06e8a3"
+    },
+    "staged-download-win11-6b29614.json": {
+      "bytes": 1152,
+      "sha256": "b78e01fc66619ba583ec2b0f0e3e5e67b57529991f08f8ca63944cd5652056da"
+    },
+    "stalled-full-partial.tap": {
+      "bytes": 41723,
+      "sha256": "e5c44564ef51cef792753c5a646c61266029fe0c82a055519e3df92e54dd98e5"
+    },
+    "stalled-g3-partial.tap": {
+      "bytes": 3229,
+      "sha256": "b269e6c1c04da4462fd4b1aac398a6f43a2fe5fc46ab8f5eb47a36201ca9c7d9"
+    },
+    "win10-2415c05-full-red.tap": {
+      "bytes": 117798,
+      "sha256": "0f7ca2de56e0abc56f85bf06d443e48a82d56e8a16763aee1c66eb7b63ed8d84"
+    },
+    "win10-2415c05-headless-isolated-red.tap": {
+      "bytes": 1536,
+      "sha256": "b0a60b93f2f87c3d5835cb42f73d632de688dd07bb3ac31c74e9776751ca48e7"
+    },
+    "win10-headless-harness-green.tap": {
+      "bytes": 1376,
+      "sha256": "ce119445816fd6b0f6e7168fb3ee0f3b8bdff0d900f4d9944abba4f6ab2e05d0"
+    },
+    "win10-incomplete-fixture-red.tap": {
+      "bytes": 131981,
+      "sha256": "7c3aed80c382695bc8532a201c12a39c419d1cfabeb3ed05f622edd15c1f4e47"
+    },
+    "win10-last-command-before-disconnect.json": {
+      "bytes": 2147,
+      "sha256": "a2670109e9fc080dd0b29097b62943144ae23d5cafaf536024190a3317402567"
+    },
+    "win10-offline-session-2158.json": {
+      "bytes": 948,
+      "sha256": "3be2d5e5b4a359adce43c25044c7a4f6ca42955cb606f784a2515f75db5088b1"
+    },
+    "win11-alternative-powershell-denied.json": {
+      "bytes": 463,
+      "sha256": "d2248ecb1de3384ea2334e5c5aca538fbaad1740ea5dd2f8dbc9186cc2cd4158"
+    },
+    "win11-owned-empty-stage-before-cleanup.json": {
+      "bytes": 702,
+      "sha256": "4e4979a9ff5313331c7a2e5324c201b0e4318a30abe721a3e18f8d2899b84e4e"
+    },
+    "win11-owned-empty-stage-cleanup.json": {
+      "bytes": 439,
+      "sha256": "60a6700156a320d9d00fa863db6a5577b7c3e7a17a7022eb7a0834a177238e6c"
+    },
+    "win11-stage-executable-denied.json": {
+      "bytes": 492,
+      "sha256": "b4e99bbc0c31a9fbf63ecd65db6d4bd8cfa28510b3c89af023387f076060e483"
+    }
+  }
+}

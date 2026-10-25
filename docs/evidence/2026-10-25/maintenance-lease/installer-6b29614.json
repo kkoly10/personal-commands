@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "6b29614f481574f1095214d87040e1bfca54da8f",
+  "payloadTreeDigest": "3b0539b59487c393c824811a7955d14318e015d34166153c138ce833e9f7b838",
+  "installer": "PersonalCommands-Setup-6b29614f4815-x64.exe",
+  "bytes": 24604627,
+  "sha256": "58c9993878e8858bfa55f91e96a5ef728c1ff0b69f391df41615c8e6132ce1de",
+  "distribution": "development",
+  "publisherAuthenticated": false,
+  "cleanMachineQualified": false,
+  "foregroundAcceptance": "PENDING_OWNER_ACTIVE_SESSION",
+  "codecHost": "Mac NSIS; all 1620 payload hashes independently matched to actual Windows-built package",
+  "nativeBuiltAndPreflightedOn": "DESKTOP-MROET3A"
+}

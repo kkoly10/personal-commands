@@ -5914,15 +5914,28 @@
     "mainMergeCommit": "ed95e527a6e417342fdadd58f4a51ea5ef57e955",
     "publication": "MERGED_INSTALLED_APPLICATION_CODE_MATCHES_MAIN",
     "leaseFollowup": {
-      "status": "LEASE_NATIVE_JOB_AND_DATABASE_REPRODUCERS_CORRECTED_FROZEN_ROLLOUT_PENDING",
+      "status": "INSTALLED_SFC_EXIT_VERIFIED_SUBSEQUENT_DEVICE_DISCONNECT_UNRESOLVED",
       "report": "docs/WINDOWS-MAINTENANCE-LEASE-2026-10-25.md",
       "incident": "win11-20261025-1830-system-verify",
       "nativeOriginalRedReproduced": true,
       "originalHistoricalLockerProven": false,
       "ownerFolderGrantPending": false,
       "ownerFolderGrantAppliedAt": "2026-10-25T20:32:53.026Z",
-      "fullWindowsFrozenAcceptance": "PENDING",
-      "additionalAdversarialEvidence": "docs/evidence/2026-10-25/maintenance-lease/additional-adversarial-review.json"
+      "fullWindowsFrozenAcceptance": "ORIGINAL_FOUR_FAILURES_RETAINED_AFFECTED_GREEN_FOREGROUND_PENDING",
+      "additionalAdversarialEvidence": "docs/evidence/2026-10-25/maintenance-lease/additional-adversarial-review.json",
+      "installedSourceCommit": "6b29614f481574f1095214d87040e1bfca54da8f",
+      "publicationSourceCommit": "aff22a4c24d5d62deea3d39c5b1cbcc313d40f98",
+      "installedEvidence": "docs/evidence/2026-10-25/maintenance-lease/installed-delivery-checkpoint.json",
+      "newSfcOperation": "win11-20261025-2127-repaired-system-verify",
+      "newSfcCommandExitCode": 0,
+      "newSfcCompletionScope": "OS_COMMAND_EXIT",
+      "newSfcWholeRequestedOutcomeVerified": false,
+      "lastWindows10CheckIn": "2026-10-25T21:41:22.609856Z",
+      "currentDisconnectCause": "UNRESOLVED; switching accounts alone is not proof",
+      "canonicalInstallerPromoted": false,
+      "protectedProcessHostUpgradePending": true,
+      "backupCopyOutcome": "UNKNOWN_AFTER_DISCONNECT_DO_NOT_BLINDLY_RETRY",
+      "backupHashVerificationComplete": false
     }
   },
   "windowsExecutionRepair20261025": {

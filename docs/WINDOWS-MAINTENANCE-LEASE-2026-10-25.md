@@ -1,5 +1,34 @@
 # Maintenance lease replacement repair — 2026-10-25
 
+## Installed outcome and later disconnect — 22:03 UTC
+
+The reconciled application **6b29614f481574f1095214d87040e1bfca54da8f** was installed on DESKTOP-MROET3A at 21:26:39 UTC. First-party source and staged-copy integrity checks match all 1,620 release files and tree `3b0539b59487c393c824811a7955d14318e015d34166153c138ce833e9f7b838`; all 559 tracked source files were independently compared before packaging. Actual health reported the new source/PID 17888, Full mode and Stop inactive. The before/after permission comparison is identical, including the owner-approved D: folder. Node/file readback, PowerShell and Git outcomes succeeded after the account switch. Existing rollback release 6ca8430 remains retained.
+
+The new operation `win11-20261025-2127-repaired-system-verify` completed through the enrolled elevated executor: sfc.exe exit 0, no lease cancellation. Its scope is **OS_COMMAND_EXIT**, with `requestedOutcomeVerified:false`. A recovered, hash-bound CBS capture contains 167 filtered Verify complete lines and zero filtered Cannot repair lines; this is not an exhaustive integrity proof. Reading the exact console conclusion subsequently returned DEVICE_OFFLINE. The original 18:30 cancelled operation remains unchanged.
+
+**The Windows 10 connection then stopped checking in at 21:41:22 UTC. This remains unresolved.** The owner confirms that the PC is awake and his wife is using her own session. Cloud SQL works, no active lock was observed, other devices remain online, the device is not revoked, and its server-side worker session remains unchanged. These observations do not reveal the local supervisor/process failure. The last command returned exit 0 at 21:41:01; the next mkdir request expired as not_started. No compiled installer stage run began.
+
+Switching users does not inherently stop background applications. Microsoft [documents that programs continue in a disconnected user session](https://devblogs.microsoft.com/oldnewthing/20201202-00/?p=104504). The actual first-party task already uses the owner's InteractiveToken, an independent one-minute timer, no execution limit, no idle-only requirement and no battery stop. Those settings require the owner to remain signed in, but do not require his desktop to be the active console. Visible desktop automation remains unavailable in the inactive session. Successful commands after the switch establish that background operation was possible; they do not prove why it stopped later. No session switch, logoff, game interruption or policy change was performed.
+
+An existing Windows 11 alternative-management attempt was rejected **before execution** because PowerShell is outside that computer's allowed executables. No DNS/ping/remote Task Scheduler result exists. The denied command was not rerouted through Node. Desktop Commander discovery exposes only an offline Mac, with no alternate Windows 10 enrollment. Actual local failure diagnostics remain inaccessible until an authenticated connection returns or a person can collect them in the owner's session.
+
+### Delivery and remaining installation gaps
+
+Source **aff22a4** and the exact 24,604,627-byte unsigned development installer are pushed on the existing feature branch. Its SHA-256 is `58c9993878e8858bfa55f91e96a5ef728c1ff0b69f391df41615c8e6132ce1de`. Staged deployment `dpl_2W1Lr5nRgC1swChUsVqwNrqcuVhS` is Ready; actual downloaded bytes match independently on Mac and both Windows computers. The canonical `personal-commands-connection.vercel.app` still resolves to previous deployment `dpl_6GgmDjNaVyznNGi1R9dzYWVtYxM5` / main 60592e3. Do not promote the candidate blindly while its later connection failure and compiled stage acceptance remain unresolved.
+
+The final source cloud suite was freshly executed with production Node 24: **295 passed / 307 total, 12 explicit skips, zero failures**. The final Mac source suite passes **966 / 1,123**, 157 skips; actual reconciled Windows affected tests pass **105 / 106**, one skip; the shared-launch correction passes **23/23**. The original complete Windows four-failure run remains retained. No final complete foreground Windows pass is claimed.
+
+The compiled stage-only installer test did not execute: Windows 10 was offline; Windows 11 refused the downloaded executable with EXECUTABLE_DENIED. The independently confirmed empty Windows 11 stage fixture was recycled through filesystem.trash, with existsAfter:false; its live installation was unchanged. Download success is not installation qualification.
+
+The separately protected maintenance installation still has its original ProcessHost binary (SHA-256 `85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59`). The regular release and shared launch helper contain the atomic creation fix, but this protected copy was not upgraded. Its existing installer refuses already-enrolled state; a scoped upgrade must preserve enrollment, ACLs, operation receipts and rollback and use the established local administrator setup boundary. Do not claim all installed native copies are repaired.
+
+### Backup reconciliation before further effects
+
+The existing exact-folder grant works. A separately receipted, missing-files-only Robocopy continuation began at 21:40:58 under process session `b22c64a5-76ac-437e-9b9d-9d714fe71df9`. It uses /XC /XN /XO, excludes junctions, preserves original claim/state and never purges or overwrites existing versions. Its native disposable adversarial fixture passed, but **the actual copy's later state is unknown after the disconnect**. Reconcile that process or `backup-resume-20261025-2140\\copy-status.json` and logs before retrying. Independent file hashes, complete backup acceptance and Windows upgrade remain pending. No reboot or Windows Setup has occurred.
+
+See [the retained machine-readable checkpoint](evidence/2026-10-25/maintenance-lease/installed-delivery-checkpoint.json), installed receipts, original red logs and exact staged download hashes. All earlier sections below describe historical checkpoints. This current checkpoint does not close G2, FS-9 or commercial/clean-machine/native Office gates.
+
+
 ## Original incident and current scope
 
 The owner-provided report `C:\\Users\\Komlan\\Win11-Upgrade-20261025\\repair-result-20261025-1830.json` records a cancelled `system_verify` operation and a non-authoritative local monitor observation: `lease_write / EPERM`. The same operation's actual MCP status confirms cancellation. Its protected result remains preserved. DISM check/scan and the earlier PortableOperatingSystem registry readback were separately completed; cancellation does not undo them or establish an SFC pass.
