@@ -5956,5 +5956,25 @@
     "installedSourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
     "actualElevatedDiagnosticVerified": true,
     "remaining": "Actual mutating OS repair remains open; ordinary execution/native corrections and fixed diagnostic are installed."
+  },
+  "reconciledReliabilityRelease20261025": {
+    "status": "SOURCE_RECONCILED_NATIVE_RELEASE_VALIDATION",
+    "base": "5e69cba4d5b628078ea714ebc42837a912fba7b0",
+    "originFixes": "8f0be72531bb8be319655da2bce093d67b4d768c",
+    "scope": "EXISTING_WORKFLOWS_ONLY",
+    "preservesPR30": true,
+    "macFull": {
+      "pass": 933,
+      "fail": 0,
+      "skip": 152
+    },
+    "macFocused": {
+      "pass": 48,
+      "fail": 0,
+      "skip": 0
+    },
+    "windowsPending": true,
+    "installed": false,
+    "report": "docs/RECONCILED-RELIABILITY-RELEASE-2026-10-25.md"
   }
 }
