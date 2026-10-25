@@ -1,0 +1,26 @@
+# Windows maintenance heartbeat startup correction
+
+SCOPE-051 follows the owner's one-time Windows maintenance approval. PR 30 source `8c746f91e5e307de7159087b7e53db8b4e2d9a3b` was actually enrolled on the owner's Windows 10 desktop at 15:43:38 UTC. Administrator-owned files, the owner SID binding and highest-privilege scheduled task were installed. The protected receipt reported `enrolled_not_ready`, and native inspection independently confirmed protected storage but a stopped worker. The connected ordinary agent remains source `30a7699`; source publication, privileged enrollment and exposed MCP tools are separate states.
+
+## Root cause and independent reproduction
+
+Windows PowerShell event 4100 at 15:43:40 UTC reports `Exception calling Replace with 3 arguments: The path is not of a legal form.` The first heartbeat exists, followed by a stranded temporary file. The next heartbeat invokes `File.Replace(temporary, destination, $null)`. Windows PowerShell binds `$null` to an empty string for this .NET string parameter, which is an invalid backup path.
+
+A disposable native regression executes the production JSON/replacement function, substituting only administrator ACL creation/checks with user-owned fixture storage. Original source fails on the first replacement with the same exception. `[NullString]::Value` supplies an actual null backup name. Corrected source passes 20 successive updates, independently reads each value, and leaves no temporary files. This fixture does not establish elevated ACL acceptance.
+
+## Scoped repair
+
+New installations use the corrected helper. Existing enrollment requires replacing administrator-owned code, so `agent/scripts/repair-windows-maintenance-heartbeat.ps1` is a separate owner/setup action. It requires a real administrator token before changes; verifies the exact owner/state/task/action, frozen PR 30 source hashes and protected native payload; refuses incomplete operations; retains protected original source/manifest backups; disables and stops the exact task during the two-file update; restarts it; and requires an advancing heartbeat with verified process identity/elevation. Failed updates attempt restoration and preserve a protected receipt. It accepts neither an arbitrary command nor an arbitrary patch and is not an MCP tool.
+
+The targeted repair requires Windows approval because the failed worker cannot update its own protected code. That additional repair approval is a consequence of this startup defect. Ordinary requests, agent restarts and Windows sign-in reuse the enrolled task and do not request task-time elevation. OS reinstall, owner SID changes, removal and protected upgrades remain separate lifecycle cases; a universal lifetime approval is not implemented.
+
+## Serial adversarial pass and evidence
+
+- Native original regression: 0 passed / 1 failed with the exact replacement error.
+- Corrected heartbeat regression: 1 passed, including 20 native replacements and independent readbacks.
+- Maintenance manager plus heartbeat selection on Windows: 29 passed, zero failed/skipped. The initial run exposed an unbuilt development ProcessHost and inherited PowerShell 7 module paths; those harness prerequisites were corrected without changing the product command policy. The original harness log is retained separately.
+- The same frozen source `8a65b50` on the Mac passes 24 tests with five explicit Windows-native skips and zero failures. The original complete stdout capture is retained as `mac-focused-green.tap`; the Mac runtime and human browser sessions are untouched.
+- The three candidate PowerShell files parse successfully. Actual elevated repair, persistent standard-token readiness, read-only privileged probe and restart/replay acceptance remain pending until observed.
+- Raw evidence is retained under `docs/evidence/2026-10-25/maintenance-heartbeat/`. No hosted GitHub CI or global UAC setting change is used.
+
+The targeted updater is not a complete fleet updater. It refuses unknown versions and partial/interrupted prior repairs for explicit reconciliation. It does not merge PR 30, install its JavaScript tools into the connected agent, repair Windows system files, or close the original commercial/full-stack gates.

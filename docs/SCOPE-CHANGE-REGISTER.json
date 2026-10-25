@@ -925,6 +925,18 @@
         "evidence": "docs/evidence/2026-10-25/windows-execution-repairs/final-verification.json",
         "installed": false
       }
+    },
+    {
+      "id": "SCOPE-051",
+      "title": "Repair the owner-enrolled Windows maintenance heartbeat",
+      "origin": "Owner completed the initial Windows maintenance administrator approval on October 25, 2026.",
+      "reason": "Actual enrolled startup reproduced an invalid File.Replace backup path on the second heartbeat; ordinary requests must reuse the persistent executor.",
+      "workstreams": ["AUTH-03", "MULTI-03"],
+      "displaces": [],
+      "status": "SOURCE_CORRECTED_WINDOWS_NATIVE_REGRESSION_PASSED_PRIVILEGED_REPAIR_PENDING",
+      "acceptance": "Advancing protected heartbeat, real elevated process identity, standard-token readback, fixed probe and same-operation reconciliation; no task-time approval.",
+      "report": "docs/WINDOWS-MAINTENANCE-HEARTBEAT-2026-10-25.md",
+      "evidence": "docs/evidence/2026-10-25/maintenance-heartbeat/acceptance.json"
     }
   ]
 }

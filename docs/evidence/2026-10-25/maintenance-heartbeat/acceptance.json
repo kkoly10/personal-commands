@@ -1,0 +1,29 @@
+{
+  "scopeId": "SCOPE-051",
+  "baseSource": "8c746f91e5e307de7159087b7e53db8b4e2d9a3b",
+  "targetDeviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "targetHostname": "DESKTOP-MROET3A",
+  "initialElevationApprovedByOwner": true,
+  "enrollmentProtectedReceipt": "enrolled_not_ready",
+  "rootCause": {
+    "source": "agent/src/platform/windows-maintenance-readiness.ps1",
+    "windowsEventId": 4100,
+    "windowsEventAt": "2026-10-25T15:43:40.1536746Z",
+    "error": "Exception calling Replace with 3 arguments: The path is not of a legal form.",
+    "oldSourceSha256": "b43664d0ed73beb3345ca963ea52496d8bc2a03addc4c6f333259d601665cd63",
+    "correctedSourceSha256": "c7aaeb0ca21551ecf2b8196eae359e0e19ef16d893e4d4948df6ebb0ccf2955c"
+  },
+  "originalNativeRegression": {"passed": 0, "failed": 1},
+  "correctedNativeRegression": {"passed": 1, "failed": 0, "actualReplacements": 20, "administratorAclSubstituted": true},
+  "windowsFocused": {"passed": 29, "failed": 0, "skipped": 0},
+  "initialHarnessRun": {"passed": 27, "failed": 2, "causes": ["DEVELOPMENT_PROCESS_HOST_NOT_BUILT", "POWERSHELL_7_MODULE_PATH_INHERITED_BY_WINDOWS_POWERSHELL_5"]},
+  "macFocused": {"source": "8a65b50efc9f528c4620c0ff703d8f30d671bdd6", "passed": 24, "failed": 0, "skipped": 5, "outputComplete": true, "captureTruncated": false},
+  "protectedRepair": "LAUNCHED_AWAITING_WINDOWS_ELEVATION",
+  "repairLaunch": {"requestId": "0dafddf2-29ae-46df-ae9b-b11a8eaecf97", "sessionId": "7fcb24bd-ff49-409e-806f-b6787cba06aa", "source": "8a65b50efc9f528c4620c0ff703d8f30d671bdd6", "transferredFiles": 5, "targetHashAndParserVerified": true, "manifestSha256": "b20b62010fca70a0b3fe1a363762a42dda1286c9383ef4a8aa6f27b235848cda"},
+  "standardTokenReadiness": false,
+  "privilegedProbe": "PENDING",
+  "normalAgentInstalledSource": "30a7699c72ae131287a018f59defb38734282174",
+  "maintenanceMcpToolsInstalled": false,
+  "globalUacChanged": false,
+  "hostedCiUsed": false
+}

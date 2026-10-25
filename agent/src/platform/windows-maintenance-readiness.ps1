@@ -136,5 +136,7 @@ function Write-MaintenanceProtectedJson([string]$Path,$Value,[string]$ReaderSid,
   if(-not $Replace){Write-MaintenanceProtectedBytes -Path $Path -Bytes $bytes -ReaderSid $ReaderSid;return}
   $temporary=Join-Path ([IO.Path]::GetDirectoryName($Path)) ('pc-'+[Guid]::NewGuid().ToString('N')+'.tmp')
   Write-MaintenanceProtectedBytes -Path $temporary -Bytes $bytes -ReaderSid $ReaderSid
-  if(Test-Path -LiteralPath $Path){if(-not (Test-AdministratorOwnedPath $Path)){throw 'MAINTENANCE_FILE_UNPROTECTED'};[IO.File]::Replace($temporary,$Path,$null)}else{[IO.File]::Move($temporary,$Path)}
+  # Windows PowerShell converts $null to an empty string for this .NET string
+  # parameter. NullString supplies a real null backup path to File.Replace.
+  if(Test-Path -LiteralPath $Path){if(-not (Test-AdministratorOwnedPath $Path)){throw 'MAINTENANCE_FILE_UNPROTECTED'};[IO.File]::Replace($temporary,$Path,[NullString]::Value)}else{[IO.File]::Move($temporary,$Path)}
 }
