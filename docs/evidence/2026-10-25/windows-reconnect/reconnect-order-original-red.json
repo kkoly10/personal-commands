@@ -1,0 +1,282 @@
+{
+  "state": "completed",
+  "result": {
+    "cwd": "C:\\",
+    "pid": 9180,
+    "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\97cbaab2-4cf6-4443-9b64-c96f2b85c3ac.ps1"
+    ],
+    "lines": [
+      {
+        "n": 0,
+        "kind": "stdout",
+        "text": "✖ Reconnect waits for asynchronous task stop before issuing its start (473.0538ms)",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 1,
+        "kind": "stdout",
+        "text": "✔ a stop failure preserves connection evidence and never issues a replacement start (478.8053ms)",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 2,
+        "kind": "stdout",
+        "text": "ℹ tests 2",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 3,
+        "kind": "stdout",
+        "text": "ℹ suites 0",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 4,
+        "kind": "stdout",
+        "text": "ℹ pass 1",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 5,
+        "kind": "stdout",
+        "text": "ℹ fail 1",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 6,
+        "kind": "stdout",
+        "text": "ℹ cancelled 0",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 7,
+        "kind": "stdout",
+        "text": "ℹ skipped 0",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 8,
+        "kind": "stdout",
+        "text": "ℹ todo 0",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 9,
+        "kind": "stdout",
+        "text": "ℹ duration_ms 1061.6141",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 10,
+        "kind": "stdout",
+        "text": "",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 11,
+        "kind": "stdout",
+        "text": "✖ failing tests:",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 12,
+        "kind": "stdout",
+        "text": "",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 13,
+        "kind": "stdout",
+        "text": "test at Users\\Komlan\\PersonalCommands\\qa\\full-runtime-repro-20261025\\tests\\windows-reconnect-order.test.mjs:14:1",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 14,
+        "kind": "stdout",
+        "text": "✖ Reconnect waits for asynchronous task stop before issuing its start (473.0538ms)",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 15,
+        "kind": "stdout",
+        "text": "  AssertionError [ERR_ASSERTION]: IgnoreNew would discard this start while stopping",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 16,
+        "kind": "stdout",
+        "text": "  ",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 17,
+        "kind": "stdout",
+        "text": "  true !== false",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 18,
+        "kind": "stdout",
+        "text": "  ",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 19,
+        "kind": "stdout",
+        "text": "      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/full-runtime-repro-20261025/tests/windows-reconnect-order.test.mjs:17:9)",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 20,
+        "kind": "stdout",
+        "text": "      at async Test.run (node:internal/test_runner/test:1208:7)",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 21,
+        "kind": "stdout",
+        "text": "      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 22,
+        "kind": "stdout",
+        "text": "    generatedMessage: false,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 23,
+        "kind": "stdout",
+        "text": "    code: 'ERR_ASSERTION',",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 24,
+        "kind": "stdout",
+        "text": "    actual: true,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 25,
+        "kind": "stdout",
+        "text": "    expected: false,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 26,
+        "kind": "stdout",
+        "text": "    operator: 'strictEqual',",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 27,
+        "kind": "stdout",
+        "text": "    diff: 'simple'",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 28,
+        "kind": "stdout",
+        "text": "  }",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      }
+    ],
+    "stdin": {
+      "closed": false,
+      "available": false,
+      "errorCode": null,
+      "eofRequested": false,
+      "writableEnded": false,
+      "writableFinished": false
+    },
+    "offset": 0,
+    "signal": null,
+    "status": "exited",
+    "taskId": null,
+    "endedAt": "2026-10-25T03:07:02.609Z",
+    "activity": {
+      "state": "finished",
+      "confidence": "observed_exit",
+      "lastInputAt": null,
+      "lastOutputAt": 1792897622575,
+      "partialOutput": [],
+      "waitingForInput": "not_observed"
+    },
+    "exitCode": 1,
+    "nextLine": 29,
+    "rendered": "[stdout] ✖ Reconnect waits for asynchronous task stop before issuing its start (473.0538ms)\n[stdout] ✔ a stop failure preserves connection evidence and never issues a replacement start (478.8053ms)\n[stdout] ℹ tests 2\n[stdout] ℹ suites 0\n[stdout] ℹ pass 1\n[stdout] ℹ fail 1\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 1061.6141\n[stdout] \n[stdout] ✖ failing tests:\n[stdout] \n[stdout] test at Users\\Komlan\\PersonalCommands\\qa\\full-runtime-repro-20261025\\tests\\windows-reconnect-order.test.mjs:14:1\n[stdout] ✖ Reconnect waits for asynchronous task stop before issuing its start (473.0538ms)\n[stdout]   AssertionError [ERR_ASSERTION]: IgnoreNew would discard this start while stopping\n[stdout]   \n[stdout]   true !== false\n[stdout]   \n[stdout]       at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/full-runtime-repro-20261025/tests/windows-reconnect-order.test.mjs:17:9)\n[stdout]       at async Test.run (node:internal/test_runner/test:1208:7)\n[stdout]       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {\n[stdout]     generatedMessage: false,\n[stdout]     code: 'ERR_ASSERTION',\n[stdout]     actual: true,\n[stdout]     expected: false,\n[stdout]     operator: 'strictEqual',\n[stdout]     diff: 'simple'\n[stdout]   }",
+    "timedOut": false,
+    "sessionId": "4f2fd7cb-52d9-49d2-bf69-8148d1541053",
+    "startedAt": "2026-10-25T03:07:00.682Z",
+    "truncated": false,
+    "durationMs": 1957,
+    "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "nextOffset": 29,
+    "rootExited": true,
+    "interactive": false,
+    "moreAvailable": false,
+    "outputCapture": {
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 0
+        },
+        "stdout": {
+          "bytes": 1101,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 1101
+        }
+      },
+      "available": true,
+      "maximumBytesPerStream": 8388608
+    },
+    "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+    "outputComplete": true,
+    "resourcePolicy": null,
+    "sourceTruncated": false,
+    "availableFromLine": 0,
+    "droppedBeforeOffset": false,
+    "resourceLimitExceeded": null
+  },
+  "deadline": 1792897674803,
+  "requestId": "d92b3fb8-2aa1-4445-90e6-988dd11fffb5"
+}

@@ -1,0 +1,37 @@
+✔ connection telemetry failure cannot discard a claimed command or replay its effect (9.144333ms)
+✔ startup and retry-loop status failures do not terminate a connected worker (1376.338792ms)
+✔ concurrent status writers preserve a complete last snapshot and clean temporary files (33.074417ms)
+﹣ Windows sharing lock cannot discard a claimed command (0.246292ms) # SKIP
+✔ connection diagnostics expose only typed first-party lifecycle fields, not private logs or messages (5.6665ms)
+✔ diagnostic history is bounded and malformed, oversized and nonregular state is explicit (9.532833ms)
+✔ diagnostics refuse aliased state and never touch credential artifacts (2.14775ms)
+✔ health includes safe diagnostics without allowing protected filesystem access or changing stop/full control (36.257334ms)
+✔ terminal authentication loss during background result delivery is preserved for the supervisor (45.089ms)
+✔ terminal states survive late heartbeats and map to explicit supervisor exit codes (2.375333ms)
+✔ terminal loss closes dispatch before waiting on slow diagnostic publication (7.812291ms)
+✔ bootstrap dependency failure creates a code-only first-party startup record (54.046792ms)
+✔ bootstrap preserves terminal exit mapping and omits unsafe failure text (155.449ms)
+✔ safe health diagnostics retain known startup categories but exclude unknown text and credentials (7.867875ms)
+﹣ exact packaged Windows worker survives local Full selection and repeated actual scheduled reconnects (0.464166ms) # SKIP
+✔ packaged installer verifies before switching; StageOnly cannot pair or change a task (5.574208ms)
+✔ single executable is per-user, Unicode and has nonactivating owned staging (1.433667ms)
+✔ installed enrollment reuses durable one-use pairing instead of a second enrollment implementation (0.587708ms)
+✔ uninstall is version-bound and preserves other task and shared state (0.714667ms)
+✔ controls use selected task and state; supervisor has bundled Node on PATH (0.626375ms)
+﹣ Windows parses installer and lifecycle scripts without executing them (0.069625ms) # SKIP
+﹣ actual uninstall preserves a different task and refuses wrong source before task access (0.04ms) # SKIP
+﹣ actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision (0.092167ms) # SKIP
+﹣ actual isolated task install and uninstall preserve encrypted connection and all local controls (0.064833ms) # SKIP
+﹣ actual failed candidate activation restores the previous isolated task without clearing shared state (0.088459ms) # SKIP
+﹣ actual uninstall removes only its own local shortcut and preserves a newer target (0.059459ms) # SKIP
+﹣ Reconnect waits for asynchronous task stop before issuing its start (0.491417ms) # SKIP
+﹣ a stop failure preserves connection evidence and never issues a replacement start (0.061959ms) # SKIP
+﹣ a stop deadline reports failure without issuing a replacement or clearing status (0.048917ms) # SKIP
+ℹ tests 29
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 11
+ℹ todo 0
+ℹ duration_ms 1691.209459

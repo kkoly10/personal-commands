@@ -1,0 +1,94 @@
+{
+  "device": "DESKTOP-GK1O0VJ",
+  "platform": "Windows 11 PowerShell 5.1; owned fixture, no live selection",
+  "base": "9a1c158205a8e0a6c8f2fff139905b9ba73ff170",
+  "exitCode": 0,
+  "timedOut": false,
+  "outputComplete": true,
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "{\"ownedPanelErrorProbe\":{\"button\":\"restartButton\",\"attempts\":2,\"before\":\"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: \\r\\nControl error: Could not reconnect. Owned scheduler request refused\",\"afterSuccess\":\"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: \",\"after\":\"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: \\r\\nControl error: Could not reconnect. Owned scheduler request refused\"}}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "✔ Windows restartButton failure survives the next real panel refresh (3546.3971ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "{\"ownedPanelErrorProbe\":{\"button\":\"disconnectButton\",\"attempts\":2,\"before\":\"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: \\r\\nControl error: Could not disconnect. Owned scheduler request refused\",\"afterSuccess\":\"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: \",\"after\":\"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: \\r\\nControl error: Could not disconnect. Owned scheduler request refused\"}}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "✔ Windows disconnectButton failure survives the next real panel refresh (3552.4633ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "ℹ tests 2",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "ℹ pass 2",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "ℹ fail 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 7210.8011",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ]
+}

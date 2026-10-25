@@ -1,0 +1,46 @@
+✖ bootstrap dependency failure creates a code-only first-party startup record (44.145917ms)
+✔ bootstrap preserves terminal exit mapping and omits unsafe failure text (154.756291ms)
+✖ safe health diagnostics retain known startup categories but exclude unknown text and credentials (3.798958ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 258.4465
+
+✖ failing tests:
+
+test at agent/tests/device-startup-diagnostics.test.mjs:19:1
+✖ bootstrap dependency failure creates a code-only first-party startup record (44.145917ms)
+  Error: ENOENT: no such file or directory, open '/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-startup-diagnostic-owned-CvG9nZ/state/startup-error.json'
+      at async open (node:internal/fs/promises:1360:25)
+      at async Object.readFile (node:internal/fs/promises:2149:14)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/device-startup-diagnostics.test.mjs:24:26)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-startup-diagnostic-owned-CvG9nZ/state/startup-error.json'
+  }
+
+test at agent/tests/device-startup-diagnostics.test.mjs:40:1
+✖ safe health diagnostics retain known startup categories but exclude unknown text and credentials (3.798958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'UNCLASSIFIED_FAILURE'
+  - 'DEVICE_AUTHORITY_BUSY'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/device-startup-diagnostics.test.mjs:46:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'UNCLASSIFIED_FAILURE',
+    expected: 'DEVICE_AUTHORITY_BUSY',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

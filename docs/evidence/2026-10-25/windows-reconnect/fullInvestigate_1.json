@@ -1,0 +1,17 @@
+{
+  "status": "fulfilled",
+  "value": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"deviceId\":\"168acccf-016e-492c-8543-26b8b33c7049\"}"
+      },
+      {
+        "type": "text",
+        "text": "{\"cwd\":\"C:\\\\\",\"pid\":7832,\"args\":[\"-NoLogo\",\"-NoProfile\",\"-NonInteractive\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"C:\\\\Users\\\\Komlan\\\\.personal-commands-device\\\\runtime\\\\shell-scripts\\\\10c3d91e-b72d-42d2-bbba-d3f60fe703c9.ps1\"],\"lines\":[{\"n\":0,\"kind\":\"stdout\",\"text\":\"[{\\\"Name\\\":\\\"PersonalCommands-Setup-0622e00860d5-x64 (1).exe\\\",\\\"Bytes\\\":24495010,\\\"ModifiedUtc\\\":\\\"2026-10-25T02:45:58.2111363Z\\\",\\\"Sha256\\\":\\\"901D6B3DFC232A6C3BB3DE0DD210F5B065182A4B2E6CD3D96E8ABEF604609393\\\"},{\\\"Name\\\":\\\"PersonalCommands-Setup-0622e00860d5-x64.exe\\\",\\\"Bytes\\\":24495010,\\\"ModifiedUtc\\\":\\\"2026-10-25T02:18:45.8253877Z\\\",\\\"Sha256\\\":\\\"901D6B3DFC232A6C3BB3DE0DD210F5B065182A4B2E6CD3D96E8ABEF604609393\\\"}]\",\"bytesOmitted\":0,\"lineTruncated\":false}],\"stdin\":{\"closed\":false,\"available\":false,\"errorCode\":null,\"eofRequested\":false,\"writableEnded\":false,\"writableFinished\":false},\"offset\":0,\"signal\":null,\"status\":\"exited\",\"taskId\":null,\"endedAt\":\"2026-10-25T02:53:23.586Z\",\"activity\":{\"state\":\"finished\",\"confidence\":\"observed_exit\",\"lastInputAt\":null,\"lastOutputAt\":1792896803568,\"partialOutput\":[],\"waitingForInput\":\"not_observed\"},\"exitCode\":0,\"nextLine\":1,\"rendered\":\"[stdout] [{\\\"Name\\\":\\\"PersonalCommands-Setup-0622e00860d5-x64 (1).exe\\\",\\\"Bytes\\\":24495010,\\\"ModifiedUtc\\\":\\\"2026-10-25T02:45:58.2111363Z\\\",\\\"Sha256\\\":\\\"901D6B3DFC232A6C3BB3DE0DD210F5B065182A4B2E6CD3D96E8ABEF604609393\\\"},{\\\"Name\\\":\\\"PersonalCommands-Setup-0622e00860d5-x64.exe\\\",\\\"Bytes\\\":24495010,\\\"ModifiedUtc\\\":\\\"2026-10-25T02:18:45.8253877Z\\\",\\\"Sha256\\\":\\\"901D6B3DFC232A6C3BB3DE0DD210F5B065182A4B2E6CD3D96E8ABEF604609393\\\"}]\",\"timedOut\":false,\"sessionId\":\"4f96979d-7fd9-4fd3-9237-21617f806f52\",\"startedAt\":\"2026-10-25T02:53:22.449Z\",\"truncated\":false,\"durationMs\":1177,\"executable\":\"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\",\"nextOffset\":1,\"rootExited\":true,\"interactive\":false,\"moreAvailable\":false,\"outputCapture\":{\"streams\":{\"stderr\":{\"bytes\":0,\"truncated\":false,\"unavailable\":false,\"observedBytes\":0},\"stdout\":{\"bytes\":393,\"truncated\":false,\"unavailable\":false,\"observedBytes\":393}},\"available\":true,\"maximumBytesPerStream\":8388608},\"ownerClientId\":\"hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b\",\"outputComplete\":true,\"resourcePolicy\":null,\"sourceTruncated\":false,\"availableFromLine\":0,\"droppedBeforeOffset\":false,\"resourceLimitExceeded\":null,\"requestId\":\"debb1994-1268-4f38-9867-8811d6199d1b\",\"requestState\":\"completed\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

@@ -7,6 +7,9 @@ import path from 'node:path';
 const states=new Set(['connecting','connected','working','reconnecting','replaced','revoked_or_invalid']);
 const events=new Set(['supervisor_started','worker_started','worker_exited','worker_unresponsive','retry_scheduled','worker_start_failed','supervisor_failed','disconnected','connection_requires_attention']);
 const errors=new Set(['EPERM','EACCES','EBUSY','EISDIR','ENOTDIR','ENOENT','ENOSPC','EROFS','EMFILE','ENFILE','EIO','STATUS_WRITE_FAILED','DEVICE_STARTUP_FAILED','DEVICE_NETWORK_TIMEOUT','NETWORK_UNAVAILABLE','DEVICE_AUTHENTICATION_REQUIRED','DEVICE_UNKNOWN_OR_REVOKED','DEVICE_SESSION_SUPERSEDED','CONNECTION_DATABASE_TIMEOUT','CONNECTION_DATABASE_UNAVAILABLE','DEVICE_RESULT_ENCODING_UNSUPPORTED','DEVICE_OUTPUT_TOO_LARGE']);
+// Fixed code categories only: never expose exception messages, paths, commands
+// or arbitrary strings from the protected connection directory.
+for(const code of ['DEVICE_AUTHORITY_BUSY','DEVICE_AUTHORITY_UNAVAILABLE','CLIENT_REVOKED','ERR_MODULE_NOT_FOUND','ERR_DLOPEN_FAILED','ENOTFOUND','EAI_AGAIN','ECONNREFUSED','ECONNRESET','ETIMEDOUT','DEVICE_TLS_REQUIRED','DEVICE_CONCURRENCY_INVALID'])errors.add(code);
 const integer=v=>Number.isSafeInteger(v)&&v>=0?v:undefined;
 const timestamp=v=>typeof v==='string'&&v.length<=40&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,7})?(?:Z|[+-]\d\d:\d\d)$/.test(v)&&Number.isFinite(Date.parse(v))?new Date(v).toISOString():undefined;
 const reason=v=>errors.has(v)?v:undefined;

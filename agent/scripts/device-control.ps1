@@ -67,10 +67,11 @@ $restartButton.Text = 'Reconnect'
 $restartButton.Location = New-Object Drawing.Point(230,215)
 $restartButton.Size = New-Object Drawing.Size(130,32)
 $restartButton.Add_Click({
+ $script:pcControlError=$null
  try {
   Set-PcConnectionAction -Action Reconnect -StateDir $deviceState -TaskName $TaskName
   & $refresh
- }catch{$label.Text='Could not reconnect. '+$_.Exception.Message}
+ }catch{$script:pcControlError='Could not reconnect. '+$_.Exception.Message;& $refresh}
 })
 $form.Controls.Add($restartButton)
 $disconnectButton=New-Object Windows.Forms.Button
@@ -78,10 +79,11 @@ $disconnectButton.Text='Disconnect'
 $disconnectButton.Location=New-Object Drawing.Point(420,215)
 $disconnectButton.Size=New-Object Drawing.Size(130,32)
 $disconnectButton.Add_Click({
+ $script:pcControlError=$null
  try {
   Set-PcConnectionAction -Action Disconnect -StateDir $deviceState -TaskName $TaskName
   & $refresh
- }catch{$label.Text='Could not disconnect. '+$_.Exception.Message}
+ }catch{$script:pcControlError='Could not disconnect. '+$_.Exception.Message;& $refresh}
 })
 $form.Controls.Add($disconnectButton)
 $timer = New-Object Windows.Forms.Timer

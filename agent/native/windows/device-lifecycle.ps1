@@ -37,6 +37,18 @@ function Get-PcConnectionView([string]$StateDir,[string]$WorkerPath) {
   return @{status=$state.status;reason=$state.reasonCode;updatedAt=$state.updatedAt;deviceId=$state.deviceId;processId=$state.processId;control=$state.control}
  }catch{return $offline}
 }
+function Stop-PcDeviceTaskAndWait([string]$TaskName,[ValidateRange(1,30000)][int]$TimeoutMs=10000) {
+ # Task Scheduler's stop request is asynchronous. IgnoreNew may silently drop
+ # an immediate start while the prior supervisor is still stopping.
+ Stop-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+ $clock=[Diagnostics.Stopwatch]::StartNew()
+ do {
+  $task=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+  if($task.State -in @('Ready','Disabled')){return}
+  if($clock.ElapsedMilliseconds -ge $TimeoutMs){throw 'The previous Personal Commands task has not stopped. No replacement was started. Retry after it finishes.'}
+  Start-Sleep -Milliseconds 50
+ }while($true)
+}
 function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$Action,[string]$StateDir=(Get-PcDeviceStateDir),[string]$TaskName='Personal Commands Device') {
  $controlMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
  $owned=$false
@@ -47,7 +59,7 @@ function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$
   $marker=Join-Path $StateDir 'CONNECTION_PAUSED'
   if($Action -eq 'Disconnect'){[IO.File]::WriteAllText($marker,'Selected locally by owner')}
   Disable-ScheduledTask -TaskName $TaskName | Out-Null
-  Stop-ScheduledTask -TaskName $TaskName
+  Stop-PcDeviceTaskAndWait -TaskName $TaskName
   if($Action -eq 'Reconnect'){
    Remove-Item -LiteralPath $marker -Force -ErrorAction SilentlyContinue
    Remove-Item -LiteralPath (Join-Path $StateDir 'connection-status.json') -Force -ErrorAction SilentlyContinue

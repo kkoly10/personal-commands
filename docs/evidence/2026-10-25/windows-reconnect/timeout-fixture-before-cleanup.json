@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"cwd\":\"C:\\\\\",\"pid\":18412,\"args\":[\"-NoLogo\",\"-NoProfile\",\"-NonInteractive\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"C:\\\\Users\\\\Komlan\\\\.personal-commands-device\\\\runtime\\\\shell-scripts\\\\c4eba3d8-17e8-4f3d-820b-5f50db91d258.ps1\"],\"lines\":[{\"n\":0,\"kind\":\"stdout\",\"text\":\"{\\\"Root\\\":\\\"C:\\\\\\\\Users\\\\\\\\Komlan\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\pc-installed-full-owned-FdZpF0\\\",\\\"RootAttributes\\\":\\\"Directory\\\",\\\"FixtureDevice\\\":\\\"ea9d9e25-f36d-4787-92d5-a6b303680096\\\",\\\"FixtureMode\\\":\\\"full\\\",\\\"LastUpdate\\\":\\\"2026-10-25T02:58:04.526Z\\\",\\\"Pid\\\":17792,\\\"Process\\\":{},\\\"TaskPresent\\\":0}\",\"bytesOmitted\":0,\"lineTruncated\":false}],\"stdin\":{\"closed\":false,\"available\":false,\"errorCode\":null,\"eofRequested\":false,\"writableEnded\":false,\"writableFinished\":false},\"offset\":0,\"signal\":null,\"status\":\"exited\",\"taskId\":null,\"endedAt\":\"2026-10-25T03:16:14.669Z\",\"activity\":{\"state\":\"finished\",\"confidence\":\"observed_exit\",\"lastInputAt\":null,\"lastOutputAt\":1792898174630,\"partialOutput\":[],\"waitingForInput\":\"not_observed\"},\"exitCode\":0,\"nextLine\":1,\"rendered\":\"[stdout] {\\\"Root\\\":\\\"C:\\\\\\\\Users\\\\\\\\Komlan\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\pc-installed-full-owned-FdZpF0\\\",\\\"RootAttributes\\\":\\\"Directory\\\",\\\"FixtureDevice\\\":\\\"ea9d9e25-f36d-4787-92d5-a6b303680096\\\",\\\"FixtureMode\\\":\\\"full\\\",\\\"LastUpdate\\\":\\\"2026-10-25T02:58:04.526Z\\\",\\\"Pid\\\":17792,\\\"Process\\\":{},\\\"TaskPresent\\\":0}\",\"timedOut\":false,\"sessionId\":\"320ca16a-5a72-414b-83b3-9a698e1bccff\",\"startedAt\":\"2026-10-25T03:16:13.009Z\",\"truncated\":false,\"durationMs\":1683,\"executable\":\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\",\"nextOffset\":1,\"rootExited\":true,\"interactive\":false,\"moreAvailable\":false,\"outputCapture\":{\"streams\":{\"stderr\":{\"bytes\":0,\"truncated\":false,\"unavailable\":false,\"observedBytes\":0},\"stdout\":{\"bytes\":270,\"truncated\":false,\"unavailable\":false,\"observedBytes\":270}},\"available\":true,\"maximumBytesPerStream\":8388608},\"ownerClientId\":\"hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b\",\"outputComplete\":true,\"resourcePolicy\":null,\"sourceTruncated\":false,\"availableFromLine\":0,\"droppedBeforeOffset\":false,\"resourceLimitExceeded\":null,\"requestId\":\"fa7158cc-1734-4d32-9451-13a2133a1b53\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}
