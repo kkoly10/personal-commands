@@ -10,8 +10,13 @@ test('a transient Windows sharing denial retries only the receipt read',async t=
 });
 test('a replacement between lstat and open is reconciled with a fresh complete snapshot',async t=>{
  const {file}=await receipt(t);let stats=0,closed=0;
- const io={...fs,open:async(...a)=>{const h=await fs.open(...a);return {stat:async()=>{const s=await h.stat();if(++stats===1)s.ino++;return s;},readFile:()=>h.readFile(),close:async()=>{closed++;await h.close();}};}};
+ const io={...fs,open:async(...a)=>{const h=await fs.open(...a);return {stat:async options=>{const s=await h.stat(options);if(++stats===1)s.ino+=typeof s.ino==='bigint'?1n:1;return s;},readFile:()=>h.readFile(),close:async()=>{closed++;await h.close();}};}};
  assert.equal((await readMaintenanceReceipt(file,{io,wait:async()=>{}})).state,'running');assert.equal(stats,2);assert.equal(closed,2);
+});
+test('adjacent Windows file identities above Number precision remain distinct',async t=>{
+ const {file}=await receipt(t);let stats=0;const base=9007199254740992n;
+ const io={...fs,lstat:async(p,options)=>{const s=await fs.lstat(p,options);s.ino=options?.bigint?base:Number(base);return s;},open:async(...a)=>{const h=await fs.open(...a);return {stat:async options=>{const s=await h.stat(options),id=++stats===1?base+1n:base;s.ino=options?.bigint?id:Number(id);return s;},readFile:()=>h.readFile(),close:()=>h.close()};}};
+ assert.equal((await readMaintenanceReceipt(file,{io,wait:async()=>{}})).state,'running');assert.equal(stats,2);
 });
 test('a permanent denial exhausts four reads and remains an error with bounded diagnostic codes',async t=>{
  const {file}=await receipt(t);let opens=0,waits=0;const io={...fs,open:async()=>{opens++;throw Object.assign(Error('secret local path'),{code:'EACCES'});}};

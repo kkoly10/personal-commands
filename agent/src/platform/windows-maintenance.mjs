@@ -41,10 +41,10 @@ export async function readMaintenanceReceipt(file,{io=fs,wait=ms=>new Promise(re
  for(let attempt=0;attempt<4;attempt++){
   let handle,stage='lstat',changed=false;
   try{
-   const before=await io.lstat(file);
+   const before=await io.lstat(file,{bigint:true});
    if(!before.isFile()||before.isSymbolicLink()||before.size>32768)throw Error('invalid receipt');
    stage='open';handle=await io.open(file,constants.O_RDONLY|(constants.O_NOFOLLOW??0));
-   stage='snapshot';const after=await handle.stat();
+   stage='snapshot';const after=await handle.stat({bigint:true});
    if(!after.isFile()||after.size>32768)throw Error('invalid receipt');
    if(after.dev!==before.dev||after.ino!==before.ino){changed=true;throw Error('receipt changed');}
    stage='read';const bytes=await handle.readFile();if(bytes.length>32768)throw Error('oversized receipt');
