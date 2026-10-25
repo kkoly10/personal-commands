@@ -114,3 +114,22 @@ or schema/configuration change occurred. The original three workers recovered
 on their existing sessions/backoff. This is a retained transient API-path failure,
 not proof of a failed database host, an installer regression or permanent
 availability. Windows 10 remained offline after that service recovery.
+
+
+## Full Windows regression findings and corrected fixtures
+
+Frozen d1bb732 complete native run: 967 total / 810 passed / 2 failed / 155 skipped.
+Both failures are retained in windows-complete-original-red.tap. The recovery
+fixture compared forward-slash input with canonical backslash task arguments;
+the revised fixture reads and independently verifies the actual restored root.
+Actual v2 compiled recovery passed all four cases including missing/partial files.
+The independent scheduled-timer fixture omitted process-job.ps1 after the shared
+helper refactor. It now copies that dependency. Its actual scheduled timer
+recovery, killed launcher/tree cleanup, Disconnect and explicit resume pass;
+measured timer recovery was 61,066 ms. Native corrected receipt retained.
+
+Complete handoff-source Mac check: 978 total / 842 passed / zero failed / 136
+explicit skips. This does not substitute for the pending final complete Windows
+rerun or claim an installed new handoff runtime. The separate recovery v2 utility
+was published through PR 31; its embedded runtime remains the previous 0622e008
+version, with real Windows 10 owner restoration pending local execution.

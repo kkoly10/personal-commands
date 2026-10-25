@@ -68,7 +68,7 @@ test('Windows supervisor recovers an unresponsive worker and caps its local even
 test('Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly', {skip:!windows,timeout:150000},async t=>{
  const f=await fixture(t,`const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{windowsHide:true,stdio:'ignore'});fs.writeFileSync(state+'/descendant.json',JSON.stringify(child.pid));setInterval(()=>{},1000);`);
  const task='PC Recovery Acceptance '+path.basename(f.dir),native=path.join(f.dir,'native/windows');
- await fs.mkdir(native,{recursive:true});await fs.mkdir(path.join(f.dir,'scripts'));await fs.copyFile(f.worker,path.join(f.dir,'scripts/start-device.mjs'));await fs.copyFile(launcher,path.join(native,'launch-device.ps1'));await fs.copyFile(lifecycle,path.join(native,'device-lifecycle.ps1'));
+ await fs.mkdir(native,{recursive:true});await fs.mkdir(path.join(f.dir,'scripts'));await fs.copyFile(f.worker,path.join(f.dir,'scripts/start-device.mjs'));await fs.copyFile(launcher,path.join(native,'launch-device.ps1'));await fs.copyFile(lifecycle,path.join(native,'device-lifecycle.ps1'));await fs.copyFile(fileURLToPath(new URL('../native/windows/process-job.ps1',import.meta.url)),path.join(native,'process-job.ps1'));
  const call=code=>runPs(`$ErrorActionPreference='Stop'; . ${quote(lifecycle)}; ${code}`),taskArg=quote(task),stateArg=quote(f.dir);
  try {
   await call(`$xml=New-PcDeviceTaskXml -InstallRoot ${stateArg} -NodePath ${quote(process.execPath)} -StateDir ${stateArg} -TaskName ${taskArg} -StartBoundary ([DateTime]::Now.AddSeconds(3).ToString('s')); Register-ScheduledTask -TaskName ${taskArg} -Xml $xml -Force | Out-Null`);
