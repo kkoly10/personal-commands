@@ -19,9 +19,9 @@ const idPattern=/^[a-zA-Z0-9][a-zA-Z0-9:_.-]{7,127}$/;
 
 export async function readWindowsPrivileges({runtimePid=process.pid,platform=process.platform}={}){
  if(platform!=='win32')return {platform,administratorExecution:'not_applicable',elevated:null};
- const result=await new Promise((resolve,reject)=>execFile(shellInvocation('', 'win32').executable,
+ const result=await new Promise((resolve,reject)=>{const child=execFile(shellInvocation('', 'win32').executable,
   ['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',helper,'-Mode','Inspect','-RuntimePid',String(runtimePid)],
-  {windowsHide:true,timeout:8000,maxBuffer:8192,encoding:'utf8'},(error,stdout)=>{if(error)return reject(fail('WINDOWS_PRIVILEGE_PROBE_FAILED'));try{resolve(JSON.parse(stdout.replace(/^\uFEFF/,'')));}catch{reject(fail('WINDOWS_PRIVILEGE_PROBE_FAILED'));}}));
+  {windowsHide:true,timeout:8000,maxBuffer:8192,encoding:'utf8'},(error,stdout)=>{if(error)return reject(fail('WINDOWS_PRIVILEGE_PROBE_FAILED'));try{resolve(JSON.parse(stdout.replace(/^\uFEFF/,'')));}catch{reject(fail('WINDOWS_PRIVILEGE_PROBE_FAILED'));}});child.stdin.on('error',()=>{});child.stdin.end();});
  if(result?.version!==1||typeof result.elevated!=='boolean'||result.subjectPid!==runtimePid||!/^\d{10,30}$/.test(result.subjectStartTicks??''))throw fail('WINDOWS_PRIVILEGE_PROBE_FAILED');
  return {...result,platform:'win32',administratorExecution:result.elevated?'ready':'os_elevation_required',connectionLoginGrantsAdministrator:false};
 }
