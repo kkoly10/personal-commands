@@ -1,5 +1,7 @@
 # Windows execution — final source review, October 25, 2026
 
+Subsequent installed acceptance: [SCOPE-051](WINDOWS-MAINTENANCE-HEARTBEAT-2026-10-25.md) activates the integrated source `6ca8430` on Windows 10, verifies the owner-enrolled elevated worker and actual read-only MCP diagnostics/recovery. Actual mutating Windows system repair remains open. This report below preserves the earlier source-only review and its original boundary.
+
 ## Result and release boundary
 
 Tested implementation: `d8e8283b74ad5d59ed4d287a10b223cab601f799` on `feat/task-request-consent-20261025`, PR 30. Later evidence-only commits do not change this tested implementation.

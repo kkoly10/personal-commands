@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
+  "windows": {
+    "capturedBytes": 114286,
+    "capturedSha256": "27f21152f588025c816a6a7ecb612198c2594fb6d7325a7d34e3cd90167c5e53",
+    "repositoryBytes": 113190,
+    "repositorySha256": "dffa591ef3a304d6c6bb43c493972329d0736a5de293b4f98de691cbf834431d",
+    "normalization": "CRLF_TO_LF_ONLY"
+  },
+  "mac": {
+    "sourceSha256": "180a2290b25146ce313a55d2203d6602aa8763499fb896e54d7092c311741b28",
+    "repositorySha256": "180a2290b25146ce313a55d2203d6602aa8763499fb896e54d7092c311741b28",
+    "outputComplete": true,
+    "captureTruncated": false,
+    "decodingLossy": false
+  }
+}

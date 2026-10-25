@@ -1,0 +1,496 @@
+{
+  "sourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
+  "targetDeviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "targetHostname": "DESKTOP-MROET3A",
+  "policy": {
+    "mode": "full",
+    "processId": 13532,
+    "release": {
+      "createdAt": "2026-10-25T17:53:56.455Z",
+      "treeDigest": "47a6dc7c259f13cf9dba06e96ce02c8bb24a7d5b9e36b0833c038d1a22b37d13",
+      "sourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2"
+    },
+    "allowedExecutables": [
+      "git",
+      "node",
+      "npm",
+      "npx",
+      "powershell",
+      "python",
+      "python3",
+      "rg"
+    ],
+    "runtimeProvenance": {
+      "state": "unrecorded",
+      "nativeVerified": false,
+      "sourceVerified": false,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "localConsentStatus": "LOCAL_USER_FULL_CONTROL",
+    "ownerTrustActive": true
+  },
+  "receipts": {
+    "maintenanceProtectedRepairFinalReceipt": {
+      "requestId": "1bc69640-97ae-457c-b9b1-e1cd4ddba13b",
+      "requestState": "completed",
+      "path": "C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-4243150031-2098890406-1660630528-1002\\heartbeat-repair-v1\\repair-outcome.json",
+      "sourceSha256": "412d926405d8bcc6d0fd9a947e759cc59c5c1d8d053b5e9ad67efafc4f498faa",
+      "truncated": false,
+      "observed": {
+        "version": 1,
+        "repair": "heartbeat-null-backup-v1",
+        "ownerSid": "S-1-5-21-4243150031-2098890406-1660630528-1002",
+        "startedAt": "2026-10-25T16:09:16.5309299Z",
+        "oldSha256": "b43664d0ed73beb3345ca963ea52496d8bc2a03addc4c6f333259d601665cd63",
+        "newSha256": "c7aaeb0ca21551ecf2b8196eae359e0e19ef16d893e4d4948df6ebb0ccf2955c",
+        "ready": true,
+        "rollbackAttempted": false,
+        "globalUacChanged": false,
+        "pid": 9404,
+        "reasonCode": "VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR",
+        "heartbeatAdvanced": true,
+        "completedAt": "2026-10-25T16:09:19.7214799Z"
+      }
+    },
+    "maintenanceExactFinalUpdateReceipt": {
+      "requestId": "533d2d01-f590-4c18-b814-d5922e9d12fb",
+      "requestState": "completed",
+      "path": "C:\\Users\\Komlan\\Downloads\\PersonalCommands-Maintenance-6ca8430\\package\\update-status-v2.json",
+      "sourceSha256": "553b56ff947164cc4cb91887859f8804e48f53f20c42e9805b93a6dd3457652a",
+      "truncated": false,
+      "observed": {
+        "at": "2026-10-25T17:54:10.6164707Z",
+        "reason": "",
+        "previousSource": "e96d615d3897046889b94b759045acb58f28f779",
+        "sourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
+        "computer": "DESKTOP-MROET3A",
+        "taskName": "PersonalCommands.MaintenanceUpdate.6ca84300dbda.v1",
+        "phase": "verified"
+      }
+    },
+    "maintenanceExactPrivileges": {
+      "broker": {
+        "pid": 5644,
+        "ready": true,
+        "reasonCode": "VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR",
+        "installRoot": "C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-4243150031-2098890406-1660630528-1002",
+        "sourceSha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59",
+        "storageVerified": true
+      },
+      "version": 1,
+      "elevated": false,
+      "platform": "win32",
+      "subjectPid": 13532,
+      "observation": "OS_PROCESS_TOKEN",
+      "subjectStartTicks": "639285476490110782",
+      "fixedMaintenanceReady": true,
+      "administratorExecution": "ready",
+      "connectionLoginGrantsAdministrator": false,
+      "requestId": "44fc69f5-7978-4528-bcb9-663ae3c86c28",
+      "requestState": "completed"
+    },
+    "maintenanceExactFinalPrivileges": {
+      "broker": {
+        "pid": 1208,
+        "ready": true,
+        "reasonCode": "VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR",
+        "installRoot": "C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-4243150031-2098890406-1660630528-1002",
+        "sourceSha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59",
+        "storageVerified": true
+      },
+      "version": 1,
+      "elevated": false,
+      "platform": "win32",
+      "subjectPid": 13532,
+      "observation": "OS_PROCESS_TOKEN",
+      "subjectStartTicks": "639285476490110782",
+      "fixedMaintenanceReady": true,
+      "administratorExecution": "ready",
+      "connectionLoginGrantsAdministrator": false,
+      "requestId": "50357928-972a-468d-a006-1f2e31111a91",
+      "requestState": "completed"
+    },
+    "maintenanceExactProbeRun": {
+      "plan": "probe",
+      "state": "submitted",
+      "pending": true,
+      "elevation": "existing_enrolled_executor",
+      "instruction": "Inspect this same operation with system.maintenance.status. Do not submit a new operation to retry an unconfirmed result.",
+      "operationId": "mcp-maintenance-probe-6ca8430-001",
+      "effectOutcome": "unconfirmed",
+      "requestedOutcomeVerified": false,
+      "requestId": "99c50964-b0a2-4f44-934e-238ef590ecb2",
+      "requestState": "completed"
+    },
+    "maintenanceExactProbeStatus": {
+      "plan": "probe",
+      "state": "completed",
+      "steps": [],
+      "pending": false,
+      "reasonCode": "",
+      "operationId": "mcp-maintenance-probe-6ca8430-001",
+      "completionScope": "OS_COMMAND_EXIT",
+      "elevatedObserved": true,
+      "requestedOutcomeVerified": false,
+      "requestId": "7d934547-0121-4ca8-92d4-e5d33cb90c25",
+      "requestState": "completed"
+    },
+    "maintenanceExactImageRun": {
+      "plan": "image_check",
+      "state": "submitted",
+      "pending": true,
+      "elevation": "existing_enrolled_executor",
+      "instruction": "Inspect this same operation with system.maintenance.status. Do not submit a new operation to retry an unconfirmed result.",
+      "operationId": "mcp-maintenance-image-6ca8430-001",
+      "effectOutcome": "unconfirmed",
+      "requestedOutcomeVerified": false,
+      "requestId": "47153b71-c3ea-4287-809f-3be85e6b3724",
+      "requestState": "completed"
+    },
+    "maintenanceExactImageStatus": {
+      "plan": "image_check",
+      "state": "completed",
+      "steps": [
+        {
+          "index": 0,
+          "command": "dism.exe",
+          "exitCode": 0,
+          "restartRequired": false
+        }
+      ],
+      "pending": false,
+      "reasonCode": "",
+      "operationId": "mcp-maintenance-image-6ca8430-001",
+      "completionScope": "OS_COMMAND_EXIT",
+      "elevatedObserved": true,
+      "requestedOutcomeVerified": false,
+      "requestId": "052aa2a2-4c26-4630-bce1-3e4a283d2e97",
+      "requestState": "completed"
+    },
+    "maintenanceExactReplay": {
+      "plan": "image_check",
+      "state": "completed",
+      "steps": [
+        {
+          "index": 0,
+          "command": "dism.exe",
+          "exitCode": 0,
+          "restartRequired": false
+        }
+      ],
+      "pending": false,
+      "reasonCode": "",
+      "operationId": "mcp-maintenance-image-6ca8430-001",
+      "completionScope": "OS_COMMAND_EXIT",
+      "elevatedObserved": true,
+      "idempotentReplay": true,
+      "requestedOutcomeVerified": false,
+      "requestId": "f68054a1-12bc-41c1-8784-55dd0ebf7574",
+      "requestState": "completed"
+    },
+    "maintenanceExactCancelCompleted": {
+      "plan": "image_check",
+      "state": "completed",
+      "steps": [
+        {
+          "index": 0,
+          "command": "dism.exe",
+          "exitCode": 0,
+          "restartRequired": false
+        }
+      ],
+      "pending": false,
+      "reasonCode": "",
+      "operationId": "mcp-maintenance-image-6ca8430-001",
+      "completionScope": "OS_COMMAND_EXIT",
+      "elevatedObserved": true,
+      "cancellationRequested": false,
+      "requestedOutcomeVerified": false,
+      "requestId": "d55a5fe1-464e-4975-9560-3b7ae382e15a",
+      "requestState": "completed"
+    },
+    "maintenanceExactActiveRun": {
+      "plan": "image_scan",
+      "state": "submitted",
+      "pending": true,
+      "elevation": "existing_enrolled_executor",
+      "instruction": "Inspect this same operation with system.maintenance.status. Do not submit a new operation to retry an unconfirmed result.",
+      "operationId": "mcp-maintenance-cancel-6ca8430-001",
+      "effectOutcome": "unconfirmed",
+      "requestedOutcomeVerified": false,
+      "requestId": "44afc73a-a15d-410c-b547-3f1b8966a0ad",
+      "requestState": "completed"
+    },
+    "maintenanceExactActiveCancel": {
+      "plan": "image_scan",
+      "state": "running",
+      "steps": [],
+      "pending": true,
+      "reasonCode": "",
+      "instruction": "Read the same operation status for actual cancellation; committed repairs are not rolled back.",
+      "operationId": "mcp-maintenance-cancel-6ca8430-001",
+      "completionScope": "OS_COMMAND_EXIT",
+      "elevatedObserved": true,
+      "cancellationConfirmed": false,
+      "cancellationRequested": true,
+      "requestedOutcomeVerified": false,
+      "requestId": "5a2feaf5-3fbc-44dd-b870-3ae270af0323",
+      "requestState": "completed"
+    },
+    "maintenanceExactActiveCancelledStatus": {
+      "plan": "image_scan",
+      "state": "cancelled",
+      "steps": [],
+      "pending": false,
+      "reasonCode": "TASK_CANCELLED",
+      "instruction": "Inspect the original task and target before any new repair. Earlier effects may have committed; cancellation is not rollback.",
+      "operationId": "mcp-maintenance-cancel-6ca8430-001",
+      "completionScope": "OS_COMMAND_EXIT",
+      "elevatedObserved": true,
+      "requestedOutcomeVerified": false,
+      "requestId": "553f21b5-735c-4ae8-87b0-a2ff72c74339",
+      "requestState": "completed"
+    },
+    "maintenanceExactReceiptBefore": {
+      "requestId": "2fd4fe35-9029-483c-8633-0f7f04a663d2",
+      "requestState": "completed",
+      "exitCode": 0,
+      "outputComplete": true,
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "observed": [
+        {
+          "operationId": "mcp-maintenance-probe-6ca8430-001",
+          "sha256": "da99ed7c9d4b814791d5f25dc1c4e094b8c88a13415b7305c1c7b07012fe9e95",
+          "lastWriteUtc": "2026-10-25T17:54:50.6493117Z",
+          "steps": 0,
+          "receipt": {
+            "version": 1,
+            "id": "02581f3a9163a77b3bbc7e9727f2ffb73f0c991299c75cb00d9bd2a2d8cfe33a",
+            "fingerprint": "ba9c736f19e7f60b7f6764adb0b7908c0a2b394e09b6c09863528c7f2bc86095",
+            "plan": "probe",
+            "state": "completed",
+            "reasonCode": "",
+            "elevatedObserved": true,
+            "steps": [],
+            "updatedAt": "2026-10-25T17:54:50.6493117Z",
+            "completionScope": "OS_COMMAND_EXIT",
+            "requestedOutcomeVerified": false
+          }
+        },
+        {
+          "operationId": "mcp-maintenance-image-6ca8430-001",
+          "sha256": "847443353c6a6bc64cff6b89ea71707adcd7983005f1cdec1156e230265b5012",
+          "lastWriteUtc": "2026-10-25T17:54:54.9130136Z",
+          "steps": 0,
+          "receipt": {
+            "version": 1,
+            "id": "7ee5a88bcce241dcfc86b8ec081cb49668e817056f5d78a9454da7e3819d9483",
+            "fingerprint": "2efba772d7101b31860fdc37659eaf79b387c64070b47b943ec8b7d158fcceae",
+            "plan": "image_check",
+            "state": "completed",
+            "reasonCode": "",
+            "elevatedObserved": true,
+            "steps": [
+              {
+                "index": 0,
+                "command": "dism.exe",
+                "exitCode": 0,
+                "restartRequired": false
+              }
+            ],
+            "updatedAt": "2026-10-25T17:54:54.9130136Z",
+            "completionScope": "OS_COMMAND_EXIT",
+            "requestedOutcomeVerified": false
+          }
+        }
+      ]
+    },
+    "maintenanceExactReceiptAfter": {
+      "requestId": "5c158efc-4bb1-4b1f-9d74-c86d3d5c9f71",
+      "requestState": "completed",
+      "exitCode": 0,
+      "outputComplete": true,
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "observed": [
+        {
+          "operationId": "mcp-maintenance-probe-6ca8430-001",
+          "sha256": "da99ed7c9d4b814791d5f25dc1c4e094b8c88a13415b7305c1c7b07012fe9e95",
+          "lastWriteUtc": "2026-10-25T17:54:50.6493117Z",
+          "steps": 0,
+          "receipt": {
+            "version": 1,
+            "id": "02581f3a9163a77b3bbc7e9727f2ffb73f0c991299c75cb00d9bd2a2d8cfe33a",
+            "fingerprint": "ba9c736f19e7f60b7f6764adb0b7908c0a2b394e09b6c09863528c7f2bc86095",
+            "plan": "probe",
+            "state": "completed",
+            "reasonCode": "",
+            "elevatedObserved": true,
+            "steps": [],
+            "updatedAt": "2026-10-25T17:54:50.6493117Z",
+            "completionScope": "OS_COMMAND_EXIT",
+            "requestedOutcomeVerified": false
+          }
+        },
+        {
+          "operationId": "mcp-maintenance-image-6ca8430-001",
+          "sha256": "847443353c6a6bc64cff6b89ea71707adcd7983005f1cdec1156e230265b5012",
+          "lastWriteUtc": "2026-10-25T17:54:54.9130136Z",
+          "steps": 0,
+          "receipt": {
+            "version": 1,
+            "id": "7ee5a88bcce241dcfc86b8ec081cb49668e817056f5d78a9454da7e3819d9483",
+            "fingerprint": "2efba772d7101b31860fdc37659eaf79b387c64070b47b943ec8b7d158fcceae",
+            "plan": "image_check",
+            "state": "completed",
+            "reasonCode": "",
+            "elevatedObserved": true,
+            "steps": [
+              {
+                "index": 0,
+                "command": "dism.exe",
+                "exitCode": 0,
+                "restartRequired": false
+              }
+            ],
+            "updatedAt": "2026-10-25T17:54:54.9130136Z",
+            "completionScope": "OS_COMMAND_EXIT",
+            "requestedOutcomeVerified": false
+          }
+        }
+      ]
+    },
+    "maintenanceExactColdStopped": {
+      "requestId": "1292f395-bc32-4a12-a102-f75bfd399e4c",
+      "requestState": "completed",
+      "exitCode": 0,
+      "outputComplete": true,
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "observed": {
+        "exactTaskStopped": "PersonalCommands-Maintenance-S-1-5-21-4243150031-2098890406-1660630528-1002",
+        "at": "2026-10-25T17:56:32.0656273Z",
+        "newElevationRequested": false
+      }
+    },
+    "maintenanceExactColdRun": {
+      "plan": "probe",
+      "state": "submitted",
+      "pending": true,
+      "elevation": "existing_enrolled_executor",
+      "instruction": "Inspect this same operation with system.maintenance.status. Do not submit a new operation to retry an unconfirmed result.",
+      "operationId": "mcp-maintenance-cold-6ca8430-001",
+      "effectOutcome": "unconfirmed",
+      "requestedOutcomeVerified": false,
+      "requestId": "cab39250-6980-4d8d-ac79-83603b1648c6",
+      "requestState": "completed"
+    },
+    "maintenanceExactColdStatus": {
+      "plan": "probe",
+      "state": "completed",
+      "steps": [],
+      "pending": false,
+      "reasonCode": "",
+      "operationId": "mcp-maintenance-cold-6ca8430-001",
+      "completionScope": "OS_COMMAND_EXIT",
+      "elevatedObserved": true,
+      "requestedOutcomeVerified": false,
+      "requestId": "a276b923-0ec8-4d0c-8a28-49f10aeb5574",
+      "requestState": "completed"
+    },
+    "maintenanceShortcutsReconciled": {
+      "requestId": "e856cc91-a2f8-4877-a26f-e9ec8d1fbd76",
+      "requestState": "completed",
+      "exitCode": 0,
+      "outputComplete": true,
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "observed": {
+        "control": {
+          "legacyNativeUpdated": false,
+          "created": true,
+          "path": "C:\\Users\\Komlan\\Desktop\\Personal Commands Control.lnk"
+        },
+        "controlArguments": "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\Komlan\\PersonalCommands\\releases\\e96d615d3897046889b94b759045acb58f28f779\\agent\\scripts\\device-control.ps1\" -StateDir \"C:\\Users\\Komlan\\.personal-commands-device\" -TaskName \"Personal Commands Device\"",
+        "recycled": [
+          "Enable Personal Commands maintenance.lnk",
+          "Repair Personal Commands maintenance.lnk"
+        ],
+        "pwaPreserved": true,
+        "pwaSha256": "1e6b85bfb378db10e6b4ff36cdd9175b49a84aafa356689c348c08f57a9a7669"
+      }
+    },
+    "maintenanceExactShortcuts": {
+      "requestId": "a7805775-f80a-4417-a019-18d2a2069b0f",
+      "requestState": "completed",
+      "exitCode": 0,
+      "outputComplete": true,
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "observed": {
+        "control": {
+          "legacyNativeUpdated": false,
+          "created": true,
+          "path": "C:\\Users\\Komlan\\Desktop\\Personal Commands Control.lnk"
+        },
+        "arguments": "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\Komlan\\PersonalCommands\\releases\\6ca84300dbda9947dbca99e1c06bb03628d2c7e2\\agent\\scripts\\device-control.ps1\" -StateDir \"C:\\Users\\Komlan\\.personal-commands-device\" -TaskName \"Personal Commands Device\"",
+        "pwaPreserved": true,
+        "pwaSha256": "1e6b85bfb378db10e6b4ff36cdd9175b49a84aafa356689c348c08f57a9a7669",
+        "completedSetupShortcutsAbsent": true
+      }
+    },
+    "maintenanceExactFinalNativeReadback": {
+      "requestId": "3e1a7d72-f7e3-43d5-8452-8663f543f8c9",
+      "requestState": "completed",
+      "exitCode": 0,
+      "outputComplete": true,
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "observed": {
+        "at": "2026-10-25T17:57:17.1725706Z",
+        "osVersion": "10.0.18363.0",
+        "powershell": "5.1.18362.1474",
+        "savedAllowlist": "git,npm,npx,rg,node,python3,python,powershell",
+        "globalUac": {
+          "ConsentPromptBehaviorAdmin": 5,
+          "EnableLUA": 1,
+          "PromptOnSecureDesktop": 1
+        },
+        "enrolledTask": {
+          "runLevel": "Highest",
+          "triggerCount": 1,
+          "state": "Running"
+        },
+        "helperSha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59",
+        "readinessSha256": "c7aaeb0ca21551ecf2b8196eae359e0e19ef16d893e4d4948df6ebb0ccf2955c",
+        "stopPresent": false,
+        "privatePresent": false
+      }
+    },
+    "maintenanceOwnedStagingCleanup": {
+      "requestId": "b7f28b8e-ff7b-4089-a913-8ced1ca99652",
+      "requestState": "completed",
+      "exitCode": 0,
+      "outputComplete": true,
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "observed": {
+        "recycled": [
+          "C:\\Users\\Komlan\\Downloads\\PersonalCommands-Maintenance-944bd73\\package\\composition",
+          "C:\\Users\\Komlan\\Downloads\\PersonalCommands-Maintenance-944bd73\\package\\composition-v2",
+          "C:\\Users\\Komlan\\Downloads\\PersonalCommands-Maintenance-944bd73\\package\\companion-v2",
+          "C:\\Users\\Komlan\\Downloads\\PersonalCommands-Maintenance-e96d615\\package\\composition-v2",
+          "C:\\Users\\Komlan\\Downloads\\PersonalCommands-Maintenance-e96d615\\package\\companion-v2",
+          "C:\\Users\\Komlan\\Downloads\\PersonalCommands-Maintenance-6ca8430\\package\\composition-v2",
+          "C:\\Users\\Komlan\\Downloads\\PersonalCommands-Maintenance-6ca8430\\package\\companion-v2"
+        ],
+        "installedReleasesTouched": false,
+        "sourceManifestsAndLogsRetained": true
+      }
+    },
+    "maintenanceExactCompanionReadback": {
+      "error": {
+        "code": "PATH_PROTECTED",
+        "message": "Path is reserved for the local agent and cannot be accessed through filesystem tools: C:\\Users\\Komlan\\PersonalCommands\\releases\\6ca84300dbda9947dbca99e1c06bb03628d2c7e2\\agent"
+      },
+      "requestId": "0bb615cc-189e-4628-8399-e5e09526948c",
+      "requestState": "completed"
+    }
+  },
+  "verificationLimit": "Post-install node verifier using the protected installed root as cwd was denied by PATH_PROTECTED before execution. It was not retried through an alternate executor. Build/installer qualification, the reported matching source/digest and live MCP acceptance are retained independently."
+}

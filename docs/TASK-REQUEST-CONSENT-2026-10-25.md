@@ -1,5 +1,7 @@
 # Task-request consent — 2026-10-25
 
+Installed follow-up: this source is reconciled with main and activated on the Windows 10 desktop as `6ca8430`; [SCOPE-051](WINDOWS-MAINTENANCE-HEARTBEAT-2026-10-25.md) verifies actual fixed maintenance through authenticated MCP without repeated task approval. The Mac runtime and original full-stack/task-level acceptance are separate. The implementation/publication statements below preserve their earlier source checkpoint.
+
 ## Owner requirement
 
 An instruction from the owner in an existing authenticated chat or web session is the consent for the requested task. Do not introduce a second login, special phrase, approval card, desktop approval step, or per-command confirmation. Diagnosis, relevant changes, backups, corrections and verification remain one task. A material scope change is not automatically authorized.
@@ -46,4 +48,4 @@ A connection-timeout reply during verification was reconciled with the original 
 
 All final counts, scope limitations, and hashes of Windows logs retained on the Windows development PC are recorded in `docs/evidence/2026-10-25/task-request-consent/final-verification.json`. The original request's digest is internal bookkeeping, not a second approval ceremony.
 
-**Release state: source implementation published for review; not merged or installed.** This does not activate administrator execution or fix the unrelated raw-text catastrophic classifier. No live device permission changes or restarts were performed.
+**Historical release checkpoint: source implementation published for review; not yet merged or installed at that checkpoint.** That earlier work did not activate administrator execution or change live device permissions. The subsequent Windows 10 integration and activation are recorded in the follow-up above.
