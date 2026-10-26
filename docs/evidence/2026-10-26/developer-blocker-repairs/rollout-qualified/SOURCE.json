@@ -1,0 +1,2130 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+  "expectedInstalledSource": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+  "expectedInstalledTreeDigest": "92473429a9a78ec2e613a6121756a3640190a69a697c561c6cabed7359d427a1",
+  "hostname": "DESKTOP-MROET3A",
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "userProfile": "C:\\Users\\Komlan",
+  "ownerSid": "S-1-5-21-4243150031-2098890406-1660630528-1002",
+  "taskName": "Personal Commands Device",
+  "stateDir": "C:\\Users\\Komlan\\.personal-commands-device",
+  "remoteRoot": "C:\\Users\\Komlan\\Downloads\\PersonalCommands-FinalControl-d8e6b71\\package",
+  "builderSha256": "ce1f93a2c677f3e8594d95b8d4d8bd5f539acc388c04eb5e55feddf51ad51eca",
+  "inventory": [
+    {
+      "mode": "100644",
+      "gitBlob": "2825ba8f3dc1ecc23ac48d6e287ff917fa116758",
+      "path": "agent/cli/personal-commands.mjs",
+      "bytes": 6983,
+      "sha256": "ca9f129ff743be8d0678c5c360a6e5366460dc2bfbd0d42a4348e37295fdad44"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "0f1ca1b9b00d8dd6b2bda83f82da0cfcfb147754",
+      "path": "agent/native/windows/AcceptanceFixture.cs",
+      "bytes": 2299,
+      "sha256": "bea9db5626d24fac64a875db1180c09efe2153a0f30894eac2c25ac8979367e5"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "0a29b78e0d33ef12755629940c6f041ac71e06fb",
+      "path": "agent/native/windows/CredentialFixture.cs",
+      "bytes": 1220,
+      "sha256": "c3d3042fbd37f3f88564362e986d2e5b9e9f41ffb60c8f7f75e7364c7e8bfb3e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "b952b85c93f702ecd38a0d89f55ea9ead8e7f8d1",
+      "path": "agent/native/windows/DesktopAgent.cs",
+      "bytes": 29851,
+      "sha256": "fd843484739f3acae11fa4c3b89dcc80387196f8449bc5f4bf9e40ea78170188"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "22da2e9325c43271feb5f789511fffe98f6d5063",
+      "path": "agent/native/windows/ProcessHost.cs",
+      "bytes": 7709,
+      "sha256": "624b2e5215df3b627d8e72fc5d5fe280a6a53b19f1b4c77e6514463bd4baff4f"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "4f62e4c15d1d5eef5662dc88478ae32598c1447d",
+      "path": "agent/native/windows/UtilityAgent.cs",
+      "bytes": 10558,
+      "sha256": "ca7be2fa1e412dcf50930de15537b0565113e2a9585bbf4891ca200e7e5e9f2f"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "87204f6bd39600c042cc9fc8f5b2519402149be6",
+      "path": "agent/native/windows/WindowTargetFixture.cs",
+      "bytes": 1670,
+      "sha256": "36817e3b8b2d5465daad0f3359ab4ccda53d1f475d39523ff9e70ebd7e7acfe1"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "9ee650de83efb8eecde2ae4b0572931446c901ef",
+      "path": "agent/native/windows/capture.ps1",
+      "bytes": 1717,
+      "sha256": "dd94edad3213c000bc41054876a89901b0bcf4587cbec4c6ff16760e65b255ee"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "50193bfaadb3acd2b1287fc82ae8b0a9f8e7c158",
+      "path": "agent/native/windows/device-lifecycle.ps1",
+      "bytes": 16225,
+      "sha256": "bb749a50bd842d349c437041c0fa414ad5e2542d5c78dbddd82edc7e1683afbb"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1f1b2e39bcbd2e6e4f4406d4e8a901e57580b31f",
+      "path": "agent/native/windows/installer-handoff.ps1",
+      "bytes": 10295,
+      "sha256": "e609ca964fb17931aa2afde44bf126afaa430834dc876fe1a5c22c3ab6377008"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "b11ecaa137edd384ba1944d3d1ca09cdce2d43b7",
+      "path": "agent/native/windows/launch-device.ps1",
+      "bytes": 5074,
+      "sha256": "cb787c0fd35a005f346b4de9e743e92b786d0c26bf426b6b47830f2d118ba0d5"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a850644ff7326598629ae2bc647a7d55a5f207d3",
+      "path": "agent/native/windows/local-control.ps1",
+      "bytes": 5680,
+      "sha256": "88379a4d6cb9499ec42cfd8371fb896813aa610b16799fb2f078c6fa70430d68"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "993df6b1b56663e37cb854d9cc9008fd402b4e72",
+      "path": "agent/native/windows/open-device-control.ps1",
+      "bytes": 4352,
+      "sha256": "1ca0941115f2041113ae7f01778dd7e728e2a0c7b2023b921a9e193306dc6f87"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "70e4682aa643cefef5ff61597a20c717a59f520a",
+      "path": "agent/native/windows/process-job.ps1",
+      "bytes": 5255,
+      "sha256": "e2f8c14f0615211ad32bdbf1feb4807f0d78677d7d1daabcb424f94f9a3e6aca"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "bbc13dc83cccce48a83867d59e05974c867f625a",
+      "path": "agent/native/windows/secret.ps1",
+      "bytes": 756,
+      "sha256": "feaa663e0f5fcb78d121f72937d95606af8c05f1a6e18b3e279bce29b1a0248e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "69f8d9956d9b667e841023f3d88f4ab4d4864b2c",
+      "path": "agent/native/windows/system.ps1",
+      "bytes": 7704,
+      "sha256": "6157c0d1a1764d7f8433ff07d32fba184b2d19bb26abd0545361832644c33bbf"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "cddf29e1bab3c2ea6318bcac456a23a8182c1d73",
+      "path": "agent/package-lock.json",
+      "bytes": 4030,
+      "sha256": "0bfdd23595d7967d023ab7825a192d81fa1a1b2ff4b43a33cae059927d8afadc"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "2bbeca9075ac7fc769f0ef80198a1c73282b4dee",
+      "path": "agent/package.json",
+      "bytes": 805,
+      "sha256": "ea9dd3ad20d757ac22b1eeb686c3ef25cbd6e058b8a6ba06f24e7635a5c58f93"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a2d25a657184c465957877575636ae191de7c9d6",
+      "path": "agent/protocol/browser-input.v2.schema.json",
+      "bytes": 4251,
+      "sha256": "ea099c58eada9edde31bf53432d19a745c339c12cd8e9d1b36389b47913ee4a5"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "88979affa61554e46c6a668a8fd6608f7afc9fd1",
+      "path": "agent/protocol/device-extra-tools.json",
+      "bytes": 17676,
+      "sha256": "9df03a286ebe7802e500e15dc2a8b3dc793efdfee168106b4a31fc3c8b56b0b9"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "23e28bfad313d66e9f322a5633e3ce1b8d7927e2",
+      "path": "agent/protocol/session.schema.json",
+      "bytes": 1416,
+      "sha256": "40253c90363a8493ae366666da6422c98ebc88d2c34a830f041569e999230fd9"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "251216865942490383c32d1ad3cb95ec38e47064",
+      "path": "agent/scripts/audit-architecture-fit.mjs",
+      "bytes": 6722,
+      "sha256": "55e50f8ea1f624980fb32c1d5422ca8052cdccab699f238fcd08f41024782e01"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "cd45a2b7a27196dbc98723c5da51b3e993a000a6",
+      "path": "agent/scripts/audit-baselines.mjs",
+      "bytes": 3453,
+      "sha256": "124b379a519348ed611b19aab7af48d7792cf3069aa9c3a345d7aabf4c999ac3"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "684b9cbc6f3ad3946eb9349a1abf0ed58bc73ec5",
+      "path": "agent/scripts/audit-final-verification.mjs",
+      "bytes": 3641,
+      "sha256": "0c13b247e312619e526a87e998460c3c06b2979c56d0c3664f783734cb3af1dc"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "bdb13c6ff676c5d16564b65d6b81e7c229bfed50",
+      "path": "agent/scripts/audit-foundations.mjs",
+      "bytes": 18715,
+      "sha256": "4974bb061bf411afaaa45960b34afae9633684e8d7ee1e3d3996809f532fffae"
+    },
+    {
+      "mode": "100755",
+      "gitBlob": "20668436911206490e9f077780c9ed3531a04e4d",
+      "path": "agent/scripts/bootstrap-macos.sh",
+      "bytes": 1052,
+      "sha256": "0b0cb373aa16e74c0c05e27ac7a891a515461a3b89e3199d8d4dd31cbd0e2d9b"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "8644b873217c176155873b05c874d2e0170847b3",
+      "path": "agent/scripts/browser-dev.mjs",
+      "bytes": 1314,
+      "sha256": "39f72156f9cb9cbc9b84e7af93a9151d1bcfcfed399180ba6da12feb2db374cf"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "b90093f303844468f011e1b946925cd8e3894017",
+      "path": "agent/scripts/browser-worker.mjs",
+      "bytes": 1879,
+      "sha256": "55c344e1fe61ef36de759411a7157fca5f99855ac40cc00badfabd4594216cb3"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "0de1196407ac65c2146f81b4e59c81259d9a1790",
+      "path": "agent/scripts/build-companion.mjs",
+      "bytes": 1552,
+      "sha256": "d1cefe1a80a510f466337600d7d8548c8af8a1c53c9e708cba0141123f463be1"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "2dabc640afa923dc390632109c73af3c3ed6719e",
+      "path": "agent/scripts/build-device-catalog.mjs",
+      "bytes": 571,
+      "sha256": "31ff8b5e02ad75220fcaaa22c3a7b9e46058400d0d897bfe696d0d0259b86a65"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "4eb408e69092feb3245f0c5b9fc1678d66c4182d",
+      "path": "agent/scripts/build-dock-launcher.mjs",
+      "bytes": 2858,
+      "sha256": "3b120b54eba3755b8d8a4cd7bdf4411bb542af26215ae410b79e28314e0785cb"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "eb2139defd54053afd314d2783ed7b9d3a52fabf",
+      "path": "agent/scripts/build-document-ocr.mjs",
+      "bytes": 1253,
+      "sha256": "5b41ca8515627f17c5fedfcd8b75fc6a9fa0f499fe7acde73277dac7ac0aee12"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "f53437e0a8b72f6f9128daa3f24134a36fdf8b5b",
+      "path": "agent/scripts/build-local-control.mjs",
+      "bytes": 3686,
+      "sha256": "4abfe56c43b25f53f9d189cb80c0c13766d072622cebb9d97114334cf4aa7e12"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "c21b5afe6c4b09acc685101d7149e27f9a88f8aa",
+      "path": "agent/scripts/build-native.mjs",
+      "bytes": 1101,
+      "sha256": "f52bfee4e51caeb881e8d933b3a64114ab0502163e9f989d60945e2a0a805d00"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d4f5ce6fd4c98be360e0908bc1b24a522aca2d8d",
+      "path": "agent/scripts/build-owner-trust.mjs",
+      "bytes": 3154,
+      "sha256": "4c02a43a7e018a6399a7f988aefeb0069388ab9532e3cdf508f81c1ce7edbf2e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a2734f20d3dc053d48e54c65f2f3616b23cb6a43",
+      "path": "agent/scripts/build-system-dialogs.mjs",
+      "bytes": 1139,
+      "sha256": "a722d8211f605bb993bc05bc0495aae5dcb14968a5f6673b54de88df337c6f23"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "be880505d136596452b1523300d3d7d44ae24a0e",
+      "path": "agent/scripts/build-windows-native.ps1",
+      "bytes": 1837,
+      "sha256": "141ec904ec60fcd291221ae4f748c71b00da7353a6a5c7f435f7e27effbaa190"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "db41d09affddb18216582b1224b1e50319b52922",
+      "path": "agent/scripts/check-native-build.mjs",
+      "bytes": 444,
+      "sha256": "b97defeabd8964237fea6c5bb8a93c2da6d0b30eb72dbf2319f7121935a8ac54"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "25f9d310aabb6f4bee90be5fa485e242b972abe2",
+      "path": "agent/scripts/check-roadmap.mjs",
+      "bytes": 11715,
+      "sha256": "7c5f47f37c6edef92c47516a17d5bb732d14cd1dbcee4143a77909702986bcbf"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "229d6bf53d8e92b0a2f90c330576ca805387c05d",
+      "path": "agent/scripts/check.mjs",
+      "bytes": 2076,
+      "sha256": "558c610ef6da5367955562f3dbafb36b180df01392874e7fde00028c22606be1"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "85821f74b7e62401b191f94804aa0fa1d5526485",
+      "path": "agent/scripts/checkpoint-owner-audit.mjs",
+      "bytes": 3027,
+      "sha256": "8549ee69b44df6dc801853374404ad22e5fbf5f7c41087058504c785444d8504"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d4da0bb0b562fd019f0f98fc2d1521207f113fd3",
+      "path": "agent/scripts/clients.mjs",
+      "bytes": 2262,
+      "sha256": "3ef836ef94f13fb8451fdfcedc3d75ee701e62587171101ca62558f233ba5d41"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "9c58b5ca251eeca0556297218682824f3f9c96b8",
+      "path": "agent/scripts/cloud-device.mjs",
+      "bytes": 5050,
+      "sha256": "3dfdb9656a4fddbacea0101ec8a5c57156e61ba94353493f450437fc5fb83999"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "e78dcbf5817742aa8f395ce3ecb908f4d86a9118",
+      "path": "agent/scripts/cloud-owner-client.mjs",
+      "bytes": 1608,
+      "sha256": "25d0585ff1cac8a7c0dcad1691368bdb11573cd309a114375e8f8bec6c916040"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1c2b8657897183cd90aa86b755a572a1f80e3f8f",
+      "path": "agent/scripts/configure-browser-relay.mjs",
+      "bytes": 896,
+      "sha256": "731c2868229d42fb76b9b7a6881c85ceb80001888094f6f7eb459c7646a5bc15"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "82ff40a547dea66c7cef03d6819a2eb4796f4c65",
+      "path": "agent/scripts/configure-document-backends.mjs",
+      "bytes": 1857,
+      "sha256": "01f149bc8df87040333bc4e7e38e25af7b06d1617afdad3d25bede5afc8f2874"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "ced259701e424b92fb599bd8df908ce979d450d3",
+      "path": "agent/scripts/device-control.ps1",
+      "bytes": 6791,
+      "sha256": "faa125e1440afe702c7b4d03053abf5786acb7bcf13d2f4f65640c4a9fc2c5de"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "672b4564095d7c415ee6fa48235570244e2c89b1",
+      "path": "agent/scripts/device-hub.mjs",
+      "bytes": 888,
+      "sha256": "3496d16f341890a82819650a230bd5689bc26fbb73d6405531b948bd0fd362c4"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "02bc18d87fc49dc6ebb4cc47fed1f5cbb2b291da",
+      "path": "agent/scripts/device-worker.mjs",
+      "bytes": 1405,
+      "sha256": "61b51e49cf93032c92c42a9aaa43bb7e5f3056f913e3bca54b93ba706d2e02f3"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d9c9c2f4fdf0eb5d02e5e2dab8a31527f59d77b3",
+      "path": "agent/scripts/documents-requirements.txt",
+      "bytes": 431,
+      "sha256": "ae6a76811478683d133acb78b670cbdd68c209a96a5ac366fda9c1045948e49b"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "675f4e263dbed421ca3282716bb31fde4f372fe0",
+      "path": "agent/scripts/enroll-cloud-device.mjs",
+      "bytes": 1423,
+      "sha256": "7cb770b184ceec8557ac4acba5c552d04feb9ef31152b0d04b49e69790cf71ec"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "540b0c6045088e3dedd7c7cd3947438e17e8598b",
+      "path": "agent/scripts/g2-browser-fixture.mjs",
+      "bytes": 2576,
+      "sha256": "66dcbdf10173cd0a416dd28b86a1d0c4ab5d541f78c7094aa8cf34bc3ec62bd9"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d9b282715653d1debae4bb1a2259ba65827ff6cd",
+      "path": "agent/scripts/install-cloud-worker.mjs",
+      "bytes": 1545,
+      "sha256": "821e3232b33c2c436e47a40d4f3c63671fa45e04ccb467726b98487bf251395b"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "785d5aa908678e96cbc024b5fb460a13f2657126",
+      "path": "agent/scripts/install-device-hub-launchagent.mjs",
+      "bytes": 1643,
+      "sha256": "a5012948c11411cfeeb72ae96d924f5159c9de3d1fe8d2b54312d1e5995a09af"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "9d6e4d7b72d1760edbd322510d7c1203b392a19a",
+      "path": "agent/scripts/install-dock-launcher.mjs",
+      "bytes": 1333,
+      "sha256": "b4543cf113cdb7b5e51fb24483fb48bf60602c9e7ebedddfe26c258968046b40"
+    },
+    {
+      "mode": "100755",
+      "gitBlob": "fc3224dd019ac62b410608027db8c6d8180fd52e",
+      "path": "agent/scripts/install-launchagent.sh",
+      "bytes": 2449,
+      "sha256": "a82f605f75251f3e6526ec83e79e148af385a1937db80663f2d4b7a15039f5b6"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "f8bb4ce88ffb2e4eaefd61221b1ee94a6f2053cf",
+      "path": "agent/scripts/install-tunnel-client.sh",
+      "bytes": 324,
+      "sha256": "ee0f3e61645a086bf63d2a7bbf402d656b3961e7e5007577a81de1d852570498"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1d32cdb9acc272906e322efa58fb7f8173ea3f96",
+      "path": "agent/scripts/install-tunnel-launchagent.sh",
+      "bytes": 2309,
+      "sha256": "804edf045ff52971cf9ebbeff8028d31f408585f7c07a7fd92fcbe061bd97139"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "c1f2cabf7082ad301fb772d10a0656af0b93a3f9",
+      "path": "agent/scripts/install-windows-device.ps1",
+      "bytes": 9031,
+      "sha256": "a9a9627258760caecb5df47bd4c79a5660790cc24857c2029ac0a5787bec6c8a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "f87954184cc1615d35d7bf6ee3fd59a4aa3019ac",
+      "path": "agent/scripts/install-windows-maintenance.ps1",
+      "bytes": 5836,
+      "sha256": "12dcfcd341dee23f2e3521d5b95964164af0f3c7b2b5d929e8e8758336b23718"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "898a253db4d42244184b57a6325f21982c3e3663",
+      "path": "agent/scripts/install-windows-runtime-overlay.ps1",
+      "bytes": 8719,
+      "sha256": "75aa0b3ea8124f217a0c5ee8858e70d1783f6c8ff99a5cc3d32bc06e477384ed"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "f71a754ef3d4e4355d8fc8d0af1cac4dd37df0e6",
+      "path": "agent/scripts/invite-device.mjs",
+      "bytes": 1290,
+      "sha256": "54d680cfd82333d7fdac8072790b5085043e83d0842cbaf2cd466e3001dca1b5"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "823906b9fda72e9d7dc4678b99436337e826930b",
+      "path": "agent/scripts/kill-switch-off.sh",
+      "bytes": 338,
+      "sha256": "86abc18782e6356b291fcf9bdb9ebf86b6ce9595bb825e563ce2034d77803968"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "35ec2aff1a0e040c4fd77b608c64995ffdc3ff72",
+      "path": "agent/scripts/kill-switch-on.sh",
+      "bytes": 362,
+      "sha256": "e64d3950ef232eca89c55cd048ae55a25ad7c74dd395529a0b8ae1382bf8b184"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "e85cb09fc29199f2b6b596f06e54945953f5bb7f",
+      "path": "agent/scripts/launch-windows-runtime-update.ps1",
+      "bytes": 4815,
+      "sha256": "79a2808d5a0066d305bcef11c0ae7883ff6a6d4c5bf8d479972194b9973d8f48"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "4af82d840da0feffcbaa8a91a50e1071d9eb2325",
+      "path": "agent/scripts/live-authorized-validation.mjs",
+      "bytes": 4124,
+      "sha256": "9241da38f6e0655909b02c946d200c449b9163b5d8b2253cc82728424925a35a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d68a20366c62694d63ac408a4caefee204fa0dbb",
+      "path": "agent/scripts/live-background-validation.mjs",
+      "bytes": 5371,
+      "sha256": "38bd2c9914ee2a5a48533e0b507a2361508ad9412901145420f135637ccc55e4"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "9014f3ed4f07d4c212d802afc5c0cfb7e605c0a4",
+      "path": "agent/scripts/live-browser-extra.mjs",
+      "bytes": 6822,
+      "sha256": "2e9430a31039a39154e0526c2942d47e95aa7a39d499e7bfefbf1ce5fec2c7a3"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "87256f07258aa548d94a3df24829179432bfa12e",
+      "path": "agent/scripts/live-privileged-validation.mjs",
+      "bytes": 7327,
+      "sha256": "b85b02ffd77491b744da21fd09bc90704d2f6c8ae18e6184746aa929417a402f"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "52a324fbc9d88956caf769176400d3a79dcc7052",
+      "path": "agent/scripts/live-settings-validation.mjs",
+      "bytes": 1459,
+      "sha256": "05b07dc033bdcfd9cb372f1c62c3b452cc0754eff833d3bf9a6adebad44e3cbe"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "af3d6e4e77b526473498295d88caedd980413d54",
+      "path": "agent/scripts/live-tunnel-api-validation.mjs",
+      "bytes": 2575,
+      "sha256": "c92c5e146fa31ae91364af3845362acc036f107806ec5ec9c002a73b87cb4aa3"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "b14e4a9b14f75987b9dee8129a4b892cbb6de2df",
+      "path": "agent/scripts/live-ui-validation.mjs",
+      "bytes": 1164,
+      "sha256": "cde5d6b5782dfbb61f8fa8cd28bf90f5b6a5ed285f465731aa09cac8a83b1af3"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "59274c4d806360c7069d28da60c0c56d3c68e04b",
+      "path": "agent/scripts/live-validation.mjs",
+      "bytes": 7242,
+      "sha256": "d7727d1e46be73ce083e4952e5fca932c4854a26f61ced29f5759693da67e352"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "9117ceb1aae88cfeb58d9dd7f8440c409652ee12",
+      "path": "agent/scripts/local-control-status.mjs",
+      "bytes": 1602,
+      "sha256": "552c12ca9a7550ac2e1cdad2cd5da9df63196d01fed381aaa4983efe18371728"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "528020338923663d3e10330bc7a6729058e16c71",
+      "path": "agent/scripts/mcp-auth-header.mjs",
+      "bytes": 229,
+      "sha256": "6f0512fdf2b28e287247a5c493c815a7004c0defabb0325ded3db6c6dc177538"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "da549a968f77f430c1b0bd972a856d92a3e071eb",
+      "path": "agent/scripts/mcp-client.mjs",
+      "bytes": 1264,
+      "sha256": "b67815dad34418941fde73054502be10469f53785c1e2f02386f9a871a888f73"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "3480f65067b9d2adf516755644097359959ed3a9",
+      "path": "agent/scripts/mcp-loopback-proxy.mjs",
+      "bytes": 2327,
+      "sha256": "a048d3e61fb6d62ce49dacdaa396291f316453ff564b7295ff1bee4f440b00ca"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "ad904b33fd524f9b9af83a101c93f4f96e829839",
+      "path": "agent/scripts/owner-control.mjs",
+      "bytes": 5844,
+      "sha256": "bbb27f54513735bdd70d6df45c5a0f3bc84844c2f4430625670aacd82c7d09d6"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "7d54f425444bb39b4780e74c715d920c3bdaac70",
+      "path": "agent/scripts/package-browser-worker.mjs",
+      "bytes": 536,
+      "sha256": "0f1b2f176699b1f9d8b2f62926146ad8faca187a7720dadb1170d95783905867"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1773ecbb2e37bfaa0b938111173abe6b74917608",
+      "path": "agent/scripts/pair-device.mjs",
+      "bytes": 2414,
+      "sha256": "ae780a513c04e428dc68bf5d45d8d66a431971ffcd8cde72eaf47cd842d4180a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "46f872c73f4fd2fb4637a3eb577780acc4de7a85",
+      "path": "agent/scripts/preflight-windows-native.mjs",
+      "bytes": 4706,
+      "sha256": "6b5f3f97d0f364eae8cfc750c5a941d948add15df8e1d0d0eca494c87c6f7750"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "e12ef61d1a039356de896d148326d434153d114b",
+      "path": "agent/scripts/prepare-device.mjs",
+      "bytes": 740,
+      "sha256": "27ae2e9e6fe89ba939b81993281c0d633610c1dae2592e48faa5807f32954a83"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "01ad0841efd5039c73d2bc00803d1fa9abddff0d",
+      "path": "agent/scripts/provision-mcp-auth.mjs",
+      "bytes": 592,
+      "sha256": "c7b06bd598ef4df69622e7b60ca1689b1f673575323d8f53cdc377d4f27cd589"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "6ce2a0fcc5556585e88286206da781a784084e25",
+      "path": "agent/scripts/qualify-browser-viewer.mjs",
+      "bytes": 5436,
+      "sha256": "7f08d6a5f7a606820a680561b39708eb8bc3b693a2cbc0a98ee7204e739f5d8c"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "4f5d3293d6403460767a2754aff5088875e0106d",
+      "path": "agent/scripts/qualify-browser-windows.mjs",
+      "bytes": 2899,
+      "sha256": "8632dd52fc8fa933831f23fd6e0a70b6f376017fd80e05d24d76fe61f2aafbfa"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "5ce10738bbe1b9f26d562e9644cbfda75aa54d08",
+      "path": "agent/scripts/qualify-reconciled-workflows.mjs",
+      "bytes": 19639,
+      "sha256": "98c30057f347fbb491ad99d9c4d50b463e6eb9cda00cb2a947939294a3f85d07"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "0c8abcc95a0489753085b8e61e1efa1a99716626",
+      "path": "agent/scripts/realign-roadmap.mjs",
+      "bytes": 62003,
+      "sha256": "95ea6bb30de3a1a869c1670acb5467d9b6ac4a7da77dc473f533861c550f04c4"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "3829e096b868e2d75ed13a00b93977bf9862318d",
+      "path": "agent/scripts/record-device-scope.mjs",
+      "bytes": 2045,
+      "sha256": "5dafe889e00449c1d32c397a94e3029f492cda84b0f37f3a2220ca10be219c47"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "fc5cd81549ae150a3e3e4982d46e423c8598a5a7",
+      "path": "agent/scripts/release-preflight.mjs",
+      "bytes": 4781,
+      "sha256": "0365e4ec73ae4d62fe8dc976ba9ae4c30ea643f13899f9e20f17d33302738f18"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "759a0ad4c2c7e630663d961b1cc2597ed4e82c3d",
+      "path": "agent/scripts/repair-foundation-batch-five.mjs",
+      "bytes": 7846,
+      "sha256": "53c331bbbb7d10f7f9c8c1b96ddf0e5a28461c2d5f2af999f1317108bb4dc01a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "53e3ab6c289aaaa0142a4a9ee7eda35cc6fbf016",
+      "path": "agent/scripts/repair-foundation-batch-four.mjs",
+      "bytes": 12485,
+      "sha256": "126507734cd2454d2eb552d519b39bc4f13b4c82806ee2bdd2dc038b3a254dbd"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "6566e791f02cf42500a6d2d3d59eed5cff831a32",
+      "path": "agent/scripts/repair-foundation-batch-one.mjs",
+      "bytes": 11663,
+      "sha256": "73b79a64776777bdd386e94dce95e62b370c360855f0f554036bb0132bc063b2"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "8667df36f851829552fc44147cf9cd7f215231c7",
+      "path": "agent/scripts/repair-foundation-batch-three.mjs",
+      "bytes": 6903,
+      "sha256": "67b610af8a6ff40da5e81bc94fa2a93f061e4a014c3b16b00a38aed555d4e602"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "84bdbdb33491e50d8936329d52cb8a3cdce36dfc",
+      "path": "agent/scripts/repair-foundation-batch-two.mjs",
+      "bytes": 18011,
+      "sha256": "b1e43c439ae30cf0dfbe05e76ad7a451d5461d52b14e0e381c54b4e2ed75481e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "95c187082703333bab0d62514f3fe20e4d150641",
+      "path": "agent/scripts/repair-windows-connection.ps1",
+      "bytes": 9304,
+      "sha256": "7238a8757301fd157145883dc7f3c7b04628cd0589c4173f091c735e895e3eb6"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "bcc51544e5b26187a0893c8f13f5a9b3515089f4",
+      "path": "agent/scripts/repair-windows-maintenance-heartbeat.ps1",
+      "bytes": 9362,
+      "sha256": "ae4e933a33fb915a6b01273bd1107338fecc2d4fd15c4e823403913c43823812"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "015ead649d7318d01f1409b3b41a07d8464de5de",
+      "path": "agent/scripts/rollout-local-release.mjs",
+      "bytes": 7995,
+      "sha256": "f283f64c5b3b92e6b1d42c1eda9324817a1eb802fc20d7249d92ac79d9268d9a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "7defc7fbef2a23ce5bfbb97156b243ef268d7400",
+      "path": "agent/scripts/run-openai-tunnel.sh",
+      "bytes": 3069,
+      "sha256": "436816dd072f14eb3b5485b1aadb218f08c2aed9542a44ab90ac74d305d9f7d9"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "bf0d5c87bd7bcd473ab6206add7f699ebb497579",
+      "path": "agent/scripts/run-shared-tunnel.sh",
+      "bytes": 1576,
+      "sha256": "ac2f8f7f6acd8b48430a85a08e5f73fefdf69d8af865c30a9c12de06c113b324"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "fdb1d55e6864b983e0acf210bc38e746ad9220c4",
+      "path": "agent/scripts/run-tests.mjs",
+      "bytes": 2140,
+      "sha256": "3fc1c940788795f059e672bc759cc43fbfe6a7ea216e80c2b232092ae8b64663"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "ec49f71c49e84860ea1a29d574bfd0857eacda71",
+      "path": "agent/scripts/self-test.mjs",
+      "bytes": 2468,
+      "sha256": "b798375b7530a1d41b1192dd35fd3b757192f497d3f94c9c445045e1d97529b5"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "927ef1fea849b6d3d39d5bc1408e4acde1083b42",
+      "path": "agent/scripts/set-tunnel-id.sh",
+      "bytes": 455,
+      "sha256": "14d3d5ab92c8295fdeb1517fee96fbfcb5377bff8dc74bbda74be4126b837874"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "085727a7f294732def09156d2d09c20a9e14bf99",
+      "path": "agent/scripts/setup-device-hub.mjs",
+      "bytes": 1240,
+      "sha256": "154d09d5426c6c01bb1119f8754345dddbcadb8b22814f576b46c112032526ee"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "b6f9c12b977f845053d4fcd27e5aff6c41a02b90",
+      "path": "agent/scripts/setup-g2-hosted-qa.mjs",
+      "bytes": 4141,
+      "sha256": "265ce115f1fb41e3f84fa0888e3ef759ec61b61e37592fa9b2ac170917969b20"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "b02c9fbc01bb4ce0e080f304b62c5370cf4037d8",
+      "path": "agent/scripts/setup-windows-documents.ps1",
+      "bytes": 2389,
+      "sha256": "8ba109f7f9c8ee4b1066d8e256561d17c46147e5d8b26b2f02955e712d5f16ea"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "0b9685942638c22181ab2c79b23aec4e2774433c",
+      "path": "agent/scripts/sign-windows-artifact.ps1",
+      "bytes": 6820,
+      "sha256": "cf28f4c41b9239e9419f5494aa7307611ca7a4134db66ab3944cc353a65fb382"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "88746f73b7c2cc4489e4c3f2dc069816e1279f63",
+      "path": "agent/scripts/sign-windows-native.ps1",
+      "bytes": 1008,
+      "sha256": "240f10dceffa43b56da88f6650d32299065e35da1f58f9bb7a77355913dd2111"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "c9add235806a70f66b3ccdebef812f9e8e568707",
+      "path": "agent/scripts/stage-desktop-control-overlay.mjs",
+      "bytes": 6420,
+      "sha256": "030893d59825504af70d18736a08bfd76ad00ac3233fe127659b3ca9db6bd049"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "2c4075c6a648bde399dfb483399529fc6ad19243",
+      "path": "agent/scripts/stage-device-overlay.mjs",
+      "bytes": 3922,
+      "sha256": "1b7c2580796f9ec6dac8c6244cdb2d4069cde81ae9f45ae353dd656c1fa59bc9"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "6372ff9f3b9a67d53612819427fc88af341cb98b",
+      "path": "agent/scripts/stage-local-release.mjs",
+      "bytes": 5879,
+      "sha256": "8eac3b8d9b1a923b345ea1143c204c20703e37e7b75adf452df485245f71608d"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "3cfaef0917e71f455909eee3469ecff0b5185086",
+      "path": "agent/scripts/stage-windows-runtime-dependencies.ps1",
+      "bytes": 1521,
+      "sha256": "dbf886c1c363e0cc9134a320a884c2e002296cc1d8b1dde992055dbedb8b1813"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "df9470dc0fcacd4db5803f30ec6c85b3a17406da",
+      "path": "agent/scripts/start-device.mjs",
+      "bytes": 1167,
+      "sha256": "36055a69ef9378d08d239ddac5ddb3c74fc4a814439ea60969746c8c3f98ed73"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "183e5fac6a2c99092c46463d7649fa751374f475",
+      "path": "agent/scripts/store-tunnel-key.sh",
+      "bytes": 525,
+      "sha256": "099fc037eff2e6f86bfa6c83806e37bda954679b9517685bce98a8a95e75cf25"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a854e3d8cd50e1c8ad3ad4253d9b75172f152f65",
+      "path": "agent/scripts/store-tunnel-key.swift",
+      "bytes": 2081,
+      "sha256": "0024a1c42b6f5ee62f985f6adda809d2c93d3034c4ed203aa4ba494422d762db"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "001f1f5d6cb3594656d532cb9c2724b45be5a910",
+      "path": "agent/scripts/test-native-stop.mjs",
+      "bytes": 5048,
+      "sha256": "448afa3ae2ff9bd75695267afab61edb23b4adc5f0dfd7d607990a24db20a684"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "cbc144e02ec3433752caba0f74e3064011d22f89",
+      "path": "agent/scripts/tunnel-mcp-stdio.sh",
+      "bytes": 312,
+      "sha256": "ea5854700593f5e0de5b4450bfc117045a930d1af9991d664ebafb23a0ea37d7"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "abb254d1c405bf8b5c491606a0365650c98c7a6b",
+      "path": "agent/scripts/tunnel-single-instance.py",
+      "bytes": 1037,
+      "sha256": "e317c692ee232cb0525999b2f1520d5018205ba627f30ae0e764826df094fcb0"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "c3058e950a48d19533fe4445dd71ba3a2dee2a8c",
+      "path": "agent/scripts/uninstall-launchagent.sh",
+      "bytes": 282,
+      "sha256": "29505035504d23951f2f7cd22267393539dcb2f259d4d4c3b01424139f9191fb"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "fb4e921c750cfeae5ef443867f6ab26d056abdc0",
+      "path": "agent/scripts/uninstall-windows-device.ps1",
+      "bytes": 2634,
+      "sha256": "c48bf80c4b47ff109993aaec2c629cca05d307cb970861665d87dc0ea93e96e2"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "162eb421d7a7b98694858ecc932aee204d40106e",
+      "path": "agent/scripts/validate-multi-device-installed.mjs",
+      "bytes": 2726,
+      "sha256": "0b9b134a469eec30847eaf4dcc21b49c15bdbe90741ad42f02d288b85131fe1a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "4bc5a101b937521e5d09af1d5fc622f219cf472e",
+      "path": "agent/scripts/validate-windows-browser.mjs",
+      "bytes": 7114,
+      "sha256": "fe02722341586e122b5e91c85d2ec154646b5a4b9e3d35864098511db9e575a6"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "299ed93aa112724dae7fca96d7d2fd87a961ffef",
+      "path": "agent/scripts/validate-windows-desktop.mjs",
+      "bytes": 5074,
+      "sha256": "ab0be0aaddf4a571bd683094767ca0b5c533d1f5c16690eb54d1bdaed7cb56f5"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "c53b9d03adff30a6b8f073cc21263065fa5f21ae",
+      "path": "agent/scripts/validate-windows-device.mjs",
+      "bytes": 1816,
+      "sha256": "1480bcaf18512cfcd0f8fa43c0b4b938a982215c5473ce03852cb7678d536b35"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "b47865967d33c91f08257880ecf4e0c7926cec18",
+      "path": "agent/scripts/validate-windows-office.ps1",
+      "bytes": 8796,
+      "sha256": "e4665c6bf6a72d0f94f136890407cffee1cb079819c0e02d4ed433bf0659bf64"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "24457dc9aef051ab698e2775970e487d972b4d6e",
+      "path": "agent/scripts/validate-windows-targets.mjs",
+      "bytes": 6678,
+      "sha256": "a639c60374351bee73aaa17002f90b78cf9c33b33b2563ff1d803440aef8cf4e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "e5892baad9d0f1dd3de93be9c2a125629c73715a",
+      "path": "agent/scripts/validation-keychain.mjs",
+      "bytes": 613,
+      "sha256": "fda825f65bdb4ae4da865b7b6d08f9326b21fb368a0071385f81dbc93667b215"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "2a2919478050d6dc6ce42c92dc94b5d15154a289",
+      "path": "agent/scripts/validation-result.mjs",
+      "bytes": 98,
+      "sha256": "3e7f5ab3ffcbe5b2bbc855c032dcd536b39d1ae53fa0d356f5ad5b30225e3b3c"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "bfe617daa4f31dbab942669bba6bcdfc8fd6a88f",
+      "path": "agent/scripts/validation-web-fixture.mjs",
+      "bytes": 3976,
+      "sha256": "57e8e219832e255052ffc5bef10b0ba37c5736ab4a96deaf16e67cd63b4380a3"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "bad6e81a59fefc0935ae9b91746375edcc3e1a73",
+      "path": "agent/scripts/verify-developer-browser.mjs",
+      "bytes": 3326,
+      "sha256": "0b2322bb78d6d793cfc664238bf84074ffe350fd4fa0f0473333071d43305dff"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "695124dddc773480d4ed27c0268330dba9002d5b",
+      "path": "agent/scripts/verify-windows-recovery.mjs",
+      "bytes": 2071,
+      "sha256": "976b533662d936283987bc404d1821be70616988af13ae1fdb98b6c3c91b5373"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "cab2c104a93434694b53cafe520b65eacd77302c",
+      "path": "agent/scripts/verify-windows-service.mjs",
+      "bytes": 759,
+      "sha256": "7f5b13c34c9f310dc0c0330667a607e73342856684cb1c62b43e28a28946fa72"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "92d8897c5ed3fd68e198290a916b1a8cf35e75b0",
+      "path": "agent/scripts/write-architecture-fit-review.mjs",
+      "bytes": 24103,
+      "sha256": "c68db9d213cf2e6977b589b2c73e5a828217edf1eefb94486c47d9969e2280ec"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "031d88a9e8a246a1973eaad2fb655f6cec23704e",
+      "path": "agent/scripts/write-foundation-review.mjs",
+      "bytes": 17265,
+      "sha256": "69df6e78692a3569cdb56bdfc6c008a072dd2afab8126eda75e120c4c2b2fa49"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "2289f59453fb77fb1898285c371fd376aa480c61",
+      "path": "agent/scripts/write-runtime-provenance.mjs",
+      "bytes": 626,
+      "sha256": "f304daf52f6e7629cfa2d2faa7fb440987b11c6fb8cbe49e92d93ab3d9496a15"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "fff552f8c1daa5e427ad956fa6954e6ae1cd0533",
+      "path": "agent/src/app-process-diagnostics.mjs",
+      "bytes": 2512,
+      "sha256": "6944880ae904cf61ab9cb03cf4fd65bc73fdab3fa79ebb87b9a558d7b88bd02c"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "01932bc54f16f5a667f01cd2a07cd6d6311952f6",
+      "path": "agent/src/approval-store.mjs",
+      "bytes": 8040,
+      "sha256": "ed368abc3dc96a5aa4157566c03d6ff5fafdc60c2bb972fbdf108edb0289d355"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "7f263e0b95bcd72039529226294f5d89b09e5b50",
+      "path": "agent/src/archive-publication.mjs",
+      "bytes": 3113,
+      "sha256": "83645cd31afc3dceb63bdb1d85431888f39246c1708798804bd560c7fbb63c2e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "5871c7f9515d1b78287630e3b712930671275826",
+      "path": "agent/src/audit.mjs",
+      "bytes": 5440,
+      "sha256": "7f975b5aa33740ce040f45eab01ed1e4b2ebe03d3ef85cc9472d8f716141db70"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "984f071e277a51e33e0904b2f2addb7d72b2ed30",
+      "path": "agent/src/authorization/action-manifest.mjs",
+      "bytes": 7768,
+      "sha256": "f950677ede663934dca15e7b243e0a5d4f740870c88e4ed8a9d6e2a1599abc62"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "7181cef1983d8e326cfa604de8b12c78bc63e029",
+      "path": "agent/src/authorization/cli-read-classification.mjs",
+      "bytes": 5290,
+      "sha256": "07d808f95d6a261d8c51a9f08ed4aa6fddb0ebe882443a11f40aab1baadf8c6d"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "8d019f47997628b333d46e911469e4aec5b77650",
+      "path": "agent/src/authorization/control-app-launch.mjs",
+      "bytes": 2710,
+      "sha256": "16c573bc04b424e12a82eda14399d877a2983be632f827c2bd95866f430f9096"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "7c17eb6f02a3a616f52e701ec78c9ad07c46b8bc",
+      "path": "agent/src/authorization/data-inspection-command.mjs",
+      "bytes": 4020,
+      "sha256": "6707d02b3697f5deeb2570aaadcdc6cbcc2ac51325cfcb54632b78103fe0a0b0"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "8553d023f2532bf1cb32f28dd520e61cd937a419",
+      "path": "agent/src/authorization/decision-engine.mjs",
+      "bytes": 6189,
+      "sha256": "4707fba225bf2e73cc7d913d07ab6bc4cc7e88550583d4d15547dd3e9c1ee4b7"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "21c828341fd24f51699a44dc884e289772f539c6",
+      "path": "agent/src/authorization/effective-config.mjs",
+      "bytes": 1616,
+      "sha256": "96a8dbf83e4acfcfb7f2cffec0e2124525906fb69860f76584da0867eb80c499"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "df6c50e8a800e50ce56b68a3b5f04073eacbd746",
+      "path": "agent/src/authorization/local-consent.mjs",
+      "bytes": 2697,
+      "sha256": "4dc8a488058a2f09f7a5367732b433fa251425a453285705e7938fd2b45066da"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "16109890c767d821d50474b88296564b13b5ec5d",
+      "path": "agent/src/authorization/local-control-build.mjs",
+      "bytes": 1434,
+      "sha256": "828f12c9582ccd0511aad222456c4e4a3afca148853789c29e101f7c0154f9b6"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "790aca3a3d6eb6417fb212d3f868b97ff466c7c8",
+      "path": "agent/src/authorization/native-owner-authority.mjs",
+      "bytes": 3780,
+      "sha256": "0c71b9a4047a3b63c921af868238da404cea36f6f9de12fbad22e9324371aa6e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "99fe1b1bbcc7e1664a2951ae249f82608f27fbc2",
+      "path": "agent/src/authorization/npm-test-selector-command.mjs",
+      "bytes": 1749,
+      "sha256": "52da78e35dfadcaef745e3c9ab2e4c3c40d33298da7086702d5eb31de00d597e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "f649ce99fec268ab5ade609289f9c948edd4339f",
+      "path": "agent/src/authorization/owned-github-verification.mjs",
+      "bytes": 3628,
+      "sha256": "edf3a967bb3c15813c4470fa2366650f7b51b4d442d45e05c15ca1b9ed922d90"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "3d36ad4dc292328d8905167e778de00e8a5269cb",
+      "path": "agent/src/authorization/owner-settings.mjs",
+      "bytes": 1696,
+      "sha256": "fa15a3744476d6792c7c80ebc65174e22fc2a7a199758f3bcf6cfc1027b095dd"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "ff32452b16b128783e574b105cbbd629a7a6ed64",
+      "path": "agent/src/authorization/policy-gate.mjs",
+      "bytes": 2509,
+      "sha256": "d774a9ae5f0f47652c99008e382379fe94a219b12c133ea161df70c1be4a4528"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "985709ea32afb5f5e2eea4e3a92585a1d44fc6a1",
+      "path": "agent/src/authorization/source-file-label.mjs",
+      "bytes": 1171,
+      "sha256": "2e53531d86338b8f017e95320ce550248ce076343cad1b5c32e10f01b58c96f5"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "3911f1b18d7d85af8c5f4d066ee95c2f8c38c5c1",
+      "path": "agent/src/authorization/target-registry.mjs",
+      "bytes": 7236,
+      "sha256": "eb9ebd8fcfca0865553b5e9e81bf930ff6e0a1178a398e2c6715a77ce7478225"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "8f5c3ee6b9701675e4d8646f7683819ee2d8958c",
+      "path": "agent/src/browser/actionability.mjs",
+      "bytes": 5575,
+      "sha256": "6437332cb70f39ff8ea1c90f1a3102bd0fbcbfb87a807009eeb8c7ba135511d2"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "706f0e09883cb2bcf9a2a079ef3cac632be44d6a",
+      "path": "agent/src/browser/artifacts.mjs",
+      "bytes": 2307,
+      "sha256": "b38ef6a5623736ed841c62ffe4f88327007b67edb2f19450b481882516abeabc"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a6fbb7336768149e864d27bfe6301e3cc5320c07",
+      "path": "agent/src/browser/browser-client.mjs",
+      "bytes": 3943,
+      "sha256": "d4739c628e646324eeac743475c70c872f6025fb89bd3e0fcde9cd5efcb2980f"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "ae703eece9d5628ae1942b8d75d9bed23407dca0",
+      "path": "agent/src/browser/chromium.mjs",
+      "bytes": 7520,
+      "sha256": "4fd3bced3e688879e8fc05e6196da2998de2df0e085cd6c3b5b4221c0955812f"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "f501fafe0ee02119e3ece1a6aec422f8fe01cd0b",
+      "path": "agent/src/browser/cloud-worker.mjs",
+      "bytes": 4706,
+      "sha256": "a80ec2370812f73c0ebeef4257c622e061219c89077a3cad8d3074c835724ca4"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "36fa7c0c8dcbf5e2c823c23823354461c2644f04",
+      "path": "agent/src/browser/dev-server.mjs",
+      "bytes": 2585,
+      "sha256": "1f9c3ae31bd85ca78d301bcff9310fc55a72b90c960dcacf8ce355fa99bb85ea"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d12eddeaf250c4a944191d6978b5aa8dd0e0ce44",
+      "path": "agent/src/browser/media-client.mjs",
+      "bytes": 6564,
+      "sha256": "94e211ccf7ca94ebb72737274a755b827fef86e3b717ebd474fa17df7e447f64"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "c83dcd58f4c9c2f19644a8e56118bf96282d7a48",
+      "path": "agent/src/browser/media-config.mjs",
+      "bytes": 1481,
+      "sha256": "4778459a2fa59d33ab40f34a9baf545b15ae383e674425b5671b8d228f02920f"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1159a32278f7c66f5d1d29f5fe5a59159f4397ef",
+      "path": "agent/src/browser/sessions.mjs",
+      "bytes": 43494,
+      "sha256": "0f2a0c80061d34717fafb6ea3f7322f59f33b50d024017ed42f642e065866163"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "99dacf0d01561a3704087ff775ce5d3357319666",
+      "path": "agent/src/browser/tools.mjs",
+      "bytes": 7265,
+      "sha256": "fa0c81e189db6b40e20d66835bcec0d11bff448887a70efd1a5fcb51505c2f9a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "dc54da923c0718a2df1bcef0f8460cd592abcefb",
+      "path": "agent/src/browser/viewer.html",
+      "bytes": 2650,
+      "sha256": "f9107012f9877c125259777eedd4495505a350da8b39dd6ff1663d722e559677"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1ac2a1392a20885a8c414d8fe3e03b348f74dc52",
+      "path": "agent/src/browser/worker-package.mjs",
+      "bytes": 3478,
+      "sha256": "bca4585d015c691905d57cc03ba7309fe86b81a7a173dcfdc9852ea01aadb693"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d263241b8bc4e42e28af1d3edb371091d585e416",
+      "path": "agent/src/capability-contracts.mjs",
+      "bytes": 6727,
+      "sha256": "9015d3fea6dec348e85bf559e6239778c28225b9ae6575291a288dd90d837384"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "fc749c4a543d17db1effbede56b871a0327d330c",
+      "path": "agent/src/client-http.mjs",
+      "bytes": 4856,
+      "sha256": "b206a9d6ebf4bf37c573b07b462216773480410de4b8596bfde0c757cb7420aa"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "7586d5a52fbdca11a94df68c75a5640de1b19b07",
+      "path": "agent/src/client-registry.mjs",
+      "bytes": 4299,
+      "sha256": "e4e7d2113a7f8cc781ff5c0ce627f79b0129ca5f01d0537271afbc3cef788eb5"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a8341adb1df9604b2198a517af36e20d7bddcd74",
+      "path": "agent/src/command-outcome.mjs",
+      "bytes": 1837,
+      "sha256": "79e8cd326c804a36f8494e92e48e6e08c8bda37a8272933683afee07b3142c93"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "c94b406db15d6675744ceba1800236fc33b33a58",
+      "path": "agent/src/companion/connection.mjs",
+      "bytes": 7753,
+      "sha256": "d4a36daf475f68b03905ef07b80032dfdba4cd196fe1efbc3f82e00677a814ef"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "9e0f0ea5a9c712da01ec6f36eed9ef216d7cf49e",
+      "path": "agent/src/companion/install.mjs",
+      "bytes": 11662,
+      "sha256": "46709a97d2fd2ad50f4b9ca90852450619accfa5782a1702131150fd6281075b"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "88e500d2443604edfc57ad92805c630e2c5ebd1a",
+      "path": "agent/src/companion/package.mjs",
+      "bytes": 13651,
+      "sha256": "a81bc5b787ea24a734498bead9d46ebd1f3469656aabc2e63137bda52378806e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "f1371da87991cdb95acb19050a646664932145a2",
+      "path": "agent/src/config.mjs",
+      "bytes": 9054,
+      "sha256": "facc39d17362fcd5df9f88faac4462dad2b132fc9c3f42c174df4e3f9e9d248d"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "16128cbcf1c2a147bbed9a77cf346b8e2250237c",
+      "path": "agent/src/coordination/resource-arbiter.mjs",
+      "bytes": 13197,
+      "sha256": "255cf67c3bf8ddbb5515fa9c8b200d6e4dc53811c2a5b3021ec70ff5eb41234e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a81f655fbf2cf07e43ce620a9ada49403787d88d",
+      "path": "agent/src/desktop-control-limits.mjs",
+      "bytes": 1006,
+      "sha256": "f1eff434c52af8c5f73ae9cb3a1e71a503d4d983f166237356d8c3a89bbd2aec"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "5e6936c1a4d3bd4f9cf614bed0f2556729a36913",
+      "path": "agent/src/device-authority.mjs",
+      "bytes": 4272,
+      "sha256": "751578333e5979848a4eb97d24d79081f701bd85b7541c32cf993c4764762bcc"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "f2c414d285aad3867c6e51ef58701ca2e187c565",
+      "path": "agent/src/devices/catalog.mjs",
+      "bytes": 826,
+      "sha256": "662dd7652955230870110ba1212457e18f0016bf79286286622a8f0a29fb992e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "30e25c49ab8d61ef924b8e243c077ced5769d000",
+      "path": "agent/src/devices/connection-diagnostics.mjs",
+      "bytes": 7133,
+      "sha256": "030af65bc868c495a16310a8fad1a1e0cae17090e555702a641d0fec48225997"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "4ba9660ab80b79f3cbdb60428b70acdf9290c7c3",
+      "path": "agent/src/devices/hub-server.mjs",
+      "bytes": 2246,
+      "sha256": "df6a7f4b915f2509f97657df9e93506cd6f5fc9758c003d5ff864464a57ddf5f"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "0cb5cc3fb51b407cc215fe3eb5759d088785f3f8",
+      "path": "agent/src/devices/hub.mjs",
+      "bytes": 6632,
+      "sha256": "d5b3f918b477fbfc357514296194d2778697fbe39fb9a5dbe1e994c381b20a50"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "e93c9062de3a1ff95f394a67155fcbadbe5ca699",
+      "path": "agent/src/devices/mcp.mjs",
+      "bytes": 4876,
+      "sha256": "a00ad649068e42d843e74e34bb4792678fff399728a88a35f8d6bbce548ab7ff"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "c38e8fe864fdb041127771de8ffa8d0e2642ae4f",
+      "path": "agent/src/devices/runtime-worker.mjs",
+      "bytes": 3774,
+      "sha256": "073479d7fdcc811d4ec3f5d132552fdea45a1140c9fc08ed22e40852bd1b82ce"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "f5b65c642b93f38dc1cc20bd9ea66dfcae70ac48",
+      "path": "agent/src/devices/transport.mjs",
+      "bytes": 2889,
+      "sha256": "6dd2cadb2af30cdb1da43b854974c73c798e08a266faf51946e4818126f3bee2"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "de2d1c6158ff7742fce8b0a484de0701166948da",
+      "path": "agent/src/devices/windows-cloud-runtime.mjs",
+      "bytes": 2284,
+      "sha256": "768800089fa846f24ecac786e4385a833907def1fec2dbc224e58d178a3046b1"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "228b012d9c8d039789bb03a474595f4aecb68ab6",
+      "path": "agent/src/devices/windows-crash-diagnostics.mjs",
+      "bytes": 4421,
+      "sha256": "6d744c5b56f37102c557746f5e7240980de038d1ab63bcf88ed38874d1f1599e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1e1f3228b8a593dfed642eb38cf3ac2009d8abb4",
+      "path": "agent/src/devices/worker.mjs",
+      "bytes": 9120,
+      "sha256": "2c177cd8b97f23f95b368a4e018015679b63a5b9e1a1472aec2ee1d634a8a857"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "7a8da9cbe15623df4755609dbd8aadd5b5ab5cb8",
+      "path": "agent/src/documents/CODEC-ORIGIN.json",
+      "bytes": 1116,
+      "sha256": "5b37d16c8ff7d660449678112cb03fcbc4d6b9a05d4b1cbbbd2681bafba0fa73"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "56cdfde1c8389c38e42d0bd30577d4af38732638",
+      "path": "agent/src/documents/backends.mjs",
+      "bytes": 1348,
+      "sha256": "6ff4c3c9f38f3255685a875108888bff5fbbfbdc9c5b450518411b5e7701d8ad"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "2cc83472eed7bf4ef7c746bdcdb9c8da474e8f6f",
+      "path": "agent/src/documents/codecs/calc-refresh.mjs",
+      "bytes": 3260,
+      "sha256": "b2cf94003bbea6041f432543345f9f70ed34632e6eb751fa6788f7f33ef8394d"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "0d45077cfca599f5c664eb6b4ffd4ef5a964e911",
+      "path": "agent/src/documents/codecs/flexible_edits.py",
+      "bytes": 20682,
+      "sha256": "40d094c0b3d13ae2976eab082172f9426ff09b1272652dce4c61d317daf0467f"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1f9c958ef8599c7e71121aa7231fa903cd721dc8",
+      "path": "agent/src/documents/codecs/native-office.ps1",
+      "bytes": 4803,
+      "sha256": "8201dac5cdf5f38f91f33362b51b192f1eb6fd9154b8094673b000402905618d"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "94e17d257a596dbc2c746c0a3c3267370ccf023e",
+      "path": "agent/src/documents/codecs/office-codec.py",
+      "bytes": 18775,
+      "sha256": "6824a893042d85d2e58cbc847999963173bb40625c030f60d03abfac95b8b16d"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "cb092a5324e1f5b88d954d95229a37cb0b37c47e",
+      "path": "agent/src/documents/codecs/office-worker.mjs",
+      "bytes": 8442,
+      "sha256": "b3462b120411bba24a1c1019afb0c1bb3b40866ab6a458d0a964316b7e14ce42"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a7329ddd1a4929490d0fb6e1e2d6e17b796a78d8",
+      "path": "agent/src/documents/codecs/office_preservation.py",
+      "bytes": 4966,
+      "sha256": "5cb624d97f4c37364de451f38cf88e7fb26110d7987f7ad5f690b928d08f1f15"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "57f730bc129db9f904f0d19c216ea9a3f3de05d5",
+      "path": "agent/src/documents/codecs/pdf_fields.py",
+      "bytes": 14608,
+      "sha256": "728683f2f984bb5abd91a28193d292608ade0b16e6a802f87115a05e0203b037"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "be803eb3656de1fb9b99f323e257b0eb3d4fefc5",
+      "path": "agent/src/documents/codecs/pdf_ocr.py",
+      "bytes": 13872,
+      "sha256": "3e9d0adfb007f0ef50c786512d6af0c6e6ff3da1954aee2865109392788c462d"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "21849f22b23214a1d9af7a1c137bbb255442e1c9",
+      "path": "agent/src/documents/codecs/pivot_create.py",
+      "bytes": 11361,
+      "sha256": "cbec47d76677e22e1c8afa41719d91e1d0e1ec888498a23c33d9e75df945d3d7"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d6d240fcffd182790a191c7202a01964faa05ab1",
+      "path": "agent/src/documents/codecs/pivot_layout.py",
+      "bytes": 3527,
+      "sha256": "fdda122c8caf2f439c0183be38e7de73ade24a9e50f9f23f2eaeea3ee43a6c6f"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a05e316977799117b5caa88ea966a279d0ee46d9",
+      "path": "agent/src/documents/codecs/pivot_refresh_verify.py",
+      "bytes": 6164,
+      "sha256": "b0462db8350f8a1004ee800383cb036734cc59b7efc4da12004d072ac1d26709"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "0bef0b8907027addebbcca6e889eeab96c4ab487",
+      "path": "agent/src/documents/codecs/pivot_verify.py",
+      "bytes": 10033,
+      "sha256": "7f69b431b81e16dec4b08d722ade4099f4b573d395a75158e3cff7d6cfaa5605"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "076946c4d85444d9ed8daa59cfb0546075c9255b",
+      "path": "agent/src/documents/codecs/render.mjs",
+      "bytes": 3001,
+      "sha256": "f3b8745f0cf587f7213f927a9d1277442dfc8fbc2f74b83255e7540f6eeae9fe"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "765fd3a9cb2aa852d542412d80d112705dcbf1a1",
+      "path": "agent/src/documents/codecs/source_structure.py",
+      "bytes": 6356,
+      "sha256": "d769436a255139329a4082318bb64003286b41ccdf28bf213bffa0e3274daabc"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "ad9dbde8809809f3d61f678c9289cbcb96dfd89f",
+      "path": "agent/src/documents/codecs/xlsx-capabilities.py",
+      "bytes": 3961,
+      "sha256": "ce761fbe7c6c915e47046afa8b7561430ae8edaa2dbd40f21b8b9f4ba008c392"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "37e2c8c11939f8ba04deb2a51aadb888f4e4dac9",
+      "path": "agent/src/documents/codecs/xlsx_refresh.py",
+      "bytes": 24707,
+      "sha256": "8f722c463235dc577b67fe11565abcda844feb98073637c878cb01443f7f54e5"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "fdfb92ca99a771578b8566b997b09359fbf1d12c",
+      "path": "agent/src/documents/isolated-runtime.mjs",
+      "bytes": 3024,
+      "sha256": "3db51ed2780800bedf4958da8c259f5d70091efeeea0fe44bb2ea5be14327481"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "da182c5c7cbd36fceb56667672a704bb361c72d3",
+      "path": "agent/src/documents/ocr-build.mjs",
+      "bytes": 727,
+      "sha256": "7fc05c8f88c2404a3984b25014622a98f3b7d145793c9935a18ea1e208521f0f"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "c675242114e37cce8350518400ab569ad4695234",
+      "path": "agent/src/documents/ocr-windows.ps1",
+      "bytes": 4329,
+      "sha256": "17c1a159e20f58553e40f66ce4db811206b16eb484708c2e79f973483a10c337"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "7d558480d3c09b8a1d41de66a0a2a9a0661c3416",
+      "path": "agent/src/documents/ocr.py",
+      "bytes": 8273,
+      "sha256": "e66ea14047488d05d48a4a8a983e3fef05fbffc2d1bce8bb3e2ef36e3c93880b"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a082474fb2a8da10ebadcdedeb77d6223aaa0a2b",
+      "path": "agent/src/documents/read.py",
+      "bytes": 13899,
+      "sha256": "7c5b73c2c5f26d83a3f0c9133b022759c45860c4628adebfef73f4ad99f94824"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1998d2db75d416bea5f122067b25cfd446bda4fd",
+      "path": "agent/src/documents/spec.mjs",
+      "bytes": 5244,
+      "sha256": "5bd9318b29647193549ea96ca79c7ded2c8d162ac5ebd14a3872034a803d5681"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "4220352e3f0b1cd8c634f291b20d065abdcb5ceb",
+      "path": "agent/src/documents/tools.mjs",
+      "bytes": 17534,
+      "sha256": "253cd8ee1b49b7036c48abd037667339398dba6823c89a43e9014cdc32108fff"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "419bfe32529de8e8b263a2da8e01728d1a46317f",
+      "path": "agent/src/download-manager.mjs",
+      "bytes": 14218,
+      "sha256": "e6c2aff112f92081cee3c9a375eb63b0ae6d4127dcc08b36d61aba55f09a0f0e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d477844b9b9c7d73060ba07e0bec10dbe99601a7",
+      "path": "agent/src/env.mjs",
+      "bytes": 682,
+      "sha256": "360cee0070debe540b438c9eec0151b9c19806368024cf1069ee64411eb986f0"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "15312cec36b1876dadd5538ba8b6de3ae57c055e",
+      "path": "agent/src/errors.mjs",
+      "bytes": 403,
+      "sha256": "f22b91263c2ad2f5cd86e296ea9f7b4b2947289be4f49ab942e0f9c0db94d803"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "58634cf8192ea08c9d129143303f5b28ff93b204",
+      "path": "agent/src/factory.mjs",
+      "bytes": 999,
+      "sha256": "2c98a5b38e25a643f8c7cb53899cd1d6798b42b9ceb8d554a740e8da200d7ff0"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "fbce40e616629a99dd203841083d57754967b839",
+      "path": "agent/src/filesystem-move.mjs",
+      "bytes": 7306,
+      "sha256": "19ae3dd0b017916f65e78c2839e149282a77dc2d3e0bf722a2b0a497e84271c9"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "63a6bdec27f74203849a74912a68ac2893aa3818",
+      "path": "agent/src/http-health.mjs",
+      "bytes": 456,
+      "sha256": "828f1eed7ef838cdb1be33c5f639feb4a49e7a1fb6cec4bc2ae2983c14050121"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "72cc89f6bce3debafffa5b16df8ea4ee392a1fc9",
+      "path": "agent/src/http-oauth-discovery.mjs",
+      "bytes": 700,
+      "sha256": "b336b5eca6f0a5e3276cb15638cb066b525ca5e03efe80465959de733c771b08"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "6fc0264207fe586dfe073770976b04814dede34d",
+      "path": "agent/src/idempotency.mjs",
+      "bytes": 7888,
+      "sha256": "2f81b2aa34e5f4e2ec351a061d45188b8bf6c4787d37118f8d2d1d81ea457408"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "40fd9df9330f53edc37d2861791d7cdcd90a74dd",
+      "path": "agent/src/installation/desktop-control-shortcut.mjs",
+      "bytes": 3146,
+      "sha256": "44770a9083173b681845e09294aad49a02d6749cfcb7e4e6e49604f4dccf12af"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "f744d88f171358a18b05930e80ea666302783a47",
+      "path": "agent/src/installation/dock-launcher.mjs",
+      "bytes": 3166,
+      "sha256": "aed808b113b561a9250f5602700826c8ea4a56919ae77deaa7ba8308a572f183"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "180b52b9fba0494eb07ef5ad6161840559973d0c",
+      "path": "agent/src/installation/release-info.mjs",
+      "bytes": 688,
+      "sha256": "41f2f0731b18a5e8ca839ccb3809fa7ff9b18c21211647ad378986afdd43a97d"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "6a161ba5f2307654e4047cd6c7e3d418bb7d4c8e",
+      "path": "agent/src/installation/release-kit.mjs",
+      "bytes": 8133,
+      "sha256": "2d81cb213eca1e6979dd1a75e97de861a7718b25b910fe3138f30c66839482b9"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "62ca0038eb644dbf1a2adfe1c92cf0c9aa0e68b3",
+      "path": "agent/src/installation/runtime-provenance.mjs",
+      "bytes": 4671,
+      "sha256": "1351dfb66ac8a0b180cfea7a63742190946cc26ba91c915d0fe249c27e8cc473"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "6e2979fa201ff3ccaf09a751a7b2a0fda55dfb38",
+      "path": "agent/src/installation/service-ops.mjs",
+      "bytes": 3149,
+      "sha256": "76c490cb26652ae579901c85dc21f898f1bae5d9d3facfeb346e67f5d0fa5066"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "6b345e84791a9eb19998304747ebf25c335c1eea",
+      "path": "agent/src/installation/shipping-source.mjs",
+      "bytes": 320,
+      "sha256": "c09ea16cf0a1ede998b13f88c2243b37658ae9e56fa52b03f9b68d314e67ae5a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "0db01e970d3e98a59dcf3223e8767cad7fd68b59",
+      "path": "agent/src/installation/source-overlay.mjs",
+      "bytes": 467,
+      "sha256": "ebc0bf771e9442a6f067113117ed395a312944b72dedf11c3617381867843c2b"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "f5510b0b46ab4aaef7e997d4a1c7d08ba0164796",
+      "path": "agent/src/mcp-auth.mjs",
+      "bytes": 476,
+      "sha256": "47576a377532ad1c6ceec2e4cc76fe73bc5ae044ac4b05d6c753810969c54ec1"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "ee26bdbd3807b4da1dc46d94be7e8d5a22273afd",
+      "path": "agent/src/mcp-server.mjs",
+      "bytes": 8288,
+      "sha256": "5b3dc7987ff27311ba2a1d1c694be81edbcd637b02dc608222f17d2c2a1a070b"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "3a12057c239434f3a1400bd43f33b137fe89e04b",
+      "path": "agent/src/native-build-state.mjs",
+      "bytes": 1033,
+      "sha256": "8a60c3a2fa9a328481e1cd2ca967092a02e57010db1b1144147667d499c119b1"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "3e3620fc22bd914a0febd5d419d04d37a7e78f34",
+      "path": "agent/src/native-ui.mjs",
+      "bytes": 1465,
+      "sha256": "15f09736b501caf7779f873dfe783a9313c9774573444deb46858f53d87c2574"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "92515fe22922a9f953b48e58de8a924ce8676ef3",
+      "path": "agent/src/output-boundary.mjs",
+      "bytes": 8651,
+      "sha256": "2e6d66b5f4e5378f532928fad43c310fc67c526ae02cb75fcbf32592f05a7615"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "0b97e4a5913bfecb1a701d13d0fb0bbb514cf3c2",
+      "path": "agent/src/path-digest.mjs",
+      "bytes": 1777,
+      "sha256": "b2149b70c77d75d41e18b725c76749ccaedbcdbe95769a6cdd348802612441fd"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1a413f44c368071d5a6028d7fd7d10e59b5505fc",
+      "path": "agent/src/path-policy.mjs",
+      "bytes": 2726,
+      "sha256": "e8477651bfb55960711caa2fe331aa29257f446129bc2b0cd33e2e71efba7c7a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "74b9a4e77fab49b9baf159af4990120cd8b8a014",
+      "path": "agent/src/platform/contracts.mjs",
+      "bytes": 3342,
+      "sha256": "144f94aa374519b8a7c00e9cd99c8ba38b78a33cb1a02672bb669a2536f5a705"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "6ba8843736c737fad3be77596aabfaf30323d9e9",
+      "path": "agent/src/platform/shell-exec.mjs",
+      "bytes": 1564,
+      "sha256": "795f513b62f42808280b64e37d6ac30b7f5623f38c7088a77c3600d70ff68ccb"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1dbed3131c3d4f269ac979829f62d431a968f099",
+      "path": "agent/src/platform/windows-browser.mjs",
+      "bytes": 18086,
+      "sha256": "0cb1abe18ee775d7ffa1736ed3846e0e14a62bd7ce029b0a8facf6444e937274"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "b57934d687f315fabeae0211a800bd5ca01d84bd",
+      "path": "agent/src/platform/windows-command-analysis.ps1",
+      "bytes": 3019,
+      "sha256": "ce473e6dbaae3c7d2ca75af36098ee1ac968da778bfd0d16e6e01bba32f090f1"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d6dbd15d56f2363c113c7bd844eaea843a827066",
+      "path": "agent/src/platform/windows-command-policy.mjs",
+      "bytes": 5035,
+      "sha256": "97eeda55d676f1437f21f16332845d2d197867e407d5952ab17a2914a34a2f7a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "bc6ab7329a515df5a27381f9e91023de95f6c324",
+      "path": "agent/src/platform/windows-extended.mjs",
+      "bytes": 13039,
+      "sha256": "a2c8d20a3dc7df476aa914e56bd1ef4c144793e20b3f542af95e4775947a85da"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "642a2882e5beea5f73c59314e0fe4463f306fa6e",
+      "path": "agent/src/platform/windows-installer-handoff.mjs",
+      "bytes": 3566,
+      "sha256": "6cc96713101d8cc97fde6df2e3693d33fde3e1ca5903c8efaddbe9da0d5c11f5"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "15dd54b5d6f207f70ce44564865a7cc06eb66374",
+      "path": "agent/src/platform/windows-maintenance-broker.ps1",
+      "bytes": 6589,
+      "sha256": "651e56ca28b2e92da7a3050cfe8297317d51d4d991667f3697f9b3657930e437"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "63cd823de6ce5c6cbe4426370282dc13cd67f9ab",
+      "path": "agent/src/platform/windows-maintenance-readiness.ps1",
+      "bytes": 10542,
+      "sha256": "c7aaeb0ca21551ecf2b8196eae359e0e19ef16d893e4d4948df6ebb0ccf2955c"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "5c981dcefc3a12f4fea9eaf7466eeb04ac685572",
+      "path": "agent/src/platform/windows-maintenance-tools.mjs",
+      "bytes": 3134,
+      "sha256": "9dce6665ea69e856cc517ac59792928b9b277c90cdd7eb2c6cc21edc0fd9357a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "50ec4a741bb5b06c5fb0c6134903d57c42679349",
+      "path": "agent/src/platform/windows-maintenance-wake.ps1",
+      "bytes": 2425,
+      "sha256": "8d36cfc079887cfcd1cb43dd6258df90196799f332b30f1457763ca1aa1f9b9b"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a3082aec61bb054c982227f0d360cd3c02147e40",
+      "path": "agent/src/platform/windows-maintenance.mjs",
+      "bytes": 21016,
+      "sha256": "410669bea7252db61049687d5f741ae2c47606b8fbcd48414b908fbb1024197f"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d631dc032b2a8074c240c4b996cb7615e8b6722e",
+      "path": "agent/src/platform/windows-maintenance.ps1",
+      "bytes": 10648,
+      "sha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "429e0d7015003e372081cbe0007a7937df5b7b04",
+      "path": "agent/src/platform/windows-managed-result.mjs",
+      "bytes": 1721,
+      "sha256": "8b9b1b4fa7598645facd80ec06456ab44033c208f11787eb469eab34fb85997d"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "b431179e349336b45042738b6899179954767328",
+      "path": "agent/src/platform/windows-native-bundle.mjs",
+      "bytes": 780,
+      "sha256": "e08682fdabed04fbcb1f52425422f24e29ffea88634f8093babb03a7b3f6a8b8"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "583f45e4480361f033b5d4e0a360b83b23e9da02",
+      "path": "agent/src/platform/windows-portable-os.ps1",
+      "bytes": 3877,
+      "sha256": "c20eb8ecf09a7955a200c151e9095a41352382a42d49bf14d87453b936196f97"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "c305859744160a6c63a735d888b7d9caeff1a15f",
+      "path": "agent/src/platform/windows-powershell-environment.mjs",
+      "bytes": 1213,
+      "sha256": "795478095f2fc19a74f3feb31422d6327661cd745fc4329b91cc6cce0bfde951"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "dc0e5c5f3434ebb785cda1ed23b2304de3dd9a6c",
+      "path": "agent/src/platform/windows-powershell-process.mjs",
+      "bytes": 3928,
+      "sha256": "bc9dffe4de8fd7e9d37214429279173363cb3daafca2fea0d532a03f22fd814a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "3348d78c71585e90024f9458771ebebe6b82c195",
+      "path": "agent/src/platform/windows-process-preflight.mjs",
+      "bytes": 875,
+      "sha256": "ff8381f4aaae57fe01bc6c0c00646bcf2b03ea913dfd546119f0ade41f91ff4e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a78d6b6245634b9672f08ddeb78ac83ee93293fb",
+      "path": "agent/src/platform/windows-profile.mjs",
+      "bytes": 685,
+      "sha256": "fc2b87488aeca257b3eeb4f307fe4c9f4041725c0c77214a01434cdf543a6df0"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "83e49ebed2b3dfb7aa240594e552e94e623100aa",
+      "path": "agent/src/platform/windows.mjs",
+      "bytes": 8113,
+      "sha256": "add594578e4147b3ad3426b8acd5a73100bc0f257fe3789c0bdc07659d1c2e31"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "3cec5c7df34ea411248cf0202010e058c5805c34",
+      "path": "agent/src/policy.mjs",
+      "bytes": 21899,
+      "sha256": "fa89c41777c275b2bd64159a6bccc8cc23c798c03e580a9f44daf6de4bd393da"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d8528c3614975d2cc93da9074fb3921d162eef22",
+      "path": "agent/src/privacy-state.mjs",
+      "bytes": 4210,
+      "sha256": "3ae41f12e48865d6fbf9ce41410357c0817b3a20941df1331f0944751af59ed7"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "17392b7b23b30bfdd6ccc27c129a26719f85dcd3",
+      "path": "agent/src/process-manager.mjs",
+      "bytes": 23372,
+      "sha256": "194d6583a281c8cf975c31d1f4b8c5520ba2d555ae50ba81d35bcf22726c01eb"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "abe855332d1ee5d652d7a7b565f574c17bbcad4e",
+      "path": "agent/src/process-resource-policy.mjs",
+      "bytes": 3642,
+      "sha256": "1015a7b1e6ea9ea0fd29a058f065429f9d5c3e2ed107dc7c9583ef130edc703f"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "54a43c707438a26042d837d5a9c069fdf757f35d",
+      "path": "agent/src/registry.mjs",
+      "bytes": 62973,
+      "sha256": "7e81daf1a5ce051ef4ce62ce2a1c9a92246bbe4e5136fdcefd7ec2a70475bff1"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "e0216c023ad49695cefdb82dcb9824f71fdfaf65",
+      "path": "agent/src/remote/session-manager.mjs",
+      "bytes": 12729,
+      "sha256": "4ca4f1378df44213d566133dac285d43b607e287697fc4ec3f553d92bd12cbf6"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "523a5caf4cce8253ea3f7bd6f6b78863613659ff",
+      "path": "agent/src/remote/session-protocol.mjs",
+      "bytes": 928,
+      "sha256": "36de85a3ed789ffd936e8ffec3c0fda39beb09e6572040a4bd76eb661f84e6e0"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "e80a6c0dfb62606debe7ced6979d19ce7bd063ff",
+      "path": "agent/src/resource-diagnostics.mjs",
+      "bytes": 1343,
+      "sha256": "ad59813fb37de606428b875963b5c711aa9323f86c01df9dc77f26d5132dec8b"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "fbc29bbcb2143e5f0bf199f9498e3efe2958b954",
+      "path": "agent/src/runtime.mjs",
+      "bytes": 37517,
+      "sha256": "6ee525b6cdda94bf958388a345aaf7edfb1d59da95fbd88636707d707757c4b9"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "0d92b0383bb25da856407c6170a40f7ee7883b72",
+      "path": "agent/src/search-manager.mjs",
+      "bytes": 6624,
+      "sha256": "aa8c7a7eb5eabe70355bd122e5f279b715a2b89ba6c07e00307e2216cd8f6d91"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "7e868c7ab5c275d53b385d0f0f21a130f2fb76fe",
+      "path": "agent/src/search-worker.mjs",
+      "bytes": 3702,
+      "sha256": "37e7b269a3f5e714891ad81aa76b87aa71f7a5206cd1748448b35ca767d35fad"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1907d597f2e5bbac279ae6701f29ac83dd1d1f79",
+      "path": "agent/src/sensitive-material.mjs",
+      "bytes": 8319,
+      "sha256": "cff8dd84407879ccbabacb063fd92c767085398552090d0b960e93e2f133e49b"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "dc4ce3cde2acbf9a7a6bfa51e0d777c7bb24ff9e",
+      "path": "agent/src/sensitive-surface.mjs",
+      "bytes": 3825,
+      "sha256": "9dbf6465f7b52f481eeb61c28ae0acd72df7c3941c7149602f28bc7088fae31b"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "13ac82c089b501ef64c81635d05f84e7e336b577",
+      "path": "agent/src/state-file-platform.mjs",
+      "bytes": 873,
+      "sha256": "3d029089e4a82f721aaa777256af25a9971f74ecfaec989846139a766e0c5f00"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "9c80b20691f9c430a59dc161dfe595e2c225d26d",
+      "path": "agent/src/tasks/task-execution-evidence.mjs",
+      "bytes": 3831,
+      "sha256": "a1cecffaf17af286a6bc5fa3a3934923603811f7c4e446c38249085d9bbfc853"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "cee66e19d6fcbab1073d27b45e02f289efabcd0a",
+      "path": "agent/src/tasks/task-journal.mjs",
+      "bytes": 5235,
+      "sha256": "fcbbaed31a8d6aca77af80ac5b86cf89d2c5455c4dd8f2c4c0d752274e1a3837"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "e62be43a95ed3b2fe558ba55d8f2e62e8d85a6a4",
+      "path": "agent/src/tasks/task-request-context.mjs",
+      "bytes": 1588,
+      "sha256": "b1c724f1b459ad94dc9567529aa584440622c00b6af4b2acabfe7967db17209e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "c9aa4469ab7d66dbf22ea996d19d8115ddfa7ea1",
+      "path": "agent/src/tasks/task-schema.mjs",
+      "bytes": 967,
+      "sha256": "76b959ec89ca3b8588ce55f2b96830ee4292e6683132ec5704fde251a3eeb26a"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "b15be31cac42a1bbce60a35137745daf3ffd7e91",
+      "path": "agent/src/terminal-activity.mjs",
+      "bytes": 2041,
+      "sha256": "8f8cbb6073c2def0bfc801fe5a7777655a01a8d7310e24fe5c249da60a07aeb7"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "3ea8fa9adbb1ca9894372fb518c5f1aafdf5aca1",
+      "path": "agent/src/tools/app-management.mjs",
+      "bytes": 15551,
+      "sha256": "b9d90f2f4c7cf978170b46e6838209e51b6673dd6ac3d84d4b3a111888927f42"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "e9f6df6a8e0e5151e67fb893cf6ddb04c63820d9",
+      "path": "agent/src/tools/automation.mjs",
+      "bytes": 1376,
+      "sha256": "4100d805c7d71fc274897a988ddaef7394544aab7e3c8bb93c9fa274f5e67ef9"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1863bf5c527fd84583e7880eec2549d0eb052339",
+      "path": "agent/src/tools/browser.mjs",
+      "bytes": 14573,
+      "sha256": "2330b402b20a2d9530690e6f306fa88bf1b7012165da60b49a19153e0519de34"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "63a4cf275b76a59c5f2d63d7cd9aaf0ebbd73bbd",
+      "path": "agent/src/tools/credentials.mjs",
+      "bytes": 504,
+      "sha256": "93d3d6b75dc7c3129f437297d2537e7d0af255adb1c58b6054fc820840fc5ab7"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "086e08cc3c355a02bc6b4ee55f6521f9a08baa23",
+      "path": "agent/src/tools/downloads.mjs",
+      "bytes": 351,
+      "sha256": "250605b76a2e700ad001ab3f92f0c229cace4e2d628ed41249609ed9231a6d69"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1fc1745d0d0cbaa89e1c17977bebf083617f67f9",
+      "path": "agent/src/tools/facetime.mjs",
+      "bytes": 5709,
+      "sha256": "dca1d8fb57111717ca0cd4920f0a5840e1ef497a6750aefdc667d2b3b7f1a8e5"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "ae915780ac028b9687ef4125badd1a16f4f4ace7",
+      "path": "agent/src/tools/filesystem.mjs",
+      "bytes": 20462,
+      "sha256": "5233701dfc5cbce3ec2475cee323c26f0a624eb8ef6c5e13c525a8bfd32fa249"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "6bad0b6d9ad5b7b8fa4865bd225b7a109598f5b5",
+      "path": "agent/src/tools/git.mjs",
+      "bytes": 9680,
+      "sha256": "a6fc7e9946d42dd12a19115cf1c30b9c7f68f5c1fb4ced523b26eea85e8b3fa2"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "362d1b25abcc49999aa1416532fbd9ed5400548a",
+      "path": "agent/src/tools/local-http.mjs",
+      "bytes": 2408,
+      "sha256": "85833f4621846e8b7a92bf183d7a717e3655392b1600a14d890e1136dd3987da"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "f840a6a97adefdcec874f44a403013aa3e09dd35",
+      "path": "agent/src/tools/mac-exec.mjs",
+      "bytes": 3423,
+      "sha256": "e043581954abc69be3833c5e505bc369a8c10d31b90325adab7325a6552f675e"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "20c0f1dcff39a6b06089a27b7e875df33c1fac6b",
+      "path": "agent/src/tools/mac.mjs",
+      "bytes": 13350,
+      "sha256": "acc25b96dea84c49ec86e11519afc4276c0ef8a92ce6ec3e11da25f7a56768d6"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "19de90d965306ee101d8b82766405cc187065701",
+      "path": "agent/src/tools/mail-read.mjs",
+      "bytes": 10310,
+      "sha256": "d12015d9f03bd0ab76d942da7fb0cf11ae7ee6a635892a7ecc0f47fc61fd5472"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "d45edee4e8e18f504e913340f821ac6930e49578",
+      "path": "agent/src/tools/mail.mjs",
+      "bytes": 7479,
+      "sha256": "87d400bb2f9282d55231ed6a6ce3aa57de101fc242393aea6e8c62887c27e205"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "128724758851e61467635f7c55a16d98339a2616",
+      "path": "agent/src/tools/messages.mjs",
+      "bytes": 10710,
+      "sha256": "3a0d96816da24c981c4d87466739bda0e89cf7711ab409d6ef8dda363fadbe5c"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "92210e86aab69fda01309654dcdab237f5353a02",
+      "path": "agent/src/tools/process.mjs",
+      "bytes": 2426,
+      "sha256": "4b0af183d8f13e0ef8d8b10f2792b25c59bbc1ca43a2225660989ff58a3f7967"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "1565bb78ba2f12f70a450d835177c688285b9bcc",
+      "path": "agent/src/tools/saved-capture-result.mjs",
+      "bytes": 2402,
+      "sha256": "7f32497a99305fedae441b29118fff6438541bcf1b5ffdb604ba6d35ab3c89e7"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "61eb5487c51f8e68512330218b0d4be868613b02",
+      "path": "agent/src/tools/screen-preview.mjs",
+      "bytes": 1576,
+      "sha256": "3d7e3e49b0ace98dd69665db0f7c50b41aaa1b702616a4afb8c5a2811e7be805"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "3e6d47bbe157168045e338061a4d7deda3275436",
+      "path": "agent/src/tools/shell.mjs",
+      "bytes": 650,
+      "sha256": "a10c6b746f457ed036251ccf1509d72f04ddac8af4e234c1a18df428efd2e0bc"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "01ab1857d9cf746dcf7d34fa039f38c52950331f",
+      "path": "agent/src/tools/system-dialogs.mjs",
+      "bytes": 2744,
+      "sha256": "81b01ce75d1bf4430f5499808c1c0b38e59cf754d66629cc2c5044288b2eed92"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "625fd36fd3449c77fb519fe15a139dc04ec6c1df",
+      "path": "agent/src/tools/system-extended.mjs",
+      "bytes": 9758,
+      "sha256": "2f7d5ec21581e56cc83b1355199dd8f36989417a325393198572bc03f35c8f19"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "3017297d56d4b83ebadc6c69aa5cac16c5ebcf4e",
+      "path": "agent/src/tools/system.mjs",
+      "bytes": 3343,
+      "sha256": "5a6575af8fe683d70cfcafe3c1302425040b2019e73578ee7ebd66862e885656"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "2b0d64b128179ca766d2fffd95732f423eada99a",
+      "path": "agent/src/tools/terminal.mjs",
+      "bytes": 7985,
+      "sha256": "fda727dbd705239717deec929d0a1b16b9cdd6ac278e318cbe91bfea6ef7febf"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "75a1711dd98344ebdb2e45e867d06e37c83909de",
+      "path": "agent/src/tools/verified-text.mjs",
+      "bytes": 1830,
+      "sha256": "2fc717bcd5103708654e7bcb4c6983827b960730c97d76dc452440de633d9e82"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "320c3737a8d665733ae1edf97cd0b389677b0f1c",
+      "path": "agent/src/utils.mjs",
+      "bytes": 1711,
+      "sha256": "812184f497beed855f2ebae43e1008525d28a250988631b1aaa2785a124ce17b"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "0ebe095f360bc8de8310441d8f8927e36277fe67",
+      "path": "agent/src/workflows/deterministic-engine.mjs",
+      "bytes": 5464,
+      "sha256": "d8bc1ecb84371ccdce9c99d9a878063d115229508bbf71ee84772e0dd67ee68d"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "6b6557876a712d304572365cad140a9faad83f35",
+      "path": "agent/src/workflows/routine-store.mjs",
+      "bytes": 15491,
+      "sha256": "d8c17e66d45bd4b6f0eab72d29bf93009b6f6230ed687e2812f2d1be4c52aa04"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "a8e85280ad774908ae783116ddd338d0848e1cc7",
+      "path": "agent/src/zip-utf8.py",
+      "bytes": 2390,
+      "sha256": "bf10d007d3e45166b4414a5c04f25f63737fa23505905f3d5db7a0e610bf6a90"
+    },
+    {
+      "mode": "100644",
+      "gitBlob": "00a468b4d9917db34174d760c28986b652cd4753",
+      "path": "agent/src/zip-validation.mjs",
+      "bytes": 2228,
+      "sha256": "d0a8e4186dcf084f7213cc0a8f5ce61bb8431dfc3de3356b1994e8d539a108e1"
+    }
+  ]
+}
