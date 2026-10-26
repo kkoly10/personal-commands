@@ -21,7 +21,7 @@ export function parseRemoteControlConfig(value) {
   return {origin: origin.origin, devices: Object.freeze({...config.devices}), embed: config.embed === true};
 }
 
-export function remoteControlStatus(device, config, frameProviderReady = false) {
+export function remoteControlStatus(device, config, frameProviderConfigured = false) {
   if (!config) return {deviceId: device.id, pcDeviceStatus: device.status, state: 'not_configured', launchable: false, provider: 'meshcentral'};
   const nodeId = config.devices[device.id];
   if (!nodeId) return {deviceId: device.id, pcDeviceStatus: device.status, state: 'not_enrolled', launchable: false, provider: 'meshcentral'};
@@ -33,8 +33,11 @@ export function remoteControlStatus(device, config, frameProviderReady = false) 
     pcDeviceStatus: device.status,
     state: 'provider_signin_required',
     launchable: true,
-    embeddable: config.embed && frameProviderReady,
-    frameStatus: !config.embed ? 'disabled' : frameProviderReady ? 'provider_session_required' : 'provider_session_unavailable',
+    // Callback presence does not prove a provider login or frame will work.
+    // Until a real provider preflight and exact-origin CSP are qualified, the
+    // generic status endpoint must not advertise an embedded viewer.
+    embeddable: false,
+    frameStatus: !config.embed ? 'disabled' : frameProviderConfigured ? 'provider_session_unverified' : 'provider_session_unavailable',
     provider: 'meshcentral',
     url: url.href,
     sessionVerified: false,

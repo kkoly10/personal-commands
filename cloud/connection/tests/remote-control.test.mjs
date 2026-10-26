@@ -43,11 +43,11 @@ test('embedded viewer is opt-in and does not turn mapping into provider readines
  const unbound=remoteControlStatus({id,status:'offline'},parsed);
  assert.equal(unbound.embeddable,false);
  assert.equal(unbound.frameStatus,'provider_session_unavailable');
- const enabled=remoteControlStatus({id,status:'offline'},parsed,true);
- assert.equal(enabled.embeddable,true);
- assert.equal(enabled.frameStatus,'provider_session_required');
- assert.equal(enabled.meshStatus,'unverified');
- assert.equal(enabled.sessionVerified,false);
+ const configured=remoteControlStatus({id,status:'offline'},parsed,true);
+ assert.equal(configured.embeddable,false);
+ assert.equal(configured.frameStatus,'provider_session_unverified');
+ assert.equal(configured.meshStatus,'unverified');
+ assert.equal(configured.sessionVerified,false);
  for(const embed of ['true',1,null])assert.throws(()=>parseRemoteControlConfig(JSON.stringify({...JSON.parse(config),embed})),/REMOTE_CONTROL_CONFIG_INVALID/);
 });
 

@@ -58,7 +58,7 @@ test('embedded redirect requires an authenticated exact device and a validated p
  const remoteFrameSession=async details=>{invoked.push(details);return {url:`https://remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11&hide=15&login=${token}`,expiresAt:now+30_000};};
  const f=await fixture(t,{}, {remoteControlConfig,remoteFrameSession,now:now+1000});
  const status=await f.request('remote-control?deviceId='+deviceId);
- assert.equal(status.body.embeddable,true);assert.equal(status.body.sessionVerified,false);assert(!JSON.stringify(status.body).includes(token));
+ assert.equal(status.body.embeddable,false);assert.equal(status.body.frameStatus,'provider_session_unverified');assert.equal(status.body.sessionVerified,false);assert(!JSON.stringify(status.body).includes(token));
  assert.equal(invoked.length,0);
  assert.equal((await f.request('remote-frame?deviceId='+deviceId,{headers:{'x-pc-account':'another-account'}})).status,401);
  assert.equal(invoked.length,0);
