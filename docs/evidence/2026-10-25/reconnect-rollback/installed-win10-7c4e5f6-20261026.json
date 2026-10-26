@@ -43,6 +43,16 @@
     "approvedBackupDirectoryAccessible": true,
     "exactWindowChromeUiSnapshotWorked": true
   },
+  "stabilityObservation": {
+    "observedAt": "2026-10-26T03:44:04.876Z",
+    "sameWorkerPid": 23784,
+    "uptimeSeconds": 913,
+    "mode": "full",
+    "connectionState": "connected",
+    "heartbeatFailures": 0,
+    "failedStatusWrites": 0,
+    "ownerEmergencyStopActive": false
+  },
   "limits": [
     "The cause of the earlier outage while the computer was awake remains unproven.",
     "The versioned installer is an unsigned development build; publisher signing and clean-machine qualification remain open.",
