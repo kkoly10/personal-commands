@@ -27,8 +27,8 @@ public static class PcWorkerJob {
   public static Process Launch(IntPtr job,string node,string worker) {
     return LaunchProcess(job,node,new StringBuilder("\""+node+"\" \""+worker+"\""),Path.GetDirectoryName(worker),0x08000004);
   }
-  public static Process LaunchInstaller(IntPtr job,string executable,string cwd) {
-    return LaunchProcess(job,executable,new StringBuilder("\""+executable+"\""),cwd,4);
+  public static Process LaunchInstaller(IntPtr job,string executable,string cwd,bool silent) {
+    return LaunchProcess(job,executable,new StringBuilder("\""+executable+"\""+(silent?" /S":"")),cwd,4);
   }
   static Process LaunchProcess(IntPtr job,string executable,StringBuilder command,string cwd,uint flags) {
     var startup=new Startup();startup.cb=(uint)Marshal.SizeOf(typeof(Startup));Child child;

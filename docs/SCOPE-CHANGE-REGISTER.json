@@ -1231,6 +1231,18 @@
       "automaticMappingSourceImplemented": true,
       "ownerDeviceInstalled": false,
       "aiKvmWhenPcWorkerDeadQualified": false
+    },
+    {
+      "id": "SCOPE-067",
+      "title": "Verified detached Windows companion self-update",
+      "origin": "Owner requested installation repairs that survive retirement of the worker being replaced and preserve the existing connection and Full selection.",
+      "reason": "The detached installer handoff opened a graphical setup but could not complete an unattended same-user update or verify rollback and the replacement worker after the old worker stopped.",
+      "workstreams": ["FS-3", "QA-02"],
+      "displaces": [],
+      "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_INSTALL_OPEN",
+      "acceptance": "Only an exact published Personal Commands installer hash and source commit can request silent mode with a stable operation ID. A hash-bound same-user scheduled task runs independently, preserves local Stop/Private/Full, reconciles its fresh installation journal with exact task and live worker PID, and reports uncertain or rolled-back outcomes separately. A disposable Windows 11 fake installer proves the detached launch and refusal paths; actual owner installation, reconnect, rollback, and Windows 10 acceptance remain open.",
+      "report": "docs/WINDOWS-DETACHED-SELF-UPDATE-2026-10-26.md",
+      "installedOnOwnerComputers": false
     }
   ]
 }

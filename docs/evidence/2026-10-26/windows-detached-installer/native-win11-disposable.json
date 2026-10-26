@@ -1,0 +1,47 @@
+{
+  "host": "DESKTOP-GK1O0VJ",
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "ownedRoot": "C:\\Users\\Komlan\\PC-Installer-Handoff-QA-20261026",
+  "fakeInstallerSha256": "8916b005b138b503d94cb53c5f4dce6052b4058ebc204123a92b6e3bb5c494b0",
+  "sourceParserErrors": 0,
+  "visibleFixture": {
+    "phase": "exited",
+    "exitCode": 0,
+    "installationVerified": false,
+    "silentArgumentObserved": false,
+    "temporaryTaskAbsent": true,
+    "stagedExecutableAbsent": true
+  },
+  "originalRedRestrictedProbe": {
+    "finding": "Unparenthesized PowerShell function call in a compound condition failed to evaluate the Restricted selection as intended.",
+    "fakeInstallerStarted": true,
+    "syntheticControlOnly": true
+  },
+  "correctedRestrictedProbe": {
+    "errorCode": "CONTROL_STATE_HOLD_ACTIVE",
+    "fakeInstallerStarted": false
+  },
+  "wrongPublishedHashProbe": {
+    "errorCode": "INSTALLER_SOURCE_CHANGED",
+    "fakeInstallerStarted": false
+  },
+  "finalSilentFixture": {
+    "argumentsObserved": "/S",
+    "phase": "unverified",
+    "reason": "INSTALLER_RESULT_UNVERIFIED",
+    "exitCode": 0,
+    "installationVerified": false,
+    "temporaryTaskAbsent": true,
+    "stagedExecutableAbsent": true,
+    "installedOwnerTaskState": "Running"
+  },
+  "cleanup": {
+    "temporaryTasksRemainingBeforeRemoval": 0,
+    "restrictedStageDirectoryAbsent": true,
+    "wrongHashStageDirectoryAbsent": true,
+    "ownedFixtureRootAbsent": true,
+    "installedOwnerTaskStateAfterRemoval": "Running"
+  },
+  "actualOwnerInstallerActivated": false,
+  "actualNewReleaseConnectionVerified": false
+}

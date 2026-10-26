@@ -6319,5 +6319,15 @@
     "continuousMeshVideoAutomaticallyModelVisible": false,
     "installedOwnerDeviceAcceptanceQualified": false,
     "deployed": false
+  },
+  "windowsDetachedSelfUpdate20261026": {
+    "scopeId": "SCOPE-067",
+    "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_INSTALL_OPEN",
+    "report": "docs/WINDOWS-DETACHED-SELF-UPDATE-2026-10-26.md",
+    "explicitPublishedShaRequired": true,
+    "sameUserDetachedInstallerFixtureVerified": true,
+    "restrictedSelectionRefusalVerified": true,
+    "missingJournalDoesNotClaimInstall": true,
+    "installedOwnerComputerAcceptanceQualified": false
   }
 }
