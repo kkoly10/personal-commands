@@ -1,4 +1,5 @@
 import {randomUUID} from 'node:crypto';
+import {assertNoUnmanagedMeshInstall} from './windows-installer-guard.mjs';
 
 const fail = code => Object.assign(Error(code), {code});
 
@@ -32,6 +33,7 @@ export class WebHubStore {
     throw fail('DEVICE_CATALOG_UNAVAILABLE');
   }
   async call(args) {
+    assertNoUnmanagedMeshInstall(args.tool,args.args);
     try { return await this.request('/admin/call', args); }
     catch (error) { throw Object.assign(error, {deviceId: args.deviceId, requestId: args.requestId, effectOutcome: 'unknown'}); }
   }
