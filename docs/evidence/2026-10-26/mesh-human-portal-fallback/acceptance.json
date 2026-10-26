@@ -1,0 +1,29 @@
+{
+  "scope": "REMOTE-03 human provider portal fallback",
+  "date": "2026-10-26",
+  "sourceBase": "63d18be0f0b3cfff554455046427fb5b2bb6dca5",
+  "publication": "not_deployed",
+  "nativeInstallation": "unchanged",
+  "pwaRelease": "bd4858b3620a9072e21a",
+  "cloudTest": {
+    "passed": 364,
+    "total": 376,
+    "skipped": 12,
+    "failed": 0,
+    "log": "/tmp/pc-mesh-screen-cloud-suite-final-20261026.log",
+    "logSha256": "80234953fa2b79956c12701bdcaad70de6ad2a8fc5f62c8ab94d820cbfb94673"
+  },
+  "sourceSha256": {
+    "cloud/connection/src/remote-control.mjs": "2623943b46fa486056a2288a0c49938b296b10faf82e27184b1b036054e24372",
+    "cloud/connection/public/app/app.mjs": "1e57e7ee69827c4fbd09d439460c4d1f55bd04954b2cdad515dbaaeeff12eb1f",
+    "cloud/connection/public/app/model.mjs": "bf9327520e95bba952264ab0c6601fd783e5803d92dafa6a251556a5a7fc6e8e",
+    "cloud/connection/tests/remote-control.test.mjs": "0fd0422e07195f60cb6e96be3f362af0e8778e36da8b36c5cb88babce494cc4a",
+    "cloud/connection/tests/web-app-client.test.mjs": "25889dec7b4274c0124cc00a18dc21bc9b2835991e64ea247305708ca5a54d28"
+  },
+  "liveReadOnlyProviderObservation": {
+    "windows11": "Mesh agent connected; live human Desktop viewer connected and then disconnected; no remote input",
+    "windows10": "Mesh agent disconnected; Desktop Connect disabled",
+    "aiWorkerDeadKvm": "not_implemented"
+  },
+  "cleanup": "Only an intermediate generated PWA release from this worktree was removed; historical releases and unrelated files were preserved."
+}

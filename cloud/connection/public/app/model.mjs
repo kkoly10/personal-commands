@@ -20,6 +20,13 @@ export function safeRemoteControlUrl(value) {
     return url.href;
   } catch { return null; }
 }
+export function safeMeshPortalUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && url.pathname === '/' &&
+      !url.search && !url.hash && url.href === url.origin + '/' ? url.href : null;
+  } catch { return null; }
+}
 export function friendly(name) { return ({'filesystem.read':'Read a file','filesystem.list':'Browse files','filesystem.write':'Write a file','filesystem.mkdir':'Create a folder','shell.exec':'Run a command','process.exec':'Run a program','documents.read':'Read a document','browser.open_url':'Open a website','routine.list':'Saved routines','system.info':'Computer information'})[name]??name.split('.').at(-1).replace(/_/g, ' ').replace(/^./, s => s.toUpperCase()); }
 export function escapeHtml(value = '') { return String(value).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); }
 export function pendingRecords(value, now = Date.now()) {

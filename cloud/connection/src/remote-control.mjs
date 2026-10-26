@@ -48,7 +48,12 @@ export function parseRemoteControlConfig(value) {
 export function remoteControlStatus(device, config, frameProviderConfigured = false) {
   if (!config) return {deviceId: device.id, pcDeviceStatus: device.status, state: 'not_configured', launchable: false, provider: 'meshcentral'};
   const nodeId = config.devices[device.id];
-  if (!nodeId) return {deviceId: device.id, pcDeviceStatus: device.status, state: 'not_enrolled', launchable: false, provider: 'meshcentral'};
+  // An owner may still use MeshCentral's own signed-in device list when this
+  // Personal Commands UUID has no verified one-to-one node mapping. This is a
+  // manual provider handoff, never an assertion that the selected PC is there.
+  const providerPortalUrl = config.origin + '/';
+  if (!nodeId) return {deviceId: device.id, pcDeviceStatus: device.status, state: 'not_enrolled', launchable: false,
+    provider: 'meshcentral', providerPortalUrl, note: 'Sign in to MeshCentral and select the computer there. Personal Commands has not verified a node mapping for this computer.'};
   const url = new URL(config.origin);
   url.searchParams.set('gotonode', handoffNodeId(nodeId));
   url.searchParams.set('viewmode', '11');
@@ -64,6 +69,7 @@ export function remoteControlStatus(device, config, frameProviderConfigured = fa
     embeddable: false,
     frameStatus: !config.embed ? 'disabled' : frameProviderConfigured ? 'provider_session_unverified' : 'provider_session_unavailable',
     provider: 'meshcentral',
+    providerPortalUrl,
     url: url.href,
     sessionVerified: false,
     meshStatus: 'unverified',
