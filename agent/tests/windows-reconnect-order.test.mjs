@@ -20,13 +20,13 @@ function run(code){const r=spawnSync(ps,['-NoProfile','-NonInteractive','-Comman
 
 test('Reconnect waits for asynchronous task stop before issuing its start', {skip:!win},async t=>{
  const state=await fixture(t);
- const r=run(`$script:remaining=0;$script:checks=0;$script:startedTooSoon=$false;function Disable-ScheduledTask{};function Enable-ScheduledTask{};function Stop-ScheduledTask{$script:remaining=3};function Get-ScheduledTask{$script:checks++;if($script:remaining -gt 0){$script:remaining--;return @{State='Running'}};return @{State='Ready'}};function Start-ScheduledTask{$script:startedTooSoon=$script:remaining -gt 0};Set-PcConnectionAction -Action Reconnect -StateDir ${quote(state)} -TaskName 'PC Owned Order';@{checks=$script:checks;startedTooSoon=$script:startedTooSoon}|ConvertTo-Json -Compress`);
+ const r=run(`$script:remaining=0;$script:checks=0;$script:startedTooSoon=$false;function Disable-ScheduledTask{};function Enable-ScheduledTask{};function Export-ScheduledTask{return '<Task><Settings><Enabled>true</Enabled></Settings></Task>'};function Stop-ScheduledTask{$script:remaining=3};function Get-ScheduledTask{$script:checks++;if($script:remaining -gt 0){$script:remaining--;return @{State='Running';Settings=@{Enabled=$true}}};return @{State='Ready';Settings=@{Enabled=$true}}};function Start-ScheduledTask{$script:startedTooSoon=$script:remaining -gt 0};Set-PcConnectionAction -Action Reconnect -StateDir ${quote(state)} -TaskName 'PC Owned Order';@{checks=$script:checks;startedTooSoon=$script:startedTooSoon}|ConvertTo-Json -Compress`);
  assert.equal(r.startedTooSoon,false,'IgnoreNew would discard this start while stopping');assert(r.checks>=4);
 });
 
 test('a stop failure preserves connection evidence and never issues a replacement start', {skip:!win},async t=>{
  const state=await fixture(t),status=path.join(state,'connection-status.json');await fs.writeFile(status,'owned existing evidence');
- const r=run(`$script:starts=0;function Disable-ScheduledTask{};function Stop-ScheduledTask{throw 'owned refused stop'};function Start-ScheduledTask{$script:starts++};try{Set-PcConnectionAction -Action Reconnect -StateDir ${quote(state)} -TaskName 'PC Owned Order'}catch{$failure=$_.Exception.Message};@{starts=$script:starts;failure=$failure}|ConvertTo-Json -Compress`);
+ const r=run(`$script:starts=0;function Get-ScheduledTask{return @{State='Ready';Settings=@{Enabled=$true}}};function Export-ScheduledTask{return '<Task><Settings><Enabled>true</Enabled></Settings></Task>'};function Disable-ScheduledTask{};function Stop-ScheduledTask{throw 'owned refused stop'};function Start-ScheduledTask{$script:starts++};try{Set-PcConnectionAction -Action Reconnect -StateDir ${quote(state)} -TaskName 'PC Owned Order'}catch{$failure=$_.Exception.Message};@{starts=$script:starts;failure=$failure}|ConvertTo-Json -Compress`);
  assert.equal(r.starts,0);assert.equal(r.failure,'owned refused stop');assert.equal(await fs.readFile(status,'utf8'),'owned existing evidence');
 });
 

@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"168acccf-016e-492c-8543-26b8b33c7049\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"path\":\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\restore-launch-20261025-2200\\\\effect.json\",\"offset\":0,\"encoding\":\"utf8\",\"lineCount\":1,\"truncated\":false,\"nextOffset\":null,\"sourceSize\":92,\"totalLines\":1,\"partialLine\":false,\"sourceSha256\":\"517556dcd2fadfcce42bb322453c85ed8a37bfb85c4f3c95335065bb55008ac2\",\"decodingLossy\":false,\"sourceEncoding\":\"utf8\",\"characterOffset\":0,\"nextCharacterOffset\":null,\"lineEndingNormalization\":\"CRLF_TO_LF\",\"requestId\":\"80c0d998-215d-47a2-ab73-4f379961333b\",\"requestState\":\"completed\",\"text\":\"{\\\"marker\\\":\\\"restore-owned-20261025-2200\\\",\\\"node\\\":\\\"v24.15.0\\\",\\\"time\\\":\\\"2026-10-26T01:56:58.695Z\\\"}\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

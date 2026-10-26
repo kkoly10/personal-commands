@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "sourceParent": "6281177837485214d760f9bf42f709e645c559b7",
+  "branch": "fix/windows-maintenance-lease-20261025",
+  "status": "RESTORED_OLDER_RELEASE_RECONNECT_SOURCE_QUALIFIED_NOT_INSTALLED",
+  "observedRestoredSource": "0622e00860d56743f3f0671e741483cec9a8a855",
+  "workingOwnerInstallationReplaced": false,
+  "stopAndPrivacyModified": false,
+  "permissionChanges": false,
+  "canonicalCandidatePromoted": false,
+  "historicalDisconnectCause": "UNRESOLVED",
+  "sourceFiles": {
+    "agent/native/windows/device-lifecycle.ps1": "e1466db36ca4c04900708eb780c764b67749ae0f229802988927ece07dcb9359",
+    "agent/tests/windows-reconnect-order.test.mjs": "be11ce8ce6e30672b53dd34248bc2a7ff0b9f165f6d31407e11efb426a4cd3fa",
+    "agent/tests/windows-reconnect-rollback.test.mjs": "9bd9815193949e7235891eff13cff189205c7b255f86524070bc7dce8ebe74ef"
+  },
+  "checks": {
+    "originalPowerShell": {
+      "total": 9,
+      "passed": 4,
+      "failed": 5,
+      "skipped": 0
+    },
+    "originalActualSchedulerIndependent": {
+      "total": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0
+    },
+    "windows11Final": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    "windows10Final": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "macFull": {
+      "total": 1144,
+      "passed": 974,
+      "failed": 0,
+      "skipped": 170
+    },
+    "macCheck": {
+      "passed": true,
+      "modules": 437,
+      "newSwiftCompilation": false
+    }
+  },
+  "proof": {
+    "actualCommand": true,
+    "actualGit": true,
+    "ownedPayloadReadback": true,
+    "candidateSharedHelperWindows10CompilationAndLaunch": true,
+    "actualTaskReadbackAndSingleEffect": true,
+    "graderCallsProductSnapshot": false
+  },
+  "cleanup": {
+    "ownedNativeTasksAbsentReadback": true,
+    "ownedTemporaryStateRemovedByTestTeardown": true,
+    "qaSourcesRetainedForReview": true,
+    "unrelatedCleanup": false
+  },
+  "limits": [
+    "Historical 21:41 disconnect not attributed to this reproduced reconnect failure",
+    "No new installer or installed runtime replacement",
+    "Protected maintenance ProcessHost upgrade remains pending",
+    "Original backup incomplete: no continuation status or active Robocopy; no blind replay",
+    "No Windows Setup or reboot in this continuation",
+    "No closure of original G2, FS-9, clean-machine, signing, Office or commercialization gates"
+  ],
+  "finalFreshHealth": {
+    "processId": 10688,
+    "processUptimeSeconds": 1379,
+    "heartbeat": "2026-10-26T02:10:51.234Z",
+    "failedWrites": 0,
+    "mode": "full",
+    "stopActive": false,
+    "sameWorkingProcessPreserved": true
+  }
+}

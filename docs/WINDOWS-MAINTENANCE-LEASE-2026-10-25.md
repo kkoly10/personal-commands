@@ -1,5 +1,9 @@
 # Maintenance lease replacement repair — 2026-10-25
 
+## Current restoration checkpoint
+
+See [restored older release and reconnect rollback qualification](WINDOWS-RECONNECT-ROLLBACK-2026-10-25.md). Source 0622e008 is currently running and actual command/file/Git/desktop access succeeds. The later 6b29614 disconnect remains historically unresolved; the following installed section is retained evidence. The new reconnect correction is not yet installed or canonically promoted.
+
 ## Installed outcome and later disconnect — 22:03 UTC
 
 The reconciled application **6b29614f481574f1095214d87040e1bfca54da8f** was installed on DESKTOP-MROET3A at 21:26:39 UTC. First-party source and staged-copy integrity checks match all 1,620 release files and tree `3b0539b59487c393c824811a7955d14318e015d34166153c138ce833e9f7b838`; all 559 tracked source files were independently compared before packaging. Actual health reported the new source/PID 17888, Full mode and Stop inactive. The before/after permission comparison is identical, including the owner-approved D: folder. Node/file readback, PowerShell and Git outcomes succeeded after the account switch. Existing rollback release 6ca8430 remains retained.

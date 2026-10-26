@@ -5914,7 +5914,7 @@
     "mainMergeCommit": "ed95e527a6e417342fdadd58f4a51ea5ef57e955",
     "publication": "MERGED_INSTALLED_APPLICATION_CODE_MATCHES_MAIN",
     "leaseFollowup": {
-      "status": "INSTALLED_SFC_EXIT_VERIFIED_SUBSEQUENT_DEVICE_DISCONNECT_UNRESOLVED",
+      "status": "RESTORED_OLDER_RELEASE_RECONNECT_SOURCE_QUALIFIED_NOT_INSTALLED",
       "report": "docs/WINDOWS-MAINTENANCE-LEASE-2026-10-25.md",
       "incident": "win11-20261025-1830-system-verify",
       "nativeOriginalRedReproduced": true,
@@ -5931,11 +5931,15 @@
       "newSfcCompletionScope": "OS_COMMAND_EXIT",
       "newSfcWholeRequestedOutcomeVerified": false,
       "lastWindows10CheckIn": "2026-10-25T21:41:22.609856Z",
-      "currentDisconnectCause": "UNRESOLVED; switching accounts alone is not proof",
+      "currentDisconnectCause": "HISTORICAL_CAUSE_UNRESOLVED; currently online in recovered older release",
       "canonicalInstallerPromoted": false,
       "protectedProcessHostUpgradePending": true,
-      "backupCopyOutcome": "UNKNOWN_AFTER_DISCONNECT_DO_NOT_BLINDLY_RETRY",
-      "backupHashVerificationComplete": false
+      "backupCopyOutcome": "NO_ACTIVE_ROBOCOPY_NO_CONTINUATION_STATUS_SOURCE_SCRIPT_ABSENT_DO_NOT_CLAIM_COMPLETION",
+      "backupHashVerificationComplete": false,
+      "currentRunningSourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "currentRestorationEvidence": "docs/evidence/2026-10-25/reconnect-rollback/acceptance.json",
+      "reconnectFollowupReport": "docs/WINDOWS-RECONNECT-ROLLBACK-2026-10-25.md",
+      "reconnectCorrectionInstalled": false
     }
   },
   "windowsExecutionRepair20261025": {

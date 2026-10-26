@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"168acccf-016e-492c-8543-26b8b33c7049\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"mode\":\"666\",\"path\":\"D:\\\\Win11-Upgrade-Backup-20261025-1309\",\"size\":0,\"type\":\"directory\",\"createdAt\":\"2026-10-25T13:11:32.268Z\",\"accessedAt\":\"2026-10-25T13:20:32.010Z\",\"modifiedAt\":\"2026-10-25T13:20:32.010Z\",\"requestId\":\"1ac322ae-fc9c-4c07-8e41-24c2638f35e3\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

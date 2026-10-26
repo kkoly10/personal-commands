@@ -1,0 +1,105 @@
+✔ all first-party Windows replacement and uninstall paths share verified task retirement (9.7308ms)
+✖ Reconnect waits for asynchronous task stop before issuing its start (888.1288ms)
+✖ a stop failure preserves connection evidence and never issues a replacement start (729.1794ms)
+✔ a stop deadline reports failure without issuing a replacement or clearing status (1518.9614ms)
+✔ failed Reconnect restores an enabled schedule after stop refusal without a replacement start (900.0107ms)
+✔ failed Reconnect preserves an originally disabled schedule and explicit controls (815.9936ms)
+✔ failed scheduler disable leaves status and enabled state untouched (576.0632ms)
+✔ uncertain start preserves prior status evidence and never retries the start (609.804ms)
+✔ uncertain start keeps newly written status instead of restoring stale evidence over it (562.9049ms)
+✔ Reconnect rollback refuses to modify a concurrently replaced task definition (495.2793ms)
+✔ Reconnect reports original and restoration failure without claiming recovery (499.435ms)
+✔ failed explicit Disconnect keeps its pause and never restores automatic recovery (479.448ms)
+✔ successful explicit Reconnect enables once and preserves Stop/privacy while retaining old evidence (544.5127ms)
+✖ actual disposable Task Scheduler preserves prior enabled=true after an injected stop refusal (6175.1797ms)
+✔ actual disposable Task Scheduler preserves prior enabled=false after an injected stop refusal (5083.4316ms)
+✖ actual scheduled start with lost ACK runs exactly once and keeps the requested enabled state (5919.626ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 12
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22801.6423
+
+✖ failing tests:
+
+test at tests\windows-reconnect-order.test.mjs:21:1
+✖ Reconnect waits for asynchronous task stop before issuing its start (888.1288ms)
+  AssertionError [ERR_ASSERTION]: Personal Commands setup or connection control is busy. Try again when it finishes.
+  At C:\Users\Komlan\PersonalCommands\qa\reconnect-rollback-20261025-2125\agent\native\windows\device-lifecycle.ps1:103 
+  char:19
+  + ... not $owned){throw 'Personal Commands setup or connection control is b ...
+  +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      + CategoryInfo          : OperationStopped: (Personal Comman...en it finishes.:String) [], RuntimeException
+      + FullyQualifiedErrorId : Personal Commands setup or connection control is busy. Try again when it finishes.
+   
+  
+  
+  1 !== 0
+  
+      at run (file:///C:/Users/Komlan/PersonalCommands/qa/reconnect-rollback-20261025-2125/agent/tests/windows-reconnect-order.test.mjs:19:200)
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/reconnect-rollback-20261025-2125/agent/tests/windows-reconnect-order.test.mjs:23:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\windows-reconnect-order.test.mjs:27:1
+✖ a stop failure preserves connection evidence and never issues a replacement start (729.1794ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Personal Commands setup or connection control is busy. Try again when it finishes.'
+  - 'owned refused stop'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/reconnect-rollback-20261025-2125/agent/tests/windows-reconnect-order.test.mjs:30:34)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Personal Commands setup or connection control is busy. Try again when it finishes.',
+    expected: 'owned refused stop',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\windows-reconnect-rollback.test.mjs:121:35
+✖ actual disposable Task Scheduler preserves prior enabled=true after an injected stop refusal (6175.1797ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/reconnect-rollback-20261025-2125/agent/tests/windows-reconnect-rollback.test.mjs:123:47)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\windows-reconnect-rollback.test.mjs:125:1
+✖ actual scheduled start with lost ACK runs exactly once and keeps the requested enabled state (5919.626ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/reconnect-rollback-20261025-2125/agent/tests/windows-reconnect-rollback.test.mjs:127:72)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

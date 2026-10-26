@@ -82,6 +82,20 @@ function Stop-PcDeviceTaskAndWait([string]$TaskName,[ValidateRange(1,30000)][int
   Start-Sleep -Milliseconds 50
  }while($true)
 }
+function Get-PcDeviceTaskSnapshot([string]$TaskName) {
+ $task=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+ if($task.Settings.Enabled -isnot [bool]){throw 'The task enabled state could not be read. No connection action was performed.'}
+ $document=[xml](Export-ScheduledTask -TaskName $TaskName -ErrorAction Stop)
+ # Compare the actual definition while ignoring only the flag changed by this
+ # transaction. Preserve a concurrently replaced task instead of enabling it.
+ $settings=$document.DocumentElement.SelectSingleNode("*[local-name()='Settings']")
+ if(-not $settings){$settings=$document.CreateElement('Settings',$document.DocumentElement.NamespaceURI);[void]$document.DocumentElement.AppendChild($settings)}
+ # Task Scheduler omits the default true value and can place an explicit flag
+ # elsewhere when disabled. Remove only that flag from the comparison rather
+ # than treating its serializer's child ordering as a replacement task.
+ foreach($enabled in @($settings.SelectNodes("*[local-name()='Enabled']"))){[void]$settings.RemoveChild($enabled)}
+ return @{enabled=$task.Settings.Enabled;definition=$document.OuterXml}
+}
 function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$Action,[string]$StateDir=(Get-PcDeviceStateDir),[string]$TaskName='Personal Commands Device') {
  $controlMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
  $owned=$false
@@ -91,13 +105,44 @@ function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$
   New-Item -ItemType Directory -Path $StateDir -Force | Out-Null
   $marker=Join-Path $StateDir 'CONNECTION_PAUSED'
   if($Action -eq 'Disconnect'){[IO.File]::WriteAllText($marker,'Selected locally by owner')}
-  Disable-ScheduledTask -TaskName $TaskName | Out-Null
-  Stop-PcDeviceTaskAndWait -TaskName $TaskName
-  if($Action -eq 'Reconnect'){
-   Remove-Item -LiteralPath $marker -Force -ErrorAction SilentlyContinue
-   Remove-Item -LiteralPath (Join-Path $StateDir 'connection-status.json') -Force -ErrorAction SilentlyContinue
-   Enable-ScheduledTask -TaskName $TaskName | Out-Null
-   Start-ScheduledTask -TaskName $TaskName
+  $before=if($Action -eq 'Reconnect'){Get-PcDeviceTaskSnapshot $TaskName}else{$null}
+  $disableAttempted=$false;$startAttempted=$false
+  try {
+   $disableAttempted=$true
+   Disable-ScheduledTask -TaskName $TaskName -ErrorAction Stop | Out-Null
+   Stop-PcDeviceTaskAndWait -TaskName $TaskName
+   if($Action -eq 'Reconnect'){
+    # Preserve the old telemetry before resetting terminal connection status.
+    # A failed/lost start acknowledgement must not erase the failure evidence
+    # or overwrite a new worker's status. No encrypted connection is touched.
+    $status=Join-Path $StateDir 'connection-status.json'
+    if(Test-Path -LiteralPath $status){
+     $item=Get-Item -LiteralPath $status -Force -ErrorAction Stop
+     if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Connection status is not a regular file; it was preserved.'}
+     Move-Item -LiteralPath $status -Destination (Join-Path $StateDir ('connection-status.before-reconnect-'+[Guid]::NewGuid().ToString('N')+'.json')) -ErrorAction Stop
+    }
+    if(Test-Path -LiteralPath $marker){Remove-Item -LiteralPath $marker -Force -ErrorAction Stop}
+    Enable-ScheduledTask -TaskName $TaskName -ErrorAction Stop | Out-Null
+    $startAttempted=$true
+    Start-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+   }
+  } catch {
+   $originalError=$_;$restorationFailure=$null
+   # Disconnect remains deliberate. A start attempt may already have run, so
+   # never repeat it or roll a new worker's state back after an uncertain ACK.
+   if($Action -eq 'Reconnect' -and $disableAttempted -and -not $startAttempted){
+    try {
+     $current=Get-PcDeviceTaskSnapshot $TaskName
+     if($current.definition -cne $before.definition){throw 'The task definition changed during reconnect; its new definition was preserved.'}
+     if($current.enabled -ne $before.enabled){
+      if($before.enabled){Enable-ScheduledTask -TaskName $TaskName -ErrorAction Stop|Out-Null}else{Disable-ScheduledTask -TaskName $TaskName -ErrorAction Stop|Out-Null}
+      $restored=Get-PcDeviceTaskSnapshot $TaskName
+      if($restored.definition -cne $before.definition -or $restored.enabled -ne $before.enabled){throw 'The previous task enabled state could not be verified.'}
+     }
+    }catch{$restorationFailure=$_.Exception.Message}
+   }
+   if($restorationFailure){throw ($originalError.Exception.Message+' Recovery also failed: '+$restorationFailure)}
+   throw $originalError
   }
  }finally{if($owned){$controlMutex.ReleaseMutex()};$controlMutex.Dispose()}
 }

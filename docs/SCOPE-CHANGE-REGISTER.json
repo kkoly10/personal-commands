@@ -966,23 +966,30 @@
       "installedSourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
       "remaining": "Actual mutating OS repair, protected-upgrade lifecycle and original product gates remain open.",
       "leaseFollowup": {
-        "status": "INSTALLED_SFC_EXIT_VERIFIED_SUBSEQUENT_DEVICE_DISCONNECT_UNRESOLVED",
+        "status": "RESTORED_OLDER_RELEASE_RECONNECT_SOURCE_QUALIFIED_NOT_INSTALLED",
         "report": "docs/WINDOWS-MAINTENANCE-LEASE-2026-10-25.md",
         "originalSfcCancelled": true,
         "backupScopePending": false,
         "backupComplete": false,
         "additionalReproducibleDefects": [
           "Windows create-then-assign job race",
-          "Cross-device global expiry cleanup blocking"
+          "Cross-device global expiry cleanup blocking",
+          "Failed Reconnect leaves prior enabled schedule disabled",
+          "Reconnect deletes prior telemetry before an uncertain start acknowledgement"
         ],
         "review": "docs/evidence/2026-10-25/maintenance-lease/additional-adversarial-review.json",
         "installedSourceCommit": "6b29614f481574f1095214d87040e1bfca54da8f",
         "newSfcExitCode": 0,
         "newSfcWholeOutcomeVerified": false,
         "protectedProcessHostUpgradePending": true,
-        "backupCopyOutcome": "UNKNOWN_AFTER_DISCONNECT",
+        "backupCopyOutcome": "NO_ACTIVE_ROBOCOPY_NO_CONTINUATION_STATUS_SOURCE_SCRIPT_ABSENT_DO_NOT_CLAIM_COMPLETION",
         "canonicalPromotion": false,
-        "evidence": "docs/evidence/2026-10-25/maintenance-lease/installed-delivery-checkpoint.json"
+        "evidence": "docs/evidence/2026-10-25/maintenance-lease/installed-delivery-checkpoint.json",
+        "currentRunningSourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+        "currentRestorationEvidence": "docs/evidence/2026-10-25/reconnect-rollback/acceptance.json",
+        "reconnectFollowupReport": "docs/WINDOWS-RECONNECT-ROLLBACK-2026-10-25.md",
+        "currentDisconnectCause": "HISTORICAL_CAUSE_UNRESOLVED; currently online in recovered older release",
+        "reconnectCorrectionInstalled": false
       }
     }
   ]
