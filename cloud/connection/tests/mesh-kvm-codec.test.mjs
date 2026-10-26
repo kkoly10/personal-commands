@@ -44,6 +44,15 @@ test('a size change invalidates old tiles and a partial new screen is never repo
  await assert.rejects(f.snapshot(),{code:'MESH_KVM_FRAME_INCOMPLETE'});
 });
 
+test('negative tile coordinates cannot claim complete coverage of an unseen screen',async()=>{
+ const red=await jpeg(2,2,'#ff0000');
+ for(const [x,y] of [[-1,0],[0,-1]]){
+  const f=new MeshKvmFrame();await f.accept({type:'size',width:2,height:2});
+  await assert.rejects(f.accept({type:'tile',x,y,jpeg:red}),{code:'MESH_KVM_TILE_INVALID'});
+  await assert.rejects(f.snapshot(),{code:'MESH_KVM_FRAME_FAILED'});
+ }
+});
+
 test('bounded parser rejects corrupt framing, nonzero padding, invalid JPEG and giant dimensions',async()=>{
  const red=await jpeg(2,2,'#ff0000');
  assert.throws(()=>new MeshKvmPacketDecoder().push(Buffer.from([0,7,0,3])),{code:'MESH_KVM_PACKET_INVALID'});

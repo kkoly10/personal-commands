@@ -33,3 +33,7 @@ Fresh isolated checks on Node 24.19.0: codec tests **6 passed / 0 failed**, comp
 4. Native Windows and ChatGPT tests must show real frame decoding, policy transitions, connected/unconnected worker cases, input readback, loss/reconnect and human interaction. This commit has only disposable synthetic codec tests. It makes no worker-dead AI control or live-video-to-model claim.
 
 **Source of truth:** `docs/ROADMAP-STATUS.json` keeps worker-dead AI KVM open. This slice does not change installed Windows agents, MeshCentral/DigitalOcean, credentials, permissions or production browser sessions.
+
+## Independent source follow-up
+
+An independent review of the first codec commit reproduced false completion from a directly submitted tile with `x=-1`: a 2×2 tile over a 2×2 screen returned `complete:true` and a JPEG snapshot despite leaving one column unseen. The packet decoder emits unsigned coordinates, but the public frame assembler accepted an event object without requiring nonnegative coordinates. The assembler now rejects negative `x` or `y` before touching the coverage map. A regression rejects both directions and confirms a failed frame cannot emit a snapshot. Focused tests pass 7/7; the complete cloud suite passes 375 with 12 declared skips; roadmap integrity passes. This is still source-only qualification; it does not imply live Mesh transport or AI control.

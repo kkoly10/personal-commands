@@ -99,7 +99,7 @@ export class MeshKvmFrame {
     return {width:this.width,height:this.height,sequence:this.sequence,complete:false};
    }
    if(event?.type==='ignored')return {ignored:true};
-   if(event?.type!=='tile'||!this.coverage||!Number.isInteger(event.x)||!Number.isInteger(event.y)||!Buffer.isBuffer(event.jpeg)||event.jpeg.length<4||event.jpeg.length>MAX_PACKET_BYTES)throw fail('MESH_KVM_TILE_INVALID');
+   if(event?.type!=='tile'||!this.coverage||!Number.isInteger(event.x)||!Number.isInteger(event.y)||event.x<0||event.y<0||!Buffer.isBuffer(event.jpeg)||event.jpeg.length<4||event.jpeg.length>MAX_PACKET_BYTES)throw fail('MESH_KVM_TILE_INVALID');
    const info=await sharp(event.jpeg,{failOn:'error',limitInputPixels:MAX_PIXELS}).metadata();
    if(info.format!=='jpeg'||!Number.isInteger(info.width)||!Number.isInteger(info.height)||!info.width||!info.height||
     event.x+info.width>this.width||event.y+info.height>this.height)throw fail('MESH_KVM_TILE_INVALID');
