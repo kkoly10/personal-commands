@@ -1191,7 +1191,7 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "PROTOTYPE_NATIVE_TESTING_NOT_DEPLOYED",
+      "status": "PROTOTYPE_NATIVE_ACCEPTANCE_COMPLETE_NOT_DEPLOYED",
       "acceptance": "Signed account/device-bound offers, busy-resource deferral, atomic admission, real worker replacement with same fixture connection, failure/receipt recovery, native Mac and Windows tests before installed integration.",
       "report": "docs/ACCOUNT-UPDATES-PROTOTYPE-2026-10-26.md"
     }

@@ -6289,7 +6289,7 @@
     "adminSetupRequirement": "ONE_TIME_LEGITIMATE_ELEVATION"
   },
   "accountUpdatePrototype20261026": {
-    "status": "PROTOTYPE_MAC_TESTED_WINDOWS_PENDING",
+    "status": "PROTOTYPE_NATIVE_ACCEPTANCE_COMPLETE_LIVE_INTEGRATION_NOT_ENABLED",
     "customerCount": 0,
     "scope": "OWNER_ACCOUNT_FIRST",
     "sourceBase": "1047e70e2f6db66cfa79eed2d32ef5af5bfab7c6",
@@ -6297,11 +6297,31 @@
     "installed": false,
     "cloudDeployed": false,
     "macPrototype": {
-      "pass": 36,
+      "pass": 39,
       "fail": 0,
       "skip": 0
     },
     "report": "docs/ACCOUNT-UPDATES-PROTOTYPE-2026-10-26.md",
-    "evidence": "docs/evidence/2026-10-26/account-updates"
+    "evidence": "docs/evidence/2026-10-26/account-updates/verification.json",
+    "sourceCommit": "3df52e04005a872b9770d84b6f6491eb188c668a",
+    "windows11Prototype": {
+      "pass": 39,
+      "fail": 0,
+      "skip": 0
+    },
+    "windows10Prototype": {
+      "pass": 39,
+      "fail": 0,
+      "skip": 0
+    },
+    "macFull": {
+      "pass": 1044,
+      "fail": 0,
+      "skip": 159
+    },
+    "nativeContinuityDemos": 3,
+    "unexpectedFixtureConnectionClosures": 0,
+    "actualCloudContinuityQualified": false,
+    "actualResourceGateIntegrated": false
   }
 }

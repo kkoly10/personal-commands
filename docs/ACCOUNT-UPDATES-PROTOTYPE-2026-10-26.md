@@ -99,3 +99,39 @@ Evidence is in `docs/evidence/2026-10-26/account-updates/`. Source revision, nat
 ### Final adversarial boundary review
 
 Two additional red regressions reproduced ordinary operation-ID collisions with inherited JavaScript property names and an overly optimistic status field. Receipt lookup now uses own properties, and status explicitly says live cloud continuity is not verified; only the independent persistent-socket experiment establishes its bounded continuity result. The opt-in demo also refuses an existing output path before creating a new run and removes its claim after successfully saving evidence. Three added boundary cases passed locally; the complete updated selection is being repeated on the native targets.
+
+## Final native prototype acceptance
+
+Tested implementation checkpoint: `3df52e04005a872b9770d84b6f6491eb188c668a`. The concluding evidence/documentation commit does not change its implementation.
+
+| Actual test machine | Prototype cases | Failed | Skipped | Standalone continuity demonstration |
+| --- | ---: | ---: | ---: | --- |
+| Mac, komlans-MacBook-Air.local, Node 26.7.0 | 39 | 0 | 0 | Passed |
+| Windows 11, DESKTOP-GK1O0VJ, Node 24.15.0 | 39 | 0 | 0 | Passed |
+| Windows 10, DESKTOP-MROET3A, Node 24.15.0 | 39 | 0 | 0 | Passed |
+
+The final complete Mac agent suite passed **1,044 tests, zero failures, 159 explicit skips** (1,203 total). The separate source/native-build consistency check passed for **459 JavaScript modules**, with pinned dependencies unchanged. The focused selections overlap the full suite and are not a customer-task success rate. No full Windows agent-suite rerun is claimed in this prototype slice.
+
+Each standalone native demonstration retained one actual TCP client connection and supervisor PID while replacing its fixture worker PID. It recorded 13 health observations, zero unexpected connection closures, exactly two unique file effects, an old operation completed on v1, a request queued during activation completed on v2, and replay returned the prior receipt without another write. The package was staged while old work was active; a simulated human-browser resource lease deferred activation even after that work finished. Every final demonstration confirmed its temporary fixture directory absent and zero remaining fixture children.
+
+The central-publication test distributed **one signed offer to three isolated same-account supervisors**, with one busy target and one target catching up after delayed polling. This is deliberately distinguished from the three physical-machine native runs. No release was pushed into the actual installed agent fleet, and the live Vercel/cloud transport was not replaced with this test TCP server.
+
+Eleven prototype/helper file hashes independently matched across the Mac, Windows 11 checkout and Windows 10 test-source copy. Windows 10 had no usable noninteractive private-repository login; that failed fetch was retained as an observation. Only the owner-authorized source files were copied through the already-connected Personal Commands transport to a new Documents test directory. No GitHub token, login, OS permission or credential was installed or exported.
+
+Final health reads still reported the original installed agent processes for this task: Mac PID 53668 on 3f49c1e; Windows 11 PID 1948 on f30ca0a; Windows 10 PID 1812 on d8e6b71. All were connected, Full mode, Stop inactive. Those are installed product versions, not the prototype revision. No installed process was restarted by this work.
+
+### Preserved failures and corrections
+
+- The first prototype run exposed rollback after failed old-worker retirement and a cleanup-harness assertion. Its bounded runner deadline is retained as a failed attempt, not a natural completion. The corrected tests and final demonstrations all completed naturally.
+- The final boundary review reproduced operation-ID collisions and a readiness field that implied more evidence than it provided. Both were corrected with regressions. Connection continuity is now established only by the actual test client, not asserted by status metadata.
+- The demo refuses an already-existing evidence output before executing a new run. Completed output claims are released without deleting the evidence.
+- A combined Mac demo/source-check command exceeded its outer 30-second deadline after the demonstration had saved a passing result. The actual evidence was reconciled; only the read-only source check was rerun under a separate bounded process and passed. No demonstration effect was repeated to recover that response.
+- The new worktree initially lacked native build outputs; those were compiled only in the isolated checkout before the full source checks. No installed native helper was replaced.
+
+### Release review and next integration gate
+
+**Prototype accepted; live rollout not enabled.** The next work is not more hypothetical customer infrastructure: bind this mechanism to the owner's real DeviceWorker connection and all actual resource admissions, run a read-only/shadow readiness comparison, then bootstrap the stable supervisor on one explicitly idle owned device and prove the real cloud path stays available across a routine worker update. After that, publish one approved owner-account release and verify every eligible owned agent reaches it without interrupting work. Cross-account distribution remains later.
+
+The hosted Linux browser worker did not expose shell execution through its configured native capabilities and was not updated or given new access. Linux-native updater testing, real browser/process resource handoff, production signing/rotation, supervisor self-update continuity and cloud release-channel integration remain open. OS/network failures are not covered by the same-socket prototype result.
+
+Final machine-readable review: `docs/evidence/2026-10-26/account-updates/verification.json`. Raw native Windows test logs remain at `C:\Users\Komlan\Documents\PC-Account-Update-Evidence-20261026`; the central review includes their exact hashes/counts, copied demo records, source-hash comparisons and fresh tool request identifiers. Mac logs, failed attempts and signed-fixture manifests are retained in the repository evidence folder.
