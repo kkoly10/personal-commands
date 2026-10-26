@@ -1,4 +1,4 @@
-import {createHash,createHmac,randomUUID} from 'node:crypto';
+import {createHash,createHmac,randomUUID,timingSafeEqual} from 'node:crypto';
 import WebSocket from 'ws';
 import {deriveMeshRecoveryKey} from './mesh-recovery-key.mjs';
 
@@ -10,6 +10,7 @@ const toolPattern=/^[a-z][a-z0-9_.]{1,79}$/;
 const errorCode=/^[A-Z][A-Z0-9_]{1,79}$/;
 const PORT=48790,REQUEST_LIMIT=64*1024,RESPONSE_LIMIT=2*1024*1024;
 const IMAGE_ASSEMBLY_LIMIT=2*1024*1024,IMAGE_PAGE_BYTES=65536;
+const meshNode=/^node\/\/[A-Za-z0-9@$]{64}$/;
 
 // Byte-for-byte match for agent/src/utils.mjs jsonStable. The native worker
 // verifies a proof over these exact fields before it invokes AgentRuntime.
@@ -21,6 +22,10 @@ export function meshJsonStable(value){
 export function meshRpcProof(credential,request){
  const {version,requestId,deviceId,principal,tool,args}=request;
  return createHmac('sha256',credential).update(meshJsonStable({version,requestId,deviceId,principal,tool,args})).digest('base64url');
+}
+export function meshLocateProof(credential,request,response=false){
+ const {version,kind,deviceId,nonce}=request;
+ return createHmac('sha256',credential).update((response?'pc-mesh-locate-response-v1:':'pc-mesh-locate-v1:')+meshJsonStable({version,kind,deviceId,nonce})).digest('base64url');
 }
 function meshHeaders(username,password){
  return {'x-meshauth':Buffer.from(username).toString('base64')+','+Buffer.from(password).toString('base64')};
@@ -67,7 +72,7 @@ export class MeshRpcTransport {
   this.origin=url.origin;this.username=username;this.password=password;this.webSocketFactory=webSocketFactory;this.timeoutMs=timeoutMs;this.listTimeoutMs=listTimeoutMs;this.activeTargets=new Set();
  }
  options(timeoutMs){return {headers:meshHeaders(this.username,this.password),rejectUnauthorized:true,maxPayload:RESPONSE_LIMIT+4096,handshakeTimeout:timeoutMs};}
- async verifyNode(groupId,nodeId){
+ async listNodes(groupId,{strict=true}={}){
   const responseid=randomUUID(),ws=this.webSocketFactory(this.origin.replace(/^https:/,'wss:')+'/control.ashx',this.options(this.listTimeoutMs));
   try{return await new Promise((resolve,reject)=>{
    let settled=false;const timer=setTimeout(()=>done(fail('MESH_NODE_CHECK_TIMEOUT')),this.listTimeoutMs);
@@ -76,12 +81,63 @@ export class MeshRpcTransport {
    ws.on('message',chunk=>{let value;try{value=JSON.parse(chunk.toString());}catch{return;}
     if(value.action!=='nodes'||value.responseid!==responseid)return;
     const nodes=value.nodes?.[groupId];if(value.result&&value.result!=='ok'||!Array.isArray(nodes))return done(fail('MESH_NODE_SCOPE_UNVERIFIED'));
-    const matches=nodes.filter(node=>node?._id===nodeId);if(matches.length!==1)return done(fail('MESH_NODE_SCOPE_UNVERIFIED'));
-    if((matches[0].conn&1)!==1)return done(fail('MESH_NODE_OFFLINE'));
-    done(null,true);
+    if(strict&&(nodes.length>256||nodes.some(node=>!meshNode.test(node?._id??''))||new Set(nodes.map(node=>node._id)).size!==nodes.length))return done(fail('MESH_NODE_SCOPE_UNVERIFIED'));
+    done(null,nodes.filter(node=>meshNode.test(node?._id??'')).map(node=>({nodeId:node._id,online:(node.conn&1)===1})));
    });
    ws.once('error',()=>done(fail('MESH_NODE_CHECK_UNAVAILABLE')));
    ws.once('close',()=>done(fail('MESH_NODE_CHECK_UNAVAILABLE')));
+  });}finally{ws.terminate?.();}
+ }
+ async verifyNode(groupId,nodeId){
+  const matches=(await this.listNodes(groupId,{strict:false})).filter(node=>node.nodeId===nodeId);
+  if(matches.length!==1)throw fail('MESH_NODE_SCOPE_UNVERIFIED');
+  if(!matches[0].online)throw fail('MESH_NODE_OFFLINE');
+  return true;
+ }
+ async locate({groupId,deviceId,credential}){
+  if(!uuid.test(deviceId??'')||typeof credential!=='string'||!/^[A-Za-z0-9_-]{43,128}$/.test(credential))throw fail('MESH_RPC_CONFIG_INVALID');
+  const nodes=(await this.listNodes(groupId)).filter(node=>node.online);
+  const matches=[];let inconclusive=false;
+  // A locator has no tool name or arguments and never enters AgentRuntime.
+  // Probe every ONLINE node before dispatch, so a cloned pairing cannot make
+  // the cloud silently choose one of two apparently identical computers.
+  for(let offset=0;offset<nodes.length;offset+=16){
+   const batch=await Promise.all(nodes.slice(offset,offset+16).map(async node=>{
+    try{return await this.probeNode(node.nodeId,deviceId,credential);}catch{return null;}
+   }));
+   for(let index=0;index<batch.length;index++)if(batch[index])matches.push(nodes[offset+index].nodeId);
+   if(batch.includes(null))inconclusive=true;
+   if(matches.length>1)throw fail('MESH_DEVICE_AMBIGUOUS');
+  }
+  if(matches.length!==1)throw fail(inconclusive?'MESH_DISCOVERY_UNAVAILABLE':'MESH_DEVICE_NOT_ENROLLED');
+  return matches[0];
+ }
+ async probeNode(nodeId,deviceId,credential){
+  const nonce=randomUUID(),request={version:1,kind:'locate',deviceId,nonce};request.proof=meshLocateProof(credential,request);
+  const url=new URL(this.origin.replace(/^https:/,'wss:')+'/meshrelay.ashx');
+  url.searchParams.set('nodeid',nodeId);url.searchParams.set('tcpport',String(PORT));url.searchParams.set('tcpaddr','127.0.0.1');url.searchParams.set('p','14');
+  const probeMs=Math.min(this.listTimeoutMs,6000),ws=this.webSocketFactory(url.toString(),this.options(probeMs));
+  try{return await new Promise((resolve,reject)=>{
+   let settled=false,ready=false,bytes=0,chunks=[];
+   const done=(error,value)=>{if(settled)return;settled=true;clearTimeout(timer);error?reject(error):resolve(value);};
+   const timer=setTimeout(()=>done(fail('MESH_LOCATE_TIMEOUT')),probeMs);
+   ws.on('message',(chunk,isBinary)=>{
+    if(settled)return;
+    if(!ready){if(isBinary||!['c','cr'].includes(chunk.toString()))return done(fail('MESH_LOCATE_UNVERIFIED'));
+     ready=true;try{ws.send(Buffer.from(JSON.stringify(request)+'\n'),{binary:true},error=>{if(error)done(fail('MESH_LOCATE_UNAVAILABLE'));});}catch{done(fail('MESH_LOCATE_UNAVAILABLE'));}return;}
+    if(!isBinary)return done(fail('MESH_LOCATE_UNVERIFIED'));
+    bytes+=chunk.length;if(bytes>4096)return done(fail('MESH_LOCATE_UNVERIFIED'));
+    chunks.push(Buffer.from(chunk));const joined=Buffer.concat(chunks),newline=joined.indexOf(10);if(newline<0)return;
+    if(joined.subarray(newline+1).length)return done(fail('MESH_LOCATE_UNVERIFIED'));
+    let value;try{value=JSON.parse(joined.subarray(0,newline).toString('utf8'));}catch{return done(fail('MESH_LOCATE_UNVERIFIED'));}
+    if(value?.version!==1||value.kind!=='locate'||value.nonce!==nonce||typeof value.matched!=='boolean')return done(fail('MESH_LOCATE_UNVERIFIED'));
+    if(value.matched===false)return done(null,false);
+    const expected=Buffer.from(meshLocateProof(credential,request,true),'base64url'),actual=typeof value.proof==='string'?Buffer.from(value.proof,'base64url'):Buffer.alloc(0);
+    if(value.deviceId!==deviceId||Object.keys(value).sort().join(',')!=='deviceId,kind,matched,nonce,proof,version'||actual.length!==expected.length||!timingSafeEqual(actual,expected))return done(fail('MESH_LOCATE_UNVERIFIED'));
+    done(null,true);
+   });
+   ws.once('error',()=>done(fail('MESH_LOCATE_UNAVAILABLE')));
+   ws.once('close',()=>done(fail('MESH_LOCATE_UNAVAILABLE')));
   });}finally{ws.terminate?.();}
  }
  async call({groupId,nodeId,request}){
@@ -126,12 +182,16 @@ export function createMeshRpcService({config,transport,master}){
   if(!config||!uuid.test(id??'')||!requestIdPattern.test(requestId??'')||!principalPattern.test(principal??'')||!toolPattern.test(tool??'')||
    !args||typeof args!=='object'||Array.isArray(args))throw fail('MESH_RPC_INPUT_INVALID');
   validateArgs(args);
-  const entry=config.devices[id];if(!entry)throw fail('MESH_DEVICE_NOT_ENROLLED');
+  if(config.disabledDevices?.includes(id))throw fail('MESH_DEVICE_DISABLED');
   const credential=deriveMeshRecoveryKey(master,id);
+  // Already installed agents keep their exact mapping. Newly paired agents
+  // prove their identity through Mesh inventory without editing this config.
+  const nodeId=config.devices[id]?.nodeId??(typeof transport.locate==='function'?await transport.locate({groupId:config.groupId,deviceId:id,credential}):null);
+  if(!nodeId)throw fail('MESH_DEVICE_NOT_ENROLLED');
   const invoke=async(nativeTool,nativeArgs,nativeRequestId)=>{
    const request={version:1,requestId:nativeRequestId,deviceId:id,principal,tool:nativeTool,args:nativeArgs};
    request.proof=meshRpcProof(credential,request);
-   try{return await transport.call({groupId:config.groupId,nodeId:entry.nodeId,request});}
+   try{return await transport.call({groupId:config.groupId,nodeId,request});}
    catch(error){if(error?.effectOutcome==='unknown')Object.assign(error,{requestId:nativeRequestId,deviceId:id});throw error;}
   };
   // A large original PNG can exceed the native reply budget. Capture once,

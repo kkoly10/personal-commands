@@ -1,0 +1,6 @@
+
+> komlan-computer-agent-personal@0.4.0 build:control
+> node scripts/build-local-control.mjs
+
+/Users/komlankouhikocrecyolympe/Documents/PC-Mesh-Dynamic-Enrollment-20261026/agent/bin/Personal Commands Control.app: replacing existing signature
+Built one-click personal Full Control app; no Apple Team or password required.

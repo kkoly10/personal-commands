@@ -6304,5 +6304,20 @@
     "privilegedMaintenanceThroughMeshQualified": false,
     "installed": false,
     "deployed": false
+  },
+  "meshDynamicEnrollment20261026": {
+    "scopeId": "SCOPE-068",
+    "status": "SOURCE_VERIFIED_OWNER_INSTALLATION_OPEN",
+    "report": "docs/MESH-DYNAMIC-ENROLLMENT-2026-10-26.md",
+    "newOwnerPairedDeviceNeedsStaticRecoveryMapping": false,
+    "nativeHmacLocateSourceAvailable": true,
+    "cloudInventoryProbeSourceAvailable": true,
+    "initialPersonalCommandsAndMeshPairingStillRequired": true,
+    "supabaseIndependentRevocationNeedsSeparateMeshGroupRemovalOrDisableEntry": true,
+    "humanMeshViewerCanOperateWithoutPersonalCommandsWorker": true,
+    "aiMeshLoopbackCanOperateWithoutPersonalCommandsWorker": false,
+    "continuousMeshVideoAutomaticallyModelVisible": false,
+    "installedOwnerDeviceAcceptanceQualified": false,
+    "deployed": false
   }
 }

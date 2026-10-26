@@ -24,8 +24,11 @@ export function parseMeshRecoveryConfig(raw){
  if(!raw)return null;
  let value;try{value=JSON.parse(raw);}catch{throw fail('MESH_CONFIG_INVALID');}
  if(!value||Array.isArray(value)||typeof value!=='object'||value.provider!=='meshcentral'||
-   Object.keys(value).some(k=>!['provider','origin','groupId','devices'].includes(k))||
+   Object.keys(value).some(k=>!['provider','origin','groupId','devices','disabledDevices'].includes(k))||
    !group.test(value.groupId??'')||!value.devices||Array.isArray(value.devices)||typeof value.devices!=='object')throw fail('MESH_CONFIG_INVALID');
+ if(value.disabledDevices!==undefined&&(!Array.isArray(value.disabledDevices)||value.disabledDevices.length>256||
+  value.disabledDevices.some(id=>typeof id!=='string'||!uuid.test(id))||
+  new Set(value.disabledDevices.map(id=>id.toLowerCase())).size!==value.disabledDevices.length))throw fail('MESH_CONFIG_INVALID');
  let url;try{url=new URL(value.origin);}catch{throw fail('MESH_CONFIG_INVALID');}
  if(url.protocol!=='https:'||url.origin!==value.origin||url.pathname!=='/'||url.search||url.hash||url.username||url.password)throw fail('MESH_CONFIG_INVALID');
  const devices={},seen=new Set();
@@ -41,7 +44,7 @@ export function parseMeshRecoveryConfig(raw){
   devices[id.toLowerCase()]={nodeId:'node//'+bytes.toString('base64').replaceAll('+','@').replaceAll('/','$'),
    ...(entry.stateDir===undefined?{}:{stateDir:entry.stateDir,expectedUser:entry.expectedUser})};
  }
- return Object.freeze({origin:url.origin,groupId:value.groupId,devices:Object.freeze(devices)});
+ return Object.freeze({origin:url.origin,groupId:value.groupId,devices:Object.freeze(devices),disabledDevices:Object.freeze((value.disabledDevices??[]).map(id=>id.toLowerCase()))});
 }
 
 // The target script has no model-supplied PowerShell. A fresh owner-control
@@ -126,6 +129,7 @@ export function createMeshRecoveryService({config,transport}){
  return {async inspect({deviceId,diagnostic='identity',requestId=randomUUID()}){
   const id=deviceId?.toLowerCase();
   if(!config||!uuid.test(id??'')||!diagnostics.has(diagnostic)||!uuid.test(requestId))throw fail('MESH_INPUT_INVALID');
+  if(config.disabledDevices?.includes(id))throw fail('MESH_DEVICE_DISABLED');
   const entry=config.devices[id];if(!entry)throw fail('MESH_DEVICE_NOT_ENROLLED');
   if(!winState.test(entry.stateDir??'')||!winUser.test(entry.expectedUser??''))throw fail('MESH_DIAGNOSTIC_NOT_ENROLLED');
   const result=await transport.diagnostic({groupId:config.groupId,nodeId:entry.nodeId,deviceId:id,requestId,entry,diagnostic});
