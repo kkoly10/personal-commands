@@ -6007,5 +6007,17 @@
     "publicNativeInstallerQualified": false,
     "remainingNativeDistributionGate": "WINDOWS_APPLICATION_CONTROL_SIGNING",
     "evidence": "docs/evidence/2026-10-25/reconciled-release/final-acceptance.json"
+  },
+  "browserActionabilityRepair20261026": {
+    "status": "SOURCE_REPAIRED_MAC_BROWSER_TESTED",
+    "scope": "EXISTING_BROWSER_RELIABILITY",
+    "report": "docs/BROWSER-ACTIONABILITY-REPAIR-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/browser-actionability/source-verification.json",
+    "macBrowser": {
+      "pass": 50,
+      "fail": 0,
+      "skip": 0
+    },
+    "installed": false
   }
 }

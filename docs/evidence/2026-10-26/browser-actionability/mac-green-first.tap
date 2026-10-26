@@ -1,0 +1,77 @@
+TAP version 13
+# Subtest: verified browser clicks handle visible edges, hover and transient layout without forcing overlays
+    # Subtest: an uncovered part remains usable when the center is obscured
+    ok 1 - an uncovered part remains usable when the center is obscured
+      ---
+      duration_ms: 306.479708
+      type: 'test'
+      ...
+    # Subtest: hover-expanded sidebar does not trap the next selector action
+    ok 2 - hover-expanded sidebar does not trap the next selector action
+      ---
+      duration_ms: 338.954375
+      type: 'test'
+      ...
+    # Subtest: temporary full cover is awaited before exactly one click
+    ok 3 - temporary full cover is awaited before exactly one click
+      ---
+      duration_ms: 974.051125
+      type: 'test'
+      ...
+    # Subtest: permanent full cover never receives a forced click
+    ok 4 - permanent full cover never receives a forced click
+      ---
+      duration_ms: 1812.793125
+      type: 'test'
+      ...
+    # Subtest: an overlay that appears on hover is rechecked before pressing
+    ok 5 - an overlay that appears on hover is rechecked before pressing
+      ---
+      duration_ms: 1729.676416
+      type: 'test'
+      ...
+    # Subtest: a target moving on hover is remeasured without duplicate events
+    ok 6 - a target moving on hover is remeasured without duplicate events
+      ---
+      duration_ms: 316.252209
+      type: 'test'
+      ...
+    # Subtest: disabled target remains blocked
+    ok 7 - disabled target remains blocked
+      ---
+      duration_ms: 136.655208
+      type: 'test'
+      ...
+    # Subtest: stop during actionability waiting cancels before input
+    ok 8 - stop during actionability waiting cancels before input
+      ---
+      duration_ms: 293.50525
+      type: 'test'
+      ...
+    # Subtest: navigation during waiting never reuses the target in a new document
+    ok 9 - navigation during waiting never reuses the target in a new document
+      ---
+      duration_ms: 306.163875
+      type: 'test'
+      ...
+    1..9
+ok 1 - verified browser clicks handle visible edges, hover and transient layout without forcing overlays
+  ---
+  duration_ms: 7823.110667
+  type: 'test'
+  ...
+# Subtest: human text refuses a missing or read-only target, then reaches an explicitly focused editable field
+ok 2 - human text refuses a missing or read-only target, then reaches an explicitly focused editable field
+  ---
+  duration_ms: 3666.980208
+  type: 'test'
+  ...
+1..2
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7935.148209
