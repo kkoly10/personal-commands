@@ -63,6 +63,9 @@ try{$verified=Assert-AdminTicket $request $manifest ([DateTimeOffset]::UtcNow.To
  const run=()=>execFileSync(ps,['-NoProfile','-NonInteractive','-File',runner,'-RequestFile',requestFile,'-ManifestFile',manifestFile,'-State',state],{encoding:'utf8',timeout:10000});
  await fs.writeFile(requestFile,JSON.stringify(request));assert.match(run(),/ACCEPT/);
  const rejected=code=>{try{run();assert.fail('native check unexpectedly accepted invalid request');}catch(error){assert.match(String(error.stdout??error.message),new RegExp(code));}};
+ await fs.writeFile(requestFile,JSON.stringify({...request,cloudRequestId:requestId.replace(/-[a-f0-9]{4}-[a-f0-9]{12}$/,'-'+requestId.slice(-12))}));
+ rejected('ADMIN_TICKET_INVALID');
+ await fs.writeFile(requestFile,JSON.stringify(request));
  await fs.writeFile(path.join(state,'KILL_SWITCH'),'owner stop');
  rejected('OWNER_CONTROL_STOPPED');
  await fs.rm(path.join(state,'KILL_SWITCH'));

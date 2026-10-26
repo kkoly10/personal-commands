@@ -66,7 +66,7 @@ function Get-MaintenanceBrokerReadiness([string]$StateDirectory) {
     if($process.StartTime.ToUniversalTime().Ticks.ToString() -cne [string]$status.startTicks -or -not (Get-ProcessElevation $process.Id)){throw 'BROKER_NOT_ELEVATED'}
     $adminEnabled=$false;$adminHelperSha256=$null
     if($manifest.adminTicketVersion -eq 1){
-      if($manifest.adminDeviceId -notmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -or
+      if($manifest.adminDeviceId -notmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -or
        $manifest.adminPublicKey.kty -cne 'RSA' -or $manifest.adminPublicKey.alg -cne 'RS256' -or
        [string]$manifest.adminPublicKey.n -notmatch '^[A-Za-z0-9_-]{512,}$' -or [string]$manifest.adminPublicKey.e -notmatch '^[A-Za-z0-9_-]{4,}$' -or
        -not (Test-AdministratorOwnedPath (Join-Path $expectedRoot 'admin-nonces'))){throw 'ADMIN_ENROLLMENT_INVALID'}

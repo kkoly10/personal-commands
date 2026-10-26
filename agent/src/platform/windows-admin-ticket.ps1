@@ -27,7 +27,7 @@ function Assert-AdminTicket([object]$Request,[object]$Manifest,[long]$Now) {
  if($Manifest.adminTicketVersion -ne 1 -or $Manifest.adminPublicKey.kty -cne 'RSA' -or $Manifest.adminPublicKey.alg -cne 'RS256' -or
   [string]$Manifest.adminDeviceId -notmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$'){throw 'ADMIN_TICKET_NOT_ENROLLED'}
  if($Request.version -ne 2 -or $Request.tool -cne 'system.admin.exec' -or [string]$Request.id -notmatch '^[a-f0-9]{64}$' -or
-  [string]$Request.cloudRequestId -notmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -or
+  [string]$Request.cloudRequestId -notmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -or
   [string]$Request.deviceId -cne [string]$Manifest.adminDeviceId -or [string]$Request.principal -notmatch '^[a-f0-9]{64}$' -or
   [string]$Request.cloudFingerprint -notmatch '^[a-f0-9]{64}$' -or [string]$Request.adminTicket -notmatch '^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$' -or
   ([string]$Request.adminTicket).Length -gt 8192 -or ([string]$Request.adminArgsCanonical).Length -gt 65536){throw 'ADMIN_TICKET_INVALID'}
@@ -47,7 +47,7 @@ function Assert-AdminTicket([object]$Request,[object]$Manifest,[long]$Now) {
  if($claims.v -ne 1 -or $claims.aud -cne 'personal-commands-admin-broker' -or $claims.deviceId -cne $Manifest.adminDeviceId -or
   $claims.principal -cne $Request.principal -or $claims.requestId -cne $Request.cloudRequestId -or $claims.tool -cne 'system.admin.exec' -or
   $claims.argsSha256 -cne $argsSha256 -or $claims.fingerprint -cne $Request.cloudFingerprint -or
-  [string]$claims.nonce -notmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -or
+  [string]$claims.nonce -notmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -or
   [long]$claims.issuedAt -gt $Now+30000 -or [long]$claims.expiresAt -le $Now -or
   [long]$claims.expiresAt -gt [long]$claims.issuedAt+60000 -or [long]$claims.expiresAt -ne [long]$Request.dispatchDeadline -or
   [long]$claims.executionDeadline -ne [long]$Request.deadline -or [long]$claims.executionDeadline -lt [long]$claims.expiresAt -or
