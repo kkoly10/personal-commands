@@ -45,6 +45,12 @@ On the actual installed Windows 10 agent, `npm test -- --test-name-pattern=playw
 
 The owned fixture is retained for read-only inspection with its one-effect receipt; no updater task or managed test process remains running. The existing public Windows development installer and registered private-plugin package were not republished in this rollout. Their distribution/update acceptance, actual account CLI provisioning, Mac native editor selection, original intermittent unscoped foreground cause, physical-phone/full-stack and commercial gates remain separate. No claim of every possible edge case or new commercial certification is made.
 
+## Final connection incident and automatic recovery
+
+The final handoff check encountered a separate transient authenticated Supabase Data API failure. Device heartbeats stopped around 16:00 UTC, before PR39 merged at 16:03:24. The merge changed no hub or device transport code. Hub reads returned database timeout/unavailable errors; administrative SQL remained available without observed blocking, while other application/admin API routes returned 522. A public-key read probe with deliberately invalid transport timed out, then returned its expected `CONNECTION_TRANSPORT_REQUIRED` response after recovery. These observations do not establish the exact provider component or underlying cause.
+
+The API recovered without intervention. At 16:18:07 UTC, Windows 10 completed a fresh health call on the same worker 1812, installed source `d8e6b71`, connected with zero failures. Fresh Mac, Windows 11 and cloud health calls also completed; the independent device list showed all four online by 16:19:09. Existing worker backoff recovered automatically. No restart, re-enrollment, new approval, database change, rollback or replay of an uncertain command occurred. Original pre-outage acceptance receipts remain unchanged. [Timestamped incident and recovery evidence](evidence/2026-10-26/developer-blocker-repairs/cloud-incident-recovery.json) records the API observations and exact health request IDs. This is a verified recovery observation, not an availability guarantee.
+
 ## Practical developer continuations
 
 A specialized agent can inspect an issue and pull-request diff, search source, select the relevant editor file, run the project's tests, inspect deployment logs, implement the repair and verify the resulting branch. The enabled executable/account configuration still determines which installed CLI is available. Genuine writes retain their actual impact; a test run is local code execution, not a read.
