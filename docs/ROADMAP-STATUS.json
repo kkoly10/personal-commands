@@ -6054,13 +6054,57 @@
   },
   "authorizedLocalControl20261026": {
     "scopeId": "SCOPE-053",
-    "status": "SOURCE_FIXED_TARGETED_NATIVE_AND_POLICY_VERIFIED_INSTALLED_ACCEPTANCE_PENDING",
+    "status": "INSTALLED_WINDOWS10_AUTHORIZED_RECONNECT_VERIFIED",
     "report": "docs/AUTHORIZED-LOCAL-CONTROL-2026-10-26.md",
     "evidence": "docs/evidence/2026-10-26/authorized-local-control/acceptance.json",
     "localOwnerConsentGuardRemoved": true,
     "windowsNativeGuardRemoved": true,
     "requiresNativeFeature": "authorized-local-control-input-v1",
     "existingAuthorizationAndOwnerStopPreserved": true,
+    "installedVerified": true,
+    "installedSourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+    "installedEvidence": "docs/evidence/2026-10-26/authorized-local-control/installed-reconnect.json"
+  },
+  "sourceInspectionClassification20261026": {
+    "scopeId": "SCOPE-054",
+    "status": "SOURCE_FIXED_WINDOWS_FOCUSED_VERIFIED_MAC_AND_INSTALLED_PENDING",
+    "report": "docs/SOURCE-INSPECTION-CLASSIFICATION-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/source-classification/acceptance.json",
+    "narrowStaticReadersOnly": true,
+    "testRunnersNotExempt": true,
+    "existingLiveChallengeAndOtherRiskPolicyPreserved": true,
     "installedVerified": false
+  },
+  "trustedCliReadClassification20261026": {
+    "scopeId": "SCOPE-055",
+    "status": "SOURCE_FIXED_WINDOWS_AFFECTED_POLICY_VERIFIED_NOT_INSTALLED",
+    "report": "docs/TRUSTED-CLI-READS-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/trusted-cli-reads/acceptance.json",
+    "installedVerified": false,
+    "windows": {
+      "pass": 65,
+      "fail": 0,
+      "skip": 0
+    },
+    "mac": {
+      "status": "PENDING_SOURCE_QUALIFICATION"
+    },
+    "remaining": "Source qualification does not establish CLI credentials, executable authentication, endpoint behavior or installed runtime delivery."
+  },
+  "windowsBrowserReadRecovery20261026": {
+    "scopeId": "SCOPE-056",
+    "status": "SOURCE_FIXED_TARGETED_RUNTIME_AND_NATIVE_EXPLICIT_READ_VERIFIED_ORIGINAL_FOREGROUND_CAUSE_OPEN",
+    "report": "docs/WINDOWS-EDGE-ACTIVE-TARGET-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/edge-active-target/recovery-qualification.json",
+    "selectionRulesChanged": false,
+    "finalProviderRuntime": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 0
+    },
+    "nativeExplicitNonfocusedReadVerified": true,
+    "originalIntermittentCauseClosed": false,
+    "nativeOriginalAmbiguityRecoveryObserved": false,
+    "installed": false
   }
 }

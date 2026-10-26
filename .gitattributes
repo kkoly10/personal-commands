@@ -43,3 +43,7 @@ agent/scripts/repair-windows-maintenance-heartbeat.ps1 text eol=lf
 agent/tests/fixtures/windows-maintenance-heartbeat.ps1 text eol=lf
 agent/src/platform/windows-maintenance-wake.ps1 text eol=lf
 docs/evidence/2026-10-25/maintenance-heartbeat/*.log text eol=lf
+
+# Preserve source-bound owned Edge diagnostic traces across Windows checkouts.
+docs/evidence/2026-10-26/edge-active-target/*.jsonl text eol=lf
+docs/evidence/2026-10-26/edge-active-target/*.txt text eol=lf

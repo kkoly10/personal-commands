@@ -1,6 +1,6 @@
 {
   "scopeId": "SCOPE-053",
-  "status": "SOURCE_FIXED_TARGETED_VERIFIED_INSTALLED_PENDING",
+  "status": "INSTALLED_WINDOWS10_AUTHORIZED_RECONNECT_VERIFIED",
   "baselineMain": "60592e3",
   "targetDeviceId": "168acccf-016e-492c-8543-26b8b33c7049",
   "observedInstalledSource": "08bbecbc6259ec194ec417e8369dd1a37952f971",
@@ -28,19 +28,24 @@
     "failed": 0,
     "skipped": 0,
     "log": "native-green.tap",
-    "desktopSourceSha256": "fd843484739f3acae11fa4c3b89dcc80387196f8449bc5f4bf9e40ea78170188",
+    "canonicalGitSourceSha256": "fd843484739f3acae11fa4c3b89dcc80387196f8449bc5f4bf9e40ea78170188",
+    "compiledWorkingTreeSourceSha256": "6964dac26c1b80f0a3bff7ca9b716f4ac25f1b78266f96e2e0778cb5c9b3a221",
     "compiledDesktopAgentSha256": "ad172002917e35da283c8b7d91ae8d465a4b582da7120788141fa468bd1ec871"
   },
   "postImplementationAdversarialReview": "Reviewed; selected-Full/actor/Restricted coverage and stale skill/comment findings corrected.",
   "globalWindowsSecurityChanged": false,
   "protectedMaintenanceWorkerChanged": false,
-  "installedReconnectVerified": false,
+  "installedReconnectVerified": true,
   "hostedCiUsed": false,
   "remaining": [
-    "Complete frozen-source local suites, source-preserving installed delivery and actual Reconnect.",
-    "Registered plugin publication is separate from edited source skills.",
-    "Actual OS protected-surface availability is unchanged."
+    "Registered plugin publication/client refresh is separate from edited source skills.",
+    "Original Edge unqualified foreground failure remains under SCOPE-056; complete main Windows suite has one retained failure.",
+    "Original commercial/physical-phone/full-stack gates and actual OS protected-surface limits remain separate."
   ],
   "deliveryBranchBase": "df6fc76",
-  "mainFeatureSource": "19204bac57c2c7f27deeba98878a845b129badb4"
+  "mainFeatureSource": "19204bac57c2c7f27deeba98878a845b129badb4",
+  "installedSourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+  "installedTreeDigest": "92473429a9a78ec2e613a6121756a3640190a69a697c561c6cabed7359d427a1",
+  "installedEvidence": "installed-reconnect.json",
+  "completeSuites": "frozen-suite-results.json"
 }

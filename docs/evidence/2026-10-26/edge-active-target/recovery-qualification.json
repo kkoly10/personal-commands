@@ -1,0 +1,81 @@
+{
+  "scopeId": "SCOPE-056",
+  "baseSource": "19204bac57c2c7f27deeba98878a845b129badb4",
+  "at": "2026-10-26T14:08:55.009Z",
+  "node": "v24.15.0",
+  "source": {
+    "agent/src/platform/windows-browser.mjs": "0cb1abe18ee775d7ffa1736ed3846e0e14a62bd7ce029b0a8facf6444e937274",
+    "agent/tests/windows-browser-settling.test.mjs": "0f474bcff76d266e08a178baffaf62719c9172b578400be0b955ed6ef8de97da",
+    "agent/tests/windows-browser-recovery-runtime.test.mjs": "6fe289c3fe4b55abada397111fb00d6633157ef240f2479f22fbd89557731533",
+    "agent/tests/windows-browser.test.mjs": "03c6f028395592aa5a595a17015dca7b6c25cdc66fa77036f89aaf3cc722c64f"
+  },
+  "artifacts": {
+    "recovery-details-original-red.tap": "48484b1bf9e901dd9418a02eadf3a4d2d05e8d319ec3640eef3ede1264361f31",
+    "recovery-details-green.tap": "f162f0764357cf87213881aa96fdd5c937232185fa9bf8a0c62f3aa9b24a112e",
+    "recovery-runtime-green.tap": "568c3684d8141508afd5fa55e2414ac2cf7c0af5631bc14f42fa6b143147d1e6",
+    "recovery-runtime-final.tap": "c106afefdfbdfc4f1da1cdb3606f513203cacf70fe3493338e8648b4c2620337",
+    "recovery-native-browser.tap": "20833643d884718a9e4828ee77f233dae0fc092c79836d76d2a2761327114ad2",
+    "recovery-native-edge-detail.tap": "9826f32742f3201f123c1dd6ba9880b3f4b578d24a684381277798559ee071f9",
+    "recovery-native-edge-final.tap": "132c6037c45551d6f8866e6caed0435deb3dd6a9c96c19e238c2784a2c41ae28",
+    "recovery-controlled-native.tap": "9a1e9b8e9b3670bde6b61f73e758852724457327826a29cd64bcb4b829e9857c",
+    "controlled-native-probe.test.mjs": "1c3eb00372105417f182f26d1a15a5292df026a85618c522be98e22fe903d911"
+  },
+  "implementation": "ACTIONABLE_RECOVERY_DETAILS_ONLY",
+  "selectionRulesChanged": false,
+  "originalIntermittentCauseClosed": false,
+  "originalRed": {
+    "pass": 3,
+    "fail": 3,
+    "skip": 0
+  },
+  "finalProviderRuntime": {
+    "pass": 8,
+    "fail": 0,
+    "skip": 0
+  },
+  "nativeRuns": [
+    {
+      "log": "recovery-native-browser.tap",
+      "pass": 1,
+      "fail": 1,
+      "skip": 0,
+      "failure": "Edge original second-tab foreground ambiguity reproduced before explicit-read block; precise failing-attempt details not printed by that test revision."
+    },
+    {
+      "log": "recovery-native-edge-detail.tap",
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "verified": "Real Edge nonfocused named read preserves selected tab and independent HTTP counts."
+    },
+    {
+      "log": "recovery-native-edge-final.tap",
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "verified": "Same real Edge named read; future failure path records read-only recovery but did not trigger in this run."
+    },
+    {
+      "log": "recovery-controlled-native.tap",
+      "pass": 0,
+      "fail": 1,
+      "skip": 0,
+      "failure": "Controlled window-minimize precondition never verified after acknowledged request. No ambiguity/recovery acceptance claimed."
+    }
+  ],
+  "nativeOriginalAmbiguityRecoveryObserved": false,
+  "nativeExplicitNonfocusedReadObserved": true,
+  "duplicateNativeNavigationObserved": false,
+  "installed": false,
+  "pushed": false,
+  "independentReview": {
+    "agent": "consent_blocker_audit",
+    "result": "No blocking regression found for narrow recovery scope; original focus cause remains unclassified."
+  },
+  "limitations": [
+    "Original foreground ambiguity reproduced and remains unclassified.",
+    "Controlled minimized-window precondition failed.",
+    "No new Mac/native full-suite, physical phone or actual ChatGPT acceptance claimed.",
+    "Provider/runtime synthetic recovery proves code path, not a claim that original real failure recovery was observed."
+  ]
+}
