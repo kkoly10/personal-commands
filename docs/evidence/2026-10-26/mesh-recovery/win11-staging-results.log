@@ -1,0 +1,29 @@
+2026-10-26 disposable Win11 Mesh relay verification
+Target: Personal Commands cdd440c8-12f0-4ef0-9dfe-f021f012c8cf, Mesh exact mapped node, DESKTOP-GK1O0VJ.
+Transport: dedicated pc-recovery-relay account; credential read from macOS Keychain within the test process and never logged. Synthetic staging HMAC master only. Native listener bound to 127.0.0.1:48790 in an owned temporary fixture. No installed Personal Commands agent was changed.
+
+First live call (node docs/evidence/2026-10-26/mesh-recovery/mesh-rpc-win11-staging.mjs system.info):
+{"tool":"system.info","requestId":"dd233625-5fe6-43ad-8aaf-5934e45b2253","effectOutcome":"completed","error":null,"verified":true,"hostname":"DESKTOP-GK1O0VJ","fields":["arch","cpus","freeMemoryBytes","home","hostname","name","node","platform","totalMemoryBytes","uptimeSeconds","version"]}
+
+Real image (same script, screen.capture):
+{"tool":"screen.capture","requestId":"643c47ac-5d8d-419d-bee2-836722010b6e","effectOutcome":"completed","error":null,"verified":true,"bytes":186829,"sha256":"93fd40cdec9fbc751e48d15b49de7037c5a1980c176e593f7108112824af506a","mimeType":"image/png","inlineAvailable":true,"imageBlock":true,"imageBase64Length":249108}
+This call preceded the later digest-bound paging change; paging has synthetic regression proof, not a post-change live result yet.
+
+Owned file effect and independent readback (same script, owned-file-probe):
+{"tool":"owned-file-probe","requestId":"4b344478-9250-4725-a62c-650377923188","writeOutcome":"completed","writeError":null,"readOutcome":"completed","readError":null,"readbackMatches":true,"writeVerified":true,"readVerified":true}
+
+Original UI red before native provider build (same script, ui.snapshot):
+{"tool":"ui.snapshot","requestId":"0d3a8313-58a8-4bda-8f7f-2aaf2e065b32","effectOutcome":"not_started","error":"WINDOWS_PROVIDER_NOT_BUILT","verified":false,"app":null,"pid":null,"window":null,"windowNumber":null,"elementCount":null,"providerIssues":null}
+The companion native engineer built DesktopAgent.exe in the disposable checkout with the repo's supported script and passed native preflight (3 components, process launch), build SHA-256 C8074E28C1E20C39EBBC4D8B446D62AB1FAF49A63DB0CBE8B1301CB8CC46BBAC. The installed owner agent was untouched.
+
+First owned Notepad open raced a transient PopupHost; strict target match returned TARGET_MISMATCH, no UI input:
+{"tool":"owned-ui-open","requestId":"e9f28f39-6347-44c9-b12a-bbaf97957a14","openOutcome":"completed","openError":null,"snapshotOutcome":"not_started","snapshotError":"TARGET_MISMATCH"}
+Fresh frontmost and snapshot then bound exact owned file to Notepad.exe PID 22648, windowNumber 69010828, 51 elements and no provider issues.
+
+Target-bound UI effect and independent accessibility readback (same script, owned-ui-act):
+{"tool":"owned-ui-act","requestId":"7751c99d-6300-4b2b-b64b-814b536512d8","inputOutcome":"completed","inputError":null,"written":true,"valueVerified":true,"readbackMatches":true}
+
+Save, independent filesystem readback, exact owned tab close and app-list absence (same script, owned-ui-save-close):
+{"tool":"owned-ui-save-close","requestId":"9277c4c1-8ebd-4d1e-9cda-78807e1c83c4","saveOutcome":"completed","saveError":null,"savedReadbackMatches":true,"closeOutcome":"completed","closeError":null,"ownedTabStillOpen":false}
+
+After these calls, the native engineer reported that the disposable listener and fixture were removed; the owner-installed worker remained unchanged. This live staging proof does not establish deployed ChatGPT binding, database-outage acceptance or post-install owner Stop/Private/Full behavior.

@@ -1189,6 +1189,21 @@
       "acceptance": "A packaged local same-account administrator handoff, no remote elevation tool, verified protected broker readback, protected pending-update recovery, no UAC for matching stopped broker, preserved Stop/Private, and owner-computer installation and fixed-plan acceptance.",
       "report": "docs/WINDOWS-ADMINISTRATOR-MAINTENANCE-SETUP-2026-10-26.md",
       "evidence": "docs/evidence/2026-10-26/windows-administrator-maintenance-setup/acceptance.json"
+    },
+    {
+      "id": "SCOPE-065",
+      "title": "Authenticated AI Mesh recovery through the native runtime",
+      "origin": "Owner October 26 request for AI-controlled remote recovery on enrolled Windows computers when the normal Personal Commands device worker or database path is unavailable.",
+      "reason": "The existing online remote desktop bridge depends on the Personal Commands worker. MeshCentral supplies a second transport, but direct Mesh commands and KVM do not automatically enforce the local owner controls.",
+      "workstreams": ["REMOTE-03", "REMOTE-04", "QA-02"],
+      "displaces": [],
+      "status": "LIVE_DISPOSABLE_MESH_AI_CONTROL_VERIFIED_INSTALL_OPEN",
+      "acceptance": "Exact authenticated device-to-Mesh node binding, target-native AgentRuntime and fresh local Stop/Private/Full, per-device secret and durable request journal, no blind retry after uncertain dispatch, source and interop tests. Disposable Win11 relay tests verified native system, image, owned file and Notepad input/readback. Server secrets are staged; deployment, owner-device listener installation, ChatGPT tool refresh, database-outage and protected maintenance acceptance remain open.",
+      "report": "docs/MESH-AI-RPC-2026-10-26.md",
+      "liveAiControlQualified": false,
+      "liveDisposableAiControlQualified": true,
+      "installed": false,
+      "deployed": false
     }
   ]
 }

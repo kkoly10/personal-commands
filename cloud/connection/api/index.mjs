@@ -8,8 +8,21 @@ import {WebHubStore} from '../src/web-hub-store.mjs';
 import {browserMcpHandler} from '../src/browser-mcp.mjs';
 import {serveBrowserEntry} from '../src/browser-entry.mjs';
 import {WorkspaceAuth} from '../src/workspace-auth.mjs';
+import {MeshControlTransport,createMeshRecoveryService,parseMeshRecoveryConfig} from '../src/mesh-recovery.mjs';
+import {issueMeshRecoveryKey} from '../src/mesh-recovery-key.mjs';
+import {MeshRpcTransport,createMeshRpcService} from '../src/mesh-recovery-rpc.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
-let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth;
+let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth,meshRecovery;
+function meshRecoveryForMcp(){
+ if(!process.env.PC_MESH_RECOVERY_CONFIG)return null;
+ const config=parseMeshRecoveryConfig(process.env.PC_MESH_RECOVERY_CONFIG);
+ const diagnostic=process.env.PC_MESH_RECOVERY_USER&&process.env.PC_MESH_RECOVERY_PASSWORD;
+ const relay=process.env.PC_MESH_RECOVERY_RELAY_USER&&process.env.PC_MESH_RECOVERY_RELAY_PASSWORD&&process.env.PC_MESH_RECOVERY_SECRET;
+ if(!diagnostic&&!relay)return null;
+ meshRecovery??={...(diagnostic?createMeshRecoveryService({config,transport:new MeshControlTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_USER,password:process.env.PC_MESH_RECOVERY_PASSWORD})}):{}),
+  ...(relay?createMeshRpcService({config,master:process.env.PC_MESH_RECOVERY_SECRET,transport:new MeshRpcTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_RELAY_USER,password:process.env.PC_MESH_RECOVERY_RELAY_PASSWORD})}):{})};
+ return meshRecovery;
+}
 function authForWeb(){
  if(!process.env.PC_AUTH_SUPABASE_URL&&!process.env.PC_AUTH_SUPABASE_KEY)return undefined;
  workspaceAuth??=new WorkspaceAuth({url:process.env.PC_AUTH_SUPABASE_URL,key:process.env.PC_AUTH_SUPABASE_KEY,ownerToken:process.env.PC_OWNER_TOKEN,hubUrl:new URL(process.env.PC_PUBLIC_URL??process.env.PC_WEB_UPSTREAM_URL??'https://personal-commands-connection.vercel.app').origin});
@@ -39,7 +52,7 @@ export default async function handler(req,res){
   const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
   const owner=!!token&&timingSafeEqual(hash(token),hash(process.env.PC_OWNER_TOKEN));
   if(pathname==='/enroll'&&req.method==='POST')return send(200,await store.enroll(await json(req,600000)));
-  const match=pathname.match(/^\/devices\/([a-f0-9-]{36})\/(poll|result|announce|heartbeat)$/);
+  const match=pathname.match(/^\/devices\/([a-f0-9-]{36})\/(poll|result|announce|heartbeat|recovery-key)$/);
   if(match){
    const [,id,action]=match;if(!token)return send(401,{error:{code:'DEVICE_AUTHENTICATION_REQUIRED'}});
    if(action==='poll'&&req.method==='GET'){
@@ -50,6 +63,11 @@ export default async function handler(req,res){
    if(action==='result'&&req.method==='POST')return send(200,await store.complete(id,token,await json(req)));
    if(action==='announce'&&req.method==='POST')return send(200,await store.announce(id,token,await json(req,600000)));
    if(action==='heartbeat'&&req.method==='POST')return send(200,await store.heartbeat(id,token,(await json(req,1024)).session));
+   if(action==='recovery-key'&&req.method==='GET'){
+    const query=new URL(req.url,'https://connection.invalid').searchParams;
+    if([...query.keys()].some(key=>key!=='session')||query.getAll('session').length!==1)throw Object.assign(Error('Invalid recovery key request'),{code:'MESH_RECOVERY_KEY_REQUEST_INVALID'});
+    return send(200,await issueMeshRecoveryKey({store,master:process.env.PC_MESH_RECOVERY_SECRET,deviceId:id,token,session:query.get('session')}));
+   }
   }
   if(!owner)return send(401,{error:{code:'CONNECTION_OWNER_REQUIRED'}});
   if(pathname==='/ready'&&req.method==='GET'){
@@ -62,10 +80,10 @@ export default async function handler(req,res){
    }
   }
   if(pathname==='/mcp'){
-   mcp??=connectionMcpHandler(store,{defaultDeviceId:process.env.PC_DEFAULT_DEVICE_ID,ownerToken:process.env.PC_OWNER_TOKEN});return await mcp(req,res);
+   mcp??=connectionMcpHandler(store,{defaultDeviceId:process.env.PC_DEFAULT_DEVICE_ID,ownerToken:process.env.PC_OWNER_TOKEN,meshRecovery:meshRecoveryForMcp()});return await mcp(req,res);
   }
   if(pathname==='/mcp/hub'){
-   hubMcp??=connectionMcpHandler(store,{ownerToken:process.env.PC_OWNER_TOKEN,surface:'hub'});return await hubMcp(req,res);
+   hubMcp??=connectionMcpHandler(store,{ownerToken:process.env.PC_OWNER_TOKEN,surface:'hub',meshRecovery:meshRecoveryForMcp()});return await hubMcp(req,res);
   }
   if(pathname==='/mcp/browser'){
    browserMcp??=browserMcpHandler(store,{ownerToken:process.env.PC_OWNER_TOKEN});return await browserMcp(req,res);

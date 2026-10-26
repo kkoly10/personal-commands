@@ -5,10 +5,10 @@ import fs from 'node:fs/promises';import path from 'node:path';
 import {tempConfig} from '../../../agent/tests/helpers.mjs';
 import {SearchManager,searchProperties} from '../../../agent/src/search-manager.mjs';
 const mac='11111111-1111-4111-8111-111111111111',win='22222222-2222-4222-8222-222222222222';
-async function fixture(t,changes={}){
+async function fixture(t,changes={},options={}){
  const calls=[],rows=[{id:mac,label:'Mac',platform:'darwin',status:'online',capabilities:['system.health']},{id:win,label:'Windows',platform:'win32',status:'online',capabilities:['system.info'],token:'MUST_NOT_RETURN'},{id:'33333333-3333-4333-8333-333333333333',label:'Retired',status:'revoked'}];
  const store={list:async()=>rows,call:async a=>{calls.push(a);return a.tool==='agent.capabilities'?{tools:[{name:'system.health'}]}:{ok:true};},...changes};
- const handler=connectionMcpHandler(store,{defaultDeviceId:mac,ownerToken:'synthetic-owner-token'}),server=http.createServer((req,res)=>handler(req,res));
+ const handler=connectionMcpHandler(store,{defaultDeviceId:mac,ownerToken:'synthetic-owner-token',...options}),server=http.createServer((req,res)=>handler(req,res));
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(async()=>{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));});
  const rpc=async(method,params={})=>{const r=await fetch('http://127.0.0.1:'+server.address().port+'/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});const text=await r.text();assert.equal(r.status,200,text);return JSON.parse(text.includes('data:')?text.split('\n').findLast(x=>x.startsWith('data:')).slice(5):text);};
  const call=async(name,args={})=>{const wire=await rpc('tools/call',{name,arguments:args});return {wire:wire.result,value:JSON.parse(wire.result.content.filter(c=>c.type==='text').at(-1).text)};};return {rpc,call,calls,rows,store};
@@ -69,6 +69,51 @@ test('lost database responses preserve a read-only receipt path through the actu
  const f=await fixture(t,{call:async()=>{throw Object.assign(Error('PRIVATE_DATABASE_DETAIL'),{code:'CONNECTION_DATABASE_TIMEOUT',requestId,deviceId:win,effectOutcome:'unknown'});}});
  const {wire,value}=await f.call('devices.call',{deviceId:win,tool:'filesystem.write',args:{path:'synthetic-owned-file',content:'fixture'},requestId});
  assert.equal(wire.isError,true);assert.equal(value.requestId,requestId);assert.equal(value.effectOutcome,'unknown');assert.deepEqual(value.reconciliation,{tool:'devices.receipt',arguments:{deviceId:win,requestId}});assert(!JSON.stringify(value).includes('PRIVATE_DATABASE_DETAIL'));
+});
+test('Mesh MCP call is independent of device discovery and binds the verified owner principal',async t=>{
+ const requestId='44444444-4444-4444-8444-444444444444',seen=[];
+ const f=await fixture(t,{list:async()=>{throw Error('DATABASE_OFFLINE');},call:async()=>{throw Error('MUST_NOT_USE_DEVICE_DISPATCH');}},
+  {meshRecovery:{async call(value){seen.push(value);return {deviceId:win,requestId,tool:'system.health',result:{healthy:true},effectOutcome:'completed',targetReplyVerified:true};}}});
+ const {wire,value}=await f.call('mesh.recovery.call',{deviceId:win,requestId,tool:'system.health',args:{}});
+ assert.equal(wire.isError,undefined);assert.equal(value.result.healthy,true);assert.equal(seen.length,1);
+ assert.match(seen[0].principal,/^[a-f0-9]{64}$/);assert.equal(seen[0].deviceId,win);assert.equal(f.calls.length,0);
+});
+test('Mesh MCP uncertain effect never points to the unavailable database receipt',async t=>{
+ const requestId='44444444-4444-4444-8444-444444444444';
+ const f=await fixture(t,{list:async()=>{throw Error('DATABASE_OFFLINE');}},
+  {meshRecovery:{async call(){throw Object.assign(Error('private detail'),{code:'MESH_RPC_TIMEOUT',effectOutcome:'unknown',deviceId:win,requestId});}}});
+ const {wire,value}=await f.call('mesh.recovery.call',{deviceId:win,requestId,tool:'system.maintenance.run',args:{plan:'image_check'}});
+ assert.equal(wire.isError,true);assert.equal(value.effectOutcome,'unknown');assert.equal(value.requestId,requestId);
+ assert.equal(value.reconciliation,undefined);assert(!JSON.stringify(value).includes('private detail'));
+});
+test('existing devices.call binding uses Mesh only after a predispatch database failure with exact request ID',async t=>{
+ const requestId='44444444-4444-4444-8444-444444444444',seen=[];
+ const databaseError=()=>Object.assign(Error('private database detail'),{code:'CONNECTION_DATABASE_UNAVAILABLE'});
+ const f=await fixture(t,{list:async()=>{throw databaseError();},call:async()=>{throw Error('MUST_NOT_DISPATCH');}},
+  {meshRecovery:{async call(value){seen.push(value);return {deviceId:win,requestId,tool:'system.info',result:{hostname:'fixture'},effectOutcome:'completed',targetReplyVerified:true};}}});
+ const hello=await f.rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'fixture',version:'1'}});
+ assert.match(hello.result.instructions,/mesh\.recovery\.call/);
+ const listed=await f.rpc('tools/list');assert(listed.result.tools.some(row=>row.name==='mesh.recovery.call'));
+ const {wire,value}=await f.call('devices.call',{deviceId:win,requestId,tool:'system.info',args:{}});
+ assert.equal(wire.isError,undefined);assert.equal(value.result.hostname,'fixture');assert.equal(seen.length,1);
+ assert.equal(seen[0].deviceId,win);assert.equal(seen[0].requestId,requestId);assert.match(seen[0].principal,/^[a-f0-9]{64}$/);
+ const missing=await f.call('devices.call',{deviceId:win,tool:'system.info',args:{}});
+ assert.equal(missing.wire.isError,true);assert.equal(missing.value.error.code,'CONNECTION_DATABASE_UNAVAILABLE');assert.equal(seen.length,1);
+});
+test('an uncertain device-dispatch failure never initiates a Mesh call',async t=>{
+ const requestId='44444444-4444-4444-8444-444444444444';let relayCalls=0,dispatchCalls=0;
+ const f=await fixture(t,{call:async()=>{dispatchCalls++;throw Object.assign(Error('private'),{code:'CONNECTION_DATABASE_TIMEOUT',requestId,deviceId:win,effectOutcome:'unknown'});}},
+  {meshRecovery:{async call(){relayCalls++;throw Error('MUST_NOT_USE_MESH');}}});
+ const {wire,value}=await f.call('devices.call',{deviceId:win,requestId,tool:'filesystem.write',args:{path:'owned',content:'value'}});
+ assert.equal(wire.isError,true);assert.equal(value.effectOutcome,'unknown');assert.equal(dispatchCalls,1);assert.equal(relayCalls,0);
+});
+test('predispatch Mesh fallback in an old devices.call binding returns an actual image block',async t=>{
+ const requestId='44444444-4444-4444-8444-444444444444',png=Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000b49444154789c636000020000050001a5f645400000000049454e44ae426082','hex').toString('base64');
+ const f=await fixture(t,{list:async()=>{throw Object.assign(Error(),{code:'CONNECTION_DATABASE_UNAVAILABLE'});}},
+  {meshRecovery:{async call(){return {deviceId:win,requestId,tool:'screen.capture',result:{mimeType:'image/png',data:png,bytes:68},effectOutcome:'completed',targetReplyVerified:true};}}});
+ const {wire,value}=await f.call('devices.call',{deviceId:win,requestId,tool:'screen.capture',args:{path:'owned.png',returnBase64:true}});
+ assert.equal(wire.content.filter(block=>block.type==='image').length,1);assert.equal(value.result.imageDataReturnedSeparately,true);
+ assert.equal(value.result.data,undefined);
 });
 test('an old host search schema receives a same-device recovery route to real native cursor results',async t=>{
  const c=await tempConfig(),search=new SearchManager(c),calls=[];t.after(async()=>{await search.close();await fs.rm(c.__root,{recursive:true,force:true});});await fs.writeFile(path.join(c.__root,'a.txt'),'INV-101\nINV-202\nINV-101\n');

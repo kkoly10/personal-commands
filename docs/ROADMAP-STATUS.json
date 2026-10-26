@@ -6284,5 +6284,25 @@
     "windows10OwnerUpdateInstalled": false,
     "windows11OwnerBrokerInstalled": false,
     "windows11UpgradeCompleted": false
+  },
+  "meshAiRecovery20261026": {
+    "scopeId": "SCOPE-065",
+    "status": "LIVE_DISPOSABLE_MESH_AI_CONTROL_VERIFIED_INSTALL_OPEN",
+    "report": "docs/MESH-AI-RPC-2026-10-26.md",
+    "directMeshTransportIndependentOfSupabaseDispatch": true,
+    "targetLocalStopPrivateFullGuardInDiagnosticScript": true,
+    "nativeLoopbackRuntimeSourceAvailable": true,
+    "cloudRpcSourceAvailable": true,
+    "syntheticCloudNativeInteropVerified": true,
+    "liveWindows11DisposableSystemAndFileReadbackVerified": true,
+    "liveWindows11DisposableImageMcpBlockVerified": true,
+    "liveWindows11DisposableOwnedNotepadInputAndReadbackVerified": true,
+    "productionServerSecretsStagedNotDeployed": true,
+    "installedOwnerComputerAcceptanceQualified": false,
+    "liveCommandReceiptQualified": false,
+    "offlineAiDesktopControlQualified": false,
+    "privilegedMaintenanceThroughMeshQualified": false,
+    "installed": false,
+    "deployed": false
   }
 }

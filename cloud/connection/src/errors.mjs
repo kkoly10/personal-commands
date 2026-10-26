@@ -6,7 +6,8 @@ export function connectionFailure(error){
  const result={error:{code,message:code}};
  if(code==='DEVICE_INPUT_TOO_LARGE'&&error.maximumArgumentsBytes===65536&&Number.isSafeInteger(error.actualArgumentsBytes))Object.assign(result,{maximumArgumentsBytes:65536,actualArgumentsBytes:error.actualArgumentsBytes,effectOutcome:'not_started',retrySafe:true,instruction:'Use bounded text chunks with stable operation IDs in a new owned staging file, verify it, then publish. The cloud byte budget counts the entire UTF-8 JSON arguments object.'});
  if(uuid.test(error?.requestId??'')&&uuid.test(error?.deviceId??'')&&error?.effectOutcome==='unknown'){
-  Object.assign(result,{requestId:error.requestId,deviceId:error.deviceId,effectOutcome:'unknown',reconciliation:{tool:'devices.receipt',arguments:{deviceId:error.deviceId,requestId:error.requestId}},instruction:'The action outcome is unknown. Check the existing receipt after the connection recovers. Do not submit a new action.'});
+  if(code.startsWith('MESH_'))Object.assign(result,{requestId:error.requestId,deviceId:error.deviceId,effectOutcome:'unknown',instruction:'The Mesh target outcome is unknown. Inspect the exact target and its existing operation receipt before any new effect. Do not blindly retry this request.'});
+  else Object.assign(result,{requestId:error.requestId,deviceId:error.deviceId,effectOutcome:'unknown',reconciliation:{tool:'devices.receipt',arguments:{deviceId:error.deviceId,requestId:error.requestId}},instruction:'The action outcome is unknown. Check the existing receipt after the connection recovers. Do not submit a new action.'});
  }
  return result;
 }
