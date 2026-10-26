@@ -216,7 +216,7 @@ export class WindowsMaintenance {
   const driver=plan==='signed_driver_install'?driverFields({driverZipPath,driverZipSha256,driverInfPath,deviceHardwareId,expectedHostname},this.config.hostname):null;
   const id=this.key(operationId,context),root=this.root(id),existing=await this.readReceipt(path.join(root,'request.json'));
   if(existing){if(existing.plan!==plan||existing.fingerprint!==requestFingerprint({plan,...driver}))throw fail('MAINTENANCE_CONFLICT');return {...await this.status({operationId},context),idempotentReplay:true};}
-  await context.assertActive?.();assertWindowsProcessHost(this.hostPath);
+  await context.assertActive?.();await context.recheckAuthorization?.();assertWindowsProcessHost(this.hostPath);
   let observed=await this.privileges();
   if(typeof observed.elevated!=='boolean'||observed.subjectPid!==process.pid||!/^\d{10,30}$/.test(observed.subjectStartTicks??''))throw fail('WINDOWS_PRIVILEGE_PROBE_FAILED');
   if(!observed.broker?.ready&&observed.broker?.storageVerified===true&&observed.broker.reasonCode==='WINDOWS_ADMINISTRATOR_EXECUTOR_NOT_RUNNING'){
