@@ -6329,5 +6329,18 @@
     "restrictedSelectionRefusalVerified": true,
     "missingJournalDoesNotClaimInstall": true,
     "installedOwnerComputerAcceptanceQualified": false
+  },
+  "windowsGenericSignedDriver20261026": {
+    "scopeId": "SCOPE-070",
+    "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_OWNER_INSTALLATION_OPEN",
+    "report": "docs/WINDOWS-GENERIC-SIGNED-DRIVER-2026-10-26.md",
+    "oneTimeProtectedBrokerUpdateStillRequired": true,
+    "futurePackageSpecificBrokerUpdateRequired": false,
+    "driverEffectsScopedToOnePresentHardwareId": true,
+    "windowsSigningAndCatalogMembershipEnforcedByOs": true,
+    "noForcedRankOrAutomaticReboot": true,
+    "liveDriverEffectVerified": false,
+    "windows10Installed": false,
+    "unresolvedHistoricalDriverEffectsBlockNewDriverEffects": true
   }
 }

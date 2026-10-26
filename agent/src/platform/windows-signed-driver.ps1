@@ -1,19 +1,12 @@
 # Sourced only by the administrator-owned fixed maintenance worker. This file
 # stages one immutable ZIP and selects one exact INF; it never runs a vendor EXE.
 function Assert-SignedDriverRequest($Request) {
- if($Request.plan -cne 'signed_driver_install' -or $Request.driverZipPath -notmatch '^[A-Za-z]:\\' -or $Request.driverZipPath -notmatch '\.zip$' -or $Request.driverZipPath.Length -gt 1024 -or $Request.driverZipPath -match '["\x00-\x1f]' -or $Request.driverZipPath -cne [IO.Path]::GetFullPath($Request.driverZipPath) -or $Request.driverZipSha256 -cnotmatch '^[a-f0-9]{64}$'){throw 'MAINTENANCE_DRIVER_REQUEST_INVALID'}
- if($Request.driverInfPath -notmatch '\.inf$' -or $Request.driverInfPath.Length -gt 512 -or $Request.driverInfPath -match '[:\\\x00-\x1f]' -or $Request.driverInfPath.StartsWith('/')){throw 'MAINTENANCE_DRIVER_REQUEST_INVALID'}
+ if($Request.plan -cne 'signed_driver_install' -or $Request.driverZipPath -notmatch '^[A-Za-z]:\\' -or $Request.driverZipPath -notmatch '\.zip$' -or $Request.driverZipPath.Length -gt 1024 -or $Request.driverZipPath -match '["*?<>|\x00-\x1f]' -or $Request.driverZipPath -cne [IO.Path]::GetFullPath($Request.driverZipPath) -or $Request.driverZipSha256 -cnotmatch '^[a-f0-9]{64}$'){throw 'MAINTENANCE_DRIVER_REQUEST_INVALID'}
+ if($Request.driverInfPath -notmatch '\.inf$' -or $Request.driverInfPath.Length -gt 512 -or $Request.driverInfPath -match '[:\\"*?<>|\x00-\x1f]' -or $Request.driverInfPath.StartsWith('/')){throw 'MAINTENANCE_DRIVER_REQUEST_INVALID'}
  foreach($part in $Request.driverInfPath.Split('/')){if($part -in @('','.', '..') -or $part -match '[. ]$' -or $part -match '^(?i:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)'){throw 'MAINTENANCE_DRIVER_REQUEST_INVALID'}}
  if($Request.deviceHardwareId -cnotmatch '^[A-Z0-9_-]+\\[A-Z0-9_&.-]{3,192}$' -or $Request.expectedHostname -notmatch '^[^\x00-\x1f]{1,128}$'){throw 'MAINTENANCE_DRIVER_REQUEST_INVALID'}
- # Approved archive and Windows 10 x64 bindings are part of this protected
- # library's manifest hash. User-writable queue bytes cannot extend them.
- $approvedArchive='fcedb37da836083325fbc614a137d265d9c209fbbdd354f610e130f8a30e67d2'
- $approved=@{
-  'PCI\VEN_8086&DEV_A3A1'='INF(v10.1.18295.8201)/DriverFiles/production/Windows10-x64/CometLakePCH-VSystem.inf'
-  'PCI\VEN_8086&DEV_A3A3'='INF(v10.1.18295.8201)/DriverFiles/production/Windows10-x64/CometLakePCH-VSystem.inf'
-  'PCI\VEN_8086&DEV_A3B1'='INF(v10.1.18295.8201)/DriverFiles/production/Windows10-x64/CometLakePCH-VSystemThermal.inf'
- }
- if($Request.driverZipSha256 -cne $approvedArchive -or $approved[$Request.deviceHardwareId] -cne $Request.driverInfPath){throw 'MAINTENANCE_DRIVER_NOT_APPROVED'}
+ # The source ZIP, INF, target and hostname are frozen by the authenticated
+ # request. Package integrity and OS driver-signing trust are checked below.
  $parts=@($Request.plan,$Request.driverZipPath,$Request.driverZipSha256,$Request.driverInfPath,$Request.deviceHardwareId,$Request.expectedHostname)
  $actual=Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes(($parts -join [char]0)))
  if($actual -cne $Request.fingerprint){throw 'MAINTENANCE_DRIVER_REQUEST_CHANGED'}
@@ -23,7 +16,7 @@ function Assert-SignedDriverRequest($Request) {
 function Test-DriverHardwareBinding([object]$Device,[string]$HardwareId) {
  foreach($candidate in @($Device.HardwareID)) {
   $value=[string]$candidate
-  if($value -ieq $HardwareId -or $value.StartsWith(($HardwareId+'&'),[StringComparison]::OrdinalIgnoreCase)){return $true}
+  if($value -ieq $HardwareId){return $true}
  }
  return $false
 }
@@ -35,45 +28,16 @@ function Get-TargetDriverDevice([string]$HardwareId,[string]$InstanceId='',[obje
  if($matches.Count -ne 1){throw 'MAINTENANCE_DRIVER_TARGET_AMBIGUOUS'}
  return $matches[0]
 }
-function Get-ApprovedInfHardwareIds([string]$InfPath) {
- if($InfPath -ceq 'INF(v10.1.18295.8201)/DriverFiles/production/Windows10-x64/CometLakePCH-VSystem.inf'){return @('PCI\VEN_8086&DEV_A3A1','PCI\VEN_8086&DEV_A3A3','PCI\VEN_8086&DEV_A3EA','PCI\VEN_8086&DEV_A392','PCI\VEN_8086&DEV_A398','PCI\VEN_8086&DEV_A3C8')}
- if($InfPath -ceq 'INF(v10.1.18295.8201)/DriverFiles/production/Windows10-x64/CometLakePCH-VSystemThermal.inf'){return @('PCI\VEN_8086&DEV_A3B1')}
- throw 'MAINTENANCE_DRIVER_NOT_APPROVED'
-}
 function Get-InfDeviceScope([string]$InfText,[string]$InfPath,[string]$RequestedId) {
- # This is deliberately limited to the pinned OEM archive. A future package
- # needs its own model-binding review before it can enter the protected list.
- $expectedReferences=if($InfPath -ceq 'INF(v10.1.18295.8201)/DriverFiles/production/Windows10-x64/CometLakePCH-VSystem.inf'){
-  @('include=machine.inf','needs=pci_drv','include=machine.inf','needs=pci_drv.services','include=machine.inf','needs=pci_drv.hw','include=machine.inf','needs=no_drv','include=machine.inf','needs=no_drv.services','include=machine.inf','needs=msisadrv','include=machine.inf','needs=msisadrv.services')
- }elseif($InfPath -ceq 'INF(v10.1.18295.8201)/DriverFiles/production/Windows10-x64/CometLakePCH-VSystemThermal.inf'){
-  @('include=machine.inf','needs=no_drv','include=machine.inf','needs=no_drv.services')
- }else{throw 'MAINTENANCE_DRIVER_MODEL_SCOPE_UNVERIFIED'}
- $actualReferences=@([regex]::Matches($InfText,'(?im)^\s*(Include|Needs)\s*=\s*([^;\r\n]+)') | ForEach-Object {($_.Groups[1].Value.Trim()+'='+$_.Groups[2].Value.Trim()).ToLowerInvariant()} | Sort-Object)
- $expectedSorted=@($expectedReferences | Sort-Object)
- if($actualReferences.Count -ne $expectedSorted.Count){throw 'MAINTENANCE_DRIVER_MODEL_SCOPE_UNVERIFIED'}
- for($referenceIndex=0;$referenceIndex -lt $expectedSorted.Count;$referenceIndex++){if($actualReferences[$referenceIndex] -cne $expectedSorted[$referenceIndex]){throw 'MAINTENANCE_DRIVER_MODEL_SCOPE_UNVERIFIED'}}
- $modelIds=@([regex]::Matches($InfText,'(?i)PCI\\VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}(?:&[A-Z0-9_]+)*') | ForEach-Object {$_.Value} | Select-Object -Unique)
- if($modelIds.Count -eq 0){throw 'MAINTENANCE_DRIVER_MODEL_SCOPE_UNVERIFIED'}
- $allowed=@(Get-ApprovedInfHardwareIds $InfPath)
- $scope=@()
- foreach($device in @(Get-CimInstance -ClassName Win32_PnPEntity)) {
-  $matchesInf=$false
-  foreach($candidate in @($device.HardwareID)+@($device.CompatibleID)) {
-   $value=[string]$candidate
-   foreach($modelId in $modelIds){if($value -ieq $modelId -or $value.StartsWith(($modelId+'&'),[StringComparison]::OrdinalIgnoreCase)){$matchesInf=$true;break}}
-   if($matchesInf){break}
-  }
-  if(-not $matchesInf){continue}
-  $binding=@($allowed | Where-Object {Test-DriverHardwareBinding -Device $device -HardwareId $_})
-  $expectedProblemCode=if($binding[0] -in @('PCI\VEN_8086&DEV_A3A1','PCI\VEN_8086&DEV_A3A3','PCI\VEN_8086&DEV_A3B1')){28}else{0}
-  if($binding.Count -ne 1 -or [int]$device.ConfigManagerErrorCode -ne $expectedProblemCode -or [string]::IsNullOrEmpty($device.PNPDeviceID)){throw 'MAINTENANCE_DRIVER_MODEL_SCOPE_UNVERIFIED'}
-  $scope+=,[ordered]@{hardwareId=$binding[0];instanceId=[string]$device.PNPDeviceID;beforeProblemCode=$expectedProblemCode}
- }
- if($scope.Count -ne $allowed.Count -or @($scope | Where-Object {$_.hardwareId -ieq $RequestedId}).Count -ne 1){throw 'MAINTENANCE_DRIVER_MODEL_SCOPE_UNVERIFIED'}
- foreach($id in $allowed){if(@($scope | Where-Object {$_.hardwareId -ieq $id}).Count -ne 1){throw 'MAINTENANCE_DRIVER_MODEL_SCOPE_UNVERIFIED'}}
- $instances=@($scope | ForEach-Object {$_.instanceId} | Select-Object -Unique)
- if($instances.Count -ne $scope.Count){throw 'MAINTENANCE_DRIVER_MODEL_SCOPE_UNVERIFIED'}
- return ,$scope
+ # The fixed Windows API below accepts this one hardware ID. It cannot apply
+ # the INF to other IDs advertised by the package, unlike pnputil /install.
+ # Require a declared model row, an exact currently present ID, and one PnP
+ # instance. Windows itself validates the full INF grammar and catalog hashes.
+ $escaped=[regex]::Escape($RequestedId)
+ if(-not [regex]::IsMatch($InfText,'(?im)^\s*[^;=\r\n]+\s*=\s*[^,;\r\n]+\s*,\s*'+$escaped+'\s*(?:[,;]|$)')){throw 'MAINTENANCE_DRIVER_INF_MISMATCH'}
+ $device=Get-TargetDriverDevice -HardwareId $RequestedId
+ if([int]$device.ConfigManagerErrorCode -notin @(0,28) -or [string]::IsNullOrEmpty($device.PNPDeviceID) -or $device.PNPDeviceID -match '["\x00-\x1f]' -or $device.PNPDeviceID.Length -gt 512){throw 'MAINTENANCE_DRIVER_MODEL_SCOPE_UNVERIFIED'}
+ return ,@([ordered]@{hardwareId=$RequestedId;instanceId=[string]$device.PNPDeviceID;beforeProblemCode=[int]$device.ConfigManagerErrorCode})
 }
 function Get-DriverAssociation([string]$InstanceId,[object[]]$Inventory=$null) {
  if($null -eq $Inventory){$Inventory=@(Get-CimInstance -ClassName Win32_PnPSignedDriver)}
@@ -89,7 +53,7 @@ function Get-InstalledInfHash([string]$InfName) {
  return (Get-FileHash -LiteralPath $installed -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 function Assert-DriverZipEntry([string]$Name,[int]$Attributes) {
- if([string]::IsNullOrEmpty($Name) -or $Name.StartsWith('/') -or $Name -match '[:\\\x00-\x1f]'){throw 'MAINTENANCE_DRIVER_ARCHIVE_INVALID'}
+ if([string]::IsNullOrEmpty($Name) -or $Name.StartsWith('/') -or $Name -match '[:\\"*?<>|\x00-\x1f]'){throw 'MAINTENANCE_DRIVER_ARCHIVE_INVALID'}
  $parts=$Name.TrimEnd('/').Split('/')
  foreach($part in $parts){if($part -in @('','.', '..') -or $part -match '[. ]$' -or $part -match '^(?i:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)'){throw 'MAINTENANCE_DRIVER_ARCHIVE_INVALID'}}
  # Unix symlinks and other special file types must never be materialized.
@@ -143,7 +107,7 @@ function Expand-ProtectedDriverZip([byte[]]$Bytes,[string]$TaskRoot,[string]$Rea
 function Prepare-SignedDriver([object]$Request,[string]$TaskRoot,[string]$ReaderSid,[scriptblock]$AssertActive) {
  Assert-SignedDriverRequest $Request
  $before=Get-TargetDriverDevice -HardwareId $Request.deviceHardwareId
- if([int]$before.ConfigManagerErrorCode -ne 28){throw 'MAINTENANCE_DRIVER_TARGET_NOT_MISSING'}
+ if([int]$before.ConfigManagerErrorCode -notin @(0,28)){throw 'MAINTENANCE_DRIVER_TARGET_STATE_UNVERIFIED'}
  $bytes=Read-MaintenanceBytes -Path $Request.driverZipPath -Maximum 67108864
  if((Get-MaintenanceBytesHash $bytes) -cne $Request.driverZipSha256){throw 'MAINTENANCE_DRIVER_ARCHIVE_CHANGED'}
  $root=Expand-ProtectedDriverZip -Bytes $bytes -TaskRoot $TaskRoot -ReaderSid $ReaderSid -AssertActive $AssertActive
@@ -161,7 +125,7 @@ function Prepare-SignedDriver([object]$Request,[string]$TaskRoot,[string]$Reader
  if(-not (Test-AdministratorOwnedPath $cat)){throw 'MAINTENANCE_DRIVER_CATALOG_UNTRUSTED'}
  $signature=Get-AuthenticodeSignature -LiteralPath $cat
  $catalogHash=(Get-FileHash -LiteralPath $cat -Algorithm SHA256).Hash.ToLowerInvariant()
- if($catalog.Groups[1].Value -cne 'CometLakePCH-V.cat' -or $catalogHash -cne '482c8582633858adf1d96856b850a946918dd131af5eed8f306929dfa9038dea' -or $signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch '(?i)(^|,)\s*CN=Microsoft Windows Hardware Compatibility Publisher(?:,|$)'){throw 'MAINTENANCE_DRIVER_CATALOG_UNTRUSTED'}
+ if($signature.Status -ne 'Valid' -or $null -eq $signature.SignerCertificate -or $signature.SignerCertificate.Subject -notmatch '(?i)(^|,)\s*CN=Microsoft Windows Hardware Compatibility Publisher(?:,|$)'){throw 'MAINTENANCE_DRIVER_CATALOG_UNTRUSTED'}
  $scope=Get-InfDeviceScope -InfText $text -InfPath $Request.driverInfPath -RequestedId $Request.deviceHardwareId
  $associations=@(Get-CimInstance -ClassName Win32_PnPSignedDriver)
  foreach($entry in $scope){
@@ -171,7 +135,7 @@ function Prepare-SignedDriver([object]$Request,[string]$TaskRoot,[string]$Reader
   $entry.beforeDriverProvider=if($null -eq $association){''}else{$association.provider}
   if($entry.beforeProblemCode -eq 0 -and ($entry.beforeDriverInfName -notmatch '(?i)\.inf$' -or [string]::IsNullOrEmpty($entry.beforeDriverVersion))){throw 'MAINTENANCE_DRIVER_ASSOCIATION_UNVERIFIED'}
  }
- return [ordered]@{inf=$inf;scope=$scope;sourceInfSha256=(Get-FileHash -LiteralPath $inf -Algorithm SHA256).Hash.ToLowerInvariant();sourceArchiveVerified=$true;sourceArchiveSha256=(Get-MaintenanceBytesHash $bytes);catalogVerified=$true}
+ return [ordered]@{inf=$inf;scope=$scope;sourceInfSha256=(Get-FileHash -LiteralPath $inf -Algorithm SHA256).Hash.ToLowerInvariant();sourceArchiveVerified=$true;sourceArchiveSha256=(Get-MaintenanceBytesHash $bytes);catalogSha256=$catalogHash;catalogVerified=$true}
 }
 function Confirm-SignedDriver([object]$Request,[object[]]$Scope,[string]$SourceInfSha256) {
  $result=@()
@@ -183,9 +147,8 @@ function Confirm-SignedDriver([object]$Request,[object[]]$Scope,[string]$SourceI
   $afterInf=if($null -eq $association){''}else{$association.infName}
   $afterVersion=if($null -eq $association){''}else{$association.version}
   $afterProvider=if($null -eq $association){''}else{$association.provider}
-  $unchanged=$entry.beforeProblemCode -eq 0 -and $afterInf -ieq $entry.beforeDriverInfName -and $afterVersion -ceq $entry.beforeDriverVersion -and $afterProvider -ceq $entry.beforeDriverProvider
   $boundToSource=(Get-InstalledInfHash $afterInf) -ceq $SourceInfSha256
-  $result+=,[ordered]@{hardwareId=$entry.hardwareId;instanceId=$entry.instanceId;beforeProblemCode=$entry.beforeProblemCode;afterProblemCode=[int]$after.ConfigManagerErrorCode;beforeDriverInfName=$entry.beforeDriverInfName;beforeDriverVersion=$entry.beforeDriverVersion;beforeDriverProvider=$entry.beforeDriverProvider;afterDriverInfName=$afterInf;afterDriverVersion=$afterVersion;afterDriverProvider=$afterProvider;sourceInfBound=$boundToSource;healthyAssociationPreserved=$unchanged;associationVerified=($boundToSource -or $unchanged)}
+  $result+=,[ordered]@{hardwareId=$entry.hardwareId;instanceId=$entry.instanceId;beforeProblemCode=$entry.beforeProblemCode;afterProblemCode=[int]$after.ConfigManagerErrorCode;beforeDriverInfName=$entry.beforeDriverInfName;beforeDriverVersion=$entry.beforeDriverVersion;beforeDriverProvider=$entry.beforeDriverProvider;afterDriverInfName=$afterInf;afterDriverVersion=$afterVersion;afterDriverProvider=$afterProvider;sourceInfBound=$boundToSource;healthyAssociationPreserved=$false;associationVerified=$boundToSource}
  }
  return [ordered]@{scope=$result;deviceVerified=(@($result | Where-Object {$_.afterProblemCode -ne 0 -or $_.afterDriverInfName -notmatch '(?i)\.inf$' -or [string]::IsNullOrEmpty($_.afterDriverVersion) -or -not $_.associationVerified -or ($_.beforeProblemCode -eq 28 -and -not $_.sourceInfBound)}).Count -eq 0)}
 }

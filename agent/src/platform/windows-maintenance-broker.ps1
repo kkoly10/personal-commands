@@ -15,7 +15,7 @@ $jobs=Join-Path $InstallRoot 'runs'
 if(-not (Test-AdministratorOwnedPath $jobs)){throw 'MAINTENANCE_SPOOL_UNPROTECTED'}
 $helper=Join-Path $PSScriptRoot 'windows-maintenance.ps1'
 $hostFile=Join-Path $InstallRoot 'bin\windows\ProcessHost.exe'
-foreach($name in @('windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1','windows-signed-driver.ps1','windows-upgrade-evidence.ps1')){
+foreach($name in @('windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1','windows-signed-driver.ps1','windows-driver-update.ps1','windows-upgrade-evidence.ps1')){
  $file=Join-Path $PSScriptRoot $name
  if(-not (Test-AdministratorOwnedPath $file) -or (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() -cne $manifest.hashes.$name){throw 'MAINTENANCE_SOURCE_CHANGED'}
 }
@@ -45,7 +45,7 @@ function Publish-OrphanReceipt([string]$Job,[object]$Request) {
  if($Request.plan -eq 'signed_driver_install'){
   try{
    . (Join-Path $PSScriptRoot 'windows-signed-driver.ps1')
-   foreach($hardwareId in @(Get-ApprovedInfHardwareIds $Request.driverInfPath)){
+   foreach($hardwareId in @($Request.deviceHardwareId)){
     try{
      $device=Get-TargetDriverDevice -HardwareId $hardwareId
      $association=Get-DriverAssociation $device.PNPDeviceID
@@ -148,7 +148,8 @@ try {
      if($request.plan -eq 'upgrade_diagnostics' -and $request.upgradeLibrarySha256 -cne $manifest.hashes.'windows-upgrade-evidence.ps1'){continue}
      if($request.plan -eq 'signed_driver_install'){
       $driverLibrary=Join-Path $PSScriptRoot 'windows-signed-driver.ps1'
-      if($request.driverLibrarySha256 -cne $manifest.hashes.'windows-signed-driver.ps1' -or -not (Test-AdministratorOwnedPath $driverLibrary)){continue}
+      $driverUpdate=Join-Path $PSScriptRoot 'windows-driver-update.ps1'
+      if($request.driverLibrarySha256 -cne $manifest.hashes.'windows-signed-driver.ps1' -or $request.driverUpdateSha256 -cne $manifest.hashes.'windows-driver-update.ps1' -or -not (Test-AdministratorOwnedPath $driverLibrary) -or -not (Test-AdministratorOwnedPath $driverUpdate)){continue}
       . $driverLibrary
       try{Assert-SignedDriverRequest $request}catch{continue}
      }elseif($request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes($request.plan)))){continue}
@@ -164,7 +165,7 @@ try {
      $request.processHostSha256=$manifest.processHostSha256
      $request.portableLibrarySha256=$manifest.hashes.'windows-portable-os.ps1'
      if($request.plan -eq 'upgrade_diagnostics'){$request.upgradeLibrarySha256=$manifest.hashes.'windows-upgrade-evidence.ps1'}
-     if($request.plan -eq 'signed_driver_install'){$request.driverLibrarySha256=$manifest.hashes.'windows-signed-driver.ps1'}
+     if($request.plan -eq 'signed_driver_install'){$request.driverLibrarySha256=$manifest.hashes.'windows-signed-driver.ps1';$request.driverUpdateSha256=$manifest.hashes.'windows-driver-update.ps1'}
      Write-MaintenanceProtectedJson -Path (Join-Path $job 'request.json') -Value $request -ReaderSid $owner
      if($driverBlocked){
       Write-MaintenanceProtectedJson -Path (Join-Path $job 'result.json') -Value ([ordered]@{version=1;id=$id;fingerprint=$request.fingerprint;plan=$request.plan;state='failed';reasonCode='MAINTENANCE_DRIVER_RECONCILIATION_REQUIRED';elevatedObserved=$true;steps=@();effectOutcome='not_dispatched';updatedAt=[DateTime]::UtcNow.ToString('o');requestedOutcomeVerified=$false}) -ReaderSid $owner

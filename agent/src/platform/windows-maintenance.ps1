@@ -27,6 +27,8 @@ if($request.version -ne 1 -or $request.id -notmatch '^[a-f0-9]{64}$' -or $allowe
 if($request.plan -eq 'signed_driver_install'){
  $driverLibrary=Join-Path $PSScriptRoot 'windows-signed-driver.ps1'
  if((Get-FileHash -LiteralPath $driverLibrary -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.driverLibrarySha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
+ $driverUpdate=Join-Path $PSScriptRoot 'windows-driver-update.ps1'
+ if((Get-FileHash -LiteralPath $driverUpdate -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.driverUpdateSha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
  . $driverLibrary
  Assert-SignedDriverRequest $request
 }elseif($request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes($request.plan)))){throw 'MAINTENANCE_REQUEST_INVALID'}
@@ -123,7 +125,7 @@ try {
   system_verify=@(@{exe='sfc.exe';args=@('/verifyonly')})
   system_repair=@(@{exe='dism.exe';args=@('/Online','/Cleanup-Image','/RestoreHealth','/NoRestart')},@{exe='sfc.exe';args=@('/scannow')})
  }
- if($null -ne $driver){$plans.signed_driver_install=@(@{exe='pnputil.exe';args=@('/add-driver',$driver.inf,'/install')})}
+ if($null -ne $driver){$plans.signed_driver_install=@(@{exe='WindowsPowerShell\v1.0\powershell.exe';args=@('-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',$driverUpdate,'-Inf',$driver.inf,'-HardwareId',$request.deviceHardwareId,'-InstanceId',$driver.scope[0].instanceId,'-TaskRoot',$TaskRoot)})}
  $processHost=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\bin\windows\ProcessHost.exe'))
  if(-not (Test-AdministratorOwnedPath $processHost) -or (Get-FileHash -LiteralPath $processHost -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.processHostSha256){throw 'MAINTENANCE_PROCESS_HOST_CHANGED'}
  $index=0
@@ -140,7 +142,7 @@ try {
    # An installer can change devices before ProcessHost returns. Record the
    # attempted effect before launch so Stop, a crash, or an ACK loss cannot
    # masquerade as a clean pre-dispatch cancellation.
-   $record=[ordered]@{index=$index;command=$step.exe;exitCode=-1;attempted=$true;restartRequired=$false;pnputilAccepted=$false;deviceHardwareId=$request.deviceHardwareId;driverInfPath=$request.driverInfPath;affectedDevices=@($driver.scope);sourceInfSha256=$driver.sourceInfSha256;sourceArchiveVerified=$driver.sourceArchiveVerified;sourceArchiveSha256=$driver.sourceArchiveSha256;catalogVerified=$driver.catalogVerified;deviceVerified=$false;readbackState='unconfirmed'}
+   $record=[ordered]@{index=$index;command='windows.driver_update';exitCode=-1;attempted=$true;restartRequired=$false;driverUpdateAccepted=$false;deviceHardwareId=$request.deviceHardwareId;driverInfPath=$request.driverInfPath;affectedDevices=@($driver.scope);sourceInfSha256=$driver.sourceInfSha256;sourceArchiveVerified=$driver.sourceArchiveVerified;sourceArchiveSha256=$driver.sourceArchiveSha256;catalogVerified=$driver.catalogVerified;deviceVerified=$false;readbackState='unconfirmed'}
    $script:stepsCompleted+=@($record);Save-Result 'running'
   }
   $child=Start-Process -FilePath $processHost -ArgumentList ('--request-file '+(Quote-Path $launch)) -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru -WindowStyle Hidden
@@ -155,7 +157,7 @@ try {
   if($request.plan -eq 'signed_driver_install'){
    # Record the committed command outcome before any potentially lagging PnP
    # readback. A Stop or crash after this point must retain an unknown effect.
-   $record.exitCode=$code;$record.restartRequired=($code -eq 3010);$record.pnputilAccepted=($code -eq 0 -or $code -eq 3010);$record.readbackState='pending'
+   $record.exitCode=$code;$record.restartRequired=($code -eq 3010);$record.driverUpdateAccepted=($code -eq 0 -or $code -eq 3010);$record.readbackState='pending'
    Save-Result 'running'
    $attempts=if($code -in @(0,3010)){15}else{1}
    for($retry=0;$retry -lt $attempts;$retry++){
