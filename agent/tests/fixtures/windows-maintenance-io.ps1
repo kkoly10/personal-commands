@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][string]$AgentRoot,[Parameter(Mandatory=$true)][string]$OutputRoot)
 $ErrorActionPreference='Stop'
-$files=@('src\platform\windows-maintenance.ps1','src\platform\windows-maintenance-broker.ps1','src\platform\windows-maintenance-readiness.ps1','src\platform\windows-portable-os.ps1','scripts\install-windows-maintenance.ps1')
+$files=@('src\platform\windows-maintenance.ps1','src\platform\windows-maintenance-broker.ps1','src\platform\windows-maintenance-readiness.ps1','src\platform\windows-portable-os.ps1','src\platform\windows-signed-driver.ps1','scripts\install-windows-maintenance.ps1')
 foreach($name in $files){$tokens=$null;$errors=$null;$null=[Management.Automation.Language.Parser]::ParseFile((Join-Path $AgentRoot $name),[ref]$tokens,[ref]$errors);if(@($errors).Count -ne 0){throw ('PARSE_FAILED: '+$name+' '+(@($errors)|ForEach-Object {$_.Message} | Out-String))}}
 . (Join-Path $AgentRoot 'src\platform\windows-maintenance-readiness.ps1')
 $small=Join-Path $OutputRoot 'bounded.json';[IO.File]::WriteAllText($small,'{"value":1}')

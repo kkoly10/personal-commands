@@ -5,8 +5,8 @@ async function fixture(t,{protectedExecutor=false}={}){
  const c=await tempConfig({mode:'full',enableHostShell:true,platform:'win32'}),host=path.join(c.__root,'test-host');
  await fs.writeFile(host,'fixture only, never executed');
  const protectedRoot=path.join(c.__root,'synthetic-protected-storage');await fs.mkdir(path.join(protectedRoot,'runs'),{recursive:true});
- const {createHash}=await import('node:crypto');const sourceSha256=createHash('sha256').update(await fs.readFile(new URL('../src/platform/windows-maintenance.ps1',import.meta.url))).digest('hex');
- const broker={ready:true,storageVerified:true,installRoot:protectedRoot,sourceSha256},launches=[];
+ const {createHash}=await import('node:crypto');const digest=value=>createHash('sha256').update(value).digest('hex');const sourceSha256=digest(await fs.readFile(new URL('../src/platform/windows-maintenance.ps1',import.meta.url)));
+ const broker={ready:true,storageVerified:true,installRoot:protectedRoot,sourceSha256,portableLibrarySha256:digest(await fs.readFile(new URL('../src/platform/windows-portable-os.ps1',import.meta.url))),processHostSha256:digest(await fs.readFile(host)),driverLibrarySha256:digest(await fs.readFile(new URL('../src/platform/windows-signed-driver.ps1',import.meta.url))),supportsSignedDriver:true},launches=[];
  // Synthetic OS evidence for manager unit tests only. Native tests below
  // independently inspect the real token and never certify these fake ACLs.
  const m=new WindowsMaintenance(c,{hostPath:host,probe:async()=>({elevated:true,subjectPid:process.pid,subjectStartTicks:'123456789012345',...(protectedExecutor?{broker}:{})}),launch:args=>{launches.push(args);return {pid:null,stopLauncher:()=>{}};}});
@@ -40,7 +40,14 @@ test('native Windows token inspection and fixed helper execution preserve actual
 test('an unenrolled standard token never launches a repair, UAC, or a second login',async t=>{const {m,launches}=await fixture(t);m.probe=async()=>({elevated:false,subjectPid:process.pid,subjectStartTicks:'123456789012345',broker:{ready:false}});await assert.rejects(m.run(request,context),{code:'WINDOWS_ADMINISTRATOR_EXECUTOR_REQUIRED'});assert.equal(launches.length,0);assert.equal(await fs.stat(m.root(m.key(request.operationId,context))).catch(()=>null),null);});
 test('an existing verified executor is reused without prompting or forging a process token',async t=>{const {m,launches,broker}=await fixture(t,{protectedExecutor:true});m.probe=async()=>({elevated:false,subjectPid:process.pid,subjectStartTicks:'123456789012345',broker});const value=await m.run(request,context);assert.equal(value.elevation,'existing_enrolled_executor');assert.equal(launches[0].brokerReady,true);assert.equal(launches.length,1);});
 test('an enrolled but mismatched executor cannot run a different source version',async t=>{const {m,launches}=await fixture(t);m.probe=async()=>({elevated:false,subjectPid:process.pid,subjectStartTicks:'123456789012345',broker:{ready:true,sourceSha256:'0'.repeat(64)}});await assert.rejects(m.run(request,context),{code:'WINDOWS_ADMINISTRATOR_EXECUTOR_VERSION_MISMATCH'});assert.equal(launches.length,0);});
-test('permission revalidation revokes the live authority lease and requests owned cancellation',async t=>{const {m}=await fixture(t);await m.run(request,{...context,recheckAuthorization:async()=>{throw Object.assign(Error('Restricted'),{code:'MODE_READ_ONLY'});}});await m.renewLeases();const root=m.root(m.key(request.operationId,context));assert.equal(await fs.readFile(path.join(root,'cancel'),'utf8'),'cancelled');assert.equal(m.active.size,0);});
+test('a verified legacy broker keeps old plans and refuses a new driver plan',async t=>{
+ const {m,c,broker,launches}=await fixture(t,{protectedExecutor:true});const oldSha='0'.repeat(64);broker.sourceSha256=oldSha;broker.supportsSignedDriver=false;broker.driverLibrarySha256=null;
+ const a={operationId:'legacy-image-scan-001',plan:'image_scan'};await m.run(a,context);
+ const stored=(await m.request(a.operationId,context)).request;assert.equal(stored.helperSha256,oldSha);assert.equal(stored.portableLibrarySha256,broker.portableLibrarySha256);assert.equal(stored.processHostSha256,broker.processHostSha256);
+ await assert.rejects(m.run(driverRequest(c.hostname),context),{code:'WINDOWS_ADMINISTRATOR_EXECUTOR_UPGRADE_REQUIRED'});assert.equal(launches.length,1);
+});
+test('permission revalidation revokes the live authority lease and requests owned cancellation',async t=>{const {m}=await fixture(t);let revoked=false;await m.run(request,{...context,recheckAuthorization:async()=>{if(revoked)throw Object.assign(Error('Restricted'),{code:'MODE_READ_ONLY'});}});revoked=true;await m.renewLeases();const root=m.root(m.key(request.operationId,context));assert.equal(await fs.readFile(path.join(root,'cancel'),'utf8'),'cancelled');assert.equal(m.active.size,0);});
+test('already-revoked permission cannot publish an initial lease or dispatch',async t=>{const {m,launches}=await fixture(t);await assert.rejects(m.run(request,{...context,recheckAuthorization:async()=>{throw Object.assign(Error('Restricted'),{code:'MODE_READ_ONLY'});}}),{code:'MODE_READ_ONLY'});assert.equal(launches.length,0);const root=m.root(m.key(request.operationId,context));assert.equal(await fs.stat(root).catch(()=>null),null);await assert.rejects(m.status(request,context),{code:'MAINTENANCE_NOT_FOUND'});});
 test('portable OS repair requires the exact selected computer, not an arbitrary registry target',async t=>{const {m,c}=await fixture(t,{protectedExecutor:true});await assert.rejects(m.run({...request,plan:'portable_os_reset'},context),{code:'MAINTENANCE_TARGET_REQUIRED'});await assert.rejects(m.run({...request,plan:'portable_os_reset',expectedHostname:'other-device'},context),{code:'MAINTENANCE_TARGET_REQUIRED'});await m.run({...request,plan:'portable_os_reset',expectedHostname:c.hostname},context);assert.equal((await m.request(request.operationId,context)).request.expectedHostname,c.hostname);});
 test('asynchronous maintenance cannot be hidden inside a synchronous task sequence',async t=>{const c=await tempConfig({mode:'full',platform:'win32',enableHostShell:true});const r=await new AgentRuntime(c).init();t.after(async()=>{await r.close();await fs.rm(c.__root,{recursive:true,force:true});});let invoked=false;r.registry.maintenance.run=async()=>{invoked=true;return {};};await assert.rejects(r.runTask({operationId:'no-nested-maintenance',steps:[{tool:'system.maintenance.run',args:request}]}),{code:'TASK_ASYNC_STEP_UNSUPPORTED'});assert.equal(invoked,false);});
 test('the runtime and installer contain no task-time RunAs handoff',async()=>{for(const relative of ['../src/platform/windows-maintenance.ps1','../src/platform/windows-maintenance-broker.ps1','../scripts/install-windows-maintenance.ps1'])assert.doesNotMatch(await fs.readFile(new URL(relative,import.meta.url),'utf8'),/-Verb\s+RunAs/i);});
@@ -56,6 +63,20 @@ test('forged queue output is ignored when the task uses protected receipt storag
  const protectedRoot=await m.receiptRoot(stored,id);await fs.mkdir(protectedRoot,{recursive:true});
  await fs.writeFile(path.join(protectedRoot,'result.json'),JSON.stringify({version:1,id,fingerprint:stored.fingerprint,plan:stored.plan,state:'completed',elevatedObserved:true,steps:[]}));
  assert.equal((await m.status(request,context)).state,'completed');
+});
+test('a protected orphan receipt preserves unknown effects and does not retry',async t=>{
+ const {m,launches}=await fixture(t,{protectedExecutor:true});const a={operationId:'orphan-driver-unconfirmed',plan:'image_scan'};await m.run(a,context);
+ const {id,request:stored}=await m.request(a.operationId,context),root=await m.receiptRoot(stored,id);await fs.mkdir(root,{recursive:true});
+ await fs.writeFile(path.join(root,'result.json'),JSON.stringify({version:1,id,fingerprint:stored.fingerprint,plan:stored.plan,state:'failed',reasonCode:'MAINTENANCE_WORKER_EXIT_UNCONFIRMED',elevatedObserved:true,steps:[],effectOutcome:'unconfirmed',orphanReadback:[]}));
+ const status=await m.status(a,context);assert.equal(status.state,'failed');assert.equal(status.effectOutcome,'unconfirmed');assert.equal(status.requestedOutcomeVerified,false);
+ assert.equal((await m.run(a,context)).idempotentReplay,true);assert.equal(launches.length,1);
+});
+test('a protected incomplete broker claim is explicit and never retried',async t=>{
+ const {m,launches}=await fixture(t,{protectedExecutor:true});const a={operationId:'orphan-claim-incomplete',plan:'image_scan'};await m.run(a,context);
+ const {id,request:stored}=await m.request(a.operationId,context),root=await m.receiptRoot(stored,id);await fs.mkdir(root,{recursive:true});
+ await fs.writeFile(path.join(root,'orphan-claim.json'),JSON.stringify({version:1,id,state:'reconciliation_required',reasonCode:'MAINTENANCE_BROKER_CLAIM_INCOMPLETE',effectOutcome:'unconfirmed'}));
+ const status=await m.status(a,context);assert.equal(status.state,'reconciliation_required');assert.equal(status.pending,false);assert.equal(status.effectOutcome,'unconfirmed');
+ assert.equal((await m.run(a,context)).idempotentReplay,true);assert.equal(launches.length,1);
 });
 test('a stopped broker can expose verified historical storage without authorizing new repairs',async t=>{
  const {m,broker}=await fixture(t,{protectedExecutor:true});await m.run(request,context);
@@ -86,11 +107,52 @@ test('image repair cannot silently obtain network access through the maintenance
  const {m,launches}=await fixture(t,{protectedExecutor:true});await assert.rejects(m.run({...request,plan:'image_repair'},context),{code:'NETWORK_COMMANDS_DISABLED'});assert.equal(launches.length,0);
 });
 
+const driverRequest=hostname=>({operationId:'signed-driver-owned-001',plan:'signed_driver_install',expectedHostname:hostname,driverZipPath:'C:\\Users\\Komlan\\Downloads\\chipset.zip',driverZipSha256:'fcedb37da836083325fbc614a137d265d9c209fbbdd354f610e130f8a30e67d2',driverInfPath:'INF(v10.1.18295.8201)/DriverFiles/production/Windows10-x64/CometLakePCH-VSystemThermal.inf',deviceHardwareId:'PCI\\VEN_8086&DEV_A3B1'});
+test('signed driver request freezes the exact archive, INF, hardware ID and target before dispatch',async t=>{
+ const {m,c,launches}=await fixture(t,{protectedExecutor:true}),a=driverRequest(c.hostname);
+ const first=await m.run(a,context);assert.equal(first.elevation,'existing_enrolled_executor');
+ const stored=(await m.request(a.operationId,context)).request;assert.equal(stored.driverZipSha256,a.driverZipSha256);assert.equal(stored.deviceHardwareId,a.deviceHardwareId);assert.match(stored.fingerprint,/^[a-f0-9]{64}$/);
+ for(const changed of [{driverZipSha256:'b'.repeat(64)},{driverInfPath:'INF/Windows10-x64/other.inf'},{deviceHardwareId:'PCI\\VEN_8086&DEV_A3A1'}])await assert.rejects(m.run({...a,...changed},context),{code:'MAINTENANCE_DRIVER_NOT_APPROVED'});
+ await assert.rejects(m.run({...a,driverZipPath:'C:\\Users\\Komlan\\Downloads\\other.zip'},context),{code:'MAINTENANCE_CONFLICT'});
+ assert.equal((await m.run(a,context)).idempotentReplay,true);assert.equal(launches.length,1);
+});
+test('signed driver plan refuses ambiguous target, traversal and network archive paths before dispatch',async t=>{
+ const {m,c,launches}=await fixture(t,{protectedExecutor:true}),a=driverRequest(c.hostname);
+ for(const changed of [{expectedHostname:'OTHER-PC'},{driverZipPath:'\\\\remote\\share\\chipset.zip'},{driverZipPath:'C:\\Users\\..\\chipset.zip'},{driverInfPath:'../escape.inf'},{driverInfPath:'INF\\unsafe.inf'},{driverInfPath:'INF/CON.inf'},{deviceHardwareId:'PCI\\VEN_8086&DEV_A3B1; exit 1'}])await assert.rejects(m.run({...a,...changed},context),{code:changed.expectedHostname?'MAINTENANCE_TARGET_REQUIRED':'INVALID_ARGUMENT'});
+ assert.equal(launches.length,0);
+});
+test('a signed driver plan never uses an elevated token without the protected broker',async t=>{
+ const {m,c,launches}=await fixture(t);await assert.rejects(m.run(driverRequest(c.hostname),context),{code:'WINDOWS_ADMINISTRATOR_EXECUTOR_REQUIRED'});assert.equal(launches.length,0);
+});
+test('signed driver completion requires archived source, trusted catalog and exact target readback',async t=>{
+ const {m,c}=await fixture(t,{protectedExecutor:true}),a=driverRequest(c.hostname);await m.run(a,context);
+ const {id,request:stored}=await m.request(a.operationId,context),root=await m.receiptRoot(stored,id);await fs.mkdir(root,{recursive:true});
+ const device={hardwareId:a.deviceHardwareId,instanceId:'PCI\\VEN_8086&DEV_A3B1\\FIXTURE',beforeProblemCode:28,afterProblemCode:0,beforeDriverInfName:'',beforeDriverVersion:'',beforeDriverProvider:'',afterDriverInfName:'oem24.inf',afterDriverVersion:'10.1.18295.8201',afterDriverProvider:'Intel',sourceInfBound:true,healthyAssociationPreserved:false,associationVerified:true};
+ const step={index:0,command:'pnputil.exe',exitCode:0,attempted:true,restartRequired:false,pnputilAccepted:true,deviceHardwareId:a.deviceHardwareId,driverInfPath:a.driverInfPath,affectedDevices:[device],sourceInfSha256:'a'.repeat(64),sourceArchiveVerified:true,sourceArchiveSha256:a.driverZipSha256,catalogVerified:true,deviceVerified:true,readbackState:'verified'};
+ const result={version:1,id,fingerprint:stored.fingerprint,plan:stored.plan,state:'completed',effectOutcome:'verified',elevatedObserved:true,steps:[step]};
+ for(const changed of [{sourceArchiveVerified:false},{sourceArchiveSha256:'b'.repeat(64)},{catalogVerified:false},{sourceInfSha256:'bad'},{deviceHardwareId:'PCI\\VEN_8086&DEV_A3A1'},{driverInfPath:'wrong.inf'},{affectedDevices:[]},{affectedDevices:[{...device,hardwareId:'PCI\\VEN_8086&DEV_A3A3'}]},{affectedDevices:[{...device,afterProblemCode:28}]},{affectedDevices:[{...device,afterDriverInfName:''}]},{affectedDevices:[{...device,sourceInfBound:false}]},{affectedDevices:[device,{...device}]},{deviceVerified:false},{pnputilAccepted:false},{exitCode:259}]){
+  await fs.writeFile(path.join(root,'result.json'),JSON.stringify({...result,steps:[{...step,...changed}]}));await assert.rejects(m.status(a,context),{code:'MAINTENANCE_RECEIPT_INVALID'});
+ }
+ await fs.writeFile(path.join(root,'result.json'),JSON.stringify(result));const status=await m.status(a,context);assert.equal(status.state,'completed');assert.equal(status.completionScope,'DEVICE_AND_DRIVER_ASSOCIATION_READBACK');assert.equal(status.steps[0].deviceVerified,true);assert.equal(status.requestedOutcomeVerified,false);
+});
+test('signed driver interruption retains an attempted, unconfirmed effect without a blind retry',async t=>{
+ const {m,c}=await fixture(t,{protectedExecutor:true}),a=driverRequest(c.hostname);await m.run(a,context);
+ const {id,request:stored}=await m.request(a.operationId,context),root=await m.receiptRoot(stored,id);await fs.mkdir(root,{recursive:true});
+ const attempted={index:0,command:'pnputil.exe',exitCode:-1,attempted:true,restartRequired:false,pnputilAccepted:false,deviceHardwareId:a.deviceHardwareId,driverInfPath:a.driverInfPath,affectedDevices:[],sourceInfSha256:'a'.repeat(64),sourceArchiveVerified:true,sourceArchiveSha256:a.driverZipSha256,catalogVerified:true,deviceVerified:false,readbackState:'unconfirmed'};
+ const interrupted={version:1,id,fingerprint:stored.fingerprint,plan:stored.plan,state:'cancelled',reasonCode:'OWNER_CONTROL_STOPPED',effectOutcome:'unconfirmed',elevatedObserved:true,steps:[attempted]};
+ await fs.writeFile(path.join(root,'result.json'),JSON.stringify(interrupted));
+ const observed=await m.status(a,context);assert.equal(observed.pending,false);assert.equal(observed.effectOutcome,'unconfirmed');assert.equal(observed.steps[0].attempted,true);assert.equal(observed.steps[0].exitCode,-1);
+ assert.equal((await m.run(a,context)).idempotentReplay,true);
+ await fs.writeFile(path.join(root,'result.json'),JSON.stringify({...interrupted,effectOutcome:'not_dispatched'}));await assert.rejects(m.status(a,context),{code:'MAINTENANCE_RECEIPT_INVALID'});
+ const blocked={version:1,id,fingerprint:stored.fingerprint,plan:stored.plan,state:'failed',reasonCode:'MAINTENANCE_DRIVER_RECONCILIATION_REQUIRED',effectOutcome:'not_dispatched',elevatedObserved:true,steps:[]};
+ await fs.writeFile(path.join(root,'result.json'),JSON.stringify(blocked));const refused=await m.status(a,context);assert.equal(refused.effectOutcome,'not_dispatched');assert.equal(refused.reasonCode,'MAINTENANCE_DRIVER_RECONCILIATION_REQUIRED');assert.equal(refused.pending,false);
+});
+
 test('native parser, bounded file reads and ACL construction qualify without installing an executor',{skip:process.platform!=='win32'},async t=>{
  const c=await tempConfig();t.after(()=>fs.rm(c.__root,{recursive:true,force:true}));
  const script=fileURLToPath(new URL('./fixtures/windows-maintenance-io.ps1',import.meta.url)),root=fileURLToPath(new URL('../',import.meta.url));
  const {stdout}=await invoke(shellInvocation('', 'win32').executable,['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',script,'-AgentRoot',root,'-OutputRoot',c.__root],{windowsHide:true,timeout:20000,encoding:'utf8'});
- const result=JSON.parse(stdout.trim());assert.equal(result.scriptsParsed,5);assert.equal(result.administratorInstallationTested,false);
+ const result=JSON.parse(stdout.trim());assert.equal(result.scriptsParsed,6);assert.equal(result.administratorInstallationTested,false);
  for(const field of ['boundedRead','oversizeRejected','userSpoolRejected','administratorAclTemplate','atomicFileSecurityConstructor'])assert.equal(result[field],true,field);
 });
 
