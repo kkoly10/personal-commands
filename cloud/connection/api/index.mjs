@@ -8,8 +8,15 @@ import {WebHubStore} from '../src/web-hub-store.mjs';
 import {browserMcpHandler} from '../src/browser-mcp.mjs';
 import {serveBrowserEntry} from '../src/browser-entry.mjs';
 import {WorkspaceAuth} from '../src/workspace-auth.mjs';
+import {MeshControlTransport,createMeshRecoveryService,parseMeshRecoveryConfig} from '../src/mesh-recovery.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
-let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth;
+let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth,meshRecovery;
+function meshRecoveryForMcp(){
+ if(!process.env.PC_MESH_RECOVERY_CONFIG||!process.env.PC_MESH_RECOVERY_USER||!process.env.PC_MESH_RECOVERY_PASSWORD)return null;
+ const config=parseMeshRecoveryConfig(process.env.PC_MESH_RECOVERY_CONFIG);
+ meshRecovery??=createMeshRecoveryService({config,transport:new MeshControlTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_USER,password:process.env.PC_MESH_RECOVERY_PASSWORD})});
+ return meshRecovery;
+}
 function authForWeb(){
  if(!process.env.PC_AUTH_SUPABASE_URL&&!process.env.PC_AUTH_SUPABASE_KEY)return undefined;
  workspaceAuth??=new WorkspaceAuth({url:process.env.PC_AUTH_SUPABASE_URL,key:process.env.PC_AUTH_SUPABASE_KEY,ownerToken:process.env.PC_OWNER_TOKEN,hubUrl:new URL(process.env.PC_PUBLIC_URL??process.env.PC_WEB_UPSTREAM_URL??'https://personal-commands-connection.vercel.app').origin});
@@ -62,10 +69,10 @@ export default async function handler(req,res){
    }
   }
   if(pathname==='/mcp'){
-   mcp??=connectionMcpHandler(store,{defaultDeviceId:process.env.PC_DEFAULT_DEVICE_ID,ownerToken:process.env.PC_OWNER_TOKEN});return await mcp(req,res);
+   mcp??=connectionMcpHandler(store,{defaultDeviceId:process.env.PC_DEFAULT_DEVICE_ID,ownerToken:process.env.PC_OWNER_TOKEN,meshRecovery:meshRecoveryForMcp()});return await mcp(req,res);
   }
   if(pathname==='/mcp/hub'){
-   hubMcp??=connectionMcpHandler(store,{ownerToken:process.env.PC_OWNER_TOKEN,surface:'hub'});return await hubMcp(req,res);
+   hubMcp??=connectionMcpHandler(store,{ownerToken:process.env.PC_OWNER_TOKEN,surface:'hub',meshRecovery:meshRecoveryForMcp()});return await hubMcp(req,res);
   }
   if(pathname==='/mcp/browser'){
    browserMcp??=browserMcpHandler(store,{ownerToken:process.env.PC_OWNER_TOKEN});return await browserMcp(req,res);

@@ -50,7 +50,7 @@ export function content(value,tool){
  const blocks=[{type:'text',text:JSON.stringify(image?{...metadata,imageDataReturnedSeparately:true}:value??null)}];
  if(image)blocks.push({type:'image',data,mimeType:value.mimeType});return blocks;
 }
-export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='legacy'}){
+export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='legacy',meshRecovery=null}){
  const principal=createHash('sha256').update(ownerToken).digest('hex');
  const build=()=>{
   const server=new McpServer({name:'personal-commands',version:'0.5.0'},{capabilities:{tools:{listChanged:false}},maxToolInputElements:10000,instructions:surface==='hub'?'Discover computers with devices.list. devices.select returns a fixed native MCP connection URL. A specialist may connect there to call native tools directly, or use devices.call with an explicit deviceId. Selection never changes another chat or silently redirects offline calls.':deviceInstructions});
@@ -74,6 +74,10 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
    const r=await wrap(call,a.tool)(a);r.content.unshift({type:'text',text:JSON.stringify({deviceId:a.deviceId})});return r;
   });
   server.registerTool('devices.receipt',{description:'Reconcile a command using its deviceId and requestId after a lost connection or a pending response. A queued/dispatched state means work is still pending; completed contains its result. Does not execute or replay the command. Receipts are retained for 24 hours.',inputSchema:z.strictObject({deviceId:id,requestId:id}),annotations:read},wrap(a=>store.receipt(a.deviceId,a.requestId,principal)));
+  server.registerTool('mesh.recovery.inspect',{description:'Use the separately enrolled MeshCentral agent to inspect one exact Windows computer when its normal Personal Commands connection is unavailable. The target reads local Stop, Private and Full Control state fresh before each fixed read-only diagnostic. This route does not use the device dispatch database, run arbitrary shell, grant administrator rights, or retry an uncertain command.',inputSchema:z.strictObject({deviceId:id,diagnostic:z.enum(['identity','windows_version','agent_task','update_service']),requestId:id.optional()}),annotations:read},wrap(async a=>{
+   if(!meshRecovery)throw Object.assign(Error('Mesh recovery not configured'),{code:'MESH_RECOVERY_NOT_CONFIGURED'});
+   return meshRecovery.inspect(a);
+  },'mesh.recovery.inspect'));
   server.registerTool('devices.add',{description:'Create a one-use, 24-hour invitation to add a computer. Open setupUrl on that computer. Windows setup installs and reconnects automatically without per-command approvals.',inputSchema:z.strictObject({label:z.string().min(1).max(80),platform:z.enum(['win32','darwin'])}),annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:false,openWorldHint:true}},wrap(async a=>{const invitation=await store.invite(a),url=process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',bundle={...invitation,url,platform:a.platform,protocolVersion:1};return {...bundle,setupUrl:url+'/setup.html#'+Buffer.from(JSON.stringify(bundle)).toString('base64url')};}));
   // Preserve the existing Mac plugin contracts while explicit device tools can
   // address every enrolled computer. There is no mutable global default.

@@ -1189,6 +1189,20 @@
       "acceptance": "A packaged local same-account administrator handoff, no remote elevation tool, verified protected broker readback, protected pending-update recovery, no UAC for matching stopped broker, preserved Stop/Private, and owner-computer installation and fixed-plan acceptance.",
       "report": "docs/WINDOWS-ADMINISTRATOR-MAINTENANCE-SETUP-2026-10-26.md",
       "evidence": "docs/evidence/2026-10-26/windows-administrator-maintenance-setup/acceptance.json"
+    },
+    {
+      "id": "SCOPE-065",
+      "title": "Bounded AI Mesh recovery diagnostics independent of device dispatch",
+      "origin": "Owner October 26 request for AI-controlled remote recovery on enrolled Windows computers when the normal Personal Commands device worker or database path is unavailable.",
+      "reason": "The existing online remote desktop bridge depends on the Personal Commands worker. MeshCentral supplies a second transport, but direct Mesh commands and KVM do not automatically enforce the local owner controls.",
+      "workstreams": ["REMOTE-03", "REMOTE-04", "QA-02"],
+      "displaces": [],
+      "status": "SOURCE_READ_ONLY_DIAGNOSTICS_VERIFIED_LIVE_REPLY_UNSTABLE_AI_CONTROL_OPEN",
+      "acceptance": "Exact authenticated device-to-Mesh node binding, fixed read-only target diagnostics, fresh local Stop/Private/Full checks, independent result nonce and identity, bounded no-retry uncertainty, local cloud regression and live receipt. The live Mesh runcommand reply remains unqualified; offline AI observe/act and privileged repair require a target-side AgentRuntime endpoint and separate installed acceptance.",
+      "report": "docs/MESH-AI-RECOVERY-2026-10-26.md",
+      "liveAiControlQualified": false,
+      "installed": false,
+      "deployed": false
     }
   ]
 }

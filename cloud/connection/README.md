@@ -2,6 +2,8 @@
 
 The service retains the existing MCP/device routes and serves the public product page plus the direct-action workspace at `/app/`. The workspace uses the selected computer's current native catalog and the existing owner connection. It does not require an AI chat or provider key.
 
+An isolated, read-only `mesh.recovery.inspect` source route is documented in [SCOPE-064](../../docs/MESH-AI-RECOVERY-2026-10-26.md). It requires server-side `PC_MESH_RECOVERY_CONFIG`, `PC_MESH_RECOVERY_USER` and `PC_MESH_RECOVERY_PASSWORD`; no production values are currently provisioned. The config has provider `meshcentral`, an HTTPS origin, one exact `mesh//` group ID, and a `devices` object keyed by Personal Commands UUID. Each device entry contains an exact Mesh `nodeId`, Windows `stateDir` and `expectedUser`. Do not publish the config or credential to the PWA. The route is not a replacement for the native worker or a live-qualified remote desktop path.
+
 ## Development
 
 From the repository root:
