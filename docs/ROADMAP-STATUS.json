@@ -6197,5 +6197,20 @@
     "installedAgentChanged": false,
     "databaseHostRootCause": "UNPROVEN",
     "liveReadbackAndDeviceEffects": "OPEN"
+  },
+  "windowsSignedDriverMaintenance20261026": {
+    "scopeId": "SCOPE-063",
+    "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_INSTALLED_ADMINISTRATOR_UPDATE_OPEN",
+    "report": "docs/WINDOWS-SIGNED-DRIVER-MAIN-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/signed-driver-main/native-windows-qa.md",
+    "sourceCommit": "53a1791b5bc5c402f7347063a307b80e50d3f40b",
+    "macAgentTests": { "pass": 1005, "fail": 0, "skip": 159 },
+    "cloudTests": { "pass": 304, "fail": 0, "skip": 12 },
+    "nativeWindows11DisposableVerified": true,
+    "windows10ExistingBrokerProbeVerified": true,
+    "windows10NewBrokerInstalled": false,
+    "chipsetDriverInstalled": false,
+    "windows11UpgradeCompleted": false,
+    "adminSetupRequirement": "ONE_TIME_LEGITIMATE_ELEVATION"
   }
 }
