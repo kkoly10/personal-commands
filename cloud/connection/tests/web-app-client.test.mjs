@@ -52,7 +52,8 @@ test('remote-control page offers a mapped offline computer but never claims Mesh
  const page=source.slice(source.indexOf('function remoteControlPage()'),source.indexOf('function help()'));
  const state={remote:{deviceId:win,state:'provider_signin_required',launchable:true,embeddable:true,url:`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`},remoteFrameDeviceId:null};
  const model={selectedId:win,device:{id:win,label:'Fixture PC',status:'online'}};
- const context={state,model,online:()=>true,safeRemoteControlUrl,heading:()=>'',devicePicker:()=>'',icon:()=>'',e:escapeHtml};
+ let hubOnline=true;
+ const context={state,model,online:()=>hubOnline,safeRemoteControlUrl,heading:()=>'',devicePicker:()=>'',icon:()=>'',e:escapeHtml};
  vm.runInNewContext(page+';globalThis.page=remoteControlPage;',context);
  assert.match(context.page(),/href="https:\/\/remote\.example\.test/);
  assert.match(context.page(),/data-embed-remote/);
@@ -62,6 +63,14 @@ test('remote-control page offers a mapped offline computer but never claims Mesh
  assert.match(context.page(),/src="\/app\/api\/remote-frame\?deviceId=11111111-1111-4111-8111-111111111111"/);
  assert(!context.page().includes('login='));
  assert.match(context.page(),/MeshCentral agent status is unverified/);
+ hubOnline=false;
+ assert.match(context.page(),/previously loaded device mapping/);
+ assert.match(context.page(),/href="https:\/\/remote\.example\.test/);
+ assert.doesNotMatch(context.page(),/data-check-remote(?![^>]*disabled)/);
+ state.remote=null;
+ assert.doesNotMatch(context.page(),/href="https:\/\/remote\.example\.test/);
+ state.remote={deviceId:win,state:'provider_signin_required',launchable:true,embeddable:true,url:`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`};
+ hubOnline=true;
  model.selectedId=mac;assert(!context.page().includes('href="https://remote.example.test'));
  assert(!context.page().includes('<iframe'));
  model.selectedId=win;model.device.status='offline';assert(context.page().includes('href="https://remote.example.test'));
