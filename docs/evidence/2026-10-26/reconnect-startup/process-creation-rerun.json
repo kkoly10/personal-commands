@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "sessionId": "254659b8-b870-4983-b135-673bc3967d87",
+  "rendered": "[stdout] ✔ shared PowerShell worker/installer host termination at creation leaves no unassigned suspended child (2039.5795ms)\n[stdout] ℹ Owned shared launch-boundary result: {\"childRetired\":true,\"childPid\":4548,\"startTicks\":639285911612480900,\"hostExited\":true,\"payloadCreated\":false}\n[stdout] ✔ host termination immediately after CreateProcess leaves no suspended child outside its job (2109.2451ms)\n[stdout] ℹ Owned native launch-boundary fixture: C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-wjpsYE\n[stdout] ✔ rapid managed cancellation at varied launch stages releases every session and spares unrelated work (1448.4341ms)\n[stdout] ℹ tests 3\n[stdout] ℹ suites 0\n[stdout] ℹ pass 3\n[stdout] ℹ fail 0\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 7711.0691"
+}
