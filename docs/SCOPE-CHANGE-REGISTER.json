@@ -994,7 +994,7 @@
       "id": "SCOPE-054",
       "title": "Remote desktop infrastructure and Tactical migration qualification",
       "origin": "Owner request October 26, 2026: use the existing Kocre IT Tactical RMM/MeshCentral installation and move it from Hetzner to DigitalOcean for Personal Commands remote device control.",
-      "reason": "The current shared development Droplet is below Tactical's fresh-server requirement; old enrollment, licensing, backup, identity and provider sessions require explicit verification before migration or product integration.",
+      "reason": "The current shared development Droplet is below Tactical's fresh-server requirement. The owner confirmed the old Hetzner account is deactivated with no backup, and selected a separate 4 GiB DigitalOcean host for fresh installation and re-enrollment; licensing, identity and provider sessions remain open.",
       "workstreams": [
         "REMOTE-03",
         "REMOTE-04",
@@ -1003,12 +1003,14 @@
       ],
       "displaces": [],
       "status": "LOCAL_INFRA_CHECKPOINT_NO_LIVE_MIGRATION",
-      "acceptance": "Prove old Tactical backup and disposable restore, choose eligible isolated host, retain exact domains and enrollment, verify authenticated provider session and installed remote control before any full-capability claim.",
+      "acceptance": "Fresh supported Tactical host, exact observed DNS trio and TLS, new agent enrollment with disposable-device remote control, new off-host backup and restore test, authenticated provider/workspace binding, and installed Personal Commands acceptance before any full-capability claim.",
       "report": "docs/REMOTE-DESKTOP-INFRA-2026-10-26.md",
       "productionChanged": false,
       "dnsChanged": false,
       "newDropletCreated": false,
-      "liveProviderEnabled": false
+      "liveProviderEnabled": false,
+      "ownerSelectedSeparateFourGiBHost": true,
+      "oldHetznerBackupAvailable": false
     }
   ]
 }

@@ -6077,6 +6077,9 @@
     },
     "directMeshIsolatedLoopbackBoot": true,
     "tacticalBackupRestored": false,
+    "ownerSelectedSeparateFourGiBHost": true,
+    "oldHetznerBackupAvailable": false,
+    "freshTacticalInstallationRequired": true,
     "newDropletCreated": false,
     "dnsChanged": false,
     "personalCommandsIntegrationInstalled": false
