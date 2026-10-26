@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-25",
+  "asOf": "2026-10-26",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -962,6 +962,19 @@
       "evidence": "docs/evidence/2026-10-25/maintenance-heartbeat/acceptance.json",
       "installedSourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
       "remaining": "Actual mutating OS repair, protected-upgrade lifecycle and original product gates remain open."
+    },
+    {
+      "id": "SCOPE-053",
+      "title": "AI screen observation and UI input on an explicitly selected online computer",
+      "origin": "Owner request on October 26, 2026 for AI-invokable remote screen control through Personal Commands",
+      "reason": "Give AI clients a concise exact-device screen and native UI route without implying independent remote enrollment or bypassing local owner controls.",
+      "workstreams": ["REMOTE-01", "REMOTE-03", "MULTI-01", "QA-02"],
+      "displaces": [],
+      "status": "SOURCE_QUALIFIED_NOT_DEPLOYED",
+      "acceptance": "Use the installed agent only while its device is online; return native screen image or digest-bound continuation and accessibility snapshot, require Windows PID/window binding for input, preserve native Stop/Private and durable receipts, then verify with actual installed ChatGPT and target readback before a live claim.",
+      "report": "docs/REMOTE-DESKTOP-AI-BRIDGE-2026-10-26.md",
+      "offlineMeshAiControlQualified": false,
+      "installed": false
     }
   ]
 }
