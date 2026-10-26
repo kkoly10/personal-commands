@@ -22,7 +22,7 @@ test('Git checkout and packaged maintenance scripts retain LF on every build hos
 test('installer preflight rejects CRLF and lone CR in a hash-bound script',async t=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-maintenance-eol-'));
  t.after(()=>fs.rm(root,{recursive:true,force:true}));
- const target=path.join(root,'agent','src','platform');await fs.mkdir(target,{recursive:true});
+ const target=path.join(root,'src','platform');await fs.mkdir(target,{recursive:true});
  for(const name of names)await fs.writeFile(path.join(target,name),'line one\nline two\n');
  await assertWindowsHashBoundScriptEol(root);
  for(const bad of ['line one\r\nline two\r\n','line one\rline two\n']){
