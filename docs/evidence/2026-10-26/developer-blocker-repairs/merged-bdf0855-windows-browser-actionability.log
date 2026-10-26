@@ -1,0 +1,24 @@
+▶ verified browser clicks handle visible edges, hover and transient layout without forcing overlays
+  ✔ an uncovered part remains usable when the center is obscured (410.1866ms)
+  ✔ hover-expanded sidebar does not trap the next selector action (545.4357ms)
+  ✔ temporary full cover is awaited before exactly one click (1066.4093ms)
+  ✔ permanent full cover never receives a forced click (1833.194ms)
+  ✔ an overlay that appears on hover is rechecked before pressing (1925.3987ms)
+  ✔ a target moving on hover is remeasured without duplicate events (407.9578ms)
+  ✔ disabled target remains blocked (201.993ms)
+  ✔ stop during actionability waiting cancels before input (358.1942ms)
+  ✔ same operation replay does not produce another browser event (386.7909ms)
+  ✔ clipped target uses a point inside the actual visible part (349.2243ms)
+  ✔ last-moment cover after journal save prevents the press (451.2637ms)
+  ✔ removing the target while waiting never clicks its replacement (375.3406ms)
+  ✔ a changed control epoch interrupts the pre-click wait (367.7666ms)
+  ✔ navigation during waiting never reuses the target in a new document (380.404ms)
+✔ verified browser clicks handle visible edges, hover and transient layout without forcing overlays (11079.5246ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11460.4884
