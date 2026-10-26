@@ -18,7 +18,7 @@ if($Mode -eq 'Inspect') {
  [ordered]@{version=1;elevated=[bool](Get-ProcessElevation $subject.Id);subjectPid=$subject.Id;subjectStartTicks=$subject.StartTime.ToUniversalTime().Ticks.ToString();observation='OS_PROCESS_TOKEN';broker=$broker} | ConvertTo-Json -Depth 4 -Compress
  exit 0
 }
-$allowed=@('probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset','signed_driver_install')
+$allowed=@('probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset','signed_driver_install','upgrade_diagnostics')
 Assert-MaintenanceCanonicalPath $TaskRoot
 $bytes=Read-MaintenanceBytes (Join-Path $TaskRoot 'request.json')
 if((Get-MaintenanceBytesHash $bytes) -cne $RequestSha256){throw 'MAINTENANCE_REQUEST_CHANGED'}
@@ -57,6 +57,7 @@ function Save-Result([string]$State,[string]$Reason='') {
   $value.completionScope='DEVICE_AND_DRIVER_ASSOCIATION_READBACK'
   if($script:stepsCompleted.Count -gt 0){$value.effectOutcome=if($State -eq 'completed'){'verified'}else{'unconfirmed'}}
  }
+ if($request.plan -eq 'upgrade_diagnostics'){$value.completionScope='WINDOWS_UPGRADE_DIAGNOSTIC_SNAPSHOT'}
  $target=Join-Path $TaskRoot 'result.json'
  if($protected){Write-MaintenanceProtectedJson -Path $target -Value $value -ReaderSid $ownerSid -Replace;return}
  $temporary=Join-Path $TaskRoot ('result-'+[Guid]::NewGuid().ToString('N')+'.tmp')
@@ -97,6 +98,16 @@ try {
   $assert={ $reason=Stop-Reason;if($reason){throw $reason} }
   $value=Invoke-FixedPortableOsReset -ExpectedHostname $request.expectedHostname -TaskRoot $TaskRoot -AssertActive $assert -ProtectedReaderSid $ownerSid
   $script:stepsCompleted=@([ordered]@{index=0;command='registry.portable_os_reset';exitCode=0;restartRequired=$value.changed;registryValueVerified=$value.registryValueVerified;changed=$value.changed;before=$value.before;after=$value.after;backupCreated=$value.backupCreated;backupSha256=$value.backupSha256})
+  Save-Result 'completed';exit 0
+ }
+ if($request.plan -eq 'upgrade_diagnostics'){
+  $library=Join-Path $PSScriptRoot 'windows-upgrade-evidence.ps1'
+  if((Get-FileHash -LiteralPath $library -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.upgradeLibrarySha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
+  . $library
+  $assert={ $reason=Stop-Reason;if($reason){throw $reason} }
+  $evidence=Get-WindowsUpgradeEvidence -AssertActive $assert
+  $reason=Stop-Reason;if($reason){Save-Result 'cancelled' $reason;exit 0}
+  $script:stepsCompleted=@([ordered]@{index=0;command='windows.upgrade_diagnostics';exitCode=0;restartRequired=$false;evidence=$evidence})
   Save-Result 'completed';exit 0
  }
  $driver=$null

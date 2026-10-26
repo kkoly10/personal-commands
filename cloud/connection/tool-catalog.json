@@ -5878,7 +5878,7 @@
   },
   {
     "name": "system.maintenance.run",
-    "description": "Run one fixed Windows DISM/SFC diagnostic batch, exact PortableOperatingSystem repair, or a signed INF from a SHA-256-pinned ZIP under the already enrolled administrator executor. Driver installation requires the target hostname, archive path/hash, exact INF path and hardware ID; it never runs an OEM executable or reboots. Reuse the original task instruction. Repair plans require a separately owner-enrolled, OS-verified fixed executor and administrator-owned receipts. The read-only probe may use an existing elevated token. Never requests a per-task login, UAC prompt or desktop approval. Missing or outdated administrator capability is reported without dispatch. No arbitrary elevated commands. The fixed executor is provisioned or updated by an OS-authorized setup process, not by a task. Stable operationId; inspect status after uncertain replies. Completion proves the scoped OS command and readback, not the entire user goal.",
+    "description": "Run one fixed Windows DISM/SFC diagnostic batch, read-only upgrade diagnostics (TPM, firmware, Secure Boot, BitLocker status without keys, bounded rollback logs and driver models), exact PortableOperatingSystem repair, or a signed INF from a SHA-256-pinned ZIP under the already enrolled administrator executor. Driver installation requires the target hostname, archive path/hash, exact INF path and hardware ID; it never runs an OEM executable or reboots. Reuse the original task instruction. Repair plans require a separately owner-enrolled, OS-verified fixed executor and administrator-owned receipts. The read-only probe may use an existing elevated token. Never requests a per-task login, UAC prompt or desktop approval. Missing or outdated administrator capability is reported without dispatch. No arbitrary elevated commands. The fixed executor is provisioned or updated by an OS-authorized setup process, not by a task. Stable operationId; inspect status after uncertain replies. Completion proves the scoped OS command or diagnostic snapshot, not upgrade readiness or the entire user goal.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -5905,7 +5905,8 @@
             "system_verify",
             "system_repair",
             "portable_os_reset",
-            "signed_driver_install"
+            "signed_driver_install",
+            "upgrade_diagnostics"
           ]
         },
         "expectedHostname": {
