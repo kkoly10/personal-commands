@@ -95,3 +95,7 @@ All generated effect files and package copies are under marked fresh `pc-update-
 ## Verification record
 
 Evidence is in `docs/evidence/2026-10-26/account-updates/`. Source revision, native results, actual scenario metrics, original failures and rollout status are recorded there as work completes. No claim of deployed automatic updates is made by this document.
+
+### Final adversarial boundary review
+
+Two additional red regressions reproduced ordinary operation-ID collisions with inherited JavaScript property names and an overly optimistic status field. Receipt lookup now uses own properties, and status explicitly says live cloud continuity is not verified; only the independent persistent-socket experiment establishes its bounded continuity result. The opt-in demo also refuses an existing output path before creating a new run and removes its claim after successfully saving evidence. Three added boundary cases passed locally; the complete updated selection is being repeated on the native targets.

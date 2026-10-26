@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {rig,stableTransport,until,effects} from '../tests/fixtures/account-update-fixture.mjs';
 import {prototypeChildCount} from '../src/updates/prototype-supervisor.mjs';
 const args=process.argv.slice(2);if(args.length!==4||args[0]!=='--expected-hostname'||args[2]!=='--out'||os.hostname()!==args[1]||!path.isAbsolute(args[3]))throw Error('Explicit exact hostname and absolute new evidence path required.');
-const out=args[3];await fs.mkdir(path.dirname(out),{recursive:true});const claim=await fs.open(out+'.claim','wx');await claim.close();
+const out=args[3];await fs.lstat(out).then(()=>{throw Error('EVIDENCE_ALREADY_EXISTS');},error=>{if(error.code!=='ENOENT')throw error;});await fs.mkdir(path.dirname(out),{recursive:true});const claim=await fs.open(out+'.claim','wx');await claim.close();
 const record={schema:1,scope:'ISOLATED_UPDATE_PROTOTYPE_NOT_INSTALLED',startedAt:new Date().toISOString(),hostname:os.hostname(),platform:process.platform,osRelease:os.release(),arch:process.arch,node:process.version,status:'running',installedServicesChanged:false,permissionChanges:false,samples:[],cleanup:{}};
 let setup,transport,lease,work,activation,queued,unblock,armed=false;
 try{
@@ -37,5 +37,5 @@ finally{
  try{unblock?.();lease?.release();await Promise.allSettled([work,activation,queued].filter(Boolean));if(transport)await transport.close();if(setup){await setup.close();await setup.channel.close();await fs.rm(setup.root,{recursive:true,force:true});record.cleanup.fixtureDirectoryAbsent=await fs.lstat(setup.root).then(()=>false,e=>e.code==='ENOENT');}record.cleanup.remainingFixtureChildren=prototypeChildCount();assert.equal(record.cleanup.remainingFixtureChildren,0);}
  catch(error){record.status='failed';record.cleanup.error=error.code??error.message;process.exitCode=1;}
  const agent=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');record.sourceHashes={};for(const file of ['src/updates/prototype-manifest.mjs','src/updates/prototype-supervisor.mjs','tests/fixtures/account-update-fixture.mjs','scripts/prototype-account-updates.mjs'])record.sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(agent,file))).digest('hex');
- record.finishedAt=new Date().toISOString();await fs.writeFile(out,JSON.stringify(record,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({status:record.status,hostname:record.hostname,scope:record.scope,connection:record.connection,observedEffects:record.observedEffects?.length,cleanup:record.cleanup,evidence:out}));
+ record.finishedAt=new Date().toISOString();await fs.writeFile(out,JSON.stringify(record,null,2)+'\n',{flag:'wx'});await fs.unlink(out+'.claim');console.log(JSON.stringify({status:record.status,hostname:record.hostname,scope:record.scope,connection:record.connection,observedEffects:record.observedEffects?.length,cleanup:record.cleanup,evidence:out}));
 }

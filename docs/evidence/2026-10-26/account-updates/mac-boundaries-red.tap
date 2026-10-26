@@ -1,0 +1,48 @@
+TAP version 13
+# Subtest: ordinary operation IDs cannot collide with inherited JavaScript properties
+not ok 1 - ordinary operation IDs cannot collide with inherited JavaScript properties
+  ---
+  duration_ms: 141.744125
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Account-Updates-20261026/agent/tests/account-updates-boundaries.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: 'OPERATION_CONFLICT'
+  code: 'OPERATION_CONFLICT'
+  stack: |-
+    updateError (file:///Users/komlankouhikocrecyolympe/Documents/PC-Account-Updates-20261026/agent/src/updates/prototype-manifest.mjs:6:56)
+    PrototypeUpdateSupervisor.submit (file:///Users/komlankouhikocrecyolympe/Documents/PC-Account-Updates-20261026/agent/src/updates/prototype-supervisor.mjs:107:74)
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Account-Updates-20261026/agent/tests/account-updates-boundaries.test.mjs:11:118)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: readiness metadata is not misrepresented as measured connection continuity
+not ok 2 - readiness metadata is not misrepresented as measured connection continuity
+  ---
+  duration_ms: 119.213125
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Account-Updates-20261026/agent/tests/account-updates-boundaries.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Account-Updates-20261026/agent/tests/account-updates-boundaries.test.mjs:15:67)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3336.935584

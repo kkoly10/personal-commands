@@ -100,10 +100,10 @@ export class PrototypeUpdateSupervisor {
  }
  setStop(value){this.stopped=Boolean(value);this.epoch++;if(!value)this.pump();}
  setPrivateHuman(value){this.privateHuman=Boolean(value);this.epoch++;if(!value)this.pump();}
- status(){return {supervisorPid:process.pid,phase:this.journal?.phase??'uninitialized',activeRelease:this.current?.version??null,workerPid:this.current?.child.pid??null,generation:this.journal?.generation??0,staged:!!this.journal?.staged,queued:this.queue.length,inflight:this.active.size,gateClosed:this.gate,blockers:this.journal?this.blockers():['uninitialized'],connectionPreservedByDesign:true};}
+ status(){return {supervisorPid:process.pid,phase:this.journal?.phase??'uninitialized',activeRelease:this.current?.version??null,workerPid:this.current?.child.pid??null,generation:this.journal?.generation??0,staged:!!this.journal?.staged,queued:this.queue.length,inflight:this.active.size,gateClosed:this.gate,blockers:this.journal?this.blockers():['uninitialized'],transportOwner:'prototype-supervisor',liveCloudContinuityVerified:false};}
  submit(id,{marker,delayMs=0}){
   if(!safeId(id)||typeof marker!=='string'||!/^[-A-Za-z0-9_]{1,80}$/.test(marker)||!Number.isInteger(delayMs)||delayMs<0||delayMs>1500)return Promise.reject(updateError('UPDATE_FIXTURE_OPERATION_INVALID'));
-  const fingerprint=sha256(canonical({marker,delayMs})),receipt=this.journal.receipts[id];
+  const fingerprint=sha256(canonical({marker,delayMs})),receipt=Object.hasOwn(this.journal.receipts,id)?this.journal.receipts[id]:undefined;
   if(receipt){if(receipt.fingerprint!==fingerprint)return Promise.reject(updateError('OPERATION_CONFLICT'));if(receipt.status==='completed')return Promise.resolve({...receipt.result,replayed:true});if(receipt.status==='unknown'||receipt.status==='intent'&&!this.operations.has(id))return Promise.reject(updateError('OPERATION_OUTCOME_UNKNOWN'));if(this.operations.has(id))return this.operations.get(id).promise;}
   if(this.closed||this.stopped||this.privateHuman||this.journalFault||this.journal.phase==='recovery_required'||!this.current)return Promise.reject(updateError('UPDATE_ADMISSION_PAUSED'));
   if(this.queue.length>=64||Object.keys(this.journal.receipts).length>=256&&!receipt)return Promise.reject(updateError('UPDATE_QUEUE_FULL'));
