@@ -50,3 +50,14 @@ test('safe health diagnostics retain known startup categories but exclude unknow
   const d=await connectionDiagnostics({deviceConnectionStateDir:f.state});assert.equal(d.lastWorkerFailure.code,'UNCLASSIFIED_FAILURE');assert(!JSON.stringify(d).includes('PRIVATE'));
  }
 });
+
+test('health preserves fixed Windows bootstrap helper and configuration failures',async t=>{
+ const f=await fixture(t),at='2026-10-26T05:00:23.947Z';
+ for(const code of ['WINDOWS_HELPER_FAILED','WINDOWS_HELPER_TIMEOUT','WINDOWS_DESKTOP_UNAVAILABLE','CONFIG_INVALID','CONFIG_REQUIRED','SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID']){
+  await fs.writeFile(path.join(f.state,'startup-error.json'),JSON.stringify({at,processId:324,phase:'startup_or_worker',code,message:'PRIVATE_HELPER_STDERR',input:'PRIVATE_CONNECTION_TOKEN'}));
+  const d=await connectionDiagnostics({deviceConnectionStateDir:f.state});
+  assert.equal(d.lastWorkerFailure.code,code,'known bootstrap failure was hidden from the owner');
+  assert.equal(d.lastWorkerFailure.processId,324);
+  assert(!JSON.stringify(d).includes('PRIVATE'));
+ }
+});

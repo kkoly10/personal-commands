@@ -56,6 +56,19 @@ function ConvertTo-PcUtcTimestamp($Value) {
  if($Value -is [DateTime]){return $Value.ToUniversalTime()}
  return [DateTimeOffset]::Parse([string]$Value,[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::AssumeUniversal).UtcDateTime
 }
+function Get-PcStartupFailure([string]$StateDir) {
+ # Fixed first-party metadata only; never display helper stderr or enrollment.
+ try {
+  $file=Join-Path $StateDir 'startup-error.json';$item=Get-Item -LiteralPath $file -Force -ErrorAction Stop
+  if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -gt 8192){return $null}
+  $value=Get-Content -LiteralPath $file -Raw -ErrorAction Stop|ConvertFrom-Json -ErrorAction Stop
+  $at=ConvertTo-PcUtcTimestamp $value.at
+  if($value.phase -ne 'startup_or_worker' -or $value.processId -isnot [int] -and $value.processId -isnot [long] -or $value.processId -le 0){return $null}
+  $known=@('DEVICE_STARTUP_FAILED','ERR_MODULE_NOT_FOUND','ERR_DLOPEN_FAILED','DEVICE_AUTHORITY_BUSY','DEVICE_AUTHORITY_UNAVAILABLE','DEVICE_AUTHENTICATION_REQUIRED','DEVICE_SESSION_SUPERSEDED','CONFIG_INVALID','CONFIG_REQUIRED','EACCES','EPERM','ENOENT','ENOTFOUND','EAI_AGAIN','ECONNREFUSED','ECONNRESET','ETIMEDOUT','WINDOWS_HELPER_FAILED','WINDOWS_HELPER_TIMEOUT','WINDOWS_DESKTOP_UNAVAILABLE','SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID')
+  $code=if($value.code -is [string] -and $known -ccontains $value.code){$value.code}else{'UNCLASSIFIED_FAILURE'}
+  return @{at=$at;code=$code;processId=$value.processId}
+ }catch{return $null}
+}
 function Get-PcConnectionView([string]$StateDir,[string]$WorkerPath) {
  if(Test-Path -LiteralPath (Join-Path $StateDir 'CONNECTION_PAUSED')){return @{status='disconnected';reason='Selected locally';updatedAt=$null;deviceId=$null}}
  $state=Read-PcConnectionStatus $StateDir

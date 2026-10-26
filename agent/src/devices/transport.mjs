@@ -1,6 +1,17 @@
 import https from 'node:https';
+import tls from 'node:tls';
 import {isIP} from 'node:net';
 import {deviceError} from './hub.mjs';
+
+export function hubCertificateAuthorities(config,{platform=process.platform,getCACertificates=tls.getCACertificates}={}){
+  // A supplied private-hub CA remains an exact pin. Windows' existing trusted
+  // roots supplement Node's defaults only for ordinary public-hub connections.
+  // No root is installed and hostname/chain validation remain mandatory.
+  if(config.ca!==undefined)return config.ca;
+  if(platform!=='win32'||typeof getCACertificates!=='function')return undefined;
+  try{return [...new Set([...getCACertificates('default'),...getCACertificates('system')])];}
+  catch{return undefined;} // Preserve default verification if the optional OS store cannot be read.
+}
 
 export function hubRequest(config,route,{token=config.token,body,timeoutMs=65000}={}){
   const url=new URL(route,config.url);
@@ -11,7 +22,7 @@ export function hubRequest(config,route,{token=config.token,body,timeoutMs=65000
     // route. Private .local hubs use their advertised IPv4 address; TLS still
     // validates the pinned CA and service identity independently of routing.
     const family=config.family??(url.hostname.endsWith('.local')?4:undefined);
-    const req=https.request(url,{method:data===null?'GET':'POST',ca:config.ca,servername:config.servername??(config.ca?'personal-commands-hub':isIP(url.hostname)?undefined:url.hostname),rejectUnauthorized:true,agent:false,family,
+    const req=https.request(url,{method:data===null?'GET':'POST',ca:hubCertificateAuthorities(config),servername:config.servername??(config.ca?'personal-commands-hub':isIP(url.hostname)?undefined:url.hostname),rejectUnauthorized:true,agent:false,family,
       headers:{authorization:'Bearer '+token,...(data===null?{}:{'content-type':'application/json','content-length':Buffer.byteLength(data)})}},res=>{
       let size=0;const chunks=[];
       res.on('data',chunk=>{size+=chunk.length;if(size>12*1024*1024){req.destroy(deviceError('DEVICE_RESPONSE_TOO_LARGE'));return;}chunks.push(chunk);});

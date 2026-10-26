@@ -21,9 +21,9 @@ export function cloudResult(result){
 }
 
 export class DeviceWorker {
-  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4,statusMetadata=null}){
+  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,announce=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4,statusMetadata=null}){
     if(!Number.isInteger(maxConcurrent)||maxConcurrent<1||maxConcurrent>8)throw Object.assign(Error('DEVICE_CONCURRENCY_INVALID'),{code:'DEVICE_CONCURRENCY_INVALID'});
-    this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;this.statusMetadata=statusMetadata;
+    this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.announce=announce;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;this.statusMetadata=statusMetadata;
   }
   status(status,extra={}){
     // Telemetry is not command execution. A Windows reader/virus scanner can
@@ -79,6 +79,11 @@ export class DeviceWorker {
   async run(){
     await this.status(this.announced?'connected':'connecting');
     while(!this.stopped&&!this.isStopped()){try{
+      // Announcement is repeatable metadata for this SAME session, not a
+      // command. A temporary TLS/network failure must not crash bootstrap or
+      // permit polling before identity/catalog publication is acknowledged.
+      if(this.announce&&!this.announced){await this.announce(this.session);this.announced=true;}
+      if(this.stopped||this.isStopped())break;
       if(this.activeJobs.size>=this.maxConcurrent){await Promise.race(this.activeJobs.values());continue;}
       // The existing AgentRuntime arbitrates conflicting resources. Dispatch
       // independent work concurrently instead of making health wait for a shell.

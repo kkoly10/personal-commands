@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-25",
+  "asOf": "2026-10-26",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -991,6 +991,22 @@
         "currentDisconnectCause": "HISTORICAL_CAUSE_UNRESOLVED; currently online in recovered older release",
         "reconnectCorrectionInstalled": false
       }
+    },
+    {
+      "id": "SCOPE-052",
+      "title": "Windows TLS startup recovery and honest Reconnect feedback",
+      "origin": "Owner-reproduced Reconnect failure recovered by reboot, October 26, 2026",
+      "reason": "Retained startup error is SELF_SIGNED_CERT_IN_CHAIN, while health hides the code and the panel does not distinguish a requested restart from readiness.",
+      "workstreams": [
+        "CONN-02",
+        "REMOTE-05",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_FOCUSED_VERIFIED_NATIVE_DELIVERY_PENDING",
+      "acceptance": "Existing Windows trust only; explicit CA pins and TLS/hostname validation preserved; same-session announcement retries; native panel and disposable recovery acceptance; source-bound publication and installed readback.",
+      "report": "docs/WINDOWS-TLS-RECONNECT-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/reconnect-startup/live-before-correction.json"
     }
   ]
 }

@@ -1,0 +1,33 @@
+✔ bootstrap dependency failure creates a code-only first-party startup record (46.308625ms)
+✔ bootstrap preserves terminal exit mapping and omits unsafe failure text (148.972833ms)
+✔ safe health diagnostics retain known startup categories but exclude unknown text and credentials (8.770417ms)
+✖ health preserves fixed Windows bootstrap helper and configuration failures (2.345583ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 264.22875
+
+✖ failing tests:
+
+test at agent/tests/device-startup-diagnostics.test.mjs:54:1
+✖ health preserves fixed Windows bootstrap helper and configuration failures (2.345583ms)
+  AssertionError [ERR_ASSERTION]: known bootstrap failure was hidden from the owner
+  + actual - expected
+  
+  + 'UNCLASSIFIED_FAILURE'
+  - 'WINDOWS_HELPER_FAILED'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/device-startup-diagnostics.test.mjs:59:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'UNCLASSIFIED_FAILURE',
+    expected: 'WINDOWS_HELPER_FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

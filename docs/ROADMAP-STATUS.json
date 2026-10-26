@@ -6035,5 +6035,17 @@
     "publicNativeInstallerQualified": false,
     "remainingNativeDistributionGate": "WINDOWS_APPLICATION_CONTROL_SIGNING",
     "evidence": "docs/evidence/2026-10-25/reconciled-release/final-acceptance.json"
+  },
+  "windowsTlsReconnect20261026": {
+    "scopeId": "SCOPE-052",
+    "status": "SOURCE_FOCUSED_VERIFIED_NATIVE_DELIVERY_PENDING",
+    "report": "docs/WINDOWS-TLS-RECONNECT-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/reconnect-startup/live-before-correction.json",
+    "retainedFailureCode": "SELF_SIGNED_CERT_IN_CHAIN",
+    "historicalIssuerKnown": false,
+    "allEarlierOutagesExplained": false,
+    "tlsVerificationDisabled": false,
+    "permissionChanges": false,
+    "candidateInstalled": false
   }
 }
