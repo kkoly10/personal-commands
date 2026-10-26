@@ -9,6 +9,7 @@ The reported Windows 10 Reconnect refusal is repaired and independently verified
 | SCOPE-055 | Ordinary GitHub/Vercel/local Supabase reads mislabeled as cloud writes and sent into a dead-end approval path | Canonical CLI argument classification through the real profile gate; mutation, method, payload, header and unknown-option controls retained. This neither installs a CLI nor supplies credentials. [Report](TRUSTED-CLI-READS-2026-10-26.md). |
 | SCOPE-056 | Ambiguous Edge foreground state returned no useful recovery detail | Bound observed target identities and action-stage information; independently list fresh state and read the exact existing tab without replaying mutations. Actual Edge recovery observed twice with unchanged HTTP/CDP effects. [Report](WINDOWS-EDGE-ACTIVE-TARGET-2026-10-26.md). |
 | SCOPE-057 | Selecting an editor tab named `playwright-captcha.test.mjs` mistaken for a challenge click | Exact role-bound semantic editor-tab filenames; native provider role binding and negative buttons/unused roles retained. Extra compiled fixture's original native success and later OS signing refusal are both preserved. [Report](SOURCE-FILE-LABELS-2026-10-26.md). |
+| SCOPE-058 | `npm test` selector text mistaken for challenge automation | Canonical static selectors retain their actual local-execution impact. Original installed refusal, real single selected effect, compound/config/quote negatives and 36/36 affected checks. [Report](NPM-TEST-SELECTORS-2026-10-26.md). |
 
 ## Frozen combined checkpoint
 
@@ -20,6 +21,14 @@ Windows delivery source `b69d5aa99e924c7e465e1348421bbd1f2be8f82e` preserves the
 - All original failures, fixture mistakes, the original main Windows Edge failure and the corrected native workflow oracle remain in their individual scope evidence. A green recovery workflow does not prove that unqualified foreground focus is always available.
 
 The capsule for this checkpoint is preparation only; it was reconstructed and independently reviewed, but not installed. A later live check exposed an additional ordinary `npm test` selector-label false positive. SCOPE-058 is being qualified before the final combined installation. Final source, test counts and installed receipts must be appended from actual results.
+
+## Later qualification and discovered environment defect
+
+Frozen combined source `3d5234a40da14489a47597cac7bce8e46d2e7c22` adds SCOPE-058. Complete local Mac verification passes **1,007 tests, zero failures, 183 explicit skips**. Windows completes **1,013 passed, five failed, 163 explicit skips**. Its original full output is retained in `final-3d5234a-windows-full-red.log`; it is not relabeled as green. No capsule from this checkpoint was installed.
+
+The failures independently expose a shared Windows integration defect: Node inherits PowerShell 7 module locations and passes them to the explicit Windows PowerShell 5 host. That host selects incompatible Core 7 Utility/Security modules, breaking `Get-FileHash` and `Get-Acl`. The installer maps its hashing exception to the generic `INSTALLER_HANDOFF_FAILED`, including the privacy fixture that should refuse before scheduling. Read-only native diagnostics reproduced both broken cmdlets; no corresponding new image-policy rejection was observed. SCOPE-059 is correcting first-party child environments using Microsoft's documented remedy, with actual inherited-path regressions. This does not alter a Windows security setting or globally rewrite the owner's environment.
+
+Concurrent browser-actionability main changes were preserved in `bdf0855fee506d5edeecc619542ca9249aa5b40c`. That exact main-feature source passes its complete Mac suite **992 passed, zero failures, 157 explicit skips**, and the changed Windows browser-actionability checks **15/15**. Its different total reflects the separate main and Windows-delivery histories. These are distinct source checkpoints, not a claim that their entire native application trees are identical. Final combined qualification and installed effects follow the environment repair.
 
 ## Practical developer continuations
 

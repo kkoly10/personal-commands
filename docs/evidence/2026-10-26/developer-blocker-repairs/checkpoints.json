@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "scopeIds": [
+    "SCOPE-053",
+    "SCOPE-054",
+    "SCOPE-055",
+    "SCOPE-056",
+    "SCOPE-057",
+    "SCOPE-058"
+  ],
+  "originalInstalledSource": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "checkpoint": {
+    "source": "3d5234a40da14489a47597cac7bce8e46d2e7c22",
+    "mac": {
+      "pass": 1007,
+      "fail": 0,
+      "skip": 183,
+      "sha256": "494c2ad37247117e18b50e5f5f3cc9c0dd144819fd4294b1a24728613d0d763c"
+    },
+    "windows": {
+      "pass": 1013,
+      "fail": 5,
+      "skip": 163,
+      "sha256": "322afbecf8db98f8f1dec91ccd9e61bbc87c4ea42e2f485f41ced6d7299587e9"
+    },
+    "capsuleInstalled": false,
+    "discoveredDefect": "Inherited PowerShell7 PSModulePath passed by Node to WindowsPowerShell5 breaks Utility/Security autoload; SCOPE059 repair pending"
+  },
+  "mergedMain": {
+    "source": "bdf0855fee506d5edeecc619542ca9249aa5b40c",
+    "mac": {
+      "pass": 992,
+      "fail": 0,
+      "skip": 157,
+      "sha256": "180473216909ec993734c4e17a9fdbfcd38fb93e7bd2bb51e69975109b2dc697"
+    },
+    "windowsChangedBrowser": {
+      "pass": 15,
+      "fail": 0,
+      "skip": 0
+    }
+  },
+  "oldInstalledNegatives": {
+    "inspection": {
+      "command": "rg -n captcha 'C:\\Users\\Komlan\\Downloads\\PersonalCommands-Blocker-Acceptance\\playwright-captcha-notes.txt'",
+      "response": {
+        "error": {
+          "code": "HUMAN_VERIFICATION_REQUIRES_HUMAN",
+          "message": "Blocked: human-verification automation is not permitted."
+        },
+        "requestId": "7dacdfc5-9478-47af-b63d-80bfe805a52b",
+        "requestState": "completed"
+      }
+    },
+    "selector": {
+      "command": "npm test -- --test-name-pattern=playwright-captcha",
+      "response": {
+        "error": {
+          "code": "HUMAN_VERIFICATION_REQUIRES_HUMAN",
+          "message": "Blocked: human-verification automation is not permitted."
+        },
+        "requestId": "3a6a3da8-4324-410b-aa7d-16454230d8b2",
+        "requestState": "completed"
+      }
+    }
+  },
+  "ownerControlsPreserved": true,
+  "securitySettingsChanged": false,
+  "protectedMaintenanceTouched": false,
+  "limits": [
+    "Existing mode/capabilities, explicit Stop/privacy, client revocation and native target identity remain authoritative.",
+    "Actual Mac native editor tab selection, physical ChatGPT iPhone full-stack and commercial gates are separate.",
+    "Registered plugin publication/client refresh is not implied by source changes."
+  ]
+}
