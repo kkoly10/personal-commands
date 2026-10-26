@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-26",
+  "scope": "Fixed read-only Windows upgrade diagnostics in an isolated source branch",
+  "baseMain": "8b7379f25f0bd7152b57c77fe8ca2a65b293db3c",
+  "agentTests": {
+    "log": "agent-tests.tap",
+    "logSha256": "0df4869227863b88e434ab02a797fb162223dc01078f4ac152e4087ca4244c7a",
+    "total": 1184,
+    "passed": 1022,
+    "failed": 0,
+    "skipped": 162
+  },
+  "check": {
+    "passed": true,
+    "javascriptModules": 457,
+    "dependenciesExactlyPinned": true
+  },
+  "roadmap": {
+    "passed": true,
+    "errors": 0,
+    "workstreams": 61,
+    "gates": 8,
+    "mcpTools": 163
+  },
+  "nativeWindows11ReadOnly": {
+    "actualOsCollectionRequestId": "f51a1741-960d-473d-bcf1-d3cb211973ae",
+    "actualOsCollectionParsed": true,
+    "actualOsCollectionBytes": 10210,
+    "expectedFixedLogNames": 5,
+    "recoveryKeyFieldObserved": false,
+    "privacySourceSha256": "b991c86849ef7140617c26009a29960e7bff38d6b16f4bd268ebde0004e7025c",
+    "privacyParseAndRedactionRequestId": "873d8a77-dafe-4f39-b277-1be6646ed2d4",
+    "privacyParseErrors": 0,
+    "recoveryKeyVariantsRedacted": true,
+    "maintenanceScriptsParseRequestId": "7390b272-d17a-49af-856c-f90eacfd97aa",
+    "maintenanceScriptsParseErrors": 0,
+    "maintenanceScriptsChecked": 5,
+    "ownedFixtureCleanupRequestId": "12b9738a-99b9-4dd3-a21e-91c3ab766543",
+    "ownedFixtureAbsent": true,
+    "brokerOrAgentInstalledOnTestDevice": false
+  },
+  "windows10InstalledAcceptance": "NOT_RUN_BROKER_UPDATE_REQUIRED"
+}

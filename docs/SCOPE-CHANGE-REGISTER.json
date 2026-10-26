@@ -1204,6 +1204,19 @@
       "liveDisposableAiControlQualified": true,
       "installed": false,
       "deployed": false
+    },
+    {
+      "id": "SCOPE-066",
+      "title": "Read-only Windows 11 upgrade evidence through the fixed maintenance broker",
+      "origin": "Owner requested remote diagnosis of the Windows 10 to Windows 11 upgrade failure without repeated per-task administrator prompts.",
+      "reason": "The existing fixed broker can repair selected components but cannot read the protected firmware, encryption, driver and setup rollback evidence needed to choose the next repair accurately.",
+      "workstreams": ["FS-3", "QA-02"],
+      "displaces": [],
+      "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_OWNER_BROKER_UPDATE_OPEN",
+      "acceptance": "Only an enrolled same-account broker may run the fixed read-only plan; no arbitrary elevated shell or paths, no recovery keys, bounded sanitized setup logs, protected result and Stop/Private checks, native disposable Windows verification, full regressions, then actual Windows 10 broker update and target readback before any upgrade-readiness claim.",
+      "report": "docs/WINDOWS-UPGRADE-EVIDENCE-2026-10-26.md",
+      "installedOnWindows10": false,
+      "windows11UpgradeCompleted": false
     }
   ]
 }
