@@ -5,6 +5,7 @@ import {createHash, randomUUID} from 'node:crypto';
 import {handleWebApp, issueWebSession, readWebSession} from '../src/web-app.mjs';
 
 const ownerToken = 'synthetic-web-owner-key-1234567890', deviceId = '11111111-1111-4111-8111-111111111111', meshNodeId = 'a'.repeat(96), otherMeshNodeId = 'b'.repeat(96);
+const standaloneSuffix='A'.repeat(62)+'@$', standaloneNodeId='node//'+standaloneSuffix;
 const tool = {name: 'filesystem.write', description: 'Owned fixture write', inputSchema: {type: 'object', required: ['path', 'content'], properties: {path: {type: 'string'}, content: {type: 'string'}}, additionalProperties: false}};
 async function fixture(t, changes = {}, options = {}) {
   const calls = [], rows = [{id: deviceId, label: '<img src=x onerror=alert(1)>', status: 'online', platform: 'win32', capabilities: [tool.name], token: 'NEVER_RETURN', tokenHash: 'NEVER_RETURN'}];
@@ -49,6 +50,31 @@ test('remote control is bound to an authenticated exact computer and never dispa
  assert.equal(offline.body.meshStatus,'unverified');assert.equal(offline.body.sessionVerified,false);
  assert.equal(offline.body.url,r.body.url);
  assert.equal(offline.body.embeddable,false);
+});
+
+test('standalone MeshCentral mapping stays bound to the authenticated exact computer',async t=>{
+ const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[deviceId]:standaloneNodeId}});
+ const f=await fixture(t,{}, {remoteControlConfig});
+ const r=await f.request('remote-control?deviceId='+deviceId);
+ assert.equal(r.status,200);
+ assert.equal(r.body.url,`https://remote.example.test/?gotonode=${encodeURIComponent(standaloneSuffix)}&viewmode=11&hide=31`);
+ assert.equal((await f.request('remote-control?deviceId='+randomUUID())).status,400);
+ assert.equal(f.calls.length,0);
+});
+
+test('standalone provider frame callback receives the full mapped node ID and cannot switch targets',async t=>{
+ const token='Abcdefgh12345678safe',invoked=[];
+ const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',embed:true,devices:{[deviceId]:standaloneNodeId}});
+ let returned=`https://remote.example.test/?gotonode=${encodeURIComponent(standaloneSuffix)}&viewmode=11&hide=31&login=${token}`;
+ const f=await fixture(t,{}, {remoteControlConfig,remoteFrameSession:async details=>{invoked.push(details);return {url:returned,expiresAt:Date.now()+30_000};}});
+ const frame=await f.request('remote-frame?deviceId='+deviceId,{redirect:'manual',raw:true});
+ assert.equal(frame.status,302);
+ assert.equal(new URL(frame.headers.get('location')).searchParams.get('gotonode'),standaloneSuffix);
+ assert.deepEqual(invoked,[{deviceId,nodeId:standaloneNodeId,accountId:'connection_key'}]);
+ returned=returned.replace(encodeURIComponent(standaloneSuffix),encodeURIComponent('B'+standaloneSuffix.slice(1)));
+ assert.equal((await f.request('remote-frame?deviceId='+deviceId)).status,409);
+ assert.equal((await f.request('remote-frame?deviceId='+randomUUID())).status,400);
+ assert.equal(f.calls.length,0);
 });
 
 test('embedded redirect requires an authenticated exact device and a validated provider session',async t=>{

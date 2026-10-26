@@ -1,16 +1,47 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {parseRemoteControlConfig, remoteControlStatus, verifiedRemoteFrameUrl} from '../src/remote-control.mjs';
+import {safeRemoteControlUrl} from '../public/app/model.mjs';
 
 const id='11111111-1111-4111-8111-111111111111';
 const rawId='a'.repeat(96),wrongId='b'.repeat(96);
+const meshSuffix='A'.repeat(62)+'@$';
+const meshId='node//'+meshSuffix;
 const config=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[id]:rawId}});
 
 test('Tactical handoff uses its raw SHA384 Mesh ID and gotonode query',()=>{
  const mapped=parseRemoteControlConfig(JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[id]:rawId}}));
  assert.equal(remoteControlStatus({id,status:'online'},mapped).url,
    `https://remote.example.test/?gotonode=${rawId}&viewmode=11&hide=31`);
+});
+
+test('standalone default-domain MeshCentral handoff uses the canonical encoded node suffix',()=>{
+ const parsed=parseRemoteControlConfig(JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[id]:meshId}}));
+ const result=remoteControlStatus({id,status:'offline'},parsed);
+ assert.equal(result.url,`https://remote.example.test/?gotonode=${encodeURIComponent(meshSuffix)}&viewmode=11&hide=31`);
+ assert.equal(result.pcDeviceStatus,'offline');
+ assert.equal(result.meshStatus,'unverified');
+ assert.equal(result.sessionVerified,false);
+ const now=1_000_000;
+ const url=`https://remote.example.test/?gotonode=${encodeURIComponent(meshSuffix)}&viewmode=11&hide=31&login=Abcdefgh12345678safe`;
+ assert.equal(verifiedRemoteFrameUrl({id}, {...parsed,embed:true}, {url,expiresAt:now+10_000},now),url);
+ for(const changed of [url.replace(encodeURIComponent(meshSuffix),encodeURIComponent('B'+meshSuffix.slice(1))),url.replace('gotonode=','node='),url+'&gotonode='+encodeURIComponent(meshSuffix)]) {
+  assert.throws(()=>verifiedRemoteFrameUrl({id},{...parsed,embed:true},{url:changed,expiresAt:now+10_000},now),/REMOTE_FRAME_UNAVAILABLE/);
+ }
+});
+
+test('independent SHA384 node encodings round-trip through the server and PWA handoff validators',()=>{
+ for(let index=0;index<64;index++){
+  const suffix=createHash('sha384').update(`owned-mesh-fixture-${index}`).digest('base64').replaceAll('+','@').replaceAll('/','$');
+  assert.equal(suffix.length,64);
+  const parsed=parseRemoteControlConfig(JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[id]:'node//'+suffix}}));
+  const url=remoteControlStatus({id,status:'offline'},parsed).url;
+  assert.equal(new URL(url).searchParams.get('gotonode'),suffix);
+  assert.equal(safeRemoteControlUrl(url),url);
+  assert.equal(safeRemoteControlUrl(url.replace('gotonode=','gotonode=node%2F%2F')),null);
+ }
 });
 
 test('workspace CSP stays same-origin until a live provider frame is qualified',async()=>{
@@ -74,9 +105,14 @@ test('remote desktop configuration rejects credential-bearing and executable URL
   const value=JSON.stringify({provider:'meshcentral',origin,devices:{[id]:rawId}});
   assert.throws(()=>parseRemoteControlConfig(value),/REMOTE_CONTROL_CONFIG_INVALID/);
  }
- for(const nodeId of ['https://evil.example','node//Abcdef123456','a'.repeat(95),'g'.repeat(96),`${rawId}?login=secret`,`${rawId}/`]){
+ for(const nodeId of ['https://evil.example','node//Abcdef123456','node/domain/'+meshSuffix,meshSuffix,'node//'+meshSuffix.replace('@','+'),'node//'+meshSuffix+'/', 'a'.repeat(95),'g'.repeat(96),`${rawId}?login=secret`,`${rawId}/`]){
   assert.throws(()=>parseRemoteControlConfig(JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[id]:nodeId}})),/REMOTE_CONTROL_CONFIG_INVALID/);
  }
  assert.throws(()=>parseRemoteControlConfig('not-json'),/REMOTE_CONTROL_CONFIG_INVALID/);
  assert.throws(()=>parseRemoteControlConfig(JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[id]:rawId},loginToken:'SECRET'})),/REMOTE_CONTROL_CONFIG_INVALID/);
+ const other='22222222-2222-4222-8222-222222222222';
+ for(const duplicated of [rawId.toUpperCase(),meshId]) {
+  const first=duplicated===meshId?meshId:rawId;
+  assert.throws(()=>parseRemoteControlConfig(JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[id]:first,[other]:duplicated}})),/REMOTE_CONTROL_CONFIG_INVALID/);
+ }
 });

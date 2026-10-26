@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 
 const win='11111111-1111-4111-8111-111111111111',mac='22222222-2222-4222-8222-222222222222',meshNodeId='a'.repeat(96);
+const standaloneSuffix='A'.repeat(62)+'@$';
 test('an old command reply cannot move its uncertain receipt or unlock a new account command',async()=>{
  const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
  const request=source.slice(source.indexOf('async function requestNative('),source.indexOf('function nativeValue('));
@@ -26,6 +27,11 @@ test('remote-control URL must be an HTTPS Mesh node handoff, never a script or c
  const url=`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`;
  assert.equal(safeRemoteControlUrl(url),url);
  for(const value of ['javascript:alert(1)',url.replace('https://','https://user:pass@'),url+'&login=secret',url+'#token',url.replace('gotonode=','node='),url.replace('hide=31','hide=15')])assert.equal(safeRemoteControlUrl(value),null);
+});
+test('standalone MeshCentral portal URL uses an encoded node suffix, not a full control ID',()=>{
+ const url=`https://remote.example.test/?gotonode=${encodeURIComponent(standaloneSuffix)}&viewmode=11&hide=31`;
+ assert.equal(safeRemoteControlUrl(url),url);
+ for(const changed of [url.replace(encodeURIComponent(standaloneSuffix),encodeURIComponent('node//'+standaloneSuffix)),url.replace(encodeURIComponent(standaloneSuffix),encodeURIComponent(standaloneSuffix+'?login=secret')),url+'&login=secret']) assert.equal(safeRemoteControlUrl(changed),null);
 });
 test('a late remote setup reply cannot open a link for a different computer or account',async()=>{
  const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
@@ -60,6 +66,8 @@ test('remote-control page offers a mapped offline computer but never claims Mesh
  assert(!context.page().includes('<iframe'));
  model.selectedId=win;model.device.status='offline';assert(context.page().includes('href="https://remote.example.test'));
  assert.match(context.page(),/Personal Commands reports it offline/);
+ state.remote.url=`https://remote.example.test/?gotonode=${encodeURIComponent(standaloneSuffix)}&viewmode=11&hide=31`;
+ assert.match(context.page(),/gotonode=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA%40%24/);
  model.device.status='online';state.remote.url='javascript:alert(1)';assert(!context.page().includes('href="javascript:'));
  assert(!context.page().includes('<iframe'));
  state.remote={deviceId:win,state:'not_configured',launchable:false};assert(!context.page().includes('href="https://remote.example.test'));

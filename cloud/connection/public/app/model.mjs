@@ -15,7 +15,8 @@ export function safeRemoteControlUrl(value) {
     if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.hash ||
         [...url.searchParams.keys()].sort().join(',') !== 'gotonode,hide,viewmode' ||
         url.searchParams.getAll('gotonode').length !== 1 || url.searchParams.get('viewmode') !== '11' ||
-        url.searchParams.get('hide') !== '31' || !/^[A-Fa-f0-9]{96}$/.test(url.searchParams.get('gotonode') ?? '')) return null;
+        url.searchParams.get('hide') !== '31' || !(/^[A-Fa-f0-9]{96}$/.test(url.searchParams.get('gotonode') ?? '') ||
+        /^[A-Za-z0-9@$]{64}$/.test(url.searchParams.get('gotonode') ?? ''))) return null;
     return url.href;
   } catch { return null; }
 }
