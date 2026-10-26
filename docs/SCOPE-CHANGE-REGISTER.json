@@ -1012,6 +1012,21 @@
       "acceptance": "Actual ProfilePolicyGate red/green and mutation/unknown/method/payload/GraphQL/header/target-scope negative controls, retained owner Stop/privacy/standing rules, source-bound affected runtime verification and independent serial review; no new native or installed claim.",
       "report": "docs/TRUSTED-CLI-READS-2026-10-26.md",
       "evidence": "docs/evidence/2026-10-26/trusted-cli-reads/acceptance.json"
+    },
+    {
+      "id": "SCOPE-056",
+      "title": "Make Windows browser ambiguity recoverable through explicit target reads",
+      "origin": "Owner October26 requested fixing Personal Commands edge cases and blockers.",
+      "reason": "An ambiguous foreground read omitted actual observed target identities and post-activation outcome context, preventing clear read-only recovery.",
+      "workstreams": [
+        "FS-8",
+        "QA-03"
+      ],
+      "displaces": [],
+      "status": "SOURCE_FIXED_TARGETED_RUNTIME_AND_NATIVE_EXPLICIT_READ_VERIFIED_ORIGINAL_FOREGROUND_CAUSE_OPEN",
+      "acceptance": "Bounded historical target details; no arbitrary target selection; fresh explicit target read without mutation replay; actual isolated nonfocused reads and independent HTTP counts; preserve original intermittent foreground and failed controlled-window probe evidence.",
+      "report": "docs/WINDOWS-EDGE-ACTIVE-TARGET-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/edge-active-target/recovery-qualification.json"
     }
   ]
 }

@@ -6046,5 +6046,21 @@
       "status": "PENDING_SOURCE_QUALIFICATION"
     },
     "remaining": "Source qualification does not establish CLI credentials, executable authentication, endpoint behavior or installed runtime delivery."
+  },
+  "windowsBrowserReadRecovery20261026": {
+    "scopeId": "SCOPE-056",
+    "status": "SOURCE_FIXED_TARGETED_RUNTIME_AND_NATIVE_EXPLICIT_READ_VERIFIED_ORIGINAL_FOREGROUND_CAUSE_OPEN",
+    "report": "docs/WINDOWS-EDGE-ACTIVE-TARGET-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/edge-active-target/recovery-qualification.json",
+    "selectionRulesChanged": false,
+    "finalProviderRuntime": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 0
+    },
+    "nativeExplicitNonfocusedReadVerified": true,
+    "originalIntermittentCauseClosed": false,
+    "nativeOriginalAmbiguityRecoveryObserved": false,
+    "installed": false
   }
 }

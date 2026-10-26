@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: Windows Google Chrome: native tab navigation, stable targets and recovery
+ok 1 - Windows Google Chrome: native tab navigation, stable targets and recovery
+  ---
+  duration_ms: 15147.1418
+  type: 'test'
+  ...
+# {"ownedBrowserFailure":{"browserName":"Microsoft Edge","phase":"second tab and foreground readback","code":"BROWSER_WINDOW_AMBIGUOUS","at":"2026-10-26T13:59:06.784Z"}}
+# Subtest: Windows Microsoft Edge: native tab navigation, stable targets and recovery
+not ok 2 - Windows Microsoft Edge: native tab navigation, stable targets and recovery
+  ---
+  duration_ms: 8007.7599
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-edge-active-target\\agent\\tests\\windows-browser.test.mjs:13:61'
+  failureType: 'testCodeFailure'
+  error: 'BROWSER WINDOW AMBIGUOUS.'
+  code: 'BROWSER_WINDOW_AMBIGUOUS'
+  name: 'AgentError'
+  stack: |-
+    fail (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-edge-active-target/agent/src/platform/windows-browser.mjs:8:18)
+    WindowsBrowser.active (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-edge-active-target/agent/src/platform/windows-browser.mjs:152:17)
+    async WindowsBrowser.execute (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-edge-active-target/agent/src/platform/windows-browser.mjs:204:20)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23342.8367
