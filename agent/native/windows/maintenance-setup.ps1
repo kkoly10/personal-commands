@@ -1,5 +1,25 @@
 # Loaded only by the local Control window. This is a one-time OS setup
 # handoff, never a maintenance task or a remote AI elevation capability.
+function Test-PcPendingProtectedMaintenanceUpdate([string]$StateDir,[string]$ExpectedRoot,[string]$Sid) {
+ try {
+  $enrollmentPath=Join-Path $StateDir 'maintenance-executor.json'
+  $enrollment=Read-MaintenanceJson $enrollmentPath 16384
+  $taskName='PersonalCommands-Maintenance-'+$Sid
+  if($enrollment.version -ne 1 -or $enrollment.ownerSid -cne $Sid -or $enrollment.taskName -cne $taskName -or [IO.Path]::GetFullPath($enrollment.installRoot) -ine $ExpectedRoot){return $false}
+  $updates=Join-Path $ExpectedRoot 'updates'
+  foreach($path in @((Split-Path $ExpectedRoot -Parent),$ExpectedRoot,(Join-Path $ExpectedRoot 'src'),(Join-Path $ExpectedRoot 'src\platform'),(Join-Path $ExpectedRoot 'runs'),(Join-Path $ExpectedRoot 'broker-manifest.json'),$updates)){
+   if(-not (Test-AdministratorOwnedPath $path)){return $false}
+  }
+  foreach($directory in @(Get-ChildItem -LiteralPath $updates -Directory -Force)){
+   $journalPath=Join-Path $directory.FullName 'journal.json'
+   if(-not (Test-Path -LiteralPath $journalPath)){continue}
+   if(-not (Test-AdministratorOwnedPath $directory.FullName) -or -not (Test-AdministratorOwnedPath $journalPath)){continue}
+   $journal=Read-MaintenanceJson $journalPath 16384
+   if($journal.version -eq 1 -and $journal.state -ceq 'pending' -and $journal.ownerSid -ceq $Sid -and $journal.installRoot -ieq $ExpectedRoot -and $journal.taskName -ceq $taskName){return $true}
+  }
+ }catch{return $false}
+ return $false
+}
 function Get-PcMaintenanceSetupView([string]$StateDir,[string]$AgentRoot) {
  $helper=Join-Path $AgentRoot 'src\platform\windows-maintenance-readiness.ps1'
  if(-not (Test-Path -LiteralPath $helper)){return @{ready=$false;message='Administrator maintenance is unavailable in this release.'}}
@@ -15,11 +35,15 @@ function Get-PcMaintenanceSetupView([string]$StateDir,[string]$AgentRoot) {
   if((Get-FileHash -LiteralPath $installed -Algorithm SHA256).Hash.ToLowerInvariant() -ceq $hash){return @{ready=$false;available=$true;action='wake';message='Administrator maintenance can reconnect without setup.'}}
  }
  if(Test-Path -LiteralPath (Join-Path $StateDir 'maintenance-executor.json')){
-  if($observed.storageVerified -ne $true){return @{ready=$false;available=$false;message='Maintenance enrollment cannot be verified; local repair is needed.'}}
+  if($observed.storageVerified -ne $true){
+   $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+   $root=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)) ('PersonalCommandsMaintenance\'+$sid)
+   if(-not (Test-PcPendingProtectedMaintenanceUpdate -StateDir $StateDir -ExpectedRoot $root -Sid $sid)){return @{ready=$false;available=$false;message='Maintenance enrollment cannot be verified; local repair is needed.'}}
+  }
   if(-not (Test-Path -LiteralPath (Join-Path $AgentRoot 'scripts\update-windows-maintenance.ps1'))){return @{ready=$false;available=$false;message='Maintenance update is unavailable in this release.'}}
-  return @{ready=$false;available=$true;action='update';message='Administrator maintenance needs one local Windows update.'}
+  return @{ready=$false;available=$true;action='update';message="Administrator maintenance needs one local update using this Windows account's administrator token."}
  }
- return @{ready=$false;available=$true;action='install';message='Administrator maintenance needs one local Windows setup.'}
+ return @{ready=$false;available=$true;action='install';message="Administrator maintenance needs one local setup using this Windows account's administrator token."}
 }
 function Invoke-PcMaintenanceSetup([string]$StateDir,[string]$AgentRoot) {
  $state=[IO.Path]::GetFullPath($StateDir)

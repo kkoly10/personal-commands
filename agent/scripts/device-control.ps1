@@ -103,7 +103,10 @@ $maintenanceButton.Add_Click({
  try{
   $result=Invoke-PcMaintenanceSetup -StateDir $deviceState -AgentRoot $agentRoot
   if(-not $result.ready){throw 'MAINTENANCE_SETUP_READBACK_FAILED'}
- }catch{$script:pcControlError=$_.Exception.Message}
+ }catch{
+  $script:pcControlError=$_.Exception.Message
+  if($script:pcControlError -eq 'WINDOWS_ADMINISTRATOR_SETUP_FAILED'){$script:pcControlError+="; use this Windows account's administrator token. Credentials for a different administrator account cannot enroll this device."}
+ }
  & $refresh
 })
 $form.Controls.Add($maintenanceButton)
