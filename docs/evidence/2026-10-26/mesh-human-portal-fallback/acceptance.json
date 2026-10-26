@@ -1,7 +1,8 @@
 {
   "scope": "REMOTE-03 human provider portal fallback",
   "date": "2026-10-26",
-  "sourceBase": "63d18be0f0b3cfff554455046427fb5b2bb6dca5",
+  "sourceBaseInitial": "63d18be0f0b3cfff554455046427fb5b2bb6dca5",
+  "sourceBaseFinal": "a2bd81adc65f619ae4fe1fda55dfb43202152e31",
   "publication": "not_deployed",
   "nativeInstallation": "unchanged",
   "pwaRelease": "bd4858b3620a9072e21a",
@@ -12,6 +13,34 @@
     "failed": 0,
     "log": "/tmp/pc-mesh-screen-cloud-suite-final-20261026.log",
     "logSha256": "80234953fa2b79956c12701bdcaad70de6ad2a8fc5f62c8ab94d820cbfb94673"
+  },
+  "rebasedVerification": {
+    "buildLog": "/tmp/pc-mesh-screen-build-rebased-20261026.log",
+    "buildLogSha256": "73697e53f82870ddabdce2fee82ae529f9a7d0cdfff0e61a5f88ab1c7fa58c23",
+    "firstFullRun": {
+      "passed": 359,
+      "total": 372,
+      "skipped": 12,
+      "failed": 1,
+      "failure": "PostgreSQL companion fixture returned SYNTHETIC_PG_ERROR with no preserved underlying SQL error; cause unproven",
+      "log": "/tmp/pc-mesh-screen-cloud-rebased-20261026.log",
+      "logSha256": "25a2473c148edea0ff694dff24fb46aa3682f778ecabf138b062109ffe7886d0"
+    },
+    "isolatedCompanion": {
+      "passed": 9,
+      "total": 9,
+      "failed": 0,
+      "log": "/tmp/pc-mesh-screen-pg-isolated-20261026.log",
+      "logSha256": "01b2626f1bcda30497bf5d0dd9896bddf9ebcb5b33cb4822cfaabd57c872a6fd"
+    },
+    "secondFullRun": {
+      "passed": 368,
+      "total": 380,
+      "skipped": 12,
+      "failed": 0,
+      "log": "/tmp/pc-mesh-screen-cloud-rebased-rerun-20261026.log",
+      "logSha256": "1e6635735dca5aab8e77d647f40a29657761348dcfb859677cc5a6a6c26d2013"
+    }
   },
   "sourceSha256": {
     "cloud/connection/src/remote-control.mjs": "2623943b46fa486056a2288a0c49938b296b10faf82e27184b1b036054e24372",
