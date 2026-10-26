@@ -6035,5 +6035,18 @@
       "fail": 0,
       "skip": 152
     }
+  },
+  "remoteDeviceControl20261026": {
+    "scopeId": "SCOPE-052",
+    "status": "ISOLATED_SOURCE_ONLY_PROVIDER_NOT_ENROLLED",
+    "report": "docs/REMOTE-DEVICE-CONTROL-2026-10-26.md",
+    "exactDeviceHandoffSource": true,
+    "offlinePersonalCommandsDeviceHumanHandoff": true,
+    "meshAgentHealthVerified": false,
+    "providerSessionWired": false,
+    "embeddedViewerLiveVerified": false,
+    "aiDesktopControlQualified": false,
+    "installed": false,
+    "remaining": "REMOTE-03, REMOTE-04 and REMOTE-06 stay open. Qualify a separately owned current MeshCentral provider, endpoint mapping, scoped sessions, Stop/Private authority and live phone/desktop outcomes before deployment."
   }
 }

@@ -9,6 +9,16 @@ export const groups = [
   {id: 'system', title: 'System & downloads', icon: 'hard-drive', description: 'Check your computer, download files and inspect its setup.', pattern: /^(system|download|audit|policy|settings|agent)\./}
 ];
 export const groupFor = name => groups.find(g => g.pattern.test(name)) ?? groups.at(-1);
+export function safeRemoteControlUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.hash ||
+        [...url.searchParams.keys()].sort().join(',') !== 'node,viewmode' ||
+        url.searchParams.getAll('node').length !== 1 || url.searchParams.get('viewmode') !== '11' ||
+        !/^node\/\/[A-Za-z0-9@_$-]{8,256}$/.test(url.searchParams.get('node') ?? '')) return null;
+    return url.href;
+  } catch { return null; }
+}
 export function friendly(name) { return ({'filesystem.read':'Read a file','filesystem.list':'Browse files','filesystem.write':'Write a file','filesystem.mkdir':'Create a folder','shell.exec':'Run a command','process.exec':'Run a program','documents.read':'Read a document','browser.open_url':'Open a website','routine.list':'Saved routines','system.info':'Computer information'})[name]??name.split('.').at(-1).replace(/_/g, ' ').replace(/^./, s => s.toUpperCase()); }
 export function escapeHtml(value = '') { return String(value).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); }
 export function pendingRecords(value, now = Date.now()) {

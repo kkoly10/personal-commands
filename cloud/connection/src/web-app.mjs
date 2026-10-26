@@ -4,6 +4,7 @@ import {connectionFailure} from './errors.mjs';
 import {createBrowserService} from './browser-service.mjs';
 import {workspaceSchema,recoverySchema,browserExecutorSchema} from './browser-mcp.mjs';
 import {cookieValue, accountCookie, pkceCookie, accountLifetime} from './workspace-auth.mjs';
+import {parseRemoteControlConfig, remoteControlStatus, verifiedRemoteFrameUrl} from './remote-control.mjs';
 
 const cookieName = 'pc_workspace';
 const sessionMs = 8 * 60 * 60 * 1000;
@@ -74,7 +75,7 @@ function connectionUrl(publicUrl) {
 
 // Browser sessions reuse the existing owner authority. Commands retain the
 // current hub principal and native privacy/Stop checks; no actor=human switch.
-export async function handleWebApp(req, res, {store, ownerToken, publicUrl, webOrigin, origin, auth, development = false, now = Date.now()}) {
+export async function handleWebApp(req, res, {store, ownerToken, publicUrl, webOrigin, origin, auth, remoteControlConfig, remoteFrameSession, development = false, now = Date.now()}) {
   const url = new URL(req.url, 'https://connection.invalid');
   if (!url.pathname.startsWith('/app/api/')) return false;
   const send = (status, value, headers = {}) => {
@@ -171,6 +172,21 @@ export async function handleWebApp(req, res, {store, ownerToken, publicUrl, webO
       const {deviceId} = query(['deviceId']), device = await deviceFor(store, parse(uuid, deviceId));
       return send(200, {device: publicDevice(device), tools: await catalogFor(store, device), observedAt: new Date(now).toISOString()});
     }
+    if (suffix === 'remote-control' && req.method === 'GET') {
+      const {deviceId} = query(['deviceId']);
+      const device = await deviceFor(store, parse(uuid, deviceId));
+      return send(200, remoteControlStatus(device, parseRemoteControlConfig(remoteControlConfig), typeof remoteFrameSession === 'function'));
+    }
+    if (suffix === 'remote-frame' && req.method === 'GET') {
+      const {deviceId} = query(['deviceId']);
+      const device = await deviceFor(store, parse(uuid, deviceId));
+      const config = parseRemoteControlConfig(remoteControlConfig);
+      if (!config?.embed || !config.devices[device.id] || typeof remoteFrameSession !== 'function') throw fail('REMOTE_FRAME_UNAVAILABLE');
+      const candidate = await remoteFrameSession({deviceId: device.id, nodeId: config.devices[device.id], accountId: account?.user.id ?? 'connection_key'});
+      const target = verifiedRemoteFrameUrl(device, config, candidate, now);
+      res.writeHead(302, {location: target, 'cache-control': 'no-store, private', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff'});
+      res.end(); return true;
+    }
     const principal = createHash('sha256').update(ownerToken).digest('hex');
     if (suffix === 'call' && req.method === 'POST') {
       query([]); const a = parse(command, await readJson(req));
@@ -199,7 +215,7 @@ export async function handleWebApp(req, res, {store, ownerToken, publicUrl, webO
     return send(404, {error: {code: 'NOT_FOUND'}});
   } catch (error) {
     const value = connectionFailure(error);
-    const status = value.effectOutcome === 'unknown' ? 202 : /DATABASE|PROVIDER_UNAVAILABLE|CATALOG_UNAVAILABLE/.test(value.error.code) ? 503 : value.error.code === 'WEB_SESSION_REQUIRED' ? 401 : /WORKSPACE_ALREADY_LINKED|WORKSPACE_REQUIRED/.test(value.error.code) ? 403 : value.error.code === 'WEB_SIGNIN_RATE_LIMITED' ? 429 : value.error.code === 'DEVICE_OFFLINE' ? 409 : 400;
+    const status = value.effectOutcome === 'unknown' ? 202 : /DATABASE|PROVIDER_UNAVAILABLE|CATALOG_UNAVAILABLE/.test(value.error.code) ? 503 : value.error.code === 'WEB_SESSION_REQUIRED' ? 401 : /WORKSPACE_ALREADY_LINKED|WORKSPACE_REQUIRED/.test(value.error.code) ? 403 : value.error.code === 'WEB_SIGNIN_RATE_LIMITED' ? 429 : ['DEVICE_OFFLINE','REMOTE_FRAME_UNAVAILABLE'].includes(value.error.code) ? 409 : 400;
     return send(status, value);
   }
 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WorkspaceModel, readArguments, pendingRecords, responseState, escapeHtml, groups} from '../public/app/model.mjs';
+import {WorkspaceModel, readArguments, pendingRecords, responseState, escapeHtml, groups, safeRemoteControlUrl} from '../public/app/model.mjs';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 
@@ -21,6 +21,57 @@ test('a delayed catalog cannot retarget the selected computer or populate its ac
  assert.equal(m.acceptCatalog({device:{id:win},tools:[{name:'windows.only'}]},first),false);assert.deepEqual(m.tools,[]);
  assert.equal(m.acceptCatalog({device:{id:win},tools:[{name:'wrong.target'}]},second),false);
  assert.equal(m.acceptCatalog({device:{id:mac},tools:[{name:'mac.only'}]},second),true);assert.equal(m.canSend(win,true),false);assert.equal(m.canSend(mac,true),true);assert.equal(m.canSend(mac,false),false);
+});
+test('remote-control URL must be an HTTPS Mesh node handoff, never a script or credential URL',()=>{
+ assert.equal(safeRemoteControlUrl('https://remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11'),'https://remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11');
+ for(const url of ['javascript:alert(1)','https://user:pass@remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11','https://remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11&login=secret','https://remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11#token'])assert.equal(safeRemoteControlUrl(url),null);
+});
+test('a late remote setup reply cannot open a link for a different computer or account',async()=>{
+ const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
+ const request=source.slice(source.indexOf('async function loadRemoteControl('),source.indexOf('async function selectDevice('));
+ const state={remote:null,remoteGeneration:0},model={selectedId:win,sessionGeneration:1,acceptsSession(n){return n===this.sessionGeneration;}};
+ const pending=[];const context={state,model,online:()=>true,render:()=>{},encodeURIComponent,api:()=>new Promise(resolve=>pending.push(resolve))};
+ vm.runInNewContext(request+';globalThis.load=loadRemoteControl;',context);
+ const first=context.load(win);model.selectedId=mac;const second=context.load(mac);
+ pending[0]({deviceId:win,launchable:true,url:'https://wrong.example'});await first;
+ assert.equal(state.remote.deviceId,mac);assert.equal(state.remote.state,'loading');
+ pending[1]({deviceId:mac,launchable:true,url:'https://right.example'});await second;
+ assert.equal(state.remote.deviceId,mac);
+ model.sessionGeneration++;const third=context.load(mac);state.remoteGeneration++;state.remote=null;pending[2]({deviceId:mac,launchable:true,url:'https://old-account.example'});await third;
+ assert.equal(state.remote,null);
+});
+test('remote-control page offers a mapped offline computer but never claims Mesh readiness',async()=>{
+ const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
+ const page=source.slice(source.indexOf('function remoteControlPage()'),source.indexOf('function help()'));
+ const state={remote:{deviceId:win,state:'provider_signin_required',launchable:true,embeddable:true,url:'https://remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11'},remoteFrameDeviceId:null};
+ const model={selectedId:win,device:{id:win,label:'Fixture PC',status:'online'}};
+ const context={state,model,online:()=>true,safeRemoteControlUrl,heading:()=>'',devicePicker:()=>'',icon:()=>'',e:escapeHtml};
+ vm.runInNewContext(page+';globalThis.page=remoteControlPage;',context);
+ assert.match(context.page(),/href="https:\/\/remote\.example\.test/);
+ assert.match(context.page(),/data-embed-remote/);
+ assert(!context.page().includes('<iframe'));
+ state.remoteFrameDeviceId=win;
+ assert.match(context.page(),/<iframe class="remote-control-iframe"/);
+ assert.match(context.page(),/src="\/app\/api\/remote-frame\?deviceId=11111111-1111-4111-8111-111111111111"/);
+ assert(!context.page().includes('login='));
+ assert.match(context.page(),/MeshCentral agent status is unverified/);
+ model.selectedId=mac;assert(!context.page().includes('href="https://remote.example.test'));
+ assert(!context.page().includes('<iframe'));
+ model.selectedId=win;model.device.status='offline';assert(context.page().includes('href="https://remote.example.test'));
+ assert.match(context.page(),/Personal Commands reports it offline/);
+ model.device.status='online';state.remote.url='javascript:alert(1)';assert(!context.page().includes('href="javascript:'));
+ assert(!context.page().includes('<iframe'));
+ state.remote={deviceId:win,state:'not_configured',launchable:false};assert(!context.page().includes('href="https://remote.example.test'));
+});
+test('an active embedded provider view is not discarded by an unrelated status render',async()=>{
+ const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
+ const renderSource=source.slice(source.indexOf('function render(){'),source.indexOf('async function loadRemoteControl('));
+ const main={innerHTML:'owned active provider frame'},network={innerHTML:''},banner={hidden:false};let rebound=0;
+ const context={$:selector=>selector==='#main .remote-control-iframe'?{}:selector==='#main'?main:selector==='#network-status'?network:selector==='#offline-banner'?banner:null,
+   navigation:()=>{},route:()=> 'remote',navigator:{onLine:true},state:{dataState:'current',authenticated:true,remoteFrameDeviceId:win},model:{selectedId:win},bindMain:()=>{rebound++;}};
+ vm.runInNewContext(renderSource+';globalThis.run=render;',context);
+ context.run();assert.equal(main.innerHTML,'owned active provider frame');assert.equal(rebound,0);
+ assert.equal(banner.hidden,true);
 });
 test('selection changes, offline devices and incomplete catalogs disable dispatch',()=>{
  const m=new WorkspaceModel();m.devices=[{id:win,status:'offline'}];const generation=m.select(win);assert.equal(m.canSend(win,true),false);m.acceptCatalog({device:{id:win},tools:[]},generation);assert.equal(m.canSend(win,true),false);assert.throws(()=>m.acceptCatalog({device:{id:win}},generation));

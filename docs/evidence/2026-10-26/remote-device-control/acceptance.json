@@ -1,0 +1,43 @@
+{
+  "recordedAt": "2026-10-26T15:00:37Z",
+  "baseCommit": "031d269b9662bb80e0ffc5bde4f5a784d09507bb",
+  "branch": "feat/remote-device-control-20261026",
+  "scope": "isolated source and synthetic provider callback only",
+  "cloudConnection": {
+    "command": "npm test",
+    "cwd": "cloud/connection",
+    "tests": 311,
+    "passed": 299,
+    "failed": 0,
+    "skipped": 12,
+    "log": "/tmp/pc-remote-cloud-tests-final-20261026.log",
+    "logSha256": "f04c85166a31765841f76c864991f021aab9c84d1278ce27be22861165395490"
+  },
+  "agentBaseline": {
+    "commands": ["npm run build:native", "npm run build:control", "npm test"],
+    "cwd": "agent",
+    "tests": 1114,
+    "passed": 962,
+    "failed": 0,
+    "skipped": 152,
+    "log": "/tmp/pc-remote-agent-tests-final-20261026.log",
+    "logSha256": "74757534a1e665878761d6e741441c11f7904854c2690c1f5e3df37c20b3cda0"
+  },
+  "roadmapCheckPassed": true,
+  "generatedPwaRelease": "4c06609a0aa823b906f6",
+  "sourceSha256": {
+    "cloud/connection/src/remote-control.mjs": "acce91c106f9112121cf937bf1dce207e2a37aaab54373f761f722fbd1b9a7d4",
+    "cloud/connection/src/web-app.mjs": "f5ddd6e667cace093b883d81e467ade02d17b953488a9c4c7559be96920d2229",
+    "cloud/connection/public/app/app.mjs": "d5a0ff584757bdaef828f756cfcbd8c08c1737cf1e6741781414e28c980aeebe"
+  },
+  "testSha256": {
+    "cloud/connection/tests/remote-control.test.mjs": "b93edea539d7c721269a6b4601a31d97d0f68bb4873286570a3dd1c617552b34",
+    "cloud/connection/tests/web-app.test.mjs": "2896e9258f103e583e5592a9203aaba20a9f8b861661a25e79cb526354933048",
+    "cloud/connection/tests/web-app-client.test.mjs": "525e5efca960f40df4561db4d439b91d9cd2d0eeeea8e24cb6efff709bac7141"
+  },
+  "liveMeshProviderQualified": false,
+  "liveEndpointEnrollmentQualified": false,
+  "liveEmbeddedViewerQualified": false,
+  "aiDesktopControlQualified": false,
+  "deployed": false
+}
