@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "status": "INSTALLED_WINDOWS10_DEVELOPER_BLOCKER_REPAIRS_VERIFIED",
+  "scopeIds": [
+    "SCOPE-053",
+    "SCOPE-054",
+    "SCOPE-055",
+    "SCOPE-056",
+    "SCOPE-057",
+    "SCOPE-058",
+    "SCOPE-059"
+  ],
+  "source": {
+    "mainFeature": "709f5e5",
+    "windowsDelivery": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+    "installedTreeDigest": "961290e7dcd637b25fb2008630379ed155a3cadd2637d7c31f52ab376c221abf",
+    "windowsDeliveryPreservesConcurrentMaintenanceAndBrowserRepairs": true,
+    "canonicalPublicInstallerUpdated": false,
+    "registeredPluginPublished": false
+  },
+  "qualification": {
+    "windowsDelivery": {
+      "total": 1203,
+      "pass": 1039,
+      "fail": 0,
+      "skip": 164,
+      "log": "qualified-d8e6b71-windows-full.log",
+      "sha256": "7f29cf183ea1ebedae277e6b8e6a8f6e0b5d6c063c55a522505752bbf2040472"
+    },
+    "macDelivery": {
+      "total": 1212,
+      "pass": 1027,
+      "fail": 0,
+      "skip": 185,
+      "log": "qualified-d8e6b71-macos-full.log",
+      "sha256": "95688e808fca59c6c5e9807a78403d3c81eb4869c12027c13d77af8c034daf55"
+    },
+    "mainMac": {
+      "total": 1155,
+      "pass": 996,
+      "fail": 0,
+      "skip": 159,
+      "log": "main-709f5e5-macos-full.log",
+      "sha256": "12caa68a06ebcf3ef17234d4e6de02e5c0cbe37c4f262f434ac9ecd5ef08d6a8"
+    },
+    "mainWindowsAffected": {
+      "total": 11,
+      "pass": 10,
+      "fail": 0,
+      "skip": "Optional Python OCR contract; separately passed in SCOPE059 six-test final focused run",
+      "log": "main-709f5e5-windows-affected.log",
+      "sha256": "1f22a3511f313ac8d64d4468af1c09f39cc58f2d3980a67fee3d96649f52bb54"
+    },
+    "mainSyntax": {
+      "modules": 451,
+      "dependenciesExactlyPinned": true,
+      "log": "main-709f5e5-syntax-check.log",
+      "sha256": "8a796b0982bbe5ffeabd40af1051f79cb7d2b21f6195d5e6c0bc70fc4f152f62"
+    },
+    "githubCIUsedAsAcceptance": false
+  },
+  "installation": {
+    "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+    "launchRequestId": "4a40aa6d-edf3-45f7-98b0-0a7beb619ad5",
+    "launchOperationId": "blocker-qualified-final-install-launch-20261026",
+    "status": {
+      "sourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+      "protectedMaintenanceTouched": false,
+      "previousSource": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+      "reason": "",
+      "at": "2026-10-26T15:52:13.4699000Z",
+      "phase": "verified",
+      "computer": "DESKTOP-MROET3A",
+      "taskName": "PersonalCommands.FinalControlUpdate.d8e6b71a4c21"
+    },
+    "activation": {
+      "independentFirstPartyAcceptancePending": true,
+      "remainingConcurrencyLimit": "Metadata and two idle process observations cannot lock out a new remote request arriving immediately before worker retirement.",
+      "controlsUnchanged": true,
+      "previousSource": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+      "at": "2026-10-26T15:52:13.4542755Z",
+      "sourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+      "task": {
+        "workerPath": "C:\\Users\\Komlan\\PersonalCommands\\releases\\d8e6b71a4c21f66cf178083e1d1910ec5713577d\\agent\\scripts\\start-device.mjs",
+        "definitionHash": "afa9cb0212bfd2212e92314e73e04fc6976b9e39c0efe499124574d9383a2fb9"
+      },
+      "worker": {
+        "processId": 1812,
+        "createdTicks": 639286267257671600,
+        "control": {
+          "configuredMode": "full",
+          "effectiveMode": "full",
+          "selectionReason": "LOCAL_USER_FULL_CONTROL",
+          "sourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
+        }
+      },
+      "protectedMaintenanceTouched": false
+    },
+    "package": {
+      "sourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+      "sourceFilesVerified": 302,
+      "previousSource": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+      "previousTreeDigest": "92473429a9a78ec2e613a6121756a3640190a69a697c561c6cabed7359d427a1",
+      "nativePreflight": {
+        "ok": true,
+        "nativeComponents": 3,
+        "processLaunchVerified": true,
+        "profile": "extended"
+      },
+      "nativeComposition": {
+        "rebuilt": [],
+        "preserved": {
+          "bin/windows/DesktopAgent.exe": "02921adbbb50366ec28e47252f68f54947aef285ab0a723224e92c882138883f",
+          "bin/windows/ProcessHost.exe": "142e1511b8fc490cb407bc1aaa962e31565fca36aaf2c51e1df571bb0477ec37",
+          "bin/windows/UtilityAgent.exe": "1b1575e4d248bf228c3efcdae0745384854489ccb2cc3d6edb3343efc4e42f38",
+          "runtime/node.exe": "3331e1ffe19874215472217c5e94f5a0c6d8e18c4ac7111d3937aa0ad5e9b4a5",
+          "runtime/LICENSE": "4573185d56580da2b890ba34a85a409257640f1c5632eade4300137266194d18"
+        },
+        "desktopSha256": "02921adbbb50366ec28e47252f68f54947aef285ab0a723224e92c882138883f",
+        "desktopSourceSha256": "fd843484739f3acae11fa4c3b89dcc80387196f8449bc5f4bf9e40ea78170188"
+      },
+      "protectedMaintenanceTouched": false,
+      "output": "C:\\Users\\Komlan\\Downloads\\PersonalCommands-FinalControl-d8e6b71\\package\\companion",
+      "treeDigest": "961290e7dcd637b25fb2008630379ed155a3cadd2637d7c31f52ab376c221abf",
+      "createdAt": "2026-10-26T15:51:54.035Z",
+      "fileCount": 1627,
+      "distribution": "development",
+      "publisherAuthenticated": false,
+      "sourceDirty": false,
+      "platform": "win32",
+      "arch": "x64",
+      "nodeVersion": "v24.15.0"
+    },
+    "finalHealth": {
+      "mode": "full",
+      "processId": 1812,
+      "release": {
+        "createdAt": "2026-10-26T15:51:54.035Z",
+        "treeDigest": "961290e7dcd637b25fb2008630379ed155a3cadd2637d7c31f52ab376c221abf",
+        "sourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
+      },
+      "ownerTrustActive": true,
+      "localConsentStatus": "LOCAL_USER_FULL_CONTROL",
+      "connection": {
+        "state": "connected",
+        "failures": 0,
+        "processId": 1812,
+        "telemetry": {
+          "failedWrites": 0
+        },
+        "updatedAt": "2026-10-26T15:56:15.438Z",
+        "ageSeconds": 0,
+        "activeCommands": 0,
+        "matchesCurrentProcess": true
+      },
+      "runtimeProvenance": {
+        "state": "unrecorded",
+        "nativeVerified": false,
+        "sourceVerified": false,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      }
+    },
+    "firstPartyNativePreflightAndPackageProof": true,
+    "genericProtectedManifestReadUsed": false,
+    "anotherOwnerApprovalRequested": false
+  },
+  "liveAcceptance": {
+    "sourceInspectionFirstAttempt": {
+      "cwd": "C:\\Users\\Komlan\\Downloads",
+      "pid": 8508,
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\b7fd7b6a-97b4-4560-93ee-96c997f81b1e.ps1"
+      ],
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stderr",
+          "text": "rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the ",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 1,
+          "kind": "stderr",
+          "text": "spelling of the name, or if a path was included, verify that the path is correct and try again.",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 2,
+          "kind": "stderr",
+          "text": "At C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\b7fd7b6a-97b4-4560-93ee-96c997f81b1e.ps1:2 char:1",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 3,
+          "kind": "stderr",
+          "text": "+ rg -n captcha 'C:\\Users\\Komlan\\Downloads\\PersonalCommands-Blocker-Acc ...",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 4,
+          "kind": "stderr",
+          "text": "+ ~~",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 5,
+          "kind": "stderr",
+          "text": "    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 6,
+          "kind": "stderr",
+          "text": "    + FullyQualifiedErrorId : CommandNotFoundException",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 7,
+          "kind": "stderr",
+          "text": " ",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        }
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "offset": 0,
+      "signal": null,
+      "status": "exited",
+      "taskId": null,
+      "endedAt": "2026-10-26T15:53:50.383Z",
+      "activity": {
+        "state": "finished",
+        "confidence": "observed_exit",
+        "lastInputAt": null,
+        "lastOutputAt": 1793030030364,
+        "partialOutput": [],
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": 1,
+      "nextLine": 8,
+      "rendered": "[stderr] rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the \n[stderr] spelling of the name, or if a path was included, verify that the path is correct and try again.\n[stderr] At C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\b7fd7b6a-97b4-4560-93ee-96c997f81b1e.ps1:2 char:1\n[stderr] + rg -n captcha 'C:\\Users\\Komlan\\Downloads\\PersonalCommands-Blocker-Acc ...\n[stderr] + ~~\n[stderr]     + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException\n[stderr]     + FullyQualifiedErrorId : CommandNotFoundException\n[stderr]  ",
+      "timedOut": false,
+      "sessionId": "0d999f70-f35c-41cb-8c96-4678c7a898ea",
+      "startedAt": "2026-10-26T15:53:49.617Z",
+      "truncated": false,
+      "durationMs": 799,
+      "executable": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "nextOffset": 8,
+      "rootExited": true,
+      "interactive": false,
+      "moreAvailable": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 563,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 563
+          },
+          "stdout": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "outputComplete": true,
+      "resourcePolicy": null,
+      "sourceTruncated": false,
+      "availableFromLine": 0,
+      "droppedBeforeOffset": false,
+      "resourceLimitExceeded": null,
+      "requestId": "093d8511-d7e2-414b-9e11-95caeb1506e5",
+      "requestState": "completed"
+    },
+    "sourceInspectionPrerequisite": "Policy accepted rg but Windows10 has no rg on PATH; no permission denial. Built-in canonical Select-String completed the actual read using the same shell.",
+    "nativeReader": {
+      "cwd": "C:\\Users\\Komlan\\Downloads",
+      "pid": 6604,
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\2531626a-4624-46bc-ba7f-a58a6367de70.ps1"
+      ],
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stdout",
+          "text": "",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 1,
+          "kind": "stdout",
+          "text": "PersonalCommands-Blocker-Acceptance\\playwright-captcha-notes.txt:1:captcha is a source-inspection test fixture; no ",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 2,
+          "kind": "stdout",
+          "text": "browser automation is executed.",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        }
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "offset": 0,
+      "signal": null,
+      "status": "exited",
+      "taskId": null,
+      "endedAt": "2026-10-26T15:54:38.312Z",
+      "activity": {
+        "state": "finished",
+        "confidence": "observed_exit",
+        "lastInputAt": null,
+        "lastOutputAt": 1793030078290,
+        "partialOutput": [],
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": 0,
+      "nextLine": 3,
+      "rendered": "[stdout] \n[stdout] PersonalCommands-Blocker-Acceptance\\playwright-captcha-notes.txt:1:captcha is a source-inspection test fixture; no \n[stdout] browser automation is executed.",
+      "timedOut": false,
+      "sessionId": "f65a9a09-1a2f-46b9-a8e6-99a18be26c7c",
+      "startedAt": "2026-10-26T15:54:37.812Z",
+      "truncated": false,
+      "durationMs": 527,
+      "executable": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "nextOffset": 3,
+      "rootExited": true,
+      "interactive": false,
+      "moreAvailable": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 152,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 152
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "outputComplete": true,
+      "resourcePolicy": null,
+      "sourceTruncated": false,
+      "availableFromLine": 0,
+      "droppedBeforeOffset": false,
+      "resourceLimitExceeded": null,
+      "requestId": "4dc04749-1b87-4f45-9929-49d35c3c3800",
+      "requestState": "completed"
+    },
+    "npmSelector": {
+      "cwd": "C:\\Users\\Komlan\\Downloads\\PersonalCommands-Blocker-Acceptance",
+      "pid": 4516,
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\478d6174-3ea6-4efc-8ebf-87d1559b2b58.ps1"
+      ],
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stdout",
+          "text": "",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 1,
+          "kind": "stdout",
+          "text": "> test",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 2,
+          "kind": "stdout",
+          "text": "> node --test --test-name-pattern=playwright-captcha",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 3,
+          "kind": "stdout",
+          "text": "",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 4,
+          "kind": "stdout",
+          "text": "✔ playwright-captcha label is ordinary local test data (1.2271ms)",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 5,
+          "kind": "stdout",
+          "text": "ℹ tests 1",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 6,
+          "kind": "stdout",
+          "text": "ℹ suites 0",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 7,
+          "kind": "stdout",
+          "text": "ℹ pass 1",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 8,
+          "kind": "stdout",
+          "text": "ℹ fail 0",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 9,
+          "kind": "stdout",
+          "text": "ℹ cancelled 0",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 10,
+          "kind": "stdout",
+          "text": "ℹ skipped 0",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 11,
+          "kind": "stdout",
+          "text": "ℹ todo 0",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        },
+        {
+          "n": 12,
+          "kind": "stdout",
+          "text": "ℹ duration_ms 104.9439",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        }
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "offset": 0,
+      "signal": null,
+      "status": "exited",
+      "taskId": null,
+      "endedAt": "2026-10-26T15:53:53.564Z",
+      "activity": {
+        "state": "finished",
+        "confidence": "observed_exit",
+        "lastInputAt": null,
+        "lastOutputAt": 1793030033526,
+        "partialOutput": [],
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": 0,
+      "nextLine": 13,
+      "rendered": "[stdout] \n[stdout] > test\n[stdout] > node --test --test-name-pattern=playwright-captcha\n[stdout] \n[stdout] ✔ playwright-captcha label is ordinary local test data (1.2271ms)\n[stdout] ℹ tests 1\n[stdout] ℹ suites 0\n[stdout] ℹ pass 1\n[stdout] ℹ fail 0\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 104.9439",
+      "timedOut": false,
+      "sessionId": "97c747b2-5077-4eb4-9059-88e9a59d4b2c",
+      "startedAt": "2026-10-26T15:53:52.374Z",
+      "truncated": false,
+      "durationMs": 1204,
+      "executable": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "nextOffset": 13,
+      "rootExited": true,
+      "interactive": false,
+      "moreAvailable": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 243,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 243
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "outputComplete": true,
+      "resourcePolicy": null,
+      "sourceTruncated": false,
+      "availableFromLine": 0,
+      "droppedBeforeOffset": false,
+      "resourceLimitExceeded": null,
+      "requestId": "cded3b61-b7c7-49c5-ad28-e42a9f4fe2bd",
+      "requestState": "completed"
+    },
+    "independentEffects": {
+      "selected": 1,
+      "unselected": 0,
+      "selectedAbsentBefore": true,
+      "unselectedAbsentAfter": true,
+      "selectedCounterSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    "sourceBytes": [
+      {
+        "path": "C:\\Users\\Komlan\\Downloads\\PersonalCommands-Blocker-Acceptance\\package.json",
+        "before": "b9fe1753a76278cef2344c1127217cce7aed950ea3362a2b832ceef8e5449154",
+        "after": "b9fe1753a76278cef2344c1127217cce7aed950ea3362a2b832ceef8e5449154",
+        "unchanged": true
+      },
+      {
+        "path": "C:\\Users\\Komlan\\Downloads\\PersonalCommands-Blocker-Acceptance\\test\\selector.test.mjs",
+        "before": "af92fab430be5b4c7d5328bc4b9af3ac3fd677db5fdc6adafd382ba0f1faa2ac",
+        "after": "af92fab430be5b4c7d5328bc4b9af3ac3fd677db5fdc6adafd382ba0f1faa2ac",
+        "unchanged": true
+      },
+      {
+        "path": "C:\\Users\\Komlan\\Downloads\\PersonalCommands-Blocker-Acceptance\\playwright-captcha-notes.txt",
+        "before": "c00bf21c0b6a447e1ba3fa21de5cf461b856ee087083c1021f99f36826760853",
+        "after": "c00bf21c0b6a447e1ba3fa21de5cf461b856ee087083c1021f99f36826760853",
+        "unchanged": true
+      }
+    ],
+    "nativeModulesAndUpdaterCleanup": {
+      "cwd": "C:\\Users\\Komlan\\Downloads",
+      "pid": 3368,
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "$ErrorActionPreference='Stop'; $hash=Get-FileHash -LiteralPath ($PSHOME+'\\powershell.exe') -Algorithm SHA256; $acl=Get-Acl -LiteralPath $PSHOME; @{powerShellVersion=$PSVersionTable.PSVersion.ToString();hashWorks=($hash.Hash.Length -eq 64);aclWorks=($null -ne $acl.Owner);updateTaskAbsent=($null -eq (Get-ScheduledTask -TaskName 'PersonalCommands.FinalControlUpdate.d8e6b71a4c21' -ErrorAction SilentlyContinue));securityModule=(Get-Module Microsoft.PowerShell.Security).Path;utilityModule=(Get-Module Microsoft.PowerShell.Utility).Path}|ConvertTo-Json -Compress"
+      ],
+      "lines": [
+        {
+          "n": 0,
+          "kind": "stdout",
+          "text": "{\"utilityModule\":\"C:\\\\windows\\\\system32\\\\WindowsPowerShell\\\\v1.0\\\\Modules\\\\Microsoft.PowerShell.Utility\\\\Microsoft.PowerShell.Utility.psd1\",\"securityModule\":\"C:\\\\windows\\\\system32\\\\WindowsPowerShell\\\\v1.0\\\\Modules\\\\Microsoft.PowerShell.Security\\\\Microsoft.PowerShell.Security.psd1\",\"updateTaskAbsent\":true,\"hashWorks\":true,\"aclWorks\":true,\"powerShellVersion\":\"5.1.18362.1474\"}",
+          "bytesOmitted": 0,
+          "lineTruncated": false
+        }
+      ],
+      "stdin": {
+        "closed": false,
+        "available": false,
+        "errorCode": null,
+        "eofRequested": false,
+        "writableEnded": false,
+        "writableFinished": false
+      },
+      "offset": 0,
+      "signal": null,
+      "status": "exited",
+      "taskId": null,
+      "endedAt": "2026-10-26T15:56:13.868Z",
+      "activity": {
+        "state": "finished",
+        "confidence": "observed_exit",
+        "lastInputAt": null,
+        "lastOutputAt": 1793030173845,
+        "partialOutput": [],
+        "waitingForInput": "not_observed"
+      },
+      "exitCode": 0,
+      "nextLine": 1,
+      "rendered": "[stdout] {\"utilityModule\":\"C:\\\\windows\\\\system32\\\\WindowsPowerShell\\\\v1.0\\\\Modules\\\\Microsoft.PowerShell.Utility\\\\Microsoft.PowerShell.Utility.psd1\",\"securityModule\":\"C:\\\\windows\\\\system32\\\\WindowsPowerShell\\\\v1.0\\\\Modules\\\\Microsoft.PowerShell.Security\\\\Microsoft.PowerShell.Security.psd1\",\"updateTaskAbsent\":true,\"hashWorks\":true,\"aclWorks\":true,\"powerShellVersion\":\"5.1.18362.1474\"}",
+      "timedOut": false,
+      "sessionId": "0782c73d-12ca-44de-b037-7b468295813d",
+      "startedAt": "2026-10-26T15:56:12.557Z",
+      "truncated": false,
+      "durationMs": 1310,
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "nextOffset": 1,
+      "rootExited": true,
+      "interactive": false,
+      "moreAvailable": false,
+      "outputCapture": {
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 0
+          },
+          "stdout": {
+            "bytes": 378,
+            "truncated": false,
+            "unavailable": false,
+            "observedBytes": 378
+          }
+        },
+        "available": true,
+        "maximumBytesPerStream": 8388608
+      },
+      "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+      "outputComplete": true,
+      "resourcePolicy": null,
+      "sourceTruncated": false,
+      "availableFromLine": 0,
+      "droppedBeforeOffset": false,
+      "resourceLimitExceeded": null,
+      "requestId": "b182935b-f06c-4f14-9c43-428d709fd0f6",
+      "requestState": "completed"
+    },
+    "earlierInstalledReconnect": {
+      "source": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+      "singleClickRequestId": "4f6f0855-74c0-41fe-ae69-187f6537b387",
+      "oldWorker": 14444,
+      "newWorker": 9048,
+      "receipt": "Retained DEVICE_RECONNECTED outcome unknown; independent fresh health/window observed success; no repeat",
+      "sameThreeNativeBinariesPreservedInFinalPackage": true
+    }
+  },
+  "cleanup": {
+    "updaterTaskAbsent": true,
+    "protectedMaintenanceTouched": false,
+    "securitySettingsChanged": false,
+    "ownerControlsUnchanged": true,
+    "fixtureRetainedForReadOnlyInspection": true
+  },
+  "remaining": [
+    "Original intermittent unscoped Edge foreground cause remains unproven; tested exact-existing-target recovery completes without replaying mutations.",
+    "Installed account CLI credentials/executable availability are separate from verified read-policy classification.",
+    "Actual Mac native editor selection, physical ChatGPT iPhone/full-stack and commercial product gates remain separate.",
+    "The existing public development installer and registered private-plugin guidance were not republished by this rollout.",
+    "Native image signing refusals are retained; OS signing/security preferences were not changed.",
+    "Updater idle observations cannot atomically exclude a new concurrent remote request just before worker retirement."
+  ]
+}

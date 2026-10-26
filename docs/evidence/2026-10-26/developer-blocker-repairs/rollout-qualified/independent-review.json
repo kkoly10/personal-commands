@@ -1,0 +1,64 @@
+{
+  "at": "2026-10-26T15:40:21.067Z",
+  "sourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+  "baseSource": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+  "baseTree": "92473429a9a78ec2e613a6121756a3640190a69a697c561c6cabed7359d427a1",
+  "result": "PASS_LOCAL_CAPSULE_AND_STATIC_UPDATER_REVIEW",
+  "files": 302,
+  "reused": 285,
+  "changed": [
+    "agent/src/authorization/action-manifest.mjs",
+    "agent/src/authorization/cli-read-classification.mjs",
+    "agent/src/authorization/data-inspection-command.mjs",
+    "agent/src/authorization/npm-test-selector-command.mjs",
+    "agent/src/authorization/source-file-label.mjs",
+    "agent/src/browser/actionability.mjs",
+    "agent/src/browser/sessions.mjs",
+    "agent/src/documents/codecs/render.mjs",
+    "agent/src/documents/ocr.py",
+    "agent/src/platform/windows-browser.mjs",
+    "agent/src/platform/windows-command-policy.mjs",
+    "agent/src/platform/windows-maintenance.mjs",
+    "agent/src/platform/windows-powershell-environment.mjs",
+    "agent/src/platform/windows.mjs",
+    "agent/src/policy.mjs",
+    "agent/src/process-resource-policy.mjs",
+    "agent/src/registry.mjs"
+  ],
+  "negativeRejections": [
+    "changed source byte",
+    "path traversal",
+    "row hash mismatch",
+    "changed reused base byte",
+    "archive corruption",
+    "driver corruption"
+  ],
+  "hashes": {
+    "source": "07fb0b1e9e9ed9892267583f15c5abdb1db344c00beccd6f0dcfe3cf342d8659",
+    "compressed": "8c21b014d9387950a82558e8ba4aaa2cd39c13ffffeb8016d43a4db5050fb9f6",
+    "payload": "be116bbc6c6da29f6e94b84c49e2eb989344860d1ba4b5c3adb878ac5c54dfcb",
+    "assembler": "395df78ff5d63c485dd6dd5f051389e91dabe62fccf4c7344dca9804d8ce66f1",
+    "builder": "ce1f93a2c677f3e8594d95b8d4d8bd5f539acc388c04eb5e55feddf51ad51eca",
+    "driver": "4d39a9d89696435ee092dffd45e793cc0fe488ac1d50498781b16d7c9fc6aada"
+  },
+  "allWindowsNativeSourcesUnchanged": true,
+  "limitedScheduledTask": true,
+  "consolePinRevalidatedAtLaunchAndRun": true,
+  "protectedMaintenanceTouched": false,
+  "remoteBuildExecuted": false,
+  "remoteInstallExecuted": false,
+  "fullSuiteResultsNotAssumed": true,
+  "limits": [
+    "Native binary preservation and native preflight must still be observed on Windows10.",
+    "Fresh first-party idle/task/worker/control observations must still match before launch.",
+    "Driver explicitly retains the race limit: a new remote request can arrive after the last idle observation and before worker retirement."
+  ],
+  "localSyntaxChecks": {
+    "assemblerNodeCheck": "PASS",
+    "builderNodeCheck": "PASS",
+    "powerShellParseErrors": 0
+  },
+  "bootstrapSemanticsUnchangedFrom3d5234aExceptFrozenPins": true,
+  "negativeMethod": "Independent local reconstruction validator and cryptographic corruption oracles; remote assembler not executed.",
+  "reviewScriptSha256": "acd224b2f3312edf33d29f469ea17af978e9a1e850f739c1c21fa63a0c3aee16"
+}

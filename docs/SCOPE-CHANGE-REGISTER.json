@@ -978,7 +978,8 @@
       "acceptance": "Authenticated AI Reconnect without extra approval; real native semantic/keyboard/coordinate/text/modal effects; exact-target negative controls; ordinary mode, Stop/privacy and revoked-client behavior; retain installed TLS/recovery changes; actual selected-device reconnect and source-bound local verification.",
       "report": "docs/AUTHORIZED-LOCAL-CONTROL-2026-10-26.md",
       "evidence": "docs/evidence/2026-10-26/authorized-local-control/acceptance.json",
-      "installedSourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4"
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json"
     },
     {
       "id": "SCOPE-054",
@@ -991,10 +992,12 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SOURCE_FIXED_WINDOWS_FOCUSED_VERIFIED_MAC_AND_INSTALLED_PENDING",
+      "status": "INSTALLED_WINDOWS10_REAL_COMMAND_EFFECT_VERIFIED",
       "acceptance": "Original red regressions, real Windows AST and owned source read; static reader positives and helper/code/compound negatives; unchanged live challenge and other policy guards; independent serial review; parent combined Windows/Mac and installed qualification remain separate.",
       "report": "docs/SOURCE-INSPECTION-CLASSIFICATION-2026-10-26.md",
-      "evidence": "docs/evidence/2026-10-26/source-classification/acceptance.json"
+      "evidence": "docs/evidence/2026-10-26/source-classification/acceptance.json",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
     },
     {
       "id": "SCOPE-055",
@@ -1011,7 +1014,9 @@
       "status": "SOURCE_FIXED_WINDOWS_AFFECTED_POLICY_VERIFIED_NOT_INSTALLED",
       "acceptance": "Actual ProfilePolicyGate red/green and mutation/unknown/method/payload/GraphQL/header/target-scope negative controls, retained owner Stop/privacy/standing rules, source-bound affected runtime verification and independent serial review; no new native or installed claim.",
       "report": "docs/TRUSTED-CLI-READS-2026-10-26.md",
-      "evidence": "docs/evidence/2026-10-26/trusted-cli-reads/acceptance.json"
+      "evidence": "docs/evidence/2026-10-26/trusted-cli-reads/acceptance.json",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
     },
     {
       "id": "SCOPE-056",
@@ -1027,7 +1032,9 @@
       "acceptance": "Bounded historical target details; no arbitrary target selection; fresh explicit target read without mutation replay; actual isolated nonfocused reads and independent HTTP counts; preserve original intermittent foreground and failed controlled-window probe evidence.",
       "report": "docs/WINDOWS-EDGE-ACTIVE-TARGET-2026-10-26.md",
       "evidence": "docs/evidence/2026-10-26/edge-active-target/recovery-qualification.json",
-      "workflowEvidence": "docs/evidence/2026-10-26/edge-active-target/workflow-qualification.json"
+      "workflowEvidence": "docs/evidence/2026-10-26/edge-active-target/workflow-qualification.json",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
     },
     {
       "id": "SCOPE-057",
@@ -1043,7 +1050,9 @@
       "status": "SOURCE_FIXED_WINDOWS_POLICY_AND_ONE_NATIVE_FIXTURE_VERIFIED_OS_SIGNING_AND_MAC_LIMITS_RETAINED",
       "acceptance": "Original red policy/runtime regressions; role-bound filename positives and button/code/unknown-target negatives; mandatory provider contracts; actual independent Windows single-selection receipt plus exact later OS signing rejection; no security preference changes; combined-host and installed qualification separate.",
       "report": "docs/SOURCE-FILE-LABELS-2026-10-26.md",
-      "evidence": "docs/evidence/2026-10-26/source-file-labels/acceptance.json"
+      "evidence": "docs/evidence/2026-10-26/source-file-labels/acceptance.json",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
     },
     {
       "id": "SCOPE-058",
@@ -1056,10 +1065,12 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SOURCE_FIXED_WINDOWS_REAL_EFFECT_AND_SERIAL_REVIEW_VERIFIED_COMBINED_AND_INSTALLED_PENDING",
+      "status": "INSTALLED_WINDOWS10_REAL_COMMAND_EFFECT_VERIFIED",
       "acceptance": "Original red; static selector positives and code/shell/ambiguous negatives; actual single selected npm effect and unchanged source; current mode, capability, Stop/privacy and live-browser controls; source-bound combined and installed acceptance separate.",
       "report": "docs/NPM-TEST-SELECTORS-2026-10-26.md",
-      "evidence": "docs/evidence/2026-10-26/npm-test-selectors/acceptance.json"
+      "evidence": "docs/evidence/2026-10-26/npm-test-selectors/acceptance.json",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
     },
     {
       "id": "SCOPE-059",
@@ -1071,10 +1082,12 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SOURCE_FIXED_WINDOWS_MODULE_ENVIRONMENT_AND_SERIAL_REVIEW_VERIFIED_COMBINED_AND_INSTALLED_PENDING",
+      "status": "COMBINED_LOCAL_AND_INSTALLED_NATIVE_MODULE_COMMANDS_VERIFIED",
       "acceptance": "Original native red, exact-host/case/edition/immutability negatives; direct and managed native hashes/ACL and explicit compatible custom module; existing installer/privacy outcomes; Python child contract; independent serial review. Combined and installed verification remain separate.",
       "report": "docs/WINDOWS-POWERSHELL-MODULE-ENVIRONMENT-2026-10-26.md",
-      "evidence": "docs/evidence/2026-10-26/powershell-module-environment/acceptance.json"
+      "evidence": "docs/evidence/2026-10-26/powershell-module-environment/acceptance.json",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
     }
   ]
 }

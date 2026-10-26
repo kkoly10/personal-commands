@@ -50,3 +50,4 @@ docs/evidence/2026-10-26/edge-active-target/*.txt text eol=lf
 docs/evidence/2026-10-26/developer-blocker-repairs/*.log -text
 docs/evidence/2026-10-26/npm-test-selectors/*.tap -text
 docs/evidence/2026-10-26/powershell-module-environment/*.log -text
+docs/evidence/2026-10-26/developer-blocker-repairs/rollout-qualified/* -text
