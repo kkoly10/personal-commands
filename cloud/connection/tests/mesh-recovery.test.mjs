@@ -23,6 +23,15 @@ test('independent enrollment rejects target aliases, malformed paths and hostile
  for(const origin of ['http://remote.example','https://remote.example/path','https://user@remote.example','https://remote.example?x=1'])assert.throws(()=>parseMeshRecoveryConfig(JSON.stringify({provider:'meshcentral',origin,groupId,devices:{[deviceId]:entry}})),{code:'MESH_CONFIG_INVALID'});
 });
 
+test('RPC-only node mapping does not guess diagnostic Windows identity',async()=>{
+ const rpcOnly=parseMeshRecoveryConfig(raw({[deviceId]:{nodeId}}));
+ assert.deepEqual(rpcOnly.devices[deviceId],{nodeId});
+ assert.throws(()=>parseMeshRecoveryConfig(raw({[deviceId]:{nodeId,stateDir:entry.stateDir}})),{code:'MESH_CONFIG_INVALID'});
+ assert.throws(()=>parseMeshRecoveryConfig(raw({[deviceId]:{nodeId,expectedUser:entry.expectedUser}})),{code:'MESH_CONFIG_INVALID'});
+ const service=createMeshRecoveryService({config:rpcOnly,transport:{diagnostic:()=>{throw Error('should not dispatch');}}});
+ await assert.rejects(service.inspect({deviceId,requestId,diagnostic:'identity'}),{code:'MESH_DIAGNOSTIC_NOT_ENROLLED'});
+});
+
 test('target script uses fixed diagnostics and rechecks local stop and privacy',()=>{
  const script=meshDiagnosticScript({deviceId,requestId,entry,diagnostic:'windows_version'});
  assert.match(script,/Win32_OperatingSystem/);

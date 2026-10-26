@@ -1,6 +1,6 @@
 # Mesh AI recovery: read-only source checkpoint
 
-Scope SCOPE-064 adds `mesh.recovery.inspect` to the authenticated owner MCP surfaces. This is a narrowly bounded fallback for a Windows computer enrolled in both Personal Commands and a separately operated MeshCentral server. It does **not** use Supabase device dispatch, install an agent, initiate administrator work, or expose arbitrary Mesh shell/KVM to AI. It is source research, not a deployed or live-qualified AI control path.
+Scope SCOPE-065 adds `mesh.recovery.inspect` to the authenticated owner MCP surfaces. This is a narrowly bounded fallback for a Windows computer enrolled in both Personal Commands and a separately operated MeshCentral server. It does **not** use Supabase device dispatch, install an agent, initiate administrator work, or expose arbitrary Mesh shell/KVM to AI. It is source research, not a deployed or live-qualified AI control path.
 
 ## Design and adversarial correction
 

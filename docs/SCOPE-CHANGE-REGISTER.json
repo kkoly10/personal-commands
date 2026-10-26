@@ -1197,10 +1197,11 @@
       "reason": "The existing online remote desktop bridge depends on the Personal Commands worker. MeshCentral supplies a second transport, but direct Mesh commands and KVM do not automatically enforce the local owner controls.",
       "workstreams": ["REMOTE-03", "REMOTE-04", "QA-02"],
       "displaces": [],
-      "status": "SOURCE_CLOUD_RPC_AND_NATIVE_SYNTHETIC_INTEROP_VERIFIED_INSTALL_OPEN",
-      "acceptance": "Exact authenticated device-to-Mesh node binding, target-native AgentRuntime and fresh local Stop/Private/Full, per-device secret and durable request journal, no blind retry after uncertain dispatch, source and interop tests. Actual deployed relay-only Mesh credentials, Windows listener installation, post-install AI observe/act and maintenance acceptance remain open.",
+      "status": "LIVE_DISPOSABLE_MESH_AI_CONTROL_VERIFIED_INSTALL_OPEN",
+      "acceptance": "Exact authenticated device-to-Mesh node binding, target-native AgentRuntime and fresh local Stop/Private/Full, per-device secret and durable request journal, no blind retry after uncertain dispatch, source and interop tests. Disposable Win11 relay tests verified native system, image, owned file and Notepad input/readback. Server secrets are staged; deployment, owner-device listener installation, ChatGPT tool refresh, database-outage and protected maintenance acceptance remain open.",
       "report": "docs/MESH-AI-RPC-2026-10-26.md",
       "liveAiControlQualified": false,
+      "liveDisposableAiControlQualified": true,
       "installed": false,
       "deployed": false
     }

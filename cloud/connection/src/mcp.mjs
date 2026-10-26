@@ -41,7 +41,7 @@ async function refreshConnectionMetadata(store,defaultDeviceId,args){
 }
 
 export function content(value,tool){
- if(tool==='mesh.recovery.call'&&['screen.capture','remote.desktop.observe'].includes(value?.tool)&&typeof value?.result?.data==='string'){
+ if((tool==='mesh.recovery.call'||tool===value?.tool)&&['screen.capture','remote.desktop.observe'].includes(value?.tool)&&typeof value?.result?.data==='string'){
   const {data,...resultMetadata}=value.result;
   return [{type:'text',text:JSON.stringify({...value,result:{...resultMetadata,imageDataReturnedSeparately:true}})},
    {type:'image',data,mimeType:value.result.mimeType}];
@@ -58,7 +58,8 @@ export function content(value,tool){
 export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='legacy',meshRecovery=null}){
  const principal=createHash('sha256').update(ownerToken).digest('hex');
  const build=()=>{
-  const server=new McpServer({name:'personal-commands',version:'0.5.0'},{capabilities:{tools:{listChanged:false}},maxToolInputElements:10000,instructions:surface==='hub'?'Discover computers with devices.list. devices.select returns a fixed native MCP connection URL. A specialist may connect there to call native tools directly, or use devices.call with an explicit deviceId. Selection never changes another chat or silently redirects offline calls.':deviceInstructions});
+  const recoveryInstructions=meshRecovery?.call?' If Windows device dispatch or its database is unavailable, use mesh.recovery.call with the exact enrolled deviceId, a stable requestId, and the native tool name and arguments. The target applies current owner controls. An uncertain result requires exact effect reconciliation; do not blindly retry.':'';
+  const server=new McpServer({name:'personal-commands',version:'0.5.0'},{capabilities:{tools:{listChanged:false}},maxToolInputElements:10000,instructions:(surface==='hub'?'Discover computers with devices.list. devices.select returns a fixed native MCP connection URL. A specialist may connect there to call native tools directly, or use devices.call with an explicit deviceId. Selection never changes another chat or silently redirects offline calls.':deviceInstructions)+recoveryInstructions});
   registerBrowserApp(server,store,{ownerToken});
   const wrap=(fn,tool)=>async args=>{try{const result=await fn(args);return {content:content(result,tool),...(result?.error?{isError:true}:{})};}catch(error){return {isError:true,content:content(connectionFailure(error))};}};
   const resolve=async id=>{const device=(await store.list()).find(d=>d.id===id);if(!device)throw Object.assign(Error('Unknown device'),{code:'DEVICE_UNKNOWN'});return device;};
@@ -75,8 +76,16 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
    return {...device,nativeMcpUrl:url.origin+'/mcp/device/'+a.deviceId,specialization:'Optionally append ?tools=filesystem.read,filesystem.write with exact advertised tool names. This filters presentation, not permissions.',instruction:'Use this native MCP URL for direct tools, or pass deviceId on every devices.call.'};
   }));
   server.registerTool('devices.capabilities',{description:'Read the selected computer’s current native tool descriptions and argument schemas. Use devices.call when the host-bound tools are missing newer arguments.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>{const d=await resolve(a.deviceId),native=await store.describe(a.deviceId),tools=native?.length?native:catalog.filter(t=>d.capabilities.includes(t.name));return {device:d,tools,catalogSource:native?.length?'DEVICE_ANNOUNCEMENT':'CONNECTION_FALLBACK_NOT_DEVICE_VERIFIED',catalogSha256:createHash('sha256').update(JSON.stringify(tools)).digest('hex')};}));
-  server.registerTool('devices.call',{description:'Execute one tool on an explicit computer. Inspect devices.capabilities first. Use a stable UUID requestId to reconcile a lost response: within 24 hours an identical replay returns the existing receipt and never executes twice. Never falls back to another device.',inputSchema:z.strictObject({deviceId:id,tool:z.string().min(1).max(100),args:z.record(z.string(),z.unknown()).optional(),requestId:id.optional()}),annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:true}},async a=>{
-   const r=await wrap(call,a.tool)(a);r.content.unshift({type:'text',text:JSON.stringify({deviceId:a.deviceId})});return r;
+  server.registerTool('devices.call',{description:'Execute one tool on an explicit computer. Inspect devices.capabilities first. Use a stable UUID requestId to reconcile a lost response: within 24 hours an identical replay returns the existing receipt and never executes twice. If device discovery fails before any command dispatch because its database is unavailable, an enrolled Windows device with a supplied requestId may use the exact-device Mesh relay. A later unknown dispatch never automatically falls back or retries. Never selects another device.',inputSchema:z.strictObject({deviceId:id,tool:z.string().min(1).max(100),args:z.record(z.string(),z.unknown()).optional(),requestId:id.optional()}),annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:true}},async a=>{
+   const predispatchCall=async()=>{
+    try{await resolve(a.deviceId);}catch(error){
+     if(['CONNECTION_DATABASE_UNAVAILABLE','CONNECTION_DATABASE_TIMEOUT'].includes(error?.code)&&a.requestId&&meshRecovery?.call)
+      return meshRecovery.call({...a,args:a.args??{},principal});
+     throw error;
+    }
+    return store.call({...a,args:a.args??{},principal});
+   };
+   const r=await wrap(predispatchCall,a.tool)(a);r.content.unshift({type:'text',text:JSON.stringify({deviceId:a.deviceId})});return r;
   });
   server.registerTool('devices.receipt',{description:'Reconcile a command using its deviceId and requestId after a lost connection or a pending response. A queued/dispatched state means work is still pending; completed contains its result. Does not execute or replay the command. Receipts are retained for 24 hours.',inputSchema:z.strictObject({deviceId:id,requestId:id}),annotations:read},wrap(a=>store.receipt(a.deviceId,a.requestId,principal)));
   server.registerTool('mesh.recovery.inspect',{description:'Use the separately enrolled MeshCentral agent to inspect one exact Windows computer when its normal Personal Commands connection is unavailable. The target reads local Stop, Private and Full Control state fresh before each fixed read-only diagnostic. This route does not use the device dispatch database, run arbitrary shell, grant administrator rights, or retry an uncertain command.',inputSchema:z.strictObject({deviceId:id,diagnostic:z.enum(['identity','windows_version','agent_task','update_service']),requestId:id.optional()}),annotations:read},wrap(async a=>{

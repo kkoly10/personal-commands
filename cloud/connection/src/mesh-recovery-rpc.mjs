@@ -1,4 +1,4 @@
-import {createHmac,randomUUID} from 'node:crypto';
+import {createHash,createHmac,randomUUID} from 'node:crypto';
 import WebSocket from 'ws';
 import {deriveMeshRecoveryKey} from './mesh-recovery-key.mjs';
 
@@ -9,6 +9,7 @@ const principalPattern=/^[a-f0-9]{64}$/;
 const toolPattern=/^[a-z][a-z0-9_.]{1,79}$/;
 const errorCode=/^[A-Z][A-Z0-9_]{1,79}$/;
 const PORT=48790,REQUEST_LIMIT=64*1024,RESPONSE_LIMIT=2*1024*1024;
+const IMAGE_ASSEMBLY_LIMIT=2*1024*1024,IMAGE_PAGE_BYTES=65536;
 
 // Byte-for-byte match for agent/src/utils.mjs jsonStable. The native worker
 // verifies a proof over these exact fields before it invokes AgentRuntime.
@@ -36,6 +37,8 @@ function validInlineImage(result){
  if(!result||typeof result!=='object'||Array.isArray(result)||typeof result.data!=='string'||typeof result.mimeType!=='string'||
   !/^[A-Za-z0-9+/]+={0,2}$/.test(result.data)||result.data.length>RESPONSE_LIMIT)return false;
  const bytes=Buffer.from(result.data,'base64');if(!bytes.length||bytes.toString('base64')!==result.data)return false;
+ if(result.imageBytes!==undefined&&result.imageBytes!==bytes.length||result.bytes!==undefined&&result.preview===false&&result.bytes!==bytes.length||
+  result.preview===false&&result.sha256!==undefined&&createHash('sha256').update(bytes).digest('hex')!==result.sha256)return false;
  if(result.mimeType==='image/png')return bytes.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex'));
  if(result.mimeType==='image/jpeg')return bytes.length>=3&&bytes.subarray(0,3).equals(Buffer.from('ffd8ff','hex'));
  if(result.mimeType==='image/gif')return ['GIF87a','GIF89a'].includes(bytes.subarray(0,6).toString('ascii'));
@@ -124,11 +127,48 @@ export function createMeshRpcService({config,transport,master}){
    !args||typeof args!=='object'||Array.isArray(args))throw fail('MESH_RPC_INPUT_INVALID');
   validateArgs(args);
   const entry=config.devices[id];if(!entry)throw fail('MESH_DEVICE_NOT_ENROLLED');
-  const credential=deriveMeshRecoveryKey(master,id),request={version:1,requestId,deviceId:id,principal,tool,args};
-  request.proof=meshRpcProof(credential,request);
-  let response;try{response=await transport.call({groupId:config.groupId,nodeId:entry.nodeId,request});}
-  catch(error){if(error?.effectOutcome==='unknown')Object.assign(error,{requestId,deviceId:id});throw error;}
+  const credential=deriveMeshRecoveryKey(master,id);
+  const invoke=async(nativeTool,nativeArgs,nativeRequestId)=>{
+   const request={version:1,requestId:nativeRequestId,deviceId:id,principal,tool:nativeTool,args:nativeArgs};
+   request.proof=meshRpcProof(credential,request);
+   try{return await transport.call({groupId:config.groupId,nodeId:entry.nodeId,request});}
+   catch(error){if(error?.effectOutcome==='unknown')Object.assign(error,{requestId:nativeRequestId,deviceId:id});throw error;}
+  };
+  // A large original PNG can exceed the native reply budget. Capture once,
+  // then read that exact saved file in digest-bound pages; never recapture to
+  // recover a missing image or retry an uncertain capture.
+  const capturePages=tool==='screen.capture'&&args.returnBase64===true;
+  const nativeArgs=capturePages?{...args,returnBase64:false}:args;
+  const response=await invoke(tool,nativeArgs,requestId);
   if(response.error)return {deviceId:id,requestId,tool,error:response.error,effectOutcome:response.effectOutcome,retrySafe:false,reconciliation:'Inspect the exact target and its existing operation receipt; do not submit a new effect from a lost reply.'};
+  if(response.result?.error)return {deviceId:id,requestId,tool,error:response.result.error,effectOutcome:response.result.effectOutcome??'completed_result_unavailable',retrySafe:false,targetReplyVerified:true};
+  if(capturePages){
+   const capture=response.result;
+   if(!capture||capture.path!==args.path||capture.mimeType!=='image/png'||capture.inlineAvailable!==false||capture.data!==undefined||
+    !Number.isSafeInteger(capture.bytes)||capture.bytes<1||!/^[a-f0-9]{64}$/.test(capture.sha256??''))
+    return {deviceId:id,requestId,tool,error:{code:'MESH_IMAGE_RESULT_INVALID'},effectOutcome:'completed_result_unavailable',retrySafe:false,capture};
+   const continuation={tool:'filesystem.read',args:{path:capture.path,encoding:'base64',byteOffset:0,byteLength:IMAGE_PAGE_BYTES,expectedSha256:capture.sha256}};
+   if(capture.bytes>IMAGE_ASSEMBLY_LIMIT)return {deviceId:id,requestId,tool,result:{...capture,continuation,imageDelivered:false,imageDelivery:'DIGEST_BOUND_CONTINUATION',visualObservationVerified:false},effectOutcome:'completed',transport:'meshcentral_loopback',targetReplyVerified:true};
+   const chunks=[];let offset=0;
+   try{
+    while(offset<capture.bytes){
+     const pageReply=await invoke('filesystem.read',{...continuation.args,byteOffset:offset},randomUUID());
+     if(pageReply.error||pageReply.result?.error)throw fail(pageReply.error?.code??pageReply.result.error.code,'completed_result_unavailable');
+     const page=pageReply.result,bytes=typeof page?.data==='string'&&/^[A-Za-z0-9+/]+={0,2}$/.test(page.data)?Buffer.from(page.data,'base64'):null;
+     if(!bytes||!bytes.length||bytes.toString('base64')!==page.data||page.path!==capture.path||page.encoding!=='base64'||
+      page.size!==capture.bytes||page.sourceSha256!==capture.sha256||page.byteOffset!==offset||page.bytesReturned!==bytes.length||
+      bytes.length>IMAGE_PAGE_BYTES||offset+bytes.length>capture.bytes||page.nextByteOffset!==(offset+bytes.length<capture.bytes?offset+bytes.length:null)||
+      page.truncated!==(offset+bytes.length<capture.bytes))throw fail('MESH_IMAGE_PAGE_UNVERIFIED','completed_result_unavailable');
+     chunks.push(bytes);offset+=bytes.length;
+    }
+    const image=Buffer.concat(chunks);
+    if(image.length!==capture.bytes||createHash('sha256').update(image).digest('hex')!==capture.sha256||
+     !image.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')))throw fail('MESH_IMAGE_DIGEST_MISMATCH','completed_result_unavailable');
+    return {deviceId:id,requestId,tool,result:{...capture,data:image.toString('base64'),inlineAvailable:true,imageBytes:image.length,
+     imageDelivered:true,imageDelivery:'HASH_VERIFIED_MESH_CONTINUATION',visualObservationVerified:true},effectOutcome:'completed',transport:'meshcentral_loopback',targetReplyVerified:true};
+   }catch(error){return {deviceId:id,requestId,tool,error:{code:'MESH_IMAGE_READBACK_UNAVAILABLE'},readbackReasonCode:error?.code??'MESH_IMAGE_READBACK_UNAVAILABLE',
+    effectOutcome:'completed_result_unavailable',retrySafe:false,capture:{...capture,continuation,imageDelivered:false,visualObservationVerified:false}};}
+  }
   if(['screen.capture','remote.desktop.observe'].includes(tool)&&response.result?.data!==undefined&&!validInlineImage(response.result))return {deviceId:id,requestId,tool,error:{code:'MESH_IMAGE_RESULT_INVALID'},effectOutcome:'completed_result_unavailable',retrySafe:false};
   return {deviceId:id,requestId,tool,result:response.result,effectOutcome:response.effectOutcome,transport:'meshcentral_loopback',targetReplyVerified:true};
  }};

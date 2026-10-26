@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {EventEmitter} from 'node:events';
-import {createHmac} from 'node:crypto';
+import {createHash,createHmac} from 'node:crypto';
 import {deriveMeshRecoveryKey,issueMeshRecoveryKey} from '../src/mesh-recovery-key.mjs';
 import {MeshRpcTransport,createMeshRpcService,meshRpcProof} from '../src/mesh-recovery-rpc.mjs';
 import {parseMeshRecoveryConfig} from '../src/mesh-recovery.mjs';
@@ -41,7 +41,7 @@ function setup({online=true,reply=true,replyOverride=null,ready=true}={}){
    }else{
     const request=JSON.parse(value.toString());calls.push({kind:'rpc',request});
     if(reply){
-     const response=replyOverride??{version:1,deviceId,requestId,result:{status:'healthy'},effectOutcome:'completed'};
+     const response=typeof replyOverride==='function'?replyOverride(request):replyOverride??{version:1,deviceId,requestId,result:{status:'healthy'},effectOutcome:'completed'};
      queueMicrotask(()=>ws.emit('message',Buffer.from(JSON.stringify(response)+'\n'),true));
     }
    }
@@ -105,4 +105,37 @@ test('nested screen capture yields an MCP image block, while malformed image dat
   const value=await setup({replyOverride:corrupt}).service.call({...base,tool:'screen.capture'});
   assert.equal(value.error.code,'MESH_IMAGE_RESULT_INVALID');assert.equal(value.effectOutcome,'completed_result_unavailable');assert.equal(content(value,'mesh.recovery.call').length,1);
  }
+});
+
+test('large capture uses one saved PNG and digest-bound read pages to emit an actual image',async()=>{
+ const bytes=Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000b49444154789c636000020000050001a5f645400000000049454e44ae426082','hex');
+ const sha256=createHash('sha256').update(bytes).digest('hex'),path='C:\\Users\\Komlan\\Desktop\\owned.png';
+ const seen=[];
+ const replyForRequest=request=>{
+  seen.push(request);
+  if(request.tool==='screen.capture')return {version:1,deviceId,requestId:request.requestId,result:{path,bytes:bytes.length,sha256,mimeType:'image/png',inlineAvailable:false},effectOutcome:'completed'};
+  const offset=request.args.byteOffset,chunk=bytes.subarray(offset,offset+31),next=offset+chunk.length;
+  return {version:1,deviceId,requestId:request.requestId,result:{path,encoding:'base64',size:bytes.length,sourceSha256:sha256,byteOffset:offset,
+   bytesReturned:chunk.length,nextByteOffset:next<bytes.length?next:null,truncated:next<bytes.length,data:chunk.toString('base64')},effectOutcome:'completed'};
+ };
+ const value=await setup({replyOverride:replyForRequest}).service.call({...base,tool:'screen.capture',args:{path,returnBase64:true}});
+ assert.equal(value.effectOutcome,'completed');assert.equal(value.result.imageDelivery,'HASH_VERIFIED_MESH_CONTINUATION');
+ assert.equal(value.result.visualObservationVerified,true);assert.equal(value.result.data,bytes.toString('base64'));
+ assert.equal(content(value,'mesh.recovery.call')[1].type,'image');
+ assert.equal(seen[0].args.returnBase64,false);assert(seen.slice(1).every(row=>row.tool==='filesystem.read'&&row.args.expectedSha256===sha256));
+ assert(seen.length>2);
+});
+
+test('oversize and contradictory pages never claim visual observation or recapture',async()=>{
+ const path='C:\\Users\\Komlan\\Desktop\\owned.png',sha256='a'.repeat(64);
+ const large=setup({replyOverride:request=>({version:1,deviceId,requestId:request.requestId,result:{path,bytes:2*1024*1024+1,sha256,mimeType:'image/png',inlineAvailable:false},effectOutcome:'completed'})});
+ const big=await large.service.call({...base,tool:'screen.capture',args:{path,returnBase64:true}});
+ assert.equal(big.result.imageDelivered,false);assert.equal(big.result.imageDelivery,'DIGEST_BOUND_CONTINUATION');assert.equal(big.result.visualObservationVerified,false);
+ assert.equal(content(big,'mesh.recovery.call').length,1);assert.equal(large.calls.filter(row=>row.kind==='rpc').length,1);
+ const corrupt=setup({replyOverride:request=>request.tool==='screen.capture'?{version:1,deviceId,requestId:request.requestId,result:{path,bytes:68,sha256,mimeType:'image/png',inlineAvailable:false},effectOutcome:'completed'}:
+  {version:1,deviceId,requestId:request.requestId,result:{path,encoding:'base64',size:68,sourceSha256:'b'.repeat(64),byteOffset:0,bytesReturned:2,nextByteOffset:2,truncated:true,data:'AAE='},effectOutcome:'completed'}});
+ const partial=await corrupt.service.call({...base,tool:'screen.capture',args:{path,returnBase64:true}});
+ assert.equal(partial.error.code,'MESH_IMAGE_READBACK_UNAVAILABLE');assert.equal(partial.readbackReasonCode,'MESH_IMAGE_PAGE_UNVERIFIED');
+ assert.equal(partial.effectOutcome,'completed_result_unavailable');assert.equal(partial.capture.visualObservationVerified,false);
+ assert.equal(content(partial,'mesh.recovery.call').length,1);assert.equal(corrupt.calls.filter(row=>row.kind==='rpc').length,2);
 });

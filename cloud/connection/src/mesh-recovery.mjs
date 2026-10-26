@@ -33,11 +33,13 @@ export function parseMeshRecoveryConfig(raw){
   const bytes=nodeBytes(entry?.nodeId??''),canonical=bytes?.toString('hex');
   if(!uuid.test(id)||!entry||Array.isArray(entry)||typeof entry!=='object'||
     Object.keys(entry).some(k=>!['nodeId','stateDir','expectedUser'].includes(k))||
-    !canonical||!winState.test(entry.stateDir??'')||!winUser.test(entry.expectedUser??'')||
+    !canonical||((entry.stateDir===undefined&&entry.expectedUser!==undefined)||(entry.stateDir!==undefined&&entry.expectedUser===undefined))||
+    (entry.stateDir!==undefined&&(!winState.test(entry.stateDir)||!winUser.test(entry.expectedUser)))||
     Object.hasOwn(devices,id.toLowerCase())||seen.has(canonical))throw fail('MESH_CONFIG_INVALID');
   seen.add(canonical);
   // MeshCentral accepts the canonical base64 node identity, not a partial ID.
-  devices[id.toLowerCase()]={nodeId:'node//'+bytes.toString('base64').replaceAll('+','@').replaceAll('/','$'),stateDir:entry.stateDir,expectedUser:entry.expectedUser};
+  devices[id.toLowerCase()]={nodeId:'node//'+bytes.toString('base64').replaceAll('+','@').replaceAll('/','$'),
+   ...(entry.stateDir===undefined?{}:{stateDir:entry.stateDir,expectedUser:entry.expectedUser})};
  }
  return Object.freeze({origin:url.origin,groupId:value.groupId,devices:Object.freeze(devices)});
 }
@@ -125,6 +127,7 @@ export function createMeshRecoveryService({config,transport}){
   const id=deviceId?.toLowerCase();
   if(!config||!uuid.test(id??'')||!diagnostics.has(diagnostic)||!uuid.test(requestId))throw fail('MESH_INPUT_INVALID');
   const entry=config.devices[id];if(!entry)throw fail('MESH_DEVICE_NOT_ENROLLED');
+  if(!winState.test(entry.stateDir??'')||!winUser.test(entry.expectedUser??''))throw fail('MESH_DIAGNOSTIC_NOT_ENROLLED');
   const result=await transport.diagnostic({groupId:config.groupId,nodeId:entry.nodeId,deviceId:id,requestId,entry,diagnostic});
   if(!result.verified)return {deviceId:id,requestId,diagnostic,error:{code:result.reasonCode},outcomeVerified:false};
   return {deviceId:id,requestId,diagnostic,data:result.data,outcomeVerified:true,transport:'meshcentral',authorization:'FRESH_TARGET_LOCAL_CONTROL'};
