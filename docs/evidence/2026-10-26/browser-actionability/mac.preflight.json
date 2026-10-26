@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-26T13:55:42.073Z",
+  "ok": true,
+  "sourceCommit": "3f49c1e6b9c369ae9665df08d564a051ecbcbcb8",
+  "checks": {
+    "releaseIntegrity": true,
+    "existingJournalCompatible": true,
+    "isolatedRuntimeHealthy": true,
+    "disposableFilesystem": true,
+    "nodeExecution": true,
+    "unenrolledShellDenied": true,
+    "localControlBuilt": true,
+    "restrictedByDefault": true
+  },
+  "localControlStatus": {
+    "enabled": false,
+    "mode": "restricted",
+    "reasonCode": "LOCAL_CONTROL_NOT_SELECTED"
+  },
+  "liveServiceChanged": false,
+  "realCloudOperations": 0
+}

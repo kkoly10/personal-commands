@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-26T14:00:10.304Z",
+  "sourceCommit": "3f49c1e6b9c369ae9665df08d564a051ecbcbcb8",
+  "previousSource": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+  "previousWorkerPid": 71537,
+  "sequence": "suspend-unload-kill",
+  "agentCommandsQuiescent": true,
+  "browsers": [
+    {
+      "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "profileId": "cost-chat-20261024",
+      "state": "ready",
+      "controller": "human",
+      "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+      "pid": 29483
+    },
+    {
+      "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+      "profileId": "workspace",
+      "state": "ready",
+      "controller": "agent",
+      "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+      "pid": 87320
+    },
+    {
+      "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "profileId": "pc-supabase-crecy-audit-20261026",
+      "state": "ready",
+      "controller": "agent",
+      "pageId": "225281BB86B4D6FB48C7473A5E2D491F",
+      "pid": 13057
+    }
+  ],
+  "browserProcessesPreserved": true,
+  "websiteActionsReplayed": false,
+  "permissionsChanged": false
+}

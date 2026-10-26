@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "status": "MAC_INSTALLED_SAME_SESSION_THREE_CYCLES_PASSED",
+  "at": "2026-10-26T14:06:12.261Z",
+  "runtimeSource": "3f49c1e6b9c369ae9665df08d564a051ecbcbcb8",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "agentPid": 53668,
+  "mode": "full",
+  "stop": false,
+  "sourceHashes": {
+    "agent/src/browser/actionability.mjs": "6437332cb70f39ff8ea1c90f1a3102bd0fbcbfb87a807009eeb8c7ba135511d2",
+    "agent/src/browser/sessions.mjs": "0f2a0c80061d34717fafb6ea3f7322f59f33b50d024017ed42f642e065866163",
+    "agent/tests/managed-browser-actionability.test.mjs": "858e5f98dfae4a00144ca29b06f4e4abc2d4cb2bf177b04302d4fd4acc76e63e"
+  },
+  "macWindowsTestSourceMatches": true,
+  "logs": {
+    "mac-adversarial.tap": {
+      "bytes": 3618,
+      "sha256": "bcbbb49dfae2342904ade7e0dd3687ccd4ba437dd92c6f7992bb79dc78ce3f43",
+      "counts": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "mac-browser-suite.tap": {
+      "bytes": 12398,
+      "sha256": "db0782a1a589c3bf6226459f23e3821bf4072d2368944d99cdf29e0ceabb0bee",
+      "counts": {
+        "tests": 50,
+        "pass": 50,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "mac-full.tap": {
+      "bytes": 113627,
+      "sha256": "caef0dca223d0a0c0b43fcf24844d34edb845370f54ea81bca234c54e97d2679",
+      "counts": {
+        "tests": 1114,
+        "pass": 962,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 152
+      }
+    },
+    "mac-green-first.tap": {
+      "bytes": 2551,
+      "sha256": "fb1b84fcd9193b242d0573accc18dcb14a1f7b81c05af0c51e0389f104476318",
+      "counts": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "mac-red.tap": {
+      "bytes": 10141,
+      "sha256": "48af0c5173d8bbdb67d487f600d979b2174e5d8f2305a02765988dde77b5a39e",
+      "counts": {
+        "tests": 10,
+        "pass": 1,
+        "fail": 9,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "windows": {
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "sourceCommit": "3f49c1e6b9c369ae9665df08d564a051ecbcbcb8",
+    "node": "v24.15.0",
+    "installedRuntimeChanged": false,
+    "log": {
+      "path": "C:/Users/Komlan/Documents/PC-Browser-Obscured-Evidence-20261026/windows-browser-suite.tap",
+      "bytes": 12328,
+      "sha256": "5bea07f201fe577cbc7dd2859f31ae22cefefa4048aa599aaa55e52586da43f7",
+      "counts": {
+        "tests": 50,
+        "pass": 48,
+        "fail": 0,
+        "skipped": 2,
+        "cancelled": 0
+      }
+    },
+    "evidenceRequest": "af2198cc-c628-452e-9e9e-e39016940060"
+  },
+  "live": {
+    "file": "installed-supabase-acceptance.json",
+    "cycles": [
+      {
+        "cycle": 1,
+        "pass": true,
+        "sequence": "Authentication sidebar -> Table Editor sidebar -> Schema picker -> pc_web",
+        "picker": "Schema public",
+        "schema": "pc_web",
+        "tableNames": [
+          "hubs",
+          "sessions",
+          "workspaces"
+        ],
+        "observedAt": "2026-10-26T14:04:00.799Z",
+        "browserPid": 87320,
+        "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+        "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+        "neutralHeadingWorkaround": false,
+        "directNavigationWorkaround": false
+      },
+      {
+        "cycle": 2,
+        "pass": true,
+        "sequence": "Authentication sidebar -> Table Editor sidebar -> Schema picker -> pc_web",
+        "picker": "Schema pc_web",
+        "schema": "pc_web",
+        "tableNames": [
+          "hubs",
+          "sessions",
+          "workspaces"
+        ],
+        "observedAt": "2026-10-26T14:04:09.317Z",
+        "browserPid": 87320,
+        "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+        "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+        "neutralHeadingWorkaround": false,
+        "directNavigationWorkaround": false
+      },
+      {
+        "cycle": 3,
+        "pass": true,
+        "sequence": "Authentication sidebar -> Table Editor sidebar -> Schema picker -> pc_web",
+        "picker": "Schema pc_web",
+        "schema": "pc_web",
+        "tableNames": [
+          "hubs",
+          "sessions",
+          "workspaces"
+        ],
+        "observedAt": "2026-10-26T14:04:18.384Z",
+        "browserPid": 87320,
+        "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+        "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+        "neutralHeadingWorkaround": false,
+        "directNavigationWorkaround": false
+      }
+    ],
+    "processExitCode": 0,
+    "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866"
+  },
+  "preservation": {
+    "beforeFile": "browser-before.json",
+    "after": [
+      {
+        "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+        "profileId": "cost-chat-20261024",
+        "pid": 29483,
+        "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+        "controller": "human",
+        "state": "ready",
+        "pageIds": [
+          "C08DAF620AE1DFD1746FFE2BCBA8CE79",
+          "A8CADE9ABB1308BEEFC26B785D315068"
+        ]
+      },
+      {
+        "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+        "profileId": "workspace",
+        "pid": 87320,
+        "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+        "controller": "agent",
+        "state": "ready",
+        "pageIds": [
+          "A3000DC01B6C5022BAC307C27B5AE297"
+        ]
+      },
+      {
+        "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+        "profileId": "pc-supabase-crecy-audit-20261026",
+        "pid": 13057,
+        "pageId": "225281BB86B4D6FB48C7473A5E2D491F",
+        "controller": "agent",
+        "state": "ready",
+        "pageIds": [
+          "225281BB86B4D6FB48C7473A5E2D491F"
+        ]
+      }
+    ],
+    "browserCount": 3,
+    "pidsPagesProfilesControllersPreserved": true,
+    "credentialsCopied": false,
+    "websiteOperationsReplayed": false
+  },
+  "readbackTrace": [
+    {
+      "tool": "browser.session.status",
+      "requestId": "8177bf40-c0b7-45d4-94a7-a37abab4c256"
+    },
+    {
+      "tool": "browser.session.status",
+      "requestId": "8370a9e1-bbc5-4678-83e8-87f284894d6c"
+    },
+    {
+      "tool": "browser.session.status",
+      "requestId": "928cb78a-b752-49df-b333-ad849ac71dd4"
+    },
+    {
+      "tool": "system.health",
+      "requestId": "de966712-c163-4f5b-8623-60560f67c04b"
+    }
+  ],
+  "sourceDeployment": {
+    "rolloutFile": "mac.rollout.json",
+    "phase": "verified",
+    "handoffFile": "mac.browser-handoff.json"
+  },
+  "transientConnectionFailure": {
+    "request": "af2198cc-c628-452e-9e9e-e39016940050",
+    "code": "CONNECTION_DATABASE_TIMEOUT",
+    "freshHealthSucceeded": "af2198cc-c628-452e-9e9e-e39016940051",
+    "causeOrRepairClaimed": false
+  },
+  "supabaseConfigurationChanged": false,
+  "databaseRecordsChanged": false,
+  "permissionsChanged": false,
+  "windowsUpgradeComputerTouched": false,
+  "cloudExecutorUpdated": false,
+  "pluginPackageRepublished": false,
+  "limits": [
+    "Source test selections overlap; skipped tests are not passes.",
+    "Installed acceptance is on the Mac only; Windows candidate source was tested without replacing its installed runtime.",
+    "A fully covered, disabled, detached, continually moving or replaced target remains blocked.",
+    "Existing main-frame browser scope remains unchanged.",
+    "Three successful repeats qualify this specific reproduced workflow, not every website."
+  ]
+}

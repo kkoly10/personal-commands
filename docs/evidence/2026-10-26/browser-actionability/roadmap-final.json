@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "errors": [],
+  "counts": {
+    "workstreams": 61,
+    "gates": 8,
+    "sourceDocuments": 16,
+    "preservedFragments": 1169,
+    "findings": 19,
+    "linksChecked": 137,
+    "ownerSourceFiles": 107,
+    "mcpTools": 159,
+    "workflowTemplates": 2
+  },
+  "notes": [
+    "Documentary integrity only; does not mark open product defects fixed or validate installed capability.",
+    "Traceability is source-fragment-to-workstream grouping; it preserves intent but is not an implementation proof."
+  ]
+}
