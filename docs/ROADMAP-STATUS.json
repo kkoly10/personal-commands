@@ -6342,5 +6342,16 @@
     "liveDriverEffectVerified": false,
     "windows10Installed": false,
     "unresolvedHistoricalDriverEffectsBlockNewDriverEffects": true
+  },
+  "windowsMeshServiceRecovery20261026": {
+    "scopeId": "SCOPE-071",
+    "status": "SOURCE_VERIFIED_OWNER_INSTALLATION_OPEN",
+    "report": "docs/WINDOWS-MESH-SERVICE-RECOVERY-2026-10-26.md",
+    "fixedServiceNames": ["KocreRecoveryAgent", "Mesh Agent"],
+    "arbitraryElevatedCommandAvailable": false,
+    "missingBinaryReinstallationSupported": false,
+    "runningServiceReadbackRequired": true,
+    "networkConnectivityClaimedByServiceReadback": false,
+    "windows10Installed": false
   }
 }
