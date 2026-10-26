@@ -1,0 +1,9 @@
+{
+  "name": "personal-commands-meshcentral-host",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Pinned research deployment of MeshCentral for Personal Commands",
+  "dependencies": {
+    "meshcentral": "1.3.1"
+  }
+}

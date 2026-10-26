@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {connectionFailure} from './errors.mjs';
 import catalog from '../tool-catalog.json' with {type:'json'};
 import {registerBrowserApp} from './browser-mcp.mjs';
+import {registerRemoteDesktopTools} from './remote-desktop-mcp.mjs';
 
 const deviceInstructions='Personal Commands is a multi-computer cloud hub. Discover with devices.list; inspect devices.capabilities; execute devices.call with an explicit deviceId. Original tools target the Mac. If a requested feature or argument is missing from a directly bound schema, inspect the current device catalog and call its native tool via devices.call; do not abandon the supported narrow route or ask the owner to teach tool names. To refresh hub status and capability metadata, call agent.capabilities with {refreshConnections:true}; this read-only action does not reload ChatGPT tool definitions. Missing devices.* bindings require ChatGPT connection Refresh. Never infer that a missing binding means Windows is disconnected.';
 async function connectionDiscovery(store,defaultDeviceId){
@@ -44,7 +45,7 @@ export function content(value,tool){
  if(/^(task\.|workflow\.)/.test(tool??'')&&Array.isArray(value?.results))value={...value,results:value.results.map(item=>{if(item?.encoding==='utf8'&&typeof item.content==='string'){const {content:text,...rest}=item;return {...rest,text};}return item;})};
  // Binary file/tool data is not necessarily an image. Removing every `data`
  // field discarded base64 file reads before any client could receive them.
- const image=tool==='screen.capture'&&typeof value?.data==='string'&&value.data.length>0&&['image/png','image/jpeg','image/webp','image/gif'].includes(value.mimeType);
+ const image=['screen.capture','remote.desktop.observe'].includes(tool)&&typeof value?.data==='string'&&value.data.length>0&&['image/png','image/jpeg','image/webp','image/gif'].includes(value.mimeType);
  const {data,...metadata}=value??{};
  const blocks=[{type:'text',text:JSON.stringify(image?{...metadata,imageDataReturnedSeparately:true}:value??null)}];
  if(image)blocks.push({type:'image',data,mimeType:value.mimeType});return blocks;
@@ -60,6 +61,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
    await resolve(args.deviceId);
    return store.call({...args,args:args.args??{},principal});
   };
+  registerRemoteDesktopTools(server,store,{ownerToken,wrap});
   const id=z.string().uuid(),read={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
   server.registerTool('devices.list',{description:'List your Personal Commands computers and their current online/offline status. Revoked devices are hidden unless requested.',inputSchema:z.strictObject({includeRevoked:z.boolean().optional()}),annotations:read},wrap(async a=>({devices:(await store.list()).filter(d=>a.includeRevoked||d.status!=='revoked'),hub:'cloud',protocolVersion:1})));
   server.registerTool('devices.select',{description:'Return this computer’s explicit deviceId and fixed native MCP URL. The native connection exposes its ordinary tool schemas directly; devices.call also remains available. Never changes another chat or redirects original tools.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>{

@@ -1,0 +1,50 @@
+{
+  "recordedAt": "2026-10-26",
+  "branch": "feat/remote-control-integrated-20261026",
+  "integratedMain": "a09a27f",
+  "mergeCommit": "00f06a396adaeda51914a46668cc2b36b5c0dd7c",
+  "scope": "source integration, read-only live Mesh inspection, and actual browser test against an owned synthetic hub",
+  "cloudSuite": {
+    "command": "npm test --prefix cloud/connection",
+    "total": 345,
+    "passed": 333,
+    "failed": 0,
+    "skipped": 12,
+    "log": "/tmp/pc-remote-cloud-full-20261026.log",
+    "logSha256": "e145424065502b490faea023487c29793d9018df9f460e6b7c7d15786a9b159a"
+  },
+  "agentSuite": {
+    "command": "npm test --prefix agent",
+    "total": 1155,
+    "passed": 996,
+    "failed": 0,
+    "skipped": 159,
+    "log": "/tmp/pc-remote-agent-full-20261026.log",
+    "logSha256": "fb2c42bdf633614caab6a2ac6d4b3a97de3d94b707b9b0b64cd866a7eaef6189"
+  },
+  "actualBrowserFixture": {
+    "browser": "Chrome",
+    "selectedMappedOfflineDevice": true,
+    "exactNodeHandoffVisible": true,
+    "hubOutagePreservedPreviouslyLoadedHandoff": true,
+    "hubOutageDisabledSetupRefresh": true,
+    "browserDisconnectRemovedHandoff": true,
+    "providerAgentAndSessionSynthetic": true
+  },
+  "liveProviderReadOnly": {
+    "meshcentralVersion": "1.3.1",
+    "win10NodeOnline": true,
+    "win11NodeOnline": true,
+    "exactNodeConfigAndUrlValidationPassed": true,
+    "portalHttpsHandoffStatus": 200,
+    "authenticatedDesktopSessionVerified": false
+  },
+  "generatedPwaRelease": "a66ab398adbf22774c28",
+  "sourceSha256": {
+    "cloud/connection/public/app/app.mjs": "504749eb9d089f2bd3311d4b75b48bd30ac5a1fea1b5dc20cbce62f6d33ab936",
+    "cloud/connection/tests/web-app-client.test.mjs": "6ab8bde06f90ef6cd0b4d7fa1cc47df503e09e19a6a2f099ffc6c2494c11bf76"
+  },
+  "productionPwaDeployed": false,
+  "productionRemoteConfigSet": false,
+  "aiDesktopControlQualified": false
+}
