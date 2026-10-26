@@ -6185,17 +6185,80 @@
   },
   "connectionDispatchLoad20261026": {
     "scopeId": "SCOPE-060",
-    "workstreams": ["CONN-01", "QA-02"],
+    "workstreams": [
+      "CONN-01",
+      "QA-02"
+    ],
     "status": "SOURCE_VERIFIED_PRODUCTION_NOT_APPLIED",
     "report": "docs/CONNECTION-DISPATCH-LOAD-2026-10-26.md",
     "evidence": "docs/evidence/2026-10-26/dispatch-load/cloud-test.log",
     "agentRegressionEvidence": "docs/evidence/2026-10-26/dispatch-load/agent-test.log",
-    "cloudTests": {"pass": 304, "fail": 0, "skip": 12},
-    "agentTests": {"pass": 996, "fail": 0, "skip": 159},
+    "cloudTests": {
+      "pass": 304,
+      "fail": 0,
+      "skip": 12
+    },
+    "agentTests": {
+      "pass": 996,
+      "fail": 0,
+      "skip": 159
+    },
     "productionMigrationApplied": false,
     "cloudApplicationDeployed": false,
     "installedAgentChanged": false,
     "databaseHostRootCause": "UNPROVEN",
     "liveReadbackAndDeviceEffects": "OPEN"
+  },
+  "remoteDesktopAiBridge20261026": {
+    "scopeId": "SCOPE-061",
+    "status": "SOURCE_QUALIFIED_NOT_DEPLOYED",
+    "report": "docs/REMOTE-DESKTOP-AI-BRIDGE-2026-10-26.md",
+    "route": [
+      "remote.desktop.observe",
+      "remote.desktop.act"
+    ],
+    "onlineInstalledAgentOnly": true,
+    "nativeOwnerControlPathReused": true,
+    "stopPrivacyLiveVerified": false,
+    "offlineIndependentAiControlQualified": false,
+    "installed": false,
+    "remaining": "Published MCP catalog, actual installed ChatGPT invocation, target result verification, and independent Mesh owner-control attestation remain open."
+  },
+  "remoteDeviceControl20261026": {
+    "scopeId": "SCOPE-052",
+    "status": "ISOLATED_SOURCE_ONLY_PROVIDER_NOT_ENROLLED",
+    "report": "docs/REMOTE-DEVICE-CONTROL-2026-10-26.md",
+    "exactDeviceHandoffSource": true,
+    "offlinePersonalCommandsDeviceHumanHandoff": true,
+    "meshAgentHealthVerified": false,
+    "providerSessionWired": false,
+    "embeddedViewerLiveVerified": false,
+    "aiDesktopControlQualified": false,
+    "installed": false,
+    "remaining": "REMOTE-03, REMOTE-04 and REMOTE-06 stay open. Qualify a separately owned current MeshCentral provider, endpoint mapping, scoped sessions, Stop/Private authority and live phone/desktop outcomes before deployment."
+  },
+  "remoteDesktopInfrastructure20261026": {
+    "scope": "SCOPE-062",
+    "status": "LOCAL_INFRA_CHECKPOINT_NO_LIVE_MIGRATION",
+    "report": "docs/REMOTE-DESKTOP-INFRA-2026-10-26.md",
+    "workstreamsRemainOpen": [
+      "REMOTE-03",
+      "REMOTE-04",
+      "COMM-03",
+      "QA-02"
+    ],
+    "directMeshConfigTests": {
+      "pass": 4,
+      "fail": 0
+    },
+    "directMeshIsolatedLoopbackBoot": true,
+    "tacticalBackupRestored": false,
+    "ownerSelectedSeparateFourGiBHost": true,
+    "oldHetznerBackupAvailable": false,
+    "freshTacticalInstallationRequired": true,
+    "tacticalStableBundledMeshVersionReviewedForActiveExploit": false,
+    "newDropletCreated": false,
+    "dnsChanged": false,
+    "personalCommandsIntegrationInstalled": false
   }
 }

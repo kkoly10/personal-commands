@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-24",
+  "asOf": "2026-10-26",
   "source": "Source catalog includes saved deterministic routines. Installed acceptance and actual ChatGPT bindings are recorded separately; do not infer live availability from this list.",
   "mcpTools": [
     {
@@ -867,6 +867,16 @@
         "PERSONAL-05",
         "QA-02"
       ]
+    },
+    {
+      "name": "remote.desktop.observe",
+      "workstreams": ["REMOTE-01", "REMOTE-03", "MULTI-01"],
+      "availability": "Source-qualified cloud MCP route to an explicitly online installed agent; not published or ChatGPT-verified."
+    },
+    {
+      "name": "remote.desktop.act",
+      "workstreams": ["REMOTE-01", "REMOTE-03", "MULTI-01"],
+      "availability": "Source-qualified cloud MCP route to an explicitly online installed agent; native owner controls and durable receipt remain in force."
     },
     {
       "name": "documents.read",

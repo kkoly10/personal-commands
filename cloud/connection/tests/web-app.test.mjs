@@ -4,19 +4,20 @@ import http from 'node:http';
 import {createHash, randomUUID} from 'node:crypto';
 import {handleWebApp, issueWebSession, readWebSession} from '../src/web-app.mjs';
 
-const ownerToken = 'synthetic-web-owner-key-1234567890', deviceId = '11111111-1111-4111-8111-111111111111';
+const ownerToken = 'synthetic-web-owner-key-1234567890', deviceId = '11111111-1111-4111-8111-111111111111', meshNodeId = 'a'.repeat(96), otherMeshNodeId = 'b'.repeat(96);
+const standaloneSuffix='A'.repeat(62)+'@$', standaloneNodeId='node//'+standaloneSuffix;
 const tool = {name: 'filesystem.write', description: 'Owned fixture write', inputSchema: {type: 'object', required: ['path', 'content'], properties: {path: {type: 'string'}, content: {type: 'string'}}, additionalProperties: false}};
-async function fixture(t, changes = {}) {
+async function fixture(t, changes = {}, options = {}) {
   const calls = [], rows = [{id: deviceId, label: '<img src=x onerror=alert(1)>', status: 'online', platform: 'win32', capabilities: [tool.name], token: 'NEVER_RETURN', tokenHash: 'NEVER_RETURN'}];
   const store = {list: async () => rows, describe: async () => [tool], call: async a => {calls.push(a); return {requestId: a.requestId, requestState: 'completed', written: true};}, receipt: async (id, requestId, principal) => {calls.push({receipt: true, id, requestId, principal}); return {state: 'completed', result: {written: true}};}, invite: async a => ({invitation: 'synthetic-invitation', expiresAt: Date.now() + 10000}), ...changes};
   let origin;
-  const server = http.createServer((req, res) => handleWebApp(req, res, {store, ownerToken, publicUrl: 'https://fixture.invalid', origin, development: true}));
+  const server = http.createServer((req, res) => handleWebApp(req, res, {store, ownerToken, publicUrl: 'https://fixture.invalid', origin, development: true, ...options}));
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); origin = 'http://127.0.0.1:' + server.address().port;
   t.after(async () => {server.closeAllConnections(); await new Promise(resolve => server.close(resolve));});
   const cookie = 'pc_workspace=' + issueWebSession(ownerToken).value;
-  const request = async (path, {method = 'GET', body, auth = true, headers = {}} = {}) => {
-    const r = await fetch(origin + '/app/api/' + path, {method, headers: {origin, ...(auth ? {cookie} : {}), ...(body ? {'content-type': 'application/json'} : {}), ...headers}, ...(body ? {body: JSON.stringify(body)} : {})});
-    return {status: r.status, body: await r.json(), headers: r.headers};
+  const request = async (path, {method = 'GET', body, auth = true, headers = {}, redirect = 'follow', raw = false} = {}) => {
+    const r = await fetch(origin + '/app/api/' + path, {method, redirect, headers: {origin, ...(auth ? {cookie} : {}), ...(body ? {'content-type': 'application/json'} : {}), ...headers}, ...(body ? {body: JSON.stringify(body)} : {})});
+    return {status: r.status, body: raw ? await r.text() : await r.json(), headers: r.headers};
   };
   return {request, rows, calls, store, origin, cookie};
 }
@@ -31,9 +32,91 @@ test('browser session is signed, expires, rejects tampering, duplicates and owne
 });
 test('unauthenticated private endpoints never query devices or dispatch work', async t => {
   const f = await fixture(t, {list: () => {throw Error('MUST_NOT_QUERY');}});
-  for (const path of ['devices', 'catalog?deviceId=' + deviceId, 'receipt?deviceId=' + deviceId + '&requestId=' + randomUUID(), 'connection','browser/executors']) assert.equal((await f.request(path, {auth: false})).status, 401);
+  for (const path of ['devices', 'catalog?deviceId=' + deviceId, 'remote-control?deviceId=' + deviceId, 'remote-frame?deviceId=' + deviceId, 'receipt?deviceId=' + deviceId + '&requestId=' + randomUUID(), 'connection','browser/executors']) assert.equal((await f.request(path, {auth: false})).status, 401);
   for(const path of ['browser/workspace','browser/profiles','browser/renew','browser/recover'])assert.equal((await f.request(path,{method:'POST',auth:false,body:{}})).status,401);
   assert.equal((await f.request('call', {method: 'POST', auth: false, body: action()})).status, 401); assert.equal(f.calls.length, 0);
+});
+test('remote control is bound to an authenticated exact computer and never dispatches a native command',async t=>{
+ const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[deviceId]:meshNodeId}});
+ const f=await fixture(t,{}, {remoteControlConfig});
+ const r=await f.request('remote-control?deviceId='+deviceId);
+ assert.equal(r.status,200);assert.equal(r.body.deviceId,deviceId);assert.equal(r.body.state,'provider_signin_required');
+ assert.equal(new URL(r.body.url).origin,'https://remote.example.test');assert.equal(f.calls.length,0);
+ assert.match(r.headers.get('cache-control'),/no-store/);
+ assert.equal((await f.request('remote-control?deviceId='+randomUUID())).status,400);
+ assert.equal((await f.request('remote-control?deviceId='+deviceId+'&deviceId='+deviceId)).status,400);
+ f.rows[0].status='offline';const offline=await f.request('remote-control?deviceId='+deviceId);
+ assert.equal(offline.body.state,'provider_signin_required');assert.equal(offline.body.pcDeviceStatus,'offline');
+ assert.equal(offline.body.meshStatus,'unverified');assert.equal(offline.body.sessionVerified,false);
+ assert.equal(offline.body.url,r.body.url);
+ assert.equal(offline.body.embeddable,false);
+});
+
+test('standalone MeshCentral mapping stays bound to the authenticated exact computer',async t=>{
+ const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[deviceId]:standaloneNodeId}});
+ const f=await fixture(t,{}, {remoteControlConfig});
+ const r=await f.request('remote-control?deviceId='+deviceId);
+ assert.equal(r.status,200);
+ assert.equal(r.body.url,`https://remote.example.test/?gotonode=${encodeURIComponent(standaloneSuffix)}&viewmode=11&hide=31`);
+ assert.equal((await f.request('remote-control?deviceId='+randomUUID())).status,400);
+ assert.equal(f.calls.length,0);
+});
+
+test('standalone provider frame callback receives the full mapped node ID and cannot switch targets',async t=>{
+ const token='Abcdefgh12345678safe',invoked=[];
+ const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',embed:true,devices:{[deviceId]:standaloneNodeId}});
+ let returned=`https://remote.example.test/?gotonode=${encodeURIComponent(standaloneSuffix)}&viewmode=11&hide=31&login=${token}`;
+ const f=await fixture(t,{}, {remoteControlConfig,remoteFrameSession:async details=>{invoked.push(details);return {url:returned,expiresAt:Date.now()+30_000};}});
+ const frame=await f.request('remote-frame?deviceId='+deviceId,{redirect:'manual',raw:true});
+ assert.equal(frame.status,302);
+ assert.equal(new URL(frame.headers.get('location')).searchParams.get('gotonode'),standaloneSuffix);
+ assert.deepEqual(invoked,[{deviceId,nodeId:standaloneNodeId,accountId:'connection_key'}]);
+ returned=returned.replace(encodeURIComponent(standaloneSuffix),encodeURIComponent('B'+standaloneSuffix.slice(1)));
+ assert.equal((await f.request('remote-frame?deviceId='+deviceId)).status,409);
+ assert.equal((await f.request('remote-frame?deviceId='+randomUUID())).status,400);
+ assert.equal(f.calls.length,0);
+});
+
+test('embedded redirect requires an authenticated exact device and a validated provider session',async t=>{
+ const now=Date.now(),token='Abcdefgh12345678safe';
+ const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',embed:true,devices:{[deviceId]:meshNodeId}});
+ const invoked=[];
+ const remoteFrameSession=async details=>{invoked.push(details);return {url:`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31&login=${token}`,expiresAt:now+30_000};};
+ const f=await fixture(t,{}, {remoteControlConfig,remoteFrameSession,now:now+1000});
+ const status=await f.request('remote-control?deviceId='+deviceId);
+ assert.equal(status.body.embeddable,false);assert.equal(status.body.frameStatus,'provider_session_unverified');assert.equal(status.body.sessionVerified,false);assert(!JSON.stringify(status.body).includes(token));
+ assert.equal(invoked.length,0);
+ assert.equal((await f.request('remote-frame?deviceId='+deviceId,{headers:{'x-pc-account':'another-account'}})).status,401);
+ assert.equal(invoked.length,0);
+ const frame=await f.request('remote-frame?deviceId='+deviceId,{redirect:'manual',raw:true});
+ assert.equal(frame.status,302);assert.equal(new URL(frame.headers.get('location')).searchParams.get('login'),token);
+ assert.match(frame.headers.get('cache-control'),/no-store/);assert.equal(frame.headers.get('referrer-policy'),'no-referrer');
+ assert.deepEqual(invoked,[{deviceId,nodeId:meshNodeId,accountId:'connection_key'}]);
+ assert.equal((await f.request('remote-frame?deviceId='+randomUUID())).status,400);
+ f.rows[0].status='offline';const offline=await f.request('remote-frame?deviceId='+deviceId,{redirect:'manual',raw:true});
+ assert.equal(offline.status,302);
+ f.rows[0].status='revoked';assert.equal((await f.request('remote-frame?deviceId='+deviceId)).status,400);
+ assert.equal(invoked.length,2);assert.equal(f.calls.length,0);
+});
+
+test('a provider callback cannot redirect to another node or origin',async t=>{
+ const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',embed:true,devices:{[deviceId]:meshNodeId}});
+ let returned=`https://remote.example.test/?gotonode=${otherMeshNodeId}&viewmode=11&hide=31&login=Abcdefgh12345678safe`;
+ const f=await fixture(t,{}, {remoteControlConfig,remoteFrameSession:async()=>({url:returned,expiresAt:Date.now()+30_000})});
+ assert.equal((await f.request('remote-frame?deviceId='+deviceId)).body.error.code,'REMOTE_FRAME_UNAVAILABLE');
+ returned=`https://evil.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31&login=Abcdefgh12345678safe`;
+ assert.equal((await f.request('remote-frame?deviceId='+deviceId)).status,409);
+});
+
+test('an opt-in mapping without a provider session issuer does not show or issue a frame',async t=>{
+ const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',embed:true,devices:{[deviceId]:meshNodeId}});
+ const f=await fixture(t,{}, {remoteControlConfig});
+ const status=await f.request('remote-control?deviceId='+deviceId);
+ assert.equal(status.body.launchable,true);
+ assert.equal(status.body.embeddable,false);
+ assert.equal(status.body.frameStatus,'provider_session_unavailable');
+ const frame=await f.request('remote-frame?deviceId='+deviceId);
+ assert.equal(frame.status,409);assert.equal(frame.body.error.code,'REMOTE_FRAME_UNAVAILABLE');
 });
 
 test('the standalone browser lists owned open sessions for the explicit computer without attaching or opening a viewer',async t=>{
