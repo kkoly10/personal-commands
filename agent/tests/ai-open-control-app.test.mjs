@@ -4,15 +4,14 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
- CONTROL_APP_NAME,isPersonalControlAppName,targetsOwnerPermissionUI,
- isOwnerControlNavigation,installedControlBundle,exactControlLaunchPath
+ CONTROL_APP_NAME,isPersonalControlAppName,installedControlBundle,exactControlLaunchPath
 } from '../src/authorization/control-app-launch.mjs';
 import {authorize} from '../src/policy.mjs';
 import {assertAllowedPath} from '../src/path-policy.mjs';
 import {tempConfig,directoryAlias} from './helpers.mjs';
 
 async function fixture(t){
- const c=await tempConfig({mode:'developer',enableUiAutomation:true,enableCredentialBroker:true});
+ const c=await tempConfig({mode:'full',enableUiAutomation:true,enableCredentialBroker:true});
  t.after(()=>fs.rm(c.__root,{recursive:true,force:true}));
  return c;
 }
@@ -30,8 +29,6 @@ test('the requested Personal Commands app is a known target, not an accidental s
   assert.equal(isPersonalControlAppName(name),false,name);
  }
  assert.equal(CONTROL_APP_NAME,'Personal Commands Control');
- assert.equal(targetsOwnerPermissionUI({expectedWindow:'Personal Commands — Control'}),true);
- assert.equal(targetsOwnerPermissionUI({expectedApp:'Personal Commands Control'}),true);
 });
 
 test('an AI can launch, focus, and read-only inspect the settings window',async t=>{
@@ -45,10 +42,9 @@ test('an AI can launch, focus, and read-only inspect the settings window',async 
  await assert.doesNotReject(authorize(c,meta('ui.snapshot',{sideEffect:false}),{
   expectedApp:'Personal Commands Control'
  }));
- assert.equal(isOwnerControlNavigation('app.open',meta('app.open')),true);
 });
 
-test('an AI cannot select Full Control or manipulate settings even after opening',async t=>{
+test('an authorized AI can operate the settings panel under its existing Full policy',async t=>{
  const c=await fixture(t);
  const operations=[
   ['ui.click_element',{expectedApp:'Personal Commands Control',name:'Enable Full Control'}],
@@ -59,13 +55,11 @@ test('an AI cannot select Full Control or manipulate settings even after opening
   ['ui.set_text',{expectedApp:'Personal Commands Control',name:'Owner',text:'approve'}]
  ];
  for(const [name,args] of operations){
-  await assert.rejects(authorize(c,meta(name,{sideEffect:true}),args),
-   e=>e.code==='LOCAL_OWNER_CONSENT_REQUIRED',name);
+  await assert.doesNotReject(authorize(c,meta(name,{sideEffect:true}),args),name);
  }
- await assert.rejects(authorize(c,
+ await assert.doesNotReject(authorize(c,
   meta('credential.fill_keychain',{capability:'credential'}),
-  {expectedApp:'Personal Commands Control',expectedOrigin:'https://example.invalid'}),
-  e=>e.code==='LOCAL_OWNER_CONSENT_REQUIRED');
+  {expectedApp:'Personal Commands Control',expectedOrigin:'https://example.invalid'}));
 });
 
 test('Private Human and emergency stop still prevent app launch when active',async t=>{

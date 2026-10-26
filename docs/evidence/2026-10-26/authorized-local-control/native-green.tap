@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: extended native providers require every qualified binary to match the recorded bundle
+ok 1 - extended native providers require every qualified binary to match the recorded bundle
+  ---
+  duration_ms: 33.0543
+  type: 'test'
+  ...
+# Subtest: native release preflight requires both component contracts and an owned process launch
+ok 2 - native release preflight requires both component contracts and an owned process launch
+  ---
+  duration_ms: 17.6145
+  type: 'test'
+  ...
+# Subtest: a blocked native component stops qualification before process activation
+ok 3 - a blocked native component stops qualification before process activation
+  ---
+  duration_ms: 1.7847
+  type: 'test'
+  ...
+# Subtest: runtime-only preflight never attempts to execute an unqualified extended native component
+ok 4 - runtime-only preflight never attempts to execute an unqualified extended native component
+  ---
+  duration_ms: 7.767
+  type: 'test'
+  ...
+# Subtest: extended preflight rejects the earlier owner-control input guard before launching a process
+ok 5 - extended preflight rejects the earlier owner-control input guard before launching a process
+  ---
+  duration_ms: 1.6041
+  type: 'test'
+  ...
+# Subtest: native authorized local-control contract permits input with exact target verification
+ok 6 - native authorized local-control contract permits input with exact target verification
+  ---
+  duration_ms: 271.5787
+  type: 'test'
+  ...
+# Subtest: native Reconnect semantic, keyboard, coordinates and text work while wrong targets have no effect
+ok 7 - native Reconnect semantic, keyboard, coordinates and text work while wrong targets have no effect
+  ---
+  duration_ms: 5647.2681
+  type: 'test'
+  ...
+# Subtest: native modal owned by local Control accepts semantic and keyboard confirmation with exact binding
+ok 8 - native modal owned by local Control accepts semantic and keyboard confirmation with exact binding
+  ---
+  duration_ms: 4958.2194
+  type: 'test'
+  ...
+# Subtest: actual Windows panel renders its two mode choices with no selection on mere launch
+ok 9 - actual Windows panel renders its two mode choices with no selection on mere launch
+  ---
+  duration_ms: 2071.283
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15169.6386

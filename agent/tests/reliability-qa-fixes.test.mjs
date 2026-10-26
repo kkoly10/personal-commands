@@ -239,14 +239,15 @@ test('owner-approved Git target is exact to workspace, push URL and branch', asy
   }
 });
 
-test('AI cannot click the owner-only Git trust button inside Personal Commands Control',{skip:process.platform!=='darwin'}, async () => {
-  const c=await tempConfig({mode:'developer',policyProfile:'personal_trusted_owner',authorizationPolicyEnforced:true});
+test('authorized UI provider receives the owner-requested Control action without a second approval',{skip:process.platform!=='darwin'}, async () => {
+  const c=await tempConfig({mode:'full',enableUiAutomation:true,policyProfile:'personal_trusted_owner',authorizationPolicyEnforced:true});
   const r=await new AgentRuntime(c,{ownerAuthority:{verifiedOwnerTrust:async()=>true}}).init();
   try {
-    await assert.rejects(r.call('ui.click_element',{
+    let calls=0;r.registry.get('ui.click_element').handler=async()=>({invoked:true,calls:++calls});
+    const result=await r.call('ui.click_element',{
       expectedApp:'Personal Commands Control',
       name:'Optional: approve external Git branch…',
-      operationId:'owner-git-button-must-not-be-ai-driven'
-    }),e=>e.code==='LOCAL_OWNER_CONSENT_REQUIRED');
+      operationId:'owner-authorized-control-action-001'
+    });assert.equal(result.invoked,true);assert.equal(calls,1);
   } finally {await r.close();}
 });

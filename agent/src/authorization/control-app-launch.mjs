@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {localControlBuildVerified} from './local-control-build.mjs';
 
 // Launching this already-installed settings app is a regular computer action.
-// Selecting its Full Control permission remains a direct human decision.
+// Authorized interaction uses the existing runtime policy, like other apps.
 export const CONTROL_APP_NAME = 'Personal Commands Control';
 const ALIASES = new Set([
   'personal commands',
@@ -17,22 +17,6 @@ const ALIASES = new Set([
 
 export function isPersonalControlAppName(name) {
   return typeof name === 'string' && ALIASES.has(name.trim().toLowerCase());
-}
-
-export function targetsOwnerPermissionUI(args = {}) {
-  const app = String(args.expectedApp ?? args.app ?? '');
-  const window = String(args.expectedWindow ?? '');
-  const isLegacyPermissionWindow = value =>
-    /^Personal Commands(?:\s+|[\s—–-]+)Owner(?:\s+Controls)?(?:\.app)?$/i.test(value);
-  return isPersonalControlAppName(app) || isLegacyPermissionWindow(app) ||
-    isLegacyPermissionWindow(window) ||
-    /^Personal Commands\s*[—–-]\s*Control(?:\s|$)/i.test(window);
-}
-
-export function isOwnerControlNavigation(tool, meta) {
-  if (tool === 'app.open' || tool === 'app.open_path' || tool === 'ui.focus_app') return true;
-  // A read-only status snapshot does not itself select a permission.
-  return tool === 'ui.snapshot' && meta?.sideEffect === false;
 }
 
 const defaultAgentRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');

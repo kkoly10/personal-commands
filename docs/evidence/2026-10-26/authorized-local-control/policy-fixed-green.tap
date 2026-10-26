@@ -1,0 +1,400 @@
+TAP version 13
+# Subtest: the requested Personal Commands app is a known target, not an accidental substring match
+ok 1 - the requested Personal Commands app is a known target, not an accidental substring match
+  ---
+  duration_ms: 1.8192
+  type: 'test'
+  ...
+# Subtest: an AI can launch, focus, and read-only inspect the settings window
+ok 2 - an AI can launch, focus, and read-only inspect the settings window
+  ---
+  duration_ms: 24.7034
+  type: 'test'
+  ...
+# Subtest: an authorized AI can operate the settings panel under its existing Full policy
+ok 3 - an authorized AI can operate the settings panel under its existing Full policy
+  ---
+  duration_ms: 14.8865
+  type: 'test'
+  ...
+# Subtest: Private Human and emergency stop still prevent app launch when active
+ok 4 - Private Human and emergency stop still prevent app launch when active
+  ---
+  duration_ms: 21.9596
+  type: 'test'
+  ...
+# Subtest: installed control launch uses exact versioned release, not an arbitrary app path
+ok 5 - installed control launch uses exact versioned release, not an arbitrary app path
+  ---
+  duration_ms: 46.0994
+  type: 'test'
+  ...
+# Subtest: a safe launch exception never grants general filesystem access to release files
+ok 6 - a safe launch exception never grants general filesystem access to release files
+  ---
+  duration_ms: 25.0096
+  type: 'test'
+  ...
+# Subtest: unrelated app launch retains ordinary policy behavior
+ok 7 - unrelated app launch retains ordinary policy behavior
+  ---
+  duration_ms: 16.9768
+  type: 'test'
+  ...
+# Subtest: authorized Reconnect and ordinary input use the same UI policy as every other application
+ok 8 - authorized Reconnect and ordinary input use the same UI policy as every other application
+  ---
+  duration_ms: 64.3047
+  type: 'test'
+  ...
+# Subtest: authenticated runtime dispatch reaches the existing UI provider without a second owner-consent barrier
+ok 9 - authenticated runtime dispatch reaches the existing UI provider without a second owner-consent barrier
+  ---
+  duration_ms: 230.0131
+  type: 'test'
+  ...
+# Subtest: control app input does not bypass the existing Restricted mode, disabled capability, Stop or privacy state
+ok 10 - control app input does not bypass the existing Restricted mode, disabled capability, Stop or privacy state
+  ---
+  duration_ms: 14.2779
+  type: 'test'
+  ...
+# Subtest: absent emergency marker means the owner stop was never triggered
+ok 11 - absent emergency marker means the owner stop was never triggered
+  ---
+  duration_ms: 33.694
+  type: 'test'
+  ...
+# Subtest: valid local-Control-UI record alone is reported as owner stop
+ok 12 - valid local-Control-UI record alone is reported as owner stop
+  ---
+  duration_ms: 19.3294
+  type: 'test'
+  ...
+# Subtest: orphaned QA marker is abnormal safety hold, NEVER a human activation
+ok 13 - orphaned QA marker is abnormal safety hold, NEVER a human activation
+  ---
+  duration_ms: 13.9368
+  type: 'test'
+  ...
+# Subtest: old empty shell marker remains a SAFETY HOLD rather than false owner stop
+ok 14 - old empty shell marker remains a SAFETY HOLD rather than false owner stop
+  ---
+  duration_ms: 15.4571
+  type: 'test'
+  ...
+# Subtest: forged or malformed UI records do not establish a human stop
+ok 15 - forged or malformed UI records do not establish a human stop
+  ---
+  duration_ms: 17.1077
+  type: 'test'
+  ...
+# Subtest: symlinks are abnormal markers on POSIX
+ok 16 - symlinks are abnormal markers on POSIX # SKIP
+  ---
+  duration_ms: 0.3278
+  type: 'test'
+  ...
+# Subtest: unexpectedly large markers and unreadable states fail closed
+ok 17 - unexpectedly large markers and unreadable states fail closed
+  ---
+  duration_ms: 11.0847
+  type: 'test'
+  ...
+# Subtest: missing marker parents are normal but a file obstructing an ancestor is abnormal
+ok 18 - missing marker parents are normal but a file obstructing an ancestor is abnormal
+  ---
+  duration_ms: 15.0161
+  type: 'test'
+  ...
+# Subtest: automated live-validation and legacy CLI scripts cannot toggle owner marker
+ok 19 - automated live-validation and legacy CLI scripts cannot toggle owner marker
+  ---
+  duration_ms: 3.689
+  type: 'test'
+  ...
+# Subtest: first-party control UI is the only implemented normal stop trigger
+ok 20 - first-party control UI is the only implemented normal stop trigger
+  ---
+  duration_ms: 2.3891
+  type: 'test'
+  ...
+# Subtest: startup, restart, stop, managed cancellation and resume preserve independent Full selection
+ok 21 - startup, restart, stop, managed cancellation and resume preserve independent Full selection
+  ---
+  duration_ms: 391.225
+  type: 'test'
+  ...
+# Subtest: live validator follows MCP text presentation and preserves Full target-verification denial
+ok 22 - live validator follows MCP text presentation and preserves Full target-verification denial
+  ---
+  duration_ms: 1.5309
+  type: 'test'
+  ...
+# Subtest: native stop diagnostics use bounded no-follow reads and optional audit cannot block on FIFO
+ok 23 - native stop diagnostics use bounded no-follow reads and optional audit cannot block on FIFO
+  ---
+  duration_ms: 1.7933
+  type: 'test'
+  ...
+# Subtest: release verification detects changed source bytes
+ok 24 - release verification detects changed source bytes
+  ---
+  duration_ms: 72.1481
+  type: 'test'
+  ...
+# Subtest: release verification rejects an unlisted new file
+ok 25 - release verification rejects an unlisted new file
+  ---
+  duration_ms: 31.1973
+  type: 'test'
+  ...
+# Subtest: profile selection preserves unrelated options and still requires verified owner authority
+ok 26 - profile selection preserves unrelated options and still requires verified owner authority
+  ---
+  duration_ms: 2.0113
+  type: 'test'
+  ...
+# Subtest: readiness rejects the old release and requires three matching responses
+ok 27 - readiness rejects the old release and requires three matching responses
+  ---
+  duration_ms: 1.7286
+  type: 'test'
+  ...
+# Subtest: a healthy but incorrect release does not pass readiness
+ok 28 - a healthy but incorrect release does not pass readiness
+  ---
+  duration_ms: 1.0376
+  type: 'test'
+  ...
+# Subtest: failed verification invokes rollback and records recovery
+ok 29 - failed verification invokes rollback and records recovery
+  ---
+  duration_ms: 3.096
+  type: 'test'
+  ...
+# Subtest: failure during rollback is reported as requiring recovery
+ok 30 - failure during rollback is reported as requiring recovery
+  ---
+  duration_ms: 0.8793
+  type: 'test'
+  ...
+# Subtest: successful switch never calls rollback
+ok 31 - successful switch never calls rollback
+  ---
+  duration_ms: 0.7264
+  type: 'test'
+  ...
+# Subtest: source checkouts do not pretend to be installed releases
+ok 32 - source checkouts do not pretend to be installed releases
+  ---
+  duration_ms: 24.1714
+  type: 'test'
+  ...
+# Subtest: Finder metadata does not masquerade as application code drift
+ok 33 - Finder metadata does not masquerade as application code drift
+  ---
+  duration_ms: 25.0084
+  type: 'test'
+  ...
+# Subtest: the native status code disables interaction and verifies with only the public key
+ok 34 - the native status code disables interaction and verifies with only the public key
+  ---
+  duration_ms: 5.919
+  type: 'test'
+  ...
+# Subtest: authorized UI input is not blocked merely by a legacy owner-control app name
+ok 35 - authorized UI input is not blocked merely by a legacy owner-control app name
+  ---
+  duration_ms: 50.0509
+  type: 'test'
+  ...
+# Subtest: transient bootstrap I/O failure gets only bounded same-operation retries
+ok 36 - transient bootstrap I/O failure gets only bounded same-operation retries
+  ---
+  duration_ms: 5.3623
+  type: 'test'
+  ...
+# Subtest: bootstrap permission failure is not retried or converted to an elevation
+ok 37 - bootstrap permission failure is not retried or converted to an elevation
+  ---
+  duration_ms: 0.5712
+  type: 'test'
+  ...
+# Subtest: MCP single UTF-8 file read preserves the established text presentation
+ok 38 - MCP single UTF-8 file read preserves the established text presentation
+  ---
+  duration_ms: 6.4092
+  type: 'test'
+  ...
+# Subtest: read multiple keeps its current files array and encoded reads keep data
+ok 39 - read multiple keeps its current files array and encoded reads keep data
+  ---
+  duration_ms: 0.9424
+  type: 'test'
+  ...
+# Subtest: disk accounting uses exact Data volume and refuses misleading mount
+ok 40 - disk accounting uses exact Data volume and refuses misleading mount
+  ---
+  duration_ms: 1.8687
+  type: 'test'
+  ...
+# Subtest: Stripe version is owner-allowed but provider writes cannot inherit approval
+ok 41 - Stripe version is owner-allowed but provider writes cannot inherit approval
+  ---
+  duration_ms: 20.2649
+  type: 'test'
+  ...
+# Subtest: menu actions bind the verified front PID and recheck focus instead of selecting another same-name app
+ok 42 - menu actions bind the verified front PID and recheck focus instead of selecting another same-name app
+  ---
+  duration_ms: 1.0543
+  type: 'test'
+  ...
+# Subtest: app diagnostic targets only the exact main app and detects SIGSTOP/T
+ok 43 - app diagnostic targets only the exact main app and detects SIGSTOP/T
+  ---
+  duration_ms: 1.5717
+  type: 'test'
+  ...
+# Subtest: explicit force quit is a protected destructive action before any PID signal
+ok 44 - explicit force quit is a protected destructive action before any PID signal
+  ---
+  duration_ms: 0.7511
+  type: 'test'
+  ...
+# Subtest: explicit PID signal recovery can identify one Chrome profile without authorizing a name-based quit
+ok 45 - explicit PID signal recovery can identify one Chrome profile without authorizing a name-based quit
+  ---
+  duration_ms: 0.9263
+  type: 'test'
+  ...
+# Subtest: node heap cap applies to managed sessions and rejects larger direct overrides
+ok 46 - node heap cap applies to managed sessions and rejects larger direct overrides
+  ---
+  duration_ms: 1.4594
+  type: 'test'
+  ...
+# Subtest: process concurrency limit and managed heap are enforced before spawning additional work
+ok 47 - process concurrency limit and managed heap are enforced before spawning additional work
+  ---
+  duration_ms: 68.3495
+  type: 'test'
+  ...
+# Subtest: new diagnostics and recovery tools are registered without owner setting mutation
+ok 48 - new diagnostics and recovery tools are registered without owner setting mutation
+  ---
+  duration_ms: 97.4601
+  type: 'test'
+  ...
+# Subtest: RSS watcher considers only agent-owned child tree, never an unrelated heavy process
+ok 49 - RSS watcher considers only agent-owned child tree, never an unrelated heavy process
+  ---
+  duration_ms: 1.4881
+  type: 'test'
+  ...
+# Subtest: resource snapshot parsers distinguish swap from top reported memory
+ok 50 - resource snapshot parsers distinguish swap from top reported memory
+  ---
+  duration_ms: 2.8
+  type: 'test'
+  ...
+# Subtest: macOS storage and resource snapshots use the user Data mount on an actual Mac
+ok 51 - macOS storage and resource snapshots use the user Data mount on an actual Mac
+  ---
+  duration_ms: 0.3229
+  type: 'test'
+  ...
+# Subtest: owner-approved Git target is exact to workspace, push URL and branch
+ok 52 - owner-approved Git target is exact to workspace, push URL and branch
+  ---
+  duration_ms: 644.6061
+  type: 'test'
+  ...
+# Subtest: authorized UI provider receives the owner-requested Control action without a second approval
+ok 53 - authorized UI provider receives the owner-requested Control action without a second approval # SKIP
+  ---
+  duration_ms: 0.1794
+  type: 'test'
+  ...
+# Subtest: no consent yields Restricted by default with no Keychain or Secure Enclave dependency
+ok 54 - no consent yields Restricted by default with no Keychain or Secure Enclave dependency
+  ---
+  duration_ms: 51.4872
+  type: 'test'
+  ...
+# Subtest: one persistent on-device Full selection activates the existing profile automatically at startup
+ok 55 - one persistent on-device Full selection activates the existing profile automatically at startup
+  ---
+  duration_ms: 153.6443
+  type: 'test'
+  ...
+# Subtest: Restricted is durable and wins over manually configured Full until user changes selection
+ok 56 - Restricted is durable and wins over manually configured Full until user changes selection
+  ---
+  duration_ms: 18.131
+  type: 'test'
+  ...
+# Subtest: Observe remains an override even when a user has previously chosen Full
+ok 57 - Observe remains an override even when a user has previously chosen Full
+  ---
+  duration_ms: 91.3977
+  type: 'test'
+  ...
+# Subtest: malformed, forged-flag, oversized, or group-writable preference fails closed
+ok 58 - malformed, forged-flag, oversized, or group-writable preference fails closed
+  ---
+  duration_ms: 14.158
+  type: 'test'
+  ...
+# Subtest: POSIX group-writable Full preference fails closed
+ok 59 - POSIX group-writable Full preference fails closed # SKIP
+  ---
+  duration_ms: 0.2786
+  type: 'test'
+  ...
+# Subtest: symlinks to other locations never become an accepted Full preference
+ok 60 - symlinks to other locations never become an accepted Full preference # SKIP
+  ---
+  duration_ms: 0.1375
+  type: 'test'
+  ...
+# Subtest: revocation takes effect on the very next capability, before agent restart
+ok 61 - revocation takes effect on the very next capability, before agent restart
+  ---
+  duration_ms: 1231.6261
+  type: 'test'
+  ...
+# Subtest: private human and emergency stop override Full as before
+ok 62 - private human and emergency stop override Full as before
+  ---
+  duration_ms: 83.0881
+  type: 'test'
+  ...
+# Subtest: isolated Full fixtures do not depend on unrelated legacy TCP port occupancy
+ok 63 - isolated Full fixtures do not depend on unrelated legacy TCP port occupancy
+  ---
+  duration_ms: 74.608
+  type: 'test'
+  ...
+# Subtest: existing Full policy permits authorized local settings input without a second consent gate
+ok 64 - existing Full policy permits authorized local settings input without a second consent gate
+  ---
+  duration_ms: 5.78
+  type: 'test'
+  ...
+# Subtest: no timed expiration or developer-profile requirement in the active selector
+ok 65 - no timed expiration or developer-profile requirement in the active selector
+  ---
+  duration_ms: 1.6686
+  type: 'test'
+  ...
+1..65
+# tests 65
+# suites 0
+# pass 61
+# fail 0
+# cancelled 0
+# skipped 4
+# todo 0
+# duration_ms 2458.8683

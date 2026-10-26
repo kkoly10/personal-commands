@@ -136,8 +136,8 @@ export function createMacTools(config) {
     if(isPersonalControlAppName(args.app)) {
       const bundle=await installedControlBundle(config);
       if(!bundle) throw new PolicyError('Installed Personal Commands control app could not be verified.','CONTROL_APP_UNAVAILABLE');
-      // Launching the window is a normal AI action; pressing "Enable Full
-      // Control" remains a direct human-only interaction.
+      // Launching the window is a normal AI action. Subsequent owner-requested
+      // settings input uses the existing runtime policy like other apps.
       await execFile('/usr/bin/open',['-a',bundle],{timeoutMs:15000});
       return { opened:true, app:CONTROL_APP_NAME, permissionChanged:false };
     }

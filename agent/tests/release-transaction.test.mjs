@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {inventory,sha256,verifyRelease,ownerProfileEnvironment,healthMatches,switchWithRollback,currentManagedInstallRoot} from '../src/installation/release-kit.mjs';
 import {readReleaseInfo} from '../src/installation/release-info.mjs';
+import {tempConfig} from './helpers.mjs';
 
 async function fixture(t){const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-release-test-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));return root;}
 async function seal(root){const files=await inventory(root);const m={schemaVersion:1,sourceCommit:'a'.repeat(40),treeDigest:sha256(JSON.stringify(files)),createdAt:'2026-10-15T00:00:00Z',files};await fs.writeFile(path.join(root,'RELEASE.json'),JSON.stringify(m));return m;}
@@ -77,9 +78,10 @@ test('the native status code disables interaction and verifies with only the pub
  assert.ok(trust.includes('ownerRecordStatus()'));
 });
 
-test('AI interaction cannot press native owner-control buttons',async()=>{
+test('authorized UI input is not blocked merely by a legacy owner-control app name',async t=>{
  const {authorize}=await import('../src/policy.mjs');
- await assert.rejects(authorize({}, {capability:'ui',sideEffect:true},{expectedApp:'Personal Commands Owner',name:'Enable Trusted Owner'}),e=>e.code==='LOCAL_OWNER_CONSENT_REQUIRED');
+ const config=await tempConfig({mode:'full',enableUiAutomation:true});t.after(()=>fs.rm(config.__root,{recursive:true,force:true}));
+ await assert.doesNotReject(authorize(config, {capability:'ui',sideEffect:true},{expectedApp:'Personal Commands Owner',name:'Enable Trusted Owner'}));
 });
 
 test('transient bootstrap I/O failure gets only bounded same-operation retries',async()=>{

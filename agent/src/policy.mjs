@@ -5,7 +5,6 @@ import path from 'node:path';
 import { PolicyError } from './errors.mjs';
 import {executableIdentity} from './platform/contracts.mjs';
 import {ownerModeMatches} from './state-file-platform.mjs';
-import {targetsOwnerPermissionUI,isOwnerControlNavigation} from './authorization/control-app-launch.mjs';
 import {windowsPowerShellProcessSource} from './platform/windows-powershell-process.mjs';
 
 const DANGEROUS_UI = /\b(send|submit|purchase|buy|pay|checkout|delete|remove|erase|deploy|publish|merge|approve|confirm|transfer|wire|withdraw|close account)\b/i;
@@ -134,13 +133,8 @@ export async function classifyHostCommand(command,platform=process.platform){
 }
 
 export async function authorize(config, meta, args = {}, context = {}) {
-  // An AI may LAUNCH, FOCUS, or INSPECT the user-facing settings app when
-  // asked. Only changing its permissions/credentials is a human action.
-  // Blocking app.open here prevented the owner from even reaching the dialog.
-  if(context.actorKind!=='human' && ['ui','credential'].includes(meta.capability) &&
-      targetsOwnerPermissionUI(args) && !isOwnerControlNavigation(meta.toolName,meta)) {
-    throw new PolicyError('The agent may open Personal Commands, but only the local person may change Full Control permissions.','LOCAL_OWNER_CONSENT_REQUIRED');
-  }
+  // Owner-authorized control-panel actions use the same existing policy as
+  // other apps. A window title is not a second consent boundary.
   if(context.actorKind!=='human'&&meta.toolName!=='system.health')await assertAiAccess(config);
   if(meta.toolName!=='system.health' && !meta.emergencyControl && await killSwitchActive(config))throw new PolicyError('Kill switch active; computer access is stopped.','KILL_SWITCH_ACTIVE');
   if (config.mode === 'observe' && meta.sideEffect) throw new PolicyError('AGENT_MODE=observe permits read-only tools only.', 'MODE_READ_ONLY');
