@@ -989,6 +989,26 @@
       "report": "docs/REMOTE-DESKTOP-AI-BRIDGE-2026-10-26.md",
       "offlineMeshAiControlQualified": false,
       "installed": false
+    },
+    {
+      "id": "SCOPE-054",
+      "title": "Remote desktop infrastructure and Tactical migration qualification",
+      "origin": "Owner request October 26, 2026: use the existing Kocre IT Tactical RMM/MeshCentral installation and move it from Hetzner to DigitalOcean for Personal Commands remote device control.",
+      "reason": "The current shared development Droplet is below Tactical's fresh-server requirement; old enrollment, licensing, backup, identity and provider sessions require explicit verification before migration or product integration.",
+      "workstreams": [
+        "REMOTE-03",
+        "REMOTE-04",
+        "COMM-03",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "LOCAL_INFRA_CHECKPOINT_NO_LIVE_MIGRATION",
+      "acceptance": "Prove old Tactical backup and disposable restore, choose eligible isolated host, retain exact domains and enrollment, verify authenticated provider session and installed remote control before any full-capability claim.",
+      "report": "docs/REMOTE-DESKTOP-INFRA-2026-10-26.md",
+      "productionChanged": false,
+      "dnsChanged": false,
+      "newDropletCreated": false,
+      "liveProviderEnabled": false
     }
   ]
 }
