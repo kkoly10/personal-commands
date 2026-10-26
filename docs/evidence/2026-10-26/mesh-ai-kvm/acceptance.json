@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-10-26T18:47:31Z",
+  "sourceBaseAtStart": "dc50e5d4efa67ad9019db8140a83ac30c1f643bf",
+  "mainBaseAfterRebase": "80270a65465e8cc12425458ef4f166fc4a0d676a",
+  "branch": "feat/mesh-ai-kvm-20261026",
+  "qualification": "ISOLATED_CODEC_ONLY",
+  "sourceHashesSha256": {
+    "cloud/connection/src/mesh-kvm-codec.mjs": "777173cf1cb71365d117d794ad0e9165d1340b557036ae78e7df5f10fe74337a",
+    "cloud/connection/tests/mesh-kvm-codec.test.mjs": "31f3d000d575154f91eb87c41cba42d8bc0cb1ff8752355754b3b99e4fc9412b",
+    "cloud/connection/package.json": "c6b7f32a00ce59e97790226bf23d1921198a07836669eca05d0b157b67cbef17",
+    "cloud/connection/package-lock.json": "9bdc6d88271037870e8b53638f63ada0048841eadf3fe55ebb5b7fc7649db093"
+  },
+  "upstreamMeshcentralVersion": "1.3.1",
+  "upstreamNormalizedSha256": {
+    "public/scripts/agent-desktop-0.0.2.js": "5d8537d9b877861a80eedab2deee99afdc6e4399c908a5800d02490c1ef0b137",
+    "public/scripts/agent-redir-ws-0.1.1.js": "deba06f901e1ae1caf3d5739bd5b49e707573584bb95bb75439fcd5805071637"
+  },
+  "newlyRun": [
+    {"command": "node --test tests/mesh-kvm-codec.test.mjs", "runtime": "Node 24.19.0", "pass": 6, "fail": 0, "skip": 0},
+    {"command": "npm test", "cwd": "cloud/connection", "runtime": "Node 24.19.0", "pass": 374, "fail": 0, "skip": 12, "rerunAfterRebase": true},
+    {"command": "node agent/scripts/check-roadmap.mjs", "result": "pass"}
+  ],
+  "originalFailuresAndCorrections": [
+    {"failure": "Sharp blank-canvas constructor received conflicting object and options arguments", "correction": "Construct blank canvas separately from buffer-backed image"},
+    {"failure": "Compositor blend source cleared pixels outside a tile, producing black image readback", "correction": "Use normal over compositing and assert actual red/blue pixel readback"},
+    {"failure": "Malformed jumbo wrapper could remain pending indefinitely", "correction": "Reject invalid jumbo header immediately"},
+    {"failure": "Initial full cloud suite had four module-load failures because agent/node_modules was absent in the fresh worktree", "correction": "Ran pinned npm ci in agent and reran the complete cloud suite: zero failures"}
+  ],
+  "adversarialControls": [
+    "partial screen refused",
+    "resize invalidates prior coverage",
+    "corrupt JPEG and oversized dimensions refused",
+    "fragmented jumbo packet bounded",
+    "unexpected trailing data refused",
+    "2 MiB output overflow refused without truncation",
+    "named mouse and key packet bytes asserted"
+  ],
+  "productionEffects": 0,
+  "liveMeshSessions": 0,
+  "mcpToolRegistered": false,
+  "workerDeadAiControlQualified": false,
+  "workerIndependentStopPrivateGuardAvailable": false
+}
