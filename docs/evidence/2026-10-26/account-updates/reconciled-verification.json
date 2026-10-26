@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "mainBase": "e84afcbd021df7e8ed17fc5ad403aba2bcfd5756",
+  "testedCombinedCommit": "e693d8b0f6d2549477e37334ae327314926dd010",
+  "prototypeCommit": "3df52e04005a872b9770d84b6f6491eb188c668a",
+  "prototypeAndHelperHashesUnchanged": true,
+  "logs": {
+    "mac-reconciled-full.log": {
+      "sha256": "d0d93ebaf4d06d4afa55285b58fc0c26d4940ff54d33ad08c11c990f0d7b5aa8",
+      "bytes": 124671,
+      "counts": {
+        "tests": 1217,
+        "pass": 1056,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 161
+      }
+    },
+    "mac-reconciled-source-check.txt": {
+      "sha256": "ae4097d298185e34947886acd365cc4fae0c8698a8a418c156e3ba139879c465",
+      "bytes": 62,
+      "counts": {}
+    }
+  },
+  "nativePrototypeResults": {
+    "newCasesPerPlatform": 39,
+    "nativePlatforms": [
+      "darwin-arm64",
+      "win32-x64-Windows11",
+      "win32-x64-Windows10"
+    ],
+    "macFull": {
+      "pass": 1044,
+      "fail": 0,
+      "skipped": 159
+    },
+    "selectionsOverlap": true
+  },
+  "sourceCheck": "check ok: 464 JavaScript modules; dependencies exactly pinned",
+  "installed": false,
+  "cloudDeployed": false,
+  "scopeChange": "SCOPE-065",
+  "prNumber": 49
+}

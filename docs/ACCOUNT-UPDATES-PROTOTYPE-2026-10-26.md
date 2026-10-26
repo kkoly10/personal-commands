@@ -139,3 +139,7 @@ Final machine-readable review: `docs/evidence/2026-10-26/account-updates/verific
 ### Concurrent main reconciliation
 
 Main advanced through PRs 47 and 48 during this work. Those Windows administrator-setup and Mesh recovery changes are preserved from e84afcbd021df7e8ed17fc5ad403aba2bcfd5756. Their existing SCOPE-064 is retained; this prototype is now SCOPE-065. All eleven tested prototype/helper hashes remain identical. No new deployed runtime import references the prototype. The combined Mac suite is rerun separately; the native Windows results continue to describe the unchanged prototype/helper bytes, not acceptance of unrelated new Windows features.
+
+### Combined-source final result
+
+After preserving PRs 47/48, the full Mac suite completed naturally with **1,056 passed, zero failed, 161 skipped** (1,217 total). The final source check passed **464 JavaScript modules**, with pinned dependencies. These supersede the earlier pre-reconciliation complete-Mac counts. All eleven prototype/helper hashes remain identical to the native Mac/Windows accepted bytes, and the 39-case results on each platform remain unchanged. Final proof: `docs/evidence/2026-10-26/account-updates/reconciled-verification.json`. PR 49 contains the development-only README clarification, architecture, opt-in implementation and evidence; merging that source does not enable an installed updater.

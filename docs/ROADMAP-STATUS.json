@@ -6336,14 +6336,16 @@
       "skip": 0
     },
     "macFull": {
-      "pass": 1044,
+      "pass": 1056,
       "fail": 0,
-      "skip": 159
+      "skip": 161
     },
     "nativeContinuityDemos": 3,
     "unexpectedFixtureConnectionClosures": 0,
     "actualCloudContinuityQualified": false,
     "actualResourceGateIntegrated": false,
-    "reconciledMain": "e84afcbd021df7e8ed17fc5ad403aba2bcfd5756"
+    "reconciledMain": "e84afcbd021df7e8ed17fc5ad403aba2bcfd5756",
+    "finalCombinedEvidence": "docs/evidence/2026-10-26/account-updates/reconciled-verification.json",
+    "pullRequest": 49
   }
 }

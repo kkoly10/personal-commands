@@ -1,0 +1,42 @@
+{
+  "base": "e84afcbd021df7e8ed17fc5ad403aba2bcfd5756",
+  "reviewedHead": "e693d8b0f6d2549477e37334ae327314926dd010",
+  "agentChanges": [
+    {
+      "status": "A",
+      "path": "agent/scripts/prototype-account-updates.mjs"
+    },
+    {
+      "status": "A",
+      "path": "agent/src/updates/prototype-manifest.mjs"
+    },
+    {
+      "status": "A",
+      "path": "agent/src/updates/prototype-supervisor.mjs"
+    },
+    {
+      "status": "A",
+      "path": "agent/tests/account-updates-boundaries.test.mjs"
+    },
+    {
+      "status": "A",
+      "path": "agent/tests/account-updates-prototype.test.mjs"
+    },
+    {
+      "status": "A",
+      "path": "agent/tests/account-updates-recovery.test.mjs"
+    },
+    {
+      "status": "A",
+      "path": "agent/tests/fixtures/account-update-crash.mjs"
+    },
+    {
+      "status": "A",
+      "path": "agent/tests/fixtures/account-update-fixture.mjs"
+    }
+  ],
+  "existingStartupOrToolsChanged": false,
+  "enabledInInstalledRuntime": false,
+  "existingPairingOrPermissionsChanged": false,
+  "cloudServiceChanged": false
+}
