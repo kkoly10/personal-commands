@@ -50,7 +50,10 @@ function Get-MaintenanceBrokerReadiness([string]$StateDirectory) {
     Assert-MaintenanceCanonicalPath $expectedRoot
     $manifest=Read-MaintenanceJson (Join-Path $expectedRoot 'broker-manifest.json')
     if($manifest.version -ne 2 -or $manifest.processHostContractVersion -ne 2 -or $manifest.ownerSid -cne $sid -or [IO.Path]::GetFullPath($manifest.stateDirectory) -ine [IO.Path]::GetFullPath($StateDirectory)){throw 'BROKER_BINDING_CHANGED'}
-    foreach($name in @('windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1')){
+    $core=@('windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1')
+    $supportsSignedDriver=$manifest.hashes.'windows-signed-driver.ps1' -match '^[a-f0-9]{64}$'
+    $names=@($core);if($supportsSignedDriver){$names+=@('windows-signed-driver.ps1')}
+    foreach($name in $names){
       $file=Join-Path $expectedRoot ('src\platform\'+$name)
       if(-not (Test-AdministratorOwnedPath $file) -or (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() -cne $manifest.hashes.$name){throw 'BROKER_SOURCE_CHANGED'}
     }
@@ -64,7 +67,8 @@ function Get-MaintenanceBrokerReadiness([string]$StateDirectory) {
     if($status.version -ne 1 -or $status.ownerSid -cne $sid -or $age -lt 0 -or $age -gt 6000){throw 'BROKER_STALE'}
     $process=[Diagnostics.Process]::GetProcessById([int]$status.pid)
     if($process.StartTime.ToUniversalTime().Ticks.ToString() -cne [string]$status.startTicks -or -not (Get-ProcessElevation $process.Id)){throw 'BROKER_NOT_ELEVATED'}
-    return [ordered]@{ready=$true;storageVerified=$true;installRoot=$expectedRoot;reasonCode='VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR';pid=$process.Id;sourceSha256=$manifest.hashes.'windows-maintenance.ps1'}
+    $driverSha=if($supportsSignedDriver){$manifest.hashes.'windows-signed-driver.ps1'}else{$null}
+    return [ordered]@{ready=$true;storageVerified=$true;installRoot=$expectedRoot;reasonCode='VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR';pid=$process.Id;sourceSha256=$manifest.hashes.'windows-maintenance.ps1';portableLibrarySha256=$manifest.hashes.'windows-portable-os.ps1';processHostSha256=$manifest.processHostSha256;supportsSignedDriver=[bool]$supportsSignedDriver;driverLibrarySha256=$driverSha}
   } catch {
     if($null -ne $storage){return [ordered]@{ready=$false;storageVerified=$true;installRoot=$storage;reasonCode='WINDOWS_ADMINISTRATOR_EXECUTOR_NOT_RUNNING'}}
     return [ordered]@{ready=$false;storageVerified=$false;reasonCode='WINDOWS_ADMINISTRATOR_EXECUTOR_UNVERIFIED'}
