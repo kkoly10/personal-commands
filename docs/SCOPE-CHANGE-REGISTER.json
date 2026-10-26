@@ -1115,9 +1115,12 @@
         "REMOTE-06"
       ],
       "displaces": [],
-      "status": "ISOLATED_SOURCE_ONLY_PROVIDER_NOT_ENROLLED",
+      "status": "PRODUCTION_EXACT_DEVICE_HUMAN_HANDOFF_VERIFIED_AI_MESH_OPEN",
       "acceptance": "Exact authenticated device mapping, tokenless human handoff, no false online claim, dedicated short-lived provider-session redirect only after live provider qualification, independent Stop/Private authority for AI control, real phone/desktop viewer and reboot tests.",
-      "report": "docs/REMOTE-DEVICE-CONTROL-2026-10-26.md",
+      "report": "docs/REMOTE-CONTROL-ROLLOUT-2026-10-26.md",
+      "productionEvidence": "docs/evidence/2026-10-26/remote-device-control/production-rollout.json",
+      "productionPwaDeployed": true,
+      "meshProviderNodesConnectedAtObservation": true,
       "installed": false,
       "providerSessionWired": false,
       "aiDesktopControlQualified": false
@@ -1134,7 +1137,7 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SOURCE_QUALIFIED_NOT_DEPLOYED",
+      "status": "SOURCE_PUBLISHED_INSTALLED_CHATGPT_EFFECT_OPEN",
       "acceptance": "Use the installed agent only while its device is online; return native screen image or digest-bound continuation and accessibility snapshot, require Windows PID/window binding for input, preserve native Stop/Private and durable receipts, then verify with actual installed ChatGPT and target readback before a live claim.",
       "report": "docs/REMOTE-DESKTOP-AI-BRIDGE-2026-10-26.md",
       "offlineMeshAiControlQualified": false,
@@ -1152,7 +1155,7 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "LOCAL_INFRA_CHECKPOINT_NO_LIVE_MIGRATION",
+      "status": "STANDALONE_MESH_LIVE_TACTICAL_MIGRATION_OPEN",
       "acceptance": "Fresh supported Tactical host, exact observed DNS trio and TLS, new agent enrollment with disposable-device remote control, new off-host backup and restore test, authenticated provider/workspace binding, and installed Personal Commands acceptance before any full-capability claim.",
       "report": "docs/REMOTE-DESKTOP-INFRA-2026-10-26.md",
       "productionChanged": false,
