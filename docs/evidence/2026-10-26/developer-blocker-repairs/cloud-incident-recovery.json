@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "status": "RECOVERED_WITHOUT_INTERVENTION",
+  "observedAt": "2026-10-26T16:21:55Z",
+  "summary": "Transient authenticated upstream Data API unavailability affected every device; all four later completed fresh read-only health calls and were listed online.",
+  "qualificationUnchanged": true,
+  "installedWindows10Source": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+  "timeline": [
+    {
+      "at": "2026-10-26T15:59:48.655249Z",
+      "event": "Windows 11 last heartbeat before outage"
+    },
+    {
+      "at": "2026-10-26T15:59:52.531788Z",
+      "event": "Windows 10 last heartbeat before outage"
+    },
+    {
+      "at": "2026-10-26T16:00:04.239816Z",
+      "event": "Mac last heartbeat before outage"
+    },
+    {
+      "at": "2026-10-26T16:00:17Z",
+      "event": "Cloud last heartbeat before outage (rounded observation)"
+    },
+    {
+      "at": "2026-10-26T16:03:24Z",
+      "event": "PR39 merged; failure observations predate merge"
+    },
+    {
+      "at": "2026-10-26T16:17:42Z",
+      "event": "Device list read succeeded again; cloud heartbeat fresh, other devices still stale"
+    },
+    {
+      "at": "2026-10-26T16:18:07.464Z",
+      "event": "Actual Windows 10 health completed: same worker1812/source d8, connected and zero failures"
+    },
+    {
+      "windowStart": "2026-10-26T16:18:00Z",
+      "windowEnd": "2026-10-26T16:19:00Z",
+      "event": "Fresh Mac, Windows 11 and cloud health calls also completed within this recovery window; exact available per-device timestamps are retained below"
+    },
+    {
+      "at": "2026-10-26T16:19:09Z",
+      "event": "Independent list reports all four online with fresh heartbeats"
+    }
+  ],
+  "failureEvidence": {
+    "hubErrors": [
+      "CONNECTION_DATABASE_TIMEOUT",
+      "CONNECTION_DATABASE_UNAVAILABLE"
+    ],
+    "administrativeSql": "Management SELECT remained available; inspected activity showed no blocking PID. This does not rule out all internal service faults.",
+    "publicUnauthenticatedRest": "401 returned in approximately186ms; this establishes edge authentication reachability only.",
+    "authenticatedReadProbeBeforeRecovery": {
+      "action": "list",
+      "transport": "deliberately invalid diagnostic transport",
+      "effect": "No device or business mutation requested",
+      "outcome": "TimeoutError",
+      "elapsedMs": 12019
+    },
+    "authenticatedReadProbeAfterRecovery": {
+      "action": "list",
+      "transport": "same deliberately invalid diagnostic transport",
+      "httpStatus": 400,
+      "errorCode": "P0001",
+      "message": "CONNECTION_TRANSPORT_REQUIRED",
+      "elapsedMs": 1239
+    },
+    "providerPublicStatus": "All Systems Operational at observation; no provider-wide outage claim.",
+    "edgeAggregates": [
+      {
+        "events": 364,
+        "minute": "2026-10-26T15:55:00",
+        "path": "/rest/v1/rpc/pc_connection_dispatch",
+        "status": "200"
+      },
+      {
+        "events": 155,
+        "minute": "2026-10-26T15:56:00",
+        "path": "/rest/v1/rpc/pc_connection_dispatch",
+        "status": "200"
+      },
+      {
+        "events": 14,
+        "minute": "2026-10-26T15:57:00",
+        "path": "/rest/v1/rpc/pc_connection_dispatch",
+        "status": "200"
+      },
+      {
+        "events": 10,
+        "minute": "2026-10-26T15:58:00",
+        "path": "/rest/v1/rpc/pc_connection_dispatch",
+        "status": "200"
+      },
+      {
+        "events": 1,
+        "minute": "2026-10-26T16:05:00",
+        "path": "/admin/v1/network-bans/retrieve",
+        "status": "522"
+      },
+      {
+        "events": 1,
+        "minute": "2026-10-26T16:08:00",
+        "path": "/admin/v1/network-bans/retrieve",
+        "status": "522"
+      },
+      {
+        "events": 1,
+        "minute": "2026-10-26T16:10:00",
+        "path": "/rest/v1/organizations",
+        "status": "522"
+      },
+      {
+        "events": 1,
+        "minute": "2026-10-26T16:13:00",
+        "path": "/rest/v1/rpc/pc_connection_dispatch",
+        "status": "520"
+      },
+      {
+        "events": 4,
+        "minute": "2026-10-26T16:14:00",
+        "path": "/rest/v1/rpc/pc_connection_dispatch",
+        "status": "521"
+      },
+      {
+        "events": 1,
+        "minute": "2026-10-26T16:16:00",
+        "path": "/admin/v1/network-bans/retrieve",
+        "status": "200"
+      },
+      {
+        "events": 5,
+        "minute": "2026-10-26T16:16:00",
+        "path": "/rest/v1/rpc/pc_connection_dispatch",
+        "status": "503"
+      },
+      {
+        "events": 4,
+        "minute": "2026-10-26T16:17:00",
+        "path": "/rest/v1/rpc/pc_connection_dispatch",
+        "status": "521"
+      },
+      {
+        "events": 23,
+        "minute": "2026-10-26T16:17:00",
+        "path": "/rest/v1/rpc/pc_connection_dispatch",
+        "status": "200"
+      },
+      {
+        "events": 250,
+        "minute": "2026-10-26T16:18:00",
+        "path": "/rest/v1/rpc/pc_connection_dispatch",
+        "status": "200"
+      },
+      {
+        "events": 2,
+        "minute": "2026-10-26T16:18:00",
+        "path": "/rest/v1/rpc/pc_connection_dispatch",
+        "status": "400"
+      }
+    ]
+  },
+  "recovery": {
+    "health": [
+      {
+        "name": "windows10",
+        "ok": true,
+        "requestId": "de62c5eb-ccde-4107-8ecb-9a722c462bb6",
+        "requestState": "completed",
+        "processId": 1812,
+        "timestamp": "2026-10-26T16:18:07.464Z",
+        "sourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+        "treeDigest": "961290e7dcd637b25fb2008630379ed155a3cadd2637d7c31f52ab376c221abf",
+        "connection": {
+          "state": "connected",
+          "failures": 0,
+          "processId": 1812,
+          "telemetry": {
+            "failedWrites": 0
+          },
+          "updatedAt": "2026-10-26T16:18:07.442Z",
+          "ageSeconds": 0,
+          "activeCommands": 0,
+          "matchesCurrentProcess": true
+        }
+      },
+      {
+        "name": "mac",
+        "ok": true,
+        "requestId": "3e72462b-9ed7-4b45-acdc-a396409ecb81",
+        "requestState": "completed",
+        "processId": 53668,
+        "timestamp": "2026-10-26T16:18:28.652Z",
+        "sourceCommit": "3f49c1e6b9c369ae9665df08d564a051ecbcbcb8",
+        "treeDigest": "fa14adc31e6c4f5ece8867f9d088c074c7cb99e46dbea08cffa1f9d2bb2f1352",
+        "connection": {
+          "state": "connected",
+          "failures": 0,
+          "processId": 53668,
+          "telemetry": {
+            "failedWrites": 0
+          },
+          "updatedAt": "2026-10-26T16:18:28.611Z",
+          "ageSeconds": 0,
+          "activeCommands": 0,
+          "matchesCurrentProcess": true
+        }
+      },
+      {
+        "name": "windows11",
+        "ok": true,
+        "requestId": "89e02519-f830-47f2-83f3-d4ff405544ed",
+        "requestState": "completed",
+        "processId": 1948,
+        "timestamp": "2026-10-26T16:18:31.317Z",
+        "sourceCommit": null,
+        "treeDigest": null,
+        "connection": {
+          "state": "connected",
+          "failures": 0,
+          "processId": 1948,
+          "telemetry": {
+            "failedWrites": 0
+          },
+          "updatedAt": "2026-10-26T16:18:30.170Z",
+          "ageSeconds": 0,
+          "activeCommands": 0,
+          "matchesCurrentProcess": true
+        }
+      },
+      {
+        "name": "cloud",
+        "ok": true,
+        "requestId": "b16c9008-7b60-44b1-8f19-b54e2869c8dd",
+        "requestState": "completed",
+        "processId": 90380,
+        "timestamp": null,
+        "sourceCommit": null,
+        "treeDigest": null,
+        "connection": null
+      }
+    ],
+    "devices": [
+      {
+        "id": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+        "label": "Komlan’s Windows PC",
+        "status": "online",
+        "lastSeen": "2026-10-26T16:19:02.188931+00:00"
+      },
+      {
+        "id": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+        "label": "Komlan’s Mac",
+        "status": "online",
+        "lastSeen": "2026-10-26T16:18:51.16727+00:00"
+      },
+      {
+        "id": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+        "label": "Browser cloud development · NYC1",
+        "status": "online",
+        "lastSeen": "2026-10-26T16:18:55.368559+00:00"
+      },
+      {
+        "id": "168acccf-016e-492c-8543-26b8b33c7049",
+        "label": "home desktop windows 10",
+        "status": "online",
+        "lastSeen": "2026-10-26T16:19:09.454391+00:00"
+      }
+    ],
+    "windows10WorkerUnchanged": true,
+    "windows11WorkerUnchanged": true,
+    "existingBackoffRecovered": true
+  },
+  "interventions": {
+    "desktopRestart": false,
+    "reEnrollment": false,
+    "approval": false,
+    "operatingSystemSettings": false,
+    "databaseChanges": false,
+    "projectRestart": false,
+    "vercelRollback": false,
+    "transportRetryOfUncertainMutation": false,
+    "additionalPaidInfrastructure": false
+  },
+  "sourceCheck": {
+    "merge": "8047094248f5754da0ec9330a71bdb412bb89a3b",
+    "hubAndDeviceTransportChangesFromFirstParent": false,
+    "independentReview": "Existing bounded API timeouts, unknown-result receipt handling and jittered worker backoff are appropriate. No emergency code/schema change justified."
+  },
+  "limits": [
+    "Evidence identifies temporary authenticated API path unavailability, not the exact provider component or underlying root cause.",
+    "A successful recovery is a time-bound observation, not an availability guarantee.",
+    "Original installed/native/test evidence remains separate and unchanged."
+  ]
+}

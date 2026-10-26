@@ -680,6 +680,13 @@
       "sameThreeNativeBinariesPreservedInFinalPackage": true
     }
   },
+  "handoffConnectionIncident": {
+    "status": "RECOVERED_WITHOUT_INTERVENTION",
+    "evidence": "cloud-incident-recovery.json",
+    "originalAcceptanceReceiptsUnchanged": true,
+    "allFourDevicesCompletedFreshHealthAndListedOnline": true,
+    "underlyingProviderCause": "UNPROVEN"
+  },
   "cleanup": {
     "updaterTaskAbsent": true,
     "protectedMaintenanceTouched": false,
