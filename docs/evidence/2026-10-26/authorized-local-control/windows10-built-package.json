@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+  "sourceFilesVerified": 296,
+  "previousSource": "df6fc7630cb7878acc7ee91dde120a46ec36b2e2",
+  "previousTreeDigest": "a66e9d90447b98ad34412d5e8c1e32a630a57ccd717a3a11e6becb8f989e1675",
+  "nativePreflight": {
+    "ok": true,
+    "nativeComponents": 3,
+    "processLaunchVerified": true,
+    "profile": "extended"
+  },
+  "nativeComposition": {
+    "rebuilt": [
+      "DesktopAgent.exe"
+    ],
+    "preserved": {
+      "bin/windows/ProcessHost.exe": "142e1511b8fc490cb407bc1aaa962e31565fca36aaf2c51e1df571bb0477ec37",
+      "bin/windows/UtilityAgent.exe": "1b1575e4d248bf228c3efcdae0745384854489ccb2cc3d6edb3343efc4e42f38",
+      "runtime/node.exe": "3331e1ffe19874215472217c5e94f5a0c6d8e18c4ac7111d3937aa0ad5e9b4a5",
+      "runtime/LICENSE": "4573185d56580da2b890ba34a85a409257640f1c5632eade4300137266194d18"
+    },
+    "desktopSha256": "02921adbbb50366ec28e47252f68f54947aef285ab0a723224e92c882138883f",
+    "desktopSourceSha256": "fd843484739f3acae11fa4c3b89dcc80387196f8449bc5f4bf9e40ea78170188"
+  },
+  "protectedMaintenanceTouched": false,
+  "output": "C:\\Users\\Komlan\\Downloads\\PersonalCommands-AuthorizedControl-1c4e7ce\\package\\companion",
+  "treeDigest": "92473429a9a78ec2e613a6121756a3640190a69a697c561c6cabed7359d427a1",
+  "createdAt": "2026-10-26T14:00:17.787Z",
+  "fileCount": 1621,
+  "distribution": "development",
+  "publisherAuthenticated": false,
+  "sourceDirty": false,
+  "platform": "win32",
+  "arch": "x64",
+  "nodeVersion": "v24.15.0"
+}

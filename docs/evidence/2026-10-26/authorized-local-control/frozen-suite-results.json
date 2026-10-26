@@ -1,0 +1,37 @@
+{
+  "mainSource": "19204bac57c2c7f27deeba98878a845b129badb4",
+  "integrationSource": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+  "mainWindows": {
+    "tests": 1096,
+    "passed": 933,
+    "failed": 1,
+    "skipped": 162,
+    "exitCode": 1,
+    "failure": {
+      "code": "BROWSER_WINDOW_AMBIGUOUS",
+      "browser": "Microsoft Edge",
+      "stage": "second tab and foreground readback",
+      "classification": "REPRODUCED_INTERMITTENT_DIAGNOSIS_OPEN"
+    },
+    "log": "main-windows-full.log"
+  },
+  "mainMac": {
+    "tests": 1105,
+    "passed": 951,
+    "failed": 0,
+    "skipped": 154,
+    "outputComplete": true,
+    "log": "main-macos-full.log",
+    "sha256": "db6690877699565071fa0492b12fedeeb15a30e9db433bce7d2ed26fb33dfccf"
+  },
+  "integrationMac": {
+    "tests": 1161,
+    "passed": 981,
+    "failed": 0,
+    "skipped": 180,
+    "outputComplete": true,
+    "log": "integration-macos-full.log",
+    "sha256": "6ce3791400bd0b3903d671b8de2d8ac25263773bfce0da5b171a4d036d3e4284"
+  },
+  "hostedCiUsed": false
+}

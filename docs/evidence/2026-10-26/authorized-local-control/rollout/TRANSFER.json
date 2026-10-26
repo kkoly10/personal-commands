@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+  "expectedInstalledSource": "df6fc7630cb7878acc7ee91dde120a46ec36b2e2",
+  "sourceFiles": 296,
+  "sourceBytes": 1724543,
+  "manifestSha256": "935664bf14f1332206adce807cbe27d125b7be8eab0a8b339c79369909adbc44",
+  "remoteRoot": "C:\\Users\\Komlan\\Downloads\\PersonalCommands-AuthorizedControl-1c4e7ce\\package",
+  "files": [
+    {
+      "path": "SOURCE.json",
+      "bytes": 76525,
+      "sha256": "935664bf14f1332206adce807cbe27d125b7be8eab0a8b339c79369909adbc44"
+    },
+    {
+      "path": "build-package.mjs",
+      "bytes": 6526,
+      "sha256": "4657e73fd0516a7b1126aedd588a447594b2379fbf83c965f44dba5639d551c4"
+    },
+    {
+      "path": "Invoke-Update.ps1",
+      "bytes": 13929,
+      "sha256": "73ae08e94fe199c1ee26b565fa4cf1a43ab5d25f0ea109d479c2f89aeb0b6a86"
+    }
+  ],
+  "changedSinceInstalled": [
+    "agent/native/windows/DesktopAgent.cs",
+    "agent/scripts/preflight-windows-native.mjs",
+    "agent/src/authorization/control-app-launch.mjs",
+    "agent/src/policy.mjs",
+    "agent/src/tools/mac.mjs"
+  ],
+  "publisherAuthenticated": false,
+  "preparedOnly": true
+}

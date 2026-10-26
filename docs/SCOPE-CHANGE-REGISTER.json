@@ -974,10 +974,11 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SOURCE_FIXED_TARGETED_NATIVE_AND_POLICY_VERIFIED_INSTALLED_ACCEPTANCE_PENDING",
+      "status": "INSTALLED_WINDOWS10_AUTHORIZED_RECONNECT_VERIFIED",
       "acceptance": "Authenticated AI Reconnect without extra approval; real native semantic/keyboard/coordinate/text/modal effects; exact-target negative controls; ordinary mode, Stop/privacy and revoked-client behavior; retain installed TLS/recovery changes; actual selected-device reconnect and source-bound local verification.",
       "report": "docs/AUTHORIZED-LOCAL-CONTROL-2026-10-26.md",
-      "evidence": "docs/evidence/2026-10-26/authorized-local-control/acceptance.json"
+      "evidence": "docs/evidence/2026-10-26/authorized-local-control/acceptance.json",
+      "installedSourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4"
     }
   ]
 }

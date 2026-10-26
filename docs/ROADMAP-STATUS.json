@@ -6010,13 +6010,15 @@
   },
   "authorizedLocalControl20261026": {
     "scopeId": "SCOPE-053",
-    "status": "SOURCE_FIXED_TARGETED_NATIVE_AND_POLICY_VERIFIED_INSTALLED_ACCEPTANCE_PENDING",
+    "status": "INSTALLED_WINDOWS10_AUTHORIZED_RECONNECT_VERIFIED",
     "report": "docs/AUTHORIZED-LOCAL-CONTROL-2026-10-26.md",
     "evidence": "docs/evidence/2026-10-26/authorized-local-control/acceptance.json",
     "localOwnerConsentGuardRemoved": true,
     "windowsNativeGuardRemoved": true,
     "requiresNativeFeature": "authorized-local-control-input-v1",
     "existingAuthorizationAndOwnerStopPreserved": true,
-    "installedVerified": false
+    "installedVerified": true,
+    "installedSourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+    "installedEvidence": "docs/evidence/2026-10-26/authorized-local-control/installed-reconnect.json"
   }
 }
