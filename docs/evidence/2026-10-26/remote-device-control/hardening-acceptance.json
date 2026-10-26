@@ -28,6 +28,11 @@
     "log": "/tmp/pc-remote-alias-refresh-cloud-20261026.log",
     "logSha256": "ce48831723c5fed8254d881def3c213b023b869efc4e0f9ab6178ff5951880da"
   },
+  "retainedLogs": {
+    "originalRed": "docs/evidence/2026-10-26/remote-device-control/hardening-red.log.gz",
+    "focusedGreen": "docs/evidence/2026-10-26/remote-device-control/hardening-green.log.gz",
+    "cloudGreen": "docs/evidence/2026-10-26/remote-device-control/hardening-cloud.log.gz"
+  },
   "unchangedAgentBaseline": {
     "total": 1155,
     "passed": 996,
