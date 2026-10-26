@@ -1,22 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import {randomUUID} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {connectionMcpHandler} from '../src/mcp.mjs';
 
 const win='22222222-2222-4222-8222-222222222222';
 const mac='11111111-1111-4111-8111-111111111111';
 const path='C:\\Users\\Komlan\\Pictures\\owned-remote-observation.png';
 const capabilities=['ui.snapshot','screen.capture','ui.click_element','ui.click_coordinates','ui.key'];
+const png='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL/nwAAAABJRU5ErkJggg==';
+const pngBytes=Buffer.from(png,'base64');
+const pngSha=createHash('sha256').update(pngBytes).digest('hex');
 
 async function fixture(t){
  const rows=[{id:mac,platform:'darwin',status:'online',capabilities:[]},{id:win,platform:'win32',status:'online',capabilities:[...capabilities]}],calls=[];
  let responses={
   'ui.snapshot':{app:'Notepad',window:'Owned fixture',pid:100,windowNumber:1,elements:[{name:'Save',role:'button'}]},
-  'screen.capture':{path,sha256:'a'.repeat(64),mimeType:'image/png',data:'aGVsbG8=',width:100,height:50},
-  'ui.click_element':{delivered:true},'ui.click_coordinates':{delivered:true},'ui.key':{delivered:true}
+  'screen.capture':{path,sha256:pngSha,bytes:pngBytes.length,mimeType:'image/png',data:png,width:1,height:1,inlineAvailable:true},
+  'ui.click_element':{invoked:true},'ui.click_coordinates':{clicked:true},'ui.key':{sent:true}
  };
- const store={list:async()=>rows,call:async a=>{calls.push(a);const value=responses[a.tool];return typeof value==='function'?value(a):value;}};
+ const store={list:async()=>rows,call:async a=>{calls.push(a);const configured=responses[a.tool],value=typeof configured==='function'?configured(a):configured;return {...value,requestId:value?.requestId??a.requestId??randomUUID(),requestState:value?.requestState??(value?.pending?'queued':'completed')};}};
  const handler=connectionMcpHandler(store,{ownerToken:'synthetic-owner',defaultDeviceId:mac,surface:'hub'});
  const server=http.createServer((req,res)=>handler(req,res));await new Promise(r=>server.listen(0,'127.0.0.1',r));
  t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r));});
@@ -73,18 +76,74 @@ test('remote input accepts only UI tools with an exact expected app and stable r
  }
  assert.equal(f.calls.length,0);
  const {value}=await f.call('remote.desktop.act',{deviceId:win,tool:'ui.click_element',args:{expectedApp:'Notepad',expectedPid:100,expectedWindowNumber:1,elementId:'owned'},requestId});
- assert.equal(value.delivered,true);assert.equal(value.verificationScope,'NATIVE_TOOL_RESULT_ONLY');
+ assert.equal(value.invoked,true);assert.equal(value.verificationScope,'NATIVE_TOOL_RESULT_ONLY');
  assert.deepEqual(f.calls[0].args,{expectedApp:'Notepad',expectedPid:100,expectedWindowNumber:1,elementId:'owned',operationId:requestId});
  assert.equal(f.calls[0].requestId,requestId);assert.equal(f.calls[0].deviceId,win);
 });
 
 test('oversized original capture exposes digest-bound continuation without claiming an image block',async t=>{
  const f=await fixture(t),sha256='b'.repeat(64);
- f.set('screen.capture',{path,sha256,mimeType:'image/png',width:3840,height:2160,inlineAvailable:false,inlineReason:'CAPTURE_EXCEEDS_INLINE_LIMIT',continuation:{tool:'filesystem.read',args:{path,encoding:'base64',expectedSha256:sha256}}});
+ f.set('screen.capture',{path,sha256,bytes:1000000,mimeType:'image/png',width:3840,height:2160,inlineAvailable:false,inlineReason:'CAPTURE_EXCEEDS_INLINE_LIMIT',continuation:{tool:'filesystem.read',args:{path,encoding:'base64',byteOffset:0,byteLength:65536,expectedSha256:sha256}}});
  const {wire,value}=await f.call('remote.desktop.observe',{deviceId:win,path});
  assert.equal(wire.content.filter(x=>x.type==='image').length,0);
  assert.equal(value.imageDelivered,false);assert.equal(value.imageDelivery,'DIGEST_BOUND_FILE_CONTINUATION');
  assert.equal(value.continuation.args.expectedSha256,sha256);
+});
+
+test('the existing macOS PNG and bounded JPEG preview contracts remain observable',async t=>{
+ const f=await fixture(t),macPath='/tmp/owned-remote-observation.png';
+ f.rows[0].capabilities=['ui.snapshot','screen.capture'];
+ f.set('ui.snapshot',{app:'Finder',pid:101,window:'Desktop',count:0,elements:[]});
+ f.set('screen.capture',{path:macPath,bytes:pngBytes.length,mimeType:'image/png',captureMimeType:'image/png',data:png,imageBytes:pngBytes.length,preview:false});
+ let r=await f.call('remote.desktop.observe',{deviceId:mac,path:macPath,expectedApp:'Finder'});
+ assert.equal(r.wire.isError,undefined);assert.equal(r.value.imageDelivery,'INLINE_IMAGE');
+ const jpeg=Buffer.from([0xff,0xd8,0xff,0xd9]).toString('base64');
+ f.set('screen.capture',{path:macPath,bytes:1000000,mimeType:'image/jpeg',captureMimeType:'image/png',data:jpeg,imageBytes:4,preview:true,previewMaximumDimension:800});
+ r=await f.call('remote.desktop.observe',{deviceId:mac,path:macPath,expectedApp:'Finder'});
+ assert.equal(r.wire.isError,undefined);assert.equal(r.value.imageDelivery,'INLINE_PREVIEW');
+ assert.equal(r.wire.content.filter(x=>x.type==='image').length,1);
+});
+
+test('malformed snapshot never advances to a capture or reports an observation',async t=>{
+ const f=await fixture(t);
+ for(const value of [{},{app:'Notepad',pid:100,window:'Owned fixture'},
+  {app:'Other',pid:100,window:'Owned fixture',windowNumber:1,elements:[]},
+  {app:'Notepad',pid:100,window:'Owned fixture',windowNumber:0,elements:[]},
+  {app:'Notepad',pid:100,window:'Owned fixture',windowNumber:1,elements:[{}]},
+  {app:'Notepad',pid:100,window:'Owned fixture',windowNumber:1,elements:[],requestState:'failed'}]){
+  f.set('ui.snapshot',value);
+  const r=await f.call('remote.desktop.observe',{deviceId:win,path,expectedApp:'Notepad'});
+  assert.equal(r.wire.isError,true);assert.equal(r.value.error.code,'REMOTE_DESKTOP_SNAPSHOT_UNVERIFIED');
+ }
+ assert(f.calls.every(x=>x.tool==='ui.snapshot'));
+});
+
+test('malformed or contradictory capture never reports delivery or a digest-bound continuation',async t=>{
+ const f=await fixture(t);
+ for(const value of [{},
+  {path,sha256:pngSha,bytes:pngBytes.length,mimeType:'image/png',width:1,height:1},
+  {path,sha256:'a'.repeat(64),bytes:pngBytes.length,mimeType:'image/png',width:1,height:1,inlineAvailable:true,data:png},
+  {path:'C:\\wrong.png',sha256:pngSha,bytes:pngBytes.length,mimeType:'image/png',width:1,height:1,inlineAvailable:true,data:png},
+  {path,sha256:pngSha,bytes:pngBytes.length,mimeType:'image/png',width:1,height:1,inlineAvailable:true,data:png,requestId:randomUUID()},
+  {path,sha256:pngSha,bytes:pngBytes.length,mimeType:'image/png',width:1,height:1,inlineAvailable:false,continuation:{tool:'filesystem.read',args:{path,encoding:'base64',byteOffset:0,byteLength:pngBytes.length,expectedSha256:'b'.repeat(64)}}}]){
+  f.set('screen.capture',value);
+  const r=await f.call('remote.desktop.observe',{deviceId:win,path,requestId:randomUUID()});
+  assert.equal(r.wire.isError,true);assert.equal(r.value.error.code,'REMOTE_DESKTOP_CAPTURE_UNVERIFIED');
+  assert.equal(r.value.effectOutcome,'unknown');assert.equal(r.value.outcomeVerified,undefined);
+  assert.equal(r.wire.content.filter(x=>x.type==='image').length,0);
+ }
+});
+
+test('empty or contradictory native input ACK stays unknown and retains its receipt identity',async t=>{
+ const f=await fixture(t),requestId=randomUUID();
+ for(const value of [{},{sent:false},{sent:true,target:{app:'Other',pid:100,windowNumber:1}},
+  {sent:true,requestId:randomUUID()},{sent:true,requestState:'failed'}]){
+  f.set('ui.key',value);
+  const r=await f.call('remote.desktop.act',{deviceId:win,tool:'ui.key',args:{expectedApp:'Notepad',expectedPid:100,expectedWindowNumber:1,key:'Escape'},requestId});
+  assert.equal(r.wire.isError,true);assert.equal(r.value.error.code,'REMOTE_DESKTOP_ACTION_UNVERIFIED');
+  assert.equal(r.value.effectOutcome,'unknown');assert.equal(r.value.reconciliation.arguments.requestId,requestId);
+  assert.notEqual(r.value.verificationScope,'NATIVE_TOOL_RESULT_ONLY');
+ }
 });
 
 test('pending capture or input reports the existing receipt without blind retry',async t=>{
@@ -98,4 +157,8 @@ test('pending capture or input reports the existing receipt without blind retry'
  const acted=await f.call('remote.desktop.act',{deviceId:win,tool:'ui.key',args:{expectedApp:'Notepad',expectedPid:100,expectedWindowNumber:1,key:'Escape'},requestId});
  assert.equal(acted.value.effectOutcome,'unknown');assert.equal(acted.value.reconciliation.arguments.requestId,requestId);
  assert.equal(f.calls.length,3);
+ f.set('ui.key',{pending:true,requestId:randomUUID()});
+ const mismatched=await f.call('remote.desktop.act',{deviceId:win,tool:'ui.key',args:{expectedApp:'Notepad',expectedPid:100,expectedWindowNumber:1,key:'Escape'},requestId});
+ assert.equal(mismatched.wire.isError,true);assert.equal(mismatched.value.error.code,'REMOTE_DESKTOP_RECEIPT_UNVERIFIED');
+ assert.equal(mismatched.value.reconciliation.arguments.requestId,requestId);
 });
