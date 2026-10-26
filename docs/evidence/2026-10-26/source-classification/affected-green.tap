@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: data-reader patterns and source filenames are not live human-verification automation
+ok 1 - data-reader patterns and source filenames are not live human-verification automation
+  ---
+  duration_ms: 4.2419
+  type: 'test'
+  ...
+# Subtest: reader exceptions never classify code, reader helpers or compound scripts as data
+ok 2 - reader exceptions never classify code, reader helpers or compound scripts as data
+  ---
+  duration_ms: 0.4783
+  type: 'test'
+  ...
+# Subtest: actual Windows syntax analysis preserves data-reader and real-automation distinctions
+ok 3 - actual Windows syntax analysis preserves data-reader and real-automation distinctions
+  ---
+  duration_ms: 14206.2794
+  type: 'test'
+  ...
+# Subtest: Full shell readers do not clear a live browser verification hold or enable solving
+ok 4 - Full shell readers do not clear a live browser verification hold or enable solving
+  ---
+  duration_ms: 1083.3167
+  type: 'test'
+  ...
+# Subtest: a qualified reader returns actual owned source bytes without executing that source
+ok 5 - a qualified reader returns actual owned source bytes without executing that source
+  ---
+  duration_ms: 755.1884
+  type: 'test'
+  ...
+# Subtest: command classifier catches catastrophic, privileged, network and remote write patterns
+ok 6 - command classifier catches catastrophic, privileged, network and remote write patterns
+  ---
+  duration_ms: 2.7605
+  type: 'test'
+  ...
+# Subtest: developer mode denies raw host shell
+ok 7 - developer mode denies raw host shell
+  ---
+  duration_ms: 10.8585
+  type: 'test'
+  ...
+# Subtest: full shell still blocks network commands and catastrophic commands by default
+ok 8 - full shell still blocks network commands and catastrophic commands by default
+  ---
+  duration_ms: 1134.72
+  type: 'test'
+  ...
+# Subtest: developer UI requires expected app and rejects dangerous semantic labels
+ok 9 - developer UI requires expected app and rejects dangerous semantic labels
+  ---
+  duration_ms: 7.613
+  type: 'test'
+  ...
+# Subtest: kill switch blocks reads and writes except narrow health
+ok 10 - kill switch blocks reads and writes except narrow health
+  ---
+  duration_ms: 10.264
+  type: 'test'
+  ...
+# Subtest: Private Human blocks reads and writes until the marker is removed locally
+ok 11 - Private Human blocks reads and writes until the marker is removed locally
+  ---
+  duration_ms: 5.5946
+  type: 'test'
+  ...
+# Subtest: legacy reboot-pending false positive is reproduced before native syntax refinement
+ok 12 - legacy reboot-pending false positive is reproduced before native syntax refinement
+  ---
+  duration_ms: 5.9118
+  type: 'test'
+  ...
+# Subtest: data and comments do not become executable operations
+ok 13 - data and comments do not become executable operations
+  ---
+  duration_ms: 0.819
+  type: 'test'
+  ...
+# Subtest: literal invocation, module-qualified command and embedded executable paths remain classified
+ok 14 - literal invocation, module-qualified command and embedded executable paths remain classified
+  ---
+  duration_ms: 1.8689
+  type: 'test'
+  ...
+# Subtest: code-bearing arguments and dynamic evaluation keep conservative protection
+ok 15 - code-bearing arguments and dynamic evaluation keep conservative protection
+  ---
+  duration_ms: 1.1262
+  type: 'test'
+  ...
+# Subtest: mismatched, failed, missing or malformed parser facts cannot relax the legacy result
+ok 16 - mismatched, failed, missing or malformed parser facts cannot relax the legacy result
+  ---
+  duration_ms: 0.6572
+  type: 'test'
+  ...
+# Subtest: parser failure keeps the prior guard and never evaluates input
+ok 17 - parser failure keeps the prior guard and never evaluates input
+  ---
+  duration_ms: 0.6179
+  type: 'test'
+  ...
+# Subtest: human verification protection is not relaxed by a syntax receipt
+ok 18 - human verification protection is not relaxed by a syntax receipt
+  ---
+  duration_ms: 0.7469
+  type: 'test'
+  ...
+# Subtest: network and remote writes are classified as invocations rather than log text
+ok 19 - network and remote writes are classified as invocations rather than log text
+  ---
+  duration_ms: 0.491
+  type: 'test'
+  ...
+# Subtest: native PowerShell parser distinguishes data/comment positions and never executes submitted commands
+ok 20 - native PowerShell parser distinguishes data/comment positions and never executes submitted commands
+  ---
+  duration_ms: 3572.3964
+  type: 'test'
+  ...
+# Subtest: native PowerShell parser retains actual operations in nested expressions and quoted invocations
+ok 21 - native PowerShell parser retains actual operations in nested expressions and quoted invocations
+  ---
+  duration_ms: 3490.5824
+  type: 'test'
+  ...
+# Subtest: native policy allows the diagnostic text while retaining the ordinary catastrophic restriction
+ok 22 - native policy allows the diagnostic text while retaining the ordinary catastrophic restriction
+  ---
+  duration_ms: 999.0497
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16202.477

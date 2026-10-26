@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: data-reader patterns and source filenames are not live human-verification automation
+not ok 1 - data-reader patterns and source filenames are not live human-verification automation
+  ---
+  duration_ms: 2.3272
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-source-classification\\agent\\tests\\code-inspection-classification.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    rg -n captcha playwright.config.ts
+    + actual - expected
+    
+    + 'human_verification'
+    - 'normal'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'normal'
+  actual: 'human_verification'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-source-classification/agent/tests/code-inspection-classification.test.mjs:40:38)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+    Test.start (node:internal/test_runner/test:1096:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+  ...
+# Subtest: reader exceptions never classify code, reader helpers or compound scripts as data
+not ok 2 - reader exceptions never classify code, reader helpers or compound scripts as data
+  ---
+  duration_ms: 0.5377
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-source-classification\\agent\\tests\\code-inspection-classification.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'human_verification'
+    - 'catastrophic'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'catastrophic'
+  actual: 'human_verification'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-source-classification/agent/tests/code-inspection-classification.test.mjs:46:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+    Test.postRun (node:internal/test_runner/test:1330:19)
+    Test.run (node:internal/test_runner/test:1258:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: actual Windows syntax analysis preserves data-reader and real-automation distinctions
+not ok 3 - actual Windows syntax analysis preserves data-reader and real-automation distinctions
+  ---
+  duration_ms: 495.8576
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-source-classification\\agent\\tests\\code-inspection-classification.test.mjs:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    rg -n captcha playwright.config.ts
+    + actual - expected
+    
+    + 'human_verification'
+    - 'normal'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'normal'
+  actual: 'human_verification'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-source-classification/agent/tests/code-inspection-classification.test.mjs:50:57)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: Full shell readers do not clear a live browser verification hold or enable solving
+not ok 4 - Full shell readers do not clear a live browser verification hold or enable solving
+  ---
+  duration_ms: 454.4956
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-source-classification\\agent\\tests\\code-inspection-classification.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted rejection.
+    Actual message: "Blocked: human-verification automation is not permitted."
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'Blocked: human-verification automation is not permitted.'
+  stack: |-
+    authorize (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-source-classification/agent/src/policy.mjs:185:62)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async waitForActual (node:assert:646:5)
+    async strict.doesNotReject (node:assert:789:33)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-source-classification/agent/tests/code-inspection-classification.test.mjs:56:2)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  operator: 'doesNotReject'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-source-classification/agent/tests/code-inspection-classification.test.mjs:56:2)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1085.6507

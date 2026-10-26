@@ -6020,5 +6020,15 @@
     "installedVerified": true,
     "installedSourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
     "installedEvidence": "docs/evidence/2026-10-26/authorized-local-control/installed-reconnect.json"
+  },
+  "sourceInspectionClassification20261026": {
+    "scopeId": "SCOPE-054",
+    "status": "SOURCE_FIXED_WINDOWS_FOCUSED_VERIFIED_MAC_AND_INSTALLED_PENDING",
+    "report": "docs/SOURCE-INSPECTION-CLASSIFICATION-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/source-classification/acceptance.json",
+    "narrowStaticReadersOnly": true,
+    "testRunnersNotExempt": true,
+    "existingLiveChallengeAndOtherRiskPolicyPreserved": true,
+    "installedVerified": false
   }
 }

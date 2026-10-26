@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "scopeId": "SCOPE-054",
+  "baseSource": "19204ba",
+  "sourceFiles": [
+    {
+      "path": "agent/src/policy.mjs",
+      "sha256": "73ed3ee9cba4bfe63028af82daf7b32c69d43cc01c5d5000b58ca61dc8832b35",
+      "bytes": 21630,
+      "canonicalLfSha256": "73ed3ee9cba4bfe63028af82daf7b32c69d43cc01c5d5000b58ca61dc8832b35"
+    },
+    {
+      "path": "agent/src/authorization/data-inspection-command.mjs",
+      "sha256": "6707d02b3697f5deeb2570aaadcdc6cbcc2ac51325cfcb54632b78103fe0a0b0",
+      "bytes": 4020,
+      "canonicalLfSha256": "6707d02b3697f5deeb2570aaadcdc6cbcc2ac51325cfcb54632b78103fe0a0b0"
+    },
+    {
+      "path": "agent/tests/code-inspection-classification.test.mjs",
+      "sha256": "2c07d7cce139c1ecd03c84312cbfce5255e4ac6cb12e4aa25041a04b007f217a",
+      "bytes": 5023,
+      "canonicalLfSha256": "2c07d7cce139c1ecd03c84312cbfce5255e4ac6cb12e4aa25041a04b007f217a"
+    }
+  ],
+  "original": {
+    "tests": 4,
+    "passed": 0,
+    "failed": 4,
+    "log": "original-red.tap"
+  },
+  "firstFixed": {
+    "tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "log": "fixed-green.tap"
+  },
+  "affected": {
+    "tests": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "log": "affected-green.tap"
+  },
+  "designReview": {
+    "reviewer": "native_control_fix",
+    "outcome": "GIT_HELPER_DISABLING_AND_TEST_RUNNER_EXCLUSION_REQUIRED"
+  },
+  "serialPostImplementationReview": {
+    "reviewer": "control_instruction_cleanup",
+    "blockingFindings": 0,
+    "limits": [
+      "Lexical classification, not containment",
+      "Environment aliases/functions and external reader configuration remain trusted-host concerns"
+    ]
+  },
+  "finalFocusedPending": false,
+  "macHostPending": true,
+  "installedVerified": false,
+  "securitySettingsChanged": false,
+  "protectedMaintenanceTouched": false,
+  "finalFocused": {
+    "tests": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "log": "final-focused-green.tap",
+    "actualWindowsAst": true,
+    "actualOwnedSourceRead": true
+  },
+  "additionalQuoteFixtureFailure": {
+    "passed": 20,
+    "failed": 2,
+    "log": "quote-fixture-red.tap",
+    "cause": "Test assumed the existing raw keyword detector recognized a word split by quotes; corrected the fixture to retain the literal keyword while testing unsupported concatenation. No policy detection expansion was attempted."
+  }
+}

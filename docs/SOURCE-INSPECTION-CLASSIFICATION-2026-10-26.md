@@ -1,0 +1,23 @@
+# Source inspection classification — October 26, 2026
+
+SCOPE-054 fixes a reproduced command-classification defect. `rg -n captcha playwright.config.ts` and `Get-Content .\docs\playwright-captcha-investigation.md` were refused as live human-verification automation. The classifier matched words in patterns and source filenames rather than an executable browser interaction. Original Mac-style classification, actual Windows syntax-wrapper classification and Full shell authorization regressions all fail on the original source; retained [red evidence](evidence/2026-10-26/source-classification/original-red.tap) records four failing tests.
+
+The correction recognizes a bounded, static, single data-inspection command before applying the human-verification text rule. Supported command forms are `rg`, `cat`, `head`, `tail`, `Get-Content`, `Select-String` and `git diff`. Only the declared reader options qualify. Git diff additionally requires `--no-ext-diff --no-textconv`; configured external diff/textconv helpers must not earn an exception. Pipelines, chaining, substitutions, scriptblocks, redirection, ambiguous quoting, unquoted glob expansion and unknown options retain the existing classification. Explicit preprocessing/helper options do not qualify.
+
+This is an impact-classification correction, not a shell parser or containment boundary. Environment configuration, executable aliases/functions and external reader configuration remain part of the existing trusted-host model. It does not certify that arbitrary code in a repository is safe. In particular, `npm test -- --test-name-pattern=playwright-captcha` is deliberately not exempted: a test selector alone cannot establish that the selected code will not automate a real challenge. Live browser challenge detection/holds, actual solving commands, capability/Full controls, Stop/privacy and other host risk classifications remain unchanged.
+
+The separately observed complex-script false positive involving the word `shutdown` in receipt prose is outside this correction. An opaque script can execute dynamic code, so its conservative catastrophic fallback has not been relaxed. This source change is not a claim of universal command classification or commercial/full-stack acceptance.
+
+## Research and adversarial review
+
+- [Git diff documentation](https://git-scm.com/docs/git-diff) documents external diff and textconv controls; the exception requires both explicit disabling flags.
+- [Ripgrep flag definitions](https://github.com/BurntSushi/ripgrep/blob/master/crates/core/flags/defs.rs) include preprocessing/helper options; unknown options and code-bearing helpers stay outside the reader exception.
+- [PowerShell Get-Content](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-content?view=powershell-5.1) documents data-path and read options, which are recognized with literal arguments rather than executed to classify them.
+
+Serial design review required explicit Git helper disabling and rejected broad test-runner exemptions. Independent post-implementation review found no blocking parser escape within the stated lexical scope; it required retaining the environment/alias/configuration limitation above. Positive and negative tests cover quoted patterns, filename data, method-level shell authorization, malformed syntax, helper options, compound/dynamic code and unchanged live-browser holds. A real owned source file is read through Windows PowerShell (or `/bin/sh` with `cat` on Mac), its returned bytes are checked and its original contents/inventory remain unchanged.
+
+## Verification and delivery
+
+Windows focused checks passed 22/22 across reader classification, existing policy and native Windows command classification, including actual PowerShell syntax analysis and a real disposable reader. [Affected selection](evidence/2026-10-26/source-classification/affected-green.tap). The initial fixed four-test run is separately retained. Final quote-fixture qualification also passed 22/22 in `final-focused-green.tap`. A supplemental quote test initially expected detection of a raw keyword split by quotes, which the original text rule never recognized; its 20-pass/two-failure result is retained in `quote-fixture-red.tap`, and the fixture was corrected without broadening the policy. Source hashes and review outcomes are recorded in [acceptance](evidence/2026-10-26/source-classification/acceptance.json).
+
+Actual Mac-host verification, combined-source full suites, installation, plugin publication and GitHub merge are pending parent integration. No live computer release, security preference, maintenance executor, credentials or browser session was changed by this worktree.
