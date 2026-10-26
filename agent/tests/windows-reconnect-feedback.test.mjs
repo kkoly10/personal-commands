@@ -13,7 +13,7 @@ async function owned(t){const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-rec
 
 test('native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields',{skip:!win},async t=>{
  const dir=await owned(t),file=path.join(dir,'startup-error.json');
- const read=()=>{const r=spawnSync(ps,['-NoProfile','-NonInteractive','-Command',`. ${quote(path.join(root,'native/windows/device-lifecycle.ps1'))};$v=Get-PcStartupFailure ${quote(dir)};ConvertTo-Json -InputObject $v -Compress`],{encoding:'utf8',timeout:10000,windowsHide:true});assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);};
+ const read=()=>{const r=spawnSync(ps,['-NoProfile','-NonInteractive','-Command',`. ${quote(path.join(root,'native/windows/device-lifecycle.ps1'))};$v=Get-PcStartupFailure ${quote(dir)};if($null -eq $v){'null'}else{ConvertTo-Json -InputObject $v -Compress}`],{encoding:'utf8',timeout:10000,windowsHide:true});assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);};
  for(const code of ['SELF_SIGNED_CERT_IN_CHAIN','WINDOWS_HELPER_FAILED','ERR_MODULE_NOT_FOUND']){
   await fs.writeFile(file,JSON.stringify({at:new Date().toISOString(),phase:'startup_or_worker',processId:123,code,message:'PRIVATE_STDERR',token:'PRIVATE_CREDENTIAL'}));
   const value=read();assert.equal(value.code,code);assert.equal(value.processId,123);assert(!JSON.stringify(value).includes('PRIVATE'));
