@@ -1,0 +1,24 @@
+TAP version 13
+# {"ownedBrowserWorkflowAcceptance":{"browserName":"Google Chrome","workflowVerified":true,"originalSelectionErrors":[],"recoveries":[],"switchVerified":true,"verificationScope":"EXACT_OWNED_DOCUMENT_WORKFLOW","effects":{"requests":{"one":1,"two":1,"slow":1},"mutations":["Target.createTarget","Page.navigate","Target.activateTarget","Target.createTarget","Page.navigate","Target.activateTarget","Target.activateTarget","Page.navigate","Target.closeTarget"]}}}
+# Subtest: Windows Google Chrome: native tab navigation, stable targets and recovery
+ok 1 - Windows Google Chrome: native tab navigation, stable targets and recovery
+  ---
+  duration_ms: 14501.7613
+  type: 'test'
+  ...
+# {"ownedBrowserWorkflowAcceptance":{"browserName":"Microsoft Edge","workflowVerified":true,"originalSelectionErrors":[],"recoveries":[],"switchVerified":true,"verificationScope":"EXACT_OWNED_DOCUMENT_WORKFLOW","effects":{"requests":{"one":1,"two":1,"slow":1},"mutations":["Target.createTarget","Page.navigate","Target.activateTarget","Target.createTarget","Page.navigate","Target.activateTarget","Target.activateTarget","Page.navigate","Target.closeTarget"]}}}
+# Subtest: Windows Microsoft Edge: native tab navigation, stable targets and recovery
+ok 2 - Windows Microsoft Edge: native tab navigation, stable targets and recovery
+  ---
+  duration_ms: 14425.5059
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29116.0421
