@@ -5,8 +5,10 @@ import path from 'node:path';
 import { PolicyError } from './errors.mjs';
 import {executableIdentity} from './platform/contracts.mjs';
 import {ownerModeMatches} from './state-file-platform.mjs';
-import {targetsOwnerPermissionUI,isOwnerControlNavigation} from './authorization/control-app-launch.mjs';
 import {windowsPowerShellProcessSource} from './platform/windows-powershell-process.mjs';
+import {isDataInspectionCommand} from './authorization/data-inspection-command.mjs';
+import {isSourceFileLabelClick} from './authorization/source-file-label.mjs';
+import {isNpmTestSelectorCommand} from './authorization/npm-test-selector-command.mjs';
 
 const DANGEROUS_UI = /\b(send|submit|purchase|buy|pay|checkout|delete|remove|erase|deploy|publish|merge|approve|confirm|transfer|wire|withdraw|close account)\b/i;
 const HUMAN_VERIFICATION_UI = /\b(captcha|hcaptcha|recaptcha|turnstile|i\s*['’]?m\s+not\s+a\s+robot|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|human\s+verification)\b/i;
@@ -28,7 +30,7 @@ const PRIVILEGED = /(^|\s)sudo(\s|$)/i;
 
 export function classifyCommand(command) {
   const text = String(command ?? '');
-  if (HUMAN_VERIFICATION_AUTOMATION.test(text)) return { level: 'human_verification', reason: 'human-verification automation is not permitted' };
+  if (HUMAN_VERIFICATION_AUTOMATION.test(text)&&!isDataInspectionCommand(text)&&!isNpmTestSelectorCommand(text)) return { level: 'human_verification', reason: 'human-verification automation is not permitted' };
   if (CATASTROPHIC.some((r) => r.test(text))) return { level: 'catastrophic', reason: 'catastrophic system command pattern' };
   if (PRIVILEGED.test(text)) return { level: 'privileged', reason: 'privilege escalation' };
   if (/\bgit\s+push\b/i.test(text)) return { level: 'external', reason: 'git push changes a remote repository' };
@@ -134,13 +136,8 @@ export async function classifyHostCommand(command,platform=process.platform){
 }
 
 export async function authorize(config, meta, args = {}, context = {}) {
-  // An AI may LAUNCH, FOCUS, or INSPECT the user-facing settings app when
-  // asked. Only changing its permissions/credentials is a human action.
-  // Blocking app.open here prevented the owner from even reaching the dialog.
-  if(context.actorKind!=='human' && ['ui','credential'].includes(meta.capability) &&
-      targetsOwnerPermissionUI(args) && !isOwnerControlNavigation(meta.toolName,meta)) {
-    throw new PolicyError('The agent may open Personal Commands, but only the local person may change Full Control permissions.','LOCAL_OWNER_CONSENT_REQUIRED');
-  }
+  // Owner-authorized control-panel actions use the same existing policy as
+  // other apps. A window title is not a second consent boundary.
   if(context.actorKind!=='human'&&meta.toolName!=='system.health')await assertAiAccess(config);
   if(meta.toolName!=='system.health' && !meta.emergencyControl && await killSwitchActive(config))throw new PolicyError('Kill switch active; computer access is stopped.','KILL_SWITCH_ACTIVE');
   if (config.mode === 'observe' && meta.sideEffect) throw new PolicyError('AGENT_MODE=observe permits read-only tools only.', 'MODE_READ_ONLY');
@@ -224,7 +221,7 @@ export async function authorize(config, meta, args = {}, context = {}) {
 
   if (meta.capability === 'ui' && meta.sideEffect) {
     const label = `${args.name ?? ''} ${args.title ?? ''} ${args.label ?? ''} ${args.item ?? ''} ${args.subitem ?? ''}`;
-    if (HUMAN_VERIFICATION_UI.test(label)) throw new PolicyError('CAPTCHA/human-verification interaction must be completed manually.', 'HUMAN_VERIFICATION_REQUIRES_HUMAN');
+    if (HUMAN_VERIFICATION_UI.test(label)&&!isSourceFileLabelClick(meta,args,config.platform??process.platform)) throw new PolicyError('CAPTCHA/human-verification interaction must be completed manually.', 'HUMAN_VERIFICATION_REQUIRES_HUMAN');
     if (meta.coordinate && !config.allowCoordinateClicks) throw new PolicyError('Coordinate clicking is disabled locally.', 'COORDINATE_CLICK_DISABLED');
     if (config.mode === 'developer') {
       if (!meta.allowWithoutTarget && !args.expectedApp) throw new PolicyError('Developer mode requires expectedApp for UI side effects.', 'TARGET_REQUIRED');

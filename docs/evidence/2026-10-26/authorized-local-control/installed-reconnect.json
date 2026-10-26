@@ -1,0 +1,96 @@
+{
+  "installedSource": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+  "installedTreeDigest": "92473429a9a78ec2e613a6121756a3640190a69a697c561c6cabed7359d427a1",
+  "basePreserved": "df6fc7630cb7878acc7ee91dde120a46ec36b2e2",
+  "installStatus": {
+    "sourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+    "protectedMaintenanceTouched": false,
+    "previousSource": "df6fc7630cb7878acc7ee91dde120a46ec36b2e2",
+    "reason": "",
+    "at": "2026-10-26T14:06:42.9276474Z",
+    "phase": "verified",
+    "computer": "DESKTOP-MROET3A",
+    "taskName": "PersonalCommands.AuthorizedControlResume.1c4e7cebdd3a"
+  },
+  "activation": {
+    "independentFirstPartyAcceptancePending": true,
+    "remainingConcurrencyLimit": "Metadata and two idle process observations cannot lock out a new remote request arriving immediately before worker retirement.",
+    "controlsUnchanged": true,
+    "previousSource": "df6fc7630cb7878acc7ee91dde120a46ec36b2e2",
+    "at": "2026-10-26T14:06:42.9120263Z",
+    "sourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+    "task": {
+      "workerPath": "C:\\Users\\Komlan\\PersonalCommands\\releases\\1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4\\agent\\scripts\\start-device.mjs",
+      "definitionHash": "49f896e7d4977b39cf99d91e769d39c29381fb5d6bd99a0a97856d892c31b814"
+    },
+    "worker": {
+      "processId": 14444,
+      "createdTicks": 639286203979995900,
+      "control": {
+        "configuredMode": "full",
+        "effectiveMode": "full",
+        "selectionReason": "LOCAL_USER_FULL_CONTROL",
+        "sourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4"
+      }
+    },
+    "protectedMaintenanceTouched": false
+  },
+  "reconnect": {
+    "requestId": "4f6f0855-74c0-41fe-ae69-187f6537b387",
+    "operationId": "authorized-installed-control-reconnect-once-20261026",
+    "attempts": 1,
+    "tool": "ui.click_element",
+    "target": {
+      "app": "powershell.exe",
+      "pid": 2884,
+      "hwnd": 525462,
+      "elementId": "42.1311316",
+      "name": "Reconnect"
+    },
+    "beforeWorkerPid": 14444,
+    "afterWorkerPid": 9048,
+    "transportReceipt": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"state\":\"unknown\",\"result\":{\"error\":{\"code\":\"DEVICE_RECONNECTED\",\"outcome\":\"unknown\"}},\"deadline\":1793023804124,\"requestId\":\"4f6f0855-74c0-41fe-ae69-187f6537b387\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "health": {
+      "ok": true,
+      "mode": "full",
+      "source": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+      "status": {
+        "state": "connected",
+        "failures": 0,
+        "processId": 9048,
+        "telemetry": {
+          "failedWrites": 0
+        },
+        "updatedAt": "2026-10-26T14:08:38.016Z",
+        "ageSeconds": 0,
+        "activeCommands": 0,
+        "matchesCurrentProcess": true
+      }
+    },
+    "observedEffect": "Fresh supervisor/worker start and connected same device/release; actual Control panel independently reads connected/Full. Native action reply interrupted by expected worker retirement; never replayed."
+  },
+  "runtimeProvenance": {
+    "state": "unrecorded",
+    "nativeVerified": false,
+    "sourceVerified": false,
+    "immutableRelease": false,
+    "publisherAuthenticated": false
+  },
+  "installedManifestRead": {
+    "code": "PATH_PROTECTED",
+    "fallbackAttempted": false,
+    "alternativeEvidence": "Firstparty package/source inventory and native preflight verify delivered binary; immutable release/tree selected by live health. No direct installed-native introspection claimed."
+  },
+  "globalSecurityChanged": false,
+  "protectedMaintenanceTouched": false,
+  "hostedCiUsed": false
+}

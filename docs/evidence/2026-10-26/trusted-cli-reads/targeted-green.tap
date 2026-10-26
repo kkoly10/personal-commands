@@ -1,0 +1,214 @@
+TAP version 13
+# Subtest: normal personal full-stack development is allowed without repeated prompts
+ok 1 - normal personal full-stack development is allowed without repeated prompts
+  ---
+  duration_ms: 4.5818
+  type: 'test'
+  ...
+# Subtest: owner profile alone cannot self-authorize Full access
+ok 2 - owner profile alone cannot self-authorize Full access
+  ---
+  duration_ms: 0.5894
+  type: 'test'
+  ...
+# Subtest: developer mode still restricts ordinary raw shell and external operations
+ok 3 - developer mode still restricts ordinary raw shell and external operations
+  ---
+  duration_ms: 0.3432
+  type: 'test'
+  ...
+# Subtest: dev-only verified cloud resource changes are allowed for Trusted Owner
+ok 4 - dev-only verified cloud resource changes are allowed for Trusted Owner
+  ---
+  duration_ms: 0.2419
+  type: 'test'
+  ...
+# Subtest: unknown cloud targets never gain permissions from model-supplied labels
+ok 5 - unknown cloud targets never gain permissions from model-supplied labels
+  ---
+  duration_ms: 0.3141
+  type: 'test'
+  ...
+# Subtest: production external effects and protected deletion demand approval
+ok 6 - production external effects and protected deletion demand approval
+  ---
+  duration_ms: 0.4509
+  type: 'test'
+  ...
+# Subtest: ordinary remote Git pushes may be allowed but protected/force pushes escalate
+ok 7 - ordinary remote Git pushes may be allowed but protected/force pushes escalate
+  ---
+  duration_ms: 0.3003
+  type: 'test'
+  ...
+# Subtest: untrusted external content cannot authorize new outbound actions
+ok 8 - untrusted external content cannot authorize new outbound actions
+  ---
+  duration_ms: 0.431
+  type: 'test'
+  ...
+# Subtest: large outbound messages prompt even for Trusted Owner
+ok 9 - large outbound messages prompt even for Trusted Owner
+  ---
+  duration_ms: 0.5432
+  type: 'test'
+  ...
+# Subtest: Private Human and kill switch win over Full, including file reads
+ok 10 - Private Human and kill switch win over Full, including file reads
+  ---
+  duration_ms: 0.6766
+  type: 'test'
+  ...
+# Subtest: CAPTCHA/passkeys are human handoffs and credential disclosure is blocked
+ok 11 - CAPTCHA/passkeys are human handoffs and credential disclosure is blocked
+  ---
+  duration_ms: 0.4902
+  type: 'test'
+  ...
+# Subtest: organization hard deny wins over Trusted Owner and standing allow
+ok 12 - organization hard deny wins over Trusted Owner and standing allow
+  ---
+  duration_ms: 0.3248
+  type: 'test'
+  ...
+# Subtest: commercial guarded mode cannot use unsandboxed terminal just because approval was granted
+ok 13 - commercial guarded mode cannot use unsandboxed terminal just because approval was granted
+  ---
+  duration_ms: 0.3286
+  type: 'test'
+  ...
+# Subtest: manifests do not copy secrets, recipient addresses, email bodies or shell text
+ok 14 - manifests do not copy secrets, recipient addresses, email bodies or shell text
+  ---
+  duration_ms: 0.6573
+  type: 'test'
+  ...
+# Subtest: changing a claimed browser origin does not create a verified origin
+ok 15 - changing a claimed browser origin does not create a verified origin
+  ---
+  duration_ms: 1.3129
+  type: 'test'
+  ...
+# Subtest: unknown profiles and corrupt manifests fail closed
+ok 16 - unknown profiles and corrupt manifests fail closed
+  ---
+  duration_ms: 0.2748
+  type: 'test'
+  ...
+# Subtest: Vercel linked disposable Development env change is allowed without prompting
+ok 17 - Vercel linked disposable Development env change is allowed without prompting
+  ---
+  duration_ms: 25.2972
+  type: 'test'
+  ...
+# Subtest: Vercel Production changes ask, even when linked to the correct project
+ok 18 - Vercel Production changes ask, even when linked to the correct project
+  ---
+  duration_ms: 9.5231
+  type: 'test'
+  ...
+# Subtest: wrong Vercel project link refuses claimed development target
+ok 19 - wrong Vercel project link refuses claimed development target
+  ---
+  duration_ms: 11.5922
+  type: 'test'
+  ...
+# Subtest: ambiguous or unspecified Vercel env scopes do not silently become development
+ok 20 - ambiguous or unspecified Vercel env scopes do not silently become development
+  ---
+  duration_ms: 8.7846
+  type: 'test'
+  ...
+# Subtest: Supabase project-ref binding distinguishes safe dev from production
+ok 21 - Supabase project-ref binding distinguishes safe dev from production
+  ---
+  duration_ms: 7.8249
+  type: 'test'
+  ...
+# Subtest: unknown Supabase project cannot inherit credentials of a registered project
+ok 22 - unknown Supabase project cannot inherit credentials of a registered project
+  ---
+  duration_ms: 5.9237
+  type: 'test'
+  ...
+# Subtest: GitHub known repository may accept normal PR workflow but unknown targets ask
+ok 23 - GitHub known repository may accept normal PR workflow but unknown targets ask
+  ---
+  duration_ms: 7.6634
+  type: 'test'
+  ...
+# Subtest: read-only CLI identity and listing work without a registered project
+ok 24 - read-only CLI identity and listing work without a registered project
+  ---
+  duration_ms: 8.1899
+  type: 'test'
+  ...
+# Subtest: lookalike workspace path does not match trusted target
+ok 25 - lookalike workspace path does not match trusted target
+  ---
+  duration_ms: 5.7579
+  type: 'test'
+  ...
+# Subtest: Vercel project deletion cannot be hidden behind a read-only projects prefix
+ok 26 - Vercel project deletion cannot be hidden behind a read-only projects prefix
+  ---
+  duration_ms: 7.0978
+  type: 'test'
+  ...
+# Subtest: Supabase project deletion is always an exceptional action, including dev
+ok 27 - Supabase project deletion is always an exceptional action, including dev
+  ---
+  duration_ms: 5.1691
+  type: 'test'
+  ...
+# Subtest: GitHub repo deletion is never auto-approved merely because repo is known
+ok 28 - GitHub repo deletion is never auto-approved merely because repo is known
+  ---
+  duration_ms: 5.0911
+  type: 'test'
+  ...
+# Subtest: mutating commands are not treated as read-only by a list-like prefix
+ok 29 - mutating commands are not treated as read-only by a list-like prefix
+  ---
+  duration_ms: 7.1156
+  type: 'test'
+  ...
+# Subtest: the Supabase CLI must match a linked project when a workspace binding exists
+ok 30 - the Supabase CLI must match a linked project when a workspace binding exists
+  ---
+  duration_ms: 7.168
+  type: 'test'
+  ...
+# Subtest: verified Full allows canonical CLI reads without inventing a cloud write target
+ok 31 - verified Full allows canonical CLI reads without inventing a cloud write target
+  ---
+  duration_ms: 38.9944
+  type: 'test'
+  ...
+# Subtest: API method, payload, GraphQL, override headers and ambiguous syntax remain non-read operations
+ok 32 - API method, payload, GraphQL, override headers and ambiguous syntax remain non-read operations
+  ---
+  duration_ms: 26.8256
+  type: 'test'
+  ...
+# Subtest: mutation lookalikes, unknown options, command words inside values and scope changes do not earn read classification
+ok 33 - mutation lookalikes, unknown options, command words inside values and scope changes do not earn read classification
+  ---
+  duration_ms: 9.5805
+  type: 'test'
+  ...
+# Subtest: new read classification retains Stop, Private Human and standing policy controls
+ok 34 - new read classification retains Stop, Private Human and standing policy controls
+  ---
+  duration_ms: 19.0964
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 291.1928

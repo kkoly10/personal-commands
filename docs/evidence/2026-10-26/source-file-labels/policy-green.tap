@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: known role-bound source file data items are not live human-verification buttons
+ok 1 - known role-bound source file data items are not live human-verification buttons
+  ---
+  duration_ms: 44.6829
+  type: 'test'
+  ...
+# Subtest: file label exception is unavailable to buttons, unknown targets, code or mixed labels and unused role paths
+ok 2 - file label exception is unavailable to buttons, unknown targets, code or mixed labels and unused role paths
+  ---
+  duration_ms: 19.3757
+  type: 'test'
+  ...
+# Subtest: file labels do not weaken ordinary mode, capability, Stop, privacy or live browser challenge rules
+ok 3 - file labels do not weaken ordinary mode, capability, Stop, privacy or live browser challenge rules
+  ---
+  duration_ms: 20.4677
+  type: 'test'
+  ...
+# Subtest: runtime only exposes role-bound data selection on its semantic click schema
+ok 4 - runtime only exposes role-bound data selection on its semantic click schema
+  ---
+  duration_ms: 141.9073
+  type: 'test'
+  ...
+# Subtest: shipped Mac and Windows semantic providers bind the actual role before acting
+ok 5 - shipped Mac and Windows semantic providers bind the actual role before acting
+  ---
+  duration_ms: 3.124
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 675.3362

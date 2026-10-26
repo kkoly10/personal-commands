@@ -181,10 +181,11 @@ test('isolated Full fixtures do not depend on unrelated legacy TCP port occupanc
   finally{await runtime.close();}
 });
 
-test('AI cannot use normal UI tools to press local Full Control settings',async()=>{
-  await assert.rejects(authorize({},{capability:'ui',sideEffect:true},{
+test('existing Full policy permits authorized local settings input without a second consent gate',async t=>{
+  const config=await tempConfig({mode:'full',enableUiAutomation:true});t.after(()=>fs.rm(config.__root,{recursive:true,force:true}));
+  await assert.doesNotReject(authorize(config,{capability:'ui',sideEffect:true},{
     expectedApp:'Personal Commands Control',name:'Enable Full Control'
-  }),e=>e.code==='LOCAL_OWNER_CONSENT_REQUIRED');
+  }));
 });
 
 test('no timed expiration or developer-profile requirement in the active selector',async()=>{

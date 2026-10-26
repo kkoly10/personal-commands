@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: canonical npm test selectors and test filenames are data for ordinary side-effecting test execution
+ok 1 - canonical npm test selectors and test filenames are data for ordinary side-effecting test execution
+  ---
+  duration_ms: 11.3551
+  type: 'test'
+  ...
+# Subtest: npm selector exception excludes custom code, shell/config options, ambiguous syntax and direct challenge automation
+ok 2 - npm selector exception excludes custom code, shell/config options, ambiguous syntax and direct challenge automation
+  ---
+  duration_ms: 0.87
+  type: 'test'
+  ...
+# Subtest: actual Windows command analysis accepts canonical selector data while preserving unsupported automation
+ok 3 - actual Windows command analysis accepts canonical selector data while preserving unsupported automation
+  ---
+  duration_ms: 6622.2745
+  type: 'test'
+  ...
+# Subtest: test execution preserves Full/capability/Stop/privacy checks and an existing live-browser hold
+ok 4 - test execution preserves Full/capability/Stop/privacy checks and an existing live-browser hold
+  ---
+  duration_ms: 957.7262
+  type: 'test'
+  ...
+# Subtest: authorized real npm test selects one harmless fixture and preserves package/test source bytes
+ok 5 - authorized real npm test selects one harmless fixture and preserves package/test source bytes
+  ---
+  duration_ms: 1983.6812
+  type: 'test'
+  ...
+# {"packageSha256":"afbdfa341178e339e6e0cbec9af5762d432c80af6ebe8b81945267f570234bff","testSourceSha256":"3ecb5a482a78ed51453e04bb13dd4973648f7d7924a2c61db73f2208b17e0a8e","independentEffects":{"selected":1,"other":0}}
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10024.9404

@@ -1,4 +1,5 @@
 import {executableIdentity} from '../platform/contracts.mjs';
+import {isCanonicalCliRead} from './cli-read-classification.mjs';
 import { createHash } from 'node:crypto';
 
 // A stable, secret-free policy input. Tool arguments remain with the executor;
@@ -52,6 +53,7 @@ function actionImpact(tool, meta, args, context) {
       ['delete','destroy','remove','rm'].includes(two));
     const resetDatabase=(one==='db' && ['reset','drop'].includes(two));
     if(deleteProject||resetDatabase)return 'destructive';
+    if(isCanonicalCliRead(exe,argv))return 'read';
     const mutations=['--delete','--force','--prod','--production','--yes'];
     const noMutationFlags=!argv.some(x=>mutations.includes(x));
     const readOnly=exe==='vercel' ? (

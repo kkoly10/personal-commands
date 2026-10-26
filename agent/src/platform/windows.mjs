@@ -8,13 +8,14 @@ import {windowsBrowserProviders} from './windows-browser.mjs';
 import {windowsExtendedProviders} from './windows-extended.mjs';
 import {nativeBundleMetadata} from './windows-native-bundle.mjs';
 import {savedCaptureResult} from '../tools/saved-capture-result.mjs';
+import {windowsPowerShellChildEnv} from './windows-powershell-environment.mjs';
 
 export async function windowsHelper(name,input,args=[]){
   if(process.platform!=='win32')throw new AgentError('Windows required.','WINDOWS_REQUIRED');
   const script=fileURLToPath(new URL(`../../native/windows/${name}.ps1`,import.meta.url));
   const exe=path.join(process.env.SystemRoot,'System32','WindowsPowerShell','v1.0','powershell.exe');
   return new Promise((resolve,reject)=>{
-    const child=spawn(exe,['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',script,...args],{windowsHide:true,stdio:['pipe','pipe','pipe']});
+    const child=spawn(exe,['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',script,...args],{windowsHide:true,stdio:['pipe','pipe','pipe'],env:windowsPowerShellChildEnv(exe)});
     let out='',err='';const timer=setTimeout(()=>{child.kill();reject(new AgentError('Windows helper timed out.','WINDOWS_HELPER_TIMEOUT'));},30000);
     child.stdout.on('data',d=>{out+=d;if(out.length>12*1024*1024)child.kill();});child.stderr.on('data',d=>{if(err.length<4096)err+=d;});
     child.on('error',e=>{clearTimeout(timer);reject(e);});child.on('close',code=>{clearTimeout(timer);if(code===0)resolve(out.trim());else reject(new AgentError('Windows helper failed.',err.includes('DESKTOP')?'WINDOWS_DESKTOP_UNAVAILABLE':'WINDOWS_HELPER_FAILED'));});

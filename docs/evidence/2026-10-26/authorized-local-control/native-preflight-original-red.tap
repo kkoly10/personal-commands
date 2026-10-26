@@ -1,0 +1,63 @@
+TAP version 13
+# Subtest: native release preflight requires both component contracts and an owned process launch
+ok 1 - native release preflight requires both component contracts and an owned process launch
+  ---
+  duration_ms: 12.7833
+  type: 'test'
+  ...
+# Subtest: a blocked native component stops qualification before process activation
+ok 2 - a blocked native component stops qualification before process activation
+  ---
+  duration_ms: 0.7949
+  type: 'test'
+  ...
+# Subtest: runtime-only preflight never attempts to execute an unqualified extended native component
+ok 3 - runtime-only preflight never attempts to execute an unqualified extended native component
+  ---
+  duration_ms: 5.1758
+  type: 'test'
+  ...
+# Subtest: extended preflight rejects the earlier owner-control input guard before launching a process
+not ok 4 - extended preflight rejects the earlier owner-control input guard before launching a process
+  ---
+  duration_ms: 6.4306
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\agent\\tests\\windows-native-preflight.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'WINDOWS_PROCESS_PREFLIGHT_FAILED'
+    -   code: 'WINDOWS_NATIVE_PROTOCOL_MISMATCH'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'WINDOWS_NATIVE_PROTOCOL_MISMATCH'
+  actual:
+  error: 'Process ownership host did not start its child.'
+  stack: |-
+    preflightWindowsNative (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/scripts/preflight-windows-native.mjs:12:431)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-native-preflight.test.mjs:12:3)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-native-preflight.test.mjs:12:3)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 153.3947

@@ -1,0 +1,14 @@
+{
+  "original": {
+    "level": "catastrophic",
+    "reason": "catastrophic system command pattern",
+    "classificationBasis": "AST_WITH_CONSERVATIVE_FALLBACK"
+  },
+  "corrected": {
+    "level": "normal",
+    "reason": "no elevated risk in parsed command invocations",
+    "classificationBasis": "AST_WITH_CONSERVATIVE_FALLBACK"
+  },
+  "sha256": "352da5ea279058a44fb57f12a4cc48650c92fba6c49dd95f978d3ffc71db6c49",
+  "changes": "One receipt prose string replaces shutdown with worker retirement; no executable statements changed."
+}

@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: Windows runtime preserves actionable ambiguity details and accepts its advertised explicit-read schema
+ok 1 - Windows runtime preserves actionable ambiguity details and accepts its advertised explicit-read schema
+  ---
+  duration_ms: 1320.5093
+  type: 'test'
+  ...
+# Subtest: browser readback waits through transient ambiguity and confirms two matching exact-target observations
+ok 2 - browser readback waits through transient ambiguity and confirms two matching exact-target observations
+  ---
+  duration_ms: 129.5354
+  type: 'test'
+  ...
+# Subtest: permanent ambiguity and a stable wrong selection never become verified activation
+ok 3 - permanent ambiguity and a stable wrong selection never become verified activation
+  ---
+  duration_ms: 2421.5611
+  type: 'test'
+  ...
+# Subtest: a stable explicitly scoped tab does not need a fabricated foreground claim and stale IDs are refused
+ok 4 - a stable explicitly scoped tab does not need a fabricated foreground claim and stale IDs are refused
+  ---
+  duration_ms: 0.6687
+  type: 'test'
+  ...
+# Subtest: ambiguous read provides bounded historical identities and supports a fresh explicit nonforeground read
+ok 5 - ambiguous read provides bounded historical identities and supports a fresh explicit nonforeground read
+  ---
+  duration_ms: 1256.1208
+  type: 'test'
+  ...
+# Subtest: unverified switch reports acknowledged activation once without replaying it during explicit read recovery
+ok 6 - unverified switch reports acknowledged activation once without replaying it during explicit read recovery
+  ---
+  duration_ms: 1200.2498
+  type: 'test'
+  ...
+# Subtest: recovery details cap target metadata without leaking titles/URLs or selecting a candidate
+ok 7 - recovery details cap target metadata without leaking titles/URLs or selecting a candidate
+  ---
+  duration_ms: 1218.2377
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6388.7565

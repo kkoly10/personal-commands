@@ -1,0 +1,550 @@
+TAP version 13
+# Subtest: document environment removes foreign runtimes without changing the caller or ordinary settings
+ok 1 - document environment removes foreign runtimes without changing the caller or ordinary settings
+  ---
+  duration_ms: 1.6222
+  type: 'test'
+  ...
+# Subtest: ProcessManager merge cannot reintroduce stripped document environment variables
+ok 2 - ProcessManager merge cannot reintroduce stripped document environment variables
+  ---
+  duration_ms: 77.6632
+  type: 'test'
+  ...
+# Subtest: isolated invocation preserves direct-code arguments and rejects ambiguous script paths
+ok 3 - isolated invocation preserves direct-code arguments and rejects ambiguous script paths
+  ---
+  duration_ms: 0.6874
+  type: 'test'
+  ...
+# Subtest: configuration refuses a private helper before dependency execution or file creation
+ok 4 - configuration refuses a private helper before dependency execution or file creation
+  ---
+  duration_ms: 101.9661
+  type: 'test'
+  ...
+# Subtest: PATH lookup follows the executable helper alias after a non-executable decoy
+ok 5 - PATH lookup follows the executable helper alias after a non-executable decoy # SKIP POSIX execvp and symlink behavior; covered on the Mac
+  ---
+  duration_ms: 0.2499
+  type: 'test'
+  ...
+# Subtest: real isolated Python ignores a poisoned cwd and PYTHONPATH while trusted codec siblings and Unicode argv work
+ok 6 - real isolated Python ignores a poisoned cwd and PYTHONPATH while trusted codec siblings and Unicode argv work # SKIP Supply PC_DOCUMENT_TEST_PYTHON for real interpreter acceptance
+  ---
+  duration_ms: 0.2341
+  type: 'test'
+  ...
+# Subtest: macOS GUI launches get a UTF-8 CLI locale only when no locale preference is available
+ok 7 - macOS GUI launches get a UTF-8 CLI locale only when no locale preference is available
+  ---
+  duration_ms: 1.3366
+  type: 'test'
+  ...
+# Subtest: explicit requested and inherited locale choices remain authoritative
+ok 8 - explicit requested and inherited locale choices remain authoritative
+  ---
+  duration_ms: 1.0054
+  type: 'test'
+  ...
+# Subtest: locale fallback does not alter Windows/Linux or mutate caller dictionaries
+ok 9 - locale fallback does not alter Windows/Linux or mutate caller dictionaries
+  ---
+  duration_ms: 0.2051
+  type: 'test'
+  ...
+# Subtest: actual Mac managed process starts PostgreSQL from a GUI-like environment and completes owned UTF-8 SQL
+ok 10 - actual Mac managed process starts PostgreSQL from a GUI-like environment and completes owned UTF-8 SQL # SKIP
+  ---
+  duration_ms: 0.207
+  type: 'test'
+  ...
+# Subtest: MCP single UTF-8 file read preserves the established text presentation
+ok 11 - MCP single UTF-8 file read preserves the established text presentation
+  ---
+  duration_ms: 2.9908
+  type: 'test'
+  ...
+# Subtest: read multiple keeps its current files array and encoded reads keep data
+ok 12 - read multiple keeps its current files array and encoded reads keep data
+  ---
+  duration_ms: 0.4003
+  type: 'test'
+  ...
+# Subtest: disk accounting uses exact Data volume and refuses misleading mount
+ok 13 - disk accounting uses exact Data volume and refuses misleading mount
+  ---
+  duration_ms: 0.8544
+  type: 'test'
+  ...
+# Subtest: Stripe version is owner-allowed but provider writes cannot inherit approval
+ok 14 - Stripe version is owner-allowed but provider writes cannot inherit approval
+  ---
+  duration_ms: 13.0173
+  type: 'test'
+  ...
+# Subtest: menu actions bind the verified front PID and recheck focus instead of selecting another same-name app
+ok 15 - menu actions bind the verified front PID and recheck focus instead of selecting another same-name app
+  ---
+  duration_ms: 0.58
+  type: 'test'
+  ...
+# Subtest: app diagnostic targets only the exact main app and detects SIGSTOP/T
+ok 16 - app diagnostic targets only the exact main app and detects SIGSTOP/T
+  ---
+  duration_ms: 1.0544
+  type: 'test'
+  ...
+# Subtest: explicit force quit is a protected destructive action before any PID signal
+ok 17 - explicit force quit is a protected destructive action before any PID signal
+  ---
+  duration_ms: 0.4763
+  type: 'test'
+  ...
+# Subtest: explicit PID signal recovery can identify one Chrome profile without authorizing a name-based quit
+ok 18 - explicit PID signal recovery can identify one Chrome profile without authorizing a name-based quit
+  ---
+  duration_ms: 0.4145
+  type: 'test'
+  ...
+# Subtest: node heap cap applies to managed sessions and rejects larger direct overrides
+ok 19 - node heap cap applies to managed sessions and rejects larger direct overrides
+  ---
+  duration_ms: 0.7387
+  type: 'test'
+  ...
+# Subtest: process concurrency limit and managed heap are enforced before spawning additional work
+ok 20 - process concurrency limit and managed heap are enforced before spawning additional work
+  ---
+  duration_ms: 32.901
+  type: 'test'
+  ...
+# Subtest: new diagnostics and recovery tools are registered without owner setting mutation
+ok 21 - new diagnostics and recovery tools are registered without owner setting mutation
+  ---
+  duration_ms: 51.6402
+  type: 'test'
+  ...
+# Subtest: RSS watcher considers only agent-owned child tree, never an unrelated heavy process
+ok 22 - RSS watcher considers only agent-owned child tree, never an unrelated heavy process
+  ---
+  duration_ms: 0.819
+  type: 'test'
+  ...
+# Subtest: resource snapshot parsers distinguish swap from top reported memory
+ok 23 - resource snapshot parsers distinguish swap from top reported memory
+  ---
+  duration_ms: 1.2074
+  type: 'test'
+  ...
+# Subtest: macOS storage and resource snapshots use the user Data mount on an actual Mac
+ok 24 - macOS storage and resource snapshots use the user Data mount on an actual Mac
+  ---
+  duration_ms: 0.1108
+  type: 'test'
+  ...
+# Subtest: owner-approved Git target is exact to workspace, push URL and branch
+ok 25 - owner-approved Git target is exact to workspace, push URL and branch
+  ---
+  duration_ms: 566.3974
+  type: 'test'
+  ...
+# Subtest: authorized UI provider receives the owner-requested Control action without a second approval
+ok 26 - authorized UI provider receives the owner-requested Control action without a second approval # SKIP
+  ---
+  duration_ms: 0.137
+  type: 'test'
+  ...
+# Subtest: legacy reboot-pending false positive is reproduced before native syntax refinement
+ok 27 - legacy reboot-pending false positive is reproduced before native syntax refinement
+  ---
+  duration_ms: 2.9655
+  type: 'test'
+  ...
+# Subtest: data and comments do not become executable operations
+ok 28 - data and comments do not become executable operations
+  ---
+  duration_ms: 0.322
+  type: 'test'
+  ...
+# Subtest: literal invocation, module-qualified command and embedded executable paths remain classified
+ok 29 - literal invocation, module-qualified command and embedded executable paths remain classified
+  ---
+  duration_ms: 0.8707
+  type: 'test'
+  ...
+# Subtest: code-bearing arguments and dynamic evaluation keep conservative protection
+ok 30 - code-bearing arguments and dynamic evaluation keep conservative protection
+  ---
+  duration_ms: 0.3168
+  type: 'test'
+  ...
+# Subtest: mismatched, failed, missing or malformed parser facts cannot relax the legacy result
+ok 31 - mismatched, failed, missing or malformed parser facts cannot relax the legacy result
+  ---
+  duration_ms: 0.2723
+  type: 'test'
+  ...
+# Subtest: parser failure keeps the prior guard and never evaluates input
+ok 32 - parser failure keeps the prior guard and never evaluates input
+  ---
+  duration_ms: 0.2642
+  type: 'test'
+  ...
+# Subtest: human verification protection is not relaxed by a syntax receipt
+ok 33 - human verification protection is not relaxed by a syntax receipt
+  ---
+  duration_ms: 0.5011
+  type: 'test'
+  ...
+# Subtest: network and remote writes are classified as invocations rather than log text
+ok 34 - network and remote writes are classified as invocations rather than log text
+  ---
+  duration_ms: 0.2817
+  type: 'test'
+  ...
+# Subtest: native PowerShell parser distinguishes data/comment positions and never executes submitted commands
+ok 35 - native PowerShell parser distinguishes data/comment positions and never executes submitted commands
+  ---
+  duration_ms: 3454.373
+  type: 'test'
+  ...
+# Subtest: native PowerShell parser retains actual operations in nested expressions and quoted invocations
+ok 36 - native PowerShell parser retains actual operations in nested expressions and quoted invocations
+  ---
+  duration_ms: 3495.1159
+  type: 'test'
+  ...
+# Subtest: native policy allows the diagnostic text while retaining the ordinary catastrophic restriction
+ok 37 - native policy allows the diagnostic text while retaining the ordinary catastrophic restriction
+  ---
+  duration_ms: 972.0542
+  type: 'test'
+  ...
+# Subtest: self-installer selection and receipt verification reject contradictory acknowledgements
+ok 38 - self-installer selection and receipt verification reject contradictory acknowledgements
+  ---
+  duration_ms: 6.9023
+  type: 'test'
+  ...
+# Subtest: a companion installer survives agent retirement and reconciles its descendants for custom-stop
+ok 39 - a companion installer survives agent retirement and reconciles its descendants for custom-stop
+  ---
+  duration_ms: 14926.8933
+  type: 'test'
+  ...
+# {"nonce":"8fb0553a-1912-4766-b4e1-995093a0e32c","control":"custom-stop","fixturePid":10380,"childPid":18208,"launcherPid":19000,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-yG1gyF\\\\PersonalCommands-Setup-8fb0553a1912-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.b5cd7d05ae0725b001995a3e0ee3a3d7862dfc49830412b76c0da0117fb0b21c","operationKey":"b5cd7d05ae0725b001995a3e0ee3a3d7862dfc49830412b76c0da0117fb0b21c","installationVerified":false,"at":"2026-10-26T15:33:23.5721213Z","phase":"running","processId":10380,"exitCode":null,"reason":"","schemaVersion":1}}}
+# {"nonce":"8fb0553a-1912-4766-b4e1-995093a0e32c","control":"custom-stop","fixturePid":10380,"childPid":18208,"launcherPid":19000,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-yG1gyF\\\\PersonalCommands-Setup-8fb0553a1912-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.b5cd7d05ae0725b001995a3e0ee3a3d7862dfc49830412b76c0da0117fb0b21c","operationKey":"b5cd7d05ae0725b001995a3e0ee3a3d7862dfc49830412b76c0da0117fb0b21c","installationVerified":false,"at":"2026-10-26T15:33:23.5721213Z","phase":"running","processId":10380,"exitCode":null,"reason":"","schemaVersion":1}},"installerStopped":true,"descendantStopped":true,"controlBytesPreserved":true,"changedRetryPreservedReceipt":true,"duplicateLaunchPrevented":true}
+# Subtest: a companion installer survives agent retirement and reconciles its descendants for remote-privacy
+ok 40 - a companion installer survives agent retirement and reconciles its descendants for remote-privacy
+  ---
+  duration_ms: 14233.1705
+  type: 'test'
+  ...
+# {"nonce":"aee5c8cf-f413-47c0-8e1c-a4f2361aa885","control":"remote-privacy","fixturePid":16988,"childPid":16644,"launcherPid":6700,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-xKnZc2\\\\PersonalCommands-Setup-aee5c8cff413-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.51f022ce805d445324a38b9e4e2fc79affe7442e97c9c2d11aed2a5753511679","operationKey":"51f022ce805d445324a38b9e4e2fc79affe7442e97c9c2d11aed2a5753511679","installationVerified":false,"at":"2026-10-26T15:33:38.2366947Z","phase":"running","processId":16988,"exitCode":null,"reason":"","schemaVersion":1}}}
+# {"nonce":"aee5c8cf-f413-47c0-8e1c-a4f2361aa885","control":"remote-privacy","fixturePid":16988,"childPid":16644,"launcherPid":6700,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-xKnZc2\\\\PersonalCommands-Setup-aee5c8cff413-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.51f022ce805d445324a38b9e4e2fc79affe7442e97c9c2d11aed2a5753511679","operationKey":"51f022ce805d445324a38b9e4e2fc79affe7442e97c9c2d11aed2a5753511679","installationVerified":false,"at":"2026-10-26T15:33:38.2366947Z","phase":"running","processId":16988,"exitCode":null,"reason":"","schemaVersion":1}},"installerStopped":true,"descendantStopped":true,"controlBytesPreserved":true,"changedRetryPreservedReceipt":true,"duplicateLaunchPrevented":true}
+# Subtest: a companion installer survives agent retirement and reconciles its descendants for normal-exit
+ok 41 - a companion installer survives agent retirement and reconciles its descendants for normal-exit
+  ---
+  duration_ms: 14983.8177
+  type: 'test'
+  ...
+# {"nonce":"5c3493e0-85ca-4eb6-8023-3b99fba261c5","control":"normal-exit","fixturePid":19096,"childPid":11924,"launcherPid":17456,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-BrFyxf\\\\PersonalCommands-Setup-5c3493e085ca-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.23c2ef2421c2757350ebc4523360ff416180bca470de83165e401b79f4d27447","operationKey":"23c2ef2421c2757350ebc4523360ff416180bca470de83165e401b79f4d27447","installationVerified":false,"at":"2026-10-26T15:33:53.0656135Z","phase":"running","processId":19096,"exitCode":null,"reason":"","schemaVersion":1}}}
+# {"nonce":"5c3493e0-85ca-4eb6-8023-3b99fba261c5","control":"normal-exit","fixturePid":19096,"childPid":11924,"launcherPid":17456,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-BrFyxf\\\\PersonalCommands-Setup-5c3493e085ca-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.23c2ef2421c2757350ebc4523360ff416180bca470de83165e401b79f4d27447","operationKey":"23c2ef2421c2757350ebc4523360ff416180bca470de83165e401b79f4d27447","installationVerified":false,"at":"2026-10-26T15:33:53.0656135Z","phase":"running","processId":19096,"exitCode":null,"reason":"","schemaVersion":1}},"installerStopped":true,"descendantStopped":true,"controlBytesPreserved":true,"changedRetryPreservedReceipt":true,"duplicateLaunchPrevented":true}
+# Subtest: native launch preserves active, malformed and incorrectly typed privacy records
+ok 42 - native launch preserves active, malformed and incorrectly typed privacy records
+  ---
+  duration_ms: 2609.0825
+  type: 'test'
+  ...
+# Subtest: a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+ok 43 - a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+  ---
+  duration_ms: 67.4259
+  type: 'test'
+  ...
+# Subtest: changed plans and invalid identities fail before another elevation
+ok 44 - changed plans and invalid identities fail before another elevation
+  ---
+  duration_ms: 41.7954
+  type: 'test'
+  ...
+# Subtest: another client cannot read or cancel the original repair receipt
+ok 45 - another client cannot read or cancel the original repair receipt
+  ---
+  duration_ms: 47.1315
+  type: 'test'
+  ...
+# Subtest: request status never replays an unconfirmed operation or elevation
+ok 46 - request status never replays an unconfirmed operation or elevation
+  ---
+  duration_ms: 44.6318
+  type: 'test'
+  ...
+# Subtest: cancellation remains a request until the elevated worker confirms it
+ok 47 - cancellation remains a request until the elevated worker confirms it
+  ---
+  duration_ms: 42.7437
+  type: 'test'
+  ...
+# Subtest: revocation and runtime close write only owned task cancellation markers
+ok 48 - revocation and runtime close write only owned task cancellation markers
+  ---
+  duration_ms: 51.2383
+  type: 'test'
+  ...
+# Subtest: a control-state change during preflight prevents any repair launch
+ok 49 - a control-state change during preflight prevents any repair launch
+  ---
+  duration_ms: 7.4635
+  type: 'test'
+  ...
+# Subtest: forged completion data cannot certify a repair
+ok 50 - forged completion data cannot certify a repair
+  ---
+  duration_ms: 47.2197
+  type: 'test'
+  ...
+# Subtest: a valid OS receipt reports command exit scope, not problem resolution
+ok 51 - a valid OS receipt reports command exit scope, not problem resolution
+  ---
+  duration_ms: 42.3657
+  type: 'test'
+  ...
+# Subtest: Restricted mode and forged schema privileges cannot launch the administrative tool
+ok 52 - Restricted mode and forged schema privileges cannot launch the administrative tool
+  ---
+  duration_ms: 66.6171
+  type: 'test'
+  ...
+# Subtest: privilege observation on other platforms never pretends Windows elevation exists
+ok 53 - privilege observation on other platforms never pretends Windows elevation exists
+  ---
+  duration_ms: 0.4419
+  type: 'test'
+  ...
+# Subtest: native Windows token inspection and fixed helper execution preserve actual OS elevation requirements
+ok 54 - native Windows token inspection and fixed helper execution preserve actual OS elevation requirements
+  ---
+  duration_ms: 2176.533
+  type: 'test'
+  ...
+# Subtest: an unenrolled standard token never launches a repair, UAC, or a second login
+ok 55 - an unenrolled standard token never launches a repair, UAC, or a second login
+  ---
+  duration_ms: 9.0854
+  type: 'test'
+  ...
+# Subtest: an existing verified executor is reused without prompting or forging a process token
+ok 56 - an existing verified executor is reused without prompting or forging a process token
+  ---
+  duration_ms: 41.948
+  type: 'test'
+  ...
+# Subtest: an enrolled but mismatched executor cannot run a different source version
+ok 57 - an enrolled but mismatched executor cannot run a different source version
+  ---
+  duration_ms: 8.0436
+  type: 'test'
+  ...
+# Subtest: permission revalidation revokes the live authority lease and requests owned cancellation
+ok 58 - permission revalidation revokes the live authority lease and requests owned cancellation
+  ---
+  duration_ms: 45.6487
+  type: 'test'
+  ...
+# Subtest: already-revoked permission cannot publish an initial lease or dispatch
+ok 59 - already-revoked permission cannot publish an initial lease or dispatch
+  ---
+  duration_ms: 33.9794
+  type: 'test'
+  ...
+# Subtest: portable OS repair requires the exact selected computer, not an arbitrary registry target
+ok 60 - portable OS repair requires the exact selected computer, not an arbitrary registry target
+  ---
+  duration_ms: 41.7827
+  type: 'test'
+  ...
+# Subtest: asynchronous maintenance cannot be hidden inside a synchronous task sequence
+ok 61 - asynchronous maintenance cannot be hidden inside a synchronous task sequence
+  ---
+  duration_ms: 43.2465
+  type: 'test'
+  ...
+# Subtest: the runtime and installer contain no task-time RunAs handoff
+ok 62 - the runtime and installer contain no task-time RunAs handoff
+  ---
+  duration_ms: 2.1536
+  type: 'test'
+  ...
+# Subtest: native registry fixture backs up and verifies a single owned value without touching HKLM
+ok 63 - native registry fixture backs up and verifies a single owned value without touching HKLM
+  ---
+  duration_ms: 661.9565
+  type: 'test'
+  ...
+# Subtest: native setup refuses an unprivileged token before changing system enrollment
+ok 64 - native setup refuses an unprivileged token before changing system enrollment
+  ---
+  duration_ms: 1038.5488
+  type: 'test'
+  ...
+# Subtest: forged queue output is ignored when the task uses protected receipt storage
+ok 65 - forged queue output is ignored when the task uses protected receipt storage
+  ---
+  duration_ms: 49.9165
+  type: 'test'
+  ...
+# Subtest: a stopped broker can expose verified historical storage without authorizing new repairs
+ok 66 - a stopped broker can expose verified historical storage without authorizing new repairs
+  ---
+  duration_ms: 46.2245
+  type: 'test'
+  ...
+# Subtest: unverified protected storage cannot produce success but still permits a cancellation request
+ok 67 - unverified protected storage cannot produce success but still permits a cancellation request
+  ---
+  duration_ms: 43.676
+  type: 'test'
+  ...
+# Subtest: a bare elevated token cannot dispatch a repair through an unprotected spool
+ok 68 - a bare elevated token cannot dispatch a repair through an unprotected spool
+  ---
+  duration_ms: 7.7282
+  type: 'test'
+  ...
+# Subtest: portable repair completion must contain the original backup and exact readback
+ok 69 - portable repair completion must contain the original backup and exact readback
+  ---
+  duration_ms: 48.2788
+  type: 'test'
+  ...
+# Subtest: image repair cannot silently obtain network access through the maintenance tool
+ok 70 - image repair cannot silently obtain network access through the maintenance tool
+  ---
+  duration_ms: 6.4568
+  type: 'test'
+  ...
+# Subtest: native parser, bounded file reads and ACL construction qualify without installing an executor
+ok 71 - native parser, bounded file reads and ACL construction qualify without installing an executor
+  ---
+  duration_ms: 784.5753
+  type: 'test'
+  ...
+# Subtest: a verified stopped enrollment restarts its existing task once without another approval
+ok 72 - a verified stopped enrollment restarts its existing task once without another approval
+  ---
+  duration_ms: 50.1954
+  type: 'test'
+  ...
+# Subtest: unverified enrollment cannot invoke task restart or dispatch
+ok 73 - unverified enrollment cannot invoke task restart or dispatch
+  ---
+  duration_ms: 8.5354
+  type: 'test'
+  ...
+# Subtest: a failed restart never creates a maintenance dispatch
+ok 74 - a failed restart never creates a maintenance dispatch
+  ---
+  duration_ms: 7.3422
+  type: 'test'
+  ...
+# Subtest: revoked task authority stops automatic restart before touching the registered task
+ok 75 - revoked task authority stops automatic restart before touching the registered task
+  ---
+  duration_ms: 7.0877
+  type: 'test'
+  ...
+# Subtest: child environment repair recognizes only the exact Windows PowerShell system hosts
+ok 76 - child environment repair recognizes only the exact Windows PowerShell system hosts
+  ---
+  duration_ms: 2.6285
+  type: 'test'
+  ...
+# Subtest: canonical Windows PowerShell does not inherit another edition module path
+ok 77 - canonical Windows PowerShell does not inherit another edition module path
+  ---
+  duration_ms: 0.4671
+  type: 'test'
+  ...
+# Subtest: a deliberate requested module path remains available to a managed Windows PowerShell command
+ok 78 - a deliberate requested module path remains available to a managed Windows PowerShell command
+  ---
+  duration_ms: 0.4148
+  type: 'test'
+  ...
+# Subtest: real managed Windows PowerShell hashes and reads an owned ACL despite a poisoned inherited module path
+ok 79 - real managed Windows PowerShell hashes and reads an owned ACL despite a poisoned inherited module path
+  ---
+  duration_ms: 2333.3708
+  type: 'test'
+  ...
+# Subtest: every direct first-party Node Windows PowerShell launcher binds the child environment
+ok 80 - every direct first-party Node Windows PowerShell launcher binds the child environment
+  ---
+  duration_ms: 4.4992
+  type: 'test'
+  ...
+# Subtest: Full Windows host execution honors an explicitly allowlisted PowerShell
+ok 81 - Full Windows host execution honors an explicitly allowlisted PowerShell
+  ---
+  duration_ms: 638.367
+  type: 'test'
+  ...
+# Subtest: PowerShell is not silently allowlisted or enabled in Restricted mode
+ok 82 - PowerShell is not silently allowlisted or enabled in Restricted mode
+  ---
+  duration_ms: 12.8736
+  type: 'test'
+  ...
+# Subtest: other shells and lookalike PowerShell paths keep their existing denial
+ok 83 - other shells and lookalike PowerShell paths keep their existing denial
+  ---
+  duration_ms: 8.5688
+  type: 'test'
+  ...
+# Subtest: direct and encoded PowerShell commands retain the existing command checks
+ok 84 - direct and encoded PowerShell commands retain the existing command checks
+  ---
+  duration_ms: 3332.3252
+  type: 'test'
+  ...
+# Subtest: ambiguous flags, stdin and interactive input cannot escape command inspection
+ok 85 - ambiguous flags, stdin and interactive input cannot escape command inspection
+  ---
+  duration_ms: 11.5226
+  type: 'test'
+  ...
+# Subtest: Stop and Private Human still block an allowlisted PowerShell
+ok 86 - Stop and Private Human still block an allowlisted PowerShell
+  ---
+  duration_ms: 10.3327
+  type: 'test'
+  ...
+# Subtest: the saved executable policy is visible in policy.status
+ok 87 - the saved executable policy is visible in policy.status
+  ---
+  duration_ms: 4.5068
+  type: 'test'
+  ...
+# Subtest: PowerShell script files receive the same command and path checks
+ok 88 - PowerShell script files receive the same command and path checks
+  ---
+  duration_ms: 1909.5503
+  type: 'test'
+  ...
+# Subtest: native process tools execute a real PowerShell command, encoded command and script with independent file evidence
+ok 89 - native process tools execute a real PowerShell command, encoded command and script with independent file evidence
+  ---
+  duration_ms: 3165.2483
+  type: 'test'
+  ...
+1..89
+# tests 89
+# suites 0
+# pass 85
+# fail 0
+# cancelled 0
+# skipped 4
+# todo 0
+# duration_ms 74419.9346

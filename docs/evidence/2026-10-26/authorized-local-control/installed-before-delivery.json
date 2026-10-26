@@ -1,0 +1,122 @@
+{
+  "observedAt": "2026-10-26T13:46:16.876Z",
+  "release": {
+    "createdAt": "2026-10-26T13:12:51.520Z",
+    "treeDigest": "a66e9d90447b98ad34412d5e8c1e32a630a57ccd717a3a11e6becb8f989e1675",
+    "sourceCommit": "df6fc7630cb7878acc7ee91dde120a46ec36b2e2"
+  },
+  "processId": 3036,
+  "mode": "full",
+  "configuredMode": "full",
+  "ownerTrustActive": true,
+  "killSwitch": {
+    "active": false,
+    "reason": "MARKER_ABSENT",
+    "safetyHoldActive": false,
+    "ownerEmergencyStopActive": false
+  },
+  "privacy": {
+    "keyboard": {
+      "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+    },
+    "mouseFallback": {
+      "enabled": true,
+      "reasonCode": "ENABLED"
+    },
+    "screenCapture": {
+      "enabled": true,
+      "osPermission": "NOT_PROBED_BY_HEALTH",
+      "maximumInlineBytes": 2097152
+    },
+    "systemDialogs": {
+      "cancelTool": null,
+      "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+      "discoveryTool": null,
+      "authentication": "HUMAN_REQUIRED",
+      "allSystemScreensSupported": false
+    }
+  },
+  "sessions": [
+    {
+      "sessionId": "307dcef8-04c5-4997-85d9-09b953847c8e",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:27:53.076Z"
+    },
+    {
+      "sessionId": "51e37074-8b4a-4150-8370-18647a6f9039",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:28:25.648Z"
+    },
+    {
+      "sessionId": "f82c15e9-5b23-4875-abb1-55fa8f87a2f8",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:31:15.483Z"
+    },
+    {
+      "sessionId": "0a3d7ecf-0d1d-4696-b920-14884bc4236c",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:31:38.102Z"
+    },
+    {
+      "sessionId": "eadf8647-518a-4915-9b94-2fb4672d0edb",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:31:52.808Z"
+    },
+    {
+      "sessionId": "3b5882c8-8c3a-435f-8dfc-6de9a4c310d7",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:32:16.918Z"
+    },
+    {
+      "sessionId": "0645fed1-607e-4936-953f-25895cd6fa1e",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:32:27.276Z"
+    },
+    {
+      "sessionId": "40c5dae2-39ac-4bd6-a94a-4ac50a9c99ce",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:32:40.524Z"
+    },
+    {
+      "sessionId": "fc4eea7e-aebb-4e39-8a4c-b1712eefb94d",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:32:57.167Z"
+    },
+    {
+      "sessionId": "5c5ade88-7ddc-4b4e-9bc9-9c221024028d",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:33:08.302Z"
+    },
+    {
+      "sessionId": "cd6ce297-ae0c-466d-a7e7-c603a606e119",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:33:21.233Z"
+    },
+    {
+      "sessionId": "b634d4c8-42d6-4793-b9cd-803f994a6f69",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:38:36.220Z"
+    },
+    {
+      "sessionId": "519f3ab0-25c3-4e02-92f4-a189f7d8bfd7",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:40:52.942Z"
+    },
+    {
+      "sessionId": "b8de03a7-fceb-4d96-aa02-ffef5fe46916",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:41:51.991Z"
+    },
+    {
+      "sessionId": "911ad033-597e-4864-919c-804cddfcad6e",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:42:01.914Z"
+    },
+    {
+      "sessionId": "f6d32f9e-dc2b-43f1-8737-ef2195787cba",
+      "status": "exited",
+      "endedAt": "2026-10-26T13:42:41.139Z"
+    }
+  ],
+  "activeCommands": 0
+}
