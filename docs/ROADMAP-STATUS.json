@@ -6342,5 +6342,14 @@
     "liveDriverEffectVerified": false,
     "windows10Installed": false,
     "unresolvedHistoricalDriverEffectsBlockNewDriverEffects": true
+  },
+  "windowsLegacyFullHandoff20261026": {
+    "scopeId": "SCOPE-072",
+    "status": "SOURCE_AND_NATIVE_DISPOSABLE_VERIFIED_OWNER_INSTALLATION_OPEN",
+    "report": "docs/WINDOWS-LEGACY-FULL-HANDOFF-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/windows-legacy-full-handoff/acceptance.json",
+    "missingLocalSelectorDistinctFromStopPrivate": true,
+    "installedOwnerFullSelectionChanged": false,
+    "ownerComputerSelfUpdateVerified": false
   }
 }
