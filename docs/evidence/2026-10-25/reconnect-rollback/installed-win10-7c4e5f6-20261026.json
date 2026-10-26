@@ -32,8 +32,16 @@
       "elevatedObserved": true,
       "completionScope": "OS_COMMAND_EXIT"
     },
+    "freshSystemVerify": {
+      "state": "completed",
+      "elevatedObserved": true,
+      "exitCode": 0,
+      "completionScope": "OS_COMMAND_EXIT",
+      "interpretation": "The SFC verification command completed; no independent file-by-file integrity conclusion is claimed."
+    },
     "installedNodeProcessExitCode": 0,
-    "approvedBackupDirectoryAccessible": true
+    "approvedBackupDirectoryAccessible": true,
+    "exactWindowChromeUiSnapshotWorked": true
   },
   "limits": [
     "The cause of the earlier outage while the computer was awake remains unproven.",
