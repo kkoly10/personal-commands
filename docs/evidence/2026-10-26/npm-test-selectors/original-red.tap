@@ -1,0 +1,93 @@
+TAP version 13
+# Subtest: canonical npm test selectors and test filenames are data for ordinary side-effecting test execution
+not ok 1 - canonical npm test selectors and test filenames are data for ordinary side-effecting test execution
+  ---
+  duration_ms: 2.5862
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-source-classification\\agent\\tests\\npm-test-selector-policy.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    npm test -- --test-name-pattern=playwright-captcha
+    + actual - expected
+    
+    + 'human_verification'
+    - 'normal'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'normal'
+  actual: 'human_verification'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-source-classification/agent/tests/npm-test-selector-policy.test.mjs:45:41)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+    Test.start (node:internal/test_runner/test:1096:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+  ...
+# Subtest: npm selector exception excludes custom code, shell/config options, ambiguous syntax and direct challenge automation
+not ok 2 - npm selector exception excludes custom code, shell/config options, ambiguous syntax and direct challenge automation
+  ---
+  duration_ms: 0.9069
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-source-classification\\agent\\tests\\npm-test-selector-policy.test.mjs:48:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    shutdown
+    + actual - expected
+    
+    + 'human_verification'
+    - 'catastrophic'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'catastrophic'
+  actual: 'human_verification'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-source-classification/agent/tests/npm-test-selector-policy.test.mjs:50:130)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+    Test.postRun (node:internal/test_runner/test:1330:19)
+    Test.run (node:internal/test_runner/test:1258:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: test execution preserves Full/capability/Stop/privacy checks and an existing live-browser hold
+not ok 3 - test execution preserves Full/capability/Stop/privacy checks and an existing live-browser hold
+  ---
+  duration_ms: 536.8445
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-source-classification\\agent\\tests\\npm-test-selector-policy.test.mjs:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted rejection.
+    Actual message: "Blocked: human-verification automation is not permitted."
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'Blocked: human-verification automation is not permitted.'
+  stack: |-
+    authorize (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-source-classification/agent/src/policy.mjs:187:62)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async waitForActual (node:assert:646:5)
+    async strict.doesNotReject (node:assert:789:33)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-source-classification/agent/tests/npm-test-selector-policy.test.mjs:60:2)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  operator: 'doesNotReject'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-source-classification/agent/tests/npm-test-selector-policy.test.mjs:60:2)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 953.2603

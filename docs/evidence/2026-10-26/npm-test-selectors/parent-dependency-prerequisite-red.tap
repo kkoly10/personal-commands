@@ -1,0 +1,45 @@
+✔ data-reader patterns and source filenames are not live human-verification automation (3.1398ms)
+✔ reader exceptions never classify code, reader helpers or compound scripts as data (0.7392ms)
+✔ actual Windows syntax analysis preserves data-reader and real-automation distinctions (13173.8462ms)
+✔ Full shell readers do not clear a live browser verification hold or enable solving (885.5764ms)
+✔ a qualified reader returns actual owned source bytes without executing that source (780.9599ms)
+node:internal/modules/package_json_reader:301
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from C:\Users\Komlan\Documents\New project\personal-commands-source-classification\agent\src\command-outcome.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:764:81)
+    at moduleResolve (node:internal/modules/esm/resolve:855:18)
+    at defaultResolve (node:internal/modules/esm/resolve:988:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:697:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:746:52)
+    at #resolve (node:internal/modules/esm/loader:679:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:599:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:162:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.15.0
+✖ tests\npm-test-selector-policy.test.mjs (110.3114ms)
+✔ command classifier catches catastrophic, privileged, network and remote write patterns (2.4248ms)
+✔ developer mode denies raw host shell (8.8841ms)
+✔ full shell still blocks network commands and catastrophic commands by default (920.6695ms)
+✔ developer UI requires expected app and rejects dangerous semantic labels (6.0556ms)
+✔ kill switch blocks reads and writes except narrow health (8.9791ms)
+✔ Private Human blocks reads and writes until the marker is removed locally (5.6247ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16167.7189
+
+✖ failing tests:
+
+test at tests\npm-test-selector-policy.test.mjs:1:1
+✖ tests\npm-test-selector-policy.test.mjs (110.3114ms)
+  'test failed'

@@ -48,3 +48,4 @@ docs/evidence/2026-10-26/edge-active-target/*.jsonl text eol=lf
 docs/evidence/2026-10-26/edge-active-target/*.txt text eol=lf
 # Preserve source-bound raw test captures and their SHA-256 across checkouts.
 docs/evidence/2026-10-26/developer-blocker-repairs/*.log -text
+docs/evidence/2026-10-26/npm-test-selectors/*.tap -text
