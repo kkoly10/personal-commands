@@ -75,7 +75,7 @@ if(tool==='owned-ui-save-close'){
   ownedTabStillOpen})+'\n');
  process.exit(0);
 }
-const args=tool==='screen.capture'?{path:'C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-HHHmA3\\mesh-screen.png',returnBase64:true}:
+const args=tool==='screen.capture'?{path:process.env.PC_STAGING_CAPTURE_PATH??'C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-HHHmA3\\mesh-screen.png',returnBase64:true}:
  tool==='ui.snapshot'||tool==='ui.snapshot-elements'?{maxElements:100,includeValues:false,...(tool==='ui.snapshot-elements'?{expectedApp:'Notepad.exe',expectedWindow:'mesh-ui-owned-e9f28f39-6347-44c9-b12a-bbaf97957a14.txt'}:{})}:{};
 const invokedTool=tool==='ui.snapshot-elements'?'ui.snapshot':tool;
 const result=await service.call({deviceId,requestId,principal:'1'.repeat(64),tool:invokedTool,args});
@@ -83,6 +83,7 @@ if(tool==='screen.capture'){
  const blocks=content(result,'mesh.recovery.call'),value=result.result??{};
  process.stdout.write(JSON.stringify({tool,requestId,effectOutcome:result.effectOutcome,error:result.error?.code??null,verified:result.targetReplyVerified===true,
   bytes:value.bytes??null,sha256:value.sha256??null,mimeType:value.mimeType??null,inlineAvailable:value.inlineAvailable??null,
+  imageDelivery:value.imageDelivery??null,visualObservationVerified:value.visualObservationVerified??null,
   imageBlock:blocks.some(block=>block.type==='image'),imageBase64Length:blocks.find(block=>block.type==='image')?.data?.length??0})+'\n');
 }else if(tool==='ui.snapshot'){
  const value=result.result??{};

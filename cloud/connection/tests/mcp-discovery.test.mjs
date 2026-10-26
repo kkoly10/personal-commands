@@ -93,6 +93,7 @@ test('existing devices.call binding uses Mesh only after a predispatch database 
   {meshRecovery:{async call(value){seen.push(value);return {deviceId:win,requestId,tool:'system.info',result:{hostname:'fixture'},effectOutcome:'completed',targetReplyVerified:true};}}});
  const hello=await f.rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'fixture',version:'1'}});
  assert.match(hello.result.instructions,/mesh\.recovery\.call/);
+ const listed=await f.rpc('tools/list');assert(listed.result.tools.some(row=>row.name==='mesh.recovery.call'));
  const {wire,value}=await f.call('devices.call',{deviceId:win,requestId,tool:'system.info',args:{}});
  assert.equal(wire.isError,undefined);assert.equal(value.result.hostname,'fixture');assert.equal(seen.length,1);
  assert.equal(seen[0].deviceId,win);assert.equal(seen[0].requestId,requestId);assert.match(seen[0].principal,/^[a-f0-9]{64}$/);
