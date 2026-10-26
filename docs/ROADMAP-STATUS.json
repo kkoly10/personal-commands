@@ -6183,5 +6183,16 @@
       "fail": 0,
       "skip": 152
     }
+  },
+  "windowsPowerShellModuleEnvironment20261026": {
+    "scopeId": "SCOPE-059",
+    "status": "SOURCE_FIXED_WINDOWS_MODULE_ENVIRONMENT_AND_SERIAL_REVIEW_VERIFIED_COMBINED_AND_INSTALLED_PENDING",
+    "report": "docs/WINDOWS-POWERSHELL-MODULE-ENVIRONMENT-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/powershell-module-environment/acceptance.json",
+    "inheritedChildEnvironmentOnly": true,
+    "explicitRequestedModulePathPreserved": true,
+    "parentEnvironmentAndOSPolicyUnchanged": true,
+    "nativeSourceChanges": false,
+    "installedVerified": false
   }
 }

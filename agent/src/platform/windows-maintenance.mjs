@@ -6,6 +6,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {execFile,spawn} from 'node:child_process';
 import {AgentError} from '../errors.mjs';
 import {shellInvocation} from './contracts.mjs';
+import {windowsPowerShellChildEnv} from './windows-powershell-environment.mjs';
 import {assertWindowsProcessHost,windowsProcessHostPath} from './windows-process-preflight.mjs';
 
 const helper=fileURLToPath(new URL('./windows-maintenance.ps1',import.meta.url));
@@ -21,10 +22,11 @@ const idPattern=/^[a-zA-Z0-9][a-zA-Z0-9:_.-]{7,127}$/;
 
 export async function readWindowsPrivileges({runtimePid=process.pid,platform=process.platform,stateDir}={}){
  if(platform!=='win32')return {platform,administratorExecution:'not_applicable',elevated:null};
+ const executable=shellInvocation('', 'win32').executable;
  const result=await new Promise((resolve,reject)=>{
-  const child=execFile(shellInvocation('', 'win32').executable,
+  const child=execFile(executable,
    ['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',helper,'-Mode','Inspect','-RuntimePid',String(runtimePid),...(stateDir?['-StateDirectory',stateDir]:[])],
-   {windowsHide:true,timeout:8000,maxBuffer:8192,encoding:'utf8'},(error,stdout)=>{
+   {windowsHide:true,timeout:8000,maxBuffer:8192,encoding:'utf8',env:windowsPowerShellChildEnv(executable)},(error,stdout)=>{
     if(error)return reject(fail('WINDOWS_PRIVILEGE_PROBE_FAILED'));
     try{resolve(JSON.parse(stdout.replace(/^\uFEFF/,'')));}catch{reject(fail('WINDOWS_PRIVILEGE_PROBE_FAILED'));}
    });
@@ -82,14 +84,16 @@ function defaultLaunch({taskRoot,requestSha256,onExit,brokerReady}){
  if(brokerReady)return {pid:null,existingBroker:true};
  // Only the read-only token probe can use this path. Repairs require the
  // protected, already-enrolled worker; no elevation verb or sign-in is used.
- const child=spawn(shellInvocation('', 'win32').executable,['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',helper,'-Mode','Execute','-TaskRoot',taskRoot,'-RequestSha256',requestSha256],{windowsHide:true,stdio:'ignore'});
+ const executable=shellInvocation('', 'win32').executable;
+ const child=spawn(executable,['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',helper,'-Mode','Execute','-TaskRoot',taskRoot,'-RequestSha256',requestSha256],{windowsHide:true,stdio:'ignore',env:windowsPowerShellChildEnv(executable)});
  child.once('error',()=>onExit({exitCode:null,reasonCode:'MAINTENANCE_LAUNCH_FAILED'}));
  child.once('exit',(exitCode,signal)=>onExit({exitCode,signal}));
  child.unref();return {pid:child.pid??null,stopLauncher:()=>{try{child.kill();}catch{}}};
 }
 async function defaultWake({stateDir}){
+ const executable=shellInvocation('', 'win32').executable;
  return new Promise((resolve,reject)=>{
-  const child=execFile(shellInvocation('', 'win32').executable,['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',wakeHelper,'-StateDirectory',stateDir],{windowsHide:true,timeout:14000,maxBuffer:8192,encoding:'utf8'},(error,stdout)=>{
+  const child=execFile(executable,['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',wakeHelper,'-StateDirectory',stateDir],{windowsHide:true,timeout:14000,maxBuffer:8192,encoding:'utf8',env:windowsPowerShellChildEnv(executable)},(error,stdout)=>{
    if(error)return reject(fail('WINDOWS_ADMINISTRATOR_EXECUTOR_RESTART_FAILED'));
    try{resolve(JSON.parse(stdout.replace(/^\uFEFF/,'')));}catch{reject(fail('WINDOWS_ADMINISTRATOR_EXECUTOR_RESTART_FAILED'));}
   });child.stdin.on('error',()=>{});child.stdin.end();

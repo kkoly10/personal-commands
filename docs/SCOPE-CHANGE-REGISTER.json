@@ -1105,6 +1105,21 @@
       "acceptance": "Original red; static selector positives and code/shell/ambiguous negatives; actual single selected npm effect and unchanged source; current mode, capability, Stop/privacy and live-browser controls; source-bound combined and installed acceptance separate.",
       "report": "docs/NPM-TEST-SELECTORS-2026-10-26.md",
       "evidence": "docs/evidence/2026-10-26/npm-test-selectors/acceptance.json"
+    },
+    {
+      "id": "SCOPE-059",
+      "title": "Repair Windows PowerShell module autoload through first-party intermediate processes",
+      "origin": "Owner October26 requested repairing Personal Commands developer workflow blockers and edge cases.",
+      "reason": "Inherited PowerShell7 module folders caused actual WindowsPowerShell5 installer/hash and maintenance/ACL failures.",
+      "workstreams": [
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_FIXED_WINDOWS_MODULE_ENVIRONMENT_AND_SERIAL_REVIEW_VERIFIED_COMBINED_AND_INSTALLED_PENDING",
+      "acceptance": "Original native red, exact-host/case/edition/immutability negatives; direct and managed native hashes/ACL and explicit compatible custom module; existing installer/privacy outcomes; Python child contract; independent serial review. Combined and installed verification remain separate.",
+      "report": "docs/WINDOWS-POWERSHELL-MODULE-ENVIRONMENT-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/powershell-module-environment/acceptance.json"
     }
   ]
 }

@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: child environment repair recognizes only the exact Windows PowerShell system hosts
+ok 1 - child environment repair recognizes only the exact Windows PowerShell system hosts
+  ---
+  duration_ms: 2.6871
+  type: 'test'
+  ...
+# Subtest: canonical Windows PowerShell does not inherit another edition module path
+ok 2 - canonical Windows PowerShell does not inherit another edition module path
+  ---
+  duration_ms: 0.4241
+  type: 'test'
+  ...
+# Subtest: a deliberate requested module path remains available to a managed Windows PowerShell command
+ok 3 - a deliberate requested module path remains available to a managed Windows PowerShell command
+  ---
+  duration_ms: 0.4263
+  type: 'test'
+  ...
+# Subtest: real managed Windows PowerShell hashes and reads an owned ACL despite a poisoned inherited module path
+ok 4 - real managed Windows PowerShell hashes and reads an owned ACL despite a poisoned inherited module path
+  ---
+  duration_ms: 2242.9755
+  type: 'test'
+  ...
+# Subtest: every direct first-party Node Windows PowerShell launcher binds the child environment
+ok 5 - every direct first-party Node Windows PowerShell launcher binds the child environment
+  ---
+  duration_ms: 4.8556
+  type: 'test'
+  ...
+# Subtest: Python OCR adapter cleans only its Windows PowerShell child environment
+ok 6 - Python OCR adapter cleans only its Windows PowerShell child environment
+  ---
+  duration_ms: 1583.3822
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3981.7532

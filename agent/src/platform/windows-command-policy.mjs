@@ -2,6 +2,7 @@ import {execFile} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {shellInvocation} from './contracts.mjs';
+import {windowsPowerShellChildEnv} from './windows-powershell-environment.mjs';
 
 const digest=value=>createHash('sha256').update(value,'utf8').digest('hex');
 const basename=value=>String(value??'').split(/[\\/]/).at(-1).toLowerCase().replace(/\.(exe|com|cmd|bat)$/,'');
@@ -13,10 +14,11 @@ const ranks={normal:0,network:1,external:2,privileged:3,catastrophic:4,human_ver
 // The parser receives JSON on stdin, not executable input or a command-line
 // fragment. It does not load user profiles or invoke any submitted command.
 export function inspectPowerShell(command,{timeoutMs=8000}={}){
+  const executable=shellInvocation('', 'win32').executable;
   return new Promise((resolve,reject)=>{
-    const child=execFile(shellInvocation('', 'win32').executable,
+    const child=execFile(executable,
       ['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',fileURLToPath(new URL('./windows-command-analysis.ps1',import.meta.url))],
-      {timeout:timeoutMs,maxBuffer:256*1024,windowsHide:true,encoding:'utf8'},
+      {timeout:timeoutMs,maxBuffer:256*1024,windowsHide:true,encoding:'utf8',env:windowsPowerShellChildEnv(executable)},
       (error,stdout)=>{if(error)return reject(Object.assign(Error('Windows syntax analysis unavailable.'),{code:'COMMAND_ANALYSIS_UNAVAILABLE'}));try{resolve(JSON.parse(stdout.replace(/^\uFEFF/,'')));}catch{reject(Object.assign(Error('Windows syntax analysis invalid.'),{code:'COMMAND_ANALYSIS_UNAVAILABLE'}));}});
     child.stdin.on('error',()=>{});
     child.stdin.end(JSON.stringify({command}));
