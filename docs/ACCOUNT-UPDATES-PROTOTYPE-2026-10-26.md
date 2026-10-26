@@ -135,3 +135,7 @@ Final health reads still reported the original installed agent processes for thi
 The hosted Linux browser worker did not expose shell execution through its configured native capabilities and was not updated or given new access. Linux-native updater testing, real browser/process resource handoff, production signing/rotation, supervisor self-update continuity and cloud release-channel integration remain open. OS/network failures are not covered by the same-socket prototype result.
 
 Final machine-readable review: `docs/evidence/2026-10-26/account-updates/verification.json`. Raw native Windows test logs remain at `C:\Users\Komlan\Documents\PC-Account-Update-Evidence-20261026`; the central review includes their exact hashes/counts, copied demo records, source-hash comparisons and fresh tool request identifiers. Mac logs, failed attempts and signed-fixture manifests are retained in the repository evidence folder.
+
+### Concurrent main reconciliation
+
+Main advanced through PRs 47 and 48 during this work. Those Windows administrator-setup and Mesh recovery changes are preserved from e84afcbd021df7e8ed17fc5ad403aba2bcfd5756. Their existing SCOPE-064 is retained; this prototype is now SCOPE-065. All eleven tested prototype/helper hashes remain identical. No new deployed runtime import references the prototype. The combined Mac suite is rerun separately; the native Windows results continue to describe the unchanged prototype/helper bytes, not acceptance of unrelated new Windows features.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-23",
+  "asOf": "2026-10-26",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -6288,12 +6288,33 @@
     "windows11UpgradeCompleted": false,
     "adminSetupRequirement": "ONE_TIME_LEGITIMATE_ELEVATION"
   },
+  "windowsAdministratorMaintenanceSetup20261026": {
+    "scopeId": "SCOPE-064",
+    "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_OWNER_INSTALLATION_OPEN",
+    "report": "docs/WINDOWS-ADMINISTRATOR-MAINTENANCE-SETUP-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/windows-administrator-maintenance-setup/acceptance.json",
+    "macAgentTests": {
+      "pass": 1006,
+      "fail": 0,
+      "skip": 161
+    },
+    "nativeWindows11SetupTests": {
+      "pass": 3,
+      "fail": 0,
+      "skip": 0
+    },
+    "sameAccountAdministratorTokenRequiredOnce": true,
+    "remoteArbitraryAdministratorShellExposed": false,
+    "windows10OwnerUpdateInstalled": false,
+    "windows11OwnerBrokerInstalled": false,
+    "windows11UpgradeCompleted": false
+  },
   "accountUpdatePrototype20261026": {
     "status": "PROTOTYPE_NATIVE_ACCEPTANCE_COMPLETE_LIVE_INTEGRATION_NOT_ENABLED",
     "customerCount": 0,
     "scope": "OWNER_ACCOUNT_FIRST",
     "sourceBase": "1047e70e2f6db66cfa79eed2d32ef5af5bfab7c6",
-    "scopeChange": "SCOPE-064",
+    "scopeChange": "SCOPE-065",
     "installed": false,
     "cloudDeployed": false,
     "macPrototype": {
@@ -6322,6 +6343,7 @@
     "nativeContinuityDemos": 3,
     "unexpectedFixtureConnectionClosures": 0,
     "actualCloudContinuityQualified": false,
-    "actualResourceGateIntegrated": false
+    "actualResourceGateIntegrated": false,
+    "reconciledMain": "e84afcbd021df7e8ed17fc5ad403aba2bcfd5756"
   }
 }

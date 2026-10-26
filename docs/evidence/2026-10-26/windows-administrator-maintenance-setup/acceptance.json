@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-26",
+  "baseMain": "1047e70e2f6db66cfa79eed2d32ef5af5bfab7c6",
+  "scope": "SCOPE-064",
+  "result": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_OWNER_INSTALLATION_OPEN",
+  "redBaseline": {
+    "description": "Detached old-main worktree lacked local maintenance-setup helper; new regression failed before correction.",
+    "rawLogSha256": "b9a37b456b548576db7a43b150750b5a828c7e1621903dc1d9dc593a06d04af8",
+    "retainedLog": "red-baseline.log.gz"
+  },
+  "mac": {
+    "nativeControlBuildsPassed": true,
+    "agentSuite": { "total": 1166, "pass": 1006, "fail": 0, "skip": 160 },
+    "rawFullLogSha256": "52ffa99fdc41969cd3c5f8bfe29fa7b72446cd128c7e289bfe202e8e3b386f20",
+    "retainedLog": "agent-full.log.gz",
+    "finalAgentSuite": { "total": 1167, "pass": 1006, "fail": 0, "skip": 161 },
+    "finalRawFullLogSha256": "eda54dff4a680d319aa4b713a2dbd8d3142cf6d90c8bbcf6802f7c5774b41779",
+    "finalRetainedLog": "agent-final-full.log.gz",
+    "focusedSetup": { "pass": 1, "fail": 0, "skipWindowsOnly": 2 }
+  },
+  "windows11Disposable": {
+    "device": "DESKTOP-GK1O0VJ",
+    "testRequestId": "beca978c-6e77-4047-b43a-390b9aa55986",
+    "setupTests": { "pass": 3, "fail": 0, "skip": 0 },
+    "finalParserAndViewRequestId": "30c5ea13-bcd9-4b29-bea0-6e907581ec66",
+    "finalSourceHashAndParserRequestId": "681c58f1-dafe-4f5e-857b-90c2e7cf3763",
+    "updatedPowerShellParserErrors": 0,
+    "freshViewAction": "install",
+    "freshStateItemsAfterReadOnlyView": 0,
+    "standardTokenSetupRefusal": "WINDOWS_ADMINISTRATOR_SETUP_REQUIRED",
+    "forgedEnrollmentRejected": true,
+    "pendingJournal": { "matchingLineageAcceptedWithAclTestSeam": true, "wrongOwnerRejected": true, "wrongTaskRejected": true, "completedRejected": true, "realUnprotectedFixtureRejected": true },
+    "fixtureCleanupRequestId": "830216d0-4d2a-4e96-ae54-86c0377e4b99",
+    "ownedFixtureAbsentAfterCleanup": true,
+    "installedWorkerChanged": false,
+    "administratorSetupAttempted": false
+  },
+  "sourceSha256": {
+    "agent/native/windows/maintenance-setup.ps1": "d4ecebe46c0d9ba9a0e3941ea5fa5d9ae03beb7c599c4aafa11864ee3a77c5ea",
+    "agent/scripts/device-control.ps1": "4eb2f524b5987a9638a1398b4b3a460754a71036986d178d35d61abaf48dc2e5",
+    "agent/scripts/setup-windows-maintenance.ps1": "086c689443b85fd319a8584a4c3042d2b0e36ad07a759a0ef83656f06b352746",
+    "agent/src/companion/package.mjs": "de4d1ad5554b411220edff1aabd9319c04914dcb1d4010b7ff0accb28a536b5f",
+    "agent/tests/windows-maintenance-setup.test.mjs": "c04f108d012a8417b7d286fa3394a435786899d2b1be4d16b07aa3da9de60820"
+  },
+  "ownerInstallation": false,
+  "publishedWindowsInstaller": false,
+  "windows11UpgradeCompleted": false
+}

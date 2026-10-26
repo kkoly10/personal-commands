@@ -3,12 +3,14 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 . (Join-Path (Split-Path $PSScriptRoot -Parent) 'native\windows\device-lifecycle.ps1')
 . (Join-Path (Split-Path $PSScriptRoot -Parent) 'native\windows\local-control.ps1')
+. (Join-Path (Split-Path $PSScriptRoot -Parent) 'native\windows\maintenance-setup.ps1')
 $deviceState = if($StateDir){[IO.Path]::GetFullPath($StateDir)}else{Get-PcDeviceStateDir}
+$agentRoot=Split-Path $PSScriptRoot -Parent
 New-Item -ItemType Directory -Path (Join-Path $deviceState 'runtime') -Force | Out-Null
 $workerPath=Join-Path $PSScriptRoot 'start-device.mjs'
 $form = New-Object Windows.Forms.Form
 $form.Text = 'Personal Commands - Control - This Windows PC'
-$form.Size = New-Object Drawing.Size(620,430)
+$form.Size = New-Object Drawing.Size(620,500)
 $form.StartPosition = 'CenterScreen'
 $label = New-Object Windows.Forms.Label
 $label.Location = New-Object Drawing.Point(20,20)
@@ -16,7 +18,7 @@ $label.Size = New-Object Drawing.Size(570,125)
 $form.Controls.Add($label)
 $notice = New-Object Windows.Forms.Label
 $notice.Text = 'Choose Full Control to run computer commands through your connected AI. Restricted limits commands. Stop and Private mode stay independent. Disconnect stays disconnected until Reconnect. Desktop control needs an awake, signed-in, unlocked Windows session.'
-$notice.Location = New-Object Drawing.Point(20,285)
+$notice.Location = New-Object Drawing.Point(20,350)
 $notice.Size = New-Object Drawing.Size(570,95)
 $form.Controls.Add($notice)
 $privateMarker = Join-Path $deviceState 'runtime\PRIVATE_HUMAN'
@@ -27,6 +29,12 @@ $refresh = {
   $lines=@(("Connection: "+$state.status),$control.message,("Last update: "+$state.updatedAt),("Device: "+$state.deviceId))
   if(Test-Path -LiteralPath (Join-Path $deviceState 'runtime\KILL_SWITCH')){$lines+='Stop marker is present: tools remain held. This window does not clear it.'}
   if($script:pcControlError){$lines+=('Control error: '+$script:pcControlError)}
+  try{
+   $maintenance=Get-PcMaintenanceSetupView -StateDir $deviceState -AgentRoot $agentRoot
+   $lines+=('Maintenance: '+$maintenance.message)
+   $maintenanceButton.Enabled=($maintenance.ready -ne $true -and $maintenance.available -eq $true)
+   $maintenanceButton.Text=if($maintenance.action -eq 'wake'){'Reconnect administrator maintenance'}else{'Set up administrator maintenance'}
+  }catch{$lines+='Maintenance: status unavailable.';$maintenanceButton.Enabled=$false}
   $label.Text=$lines -join [Environment]::NewLine
   $privacyButton.Text = if (Test-Path -LiteralPath $privateMarker) { 'Resume commands' } else { 'Private mode' }
 }
@@ -86,6 +94,22 @@ $disconnectButton.Add_Click({
  }catch{$script:pcControlError='Could not disconnect. '+$_.Exception.Message;& $refresh}
 })
 $form.Controls.Add($disconnectButton)
+$maintenanceButton=New-Object Windows.Forms.Button
+$maintenanceButton.Text='Set up administrator maintenance'
+$maintenanceButton.Location=New-Object Drawing.Point(20,265)
+$maintenanceButton.Size=New-Object Drawing.Size(270,34)
+$maintenanceButton.Add_Click({
+ $script:pcControlError=$null
+ try{
+  $result=Invoke-PcMaintenanceSetup -StateDir $deviceState -AgentRoot $agentRoot
+  if(-not $result.ready){throw 'MAINTENANCE_SETUP_READBACK_FAILED'}
+ }catch{
+  $script:pcControlError=$_.Exception.Message
+  if($script:pcControlError -eq 'WINDOWS_ADMINISTRATOR_SETUP_FAILED'){$script:pcControlError+="; use this Windows account's administrator token. Credentials for a different administrator account cannot enroll this device."}
+ }
+ & $refresh
+})
+$form.Controls.Add($maintenanceButton)
 $timer = New-Object Windows.Forms.Timer
 $timer.Interval = 2000
 $timer.Add_Tick($refresh)
