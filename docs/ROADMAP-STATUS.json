@@ -6038,7 +6038,7 @@
   },
   "windowsTlsReconnect20261026": {
     "scopeId": "SCOPE-052",
-    "status": "TLS_INSTALLED_CONTROL_WINDOW_DELIVERY_PENDING",
+    "status": "TLS_AND_CONTROL_WINDOW_INSTALLED_CANONICAL_DOWNLOAD_PUBLISHED_LIVE_BUTTON_OWNER_CHECK_PENDING",
     "report": "docs/WINDOWS-TLS-RECONNECT-2026-10-26.md",
     "evidence": "docs/evidence/2026-10-26/reconnect-startup/live-before-correction.json",
     "retainedFailureCode": "SELF_SIGNED_CERT_IN_CHAIN",
@@ -6047,9 +6047,24 @@
     "tlsVerificationDisabled": false,
     "permissionChanges": false,
     "candidateInstalled": true,
-    "installedSourceCommit": "08bbecbc6259ec194ec417e8369dd1a37952f971",
-    "controlWindowCorrectionInstalled": false,
+    "installedSourceCommit": "df6fc7630cb7878acc7ee91dde120a46ec36b2e2",
+    "installedTreeDigest": "a66e9d90447b98ad34412d5e8c1e32a630a57ccd717a3a11e6becb8f989e1675",
+    "controlWindowCorrectionInstalled": true,
+    "installedControlWindowVerified": true,
+    "canonicalInstallerPublishedSha256": "85e432f555985f99dfe900339cb6acd6db70ff6f3a97df853e7863178fe8f3ad",
+    "canonicalDeploymentId": "dpl_AxU4ZaJusQTEXCxyrEHGnATqs56z",
     "liveReconnectButton": "LOCAL_OWNER_CONSENT_REQUIRED",
-    "latestNativeControlCasesPassed": 4
+    "latestNativeControlCasesPassed": 4,
+    "macFull": {
+      "passed": 977,
+      "skipped": 178,
+      "failed": 0
+    },
+    "windowsFull": {
+      "passed": 983,
+      "skipped": 162,
+      "failed": 1,
+      "failure": "SIGNED_POLICY_BLOCKED_DISPOSABLE_SNAPSHOT_HELPER"
+    }
   }
 }
