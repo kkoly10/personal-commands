@@ -6007,5 +6007,16 @@
     "publicNativeInstallerQualified": false,
     "remainingNativeDistributionGate": "WINDOWS_APPLICATION_CONTROL_SIGNING",
     "evidence": "docs/evidence/2026-10-25/reconciled-release/final-acceptance.json"
+  },
+  "authorizedLocalControl20261026": {
+    "scopeId": "SCOPE-053",
+    "status": "SOURCE_FIXED_TARGETED_NATIVE_AND_POLICY_VERIFIED_INSTALLED_ACCEPTANCE_PENDING",
+    "report": "docs/AUTHORIZED-LOCAL-CONTROL-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/authorized-local-control/acceptance.json",
+    "localOwnerConsentGuardRemoved": true,
+    "windowsNativeGuardRemoved": true,
+    "requiresNativeFeature": "authorized-local-control-input-v1",
+    "existingAuthorizationAndOwnerStopPreserved": true,
+    "installedVerified": false
   }
 }

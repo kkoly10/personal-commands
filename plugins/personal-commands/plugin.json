@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "Personal Commands",
         "shortDescription": "Your computer, your command.",
-        "longDescription": "Open applications, work with files, run tests and inspect developer projects using the Personal Commands agent connected to your own computer. The computer owner selects Full Control locally; AI agents do not approve their own permissions.",
+        "longDescription": "Open applications, work with files, run tests and inspect developer projects using the Personal Commands agent connected to your own computer. Existing owner authorization covers in-scope work, including requested Personal Commands Control actions such as Reconnect. Current Full/Restricted mode, explicit Stop/privacy and operating-system permissions apply.",
         "developerName": "Personal Commands",
         "category": "Productivity",
         "capabilities": [

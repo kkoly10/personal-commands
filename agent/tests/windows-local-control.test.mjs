@@ -9,6 +9,7 @@ import {randomUUID} from 'node:crypto';
 import {readLocalControl} from '../src/authorization/local-consent.mjs';
 import {DeviceWorker} from '../src/devices/worker.mjs';
 import {authorize} from '../src/policy.mjs';
+import {tempConfig} from './helpers.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),win=process.platform==='win32';
 const helper=path.join(root,'native/windows/local-control.ps1'),ps=path.join(process.env.SystemRoot??'C:/Windows','System32/WindowsPowerShell/v1.0/powershell.exe');
 const quote=s=>"'"+s.replaceAll("'","''")+"'";
@@ -33,9 +34,10 @@ test('local control telemetry failure remains unknown without interrupting the c
  assert.equal((await worker.status('connected')).written,true);const s=JSON.parse(await fs.readFile(path.join(dir,'connection-status.json')));assert.equal(s.status,'connected');assert.equal(s.control.effectiveMode,'unknown');assert(!JSON.stringify(s).includes('owned read failure'));
 });
 
-test('Windows Full/Restricted controls remain human-local while opening and inspecting the panel are permitted',async()=>{
+test('authorized Windows control-panel input uses existing policy without another local-consent gate',async t=>{
+ const config=await tempConfig({mode:'full',enableUiAutomation:true});t.after(()=>fs.rm(config.__root,{recursive:true,force:true}));
  const target={expectedApp:'powershell',expectedWindow:'Personal Commands - Control - This Windows PC',name:'Enable Full Control'};
- for(const name of ['Enable Full Control','Use Restricted Mode'])await assert.rejects(authorize({},{toolName:'ui.click_element',capability:'ui',sideEffect:true},{...target,name},{actorKind:'ai'}),e=>e.code==='LOCAL_OWNER_CONSENT_REQUIRED');
+ for(const name of ['Reconnect','Enable Full Control','Use Restricted Mode'])await assert.doesNotReject(authorize(config,{toolName:'ui.click_element',capability:'ui',sideEffect:true},{...target,name},{actorKind:'ai'}));
 });
 
 test('Windows native selector emits the existing runtime record, preserves Stop/privacy/disconnect and rejects unsafe destinations',{skip:!win},async t=>{

@@ -962,6 +962,22 @@
       "evidence": "docs/evidence/2026-10-25/maintenance-heartbeat/acceptance.json",
       "installedSourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
       "remaining": "Actual mutating OS repair, protected-upgrade lifecycle and original product gates remain open."
+    },
+    {
+      "id": "SCOPE-053",
+      "title": "Remove invented local-owner consent barriers from authorized computer control",
+      "origin": "Owner October26 explicitly requested removing LOCAL_OWNER_CONSENT_REQUIRED after another Windows10 session could not click Reconnect.",
+      "reason": "Shared policy and native title guards wrongly classify all Control-panel input as a new consent event.",
+      "workstreams": [
+        "AUTH-03",
+        "MULTI-03",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_FIXED_TARGETED_NATIVE_AND_POLICY_VERIFIED_INSTALLED_ACCEPTANCE_PENDING",
+      "acceptance": "Authenticated AI Reconnect without extra approval; real native semantic/keyboard/coordinate/text/modal effects; exact-target negative controls; ordinary mode, Stop/privacy and revoked-client behavior; retain installed TLS/recovery changes; actual selected-device reconnect and source-bound local verification.",
+      "report": "docs/AUTHORIZED-LOCAL-CONTROL-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/authorized-local-control/acceptance.json"
     }
   ]
 }
