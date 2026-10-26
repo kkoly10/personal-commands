@@ -8,6 +8,7 @@ import {ownerModeMatches} from './state-file-platform.mjs';
 import {windowsPowerShellProcessSource} from './platform/windows-powershell-process.mjs';
 import {isDataInspectionCommand} from './authorization/data-inspection-command.mjs';
 import {isSourceFileLabelClick} from './authorization/source-file-label.mjs';
+import {isNpmTestSelectorCommand} from './authorization/npm-test-selector-command.mjs';
 
 const DANGEROUS_UI = /\b(send|submit|purchase|buy|pay|checkout|delete|remove|erase|deploy|publish|merge|approve|confirm|transfer|wire|withdraw|close account)\b/i;
 const HUMAN_VERIFICATION_UI = /\b(captcha|hcaptcha|recaptcha|turnstile|i\s*['’]?m\s+not\s+a\s+robot|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|human\s+verification)\b/i;
@@ -29,7 +30,7 @@ const PRIVILEGED = /(^|\s)sudo(\s|$)/i;
 
 export function classifyCommand(command) {
   const text = String(command ?? '');
-  if (HUMAN_VERIFICATION_AUTOMATION.test(text)&&!isDataInspectionCommand(text)) return { level: 'human_verification', reason: 'human-verification automation is not permitted' };
+  if (HUMAN_VERIFICATION_AUTOMATION.test(text)&&!isDataInspectionCommand(text)&&!isNpmTestSelectorCommand(text)) return { level: 'human_verification', reason: 'human-verification automation is not permitted' };
   if (CATASTROPHIC.some((r) => r.test(text))) return { level: 'catastrophic', reason: 'catastrophic system command pattern' };
   if (PRIVILEGED.test(text)) return { level: 'privileged', reason: 'privilege escalation' };
   if (/\bgit\s+push\b/i.test(text)) return { level: 'external', reason: 'git push changes a remote repository' };

@@ -1,0 +1,45 @@
+✔ data-reader patterns and source filenames are not live human-verification automation (3.2434ms)
+✔ reader exceptions never classify code, reader helpers or compound scripts as data (0.7019ms)
+✔ actual Windows syntax analysis preserves data-reader and real-automation distinctions (12696.7724ms)
+✔ Full shell readers do not clear a live browser verification hold or enable solving (885.6557ms)
+✔ a qualified reader returns actual owned source bytes without executing that source (760.2884ms)
+✔ canonical npm test selectors and test filenames are data for ordinary side-effecting test execution (6.015ms)
+✔ npm selector exception excludes custom code, shell/config options, ambiguous syntax and direct challenge automation (0.4318ms)
+✔ actual Windows command analysis accepts canonical selector data while preserving unsupported automation (5865.7806ms)
+✔ test execution preserves Full/capability/Stop/privacy checks and an existing live-browser hold (918.0726ms)
+✔ authorized real npm test selects one harmless fixture and preserves package/test source bytes (1865.908ms)
+ℹ {"packageSha256":"afbdfa341178e339e6e0cbec9af5762d432c80af6ebe8b81945267f570234bff","testSourceSha256":"3ecb5a482a78ed51453e04bb13dd4973648f7d7924a2c61db73f2208b17e0a8e","independentEffects":{"selected":1,"other":0}}
+✔ command classifier catches catastrophic, privileged, network and remote write patterns (2.391ms)
+✔ developer mode denies raw host shell (9.8456ms)
+✔ full shell still blocks network commands and catastrophic commands by default (955.3658ms)
+✔ developer UI requires expected app and rejects dangerous semantic labels (6.2437ms)
+✔ kill switch blocks reads and writes except narrow health (9.2873ms)
+✔ Private Human blocks reads and writes until the marker is removed locally (5.4894ms)
+✔ legacy reboot-pending false positive is reproduced before native syntax refinement (3.0065ms)
+✔ data and comments do not become executable operations (0.351ms)
+✔ literal invocation, module-qualified command and embedded executable paths remain classified (0.9146ms)
+✔ code-bearing arguments and dynamic evaluation keep conservative protection (0.3199ms)
+✔ mismatched, failed, missing or malformed parser facts cannot relax the legacy result (0.2736ms)
+✔ parser failure keeps the prior guard and never evaluates input (0.2989ms)
+✔ human verification protection is not relaxed by a syntax receipt (0.4985ms)
+✔ network and remote writes are classified as invocations rather than log text (0.2116ms)
+✔ native PowerShell parser distinguishes data/comment positions and never executes submitted commands (3031.6496ms)
+✔ native PowerShell parser retains actual operations in nested expressions and quoted invocations (3083.0722ms)
+✔ native policy allows the diagnostic text while retaining the ordinary catastrophic restriction (933.3186ms)
+✔ Full Windows host execution honors an explicitly allowlisted PowerShell (463.4958ms)
+✔ PowerShell is not silently allowlisted or enabled in Restricted mode (14.4285ms)
+✔ other shells and lookalike PowerShell paths keep their existing denial (9.4192ms)
+✔ direct and encoded PowerShell commands retain the existing command checks (3026.7164ms)
+✔ ambiguous flags, stdin and interactive input cannot escape command inspection (10.7864ms)
+✔ Stop and Private Human still block an allowlisted PowerShell (10.2131ms)
+✔ the saved executable policy is visible in policy.status (4.004ms)
+✔ PowerShell script files receive the same command and path checks (1748.1896ms)
+✔ native process tools execute a real PowerShell command, encoded command and script with independent file evidence (2891.0352ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40311.3575

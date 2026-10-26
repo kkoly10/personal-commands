@@ -6129,5 +6129,14 @@
     "existingNativeRoleValidationPreserved": true,
     "compiledEditorFixtureRequiresExplicitSigningPrerequisite": true,
     "installedVerified": false
+  },
+  "npmTestSelectorData20261026": {
+    "scopeId": "SCOPE-058",
+    "status": "SOURCE_FIXED_WINDOWS_REAL_EFFECT_AND_SERIAL_REVIEW_VERIFIED_COMBINED_AND_INSTALLED_PENDING",
+    "report": "docs/NPM-TEST-SELECTORS-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/npm-test-selectors/acceptance.json",
+    "testExecutionIsReadOnly": false,
+    "installedVerified": false,
+    "securitySettingsChanged": false
   }
 }

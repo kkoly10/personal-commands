@@ -25,7 +25,6 @@ const automation=[
  'node -e "require(\'playwright\'); solve(\'captcha\')"',
  'python -c "import pyautogui; pyautogui.click(captcha)"',
  'playwright captcha solve',
- 'npm test -- --test-name-pattern=playwright-captcha',
  'rg --pre="python playwright-captcha.py" captcha .',
  'rg --hostname-bin playwright-captcha captcha .',
  'git -c diff.external=playwright-captcha diff -- .',
