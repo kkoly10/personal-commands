@@ -1,0 +1,175 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import net from 'node:net';
+import path from 'node:path';
+import {createHash,randomBytes,randomUUID} from 'node:crypto';
+import {tempConfig} from './helpers.mjs';
+import {windowsCloudRuntime} from '../src/devices/windows-cloud-runtime.mjs';
+import {createMeshRecoveryLoopback,meshRecoveryProof} from '../src/devices/mesh-recovery-loopback.mjs';
+import {MESH_RECOVERY_PORT,readMeshRecoveryKey,provisionMeshRecoveryKey} from '../src/devices/mesh-recovery-key.mjs';
+import {runAnnouncedWorker} from '../src/devices/announced-worker.mjs';
+
+const deviceId='168acccf-016e-492c-8543-26b8b33c7049',principal='a'.repeat(64);
+const token=()=>randomBytes(32).toString('base64url');
+const signed=(credential,tool,args={},extra={})=>{
+ const request={version:1,requestId:randomUUID(),deviceId,principal,tool,args,...extra};
+ return {...request,proof:meshRecoveryProof(credential,request)};
+};
+async function rpc(port,request,{chunks=null,abort=false}={}){
+ return new Promise((resolve,reject)=>{
+  const socket=net.connect(port,'127.0.0.1');let bytes='';
+  socket.on('connect',()=>{const input=Buffer.from(JSON.stringify(request)+'\n');if(chunks){socket.write(input.subarray(0,chunks));setTimeout(()=>socket.write(input.subarray(chunks)),10);}else socket.write(input);if(abort){socket.destroy();resolve(null);}});
+  socket.on('data',data=>bytes+=data.toString());socket.on('error',reject);socket.on('end',()=>{if(!abort)try{resolve(JSON.parse(bytes.trim()));}catch(e){reject(e);}});
+ });
+}
+async function fixture(config={}){
+ const c=await tempConfig({mode:'full',...config}),credential=token(),runtime=windowsCloudRuntime(c,{deviceToken:token()});await runtime.agent.init();
+ let listener=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0});await listener.start();
+ return {c,credential,runtime,get listener(){return listener;},set listener(x){listener=x;},get port(){return listener.address().port;},async close(){await listener.close();await runtime.close();await fs.rm(c.__root,{recursive:true,force:true});}};
+}
+
+test('exact device, HMAC proof and AI identity gate the loopback; listener is not public',async()=>{
+ const f=await fixture();try{
+  assert.equal(f.listener.address().address,'127.0.0.1');
+  const ok=await rpc(f.port,signed(f.credential,'system.info'));
+  assert.equal(ok.effectOutcome,'completed');assert.equal(ok.deviceId,deviceId);assert.equal(typeof ok.result.hostname,'string');
+  await assert.rejects(fs.access(path.join(f.c.stateDir,'mesh-recovery-requests')));
+  const wrongDevice=signed(f.credential,'system.info',{}, {deviceId:randomUUID()});
+  assert.equal((await rpc(f.port,wrongDevice)).error.code,'MESH_RECOVERY_REQUEST_INVALID');
+  const wrongKey=signed(token(),'system.info');assert.equal((await rpc(f.port,wrongKey)).error.code,'MESH_RECOVERY_AUTHENTICATION_FAILED');
+  const wrongIdentity=signed(f.credential,'system.info');wrongIdentity.principal='b'.repeat(64);
+  assert.equal((await rpc(f.port,wrongIdentity)).error.code,'MESH_RECOVERY_AUTHENTICATION_FAILED');
+  const injected=signed(f.credential,'system.info',{}, {kind:'human'});
+  assert.equal((await rpc(f.port,injected)).error.code,'MESH_RECOVERY_REQUEST_INVALID');
+ }finally{await f.close();}
+});
+
+test('UTF-8 split inside Unicode JSON preserves a valid HMAC and real file result',async()=>{
+ const f=await fixture();try{
+  const file=path.join(f.c.__root,'résumé 🧪.txt'),req=signed(f.credential,'filesystem.write',{path:file,content:'café 🧪',operationId:'mesh-unicode-file-01'});
+  const encoded=Buffer.from(JSON.stringify(req)+'\n'),split=encoded.indexOf(Buffer.from('é'))+1;
+  const receipt=await rpc(f.port,req,{chunks:split});
+  assert.equal(receipt.effectOutcome,'completed');assert.equal(await fs.readFile(file,'utf8'),'café 🧪');
+ }finally{await f.close();}
+});
+
+test('lost acknowledgement and worker restart do not execute the same request twice',async()=>{
+ const f=await fixture();try{
+  const file=path.join(f.c.__root,'effect.txt'),req=signed(f.credential,'filesystem.write',{path:file,content:'once',operationId:'mesh-lost-ack-01'});
+  await rpc(f.port,req,{abort:true});
+  for(let i=0;i<100;i++){if(await fs.readFile(file,'utf8').catch(()=>null)==='once')break;await new Promise(r=>setTimeout(r,20));}
+  assert.equal(await fs.readFile(file,'utf8'),'once');
+  const duplicate=await rpc(f.port,req);
+  assert.match(duplicate.error.code,/MESH_RECOVERY_(RESULT_ALREADY_RECORDED|OUTCOME_UNKNOWN)/);
+  await f.listener.close();f.listener=createMeshRecoveryLoopback({runtime:f.runtime,deviceId,credential:f.credential,stateDir:f.c.stateDir,port:0});await f.listener.start();
+  assert.match((await rpc(f.port,req)).error.code,/MESH_RECOVERY_(RESULT_ALREADY_RECORDED|OUTCOME_UNKNOWN)/);
+  assert.equal(await fs.readFile(file,'utf8'),'once');
+  const conflict=signed(f.credential,'filesystem.write',{path:file,content:'twice',operationId:'mesh-lost-ack-02'},{requestId:req.requestId});
+  assert.equal((await rpc(f.port,conflict)).error.code,'MESH_RECOVERY_REQUEST_CONFLICT');
+ }finally{await f.close();}
+});
+
+test('case-distinct signed request IDs retain distinct journals on case-insensitive Windows filesystems',async()=>{
+ const f=await fixture();try{
+  const file=path.join(f.c.__root,'case-distinct.txt'),args={path:file,content:'same',overwrite:true};
+  const upper=signed(f.credential,'filesystem.write',args,{requestId:'CaseSensitive01'});
+  const lower=signed(f.credential,'filesystem.write',args,{requestId:'casesensitive01'});
+  const first=await rpc(f.port,upper),second=await rpc(f.port,lower);
+  assert.equal(first.effectOutcome,'completed',JSON.stringify(first));
+  assert.equal(second.effectOutcome,'completed',JSON.stringify(second));
+  assert.equal(await fs.readFile(file,'utf8'),'same');
+  assert.equal((await fs.readdir(path.join(f.c.stateDir,'mesh-recovery-requests'))).length,2);
+ }finally{await f.close();}
+});
+
+test('an optional side-effect operationId is pinned to the authenticated request ID',async()=>{
+ const f=await fixture();try{
+  const file=path.join(f.c.__root,'pinned.txt'),request=signed(f.credential,'filesystem.write',{path:file,content:'one'});
+  assert.equal((await rpc(f.port,request)).effectOutcome,'completed');
+  const history=await fs.readFile(f.c.idempotencyFile,'utf8');
+  const ownerBoundId=createHash('sha256').update('hub-'+principal+'\0'+request.requestId).digest('hex');
+  assert.ok(history.split('\n').some(line=>line.includes(`"operationId":"${ownerBoundId}"`)));
+  assert.equal((await rpc(f.port,request)).error.code,'MESH_RECOVERY_RESULT_ALREADY_RECORDED');
+ }finally{await f.close();}
+});
+
+test('a full agent-runtime restart preserves recovery replay refusal and the original file',async()=>{
+ const c=await tempConfig({mode:'full'}),credential=token(),deviceToken=token(),file=path.join(c.__root,'restart.txt');
+ let runtime=windowsCloudRuntime(c,{deviceToken}),listener;
+ try{
+  await runtime.agent.init();listener=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0});await listener.start();
+  const request=signed(credential,'filesystem.write',{path:file,content:'first',operationId:'mesh-runtime-restart-01'});
+  assert.equal((await rpc(listener.address().port,request)).effectOutcome,'completed');
+  await listener.close();await runtime.close();
+  runtime=windowsCloudRuntime(c,{deviceToken});await runtime.agent.init();listener=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0});await listener.start();
+  assert.equal((await rpc(listener.address().port,request)).error.code,'MESH_RECOVERY_RESULT_ALREADY_RECORDED');
+  assert.equal(await fs.readFile(file,'utf8'),'first');
+ }finally{await listener?.close();await runtime.close();await fs.rm(c.__root,{recursive:true,force:true});}
+});
+
+test('owner Stop and Private mode deny AI operations; Full mode remains runtime policy',async()=>{
+ const f=await fixture({mode:'full'});try{
+  const blockedFile=path.join(f.c.__root,'blocked-by-owner.txt');
+  await fs.writeFile(path.join(f.c.stateDir,'PRIVATE_HUMAN'),'owned fixture');
+  assert.equal((await rpc(f.port,signed(f.credential,'filesystem.write',{path:blockedFile,content:'bad',operationId:'mesh-private-denied-01'}))).error.code,'PRIVATE_HUMAN_ACTIVE');
+  await assert.rejects(fs.access(blockedFile));
+  await fs.rm(path.join(f.c.stateDir,'PRIVATE_HUMAN'));
+  await fs.writeFile(f.c.killSwitchFile,'STOP');
+  assert.equal((await rpc(f.port,signed(f.credential,'filesystem.write',{path:blockedFile,content:'bad',operationId:'mesh-stop-denied-01'}))).error.code,'KILL_SWITCH_ACTIVE');
+  await assert.rejects(fs.access(blockedFile));
+  await fs.rm(f.c.killSwitchFile);
+  const health=await rpc(f.port,signed(f.credential,'system.health'));
+  assert.equal(health.result.killSwitchActive,false);
+ }finally{await f.close();}
+ const restricted=await fixture({mode:'developer',enableHostShell:true});try{
+  const receipt=await rpc(restricted.port,signed(restricted.credential,'shell.exec',{command:'echo should-not-run',operationId:'mesh-restricted-01'}));
+  assert.equal(receipt.error.code,'FULL_MODE_REQUIRED');assert.notEqual(receipt.effectOutcome,'completed');
+ }finally{await restricted.close();}
+});
+
+test('a privacy transition during one in-flight request suppresses the result',async()=>{
+ const c=await tempConfig({mode:'full'}),credential=token();let enter,release;
+ const entered=new Promise(r=>enter=r),waiting=new Promise(r=>release=r),file=path.join(c.__root,'must-not-appear.txt');
+ const runtime=windowsCloudRuntime(c,{deviceToken:token(),capabilityProviders:[{tool:'filesystem.write',platform:process.platform,execute:async(_args,context)=>{enter();await waiting;await context.assertActive();await fs.writeFile(file,'bad');return {ok:true};}}]});
+ await runtime.agent.init();const listener=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0});await listener.start();
+ try{
+  const pending=rpc(listener.address().port,signed(credential,'filesystem.write',{path:file,content:'bad',operationId:'mesh-inflight-private-01'}));
+  await entered;await fs.writeFile(path.join(c.stateDir,'PRIVATE_HUMAN'),'owned fixture');release();
+  const receipt=await pending;assert.match(receipt.error.code,/PRIVATE_HUMAN/);await assert.rejects(fs.access(file));
+ }finally{release();await listener.close();await runtime.close();await fs.rm(c.__root,{recursive:true,force:true});}
+});
+
+test('reply timeout marks the outcome unknown and never replays an in-flight effect',async()=>{
+ const c=await tempConfig({mode:'full'}),credential=token();let enter,release;
+ const entered=new Promise(r=>enter=r),waiting=new Promise(r=>release=r),file=path.join(c.__root,'timeout.txt');
+ const runtime=windowsCloudRuntime(c,{deviceToken:token(),capabilityProviders:[{tool:'filesystem.write',platform:process.platform,execute:async(_args,context)=>{enter();await waiting;await context.assertActive();await fs.writeFile(file,'once');return {ok:true};}}]});
+ await runtime.agent.init();const listener=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0,replyMs:35});await listener.start();
+ try{
+  const request=signed(credential,'filesystem.write',{path:file,content:'once',operationId:'mesh-timeout-01'});
+  const pending=rpc(listener.address().port,request);await entered;
+  const timedOut=await pending;assert.equal(timedOut.error.code,'MESH_RECOVERY_REPLY_TIMEOUT');assert.equal(timedOut.effectOutcome,'unknown');
+  assert.equal((await rpc(listener.address().port,request)).error.code,'MESH_RECOVERY_OUTCOME_UNKNOWN');
+  release();
+  for(let i=0;i<100;i++){if(await fs.readFile(file,'utf8').catch(()=>null)==='once')break;await new Promise(r=>setTimeout(r,10));}
+  assert.equal(await fs.readFile(file,'utf8'),'once');
+  for(let i=0;i<100;i++){const replay=await rpc(listener.address().port,request);if(replay.error.code==='MESH_RECOVERY_RESULT_ALREADY_RECORDED')break;await new Promise(r=>setTimeout(r,10));}
+  assert.equal((await rpc(listener.address().port,request)).error.code,'MESH_RECOVERY_RESULT_ALREADY_RECORDED');
+ }finally{release();await listener.close();await runtime.close();await fs.rm(c.__root,{recursive:true,force:true});}
+});
+
+test('recovery credential is device-bound, sealed locally, and refreshed through device-authenticated route',async()=>{
+ const c=await tempConfig(),credential=token(),connection={deviceId,url:'https://example.test',token:token()};try{
+  assert.equal(await readMeshRecoveryKey({stateDir:c.stateDir,deviceId,unprotect:async s=>Buffer.from(s,'base64').toString()}),null);
+  const saved=await provisionMeshRecoveryKey({stateDir:c.stateDir,connection,session:'fixture-session-01',request:async(_connection,route)=>{assert.match(route,/recovery-key\?session=fixture-session-01/);return {version:1,deviceId,port:MESH_RECOVERY_PORT,credential};},protect:async s=>Buffer.from(s).toString('base64')});
+  assert.equal(saved,credential);assert.ok(!(await fs.readFile(path.join(c.stateDir,'mesh-recovery.dpapi'),'utf8')).includes(credential));
+  assert.equal(await readMeshRecoveryKey({stateDir:c.stateDir,deviceId,unprotect:async s=>Buffer.from(s,'base64').toString()}),credential);
+  await assert.rejects(readMeshRecoveryKey({stateDir:c.stateDir,deviceId:randomUUID(),unprotect:async s=>Buffer.from(s,'base64').toString()}),{code:'MESH_RECOVERY_CREDENTIAL_INVALID'});
+ }finally{await fs.rm(c.__root,{recursive:true,force:true});}
+});
+
+test('initial cloud announce failure retries without ending the local recovery process',async()=>{
+ const calls=[];let attempts=0;const worker={stopped:false,status:async(...args)=>calls.push(['status',...args]),run:async()=>calls.push(['run']),stop:code=>{calls.push(['stop',code]);}};
+ await runAnnouncedWorker({worker,announce:async()=>{attempts++;if(attempts<3)throw Object.assign(Error('unavailable'),{code:'DEVICE_DATABASE_UNAVAILABLE'});calls.push(['announce']);},afterAnnounce:async()=>calls.push(['credential']),pause:async()=>{}});
+ assert.equal(attempts,3);assert.deepEqual(calls.map(x=>x[0]),['status','status','announce','credential','run']);
+});

@@ -14,6 +14,9 @@ import extraCatalog from '../protocol/device-extra-tools.json' with {type:'json'
 import {windowsCloudRuntime} from '../src/devices/windows-cloud-runtime.mjs';
 import {effectiveAuthorizationConfig} from '../src/authorization/effective-config.mjs';
 import {readLocalControl} from '../src/authorization/local-consent.mjs';
+import {readMeshRecoveryKey,provisionMeshRecoveryKey} from '../src/devices/mesh-recovery-key.mjs';
+import {createMeshRecoveryLoopback} from '../src/devices/mesh-recovery-loopback.mjs';
+import {runAnnouncedWorker} from '../src/devices/announced-worker.mjs';
 const mac=process.platform==='darwin';
 const dir=process.env.PC_DEVICE_STATE??path.join(os.homedir(),mac?'.komlan-agent/devices/cloud':'.personal-commands-device');
 await fs.mkdir(dir,{recursive:true});
@@ -50,7 +53,25 @@ if(action==='enroll'){
  const enrollment=await hubRequest({url,token:'pairing'},'/enroll',{body:{...invitation,platform:process.platform,hostname:os.hostname(),capabilities,tools}});
  await writeConnection({url,...enrollment});console.log(JSON.stringify({enrolled:true,deviceId:enrollment.deviceId,capabilities:capabilities.length}));await runtime.close?.();
 }else if(action==='run'){
- const connection=await readSecret('device');const worker=new DeviceWorker({config:connection,runtime,stateDir:dir,statusMetadata,heartbeat:session=>hubRequest(connection,`/devices/${connection.deviceId}/heartbeat`,{body:{session}})});await hubRequest(connection,`/devices/${connection.deviceId}/announce`,{body:{hostname:os.hostname(),capabilities,tools,session:worker.session}});worker.announced=true;
- for(const signal of ['SIGTERM','SIGINT'])process.on(signal,async()=>{worker.stop();await runtime.close?.();process.exit(0);});
- try{await worker.run();if(!mac)process.exitCode=terminalWorkerExitCode(worker.terminalReason);}finally{await runtime.close?.();}
+ const connection=await readSecret('device');const worker=new DeviceWorker({config:connection,runtime,stateDir:dir,statusMetadata,heartbeat:session=>hubRequest(connection,`/devices/${connection.deviceId}/heartbeat`,{body:{session}})});
+ let recovery=null;
+ const recoveryStatus=async code=>{if(!mac)await fs.writeFile(path.join(dir,'mesh-recovery-status.json'),JSON.stringify({at:new Date().toISOString(),code}),{mode:0o600}).catch(()=>{});};
+ const activateRecovery=async credential=>{
+  if(mac||!credential)return;
+  if(recovery){recovery.rotateCredential(credential);return;}
+  const service=createMeshRecoveryLoopback({runtime,deviceId:connection.deviceId,credential,stateDir:dir});
+  try{await service.start();recovery=service;await recoveryStatus('LISTENING');}catch(error){await recoveryStatus(error.code??'MESH_RECOVERY_LISTEN_FAILED');}
+ };
+ if(!mac){
+  try{await activateRecovery(await readMeshRecoveryKey({stateDir:dir,deviceId:connection.deviceId}));}
+  catch(error){await recoveryStatus(error.code??'MESH_RECOVERY_CREDENTIAL_INVALID');}
+ }
+ for(const signal of ['SIGTERM','SIGINT'])process.on(signal,async()=>{worker.stop();await recovery?.close();await runtime.close?.();process.exit(0);});
+ try{
+  await runAnnouncedWorker({worker,
+   announce:()=>hubRequest(connection,`/devices/${connection.deviceId}/announce`,{body:{hostname:os.hostname(),capabilities,tools,session:worker.session}}),
+   afterAnnounce:async()=>{if(!mac)try{await activateRecovery(await provisionMeshRecoveryKey({stateDir:dir,connection,session:worker.session}));}catch(error){await recoveryStatus(error.code??'MESH_RECOVERY_PROVISION_FAILED');}}
+  });
+  if(!mac)process.exitCode=terminalWorkerExitCode(worker.terminalReason);
+ }finally{await recovery?.close();await runtime.close?.();}
 }else throw Error('Use cloud-device.mjs enroll [url] or run');
