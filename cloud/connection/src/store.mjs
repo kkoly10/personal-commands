@@ -1,5 +1,6 @@
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
+import {assertNoUnmanagedMeshInstall} from './windows-installer-guard.mjs';
 const digest=x=>createHash('sha256').update(String(x)).digest('hex');
 const fail=code=>Object.assign(Error(code),{code});
 const stable=v=>Array.isArray(v)?'['+v.map(stable).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}':JSON.stringify(v);
@@ -55,6 +56,7 @@ export class ConnectionStore {
  complete(deviceId,token,body){return this.rpc('complete',{...body,deviceId,tokenHash:digest(token)});}
  async call({deviceId,tool,args={},principal,requestId}){
   if(typeof principal!=='string'||!/^[a-f0-9]{64}$/.test(principal)||typeof tool!=='string'||tool.length>100||!args||typeof args!=='object'||Array.isArray(args))throw fail('DEVICE_INPUT_INVALID');
+  assertNoUnmanagedMeshInstall(tool,args);
   const argumentsBytes=Buffer.byteLength(JSON.stringify(args));
   if(argumentsBytes>65536)throw Object.assign(fail('DEVICE_INPUT_TOO_LARGE'),{maximumArgumentsBytes:65536,actualArgumentsBytes:argumentsBytes,effectOutcome:'not_started'});
   if(requestId!==undefined&&!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(requestId))throw fail('DEVICE_REQUEST_ID_INVALID');

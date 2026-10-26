@@ -1,6 +1,7 @@
 import {createHash,createHmac,randomUUID,timingSafeEqual} from 'node:crypto';
 import WebSocket from 'ws';
 import {deriveMeshRecoveryKey} from './mesh-recovery-key.mjs';
+import {assertNoUnmanagedMeshInstall} from './windows-installer-guard.mjs';
 
 const fail=(code,effectOutcome='not_started')=>Object.assign(Error(code),{code,effectOutcome});
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
@@ -182,6 +183,7 @@ export function createMeshRpcService({config,transport,master}){
   if(!config||!uuid.test(id??'')||!requestIdPattern.test(requestId??'')||!principalPattern.test(principal??'')||!toolPattern.test(tool??'')||
    !args||typeof args!=='object'||Array.isArray(args))throw fail('MESH_RPC_INPUT_INVALID');
   validateArgs(args);
+  assertNoUnmanagedMeshInstall(tool,args);
   if(config.disabledDevices?.includes(id))throw fail('MESH_DEVICE_DISABLED');
   const credential=deriveMeshRecoveryKey(master,id);
   // Already installed agents keep their exact mapping. Newly paired agents

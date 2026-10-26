@@ -25,6 +25,7 @@ import {effectiveAuthorizationConfig} from './authorization/effective-config.mjs
 import {ProfilePolicyGate} from './authorization/policy-gate.mjs';
 import {VerifiedTargetRegistry} from './authorization/target-registry.mjs';
 import {readRuntimeProvenance} from './installation/runtime-provenance.mjs';
+import {assertNoUnmanagedMeshInstall} from './platform/windows-installer-guard.mjs';
 import {policyReadiness} from './capability-contracts.mjs';
 import {taskSchema,expectationsMatch} from './tasks/task-schema.mjs';
 import {taskRequestReceipt,taskConsentContract} from './tasks/task-request-context.mjs';
@@ -272,6 +273,7 @@ export class AgentRuntime {
       if(['download.status','download.cancel'].includes(toolName)&&context.kind!=='human'){const job=await this.registry.get('download.status').handler({id:args.id});if((job.ownerClientId??'legacy-mcp')!==context.clientId)throw new PolicyError('Download belongs to another authenticated client.','DOWNLOAD_OWNER_MISMATCH');}
       const effective=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);
       await authorize(effective,{...tool.meta,toolName},args,{actorKind:context.kind});
+      assertNoUnmanagedMeshInstall(toolName,args,this.config.platform??process.platform);
       if(this.config.authorizationPolicyEnforced===true)await this.profilePolicy.enforce({tool:toolName,meta:tool.meta,args,
         privateHuman:isAi&&(this.privacy.refresh().privateHuman||this.remoteSessions.privateHumanActive()),killSwitch:await killSwitchActive(this.config)});
       await fence();
