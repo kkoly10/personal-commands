@@ -15,6 +15,7 @@ function Get-PcMaintenanceSetupView([string]$StateDir,[string]$AgentRoot) {
   if((Get-FileHash -LiteralPath $installed -Algorithm SHA256).Hash.ToLowerInvariant() -ceq $hash){return @{ready=$false;available=$true;action='wake';message='Administrator maintenance can reconnect without setup.'}}
  }
  if(Test-Path -LiteralPath (Join-Path $StateDir 'maintenance-executor.json')){
+  if($observed.storageVerified -ne $true){return @{ready=$false;available=$false;message='Maintenance enrollment cannot be verified; local repair is needed.'}}
   if(-not (Test-Path -LiteralPath (Join-Path $AgentRoot 'scripts\update-windows-maintenance.ps1'))){return @{ready=$false;available=$false;message='Maintenance update is unavailable in this release.'}}
   return @{ready=$false;available=$true;action='update';message='Administrator maintenance needs one local Windows update.'}
  }

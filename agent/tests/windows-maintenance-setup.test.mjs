@@ -22,7 +22,7 @@ test('maintenance setup ships as a separate local administrator handoff, not an 
  assert.match(helper,/windows-maintenance-wake\.ps1/);
  assert.match(setup,/WINDOWS_ADMINISTRATOR_SETUP_REQUIRED/);
  assert.match(setup,/MAINTENANCE_OWNER_STATE_REQUIRED/);
- for(const name of ['setup-windows-maintenance.ps1','install-windows-maintenance.ps1','maintenance-setup.ps1'])assert(packageSource.includes(name),name);
+ for(const name of ['setup-windows-maintenance.ps1','install-windows-maintenance.ps1','update-windows-maintenance.ps1','maintenance-setup.ps1'])assert(packageSource.includes(name),name);
  assert.doesNotMatch(catalog,/maintenance\.setup|setup-windows-maintenance/);
  assert.match(installer,/RequestExecutionLevel user/);
  assert.doesNotMatch(installer,/RequestExecutionLevel admin/);
@@ -47,5 +47,5 @@ test('local maintenance view and setup script do not mutate disposable state und
  await fs.writeFile(path.join(state,'maintenance-executor.json'),'{}');
  const oldView=run(`. ${quote(path.join(agent,'native/windows/maintenance-setup.ps1'))};Get-PcMaintenanceSetupView -StateDir ${quote(state)} -AgentRoot ${quote(agent)}|ConvertTo-Json -Compress`);
  assert.equal(oldView.status,0,oldView.stderr||oldView.stdout);
- assert.equal(JSON.parse(oldView.stdout.trim()).available,false,'an enrolled old broker cannot prompt when this release has no updater');
+ assert.equal(JSON.parse(oldView.stdout.trim()).available,false,'an unverified enrollment cannot prompt for an update');
 });

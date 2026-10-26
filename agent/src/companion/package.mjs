@@ -78,11 +78,7 @@ export async function buildCompanion({root=agentRoot,output,node=process.execPat
    // The installer uses the same worker, supervisor and local controls. Ship
    // this bounded list, never the checkout's build scripts or QA evidence.
    await fs.mkdir(path.join(stage,'scripts'));
-   for(const name of ['start-device.mjs','cloud-device.mjs','device-worker.mjs','mcp-client.mjs','device-control.ps1','enroll-cloud-device.mjs','preflight-windows-native.mjs','verify-windows-service.mjs','install-windows-device.ps1','uninstall-windows-device.ps1','setup-windows-maintenance.ps1','install-windows-maintenance.ps1'])await fs.copyFile(path.join(root,'scripts',name),path.join(stage,'scripts',name));
-   // The protected broker updater is introduced by the signed-driver repair.
-   // Older releases can still install the fixed broker, but cannot update it.
-   const updater=path.join(root,'scripts','update-windows-maintenance.ps1');
-   if(await fs.stat(updater).then(s=>s.isFile(),e=>{if(e.code==='ENOENT')return false;throw e;}))await fs.copyFile(updater,path.join(stage,'scripts','update-windows-maintenance.ps1'));
+   for(const name of ['start-device.mjs','cloud-device.mjs','device-worker.mjs','mcp-client.mjs','device-control.ps1','enroll-cloud-device.mjs','preflight-windows-native.mjs','verify-windows-service.mjs','install-windows-device.ps1','uninstall-windows-device.ps1','setup-windows-maintenance.ps1','install-windows-maintenance.ps1','update-windows-maintenance.ps1'])await fs.copyFile(path.join(root,'scripts',name),path.join(stage,'scripts',name));
   }
   const runtimeName=process.platform==='win32'?'runtime/node.exe':'runtime/node';await fs.mkdir(path.join(stage,'runtime'));await fs.copyFile(node,path.join(stage,runtimeName));await fs.chmod(path.join(stage,runtimeName),0o755);await fs.writeFile(path.join(stage,'runtime/LICENSE'),license);
   if(process.platform==='win32'){
