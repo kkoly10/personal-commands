@@ -6060,7 +6060,19 @@
     },
     "nativeExplicitNonfocusedReadVerified": true,
     "originalIntermittentCauseClosed": false,
-    "nativeOriginalAmbiguityRecoveryObserved": false,
-    "installed": false
+    "nativeOriginalAmbiguityRecoveryObserved": true,
+    "installed": false,
+    "workflowAcceptance": {
+      "evidence": "docs/evidence/2026-10-26/edge-active-target/workflow-qualification.json",
+      "status": "LOCAL_WINDOWS_OWNED_WORKFLOW_VERIFIED_UNSCOPED_FOCUS_CAUSE_OPEN",
+      "finalNative": {
+        "pass": 2,
+        "fail": 0,
+        "skip": 0
+      },
+      "originalAmbiguityObservedInFinalRun": false,
+      "observedNamedReadRecoveries": 2,
+      "scope": "EXPLICIT_EXISTING_DOCUMENT_READ_ONLY"
+    }
   }
 }

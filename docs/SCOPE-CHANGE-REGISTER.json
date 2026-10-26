@@ -1023,10 +1023,11 @@
         "QA-03"
       ],
       "displaces": [],
-      "status": "SOURCE_FIXED_TARGETED_RUNTIME_AND_NATIVE_EXPLICIT_READ_VERIFIED_ORIGINAL_FOREGROUND_CAUSE_OPEN",
+      "status": "SOURCE_FIXED_ACTIONABLE_RECOVERY_AND_LOCAL_OWNED_WORKFLOW_VERIFIED_UNSCOPED_FOCUS_CAUSE_OPEN",
       "acceptance": "Bounded historical target details; no arbitrary target selection; fresh explicit target read without mutation replay; actual isolated nonfocused reads and independent HTTP counts; preserve original intermittent foreground and failed controlled-window probe evidence.",
       "report": "docs/WINDOWS-EDGE-ACTIVE-TARGET-2026-10-26.md",
-      "evidence": "docs/evidence/2026-10-26/edge-active-target/recovery-qualification.json"
+      "evidence": "docs/evidence/2026-10-26/edge-active-target/recovery-qualification.json",
+      "workflowEvidence": "docs/evidence/2026-10-26/edge-active-target/workflow-qualification.json"
     }
   ]
 }
