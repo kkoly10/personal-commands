@@ -1177,6 +1177,18 @@
       "acceptance": "Source-bound signed INF and hardware checks; revoked authority before dispatch; uncertain effect reconciliation; native Windows disposable test; unchanged installed broker; administrator-only protected updater; complete local regressions. Native Windows 10 administrator installation and driver/OS upgrade outcomes remain open.",
       "report": "docs/WINDOWS-SIGNED-DRIVER-MAIN-2026-10-26.md",
       "evidence": "docs/evidence/2026-10-26/signed-driver-main/native-windows-qa.md"
+    },
+    {
+      "id": "SCOPE-064",
+      "title": "Package one-time local Windows administrator maintenance setup",
+      "origin": "Owner requested remote fixed maintenance without repeated per-task administrator prompts while preparing the Windows 11 upgrade.",
+      "reason": "The existing protected broker needs a legitimate initial elevated enrollment or update, but the Windows companion did not ship a local Control-window handoff and its updater.",
+      "workstreams": ["FS-3", "QA-02"],
+      "displaces": [],
+      "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_OWNER_INSTALLATION_OPEN",
+      "acceptance": "A packaged local same-account administrator handoff, no remote elevation tool, verified protected broker readback, protected pending-update recovery, no UAC for matching stopped broker, preserved Stop/Private, and owner-computer installation and fixed-plan acceptance.",
+      "report": "docs/WINDOWS-ADMINISTRATOR-MAINTENANCE-SETUP-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/windows-administrator-maintenance-setup/acceptance.json"
     }
   ]
 }
