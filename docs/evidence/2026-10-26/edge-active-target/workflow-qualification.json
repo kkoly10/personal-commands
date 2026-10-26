@@ -1,0 +1,244 @@
+{
+  "scopeId": "SCOPE-056",
+  "baseProductSource": "22475da03a4980827f394e75df61cfdc5ba9712a",
+  "at": "2026-10-26T14:24:37.891Z",
+  "source": {
+    "agent/src/platform/windows-browser.mjs": "0cb1abe18ee775d7ffa1736ed3846e0e14a62bd7ce029b0a8facf6444e937274",
+    "agent/tests/windows-browser.test.mjs": "d8873ab7da8b69b65a1ce3bebcdcd12b106c843de6dc72531f49978b718202b7",
+    "agent/tests/fixtures/windows-browser-read-recovery.mjs": "2420196decdfcf0a76cf6d4775d6e624b7b7555326e073a79fed34b61bd06ec4",
+    "agent/tests/windows-browser-recovery-oracle.test.mjs": "ddaf89334630fcb463377d25a4b51c04feec16f7caa01d71f90c339530405986"
+  },
+  "artifacts": {
+    "workflow-recovery-oracle.tap": "803d2e512432ab19b32eb71bc37793e99d64092858b31fabeac6a02f6b2524a8",
+    "workflow-recovery-oracle-final.tap": "3ad8081520cfa14d81a74be8ab7443076a39c2b8e282b5e8a279f64a058151dc",
+    "workflow-recovery-native-title-oracle-red.tap": "f4747e41796c94aea7bc89ea2d752e463177a731ffa641685833870eee9f5599",
+    "workflow-recovery-native-final.tap": "cda1abef7889df9a08836e66025b6eedffe30f36ca3eed38f86576f28ce7557e"
+  },
+  "changes": "ACCEPTANCE_ORACLE_AND_EVIDENCE_ONLY",
+  "runtimeSelectionPolicyChanged": false,
+  "finalOracleTests": {
+    "pass": 4,
+    "fail": 0,
+    "skip": 0
+  },
+  "earlierCombinedOracleRuntimeProvider": {
+    "pass": 12,
+    "fail": 0,
+    "skip": 0
+  },
+  "nativeOriginalAmbiguityRecoveryObserved": true,
+  "nativeRecoveryCount": 2,
+  "nativeRecoveryObservationRun": "workflow-recovery-native-title-oracle-red.tap",
+  "nativeRecoveryRunCompleteWorkflow": false,
+  "initialNativeRun": {
+    "pass": 1,
+    "fail": 1,
+    "skip": 0,
+    "failure": "New title oracle wrongly used transitional creation-time Target title as independent expectation; corrected to served fixture constant. Original ambiguity and successful exact-read recoveries retained."
+  },
+  "finalNativeRun": {
+    "pass": 2,
+    "fail": 0,
+    "skip": 0,
+    "originalAmbiguityOccurred": false,
+    "scope": "COMPLETE_OWNED_DOCUMENT_WORKFLOW",
+    "perBrowser": {
+      "requests": {
+        "one": 1,
+        "two": 1,
+        "slow": 1
+      },
+      "targetCreations": 2,
+      "navigations": 3,
+      "activationAttempts": 3,
+      "intentionalTargetClosures": 1
+    }
+  },
+  "originalUnscopedFocusCauseClosed": false,
+  "installed": false,
+  "actualChatGPTVerified": false,
+  "review": {
+    "agent": "native_control_fix",
+    "result": "Independent design and postimplementation PASS; independently ran five oracle/runtime tests; explicit-title identity/no-verification strengthening applied."
+  },
+  "receipts": [
+    {
+      "path": "workflow-native-receipts/pc-browser-qK3Wfn.json",
+      "sha256": "8eb0b8cb177c2520f4b5054d9ac3572558377e01028096339e8d6ad16f081696"
+    },
+    {
+      "path": "workflow-native-receipts/pc-browser-rweHvR-workflow.json",
+      "sha256": "82ac19bf781449252798fce375747dcdc321978d2bb8a7d680d8a21890773c6b"
+    },
+    {
+      "path": "workflow-native-final-receipts/pc-browser-8oY2y6-workflow.json",
+      "sha256": "1162b02071b84a2a5489dd6845a08dd1e2cef95aad1fea16acc13e2d9e0d3aa0"
+    },
+    {
+      "path": "workflow-native-final-receipts/pc-browser-CJFMMS-workflow.json",
+      "sha256": "82ac19bf781449252798fce375747dcdc321978d2bb8a7d680d8a21890773c6b"
+    }
+  ],
+  "recoveries": [
+    {
+      "receipt": "workflow-native-receipts/pc-browser-qK3Wfn.json",
+      "recovery": {
+        "originalError": {
+          "name": "AgentError",
+          "code": "BROWSER_WINDOW_AMBIGUOUS",
+          "details": {
+            "stage": "frontUrl",
+            "effectOutcome": "not_started",
+            "activationAcknowledged": false,
+            "foregroundVerified": false,
+            "observationsAreHistorical": true,
+            "totalObservedTargets": 3,
+            "observedTargets": [
+              {
+                "tabId": "51D2D372C081582B45A2D72129C4D33F",
+                "windowIndex": 1,
+                "tabIndex": 1,
+                "visible": false,
+                "focused": false
+              },
+              {
+                "tabId": "F9E1AB64D8DD25EEC5792549C0864C7A",
+                "windowIndex": 1,
+                "tabIndex": 2,
+                "visible": true,
+                "focused": false
+              },
+              {
+                "tabId": "365BFF073124B2D253831AC2DCA1046E",
+                "windowIndex": 1,
+                "tabIndex": 3,
+                "visible": true,
+                "focused": false
+              }
+            ],
+            "targetsTruncated": false,
+            "recoveryTool": "browser.list_tabs",
+            "repeatMutation": false,
+            "recovery": "Inspect fresh browser.list_tabs state. If the intended target is still present, read it with its explicit tabId and windowIndex. This does not verify foreground selection. Reconcile the original operation before repeating any create, navigate or activate action."
+          }
+        },
+        "verificationScope": "EXPLICIT_EXISTING_DOCUMENT_READ_ONLY",
+        "foregroundVerified": false,
+        "activationVerified": false,
+        "tabId": "365BFF073124B2D253831AC2DCA1046E",
+        "windowIndex": 1,
+        "urlVerified": true,
+        "before": {
+          "requests": {
+            "one": 1,
+            "two": 1,
+            "slow": 0
+          },
+          "mutations": [
+            "Target.createTarget",
+            "Page.navigate",
+            "Target.activateTarget",
+            "Target.createTarget",
+            "Page.navigate",
+            "Target.activateTarget"
+          ]
+        },
+        "after": {
+          "requests": {
+            "one": 1,
+            "two": 1,
+            "slow": 0
+          },
+          "mutations": [
+            "Target.createTarget",
+            "Page.navigate",
+            "Target.activateTarget",
+            "Target.createTarget",
+            "Page.navigate",
+            "Target.activateTarget"
+          ]
+        }
+      }
+    },
+    {
+      "receipt": "workflow-native-receipts/pc-browser-qK3Wfn.json",
+      "recovery": {
+        "originalError": {
+          "name": "AgentError",
+          "code": "BROWSER_WINDOW_AMBIGUOUS",
+          "details": {
+            "stage": "frontUrl",
+            "effectOutcome": "not_started",
+            "activationAcknowledged": false,
+            "foregroundVerified": false,
+            "observationsAreHistorical": true,
+            "totalObservedTargets": 3,
+            "observedTargets": [
+              {
+                "tabId": "51D2D372C081582B45A2D72129C4D33F",
+                "windowIndex": 1,
+                "tabIndex": 1,
+                "visible": false,
+                "focused": false
+              },
+              {
+                "tabId": "F9E1AB64D8DD25EEC5792549C0864C7A",
+                "windowIndex": 1,
+                "tabIndex": 2,
+                "visible": true,
+                "focused": false
+              },
+              {
+                "tabId": "365BFF073124B2D253831AC2DCA1046E",
+                "windowIndex": 1,
+                "tabIndex": 3,
+                "visible": true,
+                "focused": false
+              }
+            ],
+            "targetsTruncated": false,
+            "recoveryTool": "browser.list_tabs",
+            "repeatMutation": false,
+            "recovery": "Inspect fresh browser.list_tabs state. If the intended target is still present, read it with its explicit tabId and windowIndex. This does not verify foreground selection. Reconcile the original operation before repeating any create, navigate or activate action."
+          }
+        },
+        "verificationScope": "EXPLICIT_EXISTING_DOCUMENT_READ_ONLY",
+        "foregroundVerified": false,
+        "activationVerified": false,
+        "tabId": "365BFF073124B2D253831AC2DCA1046E",
+        "windowIndex": 1,
+        "urlVerified": true,
+        "before": {
+          "requests": {
+            "one": 1,
+            "two": 1,
+            "slow": 0
+          },
+          "mutations": [
+            "Target.createTarget",
+            "Page.navigate",
+            "Target.activateTarget",
+            "Target.createTarget",
+            "Page.navigate",
+            "Target.activateTarget"
+          ]
+        },
+        "after": {
+          "requests": {
+            "one": 1,
+            "two": 1,
+            "slow": 0
+          },
+          "mutations": [
+            "Target.createTarget",
+            "Page.navigate",
+            "Target.activateTarget",
+            "Target.createTarget",
+            "Page.navigate",
+            "Target.activateTarget"
+          ]
+        }
+      }
+    }
+  ]
+}

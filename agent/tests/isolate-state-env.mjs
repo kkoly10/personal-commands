@@ -5,6 +5,15 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {windowsPowerShellChildEnv} from '../src/platform/windows-powershell-environment.mjs';
+// Disposable test workers also launch fixture-owned PowerShell directly. Keep
+// this test-only environment compatible with that OS host; production Node
+// children retain their inherited environment. Dedicated tests inject a dirty
+// child environment explicitly, so this cannot substitute for runtime coverage.
+if(process.platform==='win32'){
+ const env=windowsPowerShellChildEnv(path.win32.join(process.env.SystemRoot??'C:\\Windows','System32/WindowsPowerShell/v1.0/powershell.exe'));
+ for(const key of Object.keys(process.env))if(!Object.hasOwn(env,key))delete process.env[key];
+}
 const state=fs.mkdtempSync(path.join(os.tmpdir(),'pc-suite-state-'));
 fs.chmodSync(state,0o700);
 process.env.AGENT_STATE_DIR=state;

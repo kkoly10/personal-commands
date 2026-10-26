@@ -1,0 +1,5 @@
+✔ a stable explicitly scoped tab does not need a fabricated foreground claim and stale IDs are refused (0.9975ms)
+✔ Windows Google Chrome: native tab navigation, stable targets and recovery (12933.6389ms)
+{"ownedBrowserFailure":{"browserName":"Microsoft Edge","phase":"second tab and foreground readback","code":"BROWSER_WINDOW_AMBIGUOUS","at":"2026-10-26T13:38:03.653Z"}}
+✖ Windows Microsoft Edge: native tab navigation, stable targets and recovery (9227.3264ms)
+✔ large saved capture stays successful and supplies a source-bound chunk continuation (23.7242ms)

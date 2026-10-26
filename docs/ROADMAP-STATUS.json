@@ -6008,17 +6008,110 @@
     "remainingNativeDistributionGate": "WINDOWS_APPLICATION_CONTROL_SIGNING",
     "evidence": "docs/evidence/2026-10-25/reconciled-release/final-acceptance.json"
   },
-  "remoteDesktopAiBridge20261026": {
+  "authorizedLocalControl20261026": {
     "scopeId": "SCOPE-053",
-    "status": "SOURCE_QUALIFIED_NOT_DEPLOYED",
-    "report": "docs/REMOTE-DESKTOP-AI-BRIDGE-2026-10-26.md",
-    "route": ["remote.desktop.observe", "remote.desktop.act"],
-    "onlineInstalledAgentOnly": true,
-    "nativeOwnerControlPathReused": true,
-    "stopPrivacyLiveVerified": false,
-    "offlineIndependentAiControlQualified": false,
-    "installed": false,
-    "remaining": "Published MCP catalog, actual installed ChatGPT invocation, target result verification, and independent Mesh owner-control attestation remain open."
+    "status": "INSTALLED_WINDOWS10_AUTHORIZED_RECONNECT_VERIFIED",
+    "report": "docs/AUTHORIZED-LOCAL-CONTROL-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/authorized-local-control/acceptance.json",
+    "localOwnerConsentGuardRemoved": true,
+    "windowsNativeGuardRemoved": true,
+    "requiresNativeFeature": "authorized-local-control-input-v1",
+    "existingAuthorizationAndOwnerStopPreserved": true,
+    "installedVerified": true,
+    "installedSourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+    "installedEvidence": "docs/evidence/2026-10-26/authorized-local-control/installed-reconnect.json",
+    "currentInstalledSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+    "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json"
+  },
+  "sourceInspectionClassification20261026": {
+    "scopeId": "SCOPE-054",
+    "status": "INSTALLED_WINDOWS10_REAL_COMMAND_EFFECT_VERIFIED",
+    "report": "docs/SOURCE-INSPECTION-CLASSIFICATION-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/source-classification/acceptance.json",
+    "narrowStaticReadersOnly": true,
+    "testRunnersNotExempt": false,
+    "existingLiveChallengeAndOtherRiskPolicyPreserved": true,
+    "installedVerified": true,
+    "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+    "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+    "testRunnersClassifiedAsReadOnly": false,
+    "testSelectorDataHandledSeparatelyBy": "npmTestSelectorData20261026"
+  },
+  "trustedCliReadClassification20261026": {
+    "scopeId": "SCOPE-055",
+    "status": "INSTALLED_CODE_READ_POLICY_VERIFIED_ACCOUNT_CLI_ACCEPTANCE_SEPARATE",
+    "report": "docs/TRUSTED-CLI-READS-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/trusted-cli-reads/acceptance.json",
+    "installedVerified": false,
+    "windows": {
+      "pass": 65,
+      "fail": 0,
+      "skip": 0
+    },
+    "mac": {
+      "status": "PENDING_SOURCE_QUALIFICATION"
+    },
+    "remaining": "Source qualification does not establish CLI credentials, executable authentication, endpoint behavior or installed runtime delivery.",
+    "installedCode": true,
+    "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+    "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json"
+  },
+  "windowsBrowserReadRecovery20261026": {
+    "scopeId": "SCOPE-056",
+    "status": "INSTALLED_CODE_LOCAL_NATIVE_WORKFLOW_VERIFIED_ORIGINAL_FOCUS_CAUSE_OPEN",
+    "report": "docs/WINDOWS-EDGE-ACTIVE-TARGET-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/edge-active-target/recovery-qualification.json",
+    "selectionRulesChanged": false,
+    "finalProviderRuntime": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 0
+    },
+    "nativeExplicitNonfocusedReadVerified": true,
+    "originalIntermittentCauseClosed": false,
+    "nativeOriginalAmbiguityRecoveryObserved": true,
+    "installed": true,
+    "workflowAcceptance": {
+      "evidence": "docs/evidence/2026-10-26/edge-active-target/workflow-qualification.json",
+      "status": "LOCAL_WINDOWS_OWNED_WORKFLOW_VERIFIED_UNSCOPED_FOCUS_CAUSE_OPEN",
+      "finalNative": {
+        "pass": 2,
+        "fail": 0,
+        "skip": 0
+      },
+      "originalAmbiguityObservedInFinalRun": false,
+      "observedNamedReadRecoveries": 2,
+      "scope": "EXPLICIT_EXISTING_DOCUMENT_READ_ONLY"
+    },
+    "installedCode": true,
+    "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+    "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+    "windows10LiveBrowserWorkflowVerified": false
+  },
+  "sourceFileLabels20261026": {
+    "scopeId": "SCOPE-057",
+    "status": "INSTALLED_CODE_LOCAL_ROLE_BOUND_SELECTION_VERIFIED_WINDOWS10_EDITOR_AND_MAC_NATIVE_SEPARATE",
+    "report": "docs/SOURCE-FILE-LABELS-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/source-file-labels/acceptance.json",
+    "editorTabSelectionOnly": true,
+    "fileManagerInvocationNotExempt": true,
+    "existingNativeRoleValidationPreserved": true,
+    "compiledEditorFixtureRequiresExplicitSigningPrerequisite": true,
+    "installedVerified": false,
+    "installedCode": true,
+    "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+    "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json"
+  },
+  "npmTestSelectorData20261026": {
+    "scopeId": "SCOPE-058",
+    "status": "INSTALLED_WINDOWS10_REAL_COMMAND_EFFECT_VERIFIED",
+    "report": "docs/NPM-TEST-SELECTORS-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/npm-test-selectors/acceptance.json",
+    "testExecutionIsReadOnly": false,
+    "installedVerified": true,
+    "securitySettingsChanged": false,
+    "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+    "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json"
   },
   "browserActionabilityRepair20261026": {
     "status": "MAC_INSTALLED_SAME_SESSION_THREE_CYCLES_PASSED",
@@ -6048,6 +6141,89 @@
       "skip": 152
     }
   },
+  "windowsPowerShellModuleEnvironment20261026": {
+    "scopeId": "SCOPE-059",
+    "status": "COMBINED_LOCAL_AND_INSTALLED_NATIVE_MODULE_COMMANDS_VERIFIED",
+    "report": "docs/WINDOWS-POWERSHELL-MODULE-ENVIRONMENT-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/powershell-module-environment/acceptance.json",
+    "inheritedChildEnvironmentOnly": true,
+    "explicitRequestedModulePathPreserved": true,
+    "parentEnvironmentAndOSPolicyUnchanged": true,
+    "nativeSourceChanges": false,
+    "installedVerified": true,
+    "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+    "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json"
+  },
+  "developerBlockerQualification20261026": {
+    "scopeIds": [
+      "SCOPE-053",
+      "SCOPE-054",
+      "SCOPE-055",
+      "SCOPE-056",
+      "SCOPE-057",
+      "SCOPE-058",
+      "SCOPE-059"
+    ],
+    "status": "INSTALLED_WINDOWS10_DEVELOPER_BLOCKER_REPAIRS_VERIFIED",
+    "report": "docs/DEVELOPER-BLOCKER-REPAIRS-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+    "installedSource": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+    "windowsFull": {
+      "pass": 1039,
+      "fail": 0,
+      "skip": 164
+    },
+    "macFull": {
+      "pass": 1027,
+      "fail": 0,
+      "skip": 185
+    },
+    "ownerControlsUnchanged": true,
+    "protectedMaintenanceTouched": false,
+    "canonicalPublicInstallerUpdated": false,
+    "registeredPluginPublished": false
+  },
+  "connectionDispatchLoad20261026": {
+    "scopeId": "SCOPE-060",
+    "workstreams": [
+      "CONN-01",
+      "QA-02"
+    ],
+    "status": "SOURCE_VERIFIED_PRODUCTION_NOT_APPLIED",
+    "report": "docs/CONNECTION-DISPATCH-LOAD-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/dispatch-load/cloud-test.log",
+    "agentRegressionEvidence": "docs/evidence/2026-10-26/dispatch-load/agent-test.log",
+    "cloudTests": {
+      "pass": 304,
+      "fail": 0,
+      "skip": 12
+    },
+    "agentTests": {
+      "pass": 996,
+      "fail": 0,
+      "skip": 159
+    },
+    "productionMigrationApplied": false,
+    "cloudApplicationDeployed": false,
+    "installedAgentChanged": false,
+    "databaseHostRootCause": "UNPROVEN",
+    "liveReadbackAndDeviceEffects": "OPEN"
+  },
+  "remoteDesktopAiBridge20261026": {
+    "scopeId": "SCOPE-061",
+    "status": "SOURCE_QUALIFIED_NOT_DEPLOYED",
+    "report": "docs/REMOTE-DESKTOP-AI-BRIDGE-2026-10-26.md",
+    "route": [
+      "remote.desktop.observe",
+      "remote.desktop.act"
+    ],
+    "onlineInstalledAgentOnly": true,
+    "nativeOwnerControlPathReused": true,
+    "stopPrivacyLiveVerified": false,
+    "offlineIndependentAiControlQualified": false,
+    "installed": false,
+    "remaining": "Published MCP catalog, actual installed ChatGPT invocation, target result verification, and independent Mesh owner-control attestation remain open."
+  },
   "remoteDeviceControl20261026": {
     "scopeId": "SCOPE-052",
     "status": "ISOLATED_SOURCE_ONLY_PROVIDER_NOT_ENROLLED",
@@ -6062,7 +6238,7 @@
     "remaining": "REMOTE-03, REMOTE-04 and REMOTE-06 stay open. Qualify a separately owned current MeshCentral provider, endpoint mapping, scoped sessions, Stop/Private authority and live phone/desktop outcomes before deployment."
   },
   "remoteDesktopInfrastructure20261026": {
-    "scope": "SCOPE-054",
+    "scope": "SCOPE-062",
     "status": "LOCAL_INFRA_CHECKPOINT_NO_LIVE_MIGRATION",
     "report": "docs/REMOTE-DESKTOP-INFRA-2026-10-26.md",
     "workstreamsRemainOpen": [

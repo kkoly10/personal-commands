@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: acceptance oracle continues the exact existing read and retains original limitation separately
+ok 1 - acceptance oracle continues the exact existing read and retains original limitation separately
+  ---
+  duration_ms: 7.5902
+  type: 'test'
+  ...
+# Subtest: acceptance oracle refuses every mismatched recovery discriminant before reading anything
+ok 2 - acceptance oracle refuses every mismatched recovery discriminant before reading anything
+  ---
+  duration_ms: 20.0697
+  type: 'test'
+  ...
+# Subtest: acceptance oracle refuses changed topology, substituted documents and false verification claims
+ok 3 - acceptance oracle refuses changed topology, substituted documents and false verification claims
+  ---
+  duration_ms: 4.7451
+  type: 'test'
+  ...
+# Subtest: acceptance oracle refuses duplicated navigation, activation or independent HTTP effects
+ok 4 - acceptance oracle refuses duplicated navigation, activation or independent HTTP effects
+  ---
+  duration_ms: 2.3921
+  type: 'test'
+  ...
+# Subtest: Windows runtime preserves actionable ambiguity details and accepts its advertised explicit-read schema
+ok 5 - Windows runtime preserves actionable ambiguity details and accepts its advertised explicit-read schema
+  ---
+  duration_ms: 1370.1323
+  type: 'test'
+  ...
+# Subtest: browser readback waits through transient ambiguity and confirms two matching exact-target observations
+ok 6 - browser readback waits through transient ambiguity and confirms two matching exact-target observations
+  ---
+  duration_ms: 121.8563
+  type: 'test'
+  ...
+# Subtest: permanent ambiguity and a stable wrong selection never become verified activation
+ok 7 - permanent ambiguity and a stable wrong selection never become verified activation
+  ---
+  duration_ms: 2449.5227
+  type: 'test'
+  ...
+# Subtest: a stable explicitly scoped tab does not need a fabricated foreground claim and stale IDs are refused
+ok 8 - a stable explicitly scoped tab does not need a fabricated foreground claim and stale IDs are refused
+  ---
+  duration_ms: 0.7102
+  type: 'test'
+  ...
+# Subtest: ambiguous read provides bounded historical identities and supports a fresh explicit nonforeground read
+ok 9 - ambiguous read provides bounded historical identities and supports a fresh explicit nonforeground read
+  ---
+  duration_ms: 1160.2528
+  type: 'test'
+  ...
+# Subtest: unverified switch reports acknowledged activation once without replaying it during explicit read recovery
+ok 10 - unverified switch reports acknowledged activation once without replaying it during explicit read recovery
+  ---
+  duration_ms: 1229.5691
+  type: 'test'
+  ...
+# Subtest: recovery details cap target metadata without leaking titles/URLs or selecting a candidate
+ok 11 - recovery details cap target metadata without leaking titles/URLs or selecting a candidate
+  ---
+  duration_ms: 1188.2475
+  type: 'test'
+  ...
+# Subtest: failed observations remain unknown and a stable wrong selection remains an uncertain switch
+ok 12 - failed observations remain unknown and a stable wrong selection remains an uncertain switch
+  ---
+  duration_ms: 2424.7068
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8763.111

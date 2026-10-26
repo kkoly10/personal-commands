@@ -1,0 +1,218 @@
+{
+  "sourceCommit": "19204bac57c2c7f27deeba98878a845b129badb4",
+  "branch": "fix/windows-edge-active-target-20261026",
+  "platform": "win32",
+  "node": "v24.15.0",
+  "at": "2026-10-26T13:53:17.260Z",
+  "classification": "UNCLASSIFIED_INTERMITTENT_ACCEPTANCE_FAILURE",
+  "productChanged": false,
+  "failureMasked": false,
+  "originalFullSuite": {
+    "path": "docs/evidence/2026-10-26/authorized-local-control/main-windows-full.log",
+    "sha256": "b052cf4093305f8e6aef17cba5e6bc1a12840f20fb0c276b9857fc0e62eb89ae",
+    "failure": "BROWSER_WINDOW_AMBIGUOUS",
+    "phase": "second tab and foreground readback",
+    "sourceExcerpt": "original-fullsuite-excerpt.txt",
+    "originalFullLogRetainedInParentWorktree": true
+  },
+  "runs": [
+    {
+      "log": "original-browser.tap",
+      "kind": "unmodified original Chrome and Edge test",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "log": "instrumented-1.tap",
+      "kind": "fresh owned Edge with read-only diagnostic wrapper",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "log": "instrumented-2.tap",
+      "kind": "fresh owned Edge with read-only diagnostic wrapper",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "instrumentedLimits": "Read-only wrapper changes timing and is not a substitute for uninstrumented original test. Captures owned fixture target/window/focus values only; no human page contents. Native frontmost failed TARGET_REPLACED, so no HWND/OS foreground verification claimed.",
+  "decision": "No speculative product change, skip, unbounded retry, arbitrary target fallback or closure claim. Need failed-attempt focus/window trace to establish root cause.",
+  "source": {
+    "agent/src/platform/windows-browser.mjs": "47c924b640f6d161db88e3ea70667b87b4d0efbee002b7ba2e042171649ca20d",
+    "agent/tests/windows-browser.test.mjs": "4069699ad0f3cea86587f2babf68451d138eb4b4b05bbb42d17c92e56582fd32",
+    "agent/tests/windows-browser-settling.test.mjs": "9c7cc7f5fad3c92f4d049f4c9c03b1ea7f1879e9173f75e18270fc952121bf31",
+    "agent/native/windows/DesktopAgent.cs": "6964dac26c1b80f0a3bff7ca9b716f4ac25f1b78266f96e2e0778cb5c9b3a221",
+    "agent/bin/windows/DesktopAgent.exe": "ad172002917e35da283c8b7d91ae8d465a4b582da7120788141fa468bd1ec871",
+    "agent/bin/windows/UtilityAgent.exe": "02d75f9c8d29426a283a876d1c3c6e95ab9d783627ef4057cce88e80548b9d5f"
+  },
+  "artifacts": {
+    "edge-trace-1.jsonl": "212c0fa99fac463a225a1decc7c8359565e0ddd748a4fdfa461154b815fdd912",
+    "edge-trace-2.jsonl": "48713b9561f59d29d0c24dc778d126b587bf166cba73bdd001b37186e1d29dd6",
+    "instrumented-1.tap": "78b815e486771a2c048c71e7f1c8b5145e5f8634d94a40e3af1edb5014fa527b",
+    "instrumented-2.tap": "db1f33bafcb9545ffe9022a496ee8127d85d6e55f72ebad742f16412ef19a601",
+    "original-browser.tap": "636855ef0bd63913a836654cd6e58d201b0b98d5bce4d3f8fa8739c6aee1ccce",
+    "original-fullsuite-excerpt.txt": "a90d6027e34d75258991f56c9a79d092721158ee78d10259e9e4262936fdb0f3",
+    "prepare.mjs": "549327fb59f586643f1babbb3555f266af7b6fc9458127e1b71c2233306704f2"
+  },
+  "traces": [
+    {
+      "file": "edge-trace-1.jsonl",
+      "ownedBrowserPid": 17460,
+      "rounds": 2,
+      "selectedTabId": "0CE4BD07F4DED874C0CB143DC61C51F0",
+      "errorCode": null,
+      "foregroundBefore": {
+        "code": "TARGET_REPLACED"
+      },
+      "foregroundAfter": {
+        "code": "TARGET_REPLACED"
+      }
+    },
+    {
+      "file": "edge-trace-1.jsonl",
+      "ownedBrowserPid": 17460,
+      "rounds": 2,
+      "selectedTabId": "150021FB9218976F67771A6F23E557C2",
+      "errorCode": null,
+      "foregroundBefore": {
+        "code": "TARGET_REPLACED"
+      },
+      "foregroundAfter": {
+        "code": "TARGET_REPLACED"
+      }
+    },
+    {
+      "file": "edge-trace-1.jsonl",
+      "ownedBrowserPid": 17460,
+      "rounds": 2,
+      "selectedTabId": "150021FB9218976F67771A6F23E557C2",
+      "errorCode": null,
+      "foregroundBefore": {
+        "code": "TARGET_REPLACED"
+      },
+      "foregroundAfter": {
+        "code": "TARGET_REPLACED"
+      }
+    },
+    {
+      "file": "edge-trace-1.jsonl",
+      "ownedBrowserPid": 17460,
+      "rounds": 1,
+      "selectedTabId": "150021FB9218976F67771A6F23E557C2",
+      "errorCode": null,
+      "foregroundBefore": {
+        "code": "TARGET_REPLACED"
+      },
+      "foregroundAfter": {
+        "code": "TARGET_REPLACED"
+      }
+    },
+    {
+      "file": "edge-trace-1.jsonl",
+      "ownedBrowserPid": 17460,
+      "rounds": 1,
+      "selectedTabId": null,
+      "errorCode": "BROWSER_TAB_STALE",
+      "foregroundBefore": {
+        "code": "TARGET_REPLACED"
+      },
+      "foregroundAfter": {
+        "code": "TARGET_REPLACED"
+      }
+    },
+    {
+      "file": "edge-trace-1.jsonl",
+      "ownedBrowserPid": 17460,
+      "rounds": 1,
+      "selectedTabId": "0CE4BD07F4DED874C0CB143DC61C51F0",
+      "errorCode": null,
+      "foregroundBefore": {
+        "code": "TARGET_REPLACED"
+      },
+      "foregroundAfter": {
+        "code": "TARGET_REPLACED"
+      }
+    },
+    {
+      "file": "edge-trace-2.jsonl",
+      "ownedBrowserPid": 19756,
+      "rounds": 2,
+      "selectedTabId": "9400E7364E798680DFEA4C4D795BB55A",
+      "errorCode": null,
+      "foregroundBefore": {
+        "code": "TARGET_REPLACED"
+      },
+      "foregroundAfter": {
+        "code": "TARGET_REPLACED"
+      }
+    },
+    {
+      "file": "edge-trace-2.jsonl",
+      "ownedBrowserPid": 19756,
+      "rounds": 2,
+      "selectedTabId": "3AE82B8E6D3855BF060B043CCD210B69",
+      "errorCode": null,
+      "foregroundBefore": {
+        "code": "TARGET_REPLACED"
+      },
+      "foregroundAfter": {
+        "code": "TARGET_REPLACED"
+      }
+    },
+    {
+      "file": "edge-trace-2.jsonl",
+      "ownedBrowserPid": 19756,
+      "rounds": 2,
+      "selectedTabId": "3AE82B8E6D3855BF060B043CCD210B69",
+      "errorCode": null,
+      "foregroundBefore": {
+        "code": "TARGET_REPLACED"
+      },
+      "foregroundAfter": {
+        "code": "TARGET_REPLACED"
+      }
+    },
+    {
+      "file": "edge-trace-2.jsonl",
+      "ownedBrowserPid": 19756,
+      "rounds": 1,
+      "selectedTabId": "3AE82B8E6D3855BF060B043CCD210B69",
+      "errorCode": null,
+      "foregroundBefore": {
+        "code": "TARGET_REPLACED"
+      },
+      "foregroundAfter": {
+        "code": "TARGET_REPLACED"
+      }
+    },
+    {
+      "file": "edge-trace-2.jsonl",
+      "ownedBrowserPid": 19756,
+      "rounds": 1,
+      "selectedTabId": null,
+      "errorCode": "BROWSER_TAB_STALE",
+      "foregroundBefore": {
+        "code": "TARGET_REPLACED"
+      },
+      "foregroundAfter": {
+        "code": "TARGET_REPLACED"
+      }
+    },
+    {
+      "file": "edge-trace-2.jsonl",
+      "ownedBrowserPid": 19756,
+      "rounds": 1,
+      "selectedTabId": "9400E7364E798680DFEA4C4D795BB55A",
+      "errorCode": null,
+      "foregroundBefore": {
+        "code": "TARGET_REPLACED"
+      },
+      "foregroundAfter": {
+        "code": "TARGET_REPLACED"
+      }
+    }
+  ]
+}

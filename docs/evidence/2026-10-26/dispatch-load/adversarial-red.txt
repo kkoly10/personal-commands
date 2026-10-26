@@ -1,0 +1,23 @@
+Original disposable PostgreSQL adversarial run, before exact-row-lock correction
+Command: node --test cloud/connection/tests/postgres-dispatch-load.test.mjs
+Result: 5 pass, 2 fail, 1 parent failure; 5.81 seconds
+
+FAIL: a completion blocked on its request row cannot be accepted late
+AssertionError: Expected "actual" to be strictly unequal to: 0
+Actual psql exit code: 0 (late completion was accepted)
+Test source: postgres-dispatch-load.test.mjs, held request row until after deadline
+
+FAIL: an invitation locked until after expiry cannot enroll a device
+AssertionError: Expected "actual" to be strictly unequal to: 0
+Actual psql exit code: 0 (expired invitation was consumed)
+Test source: postgres-dispatch-load.test.mjs, held invitation row until after expiry
+
+The initial attempted correction used clock_timestamp() in the UPDATE/DELETE
+predicate. PostgreSQL waited on the locked row after that predicate decision.
+The correction locks the exact row first, refreshes the clock, then decides.
+The same two tests and the complete eight-case suite pass after correction.
+
+An earlier interrupted run exposed a test-helper deadlock: an async helper
+awaited the blocked psql worker before releasing the fixture lock. That was
+test orchestration, not a product failure. The helper now returns the worker
+promise without awaiting it, releases the lock, and awaits the result.

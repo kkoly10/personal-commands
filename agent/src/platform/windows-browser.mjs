@@ -125,16 +125,21 @@ export class WindowsBrowser {
     const {executionContextId}=await connection.send('Page.createIsolatedWorld',{frameId:frameTree.frame.id,worldName:'Personal Commands observation'},session);
     return connection.send('Runtime.evaluate',{expression,contextId:executionContextId,returnByValue:true},session);
   }
-  async active(connection,state,args,expectedTabId){
-    let previous=null,last=null,tabs=[];
+  async active(connection,state,args,expectedTabId,{stage='activeTargetReadback',activationAcknowledged=false}={}){
+    let previous=null,last=null,tabs=[],observedTargets=[];
     for(let attempt=0;attempt<20;attempt++){
       tabs=(await this.tabs(connection,state)).filter(t=>args.windowIndex===undefined||t.windowIndex===args.windowIndex);
       if(args.tabId){const target=tabs.find(t=>t.tabId===args.tabId);if(!target)throw fail('BROWSER_TAB_STALE');return target;}
       if(!tabs.length)throw fail('BROWSER_TAB_STALE');
-      const visible=[],focused=[];
+      const visible=[],focused=[];observedTargets=[];
       for(const tab of tabs){
+        const observation={tabId:tab.tabId,windowIndex:tab.windowIndex,tabIndex:tab.tabIndex,visible:null,focused:null};
+        observedTargets.push(observation);
         try{
           const result=await this.attached(connection,tab,session=>this.observe(connection,session,'({visible:document.visibilityState==="visible",focused:document.hasFocus()})'));
+          const value=result.result?.value;
+          if(typeof value?.visible==='boolean')observation.visible=value.visible;
+          if(typeof value?.focused==='boolean')observation.focused=value.focused;
           if(result.result?.value?.focused)focused.push(tab);if(result.result?.value?.visible)visible.push(tab);
         }catch{}
       }
@@ -144,7 +149,16 @@ export class WindowsBrowser {
       if(candidate&&candidate.tabId===previous&&(!expectedTabId||candidate.tabId===expectedTabId))return candidate;
       previous=candidate?.tabId??null;last=candidate;if(attempt<19)await delay(50);
     }
-    throw fail(expectedTabId&&last?'BROWSER_SWITCH_UNVERIFIED':'BROWSER_WINDOW_AMBIGUOUS');
+    const error=fail(expectedTabId&&last?'BROWSER_SWITCH_UNVERIFIED':'BROWSER_WINDOW_AMBIGUOUS');
+    // Preserve the refusal rather than inventing a selected target. Bounded,
+    // historical identity observations let the caller inspect fresh state and
+    // continue a named read without replaying an earlier activation/navigation.
+    error.details={stage,effectOutcome:activationAcknowledged?'unknown':'not_started',activationAcknowledged,
+      foregroundVerified:false,observationsAreHistorical:true,...(expectedTabId?{expectedTabId}:{}),
+      totalObservedTargets:observedTargets.length,observedTargets:observedTargets.slice(0,50),targetsTruncated:observedTargets.length>50,
+      recoveryTool:'browser.list_tabs',repeatMutation:false,
+      recovery:'Inspect fresh browser.list_tabs state. If the intended target is still present, read it with its explicit tabId and windowIndex. This does not verify foreground selection. Reconcile the original operation before repeating any create, navigate or activate action.'};
+    throw error;
   }
   async navigate(connection,target,url){
     return this.attached(connection,target,async session=>{
@@ -183,11 +197,11 @@ export class WindowsBrowser {
         const tabs=await this.tabs(connection,state),target=tabs.find(t=>t.tabId===args.tabId);
         if(!target||args.tabIndex!==undefined&&target.tabIndex!==args.tabIndex||args.windowIndex!==undefined&&target.windowIndex!==args.windowIndex||args.expectedUrl&&target.url!==args.expectedUrl)throw fail('BROWSER_TAB_STALE');
         await connection.send('Target.activateTarget',{targetId:target.tabId});
-        const selected=await this.active(connection,state,{windowIndex:target.windowIndex},target.tabId);
+        const selected=await this.active(connection,state,{windowIndex:target.windowIndex},target.tabId,{stage:method,activationAcknowledged:true});
         if(selected.tabId!==target.tabId)throw fail('BROWSER_SWITCH_UNVERIFIED');
         return {...target,browser:name,switched:true,verified:true,activeUrl:selected.url};
       }
-      const target=await this.active(connection,state,args);
+      const target=await this.active(connection,state,args,undefined,{stage:method});
       if(method==='frontUrl')return {browser:name,...target};
       if(method==='frontTitle')return {browser:name,title:target.title,tabId:target.tabId,windowIndex:target.windowIndex,tabIndex:target.tabIndex};
       if(method==='navigate')return {browser:name,...await this.navigate(connection,target,destination)};

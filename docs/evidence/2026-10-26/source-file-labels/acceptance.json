@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "scopeId": "SCOPE-057",
+  "baseSource": "a942bb36b78cbdc65476af3b3891a8278e6fc37c",
+  "sourceFiles": [
+    {
+      "path": "agent/src/policy.mjs",
+      "sha256": "125fa01bad5e36310113b581a6d189c54652a0153c310ef8eb94a541facd9db7",
+      "bytes": 21778,
+      "canonicalLfSha256": "125fa01bad5e36310113b581a6d189c54652a0153c310ef8eb94a541facd9db7"
+    },
+    {
+      "path": "agent/src/registry.mjs",
+      "sha256": "7e81daf1a5ce051ef4ce62ce2a1c9a92246bbe4e5136fdcefd7ec2a70475bff1",
+      "bytes": 62973,
+      "canonicalLfSha256": "7e81daf1a5ce051ef4ce62ce2a1c9a92246bbe4e5136fdcefd7ec2a70475bff1"
+    },
+    {
+      "path": "agent/src/authorization/source-file-label.mjs",
+      "sha256": "2e53531d86338b8f017e95320ce550248ce076343cad1b5c32e10f01b58c96f5",
+      "bytes": 1171,
+      "canonicalLfSha256": "2e53531d86338b8f017e95320ce550248ce076343cad1b5c32e10f01b58c96f5"
+    },
+    {
+      "path": "agent/tests/source-file-label-policy.test.mjs",
+      "sha256": "d685ad893d485e5bff520a7bc3ef2dd4499b066eeb2f18c6a5650cfa236f8ca9",
+      "bytes": 5271,
+      "canonicalLfSha256": "d685ad893d485e5bff520a7bc3ef2dd4499b066eeb2f18c6a5650cfa236f8ca9"
+    },
+    {
+      "path": "agent/tests/source-file-label-native.test.mjs",
+      "sha256": "0ac6319b49252e9b4d902766d4b1bfcbdf94e55399c813cdcff8689875acfac6",
+      "bytes": 5807,
+      "canonicalLfSha256": "0ac6319b49252e9b4d902766d4b1bfcbdf94e55399c813cdcff8689875acfac6"
+    }
+  ],
+  "original": {
+    "passed": 3,
+    "failed": 2,
+    "skipped": 0,
+    "log": "original-red.tap"
+  },
+  "prerequisiteFailure": {
+    "log": "dependency-prerequisite-red.tap",
+    "cause": "Isolated worktree lacks installed pinned JavaScript dependencies; later resolved from main with process-local hook."
+  },
+  "initialFixtureFailure": {
+    "passed": 5,
+    "failed": 1,
+    "log": "native-fixture-hidden-red.tap",
+    "cause": "Test deliberately hid its GUI window, so exact native target visibility correctly refused TARGET_REPLACED; fixed fixture visibility only."
+  },
+  "nativeObserved": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "log": "native-focused.tap",
+    "exactSourceCompiled": true,
+    "independentEffects": {
+      "tabSelections": 1,
+      "buttonClicks": 0
+    },
+    "wrongRoleNoTabOrButtonEffect": "ELEMENT_NOT_FOUND",
+    "wrongRuntimeIdentityNoTabOrButtonEffect": "ELEMENT_NOT_FOUND",
+    "exactTargetMayBeActivatedBeforeElementCheck": true
+  },
+  "laterNativeSigningBlock": {
+    "passed": 19,
+    "failed": 1,
+    "log": "native-signing-blocked.tap",
+    "event": "native-signing-event.json",
+    "confirmedCodeIntegrityEvent": 3077,
+    "blockedComponent": "Disposable newly compiled Code.exe",
+    "securitySettingsChanged": false,
+    "alternatePathOrRelaunchAttempted": false
+  },
+  "affectedMandatory": {
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "log": "affected-green.tap"
+  },
+  "defaultFocused": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 1,
+    "log": "default-focused.tap",
+    "skipReason": "Extra compiled-editor native fixture requires explicit opt-in and existing OS signing/App Control eligibility"
+  },
+  "serialReview": {
+    "designAndInitialSourceReviewer": "native_control_fix",
+    "reviewer": "control_instruction_cleanup",
+    "status": "PASS",
+    "blockingFindings": 0,
+    "resolvedFinding": "Removed OS file-manager clicks because native InvokePattern may open an executable association",
+    "independentFocused": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 1,
+      "skip": "Explicit existing OS signing/App Control eligibility prerequisite for extra compiled-editor fixture",
+      "dependencyResolution": "Process-local hook uses existing pinned main-worktree dependencies after original isolated missing-zod prerequisite"
+    }
+  },
+  "limits": [
+    "Semantic target/data classification, not origin attestation or arbitrary handler containment",
+    "Actual Mac native tab selection not observed",
+    "One actual native green does not close future OS signing/native-editor acceptance",
+    "Opaque script and actual challenge guards unchanged"
+  ],
+  "macHostPending": true,
+  "combinedFullSuitesPending": true,
+  "installedVerified": false,
+  "securitySettingsChanged": false,
+  "protectedMaintenanceTouched": false
+}

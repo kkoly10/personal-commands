@@ -1,4 +1,4 @@
-# SCOPE-053 — AI screen and UI bridge on an online computer
+# SCOPE-061 — AI screen and UI bridge on an online computer
 
 This is an isolated source checkpoint from `031d269b9662bb80e0ffc5bde4f5a784d09507bb`. It adds two authenticated cloud MCP tools to the existing Personal Commands hub:
 

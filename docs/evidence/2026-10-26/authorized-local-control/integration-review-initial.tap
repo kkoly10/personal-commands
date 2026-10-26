@@ -1,0 +1,464 @@
+TAP version 13
+# Subtest: the requested Personal Commands app is a known target, not an accidental substring match
+ok 1 - the requested Personal Commands app is a known target, not an accidental substring match
+  ---
+  duration_ms: 1.2675
+  type: 'test'
+  ...
+# Subtest: an AI can launch, focus, and read-only inspect the settings window
+ok 2 - an AI can launch, focus, and read-only inspect the settings window
+  ---
+  duration_ms: 21.1566
+  type: 'test'
+  ...
+# Subtest: an authorized AI can operate the settings panel under its existing Full policy
+ok 3 - an authorized AI can operate the settings panel under its existing Full policy
+  ---
+  duration_ms: 12.5837
+  type: 'test'
+  ...
+# Subtest: Private Human and emergency stop still prevent app launch when active
+ok 4 - Private Human and emergency stop still prevent app launch when active
+  ---
+  duration_ms: 15.224
+  type: 'test'
+  ...
+# Subtest: installed control launch uses exact versioned release, not an arbitrary app path
+ok 5 - installed control launch uses exact versioned release, not an arbitrary app path
+  ---
+  duration_ms: 24.7252
+  type: 'test'
+  ...
+# Subtest: a safe launch exception never grants general filesystem access to release files
+ok 6 - a safe launch exception never grants general filesystem access to release files
+  ---
+  duration_ms: 8.3137
+  type: 'test'
+  ...
+# Subtest: unrelated app launch retains ordinary policy behavior
+ok 7 - unrelated app launch retains ordinary policy behavior
+  ---
+  duration_ms: 6.0066
+  type: 'test'
+  ...
+# Subtest: authorized Reconnect and ordinary input use the same UI policy as every other application
+ok 8 - authorized Reconnect and ordinary input use the same UI policy as every other application
+  ---
+  duration_ms: 53.7562
+  type: 'test'
+  ...
+# Subtest: authenticated runtime dispatch reaches the existing UI provider without a second owner-consent barrier
+ok 9 - authenticated runtime dispatch reaches the existing UI provider without a second owner-consent barrier
+  ---
+  duration_ms: 202.6634
+  type: 'test'
+  ...
+# Subtest: control app input does not bypass the existing Restricted mode, disabled capability, Stop or privacy state
+ok 10 - control app input does not bypass the existing Restricted mode, disabled capability, Stop or privacy state
+  ---
+  duration_ms: 12.9058
+  type: 'test'
+  ...
+# Subtest: bootstrap dependency failure creates a code-only first-party startup record
+ok 11 - bootstrap dependency failure creates a code-only first-party startup record
+  ---
+  duration_ms: 133.7193
+  type: 'test'
+  ...
+# Subtest: bootstrap preserves terminal exit mapping and omits unsafe failure text
+ok 12 - bootstrap preserves terminal exit mapping and omits unsafe failure text
+  ---
+  duration_ms: 476.1872
+  type: 'test'
+  ...
+# Subtest: safe health diagnostics retain known startup categories but exclude unknown text and credentials
+ok 13 - safe health diagnostics retain known startup categories but exclude unknown text and credentials
+  ---
+  duration_ms: 66.9642
+  type: 'test'
+  ...
+# Subtest: health preserves fixed Windows bootstrap helper and configuration failures
+ok 14 - health preserves fixed Windows bootstrap helper and configuration failures
+  ---
+  duration_ms: 45.3723
+  type: 'test'
+  ...
+# Subtest: Windows hub trust includes existing system roots and default roots without modifying explicit CA pins
+ok 15 - Windows hub trust includes existing system roots and default roots without modifying explicit CA pins
+  ---
+  duration_ms: 2.8009
+  type: 'test'
+  ...
+# Subtest: actual TLS accepts an approved root and rejects an untrusted root or wrong hostname
+ok 16 - actual TLS accepts an approved root and rejects an untrusted root or wrong hostname
+  ---
+  duration_ms: 81.084
+  type: 'test'
+  ...
+# Subtest: a failed initial announcement retries in the same worker before polling or executing any command
+ok 17 - a failed initial announcement retries in the same worker before polling or executing any command
+  ---
+  duration_ms: 1357.8892
+  type: 'test'
+  ...
+# Subtest: lost announcement ACK reuses one session and does not repeat a later owned effect
+ok 18 - lost announcement ACK reuses one session and does not repeat a later owned effect
+  ---
+  duration_ms: 1360.7314
+  type: 'test'
+  ...
+# Subtest: terminal enrollment failure never polls or silently reenrolls
+ok 19 - terminal enrollment failure never polls or silently reenrolls
+  ---
+  duration_ms: 11.5736
+  type: 'test'
+  ...
+# Subtest: a stopped worker does not announce or perform connection work
+ok 20 - a stopped worker does not announce or perform connection work
+  ---
+  duration_ms: 6.0992
+  type: 'test'
+  ...
+# Subtest: actual Windows bootstrap rejects an untrusted chain then reconnects and commits one owned file without a process restart
+ok 21 - actual Windows bootstrap rejects an untrusted chain then reconnects and commits one owned file without a process restart
+  ---
+  duration_ms: 3921.4159
+  type: 'test'
+  ...
+# {"pid":18208,"exitCode":null,"tlsRejections":1,"announcements":1,"jobsSent":1,"resultReceived":true,"stdoutBytes":0,"stderrBytes":0}
+# {"effectSha256":"4cec6bbcb7a3197a1cc785615c4c3a807c99535d3cde784a3742c2314206d110","bytes":72,"sameProcess":true,"actualRuntime":true,"tlsValidationPreserved":true,"ownedRootCleanupRegistered":true}
+# Subtest: actual Windows control shortcut preserves the PWA and unrelated shortcuts across updates
+ok 22 - actual Windows control shortcut preserves the PWA and unrelated shortcuts across updates
+  ---
+  duration_ms: 11309.8281
+  type: 'test'
+  ...
+# Subtest: all native setup surfaces preserve the dedicated Control shortcut and Finish opens its release through the persistent owner-UI launcher
+ok 23 - all native setup surfaces preserve the dedicated Control shortcut and Finish opens its release through the persistent owner-UI launcher
+  ---
+  duration_ms: 5.6729
+  type: 'test'
+  ...
+# Subtest: control panel resolves the selected task on every refresh instead of retaining its launch release
+ok 24 - control panel resolves the selected task on every refresh instead of retaining its launch release
+  ---
+  duration_ms: 5.7634
+  type: 'test'
+  ...
+# Subtest: installer launches only its first-party controls through the desktop shell, with no breakaway or elevation
+ok 25 - installer launches only its first-party controls through the desktop shell, with no breakaway or elevation
+  ---
+  duration_ms: 3.3024
+  type: 'test'
+  ...
+# Subtest: native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets
+ok 26 - native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets
+  ---
+  duration_ms: 3855.9247
+  type: 'test'
+  ...
+# Subtest: actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls
+not ok 27 - actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls
+  ---
+  duration_ms: 8228.1461
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-control-win10\\agent\\tests\\windows-control-update-binding.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: 'Windows process host is missing or invalid. Build the Windows native ProcessHost in development, or repair the installed native bundle. No command was launched.'
+  code: 'WINDOWS_PROCESS_HOST_REQUIRED'
+  name: 'AgentError'
+  stack: |-
+    assertWindowsProcessHost (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-control-win10/agent/src/platform/windows-process-preflight.mjs:10:15)
+    ProcessManager.start (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-control-win10/agent/src/process-manager.mjs:194:16)
+    ProcessManager.exec (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-control-win10/agent/src/process-manager.mjs:351:26)
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-control-win10/agent/tests/windows-control-update-binding.test.mjs:66:32)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Prior native fixture windows: [{"handle":54134654,"pid":5976,"window":"Personal Commands - Control - This Windows PC"},{"handle":25233368,"pid":16856,"window":"Personal Commands - Control - This Windows PC"}]
+# Subtest: packaged installer verifies before switching; StageOnly cannot pair or change a task
+ok 28 - packaged installer verifies before switching; StageOnly cannot pair or change a task
+  ---
+  duration_ms: 8.2266
+  type: 'test'
+  ...
+# Subtest: single executable is per-user, Unicode and has nonactivating owned staging
+ok 29 - single executable is per-user, Unicode and has nonactivating owned staging
+  ---
+  duration_ms: 2.0999
+  type: 'test'
+  ...
+# Subtest: installed enrollment reuses durable one-use pairing instead of a second enrollment implementation
+ok 30 - installed enrollment reuses durable one-use pairing instead of a second enrollment implementation
+  ---
+  duration_ms: 1.5857
+  type: 'test'
+  ...
+# Subtest: uninstall is version-bound and preserves other task and shared state
+ok 31 - uninstall is version-bound and preserves other task and shared state
+  ---
+  duration_ms: 1.4588
+  type: 'test'
+  ...
+# Subtest: controls use selected task and state; supervisor has bundled Node on PATH
+ok 32 - controls use selected task and state; supervisor has bundled Node on PATH
+  ---
+  duration_ms: 2.4873
+  type: 'test'
+  ...
+# Subtest: Windows parses installer and lifecycle scripts without executing them
+ok 33 - Windows parses installer and lifecycle scripts without executing them
+  ---
+  duration_ms: 1468.5598
+  type: 'test'
+  ...
+# Subtest: actual uninstall preserves a different task and refuses wrong source before task access
+ok 34 - actual uninstall preserves a different task and refuses wrong source before task access
+  ---
+  duration_ms: 1019.1622
+  type: 'test'
+  ...
+# Subtest: actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision
+ok 35 - actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision # SKIP
+  ---
+  duration_ms: 0.4119
+  type: 'test'
+  ...
+# Subtest: actual isolated task install and uninstall preserve encrypted connection and all local controls
+ok 36 - actual isolated task install and uninstall preserve encrypted connection and all local controls # SKIP
+  ---
+  duration_ms: 0.2193
+  type: 'test'
+  ...
+# Subtest: actual failed candidate activation restores the previous isolated task without clearing shared state
+ok 37 - actual failed candidate activation restores the previous isolated task without clearing shared state # SKIP
+  ---
+  duration_ms: 0.1647
+  type: 'test'
+  ...
+# Subtest: actual uninstall removes only its own local shortcut and preserves a newer target
+ok 38 - actual uninstall removes only its own local shortcut and preserves a newer target
+  ---
+  duration_ms: 3753.3813
+  type: 'test'
+  ...
+# Subtest: extended native providers require every qualified binary to match the recorded bundle
+ok 39 - extended native providers require every qualified binary to match the recorded bundle
+  ---
+  duration_ms: 21.6325
+  type: 'test'
+  ...
+# Subtest: native release preflight requires both component contracts and an owned process launch
+ok 40 - native release preflight requires both component contracts and an owned process launch
+  ---
+  duration_ms: 13.4655
+  type: 'test'
+  ...
+# Subtest: a blocked native component stops qualification before process activation
+ok 41 - a blocked native component stops qualification before process activation
+  ---
+  duration_ms: 1.1412
+  type: 'test'
+  ...
+# Subtest: runtime-only preflight never attempts to execute an unqualified extended native component
+ok 42 - runtime-only preflight never attempts to execute an unqualified extended native component
+  ---
+  duration_ms: 5.3424
+  type: 'test'
+  ...
+# Subtest: extended preflight rejects the earlier owner-control input guard before launching a process
+ok 43 - extended preflight rejects the earlier owner-control input guard before launching a process
+  ---
+  duration_ms: 0.8538
+  type: 'test'
+  ...
+# Subtest: native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields
+ok 44 - native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields
+  ---
+  duration_ms: 4266.3985
+  type: 'test'
+  ...
+# Subtest: real owned Reconnect panel reports pending without claiming unverified completion
+ok 45 - real owned Reconnect panel reports pending without claiming unverified completion
+  ---
+  duration_ms: 5841.8449
+  type: 'test'
+  ...
+# {"attempts":1,"before":"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: owned\\r\\nThe selected Personal Commands task could not be verified.\\r\\nReconnect requested; waiting for a verified worker heartbeat.\\r\\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":165,"after":"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: owned\\r\\nThe selected Personal Commands task could not be verified.\\r\\nReconnect requested; waiting for a verified worker heartbeat.\\r\\nStop marker is present: tools remain held. This window does not clear it."}
+# Subtest: real owned Reconnect panel reports startup-failure without claiming unverified completion
+ok 46 - real owned Reconnect panel reports startup-failure without claiming unverified completion
+  ---
+  duration_ms: 5845.2917
+  type: 'test'
+  ...
+# {"attempts":1,"before":"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: owned\\r\\nThe selected Personal Commands task could not be verified.\\r\\nReconnect worker failed to start: SELF_SIGNED_CERT_IN_CHAIN. Automatic recovery remains enabled.\\r\\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":165,"after":"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: owned\\r\\nThe selected Personal Commands task could not be verified.\\r\\nReconnect worker failed to start: SELF_SIGNED_CERT_IN_CHAIN. Automatic recovery remains enabled.\\r\\nStop marker is present: tools remain held. This window does not clear it."}
+# Subtest: real owned Reconnect panel reports recovered without claiming unverified completion
+ok 47 - real owned Reconnect panel reports recovered without claiming unverified completion
+  ---
+  duration_ms: 5986.4332
+  type: 'test'
+  ...
+# {"attempts":1,"before":"Connection: offline\\r\\nRestricted selected; running-agent verification is pending.\\r\\nLast update: \\r\\nDevice: owned\\r\\nThe selected Personal Commands task could not be verified.\\r\\nReconnect requested; waiting for a verified worker heartbeat.\\r\\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":165,"after":"Connection: connected\\r\\nRestricted mode is active.\\r\\nLast update: 2026-10-26T13:46:21.9917990Z\\r\\nDevice: owned\\r\\nThe selected Personal Commands task could not be verified.\\r\\nReconnect verified by a fresh running-worker heartbeat.\\r\\nStop marker is present: tools remain held. This window does not clear it."}
+# Subtest: all first-party Windows replacement and uninstall paths share verified task retirement
+ok 48 - all first-party Windows replacement and uninstall paths share verified task retirement
+  ---
+  duration_ms: 8.8983
+  type: 'test'
+  ...
+# Subtest: Reconnect waits for asynchronous task stop before issuing its start
+ok 49 - Reconnect waits for asynchronous task stop before issuing its start
+  ---
+  duration_ms: 902.2258
+  type: 'test'
+  ...
+# Subtest: a stop failure preserves connection evidence and never issues a replacement start
+ok 50 - a stop failure preserves connection evidence and never issues a replacement start
+  ---
+  duration_ms: 563.7642
+  type: 'test'
+  ...
+# Subtest: a stop deadline reports failure without issuing a replacement or clearing status
+ok 51 - a stop deadline reports failure without issuing a replacement or clearing status
+  ---
+  duration_ms: 1349.4575
+  type: 'test'
+  ...
+# Subtest: failed Reconnect restores an enabled schedule after stop refusal without a replacement start
+ok 52 - failed Reconnect restores an enabled schedule after stop refusal without a replacement start
+  ---
+  duration_ms: 551.685
+  type: 'test'
+  ...
+# Subtest: failed Reconnect preserves an originally disabled schedule and explicit controls
+ok 53 - failed Reconnect preserves an originally disabled schedule and explicit controls
+  ---
+  duration_ms: 552.3297
+  type: 'test'
+  ...
+# Subtest: failed scheduler disable leaves status and enabled state untouched
+ok 54 - failed scheduler disable leaves status and enabled state untouched
+  ---
+  duration_ms: 550.6887
+  type: 'test'
+  ...
+# Subtest: uncertain start preserves prior status evidence and never retries the start
+ok 55 - uncertain start preserves prior status evidence and never retries the start
+  ---
+  duration_ms: 568.6377
+  type: 'test'
+  ...
+# Subtest: uncertain start keeps newly written status instead of restoring stale evidence over it
+ok 56 - uncertain start keeps newly written status instead of restoring stale evidence over it
+  ---
+  duration_ms: 580.6097
+  type: 'test'
+  ...
+# Subtest: Reconnect rollback refuses to modify a concurrently replaced task definition
+ok 57 - Reconnect rollback refuses to modify a concurrently replaced task definition
+  ---
+  duration_ms: 560.1521
+  type: 'test'
+  ...
+# Subtest: Reconnect compares concurrent definition changes case sensitively
+ok 58 - Reconnect compares concurrent definition changes case sensitively
+  ---
+  duration_ms: 550.9334
+  type: 'test'
+  ...
+# Subtest: Reconnect preserves an abnormal status directory and restores the prior enabled state
+ok 59 - Reconnect preserves an abnormal status directory and restores the prior enabled state
+  ---
+  duration_ms: 579.5564
+  type: 'test'
+  ...
+# Subtest: Reconnect reports original and restoration failure without claiming recovery
+ok 60 - Reconnect reports original and restoration failure without claiming recovery
+  ---
+  duration_ms: 564.9529
+  type: 'test'
+  ...
+# Subtest: failed explicit Disconnect keeps its pause and never restores automatic recovery
+ok 61 - failed explicit Disconnect keeps its pause and never restores automatic recovery
+  ---
+  duration_ms: 578.4381
+  type: 'test'
+  ...
+# Subtest: successful explicit Reconnect enables once and preserves Stop/privacy while retaining old evidence
+ok 62 - successful explicit Reconnect enables once and preserves Stop/privacy while retaining old evidence
+  ---
+  duration_ms: 678.6123
+  type: 'test'
+  ...
+# Subtest: actual disposable Task Scheduler preserves prior enabled=true after an injected stop refusal
+ok 63 - actual disposable Task Scheduler preserves prior enabled=true after an injected stop refusal
+  ---
+  duration_ms: 6443.4594
+  type: 'test'
+  ...
+# {"taskAbsent":true,"effectExists":false,"beforeDefinition":"<?xml version=\\"1.0\\" encoding=\\"UTF-16\\"?>\\r\\n<Task version=\\"1.3\\" xmlns=\\"http://schemas.microsoft.com/windows/2004/02/mit/task\\">\\r\\n  <RegistrationInfo>\\r\\n    <URI>\\\\PC Reconnect Rollback Owned 2d2df961-dba8-47f1-85c8-0ecfcbecb44b</URI>\\r\\n  </RegistrationInfo>\\r\\n  <Principals>\\r\\n    <Principal id=\\"Author\\">\\r\\n      <UserId>S-1-5-21-1140182799-2732214060-109182170-1001</UserId>\\r\\n      <LogonType>InteractiveToken</LogonType>\\r\\n    </Principal>\\r\\n  </Principals>\\r\\n  <Settings>\\r\\n    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>\\r\\n    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>\\r\\n    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>\\r\\n    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\\r\\n    <IdleSettings>\\r\\n      <Duration>PT10M</Duration>\\r\\n      <WaitTimeout>PT1H</WaitTimeout>\\r\\n      <StopOnIdleEnd>true</StopOnIdleEnd>\\r\\n      <RestartOnIdle>false</RestartOnIdle>\\r\\n    </IdleSettings>\\r\\n    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>\\r\\n  </Settings>\\r\\n  <Triggers />\\r\\n  <Actions Context=\\"Author\\">\\r\\n    <Exec>\\r\\n      <Command>C:\\\\Program Files\\\\nodejs\\\\node.exe</Command>\\r\\n      <Arguments>\\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-reconnect-rollback-owned-Yb9BPD\\\\effect.mjs\\"</Arguments>\\r\\n    </Exec>\\r\\n  </Actions>\\r\\n</Task>","afterDefinition":"<?xml version=\\"1.0\\" encoding=\\"UTF-16\\"?>\\r\\n<Task version=\\"1.3\\" xmlns=\\"http://schemas.microsoft.com/windows/2004/02/mit/task\\">\\r\\n  <RegistrationInfo>\\r\\n    <URI>\\\\PC Reconnect Rollback Owned 2d2df961-dba8-47f1-85c8-0ecfcbecb44b</URI>\\r\\n  </RegistrationInfo>\\r\\n  <Principals>\\r\\n    <Principal id=\\"Author\\">\\r\\n      <UserId>S-1-5-21-1140182799-2732214060-109182170-1001</UserId>\\r\\n      <LogonType>InteractiveToken</LogonType>\\r\\n    </Principal>\\r\\n  </Principals>\\r\\n  <Settings>\\r\\n    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>\\r\\n    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>\\r\\n    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>\\r\\n    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\\r\\n    <IdleSettings>\\r\\n      <Duration>PT10M</Duration>\\r\\n      <WaitTimeout>PT1H</WaitTimeout>\\r\\n      <StopOnIdleEnd>true</StopOnIdleEnd>\\r\\n      <RestartOnIdle>false</RestartOnIdle>\\r\\n    </IdleSettings>\\r\\n    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>\\r\\n  </Settings>\\r\\n  <Triggers />\\r\\n  <Actions Context=\\"Author\\">\\r\\n    <Exec>\\r\\n      <Command>C:\\\\Program Files\\\\nodejs\\\\node.exe</Command>\\r\\n      <Arguments>\\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-reconnect-rollback-owned-Yb9BPD\\\\effect.mjs\\"</Arguments>\\r\\n    </Exec>\\r\\n  </Actions>\\r\\n</Task>","startCalls":0,"afterEnabled":true,"failure":"owned actual stop refusal","beforeEnabled":true,"definitionPreserved":true}
+# Subtest: actual disposable Task Scheduler preserves prior enabled=false after an injected stop refusal
+ok 64 - actual disposable Task Scheduler preserves prior enabled=false after an injected stop refusal
+  ---
+  duration_ms: 6101.0602
+  type: 'test'
+  ...
+# {"taskAbsent":true,"effectExists":false,"beforeDefinition":"<?xml version=\\"1.0\\" encoding=\\"UTF-16\\"?>\\r\\n<Task version=\\"1.3\\" xmlns=\\"http://schemas.microsoft.com/windows/2004/02/mit/task\\">\\r\\n  <RegistrationInfo>\\r\\n    <URI>\\\\PC Reconnect Rollback Owned 2f11b439-64b5-4c85-8d18-4f86b17ea15d</URI>\\r\\n  </RegistrationInfo>\\r\\n  <Principals>\\r\\n    <Principal id=\\"Author\\">\\r\\n      <UserId>S-1-5-21-1140182799-2732214060-109182170-1001</UserId>\\r\\n      <LogonType>InteractiveToken</LogonType>\\r\\n    </Principal>\\r\\n  </Principals>\\r\\n  <Settings>\\r\\n    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>\\r\\n    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>\\r\\n    <Enabled>false</Enabled>\\r\\n    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>\\r\\n    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\\r\\n    <IdleSettings>\\r\\n      <Duration>PT10M</Duration>\\r\\n      <WaitTimeout>PT1H</WaitTimeout>\\r\\n      <StopOnIdleEnd>true</StopOnIdleEnd>\\r\\n      <RestartOnIdle>false</RestartOnIdle>\\r\\n    </IdleSettings>\\r\\n    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>\\r\\n  </Settings>\\r\\n  <Triggers />\\r\\n  <Actions Context=\\"Author\\">\\r\\n    <Exec>\\r\\n      <Command>C:\\\\Program Files\\\\nodejs\\\\node.exe</Command>\\r\\n      <Arguments>\\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-reconnect-rollback-owned-XB8AQ5\\\\effect.mjs\\"</Arguments>\\r\\n    </Exec>\\r\\n  </Actions>\\r\\n</Task>","afterDefinition":"<?xml version=\\"1.0\\" encoding=\\"UTF-16\\"?>\\r\\n<Task version=\\"1.3\\" xmlns=\\"http://schemas.microsoft.com/windows/2004/02/mit/task\\">\\r\\n  <RegistrationInfo>\\r\\n    <URI>\\\\PC Reconnect Rollback Owned 2f11b439-64b5-4c85-8d18-4f86b17ea15d</URI>\\r\\n  </RegistrationInfo>\\r\\n  <Principals>\\r\\n    <Principal id=\\"Author\\">\\r\\n      <UserId>S-1-5-21-1140182799-2732214060-109182170-1001</UserId>\\r\\n      <LogonType>InteractiveToken</LogonType>\\r\\n    </Principal>\\r\\n  </Principals>\\r\\n  <Settings>\\r\\n    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>\\r\\n    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>\\r\\n    <Enabled>false</Enabled>\\r\\n    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>\\r\\n    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\\r\\n    <IdleSettings>\\r\\n      <Duration>PT10M</Duration>\\r\\n      <WaitTimeout>PT1H</WaitTimeout>\\r\\n      <StopOnIdleEnd>true</StopOnIdleEnd>\\r\\n      <RestartOnIdle>false</RestartOnIdle>\\r\\n    </IdleSettings>\\r\\n    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>\\r\\n  </Settings>\\r\\n  <Triggers />\\r\\n  <Actions Context=\\"Author\\">\\r\\n    <Exec>\\r\\n      <Command>C:\\\\Program Files\\\\nodejs\\\\node.exe</Command>\\r\\n      <Arguments>\\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-reconnect-rollback-owned-XB8AQ5\\\\effect.mjs\\"</Arguments>\\r\\n    </Exec>\\r\\n  </Actions>\\r\\n</Task>","startCalls":0,"afterEnabled":false,"failure":"owned actual stop refusal","beforeEnabled":false,"definitionPreserved":true}
+# Subtest: actual scheduled start with lost ACK runs exactly once and keeps the requested enabled state
+ok 65 - actual scheduled start with lost ACK runs exactly once and keeps the requested enabled state
+  ---
+  duration_ms: 5998.0646
+  type: 'test'
+  ...
+# {"taskAbsent":true,"effectExists":true,"beforeDefinition":"<?xml version=\\"1.0\\" encoding=\\"UTF-16\\"?>\\r\\n<Task version=\\"1.3\\" xmlns=\\"http://schemas.microsoft.com/windows/2004/02/mit/task\\">\\r\\n  <RegistrationInfo>\\r\\n    <URI>\\\\PC Reconnect Rollback Owned 21e530c9-bc09-4404-a405-108c5e6dabe2</URI>\\r\\n  </RegistrationInfo>\\r\\n  <Principals>\\r\\n    <Principal id=\\"Author\\">\\r\\n      <UserId>S-1-5-21-1140182799-2732214060-109182170-1001</UserId>\\r\\n      <LogonType>InteractiveToken</LogonType>\\r\\n    </Principal>\\r\\n  </Principals>\\r\\n  <Settings>\\r\\n    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>\\r\\n    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>\\r\\n    <Enabled>false</Enabled>\\r\\n    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>\\r\\n    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\\r\\n    <IdleSettings>\\r\\n      <Duration>PT10M</Duration>\\r\\n      <WaitTimeout>PT1H</WaitTimeout>\\r\\n      <StopOnIdleEnd>true</StopOnIdleEnd>\\r\\n      <RestartOnIdle>false</RestartOnIdle>\\r\\n    </IdleSettings>\\r\\n    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>\\r\\n  </Settings>\\r\\n  <Triggers />\\r\\n  <Actions Context=\\"Author\\">\\r\\n    <Exec>\\r\\n      <Command>C:\\\\Program Files\\\\nodejs\\\\node.exe</Command>\\r\\n      <Arguments>\\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-reconnect-rollback-owned-pPKsg7\\\\effect.mjs\\"</Arguments>\\r\\n    </Exec>\\r\\n  </Actions>\\r\\n</Task>","afterDefinition":"<?xml version=\\"1.0\\" encoding=\\"UTF-16\\"?>\\r\\n<Task version=\\"1.3\\" xmlns=\\"http://schemas.microsoft.com/windows/2004/02/mit/task\\">\\r\\n  <RegistrationInfo>\\r\\n    <URI>\\\\PC Reconnect Rollback Owned 21e530c9-bc09-4404-a405-108c5e6dabe2</URI>\\r\\n  </RegistrationInfo>\\r\\n  <Principals>\\r\\n    <Principal id=\\"Author\\">\\r\\n      <UserId>S-1-5-21-1140182799-2732214060-109182170-1001</UserId>\\r\\n      <LogonType>InteractiveToken</LogonType>\\r\\n    </Principal>\\r\\n  </Principals>\\r\\n  <Settings>\\r\\n    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>\\r\\n    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>\\r\\n    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>\\r\\n    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\\r\\n    <IdleSettings>\\r\\n      <Duration>PT10M</Duration>\\r\\n      <WaitTimeout>PT1H</WaitTimeout>\\r\\n      <StopOnIdleEnd>true</StopOnIdleEnd>\\r\\n      <RestartOnIdle>false</RestartOnIdle>\\r\\n    </IdleSettings>\\r\\n    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>\\r\\n  </Settings>\\r\\n  <Triggers />\\r\\n  <Actions Context=\\"Author\\">\\r\\n    <Exec>\\r\\n      <Command>C:\\\\Program Files\\\\nodejs\\\\node.exe</Command>\\r\\n      <Arguments>\\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-reconnect-rollback-owned-pPKsg7\\\\effect.mjs\\"</Arguments>\\r\\n    </Exec>\\r\\n  </Actions>\\r\\n</Task>","startCalls":1,"afterEnabled":true,"failure":"owned actual start acknowledgement failure","beforeEnabled":false,"definitionPreserved":true}
+# Subtest: Windows task has independent indefinite recovery plus owner session triggers
+ok 66 - Windows task has independent indefinite recovery plus owner session triggers
+  ---
+  duration_ms: 407.95
+  type: 'test'
+  ...
+# Subtest: Windows supervisor recovers both clean and failed worker exits, avoids duplicates, and preserves privacy
+ok 67 - Windows supervisor recovers both clean and failed worker exits, avoids duplicates, and preserves privacy
+  ---
+  duration_ms: 5749.1794
+  type: 'test'
+  ...
+# Subtest: Windows persistent disconnect blocks timer/manual starts until explicit resume
+ok 68 - Windows persistent disconnect blocks timer/manual starts until explicit resume
+  ---
+  duration_ms: 3276.8642
+  type: 'test'
+  ...
+# Subtest: Windows connection view rejects cached, malformed, future and reused-process status
+ok 69 - Windows connection view rejects cached, malformed, future and reused-process status
+  ---
+  duration_ms: 4937.9366
+  type: 'test'
+  ...
+# Subtest: Windows revoked or superseded worker stops automatic retry without erasing enrollment
+ok 70 - Windows revoked or superseded worker stops automatic retry without erasing enrollment
+  ---
+  duration_ms: 1985.2627
+  type: 'test'
+  ...
+# Subtest: Windows supervisor recovers an unresponsive worker and caps its local event log
+ok 71 - Windows supervisor recovers an unresponsive worker and caps its local event log
+  ---
+  duration_ms: 17484.8778
+  type: 'test'
+  ...
+# Subtest: Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly
+ok 72 - Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly
+  ---
+  duration_ms: 85396.857
+  type: 'test'
+  ...
+# Independent timer recovery after launcher kill: 63261ms
+1..72
+# tests 72
+# suites 0
+# pass 68
+# fail 1
+# cancelled 0
+# skipped 3
+# todo 0
+# duration_ms 208636.9948

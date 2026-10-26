@@ -964,11 +964,156 @@
       "remaining": "Actual mutating OS repair, protected-upgrade lifecycle and original product gates remain open."
     },
     {
+      "id": "SCOPE-053",
+      "title": "Remove invented local-owner consent barriers from authorized computer control",
+      "origin": "Owner October26 explicitly requested removing LOCAL_OWNER_CONSENT_REQUIRED after another Windows10 session could not click Reconnect.",
+      "reason": "Shared policy and native title guards wrongly classify all Control-panel input as a new consent event.",
+      "workstreams": [
+        "AUTH-03",
+        "MULTI-03",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_WINDOWS10_AUTHORIZED_RECONNECT_VERIFIED",
+      "acceptance": "Authenticated AI Reconnect without extra approval; real native semantic/keyboard/coordinate/text/modal effects; exact-target negative controls; ordinary mode, Stop/privacy and revoked-client behavior; retain installed TLS/recovery changes; actual selected-device reconnect and source-bound local verification.",
+      "report": "docs/AUTHORIZED-LOCAL-CONTROL-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/authorized-local-control/acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json"
+    },
+    {
+      "id": "SCOPE-054",
+      "title": "Treat canonical source-inspection data as data rather than human-verification automation",
+      "origin": "Owner October26 requested fixing ordinary Personal Commands blockers and developer workflow edge cases.",
+      "reason": "Verification words in static reader patterns and source filenames incorrectly triggered an automation refusal.",
+      "workstreams": [
+        "AUTH-03",
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_WINDOWS10_REAL_COMMAND_EFFECT_VERIFIED",
+      "acceptance": "Original red regressions, real Windows AST and owned source read; static reader positives and helper/code/compound negatives; unchanged live challenge and other policy guards; independent serial review; parent combined Windows/Mac and installed qualification remain separate.",
+      "report": "docs/SOURCE-INSPECTION-CLASSIFICATION-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/source-classification/acceptance.json",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
+    },
+    {
+      "id": "SCOPE-055",
+      "title": "Classify canonical developer CLI inspection as reads",
+      "origin": "Owner October26 requested finding and repairing remaining Personal Commands blockers; independent audit reproduced a CLI read being labeled an external cloud write.",
+      "reason": "Verified Full users should not need a cloud-write target approval for ordinary diff/list/GET/logs/local-lint inspection.",
+      "workstreams": [
+        "AUTH-03",
+        "FS-3",
+        "FS-7",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_FIXED_WINDOWS_AFFECTED_POLICY_VERIFIED_NOT_INSTALLED",
+      "acceptance": "Actual ProfilePolicyGate red/green and mutation/unknown/method/payload/GraphQL/header/target-scope negative controls, retained owner Stop/privacy/standing rules, source-bound affected runtime verification and independent serial review; no new native or installed claim.",
+      "report": "docs/TRUSTED-CLI-READS-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/trusted-cli-reads/acceptance.json",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
+    },
+    {
+      "id": "SCOPE-056",
+      "title": "Make Windows browser ambiguity recoverable through explicit target reads",
+      "origin": "Owner October26 requested fixing Personal Commands edge cases and blockers.",
+      "reason": "An ambiguous foreground read omitted actual observed target identities and post-activation outcome context, preventing clear read-only recovery.",
+      "workstreams": [
+        "FS-8",
+        "QA-03"
+      ],
+      "displaces": [],
+      "status": "SOURCE_FIXED_ACTIONABLE_RECOVERY_AND_LOCAL_OWNED_WORKFLOW_VERIFIED_UNSCOPED_FOCUS_CAUSE_OPEN",
+      "acceptance": "Bounded historical target details; no arbitrary target selection; fresh explicit target read without mutation replay; actual isolated nonfocused reads and independent HTTP counts; preserve original intermittent foreground and failed controlled-window probe evidence.",
+      "report": "docs/WINDOWS-EDGE-ACTIVE-TARGET-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/edge-active-target/recovery-qualification.json",
+      "workflowEvidence": "docs/evidence/2026-10-26/edge-active-target/workflow-qualification.json",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
+    },
+    {
+      "id": "SCOPE-057",
+      "title": "Allow role-bound editor filename tab selection without false challenge classification",
+      "origin": "Owner October26 asked to fix ordinary Personal Commands blockers and developer workflow edge cases.",
+      "reason": "An exact source filename on an actual editor tab incorrectly triggered the human-verification label guard.",
+      "workstreams": [
+        "AUTH-03",
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_FIXED_WINDOWS_POLICY_AND_ONE_NATIVE_FIXTURE_VERIFIED_OS_SIGNING_AND_MAC_LIMITS_RETAINED",
+      "acceptance": "Original red policy/runtime regressions; role-bound filename positives and button/code/unknown-target negatives; mandatory provider contracts; actual independent Windows single-selection receipt plus exact later OS signing rejection; no security preference changes; combined-host and installed qualification separate.",
+      "report": "docs/SOURCE-FILE-LABELS-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/source-file-labels/acceptance.json",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
+    },
+    {
+      "id": "SCOPE-058",
+      "title": "Classify canonical npm test selector labels as execution data",
+      "origin": "Owner October26 requested fixing Personal Commands developer-workflow blockers.",
+      "reason": "Harmless test selectors containing framework/challenge terms were refused before execution.",
+      "workstreams": [
+        "AUTH-03",
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_WINDOWS10_REAL_COMMAND_EFFECT_VERIFIED",
+      "acceptance": "Original red; static selector positives and code/shell/ambiguous negatives; actual single selected npm effect and unchanged source; current mode, capability, Stop/privacy and live-browser controls; source-bound combined and installed acceptance separate.",
+      "report": "docs/NPM-TEST-SELECTORS-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/npm-test-selectors/acceptance.json",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
+    },
+    {
+      "id": "SCOPE-059",
+      "title": "Repair Windows PowerShell module autoload through first-party intermediate processes",
+      "origin": "Owner October26 requested repairing Personal Commands developer workflow blockers and edge cases.",
+      "reason": "Inherited PowerShell7 module folders caused actual WindowsPowerShell5 installer/hash and maintenance/ACL failures.",
+      "workstreams": [
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "COMBINED_LOCAL_AND_INSTALLED_NATIVE_MODULE_COMMANDS_VERIFIED",
+      "acceptance": "Original native red, exact-host/case/edition/immutability negatives; direct and managed native hashes/ACL and explicit compatible custom module; existing installer/privacy outcomes; Python child contract; independent serial review. Combined and installed verification remain separate.",
+      "report": "docs/WINDOWS-POWERSHELL-MODULE-ENVIRONMENT-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/powershell-module-environment/acceptance.json",
+      "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
+      "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
+    },
+    {
+      "id": "SCOPE-060",
+      "title": "Reduce Personal Commands idle dispatch load and preserve deadline decisions",
+      "origin": "Owner October26 connection recovery exposed a Supabase nano database outage and requested a durable connection repair.",
+      "reason": "The cloud worker checked empty queues every 750 ms, while the live dispatcher repeated cleanup DML on every internal check. The database I/O warning and outage are observed; this load is plausible but not proven as the sole host cause.",
+      "workstreams": [
+        "CONN-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_VERIFIED_PRODUCTION_NOT_APPLIED",
+      "acceptance": "Exact live dispatcher hash and isolated cleanup baseline; 1/2/4/5-second bounded poll backoff; no internal-poll cleanup DML; fresh post-lock deadline decisions; real disposable PostgreSQL concurrency, retry, migration, rollback and drift controls; full cloud suite and independent adversarial review. Live migration/readback and device effects remain open.",
+      "report": "docs/CONNECTION-DISPATCH-LOAD-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/dispatch-load/cloud-test.log"
+    },
+    {
       "id": "SCOPE-052",
       "title": "Exact-device remote desktop entry and provider-session seam",
       "origin": "Owner requested a Personal Commands web-app remote-control button and AI-invokable remote desktop, October 26, 2026",
       "reason": "A separate desktop path may help human recovery when the native Personal Commands device heartbeat is offline; provider presence and AI authority must be verified separately.",
-      "workstreams": ["REMOTE-03", "REMOTE-04", "REMOTE-06"],
+      "workstreams": [
+        "REMOTE-03",
+        "REMOTE-04",
+        "REMOTE-06"
+      ],
       "displaces": [],
       "status": "ISOLATED_SOURCE_ONLY_PROVIDER_NOT_ENROLLED",
       "acceptance": "Exact authenticated device mapping, tokenless human handoff, no false online claim, dedicated short-lived provider-session redirect only after live provider qualification, independent Stop/Private authority for AI control, real phone/desktop viewer and reboot tests.",
@@ -978,11 +1123,16 @@
       "aiDesktopControlQualified": false
     },
     {
-      "id": "SCOPE-053",
+      "id": "SCOPE-061",
       "title": "AI screen observation and UI input on an explicitly selected online computer",
       "origin": "Owner request on October 26, 2026 for AI-invokable remote screen control through Personal Commands",
       "reason": "Give AI clients a concise exact-device screen and native UI route without implying independent remote enrollment or bypassing local owner controls.",
-      "workstreams": ["REMOTE-01", "REMOTE-03", "MULTI-01", "QA-02"],
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "MULTI-01",
+        "QA-02"
+      ],
       "displaces": [],
       "status": "SOURCE_QUALIFIED_NOT_DEPLOYED",
       "acceptance": "Use the installed agent only while its device is online; return native screen image or digest-bound continuation and accessibility snapshot, require Windows PID/window binding for input, preserve native Stop/Private and durable receipts, then verify with actual installed ChatGPT and target readback before a live claim.",
@@ -991,7 +1141,7 @@
       "installed": false
     },
     {
-      "id": "SCOPE-054",
+      "id": "SCOPE-062",
       "title": "Remote desktop infrastructure and Tactical migration qualification",
       "origin": "Owner request October 26, 2026: use the existing Kocre IT Tactical RMM/MeshCentral installation and move it from Hetzner to DigitalOcean for Personal Commands remote device control.",
       "reason": "The current shared development Droplet is below Tactical's fresh-server requirement. The owner confirmed the old Hetzner account is deactivated with no backup, and selected a separate 4 GiB DigitalOcean host for fresh installation and re-enrollment; licensing, identity and provider sessions remain open.",

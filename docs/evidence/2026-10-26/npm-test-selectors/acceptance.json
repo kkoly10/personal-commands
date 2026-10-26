@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "scopeId": "SCOPE-058",
+  "baseSource": "eb9e36eb3bdf5c3968a312bca1198257a6051696",
+  "sourceFiles": [
+    {
+      "path": "agent/src/policy.mjs",
+      "workingTreeSha256": "fa89c41777c275b2bd64159a6bccc8cc23c798c03e580a9f44daf6de4bd393da",
+      "canonicalLfSha256": "fa89c41777c275b2bd64159a6bccc8cc23c798c03e580a9f44daf6de4bd393da"
+    },
+    {
+      "path": "agent/src/authorization/npm-test-selector-command.mjs",
+      "workingTreeSha256": "52da78e35dfadcaef745e3c9ab2e4c3c40d33298da7086702d5eb31de00d597e",
+      "canonicalLfSha256": "52da78e35dfadcaef745e3c9ab2e4c3c40d33298da7086702d5eb31de00d597e"
+    },
+    {
+      "path": "agent/tests/npm-test-selector-policy.test.mjs",
+      "workingTreeSha256": "ec1a86d190df9085643daacfd94fbc50099c3aea1bd7f04b4d4850921e1a259d",
+      "canonicalLfSha256": "ec1a86d190df9085643daacfd94fbc50099c3aea1bd7f04b4d4850921e1a259d"
+    },
+    {
+      "path": "agent/tests/code-inspection-classification.test.mjs",
+      "workingTreeSha256": "c67227e8a1735372c917134b79a3ed2cb5b1610a0ee2631fe581b7b31fbb4bcb",
+      "canonicalLfSha256": "c67227e8a1735372c917134b79a3ed2cb5b1610a0ee2631fe581b7b31fbb4bcb"
+    }
+  ],
+  "logs": [
+    {
+      "file": "final-affected-green.tap",
+      "sha256": "2a924246d176d0b66db31ddb77252b31db914ed9cc851bea62579d978ed18ca4"
+    },
+    {
+      "file": "focused-green.tap",
+      "sha256": "7298fbed166f919ecdbeac4f57228b7d3b662dbe5b75c94b83d0fe955be5f515"
+    },
+    {
+      "file": "nested-runner-fixture-red.tap",
+      "sha256": "117cc7724846261457908cd91cee87cce0854beb8ca9a3ea01570dbd53c2aeda"
+    },
+    {
+      "file": "original-red.tap",
+      "sha256": "849567405a6ac36c188137e80fbc86c5d025126d569aae72824c01151ba91e64"
+    },
+    {
+      "file": "parent-affected-green.tap",
+      "sha256": "7a44273e5dab978a226fcddfd6903263a1a5b174db6d013ba091279fedbdc23c"
+    },
+    {
+      "file": "parent-dependency-prerequisite-red.tap",
+      "sha256": "b5d2ee533ae4e8e851e584a6a4fd338e322ae6c60f04429df20f1fdfb9247dc5"
+    },
+    {
+      "file": "risk-fixture-red.tap",
+      "sha256": "58a80f2fb5f1173ac4f59f60a3a783d99653d9962627e8f6061909787ab5e57b"
+    }
+  ],
+  "focused": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "log": "focused-green.tap",
+    "independentEffects": {
+      "selected": 1,
+      "unselected": 0
+    },
+    "sourceBytesUnchanged": true
+  },
+  "parentAffected": {
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "log": "parent-affected-green.tap"
+  },
+  "serialReview": {
+    "reviewer": "control_instruction_cleanup",
+    "status": "PASS",
+    "mandatoryGroups": 4,
+    "resolvedFinding": "Reject embedded opposite quotes in quoted selector values; two negative regressions added"
+  },
+  "originalInstalledNegative": {
+    "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+    "source": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
+    "requestId": "3a6a3da8-4324-410b-aa7d-16454230d8b2",
+    "operationId": "developer-blocker-selector-original-20261026",
+    "error": "HUMAN_VERIFICATION_REQUIRES_HUMAN",
+    "command": "npm test -- --test-name-pattern=playwright-captcha"
+  },
+  "fullSuitesPending": true,
+  "installedPositivePending": true,
+  "securitySettingsChanged": false,
+  "protectedMaintenanceTouched": false,
+  "finalAffected": {
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "log": "final-affected-green.tap"
+  }
+}

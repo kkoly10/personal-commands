@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+  "parts": 6,
+  "compressedBytes": 155971,
+  "compressedSha256": "8c21b014d9387950a82558e8ba4aaa2cd39c13ffffeb8016d43a4db5050fb9f6",
+  "jsonBytes": 483482,
+  "jsonSha256": "be116bbc6c6da29f6e94b84c49e2eb989344860d1ba4b5c3adb878ac5c54dfcb",
+  "sourceFiles": 302,
+  "changedSourceFiles": 17,
+  "reusedSourceFiles": 285,
+  "sourceManifestSha256": "07fb0b1e9e9ed9892267583f15c5abdb1db344c00beccd6f0dcfe3cf342d8659",
+  "baseSourceManifestSha256": "935664bf14f1332206adce807cbe27d125b7be8eab0a8b339c79369909adbc44",
+  "baseSourceManifestFile": "C:\\Users\\Komlan\\Downloads\\PersonalCommands-AuthorizedControl-1c4e7ce\\package\\SOURCE.json",
+  "baseSourceRoot": "C:\\Users\\Komlan\\Downloads\\PersonalCommands-AuthorizedControl-1c4e7ce\\package\\source",
+  "remoteRoot": "C:\\Users\\Komlan\\Downloads\\PersonalCommands-FinalControl-d8e6b71\\package",
+  "assemblerSha256": "395df78ff5d63c485dd6dd5f051389e91dabe62fccf4c7344dca9804d8ce66f1",
+  "driverSha256": "4d39a9d89696435ee092dffd45e793cc0fe488ac1d50498781b16d7c9fc6aada",
+  "builderSha256": "ce1f93a2c677f3e8594d95b8d4d8bd5f539acc388c04eb5e55feddf51ad51eca",
+  "partBytesMaximum": 40000,
+  "partsInventory": [
+    {
+      "path": "part-000.txt",
+      "bytes": 40000,
+      "sha256": "cda2902959b6445287b599eaaea8b0852df233d3e65c73a2a92bb015d226a780"
+    },
+    {
+      "path": "part-001.txt",
+      "bytes": 40000,
+      "sha256": "05ef9382f0446000c7a028477aafba9b1f2e8d90220e93126bf6041d5c883596"
+    },
+    {
+      "path": "part-002.txt",
+      "bytes": 40000,
+      "sha256": "026d16c74e100c7292cf131ad7c82b24d00c05119d4f2492ea76cdc7b66a07ac"
+    },
+    {
+      "path": "part-003.txt",
+      "bytes": 40000,
+      "sha256": "cd18e915ca2341cc69e2d2b10f924c6cd282a716ca7b5564222295ab2b8bbba9"
+    },
+    {
+      "path": "part-004.txt",
+      "bytes": 40000,
+      "sha256": "69e260ca8500d433db01c758c0fb215ccae92038de916d198438d4ee6890a48b"
+    },
+    {
+      "path": "part-005.txt",
+      "bytes": 7964,
+      "sha256": "67ee159dcd41f77462ed85435826fbdb5d1819431beb0090f5752817912a807a"
+    }
+  ],
+  "reviewStatus": "PREPARED_LOCAL_ONLY_RUNTIME_QUALIFICATION_PENDING"
+}

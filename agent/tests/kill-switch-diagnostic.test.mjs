@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {tempConfig} from './helpers.mjs';
 import {killSwitchActive,killSwitchStatus,authorize} from '../src/policy.mjs';
 import {createSystemTools} from '../src/tools/system.mjs';
-import {targetsOwnerPermissionUI,isOwnerControlNavigation} from '../src/authorization/control-app-launch.mjs';
+import {isPersonalControlAppName} from '../src/authorization/control-app-launch.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 async function isolated(callback) {
@@ -170,8 +170,7 @@ test('first-party control UI is the only implemented normal stop trigger',async(
   const launch=ui.split('func applicationDidFinishLaunching')[1].split('func applicationShouldTerminateAfterLastWindowClosed')[0];
   assert.doesNotMatch(launch,/writeLocalStopRecord\(/);
   assert.doesNotMatch(launch,/stopToolsClicked\(/);
-  assert.equal(targetsOwnerPermissionUI({expectedApp:'Personal Commands Control'}),true);
-  assert.equal(isOwnerControlNavigation('ui.click_element',{sideEffect:true}),false);
+  assert.equal(isPersonalControlAppName('Personal Commands Control'),true);
 });
 
 // Runtime restarts must never manufacture a stop or erase a real human stop.
