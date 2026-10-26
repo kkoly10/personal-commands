@@ -1,0 +1,43 @@
+{
+  "at": "2026-10-26T13:56:41.635Z",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "originalSource": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+  "candidate": "3f49c1e6b9c369ae9665df08d564a051ecbcbcb8",
+  "browsers": [
+    {
+      "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "profileId": "cost-chat-20261024",
+      "pid": 29483,
+      "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+      "controller": "human",
+      "state": "ready",
+      "pageIds": [
+        "C08DAF620AE1DFD1746FFE2BCBA8CE79",
+        "A8CADE9ABB1308BEEFC26B785D315068"
+      ]
+    },
+    {
+      "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+      "profileId": "workspace",
+      "pid": 87320,
+      "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+      "controller": "agent",
+      "state": "ready",
+      "pageIds": [
+        "A3000DC01B6C5022BAC307C27B5AE297"
+      ]
+    },
+    {
+      "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "profileId": "pc-supabase-crecy-audit-20261026",
+      "pid": 13057,
+      "pageId": "225281BB86B4D6FB48C7473A5E2D491F",
+      "controller": "agent",
+      "state": "ready",
+      "pageIds": [
+        "225281BB86B4D6FB48C7473A5E2D491F"
+      ]
+    }
+  ],
+  "operatorHashVerified": true
+}

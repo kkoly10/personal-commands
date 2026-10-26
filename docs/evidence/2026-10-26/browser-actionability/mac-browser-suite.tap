@@ -1,0 +1,312 @@
+{"files":["tests/browser-connection-close.test.mjs","tests/browser-form-navigation.test.mjs","tests/browser-target-contract-repair.test.mjs","tests/managed-browser-actionability.test.mjs","tests/managed-browser-adversarial.test.mjs","tests/managed-browser-diagnostics.test.mjs","tests/managed-browser-files.test.mjs","tests/managed-browser-http.test.mjs","tests/managed-browser-input-target.test.mjs","tests/managed-browser-navigation.test.mjs","tests/managed-browser-pages.test.mjs","tests/managed-browser-recovery.test.mjs","tests/managed-browser-runtime.test.mjs","tests/managed-browser-visible.test.mjs","tests/managed-browser.test.mjs"]}
+TAP version 13
+# Subtest: owned browser-child cleanup observes actual exit and escalates an ignored graceful stop
+ok 1 - owned browser-child cleanup observes actual exit and escalates an ignored graceful stop
+  ---
+  duration_ms: 175.188375
+  type: 'test'
+  ...
+# Subtest: owned browser-child cleanup accepts graceful exit without unnecessary force
+ok 2 - owned browser-child cleanup accepts graceful exit without unnecessary force
+  ---
+  duration_ms: 81.261667
+  type: 'test'
+  ...
+# Subtest: owned cleanup never claims exit when both signals lack an observed process outcome
+ok 3 - owned cleanup never claims exit when both signals lack an observed process outcome
+  ---
+  duration_ms: 0.701625
+  type: 'test'
+  ...
+# Subtest: owned cleanup never signals a child whose exit was already observed
+ok 4 - owned cleanup never signals a child whose exit was already observed
+  ---
+  duration_ms: 0.093291
+  type: 'test'
+  ...
+# Subtest: lost CDP connection still cleans up the exact browser child owned by this launcher
+ok 5 - lost CDP connection still cleans up the exact browser child owned by this launcher
+  ---
+  duration_ms: 3376.226417
+  type: 'test'
+  ...
+# Subtest: real CDP loss during close verification still settles only the original owned child
+ok 6 - real CDP loss during close verification still settles only the original owned child
+  ---
+  duration_ms: 3089.539625
+  type: 'test'
+  ...
+# Subtest: owned-child cleanup does not suppress a contradictory browser identity
+ok 7 - owned-child cleanup does not suppress a contradictory browser identity
+  ---
+  duration_ms: 565.431458
+  type: 'test'
+  ...
+# Subtest: an adopted browser with lost CDP is reverified and closed without signaling a persisted PID
+ok 8 - an adopted browser with lost CDP is reverified and closed without signaling a persisted PID
+  ---
+  duration_ms: 558.257291
+  type: 'test'
+  ...
+# Subtest: actual HTML form navigation verifies final outcome without resubmitting: natural
+ok 9 - actual HTML form navigation verifies final outcome without resubmitting: natural
+  ---
+  duration_ms: 925.776792
+  type: 'test'
+  ...
+# Subtest: actual HTML form navigation verifies final outcome without resubmitting: one-context-loss
+ok 10 - actual HTML form navigation verifies final outcome without resubmitting: one-context-loss
+  ---
+  duration_ms: 894.503875
+  type: 'test'
+  ...
+# Subtest: actual HTML form navigation verifies final outcome without resubmitting: permanent-context-loss
+ok 11 - actual HTML form navigation verifies final outcome without resubmitting: permanent-context-loss
+  ---
+  duration_ms: 3141.633709
+  type: 'test'
+  ...
+# Subtest: actual HTML form navigation verifies final outcome without resubmitting: wrong-final-text
+ok 12 - actual HTML form navigation verifies final outcome without resubmitting: wrong-final-text
+  ---
+  duration_ms: 3181.027333
+  type: 'test'
+  ...
+# Subtest: actual HTML form navigation verifies final outcome without resubmitting: sensitive-destination
+ok 13 - actual HTML form navigation verifies final outcome without resubmitting: sensitive-destination
+  ---
+  duration_ms: 841.761292
+  type: 'test'
+  ...
+# Subtest: CAP-08 stable Chrome tab identity survives unrelated index reorder
+ok 14 - CAP-08 stable Chrome tab identity survives unrelated index reorder
+  ---
+  duration_ms: 1.563292
+  type: 'test'
+  ...
+# Subtest: CAP-08 changed URL or wrong native ID is refused before any mutation
+ok 15 - CAP-08 changed URL or wrong native ID is refused before any mutation
+  ---
+  duration_ms: 1.064958
+  type: 'test'
+  ...
+# Subtest: CAP-07 browser list pages expose total, continuation and stable snapshot
+ok 16 - CAP-07 browser list pages expose total, continuation and stable snapshot
+  ---
+  duration_ms: 1.142833
+  type: 'test'
+  ...
+# Subtest: verified browser clicks handle visible edges, hover and transient layout without forcing overlays
+    # Subtest: an uncovered part remains usable when the center is obscured
+    ok 1 - an uncovered part remains usable when the center is obscured
+      ---
+      duration_ms: 325.885833
+      type: 'test'
+      ...
+    # Subtest: hover-expanded sidebar does not trap the next selector action
+    ok 2 - hover-expanded sidebar does not trap the next selector action
+      ---
+      duration_ms: 392.60375
+      type: 'test'
+      ...
+    # Subtest: temporary full cover is awaited before exactly one click
+    ok 3 - temporary full cover is awaited before exactly one click
+      ---
+      duration_ms: 953.664167
+      type: 'test'
+      ...
+    # Subtest: permanent full cover never receives a forced click
+    ok 4 - permanent full cover never receives a forced click
+      ---
+      duration_ms: 1735.473167
+      type: 'test'
+      ...
+    # Subtest: an overlay that appears on hover is rechecked before pressing
+    ok 5 - an overlay that appears on hover is rechecked before pressing
+      ---
+      duration_ms: 1750.778583
+      type: 'test'
+      ...
+    # Subtest: a target moving on hover is remeasured without duplicate events
+    ok 6 - a target moving on hover is remeasured without duplicate events
+      ---
+      duration_ms: 322.709417
+      type: 'test'
+      ...
+    # Subtest: disabled target remains blocked
+    ok 7 - disabled target remains blocked
+      ---
+      duration_ms: 122.656
+      type: 'test'
+      ...
+    # Subtest: stop during actionability waiting cancels before input
+    ok 8 - stop during actionability waiting cancels before input
+      ---
+      duration_ms: 280.535959
+      type: 'test'
+      ...
+    # Subtest: same operation replay does not produce another browser event
+    ok 9 - same operation replay does not produce another browser event
+      ---
+      duration_ms: 263.488959
+      type: 'test'
+      ...
+    # Subtest: clipped target uses a point inside the actual visible part
+    ok 10 - clipped target uses a point inside the actual visible part
+      ---
+      duration_ms: 256.209958
+      type: 'test'
+      ...
+    # Subtest: last-moment cover after journal save prevents the press
+    ok 11 - last-moment cover after journal save prevents the press
+      ---
+      duration_ms: 342.543208
+      type: 'test'
+      ...
+    # Subtest: removing the target while waiting never clicks its replacement
+    ok 12 - removing the target while waiting never clicks its replacement
+      ---
+      duration_ms: 303.080166
+      type: 'test'
+      ...
+    # Subtest: a changed control epoch interrupts the pre-click wait
+    ok 13 - a changed control epoch interrupts the pre-click wait
+      ---
+      duration_ms: 292.0545
+      type: 'test'
+      ...
+    # Subtest: navigation during waiting never reuses the target in a new document
+    ok 14 - navigation during waiting never reuses the target in a new document
+      ---
+      duration_ms: 313.375958
+      type: 'test'
+      ...
+    1..14
+ok 17 - verified browser clicks handle visible edges, hover and transient layout without forcing overlays
+  ---
+  duration_ms: 8421.139125
+  type: 'test'
+  ...
+# Subtest: CDP notifications are delivered and disconnect fences pending work
+ok 18 - CDP notifications are delivered and disconnect fences pending work
+  ---
+  duration_ms: 1.177083
+  type: 'test'
+  ...
+# Subtest: headed browser effects retain foreground protection; isolated headless actions use exact session locks
+ok 19 - headed browser effects retain foreground protection; isolated headless actions use exact session locks
+  ---
+  duration_ms: 0.498916
+  type: 'test'
+  ...
+# Subtest: two exact windows, takeover during press, durable receipts and second-writer exclusion
+ok 20 - two exact windows, takeover during press, durable receipts and second-writer exclusion
+  ---
+  duration_ms: 1778.564416
+  type: 'test'
+  ...
+# Subtest: developer diagnostics explain a broken preview without returning request credentials or bodies
+ok 21 - developer diagnostics explain a broken preview without returning request credentials or bodies
+  ---
+  duration_ms: 743.677917
+  type: 'test'
+  ...
+# Subtest: browser upload and download preserve actual bytes, path scope and owner binding
+ok 22 - browser upload and download preserve actual bytes, path scope and owner binding
+  ---
+  duration_ms: 997.239917
+  type: 'test'
+  ...
+# Subtest: large artifact chunks have an independent full-file hash and detect modification between chunks
+ok 23 - large artifact chunks have an independent full-file hash and detect modification between chunks
+  ---
+  duration_ms: 66.530833
+  type: 'test'
+  ...
+# Subtest: real registry credentials gate HTTP viewer frames, controls, input and revocation
+ok 24 - real registry credentials gate HTTP viewer frames, controls, input and revocation
+  ---
+  duration_ms: 853.364667
+  type: 'test'
+  ...
+# Subtest: human text refuses a missing or read-only target, then reaches an explicitly focused editable field
+ok 25 - human text refuses a missing or read-only target, then reaches an explicitly focused editable field
+  ---
+  duration_ms: 2736.220417
+  type: 'test'
+  ...
+# Subtest: human history uses native entries across pages and SPA state, rejects stale targets, and reload never repeats input
+ok 26 - human history uses native entries across pages and SPA state, rejects stale targets, and reload never repeats input
+  ---
+  duration_ms: 879.491625
+  type: 'test'
+  ...
+# Subtest: agent completes a popup authentication fixture, returns to its opener, and preserves exact page identity
+ok 27 - agent completes a popup authentication fixture, returns to its opener, and preserves exact page identity
+  ---
+  duration_ms: 1136.489333
+  type: 'test'
+  ...
+# Subtest: the native tool catalog exposes explicit page selection with a durable operation ID
+ok 28 - the native tool catalog exposes explicit page selection with a durable operation ID
+  ---
+  duration_ms: 0.591541
+  type: 'test'
+  ...
+# Subtest: hard manager crash preserves the exact browser, unknown effects and human ownership
+ok 29 - hard manager crash preserves the exact browser, unknown effects and human ownership
+  ---
+  duration_ms: 1436.512334
+  type: 'test'
+  ...
+# Subtest: a substituted browser record cannot close or adopt an unrelated owned test browser
+ok 30 - a substituted browser record cannot close or adopt an unrelated owned test browser
+  ---
+  duration_ms: 1151.921
+  type: 'test'
+  ...
+# Subtest: managed tools use authenticated runtime, per-effect privacy fences and real human routes
+ok 31 - managed tools use authenticated runtime, per-effect privacy fences and real human routes
+  ---
+  duration_ms: 1101.536416
+  type: 'test'
+  ...
+# Subtest: visible owned Chromium submits trusted input exactly once: fresh
+ok 32 - visible owned Chromium submits trusted input exactly once: fresh
+  ---
+  duration_ms: 1147.160834
+  type: 'test'
+  ...
+# Subtest: visible owned Chromium submits trusted input exactly once: recovered
+ok 33 - visible owned Chromium submits trusted input exactly once: recovered
+  ---
+  duration_ms: 1141.380917
+  type: 'test'
+  ...
+# Subtest: visible owned Chromium submits trusted input exactly once: human-handback
+ok 34 - visible owned Chromium submits trusted input exactly once: human-handback
+  ---
+  duration_ms: 1155.9145
+  type: 'test'
+  ...
+# Subtest: visible owned Chromium submits trusted input exactly once: wrong-final-text
+ok 35 - visible owned Chromium submits trusted input exactly once: wrong-final-text
+  ---
+  duration_ms: 3475.432125
+  type: 'test'
+  ...
+# Subtest: real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
+ok 36 - real managed Chromium: exact targets, Unicode, effects, replay, takeover, resize and cleanup
+  ---
+  duration_ms: 1537.077666
+  type: 'test'
+  ...
+1..36
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 48084.918833

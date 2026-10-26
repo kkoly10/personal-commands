@@ -6094,5 +6094,33 @@
     "testExecutionIsReadOnly": false,
     "installedVerified": false,
     "securitySettingsChanged": false
+  },
+  "browserActionabilityRepair20261026": {
+    "status": "MAC_INSTALLED_SAME_SESSION_THREE_CYCLES_PASSED",
+    "scope": "EXISTING_BROWSER_RELIABILITY",
+    "report": "docs/BROWSER-ACTIONABILITY-REPAIR-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/browser-actionability/installed-verification.json",
+    "macBrowser": {
+      "pass": 50,
+      "fail": 0,
+      "skip": 0
+    },
+    "installed": true,
+    "installedRuntimeSource": "3f49c1e6b9c369ae9665df08d564a051ecbcbcb8",
+    "installedPlatforms": [
+      "darwin"
+    ],
+    "liveSuccessfulRepeats": 3,
+    "preservedBrowserSessions": 3,
+    "windowsBrowser": {
+      "pass": 48,
+      "fail": 0,
+      "skip": 2
+    },
+    "macFull": {
+      "pass": 962,
+      "fail": 0,
+      "skip": 152
+    }
   }
 }

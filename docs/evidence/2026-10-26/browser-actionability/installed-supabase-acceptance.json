@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "startedAt": "2026-10-26T14:03:48.938Z",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+  "expectedSource": "3f49c1e6b9c369ae9665df08d564a051ecbcbcb8",
+  "status": "passed",
+  "calls": [
+    {
+      "tool": "system.health",
+      "label": "installed-health",
+      "requestId": "576c1b60-b190-4e19-96eb-b90a375bb2e2",
+      "at": "2026-10-26T14:03:48.944Z",
+      "completedAt": "2026-10-26T14:03:51.317Z",
+      "outcome": {}
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "cycle-1-start",
+      "requestId": "270870d8-41b6-4a4a-bc96-e6a761ffc369",
+      "at": "2026-10-26T14:03:51.322Z",
+      "completedAt": "2026-10-26T14:03:52.193Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/editor?schema=public",
+        "observationId": "be9bd5b8-121b-4724-9dad-ddd15cc7e991"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "1-authentication-sidebar",
+      "requestId": "f6df65f3-88f4-4be8-b069-7046e805fd02",
+      "at": "2026-10-26T14:03:52.195Z",
+      "completedAt": "2026-10-26T14:03:53.570Z",
+      "outcome": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "1-auth-page-0",
+      "requestId": "c2650abd-ba97-4499-9adf-911ba6931734",
+      "at": "2026-10-26T14:03:53.571Z",
+      "completedAt": "2026-10-26T14:03:54.874Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/auth/users",
+        "observationId": "46c370b9-a7a4-4019-9bb6-93774219e46a"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "1-table-editor-sidebar",
+      "requestId": "a2081312-2a0c-4fda-b00d-524cc092e4fb",
+      "at": "2026-10-26T14:03:54.875Z",
+      "completedAt": "2026-10-26T14:03:55.980Z",
+      "outcome": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "1-editor-page-0",
+      "requestId": "c83381af-1ba3-4f30-8d5d-ceaff5dbbe44",
+      "at": "2026-10-26T14:03:55.981Z",
+      "completedAt": "2026-10-26T14:03:56.720Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/editor",
+        "observationId": "11fdfbce-5ab1-460f-852e-c35db26fb963"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "1-schema-picker",
+      "requestId": "61597c45-1ed3-4aad-be29-d433cd47505c",
+      "at": "2026-10-26T14:03:56.721Z",
+      "completedAt": "2026-10-26T14:03:57.747Z",
+      "outcome": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "1-picker-open-0",
+      "requestId": "020def3f-598d-4dfd-885c-847809b53e45",
+      "at": "2026-10-26T14:03:57.748Z",
+      "completedAt": "2026-10-26T14:03:58.572Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/editor",
+        "observationId": "24bfd1b0-8049-4b79-a6c9-60b508ed4dfc"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "1-pc-web-view",
+      "requestId": "e47e7a04-dff8-4395-b48c-8de2259da01c",
+      "at": "2026-10-26T14:03:58.574Z",
+      "completedAt": "2026-10-26T14:03:59.838Z",
+      "outcome": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "1-schema-list-0",
+      "requestId": "b3e8e5dd-6647-458f-81d5-536d914445d7",
+      "at": "2026-10-26T14:03:59.839Z",
+      "completedAt": "2026-10-26T14:04:00.797Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/editor?schema=pc_web",
+        "observationId": "099c3996-2598-406e-a0e7-54451d95de93"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "cycle-2-start",
+      "requestId": "0d04fa8e-d6b4-457b-8a91-e06345bee05a",
+      "at": "2026-10-26T14:04:00.799Z",
+      "completedAt": "2026-10-26T14:04:01.481Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/editor?schema=pc_web",
+        "observationId": "13045808-633a-4989-b2b1-ca81d5025593"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "2-authentication-sidebar",
+      "requestId": "3536c0d3-b736-4cea-9980-13ae8d7833f8",
+      "at": "2026-10-26T14:04:01.482Z",
+      "completedAt": "2026-10-26T14:04:02.704Z",
+      "outcome": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "2-auth-page-0",
+      "requestId": "8a698c45-510c-4662-88de-988a4298c767",
+      "at": "2026-10-26T14:04:02.706Z",
+      "completedAt": "2026-10-26T14:04:03.522Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/auth/users",
+        "observationId": "6750998d-dc7f-4946-8937-f05720e6b9d6"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "2-table-editor-sidebar",
+      "requestId": "89b06d7b-2637-42db-9967-402e886ec766",
+      "at": "2026-10-26T14:04:03.523Z",
+      "completedAt": "2026-10-26T14:04:04.389Z",
+      "outcome": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "2-editor-page-0",
+      "requestId": "18811aa7-756d-400c-a51e-213571df5a61",
+      "at": "2026-10-26T14:04:04.390Z",
+      "completedAt": "2026-10-26T14:04:05.424Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/editor",
+        "observationId": "2d072e4b-dd50-4b36-969a-2e94eb309f25"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "2-schema-picker",
+      "requestId": "b609e9de-465a-482c-a791-37d7b48d96f1",
+      "at": "2026-10-26T14:04:05.426Z",
+      "completedAt": "2026-10-26T14:04:06.501Z",
+      "outcome": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "2-picker-open-0",
+      "requestId": "3e4c3535-818a-4640-981a-dc97fd9776dd",
+      "at": "2026-10-26T14:04:06.502Z",
+      "completedAt": "2026-10-26T14:04:07.241Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/editor",
+        "observationId": "d000f65d-b2e7-4be3-a787-3ee072889a49"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "2-pc-web-view",
+      "requestId": "1e330ff9-e097-4961-8e42-fdf5ee2aa876",
+      "at": "2026-10-26T14:04:07.243Z",
+      "completedAt": "2026-10-26T14:04:08.597Z",
+      "outcome": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "2-schema-list-0",
+      "requestId": "cbf04ae5-4560-46e4-97fc-a012106535a5",
+      "at": "2026-10-26T14:04:08.598Z",
+      "completedAt": "2026-10-26T14:04:09.316Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/editor?schema=pc_web",
+        "observationId": "f9ecd3d8-d5e6-4d94-919c-f85288ce69e7"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "cycle-3-start",
+      "requestId": "fc951e23-0b88-4256-8506-a0c19bbf63cb",
+      "at": "2026-10-26T14:04:09.318Z",
+      "completedAt": "2026-10-26T14:04:10.250Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/editor?schema=pc_web",
+        "observationId": "6d04ae90-b04c-462c-bf2c-7c66ed0ad500"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "3-authentication-sidebar",
+      "requestId": "dff5637e-a9cd-40e5-9791-5513ee5c3ad7",
+      "at": "2026-10-26T14:04:10.251Z",
+      "completedAt": "2026-10-26T14:04:11.233Z",
+      "outcome": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "3-auth-page-0",
+      "requestId": "f1a6fcf3-10a6-42a4-b30e-1ac0a55fb471",
+      "at": "2026-10-26T14:04:11.234Z",
+      "completedAt": "2026-10-26T14:04:12.166Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/auth/users",
+        "observationId": "624c2ba0-e89d-409a-b541-81bcf2300bbf"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "3-table-editor-sidebar",
+      "requestId": "5a2e1dd2-c13c-4238-82b6-f50e7543e10d",
+      "at": "2026-10-26T14:04:12.167Z",
+      "completedAt": "2026-10-26T14:04:13.267Z",
+      "outcome": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "3-editor-page-0",
+      "requestId": "b585d5ec-48a3-4eb3-ac9c-d8408e779a3b",
+      "at": "2026-10-26T14:04:13.267Z",
+      "completedAt": "2026-10-26T14:04:14.159Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/editor",
+        "observationId": "8eddc907-2a52-40d9-bfdd-7c287d5594a2"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "3-schema-picker",
+      "requestId": "937aa33d-fe5b-4b30-be1c-85809f7d9a25",
+      "at": "2026-10-26T14:04:14.161Z",
+      "completedAt": "2026-10-26T14:04:15.237Z",
+      "outcome": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "3-picker-open-0",
+      "requestId": "86659d06-fc1d-4426-9ba4-bcf41f6bf596",
+      "at": "2026-10-26T14:04:15.238Z",
+      "completedAt": "2026-10-26T14:04:16.140Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/editor",
+        "observationId": "fd44125a-a518-4492-97df-40557506d218"
+      }
+    },
+    {
+      "tool": "browser.session.act",
+      "label": "3-pc-web-view",
+      "requestId": "4ecca606-a684-4aea-a0a2-a249d6d9e5b9",
+      "at": "2026-10-26T14:04:16.142Z",
+      "completedAt": "2026-10-26T14:04:17.091Z",
+      "outcome": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      }
+    },
+    {
+      "tool": "browser.session.observe",
+      "label": "3-schema-list-0",
+      "requestId": "754c4b99-6425-4565-a5a1-6fa254334ed9",
+      "at": "2026-10-26T14:04:17.092Z",
+      "completedAt": "2026-10-26T14:04:18.382Z",
+      "outcome": {
+        "url": "https://supabase.com/dashboard/project/bubpvvudboubngfyofhd/editor?schema=pc_web",
+        "observationId": "88cc69be-b27d-47ed-b31e-88242607845e"
+      }
+    }
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "pass": true,
+      "sequence": "Authentication sidebar -> Table Editor sidebar -> Schema picker -> pc_web",
+      "picker": "Schema public",
+      "schema": "pc_web",
+      "tableNames": [
+        "hubs",
+        "sessions",
+        "workspaces"
+      ],
+      "observedAt": "2026-10-26T14:04:00.799Z",
+      "browserPid": 87320,
+      "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+      "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+      "neutralHeadingWorkaround": false,
+      "directNavigationWorkaround": false
+    },
+    {
+      "cycle": 2,
+      "pass": true,
+      "sequence": "Authentication sidebar -> Table Editor sidebar -> Schema picker -> pc_web",
+      "picker": "Schema pc_web",
+      "schema": "pc_web",
+      "tableNames": [
+        "hubs",
+        "sessions",
+        "workspaces"
+      ],
+      "observedAt": "2026-10-26T14:04:09.317Z",
+      "browserPid": 87320,
+      "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+      "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+      "neutralHeadingWorkaround": false,
+      "directNavigationWorkaround": false
+    },
+    {
+      "cycle": 3,
+      "pass": true,
+      "sequence": "Authentication sidebar -> Table Editor sidebar -> Schema picker -> pc_web",
+      "picker": "Schema pc_web",
+      "schema": "pc_web",
+      "tableNames": [
+        "hubs",
+        "sessions",
+        "workspaces"
+      ],
+      "observedAt": "2026-10-26T14:04:18.384Z",
+      "browserPid": 87320,
+      "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+      "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+      "neutralHeadingWorkaround": false,
+      "directNavigationWorkaround": false
+    }
+  ],
+  "supabaseMutations": false,
+  "websiteActionsReplayed": false,
+  "installed": {
+    "source": "3f49c1e6b9c369ae9665df08d564a051ecbcbcb8",
+    "pid": 53668,
+    "mode": "full"
+  },
+  "finishedAt": "2026-10-26T14:04:18.385Z"
+}
