@@ -1217,6 +1217,20 @@
       "report": "docs/WINDOWS-UPGRADE-EVIDENCE-2026-10-26.md",
       "installedOnWindows10": false,
       "windows11UpgradeCompleted": false
+    },
+    {
+      "id": "SCOPE-068",
+      "title": "Automatic exact-device Mesh recovery discovery for owner-enrolled computers",
+      "origin": "Owner requested that future Personal Commands computers be usable through the dedicated Mesh relay without a separate per-device recovery mapping or approval.",
+      "reason": "The first production Mesh recovery configuration names only two device-to-node pairs, so other already paired owner computers cannot use the AI recovery route without a manual cloud configuration edit.",
+      "workstreams": ["REMOTE-03", "REMOTE-04", "MULTI-01", "QA-02"],
+      "displaces": [],
+      "status": "SOURCE_VERIFIED_OWNER_INSTALLATION_OPEN",
+      "acceptance": "Enumerate only the configured owner Mesh group; a new native listener must answer a separate read-only HMAC challenge for the exact Personal Commands device ID before any tool is dispatched. Reject absent, forged and duplicate matches; retain explicit old-agent bindings and independent disable controls. Verify local Stop/Private/Full and installed owner devices. A brand-new machine still requires initial Personal Commands and Mesh agent pairing. Human Mesh viewing and worker-dead AI KVM remain separate.",
+      "report": "docs/MESH-DYNAMIC-ENROLLMENT-2026-10-26.md",
+      "automaticMappingSourceImplemented": true,
+      "ownerDeviceInstalled": false,
+      "aiKvmWhenPcWorkerDeadQualified": false
     }
   ]
 }

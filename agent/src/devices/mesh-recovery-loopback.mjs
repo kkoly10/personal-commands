@@ -21,6 +21,25 @@ export function meshRecoveryProof(credential,request){
  return createHmac('sha256',credential).update(jsonStable({version,requestId,deviceId,principal,tool,args})).digest('base64url');
 }
 
+// Discovery is deliberately separate from a tool invocation. The cloud can
+// locate a newly paired device in its owner's Mesh group without executing a
+// command on every candidate node or keeping a hand-edited device map.
+export function meshLocateProof(credential,request,response=false){
+ const {version,kind,deviceId,nonce}=request;
+ return createHmac('sha256',credential).update((response?'pc-mesh-locate-response-v1:':'pc-mesh-locate-v1:')+jsonStable({version,kind,deviceId,nonce})).digest('base64url');
+}
+
+function locateReply(value,deviceId,credential){
+ const shape=value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).sort().join(',')==='deviceId,kind,nonce,proof,version';
+ const nonce=shape&&typeof value.nonce==='string'&&uuid.test(value.nonce)?value.nonce:null;
+ if(!nonce)return {version:1,kind:'locate',nonce:null,matched:false};
+ const target=shape&&value.version===1&&value.kind==='locate'&&value.deviceId===deviceId&&typeof value.proof==='string'&&keyPattern.test(value.proof);
+ if(!target)return {version:1,kind:'locate',nonce,matched:false};
+ const expected=Buffer.from(meshLocateProof(credential,value),'base64url'),actual=Buffer.from(value.proof,'base64url');
+ if(actual.length!==expected.length||!timingSafeEqual(actual,expected))return {version:1,kind:'locate',nonce,matched:false};
+ return {version:1,kind:'locate',deviceId,nonce,matched:true,proof:meshLocateProof(credential,value,true)};
+}
+
 function validateRequest(value,deviceId,credential){
  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join(',')!=='args,deviceId,principal,proof,requestId,tool,version'||value.version!==1||
   !uuid.test(value.deviceId)||value.deviceId!==deviceId||!requestIdPattern.test(value.requestId)||!principalPattern.test(value.principal)||!toolPattern.test(value.tool)||
@@ -69,7 +88,9 @@ export function createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir
    bytes+=chunk.length;if(bytes>REQUEST_LIMIT){claimed=true;error('MESH_RECOVERY_REQUEST_TOO_LARGE');return;}
    chunks.push(chunk);const payload=Buffer.concat(chunks);const index=payload.indexOf(10);if(index<0)return;
    claimed=true;chunks=[];if(payload.subarray(index+1).toString('utf8').trim()){error('MESH_RECOVERY_MULTIPLE_REQUESTS');return;}
-   let request;try{request=validateRequest(JSON.parse(payload.subarray(0,index).toString('utf8')),deviceId,currentCredential);}catch(e){error(e.code??'MESH_RECOVERY_REQUEST_INVALID');return;}
+   let parsed;try{parsed=JSON.parse(payload.subarray(0,index).toString('utf8'));}catch{error('MESH_RECOVERY_REQUEST_INVALID');return;}
+   if(parsed?.kind==='locate'){send(locateReply(parsed,deviceId,currentCredential));return;}
+   let request;try{request=validateRequest(parsed,deviceId,currentCredential);}catch(e){error(e.code??'MESH_RECOVERY_REQUEST_INVALID');return;}
    socket.setTimeout(replyMs,()=>error('MESH_RECOVERY_REPLY_TIMEOUT',request.requestId,'unknown'));
    void (async()=>{
     let finish;

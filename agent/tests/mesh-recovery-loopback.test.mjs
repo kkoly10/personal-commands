@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import net from 'node:net';
 import path from 'node:path';
-import {createHash,randomBytes,randomUUID} from 'node:crypto';
+import {createHash,createHmac,randomBytes,randomUUID} from 'node:crypto';
 import {tempConfig} from './helpers.mjs';
 import {windowsCloudRuntime} from '../src/devices/windows-cloud-runtime.mjs';
-import {createMeshRecoveryLoopback,meshRecoveryProof} from '../src/devices/mesh-recovery-loopback.mjs';
+import {createMeshRecoveryLoopback,meshRecoveryProof,meshLocateProof} from '../src/devices/mesh-recovery-loopback.mjs';
 import {MESH_RECOVERY_PORT,readMeshRecoveryKey,provisionMeshRecoveryKey} from '../src/devices/mesh-recovery-key.mjs';
 import {runAnnouncedWorker} from '../src/devices/announced-worker.mjs';
 
@@ -42,6 +42,21 @@ test('exact device, HMAC proof and AI identity gate the loopback; listener is no
   assert.equal((await rpc(f.port,wrongIdentity)).error.code,'MESH_RECOVERY_AUTHENTICATION_FAILED');
   const injected=signed(f.credential,'system.info',{}, {kind:'human'});
   assert.equal((await rpc(f.port,injected)).error.code,'MESH_RECOVERY_REQUEST_INVALID');
+ }finally{await f.close();}
+});
+
+test('read-only HMAC locator identifies only the exact paired device without invoking a tool',async()=>{
+ const f=await fixture();try{
+  const request={version:1,kind:'locate',deviceId,nonce:randomUUID()};request.proof=meshLocateProof(f.credential,request);
+  const canonical=`{"deviceId":"${deviceId}","kind":"locate","nonce":"${request.nonce}","version":1}`;
+  assert.equal(request.proof,createHmac('sha256',f.credential).update('pc-mesh-locate-v1:'+canonical).digest('base64url'));
+  const result=await rpc(f.port,request);
+  assert.deepEqual(result,{version:1,kind:'locate',deviceId,nonce:request.nonce,matched:true,proof:meshLocateProof(f.credential,request,true)});
+  assert.equal((await rpc(f.port,{...request,deviceId:randomUUID()})).matched,false);
+  assert.equal((await rpc(f.port,{...request,proof:meshLocateProof(token(),request)})).matched,false);
+  assert.equal((await rpc(f.port,{...request,extra:'ignored'})).matched,false);
+  assert.equal((await rpc(f.port,{...request,nonce:randomUUID()})).matched,false);
+  await assert.rejects(fs.access(path.join(f.c.stateDir,'mesh-recovery-requests')));
  }finally{await f.close();}
 });
 
