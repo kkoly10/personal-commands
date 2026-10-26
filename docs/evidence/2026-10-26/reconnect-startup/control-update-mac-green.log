@@ -1,0 +1,23 @@
+✔ control panel resolves the selected task on every refresh instead of retaining its launch release (2.315209ms)
+✔ installer launches only its first-party controls through the desktop shell, with no breakaway or elevation (1.305459ms)
+﹣ native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets (0.095958ms) # SKIP
+﹣ actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls (0.099333ms) # SKIP
+✔ packaged installer verifies before switching; StageOnly cannot pair or change a task (3.529208ms)
+✔ single executable is per-user, Unicode and has nonactivating owned staging (0.77425ms)
+✔ installed enrollment reuses durable one-use pairing instead of a second enrollment implementation (0.452375ms)
+✔ uninstall is version-bound and preserves other task and shared state (0.722291ms)
+✔ controls use selected task and state; supervisor has bundled Node on PATH (0.825041ms)
+﹣ Windows parses installer and lifecycle scripts without executing them (0.069292ms) # SKIP
+﹣ actual uninstall preserves a different task and refuses wrong source before task access (0.037ms) # SKIP
+﹣ actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision (0.096416ms) # SKIP
+﹣ actual isolated task install and uninstall preserve encrypted connection and all local controls (0.065459ms) # SKIP
+﹣ actual failed candidate activation restores the previous isolated task without clearing shared state (0.092166ms) # SKIP
+﹣ actual uninstall removes only its own local shortcut and preserves a newer target (0.043875ms) # SKIP
+ℹ tests 15
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 8
+ℹ todo 0
+ℹ duration_ms 67.679167

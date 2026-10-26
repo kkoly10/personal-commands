@@ -1,0 +1,49 @@
+✔ control panel resolves the selected task on every refresh instead of retaining its launch release (5.6097ms)
+✔ installer launches only its first-party controls through the desktop shell, with no breakaway or elevation (3.5954ms)
+✔ native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets (3153.2063ms)
+✖ actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls (17837.9812ms)
+✔ packaged installer verifies before switching; StageOnly cannot pair or change a task (9.1386ms)
+✔ single executable is per-user, Unicode and has nonactivating owned staging (1.9027ms)
+✔ installed enrollment reuses durable one-use pairing instead of a second enrollment implementation (1.6145ms)
+✔ uninstall is version-bound and preserves other task and shared state (1.3416ms)
+✔ controls use selected task and state; supervisor has bundled Node on PATH (2.1924ms)
+✔ Windows parses installer and lifecycle scripts without executing them (1284.805ms)
+✔ actual uninstall preserves a different task and refuses wrong source before task access (930.3487ms)
+﹣ actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision (0.3796ms) # SKIP
+﹣ actual isolated task install and uninstall preserve encrypted connection and all local controls (0.1596ms) # SKIP
+﹣ actual failed candidate activation restores the previous isolated task without clearing shared state (0.1792ms) # SKIP
+✔ actual uninstall removes only its own local shortcut and preserves a newer target (3489.1424ms)
+✔ native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields (3698.3098ms)
+✔ real owned Reconnect panel reports pending without claiming unverified completion (5097.8839ms)
+ℹ {"attempts":1,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect requested; waiting for a verified worker heartbeat.\r\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":165,"after":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect requested; waiting for a verified worker heartbeat.\r\nStop marker is present: tools remain held. This window does not clear it."}
+✔ real owned Reconnect panel reports startup-failure without claiming unverified completion (5764.7187ms)
+ℹ {"attempts":1,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect worker failed to start: SELF_SIGNED_CERT_IN_CHAIN. Automatic recovery remains enabled.\r\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":165,"after":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect worker failed to start: SELF_SIGNED_CERT_IN_CHAIN. Automatic recovery remains enabled.\r\nStop marker is present: tools remain held. This window does not clear it."}
+✔ real owned Reconnect panel reports recovered without claiming unverified completion (5218.1729ms)
+ℹ {"attempts":1,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect requested; waiting for a verified worker heartbeat.\r\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":165,"after":"Connection: connected\r\nRestricted mode is active.\r\nLast update: 2026-10-26T12:26:47.2540409Z\r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect verified by a fresh running-worker heartbeat.\r\nStop marker is present: tools remain held. This window does not clear it."}
+ℹ tests 19
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 3
+ℹ todo 0
+ℹ duration_ms 46825.9514
+
+✖ failing tests:
+
+test at tests\windows-control-update-binding.test.mjs:43:1
+✖ actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls (17837.9812ms)
+  AssertionError [ERR_ASSERTION]: exact old panel was not retired
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-control-update-binding.test.mjs:66:72)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

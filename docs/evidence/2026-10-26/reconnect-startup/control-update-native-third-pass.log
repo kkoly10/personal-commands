@@ -1,0 +1,32 @@
+✔ control panel resolves the selected task on every refresh instead of retaining its launch release (5.7132ms)
+✔ installer launches only its first-party controls through the desktop shell, with no breakaway or elevation (3.4018ms)
+✔ native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets (3138.9849ms)
+✖ actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls (17606.329ms)
+ℹ Observed native owner UI launch: {"processId":21028,"windowNumber":7145334,"previousCloseRequested":[],"connectionVerified":false,"opened":true}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20879.9717
+
+✖ failing tests:
+
+test at tests\windows-control-update-binding.test.mjs:43:1
+✖ actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls (17606.329ms)
+  AssertionError [ERR_ASSERTION]: exact old panel was not retired
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-control-update-binding.test.mjs:67:72)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

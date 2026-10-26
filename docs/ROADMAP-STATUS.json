@@ -86,7 +86,7 @@
       },
       "ownerDeferral": {
         "at": "2026-10-18T01:52:47.873Z",
-        "instruction": "Okay let\u2019s defer G2 again I\u2019m not at the mac.",
+        "instruction": "Okay let’s defer G2 again I’m not at the mac.",
         "reason": "Owner away from the Mac",
         "remainingChecksNotRun": true,
         "closure": false,
@@ -122,12 +122,12 @@
       "ownerDeferralHistory": [
         {
           "at": "2026-10-17T23:19:25.016Z",
-          "instruction": "Let\u2019s defer G2. and continue with other tasks",
+          "instruction": "Let’s defer G2. and continue with other tasks",
           "remainingChecksNotRun": true,
           "closure": false,
           "resumed": true,
           "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-          "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
+          "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
         }
       ]
     },
@@ -4521,7 +4521,7 @@
       "hostedCi": "ACCOUNT_BILLING_BLOCKED_BEFORE_TESTS"
     },
     "ownerPublicInstallationDeferral20261020": {
-      "instruction": "Since it\u2019s private now let\u2019s not make the public installation until the app is comparable to desk to commanders let\u2019s check",
+      "instruction": "Since it’s private now let’s not make the public installation until the app is comparable to desk to commanders let’s check",
       "status": "PUBLIC_INSTALLATION_DEFERRED_CAPABILITY_PARITY_NOT_YET_QUALIFIED",
       "privateDevelopmentContinues": true,
       "privatePluginVersion": "1.0.5",
@@ -6038,7 +6038,7 @@
   },
   "windowsTlsReconnect20261026": {
     "scopeId": "SCOPE-052",
-    "status": "SOURCE_FOCUSED_VERIFIED_NATIVE_DELIVERY_PENDING",
+    "status": "TLS_INSTALLED_CONTROL_WINDOW_DELIVERY_PENDING",
     "report": "docs/WINDOWS-TLS-RECONNECT-2026-10-26.md",
     "evidence": "docs/evidence/2026-10-26/reconnect-startup/live-before-correction.json",
     "retainedFailureCode": "SELF_SIGNED_CERT_IN_CHAIN",
@@ -6046,6 +6046,10 @@
     "allEarlierOutagesExplained": false,
     "tlsVerificationDisabled": false,
     "permissionChanges": false,
-    "candidateInstalled": false
+    "candidateInstalled": true,
+    "installedSourceCommit": "08bbecbc6259ec194ec417e8369dd1a37952f971",
+    "controlWindowCorrectionInstalled": false,
+    "liveReconnectButton": "LOCAL_OWNER_CONSENT_REQUIRED",
+    "latestNativeControlCasesPassed": 4
   }
 }

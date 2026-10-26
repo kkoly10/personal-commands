@@ -5,7 +5,6 @@ Add-Type -AssemblyName System.Windows.Forms
 . (Join-Path (Split-Path $PSScriptRoot -Parent) 'native\windows\local-control.ps1')
 $deviceState = if($StateDir){[IO.Path]::GetFullPath($StateDir)}else{Get-PcDeviceStateDir}
 New-Item -ItemType Directory -Path (Join-Path $deviceState 'runtime') -Force | Out-Null
-$workerPath=Join-Path $PSScriptRoot 'start-device.mjs'
 $form = New-Object Windows.Forms.Form
 $form.Text = 'Personal Commands - Control - This Windows PC'
 $form.Size = New-Object Drawing.Size(620,490)
@@ -23,9 +22,11 @@ $privateMarker = Join-Path $deviceState 'runtime\PRIVATE_HUMAN'
 $script:pcControlError=$null
 $script:pcReconnectRequestedAt=$null
 $refresh = {
+  $workerPath=Get-PcControlWorkerPath -StateDir $deviceState -TaskName $TaskName
   $state = Get-PcConnectionView -StateDir $deviceState -WorkerPath $workerPath
   $control=Get-PcControlView -StateDir $deviceState -Connection $state
   $lines=@(("Connection: "+$state.status),$control.message,("Last update: "+$state.updatedAt),("Device: "+$state.deviceId))
+  if(-not $workerPath){$lines+='The selected Personal Commands task could not be verified.'}
   if($state.status -in @('connecting','reconnecting')){
    $tlsFailures=@('SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID')
    $lines+=if($tlsFailures -ccontains $state.reason){'Encrypted connection rejected: '+$state.reason+'. Retrying; certificate verification remains enabled.'}else{'Waiting for an encrypted connection. Automatic recovery is enabled.'}

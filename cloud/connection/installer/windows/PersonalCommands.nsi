@@ -49,7 +49,13 @@ Page custom ConnectionPage ConnectionLeave
 !insertmacro MUI_LANGUAGE "English"
 Function OpenLocalControls
  ${If} $StageOnly != "1"
-  ExecShell "open" "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "$INSTDIR\agent\scripts\device-control.ps1"'
+  ; The desktop owns its control window. It must survive the temporary
+  ; installer's kill-on-close job and a later agent Reconnect or Stop.
+  nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$INSTDIR\agent\native\windows\open-device-control.ps1"'
+  Pop $0
+  ${If} $0 != "0"
+   MessageBox MB_ICONEXCLAMATION "The agent is installed, but its local controls could not open. Use Personal Commands Control on your Desktop."
+  ${EndIf}
  ${EndIf}
 FunctionEnd
 Function .onInit

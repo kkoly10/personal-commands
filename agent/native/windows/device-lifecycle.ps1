@@ -83,6 +83,30 @@ function Get-PcConnectionView([string]$StateDir,[string]$WorkerPath) {
   return @{status=$state.status;reason=$state.reasonCode;updatedAt=$state.updatedAt;deviceId=$state.deviceId;processId=$state.processId;control=$state.control}
  }catch{return $offline}
 }
+function Get-PcControlWorkerPath([string]$StateDir,[string]$TaskName='Personal Commands Device') {
+ # An already-open panel can outlive a release selection. Bind observation to
+ # the actual selected first-party task, never to the panel's old script path.
+ try {
+  $task=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+  if(@($task.Actions).Count -ne 1){return $null}
+  $action=$task.Actions[0];$exe=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+  if($action.Execute -ine $exe){return $null}
+  $fields=@{}
+  foreach($name in @('File','WorkerPath','StateDir')){
+   $pcFieldMatches=[regex]::Matches($action.Arguments,('(?:^|\s)-'+$name+' "([^"]+)"(?=\s|$)'),[Text.RegularExpressions.RegexOptions]::IgnoreCase)
+   if($pcFieldMatches.Count -ne 1){return $null}
+   $value=$pcFieldMatches[0].Groups[1].Value
+   if(-not [IO.Path]::IsPathRooted($value)){return $null}
+   $fields[$name]=[IO.Path]::GetFullPath($value)
+  }
+  if($fields.StateDir -ine [IO.Path]::GetFullPath($StateDir) -or [IO.Path]::GetFileName($fields.WorkerPath) -ine 'start-device.mjs'){return $null}
+  $scripts=Split-Path $fields.WorkerPath -Parent
+  if((Split-Path $scripts -Leaf) -ine 'scripts'){return $null}
+  $root=Split-Path $scripts -Parent
+  if($fields.File -ine (Join-Path $root 'native\windows\launch-device.ps1')){return $null}
+  return $fields.WorkerPath
+ }catch{return $null}
+}
 function Stop-PcDeviceTaskAndWait([string]$TaskName,[ValidateRange(1,30000)][int]$TimeoutMs=10000) {
  # Task Scheduler's stop request is asynchronous. IgnoreNew may silently drop
  # an immediate start while the prior supervisor is still stopping.

@@ -1,0 +1,66 @@
+✖ control panel resolves the selected task on every refresh instead of retaining its launch release (3.863792ms)
+✖ installer launches only its first-party controls through the desktop shell, with no breakaway or elevation (1.051959ms)
+﹣ native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets (0.406958ms) # SKIP
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 64.763792
+
+✖ failing tests:
+
+test at agent/tests/windows-control-update-binding.test.mjs:13:1
+✖ control panel resolves the selected task on every refresh instead of retaining its launch release (3.863792ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Get-PcControlWorkerPath -StateDir \$deviceState -TaskName \$TaskName/. Input:
+  
+  '$refresh = {\n' +
+    '  $state = Get-PcConnectionView -StateDir $deviceState -WorkerPath $workerPath\n' +
+    '  $control=Get-PcControlView -StateDir $deviceState -Connection $state\n' +
+    '  $lines=@(("Connection: "+$state.status),$control.message,("Last update: "+$state.updatedAt),("Device: "+$state.deviceId))\n' +
+    "  if($state.status -in @('connecting','reconnecting')){\n" +
+    "   $tlsFailures=@('SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID')\n" +
+    "   $lines+=if($tlsFailures -ccontains $state.reason){'Encrypted connection rejected: '+$state.reason+'. Retrying; certificate verification remains enabled.'}else{'Waiting for an encrypted connection. Automatic recovery is enabled.'}\n" +
+    '  }\n' +
+    '  if($script:pcReconnectRequestedAt){\n' +
+    "   if($state.status -in @('connected','working') -and (ConvertTo-PcUtcTimestamp $state.updatedAt) -ge $script:pcReconnectRequestedAt){$lines+='Reconnect verified by a fresh running-worker heartbeat.';$script:pcReconnectRequestedAt=$null}\n" +
+    '   else{\n' +
+    '    $failure=Get-PcStartupFailure $deviceState\n' +
+    "    $lines+=if($failure -and $failure.at -ge $script:pcReconnectRequestedAt){'Reconnect worker failed to start: '+$failure.code+'. Automatic recovery remains enabled.'}else{'Reconnect requested; waiting for a verified worker heartbeat.'}\n" +
+    '   }\n' +
+    "  }elseif($state.status -eq 'offline'){\n" +
+    '   $failure=Get-PcStartupFailure $deviceState\n' +
+    "   if($failure){$lines+='Last recorded startup failure: '+$failure.code+' at '+$failure.at.ToString('o')}\n" +
+    '  }\n' +
+    "  if(Test-Path -LiteralPath (Join-Path $deviceState 'runtime\\KILL_SWITCH')){$lines+='Stop marker is present: tools remain held. This window does not clear it.'}\n" +
+    "  if($script:pcControlError){$lines+=('Control error: '+$script:pcControlError)}\n" +
+    '  $label.Text=$lines -join [Environment]::NewLine\n' +
+    "  $privacyButton.Text = if (Test-Path -LiteralPath $privateMarker) { 'Resume commands' } else { 'Private mode' }\n" +
+    '}\n'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/windows-control-update-binding.test.mjs:16:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `$refresh = {\n  $state = Get-PcConnectionView -StateDir $deviceState -WorkerPath $workerPath\n  $control=Get-PcControlView -StateDir $deviceState -Connection $state\n  $lines=@(("Connection: "+$state.status),$control.message,("Last update: "+$state.updatedAt),("Device: "+$state.deviceId))\n  if($state.status -in @('connecting','reconnecting')){\n   $tlsFailures=@('SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID')\n   $lines+=if($tlsFailures -ccontains $state.reason){'Encrypted connection rejected: '+$state.reason+'. Retrying; certificate verification remains enabled.'}else{'Waiting for an encrypted connection. Automatic recovery is enabled.'}\n  }\n  if($script:pcReconnectRequestedAt){\n   if($state.status -in @('connected','working') -and (ConvertTo-PcUtcTimestamp $state.updatedAt) -ge $script:pcReconnectRequestedAt){$lines+='Reconnect verified by a fresh running-worker heartbeat.';$script:pcReconnectRequestedAt=$null}\n   else{\n    $failure=Get-PcStartupFailure $deviceState\n    $lines+=if($failure -and $failure.at -ge $script:pcReconnectRequestedAt){'Reconnect worker failed to start: '+$failure.code+'. Automatic recovery remains enabled.'}else{'Reconnect requested; waiting for a verified worker heartbeat.'}\n   }\n  }elseif($state.status -eq 'offline'){\n   $failure=Get-PcStartupFailure $deviceState\n   if($failure){$lines+='Last recorded startup failure: '+$failure.code+' at '+$failure.at.ToString('o')}\n  }\n  if(Test-Path -LiteralPath (Join-Path $deviceState 'runtime\\KILL_SWITCH')){$lines+='Stop marker is present: tools remain held. This window does not clear it.'}\n  if($script:pcControlError){$lines+=('Control error: '+$script:pcControlError)}\n  $label.Text=$lines -join [Environment]::NewLine\n  $privacyButton.Text = if (Test-Path -LiteralPath $privateMarker) { 'Resume commands' } else { 'Private mode' }\n}\n`,
+    expected: /Get-PcControlWorkerPath -StateDir \$deviceState -TaskName \$TaskName/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at agent/tests/windows-control-update-binding.test.mjs:20:1
+✖ installer launches only its first-party controls through the desktop shell, with no breakaway or elevation (1.051959ms)
+  Error: ENOENT: no such file or directory, open '/Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/native/windows/open-device-control.ps1'
+      at async open (node:internal/fs/promises:1360:25)
+      at async Object.readFile (node:internal/fs/promises:2149:14)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/windows-control-update-binding.test.mjs:21:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/native/windows/open-device-control.ps1'
+  }

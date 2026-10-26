@@ -1,0 +1,66 @@
+[
+  {
+    "name": "native-preflight",
+    "args": [
+      "scripts/preflight-windows-native.mjs",
+      "--record-manifest"
+    ],
+    "startedFrom": "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-Build-20261026\\agent",
+    "exit": 0,
+    "stdout": "{\"ok\":true,\"nativeComponents\":3,\"processLaunchVerified\":true,\"profile\":\"extended\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "source-check",
+    "args": [
+      "scripts/check.mjs"
+    ],
+    "startedFrom": "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-Build-20261026\\agent",
+    "exit": 0,
+    "stdout": "check ok: 440 JavaScript modules; dependencies exactly pinned\n",
+    "stderr": ""
+  },
+  {
+    "name": "package",
+    "args": [
+      "scripts/build-companion.mjs",
+      "--windows-service",
+      "--output",
+      "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-Evidence-20261026\\payload-08bbecb",
+      "--node",
+      "C:\\Program Files\\nodejs\\node.exe",
+      "--node-license",
+      "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-Evidence-20261026\\node-v24.15.0-LICENSE"
+    ],
+    "startedFrom": "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-Build-20261026\\agent",
+    "exit": 0,
+    "stdout": "{\n  \"output\": \"C:\\\\Users\\\\Komlan\\\\Documents\\\\PC-Reconnect-TLS-Evidence-20261026\\\\payload-08bbecb\",\n  \"sourceCommit\": \"08bbecbc6259ec194ec417e8369dd1a37952f971\",\n  \"treeDigest\": \"816a8159338a9360a140d495bb97f5e8ca583787ab00bca048ab62558365f399\",\n  \"createdAt\": \"2026-10-26T11:38:27.576Z\",\n  \"fileCount\": 1620,\n  \"distribution\": \"development\",\n  \"publisherAuthenticated\": false,\n  \"sourceDirty\": false,\n  \"platform\": \"win32\",\n  \"arch\": \"x64\",\n  \"nodeVersion\": \"v24.15.0\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "package-readback",
+    "args": [
+      "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-Evidence-20261026\\payload-08bbecb\\scripts\\verify-windows-service.mjs"
+    ],
+    "startedFrom": "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-Evidence-20261026\\payload-08bbecb",
+    "exit": 0,
+    "stdout": "{\"ok\":true,\"sourceCommit\":\"08bbecbc6259ec194ec417e8369dd1a37952f971\",\"treeDigest\":\"816a8159338a9360a140d495bb97f5e8ca583787ab00bca048ab62558365f399\",\"createdAt\":\"2026-10-26T11:38:27.576Z\",\"fileCount\":1620,\"distribution\":\"development\",\"publisherAuthenticated\":false,\"sourceDirty\":false,\"platform\":\"win32\",\"arch\":\"x64\",\"nodeVersion\":\"v24.15.0\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "installer",
+    "args": [
+      "cloud/connection/scripts/build-windows-installer.mjs",
+      "--payload",
+      "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-Evidence-20261026\\payload-08bbecb",
+      "--output",
+      "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-Evidence-20261026\\installer-08bbecb",
+      "--makensis",
+      "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-Evidence-20261026\\nsis-codec\\nsis-3.12\\makensis.exe"
+    ],
+    "startedFrom": "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-Build-20261026",
+    "exit": 0,
+    "stdout": "{\n  \"schemaVersion\": 1,\n  \"sourceCommit\": \"08bbecbc6259ec194ec417e8369dd1a37952f971\",\n  \"payloadTreeDigest\": \"816a8159338a9360a140d495bb97f5e8ca583787ab00bca048ab62558365f399\",\n  \"installer\": \"C:\\\\Users\\\\Komlan\\\\Documents\\\\PC-Reconnect-TLS-Evidence-20261026\\\\installer-08bbecb\\\\PersonalCommands-Setup-08bbecbc6259-x64.exe\",\n  \"bytes\": 24599479,\n  \"sha256\": \"8a68e917b029e58c3d200626895692ce326a437498603bb78e7b7bce6b1c52dd\",\n  \"publisherAuthenticated\": false,\n  \"distribution\": \"development\",\n  \"recipientRequiresDeveloperTools\": false,\n  \"windows10Qualified\": false,\n  \"productionPublished\": false,\n  \"signatures\": null\n}\n",
+    "stderr": ""
+  }
+]
