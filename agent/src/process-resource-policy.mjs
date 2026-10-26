@@ -1,6 +1,7 @@
 import os from 'node:os';
 import path from 'node:path';
 import {AgentError} from './errors.mjs';
+import {windowsPowerShellChildEnv} from './platform/windows-powershell-environment.mjs';
 
 const nodeLaunchers=new Set(['node','npm','npx','pnpm','yarn','next','playwright']);
 
@@ -10,7 +11,9 @@ export function recommendedNodeHeapLimitMb(totalMemoryBytes=os.totalmem()) {
 }
 
 export function prepareManagedProcessEnvironment(executable,args=[],requested={},inherited=process.env,limitMb=recommendedNodeHeapLimitMb(),platform=process.platform) {
-  const env={...inherited,...requested};
+  // Keep a deliberate per-command override; only inherited edition paths are
+  // discarded. An explicit incompatible override can still fail autoloading.
+  const env={...windowsPowerShellChildEnv(executable,inherited,platform),...requested};
   // A LaunchAgent has no Terminal locale by default. On macOS, libintl may
   // consult CoreFoundation and start threads while a fork-based CLI such as
   // PostgreSQL initializes. Supply a supported UTF-8 fallback for CLI children

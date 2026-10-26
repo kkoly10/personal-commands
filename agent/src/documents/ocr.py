@@ -13,7 +13,10 @@ def native(request,root):
         args=[str(base/'bin/pc-document-ocr'),str(file)]
     elif sys.platform=='win32':args=[os.path.join(os.environ.get('SystemRoot','C:\\Windows'),'System32','WindowsPowerShell','v1.0','powershell.exe'),'-NoProfile','-STA','-NonInteractive','-File',str(Path(__file__).with_name('ocr-windows.ps1')),'-Request',str(file)]
     else:raise ValueError('DOCUMENT_OCR_BACKEND_UNAVAILABLE')
-    try:r=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+    # Only this fixed Windows PowerShell child needs its own edition's module
+    # defaults; keep the Python parent and Mac OCR environment unchanged.
+    env={k:v for k,v in os.environ.items() if k.upper()!='PSMODULEPATH'} if sys.platform=='win32' else None
+    try:r=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,env=env)
     except FileNotFoundError:raise ValueError('DOCUMENT_OCR_BACKEND_UNAVAILABLE')
     except subprocess.TimeoutExpired:raise ValueError('DOCUMENT_OCR_TIMEOUT')
     if len(r.stdout)>4*1024*1024:raise ValueError('DOCUMENT_OCR_OUTPUT_LIMIT')

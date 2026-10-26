@@ -6,6 +6,7 @@ import {randomUUID} from 'node:crypto';
 import os from 'node:os';
 import {calcRefresh} from './calc-refresh.mjs';
 import {documentEnvironment} from '../isolated-runtime.mjs';
+import {windowsPowerShellChildEnv} from '../../platform/windows-powershell-environment.mjs';
 
 export async function renderDocument(options,{input,output,action,pivots,attempt}){
  let executable,args,env=documentEnvironment();
@@ -28,7 +29,7 @@ export async function renderDocument(options,{input,output,action,pivots,attempt
   }
  }
  const run=async(executable,args,{env,phase=action})=>{
-  const r=spawnSync(executable,args,{encoding:'utf8',timeout:30000,maxBuffer:1024*1024,env});
+  const r=spawnSync(executable,args,{encoding:'utf8',timeout:30000,maxBuffer:1024*1024,env:windowsPowerShellChildEnv(executable,env)});
   await fs.writeFile(path.join(attempt,'render-'+randomUUID()+'.json'),JSON.stringify({action,phase,rendererKind:options.rendererKind??'libreoffice',exit:r.status,error:r.error?.code,stdout:r.stdout,stderr:r.stderr}));
   if(r.error?.code==='ETIMEDOUT')throw Error('OFFICE_RENDER_OUTCOME_UNCERTAIN');
   if(r.status!==0)throw Error('OFFICE_RENDER_FAILED');

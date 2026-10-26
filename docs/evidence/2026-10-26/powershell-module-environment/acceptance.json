@@ -1,0 +1,95 @@
+{
+  "scopeId": "SCOPE-059",
+  "status": "SOURCE_FIXED_WINDOWS_MODULE_ENVIRONMENT_AND_SERIAL_REVIEW_VERIFIED_COMBINED_AND_INSTALLED_PENDING",
+  "baseCommit": "3d5234a40da14489a47597cac7bce8e46d2e7c22",
+  "sourceSha256": {
+    "agent/src/platform/windows-powershell-environment.mjs": "795478095f2fc19a74f3feb31422d6327661cd745fc4329b91cc6cce0bfde951",
+    "agent/src/process-resource-policy.mjs": "1015a7b1e6ea9ea0fd29a058f065429f9d5c3e2ed107dc7c9583ef130edc703f",
+    "agent/src/platform/windows-command-policy.mjs": "97eeda55d676f1437f21f16332845d2d197867e407d5952ab17a2914a34a2f7a",
+    "agent/src/platform/windows-maintenance.mjs": "410669bea7252db61049687d5f741ae2c47606b8fbcd48414b908fbb1024197f",
+    "agent/src/platform/windows.mjs": "add594578e4147b3ad3426b8acd5a73100bc0f257fe3789c0bdc07659d1c2e31",
+    "agent/src/documents/codecs/render.mjs": "f3b8745f0cf587f7213f927a9d1277442dfc8fbc2f74b83255e7540f6eeae9fe",
+    "agent/src/documents/ocr.py": "e66ea14047488d05d48a4a8a983e3fef05fbffc2d1bce8bb3e2ef36e3c93880b",
+    "agent/tests/isolate-state-env.mjs": "8f99ebeedbd741a0fe6953380dd9936f158249d713ffabab4b7c78d03cf8d735",
+    "agent/tests/windows-powershell-environment.test.mjs": "78b9d20f7fd89a249ef679ee5ded6d766ca438c7bf2a60678593e564e7e00b5f",
+    "agent/tests/fixtures/ocr-child-environment.py": "b37902403c67f481fcaed75950d49db022c022244b77a55cc68c36e371c4e3e3"
+  },
+  "logs": {
+    "original-red.log": {
+      "bytes": 4094,
+      "sha256": "2a50fcbc275773071f13845af7d495e19d323a590884d390b84971502a2b00f7"
+    },
+    "focused.log": {
+      "bytes": 26507,
+      "sha256": "8ca4193d8346e6e48815f35088da6de4a527ca44514ea70c944b4374f0d0137d"
+    },
+    "final-focused.log": {
+      "bytes": 1594,
+      "sha256": "f49bd504a9c593c82ecd57ab4b3b4fffea0b2066af2f62e2998ea1e2b12e7b64"
+    }
+  },
+  "diagnosis": {
+    "kind": "WINDOWS_POWERSHELL_INHERITED_CORE_MODULE_PATH",
+    "observedUtilityError": "CommandNotFoundException: Get-FileHash",
+    "observedSecurityError": "FormatXmlUpdateException: duplicate ObjectSecurity type-data members",
+    "matchingCurrentCodeIntegrityDenialObserved": false,
+    "officialReference": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath#starting-windows-powershell-from-powershell-7"
+  },
+  "originalRegression": {
+    "pass": 0,
+    "fail": 3,
+    "skip": 0
+  },
+  "affectedWindows": {
+    "pass": 85,
+    "fail": 0,
+    "skip": 4,
+    "total": 89
+  },
+  "finalFocusedWindows": {
+    "pass": 6,
+    "fail": 0,
+    "skip": 0,
+    "total": 6,
+    "pythonInterpreter": "Codex bundled independent Python",
+    "nativeOCRInvoked": false
+  },
+  "serialReview": {
+    "reviewer": "control_instruction_cleanup",
+    "verdict": "PASS_NO_BLOCKING_DEFECT",
+    "additionalParentReview": "PASS"
+  },
+  "nativeFixtures": {
+    "rawPoisonNegative": true,
+    "directNativeHashAndACL": true,
+    "managedNativeHashAndACL": true,
+    "explicitCompatibleModuleOverride": true,
+    "installerLifetimeAndControls": 3,
+    "privacyRefusal": true,
+    "maintenanceACLFixture": true
+  },
+  "boundaries": {
+    "parentEnvironmentChanged": false,
+    "osPolicyChanged": false,
+    "nativeSourcesChanged": false,
+    "protectedExecutorChanged": false,
+    "remoteCalls": false,
+    "installedUpdated": false,
+    "macQualification": "PENDING_PARENT_COMBINED_RUN",
+    "arbitraryOwnerNodeToPowerShellIntermediates": "NOT_CLAIMED",
+    "explicitRequestedModulePath": "PRESERVED_CAN_REINTRODUCE_INCOMPATIBILITY"
+  },
+  "sourceSha256Encoding": "Actual tested working-tree bytes; canonical Git LF hashes recorded separately",
+  "canonicalLfSha256": {
+    "agent/src/platform/windows-powershell-environment.mjs": "795478095f2fc19a74f3feb31422d6327661cd745fc4329b91cc6cce0bfde951",
+    "agent/src/process-resource-policy.mjs": "1015a7b1e6ea9ea0fd29a058f065429f9d5c3e2ed107dc7c9583ef130edc703f",
+    "agent/src/platform/windows-command-policy.mjs": "97eeda55d676f1437f21f16332845d2d197867e407d5952ab17a2914a34a2f7a",
+    "agent/src/platform/windows-maintenance.mjs": "410669bea7252db61049687d5f741ae2c47606b8fbcd48414b908fbb1024197f",
+    "agent/src/platform/windows.mjs": "add594578e4147b3ad3426b8acd5a73100bc0f257fe3789c0bdc07659d1c2e31",
+    "agent/src/documents/codecs/render.mjs": "f3b8745f0cf587f7213f927a9d1277442dfc8fbc2f74b83255e7540f6eeae9fe",
+    "agent/src/documents/ocr.py": "e66ea14047488d05d48a4a8a983e3fef05fbffc2d1bce8bb3e2ef36e3c93880b",
+    "agent/tests/isolate-state-env.mjs": "8f99ebeedbd741a0fe6953380dd9936f158249d713ffabab4b7c78d03cf8d735",
+    "agent/tests/windows-powershell-environment.test.mjs": "78b9d20f7fd89a249ef679ee5ded6d766ca438c7bf2a60678593e564e7e00b5f",
+    "agent/tests/fixtures/ocr-child-environment.py": "b37902403c67f481fcaed75950d49db022c022244b77a55cc68c36e371c4e3e3"
+  }
+}
