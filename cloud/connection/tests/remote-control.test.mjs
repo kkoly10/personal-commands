@@ -1,9 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {parseRemoteControlConfig, remoteControlStatus, verifiedRemoteFrameUrl} from '../src/remote-control.mjs';
 
 const id='11111111-1111-4111-8111-111111111111';
 const config=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[id]:'node//Abcdef123456'}});
+
+test('workspace CSP stays same-origin until a live provider frame is qualified',async()=>{
+ const config=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
+ for(const source of ['/app','/app/:path*']){
+  const rule=config.headers.find(item=>item.source===source);
+  assert(rule,source);
+  const csp=rule.headers.find(header=>header.key==='Content-Security-Policy')?.value;
+  assert(csp,source);
+  assert.match(csp,/(?:^|;)\s*frame-src 'self'(?:;|$)/);
+  assert.doesNotMatch(csp,/frame-src\s+https:|frame-src\s+\*/);
+ }
+});
 
 test('remote desktop mapping is exact and carries no login credential',()=>{
  const parsed=parseRemoteControlConfig(config);

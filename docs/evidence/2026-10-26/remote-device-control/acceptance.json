@@ -1,17 +1,24 @@
 {
-  "recordedAt": "2026-10-26T15:00:37Z",
+  "recordedAt": "2026-10-26T15:05:13Z",
   "baseCommit": "031d269b9662bb80e0ffc5bde4f5a784d09507bb",
   "branch": "feat/remote-device-control-20261026",
   "scope": "isolated source and synthetic provider callback only",
   "cloudConnection": {
     "command": "npm test",
     "cwd": "cloud/connection",
-    "tests": 311,
-    "passed": 299,
+    "tests": 312,
+    "passed": 300,
     "failed": 0,
     "skipped": 12,
-    "log": "/tmp/pc-remote-cloud-tests-final-20261026.log",
-    "logSha256": "f04c85166a31765841f76c864991f021aab9c84d1278ce27be22861165395490"
+    "log": "/tmp/pc-remote-cloud-tests-csp-20261026.log",
+    "logSha256": "77235071b912289e1929922d8c4a797031b0e1cc374ca7fed1539c98ceffd966"
+  },
+  "independentReviewCorrection": {
+    "finding": "The first checkpoint widened workspace frame-src to https: before a live provider callback existed.",
+    "resolution": "Restored frame-src 'self' for both workspace header rules and added a regression assertion. Cross-origin embedding remains unavailable until an exact provider origin and live session are qualified.",
+    "priorCloudTestLog": "/tmp/pc-remote-cloud-tests-final-20261026.log",
+    "priorCloudTestLogSha256": "f04c85166a31765841f76c864991f021aab9c84d1278ce27be22861165395490",
+    "vercelConfigSha256": "974086af8c7ab6c1fa9d8e62b00c0f3914c10ef8cf1b29878a7f0145dfdbdbec"
   },
   "agentBaseline": {
     "commands": ["npm run build:native", "npm run build:control", "npm test"],
@@ -31,7 +38,7 @@
     "cloud/connection/public/app/app.mjs": "d5a0ff584757bdaef828f756cfcbd8c08c1737cf1e6741781414e28c980aeebe"
   },
   "testSha256": {
-    "cloud/connection/tests/remote-control.test.mjs": "b93edea539d7c721269a6b4601a31d97d0f68bb4873286570a3dd1c617552b34",
+    "cloud/connection/tests/remote-control.test.mjs": "93235c46034c2607fe24b011b003343d61e2131df06bea0a4d8a06b687f76944",
     "cloud/connection/tests/web-app.test.mjs": "2896e9258f103e583e5592a9203aaba20a9f8b861661a25e79cb526354933048",
     "cloud/connection/tests/web-app-client.test.mjs": "525e5efca960f40df4561db4d439b91d9cd2d0eeeea8e24cb6efff709bac7141"
   },
