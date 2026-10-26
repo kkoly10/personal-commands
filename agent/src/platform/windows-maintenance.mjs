@@ -14,34 +14,22 @@ const wakeHelper=fileURLToPath(new URL('./windows-maintenance-wake.ps1',import.m
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const fail=(code,message=code)=>new AgentError(message,code);
 export const maintenancePlans=Object.freeze(['probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset','signed_driver_install','upgrade_diagnostics']);
-const stepCommands={portable_os_reset:['registry.portable_os_reset'],probe:[],image_check:['dism.exe'],image_scan:['dism.exe'],image_repair:['dism.exe'],system_verify:['sfc.exe'],system_repair:['dism.exe','sfc.exe'],signed_driver_install:['pnputil.exe'],upgrade_diagnostics:['windows.upgrade_diagnostics']};
+const stepCommands={portable_os_reset:['registry.portable_os_reset'],probe:[],image_check:['dism.exe'],image_scan:['dism.exe'],image_repair:['dism.exe'],system_verify:['sfc.exe'],system_repair:['dism.exe','sfc.exe'],signed_driver_install:['windows.driver_update'],upgrade_diagnostics:['windows.upgrade_diagnostics']};
 const terminalStates=new Set(['completed','failed','cancelled']);
 const allowedStates=new Set([...terminalStates,'submitted','running']);
 const bases=new Set(['existing_enrolled_executor','existing_elevated_token']);
 const idPattern=/^[a-zA-Z0-9][a-zA-Z0-9:_.-]{7,127}$/;
 const hex64=/^[a-f0-9]{64}$/;
 const reservedSegment=/^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i;
-// This is mirrored in the administrator-owned, hash-pinned PowerShell worker.
-// The queued request cannot approve a different package or device. A new
-// package requires an administrator-authorized broker release update.
-const approvedDriverArchive='fcedb37da836083325fbc614a137d265d9c209fbbdd354f610e130f8a30e67d2';
-const approvedDriverBindings=Object.freeze([
- ['PCI\\VEN_8086&DEV_A3A1','INF(v10.1.18295.8201)/DriverFiles/production/Windows10-x64/CometLakePCH-VSystem.inf'],
- ['PCI\\VEN_8086&DEV_A3A3','INF(v10.1.18295.8201)/DriverFiles/production/Windows10-x64/CometLakePCH-VSystem.inf'],
- ['PCI\\VEN_8086&DEV_A3B1','INF(v10.1.18295.8201)/DriverFiles/production/Windows10-x64/CometLakePCH-VSystemThermal.inf']
-]);
-const vSystemInf=approvedDriverBindings[0][1];
-const approvedInfAffectedIds=Object.freeze({
- [vSystemInf]:['PCI\\VEN_8086&DEV_A3A1','PCI\\VEN_8086&DEV_A3A3','PCI\\VEN_8086&DEV_A3EA','PCI\\VEN_8086&DEV_A392','PCI\\VEN_8086&DEV_A398','PCI\\VEN_8086&DEV_A3C8'],
- [approvedDriverBindings[2][1]]:['PCI\\VEN_8086&DEV_A3B1']
-});
+// The protected worker independently verifies the pinned archive, Windows
+// catalog trust, exact PnP target and installed INF readback. The queue never
+// supplies executable code, command arguments or an elevation request.
 function driverFields({driverZipPath,driverZipSha256,driverInfPath,deviceHardwareId,expectedHostname},hostname){
  if(typeof expectedHostname!=='string'||expectedHostname.toLowerCase()!==String(hostname).toLowerCase())throw fail('MAINTENANCE_TARGET_REQUIRED');
- if(typeof driverZipPath!=='string'||driverZipPath.length>1024||!/^([a-zA-Z]:\\)[^\u0000-\u001f]*\.zip$/i.test(driverZipPath)||path.win32.normalize(driverZipPath)!==driverZipPath)throw fail('INVALID_ARGUMENT');
+ if(typeof driverZipPath!=='string'||driverZipPath.length>1024||!/^([a-zA-Z]:\\)[^\u0000-\u001f"*?<>|]*\.zip$/i.test(driverZipPath)||path.win32.normalize(driverZipPath)!==driverZipPath)throw fail('INVALID_ARGUMENT');
  if(typeof driverZipSha256!=='string'||!hex64.test(driverZipSha256))throw fail('INVALID_ARGUMENT');
- if(typeof driverInfPath!=='string'||driverInfPath.length>512||!/\.inf$/i.test(driverInfPath)||driverInfPath.includes('\\')||driverInfPath.split('/').some(p=>!p||p==='.'||p==='..'||/[. ]$|[:\u0000-\u001f]/.test(p)||reservedSegment.test(p)))throw fail('INVALID_ARGUMENT');
+ if(typeof driverInfPath!=='string'||driverInfPath.length>512||!/\.inf$/i.test(driverInfPath)||driverInfPath.includes('\\')||driverInfPath.split('/').some(p=>!p||p==='.'||p==='..'||/[. ]$|[:\u0000-\u001f"*?<>|]/.test(p)||reservedSegment.test(p)))throw fail('INVALID_ARGUMENT');
  if(typeof deviceHardwareId!=='string'||deviceHardwareId.length>200||!/^[A-Za-z0-9_-]+\\[A-Za-z0-9_&.-]{3,192}$/.test(deviceHardwareId))throw fail('INVALID_ARGUMENT');
- if(driverZipSha256!==approvedDriverArchive||!approvedDriverBindings.some(([id,inf])=>id===deviceHardwareId.toUpperCase()&&inf===driverInfPath))throw fail('MAINTENANCE_DRIVER_NOT_APPROVED');
  return {driverZipPath,driverZipSha256,driverInfPath,deviceHardwareId:deviceHardwareId.toUpperCase(),expectedHostname};
 }
 function requestFingerprint(request){
@@ -145,16 +133,9 @@ function validReceipt(result,request,id){
   }
   if(request.plan==='signed_driver_install'){
    const s=result.steps[0];
-   const allowed=approvedInfAffectedIds[request.driverInfPath]??[];
-   if(![0,3010].includes(s.exitCode)||s.restartRequired!==(s.exitCode===3010)||s.pnputilAccepted!==true||s.deviceVerified!==true||s.readbackState!=='verified'||s.sourceArchiveVerified!==true||s.sourceArchiveSha256!==request.driverZipSha256||s.catalogVerified!==true||s.deviceHardwareId!==request.deviceHardwareId||s.driverInfPath!==request.driverInfPath||!hex64.test(s.sourceInfSha256??'')||!Array.isArray(s.affectedDevices)||s.affectedDevices.length!==allowed.length)return false;
-   const identities=new Set();let requested=false;
-   for(const device of s.affectedDevices){
-    const expectedBefore=['PCI\\VEN_8086&DEV_A3A1','PCI\\VEN_8086&DEV_A3A3','PCI\\VEN_8086&DEV_A3B1'].includes(device?.hardwareId)?28:0;
-    if(!device||!allowed.includes(device.hardwareId)||typeof device.instanceId!=='string'||device.instanceId.length<12||device.instanceId.length>512||identities.has(device.instanceId.toUpperCase())||device.beforeProblemCode!==expectedBefore||device.afterProblemCode!==0||typeof device.afterDriverInfName!=='string'||!/\.inf$/i.test(device.afterDriverInfName)||typeof device.afterDriverVersion!=='string'||!device.afterDriverVersion||typeof device.afterDriverProvider!=='string'||!device.afterDriverProvider||device.associationVerified!==true||device.sourceInfBound!==true&&device.healthyAssociationPreserved!==true||expectedBefore===28&&device.sourceInfBound!==true)return false;
-    if(expectedBefore===0&&device.healthyAssociationPreserved===true&&(device.afterDriverInfName.toLowerCase()!==String(device.beforeDriverInfName).toLowerCase()||device.afterDriverVersion!==device.beforeDriverVersion||device.afterDriverProvider!==device.beforeDriverProvider))return false;
-    identities.add(device.instanceId.toUpperCase());if(device.hardwareId===request.deviceHardwareId)requested=true;
-   }
-   if(!requested||allowed.some(id=>!s.affectedDevices.some(device=>device.hardwareId===id)))return false;
+   if(![0,3010].includes(s.exitCode)||s.restartRequired!==(s.exitCode===3010)||s.driverUpdateAccepted!==true||s.deviceVerified!==true||s.readbackState!=='verified'||s.sourceArchiveVerified!==true||s.sourceArchiveSha256!==request.driverZipSha256||s.catalogVerified!==true||s.deviceHardwareId!==request.deviceHardwareId||s.driverInfPath!==request.driverInfPath||!hex64.test(s.sourceInfSha256??'')||!Array.isArray(s.affectedDevices)||s.affectedDevices.length!==1)return false;
+   const device=s.affectedDevices[0];
+   if(!device||device.hardwareId!==request.deviceHardwareId||typeof device.instanceId!=='string'||device.instanceId.length<12||device.instanceId.length>512||!Number.isInteger(device.beforeProblemCode)||device.beforeProblemCode<0||device.beforeProblemCode>255||device.afterProblemCode!==0||typeof device.afterDriverInfName!=='string'||!/\.inf$/i.test(device.afterDriverInfName)||typeof device.afterDriverVersion!=='string'||!device.afterDriverVersion||typeof device.afterDriverProvider!=='string'||!device.afterDriverProvider||device.associationVerified!==true||device.sourceInfBound!==true)return false;
   }
  }
  return true;
@@ -189,7 +170,7 @@ export class WindowsMaintenance {
   const id=this.key(operationId,context),root=this.root(id),request=await this.readReceipt(path.join(root,'request.json'));
   if(!request)throw fail('MAINTENANCE_NOT_FOUND');
   let fingerprint;try{fingerprint=requestFingerprint(request);}catch{throw fail('MAINTENANCE_RECEIPT_INVALID');}
-  if(request.id!==id||request.version!==1||request.ownerHash!==hash(context.ownerClientId)||!maintenancePlans.includes(request.plan)||request.fingerprint!==fingerprint||!bases.has(request.executorBasis)||request.plan!=='probe'&&request.executorBasis!=='existing_enrolled_executor'||request.plan==='upgrade_diagnostics'&&!hex64.test(request.upgradeLibrarySha256??''))throw fail('MAINTENANCE_RECEIPT_INVALID');
+  if(request.id!==id||request.version!==1||request.ownerHash!==hash(context.ownerClientId)||!maintenancePlans.includes(request.plan)||request.fingerprint!==fingerprint||!bases.has(request.executorBasis)||request.plan!=='probe'&&request.executorBasis!=='existing_enrolled_executor'||request.plan==='upgrade_diagnostics'&&!hex64.test(request.upgradeLibrarySha256??'')||request.plan==='signed_driver_install'&&(!hex64.test(request.driverLibrarySha256??'')||!hex64.test(request.driverUpdateSha256??'')))throw fail('MAINTENANCE_RECEIPT_INVALID');
   return {id,root,request};
  }
  async receiptRoot(request,id){
@@ -208,7 +189,7 @@ export class WindowsMaintenance {
    if(!validReceipt(result,request,id))throw fail('MAINTENANCE_RECEIPT_INVALID');
    if(terminalStates.has(result.state))this.active.delete(id);
    return {operationId,plan:request.plan,state:result.state,pending:!terminalStates.has(result.state),reasonCode:result.reasonCode??null,elevatedObserved:result.elevatedObserved,
-    steps:result.steps.map(s=>({index:s.index,command:s.command,exitCode:s.exitCode,restartRequired:s.restartRequired===true,...(s.command==='registry.portable_os_reset'?{registryValueVerified:s.registryValueVerified===true,changed:s.changed===true,before:s.before,after:s.after,backupCreated:s.backupCreated===true,backupSha256:s.backupSha256??null}:{}),...(s.command==='pnputil.exe'?{attempted:s.attempted===true,readbackState:s.readbackState,deviceHardwareId:s.deviceHardwareId,driverInfPath:s.driverInfPath,affectedDevices:s.affectedDevices,sourceInfSha256:s.sourceInfSha256,sourceArchiveVerified:s.sourceArchiveVerified===true,sourceArchiveSha256:s.sourceArchiveSha256,pnputilAccepted:s.pnputilAccepted===true,catalogVerified:s.catalogVerified===true,deviceVerified:s.deviceVerified===true}:{}),...(s.command==='windows.upgrade_diagnostics'?{evidence:s.evidence}:{})})),
+    steps:result.steps.map(s=>({index:s.index,command:s.command,exitCode:s.exitCode,restartRequired:s.restartRequired===true,...(s.command==='registry.portable_os_reset'?{registryValueVerified:s.registryValueVerified===true,changed:s.changed===true,before:s.before,after:s.after,backupCreated:s.backupCreated===true,backupSha256:s.backupSha256??null}:{}),...(s.command==='windows.driver_update'?{attempted:s.attempted===true,readbackState:s.readbackState,deviceHardwareId:s.deviceHardwareId,driverInfPath:s.driverInfPath,affectedDevices:s.affectedDevices,sourceInfSha256:s.sourceInfSha256,sourceArchiveVerified:s.sourceArchiveVerified===true,sourceArchiveSha256:s.sourceArchiveSha256,driverUpdateAccepted:s.driverUpdateAccepted===true,catalogVerified:s.catalogVerified===true,deviceVerified:s.deviceVerified===true}:{}),...(s.command==='windows.upgrade_diagnostics'?{evidence:s.evidence}:{})})),
     completionScope:request.plan==='portable_os_reset'?'REGISTRY_VALUE_READBACK':request.plan==='signed_driver_install'?'DEVICE_AND_DRIVER_ASSOCIATION_READBACK':request.plan==='upgrade_diagnostics'?'WINDOWS_UPGRADE_DIAGNOSTIC_SNAPSHOT':'OS_COMMAND_EXIT',requestedOutcomeVerified:false,...(request.plan==='signed_driver_install'&&result.steps.length?{effectOutcome:result.effectOutcome}:{}),...(result.reasonCode==='MAINTENANCE_DRIVER_RECONCILIATION_REQUIRED'?{effectOutcome:'not_dispatched'}:{}),...(result.reasonCode==='MAINTENANCE_WORKER_EXIT_UNCONFIRMED'?{effectOutcome:'unconfirmed',orphanReadback:Array.isArray(result.orphanReadback)?result.orphanReadback:[]}:{}),...(localMonitorObservation?{localMonitorObservation}:{}),
     ...(['failed','cancelled'].includes(result.state)?{instruction:'Inspect the original task and target before any new repair. Earlier effects may have committed; cancellation is not rollback.'}:{})};
   }
@@ -245,12 +226,12 @@ export class WindowsMaintenance {
   const brokerReady=observed.broker?.ready===true;
   if(!brokerReady&&(!observed.elevated||plan!=='probe'))throw fail('WINDOWS_ADMINISTRATOR_EXECUTOR_REQUIRED','No existing verified administrator repair executor is available. No new sign-in or desktop approval was requested, and no repair was dispatched.');
   if(brokerReady&&(!hex64.test(observed.broker.sourceSha256??'')||!hex64.test(observed.broker.processHostSha256??'')||!hex64.test(observed.broker.portableLibrarySha256??'')))throw fail('WINDOWS_ADMINISTRATOR_EXECUTOR_VERSION_MISMATCH');
-  if(brokerReady&&plan==='signed_driver_install'&&(observed.broker.supportsSignedDriver!==true||!hex64.test(observed.broker.driverLibrarySha256??'')))throw fail('WINDOWS_ADMINISTRATOR_EXECUTOR_UPGRADE_REQUIRED');
+  if(brokerReady&&plan==='signed_driver_install'&&(observed.broker.supportsSignedDriver!==true||!hex64.test(observed.broker.driverLibrarySha256??'')||!hex64.test(observed.broker.driverUpdateSha256??'')))throw fail('WINDOWS_ADMINISTRATOR_EXECUTOR_UPGRADE_REQUIRED');
   if(brokerReady&&plan==='upgrade_diagnostics'&&(observed.broker.supportsUpgradeDiagnostics!==true||!hex64.test(observed.broker.upgradeLibrarySha256??'')))throw fail('WINDOWS_ADMINISTRATOR_EXECUTOR_UPGRADE_REQUIRED');
   const resultRoot=brokerReady?path.join(verifiedStorage(observed.broker),'runs',id):root;
   await context.assertActive?.();await fs.mkdir(path.dirname(root),{recursive:true,mode:0o700});
   try{await fs.mkdir(root,{mode:0o700});}catch(error){if(error.code==='EEXIST')throw fail('MAINTENANCE_RECONCILIATION_REQUIRED');throw error;}
-  const request={version:1,id,ownerHash:hash(context.ownerClientId),plan,networkAllowed:(context.effectiveConfig??this.config).allowNetworkCommands===true,...driver,fingerprint:requestFingerprint({plan,...driver}),createdAt:new Date().toISOString(),deadline:Date.now()+2*60*60*1000,parentPid:process.pid,parentStartTicks:observed.subjectStartTicks,expectedHostname:expectedHostname??this.config.hostname,leaseRequired:true,executorBasis:brokerReady?'existing_enrolled_executor':'existing_elevated_token',portableLibrarySha256:brokerReady?observed.broker.portableLibrarySha256:hash(await fs.readFile(new URL('./windows-portable-os.ps1',import.meta.url))),driverLibrarySha256:plan==='signed_driver_install'?observed.broker.driverLibrarySha256:null,upgradeLibrarySha256:plan==='upgrade_diagnostics'?observed.broker.upgradeLibrarySha256:null,helperSha256:brokerReady?observed.broker.sourceSha256:hash(await fs.readFile(helper)),processHostSha256:brokerReady?observed.broker.processHostSha256:hash(await fs.readFile(this.hostPath)),stopPaths:[this.config.killSwitchFile,path.join(this.config.stateDir,'PRIVATE_HUMAN')].filter(Boolean)};
+  const request={version:1,id,ownerHash:hash(context.ownerClientId),plan,networkAllowed:(context.effectiveConfig??this.config).allowNetworkCommands===true,...driver,fingerprint:requestFingerprint({plan,...driver}),createdAt:new Date().toISOString(),deadline:Date.now()+2*60*60*1000,parentPid:process.pid,parentStartTicks:observed.subjectStartTicks,expectedHostname:expectedHostname??this.config.hostname,leaseRequired:true,executorBasis:brokerReady?'existing_enrolled_executor':'existing_elevated_token',portableLibrarySha256:brokerReady?observed.broker.portableLibrarySha256:hash(await fs.readFile(new URL('./windows-portable-os.ps1',import.meta.url))),driverLibrarySha256:plan==='signed_driver_install'?observed.broker.driverLibrarySha256:null,driverUpdateSha256:plan==='signed_driver_install'?observed.broker.driverUpdateSha256:null,upgradeLibrarySha256:plan==='upgrade_diagnostics'?observed.broker.upgradeLibrarySha256:null,helperSha256:brokerReady?observed.broker.sourceSha256:hash(await fs.readFile(helper)),processHostSha256:brokerReady?observed.broker.processHostSha256:hash(await fs.readFile(this.hostPath)),stopPaths:[this.config.killSwitchFile,path.join(this.config.stateDir,'PRIVATE_HUMAN')].filter(Boolean)};
   await writeNew(path.join(root,'request.json'),request);
   await this.writeLease(root,id);
   // Durable dispatch precedes notification. A crash or lost reply does not

@@ -23,7 +23,7 @@ $enrollment=Read-MaintenanceJson (Join-Path $state 'maintenance-executor.json') 
 if($enrollment.version -ne 1 -or $enrollment.ownerSid -cne $sid -or $enrollment.taskName -cne $taskName -or [IO.Path]::GetFullPath($enrollment.installRoot) -ine $root){throw 'MAINTENANCE_ENROLLMENT_CHANGED'}
 foreach($entry in @((Split-Path $root -Parent),$root,(Join-Path $root 'src'),(Join-Path $root 'src\platform'),(Join-Path $root 'runs'),(Join-Path $root 'broker-manifest.json'))){if(-not (Test-AdministratorOwnedPath $entry)){throw 'MAINTENANCE_INSTALLATION_UNPROTECTED'}}
 Assert-MaintenanceCanonicalPath $root
-$allowed=@('windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1','windows-signed-driver.ps1','windows-upgrade-evidence.ps1')
+$allowed=@('windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1','windows-signed-driver.ps1','windows-driver-update.ps1','windows-upgrade-evidence.ps1')
 $updates=Join-Path $root 'updates'
 # A prior power loss can leave a mixed protected source tree. Recover from
 # the administrator-owned journal before consulting the current manifest.
