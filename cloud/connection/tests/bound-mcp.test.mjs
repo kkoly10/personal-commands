@@ -43,7 +43,7 @@ test('a normal native call binds Windows, validates native arguments and retains
 });
 test('compact hub removes legacy schema load while preserving the old endpoint',async t=>{
  const f=await fixture(t),small=await f.rpc('tools/list',{}, {path:'/mcp/hub'}),legacy=await f.rpc('tools/list',{}, {path:'/mcp'});
- assert.equal(small.status,200);assert.equal(small.body.result.tools.length,14);assert(legacy.body.result.tools.length>100);assert(small.body.result.tools.every(x=>x.name.startsWith('devices.')||x.name.startsWith('remote.desktop.')||x.name==='mesh.recovery.inspect'||['browser.workspace','browser.viewer.renew','browser.workspace.executors','browser.workspace.profiles','browser.workspace.recover'].includes(x.name)));assert.equal(small.body.result.tools.find(x=>x.name==='browser.workspace.profiles')._meta.ui.visibility[0],'app');
+ assert.equal(small.status,200);assert.equal(small.body.result.tools.length,15);assert(legacy.body.result.tools.length>100);assert(small.body.result.tools.every(x=>x.name.startsWith('devices.')||x.name.startsWith('remote.desktop.')||['mesh.recovery.inspect','mesh.recovery.call'].includes(x.name)||['browser.workspace','browser.viewer.renew','browser.workspace.executors','browser.workspace.profiles','browser.workspace.recover'].includes(x.name)));assert.equal(small.body.result.tools.find(x=>x.name==='browser.workspace.profiles')._meta.ui.visibility[0],'app');
 });
 test('exact-name specialization is small, rejects unknown filters and prevents out-of-filter dispatch',async t=>{
  const f=await fixture(t),p='/mcp/device/'+win+'?tools=filesystem.read',r=await f.rpc('tools/list',{}, {path:p});assert.equal(r.status,200);assert.deepEqual(r.body.result.tools.map(x=>x.name).sort(),['connection.receipt',read.name]);

@@ -9,12 +9,18 @@ import {browserMcpHandler} from '../src/browser-mcp.mjs';
 import {serveBrowserEntry} from '../src/browser-entry.mjs';
 import {WorkspaceAuth} from '../src/workspace-auth.mjs';
 import {MeshControlTransport,createMeshRecoveryService,parseMeshRecoveryConfig} from '../src/mesh-recovery.mjs';
+import {issueMeshRecoveryKey} from '../src/mesh-recovery-key.mjs';
+import {MeshRpcTransport,createMeshRpcService} from '../src/mesh-recovery-rpc.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
 let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth,meshRecovery;
 function meshRecoveryForMcp(){
- if(!process.env.PC_MESH_RECOVERY_CONFIG||!process.env.PC_MESH_RECOVERY_USER||!process.env.PC_MESH_RECOVERY_PASSWORD)return null;
+ if(!process.env.PC_MESH_RECOVERY_CONFIG)return null;
  const config=parseMeshRecoveryConfig(process.env.PC_MESH_RECOVERY_CONFIG);
- meshRecovery??=createMeshRecoveryService({config,transport:new MeshControlTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_USER,password:process.env.PC_MESH_RECOVERY_PASSWORD})});
+ const diagnostic=process.env.PC_MESH_RECOVERY_USER&&process.env.PC_MESH_RECOVERY_PASSWORD;
+ const relay=process.env.PC_MESH_RECOVERY_RELAY_USER&&process.env.PC_MESH_RECOVERY_RELAY_PASSWORD&&process.env.PC_MESH_RECOVERY_SECRET;
+ if(!diagnostic&&!relay)return null;
+ meshRecovery??={...(diagnostic?createMeshRecoveryService({config,transport:new MeshControlTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_USER,password:process.env.PC_MESH_RECOVERY_PASSWORD})}):{}),
+  ...(relay?createMeshRpcService({config,master:process.env.PC_MESH_RECOVERY_SECRET,transport:new MeshRpcTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_RELAY_USER,password:process.env.PC_MESH_RECOVERY_RELAY_PASSWORD})}):{})};
  return meshRecovery;
 }
 function authForWeb(){
@@ -46,7 +52,7 @@ export default async function handler(req,res){
   const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
   const owner=!!token&&timingSafeEqual(hash(token),hash(process.env.PC_OWNER_TOKEN));
   if(pathname==='/enroll'&&req.method==='POST')return send(200,await store.enroll(await json(req,600000)));
-  const match=pathname.match(/^\/devices\/([a-f0-9-]{36})\/(poll|result|announce|heartbeat)$/);
+  const match=pathname.match(/^\/devices\/([a-f0-9-]{36})\/(poll|result|announce|heartbeat|recovery-key)$/);
   if(match){
    const [,id,action]=match;if(!token)return send(401,{error:{code:'DEVICE_AUTHENTICATION_REQUIRED'}});
    if(action==='poll'&&req.method==='GET'){
@@ -57,6 +63,11 @@ export default async function handler(req,res){
    if(action==='result'&&req.method==='POST')return send(200,await store.complete(id,token,await json(req)));
    if(action==='announce'&&req.method==='POST')return send(200,await store.announce(id,token,await json(req,600000)));
    if(action==='heartbeat'&&req.method==='POST')return send(200,await store.heartbeat(id,token,(await json(req,1024)).session));
+   if(action==='recovery-key'&&req.method==='GET'){
+    const query=new URL(req.url,'https://connection.invalid').searchParams;
+    if([...query.keys()].some(key=>key!=='session')||query.getAll('session').length!==1)throw Object.assign(Error('Invalid recovery key request'),{code:'MESH_RECOVERY_KEY_REQUEST_INVALID'});
+    return send(200,await issueMeshRecoveryKey({store,master:process.env.PC_MESH_RECOVERY_SECRET,deviceId:id,token,session:query.get('session')}));
+   }
   }
   if(!owner)return send(401,{error:{code:'CONNECTION_OWNER_REQUIRED'}});
   if(pathname==='/ready'&&req.method==='GET'){

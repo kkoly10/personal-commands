@@ -5,10 +5,10 @@ import fs from 'node:fs/promises';import path from 'node:path';
 import {tempConfig} from '../../../agent/tests/helpers.mjs';
 import {SearchManager,searchProperties} from '../../../agent/src/search-manager.mjs';
 const mac='11111111-1111-4111-8111-111111111111',win='22222222-2222-4222-8222-222222222222';
-async function fixture(t,changes={}){
+async function fixture(t,changes={},options={}){
  const calls=[],rows=[{id:mac,label:'Mac',platform:'darwin',status:'online',capabilities:['system.health']},{id:win,label:'Windows',platform:'win32',status:'online',capabilities:['system.info'],token:'MUST_NOT_RETURN'},{id:'33333333-3333-4333-8333-333333333333',label:'Retired',status:'revoked'}];
  const store={list:async()=>rows,call:async a=>{calls.push(a);return a.tool==='agent.capabilities'?{tools:[{name:'system.health'}]}:{ok:true};},...changes};
- const handler=connectionMcpHandler(store,{defaultDeviceId:mac,ownerToken:'synthetic-owner-token'}),server=http.createServer((req,res)=>handler(req,res));
+ const handler=connectionMcpHandler(store,{defaultDeviceId:mac,ownerToken:'synthetic-owner-token',...options}),server=http.createServer((req,res)=>handler(req,res));
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(async()=>{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));});
  const rpc=async(method,params={})=>{const r=await fetch('http://127.0.0.1:'+server.address().port+'/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});const text=await r.text();assert.equal(r.status,200,text);return JSON.parse(text.includes('data:')?text.split('\n').findLast(x=>x.startsWith('data:')).slice(5):text);};
  const call=async(name,args={})=>{const wire=await rpc('tools/call',{name,arguments:args});return {wire:wire.result,value:JSON.parse(wire.result.content.filter(c=>c.type==='text').at(-1).text)};};return {rpc,call,calls,rows,store};
@@ -69,6 +69,22 @@ test('lost database responses preserve a read-only receipt path through the actu
  const f=await fixture(t,{call:async()=>{throw Object.assign(Error('PRIVATE_DATABASE_DETAIL'),{code:'CONNECTION_DATABASE_TIMEOUT',requestId,deviceId:win,effectOutcome:'unknown'});}});
  const {wire,value}=await f.call('devices.call',{deviceId:win,tool:'filesystem.write',args:{path:'synthetic-owned-file',content:'fixture'},requestId});
  assert.equal(wire.isError,true);assert.equal(value.requestId,requestId);assert.equal(value.effectOutcome,'unknown');assert.deepEqual(value.reconciliation,{tool:'devices.receipt',arguments:{deviceId:win,requestId}});assert(!JSON.stringify(value).includes('PRIVATE_DATABASE_DETAIL'));
+});
+test('Mesh MCP call is independent of device discovery and binds the verified owner principal',async t=>{
+ const requestId='44444444-4444-4444-8444-444444444444',seen=[];
+ const f=await fixture(t,{list:async()=>{throw Error('DATABASE_OFFLINE');},call:async()=>{throw Error('MUST_NOT_USE_DEVICE_DISPATCH');}},
+  {meshRecovery:{async call(value){seen.push(value);return {deviceId:win,requestId,tool:'system.health',result:{healthy:true},effectOutcome:'completed',targetReplyVerified:true};}}});
+ const {wire,value}=await f.call('mesh.recovery.call',{deviceId:win,requestId,tool:'system.health',args:{}});
+ assert.equal(wire.isError,undefined);assert.equal(value.result.healthy,true);assert.equal(seen.length,1);
+ assert.match(seen[0].principal,/^[a-f0-9]{64}$/);assert.equal(seen[0].deviceId,win);assert.equal(f.calls.length,0);
+});
+test('Mesh MCP uncertain effect never points to the unavailable database receipt',async t=>{
+ const requestId='44444444-4444-4444-8444-444444444444';
+ const f=await fixture(t,{list:async()=>{throw Error('DATABASE_OFFLINE');}},
+  {meshRecovery:{async call(){throw Object.assign(Error('private detail'),{code:'MESH_RPC_TIMEOUT',effectOutcome:'unknown',deviceId:win,requestId});}}});
+ const {wire,value}=await f.call('mesh.recovery.call',{deviceId:win,requestId,tool:'system.maintenance.run',args:{plan:'image_check'}});
+ assert.equal(wire.isError,true);assert.equal(value.effectOutcome,'unknown');assert.equal(value.requestId,requestId);
+ assert.equal(value.reconciliation,undefined);assert(!JSON.stringify(value).includes('private detail'));
 });
 test('an old host search schema receives a same-device recovery route to real native cursor results',async t=>{
  const c=await tempConfig(),search=new SearchManager(c),calls=[];t.after(async()=>{await search.close();await fs.rm(c.__root,{recursive:true,force:true});});await fs.writeFile(path.join(c.__root,'a.txt'),'INV-101\nINV-202\nINV-101\n');

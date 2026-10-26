@@ -4,6 +4,8 @@ The service retains the existing MCP/device routes and serves the public product
 
 An isolated, read-only `mesh.recovery.inspect` source route is documented in [SCOPE-064](../../docs/MESH-AI-RECOVERY-2026-10-26.md). It requires server-side `PC_MESH_RECOVERY_CONFIG`, `PC_MESH_RECOVERY_USER` and `PC_MESH_RECOVERY_PASSWORD`; no production values are currently provisioned. The config has provider `meshcentral`, an HTTPS origin, one exact `mesh//` group ID, and a `devices` object keyed by Personal Commands UUID. Each device entry contains an exact Mesh `nodeId`, Windows `stateDir` and `expectedUser`. Do not publish the config or credential to the PWA. The route is not a replacement for the native worker or a live-qualified remote desktop path.
 
+The newer source-only `mesh.recovery.call` route is documented in [the Mesh RPC checkpoint](../../docs/MESH-AI-RPC-2026-10-26.md). It uses `PC_MESH_RECOVERY_CONFIG` plus a server-only `PC_MESH_RECOVERY_SECRET` (fresh random base64url, at least 43 characters) and a dedicated `PC_MESH_RECOVERY_RELAY_USER` / `PC_MESH_RECOVERY_RELAY_PASSWORD`. Provision the Mesh operator with relay-only rights on the exact enrolled device group; do not reuse the Mesh owner credential for this route. The native worker obtains a per-device credential through its existing token and current session at `/devices/:id/recovery-key`, then protects it with Windows DPAPI. After that bootstrap, `mesh.recovery.call` selects the exact Mesh node from the server-side mapping without querying the device-dispatch database. The relay reaches only the native loopback RPC port 48790 from this code. Source and synthetic interop have passed; deployment and real installed acceptance remain open.
+
 ## Development
 
 From the repository root:

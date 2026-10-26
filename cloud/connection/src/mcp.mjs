@@ -41,6 +41,11 @@ async function refreshConnectionMetadata(store,defaultDeviceId,args){
 }
 
 export function content(value,tool){
+ if(tool==='mesh.recovery.call'&&['screen.capture','remote.desktop.observe'].includes(value?.tool)&&typeof value?.result?.data==='string'){
+  const {data,...resultMetadata}=value.result;
+  return [{type:'text',text:JSON.stringify({...value,result:{...resultMetadata,imageDataReturnedSeparately:true}})},
+   {type:'image',data,mimeType:value.result.mimeType}];
+ }
  if(tool==='filesystem.read'&&value?.encoding==='utf8'&&typeof value.content==='string'){const {content:text,...rest}=value;value={...rest,text};}
  if(/^(task\.|workflow\.)/.test(tool??'')&&Array.isArray(value?.results))value={...value,results:value.results.map(item=>{if(item?.encoding==='utf8'&&typeof item.content==='string'){const {content:text,...rest}=item;return {...rest,text};}return item;})};
  // Binary file/tool data is not necessarily an image. Removing every `data`
@@ -75,9 +80,13 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
   });
   server.registerTool('devices.receipt',{description:'Reconcile a command using its deviceId and requestId after a lost connection or a pending response. A queued/dispatched state means work is still pending; completed contains its result. Does not execute or replay the command. Receipts are retained for 24 hours.',inputSchema:z.strictObject({deviceId:id,requestId:id}),annotations:read},wrap(a=>store.receipt(a.deviceId,a.requestId,principal)));
   server.registerTool('mesh.recovery.inspect',{description:'Use the separately enrolled MeshCentral agent to inspect one exact Windows computer when its normal Personal Commands connection is unavailable. The target reads local Stop, Private and Full Control state fresh before each fixed read-only diagnostic. This route does not use the device dispatch database, run arbitrary shell, grant administrator rights, or retry an uncertain command.',inputSchema:z.strictObject({deviceId:id,diagnostic:z.enum(['identity','windows_version','agent_task','update_service']),requestId:id.optional()}),annotations:read},wrap(async a=>{
-   if(!meshRecovery)throw Object.assign(Error('Mesh recovery not configured'),{code:'MESH_RECOVERY_NOT_CONFIGURED'});
+   if(!meshRecovery?.inspect)throw Object.assign(Error('Mesh diagnostic not configured'),{code:'MESH_RECOVERY_NOT_CONFIGURED'});
    return meshRecovery.inspect(a);
   },'mesh.recovery.inspect'));
+  server.registerTool('mesh.recovery.call',{description:'Run one native Personal Commands tool on an exact Windows computer through the authenticated Mesh TCP relay to its local AgentRuntime. The target enforces its current Stop, Private, Full Control, tool policy and maintenance broker. Requires a stable requestId; a lost reply has unknown outcome and must not be blindly retried. Mesh relay acceptance is not proof of an application effect.',inputSchema:z.strictObject({deviceId:id,requestId:id,tool:z.string().regex(/^[a-z][a-z0-9_.]{1,79}$/),args:z.record(z.string(),z.unknown()).optional()}),annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:true}},wrap(async a=>{
+   if(!meshRecovery?.call)throw Object.assign(Error('Mesh RPC not configured'),{code:'MESH_RPC_NOT_CONFIGURED'});
+   return meshRecovery.call({...a,principal});
+  },'mesh.recovery.call'));
   server.registerTool('devices.add',{description:'Create a one-use, 24-hour invitation to add a computer. Open setupUrl on that computer. Windows setup installs and reconnects automatically without per-command approvals.',inputSchema:z.strictObject({label:z.string().min(1).max(80),platform:z.enum(['win32','darwin'])}),annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:false,openWorldHint:true}},wrap(async a=>{const invitation=await store.invite(a),url=process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',bundle={...invitation,url,platform:a.platform,protocolVersion:1};return {...bundle,setupUrl:url+'/setup.html#'+Buffer.from(JSON.stringify(bundle)).toString('base64url')};}));
   // Preserve the existing Mac plugin contracts while explicit device tools can
   // address every enrolled computer. There is no mutable global default.
