@@ -1,0 +1,5 @@
+{
+  "TimeCreated": "2026-10-26T10:26:29.2201241-04:00",
+  "Id": 3077,
+  "Message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Program Files\\nodejs\\node.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\AppData\\Local\\Temp\\pc-file-label-role-tB2w2b\\Code.exe that did not meet the Enterprise signing level requirements or violated code integrity policy (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6})."
+}

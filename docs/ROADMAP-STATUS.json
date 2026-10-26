@@ -6074,5 +6074,16 @@
       "observedNamedReadRecoveries": 2,
       "scope": "EXPLICIT_EXISTING_DOCUMENT_READ_ONLY"
     }
+  },
+  "sourceFileLabels20261026": {
+    "scopeId": "SCOPE-057",
+    "status": "SOURCE_FIXED_WINDOWS_POLICY_AND_ONE_NATIVE_FIXTURE_VERIFIED_OS_SIGNING_AND_MAC_LIMITS_RETAINED",
+    "report": "docs/SOURCE-FILE-LABELS-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/source-file-labels/acceptance.json",
+    "editorTabSelectionOnly": true,
+    "fileManagerInvocationNotExempt": true,
+    "existingNativeRoleValidationPreserved": true,
+    "compiledEditorFixtureRequiresExplicitSigningPrerequisite": true,
+    "installedVerified": false
   }
 }

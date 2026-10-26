@@ -7,6 +7,7 @@ import {executableIdentity} from './platform/contracts.mjs';
 import {ownerModeMatches} from './state-file-platform.mjs';
 import {windowsPowerShellProcessSource} from './platform/windows-powershell-process.mjs';
 import {isDataInspectionCommand} from './authorization/data-inspection-command.mjs';
+import {isSourceFileLabelClick} from './authorization/source-file-label.mjs';
 
 const DANGEROUS_UI = /\b(send|submit|purchase|buy|pay|checkout|delete|remove|erase|deploy|publish|merge|approve|confirm|transfer|wire|withdraw|close account)\b/i;
 const HUMAN_VERIFICATION_UI = /\b(captcha|hcaptcha|recaptcha|turnstile|i\s*['’]?m\s+not\s+a\s+robot|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|human\s+verification)\b/i;
@@ -219,7 +220,7 @@ export async function authorize(config, meta, args = {}, context = {}) {
 
   if (meta.capability === 'ui' && meta.sideEffect) {
     const label = `${args.name ?? ''} ${args.title ?? ''} ${args.label ?? ''} ${args.item ?? ''} ${args.subitem ?? ''}`;
-    if (HUMAN_VERIFICATION_UI.test(label)) throw new PolicyError('CAPTCHA/human-verification interaction must be completed manually.', 'HUMAN_VERIFICATION_REQUIRES_HUMAN');
+    if (HUMAN_VERIFICATION_UI.test(label)&&!isSourceFileLabelClick(meta,args,config.platform??process.platform)) throw new PolicyError('CAPTCHA/human-verification interaction must be completed manually.', 'HUMAN_VERIFICATION_REQUIRES_HUMAN');
     if (meta.coordinate && !config.allowCoordinateClicks) throw new PolicyError('Coordinate clicking is disabled locally.', 'COORDINATE_CLICK_DISABLED');
     if (config.mode === 'developer') {
       if (!meta.allowWithoutTarget && !args.expectedApp) throw new PolicyError('Developer mode requires expectedApp for UI side effects.', 'TARGET_REQUIRED');

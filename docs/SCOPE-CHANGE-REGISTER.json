@@ -1028,6 +1028,22 @@
       "report": "docs/WINDOWS-EDGE-ACTIVE-TARGET-2026-10-26.md",
       "evidence": "docs/evidence/2026-10-26/edge-active-target/recovery-qualification.json",
       "workflowEvidence": "docs/evidence/2026-10-26/edge-active-target/workflow-qualification.json"
+    },
+    {
+      "id": "SCOPE-057",
+      "title": "Allow role-bound editor filename tab selection without false challenge classification",
+      "origin": "Owner October26 asked to fix ordinary Personal Commands blockers and developer workflow edge cases.",
+      "reason": "An exact source filename on an actual editor tab incorrectly triggered the human-verification label guard.",
+      "workstreams": [
+        "AUTH-03",
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_FIXED_WINDOWS_POLICY_AND_ONE_NATIVE_FIXTURE_VERIFIED_OS_SIGNING_AND_MAC_LIMITS_RETAINED",
+      "acceptance": "Original red policy/runtime regressions; role-bound filename positives and button/code/unknown-target negatives; mandatory provider contracts; actual independent Windows single-selection receipt plus exact later OS signing rejection; no security preference changes; combined-host and installed qualification separate.",
+      "report": "docs/SOURCE-FILE-LABELS-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/source-file-labels/acceptance.json"
     }
   ]
 }

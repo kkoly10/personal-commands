@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: actual Windows semantic file selection binds the native role and runtime identity without pressing the same-name button
+ok 1 - actual Windows semantic file selection binds the native role and runtime identity without pressing the same-name button
+  ---
+  duration_ms: 5333.9647
+  type: 'test'
+  ...
+# {"nativeSourceSha256":"6964dac26c1b80f0a3bff7ca9b716f4ac25f1b78266f96e2e0778cb5c9b3a221","nativeBinarySha256":"0c6abf1dbe86465e1f895338fbab3c89fe4564e951728696e0ac61548917f092","sameNameRoles":["TabItem","Button"],"wrongRole":"ELEMENT_NOT_FOUND","wrongRuntimeIdentity":"ELEMENT_NOT_FOUND","independentEffects":{"tab":1,"button":0}}
+# Subtest: known role-bound source file data items are not live human-verification buttons
+ok 2 - known role-bound source file data items are not live human-verification buttons
+  ---
+  duration_ms: 35.2362
+  type: 'test'
+  ...
+# Subtest: file label exception is unavailable to buttons, unknown targets, code or mixed labels and unused role paths
+ok 3 - file label exception is unavailable to buttons, unknown targets, code or mixed labels and unused role paths
+  ---
+  duration_ms: 24.7567
+  type: 'test'
+  ...
+# Subtest: file labels do not weaken ordinary mode, capability, Stop, privacy or live browser challenge rules
+ok 4 - file labels do not weaken ordinary mode, capability, Stop, privacy or live browser challenge rules
+  ---
+  duration_ms: 18.0023
+  type: 'test'
+  ...
+# Subtest: runtime only exposes role-bound data selection on its semantic click schema
+ok 5 - runtime only exposes role-bound data selection on its semantic click schema
+  ---
+  duration_ms: 127.316
+  type: 'test'
+  ...
+# Subtest: shipped Mac and Windows semantic providers bind the actual role before acting
+ok 6 - shipped Mac and Windows semantic providers bind the actual role before acting
+  ---
+  duration_ms: 2.0509
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7460.0281
