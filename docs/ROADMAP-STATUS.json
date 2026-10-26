@@ -6204,7 +6204,7 @@
   },
   "remoteDesktopAiBridge20261026": {
     "scopeId": "SCOPE-061",
-    "status": "SOURCE_QUALIFIED_NOT_DEPLOYED",
+    "status": "SOURCE_PUBLISHED_INSTALLED_CHATGPT_EFFECT_OPEN",
     "report": "docs/REMOTE-DESKTOP-AI-BRIDGE-2026-10-26.md",
     "route": [
       "remote.desktop.observe",
@@ -6219,11 +6219,14 @@
   },
   "remoteDeviceControl20261026": {
     "scopeId": "SCOPE-052",
-    "status": "ISOLATED_SOURCE_ONLY_PROVIDER_NOT_ENROLLED",
-    "report": "docs/REMOTE-DEVICE-CONTROL-2026-10-26.md",
+    "status": "PRODUCTION_EXACT_DEVICE_HUMAN_HANDOFF_VERIFIED_AI_MESH_OPEN",
+    "report": "docs/REMOTE-CONTROL-ROLLOUT-2026-10-26.md",
+    "productionEvidence": "docs/evidence/2026-10-26/remote-device-control/production-rollout.json",
+    "productionPwaDeployed": true,
     "exactDeviceHandoffSource": true,
     "offlinePersonalCommandsDeviceHumanHandoff": true,
     "meshAgentHealthVerified": false,
+    "meshAgentsConnectedAtObservation": true,
     "providerSessionWired": false,
     "embeddedViewerLiveVerified": false,
     "aiDesktopControlQualified": false,
@@ -6232,7 +6235,7 @@
   },
   "remoteDesktopInfrastructure20261026": {
     "scope": "SCOPE-062",
-    "status": "LOCAL_INFRA_CHECKPOINT_NO_LIVE_MIGRATION",
+    "status": "STANDALONE_MESH_LIVE_TACTICAL_MIGRATION_OPEN",
     "report": "docs/REMOTE-DESKTOP-INFRA-2026-10-26.md",
     "workstreamsRemainOpen": [
       "REMOTE-03",
@@ -6250,8 +6253,8 @@
     "oldHetznerBackupAvailable": false,
     "freshTacticalInstallationRequired": true,
     "tacticalStableBundledMeshVersionReviewedForActiveExploit": false,
-    "newDropletCreated": false,
-    "dnsChanged": false,
+    "newDropletCreated": true,
+    "dnsChanged": true,
     "personalCommandsIntegrationInstalled": false
   },
   "windowsSignedDriverMaintenance20261026": {

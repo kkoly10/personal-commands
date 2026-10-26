@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-10-26",
+  "sourceMerge": "c9cbef32df47b57981532d73b1dbe7a1354c81a7",
+  "productionDeploymentId": "dpl_HgpEMAa5gVLVrFRWMWaeZxr7mR7S",
+  "productionStatus": "READY",
+  "productionAlias": "https://personal-commands-connection.vercel.app",
+  "remoteConfigStorage": "VERCEL_PRODUCTION_SENSITIVE_SECRET",
+  "remoteConfigSha256": "a364328a2e268d45035e2365734086857abce5d9bfb223c974147476351e2d9b",
+  "devices": [
+    {"platform": "win32", "hostname": "DESKTOP-GK1O0VJ", "pcDeviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf", "meshNodeIdSha256": "49ed000f1c1f777b59051b4f312898c022ff895c8b370aa04d341f4d4c84e989", "meshConn": 1, "productionHandoffVisible": true},
+    {"platform": "win32", "hostname": "DESKTOP-MROET3A", "pcDeviceId": "168acccf-016e-492c-8543-26b8b33c7049", "meshNodeIdSha256": "61c09fd8ac00c4121b01aff3883052fc7034312f85506ea84f61146ef57bf7cb", "meshConn": 1, "productionHandoffVisible": true}
+  ],
+  "distinctExactMappingsVerified": true,
+  "newlyExecutedPwaToMeshDesktopSession": false,
+  "aiIndependentMeshControlVerified": false,
+  "mcpChatGptInstalledEffectsVerified": false,
+  "windowsAdministratorWorkVerified": false,
+  "tacticalRmmInstalled": false
+}
