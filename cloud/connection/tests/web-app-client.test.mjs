@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WorkspaceModel, readArguments, pendingRecords, responseState, escapeHtml, groups} from '../public/app/model.mjs';
+import {WorkspaceModel, readArguments, pendingRecords, responseState, escapeHtml, groups, safeRemoteControlUrl} from '../public/app/model.mjs';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 
-const win='11111111-1111-4111-8111-111111111111',mac='22222222-2222-4222-8222-222222222222';
+const win='11111111-1111-4111-8111-111111111111',mac='22222222-2222-4222-8222-222222222222',meshNodeId='a'.repeat(96);
+const standaloneSuffix='A'.repeat(62)+'@$';
 test('an old command reply cannot move its uncertain receipt or unlock a new account command',async()=>{
  const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
  const request=source.slice(source.indexOf('async function requestNative('),source.indexOf('function nativeValue('));
@@ -21,6 +22,128 @@ test('a delayed catalog cannot retarget the selected computer or populate its ac
  assert.equal(m.acceptCatalog({device:{id:win},tools:[{name:'windows.only'}]},first),false);assert.deepEqual(m.tools,[]);
  assert.equal(m.acceptCatalog({device:{id:win},tools:[{name:'wrong.target'}]},second),false);
  assert.equal(m.acceptCatalog({device:{id:mac},tools:[{name:'mac.only'}]},second),true);assert.equal(m.canSend(win,true),false);assert.equal(m.canSend(mac,true),true);assert.equal(m.canSend(mac,false),false);
+});
+test('remote-control URL must be an HTTPS Mesh node handoff, never a script or credential URL',()=>{
+ const url=`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`;
+ assert.equal(safeRemoteControlUrl(url),url);
+ for(const value of ['javascript:alert(1)',url.replace('https://','https://user:pass@'),url+'&login=secret',url+'#token',url.replace('gotonode=','node='),url.replace('hide=31','hide=15')])assert.equal(safeRemoteControlUrl(value),null);
+});
+test('standalone MeshCentral portal URL uses an encoded node suffix, not a full control ID',()=>{
+ const url=`https://remote.example.test/?gotonode=${encodeURIComponent(standaloneSuffix)}&viewmode=11&hide=31`;
+ assert.equal(safeRemoteControlUrl(url),url);
+ for(const changed of [url.replace(encodeURIComponent(standaloneSuffix),encodeURIComponent('node//'+standaloneSuffix)),url.replace(encodeURIComponent(standaloneSuffix),encodeURIComponent(standaloneSuffix+'?login=secret')),url+'&login=secret']) assert.equal(safeRemoteControlUrl(changed),null);
+});
+test('a late remote setup reply cannot open a link for a different computer or account',async()=>{
+ const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
+ const request=source.slice(source.indexOf('function priorRemoteHandoff('),source.indexOf('async function selectDevice('));
+ const state={remote:null,remoteGeneration:0},model={selectedId:win,sessionGeneration:1,acceptsSession(n){return n===this.sessionGeneration;}};
+ const pending=[];const context={state,model,online:()=>true,render:()=>{},encodeURIComponent,safeRemoteControlUrl,api:()=>new Promise(resolve=>pending.push(resolve))};
+ vm.runInNewContext(request+';globalThis.load=loadRemoteControl;',context);
+ const first=context.load(win);model.selectedId=mac;const second=context.load(mac);
+ pending[0]({deviceId:win,launchable:true,url:'https://wrong.example'});await first;
+ assert.equal(state.remote.deviceId,mac);assert.equal(state.remote.state,'loading');
+ pending[1]({deviceId:mac,launchable:true,url:'https://right.example'});await second;
+ assert.equal(state.remote.deviceId,mac);
+ model.sessionGeneration++;const third=context.load(mac);state.remoteGeneration++;state.remote=null;pending[2]({deviceId:mac,launchable:true,url:'https://old-account.example'});await third;
+ assert.equal(state.remote,null);
+});
+test('a transient remote setup failure preserves only a prior same-device handoff',async()=>{
+ const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
+ const request=source.slice(source.indexOf('function priorRemoteHandoff('),source.indexOf('async function selectDevice('));
+ const prior={deviceId:win,state:'provider_signin_required',launchable:true,embeddable:false,url:`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`};
+ const state={remote:prior,remoteGeneration:0,remoteFrameDeviceId:null};
+ const model={selectedId:win,sessionGeneration:1,acceptsSession(n){return n===this.sessionGeneration;}};
+ let failure=Object.assign(Error('CONNECTION_DATABASE_UNAVAILABLE'),{status:503});
+ const context={state,model,online:()=>true,render:()=>{},encodeURIComponent,safeRemoteControlUrl,api:async()=>{throw failure;}};
+ vm.runInNewContext(request+';globalThis.load=loadRemoteControl;',context);
+ await context.load(win);
+ assert.equal(state.remote.url,prior.url);
+ assert.equal(state.remote.refreshState,'unavailable');
+ failure=Object.assign(Error('DEVICE_UNKNOWN'),{status:400});
+ await context.load(win);
+ assert.equal(state.remote.state,'unavailable');
+ assert.equal(state.remote.url,undefined);
+ state.remote=prior;failure=null;
+ let response={deviceId:win,state:'not_enrolled',launchable:false};
+ context.api=async()=>response;
+ await context.load(win);
+ assert.equal(state.remote.state,'not_enrolled');
+ assert.equal(state.remote.url,undefined);
+ state.remote=prior;response={deviceId:mac,state:'provider_signin_required',launchable:true,url:prior.url};
+ await context.load(win);
+ assert.equal(state.remote.state,'unavailable');
+ assert.equal(state.remote.url,undefined);
+});
+test('selecting the same device retains a prior handoff, while changing target clears it',async()=>{
+ const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
+ const selection=source.slice(source.indexOf('function priorRemoteHandoff('),source.indexOf('async function loadRemoteControl('))+source.slice(source.indexOf('async function selectDevice('),source.indexOf('async function refresh('));
+ const model=new WorkspaceModel();model.devices=[{id:win,status:'online'},{id:mac,status:'online'}];model.select(win);
+ const prior={deviceId:win,state:'provider_signin_required',launchable:true,url:`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`};
+ const state={remote:prior,remoteGeneration:0,remoteFrameDeviceId:null,fileReadGeneration:0,result:null};
+ const files={deviceId:win,select(id){this.deviceId=id;}};
+ const context={state,model,files,route:()=> 'remote',savePref:()=>{},render:()=>{},online:()=>true,safeRemoteControlUrl,encodeURIComponent,loadRemoteControl:()=>{},notice:()=>{},api:async()=>({device:{id:model.selectedId},tools:[]})};
+ vm.runInNewContext(selection+';globalThis.select=selectDevice;',context);
+ await context.select(win);
+ assert.equal(state.remote?.url,prior.url);
+ await context.select(mac);
+ assert.equal(state.remote,null);
+});
+test('an authoritative device-list removal clears a previously loaded handoff',async()=>{
+ const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
+ const refresh=source.slice(source.indexOf('async function refresh('),source.indexOf('function remember('));
+ const model=new WorkspaceModel();model.devices=[{id:win,status:'online'}];model.select(win);
+ const state={authenticated:true,user:null,workspace:null,dataState:'current',remote:{deviceId:win,state:'provider_signin_required',launchable:true,url:`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`},remoteGeneration:0,remoteFrameDeviceId:null};
+ const button={disabled:false};
+ const context={state,model,navigator:{onLine:true},$:()=>button,pref:()=>null,render:()=>{},notice:()=>{},selectDevice:async()=>{},api:async path=>path==='devices'?{devices:[{id:mac,status:'online'}],observedAt:new Date().toISOString()}:{}};
+ vm.runInNewContext(refresh+';globalThis.refresh=refresh;',context);
+ await context.refresh();
+ assert.equal(state.remote,null);
+ assert.equal(state.remoteGeneration,1);
+ assert.equal(button.disabled,false);
+});
+test('remote-control page offers a mapped offline computer but never claims Mesh readiness',async()=>{
+ const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
+ const page=source.slice(source.indexOf('function remoteControlPage()'),source.indexOf('function help()'));
+ const state={remote:{deviceId:win,state:'provider_signin_required',launchable:true,embeddable:true,url:`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`},remoteFrameDeviceId:null};
+ const model={selectedId:win,device:{id:win,label:'Fixture PC',status:'online'}};
+ let hubOnline=true;
+ const context={state,model,online:()=>hubOnline,safeRemoteControlUrl,heading:()=>'',devicePicker:()=>'',icon:()=>'',e:escapeHtml};
+ vm.runInNewContext(page+';globalThis.page=remoteControlPage;',context);
+ assert.match(context.page(),/href="https:\/\/remote\.example\.test/);
+ assert.match(context.page(),/data-embed-remote/);
+ assert(!context.page().includes('<iframe'));
+ state.remoteFrameDeviceId=win;
+ assert.match(context.page(),/<iframe class="remote-control-iframe"/);
+ assert.match(context.page(),/src="\/app\/api\/remote-frame\?deviceId=11111111-1111-4111-8111-111111111111"/);
+ assert(!context.page().includes('login='));
+ assert.match(context.page(),/MeshCentral agent status is unverified/);
+ hubOnline=false;
+ assert.match(context.page(),/previously loaded device mapping/);
+ assert.match(context.page(),/href="https:\/\/remote\.example\.test/);
+ assert.doesNotMatch(context.page(),/data-check-remote(?![^>]*disabled)/);
+ state.remote=null;
+ assert.doesNotMatch(context.page(),/href="https:\/\/remote\.example\.test/);
+ state.remote={deviceId:win,state:'provider_signin_required',launchable:true,embeddable:true,url:`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`};
+ hubOnline=true;
+ model.selectedId=mac;assert(!context.page().includes('href="https://remote.example.test'));
+ assert(!context.page().includes('<iframe'));
+ model.selectedId=win;model.device.status='offline';assert(context.page().includes('href="https://remote.example.test'));
+ assert.match(context.page(),/Personal Commands reports it offline/);
+ state.remote.url=`https://remote.example.test/?gotonode=${encodeURIComponent(standaloneSuffix)}&viewmode=11&hide=31`;
+ assert.match(context.page(),/gotonode=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA%40%24/);
+ model.device.status='online';state.remote.url='javascript:alert(1)';assert(!context.page().includes('href="javascript:'));
+ assert(!context.page().includes('<iframe'));
+ state.remote={deviceId:win,state:'not_configured',launchable:false};assert(!context.page().includes('href="https://remote.example.test'));
+});
+test('an active embedded provider view is not discarded by an unrelated status render',async()=>{
+ const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
+ const renderSource=source.slice(source.indexOf('function render(){'),source.indexOf('async function loadRemoteControl('));
+ const main={innerHTML:'owned active provider frame'},network={innerHTML:''},banner={hidden:false};let rebound=0;
+ const context={$:selector=>selector==='#main .remote-control-iframe'?{}:selector==='#main'?main:selector==='#network-status'?network:selector==='#offline-banner'?banner:null,
+   navigation:()=>{},route:()=> 'remote',navigator:{onLine:true},state:{dataState:'current',authenticated:true,remoteFrameDeviceId:win},model:{selectedId:win},bindMain:()=>{rebound++;}};
+ vm.runInNewContext(renderSource+';globalThis.run=render;',context);
+ context.run();assert.equal(main.innerHTML,'owned active provider frame');assert.equal(rebound,0);
+ assert.equal(banner.hidden,true);
 });
 test('selection changes, offline devices and incomplete catalogs disable dispatch',()=>{
  const m=new WorkspaceModel();m.devices=[{id:win,status:'offline'}];const generation=m.select(win);assert.equal(m.canSend(win,true),false);m.acceptCatalog({device:{id:win},tools:[]},generation);assert.equal(m.canSend(win,true),false);assert.throws(()=>m.acceptCatalog({device:{id:win}},generation));

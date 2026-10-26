@@ -1,0 +1,22 @@
+✔ all roadmap workstreams have architectural dependency coverage (45.307875ms)
+✔ missing architectural ownership cannot silently pass roadmap validation (31.895208ms)
+✔ unimplemented or misspelled contract identities cannot enter the map unnoticed (28.982375ms)
+✔ realigned roadmap preserves all archived requirements, workstreams and evidence (44.663459ms)
+✔ deleting an original full-stack phase fails the roadmap gate (32.218667ms)
+✔ dropping a retained source requirement fails traceability (28.8095ms)
+✔ unsupported installed or completed claims are rejected (23.705458ms)
+✔ new functionality cannot bypass the scope-change register (21.874459ms)
+✔ a finding cannot be closed merely because a report exists (21.058333ms)
+✔ personal low-friction and no-timeout decisions cannot silently change (22.421875ms)
+✔ displacing older work requires explicit decision evidence (21.48225ms)
+✔ missing evidence cannot substantiate a completed feature (25.697542ms)
+✔ a tool missing from the documented inventory fails capability tracking (25.569625ms)
+✔ a deterministic workflow must have a roadmap owner (22.975083ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.394584

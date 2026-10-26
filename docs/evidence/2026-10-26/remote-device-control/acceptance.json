@@ -1,0 +1,53 @@
+{
+  "recordedAt": "2026-10-26T15:07:19Z",
+  "baseCommit": "031d269b9662bb80e0ffc5bde4f5a784d09507bb",
+  "branch": "feat/remote-device-control-20261026",
+  "scope": "isolated source and synthetic provider callback only",
+  "cloudConnection": {
+    "command": "npm test",
+    "cwd": "cloud/connection",
+    "tests": 312,
+    "passed": 300,
+    "failed": 0,
+    "skipped": 12,
+    "log": "/tmp/pc-remote-cloud-tests-session-gate-20261026.log",
+    "logSha256": "50b3442916d486647ac84817250af2f3ea2cbfe75c95181907187c6dda48a3c8"
+  },
+  "independentReviewCorrection": {
+    "finding": "The first checkpoint widened workspace frame-src to https: before a live provider callback existed.",
+    "resolution": "Restored frame-src 'self' for both workspace header rules and added a regression assertion. Cross-origin embedding remains unavailable until an exact provider origin and live session are qualified.",
+    "priorCloudTestLog": "/tmp/pc-remote-cloud-tests-final-20261026.log",
+    "priorCloudTestLogSha256": "f04c85166a31765841f76c864991f021aab9c84d1278ce27be22861165395490",
+    "vercelConfigSha256": "974086af8c7ab6c1fa9d8e62b00c0f3914c10ef8cf1b29878a7f0145dfdbdbec",
+    "cspCloudTestLog": "/tmp/pc-remote-cloud-tests-csp-20261026.log",
+    "cspCloudTestLogSha256": "77235071b912289e1929922d8c4a797031b0e1cc374ca7fed1539c98ceffd966",
+    "subsequentFinding": "Configured callback presence did not prove provider-session readiness. Generic status no longer advertises embeddable until independent readiness and exact-origin CSP are qualified."
+  },
+  "agentBaseline": {
+    "commands": ["npm run build:native", "npm run build:control", "npm test"],
+    "cwd": "agent",
+    "tests": 1114,
+    "passed": 962,
+    "failed": 0,
+    "skipped": 152,
+    "log": "/tmp/pc-remote-agent-tests-final-20261026.log",
+    "logSha256": "74757534a1e665878761d6e741441c11f7904854c2690c1f5e3df37c20b3cda0"
+  },
+  "roadmapCheckPassed": true,
+  "generatedPwaRelease": "4c06609a0aa823b906f6",
+  "sourceSha256": {
+    "cloud/connection/src/remote-control.mjs": "1f1669545f02e830fd0435a16783042bc84bbe16a5f10491e3157d4f6b50e0c2",
+    "cloud/connection/src/web-app.mjs": "f5ddd6e667cace093b883d81e467ade02d17b953488a9c4c7559be96920d2229",
+    "cloud/connection/public/app/app.mjs": "d5a0ff584757bdaef828f756cfcbd8c08c1737cf1e6741781414e28c980aeebe"
+  },
+  "testSha256": {
+    "cloud/connection/tests/remote-control.test.mjs": "624bce57eaa16115d7ac04e57710576a4b93238b446ac86d9c0d283988cf8520",
+    "cloud/connection/tests/web-app.test.mjs": "7f12b813731aa5eae87c1fe717b79f2f6257ebdbcd69bf25c063892c36a9dc2d",
+    "cloud/connection/tests/web-app-client.test.mjs": "525e5efca960f40df4561db4d439b91d9cd2d0eeeea8e24cb6efff709bac7141"
+  },
+  "liveMeshProviderQualified": false,
+  "liveEndpointEnrollmentQualified": false,
+  "liveEmbeddedViewerQualified": false,
+  "aiDesktopControlQualified": false,
+  "deployed": false
+}

@@ -1094,12 +1094,74 @@
       "title": "Reduce Personal Commands idle dispatch load and preserve deadline decisions",
       "origin": "Owner October26 connection recovery exposed a Supabase nano database outage and requested a durable connection repair.",
       "reason": "The cloud worker checked empty queues every 750 ms, while the live dispatcher repeated cleanup DML on every internal check. The database I/O warning and outage are observed; this load is plausible but not proven as the sole host cause.",
-      "workstreams": ["CONN-01", "QA-02"],
+      "workstreams": [
+        "CONN-01",
+        "QA-02"
+      ],
       "displaces": [],
       "status": "PRODUCTION_ROLLED_OUT_MONITORING_OPEN",
       "acceptance": "Exact live dispatcher hash and isolated cleanup baseline; 1/2/4/5-second bounded poll backoff; no internal-poll cleanup DML; fresh post-lock deadline decisions; real disposable PostgreSQL concurrency, retry, migration, rollback and drift controls; full cloud suite and independent adversarial review. Production SQL/application hashes and two Windows command receipts verified; sustained IO/capacity and host initiating cause remain open.",
       "report": "docs/CONNECTION-DISPATCH-ROLLOUT-2026-10-26.md",
       "evidence": "docs/evidence/2026-10-26/dispatch-load/cloud-test.log"
+    },
+    {
+      "id": "SCOPE-052",
+      "title": "Exact-device remote desktop entry and provider-session seam",
+      "origin": "Owner requested a Personal Commands web-app remote-control button and AI-invokable remote desktop, October 26, 2026",
+      "reason": "A separate desktop path may help human recovery when the native Personal Commands device heartbeat is offline; provider presence and AI authority must be verified separately.",
+      "workstreams": [
+        "REMOTE-03",
+        "REMOTE-04",
+        "REMOTE-06"
+      ],
+      "displaces": [],
+      "status": "ISOLATED_SOURCE_ONLY_PROVIDER_NOT_ENROLLED",
+      "acceptance": "Exact authenticated device mapping, tokenless human handoff, no false online claim, dedicated short-lived provider-session redirect only after live provider qualification, independent Stop/Private authority for AI control, real phone/desktop viewer and reboot tests.",
+      "report": "docs/REMOTE-DEVICE-CONTROL-2026-10-26.md",
+      "installed": false,
+      "providerSessionWired": false,
+      "aiDesktopControlQualified": false
+    },
+    {
+      "id": "SCOPE-061",
+      "title": "AI screen observation and UI input on an explicitly selected online computer",
+      "origin": "Owner request on October 26, 2026 for AI-invokable remote screen control through Personal Commands",
+      "reason": "Give AI clients a concise exact-device screen and native UI route without implying independent remote enrollment or bypassing local owner controls.",
+      "workstreams": [
+        "REMOTE-01",
+        "REMOTE-03",
+        "MULTI-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_QUALIFIED_NOT_DEPLOYED",
+      "acceptance": "Use the installed agent only while its device is online; return native screen image or digest-bound continuation and accessibility snapshot, require Windows PID/window binding for input, preserve native Stop/Private and durable receipts, then verify with actual installed ChatGPT and target readback before a live claim.",
+      "report": "docs/REMOTE-DESKTOP-AI-BRIDGE-2026-10-26.md",
+      "offlineMeshAiControlQualified": false,
+      "installed": false
+    },
+    {
+      "id": "SCOPE-062",
+      "title": "Remote desktop infrastructure and Tactical migration qualification",
+      "origin": "Owner request October 26, 2026: use the existing Kocre IT Tactical RMM/MeshCentral installation and move it from Hetzner to DigitalOcean for Personal Commands remote device control.",
+      "reason": "The current shared development Droplet is below Tactical's fresh-server requirement. The owner confirmed the old Hetzner account is deactivated with no backup, and selected a separate 4 GiB DigitalOcean host for fresh installation and re-enrollment; licensing, identity and provider sessions remain open.",
+      "workstreams": [
+        "REMOTE-03",
+        "REMOTE-04",
+        "COMM-03",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "LOCAL_INFRA_CHECKPOINT_NO_LIVE_MIGRATION",
+      "acceptance": "Fresh supported Tactical host, exact observed DNS trio and TLS, new agent enrollment with disposable-device remote control, new off-host backup and restore test, authenticated provider/workspace binding, and installed Personal Commands acceptance before any full-capability claim.",
+      "report": "docs/REMOTE-DESKTOP-INFRA-2026-10-26.md",
+      "productionChanged": false,
+      "dnsChanged": false,
+      "newDropletCreated": false,
+      "liveProviderEnabled": false,
+      "tacticalStableBundledMeshVersionReviewedForActiveExploit": false,
+      "ownerSelectedSeparateFourGiBHost": true,
+      "oldHetznerBackupAvailable": false
     }
   ]
 }
