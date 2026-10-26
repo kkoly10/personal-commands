@@ -1099,9 +1099,9 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SOURCE_VERIFIED_PRODUCTION_NOT_APPLIED",
-      "acceptance": "Exact live dispatcher hash and isolated cleanup baseline; 1/2/4/5-second bounded poll backoff; no internal-poll cleanup DML; fresh post-lock deadline decisions; real disposable PostgreSQL concurrency, retry, migration, rollback and drift controls; full cloud suite and independent adversarial review. Live migration/readback and device effects remain open.",
-      "report": "docs/CONNECTION-DISPATCH-LOAD-2026-10-26.md",
+      "status": "PRODUCTION_ROLLED_OUT_MONITORING_OPEN",
+      "acceptance": "Exact live dispatcher hash and isolated cleanup baseline; 1/2/4/5-second bounded poll backoff; no internal-poll cleanup DML; fresh post-lock deadline decisions; real disposable PostgreSQL concurrency, retry, migration, rollback and drift controls; full cloud suite and independent adversarial review. Production SQL/application hashes and two Windows command receipts verified; sustained IO/capacity and host initiating cause remain open.",
+      "report": "docs/CONNECTION-DISPATCH-ROLLOUT-2026-10-26.md",
       "evidence": "docs/evidence/2026-10-26/dispatch-load/cloud-test.log"
     },
     {

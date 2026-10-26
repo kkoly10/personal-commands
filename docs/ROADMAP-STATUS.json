@@ -6189,25 +6189,18 @@
       "CONN-01",
       "QA-02"
     ],
-    "status": "SOURCE_VERIFIED_PRODUCTION_NOT_APPLIED",
+    "status": "PRODUCTION_ROLLED_OUT_MONITORING_OPEN",
     "report": "docs/CONNECTION-DISPATCH-LOAD-2026-10-26.md",
+    "productionAcceptanceReport": "docs/CONNECTION-DISPATCH-ROLLOUT-2026-10-26.md",
     "evidence": "docs/evidence/2026-10-26/dispatch-load/cloud-test.log",
     "agentRegressionEvidence": "docs/evidence/2026-10-26/dispatch-load/agent-test.log",
-    "cloudTests": {
-      "pass": 304,
-      "fail": 0,
-      "skip": 12
-    },
-    "agentTests": {
-      "pass": 996,
-      "fail": 0,
-      "skip": 159
-    },
-    "productionMigrationApplied": false,
-    "cloudApplicationDeployed": false,
+    "cloudTests": {"pass": 304, "fail": 0, "skip": 12},
+    "agentTests": {"pass": 996, "fail": 0, "skip": 159},
+    "productionMigrationApplied": true,
+    "cloudApplicationDeployed": true,
     "installedAgentChanged": false,
     "databaseHostRootCause": "UNPROVEN",
-    "liveReadbackAndDeviceEffects": "OPEN"
+    "liveReadbackAndDeviceEffects": "TWO_WINDOWS_COMMANDS_AND_FOUR_DEVICE_LIST_PASSED_MONITORING_OPEN"
   },
   "remoteDesktopAiBridge20261026": {
     "scopeId": "SCOPE-061",
