@@ -2,6 +2,17 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {installerDownload} from '../public/setup/windows-release.mjs';
 const manifest=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release.json',import.meta.url),'utf8'));
 const expected='58c9993878e8858bfa55f91e96a5ef728c1ff0b69f391df41615c8e6132ce1de'; // Independently frozen native Windows payload and Mac-compiled NSIS bytes, before web publication.
+test('installed versioned 7c Windows installer retains the frozen native bytes',async()=>{
+ const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release-7c4e5f6.json',import.meta.url),'utf8'));
+ const release=installerDownload(meta),data=await fs.readFile(new URL('../public'+release.url,import.meta.url));
+ assert.equal(meta.sourceCommit,'7c4e5f667a0931149bf35b226b175a013ea8e711');
+ assert.equal(meta.payloadTreeDigest,'639dbe9866773851305a8d7db25fb84e3424bbc2f45e04f0fd474ed387a4d00d');
+ assert.equal(data.length,24605333);assert.equal(meta.bytes,data.length);
+ assert.equal(meta.sha256,'f42627f1c5d0b5ace8640e8f91bcd82f0a79ea0b8e546f0f1c1ee5405247f4a1');
+ assert.equal(createHash('sha256').update(data).digest('hex'),meta.sha256);
+ assert.equal(data.subarray(0,2).toString(),'MZ');assert.equal(data.subarray(data.readUInt32LE(0x3c),data.readUInt32LE(0x3c)+4).toString(),'PE\0\0');
+ assert.equal(meta.publisherAuthenticated,false);assert.equal(meta.windows10Qualified,false);
+});
 test('previous recovery download stays immutable and is no longer selected',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-recovery-20261025.json',import.meta.url),'utf8')),data=await fs.readFile(new URL('../public/setup/PersonalCommands-Recover-20261025-x64.exe',import.meta.url));
  assert.equal(data.length,80351);assert.equal(meta.bytes,data.length);assert.equal(createHash('sha256').update(data).digest('hex'),'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.sha256,'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.publisherAuthenticated,false);assert.match(meta.qualification,/live Windows 10 recovery pending/);

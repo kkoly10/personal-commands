@@ -1,0 +1,43 @@
+{
+  "observedAt": "2026-10-26T03:32:57.849Z",
+  "sourceCommit": "7c4e5f667a0931149bf35b226b175a013ea8e711",
+  "payloadTreeDigest": "639dbe9866773851305a8d7db25fb84e3424bbc2f45e04f0fd474ed387a4d00d",
+  "installer": {
+    "file": "PersonalCommands-Setup-7c4e5f667a09-x64.exe",
+    "bytes": 24605333,
+    "sha256": "f42627f1c5d0b5ace8640e8f91bcd82f0a79ea0b8e546f0f1c1ee5405247f4a1",
+    "previewDeployment": "dpl_Ac4MXrmaRke4GCNqbDeXrdmFX5hE",
+    "previewUrl": "https://personal-commands-connection-j14hdbim0-komlan-kouhikos-projects.vercel.app/setup/PersonalCommands-Setup-7c4e5f667a09-x64.exe",
+    "windows10DownloadSha256Matched": true,
+    "independentMacDownloadSha256Matched": true,
+    "independentHandoffExited": 0,
+    "graphicalFinishObserved": true
+  },
+  "installed": {
+    "runningTaskTargetsSource": true,
+    "taskEnabled": true,
+    "previous8dReleaseRetained": true,
+    "workerPid": 23784,
+    "workerUptimeSecondsAtObservation": 246,
+    "mode": "full",
+    "ownerTrustActive": true,
+    "ownerEmergencyStopActive": false,
+    "connectionState": "connected",
+    "heartbeatFailures": 0,
+    "failedStatusWrites": 0,
+    "installedMaintenanceHelperSha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59",
+    "protectedMaintenanceHelperSha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59",
+    "freshMaintenanceProbe": {
+      "state": "completed",
+      "elevatedObserved": true,
+      "completionScope": "OS_COMMAND_EXIT"
+    },
+    "installedNodeProcessExitCode": 0,
+    "approvedBackupDirectoryAccessible": true
+  },
+  "limits": [
+    "The cause of the earlier outage while the computer was awake remains unproven.",
+    "The versioned installer is an unsigned development build; publisher signing and clean-machine qualification remain open.",
+    "The canonical production download was not changed."
+  ]
+}
