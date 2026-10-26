@@ -1,0 +1,192 @@
+TAP version 13
+# Subtest: verified browser clicks handle visible edges, hover and transient layout without forcing overlays
+    # Subtest: an uncovered part remains usable when the center is obscured
+    not ok 1 - an uncovered part remains usable when the center is obscured
+      ---
+      duration_ms: 74.369292
+      type: 'test'
+      location: '/Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:37:10'
+      failureType: 'testCodeFailure'
+      error: 'BROWSER ELEMENT OBSCURED.'
+      code: 'BROWSER_ELEMENT_OBSCURED'
+      name: 'AgentError'
+      stack: |-
+        browserError (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/src/browser/chromium.mjs:9:33)
+        BrowserSessions.dispatch (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/src/browser/sessions.mjs:275:622)
+        async file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/src/browser/sessions.mjs:229:9
+      ...
+    # Subtest: hover-expanded sidebar does not trap the next selector action
+    not ok 2 - hover-expanded sidebar does not trap the next selector action
+      ---
+      duration_ms: 80.5075
+      type: 'test'
+      location: '/Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:38:10'
+      failureType: 'testCodeFailure'
+      error: 'BROWSER ELEMENT OBSCURED.'
+      code: 'BROWSER_ELEMENT_OBSCURED'
+      name: 'AgentError'
+      stack: |-
+        browserError (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/src/browser/chromium.mjs:9:33)
+        BrowserSessions.dispatch (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/src/browser/sessions.mjs:275:622)
+        async file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/src/browser/sessions.mjs:229:9
+      ...
+    # Subtest: temporary full cover is awaited before exactly one click
+    not ok 3 - temporary full cover is awaited before exactly one click
+      ---
+      duration_ms: 34.9165
+      type: 'test'
+      location: '/Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:39:10'
+      failureType: 'testCodeFailure'
+      error: 'BROWSER ELEMENT OBSCURED.'
+      code: 'BROWSER_ELEMENT_OBSCURED'
+      name: 'AgentError'
+      stack: |-
+        browserError (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/src/browser/chromium.mjs:9:33)
+        BrowserSessions.dispatch (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/src/browser/sessions.mjs:275:622)
+        async file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/src/browser/sessions.mjs:229:9
+      ...
+    # Subtest: permanent full cover never receives a forced click
+    ok 4 - permanent full cover never receives a forced click
+      ---
+      duration_ms: 198.007667
+      type: 'test'
+      ...
+    # Subtest: an overlay that appears on hover is rechecked before pressing
+    not ok 5 - an overlay that appears on hover is rechecked before pressing
+      ---
+      duration_ms: 52.370375
+      type: 'test'
+      location: '/Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:41:10'
+      failureType: 'testCodeFailure'
+      error: 'Missing expected rejection.'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        code: 'BROWSER_ELEMENT_OBSCURED'
+      operator: 'rejects'
+      stack: |-
+        async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:41:121)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:41:2)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: a target moving on hover is remeasured without duplicate events
+    not ok 6 - a target moving on hover is remeasured without duplicate events
+      ---
+      duration_ms: 135.139292
+      type: 'test'
+      location: '/Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:42:10'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:42:138)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:42:2)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: disabled target remains blocked
+    not ok 7 - disabled target remains blocked
+      ---
+      duration_ms: 33.045834
+      type: 'test'
+      location: '/Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:43:10'
+      failureType: 'testCodeFailure'
+      error: 'Missing expected rejection.'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        code: 'BROWSER_ELEMENT_DISABLED'
+      operator: 'rejects'
+      stack: |-
+        async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:43:88)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:43:2)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: stop during actionability waiting cancels before input
+    not ok 8 - stop during actionability waiting cancels before input
+      ---
+      duration_ms: 31.511
+      type: 'test'
+      location: '/Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:44:10'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          Comparison {
+        +   code: 'BROWSER_ELEMENT_OBSCURED'
+        -   code: 'TASK_CANCELLED'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        code: 'TASK_CANCELLED'
+      actual:
+      error: 'BROWSER ELEMENT OBSCURED.'
+      stack: |-
+        browserError (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/src/browser/chromium.mjs:9:33)
+        BrowserSessions.dispatch (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/src/browser/sessions.mjs:275:622)
+        async file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/src/browser/sessions.mjs:229:9
+      operator: 'rejects'
+      stack: |-
+        async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:44:178)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:44:2)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: navigation during waiting never reuses the target in a new document
+    not ok 9 - navigation during waiting never reuses the target in a new document
+      ---
+      duration_ms: 43.970542
+      type: 'test'
+      location: '/Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:45:10'
+      failureType: 'testCodeFailure'
+      error: |-
+        The validation function is expected to return "true". Received false
+        
+        Caught error:
+        
+        AgentError: BROWSER ELEMENT OBSCURED.
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      stack: |-
+        async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:45:206)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:45:2)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    1..9
+not ok 1 - verified browser clicks handle visible edges, hover and transient layout without forcing overlays
+  ---
+  duration_ms: 1649.834916
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Browser-Obscured-20261026/agent/tests/managed-browser-actionability.test.mjs:35:1'
+  failureType: 'subtestsFailed'
+  error: '8 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 1
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1763.4345

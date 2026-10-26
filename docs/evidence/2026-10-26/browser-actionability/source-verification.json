@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "state": "SOURCE_REPAIRED_MAC_BROWSER_TESTED",
+  "base": "60592e39880bf3ac5d94685c872411d4f26bd8d8",
+  "originalInstalled": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+  "sourceSha256": {
+    "agent/src/browser/actionability.mjs": "6437332cb70f39ff8ea1c90f1a3102bd0fbcbfb87a807009eeb8c7ba135511d2",
+    "agent/src/browser/sessions.mjs": "0f2a0c80061d34717fafb6ea3f7322f59f33b50d024017ed42f642e065866163",
+    "agent/tests/managed-browser-actionability.test.mjs": "858e5f98dfae4a00144ca29b06f4e4abc2d4cb2bf177b04302d4fd4acc76e63e"
+  },
+  "logs": {
+    "mac-adversarial.tap": {
+      "sha256": "bcbbb49dfae2342904ade7e0dd3687ccd4ba437dd92c6f7992bb79dc78ce3f43",
+      "bytes": 3618,
+      "counts": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "mac-browser-suite.tap": {
+      "sha256": "db0782a1a589c3bf6226459f23e3821bf4072d2368944d99cdf29e0ceabb0bee",
+      "bytes": 12398,
+      "counts": {
+        "tests": 50,
+        "pass": 50,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "mac-green-first.tap": {
+      "sha256": "fb1b84fcd9193b242d0573accc18dcb14a1f7b81c05af0c51e0389f104476318",
+      "bytes": 2551,
+      "counts": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "mac-red.tap": {
+      "sha256": "48af0c5173d8bbdb67d487f600d979b2174e5d8f2305a02765988dde77b5a39e",
+      "bytes": 10141,
+      "counts": {
+        "tests": 10,
+        "pass": 1,
+        "fail": 9,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "exactSession": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+  "realFailureRequest": "af2198cc-c628-452e-9e9e-e39016940016",
+  "viewOnlySchemaReadback": [
+    "hubs",
+    "sessions",
+    "workspaces"
+  ],
+  "supabaseSettingsChanged": false,
+  "installed": false
+}

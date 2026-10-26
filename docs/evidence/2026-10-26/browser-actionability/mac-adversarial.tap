@@ -1,0 +1,107 @@
+TAP version 13
+# Subtest: verified browser clicks handle visible edges, hover and transient layout without forcing overlays
+    # Subtest: an uncovered part remains usable when the center is obscured
+    ok 1 - an uncovered part remains usable when the center is obscured
+      ---
+      duration_ms: 311.006833
+      type: 'test'
+      ...
+    # Subtest: hover-expanded sidebar does not trap the next selector action
+    ok 2 - hover-expanded sidebar does not trap the next selector action
+      ---
+      duration_ms: 377.103208
+      type: 'test'
+      ...
+    # Subtest: temporary full cover is awaited before exactly one click
+    ok 3 - temporary full cover is awaited before exactly one click
+      ---
+      duration_ms: 983.197583
+      type: 'test'
+      ...
+    # Subtest: permanent full cover never receives a forced click
+    ok 4 - permanent full cover never receives a forced click
+      ---
+      duration_ms: 1841.091875
+      type: 'test'
+      ...
+    # Subtest: an overlay that appears on hover is rechecked before pressing
+    ok 5 - an overlay that appears on hover is rechecked before pressing
+      ---
+      duration_ms: 1738.761708
+      type: 'test'
+      ...
+    # Subtest: a target moving on hover is remeasured without duplicate events
+    ok 6 - a target moving on hover is remeasured without duplicate events
+      ---
+      duration_ms: 314.921792
+      type: 'test'
+      ...
+    # Subtest: disabled target remains blocked
+    ok 7 - disabled target remains blocked
+      ---
+      duration_ms: 138.635625
+      type: 'test'
+      ...
+    # Subtest: stop during actionability waiting cancels before input
+    ok 8 - stop during actionability waiting cancels before input
+      ---
+      duration_ms: 282.241416
+      type: 'test'
+      ...
+    # Subtest: same operation replay does not produce another browser event
+    ok 9 - same operation replay does not produce another browser event
+      ---
+      duration_ms: 253.875959
+      type: 'test'
+      ...
+    # Subtest: clipped target uses a point inside the actual visible part
+    ok 10 - clipped target uses a point inside the actual visible part
+      ---
+      duration_ms: 250.760542
+      type: 'test'
+      ...
+    # Subtest: last-moment cover after journal save prevents the press
+    ok 11 - last-moment cover after journal save prevents the press
+      ---
+      duration_ms: 345.818209
+      type: 'test'
+      ...
+    # Subtest: removing the target while waiting never clicks its replacement
+    ok 12 - removing the target while waiting never clicks its replacement
+      ---
+      duration_ms: 289.874417
+      type: 'test'
+      ...
+    # Subtest: a changed control epoch interrupts the pre-click wait
+    ok 13 - a changed control epoch interrupts the pre-click wait
+      ---
+      duration_ms: 287.030334
+      type: 'test'
+      ...
+    # Subtest: navigation during waiting never reuses the target in a new document
+    ok 14 - navigation during waiting never reuses the target in a new document
+      ---
+      duration_ms: 309.306166
+      type: 'test'
+      ...
+    1..14
+ok 1 - verified browser clicks handle visible edges, hover and transient layout without forcing overlays
+  ---
+  duration_ms: 9378.847417
+  type: 'test'
+  ...
+# Subtest: human text refuses a missing or read-only target, then reaches an explicitly focused editable field
+ok 2 - human text refuses a missing or read-only target, then reaches an explicitly focused editable field
+  ---
+  duration_ms: 3669.907208
+  type: 'test'
+  ...
+1..2
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9495.48625
