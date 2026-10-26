@@ -1,8 +1,8 @@
 // A MeshCentral operator session is a separate authenticated service. This
-// adapter only binds a Personal Commands device to an explicitly configured
-// MeshCentral node; it never fabricates a session or a login token.
+// adapter only binds a Personal Commands device to Tactical's explicitly
+// configured raw SHA384 Mesh node ID; it never fabricates a session or token.
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const node = /^node\/\/[A-Za-z0-9@_$-]{8,256}$/;
+const node = /^[A-Fa-f0-9]{96}$/;
 const frameFailure = () => Object.assign(Error('REMOTE_FRAME_UNAVAILABLE'), {code: 'REMOTE_FRAME_UNAVAILABLE'});
 
 export function parseRemoteControlConfig(value) {
@@ -26,8 +26,9 @@ export function remoteControlStatus(device, config, frameProviderConfigured = fa
   const nodeId = config.devices[device.id];
   if (!nodeId) return {deviceId: device.id, pcDeviceStatus: device.status, state: 'not_enrolled', launchable: false, provider: 'meshcentral'};
   const url = new URL(config.origin);
-  url.searchParams.set('node', nodeId);
+  url.searchParams.set('gotonode', nodeId);
   url.searchParams.set('viewmode', '11');
+  url.searchParams.set('hide', '31');
   return {
     deviceId: device.id,
     pcDeviceStatus: device.status,
@@ -56,9 +57,9 @@ export function verifiedRemoteFrameUrl(device, config, candidate, now = Date.now
   try { url = new URL(candidate.url); } catch { throw frameFailure(); }
   const keys = [...url.searchParams.keys()];
   if (url.origin !== config.origin || url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.hash ||
-      keys.some(key => !['node', 'viewmode', 'hide', 'login'].includes(key) || url.searchParams.getAll(key).length !== 1) ||
-      url.searchParams.get('node') !== config.devices[device.id] || url.searchParams.get('viewmode') !== '11' ||
-      (url.searchParams.has('hide') && url.searchParams.get('hide') !== '15') ||
+      keys.length !== 4 || keys.some(key => !['gotonode', 'viewmode', 'hide', 'login'].includes(key) || url.searchParams.getAll(key).length !== 1) ||
+      url.searchParams.get('gotonode') !== config.devices[device.id] || url.searchParams.get('viewmode') !== '11' ||
+      url.searchParams.get('hide') !== '31' ||
       !/^[A-Za-z0-9_@+\/=-]{16,2048}$/.test(url.searchParams.get('login') ?? '')) throw frameFailure();
   return url.href;
 }

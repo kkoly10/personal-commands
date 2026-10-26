@@ -4,7 +4,7 @@ import http from 'node:http';
 import {createHash, randomUUID} from 'node:crypto';
 import {handleWebApp, issueWebSession, readWebSession} from '../src/web-app.mjs';
 
-const ownerToken = 'synthetic-web-owner-key-1234567890', deviceId = '11111111-1111-4111-8111-111111111111';
+const ownerToken = 'synthetic-web-owner-key-1234567890', deviceId = '11111111-1111-4111-8111-111111111111', meshNodeId = 'a'.repeat(96), otherMeshNodeId = 'b'.repeat(96);
 const tool = {name: 'filesystem.write', description: 'Owned fixture write', inputSchema: {type: 'object', required: ['path', 'content'], properties: {path: {type: 'string'}, content: {type: 'string'}}, additionalProperties: false}};
 async function fixture(t, changes = {}, options = {}) {
   const calls = [], rows = [{id: deviceId, label: '<img src=x onerror=alert(1)>', status: 'online', platform: 'win32', capabilities: [tool.name], token: 'NEVER_RETURN', tokenHash: 'NEVER_RETURN'}];
@@ -36,7 +36,7 @@ test('unauthenticated private endpoints never query devices or dispatch work', a
   assert.equal((await f.request('call', {method: 'POST', auth: false, body: action()})).status, 401); assert.equal(f.calls.length, 0);
 });
 test('remote control is bound to an authenticated exact computer and never dispatches a native command',async t=>{
- const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[deviceId]:'node//Abcdef123456'}});
+ const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[deviceId]:meshNodeId}});
  const f=await fixture(t,{}, {remoteControlConfig});
  const r=await f.request('remote-control?deviceId='+deviceId);
  assert.equal(r.status,200);assert.equal(r.body.deviceId,deviceId);assert.equal(r.body.state,'provider_signin_required');
@@ -53,9 +53,9 @@ test('remote control is bound to an authenticated exact computer and never dispa
 
 test('embedded redirect requires an authenticated exact device and a validated provider session',async t=>{
  const now=Date.now(),token='Abcdefgh12345678safe';
- const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',embed:true,devices:{[deviceId]:'node//Abcdef123456'}});
+ const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',embed:true,devices:{[deviceId]:meshNodeId}});
  const invoked=[];
- const remoteFrameSession=async details=>{invoked.push(details);return {url:`https://remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11&hide=15&login=${token}`,expiresAt:now+30_000};};
+ const remoteFrameSession=async details=>{invoked.push(details);return {url:`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31&login=${token}`,expiresAt:now+30_000};};
  const f=await fixture(t,{}, {remoteControlConfig,remoteFrameSession,now:now+1000});
  const status=await f.request('remote-control?deviceId='+deviceId);
  assert.equal(status.body.embeddable,false);assert.equal(status.body.frameStatus,'provider_session_unverified');assert.equal(status.body.sessionVerified,false);assert(!JSON.stringify(status.body).includes(token));
@@ -65,7 +65,7 @@ test('embedded redirect requires an authenticated exact device and a validated p
  const frame=await f.request('remote-frame?deviceId='+deviceId,{redirect:'manual',raw:true});
  assert.equal(frame.status,302);assert.equal(new URL(frame.headers.get('location')).searchParams.get('login'),token);
  assert.match(frame.headers.get('cache-control'),/no-store/);assert.equal(frame.headers.get('referrer-policy'),'no-referrer');
- assert.deepEqual(invoked,[{deviceId,nodeId:'node//Abcdef123456',accountId:'connection_key'}]);
+ assert.deepEqual(invoked,[{deviceId,nodeId:meshNodeId,accountId:'connection_key'}]);
  assert.equal((await f.request('remote-frame?deviceId='+randomUUID())).status,400);
  f.rows[0].status='offline';const offline=await f.request('remote-frame?deviceId='+deviceId,{redirect:'manual',raw:true});
  assert.equal(offline.status,302);
@@ -74,16 +74,16 @@ test('embedded redirect requires an authenticated exact device and a validated p
 });
 
 test('a provider callback cannot redirect to another node or origin',async t=>{
- const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',embed:true,devices:{[deviceId]:'node//Abcdef123456'}});
- let returned='https://remote.example.test/?node=node%2F%2FWrongNode1234&viewmode=11&login=Abcdefgh12345678safe';
+ const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',embed:true,devices:{[deviceId]:meshNodeId}});
+ let returned=`https://remote.example.test/?gotonode=${otherMeshNodeId}&viewmode=11&hide=31&login=Abcdefgh12345678safe`;
  const f=await fixture(t,{}, {remoteControlConfig,remoteFrameSession:async()=>({url:returned,expiresAt:Date.now()+30_000})});
  assert.equal((await f.request('remote-frame?deviceId='+deviceId)).body.error.code,'REMOTE_FRAME_UNAVAILABLE');
- returned='https://evil.example.test/?node=node%2F%2FAbcdef123456&viewmode=11&login=Abcdefgh12345678safe';
+ returned=`https://evil.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31&login=Abcdefgh12345678safe`;
  assert.equal((await f.request('remote-frame?deviceId='+deviceId)).status,409);
 });
 
 test('an opt-in mapping without a provider session issuer does not show or issue a frame',async t=>{
- const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',embed:true,devices:{[deviceId]:'node//Abcdef123456'}});
+ const remoteControlConfig=JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',embed:true,devices:{[deviceId]:meshNodeId}});
  const f=await fixture(t,{}, {remoteControlConfig});
  const status=await f.request('remote-control?deviceId='+deviceId);
  assert.equal(status.body.launchable,true);

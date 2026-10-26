@@ -4,7 +4,7 @@ import {WorkspaceModel, readArguments, pendingRecords, responseState, escapeHtml
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 
-const win='11111111-1111-4111-8111-111111111111',mac='22222222-2222-4222-8222-222222222222';
+const win='11111111-1111-4111-8111-111111111111',mac='22222222-2222-4222-8222-222222222222',meshNodeId='a'.repeat(96);
 test('an old command reply cannot move its uncertain receipt or unlock a new account command',async()=>{
  const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
  const request=source.slice(source.indexOf('async function requestNative('),source.indexOf('function nativeValue('));
@@ -23,8 +23,9 @@ test('a delayed catalog cannot retarget the selected computer or populate its ac
  assert.equal(m.acceptCatalog({device:{id:mac},tools:[{name:'mac.only'}]},second),true);assert.equal(m.canSend(win,true),false);assert.equal(m.canSend(mac,true),true);assert.equal(m.canSend(mac,false),false);
 });
 test('remote-control URL must be an HTTPS Mesh node handoff, never a script or credential URL',()=>{
- assert.equal(safeRemoteControlUrl('https://remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11'),'https://remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11');
- for(const url of ['javascript:alert(1)','https://user:pass@remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11','https://remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11&login=secret','https://remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11#token'])assert.equal(safeRemoteControlUrl(url),null);
+ const url=`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`;
+ assert.equal(safeRemoteControlUrl(url),url);
+ for(const value of ['javascript:alert(1)',url.replace('https://','https://user:pass@'),url+'&login=secret',url+'#token',url.replace('gotonode=','node='),url.replace('hide=31','hide=15')])assert.equal(safeRemoteControlUrl(value),null);
 });
 test('a late remote setup reply cannot open a link for a different computer or account',async()=>{
  const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
@@ -43,7 +44,7 @@ test('a late remote setup reply cannot open a link for a different computer or a
 test('remote-control page offers a mapped offline computer but never claims Mesh readiness',async()=>{
  const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
  const page=source.slice(source.indexOf('function remoteControlPage()'),source.indexOf('function help()'));
- const state={remote:{deviceId:win,state:'provider_signin_required',launchable:true,embeddable:true,url:'https://remote.example.test/?node=node%2F%2FAbcdef123456&viewmode=11'},remoteFrameDeviceId:null};
+ const state={remote:{deviceId:win,state:'provider_signin_required',launchable:true,embeddable:true,url:`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`},remoteFrameDeviceId:null};
  const model={selectedId:win,device:{id:win,label:'Fixture PC',status:'online'}};
  const context={state,model,online:()=>true,safeRemoteControlUrl,heading:()=>'',devicePicker:()=>'',icon:()=>'',e:escapeHtml};
  vm.runInNewContext(page+';globalThis.page=remoteControlPage;',context);

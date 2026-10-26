@@ -1009,6 +1009,7 @@
       "dnsChanged": false,
       "newDropletCreated": false,
       "liveProviderEnabled": false,
+      "tacticalStableBundledMeshVersionReviewedForActiveExploit": false,
       "ownerSelectedSeparateFourGiBHost": true,
       "oldHetznerBackupAvailable": false
     }

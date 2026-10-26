@@ -6080,6 +6080,7 @@
     "ownerSelectedSeparateFourGiBHost": true,
     "oldHetznerBackupAvailable": false,
     "freshTacticalInstallationRequired": true,
+    "tacticalStableBundledMeshVersionReviewedForActiveExploit": false,
     "newDropletCreated": false,
     "dnsChanged": false,
     "personalCommandsIntegrationInstalled": false
