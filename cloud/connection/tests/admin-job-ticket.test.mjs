@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash,generateKeyPairSync} from 'node:crypto';
 import {issueAdminJobTicket,verifyAdminJobTicket,submitSignedAdminJob} from '../src/admin-job-ticket.mjs';
+import {ConnectionStore} from '../src/store.mjs';
 
 const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:3072,publicKeyEncoding:{type:'spki',format:'pem'},privateKeyEncoding:{type:'pkcs8',format:'pem'}});
 const now=Date.parse('2026-10-26T14:00:00.000Z');
@@ -64,6 +65,7 @@ test('issuer binds the ticket to a durable submit ack and never returns the bear
  assert.equal(receipt.stored,true);assert.equal(Object.hasOwn(receipt,'ticket'),false);
  assert.equal(submitted.id,job().id);assert.equal(submitted.deviceId,job().deviceId);
  assert.equal(submitted.tool,job().tool);assert.equal(submitted.principal,job().principal);
+ assert.equal(createHash('sha256').update(submitted.adminArgsCanonical).digest('hex'),JSON.parse(Buffer.from(submitted.adminTicket.split('.')[0],'base64url')).argsSha256);
  assert.equal((await verifyAdminJobTicket(submitted.adminTicket,{...job(),fingerprint:submitted.fingerprint},{publicKey,now:now+1000,consumeNonce:async()=>true})).requestId,job().id);
 });
 
@@ -93,4 +95,24 @@ test('old dispatcher fails before enqueue because admin_submit is a new action',
  }};
  await assert.rejects(submitSignedAdminJob(oldDispatcher,job(),{privateKey,now}),{code:'CONNECTION_ACTION_UNKNOWN'});
  assert.equal(queued,false);
+});
+
+test('cloud call requires a configured signer and submits the exact signed durable job',async()=>{
+ const input={deviceId:job().deviceId,principal:job().principal,tool:job().tool,args:job().args,requestId:job().id};
+ let attempts=0;
+ const missing=new ConnectionStore({url:'fixture',key:'fixture',transport:'fixture'});
+ missing.rpc=async()=>{attempts++;throw Error('should not reach database');};
+ await assert.rejects(missing.call(input),{code:'ADMIN_TICKET_SIGNER_NOT_CONFIGURED'});
+ assert.equal(attempts,0);
+ const configured=new ConnectionStore({url:'fixture',key:'fixture',transport:'fixture',adminTicketPrivateKey:privateKey});
+ let submitted;
+ configured.rpc=async(action,body)=>{
+  if(action==='admin_submit'){
+   submitted=body;
+   return {accepted:true,adminTicketStored:true,existing:false,requestId:body.id,fingerprint:body.fingerprint,storedTicketSha256:createHash('sha256').update(body.adminTicket).digest('hex')};
+  }
+  assert.equal(action,'result');return {state:'completed',result:{ok:true}};
+ };
+ assert.equal((await configured.call(input)).ok,true);
+ await verifyAdminJobTicket(submitted.adminTicket,{id:submitted.id,deviceId:submitted.deviceId,principal:submitted.principal,tool:submitted.tool,args:submitted.args,dispatchDeadline:submitted.dispatchDeadline,deadline:submitted.deadline,fingerprint:submitted.fingerprint},{publicKey,consumeNonce:async()=>true});
 });

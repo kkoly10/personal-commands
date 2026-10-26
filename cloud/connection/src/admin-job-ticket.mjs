@@ -1,7 +1,8 @@
 import {createHash,createPrivateKey,createPublicKey,randomUUID,sign,verify} from 'node:crypto';
 
-// Research-only cloud contract. Nothing in the installed broker consumes this
-// ticket. Keep it separate from the existing owner cookie and device secrets.
+// Source-only exact-job contract. Live use requires an administrator-enrolled,
+// hash-pinned broker that verifies this signature and a deployed dispatcher.
+// Keep the signing key separate from owner cookies and device secrets.
 const tool='system.admin.exec';
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 const hex=/^[a-f0-9]{64}$/;
@@ -23,12 +24,13 @@ function stable(value){
 function validJob(job){
  if(!job||!uuid.test(job.id??'')||!uuid.test(job.deviceId??'')||!hex.test(job.principal??'')||job.tool!==tool||
   !job.args||Object.getPrototypeOf(job.args)!==Object.prototype||
-  !Number.isSafeInteger(job.dispatchDeadline)||!Number.isSafeInteger(job.deadline)||job.deadline<job.dispatchDeadline||
-  Buffer.byteLength(JSON.stringify(job.args))>65536)throw fail('ADMIN_JOB_INVALID');
+  !Number.isSafeInteger(job.dispatchDeadline)||!Number.isSafeInteger(job.deadline)||job.deadline<job.dispatchDeadline)throw fail('ADMIN_JOB_INVALID');
+ const argsCanonical=stable(job.args);
+ if(Buffer.byteLength(argsCanonical)>65536)throw fail('ADMIN_JOB_INVALID');
  const body=stable({deviceId:job.deviceId,tool:job.tool,args:job.args,principal:job.principal});
  const fingerprint=sha256(body);
  if(job.fingerprint!==undefined&&job.fingerprint!==fingerprint)throw fail('ADMIN_JOB_FINGERPRINT_MISMATCH');
- return {fingerprint,argsSha256:sha256(stable(job.args))};
+ return {fingerprint,argsSha256:sha256(argsCanonical),argsCanonical};
 }
 function keyForIssue(key){
  try{const parsed=key?.type==='private'?key:createPrivateKey(key);if(parsed.asymmetricKeyType!=='rsa'||parsed.asymmetricKeyDetails?.modulusLength<3072)throw Error();return parsed;}
@@ -68,15 +70,17 @@ export async function verifyAdminJobTicket(ticket,job,{publicKey,now=Date.now(),
 // The caller must be the authenticated hub path. A new, dedicated database
 // action must store adminTicket atomically with the durable row and acknowledge
 // that fact. An older dispatcher rejects the unknown action without enqueuing
-// work. This function is not wired until the broker and DB migration exist.
+// work. An old dispatcher rejects admin_submit rather than queuing an
+// unsigned privileged command.
 export async function submitSignedAdminJob(store,job,{privateKey,now=Date.now()}={}){
- const {fingerprint}=validJob(job);
- const ticket=issueAdminJobTicket({...job,fingerprint},{privateKey,now});
+ const {fingerprint,argsCanonical}=validJob(job);
+ const bound={id:job.id,deviceId:job.deviceId,tool:job.tool,args:JSON.parse(argsCanonical),principal:job.principal,
+  deadline:job.deadline,dispatchDeadline:job.dispatchDeadline,fingerprint};
+ const ticket=issueAdminJobTicket(bound,{privateKey,now});
  const proposedTicketSha256=sha256(ticket);
- const result=await store.rpc('admin_submit',{id:job.id,deviceId:job.deviceId,tool:job.tool,args:job.args,
-  principal:job.principal,deadline:job.deadline,dispatchDeadline:job.dispatchDeadline,fingerprint,adminTicket:ticket});
- if(result?.accepted!==true||result.adminTicketStored!==true||result.requestId!==job.id||result.fingerprint!==fingerprint||
+ const result=await store.rpc('admin_submit',{...bound,adminTicket:ticket,adminArgsCanonical:argsCanonical});
+ if(result?.accepted!==true||result.adminTicketStored!==true||result.requestId!==bound.id||result.fingerprint!==fingerprint||
   typeof result.storedTicketSha256!=='string'||!hex.test(result.storedTicketSha256)||
   result.existing!==true&&result.storedTicketSha256!==proposedTicketSha256)throw fail('ADMIN_TICKET_STORAGE_UNCONFIRMED');
- return {requestId:job.id,fingerprint,storedTicketSha256:result.storedTicketSha256,stored:true,existing:result.existing===true};
+ return {requestId:bound.id,fingerprint,storedTicketSha256:result.storedTicketSha256,stored:true,existing:result.existing===true};
 }

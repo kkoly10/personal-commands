@@ -26,6 +26,10 @@ create index if not exists pc_connection_request_expiry on pc_connection.request
 alter table pc_connection.devices add column if not exists tool_catalog jsonb not null default '[]';
 alter table pc_connection.requests add column if not exists fingerprint text;
 alter table pc_connection.requests add column if not exists dispatch_deadline timestamptz;
+alter table pc_connection.requests add column if not exists admin_ticket text;
+alter table pc_connection.requests add column if not exists admin_ticket_sha256 text;
+alter table pc_connection.requests add column if not exists admin_args_canonical text;
+alter table pc_connection.requests add column if not exists admin_args_sha256 text;
 
 -- This narrow RPC has no authority over the rental application. The cloud
 -- service supplies its own existing transport credential, never a project-wide
@@ -42,7 +46,7 @@ begin
   -- back into queued work, even after a deployment or a device reconnect.
   update pc_connection.requests set
     result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when state='queued' then 'not_started' else 'unknown' end,'retrySafe',state='queued')),
-    state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb
+    state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb,admin_ticket=null,admin_args_canonical=null
     where (state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now);
   delete from pc_connection.requests where deadline<clock_now-interval '1 day';
   delete from pc_connection.invitations where expires_at<clock_now;
@@ -74,12 +78,12 @@ begin
 
   if p_action='revoke' then
     update pc_connection.devices set revoked=true,last_seen=null where id=did;
-    update pc_connection.requests set result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REVOKED','outcome',case when state='dispatched' then 'unknown' else 'not_started' end)),state=case when state='dispatched' then 'unknown' else 'not_started' end,args='{}' where device_id=did and state in ('queued','dispatched');
+    update pc_connection.requests set result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REVOKED','outcome',case when state='dispatched' then 'unknown' else 'not_started' end)),state=case when state='dispatched' then 'unknown' else 'not_started' end,args='{}',admin_ticket=null,admin_args_canonical=null where device_id=did and state in ('queued','dispatched');
     return jsonb_build_object('id',did,'revoked',true);
   elsif p_action='announce' then
     if p_body ? 'session' then
       if d.session is not null and d.session<>p_body->>'session' then
-        update pc_connection.requests set result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_RECONNECTED','outcome',case when state='dispatched' then 'unknown' else 'not_started' end)),state=case when state='dispatched' then 'unknown' else 'not_started' end,args='{}' where device_id=did and state in ('queued','dispatched');
+        update pc_connection.requests set result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_RECONNECTED','outcome',case when state='dispatched' then 'unknown' else 'not_started' end)),state=case when state='dispatched' then 'unknown' else 'not_started' end,args='{}',admin_ticket=null,admin_args_canonical=null where device_id=did and state in ('queued','dispatched');
       end if;
       update pc_connection.devices set session=p_body->>'session',last_seen=clock_now where id=did;
     end if;
@@ -101,24 +105,33 @@ begin
     -- An internal queue check retains the row lock but needs no presence write.
     update pc_connection.devices set session=p_body->>'session',last_seen=case when coalesce((p_body->>'presence')::boolean,true) then clock_now else last_seen end
       where id=did and (coalesce((p_body->>'presence')::boolean,true) or session is distinct from p_body->>'session');
-    select * into j from pc_connection.requests where device_id=did and state='queued' and deadline>clock_now order by created_at for update skip locked limit 1;
+    select * into j from pc_connection.requests where device_id=did and state='queued' and deadline>clock_now and (tool<>'system.admin.exec' or admin_ticket is not null) order by created_at for update skip locked limit 1;
     if not found then return null;end if;
     update pc_connection.requests set state='dispatched',session=p_body->>'session' where id=j.id;
-    return jsonb_build_object('id',j.id,'tool',j.tool,'args',j.args,'principal',j.principal,'deadline',extract(epoch from j.deadline)*1000);
-  elsif p_action='submit' then
+    return jsonb_build_object('id',j.id,'tool',j.tool,'args',j.args,'principal',j.principal,'deadline',extract(epoch from j.deadline)*1000)
+      || case when j.tool='system.admin.exec' then jsonb_build_object('adminTicket',j.admin_ticket,'adminArgsCanonical',j.admin_args_canonical,'fingerprint',j.fingerprint,'dispatchDeadline',extract(epoch from j.dispatch_deadline)*1000) else '{}'::jsonb end;
+  elsif p_action in ('submit','admin_submit') then
+    if p_action='submit' and p_body->>'tool'='system.admin.exec' then raise exception 'ADMIN_TICKET_REQUIRED';end if;
+    if p_action='admin_submit' and (p_body->>'tool'<>'system.admin.exec' or p_body->>'adminTicket' is null or length(p_body->>'adminTicket')>8192 or p_body->>'adminTicket' !~ '^[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+$' or p_body->>'fingerprint' !~ '^[a-f0-9]{64}$' or p_body->>'adminArgsCanonical' is null or length(p_body->>'adminArgsCanonical')>65536) then raise exception 'ADMIN_TICKET_INVALID';end if;
+    if p_action='admin_submit' and (p_body->>'adminArgsCanonical')::jsonb is distinct from p_body->'args' then raise exception 'ADMIN_TICKET_INVALID';end if;
     select * into j from pc_connection.requests where id=(p_body->>'id')::uuid;
     if found then
-      if j.device_id<>did or j.principal<>p_body->>'principal' or j.fingerprint is distinct from p_body->>'fingerprint' then raise exception 'DEVICE_REQUEST_ID_CONFLICT';end if;
+      if j.device_id<>did or j.principal<>p_body->>'principal' or j.fingerprint is distinct from p_body->>'fingerprint' or j.tool<>p_body->>'tool' then raise exception 'DEVICE_REQUEST_ID_CONFLICT';end if;
+      if p_action='admin_submit' then
+        if (j.state in ('queued','dispatched') and j.args<>p_body->'args') or j.admin_ticket_sha256 is null or j.admin_args_sha256 is distinct from encode(sha256(convert_to(p_body->>'adminArgsCanonical','UTF8')),'hex') then raise exception 'DEVICE_REQUEST_ID_CONFLICT';end if;
+        return jsonb_build_object('accepted',true,'existing',true,'adminTicketStored',true,'requestId',j.id,'fingerprint',j.fingerprint,'storedTicketSha256',j.admin_ticket_sha256);
+      end if;
       return jsonb_build_object('accepted',true,'existing',true);
     end if;
     if d.last_seen is null or d.last_seen<clock_now-interval '45 seconds' then raise exception 'DEVICE_OFFLINE';end if;
     if not d.capabilities ? (p_body->>'tool') then raise exception 'DEVICE_CAPABILITY_UNAVAILABLE';end if;
     if (select count(*) from pc_connection.requests where device_id=did and state in ('queued','dispatched'))>=8 then raise exception 'DEVICE_BUSY';end if;
-    insert into pc_connection.requests(id,device_id,principal,tool,args,state,deadline,fingerprint,dispatch_deadline)
-      values((p_body->>'id')::uuid,did,p_body->>'principal',p_body->>'tool',p_body->'args','queued',to_timestamp((p_body->>'deadline')::double precision/1000),p_body->>'fingerprint',to_timestamp(coalesce((p_body->>'dispatchDeadline')::double precision,(p_body->>'deadline')::double precision)/1000));
+    insert into pc_connection.requests(id,device_id,principal,tool,args,state,deadline,fingerprint,dispatch_deadline,admin_ticket,admin_ticket_sha256,admin_args_canonical,admin_args_sha256)
+      values((p_body->>'id')::uuid,did,p_body->>'principal',p_body->>'tool',p_body->'args','queued',to_timestamp((p_body->>'deadline')::double precision/1000),p_body->>'fingerprint',to_timestamp(coalesce((p_body->>'dispatchDeadline')::double precision,(p_body->>'deadline')::double precision)/1000),case when p_action='admin_submit' then p_body->>'adminTicket' else null end,case when p_action='admin_submit' then encode(sha256(convert_to(p_body->>'adminTicket','UTF8')),'hex') else null end,case when p_action='admin_submit' then p_body->>'adminArgsCanonical' else null end,case when p_action='admin_submit' then encode(sha256(convert_to(p_body->>'adminArgsCanonical','UTF8')),'hex') else null end);
+    if p_action='admin_submit' then return jsonb_build_object('accepted',true,'existing',false,'adminTicketStored',true,'requestId',p_body->>'id','fingerprint',p_body->>'fingerprint','storedTicketSha256',encode(sha256(convert_to(p_body->>'adminTicket','UTF8')),'hex'));end if;
     return jsonb_build_object('accepted',true);
   elsif p_action='complete' then
-    update pc_connection.requests set state='completed',result=p_body->'result',args='{}'
+    update pc_connection.requests set state='completed',result=p_body->'result',args='{}',admin_ticket=null,admin_args_canonical=null
       where id=(p_body->>'id')::uuid and device_id=did and state='dispatched' and session=p_body->>'session' and deadline>=clock_now;
     if not found then raise exception 'DEVICE_RESULT_STALE';end if;
     return jsonb_build_object('accepted',true);
@@ -128,7 +141,7 @@ begin
     if p_body ? 'principal' and j.principal<>p_body->>'principal' then raise exception 'DEVICE_REQUEST_OWNER_MISMATCH';end if;
     return jsonb_build_object('requestId',j.id,'state',j.state,'result',j.result,'deadline',extract(epoch from j.deadline)*1000);
   elsif p_action='ack' then
-    update pc_connection.requests set result=null,args='{}' where id=(p_body->>'id')::uuid and device_id=did and state not in ('queued','dispatched');
+    update pc_connection.requests set result=null,args='{}',admin_ticket=null,admin_args_canonical=null where id=(p_body->>'id')::uuid and device_id=did and state not in ('queued','dispatched');
     return jsonb_build_object('accepted',true);
   end if;
   raise exception 'CONNECTION_ACTION_UNKNOWN';

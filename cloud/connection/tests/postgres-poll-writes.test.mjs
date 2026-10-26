@@ -55,6 +55,10 @@ test('actual disposable PostgreSQL preserves polling behavior without empty pres
 
  await t.test('exact forward migration, idempotent replay and rollback preserve the dispatcher',async()=>{
   const definition=()=>JSON.parse(sql("select to_json(pg_get_functiondef('public.pc_connection_dispatch(text,text,jsonb)'::regprocedure));"));
+  // The 2026-10-19 migration is deliberately source-pinned. Exercise it
+  // against its frozen predecessor, then restore today's admin-ticket RPC.
+  const current=definition();
+  sql(await fs.readFile(new URL('./fixtures/schema-before-admin-ticket.sql',import.meta.url),'utf8'));
   const fixed=definition(),start=fixed.indexOf('    -- PostgreSQL still writes'),end=fixed.indexOf('    select * into j from pc_connection.requests',start);assert(start>0&&end>start);
   const old="    update pc_connection.devices set session=p_body->>'session',last_seen=case when coalesce((p_body->>'presence')::boolean,true) then clock_now else last_seen end where id=did;\n";
   const baseline=fixed.slice(0,start)+old+fixed.slice(end);
@@ -65,5 +69,6 @@ test('actual disposable PostgreSQL preserves polling behavior without empty pres
   sql(rollback);assert.equal(definition(),baseline);sql(migration);assert.equal(definition(),fixed);
   reset();sql(poll());assert.equal(updates(),0);
   const drifted=fixed.replace('begin\n','begin\n  -- owned drift probe\n');sql(drifted);assert.throws(()=>sql(migration),/PC_CONNECTION_SOURCE_CHANGED/);assert.equal(definition(),drifted);sql(fixed);
+  sql(current);assert.equal(definition(),current);
  });
 });

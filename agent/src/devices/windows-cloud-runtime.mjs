@@ -17,7 +17,11 @@ export function windowsCloudRuntime(config,{deviceToken,capabilityProviders=[],r
   if(!record){registry.enroll({clientId:id,kind:'ai',digest:id.slice(4)});record=registry.read().clients.find(p=>p.clientId===id);}
   // Revocation is durable: never auto-reenroll a known/revoked owner.
   const current=registry.restoreSavedOwner(record);let entry=clients.get(id);
-  if(!entry||entry.generation!==current.generation){const proof=Object.freeze({});proofs.set(proof,{clientId:id,kind:'ai',generation:current.generation});const client=await agent.connectClient(proof);entry={generation:current.generation,runtime:{...client,listTools:()=>agent.listTools(),describeTools:()=>agent.describeTools(),assertAiMetadataAccess:()=>agent.assertAiMetadataAccess()}};clients.set(id,entry);}
+  if(!entry||entry.generation!==current.generation){const proof=Object.freeze({});proofs.set(proof,{clientId:id,kind:'ai',generation:current.generation});const client=await agent.connectClient(proof);entry={generation:current.generation,proof,runtime:{...client,listTools:()=>agent.listTools(),describeTools:()=>agent.describeTools(),assertAiMetadataAccess:()=>agent.assertAiMetadataAccess()}};clients.set(id,entry);}
+  if(tool==='system.admin.exec'){
+   if(!invocation?.adminJob||invocation.adminJob.principal!==id.slice(4))throw new AgentError('Signed administrator job required.','ADMIN_JOB_TRANSPORT_INVALID');
+   return agent.call(tool,args,{principalToken:entry.proof,adminJob:invocation.adminJob});
+  }
   return dispatchRuntime(entry.runtime,tool,args);
  };
  return {agent,registry,call,close:()=>agent.close()};

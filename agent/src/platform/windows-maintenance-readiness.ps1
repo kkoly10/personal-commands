@@ -64,7 +64,19 @@ function Get-MaintenanceBrokerReadiness([string]$StateDirectory) {
     if($status.version -ne 1 -or $status.ownerSid -cne $sid -or $age -lt 0 -or $age -gt 6000){throw 'BROKER_STALE'}
     $process=[Diagnostics.Process]::GetProcessById([int]$status.pid)
     if($process.StartTime.ToUniversalTime().Ticks.ToString() -cne [string]$status.startTicks -or -not (Get-ProcessElevation $process.Id)){throw 'BROKER_NOT_ELEVATED'}
-    return [ordered]@{ready=$true;storageVerified=$true;installRoot=$expectedRoot;reasonCode='VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR';pid=$process.Id;sourceSha256=$manifest.hashes.'windows-maintenance.ps1'}
+    $adminEnabled=$false;$adminHelperSha256=$null
+    if($manifest.adminTicketVersion -eq 1){
+      if($manifest.adminDeviceId -notmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -or
+       $manifest.adminPublicKey.kty -cne 'RSA' -or $manifest.adminPublicKey.alg -cne 'RS256' -or
+       [string]$manifest.adminPublicKey.n -notmatch '^[A-Za-z0-9_-]{512,}$' -or [string]$manifest.adminPublicKey.e -notmatch '^[A-Za-z0-9_-]{4,}$' -or
+       -not (Test-AdministratorOwnedPath (Join-Path $expectedRoot 'admin-nonces'))){throw 'ADMIN_ENROLLMENT_INVALID'}
+      foreach($name in @('windows-admin-ticket.ps1','windows-admin-exec.ps1')){
+       $file=Join-Path $expectedRoot ('src\platform\'+$name)
+       if(-not (Test-AdministratorOwnedPath $file) -or (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() -cne $manifest.hashes.$name){throw 'ADMIN_SOURCE_CHANGED'}
+      }
+      $adminEnabled=$true;$adminHelperSha256=$manifest.hashes.'windows-admin-exec.ps1'
+    }
+    return [ordered]@{ready=$true;storageVerified=$true;installRoot=$expectedRoot;reasonCode='VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR';pid=$process.Id;sourceSha256=$manifest.hashes.'windows-maintenance.ps1';adminTicketEnabled=$adminEnabled;adminHelperSha256=$adminHelperSha256;adminDeviceId=$(if($adminEnabled){$manifest.adminDeviceId}else{$null})}
   } catch {
     if($null -ne $storage){return [ordered]@{ready=$false;storageVerified=$true;installRoot=$storage;reasonCode='WINDOWS_ADMINISTRATOR_EXECUTOR_NOT_RUNNING'}}
     return [ordered]@{ready=$false;storageVerified=$false;reasonCode='WINDOWS_ADMINISTRATOR_EXECUTOR_UNVERIFIED'}

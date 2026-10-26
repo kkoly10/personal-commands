@@ -34,7 +34,7 @@ export default async function handler(req,res){
    return await handleWebApp(req,res,{store:webHubStore,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??process.env.PC_WEB_UPSTREAM_URL,webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb()});
   }
   if(!process.env.PC_DB_TRANSPORT||!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
-  store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT});
+  store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT,adminTicketPrivateKey:process.env.PC_ADMIN_TICKET_PRIVATE_KEY??null});
   if(pathname.startsWith('/app/api/'))return await handleWebApp(req,res,{store,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb()});
   const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
   const owner=!!token&&timingSafeEqual(hash(token),hash(process.env.PC_OWNER_TOKEN));
@@ -85,7 +85,11 @@ export default async function handler(req,res){
   if(pathname==='/admin/receipt'&&req.method==='POST'){const a=await json(req,65536);return send(200,await store.receipt(a.deviceId,a.requestId,createHash('sha256').update(process.env.PC_OWNER_TOKEN).digest('hex')));}
   if(pathname==='/admin/invite'&&req.method==='POST')return send(200,await store.invite(await json(req,65536)));
   if(pathname==='/admin/revoke'&&req.method==='POST')return send(200,await store.revoke((await json(req,65536)).deviceId));
-  if(pathname==='/admin/call'&&req.method==='POST')return send(200,await store.call(await json(req,65536)));
+  if(pathname==='/admin/call'&&req.method==='POST'){
+   const call=await json(req,65536);
+   if(call?.tool==='system.admin.exec')call.principal=createHash('sha256').update(process.env.PC_OWNER_TOKEN).digest('hex');
+   return send(200,await store.call(call));
+  }
   send(404,{error:{code:'NOT_FOUND'}});
  }catch(error){const failure=connectionFailure(error);console.error(JSON.stringify({event:'connection_error',code:failure.error.code,route:pathname.replace(/[a-f0-9-]{36}/g,':device')}));send(400,failure);}
 }

@@ -4,6 +4,7 @@ import path from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {hubRequest} from './transport.mjs';
 import {publicOutput,publicTransportOutput} from '../output-boundary.mjs';
+import {jsonStable} from '../utils.mjs';
 
 const terminalReasons=new Set(['DEVICE_AUTHENTICATION_REQUIRED','DEVICE_UNKNOWN_OR_REVOKED','DEVICE_SESSION_SUPERSEDED']);
 export function terminalWorkerExitCode(reason){return reason==='DEVICE_SESSION_SUPERSEDED'?78:terminalReasons.has(reason)?77:0;}
@@ -67,10 +68,17 @@ export class DeviceWorker {
     if(this.stopped||this.isStopped())result={error:{code:'DEVICE_WORKER_STOPPED',outcome:'not_started'}};
     else if(Date.now()>=job.deadline)result={error:{code:'DEVICE_COMMAND_EXPIRED',outcome:'not_started'}};
     else if(typeof job.principal!=='string'||!/^[a-f0-9]{64}$/.test(job.principal))result={error:{code:'DEVICE_PRINCIPAL_INVALID',outcome:'not_started'}};
+    else if(job.tool==='system.admin.exec'&&(!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(job.adminTicket??'')||
+      typeof job.adminArgsCanonical!=='string'||job.adminArgsCanonical!==jsonStable(job.args)||
+      !/^[a-f0-9]{64}$/.test(job.fingerprint??'')||!Number.isSafeInteger(job.dispatchDeadline)||
+      job.dispatchDeadline<=Date.now()||job.dispatchDeadline>job.deadline))result={error:{code:'ADMIN_JOB_TRANSPORT_INVALID',outcome:'not_started'}};
     else try{
       // Preserve runtime policy, privacy, idempotency and per-client ownership.
       // The hub is a trusted transport, not a source of human authority.
-      result=publicTransportOutput(job.tool,await this.runtime.call(job.tool,job.args,{clientId:this.clientIdForPrincipal(job.principal)}));
+      result=publicTransportOutput(job.tool,await this.runtime.call(job.tool,job.args,{clientId:this.clientIdForPrincipal(job.principal),
+        ...(job.tool==='system.admin.exec'?{adminJob:{requestId:job.id,deviceId:this.config.deviceId,principal:job.principal,
+          fingerprint:job.fingerprint,dispatchDeadline:job.dispatchDeadline,deadline:job.deadline,
+          adminTicket:job.adminTicket,adminArgsCanonical:job.adminArgsCanonical}}:{})}));
     }catch(e){result={error:{code:e.code??'DEVICE_EXECUTION_FAILED',message:publicOutput(e.message)}};}
     // One attempt only. A lost acknowledgement is uncertain, never redelivery.
     await this.request(this.config,`/devices/${this.config.deviceId}/result`,{body:{id:job.id,session:this.session,result:cloudResult(result)}});
