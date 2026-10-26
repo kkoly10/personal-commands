@@ -55,6 +55,12 @@ test('actual disposable PostgreSQL preserves polling behavior without empty pres
 
  await t.test('exact forward migration, idempotent replay and rollback preserve the dispatcher',async()=>{
   const definition=()=>JSON.parse(sql("select to_json(pg_get_functiondef('public.pc_connection_dispatch(text,text,jsonb)'::regprocedure));"));
+  // The historical migration predates both cleanup isolation and load shedding.
+  sql(await fs.readFile(new URL('./fixtures/dispatch-isolated-cleanup.sql',import.meta.url),'utf8'));
+  const current=definition();
+  // Historical migrations are intentionally bound to their original exact
+  // function. Exercise that history, then restore the current cleanup repair.
+  sql(await fs.readFile(new URL('../supabase/rollback-isolate-request-cleanup.sql',import.meta.url),'utf8'));
   const fixed=definition(),start=fixed.indexOf('    -- PostgreSQL still writes'),end=fixed.indexOf('    select * into j from pc_connection.requests',start);assert(start>0&&end>start);
   const old="    update pc_connection.devices set session=p_body->>'session',last_seen=case when coalesce((p_body->>'presence')::boolean,true) then clock_now else last_seen end where id=did;\n";
   const baseline=fixed.slice(0,start)+old+fixed.slice(end);
@@ -64,6 +70,6 @@ test('actual disposable PostgreSQL preserves polling behavior without empty pres
   const version=sql("select xmin::text from pg_proc where oid='public.pc_connection_dispatch(text,text,jsonb)'::regprocedure;");sql(migration);assert.equal(sql("select xmin::text from pg_proc where oid='public.pc_connection_dispatch(text,text,jsonb)'::regprocedure;"),version);
   sql(rollback);assert.equal(definition(),baseline);sql(migration);assert.equal(definition(),fixed);
   reset();sql(poll());assert.equal(updates(),0);
-  const drifted=fixed.replace('begin\n','begin\n  -- owned drift probe\n');sql(drifted);assert.throws(()=>sql(migration),/PC_CONNECTION_SOURCE_CHANGED/);assert.equal(definition(),drifted);sql(fixed);
+  const drifted=fixed.replace('begin\n','begin\n  -- owned drift probe\n');sql(drifted);assert.throws(()=>sql(migration),/PC_CONNECTION_SOURCE_CHANGED/);assert.equal(definition(),drifted);sql(current);
  });
 });

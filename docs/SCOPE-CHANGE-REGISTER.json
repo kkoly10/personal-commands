@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-25",
+  "asOf": "2026-10-26",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -1088,6 +1088,18 @@
       "evidence": "docs/evidence/2026-10-26/powershell-module-environment/acceptance.json",
       "latestQualification": "docs/evidence/2026-10-26/developer-blocker-repairs/final-acceptance.json",
       "installedSourceCommit": "d8e6b71a4c21f66cf178083e1d1910ec5713577d"
+    },
+    {
+      "id": "SCOPE-060",
+      "title": "Reduce Personal Commands idle dispatch load and preserve deadline decisions",
+      "origin": "Owner October26 connection recovery exposed a Supabase nano database outage and requested a durable connection repair.",
+      "reason": "The cloud worker checked empty queues every 750 ms, while the live dispatcher repeated cleanup DML on every internal check. The database I/O warning and outage are observed; this load is plausible but not proven as the sole host cause.",
+      "workstreams": ["CONN-01", "QA-02"],
+      "displaces": [],
+      "status": "SOURCE_VERIFIED_PRODUCTION_NOT_APPLIED",
+      "acceptance": "Exact live dispatcher hash and isolated cleanup baseline; 1/2/4/5-second bounded poll backoff; no internal-poll cleanup DML; fresh post-lock deadline decisions; real disposable PostgreSQL concurrency, retry, migration, rollback and drift controls; full cloud suite and independent adversarial review. Live migration/readback and device effects remain open.",
+      "report": "docs/CONNECTION-DISPATCH-LOAD-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/dispatch-load/cloud-test.log"
     }
   ]
 }

@@ -37,8 +37,19 @@ export class ConnectionStore {
  receipt(deviceId,id,principal){return this.rpc('result',{deviceId,id,principal});}
  async poll(deviceId,token,session,{signal}={}){
   if(typeof session!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(session))throw fail('DEVICE_SESSION_INVALID');
-  const until=Date.now()+20000;let presence=true;
-  do{if(signal?.aborted)return null;const job=await this.rpc('poll',{deviceId,tokenHash:digest(token),session,presence});presence=false;if(job)return job;if(signal?.aborted)return null;try{await this.wait(750,undefined,{signal});}catch(e){if(signal?.aborted)return null;throw e;}}while(Date.now()<until);
+  const until=Date.now()+20000;let presence=true,emptyChecks=0;
+  do{
+   if(signal?.aborted)return null;
+   const job=await this.rpc('poll',{deviceId,tokenHash:digest(token),session,presence});presence=false;
+   if(job)return job;
+   if(signal?.aborted)return null;
+   const remaining=until-Date.now();if(remaining<=0)break;
+   // Each empty check is a database transaction. Back off within this HTTP
+   // request; a new request still proves presence immediately. A queued job
+   // waits at most five seconds while the database is healthy.
+   const pause=Math.min(remaining,5000,1000*2**Math.min(emptyChecks,3));emptyChecks++;
+   try{await this.wait(pause,undefined,{signal});}catch(e){if(signal?.aborted)return null;throw e;}
+  }while(Date.now()<until);
   return null;
  }
  complete(deviceId,token,body){return this.rpc('complete',{...body,deviceId,tokenHash:digest(token)});}

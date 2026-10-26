@@ -6182,5 +6182,17 @@
     "protectedMaintenanceTouched": false,
     "canonicalPublicInstallerUpdated": false,
     "registeredPluginPublished": false
+  },
+  "connectionDispatchLoad20261026": {
+    "scopeId": "SCOPE-060",
+    "workstreams": ["CONN-01", "QA-02"],
+    "status": "SOURCE_VERIFIED_PRODUCTION_NOT_APPLIED",
+    "report": "docs/CONNECTION-DISPATCH-LOAD-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/dispatch-load/cloud-test.log",
+    "productionMigrationApplied": false,
+    "cloudApplicationDeployed": false,
+    "installedAgentChanged": false,
+    "databaseHostRootCause": "UNPROVEN",
+    "liveReadbackAndDeviceEffects": "OPEN"
   }
 }

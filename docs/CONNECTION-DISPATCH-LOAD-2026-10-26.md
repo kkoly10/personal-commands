@@ -1,0 +1,31 @@
+# Connection dispatch load and deadline repair — SCOPE-060
+
+## Ground truth and limits
+
+This is an isolated source candidate. No production SQL, cloud deployment, native installation, or owner-control change was made by this branch. The production Supabase project reported an unhealthy nano database and a near-exhausted disk I/O budget. A read-only inspection found about 2,674 live request rows and 21 dead tuples, and roughly 359,000 cumulative calls to `pc_connection_dispatch`. The accumulation interval and the database host's exact initiating failure are unproven. A database restart restored device discovery transiently. These observations make polling load a plausible contributor, not a proven sole root cause.
+
+The source `main` dispatcher was older than production. The installed dispatcher has MD5 `4e26a681d468274f75acc290bc7d6282` and SHA-256 `ca2c56bbc08baafa34de204c00062830e402a58c1e403789fc22055d827686bd` from the prior isolated-cleanup migration. This branch incorporates that exact function and its migration/tests before applying a narrower change. The new dispatcher has MD5 `c0e455db2799126836668ccebc62b8a5` and SHA-256 `866f1c47e25061a16eba73da781a3f52662aa63aa70fe31afc5118cc87d80a51`, measured with disposable PostgreSQL 17 `pg_get_functiondef`.
+
+## Proposal, adversarial challenge, correction
+
+The original proposal used a global configuration-row maintenance lease. Adversarial review found that updating that row before acquiring a device lock could couple unrelated devices during a slow sweep. That proposal was discarded. The final change retains the live device-lock-first order and bounded `FOR UPDATE SKIP LOCKED` list/invitation cleanup. It runs invitation and per-device expiry/retention cleanup on the first presence poll and on non-poll actions, while internal `presence:false` checks only inspect that device's eligible queue. Queue selection now excludes elapsed dispatch deadlines even before cleanup runs.
+
+The cloud HTTP long poll previously checked an empty database queue every 750 ms. It now waits 1, 2, 4, then at most 5 seconds between checks, within the existing 20-second request. Continuous idle polling is approximately 6 rather than 27 RPCs per 20-second request: about 18 rather than 81 calls per minute per device. For three continuously idle devices the illustrative ceiling falls from about 350,000 to 78,000 calls per day, excluding other RPCs. A newly queued job can take up to five seconds to appear while the database is healthy. This is a measured source schedule, not a production throughput or capacity claim.
+
+The second adversarial pass found that a dispatcher clock captured before a contended device lock could dispatch or accept late work. The function now refreshes its clock after taking that lock. Held-row tests then found that `complete` and `enroll` could still cross their deadlines while waiting on the exact request or invitation row. Both now lock the row first, refresh the clock, and decide. A timed-out dispatched effect remains `unknown`, never silently retryable; an expired queued effect becomes `not_started`. A failed `complete` raises and rolls back its cleanup in that transaction, so a subsequent non-raising `result` call reconciles the durable state.
+
+## Verification
+
+- `npm ci --prefix cloud/connection --ignore-scripts` and `npm ci --prefix agent --ignore-scripts` installed pinned local test dependencies in this isolated worktree. No lockfile changed. The first full cloud attempt failed only because the isolated worktree lacked `zod` from the agent package; it passed after the pinned install.
+- `npm test --prefix cloud/connection`: **304 passed, 12 explicit platform skips, 0 failed**. The raw output is [cloud-test.log](evidence/2026-10-26/dispatch-load/cloud-test.log). It includes real disposable PostgreSQL source/migration tests, browser/web build checks and existing cloud regressions.
+- The new PostgreSQL suite passed **8/8**: no internal cleanup DML, first-poll expiry, queue dispatch cutoff, result/submit reconciliation, held device/request/invitation rows, exact migration/rollback/idempotence/drift. The imported isolation and prior poll/store suites passed **25/25**. An independent reviewer reran both groups and checked that the source preserves cross-device lock isolation and the 128-row discovery cleanup bound.
+- The held request/invitation controls initially failed against an attempted timestamp-in-predicate correction, demonstrating the real row-wait bug. The exact-row-lock correction made both green. A separate new test-helper deadlock was corrected; it was fixture orchestration, not production code. Disposable database clusters are removed by test teardown.
+
+## Production rollout, when coordinated
+
+1. Confirm the database is healthy enough for a low-cost read. Re-read `pg_get_functiondef`, owner, grants and security-definer settings. Apply the forward migration only when the live SHA-256 is exactly `ca2c56bbc08baafa34de204c00062830e402a58c1e403789fc22055d827686bd`. Any drift aborts without a change.
+2. Deploy the cloud application with bounded idle-poll backoff. Applying this cloud code before SQL is compatible with the installed dispatcher because it already accepts the `presence` field; it immediately reduces RPC frequency. The SQL migration then removes internal cleanup DML and fixes deadline races. Keep the exact previous application release and SQL rollback available.
+3. If migration or deployment response is lost, read back the exact function hash and deployed source before retrying. The migration is idempotent at the new hash; it rejects every other hash. Do not infer failure from a timeout and blindly replay.
+4. Confirm the new function hash, unchanged owner/grants/security-definer, `devices.list`, live device poll/command/receipt, no duplicate effect, and current SQL latency/I/O budget. Compare PostgREST dispatch rate before and after under comparable device count and workload. If needed, use the source-guarded rollback to restore the exact prior dispatcher; the slower cloud poll schedule can remain independently.
+
+This work does not qualify commercial database resilience or establish the host's initiating fault. Production application/SQL readback and sustained load monitoring remain open.

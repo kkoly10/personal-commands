@@ -44,3 +44,17 @@ test('server queue checks do not repeatedly refresh physical-device presence',as
  assert.equal((await s.poll('device','token','session')).id,'job');assert.deepEqual(observed,[true,false]);
  s.rpc=async()=>{controller.abort();return null;};assert.equal(await s.poll('device','token','session',{signal:controller.signal}),null);
 });
+
+test('an idle device poll backs off database checks while preserving first-check presence and prompt work delivery',async()=>{
+ const delays=[],checks=[],controller=new AbortController();
+ const s=new ConnectionStore({url:'fixture',key:'fixture',transport:'fixture',wait:async ms=>{delays.push(ms);if(delays.length===4)controller.abort();}});
+ s.rpc=async(action,body)=>{assert.equal(action,'poll');checks.push(body.presence);return null;};
+ assert.equal(await s.poll('device','token','session',{signal:controller.signal}),null);
+ assert.deepEqual(delays,[1000,2000,4000,5000]);
+ assert.deepEqual(checks,[true,false,false,false]);
+
+ let calls=0;const ready=new ConnectionStore({url:'fixture',key:'fixture',transport:'fixture',wait:async()=>{}});
+ ready.rpc=async()=>++calls===2?{id:'queued-work'}:null;
+ assert.deepEqual(await ready.poll('device','token','session'),{id:'queued-work'});
+ assert.equal(calls,2,'a queued job is returned after the next check, without another long-poll cycle');
+});
