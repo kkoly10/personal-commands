@@ -44,6 +44,26 @@ test('independent SHA384 node encodings round-trip through the server and PWA ha
  }
 });
 
+test('one Mesh node cannot be assigned to two computers through raw-hex and encoded aliases',()=>{
+ const other='22222222-2222-4222-8222-222222222222';
+ for(let index=0;index<64;index++){
+  const raw=createHash('sha384').update(`cross-format-node-${index}`).digest('hex');
+  const suffix=Buffer.from(raw,'hex').toString('base64').replaceAll('+','@').replaceAll('/','$');
+  const devices={[id]:raw,[other]:'node//'+suffix};
+  assert.throws(()=>parseRemoteControlConfig(JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices})),/REMOTE_CONTROL_CONFIG_INVALID/);
+  const reversed={[id]:'node//'+suffix,[other]:raw.toUpperCase()};
+  assert.throws(()=>parseRemoteControlConfig(JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:reversed})),/REMOTE_CONTROL_CONFIG_INVALID/);
+ }
+});
+
+test('device UUID case aliases cannot silently replace an exact mapping',()=>{
+ const lower='a1111111-b111-4111-8111-111111111111',upper=lower.toUpperCase();
+ const single=parseRemoteControlConfig(JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices:{[upper]:rawId}}));
+ assert.equal(single.devices[lower],rawId);
+ const devices={[lower]:rawId,[upper]:wrongId};
+ assert.throws(()=>parseRemoteControlConfig(JSON.stringify({provider:'meshcentral',origin:'https://remote.example.test',devices})),/REMOTE_CONTROL_CONFIG_INVALID/);
+});
+
 test('workspace CSP stays same-origin until a live provider frame is qualified',async()=>{
  const config=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
  for(const source of ['/app','/app/:path*']){

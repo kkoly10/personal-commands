@@ -10,6 +10,14 @@ const standaloneNode = /^node\/\/[A-Za-z0-9@$]{64}$/;
 // portal converts it internally. The full node// ID belongs in the mapping,
 // never in gotonode.
 const handoffNodeId = value => tacticalNode.test(value) ? value : standaloneNode.test(value) ? value.slice(6) : null;
+const canonicalNodeHex = value => {
+  if (tacticalNode.test(value)) return value.toLowerCase();
+  if (!standaloneNode.test(value)) return null;
+  const suffix = value.slice(6);
+  const bytes = Buffer.from(suffix.replaceAll('@', '+').replaceAll('$', '/'), 'base64');
+  const canonical = bytes.toString('base64').replaceAll('+', '@').replaceAll('/', '$');
+  return bytes.length === 48 && canonical === suffix ? bytes.toString('hex') : null;
+};
 const frameFailure = () => Object.assign(Error('REMOTE_FRAME_UNAVAILABLE'), {code: 'REMOTE_FRAME_UNAVAILABLE'});
 
 export function parseRemoteControlConfig(value) {
@@ -24,11 +32,17 @@ export function parseRemoteControlConfig(value) {
   let origin;
   try { origin = new URL(config.origin); } catch { throw Error('REMOTE_CONTROL_CONFIG_INVALID'); }
   if (origin.protocol !== 'https:' || origin.username || origin.password || origin.pathname !== '/' || origin.search || origin.hash ||
-      origin.origin !== config.origin || Object.entries(config.devices).some(([deviceId, nodeId]) => !uuid.test(deviceId) || typeof nodeId !== 'string' || !handoffNodeId(nodeId))) throw Error('REMOTE_CONTROL_CONFIG_INVALID');
+      origin.origin !== config.origin) throw Error('REMOTE_CONTROL_CONFIG_INVALID');
   // Two workspace computers must not silently open the same provider node.
-  const nodeIds = Object.values(config.devices).map(id => tacticalNode.test(id) ? id.toLowerCase() : id);
-  if (new Set(nodeIds).size !== nodeIds.length) throw Error('REMOTE_CONTROL_CONFIG_INVALID');
-  return {origin: origin.origin, devices: Object.freeze({...config.devices}), embed: config.embed === true};
+  const devices = {}, nodeIds = new Set();
+  for (const [deviceId, nodeId] of Object.entries(config.devices)) {
+    const canonicalDeviceId = deviceId.toLowerCase();
+    const canonicalNodeId = typeof nodeId === 'string' ? canonicalNodeHex(nodeId) : null;
+    if (!uuid.test(deviceId) || !canonicalNodeId || Object.hasOwn(devices, canonicalDeviceId) || nodeIds.has(canonicalNodeId)) throw Error('REMOTE_CONTROL_CONFIG_INVALID');
+    devices[canonicalDeviceId] = nodeId;
+    nodeIds.add(canonicalNodeId);
+  }
+  return {origin: origin.origin, devices: Object.freeze(devices), embed: config.embed === true};
 }
 
 export function remoteControlStatus(device, config, frameProviderConfigured = false) {

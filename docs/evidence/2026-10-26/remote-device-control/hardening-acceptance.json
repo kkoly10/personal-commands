@@ -1,0 +1,54 @@
+{
+  "recordedAt": "2026-10-26",
+  "branch": "feat/remote-control-integrated-20261026",
+  "parentCheckpoint": "e682af0eae01acb8c8d652063fbde639f70cb4fc",
+  "findings": [
+    "Raw 96-hex and node// custom-Base64 aliases of one Mesh node passed the prior duplicate mapping check.",
+    "Same-device refresh followed by transient remote-control API failure discarded the previously loaded recovery handoff."
+  ],
+  "originalRed": {
+    "command": "node --test cloud/connection/tests/remote-control.test.mjs cloud/connection/tests/web-app-client.test.mjs",
+    "passed": 27,
+    "failed": 3,
+    "log": "/tmp/pc-remote-alias-and-refresh-red-20261026.log",
+    "logSha256": "ac29b1abee0b4fcb02303c4990c8f190880f2390859a698716485be744b579db"
+  },
+  "focusedFinal": {
+    "passed": 32,
+    "failed": 0,
+    "log": "/tmp/pc-remote-alias-and-refresh-green-20261026.log",
+    "logSha256": "b8fd527248e77f4e466055aaa6dc915ae523831f6cbd71aaf2ddec7ec0db88bc"
+  },
+  "cloudFinal": {
+    "command": "npm test --prefix cloud/connection",
+    "total": 350,
+    "passed": 338,
+    "failed": 0,
+    "skipped": 12,
+    "log": "/tmp/pc-remote-alias-refresh-cloud-20261026.log",
+    "logSha256": "ce48831723c5fed8254d881def3c213b023b869efc4e0f9ab6178ff5951880da"
+  },
+  "unchangedAgentBaseline": {
+    "total": 1155,
+    "passed": 996,
+    "failed": 0,
+    "skipped": 159
+  },
+  "liveMeshReadOnly": {
+    "latestWin10NodeMatchesPriorReadback": true,
+    "latestWin11NodeMatchesPriorReadback": true,
+    "authenticatedDesktopSessionRetested": false
+  },
+  "generatedPwaRelease": "7a81103c11656e78fa4e",
+  "sourceSha256": {
+    "cloud/connection/src/remote-control.mjs": "634bd3422a3a03915d74f319bd44abff0255e9c47d4ff85d0a41247da7ab477b",
+    "cloud/connection/public/app/app.mjs": "54a5108c49102b00809bf1eb5280542f296cd813cb713af93a08155be5248c0a"
+  },
+  "testSha256": {
+    "cloud/connection/tests/remote-control.test.mjs": "bdc81ccd33c948e9db2aaddf7fd35dcd2b11dda2bd961ee502f5d77329132993",
+    "cloud/connection/tests/web-app-client.test.mjs": "62df86b59867916886c047c96ae9b500599f48425790dde83bf4b7e36fca472d"
+  },
+  "productionPwaDeployed": false,
+  "productionRemoteConfigSet": false,
+  "aiMeshDesktopControlQualified": false
+}
