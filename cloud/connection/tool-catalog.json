@@ -2212,7 +2212,7 @@
   },
   {
     "name": "app.install_file",
-    "description": "Install/update a local .app, ZIP, or DMG into ~/Applications or /Applications after Gatekeeper/code-signature assessment. PKG files are opened visibly in Installer for macOS authentication.",
+    "description": "Install/update a local .app, ZIP, or DMG into ~/Applications or /Applications after Gatekeeper/code-signature assessment. PKG files are opened visibly in Installer for macOS authentication. On Windows, silent=true is reserved for verified Personal Commands self-updates and requires expectedSha256 and expectedSourceCommit from the published artifact.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -2241,6 +2241,17 @@
           "minLength": 8,
           "maxLength": 128,
           "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        },
+        "silent": {
+          "type": "boolean"
+        },
+        "expectedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "expectedSourceCommit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
         }
       },
       "required": [

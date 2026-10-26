@@ -200,6 +200,7 @@ export function createAppManagementTools(config) {
 
   async function installFile(args) {
     requireMac();
+    if(args.silent===true)throw new AgentError('Silent install is available only for verified Windows Personal Commands self-updates.','INSTALLER_SILENT_UNSUPPORTED');
     // Signed .app bundles from macOS application directories are legitimate
     // app management inputs; ZIP/DMG/PKG remain inside allowed file roots.
     const source=await resolveAppInstallSource(args.path,config);

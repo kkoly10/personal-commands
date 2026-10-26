@@ -16,11 +16,22 @@ test('self-installer selection and receipt verification reject contradictory ack
  try{
   const config={stateDir:os.tmpdir(),killSwitchFile:path.join(os.tmpdir(),'custom-owner-stop')},args={path:'C:\\Downloads\\PersonalCommands-Setup-123456789abc-x64.exe',operationId:'owned-unit-operation'},clientId='owned-unit-client';
   const key=createHash('sha256').update(clientId+'\0'+args.operationId).digest('hex'),valid={schemaVersion:1,operationKey:key,taskName:'PersonalCommands.Installer.'+key,phase:'running',processId:123,installationVerified:false};
-  const invoke=async(value,extra={})=>launchCompanionInstaller(config,args,{clientId,processManager:{exec:async request=>{assert(request.args.includes(config.killSwitchFile));return {exitCode:0,lines:[{text:JSON.stringify(value)}],...extra};}}});
+  const invoke=async(value,extra={},options=args)=>launchCompanionInstaller(config,options,{clientId,processManager:{exec:async request=>{assert(request.args.includes(config.killSwitchFile));assert.equal(request.args.includes('-SilentUpdate'),options.silent===true);return {exitCode:0,lines:[{text:JSON.stringify(value)}],...extra};}}});
   assert.equal((await invoke(valid)).installationVerified,false);
   for(const change of [{schemaVersion:2},{operationKey:'f'.repeat(64)},{taskName:'unrelated'},{phase:'unknown'},{processId:'123'},{processId:0},{phase:'exited',exitCode:null}])await assert.rejects(invoke({...valid,...change}),{code:'INSTALLER_HANDOFF_INVALID'});
   await assert.rejects(invoke({...valid,phase:'blocked'}),{code:'CONTROL_STATE_HOLD_ACTIVE'});await assert.rejects(invoke(valid,{timedOut:true}),{code:'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'});
   await assert.rejects(invoke({error:{code:'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'}}),e=>e.code==='INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'&&e.details.effectOutcome==='unknown'&&e.details.operationKey===key);
+  const silent={...args,silent:true,expectedSha256:'a'.repeat(64),expectedSourceCommit:'123456789abc'+'d'.repeat(28)};config.deviceConnectionStateDir='C:\\Users\\Owned\\.personal-commands-device';
+  const verified={...valid,phase:'verified',exitCode:0,sourceCommit:'123456789abc'+'d'.repeat(28),installRoot:'C:\\Users\\Owned\\PersonalCommands\\releases\\123456789abc\\agent',connection:'connected',installationVerified:true};
+  assert.equal((await invoke(verified,{},silent)).installationVerified,true);
+  for(const change of [{sourceCommit:'ffffffffffff'+'d'.repeat(28)},{connection:'offline'},{installationVerified:false},{exitCode:null},{phase:'exited'}])await assert.rejects(invoke({...verified,...change},{},silent),{code:'INSTALLER_HANDOFF_INVALID'});
+  const pending=await invoke({...valid,phase:'queued'}, {},silent);assert.equal(pending.effectOutcome,'unknown');assert.equal(pending.installationVerified,false);
+  const unresolved=await invoke({...valid,phase:'unverified',reason:'INSTALLER_RESULT_UNVERIFIED',exitCode:0}, {},silent);assert.equal(unresolved.effectOutcome,'unknown');assert.equal(unresolved.installationVerified,false);
+  const rollback=await invoke({...valid,phase:'rolled_back',reason:'INSTALLER_ROLLBACK_OBSERVED',exitCode:1,rollbackVerified:true}, {},silent);assert.equal(rollback.installationVerified,false);assert.equal(rollback.handoff.rollbackVerified,true);
+  await assert.rejects(invoke({...valid,phase:'blocked',reason:'CONTROL_STATE_HOLD_ACTIVE',processId:null}, {},silent),e=>e.code==='CONTROL_STATE_HOLD_ACTIVE'&&!e.details);
+  await assert.rejects(invoke({...valid,phase:'blocked',reason:'CONTROL_STATE_HOLD_ACTIVE',processId:123}, {},silent),e=>e.code==='CONTROL_STATE_HOLD_ACTIVE'&&e.details.effectOutcome==='unknown');
+  await assert.rejects(invoke(verified),{code:'INSTALLER_HANDOFF_INVALID'});
+  for(const changed of [{expectedSha256:null},{expectedSourceCommit:'f'.repeat(40)},{operationId:null}])await assert.rejects(invoke(valid,{}, {...silent,...changed}),{code:'INSTALLER_EXPECTATION_INVALID'});
  }finally{if(previous===undefined)delete process.env.SystemRoot;else process.env.SystemRoot=previous;}
 });
 
