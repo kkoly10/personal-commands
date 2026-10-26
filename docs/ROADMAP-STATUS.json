@@ -6008,6 +6008,18 @@
     "remainingNativeDistributionGate": "WINDOWS_APPLICATION_CONTROL_SIGNING",
     "evidence": "docs/evidence/2026-10-25/reconciled-release/final-acceptance.json"
   },
+  "remoteDesktopAiBridge20261026": {
+    "scopeId": "SCOPE-053",
+    "status": "SOURCE_QUALIFIED_NOT_DEPLOYED",
+    "report": "docs/REMOTE-DESKTOP-AI-BRIDGE-2026-10-26.md",
+    "route": ["remote.desktop.observe", "remote.desktop.act"],
+    "onlineInstalledAgentOnly": true,
+    "nativeOwnerControlPathReused": true,
+    "stopPrivacyLiveVerified": false,
+    "offlineIndependentAiControlQualified": false,
+    "installed": false,
+    "remaining": "Published MCP catalog, actual installed ChatGPT invocation, target result verification, and independent Mesh owner-control attestation remain open."
+  },
   "browserActionabilityRepair20261026": {
     "status": "MAC_INSTALLED_SAME_SESSION_THREE_CYCLES_PASSED",
     "scope": "EXISTING_BROWSER_RELIABILITY",
