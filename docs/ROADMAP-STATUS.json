@@ -6194,8 +6194,16 @@
     "productionAcceptanceReport": "docs/CONNECTION-DISPATCH-ROLLOUT-2026-10-26.md",
     "evidence": "docs/evidence/2026-10-26/dispatch-load/cloud-test.log",
     "agentRegressionEvidence": "docs/evidence/2026-10-26/dispatch-load/agent-test.log",
-    "cloudTests": {"pass": 304, "fail": 0, "skip": 12},
-    "agentTests": {"pass": 996, "fail": 0, "skip": 159},
+    "cloudTests": {
+      "pass": 304,
+      "fail": 0,
+      "skip": 12
+    },
+    "agentTests": {
+      "pass": 996,
+      "fail": 0,
+      "skip": 159
+    },
     "productionMigrationApplied": true,
     "cloudApplicationDeployed": true,
     "installedAgentChanged": false,
@@ -6263,13 +6271,37 @@
     "report": "docs/WINDOWS-SIGNED-DRIVER-MAIN-2026-10-26.md",
     "evidence": "docs/evidence/2026-10-26/signed-driver-main/native-windows-qa.md",
     "sourceCommit": "53a1791b5bc5c402f7347063a307b80e50d3f40b",
-    "macAgentTests": { "pass": 1005, "fail": 0, "skip": 159 },
-    "cloudTests": { "pass": 304, "fail": 0, "skip": 12 },
+    "macAgentTests": {
+      "pass": 1005,
+      "fail": 0,
+      "skip": 159
+    },
+    "cloudTests": {
+      "pass": 304,
+      "fail": 0,
+      "skip": 12
+    },
     "nativeWindows11DisposableVerified": true,
     "windows10ExistingBrokerProbeVerified": true,
     "windows10NewBrokerInstalled": false,
     "chipsetDriverInstalled": false,
     "windows11UpgradeCompleted": false,
     "adminSetupRequirement": "ONE_TIME_LEGITIMATE_ELEVATION"
+  },
+  "accountUpdatePrototype20261026": {
+    "status": "PROTOTYPE_MAC_TESTED_WINDOWS_PENDING",
+    "customerCount": 0,
+    "scope": "OWNER_ACCOUNT_FIRST",
+    "sourceBase": "1047e70e2f6db66cfa79eed2d32ef5af5bfab7c6",
+    "scopeChange": "SCOPE-064",
+    "installed": false,
+    "cloudDeployed": false,
+    "macPrototype": {
+      "pass": 36,
+      "fail": 0,
+      "skip": 0
+    },
+    "report": "docs/ACCOUNT-UPDATES-PROTOTYPE-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/account-updates"
   }
 }

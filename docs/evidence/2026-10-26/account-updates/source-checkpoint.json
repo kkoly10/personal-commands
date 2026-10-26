@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "sourceBase": "1047e70e2f6db66cfa79eed2d32ef5af5bfab7c6",
+  "sourceHashes": {
+    "agent/src/updates/prototype-manifest.mjs": "06ee86d093e8f80ff123bc24ec9451c9bc0c38a9fdc75a3af9424c486c130e2a",
+    "agent/src/updates/prototype-supervisor.mjs": "ce90d94a14d77008f9cd276713399e8af29177e9a0146b72b83bbe421d9034d6",
+    "agent/scripts/prototype-account-updates.mjs": "7a98c79ba14f606ddcf3b48b3c33f71606bd59adfd571d9366b376bcf1a03266",
+    "agent/tests/account-updates-prototype.test.mjs": "b2010be572172cba08806f2cae8f05c0951b448c31c7cec800d0d8225e4d0784",
+    "agent/tests/account-updates-recovery.test.mjs": "621da9c229bf4289da320c5a42515abfcee4cef3f8d6b31f5065f776ab436901",
+    "agent/tests/fixtures/account-update-fixture.mjs": "e821793ae9c784e6d29ba45cbb1f711ebffe5f7d9ff74f85d8e79f747f6fe1c2",
+    "agent/tests/fixtures/account-update-crash.mjs": "2fb6b4f041357638cc1defe578d11c0f48f9cfacbd1f56243c7ffc30f648e75c"
+  },
+  "scope": "PROTOTYPE_NOT_INSTALLED",
+  "customerCount": 0,
+  "firstFailure": {
+    "retirementRollbackBoundary": true,
+    "cleanupAssertion": true,
+    "runnerDeadline": "ETIMEDOUT",
+    "log": "mac-prototype-first.tap"
+  },
+  "nativeBuildPrerequisite": {
+    "original": "NATIVE_BUILD_STALE",
+    "corrected": "Built only the isolated worktree native helpers; no installed helper replaced."
+  },
+  "macTests": {
+    "pass": 36,
+    "fail": 0,
+    "skip": 0
+  },
+  "continuity": "mac-continuity-demo.json"
+}

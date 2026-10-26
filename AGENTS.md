@@ -1,5 +1,7 @@
 # Repository instructions
 
+- **No customers currently exist.** Read the development-status section at the top of README.md. Focus on the owner's development/test devices; broader cross-account distribution is a later phase. Preserve real owner work and recovery without inventing a live customer base.
+
 - The owner requires local verification. Run applicable builds and tests on the available Windows and Mac computers. Never rely on or wait for GitHub-hosted CI to establish correctness or merge readiness.
 - Preserve source-bound local evidence, actual native/device checks and explicit skips. Existing CI files and historical records are supplemental; hosted runner availability or billing is not a prerequisite.
 - Read `START_HERE_FOR_CODEX.md` for the current product scope and serial adversarial protocol. Preserve other worktrees and newer native repairs when reconciling branches.
