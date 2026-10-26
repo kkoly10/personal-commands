@@ -152,6 +152,8 @@ try {
       if($request.driverLibrarySha256 -cne $manifest.hashes.'windows-signed-driver.ps1' -or $request.driverUpdateSha256 -cne $manifest.hashes.'windows-driver-update.ps1' -or -not (Test-AdministratorOwnedPath $driverLibrary) -or -not (Test-AdministratorOwnedPath $driverUpdate)){continue}
       . $driverLibrary
       try{Assert-SignedDriverRequest $request}catch{continue}
+     }elseif($request.plan -eq 'mesh_service_recover'){
+      if($request.expectedHostname -isnot [string] -or -not $request.expectedHostname -or $request.expectedHostname.Length -gt 128 -or $request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes(($request.plan+[char]0+$request.expectedHostname.ToLowerInvariant()))))){continue}
      }elseif($request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes($request.plan)))){continue}
      $driverBlocked=$request.plan -eq 'signed_driver_install' -and (Test-UnresolvedDriverEffect)
      # Claim and all privileged outputs are in administrator-owned storage.

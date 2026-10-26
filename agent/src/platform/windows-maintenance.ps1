@@ -31,6 +31,8 @@ if($request.plan -eq 'signed_driver_install'){
  if((Get-FileHash -LiteralPath $driverUpdate -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.driverUpdateSha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
  . $driverLibrary
  Assert-SignedDriverRequest $request
+}elseif($request.plan -eq 'mesh_service_recover'){
+ if($request.expectedHostname -isnot [string] -or -not $request.expectedHostname -or $request.expectedHostname.Length -gt 128 -or $request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes(($request.plan+[char]0+$request.expectedHostname.ToLowerInvariant()))))){throw 'MAINTENANCE_REQUEST_INVALID'}
 }elseif($request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes($request.plan)))){throw 'MAINTENANCE_REQUEST_INVALID'}
 if((Split-Path $TaskRoot -Leaf) -cne $request.id){throw 'MAINTENANCE_TARGET_CHANGED'}
 if((Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.helperSha256){throw 'MAINTENANCE_HELPER_CHANGED'}

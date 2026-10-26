@@ -166,6 +166,24 @@ test('Mesh service recovery is fixed to this hostname and existing protected exe
  assert.equal(launches.length,1);
 });
 
+test('Mesh service recovery binds the durable request to its original computer name',async t=>{
+ const {m,c,launches}=await fixture(t,{protectedExecutor:true});
+ const a={operationId:'mesh-host-bound-001',plan:'mesh_service_recover',expectedHostname:c.hostname};
+ await m.run(a,context);
+ const {root,request:stored}=await m.request(a.operationId,context);
+ assert.equal((await m.run({...a,expectedHostname:c.hostname.toUpperCase()},context)).idempotentReplay,true);
+ m.config.hostname='RENAMED-PC';
+ await assert.rejects(m.run({...a,expectedHostname:'RENAMED-PC'},context),{code:'MAINTENANCE_CONFLICT'});
+ for(const expectedHostname of ['RENAMED-PC',null,7,{}]){
+  await fs.writeFile(path.join(root,'request.json'),JSON.stringify({...stored,expectedHostname}));
+  await assert.rejects(m.status(a,context),{code:'MAINTENANCE_RECEIPT_INVALID'});
+ }
+ const missing={...stored};delete missing.expectedHostname;
+ await fs.writeFile(path.join(root,'request.json'),JSON.stringify(missing));
+ await assert.rejects(m.status(a,context),{code:'MAINTENANCE_RECEIPT_INVALID'});
+ assert.equal(launches.length,1);
+});
+
 test('Mesh service receipt requires the exact protected service and Running readback',async t=>{
  const {m,c}=await fixture(t,{protectedExecutor:true});
  const a={operationId:'mesh-service-receipt-001',plan:'mesh_service_recover',expectedHostname:c.hostname};await m.run(a,context);

@@ -33,6 +33,10 @@ function driverFields({driverZipPath,driverZipSha256,driverInfPath,deviceHardwar
  return {driverZipPath,driverZipSha256,driverInfPath,deviceHardwareId:deviceHardwareId.toUpperCase(),expectedHostname};
 }
 function requestFingerprint(request){
+ if(request.plan==='mesh_service_recover'){
+  if(typeof request.expectedHostname!=='string'||!request.expectedHostname||request.expectedHostname.length>128)throw fail('INVALID_ARGUMENT');
+  return hash([request.plan,request.expectedHostname.toLowerCase()].join('\0'));
+ }
  if(request.plan!=='signed_driver_install')return hash(request.plan);
  const {driverZipPath,driverZipSha256,driverInfPath,deviceHardwareId,expectedHostname}=driverFields(request,request.expectedHostname);
  return hash([request.plan,driverZipPath,driverZipSha256,driverInfPath,deviceHardwareId,expectedHostname].join('\0'));
@@ -218,7 +222,7 @@ export class WindowsMaintenance {
   if(['portable_os_reset','mesh_service_recover'].includes(plan)&&(typeof expectedHostname!=='string'||expectedHostname.toLowerCase()!==String(this.config.hostname).toLowerCase()))throw fail('MAINTENANCE_TARGET_REQUIRED');
   const driver=plan==='signed_driver_install'?driverFields({driverZipPath,driverZipSha256,driverInfPath,deviceHardwareId,expectedHostname},this.config.hostname):null;
   const id=this.key(operationId,context),root=this.root(id),existing=await this.readReceipt(path.join(root,'request.json'));
-  if(existing){if(existing.plan!==plan||existing.fingerprint!==requestFingerprint({plan,...driver}))throw fail('MAINTENANCE_CONFLICT');return {...await this.status({operationId},context),idempotentReplay:true};}
+  if(existing){if(existing.plan!==plan||existing.fingerprint!==requestFingerprint({plan,expectedHostname,...driver}))throw fail('MAINTENANCE_CONFLICT');return {...await this.status({operationId},context),idempotentReplay:true};}
   await context.assertActive?.();await context.recheckAuthorization?.();assertWindowsProcessHost(this.hostPath);
   let observed=await this.privileges();
   if(typeof observed.elevated!=='boolean'||observed.subjectPid!==process.pid||!/^\d{10,30}$/.test(observed.subjectStartTicks??''))throw fail('WINDOWS_PRIVILEGE_PROBE_FAILED');
@@ -237,7 +241,7 @@ export class WindowsMaintenance {
   const resultRoot=brokerReady?path.join(verifiedStorage(observed.broker),'runs',id):root;
   await context.assertActive?.();await fs.mkdir(path.dirname(root),{recursive:true,mode:0o700});
   try{await fs.mkdir(root,{mode:0o700});}catch(error){if(error.code==='EEXIST')throw fail('MAINTENANCE_RECONCILIATION_REQUIRED');throw error;}
-  const request={version:1,id,ownerHash:hash(context.ownerClientId),plan,networkAllowed:(context.effectiveConfig??this.config).allowNetworkCommands===true,...driver,fingerprint:requestFingerprint({plan,...driver}),createdAt:new Date().toISOString(),deadline:Date.now()+2*60*60*1000,parentPid:process.pid,parentStartTicks:observed.subjectStartTicks,expectedHostname:expectedHostname??this.config.hostname,leaseRequired:true,executorBasis:brokerReady?'existing_enrolled_executor':'existing_elevated_token',portableLibrarySha256:brokerReady?observed.broker.portableLibrarySha256:hash(await fs.readFile(new URL('./windows-portable-os.ps1',import.meta.url))),driverLibrarySha256:plan==='signed_driver_install'?observed.broker.driverLibrarySha256:null,driverUpdateSha256:plan==='signed_driver_install'?observed.broker.driverUpdateSha256:null,upgradeLibrarySha256:plan==='upgrade_diagnostics'?observed.broker.upgradeLibrarySha256:null,helperSha256:brokerReady?observed.broker.sourceSha256:hash(await fs.readFile(helper)),processHostSha256:brokerReady?observed.broker.processHostSha256:hash(await fs.readFile(this.hostPath)),stopPaths:[this.config.killSwitchFile,path.join(this.config.stateDir,'PRIVATE_HUMAN')].filter(Boolean)};
+  const request={version:1,id,ownerHash:hash(context.ownerClientId),plan,networkAllowed:(context.effectiveConfig??this.config).allowNetworkCommands===true,...driver,fingerprint:requestFingerprint({plan,expectedHostname,...driver}),createdAt:new Date().toISOString(),deadline:Date.now()+2*60*60*1000,parentPid:process.pid,parentStartTicks:observed.subjectStartTicks,expectedHostname:expectedHostname??this.config.hostname,leaseRequired:true,executorBasis:brokerReady?'existing_enrolled_executor':'existing_elevated_token',portableLibrarySha256:brokerReady?observed.broker.portableLibrarySha256:hash(await fs.readFile(new URL('./windows-portable-os.ps1',import.meta.url))),driverLibrarySha256:plan==='signed_driver_install'?observed.broker.driverLibrarySha256:null,driverUpdateSha256:plan==='signed_driver_install'?observed.broker.driverUpdateSha256:null,upgradeLibrarySha256:plan==='upgrade_diagnostics'?observed.broker.upgradeLibrarySha256:null,helperSha256:brokerReady?observed.broker.sourceSha256:hash(await fs.readFile(helper)),processHostSha256:brokerReady?observed.broker.processHostSha256:hash(await fs.readFile(this.hostPath)),stopPaths:[this.config.killSwitchFile,path.join(this.config.stateDir,'PRIVATE_HUMAN')].filter(Boolean)};
   await writeNew(path.join(root,'request.json'),request);
   await this.writeLease(root,id);
   // Durable dispatch precedes notification. A crash or lost reply does not
