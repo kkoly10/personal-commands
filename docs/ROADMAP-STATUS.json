@@ -6030,5 +6030,21 @@
     "testRunnersNotExempt": true,
     "existingLiveChallengeAndOtherRiskPolicyPreserved": true,
     "installedVerified": false
+  },
+  "trustedCliReadClassification20261026": {
+    "scopeId": "SCOPE-055",
+    "status": "SOURCE_FIXED_WINDOWS_AFFECTED_POLICY_VERIFIED_NOT_INSTALLED",
+    "report": "docs/TRUSTED-CLI-READS-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/trusted-cli-reads/acceptance.json",
+    "installedVerified": false,
+    "windows": {
+      "pass": 65,
+      "fail": 0,
+      "skip": 0
+    },
+    "mac": {
+      "status": "PENDING_SOURCE_QUALIFICATION"
+    },
+    "remaining": "Source qualification does not establish CLI credentials, executable authentication, endpoint behavior or installed runtime delivery."
   }
 }

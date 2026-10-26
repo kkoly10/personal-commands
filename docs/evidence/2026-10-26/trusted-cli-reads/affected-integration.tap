@@ -1,0 +1,400 @@
+TAP version 13
+# Subtest: normal personal full-stack development is allowed without repeated prompts
+ok 1 - normal personal full-stack development is allowed without repeated prompts
+  ---
+  duration_ms: 7.8587
+  type: 'test'
+  ...
+# Subtest: owner profile alone cannot self-authorize Full access
+ok 2 - owner profile alone cannot self-authorize Full access
+  ---
+  duration_ms: 1.0646
+  type: 'test'
+  ...
+# Subtest: developer mode still restricts ordinary raw shell and external operations
+ok 3 - developer mode still restricts ordinary raw shell and external operations
+  ---
+  duration_ms: 0.5094
+  type: 'test'
+  ...
+# Subtest: dev-only verified cloud resource changes are allowed for Trusted Owner
+ok 4 - dev-only verified cloud resource changes are allowed for Trusted Owner
+  ---
+  duration_ms: 0.6185
+  type: 'test'
+  ...
+# Subtest: unknown cloud targets never gain permissions from model-supplied labels
+ok 5 - unknown cloud targets never gain permissions from model-supplied labels
+  ---
+  duration_ms: 0.4536
+  type: 'test'
+  ...
+# Subtest: production external effects and protected deletion demand approval
+ok 6 - production external effects and protected deletion demand approval
+  ---
+  duration_ms: 0.5523
+  type: 'test'
+  ...
+# Subtest: ordinary remote Git pushes may be allowed but protected/force pushes escalate
+ok 7 - ordinary remote Git pushes may be allowed but protected/force pushes escalate
+  ---
+  duration_ms: 0.4887
+  type: 'test'
+  ...
+# Subtest: untrusted external content cannot authorize new outbound actions
+ok 8 - untrusted external content cannot authorize new outbound actions
+  ---
+  duration_ms: 0.4858
+  type: 'test'
+  ...
+# Subtest: large outbound messages prompt even for Trusted Owner
+ok 9 - large outbound messages prompt even for Trusted Owner
+  ---
+  duration_ms: 0.8636
+  type: 'test'
+  ...
+# Subtest: Private Human and kill switch win over Full, including file reads
+ok 10 - Private Human and kill switch win over Full, including file reads
+  ---
+  duration_ms: 0.5986
+  type: 'test'
+  ...
+# Subtest: CAPTCHA/passkeys are human handoffs and credential disclosure is blocked
+ok 11 - CAPTCHA/passkeys are human handoffs and credential disclosure is blocked
+  ---
+  duration_ms: 0.3391
+  type: 'test'
+  ...
+# Subtest: organization hard deny wins over Trusted Owner and standing allow
+ok 12 - organization hard deny wins over Trusted Owner and standing allow
+  ---
+  duration_ms: 0.5487
+  type: 'test'
+  ...
+# Subtest: commercial guarded mode cannot use unsandboxed terminal just because approval was granted
+ok 13 - commercial guarded mode cannot use unsandboxed terminal just because approval was granted
+  ---
+  duration_ms: 0.3602
+  type: 'test'
+  ...
+# Subtest: manifests do not copy secrets, recipient addresses, email bodies or shell text
+ok 14 - manifests do not copy secrets, recipient addresses, email bodies or shell text
+  ---
+  duration_ms: 0.7212
+  type: 'test'
+  ...
+# Subtest: changing a claimed browser origin does not create a verified origin
+ok 15 - changing a claimed browser origin does not create a verified origin
+  ---
+  duration_ms: 1.1887
+  type: 'test'
+  ...
+# Subtest: unknown profiles and corrupt manifests fail closed
+ok 16 - unknown profiles and corrupt manifests fail closed
+  ---
+  duration_ms: 0.3296
+  type: 'test'
+  ...
+# Subtest: runtime cannot enable owner Full from a profile string alone
+ok 17 - runtime cannot enable owner Full from a profile string alone
+  ---
+  duration_ms: 160.8878
+  type: 'test'
+  ...
+# Subtest: a runtime-provided verified authority allows ordinary local writes
+ok 18 - a runtime-provided verified authority allows ordinary local writes
+  ---
+  duration_ms: 191.414
+  type: 'test'
+  ...
+# Subtest: new profile policy blocks AI reads under a kill switch even when owner is trusted
+ok 19 - new profile policy blocks AI reads under a kill switch even when owner is trusted
+  ---
+  duration_ms: 98.6644
+  type: 'test'
+  ...
+# Subtest: Private Human remains authoritative even with a verified Trusted Owner
+ok 20 - Private Human remains authoritative even with a verified Trusted Owner
+  ---
+  duration_ms: 117.2718
+  type: 'test'
+  ...
+# Subtest: target resolution is trusted-source-only and tool arguments cannot fake Development
+ok 21 - target resolution is trusted-source-only and tool arguments cannot fake Development
+  ---
+  duration_ms: 1.0806
+  type: 'test'
+  ...
+# Subtest: the default runtime remains backward-compatible until owner native activation exists
+ok 22 - the default runtime remains backward-compatible until owner native activation exists
+  ---
+  duration_ms: 138.5495
+  type: 'test'
+  ...
+# Subtest: Vercel linked disposable Development env change is allowed without prompting
+ok 23 - Vercel linked disposable Development env change is allowed without prompting
+  ---
+  duration_ms: 32.0924
+  type: 'test'
+  ...
+# Subtest: Vercel Production changes ask, even when linked to the correct project
+ok 24 - Vercel Production changes ask, even when linked to the correct project
+  ---
+  duration_ms: 24.7642
+  type: 'test'
+  ...
+# Subtest: wrong Vercel project link refuses claimed development target
+ok 25 - wrong Vercel project link refuses claimed development target
+  ---
+  duration_ms: 18.2012
+  type: 'test'
+  ...
+# Subtest: ambiguous or unspecified Vercel env scopes do not silently become development
+ok 26 - ambiguous or unspecified Vercel env scopes do not silently become development
+  ---
+  duration_ms: 11.9948
+  type: 'test'
+  ...
+# Subtest: Supabase project-ref binding distinguishes safe dev from production
+ok 27 - Supabase project-ref binding distinguishes safe dev from production
+  ---
+  duration_ms: 17.8667
+  type: 'test'
+  ...
+# Subtest: unknown Supabase project cannot inherit credentials of a registered project
+ok 28 - unknown Supabase project cannot inherit credentials of a registered project
+  ---
+  duration_ms: 24.3784
+  type: 'test'
+  ...
+# Subtest: GitHub known repository may accept normal PR workflow but unknown targets ask
+ok 29 - GitHub known repository may accept normal PR workflow but unknown targets ask
+  ---
+  duration_ms: 11.3004
+  type: 'test'
+  ...
+# Subtest: read-only CLI identity and listing work without a registered project
+ok 30 - read-only CLI identity and listing work without a registered project
+  ---
+  duration_ms: 22.2387
+  type: 'test'
+  ...
+# Subtest: lookalike workspace path does not match trusted target
+ok 31 - lookalike workspace path does not match trusted target
+  ---
+  duration_ms: 15.7782
+  type: 'test'
+  ...
+# Subtest: Vercel project deletion cannot be hidden behind a read-only projects prefix
+ok 32 - Vercel project deletion cannot be hidden behind a read-only projects prefix
+  ---
+  duration_ms: 12.4033
+  type: 'test'
+  ...
+# Subtest: Supabase project deletion is always an exceptional action, including dev
+ok 33 - Supabase project deletion is always an exceptional action, including dev
+  ---
+  duration_ms: 9.408
+  type: 'test'
+  ...
+# Subtest: GitHub repo deletion is never auto-approved merely because repo is known
+ok 34 - GitHub repo deletion is never auto-approved merely because repo is known
+  ---
+  duration_ms: 8.7912
+  type: 'test'
+  ...
+# Subtest: mutating commands are not treated as read-only by a list-like prefix
+ok 35 - mutating commands are not treated as read-only by a list-like prefix
+  ---
+  duration_ms: 10.716
+  type: 'test'
+  ...
+# Subtest: the Supabase CLI must match a linked project when a workspace binding exists
+ok 36 - the Supabase CLI must match a linked project when a workspace binding exists
+  ---
+  duration_ms: 12.3172
+  type: 'test'
+  ...
+# Subtest: command classifier catches catastrophic, privileged, network and remote write patterns
+ok 37 - command classifier catches catastrophic, privileged, network and remote write patterns
+  ---
+  duration_ms: 7.1258
+  type: 'test'
+  ...
+# Subtest: developer mode denies raw host shell
+ok 38 - developer mode denies raw host shell
+  ---
+  duration_ms: 17.6736
+  type: 'test'
+  ...
+# Subtest: full shell still blocks network commands and catastrophic commands by default
+ok 39 - full shell still blocks network commands and catastrophic commands by default
+  ---
+  duration_ms: 1673.1533
+  type: 'test'
+  ...
+# Subtest: developer UI requires expected app and rejects dangerous semantic labels
+ok 40 - developer UI requires expected app and rejects dangerous semantic labels
+  ---
+  duration_ms: 8.7573
+  type: 'test'
+  ...
+# Subtest: kill switch blocks reads and writes except narrow health
+ok 41 - kill switch blocks reads and writes except narrow health
+  ---
+  duration_ms: 9.5029
+  type: 'test'
+  ...
+# Subtest: Private Human blocks reads and writes until the marker is removed locally
+ok 42 - Private Human blocks reads and writes until the marker is removed locally
+  ---
+  duration_ms: 6.0656
+  type: 'test'
+  ...
+# Subtest: original chat instruction completes several real fixture steps under one authenticated client
+ok 43 - original chat instruction completes several real fixture steps under one authenticated client
+  ---
+  duration_ms: 534.181
+  type: 'test'
+  ...
+# Subtest: request receipts retain only a digest, not the conversation text or a new credential
+ok 44 - request receipts retain only a digest, not the conversation text or a new credential
+  ---
+  duration_ms: 2.0596
+  type: 'test'
+  ...
+# Subtest: a continuation can omit the original instruction without another authentication or write
+ok 45 - a continuation can omit the original instruction without another authentication or write
+  ---
+  duration_ms: 248.4083
+  type: 'test'
+  ...
+# Subtest: ordinary correction batches can retain the same original request reference
+ok 46 - ordinary correction batches can retain the same original request reference
+  ---
+  duration_ms: 253.6725
+  type: 'test'
+  ...
+# Subtest: request context survives an independent journal read without retaining its plaintext
+ok 47 - request context survives an independent journal read without retaining its plaintext
+  ---
+  duration_ms: 170.937
+  type: 'test'
+  ...
+# Subtest: an existing task cannot silently substitute a different owner instruction
+ok 48 - an existing task cannot silently substitute a different owner instruction
+  ---
+  duration_ms: 139.4494
+  type: 'test'
+  ...
+# Subtest: an earlier legacy task cannot be retroactively attributed to a new request
+ok 49 - an earlier legacy task cannot be retroactively attributed to a new request
+  ---
+  duration_ms: 163.5376
+  type: 'test'
+  ...
+# Subtest: request metadata never accepts owner identities, privilege flags or approval assertions
+ok 50 - request metadata never accepts owner identities, privilege flags or approval assertions
+  ---
+  duration_ms: 0.9014
+  type: 'test'
+  ...
+# Subtest: invalid context is rejected before any task effect
+ok 51 - invalid context is rejected before any task effect
+  ---
+  duration_ms: 46.2776
+  type: 'test'
+  ...
+# Subtest: another authenticated client cannot read the original client task
+ok 52 - another authenticated client cannot read the original client task
+  ---
+  duration_ms: 136.2633
+  type: 'test'
+  ...
+# Subtest: a revoked client cannot reuse its original instruction
+ok 53 - a revoked client cannot reuse its original instruction
+  ---
+  duration_ms: 158.6828
+  type: 'test'
+  ...
+# Subtest: context does not change Restricted read-only mode into Full mode
+ok 54 - context does not change Restricted read-only mode into Full mode
+  ---
+  duration_ms: 94.6018
+  type: 'test'
+  ...
+# Subtest: existing capability restrictions are not approval prompts and remain effective
+ok 55 - existing capability restrictions are not approval prompts and remain effective
+  ---
+  duration_ms: 122.0221
+  type: 'test'
+  ...
+# Subtest: Private Human still prevents effects after the task request
+ok 56 - Private Human still prevents effects after the task request
+  ---
+  duration_ms: 44.4316
+  type: 'test'
+  ...
+# Subtest: stop state still prevents effects regardless of the earlier request
+ok 57 - stop state still prevents effects regardless of the earlier request
+  ---
+  duration_ms: 128.2344
+  type: 'test'
+  ...
+# Subtest: journal progress updates cannot replace the original request metadata
+ok 58 - journal progress updates cannot replace the original request metadata
+  ---
+  duration_ms: 94.2923
+  type: 'test'
+  ...
+# Subtest: corrupt on-disk request metadata fails closed rather than inventing owner consent
+ok 59 - corrupt on-disk request metadata fails closed rather than inventing owner consent
+  ---
+  duration_ms: 70.4531
+  type: 'test'
+  ...
+# Subtest: the original task context never authorizes changed steps on a replay
+ok 60 - the original task context never authorizes changed steps on a replay
+  ---
+  duration_ms: 112.0454
+  type: 'test'
+  ...
+# Subtest: request references are bounded identifiers rather than arbitrary conversation text
+ok 61 - request references are bounded identifiers rather than arbitrary conversation text
+  ---
+  duration_ms: 0.4903
+  type: 'test'
+  ...
+# Subtest: verified Full allows canonical CLI reads without inventing a cloud write target
+ok 62 - verified Full allows canonical CLI reads without inventing a cloud write target
+  ---
+  duration_ms: 68.1
+  type: 'test'
+  ...
+# Subtest: API method, payload, GraphQL, override headers and ambiguous syntax remain non-read operations
+ok 63 - API method, payload, GraphQL, override headers and ambiguous syntax remain non-read operations
+  ---
+  duration_ms: 55.7496
+  type: 'test'
+  ...
+# Subtest: mutation lookalikes, unknown options, command words inside values and scope changes do not earn read classification
+ok 64 - mutation lookalikes, unknown options, command words inside values and scope changes do not earn read classification
+  ---
+  duration_ms: 15.7175
+  type: 'test'
+  ...
+# Subtest: new read classification retains Stop, Private Human and standing policy controls
+ok 65 - new read classification retains Stop, Private Human and standing policy controls
+  ---
+  duration_ms: 60.7426
+  type: 'test'
+  ...
+1..65
+# tests 65
+# suites 0
+# pass 65
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3349.4406

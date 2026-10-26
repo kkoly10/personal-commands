@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "scopeId": "SCOPE-055",
+  "baseCommit": "19204bac57c2c7f27deeba98878a845b129badb4",
+  "applicationFiles": [
+    {
+      "path": "agent/src/authorization/action-manifest.mjs",
+      "bytes": 7768,
+      "sha256": "f950677ede663934dca15e7b243e0a5d4f740870c88e4ed8a9d6e2a1599abc62"
+    },
+    {
+      "path": "agent/src/authorization/cli-read-classification.mjs",
+      "bytes": 5290,
+      "sha256": "07d808f95d6a261d8c51a9f08ed4aa6fddb0ebe882443a11f40aab1baadf8c6d"
+    },
+    {
+      "path": "agent/tests/trusted-cli-read-policy.test.mjs",
+      "bytes": 5920,
+      "sha256": "d334e29b5d0e24816f146748007b3af06ebb213146e8ff4d10387efa0d742087"
+    }
+  ],
+  "originalRed": {
+    "pass": 3,
+    "fail": 1,
+    "skip": 0,
+    "log": "original-red.tap"
+  },
+  "windowsAffected": {
+    "pass": 65,
+    "fail": 0,
+    "skip": 0,
+    "log": "affected-integration.tap",
+    "command": "node --import ./agent/tests/isolate-state-env.mjs --test --test-reporter=tap agent/tests/authorization-runtime.test.mjs agent/tests/authorization-profiles.test.mjs agent/tests/cloud-target-policy.test.mjs agent/tests/policy.test.mjs agent/tests/trusted-cli-read-policy.test.mjs agent/tests/task-request-context.test.mjs"
+  },
+  "mac": {
+    "status": "PENDING_SOURCE_QUALIFICATION"
+  },
+  "serialReview": {
+    "independentReviewer": true,
+    "blockingFindings": 0,
+    "additionalGraphqlUrlAndHeaderInjectionNegativesAdded": true
+  },
+  "research": {
+    "officialDocs": [
+      "https://cli.github.com/manual/gh_pr_diff",
+      "https://cli.github.com/manual/gh_issue_list",
+      "https://cli.github.com/manual/gh_api",
+      "https://vercel.com/docs/cli/logs",
+      "https://supabase.com/docs/reference/cli/supabase-db-lint"
+    ],
+    "installedHelpReadOnly": true,
+    "actualCloudOrDatabaseRequests": false
+  },
+  "installed": false,
+  "nativeChanged": false,
+  "protectedMaintenanceChanged": false,
+  "limits": [
+    "Classification describes canonical request semantics, not executable authentication or arbitrary endpoint effects.",
+    "Payload fields remain outside the API read route, even with an explicit GET.",
+    "Unrecognized commands and options retain their previous classification."
+  ]
+}

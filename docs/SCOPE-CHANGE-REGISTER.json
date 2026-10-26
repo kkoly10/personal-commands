@@ -995,6 +995,23 @@
       "acceptance": "Original red regressions, real Windows AST and owned source read; static reader positives and helper/code/compound negatives; unchanged live challenge and other policy guards; independent serial review; parent combined Windows/Mac and installed qualification remain separate.",
       "report": "docs/SOURCE-INSPECTION-CLASSIFICATION-2026-10-26.md",
       "evidence": "docs/evidence/2026-10-26/source-classification/acceptance.json"
+    },
+    {
+      "id": "SCOPE-055",
+      "title": "Classify canonical developer CLI inspection as reads",
+      "origin": "Owner October26 requested finding and repairing remaining Personal Commands blockers; independent audit reproduced a CLI read being labeled an external cloud write.",
+      "reason": "Verified Full users should not need a cloud-write target approval for ordinary diff/list/GET/logs/local-lint inspection.",
+      "workstreams": [
+        "AUTH-03",
+        "FS-3",
+        "FS-7",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_FIXED_WINDOWS_AFFECTED_POLICY_VERIFIED_NOT_INSTALLED",
+      "acceptance": "Actual ProfilePolicyGate red/green and mutation/unknown/method/payload/GraphQL/header/target-scope negative controls, retained owner Stop/privacy/standing rules, source-bound affected runtime verification and independent serial review; no new native or installed claim.",
+      "report": "docs/TRUSTED-CLI-READS-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/trusted-cli-reads/acceptance.json"
     }
   ]
 }
