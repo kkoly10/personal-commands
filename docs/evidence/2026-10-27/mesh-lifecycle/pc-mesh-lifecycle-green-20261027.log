@@ -1,0 +1,16 @@
+✔ startup outage retries after announcement and eventually opens one listener (5.495458ms)
+✔ cached recovery survives transient provisioning outage without changing policy (1.472ms)
+✔ overlapping refreshes share one credential request and never create duplicate listeners (2.01925ms)
+✔ terminal revocation closes cached listener and does not retry (0.8135ms)
+✔ closing during pending provisioning cannot activate a late credential (0.8905ms)
+✔ failed listener bind is cleaned up and retried without discarding cache (0.22525ms)
+✔ worker stop before a timer prevents refresh and closes the local listener (0.095583ms)
+✔ status-writer failure cannot break an otherwise valid listener (0.139ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.234292

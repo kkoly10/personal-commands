@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-27",
+  "sourceParent": "1fca37de087c548768ac047659c1d5c2d3e77846",
+  "installedWindowsSourcePreserved": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+  "sourceHashes": {
+    "agent/src/devices/mesh-recovery-lifecycle.mjs": "05fcbce06cee0cfa2f24de817ff12ecfa0d3fee7f4c1080bca9f2fc7fe6bf363",
+    "agent/scripts/cloud-device.mjs": "d72cb096fc376893fd6a6f0f219a031e5a7fead8726d4b638a0b505eea2cb252",
+    "agent/tests/mesh-recovery-lifecycle.test.mjs": "774e01e2ceaebbcb0c1da26242e659499268cc55b9ded3435177165be413a100"
+  },
+  "macFull": {
+    "pass": 1032,
+    "fail": 0,
+    "skip": 162,
+    "receipt": "fb33dc6b-6414-460d-a472-35a4e9dd49f9"
+  },
+  "macFocused": {
+    "pass": 20,
+    "fail": 0,
+    "skip": 0
+  },
+  "windows10LifecycleFixture": {
+    "pass": 8,
+    "fail": 0,
+    "skip": 0,
+    "requestId": "3e2762d3-7a5f-4095-b21b-f1fc379bfb56",
+    "processReceipt": "374dfb8b-58fb-41a6-a0d5-c7ff5a6e7b1e",
+    "fixtureRemoved": true
+  },
+  "deployed": false,
+  "installedAgentChanged": false,
+  "releaseDecision": "HOLD_PENDING_ENDPOINT_INCIDENT_AND_INSTALLED_BRANCH_RECONCILIATION"
+}

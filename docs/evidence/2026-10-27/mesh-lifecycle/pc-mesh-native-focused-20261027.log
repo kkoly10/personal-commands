@@ -1,0 +1,28 @@
+✔ startup outage retries after announcement and eventually opens one listener (2.344166ms)
+✔ cached recovery survives transient provisioning outage without changing policy (0.269625ms)
+✔ overlapping refreshes share one credential request and never create duplicate listeners (2.383167ms)
+✔ terminal revocation closes cached listener and does not retry (0.953458ms)
+✔ closing during pending provisioning cannot activate a late credential (0.921459ms)
+✔ failed listener bind is cleaned up and retried without discarding cache (0.2425ms)
+✔ worker stop before a timer prevents refresh and closes the local listener (0.102291ms)
+✔ status-writer failure cannot break an otherwise valid listener (0.136ms)
+✔ exact device, HMAC proof and AI identity gate the loopback; listener is not public (88.739417ms)
+✔ read-only HMAC locator identifies only the exact paired device without invoking a tool (26.709583ms)
+✔ UTF-8 split inside Unicode JSON preserves a valid HMAC and real file result (69.732792ms)
+✔ lost acknowledgement and worker restart do not execute the same request twice (74.421292ms)
+✔ case-distinct signed request IDs retain distinct journals on case-insensitive Windows filesystems (80.710375ms)
+✔ an optional side-effect operationId is pinned to the authenticated request ID (61.769209ms)
+✔ a full agent-runtime restart preserves recovery replay refusal and the original file (74.993917ms)
+✔ owner Stop and Private mode deny AI operations; Full mode remains runtime policy (88.3415ms)
+✔ a privacy transition during one in-flight request suppresses the result (50.449666ms)
+✔ reply timeout marks the outcome unknown and never replays an in-flight effect (73.725ms)
+✔ recovery credential is device-bound, sealed locally, and refreshed through device-authenticated route (7.303584ms)
+✔ initial cloud announce failure retries without ending the local recovery process (0.366625ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 859.6275
