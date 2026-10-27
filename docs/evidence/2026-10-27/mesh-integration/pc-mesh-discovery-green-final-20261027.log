@@ -1,0 +1,24 @@
+✔ one valid identity plus an inconclusive online candidate cannot authorize dispatch (2.799417ms)
+✔ complete unique discovery still dispatches once (0.26725ms)
+✔ duplicate authenticated identities take precedence over availability and never dispatch (0.173834ms)
+✔ device bootstrap requires authenticated current session and yields only a device-derived key (1.3565ms)
+✔ proof bytes match an independent canonical HMAC oracle (0.275917ms)
+✔ new owner-paired node is located by HMAC proof without a per-device mapping or unrelated tool call (2.311791ms)
+✔ absent, offline, forged, and duplicate native identity never dispatch a tool (1.411042ms)
+✔ independent disabled-device list revokes dynamic recovery before Mesh discovery (0.239292ms)
+✔ Mesh relay invokes exact target once and treats only native result as a reply (0.425208ms)
+✔ a malformed unrelated Mesh inventory row does not break an existing exact static binding (0.206375ms)
+✔ offline node, wrong reply identity and contradictory result cannot report success (0.762625ms)
+✔ timeout after relay send is unknown and never triggers a second dispatch (2006.006ms)
+✔ native error is preserved as an unverified effect, and bad inputs never reach Mesh (4.855667ms)
+✔ nested screen capture yields an MCP image block, while malformed image data is rejected (3.166875ms)
+✔ large capture uses one saved PNG and digest-bound read pages to emit an actual image (3.226541ms)
+✔ oversize and contradictory pages never claim visual observation or recapture (2.0255ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2195.202875
