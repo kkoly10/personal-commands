@@ -26,6 +26,9 @@ test('self-installer selection and receipt verification reject contradictory ack
   assert.equal((await invoke(verified,{},silent)).installationVerified,true);
   for(const change of [{sourceCommit:'ffffffffffff'+'d'.repeat(28)},{connection:'offline'},{installationVerified:false},{exitCode:null},{phase:'exited'}])await assert.rejects(invoke({...verified,...change},{},silent),{code:'INSTALLER_HANDOFF_INVALID'});
   const pending=await invoke({...valid,phase:'queued'}, {},silent);assert.equal(pending.effectOutcome,'unknown');assert.equal(pending.installationVerified,false);
+  await assert.rejects(invoke({error:{code:'LOCAL_FULL_SELECTION_REQUIRED'}},{exitCode:1},silent),e=>e.code==='LOCAL_FULL_SELECTION_REQUIRED'&&/Enable Full Control once/.test(e.message)&&!e.details);
+  await assert.rejects(invoke({...valid,phase:'blocked',reason:'LOCAL_FULL_SELECTION_REQUIRED',processId:null},{},silent),e=>e.code==='LOCAL_FULL_SELECTION_REQUIRED'&&/Enable Full Control once/.test(e.message)&&!e.details);
+  await assert.rejects(invoke({...valid,phase:'blocked',reason:'LOCAL_FULL_SELECTION_REQUIRED',processId:123},{},silent),e=>e.code==='LOCAL_FULL_SELECTION_REQUIRED'&&e.details.effectOutcome==='unknown'&&/Reconcile this same operation before retrying/.test(e.message));
   const unresolved=await invoke({...valid,phase:'unverified',reason:'INSTALLER_RESULT_UNVERIFIED',exitCode:0}, {},silent);assert.equal(unresolved.effectOutcome,'unknown');assert.equal(unresolved.installationVerified,false);
   const rollback=await invoke({...valid,phase:'rolled_back',reason:'INSTALLER_ROLLBACK_OBSERVED',exitCode:1,rollbackVerified:true}, {},silent);assert.equal(rollback.installationVerified,false);assert.equal(rollback.handoff.rollbackVerified,true);
   await assert.rejects(invoke({...valid,phase:'blocked',reason:'CONTROL_STATE_HOLD_ACTIVE',processId:null}, {},silent),e=>e.code==='CONTROL_STATE_HOLD_ACTIVE'&&!e.details);
@@ -33,6 +36,17 @@ test('self-installer selection and receipt verification reject contradictory ack
   await assert.rejects(invoke(verified),{code:'INSTALLER_HANDOFF_INVALID'});
   for(const changed of [{expectedSha256:null},{expectedSourceCommit:'f'.repeat(40)},{operationId:null}])await assert.rejects(invoke(valid,{}, {...silent,...changed}),{code:'INSTALLER_EXPECTATION_INVALID'});
  }finally{if(previous===undefined)delete process.env.SystemRoot;else process.env.SystemRoot=previous;}
+});
+
+test('native silent updater distinguishes absent legacy Full selector from Restricted or corrupt records',{skip:process.platform!=='win32'},async()=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-installer-mode-'));
+ try{
+  const ps=path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe');
+  const fixture=fileURLToPath(new URL('./fixtures/windows-installer-mode.ps1',import.meta.url));
+  const source=fileURLToPath(new URL('../native/windows/installer-handoff.ps1',import.meta.url));
+  const result=JSON.parse(execFileSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',fixture,'-Source',source,'-Root',root],{windowsHide:true,encoding:'utf8'}));
+  assert.deepEqual(result,{missing:'LOCAL_FULL_SELECTION_REQUIRED',stoppedWithoutSelection:'CONTROL_STATE_HOLD_ACTIVE',restricted:'CONTROL_STATE_HOLD_ACTIVE',full:'',malformed:'CONTROL_STATE_HOLD_ACTIVE'});
+ }finally{await fs.rm(root,{recursive:true,force:true});}
 });
 
 // Real provider, shipped worker job, real UI process. Nothing targets the

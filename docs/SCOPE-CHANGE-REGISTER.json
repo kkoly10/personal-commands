@@ -1243,6 +1243,20 @@
       "acceptance": "Only an exact published Personal Commands installer hash and source commit can request silent mode with a stable operation ID. A hash-bound same-user scheduled task runs independently, preserves local Stop/Private/Full, reconciles its fresh installation journal with exact task and live worker PID, and reports uncertain or rolled-back outcomes separately. A disposable Windows 11 fake installer proves the detached launch and refusal paths; actual owner installation, reconnect, rollback, and Windows 10 acceptance remain open.",
       "report": "docs/WINDOWS-DETACHED-SELF-UPDATE-2026-10-26.md",
       "installedOnOwnerComputers": false
+    },
+    {
+      "id": "SCOPE-072",
+      "title": "Distinguish legacy Windows Full selector from an emergency control hold during self-update",
+      "origin": "Independent review of the owner Windows 11 installation after SCOPE-067",
+      "reason": "The connected legacy Full installation has no newer local selector, so silent self-update is correctly refused but was misleadingly reported as a Stop or privacy hold.",
+      "workstreams": ["FS-3", "QA-02"],
+      "displaces": [],
+      "status": "SOURCE_AND_NATIVE_DISPOSABLE_VERIFIED_OWNER_INSTALLATION_OPEN",
+      "acceptance": "A missing selector yields an actionable local Full selection requirement without granting Full; Stop/Private, Restricted and malformed records retain precedence and refusal; native disposable and receipt regressions pass; actual owner-computer installation remains open.",
+      "report": "docs/WINDOWS-LEGACY-FULL-HANDOFF-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/windows-legacy-full-handoff/acceptance.json",
+      "ownerControlChanged": false,
+      "ownerInstallationVerified": false
     }
   ]
 }

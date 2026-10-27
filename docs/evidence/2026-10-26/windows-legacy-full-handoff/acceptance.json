@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-072",
+  "mainBase": "1f15445",
+  "installedWindows11Observation": {
+    "device": "DESKTOP-GK1O0VJ",
+    "policyMode": "full",
+    "configuredMode": "full",
+    "localConsentStatus": "LOCAL_CONTROL_NOT_SELECTED",
+    "source": "read-only policy.status through the existing connected Personal Commands agent",
+    "ownerSelectionChanged": false
+  },
+  "sourceSha256": {
+    "agent/native/windows/installer-handoff.ps1": "cfd9d9fdbab48d2858a0fb306b43b87c48a1800486edf16937c2b85fed119225",
+    "agent/src/platform/windows-installer-handoff.mjs": "e8ed15b75405ed2eb6cd2b12f3eadd67cbb8749fe553ecd0a84e2c165e6e9c5e",
+    "agent/tests/windows-installer-handoff.test.mjs": "fb9ce3425053cf1941c86b9a994b6b6bcff97cd38f13d3814b7f259e3365df7f",
+    "agent/tests/fixtures/windows-installer-mode.ps1": "f3cce6a6239d379f05b6cf44bbef897b089c42b9f5737877986e9c553662a1d7"
+  },
+  "nativeWindows11Disposable": {
+    "host": "DESKTOP-GK1O0VJ",
+    "parserErrors": 0,
+    "results": {
+      "missing": "LOCAL_FULL_SELECTION_REQUIRED",
+      "stoppedWithoutSelection": "CONTROL_STATE_HOLD_ACTIVE",
+      "restricted": "CONTROL_STATE_HOLD_ACTIVE",
+      "full": "",
+      "malformed": "CONTROL_STATE_HOLD_ACTIVE"
+    },
+    "installedTaskChanged": false,
+    "installedControlChanged": false,
+    "installerLaunched": false,
+    "firstManualProbeIssue": "Reused owned fixture folder contained a leftover malformed selector; cleared only owned-state then reran fresh."
+  },
+  "productionEffects": 0,
+  "tests": {
+    "completeMacAgentSuiteAfterNativeBuild": {"tests": 1187, "pass": 1024, "fail": 0, "skip": 163},
+    "focusedReceiptAfterFinalWordingCorrection": {"tests": 6, "pass": 1, "fail": 0, "skipWindowsNative": 5},
+    "nativeWindows11DisposableFunctionProbe": "passed",
+    "sourceCheck": "passed: 457 JavaScript modules; dependencies exactly pinned",
+    "roadmapCheck": "passed"
+  },
+  "ownerInstallationVerified": false
+}

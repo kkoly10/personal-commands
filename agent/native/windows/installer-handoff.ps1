@@ -42,6 +42,21 @@ function SilentModeAllowed {
   return ($value.version -eq 1 -and $value.noticeVersion -eq 1 -and $value.confirmedOnDevice -is [bool] -and $value.confirmedOnDevice -eq $true -and $value.mode -ceq 'full')
  }catch{return $false}
 }
+function SilentModeFailure {
+ if((SilentModeAllowed)){return ''}
+ # An older, connected Full installation can predate the first-party local
+ # selector. Do not invent a Full selection for it; identify the one local
+ # action needed before an unattended update. A present but invalid or
+ # Restricted record remains a control hold.
+ try{
+  if(-not (Test-Path -LiteralPath (Join-Path $StateDir 'full-control.json') -ErrorAction Stop)){return 'LOCAL_FULL_SELECTION_REQUIRED'}
+ }catch{return 'CONTROL_STATE_HOLD_ACTIVE'}
+ return 'CONTROL_STATE_HOLD_ACTIVE'
+}
+function SilentUpdateGate {
+ if((Held)){return 'CONTROL_STATE_HOLD_ACTIVE'}
+ return (SilentModeFailure)
+}
 function Save([string]$Phase,[string]$Reason='', $ProcessId=$null, $ExitCode=$null, $Verified=$false, $SourceCommit=$null, $InstallRoot=$null, $Connection=$null, $RollbackVerified=$false){
  $v=@{schemaVersion=1;operationKey=$OperationKey;phase=$Phase;reason=$Reason;processId=$ProcessId;exitCode=$ExitCode;taskName=$taskName;at=[DateTime]::UtcNow.ToString('o');installationVerified=[bool]$Verified;sourceCommit=$SourceCommit;installRoot=$InstallRoot;connection=$Connection;rollbackVerified=[bool]$RollbackVerified}
  $temp=$statusPath+'.'+[Guid]::NewGuid().ToString()+'.tmp'
@@ -85,7 +100,8 @@ function WorkerPath($Task){
 }
 function Verify-SilentResult($Request,$ExitCode,$ProcessId){
  if(-not $Request.silentUpdate){Save 'exited' '' $ProcessId $ExitCode;return}
- if((Held) -or -not (SilentModeAllowed)){Save 'unverified' 'CONTROL_STATE_CHANGED_AFTER_LAUNCH' $ProcessId $ExitCode;return}
+ $modeFailure=SilentUpdateGate
+ if($modeFailure){Save 'unverified' $(if($modeFailure -eq 'LOCAL_FULL_SELECTION_REQUIRED'){$modeFailure}else{'CONTROL_STATE_CHANGED_AFTER_LAUNCH'}) $ProcessId $ExitCode;return}
  if(-not $DeviceStateDir){Save 'unverified' 'DEVICE_STATE_MISSING' $ProcessId $ExitCode;return}
  $journal=Join-Path $DeviceStateDir 'installation.json'
  try{
@@ -137,7 +153,8 @@ try{
    Read-Status|ConvertTo-Json -Compress;return
   }
   if($SilentUpdate){
-   if((Held) -or -not (SilentModeAllowed)){throw 'CONTROL_STATE_HOLD_ACTIVE'}
+   $modeFailure=SilentUpdateGate
+   if($modeFailure){throw $modeFailure}
    $deviceTask=Get-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction Stop
    $previousWorkerPath=WorkerPath $deviceTask
    if(-not $previousWorkerPath){throw 'INSTALLER_PREVIOUS_TASK_INVALID'}
@@ -172,7 +189,8 @@ try{
   . $lifecycle
  }
  if(-not (OwnedTask)){throw 'INSTALLER_TASK_MISSING'}
- if((Held) -or ($SilentUpdate -and -not (SilentModeAllowed))){Save 'blocked' 'CONTROL_STATE_HOLD_ACTIVE';return}
+ $modeFailure=if($SilentUpdate){SilentUpdateGate}elseif((Held)){'CONTROL_STATE_HOLD_ACTIVE'}else{''}
+ if($modeFailure){Save 'blocked' $modeFailure;return}
  . $jobScript
  $jobHandle=[PcWorkerJob]::CreateJobObject([IntPtr]::Zero,$null)
  if($jobHandle -eq [IntPtr]::Zero){throw 'INSTALLER_HANDOFF_FAILED'}
@@ -182,10 +200,11 @@ try{
  $child=[PcWorkerJob]::LaunchInstaller($jobHandle,$staged,[IO.Path]::GetDirectoryName($request.originalPath),[bool]$request.silentUpdate)
  Save 'running' '' $child.Id
  while(-not $child.WaitForExit(200)){
-  if((Held) -or ($SilentUpdate -and -not (SilentModeAllowed))){
+  $modeFailure=if($SilentUpdate){SilentUpdateGate}elseif((Held)){'CONTROL_STATE_HOLD_ACTIVE'}else{''}
+  if($modeFailure){
    # This terminates only our independent installation task and its children;
    # it never changes, invents, or clears the owner's stop/privacy selection.
-   Save 'blocked' 'CONTROL_STATE_HOLD_ACTIVE' $child.Id
+   Save 'blocked' $modeFailure $child.Id
    [void][PcWorkerJob]::CloseHandle($jobHandle);$jobHandle=[IntPtr]::Zero
    return
   }
@@ -194,7 +213,7 @@ try{
 }catch{
  $nativeFailure=$_.Exception.GetBaseException()
  $nativeLaunchCode=if($nativeFailure -is [ComponentModel.Win32Exception]){$nativeFailure.NativeErrorCode}else{0}
- $known=@('INSTALLER_TYPE_INVALID','INSTALLER_SOURCE_INVALID','INSTALLER_OPERATION_CHANGED','CONTROL_STATE_HOLD_ACTIVE','INSTALLER_STAGING_COLLISION','INSTALLER_SOURCE_CHANGED','INSTALLER_TASK_ALREADY_EXISTS','INSTALLER_TASK_CHANGED','INSTALLER_STAGED_BYTES_CHANGED','INSTALLER_TASK_MISSING','INSTALLER_OPERATION_BUSY','DEVICE_STATE_MISSING','INSTALLER_PREVIOUS_TASK_INVALID','INSTALLER_EXPECTATION_INVALID')
+ $known=@('INSTALLER_TYPE_INVALID','INSTALLER_SOURCE_INVALID','INSTALLER_OPERATION_CHANGED','CONTROL_STATE_HOLD_ACTIVE','LOCAL_FULL_SELECTION_REQUIRED','INSTALLER_STAGING_COLLISION','INSTALLER_SOURCE_CHANGED','INSTALLER_TASK_ALREADY_EXISTS','INSTALLER_TASK_CHANGED','INSTALLER_STAGED_BYTES_CHANGED','INSTALLER_TASK_MISSING','INSTALLER_OPERATION_BUSY','DEVICE_STATE_MISSING','INSTALLER_PREVIOUS_TASK_INVALID','INSTALLER_EXPECTATION_INVALID')
  $code=if($Action -eq 'launch' -and ($launchDispatched -or [string]$_.Exception.Message -eq 'INSTALLER_STATUS_READ_BUSY')){'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'}elseif($nativeLaunchCode -in @(4551,1260,577)){'WINDOWS_NATIVE_POLICY_BLOCK'}elseif($nativeLaunchCode -eq 5){'WINDOWS_NATIVE_LAUNCH_DENIED'}elseif([string]$_.Exception.Message -in $known){[string]$_.Exception.Message}else{'INSTALLER_HANDOFF_FAILED'}
  if($code -ne 'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN' -and ($stageOwned -or $Action -eq 'run') -and (Test-Path -LiteralPath $directory)){
   try{if($child){Save 'unverified' $code $child.Id $null}else{Save 'failed' $code}}catch{}
