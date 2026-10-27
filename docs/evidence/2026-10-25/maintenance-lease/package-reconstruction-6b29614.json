@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "6b29614f481574f1095214d87040e1bfca54da8f",
+  "treeDigest": "3b0539b59487c393c824811a7955d14318e015d34166153c138ce833e9f7b838",
+  "files": 1620,
+  "matches": {
+    "prior-byte-identical-windows-package": 1430,
+    "frozen-git": 189,
+    "actual-builder-format": 1
+  },
+  "missing": [],
+  "manifestSha256": "8f3a3eae955aa1ac43b5146ce8dad5db340d97d5a7cf35e2d853b4a5f03b4e42"
+}

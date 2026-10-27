@@ -24,10 +24,10 @@ test('Windows task has independent indefinite recovery plus owner session trigge
  assert.match(xml,/PC &amp; fixtures/);assert.doesNotMatch(xml,/<RunLevel>HighestAvailable/);assert.doesNotMatch(xml,/<WakeToRun>true/);
 });
 
-test('Windows supervisor recovers both clean and failed worker exits, avoids duplicates, and preserves privacy', {skip:!windows,timeout:30000},async t=>{
+test('Windows supervisor recovers both clean and failed worker exits, avoids duplicates, and preserves privacy', {skip:!windows,timeout:45000},async t=>{
  const f=await fixture(t,`const starts=fs.readFileSync(receipt,'utf8').trim().split('\\n').length;if(starts===1)process.exit(0);if(starts===2)process.exit(7);setInterval(()=>{},1000);`);
  await fs.mkdir(path.join(f.dir,'runtime'));await fs.writeFile(path.join(f.dir,'runtime/PRIVATE_HUMAN'),'fixture');await fs.writeFile(path.join(f.dir,'runtime/KILL_SWITCH'),'fixture');
- const first=f.start();await until(async()=>{const rows=await f.starts();return rows.length===3&&alive(rows[2].pid);},'two automatic worker restarts');
+ const first=f.start();try{await until(async()=>{const rows=await f.starts();return rows.length===3&&alive(rows[2].pid);},'two automatic worker restarts',30000);}catch(error){t.diagnostic('Owned supervisor exit: '+first.exitCode);t.diagnostic(await fs.readFile(path.join(f.dir,'supervisor-events.jsonl'),'utf8').catch(()=>''));t.diagnostic(JSON.stringify(await f.starts()));throw error;}
  const duplicate=f.start();await until(()=>duplicate.exitCode!==null,'duplicate exits');assert.equal(duplicate.exitCode,0);await delay(500);assert.equal((await f.starts()).length,3);
  assert.equal(await fs.readFile(path.join(f.dir,'runtime/PRIVATE_HUMAN'),'utf8'),'fixture');assert.equal(await fs.readFile(path.join(f.dir,'runtime/KILL_SWITCH'),'utf8'),'fixture');
  const events=(await fs.readFile(path.join(f.dir,'supervisor-events.jsonl'),'utf8')).trim().split('\n').map(JSON.parse);assert(events.some(e=>e.event==='worker_exited'&&e.exitCode===0));assert(events.some(e=>e.event==='worker_exited'&&e.exitCode===7));

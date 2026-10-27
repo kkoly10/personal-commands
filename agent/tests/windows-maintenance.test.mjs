@@ -186,3 +186,5 @@ test('revoked task authority stops automatic restart before touching the registe
  m.probe=async()=>({elevated:false,subjectPid:process.pid,subjectStartTicks:'123456789012345',broker:{...broker,ready:false,reasonCode:'WINDOWS_ADMINISTRATOR_EXECUTOR_NOT_RUNNING'}});m.wake=async()=>{wakes++;};
  await assert.rejects(m.run(request,{...context,recheckAuthorization:async()=>{throw Object.assign(Error('revoked'),{code:'MODE_READ_ONLY'});}}),{code:'MODE_READ_ONLY'});assert.equal(wakes,0);assert.equal(launches.length,0);
 });
+
+test('revocation after request creation retains a not-dispatched failure receipt',async t=>{const {m,launches}=await fixture(t);let checks=0;await assert.rejects(m.run({...request,operationId:'owned-revoke-after-request'},{...context,recheckAuthorization:async()=>{if(++checks>=3)throw Object.assign(Error('Restricted'),{code:'MODE_READ_ONLY'});}}),{code:'MODE_READ_ONLY'});assert.equal(launches.length,0);const result=await m.status({operationId:'owned-revoke-after-request'},context);assert.equal(result.state,'failed');assert.equal(result.effectOutcome,'not_dispatched');});

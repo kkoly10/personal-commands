@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"168acccf-016e-492c-8543-26b8b33c7049\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"cwd\":\"C:\\\\Users\\\\Komlan\",\"pid\":19688,\"args\":[\"-NoLogo\",\"-NoProfile\",\"-NonInteractive\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"C:\\\\Users\\\\Komlan\\\\.personal-commands-device\\\\runtime\\\\shell-scripts\\\\a6902cdc-4f25-4481-90a0-448c160f2a1e.ps1\"],\"lines\":[{\"n\":0,\"kind\":\"stdout\",\"text\":\"{\\\"Microsoft-Windows-CodeIntegrity/Operational\\\":{\\\"matches\\\":[],\\\"limit\\\":120,\\\"scanned\\\":120},\\\"Microsoft-Windows-TaskScheduler/Operational\\\":{\\\"error\\\":\\\"NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand\\\",\\\"category\\\":\\\"ObjectNotFound\\\"},\\\"Application\\\":{\\\"error\\\":\\\"NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand\\\",\\\"category\\\":\\\"ObjectNotFound\\\"}}\",\"bytesOmitted\":0,\"lineTruncated\":false}],\"stdin\":{\"closed\":false,\"available\":false,\"errorCode\":null,\"eofRequested\":false,\"writableEnded\":false,\"writableFinished\":false},\"offset\":0,\"signal\":null,\"status\":\"exited\",\"taskId\":null,\"endedAt\":\"2026-10-26T01:57:34.482Z\",\"activity\":{\"state\":\"finished\",\"confidence\":\"observed_exit\",\"lastInputAt\":null,\"lastOutputAt\":1792979854455,\"partialOutput\":[],\"waitingForInput\":\"not_observed\"},\"exitCode\":0,\"nextLine\":1,\"rendered\":\"[stdout] {\\\"Microsoft-Windows-CodeIntegrity/Operational\\\":{\\\"matches\\\":[],\\\"limit\\\":120,\\\"scanned\\\":120},\\\"Microsoft-Windows-TaskScheduler/Operational\\\":{\\\"error\\\":\\\"NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand\\\",\\\"category\\\":\\\"ObjectNotFound\\\"},\\\"Application\\\":{\\\"error\\\":\\\"NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand\\\",\\\"category\\\":\\\"ObjectNotFound\\\"}}\",\"timedOut\":false,\"sessionId\":\"dc1b9860-0a38-49aa-bb26-37b30b7dc451\",\"startedAt\":\"2026-10-26T01:57:33.435Z\",\"truncated\":false,\"durationMs\":1080,\"executable\":\"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\",\"nextOffset\":1,\"rootExited\":true,\"interactive\":false,\"moreAvailable\":false,\"outputCapture\":{\"streams\":{\"stderr\":{\"bytes\":0,\"truncated\":false,\"unavailable\":false,\"observedBytes\":0},\"stdout\":{\"bytes\":372,\"truncated\":false,\"unavailable\":false,\"observedBytes\":372}},\"available\":true,\"maximumBytesPerStream\":8388608},\"ownerClientId\":\"hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b\",\"outputComplete\":true,\"resourcePolicy\":null,\"sourceTruncated\":false,\"availableFromLine\":0,\"droppedBeforeOffset\":false,\"resourceLimitExceeded\":null,\"requestId\":\"0b1fa61b-ef6a-4b66-a973-1d1aef054464\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

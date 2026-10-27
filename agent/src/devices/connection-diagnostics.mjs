@@ -10,6 +10,10 @@ const errors=new Set(['EPERM','EACCES','EBUSY','EISDIR','ENOTDIR','ENOENT','ENOS
 // Fixed code categories only: never expose exception messages, paths, commands
 // or arbitrary strings from the protected connection directory.
 for(const code of ['DEVICE_AUTHORITY_BUSY','DEVICE_AUTHORITY_UNAVAILABLE','CLIENT_REVOKED','ERR_MODULE_NOT_FOUND','ERR_DLOPEN_FAILED','ENOTFOUND','EAI_AGAIN','ECONNREFUSED','ECONNRESET','ETIMEDOUT','DEVICE_TLS_REQUIRED','DEVICE_CONCURRENCY_INVALID'])errors.add(code);
+// Bootstrap invokes the native DPAPI helper before the connection exists.
+// Preserve its fixed public categories, never helper stderr or secret input.
+for(const code of ['WINDOWS_HELPER_FAILED','WINDOWS_HELPER_TIMEOUT','WINDOWS_DESKTOP_UNAVAILABLE','CONFIG_INVALID','CONFIG_REQUIRED'])errors.add(code);
+for(const code of ['SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID'])errors.add(code);
 const integer=v=>Number.isSafeInteger(v)&&v>=0?v:undefined;
 const timestamp=v=>typeof v==='string'&&v.length<=40&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,7})?(?:Z|[+-]\d\d:\d\d)$/.test(v)&&Number.isFinite(Date.parse(v))?new Date(v).toISOString():undefined;
 const reason=v=>errors.has(v)?v:undefined;

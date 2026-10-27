@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "df6fc7630cb7878acc7ee91dde120a46ec36b2e2",
+  "exitCode": 1,
+  "signal": null,
+  "summary": [
+    "ℹ tests 1146",
+    "ℹ pass 983",
+    "ℹ fail 1",
+    "ℹ cancelled 0",
+    "ℹ skipped 162",
+    "ℹ duration_ms 663903.3828"
+  ],
+  "sha256": "c855e2650d67c79ecc7173e636bcfbfcacb77b84356dfc86b6a8ed3065e6ecd6"
+}

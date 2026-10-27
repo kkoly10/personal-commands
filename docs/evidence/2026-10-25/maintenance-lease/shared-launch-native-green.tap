@@ -1,0 +1,40 @@
+✔ self-installer selection and receipt verification reject contradictory acknowledgements (8.8993ms)
+✔ a companion installer survives agent retirement and reconciles its descendants for custom-stop (19110.9677ms)
+ℹ {"nonce":"eed0a85b-fd50-4c65-aef2-9b3f3737bd11","control":"custom-stop","fixturePid":7936,"childPid":7488,"launcherPid":25068,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-v4gGBR\\PersonalCommands-Setup-eed0a85bfd50-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.dae6e699182a78d1a9328897546e16497007516633fb6e8009b4de50cfd89902","operationKey":"dae6e699182a78d1a9328897546e16497007516633fb6e8009b4de50cfd89902","installationVerified":false,"at":"2026-10-25T21:16:46.6975352Z","phase":"running","processId":7936,"exitCode":null,"reason":"","schemaVersion":1}}}
+ℹ {"nonce":"eed0a85b-fd50-4c65-aef2-9b3f3737bd11","control":"custom-stop","fixturePid":7936,"childPid":7488,"launcherPid":25068,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-v4gGBR\\PersonalCommands-Setup-eed0a85bfd50-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.dae6e699182a78d1a9328897546e16497007516633fb6e8009b4de50cfd89902","operationKey":"dae6e699182a78d1a9328897546e16497007516633fb6e8009b4de50cfd89902","installationVerified":false,"at":"2026-10-25T21:16:46.6975352Z","phase":"running","processId":7936,"exitCode":null,"reason":"","schemaVersion":1}},"installerStopped":true,"descendantStopped":true,"controlBytesPreserved":true,"changedRetryPreservedReceipt":true,"duplicateLaunchPrevented":true}
+✔ a companion installer survives agent retirement and reconciles its descendants for remote-privacy (19016.0956ms)
+ℹ {"nonce":"7975f052-4e42-484b-91ce-bf4418f44c85","control":"remote-privacy","fixturePid":14056,"childPid":9148,"launcherPid":16068,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-1w0Crk\\PersonalCommands-Setup-7975f0524e42-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.ce7622a00ffc5931b58fbd4383d92a1e2d40bbc59c334e91625d450f35f3b295","operationKey":"ce7622a00ffc5931b58fbd4383d92a1e2d40bbc59c334e91625d450f35f3b295","installationVerified":false,"at":"2026-10-25T21:17:05.6061671Z","phase":"running","processId":14056,"exitCode":null,"reason":"","schemaVersion":1}}}
+ℹ {"nonce":"7975f052-4e42-484b-91ce-bf4418f44c85","control":"remote-privacy","fixturePid":14056,"childPid":9148,"launcherPid":16068,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-1w0Crk\\PersonalCommands-Setup-7975f0524e42-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.ce7622a00ffc5931b58fbd4383d92a1e2d40bbc59c334e91625d450f35f3b295","operationKey":"ce7622a00ffc5931b58fbd4383d92a1e2d40bbc59c334e91625d450f35f3b295","installationVerified":false,"at":"2026-10-25T21:17:05.6061671Z","phase":"running","processId":14056,"exitCode":null,"reason":"","schemaVersion":1}},"installerStopped":true,"descendantStopped":true,"controlBytesPreserved":true,"changedRetryPreservedReceipt":true,"duplicateLaunchPrevented":true}
+✔ a companion installer survives agent retirement and reconciles its descendants for normal-exit (19331.4059ms)
+ℹ {"nonce":"842b09f6-cde2-419e-b1b8-1ae7c3e82c23","control":"normal-exit","fixturePid":25068,"childPid":16076,"launcherPid":912,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-sQhqd5\\PersonalCommands-Setup-842b09f6cde2-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.d3c86077275f9e0f0ef450425a4b163cb5cac63b60ccc5bfd65d6ff45e1c98a8","operationKey":"d3c86077275f9e0f0ef450425a4b163cb5cac63b60ccc5bfd65d6ff45e1c98a8","installationVerified":false,"at":"2026-10-25T21:17:24.4277305Z","phase":"running","processId":25068,"exitCode":null,"reason":"","schemaVersion":1}}}
+ℹ {"nonce":"842b09f6-cde2-419e-b1b8-1ae7c3e82c23","control":"normal-exit","fixturePid":25068,"childPid":16076,"launcherPid":912,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-sQhqd5\\PersonalCommands-Setup-842b09f6cde2-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.d3c86077275f9e0f0ef450425a4b163cb5cac63b60ccc5bfd65d6ff45e1c98a8","operationKey":"d3c86077275f9e0f0ef450425a4b163cb5cac63b60ccc5bfd65d6ff45e1c98a8","installationVerified":false,"at":"2026-10-25T21:17:24.4277305Z","phase":"running","processId":25068,"exitCode":null,"reason":"","schemaVersion":1}},"installerStopped":true,"descendantStopped":true,"controlBytesPreserved":true,"changedRetryPreservedReceipt":true,"duplicateLaunchPrevented":true}
+✔ native launch preserves active, malformed and incorrectly typed privacy records (4154.202ms)
+✔ native policy code 4551 is retained without retry or raw data (3.337ms)
+✔ native policy code 1260 is retained without retry or raw data (0.7697ms)
+✔ native policy code 577 is retained without retry or raw data (0.3146ms)
+✔ missing, denied and unknown launch errors remain distinct (1.9588ms)
+✔ timeout is uncertain even when partial output resembles a native denial (0.3441ms)
+✔ unrelated stdout, malformed markers and exit statuses cannot claim a typed native policy decision (0.5482ms)
+✔ valid structured native errors and successful responses retain their original semantics (1.3026ms)
+✔ installer policy refusal is returned without a second dispatch (3.0474ms)
+✔ shared PowerShell worker/installer host termination at creation leaves no unassigned suspended child (2738.032ms)
+ℹ Owned shared launch-boundary result: {"childRetired":true,"childPid":24672,"startTicks":639285598640593900,"hostExited":true,"payloadCreated":false}
+✔ host termination immediately after CreateProcess leaves no suspended child outside its job (1615.8536ms)
+ℹ Owned native launch-boundary fixture: C:\Users\Komlan\AppData\Local\Temp\pc-create-job-1a3iNf
+✔ rapid managed cancellation at varied launch stages releases every session and spares unrelated work (1749.8393ms)
+✔ Windows task has independent indefinite recovery plus owner session triggers (961.2487ms)
+✔ Windows supervisor recovers both clean and failed worker exits, avoids duplicates, and preserves privacy (7005.4027ms)
+✔ Windows persistent disconnect blocks timer/manual starts until explicit resume (4349.5058ms)
+✔ Windows connection view rejects cached, malformed, future and reused-process status (7244.6993ms)
+✔ Windows revoked or superseded worker stops automatic retry without erasing enrollment (2631.2433ms)
+✔ Windows supervisor recovers an unresponsive worker and caps its local event log (17874.0284ms)
+✔ Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly (76088.8664ms)
+ℹ Independent timer recovery after launcher kill: 59684ms
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186617.3091

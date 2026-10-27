@@ -1,0 +1,127 @@
+▶ actual PostgreSQL cleanup cannot couple unrelated device requests through locked expired rows
+  ✖ locked expired queued cannot block another device or discovery (638.64925ms)
+  ✖ locked expired dispatched cannot block another device or discovery (662.983709ms)
+  ✖ locked expired completed cannot block another device or discovery (667.201375ms)
+  ✖ locked expired invitation cannot block a current device (665.4955ms)
+✖ actual PostgreSQL cleanup cannot couple unrelated device requests through locked expired rows (3626.238875ms)
+ℹ Owned PostgreSQL fixture: /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-cleanup-T4Pa6Y
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3693.434958
+
+✖ failing tests:
+
+test at tests/postgres-cleanup-isolation.test.mjs:34:65
+✖ locked expired queued cannot block another device or discovery (638.64925ms)
+  Error: Command failed: /opt/homebrew/opt/postgresql@17/bin/psql -X -v ON_ERROR_STOP=1 -h /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-cleanup-T4Pa6Y/s -p 5432 -d postgres -U komlankouhikocrecyolympe -tA -q
+  ERROR:  canceling statement due to statement timeout
+  CONTEXT:  while updating tuple (0,1) in relation "requests"
+  SQL statement "update pc_connection.requests set
+      result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when state='queued' then 'not_started' else 'unknown' end,'retrySafe',state='queued')),
+      state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb
+      where (state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now)"
+  PL/pgSQL function public.pc_connection_dispatch(text,text,jsonb) line 10 at SQL statement
+  
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:942:11)
+      at execFileSync (node:child_process:978:15)
+      at sql (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:21:15)
+      at heartbeat (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:27:33)
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:38:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:34:57) {
+    status: 3,
+    signal: null,
+    output: [ null, '', `ERROR:  canceling statement due to statement timeout\nCONTEXT:  while updating tuple (0,1) in relation "requests"\nSQL statement "update pc_connection.requests set\n    result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when state='queued' then 'not_started' else 'unknown' end,'retrySafe',state='queued')),\n    state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb\n    where (state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now)"\nPL/pgSQL function public.pc_connection_dispatch(text,text,jsonb) line 10 at SQL statement\n` ],
+    pid: 60930,
+    stdout: '',
+    stderr: `ERROR:  canceling statement due to statement timeout\nCONTEXT:  while updating tuple (0,1) in relation "requests"\nSQL statement "update pc_connection.requests set\n    result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when state='queued' then 'not_started' else 'unknown' end,'retrySafe',state='queued')),\n    state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb\n    where (state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now)"\nPL/pgSQL function public.pc_connection_dispatch(text,text,jsonb) line 10 at SQL statement\n`
+  }
+
+test at tests/postgres-cleanup-isolation.test.mjs:34:65
+✖ locked expired dispatched cannot block another device or discovery (662.983709ms)
+  Error: Command failed: /opt/homebrew/opt/postgresql@17/bin/psql -X -v ON_ERROR_STOP=1 -h /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-cleanup-T4Pa6Y/s -p 5432 -d postgres -U komlankouhikocrecyolympe -tA -q
+  ERROR:  canceling statement due to statement timeout
+  CONTEXT:  while updating tuple (0,2) in relation "requests"
+  SQL statement "update pc_connection.requests set
+      result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when state='queued' then 'not_started' else 'unknown' end,'retrySafe',state='queued')),
+      state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb
+      where (state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now)"
+  PL/pgSQL function public.pc_connection_dispatch(text,text,jsonb) line 10 at SQL statement
+  
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:942:11)
+      at execFileSync (node:child_process:978:15)
+      at sql (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:21:15)
+      at heartbeat (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:27:33)
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:38:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:34:57) {
+    status: 3,
+    signal: null,
+    output: [ null, '', `ERROR:  canceling statement due to statement timeout\nCONTEXT:  while updating tuple (0,2) in relation "requests"\nSQL statement "update pc_connection.requests set\n    result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when state='queued' then 'not_started' else 'unknown' end,'retrySafe',state='queued')),\n    state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb\n    where (state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now)"\nPL/pgSQL function public.pc_connection_dispatch(text,text,jsonb) line 10 at SQL statement\n` ],
+    pid: 60936,
+    stdout: '',
+    stderr: `ERROR:  canceling statement due to statement timeout\nCONTEXT:  while updating tuple (0,2) in relation "requests"\nSQL statement "update pc_connection.requests set\n    result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when state='queued' then 'not_started' else 'unknown' end,'retrySafe',state='queued')),\n    state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb\n    where (state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now)"\nPL/pgSQL function public.pc_connection_dispatch(text,text,jsonb) line 10 at SQL statement\n`
+  }
+
+test at tests/postgres-cleanup-isolation.test.mjs:34:65
+✖ locked expired completed cannot block another device or discovery (667.201375ms)
+  Error: Command failed: /opt/homebrew/opt/postgresql@17/bin/psql -X -v ON_ERROR_STOP=1 -h /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-cleanup-T4Pa6Y/s -p 5432 -d postgres -U komlankouhikocrecyolympe -tA -q
+  ERROR:  canceling statement due to statement timeout
+  CONTEXT:  while deleting tuple (0,4) in relation "requests"
+  SQL statement "delete from pc_connection.requests where deadline<clock_now-interval '1 day'"
+  PL/pgSQL function public.pc_connection_dispatch(text,text,jsonb) line 14 at SQL statement
+  
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:942:11)
+      at execFileSync (node:child_process:978:15)
+      at sql (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:21:15)
+      at heartbeat (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:27:33)
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:38:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:34:57) {
+    status: 3,
+    signal: null,
+    output: [ null, '', `ERROR:  canceling statement due to statement timeout\nCONTEXT:  while deleting tuple (0,4) in relation "requests"\nSQL statement "delete from pc_connection.requests where deadline<clock_now-interval '1 day'"\nPL/pgSQL function public.pc_connection_dispatch(text,text,jsonb) line 14 at SQL statement\n` ],
+    pid: 60943,
+    stdout: '',
+    stderr: `ERROR:  canceling statement due to statement timeout\nCONTEXT:  while deleting tuple (0,4) in relation "requests"\nSQL statement "delete from pc_connection.requests where deadline<clock_now-interval '1 day'"\nPL/pgSQL function public.pc_connection_dispatch(text,text,jsonb) line 14 at SQL statement\n`
+  }
+
+test at tests/postgres-cleanup-isolation.test.mjs:44:10
+✖ locked expired invitation cannot block a current device (665.4955ms)
+  Error: Command failed: /opt/homebrew/opt/postgresql@17/bin/psql -X -v ON_ERROR_STOP=1 -h /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-pg-cleanup-T4Pa6Y/s -p 5432 -d postgres -U komlankouhikocrecyolympe -tA -q
+  ERROR:  canceling statement due to statement timeout
+  CONTEXT:  while deleting tuple (0,1) in relation "invitations"
+  SQL statement "delete from pc_connection.invitations where expires_at<clock_now"
+  PL/pgSQL function public.pc_connection_dispatch(text,text,jsonb) line 15 at SQL statement
+  
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:942:11)
+      at execFileSync (node:child_process:978:15)
+      at sql (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:21:15)
+      at heartbeat (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:27:33)
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:47:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/cloud/connection/tests/postgres-cleanup-isolation.test.mjs:44:2) {
+    status: 3,
+    signal: null,
+    output: [ null, '', 'ERROR:  canceling statement due to statement timeout\nCONTEXT:  while deleting tuple (0,1) in relation "invitations"\nSQL statement "delete from pc_connection.invitations where expires_at<clock_now"\nPL/pgSQL function public.pc_connection_dispatch(text,text,jsonb) line 15 at SQL statement\n' ],
+    pid: 60949,
+    stdout: '',
+    stderr: 'ERROR:  canceling statement due to statement timeout\nCONTEXT:  while deleting tuple (0,1) in relation "invitations"\nSQL statement "delete from pc_connection.invitations where expires_at<clock_now"\nPL/pgSQL function public.pc_connection_dispatch(text,text,jsonb) line 15 at SQL statement\n'
+  }

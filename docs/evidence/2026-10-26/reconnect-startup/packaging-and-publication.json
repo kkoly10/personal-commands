@@ -1,0 +1,18 @@
+{
+  "compiledOriginalWrongDestinationCleanup": {
+    "exit": 0,
+    "rendered": "[stdout] {\"moved\":true,\"treeDigest\":\"816a8159338a9360a140d495bb97f5e8ca583787ab00bca048ab62558365f399\",\"source\":\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\releases\\\\08bbecbc6259ec194ec417e8369dd1a37952f971\",\"createdAt\":\"2026-10-26T11:43:25.6169950Z\",\"activeTaskUnchanged\":true,\"evidence\":\"C:\\\\Users\\\\Komlan\\\\Documents\\\\PC-Reconnect-TLS-Evidence-20261026\\\\compiled-original-wrong-destination-08bbecb\",\"sourceCommit\":\"08bbecbc6259ec194ec417e8369dd1a37952f971\"}"
+  },
+  "delivery": {
+    "source": "08bbecbc6259ec194ec417e8369dd1a37952f971",
+    "publicationCommit": "e3d0787b1430dad73d722793a89267e11c902b87",
+    "deployment": "dpl_EYU53j3HxhEttLhpgiM4Q9ERsojt",
+    "url": "https://personal-commands-connection-f3w6axd4i-komlan-kouhikos-projects.vercel.app/setup/PersonalCommands-Setup-08bbecbc6259-x64.exe",
+    "sha256": "8a68e917b029e58c3d200626895692ce326a437498603bb78e7b7bce6b1c52dd",
+    "bytes": 24599479,
+    "macHttpsDownloadVerified": true,
+    "githubBytesVerified": true,
+    "win10DownloadVerified": true,
+    "installedAcceptancePending": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"error\":{\"code\":\"EXECUTABLE_DENIED\",\"message\":\"Executable not in ALLOWED_EXECUTABLES: powershell\"},\"requestId\":\"b84da14d-17c6-45a7-a8d3-dad7ed1595a6\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": {
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "isError": true
+}

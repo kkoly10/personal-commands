@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "installerSha256": "8a68e917b029e58c3d200626895692ce326a437498603bb78e7b7bce6b1c52dd",
+  "sourceCommit": "08bbecbc6259ec194ec417e8369dd1a37952f971",
+  "treeDigest": "816a8159338a9360a140d495bb97f5e8ca583787ab00bca048ab62558365f399",
+  "actualCompiledExecutable": true,
+  "nativeInstalledReadback": true,
+  "collisionRefused": true,
+  "syntheticControlsPreserved": true,
+  "liveInstallationChanged": false,
+  "root": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-compiled-nsis-owned-o1tB8g",
+  "logs": [
+    {
+      "step": "compiled-stage",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "step": "independent-installed-readback",
+      "exit": 0,
+      "stdout": "{\"ok\":true,\"sourceCommit\":\"08bbecbc6259ec194ec417e8369dd1a37952f971\",\"treeDigest\":\"816a8159338a9360a140d495bb97f5e8ca583787ab00bca048ab62558365f399\",\"createdAt\":\"2026-10-26T11:38:27.576Z\",\"fileCount\":1620,\"distribution\":\"development\",\"publisherAuthenticated\":false,\"sourceDirty\":false,\"platform\":\"win32\",\"arch\":\"x64\",\"nodeVersion\":\"v24.15.0\"}\n",
+      "stderr": ""
+    },
+    {
+      "step": "existing-destination-refusal",
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "ownedCleanupVerified": true
+}

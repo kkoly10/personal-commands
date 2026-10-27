@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"168acccf-016e-492c-8543-26b8b33c7049\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"plan\":\"probe\",\"state\":\"completed\",\"steps\":[],\"pending\":false,\"reasonCode\":\"\",\"operationId\":\"win11-20261025-2127-repaired-executor-probe\",\"completionScope\":\"OS_COMMAND_EXIT\",\"elevatedObserved\":true,\"requestedOutcomeVerified\":false,\"requestId\":\"e2b26c21-dbd2-4865-8ceb-98e237a592c5\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://personal-commands-connection-k0iggn8r3-komlan-kouhikos-projects.vercel.app/setup/PersonalCommands-Setup-6b29614f4815-x64.exe",
+  "httpStatus": 200,
+  "bytes": 24604627,
+  "sha256": "58c9993878e8858bfa55f91e96a5ef728c1ff0b69f391df41615c8e6132ce1de",
+  "headers": {
+    "content-type": "application/octet-stream",
+    "cache-control": "public, max-age=31536000, immutable",
+    "content-length": "24604627"
+  }
+}

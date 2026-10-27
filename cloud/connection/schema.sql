@@ -104,6 +104,14 @@ begin
     delete from pc_connection.requests where device_id=did and deadline<clock_now-interval '1 day';
   end if;
 
+  -- Device lock first, then only this device's requests. Expiry retains the
+  -- original no-replay distinction; one blocked device cannot stall all peers.
+  update pc_connection.requests set
+    result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REQUEST_TIMEOUT','outcome',case when state='queued' then 'not_started' else 'unknown' end,'retrySafe',state='queued')),
+    state=case when state='queued' then 'not_started' else 'unknown' end,args='{}'::jsonb
+    where device_id=did and ((state='queued' and coalesce(dispatch_deadline,deadline)<clock_now) or (state='dispatched' and deadline<clock_now));
+  delete from pc_connection.requests where device_id=did and deadline<clock_now-interval '1 day';
+
   if p_action='revoke' then
     update pc_connection.devices set revoked=true,last_seen=null where id=did;
     update pc_connection.requests set result=jsonb_build_object('error',jsonb_build_object('code','DEVICE_REVOKED','outcome',case when state='dispatched' then 'unknown' else 'not_started' end)),state=case when state='dispatched' then 'unknown' else 'not_started' end,args='{}' where device_id=did and state in ('queued','dispatched');

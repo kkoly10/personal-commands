@@ -1,0 +1,217 @@
+{
+  "cwd": "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-20261026\\agent",
+  "pid": 13392,
+  "args": [
+    "--import",
+    "./tests/isolate-state-env.mjs",
+    "--test",
+    "--test-name-pattern",
+    "native startup diagnostic",
+    "tests/windows-reconnect-feedback.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "✖ native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields (2285.4476ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "ℹ tests 1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "ℹ pass 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "ℹ fail 1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 2403.5905",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "✖ failing tests:",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "test at tests\\windows-reconnect-feedback.test.mjs:14:1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "✖ native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields (2285.4476ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "  SyntaxError: Unexpected end of JSON input",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "      at JSON.parse (<anonymous>)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "      at read (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-reconnect-feedback.test.mjs:16:326)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-reconnect-feedback.test.mjs:22:272)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "      at async Test.run (node:internal/test_runner/test:1208:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-26T05:31:55.646Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1792992715624,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 1,
+  "nextLine": 20,
+  "rendered": "[stdout] ✖ native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields (2285.4476ms)\n[stdout] ℹ tests 1\n[stdout] ℹ suites 0\n[stdout] ℹ pass 0\n[stdout] ℹ fail 1\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 2403.5905\n[stdout] \n[stdout] ✖ failing tests:\n[stdout] \n[stdout] test at tests\\windows-reconnect-feedback.test.mjs:14:1\n[stdout] ✖ native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields (2285.4476ms)\n[stdout]   SyntaxError: Unexpected end of JSON input\n[stdout]       at JSON.parse (<anonymous>)\n[stdout]       at read (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-reconnect-feedback.test.mjs:16:326)\n[stdout]       at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-reconnect-feedback.test.mjs:22:272)\n[stdout]       at async Test.run (node:internal/test_runner/test:1208:7)\n[stdout]       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)",
+  "timedOut": false,
+  "sessionId": "88717423-b1c4-4e81-a14a-ceb9a381b4c1",
+  "startedAt": "2026-10-26T05:31:52.985Z",
+  "truncated": false,
+  "durationMs": 2686,
+  "executable": "node",
+  "nextOffset": 20,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 923,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 923
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "43870bab-4edd-4a08-9d2c-03177aff8063",
+  "requestState": "completed"
+}

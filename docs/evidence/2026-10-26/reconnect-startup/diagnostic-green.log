@@ -1,0 +1,12 @@
+✔ bootstrap dependency failure creates a code-only first-party startup record (43.617125ms)
+✔ bootstrap preserves terminal exit mapping and omits unsafe failure text (149.76375ms)
+✔ safe health diagnostics retain known startup categories but exclude unknown text and credentials (8.310375ms)
+✔ health preserves fixed Windows bootstrap helper and configuration failures (2.682ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 254.684875

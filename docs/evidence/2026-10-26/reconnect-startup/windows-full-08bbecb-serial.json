@@ -1,0 +1,14 @@
+{
+  "source": "08bbecbc6259ec194ec417e8369dd1a37952f971",
+  "startedAt": "2026-10-26T11:51:04.925Z",
+  "endedAt": "2026-10-26T12:01:03.153Z",
+  "exit": 0,
+  "counts": {
+    "tests": 1142,
+    "pass": 980,
+    "fail": 0,
+    "skipped": 162
+  },
+  "sha256": "bf306be56c8232e6dc36edf45e71f1e181e7fde9b59844ea9ee4ebe00e4cad89",
+  "separateInstallerAcceptanceNotConcurrent": true
+}

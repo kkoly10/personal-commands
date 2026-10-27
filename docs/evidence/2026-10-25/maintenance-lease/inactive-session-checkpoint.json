@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "2415c054d9d0924ec60a2f472bf6eb7fb5beb7eb plus test-only harness corrections",
+  "windowsFull": {
+    "total": 1083,
+    "pass": 918,
+    "fail": 4,
+    "skip": 161,
+    "raw": "win10-2415c05-full-red.tap",
+    "sha256": "0f7ca2de56e0abc56f85bf06d443e48a82d56e8a16763aee1c66eb7b63ed8d84",
+    "failures": [
+      "temporary copied node.exe cleanup EBUSY",
+      "owner-control press TARGET_MISMATCH",
+      "supervisor fixture 15s deadline exceeded",
+      "menu fixture WINDOWS_DESKTOP_UNAVAILABLE"
+    ]
+  },
+  "isolatedOriginal": {
+    "total": 8,
+    "pass": 7,
+    "fail": 1,
+    "raw": "win10-2415c05-headless-isolated-red.tap",
+    "sha256": "b0a60b93f2f87c3d5835cb42f73d632de688dd07bb3ac31c74e9776751ca48e7",
+    "finding": "cleanup EBUSY reproduced; original supervisor fixture passed in isolation"
+  },
+  "correctedHeadless": {
+    "total": 11,
+    "pass": 11,
+    "fail": 0,
+    "skip": 0,
+    "raw": "win10-headless-harness-green.tap",
+    "sha256": "ce119445816fd6b0f6e7168fb3ee0f3b8bdff0d900f4d9944abba4f6ab2e05d0"
+  },
+  "desktopState": {
+    "observed": "WINDOWS_DESKTOP_UNAVAILABLE",
+    "ownerExplanation": "Another family member signed into her Windows session and is playing a game.",
+    "action": "Do not switch sessions, inject keep-awake input, focus UI, stop the game, or change policies. Foreground acceptance pending owner active session.",
+    "uncertainty": "The earlier TARGET_MISMATCH exact cause is not established by the subsequent desktop-unavailable observation."
+  },
+  "sourceChanges": "Only test ordering, bounded fixture cleanup retries and supervisor fixture deadline/diagnostics. No production timer or success assertion weakened.",
+  "database": {
+    "migrationApplied": true,
+    "liveFunctionSha256": "ca2c56bbc08baafa34de204c00062830e402a58c1e403789fc22055d827686bd"
+  },
+  "installation": "Not yet changed from 6ca8430 at this checkpoint; 2415 package preflight passed in inactive owner session."
+}

@@ -1,0 +1,13 @@
+{
+  "source": "08bbecbc6259ec194ec417e8369dd1a37952f971",
+  "startedAt": "2026-10-26T11:37:22.871Z",
+  "endedAt": "2026-10-26T11:48:28.527Z",
+  "exit": 1,
+  "counts": {
+    "tests": 1142,
+    "pass": 979,
+    "fail": 1,
+    "skipped": 162
+  },
+  "sha256": "093db377c50ec13190a16531c77158c7b8fa5d4ab8068680cef0beff714aeb18"
+}

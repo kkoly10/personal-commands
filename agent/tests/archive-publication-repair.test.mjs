@@ -1,6 +1,18 @@
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import {randomUUID} from 'node:crypto';import {execFileSync} from 'node:child_process';
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import {randomUUID,createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';
 import {tempConfig} from './helpers.mjs';import {publishArchive} from '../src/archive-publication.mjs';import {createExtendedSystemTools} from '../src/tools/system-extended.mjs';
+import {pathDigest} from '../src/path-digest.mjs';
 async function fixture(t){const c=await tempConfig({mode:'full'});t.after(async()=>{if(process.env.PC_REPAIR_EVIDENCE)await fs.cp(c.__root,path.join(process.env.PC_REPAIR_EVIDENCE,'archive-'+randomUUID()),{recursive:true});await fs.rm(c.__root,{recursive:true,force:true});});return c;}
+test('archive file sourceSha256 describes the actual captured bytes, separately from the path manifest',async t=>{
+ const c=await fixture(t),source=path.join(c.__root,'owned.zip'),destination=path.join(c.__root,'extracted'),bytes=Buffer.from('owned binary archive fixture\0\xff');await fs.writeFile(source,bytes);
+ const expected=createHash('sha256').update(bytes).digest('hex'),manifest=await pathDigest(source);
+ const result=await publishArchive(c,{source,destination},'extract',async(captured,stage)=>{assert.deepEqual(await fs.readFile(captured),bytes);await fs.mkdir(stage);await fs.writeFile(path.join(stage,'owned'),'output');});
+ assert.equal(result.sourceSha256,expected);assert.equal(result.sourceDigest,manifest.sha256);assert.equal(result.sourceDigestKind,'PATH_MANIFEST_SHA256');assert.equal(result.outputDigestKind,'PATH_MANIFEST_SHA256');assert.notEqual(expected,manifest.sha256);assert.equal(await fs.readFile(path.join(destination,'owned'),'utf8'),'output');
+});
+test('directory archive input identifies its tree digest without mislabelling it as a raw-file SHA',async t=>{
+ const c=await fixture(t),source=path.join(c.__root,'tree'),destination=path.join(c.__root,'owned.zip');await fs.mkdir(source);await fs.writeFile(path.join(source,'Québec.txt'),'owned 🧪');const manifest=await pathDigest(source);
+ const result=await publishArchive(c,{source,destination},'compress',async(_captured,stage)=>fs.writeFile(stage,'owned output'));
+ assert.equal(result.sourceSha256,undefined);assert.equal(result.sourceDigest,manifest.sha256);assert.equal(result.sourceDigestKind,'PATH_MANIFEST_SHA256');assert.equal(result.verified,true);
+});
 test('CAP-05 failed archive creation leaves existing output byte-for-byte intact',async t=>{
  const c=await fixture(t),source=path.join(c.__root,'source'),destination=path.join(c.__root,'output.zip');await fs.writeFile(source,'source');await fs.writeFile(destination,'original archive');
  await assert.rejects(publishArchive(c,{source,destination,overwrite:true},'compress',async(_source,stage)=>{await fs.writeFile(stage,'partial');throw Error('injected worker failure');}),/injected worker failure/);assert.equal(await fs.readFile(destination,'utf8'),'original archive');assert.equal(await fs.readFile(source,'utf8'),'source');assert.deepEqual(await fs.readdir(path.join(c.stateDir,'archives')),[]);

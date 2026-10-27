@@ -1,0 +1,50 @@
+{
+  "recordedAt": "2026-10-26T04:50:54Z",
+  "sourceCommit": "193266b2bb0ababe644bd424aa20cf9b9a87e6dc",
+  "desktopDeviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "laptopDeviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "desktopLastHeartbeat": "2026-10-26T04:16:46.910988Z",
+  "laptopTeamViewerInitiallyInstalled": false,
+  "officialDownload": {
+    "url": "https://download.teamviewer.com/download/TeamViewer_Setup_x64.exe",
+    "path": "C:\\Users\\Komlan\\Downloads\\TeamViewer_Setup_x64-20261026.exe",
+    "bytes": 85117640,
+    "sha256": "24625b7445d456a13880bf52bfb8ae3ffe8a1cd5ec6d12a8415a15552d79de7a",
+    "signatureStatus": "Valid",
+    "publisher": "TeamViewer Germany GmbH",
+    "downloadRequestId": "356ba170-2974-4b4b-9bb5-1d84d04c2182",
+    "signatureRequestId": "f8e16f72-4969-4395-9ec0-ae7689180c9e"
+  },
+  "launch": {
+    "mode": "Run only (one time use)",
+    "acceptRunRequestId": "8b28f91a-f449-458e-928b-3863ee0d31cc",
+    "inputAcknowledged": true,
+    "teamViewerProcessObserved": true,
+    "consentProcessObserved": true,
+    "screenCaptureRequestId": "97541d63-fda2-49cb-8550-ac86ddd84de9",
+    "screenCaptureError": "WINDOWS_DESKTOP_UNAVAILABLE",
+    "subsequentAppListError": "WINDOWS_DESKTOP_UNAVAILABLE",
+    "protectedPromptPixelsObserved": false,
+    "administratorExecutorEnrolled": false,
+    "persistentInstallationVerified": false,
+    "remoteSessionEstablished": false
+  },
+  "networkProbe": {
+    "at": "2026-10-26T04:46:33.8051308Z",
+    "target": "192.168.0.35",
+    "ping": true,
+    "tcp5938": false,
+    "interpretation": "No accepting TeamViewer LAN port observed; host cloud-session status is unknown."
+  },
+  "pendingOwnerActions": [
+    "Handle TeamViewer's Windows administrator confirmation on the laptop.",
+    "Open existing TeamViewer on the offline desktop and provide its host ID only. Enter authentication directly in TeamViewer when available, not in chat."
+  ],
+  "agentOutageCause": "unproven",
+  "upgradeRollbackCause": "specific driver or component unproven",
+  "newAgentInstallation": false,
+  "newOSUpgradeAttempt": false,
+  "permissionsChanged": false,
+  "securityAgentsChanged": false,
+  "cleanup": "Official downloaded installer and temporary one-time TeamViewer client are retained for the pending authorized recovery; no broad cleanup."
+}

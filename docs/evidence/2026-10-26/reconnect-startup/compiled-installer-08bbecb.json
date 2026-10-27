@@ -1,0 +1,22 @@
+{
+  "ok": false,
+  "error": {
+    "name": "AssertionError",
+    "message": "[{\"step\":\"compiled-stage\",\"exit\":0,\"stdout\":\"\",\"stderr\":\"\"},{\"step\":\"independent-installed-readback\",\"exit\":null}]\n\nnull !== 0\n",
+    "code": "ERR_ASSERTION"
+  },
+  "root": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-compiled-nsis-owned-0h0Y4G",
+  "logs": [
+    {
+      "step": "compiled-stage",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "step": "independent-installed-readback",
+      "exit": null
+    }
+  ],
+  "ownedCleanupVerified": true
+}

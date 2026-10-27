@@ -1,0 +1,35 @@
+{
+  "platform": "win32",
+  "scope": "owned isolated AgentRuntime with real Windows PowerShell output",
+  "elapsedMs": 3709.9248000000002,
+  "exitCode": 0,
+  "timedOut": false,
+  "sourceTruncated": true,
+  "renderedBytes": 16393,
+  "renderedSha256": "b245913563d31be5ed281126013d039d334315ed90286fc6607a535f2c4294e1",
+  "capture": {
+    "available": true,
+    "maximumBytesPerStream": 8388608,
+    "streams": {
+      "stdout": {
+        "bytes": 363269,
+        "observedBytes": 363269,
+        "truncated": false,
+        "unavailable": false
+      },
+      "stderr": {
+        "bytes": 0,
+        "observedBytes": 0,
+        "truncated": false,
+        "unavailable": false
+      }
+    }
+  },
+  "maxEventLoopGapMs": 130.94740000000002,
+  "ticks": 59,
+  "postCommandExitCode": 0,
+  "postCommandObserved": true,
+  "healthOk": true,
+  "stateRoot": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-yU6cU1",
+  "cleanedOwnedState": true
+}

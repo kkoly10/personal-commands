@@ -1,0 +1,1623 @@
+{
+  "health": {
+    "ok": true,
+    "mode": "full",
+    "release": {
+      "createdAt": "2026-10-26T03:22:05.750Z",
+      "treeDigest": "639dbe9866773851305a8d7db25fb84e3424bbc2f45e04f0fd474ed387a4d00d",
+      "sourceCommit": "7c4e5f667a0931149bf35b226b175a013ea8e711"
+    },
+    "processId": 14344,
+    "timestamp": "2026-10-26T05:06:13.652Z",
+    "killSwitch": {
+      "active": false,
+      "reason": "MARKER_ABSENT",
+      "safetyHoldActive": false,
+      "ownerEmergencyStopActive": false
+    },
+    "controlLimits": {
+      "keyboard": {
+        "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+      },
+      "mouseFallback": {
+        "enabled": true,
+        "reasonCode": "ENABLED"
+      },
+      "screenCapture": {
+        "enabled": true,
+        "osPermission": "NOT_PROBED_BY_HEALTH",
+        "maximumInlineBytes": 2097152
+      },
+      "systemDialogs": {
+        "cancelTool": null,
+        "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+        "discoveryTool": null,
+        "authentication": "HUMAN_REQUIRED",
+        "allSystemScreensSupported": false
+      }
+    },
+    "policyProfile": "personal_trusted_owner",
+    "configuredMode": "full",
+    "processSessions": 0,
+    "killSwitchActive": false,
+    "ownerTrustActive": true,
+    "safetyHoldActive": false,
+    "runtimeProvenance": {
+      "state": "unrecorded",
+      "nativeVerified": false,
+      "sourceVerified": false,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "authorizationBasis": "local_user_consent",
+    "localConsentStatus": "LOCAL_USER_FULL_CONTROL",
+    "processUptimeSeconds": 257,
+    "connectionDiagnostics": {
+      "state": "observed",
+      "source": "fixed_first_party_lifecycle_fields",
+      "status": {
+        "state": "connected",
+        "failures": 0,
+        "processId": 14344,
+        "telemetry": {
+          "failedWrites": 0
+        },
+        "updatedAt": "2026-10-26T05:06:13.632Z",
+        "ageSeconds": 0,
+        "activeCommands": 0,
+        "matchesCurrentProcess": true
+      },
+      "supervisor": {
+        "state": "read",
+        "events": [
+          {
+            "at": "2026-10-26T00:12:13.580Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 30,
+            "supervisorPid": 24728
+          },
+          {
+            "at": "2026-10-26T00:12:43.815Z",
+            "event": "worker_start_failed",
+            "supervisorPid": 24728
+          },
+          {
+            "at": "2026-10-26T00:12:43.815Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 30,
+            "supervisorPid": 24728
+          },
+          {
+            "at": "2026-10-26T00:13:14.039Z",
+            "event": "worker_start_failed",
+            "supervisorPid": 24728
+          },
+          {
+            "at": "2026-10-26T00:13:14.039Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 30,
+            "supervisorPid": 24728
+          },
+          {
+            "at": "2026-10-26T00:13:44.335Z",
+            "event": "worker_start_failed",
+            "supervisorPid": 24728
+          },
+          {
+            "at": "2026-10-26T00:13:44.335Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 30,
+            "supervisorPid": 24728
+          },
+          {
+            "at": "2026-10-26T01:47:51.002Z",
+            "event": "supervisor_started",
+            "supervisorPid": 24488
+          },
+          {
+            "at": "2026-10-26T01:47:51.354Z",
+            "event": "worker_started",
+            "workerPid": 10688,
+            "supervisorPid": 24488
+          },
+          {
+            "at": "2026-10-26T02:41:21.331Z",
+            "event": "supervisor_started",
+            "supervisorPid": 23756
+          },
+          {
+            "at": "2026-10-26T02:41:21.784Z",
+            "event": "worker_started",
+            "workerPid": 2548,
+            "supervisorPid": 23756
+          },
+          {
+            "at": "2026-10-26T02:48:28.838Z",
+            "event": "supervisor_started",
+            "supervisorPid": 2392
+          },
+          {
+            "at": "2026-10-26T02:48:29.193Z",
+            "event": "worker_started",
+            "workerPid": 16276,
+            "supervisorPid": 2392
+          },
+          {
+            "at": "2026-10-26T03:28:50.567Z",
+            "event": "supervisor_started",
+            "supervisorPid": 23216
+          },
+          {
+            "at": "2026-10-26T03:28:50.917Z",
+            "event": "worker_started",
+            "workerPid": 23784,
+            "supervisorPid": 23216
+          },
+          {
+            "at": "2026-10-26T04:12:43.780Z",
+            "event": "supervisor_started",
+            "supervisorPid": 13952
+          },
+          {
+            "at": "2026-10-26T04:12:44.293Z",
+            "event": "worker_started",
+            "workerPid": 13752,
+            "supervisorPid": 13952
+          },
+          {
+            "at": "2026-10-26T04:58:15.671Z",
+            "event": "supervisor_started",
+            "supervisorPid": 17432
+          },
+          {
+            "at": "2026-10-26T04:58:15.934Z",
+            "event": "worker_started",
+            "workerPid": 19500,
+            "supervisorPid": 17432
+          },
+          {
+            "at": "2026-10-26T04:58:17.248Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 19500,
+            "supervisorPid": 17432
+          },
+          {
+            "at": "2026-10-26T04:58:17.248Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 1,
+            "supervisorPid": 17432
+          },
+          {
+            "at": "2026-10-26T04:58:18.607Z",
+            "event": "supervisor_started",
+            "supervisorPid": 13280
+          },
+          {
+            "at": "2026-10-26T04:58:18.766Z",
+            "event": "worker_started",
+            "workerPid": 8492,
+            "supervisorPid": 13280
+          },
+          {
+            "at": "2026-10-26T04:58:24.780Z",
+            "event": "supervisor_started",
+            "supervisorPid": 9724
+          },
+          {
+            "at": "2026-10-26T04:58:24.942Z",
+            "event": "worker_started",
+            "workerPid": 18960,
+            "supervisorPid": 9724
+          },
+          {
+            "at": "2026-10-26T04:58:26.186Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 18960,
+            "supervisorPid": 9724
+          },
+          {
+            "at": "2026-10-26T04:58:26.186Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 1,
+            "supervisorPid": 9724
+          },
+          {
+            "at": "2026-10-26T04:58:27.994Z",
+            "event": "supervisor_started",
+            "supervisorPid": 19164
+          },
+          {
+            "at": "2026-10-26T04:58:28.149Z",
+            "event": "worker_started",
+            "workerPid": 17556,
+            "supervisorPid": 19164
+          },
+          {
+            "at": "2026-10-26T04:58:29.390Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 17556,
+            "supervisorPid": 19164
+          },
+          {
+            "at": "2026-10-26T04:58:29.392Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 1,
+            "supervisorPid": 19164
+          },
+          {
+            "at": "2026-10-26T04:58:30.405Z",
+            "event": "worker_started",
+            "workerPid": 20156,
+            "supervisorPid": 19164
+          },
+          {
+            "at": "2026-10-26T04:58:31.617Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 20156,
+            "supervisorPid": 19164
+          },
+          {
+            "at": "2026-10-26T04:58:31.617Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 2,
+            "supervisorPid": 19164
+          },
+          {
+            "at": "2026-10-26T04:58:33.661Z",
+            "event": "worker_started",
+            "workerPid": 9184,
+            "supervisorPid": 19164
+          },
+          {
+            "at": "2026-10-26T04:58:34.894Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 9184,
+            "supervisorPid": 19164
+          },
+          {
+            "at": "2026-10-26T04:58:34.894Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 4,
+            "supervisorPid": 19164
+          },
+          {
+            "at": "2026-10-26T04:58:38.980Z",
+            "event": "supervisor_started",
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:39.140Z",
+            "event": "worker_started",
+            "workerPid": 10368,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:40.423Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 10368,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:40.424Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 1,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:41.440Z",
+            "event": "worker_started",
+            "workerPid": 18304,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:42.831Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 18304,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:42.831Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 2,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:44.863Z",
+            "event": "worker_started",
+            "workerPid": 16852,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:46.107Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 16852,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:46.107Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 4,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:50.136Z",
+            "event": "worker_started",
+            "workerPid": 7276,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:51.352Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 7276,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:51.367Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 8,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:58:59.445Z",
+            "event": "worker_started",
+            "workerPid": 9568,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:59:00.680Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 9568,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:59:00.680Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 16,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:59:16.766Z",
+            "event": "worker_started",
+            "workerPid": 17072,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:59:18.064Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 17072,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:59:18.065Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 30,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:59:48.248Z",
+            "event": "worker_started",
+            "workerPid": 9160,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:59:49.544Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 9160,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T04:59:49.544Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 30,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T05:00:19.925Z",
+            "event": "worker_started",
+            "workerPid": 324,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T05:00:23.965Z",
+            "event": "worker_exited",
+            "exitCode": 1,
+            "workerPid": 324,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T05:00:23.967Z",
+            "event": "retry_scheduled",
+            "delaySeconds": 30,
+            "supervisorPid": 14048
+          },
+          {
+            "at": "2026-10-26T05:01:49.967Z",
+            "event": "supervisor_started",
+            "supervisorPid": 5600
+          },
+          {
+            "at": "2026-10-26T05:01:50.858Z",
+            "event": "worker_started",
+            "workerPid": 14344,
+            "supervisorPid": 5600
+          }
+        ],
+        "malformedRows": 0,
+        "historyLimited": true
+      },
+      "nativeCrashes": {
+        "state": "no_supervised_crash_in_retained_history"
+      },
+      "interpretation": "Historical records are evidence, not proof of the current process cause. A stale or unreadable telemetry file alone does not establish that the connected agent is offline.",
+      "lastWorkerFailure": {
+        "at": "2026-10-26T05:00:23.947Z",
+        "code": "UNCLASSIFIED_FAILURE",
+        "phase": "startup_or_worker",
+        "state": "recorded",
+        "processId": 324
+      }
+    },
+    "ownerEmergencyStopActive": false,
+    "requestId": "aa14fcf4-0c43-4552-892e-630e1acee04f",
+    "requestState": "completed"
+  },
+  "task": {
+    "cwd": "C:\\",
+    "pid": 19160,
+    "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\ddfb2bb6-1b12-4301-b5c8-6cbde687f2aa.ps1"
+    ],
+    "lines": [
+      {
+        "n": 0,
+        "kind": "stdout",
+        "text": "{",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 1,
+        "kind": "stdout",
+        "text": "    \"at\":  \"2026-10-26T05:06:18.7404850Z\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 2,
+        "kind": "stdout",
+        "text": "    \"os\":  \"Microsoft Windows 10 Pro\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 3,
+        "kind": "stdout",
+        "text": "    \"version\":  \"10.0.18363\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 4,
+        "kind": "stdout",
+        "text": "    \"boot\":  \"2026-10-26T05:01:12.5000000Z\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 5,
+        "kind": "stdout",
+        "text": "    \"taskState\":  \"Running\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 6,
+        "kind": "stdout",
+        "text": "    \"enabled\":  true,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 7,
+        "kind": "stdout",
+        "text": "    \"logonType\":  \"Interactive\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 8,
+        "kind": "stdout",
+        "text": "    \"runLevel\":  \"Limited\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 9,
+        "kind": "stdout",
+        "text": "    \"lastRun\":  \"2026-10-26T05:06:06.0000000Z\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 10,
+        "kind": "stdout",
+        "text": "    \"lastResult\":  2147946720,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 11,
+        "kind": "stdout",
+        "text": "    \"restartCount\":  999,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 12,
+        "kind": "stdout",
+        "text": "    \"triggers\":  [",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 13,
+        "kind": "stdout",
+        "text": "                     {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 14,
+        "kind": "stdout",
+        "text": "                         \"type\":  \"MSFT_TaskLogonTrigger\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 15,
+        "kind": "stdout",
+        "text": "                         \"enabled\":  true,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 16,
+        "kind": "stdout",
+        "text": "                         \"state\":  null,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 17,
+        "kind": "stdout",
+        "text": "                         \"interval\":  null",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 18,
+        "kind": "stdout",
+        "text": "                     },",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 19,
+        "kind": "stdout",
+        "text": "                     {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 20,
+        "kind": "stdout",
+        "text": "                         \"type\":  \"MSFT_TaskTimeTrigger\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 21,
+        "kind": "stdout",
+        "text": "                         \"enabled\":  true,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 22,
+        "kind": "stdout",
+        "text": "                         \"state\":  null,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 23,
+        "kind": "stdout",
+        "text": "                         \"interval\":  \"PT1M\"",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 24,
+        "kind": "stdout",
+        "text": "                     },",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 25,
+        "kind": "stdout",
+        "text": "                     {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 26,
+        "kind": "stdout",
+        "text": "                         \"type\":  \"MSFT_TaskSessionStateChangeTrigger\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 27,
+        "kind": "stdout",
+        "text": "                         \"enabled\":  true,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 28,
+        "kind": "stdout",
+        "text": "                         \"state\":  8,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 29,
+        "kind": "stdout",
+        "text": "                         \"interval\":  null",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 30,
+        "kind": "stdout",
+        "text": "                     },",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 31,
+        "kind": "stdout",
+        "text": "                     {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 32,
+        "kind": "stdout",
+        "text": "                         \"type\":  \"MSFT_TaskSessionStateChangeTrigger\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 33,
+        "kind": "stdout",
+        "text": "                         \"enabled\":  true,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 34,
+        "kind": "stdout",
+        "text": "                         \"state\":  1,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 35,
+        "kind": "stdout",
+        "text": "                         \"interval\":  null",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 36,
+        "kind": "stdout",
+        "text": "                     },",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 37,
+        "kind": "stdout",
+        "text": "                     {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 38,
+        "kind": "stdout",
+        "text": "                         \"type\":  \"MSFT_TaskSessionStateChangeTrigger\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 39,
+        "kind": "stdout",
+        "text": "                         \"enabled\":  true,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 40,
+        "kind": "stdout",
+        "text": "                         \"state\":  3,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 41,
+        "kind": "stdout",
+        "text": "                         \"interval\":  null",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 42,
+        "kind": "stdout",
+        "text": "                     }",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 43,
+        "kind": "stdout",
+        "text": "                 ]",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 44,
+        "kind": "stdout",
+        "text": "}",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      }
+    ],
+    "stdin": {
+      "closed": false,
+      "available": false,
+      "errorCode": null,
+      "eofRequested": false,
+      "writableEnded": false,
+      "writableFinished": false
+    },
+    "offset": 0,
+    "signal": null,
+    "status": "exited",
+    "taskId": null,
+    "endedAt": "2026-10-26T05:06:18.812Z",
+    "activity": {
+      "state": "finished",
+      "confidence": "observed_exit",
+      "lastInputAt": null,
+      "lastOutputAt": 1792991178789,
+      "partialOutput": [],
+      "waitingForInput": "not_observed"
+    },
+    "exitCode": 0,
+    "nextLine": 45,
+    "rendered": "[stdout] {\n[stdout]     \"at\":  \"2026-10-26T05:06:18.7404850Z\",\n[stdout]     \"os\":  \"Microsoft Windows 10 Pro\",\n[stdout]     \"version\":  \"10.0.18363\",\n[stdout]     \"boot\":  \"2026-10-26T05:01:12.5000000Z\",\n[stdout]     \"taskState\":  \"Running\",\n[stdout]     \"enabled\":  true,\n[stdout]     \"logonType\":  \"Interactive\",\n[stdout]     \"runLevel\":  \"Limited\",\n[stdout]     \"lastRun\":  \"2026-10-26T05:06:06.0000000Z\",\n[stdout]     \"lastResult\":  2147946720,\n[stdout]     \"restartCount\":  999,\n[stdout]     \"triggers\":  [\n[stdout]                      {\n[stdout]                          \"type\":  \"MSFT_TaskLogonTrigger\",\n[stdout]                          \"enabled\":  true,\n[stdout]                          \"state\":  null,\n[stdout]                          \"interval\":  null\n[stdout]                      },\n[stdout]                      {\n[stdout]                          \"type\":  \"MSFT_TaskTimeTrigger\",\n[stdout]                          \"enabled\":  true,\n[stdout]                          \"state\":  null,\n[stdout]                          \"interval\":  \"PT1M\"\n[stdout]                      },\n[stdout]                      {\n[stdout]                          \"type\":  \"MSFT_TaskSessionStateChangeTrigger\",\n[stdout]                          \"enabled\":  true,\n[stdout]                          \"state\":  8,\n[stdout]                          \"interval\":  null\n[stdout]                      },\n[stdout]                      {\n[stdout]                          \"type\":  \"MSFT_TaskSessionStateChangeTrigger\",\n[stdout]                          \"enabled\":  true,\n[stdout]                          \"state\":  1,\n[stdout]                          \"interval\":  null\n[stdout]                      },\n[stdout]                      {\n[stdout]                          \"type\":  \"MSFT_TaskSessionStateChangeTrigger\",\n[stdout]                          \"enabled\":  true,\n[stdout]                          \"state\":  3,\n[stdout]                          \"interval\":  null\n[stdout]                      }\n[stdout]                  ]\n[stdout] }",
+    "timedOut": false,
+    "sessionId": "4ff7c35f-3364-4462-b7d7-68c724e17fa9",
+    "startedAt": "2026-10-26T05:06:17.415Z",
+    "truncated": false,
+    "durationMs": 1383,
+    "executable": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "nextOffset": 45,
+    "rootExited": true,
+    "interactive": false,
+    "moreAvailable": false,
+    "outputCapture": {
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 0
+        },
+        "stdout": {
+          "bytes": 1656,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 1656
+        }
+      },
+      "available": true,
+      "maximumBytesPerStream": 8388608
+    },
+    "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+    "outputComplete": true,
+    "resourcePolicy": null,
+    "sourceTruncated": false,
+    "availableFromLine": 0,
+    "droppedBeforeOffset": false,
+    "resourceLimitExceeded": null,
+    "requestId": "a3223945-2d79-4fd8-9f10-31f646a45859",
+    "requestState": "completed"
+  },
+  "os": {
+    "cwd": "C:\\",
+    "pid": 756,
+    "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\Komlan\\.personal-commands-device\\runtime\\shell-scripts\\b1633e84-6d46-41a3-8373-f02ff85e209e.ps1"
+    ],
+    "lines": [
+      {
+        "n": 0,
+        "kind": "stdout",
+        "text": "{",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 1,
+        "kind": "stdout",
+        "text": "    \"events\":  [",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 2,
+        "kind": "stdout",
+        "text": "",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 3,
+        "kind": "stdout",
+        "text": "               ],",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 4,
+        "kind": "stdout",
+        "text": "    \"processes\":  [",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 5,
+        "kind": "stdout",
+        "text": "                      {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 6,
+        "kind": "stdout",
+        "text": "                          \"Name\":  \"TeamViewer_Service.exe\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 7,
+        "kind": "stdout",
+        "text": "                          \"ProcessId\":  5232,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 8,
+        "kind": "stdout",
+        "text": "                          \"ParentProcessId\":  816,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 9,
+        "kind": "stdout",
+        "text": "                          \"CreationDate\":  \"\\/Date(1792990883568)\\/\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 10,
+        "kind": "stdout",
+        "text": "                          \"ExecutablePath\":  null",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 11,
+        "kind": "stdout",
+        "text": "                      },",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 12,
+        "kind": "stdout",
+        "text": "                      {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 13,
+        "kind": "stdout",
+        "text": "                          \"Name\":  \"powershell.exe\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 14,
+        "kind": "stdout",
+        "text": "                          \"ProcessId\":  5600,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 15,
+        "kind": "stdout",
+        "text": "                          \"ParentProcessId\":  1620,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 16,
+        "kind": "stdout",
+        "text": "                          \"CreationDate\":  \"\\/Date(1792990902062)\\/\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 17,
+        "kind": "stdout",
+        "text": "                          \"ExecutablePath\":  \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\"",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 18,
+        "kind": "stdout",
+        "text": "                      },",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 19,
+        "kind": "stdout",
+        "text": "                      {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 20,
+        "kind": "stdout",
+        "text": "                          \"Name\":  \"node.exe\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 21,
+        "kind": "stdout",
+        "text": "                          \"ProcessId\":  14344,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 22,
+        "kind": "stdout",
+        "text": "                          \"ParentProcessId\":  5600,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 23,
+        "kind": "stdout",
+        "text": "                          \"CreationDate\":  \"\\/Date(1792990910834)\\/\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 24,
+        "kind": "stdout",
+        "text": "                          \"ExecutablePath\":  \"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\releases\\\\7c4e5f667a0931149bf35b226b175a013ea8e711\\\\agent\\\\runtime\\\\node.exe\"",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 25,
+        "kind": "stdout",
+        "text": "                      },",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 26,
+        "kind": "stdout",
+        "text": "                      {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 27,
+        "kind": "stdout",
+        "text": "                          \"Name\":  \"powershell.exe\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 28,
+        "kind": "stdout",
+        "text": "                          \"ProcessId\":  7156,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 29,
+        "kind": "stdout",
+        "text": "                          \"ParentProcessId\":  8552,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 30,
+        "kind": "stdout",
+        "text": "                          \"CreationDate\":  \"\\/Date(1792990960040)\\/\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 31,
+        "kind": "stdout",
+        "text": "                          \"ExecutablePath\":  \"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\"",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 32,
+        "kind": "stdout",
+        "text": "                      },",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 33,
+        "kind": "stdout",
+        "text": "                      {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 34,
+        "kind": "stdout",
+        "text": "                          \"Name\":  \"powershell.exe\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 35,
+        "kind": "stdout",
+        "text": "                          \"ProcessId\":  7548,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 36,
+        "kind": "stdout",
+        "text": "                          \"ParentProcessId\":  756,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 37,
+        "kind": "stdout",
+        "text": "                          \"CreationDate\":  \"\\/Date(1792991224865)\\/\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 38,
+        "kind": "stdout",
+        "text": "                          \"ExecutablePath\":  \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\"",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 39,
+        "kind": "stdout",
+        "text": "                      }",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 40,
+        "kind": "stdout",
+        "text": "                  ],",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 41,
+        "kind": "stdout",
+        "text": "    \"systemEvents\":  [",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 42,
+        "kind": "stdout",
+        "text": "                         {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 43,
+        "kind": "stdout",
+        "text": "                             \"atUtc\":  \"2026-10-26T05:01:21.8415762Z\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 44,
+        "kind": "stdout",
+        "text": "                             \"Id\":  6005,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 45,
+        "kind": "stdout",
+        "text": "                             \"ProviderName\":  \"EventLog\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 46,
+        "kind": "stdout",
+        "text": "                             \"message\":  \"The Event log service was started.\"",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 47,
+        "kind": "stdout",
+        "text": "                         },",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 48,
+        "kind": "stdout",
+        "text": "                         {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 49,
+        "kind": "stdout",
+        "text": "                             \"atUtc\":  \"2026-10-26T05:00:53.4393057Z\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 50,
+        "kind": "stdout",
+        "text": "                             \"Id\":  6006,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 51,
+        "kind": "stdout",
+        "text": "                             \"ProviderName\":  \"EventLog\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 52,
+        "kind": "stdout",
+        "text": "                             \"message\":  \"The Event log service was stopped.\"",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 53,
+        "kind": "stdout",
+        "text": "                         },",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 54,
+        "kind": "stdout",
+        "text": "                         {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 55,
+        "kind": "stdout",
+        "text": "                             \"atUtc\":  \"2026-10-26T05:00:49.8687457Z\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 56,
+        "kind": "stdout",
+        "text": "                             \"Id\":  1074,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 57,
+        "kind": "stdout",
+        "text": "                             \"ProviderName\":  \"User32\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 58,
+        "kind": "stdout",
+        "text": "                             \"message\":  \"The process C:\\\\Windows\\\\System32\\\\RuntimeBroker.exe (DESKTOP-MROET3A) has initiated the restart of computer DESKTOP-MROET3A on behalf of user DESKTOP-MROET3A\\\\Komlan for the following reason: Other (Unplanned)\\r\\n Reason Code: 0x0\\r\\n Shutdown Type: restart\\r\\n Comment: \"",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 59,
+        "kind": "stdout",
+        "text": "                         },",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 60,
+        "kind": "stdout",
+        "text": "                         {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 61,
+        "kind": "stdout",
+        "text": "                             \"atUtc\":  \"2026-10-26T04:11:14.0340654Z\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 62,
+        "kind": "stdout",
+        "text": "                             \"Id\":  6005,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 63,
+        "kind": "stdout",
+        "text": "                             \"ProviderName\":  \"EventLog\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 64,
+        "kind": "stdout",
+        "text": "                             \"message\":  \"The Event log service was started.\"",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 65,
+        "kind": "stdout",
+        "text": "                         },",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 66,
+        "kind": "stdout",
+        "text": "                         {",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 67,
+        "kind": "stdout",
+        "text": "                             \"atUtc\":  \"2026-10-26T04:10:11.4523013Z\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 68,
+        "kind": "stdout",
+        "text": "                             \"Id\":  6006,",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 69,
+        "kind": "stdout",
+        "text": "                             \"ProviderName\":  \"EventLog\",",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 70,
+        "kind": "stdout",
+        "text": "                             \"message\":  \"The Event log service was stopped.\"",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 71,
+        "kind": "stdout",
+        "text": "                         }",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 72,
+        "kind": "stdout",
+        "text": "                     ]",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      },
+      {
+        "n": 73,
+        "kind": "stdout",
+        "text": "}",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      }
+    ],
+    "stdin": {
+      "closed": false,
+      "available": false,
+      "errorCode": null,
+      "eofRequested": false,
+      "writableEnded": false,
+      "writableFinished": false
+    },
+    "offset": 0,
+    "signal": null,
+    "status": "exited",
+    "taskId": null,
+    "endedAt": "2026-10-26T05:07:05.591Z",
+    "activity": {
+      "state": "finished",
+      "confidence": "observed_exit",
+      "lastInputAt": null,
+      "lastOutputAt": 1792991225570,
+      "partialOutput": [],
+      "waitingForInput": "not_observed"
+    },
+    "exitCode": 0,
+    "nextLine": 74,
+    "rendered": "[stdout] {\n[stdout]     \"events\":  [\n[stdout] \n[stdout]                ],\n[stdout]     \"processes\":  [\n[stdout]                       {\n[stdout]                           \"Name\":  \"TeamViewer_Service.exe\",\n[stdout]                           \"ProcessId\":  5232,\n[stdout]                           \"ParentProcessId\":  816,\n[stdout]                           \"CreationDate\":  \"\\/Date(1792990883568)\\/\",\n[stdout]                           \"ExecutablePath\":  null\n[stdout]                       },\n[stdout]                       {\n[stdout]                           \"Name\":  \"powershell.exe\",\n[stdout]                           \"ProcessId\":  5600,\n[stdout]                           \"ParentProcessId\":  1620,\n[stdout]                           \"CreationDate\":  \"\\/Date(1792990902062)\\/\",\n[stdout]                           \"ExecutablePath\":  \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\"\n[stdout]                       },\n[stdout]                       {\n[stdout]                           \"Name\":  \"node.exe\",\n[stdout]                           \"ProcessId\":  14344,\n[stdout]                           \"ParentProcessId\":  5600,\n[stdout]                           \"CreationDate\":  \"\\/Date(1792990910834)\\/\",\n[stdout]                           \"ExecutablePath\":  \"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\releases\\\\7c4e5f667a0931149bf35b226b175a013ea8e711\\\\agent\\\\runtime\\\\node.exe\"\n[stdout]                       },\n[stdout]                       {\n[stdout]                           \"Name\":  \"powershell.exe\",\n[stdout]                           \"ProcessId\":  7156,\n[stdout]                           \"ParentProcessId\":  8552,\n[stdout]                           \"CreationDate\":  \"\\/Date(1792990960040)\\/\",\n[stdout]                           \"ExecutablePath\":  \"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\"\n[stdout]                       },\n[stdout]                       {\n[stdout]                           \"Name\":  \"powershell.exe\",\n[stdout]                           \"ProcessId\":  7548,\n[stdout]                           \"ParentProcessId\":  756,\n[stdout]                           \"CreationDate\":  \"\\/Date(1792991224865)\\/\",\n[stdout]                           \"ExecutablePath\":  \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\"\n[stdout]                       }\n[stdout]                   ],\n[stdout]     \"systemEvents\":  [\n[stdout]                          {\n[stdout]                              \"atUtc\":  \"2026-10-26T05:01:21.8415762Z\",\n[stdout]                              \"Id\":  6005,\n[stdout]                              \"ProviderName\":  \"EventLog\",\n[stdout]                              \"message\":  \"The Event log service was started.\"\n[stdout]                          },\n[stdout]                          {\n[stdout]                              \"atUtc\":  \"2026-10-26T05:00:53.4393057Z\",\n[stdout]                              \"Id\":  6006,\n[stdout]                              \"ProviderName\":  \"EventLog\",\n[stdout]                              \"message\":  \"The Event log service was stopped.\"\n[stdout]                          },\n[stdout]                          {\n[stdout]                              \"atUtc\":  \"2026-10-26T05:00:49.8687457Z\",\n[stdout]                              \"Id\":  1074,\n[stdout]                              \"ProviderName\":  \"User32\",\n[stdout]                              \"message\":  \"The process C:\\\\Windows\\\\System32\\\\RuntimeBroker.exe (DESKTOP-MROET3A) has initiated the restart of computer DESKTOP-MROET3A on behalf of user DESKTOP-MROET3A\\\\Komlan for the following reason: Other (Unplanned)\\r\\n Reason Code: 0x0\\r\\n Shutdown Type: restart\\r\\n Comment: \"\n[stdout]                          },\n[stdout]                          {\n[stdout]                              \"atUtc\":  \"2026-10-26T04:11:14.0340654Z\",\n[stdout]                              \"Id\":  6005,\n[stdout]                              \"ProviderName\":  \"EventLog\",\n[stdout]                              \"message\":  \"The Event log service was started.\"\n[stdout]                          },\n[stdout]                          {\n[stdout]                              \"atUtc\":  \"2026-10-26T04:10:11.4523013Z\",\n[stdout]                              \"Id\":  6006,\n[stdout]                              \"ProviderName\":  \"EventLog\",\n[stdout]                              \"message\":  \"The Event log service was stopped.\"\n[stdout]                          }\n[stdout]                      ]\n[stdout] }",
+    "timedOut": false,
+    "sessionId": "4335efce-a85b-4f31-add3-df58293f38de",
+    "startedAt": "2026-10-26T05:07:04.763Z",
+    "truncated": false,
+    "durationMs": 844,
+    "executable": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "nextOffset": 74,
+    "rootExited": true,
+    "interactive": false,
+    "moreAvailable": false,
+    "outputCapture": {
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 0
+        },
+        "stdout": {
+          "bytes": 3847,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 3847
+        }
+      },
+      "available": true,
+      "maximumBytesPerStream": 8388608
+    },
+    "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+    "outputComplete": true,
+    "resourcePolicy": null,
+    "sourceTruncated": false,
+    "availableFromLine": 0,
+    "droppedBeforeOffset": false,
+    "resourceLimitExceeded": null,
+    "requestId": "e86ce7fe-f7de-458c-bb6a-4fedf8991fba",
+    "requestState": "completed"
+  },
+  "exactFailureClassifier": {
+    "cwd": "C:\\Users\\Komlan\\Documents\\Win11-Upgrade-20261026",
+    "pid": 5272,
+    "args": [
+      "--input-type=module",
+      "-e",
+      "import {connectionDiagnostics} from './connection-diagnostics-public-node-categories.mjs';const d=await connectionDiagnostics({deviceConnectionStateDir:'C:\\\\Users\\\\Komlan\\\\.personal-commands-device'});console.log(JSON.stringify({lastWorkerFailure:d.lastWorkerFailure}));"
+    ],
+    "lines": [
+      {
+        "n": 0,
+        "kind": "stdout",
+        "text": "{\"lastWorkerFailure\":{\"state\":\"recorded\",\"at\":\"2026-10-26T05:00:23.947Z\",\"processId\":324,\"code\":\"SELF_SIGNED_CERT_IN_CHAIN\",\"phase\":\"startup_or_worker\"}}",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      }
+    ],
+    "stdin": {
+      "closed": false,
+      "available": false,
+      "errorCode": null,
+      "eofRequested": false,
+      "writableEnded": false,
+      "writableFinished": false
+    },
+    "offset": 0,
+    "signal": null,
+    "status": "exited",
+    "taskId": null,
+    "endedAt": "2026-10-26T05:16:23.584Z",
+    "activity": {
+      "state": "finished",
+      "confidence": "observed_exit",
+      "lastInputAt": null,
+      "lastOutputAt": 1792991783570,
+      "partialOutput": [],
+      "waitingForInput": "not_observed"
+    },
+    "exitCode": 0,
+    "nextLine": 1,
+    "rendered": "[stdout] {\"lastWorkerFailure\":{\"state\":\"recorded\",\"at\":\"2026-10-26T05:00:23.947Z\",\"processId\":324,\"code\":\"SELF_SIGNED_CERT_IN_CHAIN\",\"phase\":\"startup_or_worker\"}}",
+    "timedOut": false,
+    "sessionId": "acdab5b8-11e2-417b-b98b-5eaf1d0bf8d7",
+    "startedAt": "2026-10-26T05:16:23.366Z",
+    "truncated": false,
+    "durationMs": 239,
+    "executable": "node",
+    "nextOffset": 1,
+    "rootExited": true,
+    "interactive": false,
+    "moreAvailable": false,
+    "outputCapture": {
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 0
+        },
+        "stdout": {
+          "bytes": 154,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 154
+        }
+      },
+      "available": true,
+      "maximumBytesPerStream": 8388608
+    },
+    "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+    "outputComplete": true,
+    "resourcePolicy": {
+      "nodeHeapLimitMb": 2048
+    },
+    "sourceTruncated": false,
+    "availableFromLine": 0,
+    "droppedBeforeOffset": false,
+    "resourceLimitExceeded": null,
+    "requestId": "47b06784-0730-4496-82dd-7c3d77db0081",
+    "requestState": "completed"
+  },
+  "currentTlsProbe": {
+    "cwd": "C:\\Users\\Komlan\\Documents\\Win11-Upgrade-20261026",
+    "pid": 2296,
+    "args": [
+      "--input-type=module",
+      "-e",
+      "import https from 'node:https';import tls from 'node:tls';const certs=typeof tls.getCACertificates==='function'?{default:tls.getCACertificates('default').length,bundled:tls.getCACertificates('bundled').length,system:tls.getCACertificates('system').length}:null;const report={node:process.version,systemCaFlagSupported:process.allowedNodeEnvironmentFlags.has('--use-system-ca'),certs,probeHost:'personal-commands-connection.vercel.app'};await new Promise(resolve=>{const req=https.get('https://personal-commands-connection.vercel.app/health',{timeout:10000},res=>{const c=res.socket.getPeerCertificate(true);report.tls={authorized:res.socket.authorized,subject:c.subject,issuer:c.issuer,fingerprint256:c.fingerprint256,httpStatus:res.statusCode};res.resume();res.on('end',resolve);});req.on('timeout',()=>req.destroy());req.on('error',e=>{report.error={code:e.code};resolve();});});console.log(JSON.stringify(report));"
+    ],
+    "lines": [
+      {
+        "n": 0,
+        "kind": "stdout",
+        "text": "{\"node\":\"v24.15.0\",\"systemCaFlagSupported\":true,\"certs\":{\"default\":145,\"bundled\":145,\"system\":94},\"probeHost\":\"personal-commands-connection.vercel.app\",\"tls\":{\"authorized\":true,\"subject\":{\"CN\":\"*.vercel.app\"},\"issuer\":{\"C\":\"US\",\"O\":\"Google Trust Services\",\"CN\":\"WR1\"},\"fingerprint256\":\"8F:46:C4:A0:A2:89:BF:DE:40:60:D0:69:86:F2:AF:76:1E:E6:2D:66:8D:DE:97:2E:6B:EF:46:87:EE:4F:60:93\",\"httpStatus\":200}}",
+        "bytesOmitted": 0,
+        "lineTruncated": false
+      }
+    ],
+    "stdin": {
+      "closed": false,
+      "available": false,
+      "errorCode": null,
+      "eofRequested": false,
+      "writableEnded": false,
+      "writableFinished": false
+    },
+    "offset": 0,
+    "signal": null,
+    "status": "exited",
+    "taskId": null,
+    "endedAt": "2026-10-26T05:17:17.352Z",
+    "activity": {
+      "state": "finished",
+      "confidence": "observed_exit",
+      "lastInputAt": null,
+      "lastOutputAt": 1792991837338,
+      "partialOutput": [],
+      "waitingForInput": "not_observed"
+    },
+    "exitCode": 0,
+    "nextLine": 1,
+    "rendered": "[stdout] {\"node\":\"v24.15.0\",\"systemCaFlagSupported\":true,\"certs\":{\"default\":145,\"bundled\":145,\"system\":94},\"probeHost\":\"personal-commands-connection.vercel.app\",\"tls\":{\"authorized\":true,\"subject\":{\"CN\":\"*.vercel.app\"},\"issuer\":{\"C\":\"US\",\"O\":\"Google Trust Services\",\"CN\":\"WR1\"},\"fingerprint256\":\"8F:46:C4:A0:A2:89:BF:DE:40:60:D0:69:86:F2:AF:76:1E:E6:2D:66:8D:DE:97:2E:6B:EF:46:87:EE:4F:60:93\",\"httpStatus\":200}}",
+    "timedOut": false,
+    "sessionId": "e924898c-c528-4933-ac16-160eff682ab1",
+    "startedAt": "2026-10-26T05:17:17.062Z",
+    "truncated": false,
+    "durationMs": 288,
+    "executable": "node",
+    "nextOffset": 1,
+    "rootExited": true,
+    "interactive": false,
+    "moreAvailable": false,
+    "outputCapture": {
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 0
+        },
+        "stdout": {
+          "bytes": 402,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 402
+        }
+      },
+      "available": true,
+      "maximumBytesPerStream": 8388608
+    },
+    "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+    "outputComplete": true,
+    "resourcePolicy": {
+      "nodeHeapLimitMb": 2048
+    },
+    "sourceTruncated": false,
+    "availableFromLine": 0,
+    "droppedBeforeOffset": false,
+    "resourceLimitExceeded": null,
+    "requestId": "90445abb-2948-4029-93aa-841555a8cd9d",
+    "requestState": "completed"
+  }
+}

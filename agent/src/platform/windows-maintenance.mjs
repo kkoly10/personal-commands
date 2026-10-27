@@ -92,7 +92,24 @@ export async function readMaintenanceReceipt(file,{io=fs,wait=ms=>new Promise(re
   await wait(25);
  }
 }
-async function writeNew(file,value){const handle=await fs.open(file,'wx',0o600);try{await handle.writeFile(JSON.stringify(value));await handle.sync();}finally{await handle.close();}}
+async function writeNew(file,value,io=fs){const handle=await io.open(file,'wx',0o600);try{await handle.writeFile(JSON.stringify(value));await handle.sync();}finally{await handle.close();}}
+export async function writeMaintenanceLease(root,id,{io=fs,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms)),now=Date.now,check=async()=>{}}={}){
+ const temp=path.join(root,'lease-'+randomUUID()+'.tmp'),expiresAt=now()+5000;
+ let leaseStage='authority_recheck',leaseAttempts=0;
+ try{
+  await check();leaseStage='prepare';await writeNew(temp,{version:1,id,expiresAt},io);
+  // Windows can briefly refuse replacement while a reader holds a handle.
+  // Retry this same snapshot only; never unlink the current authority lease,
+  // refresh its expiry, replay the operation, or ignore a permanent denial.
+  for(let attempt=0;attempt<8;attempt++){
+   leaseStage='authority_recheck';await check();leaseStage='expiry';if(now()>=expiresAt)throw fail('MAINTENANCE_AUTHORITY_LEASE_EXPIRED');
+   leaseStage='rename';leaseAttempts++;
+   try{await io.rename(temp,path.join(root,'lease.json'));return;}
+   catch(error){if(attempt===7||!transientReadCodes.has(error.code))throw error;await wait(50);}
+  }
+ }catch(error){const code=/^[A-Z][A-Z0-9_]{1,79}$/.test(error.code??'')?error.code:'MAINTENANCE_LEASE_WRITE_FAILED';throw new AgentError(code,code,{leaseStage,leaseAttempts});
+ }finally{await io.rm(temp,{force:true}).catch(()=>{});}
+}
 function verifiedStorage(broker){
  if(broker?.storageVerified!==true||typeof broker.installRoot!=='string'||broker.installRoot.length>1024||!path.isAbsolute(broker.installRoot))throw fail('MAINTENANCE_RECEIPT_STORAGE_UNVERIFIED');
  return broker.installRoot;
@@ -156,15 +173,15 @@ export class WindowsMaintenance {
  }
  root(id){return path.join(this.config.stateDir,'maintenance',id);}
  async privileges(){return this.probe({platform:this.config.platform??process.platform,stateDir:this.config.stateDir});}
- async writeLease(root,id){const temp=path.join(root,'lease-'+randomUUID()+'.tmp');await writeNew(temp,{version:1,id,expiresAt:Date.now()+5000});try{await fs.rename(temp,path.join(root,'lease.json'));}finally{await fs.rm(temp,{force:true}).catch(()=>{});}}
+ async writeLease(root,id,check){return writeMaintenanceLease(root,id,{check});}
  async renewLeases(){
   if(this.closed||this.checking)return;this.checking=true;
   try{for(const [id,task] of this.active){let stage='receipt_read';try{
    const result=await this.readReceipt(path.join(task.resultRoot,'result.json'));
    if(result&&terminalStates.has(result.state)){this.active.delete(id);continue;}
    stage='authority_recheck';await task.check();if(this.closed){task.cancel({stage:'runtime_closed',code:'AGENT_CLOSED'});continue;}
-   stage='lease_write';await this.writeLease(task.root,id);
-  }catch(error){task.cancel({stage,code:error.code,receiptStage:error.details?.receiptStage,systemCode:error.details?.systemCode,snapshotChanged:error.details?.snapshotChanged});this.active.delete(id);}}}finally{this.checking=false;}
+   stage='lease_write';await this.writeLease(task.root,id,async()=>{stage='authority_recheck';await task.check();if(this.closed)throw fail('AGENT_CLOSED');stage='lease_write';});
+  }catch(error){task.cancel({stage,code:error.code,receiptStage:error.details?.receiptStage,systemCode:error.details?.systemCode,snapshotChanged:error.details?.snapshotChanged,leaseStage:error.details?.leaseStage,leaseAttempts:error.details?.leaseAttempts});this.active.delete(id);}}}finally{this.checking=false;}
  }
  async request(operationId,context){
   const id=this.key(operationId,context),root=this.root(id),request=await this.readReceipt(path.join(root,'request.json'));
@@ -184,7 +201,7 @@ export class WindowsMaintenance {
   const result=await this.readReceipt(path.join(protectedRoot,'result.json'));
   const diagnostic=await this.readReceipt(path.join(root,'monitor-observation.json')).catch(()=>null);
   // User-owned diagnostics explain monitor decisions, never certify OS effects.
-  const localMonitorObservation=diagnostic?.version===1&&diagnostic.id===id&&['receipt_read','authority_recheck','lease_write','runtime_closed'].includes(diagnostic.stage)?{authoritative:false,source:'local_runtime_monitor',stage:diagnostic.stage,reasonCode:/^[A-Z][A-Z0-9_]{1,79}$/.test(diagnostic.reasonCode)?diagnostic.reasonCode:'MAINTENANCE_MONITOR_FAILED',receiptStage:['lstat','open','snapshot','read','parse'].includes(diagnostic.receiptStage)?diagnostic.receiptStage:null,systemCode:transientReadCodes.has(diagnostic.systemCode)?diagnostic.systemCode:null,snapshotChanged:diagnostic.snapshotChanged===true}:null;
+  const localMonitorObservation=diagnostic?.version===1&&diagnostic.id===id&&['receipt_read','authority_recheck','lease_write','runtime_closed'].includes(diagnostic.stage)?{authoritative:false,source:'local_runtime_monitor',stage:diagnostic.stage,reasonCode:/^[A-Z][A-Z0-9_]{1,79}$/.test(diagnostic.reasonCode)?diagnostic.reasonCode:'MAINTENANCE_MONITOR_FAILED',receiptStage:['lstat','open','snapshot','read','parse'].includes(diagnostic.receiptStage)?diagnostic.receiptStage:null,systemCode:transientReadCodes.has(diagnostic.systemCode)?diagnostic.systemCode:null,snapshotChanged:diagnostic.snapshotChanged===true,...(['authority_recheck','prepare','expiry','rename'].includes(diagnostic.leaseStage)?{leaseStage:diagnostic.leaseStage}:{}),...(Number.isInteger(diagnostic.leaseAttempts)&&diagnostic.leaseAttempts>=0&&diagnostic.leaseAttempts<=8?{leaseAttempts:diagnostic.leaseAttempts}:{})}:null;
   if(result){
    if(!validReceipt(result,request,id))throw fail('MAINTENANCE_RECEIPT_INVALID');
    if(terminalStates.has(result.state))this.active.delete(id);
@@ -202,7 +219,7 @@ export class WindowsMaintenance {
    }
   }
   const launch=await this.readReceipt(path.join(root,'launcher.json'));
-  if(launch&&(launch.exitCode!==0||launch.reasonCode))return {operationId,plan:request.plan,state:'failed',pending:false,reasonCode:launch.reasonCode??'MAINTENANCE_LAUNCH_FAILED',requestedOutcomeVerified:false};
+  if(launch&&(launch.exitCode!==0||launch.reasonCode))return {operationId,plan:request.plan,state:'failed',pending:false,reasonCode:launch.reasonCode??'MAINTENANCE_LAUNCH_FAILED',requestedOutcomeVerified:false,...(localMonitorObservation?{localMonitorObservation}:{}),...(launch.dispatchAttempted===false?{effectOutcome:'not_dispatched',dispatchObservation:'local_runtime_pre_dispatch'}:{})};
   return {operationId,plan:request.plan,state:'submitted',pending:true,effectOutcome:'unconfirmed',elevation:request.executorBasis,requestedOutcomeVerified:false,...(localMonitorObservation?{localMonitorObservation}:{}),instruction:'Inspect this same operation with system.maintenance.status. Do not submit a new operation to retry an unconfirmed result.'};
  }
  async run({operationId,plan,expectedHostname,driverZipPath,driverZipSha256,driverInfPath,deviceHardwareId},context){
@@ -233,20 +250,26 @@ export class WindowsMaintenance {
   try{await fs.mkdir(root,{mode:0o700});}catch(error){if(error.code==='EEXIST')throw fail('MAINTENANCE_RECONCILIATION_REQUIRED');throw error;}
   const request={version:1,id,ownerHash:hash(context.ownerClientId),plan,networkAllowed:(context.effectiveConfig??this.config).allowNetworkCommands===true,...driver,fingerprint:requestFingerprint({plan,...driver}),createdAt:new Date().toISOString(),deadline:Date.now()+2*60*60*1000,parentPid:process.pid,parentStartTicks:observed.subjectStartTicks,expectedHostname:expectedHostname??this.config.hostname,leaseRequired:true,executorBasis:brokerReady?'existing_enrolled_executor':'existing_elevated_token',portableLibrarySha256:brokerReady?observed.broker.portableLibrarySha256:hash(await fs.readFile(new URL('./windows-portable-os.ps1',import.meta.url))),driverLibrarySha256:plan==='signed_driver_install'?observed.broker.driverLibrarySha256:null,driverUpdateSha256:plan==='signed_driver_install'?observed.broker.driverUpdateSha256:null,upgradeLibrarySha256:plan==='upgrade_diagnostics'?observed.broker.upgradeLibrarySha256:null,helperSha256:brokerReady?observed.broker.sourceSha256:hash(await fs.readFile(helper)),processHostSha256:brokerReady?observed.broker.processHostSha256:hash(await fs.readFile(this.hostPath)),stopPaths:[this.config.killSwitchFile,path.join(this.config.stateDir,'PRIVATE_HUMAN')].filter(Boolean)};
   await writeNew(path.join(root,'request.json'),request);
-  await this.writeLease(root,id);
-  // Durable dispatch precedes notification. A crash or lost reply does not
-  // permit another repair attempt; the protected worker has a durable claim.
-  await writeNew(path.join(root,'dispatch.json'),{version:1,id,createdAt:new Date().toISOString()});
   const cancel=diagnostic=>{
-   if(diagnostic)try{fsSync.writeFileSync(path.join(root,'monitor-observation.json'),JSON.stringify({version:1,id,stage:diagnostic.stage,reasonCode:/^[A-Z][A-Z0-9_]{1,79}$/.test(diagnostic.code)?diagnostic.code:'MAINTENANCE_MONITOR_FAILED',receiptStage:diagnostic.receiptStage,systemCode:diagnostic.systemCode,snapshotChanged:diagnostic.snapshotChanged===true}),{flag:'wx',mode:0o600});}catch{}
+   if(diagnostic)try{fsSync.writeFileSync(path.join(root,'monitor-observation.json'),JSON.stringify({version:1,id,stage:diagnostic.stage,reasonCode:/^[A-Z][A-Z0-9_]{1,79}$/.test(diagnostic.code)?diagnostic.code:'MAINTENANCE_MONITOR_FAILED',receiptStage:diagnostic.receiptStage,systemCode:diagnostic.systemCode,snapshotChanged:diagnostic.snapshotChanged===true,leaseStage:diagnostic.leaseStage,leaseAttempts:diagnostic.leaseAttempts}),{flag:'wx',mode:0o600});}catch{}
    try{fsSync.writeFileSync(path.join(root,'cancel'),'cancelled',{flag:'wx',mode:0o600});}catch{}
   };
+  let dispatchAttempted=false;
   try{
+   await this.writeLease(root,id,async()=>{await context.assertActive?.();await context.recheckAuthorization?.();if(this.closed)throw fail('AGENT_CLOSED');});
+   // Once even the durable dispatch write is attempted, an error is uncertain.
+   // Never turn an ACK/write failure into permission to replay an OS effect.
+   dispatchAttempted=true;
+   await writeNew(path.join(root,'dispatch.json'),{version:1,id,createdAt:new Date().toISOString()});
    await context.assertActive?.();
    const launcher=this.launch({taskRoot:root,brokerReady,requestSha256:hash(JSON.stringify(request)),onExit:record=>writeNew(path.join(root,'launcher.json'),record).catch(()=>{})});
    this.active.set(id,{owner:context.ownerClientId,actorKind:context.actorKind,cancel,launcher,root,resultRoot,check:async()=>{await context.assertActive?.();await context.recheckAuthorization?.();}});
    await context.assertActive?.();
-  }catch(error){cancel();throw error;}
+  }catch(error){
+   cancel(!dispatchAttempted?{stage:'lease_write',code:error.code,leaseStage:error.details?.leaseStage,leaseAttempts:error.details?.leaseAttempts}:undefined);
+   if(!dispatchAttempted){const code=/^[A-Z][A-Z0-9_]{1,79}$/.test(error.code??'')?error.code:'MAINTENANCE_PREPARATION_FAILED';await writeNew(path.join(root,'launcher.json'),{exitCode:null,reasonCode:code,dispatchAttempted:false}).catch(()=>{});}
+   throw error;
+  }
   return this.status({operationId},context);
  }
  async cancel({operationId},context){

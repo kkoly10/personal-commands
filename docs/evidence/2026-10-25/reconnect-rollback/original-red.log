@@ -1,0 +1,104 @@
+✖ failed Reconnect restores an enabled schedule after stop refusal without a replacement start (800.1649ms)
+✔ failed Reconnect preserves an originally disabled schedule and explicit controls (470.1428ms)
+✔ failed scheduler disable leaves status and enabled state untouched (459.8114ms)
+✖ uncertain start preserves prior status evidence and never retries the start (489.1392ms)
+✔ uncertain start keeps newly written status instead of restoring stale evidence over it (479.0913ms)
+✖ Reconnect rollback refuses to modify a concurrently replaced task definition (482.8918ms)
+✖ Reconnect reports original and restoration failure without claiming recovery (463.2465ms)
+✔ failed explicit Disconnect keeps its pause and never restores automatic recovery (477.2894ms)
+✖ successful explicit Reconnect enables once and preserves Stop/privacy while retaining old evidence (473.9046ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 4
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4711.4084
+
+✖ failing tests:
+
+test at tests\windows-reconnect-rollback.test.mjs:39:1
+✖ failed Reconnect restores an enabled schedule after stop refusal without a replacement start (800.1649ms)
+  AssertionError [ERR_ASSERTION]: failed Reconnect stranded the previously enabled scheduled worker
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/reconnect-rollback-20261025-2125/agent/tests/windows-reconnect-rollback.test.mjs:41:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\windows-reconnect-rollback.test.mjs:54:1
+✖ uncertain start preserves prior status evidence and never retries the start (489.1392ms)
+  AssertionError [ERR_ASSERTION]: old telemetry must be retained, not deleted
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/reconnect-rollback-20261025-2125/agent/tests/windows-reconnect-rollback.test.mjs:57:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\windows-reconnect-rollback.test.mjs:64:1
+✖ Reconnect rollback refuses to modify a concurrently replaced task definition (482.8918ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /changed/i. Input:
+  
+  'owned stop failure'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/reconnect-rollback-20261025-2125/agent/tests/windows-reconnect-rollback.test.mjs:65:206)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'owned stop failure',
+    expected: /changed/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\windows-reconnect-rollback.test.mjs:67:1
+✖ Reconnect reports original and restoration failure without claiming recovery (463.2465ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /owned restore failure/. Input:
+  
+  'owned stop failure'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/reconnect-rollback-20261025-2125/agent/tests/windows-reconnect-rollback.test.mjs:68:170)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'owned stop failure',
+    expected: /owned restore failure/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\windows-reconnect-rollback.test.mjs:74:1
+✖ successful explicit Reconnect enables once and preserves Stop/privacy while retaining old evidence (473.9046ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/PersonalCommands/qa/reconnect-rollback-20261025-2125/agent/tests/windows-reconnect-rollback.test.mjs:78:47)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
