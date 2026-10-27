@@ -156,6 +156,62 @@ test('signed driver interruption retains an attempted, unconfirmed effect withou
  await fs.writeFile(path.join(root,'result.json'),JSON.stringify(blocked));const refused=await m.status(a,context);assert.equal(refused.effectOutcome,'not_dispatched');assert.equal(refused.reasonCode,'MAINTENANCE_DRIVER_RECONCILIATION_REQUIRED');assert.equal(refused.pending,false);
 });
 
+test('Mesh service recovery is fixed to this hostname and existing protected executor',async t=>{
+ const {m,c,launches}=await fixture(t,{protectedExecutor:true});
+ const a={operationId:'mesh-service-owned-001',plan:'mesh_service_recover',expectedHostname:c.hostname};
+ await assert.rejects(m.run({...a,expectedHostname:'OTHER-PC'},context),{code:'MAINTENANCE_TARGET_REQUIRED'});
+ await m.run(a,context);
+ assert.equal((await m.request(a.operationId,context)).request.expectedHostname,c.hostname);
+ assert.equal((await m.run(a,context)).idempotentReplay,true);
+ assert.equal(launches.length,1);
+});
+
+test('Mesh service recovery binds the durable request to its original computer name',async t=>{
+ const {m,c,launches}=await fixture(t,{protectedExecutor:true});
+ const a={operationId:'mesh-host-bound-001',plan:'mesh_service_recover',expectedHostname:c.hostname};
+ await m.run(a,context);
+ const {root,request:stored}=await m.request(a.operationId,context);
+ assert.equal((await m.run({...a,expectedHostname:c.hostname.toUpperCase()},context)).idempotentReplay,true);
+ m.config.hostname='RENAMED-PC';
+ await assert.rejects(m.run({...a,expectedHostname:'RENAMED-PC'},context),{code:'MAINTENANCE_CONFLICT'});
+ for(const expectedHostname of ['RENAMED-PC',null,7,{}]){
+  await fs.writeFile(path.join(root,'request.json'),JSON.stringify({...stored,expectedHostname}));
+  await assert.rejects(m.status(a,context),{code:'MAINTENANCE_RECEIPT_INVALID'});
+ }
+ const missing={...stored};delete missing.expectedHostname;
+ await fs.writeFile(path.join(root,'request.json'),JSON.stringify(missing));
+ await assert.rejects(m.status(a,context),{code:'MAINTENANCE_RECEIPT_INVALID'});
+ assert.equal(launches.length,1);
+});
+
+test('Mesh service receipt requires the exact protected service and Running readback',async t=>{
+ const {m,c}=await fixture(t,{protectedExecutor:true});
+ const a={operationId:'mesh-service-receipt-001',plan:'mesh_service_recover',expectedHostname:c.hostname};await m.run(a,context);
+ const {id,request:stored}=await m.request(a.operationId,context),root=await m.receiptRoot(stored,id);await fs.mkdir(root,{recursive:true});
+ const step={index:0,command:'service.mesh_agent_recover',exitCode:0,restartRequired:false,serviceName:'Mesh Agent',serviceIdentityVerified:true,serviceBinarySha256:'a'.repeat(64),attempted:true,beforeState:'Stopped',afterState:'Running',readbackState:'verified'};
+ const result={version:1,id,fingerprint:stored.fingerprint,plan:stored.plan,state:'completed',effectOutcome:'verified',elevatedObserved:true,steps:[step]};
+ for(const changed of [{serviceName:'Other Agent'},{serviceIdentityVerified:false},{serviceBinarySha256:'bad'},{attempted:false},{beforeState:'unknown'},{afterState:'Stopped'},{readbackState:'unconfirmed'},{restartRequired:true},{exitCode:1}]){
+  await fs.writeFile(path.join(root,'result.json'),JSON.stringify({...result,steps:[{...step,...changed}]}));await assert.rejects(m.status(a,context),{code:'MAINTENANCE_RECEIPT_INVALID'});
+ }
+ await fs.writeFile(path.join(root,'result.json'),JSON.stringify({...result,effectOutcome:'unconfirmed'}));await assert.rejects(m.status(a,context),{code:'MAINTENANCE_RECEIPT_INVALID'});
+ await fs.writeFile(path.join(root,'result.json'),JSON.stringify(result));
+ const status=await m.status(a,context);assert.equal(status.completionScope,'MESH_SERVICE_RUNNING_READBACK');assert.equal(status.steps[0].beforeState,'Stopped');assert.equal(status.steps[0].afterState,'Running');assert.equal(status.effectOutcome,'verified');
+ await fs.writeFile(path.join(root,'result.json'),JSON.stringify({...result,steps:[{...step,serviceName:'KocreRecoveryAgent',attempted:false,beforeState:'Running'}]}));
+ const branded=await m.status(a,context);assert.equal(branded.steps[0].serviceName,'KocreRecoveryAgent');assert.equal(branded.steps[0].attempted,false);
+});
+
+test('missing Mesh binary is a failed non-dispatch and a start attempt remains unconfirmed',async t=>{
+ const {m,c,launches}=await fixture(t,{protectedExecutor:true});
+ const a={operationId:'mesh-service-missing-001',plan:'mesh_service_recover',expectedHostname:c.hostname};await m.run(a,context);
+ const {id,request:stored}=await m.request(a.operationId,context),root=await m.receiptRoot(stored,id);await fs.mkdir(root,{recursive:true});
+ await fs.writeFile(path.join(root,'result.json'),JSON.stringify({version:1,id,fingerprint:stored.fingerprint,plan:stored.plan,state:'failed',reasonCode:'MESH_AGENT_BINARY_MISSING',elevatedObserved:true,steps:[]}));
+ assert.equal((await m.status(a,context)).reasonCode,'MESH_AGENT_BINARY_MISSING');
+ assert.equal((await m.run(a,context)).idempotentReplay,true);assert.equal(launches.length,1);
+ const step={index:0,command:'service.mesh_agent_recover',exitCode:-1,restartRequired:false,serviceName:'Mesh Agent',serviceIdentityVerified:true,serviceBinarySha256:'a'.repeat(64),attempted:true,beforeState:'Stopped',afterState:'unknown',readbackState:'unconfirmed'};
+ await fs.writeFile(path.join(root,'result.json'),JSON.stringify({version:1,id,fingerprint:stored.fingerprint,plan:stored.plan,state:'cancelled',reasonCode:'OWNER_CONTROL_STOPPED',effectOutcome:'unconfirmed',elevatedObserved:true,steps:[step]}));
+ const status=await m.status(a,context);assert.equal(status.effectOutcome,'unconfirmed');assert.equal(status.steps[0].attempted,true);
+});
+
 test('native parser, bounded file reads and ACL construction qualify without installing an executor',{skip:process.platform!=='win32'},async t=>{
  const c=await tempConfig();t.after(()=>fs.rm(c.__root,{recursive:true,force:true}));
  const script=fileURLToPath(new URL('./fixtures/windows-maintenance-io.ps1',import.meta.url)),root=fileURLToPath(new URL('../',import.meta.url));

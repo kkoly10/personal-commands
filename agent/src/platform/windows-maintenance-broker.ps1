@@ -144,7 +144,7 @@ try {
      $request=Read-MaintenanceJson (Join-Path $root 'request.json')
      $lease=Read-MaintenanceJson (Join-Path $root 'lease.json') 8192
      $now=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
-     if($request.version -ne 1 -or $request.id -cne $id -or $request.ownerHash -notmatch '^[a-f0-9]{64}$' -or $request.helperSha256 -cne $manifest.hashes.'windows-maintenance.ps1' -or $request.plan -notin @('probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset','signed_driver_install','upgrade_diagnostics') -or $lease.id -cne $id -or [long]$lease.expiresAt -le $now -or [long]$lease.expiresAt -gt $now+6000 -or [long]$request.deadline -le $now -or [long]$request.deadline -gt $now+7260000){continue}
+     if($request.version -ne 1 -or $request.id -cne $id -or $request.ownerHash -notmatch '^[a-f0-9]{64}$' -or $request.helperSha256 -cne $manifest.hashes.'windows-maintenance.ps1' -or $request.plan -notin @('probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset','signed_driver_install','upgrade_diagnostics','mesh_service_recover') -or $lease.id -cne $id -or [long]$lease.expiresAt -le $now -or [long]$lease.expiresAt -gt $now+6000 -or [long]$request.deadline -le $now -or [long]$request.deadline -gt $now+7260000){continue}
      if($request.plan -eq 'upgrade_diagnostics' -and $request.upgradeLibrarySha256 -cne $manifest.hashes.'windows-upgrade-evidence.ps1'){continue}
      if($request.plan -eq 'signed_driver_install'){
       $driverLibrary=Join-Path $PSScriptRoot 'windows-signed-driver.ps1'
@@ -152,6 +152,8 @@ try {
       if($request.driverLibrarySha256 -cne $manifest.hashes.'windows-signed-driver.ps1' -or $request.driverUpdateSha256 -cne $manifest.hashes.'windows-driver-update.ps1' -or -not (Test-AdministratorOwnedPath $driverLibrary) -or -not (Test-AdministratorOwnedPath $driverUpdate)){continue}
       . $driverLibrary
       try{Assert-SignedDriverRequest $request}catch{continue}
+     }elseif($request.plan -eq 'mesh_service_recover'){
+      if($request.expectedHostname -isnot [string] -or -not $request.expectedHostname -or $request.expectedHostname.Length -gt 128 -or $request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes(($request.plan+[char]0+$request.expectedHostname.ToLowerInvariant()))))){continue}
      }elseif($request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes($request.plan)))){continue}
      $driverBlocked=$request.plan -eq 'signed_driver_install' -and (Test-UnresolvedDriverEffect)
      # Claim and all privileged outputs are in administrator-owned storage.

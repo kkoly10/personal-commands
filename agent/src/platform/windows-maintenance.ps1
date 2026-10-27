@@ -18,7 +18,7 @@ if($Mode -eq 'Inspect') {
  [ordered]@{version=1;elevated=[bool](Get-ProcessElevation $subject.Id);subjectPid=$subject.Id;subjectStartTicks=$subject.StartTime.ToUniversalTime().Ticks.ToString();observation='OS_PROCESS_TOKEN';broker=$broker} | ConvertTo-Json -Depth 4 -Compress
  exit 0
 }
-$allowed=@('probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset','signed_driver_install','upgrade_diagnostics')
+$allowed=@('probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset','signed_driver_install','upgrade_diagnostics','mesh_service_recover')
 Assert-MaintenanceCanonicalPath $TaskRoot
 $bytes=Read-MaintenanceBytes (Join-Path $TaskRoot 'request.json')
 if((Get-MaintenanceBytesHash $bytes) -cne $RequestSha256){throw 'MAINTENANCE_REQUEST_CHANGED'}
@@ -31,6 +31,8 @@ if($request.plan -eq 'signed_driver_install'){
  if((Get-FileHash -LiteralPath $driverUpdate -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.driverUpdateSha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
  . $driverLibrary
  Assert-SignedDriverRequest $request
+}elseif($request.plan -eq 'mesh_service_recover'){
+ if($request.expectedHostname -isnot [string] -or -not $request.expectedHostname -or $request.expectedHostname.Length -gt 128 -or $request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes(($request.plan+[char]0+$request.expectedHostname.ToLowerInvariant()))))){throw 'MAINTENANCE_REQUEST_INVALID'}
 }elseif($request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes($request.plan)))){throw 'MAINTENANCE_REQUEST_INVALID'}
 if((Split-Path $TaskRoot -Leaf) -cne $request.id){throw 'MAINTENANCE_TARGET_CHANGED'}
 if((Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.helperSha256){throw 'MAINTENANCE_HELPER_CHANGED'}
@@ -60,6 +62,10 @@ function Save-Result([string]$State,[string]$Reason='') {
   if($script:stepsCompleted.Count -gt 0){$value.effectOutcome=if($State -eq 'completed'){'verified'}else{'unconfirmed'}}
  }
  if($request.plan -eq 'upgrade_diagnostics'){$value.completionScope='WINDOWS_UPGRADE_DIAGNOSTIC_SNAPSHOT'}
+ if($request.plan -eq 'mesh_service_recover'){
+  $value.completionScope='MESH_SERVICE_RUNNING_READBACK'
+  if($script:stepsCompleted.Count -gt 0){$value.effectOutcome=if($State -eq 'completed'){'verified'}else{'unconfirmed'}}
+ }
  $target=Join-Path $TaskRoot 'result.json'
  if($protected){Write-MaintenanceProtectedJson -Path $target -Value $value -ReaderSid $ownerSid -Replace;return}
  $temporary=Join-Path $TaskRoot ('result-'+[Guid]::NewGuid().ToString('N')+'.tmp')
@@ -110,6 +116,46 @@ try {
   $evidence=Get-WindowsUpgradeEvidence -AssertActive $assert
   $reason=Stop-Reason;if($reason){Save-Result 'cancelled' $reason;exit 0}
   $script:stepsCompleted=@([ordered]@{index=0;command='windows.upgrade_diagnostics';exitCode=0;restartRequired=$false;evidence=$evidence})
+  Save-Result 'completed';exit 0
+ }
+ if($request.plan -eq 'mesh_service_recover'){
+  if($request.expectedHostname -ine [Environment]::MachineName){Save-Result 'failed' 'MAINTENANCE_TARGET_CHANGED';exit 0}
+  $candidates=@(
+   @{name='KocreRecoveryAgent';relativePath='Kocre IT\KocreRecoveryAgent\KocreRecoveryAgent.exe'},
+   @{name='Mesh Agent';relativePath='Mesh Agent\MeshAgent.exe'}
+  )
+  $service=$null;$selected=$null
+  foreach($candidate in $candidates){
+   $found=Get-CimInstance Win32_Service -Filter ("Name='"+$candidate.name+"'") -ErrorAction SilentlyContinue
+   if($null -ne $found){$service=$found;$selected=$candidate;break}
+  }
+  if($null -eq $service){Save-Result 'failed' 'MESH_AGENT_SERVICE_MISSING';exit 0}
+  $expectedBinary=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)) $selected.relativePath
+  $match=[regex]::Match([string]$service.PathName,'^"([^"\r\n]+)"(?:\s+.*)?$')
+  if(-not $match.Success -or [IO.Path]::GetFullPath($match.Groups[1].Value) -ine [IO.Path]::GetFullPath($expectedBinary) -or $service.StartName -cne 'LocalSystem'){
+   Save-Result 'failed' 'MESH_AGENT_SERVICE_IDENTITY_CHANGED';exit 0
+  }
+  if(-not (Test-Path -LiteralPath $expectedBinary -PathType Leaf)){Save-Result 'failed' 'MESH_AGENT_BINARY_MISSING';exit 0}
+  if(-not (Test-AdministratorOwnedPath $expectedBinary)){Save-Result 'failed' 'MESH_AGENT_BINARY_UNPROTECTED';exit 0}
+  $binarySha256=(Get-FileHash -LiteralPath $expectedBinary -Algorithm SHA256).Hash.ToLowerInvariant()
+  $before=[string]$service.State
+  if($before -notin @('Running','Stopped','StartPending')){Save-Result 'failed' 'MESH_AGENT_SERVICE_STATE_UNSAFE';exit 0}
+  $reason=Stop-Reason;if($reason){Save-Result 'cancelled' $reason;exit 0}
+  $record=[ordered]@{index=0;command='service.mesh_agent_recover';exitCode=-1;restartRequired=$false;serviceName=$selected.name;serviceIdentityVerified=$true;serviceBinarySha256=$binarySha256;attempted=($before -ne 'Running');beforeState=$before;afterState='unknown';readbackState='unconfirmed'}
+  $script:stepsCompleted=@($record)
+  if($record.attempted){Save-Result 'running'}
+  try {
+   if($before -ne 'Running'){
+    if($before -eq 'Stopped'){Start-Service -Name $selected.name -ErrorAction Stop}
+    (Get-Service -Name $selected.name -ErrorAction Stop).WaitForStatus('Running',[TimeSpan]::FromSeconds(25))
+   }
+  }catch{}
+  $observed=Get-CimInstance Win32_Service -Filter ("Name='"+$selected.name+"'") -ErrorAction SilentlyContinue
+  $record.afterState=if($null -eq $observed){'unknown'}else{[string]$observed.State}
+  $record.readbackState=if($record.afterState -eq 'Running'){'verified'}else{'unconfirmed'}
+  $record.exitCode=if($record.readbackState -eq 'verified'){0}else{1}
+  $reason=Stop-Reason;if($reason){Save-Result 'cancelled' $reason;exit 0}
+  if($record.exitCode -ne 0){Save-Result 'failed' 'MESH_AGENT_START_NOT_VERIFIED';exit 0}
   Save-Result 'completed';exit 0
  }
  $driver=$null
@@ -179,7 +225,7 @@ try {
  }
  Save-Result 'completed'
 } catch {
- $code=if($_.Exception.Message -match '^(MAINTENANCE|PORTABLE_OS|WINDOWS_ADMINISTRATOR)_[A-Z_]+$'){$_.Exception.Message}else{'MAINTENANCE_EXECUTION_FAILED'}
+ $code=if($_.Exception.Message -match '^(MAINTENANCE|PORTABLE_OS|WINDOWS_ADMINISTRATOR|MESH_AGENT)_[A-Z_]+$'){$_.Exception.Message}else{'MAINTENANCE_EXECUTION_FAILED'}
  Save-Result 'failed' $code
  exit 1
 } finally {
