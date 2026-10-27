@@ -29,3 +29,46 @@ A10: Elevated UI and secure UAC desktop differ. Operate approved elevated applic
 In progress. No owner-runtime deployment, privileged helper upgrade, network mutation or new administrative capability has yet been claimed installed.
 
 Initial execution finding: a combined documentation-and-test shell invocation was refused by the existing command classifier. It did not run. Planning text is being written with the narrow filesystem tool; tests run separately. The policy itself is unchanged.
+
+## Completed source increment — release review
+
+Status: SOURCE_IMPLEMENTED; MAC_REGRESSIONS_PASSED; WINDOWS_NATIVE_FIXTURES_PASSED; NOT_INSTALLED_ON_OWNER_AGENTS. This is the first bounded administrative slice, not completion of the owner's entire unrestricted-computing goal.
+
+### Reconciliation
+The isolated branch `feat/admin-operations-continuity-20261027` merges main `539c20a` with installed Windows `d8e6b71`. The reconciliation baseline is commit `3e646df`; the initial feature checkpoint is `cbb3821`. Eight merge conflicts were reviewed; no unrelated worktrees or owner runtimes were overwritten. Old Windows process ownership, startup retry, privacy/Stop and installer handling are retained. The roadmap scope is SCOPE-069.
+
+### Implemented
+The existing enrolled maintenance contract now accepts a typed `admin_operation` with exact hostname and a canonical, fingerprint-bound operation:
+- `network_adapter`: enable an exact signed adapter identified by PnP ID, display name and driver version. Disable is limited to demonstrably inactive non-default-route devices while another link exists; an active or uncertain link is refused.
+- `service_control`: start/stop or set startup mode for an exact noncritical service whose display name, signed program and SHA-256 match. Require protected executable ancestors and service configuration, no running dependents, and reject OS/security/remote-connectivity components.
+- `driver_package_remove`: remove an unused exact OEM driver package after exporting and hashing its backup. Reject present-device bindings, loaded/boot/system drivers, protected classes and force/uninstall/restart switches. Existing signed driver-install and protected-upgrade-diagnostic source capabilities remain reconciled, not newly installed.
+
+The privileged worker, broker, setup/update asset manifests, readiness inspection and cloud tool catalog are wired together. An old enrolled helper refuses the new plan before dispatch; it never opens a per-task UAC fallback. Every action retains owner-bound receipts, observed readbacks, stable operation IDs and explicit uncertain effects.
+
+### Adversarial corrections actually tested
+1. Live permission revocation: the initial plan checked nested network/app-management permission only when starting. Four original regression tests failed. Central authorization now rechecks the exact admin operation on lease renewal, and cancellation occurs without redispatch.
+2. A blocking native command could delay cooperative Stop checks. Three native original cases exposed missing independent supervision/trust boundaries. The broker now independently checks Stop, Private Human, cancellation, deadline, lease expiry and original worker identity. It uses only its retained child-process handle and records an unconfirmed effect on forced termination. The actual production watchdog AST block was tested against an owned disposable blocked Windows process.
+3. A signed service executable is insufficient when its parent directory or service registry configuration can be replaced. The service guard now verifies those boundaries rather than trusting the final file alone.
+4. Forged completion and cross-owner/cross-operation replay: typed postconditions, protected receipt identity and request fingerprints prevent declaring success from a generic exit code or replaying changed arguments.
+5. Catalog/build drift: initial regression caught the old packaged contract and missing isolated Mac artifacts; catalog and build were corrected before the complete retest.
+6. Test fixture drift: the first Windows installer run accidentally retained the old three-argument process launcher. The exact candidate dependency was added and verified by SHA-256, then all five handoff tests passed. This was a test-bundle error, not grounds for weakening execution policy. Initial failing evidence remains recorded.
+
+### Final test evidence
+- Full agent suite: **1,274 tests; 1,075 passed; 199 skipped; zero failed**, exit 0. Skips are platform/dependency qualifications, not passes. See `docs/evidence/admin-operations-20261027/full-agent-final.log`.
+- Actual Windows admin parser/guard/standard-token/live-read-only/supervision tests: **11 passed; zero failed; zero skipped**.
+- Actual Windows installer handoff suite: **5 passed; zero failed; zero skipped**. In the three process-lifecycle scenarios, both disposable installer and child survived launcher retirement and continued heartbeats; owner Stop, remote Privacy and normal exit cleaned up the owned processes. Repeated operation IDs did not duplicate launch; changed retries retained the receipt. These are fake-installer lifecycle tests, not real product update/rollback proof.
+- Fresh Win10 check at 13:41 Eastern: TP-Link remains connected; Intel remains deliberately disabled with Code 22; live native script hash unchanged; all three owned fixture tasks were gone. The existing connection was not replaced.
+- Evidence summary, source hashes and actual request/session identifiers: `docs/evidence/admin-operations-20261027/native-observed-results.json`.
+- An attempted independent read-only Claude review did not run because its OAuth session was expired. No independent model-review completion is claimed. The adversarial passes and red/green tests above were performed directly.
+
+### Deployment verdict and remaining gates
+**NO-GO for replacing the owner's live agent/helper yet.** Source and fixture tests are green, but newly added administrator success paths have not been exercised through an updated protected helper. A real signed/staged agent upgrade, fresh hub reconnection, and deliberate rollback to the original release have not been qualified on a disposable enrolled Windows installation.
+
+Next release gates, in order:
+1. Build the complete Windows candidate from the reconciled commit, verifying its entire source/dependency/native manifest; do not assemble a partial mixed-version live package.
+2. Perform one legitimate OS-authorized update of the enrolled privileged executor on a suitable canary. The existing older executor cannot authorize its own new unimplemented capabilities. This one-time installation/update requirement is distinct from recurring UAC per maintenance task.
+3. Exercise a disposable service and reversible inactive network fixture through the real protected queue; independently verify postconditions, Stop, revocation, stale ACK and replay refusal under genuine administrative execution.
+4. Execute real candidate install → verify new release and fresh hub connection → inject a failed candidate → verify original release restored and reconnected. Retain the old working release throughout. A reboot necessarily has a transient connection interruption; permanent-loss prevention requires a qualified independent recovery path.
+5. Promote only after these pass. Then use the exact Intel AC3168 enable operation, verify a usable replacement network connection, and only subsequently isolate the TP-Link adapter for the OS upgrade.
+
+Still outside this increment: generic MSI/EXE install/uninstall through the protected helper, elevated interactive desktop input, controlled system restart/reconnect workflows, network migration with automatic rollback, independent Mesh offline recovery, and general signed short-lived administrative job tickets. Secure-desktop consent, third-party tamper protection and provider authentication are not bypassed. UAC and owner controls were not disabled.

@@ -59,7 +59,7 @@ $a.adapters=$n.adapters;$a.addresses=@([pscustomobject]@{index=2;address='192.0.
 });
 test('native service guard protects security, remote access, writable binaries and dependencies',native,async t=>{
  await run(t,String.raw`$o=[pscustomobject]@{kind='service_control';action='stop';serviceName='OwnedFixture';expectedName='Owned Test';expectedBinarySha256=('a'*64)}
-$s=@{name='OwnedFixture';displayName='Owned Test';binarySha256=('a'*64);serviceType='Own Process';signed=$true;binaryProtected=$true;binaryInProgramFiles=$true;runningDependents=0;binaryPath='C:\Program Files\OwnedFixture\app.exe';publisher='Example Vendor'}
+$s=@{name='OwnedFixture';displayName='Owned Test';binarySha256=('a'*64);serviceType='Own Process';signed=$true;binaryProtected=$true;binaryInProgramFiles=$true;configurationProtected=$true;runningDependents=0;binaryPath='C:\Program Files\OwnedFixture\app.exe';publisher='Example Vendor'}
 Assert-AdminServiceTransition $o $s
 $s.publisher='Microsoft Corporation';Must-Fail {Assert-AdminServiceTransition $o $s} 'MAINTENANCE_ADMIN_SERVICE_PROTECTED';$s.publisher='Example Vendor'
 $s.binaryProtected=$false;Must-Fail {Assert-AdminServiceTransition $o $s} 'MAINTENANCE_ADMIN_SERVICE_PROTECTED';$s.binaryProtected=$true

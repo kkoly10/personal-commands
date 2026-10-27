@@ -1320,10 +1320,12 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "IMPLEMENTATION_IN_PROGRESS",
+      "status": "SOURCE_TESTED_NATIVE_FIXTURES_PASSED_NOT_DEPLOYED",
       "acceptance": "Reconciled installed source, typed protected operations without per-task UAC, truthful capabilities, preserved owner controls, wrong-target/replay/last-link guards, and native update/reconnect/rollback evidence before installation.",
       "report": "docs/ADMIN-OPERATIONS-CONTINUITY-2026-10-27.md",
-      "installedOnOwnerComputers": false
+      "installedOnOwnerComputers": false,
+      "evidence": "docs/evidence/admin-operations-20261027/native-observed-results.json",
+      "remainingGate": "Actual updated privileged broker success paths and complete live release reconnect/rollback qualification"
     }
   ]
 }

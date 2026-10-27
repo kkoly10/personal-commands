@@ -117,7 +117,21 @@ try {
  if(-not $held){exit 0}
  while($true) {
   Publish-Heartbeat
-  if($null -ne $child){$child.Refresh();if(-not $child.HasExited){Start-Sleep -Milliseconds 500;continue};$child.Dispose();$child=$null;Publish-MissingReceipt;$activeJob=$null;$activeRequest=$null}
+  if($null -ne $child){
+   $child.Refresh()
+   if(-not $child.HasExited){
+    if($activeRequest.plan -eq 'admin_operation'){
+     $why=Get-AdminSupervisionStopReason $activeRequest (Join-Path $state ('maintenance\'+$activeRequest.id)) $state
+     if($why){
+      # Retain the owned process handle; never terminate by name or a reused PID.
+      Write-MaintenanceProtectedJson -Path (Join-Path $activeJob 'broker-stop.json') -Value ([ordered]@{version=1;id=$activeRequest.id;reasonCode=$why;at=[DateTime]::UtcNow.ToString('o');effectOutcome='unconfirmed'}) -ReaderSid $owner
+      $child.Kill();if(-not $child.WaitForExit(5000)){throw 'MAINTENANCE_ADMIN_WORKER_STOP_UNCONFIRMED'}
+     }
+    }
+    $child.Refresh();if(-not $child.HasExited){Start-Sleep -Milliseconds 500;continue}
+   }
+   $child.Dispose();$child=$null;Publish-MissingReceipt;$activeJob=$null;$activeRequest=$null
+  }
   # The updater keeps this administrator-owned journal pending until the new
   # broker has passed readiness. Do not dispatch a queued effect while its
   # source is still subject to rollback.

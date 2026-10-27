@@ -59,7 +59,7 @@ function Get-AdminNetworkDevice($Operation) {
 }
 function Assert-AdminServiceTransition($Operation,$State) {
  if($State.name -cne $Operation.serviceName -or $State.displayName -cne $Operation.expectedName -or $State.binarySha256 -cne $Operation.expectedBinarySha256){throw 'MAINTENANCE_ADMIN_TARGET_CHANGED'}
- if($State.serviceType -ne 'Own Process' -or $State.signed -ne $true -or $State.binaryProtected -ne $true -or $State.binaryInProgramFiles -ne $true -or $State.runningDependents -gt 0){throw 'MAINTENANCE_ADMIN_SERVICE_PROTECTED'}
+ if($State.serviceType -ne 'Own Process' -or $State.signed -ne $true -or $State.binaryProtected -ne $true -or $State.configurationProtected -ne $true -or $State.binaryInProgramFiles -ne $true -or $State.runningDependents -gt 0){throw 'MAINTENANCE_ADMIN_SERVICE_PROTECTED'}
  # OS, security, remote control, transport and broker infrastructure need their
  # own supported management APIs; this generic service plan never touches them.
  if(($State.name+' '+$State.displayName+' '+$State.binaryPath+' '+$State.publisher) -match '(?i)Personal.?Commands|Sentinel|Huntress|Defender|Security|Antivirus|CrowdStrike|Sophos|ESET|Bitdefender|Malware|McAfee|Symantec|Norton|Trend.?Micro|Cylance|Carbon.?Black|Elastic.?Agent|Tanium|Fortinet|Ninja|Tactical|Mesh.?Agent|MeshCentral|Intune|Endpoint|Remote.?Desktop|TeamViewer|AnyDesk|ConnectWise|ScreenConnect|Splashtop|RustDesk|Network|Wireless|Wi.?Fi|WLAN|DHCP|DNS|VPN|RemoteAccess|Microsoft Corporation'){throw 'MAINTENANCE_ADMIN_SERVICE_PROTECTED'}
@@ -73,12 +73,14 @@ function Get-AdminServiceState($Operation) {
  else{throw 'MAINTENANCE_ADMIN_SERVICE_PROTECTED'}
  Assert-MaintenanceCanonicalPath $binary
  $signature=Get-AuthenticodeSignature -LiteralPath $binary -ErrorAction Stop
- $protected=Test-AdministratorOwnedPath $binary
  $pf=[Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)
  $pf86=[Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFilesX86)
  $inPrograms=$binary.StartsWith($pf+'\',[StringComparison]::OrdinalIgnoreCase) -or ($pf86 -and $binary.StartsWith($pf86+'\',[StringComparison]::OrdinalIgnoreCase))
+ $programRoot=if($pf86 -and $binary.StartsWith($pf86+'\',[StringComparison]::OrdinalIgnoreCase)){$pf86}else{$pf}
+ $protected=Test-AdminBinaryHierarchyProtected $binary $programRoot
+ $configurationProtected=Test-AdminServiceConfigurationProtected $Operation.serviceName
  $controller=Get-Service -Name $Operation.serviceName -ErrorAction Stop
- return [ordered]@{name=[string]$s.Name;displayName=[string]$s.DisplayName;state=[string]$s.State;startMode=[string]$s.StartMode;serviceType=[string]$s.ServiceType;binaryPath=$binary;binarySha256=(Get-FileHash -LiteralPath $binary -Algorithm SHA256).Hash.ToLowerInvariant();signed=($signature.Status -eq 'Valid');publisher=if($signature.SignerCertificate){[string]$signature.SignerCertificate.Subject}else{''};binaryProtected=[bool]$protected;binaryInProgramFiles=[bool]$inPrograms;runningDependents=@($controller.DependentServices|Where-Object {$_.Status -ne 'Stopped'}).Count}
+ return [ordered]@{name=[string]$s.Name;displayName=[string]$s.DisplayName;state=[string]$s.State;startMode=[string]$s.StartMode;serviceType=[string]$s.ServiceType;binaryPath=$binary;binarySha256=(Get-FileHash -LiteralPath $binary -Algorithm SHA256).Hash.ToLowerInvariant();signed=($signature.Status -eq 'Valid');publisher=if($signature.SignerCertificate){[string]$signature.SignerCertificate.Subject}else{''};binaryProtected=[bool]$protected;configurationProtected=[bool]$configurationProtected;binaryInProgramFiles=[bool]$inPrograms;runningDependents=@($controller.DependentServices|Where-Object {$_.Status -ne 'Stopped'}).Count}
 }
 function Get-AdminDriverRemovalState($Operation) {
  $inf=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Windows)) ('INF\'+$Operation.publishedName)
@@ -115,6 +117,40 @@ function Invoke-AdminNative([string]$Name,[string[]]$Arguments,[string]$Label,[o
   while(-not $child.HasExited){& $AssertActive;foreach($p in @($stdout,$stderr)){if((Get-Item -LiteralPath $p).Length -gt 8388608){throw 'MAINTENANCE_OUTPUT_LIMIT'}};Start-Sleep -Milliseconds 250;$child.Refresh()}
   $child.WaitForExit();if($child.ExitCode -ne 0){throw 'MAINTENANCE_ADMIN_NATIVE_FAILED'}
  }finally{if($child){try{if(-not $child.HasExited){$child.Kill();$child.WaitForExit()}}catch{}}}
+}
+function Test-AdminServiceConfigurationProtected([string]$Name) {
+ $acl=Get-Acl -LiteralPath ('Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\'+$Name) -ErrorAction Stop
+ $trusted=@('S-1-5-18','S-1-5-32-544')
+ if($acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -notin $trusted){return $false}
+ $mask=[Security.AccessControl.RegistryRights]::SetValue -bor [Security.AccessControl.RegistryRights]::CreateSubKey -bor [Security.AccessControl.RegistryRights]::Delete -bor [Security.AccessControl.RegistryRights]::ChangePermissions -bor [Security.AccessControl.RegistryRights]::TakeOwnership
+ foreach($rule in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])){if($rule.AccessControlType -eq 'Allow' -and ($rule.PropagationFlags -band [Security.AccessControl.PropagationFlags]::InheritOnly) -eq 0 -and ($rule.RegistryRights -band $mask) -ne 0 -and $rule.IdentityReference.Value -notin $trusted){return $false}}
+ return $true
+}
+function Test-AdminBinaryHierarchyProtected([string]$Binary,[string]$ProgramsRoot) {
+ if([string]::IsNullOrWhiteSpace($ProgramsRoot) -or -not $Binary.StartsWith($ProgramsRoot+'\',[StringComparison]::OrdinalIgnoreCase)){return $false}
+ $cursor=$Binary
+ while($true){
+  if(-not (Test-AdministratorOwnedPath $cursor)){return $false}
+  if($cursor -ieq $ProgramsRoot){return $true}
+  $parent=Split-Path $cursor -Parent
+  if(-not $parent -or $parent -ieq $cursor -or $parent.Length -lt $ProgramsRoot.Length){return $false}
+  $cursor=$parent
+ }
+}
+# Evaluated by the independent broker even while a worker's native cmdlet blocks.
+# These are the broker-bound request paths, not fields supplied by a new task.
+function Get-AdminSupervisionStopReason($Request,[string]$AuthorityRoot,[string]$StateDirectory) {
+ try{
+  foreach($name in @('KILL_SWITCH','PRIVATE_HUMAN')){if(Test-Path -LiteralPath (Join-Path $StateDirectory $name)){return 'OWNER_CONTROL_STOPPED'}}
+  if(Test-Path -LiteralPath (Join-Path $AuthorityRoot 'cancel')){return 'TASK_CANCELLED'}
+  $now=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+  if([long]$Request.deadline -le $now){return 'MAINTENANCE_DEADLINE_EXCEEDED'}
+  $lease=Read-MaintenanceJson (Join-Path $AuthorityRoot 'lease.json') 8192
+  if($Request.leaseRequired -ne $true -or $lease.id -cne $Request.id -or [long]$lease.expiresAt -le $now -or [long]$lease.expiresAt -gt $now+6000){return 'MAINTENANCE_AUTHORITY_LEASE_EXPIRED'}
+  $p=[Diagnostics.Process]::GetProcessById([int]$Request.parentPid)
+  if($p.StartTime.ToUniversalTime().Ticks.ToString() -cne [string]$Request.parentStartTicks){return 'RUNTIME_OWNER_CHANGED'}
+  return ''
+ }catch{return 'MAINTENANCE_AUTHORITY_UNAVAILABLE'}
 }
 function Invoke-AdminOperation([object]$Request,[string]$TaskRoot,[string]$ReaderSid,[scriptblock]$AssertActive,[scriptblock]$RecordAttempt) {
  if(-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){throw 'WINDOWS_ADMINISTRATOR_TOKEN_REQUIRED'}

@@ -21,3 +21,8 @@ cloud/connection/auth/supabase/.temp/
 # Exact-lock dependency reuse may be a local directory symlink.
 /agent/node_modules
 /cloud/connection/node_modules
+
+# Local transport copies and failed external authentication are not release evidence.
+/docs/evidence/admin-operations-20261027/*.part*
+/docs/evidence/admin-operations-20261027/*.base64
+/docs/evidence/admin-operations-20261027/independent-review-result.json

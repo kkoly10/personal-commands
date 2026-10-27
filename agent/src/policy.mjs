@@ -158,6 +158,15 @@ export async function authorize(config, meta, args = {}, context = {}) {
   if (meta.capability === 'messages' && !config.enableUiAutomation) throw new PolicyError('Messages UI automation is disabled locally.', 'CAPABILITY_DISABLED');
   if (meta.capability === 'applescript' && !config.enableAppleScript) throw new PolicyError('Generic AppleScript automation is disabled locally.', 'CAPABILITY_DISABLED');
 
+  // Typed elevated jobs reuse the same live policy gate during lease renewal.
+  // A privilege token does not override a permission revoked after dispatch.
+  if(meta.toolName==='system.maintenance.run'&&args.plan==='admin_operation'){
+    if(args.adminOperation?.kind==='network_adapter'&&config.allowNetworkCommands!==true)
+      throw new PolicyError('Network administration is disabled by the current owner policy.','NETWORK_COMMANDS_DISABLED');
+    if(args.adminOperation?.kind==='driver_package_remove'&&config.enableAppManagement!==true)
+      throw new PolicyError('Driver package management is disabled by the current owner policy.','APP_MANAGEMENT_DISABLED');
+  }
+
   if (meta.risk === 'full' && config.mode !== 'full') throw new PolicyError('This operation requires AGENT_MODE=full.', 'FULL_MODE_REQUIRED');
   if (meta.risk === 'catastrophic' && !(config.mode === 'full' && config.allowCatastrophic)) throw new PolicyError('Catastrophic operations are disabled.', 'CATASTROPHIC_DISABLED');
   if (meta.risk === 'external' && !config.allowGitPush) throw new PolicyError('Remote write is disabled unless ALLOW_GIT_PUSH=true.', 'REMOTE_WRITE_DISABLED');

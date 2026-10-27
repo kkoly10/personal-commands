@@ -1,3 +1,4 @@
+import {authorize} from '../src/policy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -69,3 +70,24 @@ test('a caller cannot manufacture an already verified administrative receipt',as
 
 test('network permission revocation blocks typed operations before dispatch',async t=>{const {m,c,calls}=await fixture(t);await assert.rejects(m.run({operationId:'admin-network-revoked',plan:'admin_operation',expectedHostname:c.hostname,adminOperation:adapter},{...context,effectiveConfig:{...c,allowNetworkCommands:false}}),{code:'NETWORK_COMMANDS_DISABLED'});assert.equal(calls.length,0);});
 test('driver-removal respects app-management authorization and rejects cross-plan parameters',async t=>{const {m,c,calls}=await fixture(t);await assert.rejects(m.run({operationId:'admin-driver-revoked',plan:'admin_operation',expectedHostname:c.hostname,adminOperation:removal},{...context,effectiveConfig:{...c,enableAppManagement:false}}),{code:'APP_MANAGEMENT_DISABLED'});await assert.rejects(m.run({operationId:'admin-confused-fields',plan:'admin_operation',expectedHostname:c.hostname,adminOperation:adapter,driverZipPath:'C:\\other.zip'},context),{code:'INVALID_ARGUMENT'});assert.equal(calls.length,0);});
+
+const adminMeta={toolName:'system.maintenance.run',sideEffect:true,risk:'full',capability:'process'};
+for(const [kind,flag,code,op] of [['network','allowNetworkCommands','NETWORK_COMMANDS_DISABLED',adapter],['driver','enableAppManagement','APP_MANAGEMENT_DISABLED',removal]]){
+ test('central authorization rechecks '+kind+' operation on a live authority change',async t=>{
+  const {c}=await fixture(t);const args={operationId:'typed-admin-live-policy',plan:'admin_operation',expectedHostname:c.hostname,adminOperation:op};
+  await authorize(c,adminMeta,args,{actorKind:'ai'});
+  await assert.rejects(authorize({...c,[flag]:false},adminMeta,args,{actorKind:'ai'}),{code});
+ });
+ test('queued '+kind+' lease is cancelled on revocation without dispatch replay',async t=>{
+  const {m,c,calls}=await fixture(t);clearInterval(m.monitor);const r={operationId:'typed-admin-revoke-'+kind,plan:'admin_operation',expectedHostname:c.hostname,adminOperation:op};
+  let current=c;const ctx={...context,recheckAuthorization:()=>authorize(current,adminMeta,r,{actorKind:'ai'})};
+  await m.run(r,ctx);const {root,id}=await m.request(r.operationId,ctx);assert.equal(calls.length,1);
+  current={...c,[flag]:false};await m.renewLeases();
+  assert.equal(await fs.readFile(path.join(root,'cancel'),'utf8'),'cancelled');
+  assert.equal(m.active.has(id),false);assert.equal(calls.length,1);
+  const observation=JSON.parse(await fs.readFile(path.join(root,'monitor-observation.json'),'utf8'));assert.equal(observation.reasonCode,code);
+ });
+}
+test('service operation permission does not accidentally require network access',async t=>{
+ const {c}=await fixture(t);await authorize({...c,allowNetworkCommands:false},adminMeta,{operationId:'admin-local-service-only',plan:'admin_operation',expectedHostname:c.hostname,adminOperation:service},{actorKind:'ai'});
+});
