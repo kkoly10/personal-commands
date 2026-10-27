@@ -19,7 +19,7 @@ async function run(t,body){
 }
 const leaseFixture=String.raw`$state=Join-Path $fixture 'state';$authority=Join-Path $state 'maintenance\owned';$null=New-Item -ItemType Directory -Path $authority -Force
 $self=[Diagnostics.Process]::GetCurrentProcess()
-$r=[pscustomobject]@{id='owned';plan='admin_operation';leaseRequired=$true;deadline=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+60000;parentPid=$PID;parentStartTicks=$self.StartTime.ToUniversalTime().Ticks.ToString()}
+$r=[pscustomobject]@{version=1;id='owned';plan='admin_operation';leaseRequired=$true;deadline=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+60000;parentPid=$PID;parentStartTicks=$self.StartTime.ToUniversalTime().Ticks.ToString()}
 $utf8=New-Object Text.UTF8Encoding($false)
 function Lease([long]$Delta){[IO.File]::WriteAllText((Join-Path $authority 'lease.json'),(@{id='owned';expiresAt=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+$Delta}|ConvertTo-Json -Compress),$utf8)}
 function Expect-Reason([string]$Want){$actual=Get-AdminSupervisionStopReason $r $authority $state;if($actual -cne $Want){throw ('SUPERVISION_MISMATCH wanted='+$Want+' observed='+$actual)}}

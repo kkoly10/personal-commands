@@ -1,0 +1,8 @@
+{
+  "observedProductionDefinitionMd5": "c0e455db2799126836668ccebc62b8a5",
+  "baselineBodyMd5": "81074ab713e8fd4dc875f654a3f8a8e4",
+  "candidateBodyMd5": "fc9c5d87569f3b60c5cc30d3cc74d18e",
+  "patchCount": 10,
+  "forwardBytes": 14530,
+  "rollbackBytes": 8555
+}

@@ -6450,5 +6450,14 @@
     },
     "livePrivilegedQualification": false,
     "actualReleaseUpgradeRollbackQualified": false
+  },
+  "ownerFullAdmin20261027": {
+    "scopeId": "SCOPE-070",
+    "status": "LOCAL_CI_NATIVE_VALIDATED_DATABASE_MIGRATED_PENDING_ACTIVATION",
+    "report": "docs/OWNER-FULL-ADMIN-2026-10-27.md",
+    "installedOnOwnerComputers": false,
+    "databaseMigrationApplied": true,
+    "cloudSignerProvisioned": false,
+    "protectedExecutorUpdated": false
   }
 }

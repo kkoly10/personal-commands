@@ -1326,6 +1326,21 @@
       "installedOnOwnerComputers": false,
       "evidence": "docs/evidence/admin-operations-20261027/native-observed-results.json",
       "remainingGate": "Actual updated privileged broker success paths and complete live release reconnect/rollback qualification"
+    },
+    {
+      "id": "SCOPE-070",
+      "title": "Owner-authorized full administrator commands and locally verified installation",
+      "origin": "October 27 owner: use local CI/lint; continue, merge and install; remove fixed-operation product restrictions in Full Control.",
+      "reason": "Typed maintenance alone does not satisfy the full administrator workflow; an exact authenticated general command lane is required.",
+      "workstreams": [
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "LOCAL_CI_NATIVE_VALIDATED_DATABASE_MIGRATED_PENDING_ACTIVATION",
+      "acceptance": "Exact signed general admin job without a command-category allowlist, byte-bound execution, live policy and replay checks; locally qualified source, installed readback and truthful helper availability.",
+      "report": "docs/OWNER-FULL-ADMIN-2026-10-27.md",
+      "installedOnOwnerComputers": false
     }
   ]
 }
