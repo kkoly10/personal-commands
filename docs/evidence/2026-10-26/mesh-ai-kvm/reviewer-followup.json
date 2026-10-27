@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-069",
+  "reviewedCommit": "771eeeb6448e58a7e67f0c285a5cf3469f335f51",
+  "reviewedSourceSha256": "777173cf1cb71365d117d794ad0e9165d1340b557036ae78e7df5f10fe74337a",
+  "originalReproducer": {
+    "screen": {"width": 2, "height": 2},
+    "tile": {"x": -1, "y": 0, "jpegDimensions": "2x2"},
+    "observedBeforeFix": {"complete": true, "coveragePixels": 4, "snapshotComplete": true, "snapshotBytes": 295},
+    "expected": "MESH_KVM_TILE_INVALID; no complete snapshot"
+  },
+  "correction": "Reject negative tile coordinates before updating coverage.",
+  "correctedSourceSha256": "ef4d3a7d760757ba9f4c8cf10b7af8fcfdd59ccdef1f1765a220cbe159381af9",
+  "correctedTestSha256": "aaba693c43bb4f8ee6a32ea0ed441fb9d8d4fc68a8a9e49ea5867333696e0452",
+  "newlyRun": [
+    {"check": "node --test tests/mesh-kvm-codec.test.mjs", "pass": 7, "fail": 0, "skip": 0},
+    {"check": "npm test in cloud/connection", "pass": 375, "fail": 0, "skip": 12},
+    {"check": "node agent/scripts/check-roadmap.mjs", "result": "pass"}
+  ],
+  "liveSessionTested": false,
+  "mcpToolRegistered": false
+}
