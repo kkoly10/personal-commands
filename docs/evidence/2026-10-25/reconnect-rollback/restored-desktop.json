@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"168acccf-016e-492c-8543-26b8b33c7049\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"app\":\"chrome.exe\",\"dpi\":96,\"pid\":16212,\"bounds\":{\"x\":-8,\"y\":-8,\"width\":1936,\"height\":1096},\"window\":\"Workspace · Personal Commands - Google Chrome\",\"enabled\":true,\"provider\":\"windows-uia\",\"maximized\":true,\"minimized\":false,\"windowNumber\":198018,\"coordinateSpace\":\"physical_screen_pixels\",\"ownerWindowNumber\":0,\"requestId\":\"ab99a681-36f9-403d-a922-e8febaa2b098\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

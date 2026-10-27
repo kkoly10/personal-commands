@@ -75,6 +75,8 @@ test('disposable PostgreSQL sheds empty-poll maintenance without losing expiry o
   const release=await holdRow("select token_hash from pc_connection.invitations where token_hash='owned-invitation' for update");try{const pending=await blockedCall(invoke('enroll',{invitationHash:'owned-invitation',platform:'win32',deviceId:randomUUID(),hostname:'fixture',capabilities:[],tokenHash:'b'.repeat(64)}));await delay(950);await release();const result=await pending.finished;assert.notEqual(result.code,0);assert.match(result.stderr,/PAIRING_INVALID_OR_EXPIRED/);assert.equal(sql('select count(*) from pc_connection.devices;'),'1');}finally{await release();}
  });
  await t.test('forward and rollback are exact, idempotent and reject drift',async()=>{
+  // This historical migration has an intentionally frozen pre-admin input.
+  sql(await fs.readFile(new URL('./fixtures/schema-before-owner-admin.sql',import.meta.url),'utf8'));
   const forward=await fs.readFile(new URL('../supabase/migrations/20261026161522_dispatch_load_shedding.sql',import.meta.url),'utf8'),rollback=await fs.readFile(new URL('../supabase/rollback-dispatch-load-shedding.sql',import.meta.url),'utf8');
   const hash=()=>sql("select md5(pg_get_functiondef('public.pc_connection_dispatch(text,text,jsonb)'::regprocedure));");
   const metadata=()=>sql("select proacl::text||':'||proowner::text||':'||prosecdef::text||':'||proconfig::text from pg_proc where oid='public.pc_connection_dispatch(text,text,jsonb)'::regprocedure;");

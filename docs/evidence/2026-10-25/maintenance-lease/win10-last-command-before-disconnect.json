@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"state\":\"completed\",\"result\":{\"cwd\":\"C:\\\\Users\\\\Komlan\\\\Win11-Upgrade-20261025\",\"pid\":20524,\"args\":[\"-e\",\"const fs=require('node:fs'),p=require('node:path'),crypto=require('node:crypto');const client='hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b',op='win11-20261025-2127-repaired-system-verify';console.log(crypto.createHash('sha256').update(client+'\\\\0'+op).digest('hex'));\"],\"lines\":[{\"n\":0,\"kind\":\"stdout\",\"text\":\"57237b25f2e4f1ddb92d5810fe2b5f5c4371094d2109723232b0d66ff2733c70\",\"bytesOmitted\":0,\"lineTruncated\":false}],\"stdin\":{\"closed\":false,\"available\":false,\"errorCode\":null,\"eofRequested\":false,\"writableEnded\":false,\"writableFinished\":false},\"offset\":0,\"signal\":null,\"status\":\"exited\",\"taskId\":null,\"endedAt\":\"2026-10-25T21:41:01.808Z\",\"activity\":{\"state\":\"finished\",\"confidence\":\"observed_exit\",\"lastInputAt\":null,\"lastOutputAt\":1792964461738,\"partialOutput\":[],\"waitingForInput\":\"not_observed\"},\"exitCode\":0,\"nextLine\":1,\"rendered\":\"[stdout] 57237b25f2e4f1ddb92d5810fe2b5f5c4371094d2109723232b0d66ff2733c70\",\"timedOut\":false,\"sessionId\":\"17ecbe8f-ee34-4aa8-85c7-48bc972da858\",\"startedAt\":\"2026-10-25T21:41:01.479Z\",\"truncated\":false,\"durationMs\":334,\"executable\":\"node\",\"nextOffset\":1,\"rootExited\":true,\"interactive\":false,\"moreAvailable\":false,\"outputCapture\":{\"streams\":{\"stderr\":{\"bytes\":0,\"truncated\":false,\"unavailable\":false,\"observedBytes\":0},\"stdout\":{\"bytes\":65,\"truncated\":false,\"unavailable\":false,\"observedBytes\":65}},\"available\":true,\"maximumBytesPerStream\":8388608},\"ownerClientId\":\"hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b\",\"outputComplete\":true,\"resourcePolicy\":{\"nodeHeapLimitMb\":2048},\"sourceTruncated\":false,\"availableFromLine\":0,\"droppedBeforeOffset\":false,\"resourceLimitExceeded\":null},\"deadline\":1792964516711,\"requestId\":\"13ed660c-8090-4ce5-87fc-7267592c30e8\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

@@ -7,12 +7,14 @@ import {createHash,randomUUID} from 'node:crypto';
 import {verifyCompanion} from '../../../agent/src/companion/package.mjs';
 import {readSigningConfig,finalizerCommand,signOrVerify} from './windows-signing.mjs';
 import {prepareSignedPayload,verifyPayloadSignatures} from './prepare-windows-signed-payload.mjs';
+import {assertWindowsHashBoundScriptEol} from './windows-hash-bound-scripts.mjs';
 const opts={},args=process.argv.slice(2);
 try{
  while(args.length){const flag=args.shift();if(!['--payload','--output','--makensis','--signing-config'].includes(flag)||!args.length||opts[flag.slice(2)])throw Object.assign(Error(),{code:'USAGE'});opts[flag.slice(2)]=args.shift();}
  if(!opts.payload||!opts.output||!opts.makensis||!path.isAbsolute(opts.output))throw Object.assign(Error(),{code:'USAGE'});
  let payload=await fs.realpath(opts.payload),verified=await verifyCompanion(payload);const meta=JSON.parse(await fs.readFile(path.join(payload,'COMPANION.json'),'utf8'));
  if(meta.platform!=='win32'||meta.windowsService!==true||meta.sourceDirty!==false)throw Object.assign(Error(),{code:'CLEAN_WINDOWS_SERVICE_PACKAGE_REQUIRED'});
+ await assertWindowsHashBoundScriptEol(payload);
  const configFile=opts['signing-config']?await fs.realpath(opts['signing-config']):null;
  const signingConfig=configFile?await readSigningConfig(configFile):null;
  if(configFile&&process.platform!=='win32')throw Object.assign(Error(),{code:'SIGNING_WINDOWS_HOST_REQUIRED'});

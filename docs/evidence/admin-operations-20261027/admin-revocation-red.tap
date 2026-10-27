@@ -1,0 +1,174 @@
+TAP version 13
+# Subtest: admin operation is an actual discoverable maintenance plan
+ok 1 - admin operation is an actual discoverable maintenance plan
+  ---
+  duration_ms: 0.532125
+  type: 'test'
+  ...
+# Subtest: strict typed contract: network_adapter
+ok 2 - strict typed contract: network_adapter
+  ---
+  duration_ms: 0.517875
+  type: 'test'
+  ...
+# Subtest: strict typed contract: service_control
+ok 3 - strict typed contract: service_control
+  ---
+  duration_ms: 0.082417
+  type: 'test'
+  ...
+# Subtest: strict typed contract: driver_package_remove
+ok 4 - strict typed contract: driver_package_remove
+  ---
+  duration_ms: 0.075542
+  type: 'test'
+  ...
+# Subtest: network operations reject wildcard, shell fragments, unknown fields and ambiguity
+ok 5 - network operations reject wildcard, shell fragments, unknown fields and ambiguity
+  ---
+  duration_ms: 0.236167
+  type: 'test'
+  ...
+# Subtest: service operations reject executable replacement and wildcard targets
+ok 6 - service operations reject executable replacement and wildcard targets
+  ---
+  duration_ms: 0.123958
+  type: 'test'
+  ...
+# Subtest: driver removal never accepts a source path, force, uninstall or reboot flag
+ok 7 - driver removal never accepts a source path, force, uninstall or reboot flag
+  ---
+  duration_ms: 0.115667
+  type: 'test'
+  ...
+# Subtest: serialization is deterministic and binds the exact administrative scope
+ok 8 - serialization is deterministic and binds the exact administrative scope
+  ---
+  duration_ms: 0.106417
+  type: 'test'
+  ...
+# Subtest: legacy broker refuses new admin plan before dispatch, without UAC fallback
+ok 9 - legacy broker refuses new admin plan before dispatch, without UAC fallback
+  ---
+  duration_ms: 6.739792
+  type: 'test'
+  ...
+# Subtest: existing enrolled broker receives one exact operation and no free-form command
+ok 10 - existing enrolled broker receives one exact operation and no free-form command
+  ---
+  duration_ms: 19.834208
+  type: 'test'
+  ...
+# Subtest: exact hostname is mandatory and cross-plan administrative fields are refused
+ok 11 - exact hostname is mandatory and cross-plan administrative fields are refused
+  ---
+  duration_ms: 1.409666
+  type: 'test'
+  ...
+# Subtest: service and driver operations are fingerprint-distinct and owner-bound
+ok 12 - service and driver operations are fingerprint-distinct and owner-bound
+  ---
+  duration_ms: 18.446083
+  type: 'test'
+  ...
+# Subtest: a caller cannot manufacture an already verified administrative receipt
+ok 13 - a caller cannot manufacture an already verified administrative receipt
+  ---
+  duration_ms: 18.411
+  type: 'test'
+  ...
+# Subtest: network permission revocation blocks typed operations before dispatch
+ok 14 - network permission revocation blocks typed operations before dispatch
+  ---
+  duration_ms: 1.442917
+  type: 'test'
+  ...
+# Subtest: driver-removal respects app-management authorization and rejects cross-plan parameters
+ok 15 - driver-removal respects app-management authorization and rejects cross-plan parameters
+  ---
+  duration_ms: 1.517
+  type: 'test'
+  ...
+# Subtest: central authorization rechecks network operation on a live authority change
+not ok 16 - central authorization rechecks network operation on a live authority change
+  ---
+  duration_ms: 3.192917
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:76:2'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'NETWORK_COMMANDS_DISABLED'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:79:3)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: queued network lease is cancelled on revocation without dispatch replay
+not ok 17 - queued network lease is cancelled on revocation without dispatch replay
+  ---
+  duration_ms: 23.238333
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:81:2'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-H95Tr7/.state/maintenance/1fa9fac08802c56cbab379586c3c632b7ecc30fd44c51a9c0e95b4e6c905962a/cancel'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:1360:25)
+    async Object.readFile (node:internal/fs/promises:2149:14)
+    async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:86:16)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: central authorization rechecks driver operation on a live authority change
+not ok 18 - central authorization rechecks driver operation on a live authority change
+  ---
+  duration_ms: 2.141042
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:76:2'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'APP_MANAGEMENT_DISABLED'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:79:3)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: queued driver lease is cancelled on revocation without dispatch replay
+not ok 19 - queued driver lease is cancelled on revocation without dispatch replay
+  ---
+  duration_ms: 22.868625
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:81:2'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-j2RgQj/.state/maintenance/91ac03adb55cc592767c19f354ac852cec952c8d94290cb7372dbb8f4ade5cd3/cancel'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:1360:25)
+    async Object.readFile (node:internal/fs/promises:2149:14)
+    async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:86:16)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: service operation permission does not accidentally require network access
+ok 20 - service operation permission does not accidentally require network access
+  ---
+  duration_ms: 2.073375
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 16
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.857708

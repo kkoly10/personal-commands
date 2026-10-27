@@ -42,6 +42,8 @@
     "Original Edge unqualified foreground failure remains under SCOPE-056; complete main Windows suite has one retained failure.",
     "Original commercial/physical-phone/full-stack gates and actual OS protected-surface limits remain separate."
   ],
+  "deliveryBranchBase": "df6fc76",
+  "mainFeatureSource": "19204bac57c2c7f27deeba98878a845b129badb4",
   "installedSourceCommit": "1c4e7cebdd3ad5bfea8f2e9240d499fdde1063b4",
   "installedTreeDigest": "92473429a9a78ec2e613a6121756a3640190a69a697c561c6cabed7359d427a1",
   "installedEvidence": "installed-reconnect.json",

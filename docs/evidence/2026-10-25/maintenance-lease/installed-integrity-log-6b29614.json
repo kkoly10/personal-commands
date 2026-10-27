@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"168acccf-016e-492c-8543-26b8b33c7049\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"path\":\"C:\\\\Users\\\\Komlan\\\\Downloads\\\\PersonalCommands-Lease-6b29614\\\\package\\\\install.stdout.log\",\"offset\":0,\"encoding\":\"utf8\",\"lineCount\":5,\"truncated\":false,\"nextOffset\":null,\"sourceSize\":1828,\"totalLines\":5,\"partialLine\":false,\"sourceSha256\":\"75f9841505f37ee84562c3f27bc1072c652dec4f1e65cbc41af6e2ce07e948a3\",\"decodingLossy\":false,\"sourceEncoding\":\"utf-16le\",\"characterOffset\":0,\"outputTransformed\":false,\"returnedTextSha256\":\"fce0e3ca1648f8bf0c0294d44955b8ec6f19ba6fedb44a876e16ddb3508168f1\",\"nextCharacterOffset\":null,\"returnedTextEncoding\":\"utf8\",\"outputTransformations\":[],\"lineEndingNormalization\":\"CRLF_TO_LF\",\"requestId\":\"1ef44259-0581-42c9-914e-fc832697c0f8\",\"requestState\":\"completed\",\"text\":\"{\\\"ok\\\":true,\\\"sourceCommit\\\":\\\"6b29614f481574f1095214d87040e1bfca54da8f\\\",\\\"treeDigest\\\":\\\"3b0539b59487c393c824811a7955d14318e015d34166153c138ce833e9f7b838\\\",\\\"createdAt\\\":\\\"2026-10-25T21:22:42.144Z\\\",\\\"fileCount\\\":1620,\\\"distribution\\\":\\\"development\\\",\\\"publisherAuthenticated\\\":false,\\\"sourceDirty\\\":false,\\\"platform\\\":\\\"win32\\\",\\\"arch\\\":\\\"x64\\\",\\\"nodeVersion\\\":\\\"v24.15.0\\\"}\\n{\\\"ok\\\":true,\\\"sourceCommit\\\":\\\"6b29614f481574f1095214d87040e1bfca54da8f\\\",\\\"treeDigest\\\":\\\"3b0539b59487c393c824811a7955d14318e015d34166153c138ce833e9f7b838\\\",\\\"createdAt\\\":\\\"2026-10-25T21:22:42.144Z\\\",\\\"fileCount\\\":1620,\\\"distribution\\\":\\\"development\\\",\\\"publisherAuthenticated\\\":false,\\\"sourceDirty\\\":false,\\\"platform\\\":\\\"win32\\\",\\\"arch\\\":\\\"x64\\\",\\\"nodeVersion\\\":\\\"v24.15.0\\\"}\\n{\\\"configured\\\":true,\\\"deviceId\\\":\\\"168acccf-016e-492c-8543-26b8b33c7049\\\",\\\"reachability\\\":\\\"not_probed\\\"}\\nPersonal Commands installed. Connection: connected. The browser may be closed. Desktop control requires an unlocked session.\\n\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

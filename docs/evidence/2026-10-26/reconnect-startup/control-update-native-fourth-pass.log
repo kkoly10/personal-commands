@@ -1,0 +1,15 @@
+✔ control panel resolves the selected task on every refresh instead of retaining its launch release (5.5896ms)
+✔ installer launches only its first-party controls through the desktop shell, with no breakaway or elevation (3.6128ms)
+✔ native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets (3204.0597ms)
+✔ actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls (12961.3938ms)
+ℹ Prior native fixture windows: [{"handle":41158482,"pid":5324,"window":"Personal Commands - Control - This Windows PC"},{"handle":84084406,"pid":20316,"window":"Personal Commands - Control - This Windows PC"}]
+ℹ Observed native owner UI launch: {"windowNumber":48498552,"processId":10300,"previousPanelState":"PREVIOUS_CLOSE_REQUESTED","connectionVerified":false,"opened":true,"previousCloseRequested":[5324]}
+ℹ {"view":{"currentView":{"control":{"effectiveMode":"full","configuredMode":"full","selectionReason":"LOCAL_USER_FULL_CONTROL"},"processId":14396,"deviceId":"owned-control-fixture","reason":null,"status":"connected","updatedAt":"2026-10-26T12:32:04.546Z"},"oldView":{"updatedAt":"2026-10-26T12:32:04.045Z","status":"offline","reason":"No current worker heartbeat","deviceId":"owned-control-fixture"},"selected":"C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-control-update-owned-8ilH4q\\new café release\\scripts\\start-device.mjs"},"ownerPanelPid":10300,"launcherRootExited":true,"ownerPanelSurvived":true,"priorClosed":true,"foreignPreserved":true,"duplicatePrevented":true,"controlsPreserved":true}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16291.1161

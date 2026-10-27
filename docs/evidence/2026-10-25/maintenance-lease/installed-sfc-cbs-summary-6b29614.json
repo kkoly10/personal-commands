@@ -1,0 +1,13 @@
+{
+  "source": "C:\\windows\\Logs\\CBS\\CBS.log",
+  "tailLinesRead": 10000,
+  "matchedLineCount": 334,
+  "verifyComplete": 167,
+  "failures": [],
+  "first": "2026-10-25 17:27:52, Info                  CSI    00000009 [SR] Beginning Verify and Repair transaction",
+  "last": "2026-10-25 17:30:59, Info                  CSI    00000232 [SR] Verify complete",
+  "rawProcessStdoutSha256": "26b14cf1ae80a040343ebf35fa1c4b5ab1801348b15a5a09d5832a431dd046a7",
+  "rawProcessStdoutBytes": 275334,
+  "notExhaustiveIntegrityProof": true,
+  "consoleConclusionReadback": "DEVICE_OFFLINE; no conclusion read"
+}

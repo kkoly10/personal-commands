@@ -1,0 +1,245 @@
+TAP version 13
+# Subtest: admin operation is an actual discoverable maintenance plan
+not ok 1 - admin operation is an actual discoverable maintenance plan
+  ---
+  duration_ms: 3.897625
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert(maintenancePlans.includes('admin_operation'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:25:71)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: strict typed contract: network_adapter
+not ok 2 - strict typed contract: network_adapter
+  ---
+  duration_ms: 0.087917
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:26:43'
+  failureType: 'testCodeFailure'
+  error: 'typed admin operation module is missing'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    normalized (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:24:25)
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:26:103)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: strict typed contract: service_control
+not ok 3 - strict typed contract: service_control
+  ---
+  duration_ms: 0.05425
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:26:43'
+  failureType: 'testCodeFailure'
+  error: 'typed admin operation module is missing'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    normalized (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:24:25)
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:26:103)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: strict typed contract: driver_package_remove
+not ok 4 - strict typed contract: driver_package_remove
+  ---
+  duration_ms: 0.056125
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:26:43'
+  failureType: 'testCodeFailure'
+  error: 'typed admin operation module is missing'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    normalized (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:24:25)
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:26:103)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: network operations reject wildcard, shell fragments, unknown fields and ambiguity
+ok 5 - network operations reject wildcard, shell fragments, unknown fields and ambiguity
+  ---
+  duration_ms: 0.34725
+  type: 'test'
+  ...
+# Subtest: service operations reject executable replacement and wildcard targets
+ok 6 - service operations reject executable replacement and wildcard targets
+  ---
+  duration_ms: 0.200458
+  type: 'test'
+  ...
+# Subtest: driver removal never accepts a source path, force, uninstall or reboot flag
+ok 7 - driver removal never accepts a source path, force, uninstall or reboot flag
+  ---
+  duration_ms: 0.173666
+  type: 'test'
+  ...
+# Subtest: serialization is deterministic and binds the exact administrative scope
+not ok 8 - serialization is deterministic and binds the exact administrative scope
+  ---
+  duration_ms: 0.066708
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: 'typed admin operation module is missing'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    normalized (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:24:25)
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:37:10)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: legacy broker refuses new admin plan before dispatch, without UAC fallback
+not ok 9 - legacy broker refuses new admin plan before dispatch, without UAC fallback
+  ---
+  duration_ms: 7.176041
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:40:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'INVALID_ARGUMENT'
+    -   code: 'WINDOWS_ADMINISTRATOR_EXECUTOR_UPGRADE_REQUIRED'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'WINDOWS_ADMINISTRATOR_EXECUTOR_UPGRADE_REQUIRED'
+  actual:
+  error: 'INVALID_ARGUMENT'
+  stack: |-
+    fail (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/src/platform/windows-maintenance.mjs:15:33)
+    WindowsMaintenance.run (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/src/platform/windows-maintenance.mjs:228:45)
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:42:25)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:42:2)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: existing enrolled broker receives one exact operation and no free-form command
+not ok 10 - existing enrolled broker receives one exact operation and no free-form command
+  ---
+  duration_ms: 1.704416
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'INVALID_ARGUMENT'
+  code: 'INVALID_ARGUMENT'
+  name: 'AgentError'
+  stack: |-
+    fail (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/src/platform/windows-maintenance.mjs:15:33)
+    WindowsMaintenance.run (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/src/platform/windows-maintenance.mjs:228:45)
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:47:22)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: exact hostname is mandatory and cross-plan administrative fields are refused
+not ok 11 - exact hostname is mandatory and cross-plan administrative fields are refused
+  ---
+  duration_ms: 22.1625
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:56:2)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: service and driver operations are fingerprint-distinct and owner-bound
+not ok 12 - service and driver operations are fingerprint-distinct and owner-bound
+  ---
+  duration_ms: 1.787042
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:58:1'
+  failureType: 'testCodeFailure'
+  error: 'INVALID_ARGUMENT'
+  code: 'INVALID_ARGUMENT'
+  name: 'AgentError'
+  stack: |-
+    fail (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/src/platform/windows-maintenance.mjs:15:33)
+    WindowsMaintenance.run (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/src/platform/windows-maintenance.mjs:228:45)
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:59:157)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: a caller cannot manufacture an already verified administrative receipt
+not ok 13 - a caller cannot manufacture an already verified administrative receipt
+  ---
+  duration_ms: 1.4815
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:63:1'
+  failureType: 'testCodeFailure'
+  error: 'INVALID_ARGUMENT'
+  code: 'INVALID_ARGUMENT'
+  name: 'AgentError'
+  stack: |-
+    fail (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/src/platform/windows-maintenance.mjs:15:33)
+    WindowsMaintenance.run (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/src/platform/windows-maintenance.mjs:228:45)
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/agent/tests/windows-admin-operations.test.mjs:64:158)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 3
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 94.626292

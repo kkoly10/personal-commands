@@ -1,0 +1,77 @@
+{
+  "baseline": "5e69cba",
+  "recordedAt": "2026-10-25T18:56:29.232Z",
+  "report": {
+    "path": "C:\\Users\\Komlan\\Win11-Upgrade-20261025\\repair-result-20261025-1830.json",
+    "sourceSha256": "3fd000588433c617299f7f83cf994f951a03b96102a953ad9d997640e373568a",
+    "textSha256": "3fd000588433c617299f7f83cf994f951a03b96102a953ad9d997640e373568a"
+  },
+  "privileges": {
+    "broker": {
+      "pid": 1208,
+      "ready": true,
+      "reasonCode": "VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR",
+      "installRoot": "C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-4243150031-2098890406-1660630528-1002",
+      "sourceSha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59",
+      "storageVerified": true
+    },
+    "version": 1,
+    "elevated": false,
+    "platform": "win32",
+    "subjectPid": 13532,
+    "observation": "OS_PROCESS_TOKEN",
+    "subjectStartTicks": "639285476490110782",
+    "fixedMaintenanceReady": true,
+    "administratorExecution": "ready",
+    "connectionLoginGrantsAdministrator": false,
+    "requestId": "ed4a4936-4959-48df-8f46-e50dcdca11cb",
+    "requestState": "completed"
+  },
+  "operation": {
+    "plan": "system_verify",
+    "state": "cancelled",
+    "steps": [],
+    "pending": false,
+    "reasonCode": "TASK_CANCELLED",
+    "instruction": "Inspect the original task and target before any new repair. Earlier effects may have committed; cancellation is not rollback.",
+    "operationId": "win11-20261025-1830-system-verify",
+    "completionScope": "OS_COMMAND_EXIT",
+    "elevatedObserved": true,
+    "localMonitorObservation": {
+      "stage": "lease_write",
+      "source": "local_runtime_monitor",
+      "reasonCode": "EPERM",
+      "systemCode": null,
+      "receiptStage": null,
+      "authoritative": false,
+      "snapshotChanged": false
+    },
+    "requestedOutcomeVerified": false,
+    "requestId": "4c68a181-d35b-4406-9f3a-6b83a7981078",
+    "requestState": "completed"
+  },
+  "backup": {
+    "path": "C:\\Users\\Komlan\\Win11-Upgrade-20261025\\backup-state.json",
+    "offset": 0,
+    "encoding": "utf8",
+    "lineCount": 46,
+    "truncated": false,
+    "nextOffset": null,
+    "sourceSize": 2274,
+    "totalLines": 46,
+    "partialLine": false,
+    "sourceSha256": "a14da1c736dec9d02bc055a16662039511aec9b91f7252ef464dab0d7d445350",
+    "decodingLossy": false,
+    "sourceEncoding": "utf8",
+    "characterOffset": 0,
+    "outputTransformed": false,
+    "returnedTextSha256": "cea010cab274dbadc6f33bc55286389a3f003cc3adf84b73314b53c7b4e8ff1e",
+    "nextCharacterOffset": null,
+    "returnedTextEncoding": "utf8",
+    "outputTransformations": [],
+    "lineEndingNormalization": "CRLF_TO_LF",
+    "requestId": "0b52c73e-3fc7-46e2-8cdb-3597737ae76a",
+    "requestState": "completed",
+    "text": "{\n    \"Version\":  1,\n    \"Hostname\":  \"DESKTOP-MROET3A\",\n    \"State\":  \"copying\",\n    \"ActiveFolder\":  \"Documents\",\n    \"Reason\":  \"\",\n    \"Started\":  \"2026-10-25T09:12:45.9715284-04:00\",\n    \"Updated\":  \"2026-10-25T09:12:48.4446723-04:00\",\n    \"Destination\":  \"D:\\\\Win11-Upgrade-Backup-20261025-1309\",\n    \"Folders\":  [\n                    {\n                        \"Folder\":  \"Pictures\",\n                        \"CopyExit\":  1,\n                        \"VerifyExit\":  0,\n                        \"Verified\":  true,\n                        \"CopyLog\":  \"C:\\\\Users\\\\Komlan\\\\Win11-Upgrade-20261025\\\\backup-Pictures.log\",\n                        \"VerifyLog\":  \"C:\\\\Users\\\\Komlan\\\\Win11-Upgrade-20261025\\\\verify-Pictures.log\"\n                    },\n                    {\n                        \"Folder\":  \"Music\",\n                        \"CopyExit\":  1,\n                        \"VerifyExit\":  0,\n                        \"Verified\":  true,\n                        \"CopyLog\":  \"C:\\\\Users\\\\Komlan\\\\Win11-Upgrade-20261025\\\\backup-Music.log\",\n                        \"VerifyLog\":  \"C:\\\\Users\\\\Komlan\\\\Win11-Upgrade-20261025\\\\verify-Music.log\"\n                    },\n                    {\n                        \"Folder\":  \"Videos\",\n                        \"CopyExit\":  1,\n                        \"VerifyExit\":  0,\n                        \"Verified\":  true,\n                        \"CopyLog\":  \"C:\\\\Users\\\\Komlan\\\\Win11-Upgrade-20261025\\\\backup-Videos.log\",\n                        \"VerifyLog\":  \"C:\\\\Users\\\\Komlan\\\\Win11-Upgrade-20261025\\\\verify-Videos.log\"\n                    },\n                    {\n                        \"Folder\":  \"Favorites\",\n                        \"CopyExit\":  1,\n                        \"VerifyExit\":  0,\n                        \"Verified\":  true,\n                        \"CopyLog\":  \"C:\\\\Users\\\\Komlan\\\\Win11-Upgrade-20261025\\\\backup-Favorites.log\",\n                        \"VerifyLog\":  \"C:\\\\Users\\\\Komlan\\\\Win11-Upgrade-20261025\\\\verify-Favorites.log\"\n                    }\n                ],\n    \"Verification\":  \"ROBOCOPY_SIZE_TIME_COMPARISON\",\n    \"Scope\":  \"Seven personal folders only; excludes junctions, AppData, installed applications, and files outside these folders. This is not a system image.\"\n}"
+  }
+}

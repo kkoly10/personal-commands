@@ -1,0 +1,144 @@
+{
+  "files": {
+    "docs/evidence/2026-10-25/reconnect-rollback/acceptance.json": {
+      "bytes": 2704,
+      "sha256": "e2bcf7c861f22e6ee3f7a6b583ac12f93831948c53fd9c84664e1fe1149a6023"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/backup-status-absent.json": {
+      "bytes": 549,
+      "sha256": "d6bcd35b42e3b66673c74cf7a56380bfeea6675ed00ade80990fcb21a761bb00"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/candidate-launch-readback.json": {
+      "bytes": 947,
+      "sha256": "22b3f995b0d5e8cea421be0619e7476838df6d5c03a871f0c6956a97071b3467"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/candidate-launch-win10.json": {
+      "bytes": 2366,
+      "sha256": "f286150e7f38c7829b01525041a7fb4868ae4f6f8297d255f53a71b90aa6ac49"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/mac-check.log": {
+      "bytes": 62,
+      "sha256": "905c50a8746cfc3b72e140bb41088bc2f5e2ce7590b0a3de4d2ca76878eb3743"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/mac-full.log": {
+      "bytes": 117293,
+      "sha256": "cf647e0d50695986b25a60c81a69e4358a9753988e93c1276c98497525299240"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-original-independent.json": {
+      "bytes": 9356,
+      "sha256": "4ffcbe413836a175943aad3dd01147414852a1a98b44ed7158957dacd030133a"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-original-independent.log": {
+      "bytes": 6969,
+      "sha256": "d661310ee580e0ddb736551c8b3b37f04d67aea7fec10cd7c23f7eb0b2373ec0"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-os-events-targeted.json": {
+      "bytes": 2934,
+      "sha256": "58b3be89d040d38c5246536640b3b7b159c8809aed6401621a7c70f0735c7ea8"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v2.json": {
+      "bytes": 6567,
+      "sha256": "b7408dbd68557d82a38a4f8fa80dae6319e40fbaa06bdb220ec47c4b1b3cf104"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v2.log": {
+      "bytes": 5502,
+      "sha256": "4ee958a58a12abb06b5285070d1edb68f8861636702ec6d8cfd3ea3eb1c126d8"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v3.json": {
+      "bytes": 14346,
+      "sha256": "5df2f889fad24f2924218966300be7590d087d32dbca76638c9868781eb56359"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v3.log": {
+      "bytes": 11308,
+      "sha256": "df6df216a3fde6d9589c319b4ba12c247039caf0003c9ff3a89a231ea6bf0975"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v4.json": {
+      "bytes": 13417,
+      "sha256": "9e6b4ce5c2a619e1524b2c0a3fcb64e94f330b92a49231713be5a535bced925e"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v4.log": {
+      "bytes": 10392,
+      "sha256": "2a264d45e9056981d6580c270dc0af3fc492177ca869d4a1a24d3adbb643e6bf"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v5.json": {
+      "bytes": 10983,
+      "sha256": "6bdad53f741956ae46ec5997b2aed83a1118fb6da71af4e88c5fd457903871d8"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v5.log": {
+      "bytes": 8997,
+      "sha256": "360ba148219bd8427caa340b7e1e19288a493315ad573902fe3b086eaa9bc43f"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v6.json": {
+      "bytes": 13833,
+      "sha256": "0bbbbd9c8872eaaf1c0641314461504ce0d372966fb7dadc2f33f16ce8602ea2"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v6.log": {
+      "bytes": 10707,
+      "sha256": "d8f4124e49833c00f9bcbc68a86250d3c86aaaeb43ffdd44d8e8d58c691695f7"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/original-red.json": {
+      "bytes": 5760,
+      "sha256": "a1f80962e9d7021a8050896b414d6a39ef1d1a330213c97ee55c2651a31ac30e"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/original-red.log": {
+      "bytes": 4721,
+      "sha256": "837e57d99938d1f10c9f01b3f8bd5036a5ca309fdbd0dea3aa58d5335a92e29f"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/protected-diagnostics-boundary.json": {
+      "bytes": 547,
+      "sha256": "23a378abfe35b99ddc94577e63434b07987a04c12bb14b878247a85fc077edb2"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/reproduction-original-source-record.json": {
+      "bytes": 17923,
+      "sha256": "a85d501ff0b331834fa4231cc1e035546a8279bde5e70514994430f9b78dd26b"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/restored-command.json": {
+      "bytes": 2277,
+      "sha256": "8250dd54986777dd0a570ed792149e4aa470d5d7282442ce7c098c476534e23b"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/restored-desktop.json": {
+      "bytes": 669,
+      "sha256": "55a33d5c597fd37d4f3e4cde7bbf61f89b64b29a4bda0e9a61ce13cc6ec93d6c"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/restored-final-backup-scope.json": {
+      "bytes": 553,
+      "sha256": "1eea92896f72a2cca27b8d531858f0a476abd4ca6507a82a15e321f566412621"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/restored-final-health.json": {
+      "bytes": 9233,
+      "sha256": "cf9a1b8a333bafba976c4e7f33d5b891aa88bd80e9f1c58610f1c3b66b16ef15"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/restored-git.json": {
+      "bytes": 602,
+      "sha256": "f98fecdb98a05d4656b4a2264a061989aadf64258c1ed52ccfba8c319132c4cb"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/restored-health.json": {
+      "bytes": 9231,
+      "sha256": "93ed71ef19cbdde8c03243602252816c401b38c1c68798744f096d8956388f47"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/restored-policy.json": {
+      "bytes": 27432,
+      "sha256": "baa2d22c41e4a04bdfbdfc2d0b0ca246d07b27f7385afbe8637a22e56a264c7f"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/restored-task.json": {
+      "bytes": 4804,
+      "sha256": "29f17ac9dc7d80d20643b0d259624e4abd0813273f3a932cc6e23e073654f4de"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/win10-final.json": {
+      "bytes": 14182,
+      "sha256": "5be77f62f01af7466fd7d4fa3308d084a00e5f01979f2d8f27fb3a83298f43b4"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/win10-final.log": {
+      "bytes": 10884,
+      "sha256": "ea8140cc75be62f88acf50f04db8ddb73ff777f3d337d62d7a2e0a12b09f3c99"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/win11-final.json": {
+      "bytes": 13829,
+      "sha256": "8933a20404159f9c3de95695eb5d82ddd3abd1c9f6cf1bc53186e93eae5e5baa"
+    },
+    "docs/evidence/2026-10-25/reconnect-rollback/win11-final.log": {
+      "bytes": 10703,
+      "sha256": "4e7d731922513bc064b69ea500d4b4ee53760d963e4f3f564597f1f7e6d109ef"
+    }
+  }
+}

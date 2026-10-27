@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"168acccf-016e-492c-8543-26b8b33c7049\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"error\":{\"code\":\"PATH_NOT_FOUND\",\"message\":\"Path does not exist or is inaccessible: C:\\\\Users\\\\Komlan\\\\Win11-Upgrade-20261025\\\\backup-resume-20261025-2140\\\\copy-status.json\"},\"requestId\":\"95936ffd-6842-4833-ae64-d0b14ed9ec73\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": {
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "isError": true
+}

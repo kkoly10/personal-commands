@@ -199,7 +199,7 @@ try{
  if($code -ne 'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN' -and ($stageOwned -or $Action -eq 'run') -and (Test-Path -LiteralPath $directory)){
   try{if($child){Save 'unverified' $code $child.Id $null}else{Save 'failed' $code}}catch{}
  }
- @{error=@{code=$code}}|ConvertTo-Json -Compress;exit 1
+ @{error=@{code=$code;diagnostic=@{nativeErrorCode=$nativeLaunchCode;hresult=[int]$nativeFailure.HResult;exceptionType=$nativeFailure.GetType().Name;scriptLine=[int]$_.InvocationInfo.ScriptLineNumber;action=$Action}}}|ConvertTo-Json -Compress -Depth 4;exit 1
 }finally{
  if($jobHandle -ne [IntPtr]::Zero){[void][PcWorkerJob]::CloseHandle($jobHandle)}
  if($lockOwned){$launchLock.ReleaseMutex()};if($launchLock){$launchLock.Dispose()}

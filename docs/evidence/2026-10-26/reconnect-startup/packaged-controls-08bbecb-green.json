@@ -1,0 +1,14 @@
+[
+  {
+    "name": "compiled",
+    "exit": 0,
+    "stdout": "{\"ok\":true,\"installerSha256\":\"8a68e917b029e58c3d200626895692ce326a437498603bb78e7b7bce6b1c52dd\",\"sourceCommit\":\"08bbecbc6259ec194ec417e8369dd1a37952f971\",\"treeDigest\":\"816a8159338a9360a140d495bb97f5e8ca583787ab00bca048ab62558365f399\",\"actualCompiledExecutable\":true,\"nativeInstalledReadback\":true,\"collisionRefused\":true,\"syntheticControlsPreserved\":true,\"liveInstallationChanged\":false,\"root\":\"C:\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\pc-compiled-nsis-owned-o1tB8g\",\"logs\":[{\"step\":\"compiled-stage\",\"exit\":0,\"stdout\":\"\",\"stderr\":\"\"},{\"step\":\"independent-installed-readback\",\"exit\":0,\"stdout\":\"{\\\"ok\\\":true,\\\"sourceCommit\\\":\\\"08bbecbc6259ec194ec417e8369dd1a37952f971\\\",\\\"treeDigest\\\":\\\"816a8159338a9360a140d495bb97f5e8ca583787ab00bca048ab62558365f399\\\",\\\"createdAt\\\":\\\"2026-10-26T11:38:27.576Z\\\",\\\"fileCount\\\":1620,\\\"distribution\\\":\\\"development\\\",\\\"publisherAuthenticated\\\":false,\\\"sourceDirty\\\":false,\\\"platform\\\":\\\"win32\\\",\\\"arch\\\":\\\"x64\\\",\\\"nodeVersion\\\":\\\"v24.15.0\\\"}\\n\",\"stderr\":\"\"},{\"step\":\"existing-destination-refusal\",\"exit\":1,\"stdout\":\"\",\"stderr\":\"\"}],\"ownedCleanupVerified\":true}\n",
+    "stderr": ""
+  },
+  {
+    "name": "payload-controls",
+    "exit": 0,
+    "stdout": "✔ packaged installer verifies before switching; StageOnly cannot pair or change a task (8.7523ms)\n✔ single executable is per-user, Unicode and has nonactivating owned staging (4.3826ms)\n✔ installed enrollment reuses durable one-use pairing instead of a second enrollment implementation (2.3076ms)\n✔ uninstall is version-bound and preserves other task and shared state (1.7903ms)\n✔ controls use selected task and state; supervisor has bundled Node on PATH (2.9175ms)\n✔ Windows parses installer and lifecycle scripts without executing them (2556.8791ms)\n✔ actual uninstall preserves a different task and refuses wrong source before task access (1259.0379ms)\n✔ actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision (17329.3785ms)\nℹ Owned installer fixture: C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-setup-owned-7wtMSz\n✔ actual isolated task install and uninstall preserve encrypted connection and all local controls (23410.9601ms)\nℹ Owned task installer fixture: C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-task-install-owned-TezmYd\n✔ actual failed candidate activation restores the previous isolated task without clearing shared state (52381.0001ms)\nℹ Owned rollback fixture: C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-task-rollback-owned-9bWPBY\n✔ actual uninstall removes only its own local shortcut and preserves a newer target (4689.5088ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 101799.5903\n",
+    "stderr": ""
+  }
+]

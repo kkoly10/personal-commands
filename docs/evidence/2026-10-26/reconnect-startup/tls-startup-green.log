@@ -1,0 +1,28 @@
+✔ bootstrap dependency failure creates a code-only first-party startup record (59.633833ms)
+✔ bootstrap preserves terminal exit mapping and omits unsafe failure text (162.4175ms)
+✔ safe health diagnostics retain known startup categories but exclude unknown text and credentials (8.48625ms)
+✔ health preserves fixed Windows bootstrap helper and configuration failures (4.703ms)
+✔ Windows hub trust includes existing system roots and default roots without modifying explicit CA pins (1.2995ms)
+✔ actual TLS accepts an approved root and rejects an untrusted root or wrong hostname (43.007917ms)
+✔ a failed initial announcement retries in the same worker before polling or executing any command (1478.051583ms)
+✔ lost announcement ACK reuses one session and does not repeat a later owned effect (1040.871042ms)
+✔ terminal enrollment failure never polls or silently reenrolls (5.44975ms)
+✔ a stopped worker does not announce or perform connection work (3.03025ms)
+✔ real TLS enrollment, dispatch, completion, invalid trust and revocation (64.719917ms)
+✔ device MCP tools keep explicit targets and original tool policy (7.597541ms)
+✔ a real managed process does not prevent independent cloud health from completing (477.420792ms)
+✔ dispatch concurrency is bounded and every completion is uploaded once (83.947833ms)
+✔ a stop arriving during a poll prevents new runtime execution (4.706458ms)
+✔ a lost result ACK is retained as uncertain, never repeats an effect, and does not starve another command (13.206084ms)
+﹣ native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields (0.632292ms) # SKIP
+﹣ real owned Reconnect panel reports pending without claiming unverified completion (0.319ms) # SKIP
+﹣ real owned Reconnect panel reports startup-failure without claiming unverified completion (0.81225ms) # SKIP
+﹣ real owned Reconnect panel reports recovered without claiming unverified completion (0.136ms) # SKIP
+ℹ tests 20
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 2658.455125

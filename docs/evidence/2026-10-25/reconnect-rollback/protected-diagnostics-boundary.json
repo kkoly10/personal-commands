@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"168acccf-016e-492c-8543-26b8b33c7049\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"error\":{\"code\":\"PATH_PROTECTED\",\"message\":\"Path is reserved for the local agent and cannot be accessed through filesystem tools: C:\\\\Users\\\\Komlan\\\\.personal-commands-device\"},\"requestId\":\"5489382d-8859-4ee9-bbba-b23eded855e9\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": {
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "isError": true
+}

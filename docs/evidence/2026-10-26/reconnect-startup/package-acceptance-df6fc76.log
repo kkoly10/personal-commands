@@ -1,0 +1,22 @@
+✔ packaged installer verifies before switching; StageOnly cannot pair or change a task (11.4472ms)
+✔ single executable is per-user, Unicode and has nonactivating owned staging (2.9941ms)
+✔ installed enrollment reuses durable one-use pairing instead of a second enrollment implementation (2.7336ms)
+✔ uninstall is version-bound and preserves other task and shared state (2.362ms)
+✔ controls use selected task and state; supervisor has bundled Node on PATH (3.7407ms)
+✔ Windows parses installer and lifecycle scripts without executing them (1376.4256ms)
+✔ actual uninstall preserves a different task and refuses wrong source before task access (1081.4258ms)
+✔ actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision (13673.4347ms)
+ℹ Owned installer fixture: C:\Users\Komlan\AppData\Local\Temp\pc-setup-owned-0qrOtk
+✔ actual isolated task install and uninstall preserve encrypted connection and all local controls (19323.6916ms)
+ℹ Owned task installer fixture: C:\Users\Komlan\AppData\Local\Temp\pc-task-install-owned-XnzI6Q
+✔ actual failed candidate activation restores the previous isolated task without clearing shared state (52272.4886ms)
+ℹ Owned rollback fixture: C:\Users\Komlan\AppData\Local\Temp\pc-task-rollback-owned-m3NPju
+✔ actual uninstall removes only its own local shortcut and preserves a newer target (3931.3945ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91805.1804

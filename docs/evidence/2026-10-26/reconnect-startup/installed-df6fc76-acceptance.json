@@ -1,0 +1,50 @@
+{
+  "observedAtUtc": "2026-10-26T13:27:53Z",
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "hostname": "DESKTOP-MROET3A",
+  "installation": {
+    "sourceCommit": "df6fc7630cb7878acc7ee91dde120a46ec36b2e2",
+    "treeDigest": "a66e9d90447b98ad34412d5e8c1e32a630a57ccd717a3a11e6becb8f989e1675",
+    "selectedTaskState": "Running",
+    "selectedTaskWorkerSource": "df6fc7630cb7878acc7ee91dde120a46ec36b2e2",
+    "previousImmutableReleaseRetained": "08bbecbc6259ec194ec417e8369dd1a37952f971"
+  },
+  "actualWorker": {
+    "pid": 3036,
+    "mode": "full",
+    "killSwitchActive": false,
+    "safetyHoldActive": false,
+    "connectionState": "connected",
+    "connectionFailures": 0,
+    "statusMatchesCurrentProcess": true,
+    "allowedRoots": ["C:\\", "D:\\Win11-Upgrade-Backup-20261025-1309"]
+  },
+  "actualControlWindow": {
+    "pid": 2884,
+    "windowNumber": 525462,
+    "reportedConnection": "connected",
+    "reportedMode": "Full Control is enabled",
+    "reportedDeviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+    "previousWindowAbsentFromAppList": true,
+    "survivedInstallerFinish": true
+  },
+  "actualOperations": {
+    "shellExitCode": 0,
+    "shellReportedUser": "desktop-mroet3a\\komlan",
+    "ownedFileWriteAndReadbackSha256": "51dba49021208984c6b0c530f89c04f62c07fa145993c2b892a64bc181e2c4a5",
+    "ownedFilePath": "C:\\Users\\Komlan\\Documents\\Win11-Upgrade-20261026\\personal-commands-df6fc76-acceptance.txt",
+    "ownedFileTrashedAfterReadback": true,
+    "ownedFileExistsAfterCleanup": false
+  },
+  "requestIds": {
+    "health": "1b9a53d6-d326-4dc5-922c-747e5692f541",
+    "policy": "965d709f-6ebf-43a4-a84c-2722f424b691",
+    "window": "166b4f93-2774-4b42-8e61-953b0f99708a",
+    "selectedTask": "85009aaa-98c4-461d-9676-20fdaaf343fc",
+    "ownedFileWrite": "f9c031ab-63ef-43c1-97a0-235ef8a7606c",
+    "ownedFileRead": "0fe1f4b2-9c3b-4c53-8817-b06173596cdd",
+    "ownedFileCleanup": "9a79e405-bb7c-4894-9abf-f984a9fad255"
+  },
+  "liveReconnectButton": "NOT_VERIFIED_LOCAL_OWNER_CONSENT_REQUIRED",
+  "note": "The installer was launched and completed on the actual Windows 10 desktop. Health, selected scheduled task, UI, shell, and owned file readback were checked separately. The native guard refused an earlier automated Reconnect click; no alternate execution path was used to force it."
+}

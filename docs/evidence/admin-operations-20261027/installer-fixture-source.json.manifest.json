@@ -1,0 +1,12 @@
+{
+  "mode": "candidate handoff source overlay on a read-only copied installed baseline; not an installation",
+  "gzipSha256": "8069f10a00d664f3b603f4e12a93fa1681d0bab264dcda186b41168bc52681cf",
+  "gzipBytes": 15867,
+  "files": {
+    "src/platform/windows-installer-handoff.mjs": "6aaf0ad462036fa27ea8cfc642cc974e4f06690a104f4e12de079c1d118dd00b",
+    "native/windows/installer-handoff.ps1": "67145fa0c09f293fb21c8bf6c9d30ec8b18a6df36272d374c831ae504deae72a",
+    "src/platform/windows-extended.mjs": "5d18ae283da73a68289f1c095ef3ccbd532743a47bc7529634fe1a379e6c1b44",
+    "tests/windows-installer-handoff.test.mjs": "690520920a015ce8a6c22fbf1a86230c47f52e112cde8161794ffa7a8ed427be",
+    "tests/helpers.mjs": "6c4aafb20ab6788c65c601725778c6215b421b6ec666c1c2c3ec4d4e9ab3347a"
+  }
+}

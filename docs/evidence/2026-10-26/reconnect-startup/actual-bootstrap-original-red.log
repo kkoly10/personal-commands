@@ -1,0 +1,29 @@
+✖ actual Windows bootstrap rejects an untrusted chain then reconnects and commits one owned file without a process restart (2352.4395ms)
+ℹ {"pid":13316,"exitCode":1,"tlsRejections":1,"announcements":0,"jobsSent":0,"resultReceived":false,"startupCode":"SELF_SIGNED_CERT_IN_CHAIN","stdoutBytes":0,"stderrBytes":0}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2473.3928
+
+✖ failing tests:
+
+test at tests\windows-cloud-startup-retry.test.mjs:12:1
+✖ actual Windows bootstrap rejects an untrusted chain then reconnects and commits one owned file without a process restart (2352.4395ms)
+  AssertionError [ERR_ASSERTION]: bootstrap exited instead of recovering: SELF_SIGNED_CERT_IN_CHAIN
+  
+  1 !== null
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-cloud-startup-retry.test.mjs:51:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

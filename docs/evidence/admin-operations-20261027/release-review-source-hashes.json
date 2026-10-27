@@ -1,0 +1,18 @@
+{
+  "agent/src/platform/windows-admin-operations.mjs": "2a7b397dd5372afa3d818260bf012ff091ae8616ed9f395d639c51054abef1c6",
+  "agent/src/platform/windows-admin-operations.ps1": "5fb96636a5f8c683a5741d265b10fdfdbdb802653a311b3f4803803eb483a14a",
+  "agent/src/platform/windows-maintenance.mjs": "ff57a44a4f1c8e6c31cfca837319ae0dcdfe878248fadd090b81b3c3c73a3427",
+  "agent/src/platform/windows-maintenance.ps1": "0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d",
+  "agent/src/platform/windows-maintenance-broker.ps1": "7399b78688d5d47cf2080efdbd9ab549720b452ea1a927633c89bcdb49e8cf71",
+  "agent/src/platform/windows-maintenance-readiness.ps1": "6910400f8a458b32f4ba11aed55efbc991e16cdf2e139494c773e7a0dca89341",
+  "agent/src/platform/windows-maintenance-tools.mjs": "d043bc586b6afef09ac3fad4ab6f6ff0fafe1ae609b976ea1329a18ca7a358ea",
+  "agent/src/policy.mjs": "cce60ee1e822ab74193c6b3f0fc604dc8629a25446ccef7af83c1124131aed0c",
+  "agent/native/windows/installer-handoff.ps1": "7dcdaa35235b299dc52ef0c27bf8abdbe7ee6d030e6c5272d89c6286411146af",
+  "agent/native/windows/process-job.ps1": "40b35ca7bb63a335ae56d2f48756b4e94f72f2ba758439e85fccf1ee3802edf0",
+  "agent/src/platform/windows-installer-handoff.mjs": "c50f896b5521b0c08bd7c3635c161cf5d75545b05007afeb2f1b42577a3ad102",
+  "agent/tests/windows-admin-operations.test.mjs": "2055fc71aa8e2010d49b03a920a667aa1956efbe80384a5f237e4f39265a382f",
+  "agent/tests/windows-admin-operations-native.test.mjs": "a7ba41dd647c57c49590116eeeba4dcce418e1762bb9c1c12c34f76c7893ec50",
+  "agent/tests/windows-admin-supervision-native.test.mjs": "d97b4d5992e55a060f415755231eb6841a9e8ff5b6516c86ca8767d035d24884",
+  "agent/tests/windows-installer-handoff.test.mjs": "290791aa9962854e2ee699d5dd8870c1c057db99e9c0681eae1c74b01f636566",
+  "cloud/connection/tool-catalog.json": "e8061d6fac5f1507efc5034a810c22460069df6e870fd3402cc158e1d08c8efb"
+}

@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: command classifier catches catastrophic, privileged, network and remote write patterns
+ok 1 - command classifier catches catastrophic, privileged, network and remote write patterns
+  ---
+  duration_ms: 1.429
+  type: 'test'
+  ...
+# Subtest: developer mode denies raw host shell
+ok 2 - developer mode denies raw host shell
+  ---
+  duration_ms: 3.58525
+  type: 'test'
+  ...
+# Subtest: full shell still blocks network commands and catastrophic commands by default
+ok 3 - full shell still blocks network commands and catastrophic commands by default
+  ---
+  duration_ms: 1.677875
+  type: 'test'
+  ...
+# Subtest: developer UI requires expected app and rejects dangerous semantic labels
+ok 4 - developer UI requires expected app and rejects dangerous semantic labels
+  ---
+  duration_ms: 2.405541
+  type: 'test'
+  ...
+# Subtest: kill switch blocks reads and writes except narrow health
+ok 5 - kill switch blocks reads and writes except narrow health
+  ---
+  duration_ms: 3.276042
+  type: 'test'
+  ...
+# Subtest: Private Human blocks reads and writes until the marker is removed locally
+ok 6 - Private Human blocks reads and writes until the marker is removed locally
+  ---
+  duration_ms: 1.947041
+  type: 'test'
+  ...
+# Subtest: admin operation is an actual discoverable maintenance plan
+ok 7 - admin operation is an actual discoverable maintenance plan
+  ---
+  duration_ms: 0.825417
+  type: 'test'
+  ...
+# Subtest: strict typed contract: network_adapter
+ok 8 - strict typed contract: network_adapter
+  ---
+  duration_ms: 0.844875
+  type: 'test'
+  ...
+# Subtest: strict typed contract: service_control
+ok 9 - strict typed contract: service_control
+  ---
+  duration_ms: 0.135916
+  type: 'test'
+  ...
+# Subtest: strict typed contract: driver_package_remove
+ok 10 - strict typed contract: driver_package_remove
+  ---
+  duration_ms: 0.095916
+  type: 'test'
+  ...
+# Subtest: network operations reject wildcard, shell fragments, unknown fields and ambiguity
+ok 11 - network operations reject wildcard, shell fragments, unknown fields and ambiguity
+  ---
+  duration_ms: 0.452791
+  type: 'test'
+  ...
+# Subtest: service operations reject executable replacement and wildcard targets
+ok 12 - service operations reject executable replacement and wildcard targets
+  ---
+  duration_ms: 0.197167
+  type: 'test'
+  ...
+# Subtest: driver removal never accepts a source path, force, uninstall or reboot flag
+ok 13 - driver removal never accepts a source path, force, uninstall or reboot flag
+  ---
+  duration_ms: 0.135041
+  type: 'test'
+  ...
+# Subtest: serialization is deterministic and binds the exact administrative scope
+ok 14 - serialization is deterministic and binds the exact administrative scope
+  ---
+  duration_ms: 0.130708
+  type: 'test'
+  ...
+# Subtest: legacy broker refuses new admin plan before dispatch, without UAC fallback
+ok 15 - legacy broker refuses new admin plan before dispatch, without UAC fallback
+  ---
+  duration_ms: 7.705667
+  type: 'test'
+  ...
+# Subtest: existing enrolled broker receives one exact operation and no free-form command
+ok 16 - existing enrolled broker receives one exact operation and no free-form command
+  ---
+  duration_ms: 23.88475
+  type: 'test'
+  ...
+# Subtest: exact hostname is mandatory and cross-plan administrative fields are refused
+ok 17 - exact hostname is mandatory and cross-plan administrative fields are refused
+  ---
+  duration_ms: 1.908667
+  type: 'test'
+  ...
+# Subtest: service and driver operations are fingerprint-distinct and owner-bound
+ok 18 - service and driver operations are fingerprint-distinct and owner-bound
+  ---
+  duration_ms: 16.803584
+  type: 'test'
+  ...
+# Subtest: a caller cannot manufacture an already verified administrative receipt
+ok 19 - a caller cannot manufacture an already verified administrative receipt
+  ---
+  duration_ms: 16.696625
+  type: 'test'
+  ...
+# Subtest: network permission revocation blocks typed operations before dispatch
+ok 20 - network permission revocation blocks typed operations before dispatch
+  ---
+  duration_ms: 1.3845
+  type: 'test'
+  ...
+# Subtest: driver-removal respects app-management authorization and rejects cross-plan parameters
+ok 21 - driver-removal respects app-management authorization and rejects cross-plan parameters
+  ---
+  duration_ms: 1.380208
+  type: 'test'
+  ...
+# Subtest: central authorization rechecks network operation on a live authority change
+ok 22 - central authorization rechecks network operation on a live authority change
+  ---
+  duration_ms: 1.950458
+  type: 'test'
+  ...
+# Subtest: queued network lease is cancelled on revocation without dispatch replay
+ok 23 - queued network lease is cancelled on revocation without dispatch replay
+  ---
+  duration_ms: 18.206583
+  type: 'test'
+  ...
+# Subtest: central authorization rechecks driver operation on a live authority change
+ok 24 - central authorization rechecks driver operation on a live authority change
+  ---
+  duration_ms: 1.75975
+  type: 'test'
+  ...
+# Subtest: queued driver lease is cancelled on revocation without dispatch replay
+ok 25 - queued driver lease is cancelled on revocation without dispatch replay
+  ---
+  duration_ms: 13.814917
+  type: 'test'
+  ...
+# Subtest: service operation permission does not accidentally require network access
+ok 26 - service operation permission does not accidentally require network access
+  ---
+  duration_ms: 1.426792
+  type: 'test'
+  ...
+# Subtest: authenticated cloud maintenance cancel targets the existing run without a cross-tool idempotency conflict
+ok 27 - authenticated cloud maintenance cancel targets the existing run without a cross-tool idempotency conflict
+  ---
+  duration_ms: 76.04425
+  type: 'test'
+  ...
+# Subtest: authenticated maintenance replay observes completion rather than returning the first submitted snapshot
+ok 28 - authenticated maintenance replay observes completion rather than returning the first submitted snapshot
+  ---
+  duration_ms: 51.026375
+  type: 'test'
+  ...
+# Subtest: authenticated background authority survives a returned call and still cancels on client revocation
+ok 29 - authenticated background authority survives a returned call and still cancels on client revocation
+  ---
+  duration_ms: 53.308708
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 359.766375

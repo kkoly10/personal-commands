@@ -60,11 +60,13 @@ if($ConnectionFile){
 $activationStarted=[DateTime]::UtcNow
 $previousTask=Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
 $previousXml=if($previousTask){Export-ScheduledTask -TaskName $TaskName}else{$null}
+$previousRoot=''
+if($previousTask){$previousWorker=[regex]::Match($previousTask.Actions[0].Arguments,'-WorkerPath "([^"]+\\scripts\\start-device\.mjs)"').Groups[1].Value;if($previousWorker){$previousRoot=Split-Path (Split-Path $previousWorker -Parent) -Parent}}
 $keepDisconnected=(Test-Path -LiteralPath (Join-Path $StateDir 'CONNECTION_PAUSED')) -or ($previousTask -and -not $previousTask.Settings.Enabled)
 $connectionStatus=Join-Path $StateDir 'connection-status.json'
 $journal=Join-Path $StateDir 'installation.json'
 function Write-InstallRecord([string]$Phase){
- $value=@{schemaVersion=1;phase=$Phase;installRoot=$InstallRoot;taskName=$TaskName;sourceCommit=$sourceMeta.sourceCommit;at=[DateTime]::UtcNow.ToString('o')}
+ $value=@{schemaVersion=1;phase=$Phase;installRoot=$InstallRoot;taskName=$TaskName;sourceCommit=$sourceMeta.sourceCommit;previousInstallRoot=$previousRoot;at=[DateTime]::UtcNow.ToString('o')}
  $temporary=$journal+'.tmp';[IO.File]::WriteAllText($temporary,($value|ConvertTo-Json),(New-Object Text.UTF8Encoding($false)));Move-Item -LiteralPath $temporary -Destination $journal -Force
 }
 # The prior task is retained for manual crash recovery as well as catch rollback.
@@ -104,8 +106,6 @@ try {
  throw $activationError
 }
 if(-not $NoShortcut){
- $previousRoot=''
- if($previousTask){$previousWorker=[regex]::Match($previousTask.Actions[0].Arguments,'-WorkerPath "([^"]+\\scripts\\start-device\.mjs)"').Groups[1].Value;if($previousWorker){$previousRoot=Split-Path (Split-Path $previousWorker -Parent) -Parent}}
  New-PcControlShortcut -InstallRoot $InstallRoot -StateDir $StateDir -TaskName $TaskName -PreviousInstallRoot $previousRoot | Out-Null
 }
 Write-Output "Personal Commands installed. Connection: $($connection.status). The browser may be closed. Desktop control requires an unlocked session."

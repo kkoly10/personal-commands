@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"168acccf-016e-492c-8543-26b8b33c7049\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"plan\":\"system_verify\",\"state\":\"completed\",\"steps\":[{\"index\":0,\"command\":\"sfc.exe\",\"exitCode\":0,\"restartRequired\":false}],\"pending\":false,\"reasonCode\":\"\",\"operationId\":\"win11-20261025-2127-repaired-system-verify\",\"completionScope\":\"OS_COMMAND_EXIT\",\"elevatedObserved\":true,\"requestedOutcomeVerified\":false,\"requestId\":\"79b9ab79-b086-430e-ac96-b1fcf9377e72\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

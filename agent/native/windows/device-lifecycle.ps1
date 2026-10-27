@@ -56,6 +56,19 @@ function ConvertTo-PcUtcTimestamp($Value) {
  if($Value -is [DateTime]){return $Value.ToUniversalTime()}
  return [DateTimeOffset]::Parse([string]$Value,[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::AssumeUniversal).UtcDateTime
 }
+function Get-PcStartupFailure([string]$StateDir) {
+ # Fixed first-party metadata only; never display helper stderr or enrollment.
+ try {
+  $file=Join-Path $StateDir 'startup-error.json';$item=Get-Item -LiteralPath $file -Force -ErrorAction Stop
+  if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -gt 8192){return $null}
+  $value=Get-Content -LiteralPath $file -Raw -ErrorAction Stop|ConvertFrom-Json -ErrorAction Stop
+  $at=ConvertTo-PcUtcTimestamp $value.at
+  if($value.phase -ne 'startup_or_worker' -or $value.processId -isnot [int] -and $value.processId -isnot [long] -or $value.processId -le 0){return $null}
+  $known=@('DEVICE_STARTUP_FAILED','ERR_MODULE_NOT_FOUND','ERR_DLOPEN_FAILED','DEVICE_AUTHORITY_BUSY','DEVICE_AUTHORITY_UNAVAILABLE','DEVICE_AUTHENTICATION_REQUIRED','DEVICE_SESSION_SUPERSEDED','CONFIG_INVALID','CONFIG_REQUIRED','EACCES','EPERM','ENOENT','ENOTFOUND','EAI_AGAIN','ECONNREFUSED','ECONNRESET','ETIMEDOUT','WINDOWS_HELPER_FAILED','WINDOWS_HELPER_TIMEOUT','WINDOWS_DESKTOP_UNAVAILABLE','SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID')
+  $code=if($value.code -is [string] -and $known -ccontains $value.code){$value.code}else{'UNCLASSIFIED_FAILURE'}
+  return @{at=$at;code=$code;processId=$value.processId}
+ }catch{return $null}
+}
 function Get-PcConnectionView([string]$StateDir,[string]$WorkerPath) {
  if(Test-Path -LiteralPath (Join-Path $StateDir 'CONNECTION_PAUSED')){return @{status='disconnected';reason='Selected locally';updatedAt=$null;deviceId=$null}}
  $state=Read-PcConnectionStatus $StateDir
@@ -70,6 +83,30 @@ function Get-PcConnectionView([string]$StateDir,[string]$WorkerPath) {
   return @{status=$state.status;reason=$state.reasonCode;updatedAt=$state.updatedAt;deviceId=$state.deviceId;processId=$state.processId;control=$state.control}
  }catch{return $offline}
 }
+function Get-PcControlWorkerPath([string]$StateDir,[string]$TaskName='Personal Commands Device') {
+ # An already-open panel can outlive a release selection. Bind observation to
+ # the actual selected first-party task, never to the panel's old script path.
+ try {
+  $task=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+  if(@($task.Actions).Count -ne 1){return $null}
+  $action=$task.Actions[0];$exe=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+  if($action.Execute -ine $exe){return $null}
+  $fields=@{}
+  foreach($name in @('File','WorkerPath','StateDir')){
+   $pcFieldMatches=[regex]::Matches($action.Arguments,('(?:^|\s)-'+$name+' "([^"]+)"(?=\s|$)'),[Text.RegularExpressions.RegexOptions]::IgnoreCase)
+   if($pcFieldMatches.Count -ne 1){return $null}
+   $value=$pcFieldMatches[0].Groups[1].Value
+   if(-not [IO.Path]::IsPathRooted($value)){return $null}
+   $fields[$name]=[IO.Path]::GetFullPath($value)
+  }
+  if($fields.StateDir -ine [IO.Path]::GetFullPath($StateDir) -or [IO.Path]::GetFileName($fields.WorkerPath) -ine 'start-device.mjs'){return $null}
+  $scripts=Split-Path $fields.WorkerPath -Parent
+  if((Split-Path $scripts -Leaf) -ine 'scripts'){return $null}
+  $root=Split-Path $scripts -Parent
+  if($fields.File -ine (Join-Path $root 'native\windows\launch-device.ps1')){return $null}
+  return $fields.WorkerPath
+ }catch{return $null}
+}
 function Stop-PcDeviceTaskAndWait([string]$TaskName,[ValidateRange(1,30000)][int]$TimeoutMs=10000) {
  # Task Scheduler's stop request is asynchronous. IgnoreNew may silently drop
  # an immediate start while the prior supervisor is still stopping.
@@ -82,6 +119,20 @@ function Stop-PcDeviceTaskAndWait([string]$TaskName,[ValidateRange(1,30000)][int
   Start-Sleep -Milliseconds 50
  }while($true)
 }
+function Get-PcDeviceTaskSnapshot([string]$TaskName) {
+ $task=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+ if($task.Settings.Enabled -isnot [bool]){throw 'The task enabled state could not be read. No connection action was performed.'}
+ $document=[xml](Export-ScheduledTask -TaskName $TaskName -ErrorAction Stop)
+ # Compare the actual definition while ignoring only the flag changed by this
+ # transaction. Preserve a concurrently replaced task instead of enabling it.
+ $settings=$document.DocumentElement.SelectSingleNode("*[local-name()='Settings']")
+ if(-not $settings){$settings=$document.CreateElement('Settings',$document.DocumentElement.NamespaceURI);[void]$document.DocumentElement.AppendChild($settings)}
+ # Task Scheduler omits the default true value and can place an explicit flag
+ # elsewhere when disabled. Remove only that flag from the comparison rather
+ # than treating its serializer's child ordering as a replacement task.
+ foreach($enabled in @($settings.SelectNodes("*[local-name()='Enabled']"))){[void]$settings.RemoveChild($enabled)}
+ return @{enabled=$task.Settings.Enabled;definition=$document.OuterXml}
+}
 function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$Action,[string]$StateDir=(Get-PcDeviceStateDir),[string]$TaskName='Personal Commands Device') {
  $controlMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
  $owned=$false
@@ -91,13 +142,44 @@ function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$
   New-Item -ItemType Directory -Path $StateDir -Force | Out-Null
   $marker=Join-Path $StateDir 'CONNECTION_PAUSED'
   if($Action -eq 'Disconnect'){[IO.File]::WriteAllText($marker,'Selected locally by owner')}
-  Disable-ScheduledTask -TaskName $TaskName | Out-Null
-  Stop-PcDeviceTaskAndWait -TaskName $TaskName
-  if($Action -eq 'Reconnect'){
-   Remove-Item -LiteralPath $marker -Force -ErrorAction SilentlyContinue
-   Remove-Item -LiteralPath (Join-Path $StateDir 'connection-status.json') -Force -ErrorAction SilentlyContinue
-   Enable-ScheduledTask -TaskName $TaskName | Out-Null
-   Start-ScheduledTask -TaskName $TaskName
+  $before=if($Action -eq 'Reconnect'){Get-PcDeviceTaskSnapshot $TaskName}else{$null}
+  $disableAttempted=$false;$startAttempted=$false
+  try {
+   $disableAttempted=$true
+   Disable-ScheduledTask -TaskName $TaskName -ErrorAction Stop | Out-Null
+   Stop-PcDeviceTaskAndWait -TaskName $TaskName
+   if($Action -eq 'Reconnect'){
+    # Preserve the old telemetry before resetting terminal connection status.
+    # A failed/lost start acknowledgement must not erase the failure evidence
+    # or overwrite a new worker's status. No encrypted connection is touched.
+    $status=Join-Path $StateDir 'connection-status.json'
+    if(Test-Path -LiteralPath $status){
+     $item=Get-Item -LiteralPath $status -Force -ErrorAction Stop
+     if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Connection status is not a regular file; it was preserved.'}
+     Move-Item -LiteralPath $status -Destination (Join-Path $StateDir ('connection-status.before-reconnect-'+[Guid]::NewGuid().ToString('N')+'.json')) -ErrorAction Stop
+    }
+    if(Test-Path -LiteralPath $marker){Remove-Item -LiteralPath $marker -Force -ErrorAction Stop}
+    Enable-ScheduledTask -TaskName $TaskName -ErrorAction Stop | Out-Null
+    $startAttempted=$true
+    Start-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+   }
+  } catch {
+   $originalError=$_;$restorationFailure=$null
+   # Disconnect remains deliberate. A start attempt may already have run, so
+   # never repeat it or roll a new worker's state back after an uncertain ACK.
+   if($Action -eq 'Reconnect' -and $disableAttempted -and -not $startAttempted){
+    try {
+     $current=Get-PcDeviceTaskSnapshot $TaskName
+     if($current.definition -cne $before.definition){throw 'The task definition changed during reconnect; its new definition was preserved.'}
+     if($current.enabled -ne $before.enabled){
+      if($before.enabled){Enable-ScheduledTask -TaskName $TaskName -ErrorAction Stop|Out-Null}else{Disable-ScheduledTask -TaskName $TaskName -ErrorAction Stop|Out-Null}
+      $restored=Get-PcDeviceTaskSnapshot $TaskName
+      if($restored.definition -cne $before.definition -or $restored.enabled -ne $before.enabled){throw 'The previous task enabled state could not be verified.'}
+     }
+    }catch{$restorationFailure=$_.Exception.Message}
+   }
+   if($restorationFailure){throw ($originalError.Exception.Message+' Recovery also failed: '+$restorationFailure)}
+   throw $originalError
   }
  }finally{if($owned){$controlMutex.ReleaseMutex()};$controlMutex.Dispose()}
 }

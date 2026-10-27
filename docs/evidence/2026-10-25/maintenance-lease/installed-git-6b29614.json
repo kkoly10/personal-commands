@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"168acccf-016e-492c-8543-26b8b33c7049\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"cwd\":\"C:\\\\Users\\\\Komlan\\\\Win11-Upgrade-20261025\\\\acceptance-6b29614\",\"output\":\"[stdout] ## No commits yet on qa\\n[stdout] ?? nonce.txt\",\"exitCode\":0,\"sessionId\":\"628ff069-1d53-4d03-b9e2-e338bcd0e17d\",\"truncated\":false,\"nextOffset\":2,\"outputComplete\":true,\"requestId\":\"6ff72a7f-c5d7-4e71-b3f6-c260228ed0b0\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

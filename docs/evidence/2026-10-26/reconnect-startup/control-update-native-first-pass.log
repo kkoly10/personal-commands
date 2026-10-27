@@ -1,0 +1,70 @@
+✔ control panel resolves the selected task on every refresh instead of retaining its launch release (6.015ms)
+✔ installer launches only its first-party controls through the desktop shell, with no breakaway or elevation (3.4195ms)
+✖ native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets (553.8706ms)
+✖ actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls (6057.6729ms)
+✔ packaged installer verifies before switching; StageOnly cannot pair or change a task (8.5609ms)
+✔ single executable is per-user, Unicode and has nonactivating owned staging (1.8156ms)
+✔ installed enrollment reuses durable one-use pairing instead of a second enrollment implementation (1.5359ms)
+✔ uninstall is version-bound and preserves other task and shared state (1.3882ms)
+✔ controls use selected task and state; supervisor has bundled Node on PATH (1.9463ms)
+✔ Windows parses installer and lifecycle scripts without executing them (1301.5363ms)
+✔ actual uninstall preserves a different task and refuses wrong source before task access (935.9769ms)
+﹣ actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision (0.3818ms) # SKIP
+﹣ actual isolated task install and uninstall preserve encrypted connection and all local controls (0.189ms) # SKIP
+﹣ actual failed candidate activation restores the previous isolated task without clearing shared state (0.1793ms) # SKIP
+✔ actual uninstall removes only its own local shortcut and preserves a newer target (3490.0444ms)
+✔ native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields (3709.8873ms)
+✔ real owned Reconnect panel reports pending without claiming unverified completion (5188.2565ms)
+ℹ {"attempts":1,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect requested; waiting for a verified worker heartbeat.\r\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":165,"after":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect requested; waiting for a verified worker heartbeat.\r\nStop marker is present: tools remain held. This window does not clear it."}
+✔ real owned Reconnect panel reports startup-failure without claiming unverified completion (5739.8314ms)
+ℹ {"attempts":1,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect worker failed to start: SELF_SIGNED_CERT_IN_CHAIN. Automatic recovery remains enabled.\r\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":165,"after":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect worker failed to start: SELF_SIGNED_CERT_IN_CHAIN. Automatic recovery remains enabled.\r\nStop marker is present: tools remain held. This window does not clear it."}
+✔ real owned Reconnect panel reports recovered without claiming unverified completion (5256.1646ms)
+ℹ {"attempts":1,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect requested; waiting for a verified worker heartbeat.\r\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":165,"after":"Connection: connected\r\nRestricted mode is active.\r\nLast update: 2026-10-26T12:24:08.7650806Z\r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect verified by a fresh running-worker heartbeat.\r\nStop marker is present: tools remain held. This window does not clear it."}
+ℹ tests 19
+ℹ suites 0
+ℹ pass 14
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 3
+ℹ todo 0
+ℹ duration_ms 32580.8446
+
+✖ failing tests:
+
+test at tests\windows-control-update-binding.test.mjs:34:1
+✖ native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets (553.8706ms)
+  AssertionError [ERR_ASSERTION]: selected new release
+  + actual - expected
+  
+  + 'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-selected-control-owned-Ij37W5\\new cafAc release\\scripts\\start-device.mjs'
+  - 'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-selected-control-owned-Ij37W5\\new café release\\scripts\\start-device.mjs'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-control-update-binding.test.mjs:40:582)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-selected-control-owned-Ij37W5\\new cafAc release\\scripts\\start-device.mjs',
+    expected: 'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-selected-control-owned-Ij37W5\\new café release\\scripts\\start-device.mjs',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\windows-control-update-binding.test.mjs:43:1
+✖ actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls (6057.6729ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-control-update-owned-aHtYEn\\new caf� release\\scripts\\start-device.mjs'
+  - 'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-control-update-owned-aHtYEn\\new café release\\scripts\\start-device.mjs'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-control-update-binding.test.mjs:59:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-control-update-owned-aHtYEn\\new caf� release\\scripts\\start-device.mjs',
+    expected: 'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-control-update-owned-aHtYEn\\new café release\\scripts\\start-device.mjs',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
