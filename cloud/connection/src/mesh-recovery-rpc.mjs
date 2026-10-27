@@ -110,7 +110,9 @@ export class MeshRpcTransport {
    if(batch.includes(null))inconclusive=true;
    if(matches.length>1)throw fail('MESH_DEVICE_AMBIGUOUS');
   }
-  if(matches.length!==1)throw fail(inconclusive?'MESH_DISCOVERY_UNAVAILABLE':'MESH_DEVICE_NOT_ENROLLED');
+  // A timed-out online candidate may be another copy of the pairing.
+  if(inconclusive)throw fail('MESH_DISCOVERY_UNAVAILABLE');
+  if(matches.length!==1)throw fail('MESH_DEVICE_NOT_ENROLLED');
   return matches[0];
  }
  async probeNode(nodeId,deviceId,credential){

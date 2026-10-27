@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-27",
+  "base": "e63f22a",
+  "focused": {
+    "pass": 16,
+    "fail": 0
+  },
+  "cloud": {
+    "pass": 371,
+    "skip": 12,
+    "fail": 0,
+    "processReceipt": "fd4adaaa-a227-4a6f-a240-fdfcf307bf4a"
+  },
+  "files": {
+    "cloud/connection/src/mesh-recovery-rpc.mjs": "e1fde501ba3ba30a065d8f5f42c19c5fe498dc24278118b48e8a00c853e7578a",
+    "cloud/connection/tests/mesh-discovery-completeness.test.mjs": "7b34a7fc6e0e5ee2ff2d59e5a2f913f9d3d91f60a242e231ea36be57b76ae6dd"
+  },
+  "installedEndpointChange": false
+}
