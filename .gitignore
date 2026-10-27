@@ -17,3 +17,7 @@ __pycache__/
 /output/
 cloud/connection/supabase/.temp/
 cloud/connection/auth/supabase/.temp/
+
+# Exact-lock dependency reuse may be a local directory symlink.
+/agent/node_modules
+/cloud/connection/node_modules

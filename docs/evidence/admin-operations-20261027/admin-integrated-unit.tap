@@ -1,0 +1,460 @@
+TAP version 13
+# Subtest: admin operation is an actual discoverable maintenance plan
+ok 1 - admin operation is an actual discoverable maintenance plan
+  ---
+  duration_ms: 0.534708
+  type: 'test'
+  ...
+# Subtest: strict typed contract: network_adapter
+ok 2 - strict typed contract: network_adapter
+  ---
+  duration_ms: 0.57175
+  type: 'test'
+  ...
+# Subtest: strict typed contract: service_control
+ok 3 - strict typed contract: service_control
+  ---
+  duration_ms: 0.093875
+  type: 'test'
+  ...
+# Subtest: strict typed contract: driver_package_remove
+ok 4 - strict typed contract: driver_package_remove
+  ---
+  duration_ms: 0.08025
+  type: 'test'
+  ...
+# Subtest: network operations reject wildcard, shell fragments, unknown fields and ambiguity
+ok 5 - network operations reject wildcard, shell fragments, unknown fields and ambiguity
+  ---
+  duration_ms: 0.259667
+  type: 'test'
+  ...
+# Subtest: service operations reject executable replacement and wildcard targets
+ok 6 - service operations reject executable replacement and wildcard targets
+  ---
+  duration_ms: 0.182084
+  type: 'test'
+  ...
+# Subtest: driver removal never accepts a source path, force, uninstall or reboot flag
+ok 7 - driver removal never accepts a source path, force, uninstall or reboot flag
+  ---
+  duration_ms: 0.132791
+  type: 'test'
+  ...
+# Subtest: serialization is deterministic and binds the exact administrative scope
+ok 8 - serialization is deterministic and binds the exact administrative scope
+  ---
+  duration_ms: 0.143625
+  type: 'test'
+  ...
+# Subtest: legacy broker refuses new admin plan before dispatch, without UAC fallback
+ok 9 - legacy broker refuses new admin plan before dispatch, without UAC fallback
+  ---
+  duration_ms: 11.921
+  type: 'test'
+  ...
+# Subtest: existing enrolled broker receives one exact operation and no free-form command
+ok 10 - existing enrolled broker receives one exact operation and no free-form command
+  ---
+  duration_ms: 29.989958
+  type: 'test'
+  ...
+# Subtest: exact hostname is mandatory and cross-plan administrative fields are refused
+ok 11 - exact hostname is mandatory and cross-plan administrative fields are refused
+  ---
+  duration_ms: 5.713834
+  type: 'test'
+  ...
+# Subtest: service and driver operations are fingerprint-distinct and owner-bound
+ok 12 - service and driver operations are fingerprint-distinct and owner-bound
+  ---
+  duration_ms: 29.33025
+  type: 'test'
+  ...
+# Subtest: a caller cannot manufacture an already verified administrative receipt
+ok 13 - a caller cannot manufacture an already verified administrative receipt
+  ---
+  duration_ms: 23.542209
+  type: 'test'
+  ...
+# Subtest: native transient Windows lease sharing does not cancel an authorized renewal
+ok 14 - native transient Windows lease sharing does not cancel an authorized renewal # SKIP
+  ---
+  duration_ms: 0.532458
+  type: 'test'
+  ...
+# Subtest: native persistent Windows lease sharing fails without deleting the previous lease
+ok 15 - native persistent Windows lease sharing fails without deleting the previous lease # SKIP
+  ---
+  duration_ms: 0.061334
+  type: 'test'
+  ...
+# Subtest: a transient denial retries the same complete lease without changing its original expiry
+ok 16 - a transient denial retries the same complete lease without changing its original expiry
+  ---
+  duration_ms: 13.007875
+  type: 'test'
+  ...
+# Subtest: permanent EPERM exhausts only bounded replacement retries and preserves the old lease
+ok 17 - permanent EPERM exhausts only bounded replacement retries and preserves the old lease
+  ---
+  duration_ms: 10.467875
+  type: 'test'
+  ...
+# Subtest: permanent EACCES exhausts only bounded replacement retries and preserves the old lease
+ok 18 - permanent EACCES exhausts only bounded replacement retries and preserves the old lease
+  ---
+  duration_ms: 12.454417
+  type: 'test'
+  ...
+# Subtest: permanent EBUSY exhausts only bounded replacement retries and preserves the old lease
+ok 19 - permanent EBUSY exhausts only bounded replacement retries and preserves the old lease
+  ---
+  duration_ms: 6.132208
+  type: 'test'
+  ...
+# Subtest: lease diagnostics identify the failed primitive without exposing filesystem paths
+ok 20 - lease diagnostics identify the failed primitive without exposing filesystem paths
+  ---
+  duration_ms: 6.325583
+  type: 'test'
+  ...
+# Subtest: an actual monitor cancellation retains bounded lease diagnostics without certifying an OS effect
+ok 21 - an actual monitor cancellation retains bounded lease diagnostics without certifying an OS effect
+  ---
+  duration_ms: 39.060416
+  type: 'test'
+  ...
+# Subtest: non-sharing failures are not retried or turned into successful authority
+ok 22 - non-sharing failures are not retried or turned into successful authority
+  ---
+  duration_ms: 11.850667
+  type: 'test'
+  ...
+# Subtest: partial temporary writes are cleaned without modifying the current lease
+ok 23 - partial temporary writes are cleaned without modifying the current lease
+  ---
+  duration_ms: 2.574958
+  type: 'test'
+  ...
+# Subtest: KILL_SWITCH_ACTIVE during a retry stops renewal before a later replacement
+ok 24 - KILL_SWITCH_ACTIVE during a retry stops renewal before a later replacement
+  ---
+  duration_ms: 6.438666
+  type: 'test'
+  ...
+# Subtest: PRIVATE_HUMAN_ACTIVE during a retry stops renewal before a later replacement
+ok 25 - PRIVATE_HUMAN_ACTIVE during a retry stops renewal before a later replacement
+  ---
+  duration_ms: 6.652375
+  type: 'test'
+  ...
+# Subtest: CLIENT_REVOKED during a retry stops renewal before a later replacement
+ok 26 - CLIENT_REVOKED during a retry stops renewal before a later replacement
+  ---
+  duration_ms: 12.373167
+  type: 'test'
+  ...
+# Subtest: AGENT_CLOSED during a retry stops renewal before a later replacement
+ok 27 - AGENT_CLOSED during a retry stops renewal before a later replacement
+  ---
+  duration_ms: 9.894458
+  type: 'test'
+  ...
+# Subtest: an expired pending snapshot is never published by extending its lease
+ok 28 - an expired pending snapshot is never published by extending its lease
+  ---
+  duration_ms: 5.969209
+  type: 'test'
+  ...
+# Subtest: the actual renewal monitor preserves an active task after transient sharing
+ok 29 - the actual renewal monitor preserves an active task after transient sharing
+  ---
+  duration_ms: 6.270166
+  type: 'test'
+  ...
+# Subtest: the actual renewal monitor cancels a persistent denial
+ok 30 - the actual renewal monitor cancels a persistent denial
+  ---
+  duration_ms: 16.693292
+  type: 'test'
+  ...
+# Subtest: a known failure before durable dispatch is not left submitted forever or blindly replayed
+ok 31 - a known failure before durable dispatch is not left submitted forever or blindly replayed
+  ---
+  duration_ms: 15.716833
+  type: 'test'
+  ...
+# Subtest: an uncertain reply after durable dispatch is never described as not dispatched
+ok 32 - an uncertain reply after durable dispatch is never described as not dispatched
+  ---
+  duration_ms: 23.7115
+  type: 'test'
+  ...
+# Subtest: a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+ok 33 - a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+  ---
+  duration_ms: 40.28125
+  type: 'test'
+  ...
+# Subtest: changed plans and invalid identities fail before another elevation
+ok 34 - changed plans and invalid identities fail before another elevation
+  ---
+  duration_ms: 28.727167
+  type: 'test'
+  ...
+# Subtest: another client cannot read or cancel the original repair receipt
+ok 35 - another client cannot read or cancel the original repair receipt
+  ---
+  duration_ms: 26.855167
+  type: 'test'
+  ...
+# Subtest: request status never replays an unconfirmed operation or elevation
+ok 36 - request status never replays an unconfirmed operation or elevation
+  ---
+  duration_ms: 19.756792
+  type: 'test'
+  ...
+# Subtest: cancellation remains a request until the elevated worker confirms it
+ok 37 - cancellation remains a request until the elevated worker confirms it
+  ---
+  duration_ms: 17.864375
+  type: 'test'
+  ...
+# Subtest: revocation and runtime close write only owned task cancellation markers
+ok 38 - revocation and runtime close write only owned task cancellation markers
+  ---
+  duration_ms: 19.110542
+  type: 'test'
+  ...
+# Subtest: a control-state change during preflight prevents any repair launch
+ok 39 - a control-state change during preflight prevents any repair launch
+  ---
+  duration_ms: 2.645875
+  type: 'test'
+  ...
+# Subtest: forged completion data cannot certify a repair
+ok 40 - forged completion data cannot certify a repair
+  ---
+  duration_ms: 19.0025
+  type: 'test'
+  ...
+# Subtest: a valid OS receipt reports command exit scope, not problem resolution
+ok 41 - a valid OS receipt reports command exit scope, not problem resolution
+  ---
+  duration_ms: 19.420083
+  type: 'test'
+  ...
+# Subtest: Restricted mode and forged schema privileges cannot launch the administrative tool
+ok 42 - Restricted mode and forged schema privileges cannot launch the administrative tool
+  ---
+  duration_ms: 37.195583
+  type: 'test'
+  ...
+# Subtest: privilege observation on other platforms never pretends Windows elevation exists
+ok 43 - privilege observation on other platforms never pretends Windows elevation exists
+  ---
+  duration_ms: 0.178166
+  type: 'test'
+  ...
+# Subtest: native Windows token inspection and fixed helper execution preserve actual OS elevation requirements
+ok 44 - native Windows token inspection and fixed helper execution preserve actual OS elevation requirements # SKIP
+  ---
+  duration_ms: 0.032833
+  type: 'test'
+  ...
+# Subtest: an unenrolled standard token never launches a repair, UAC, or a second login
+ok 45 - an unenrolled standard token never launches a repair, UAC, or a second login
+  ---
+  duration_ms: 3.239125
+  type: 'test'
+  ...
+# Subtest: an existing verified executor is reused without prompting or forging a process token
+ok 46 - an existing verified executor is reused without prompting or forging a process token
+  ---
+  duration_ms: 17.1655
+  type: 'test'
+  ...
+# Subtest: an enrolled but mismatched executor cannot run a different source version
+ok 47 - an enrolled but mismatched executor cannot run a different source version
+  ---
+  duration_ms: 1.888166
+  type: 'test'
+  ...
+# Subtest: a verified legacy broker keeps old plans and refuses a new driver plan
+ok 48 - a verified legacy broker keeps old plans and refuses a new driver plan
+  ---
+  duration_ms: 16.395625
+  type: 'test'
+  ...
+# Subtest: permission revalidation revokes the live authority lease and requests owned cancellation
+ok 49 - permission revalidation revokes the live authority lease and requests owned cancellation
+  ---
+  duration_ms: 17.868834
+  type: 'test'
+  ...
+# Subtest: already-revoked permission cannot publish an initial lease or dispatch
+ok 50 - already-revoked permission cannot publish an initial lease or dispatch
+  ---
+  duration_ms: 2.26275
+  type: 'test'
+  ...
+# Subtest: portable OS repair requires the exact selected computer, not an arbitrary registry target
+ok 51 - portable OS repair requires the exact selected computer, not an arbitrary registry target
+  ---
+  duration_ms: 17.281209
+  type: 'test'
+  ...
+# Subtest: asynchronous maintenance cannot be hidden inside a synchronous task sequence
+ok 52 - asynchronous maintenance cannot be hidden inside a synchronous task sequence
+  ---
+  duration_ms: 16.127625
+  type: 'test'
+  ...
+# Subtest: the runtime and installer contain no task-time RunAs handoff
+ok 53 - the runtime and installer contain no task-time RunAs handoff
+  ---
+  duration_ms: 0.785958
+  type: 'test'
+  ...
+# Subtest: native registry fixture backs up and verifies a single owned value without touching HKLM
+ok 54 - native registry fixture backs up and verifies a single owned value without touching HKLM # SKIP
+  ---
+  duration_ms: 0.063958
+  type: 'test'
+  ...
+# Subtest: native setup refuses an unprivileged token before changing system enrollment
+ok 55 - native setup refuses an unprivileged token before changing system enrollment # SKIP
+  ---
+  duration_ms: 0.0265
+  type: 'test'
+  ...
+# Subtest: forged queue output is ignored when the task uses protected receipt storage
+ok 56 - forged queue output is ignored when the task uses protected receipt storage
+  ---
+  duration_ms: 20.87525
+  type: 'test'
+  ...
+# Subtest: a protected orphan receipt preserves unknown effects and does not retry
+ok 57 - a protected orphan receipt preserves unknown effects and does not retry
+  ---
+  duration_ms: 19.718541
+  type: 'test'
+  ...
+# Subtest: a protected incomplete broker claim is explicit and never retried
+ok 58 - a protected incomplete broker claim is explicit and never retried
+  ---
+  duration_ms: 16.9165
+  type: 'test'
+  ...
+# Subtest: a stopped broker can expose verified historical storage without authorizing new repairs
+ok 59 - a stopped broker can expose verified historical storage without authorizing new repairs
+  ---
+  duration_ms: 16.293459
+  type: 'test'
+  ...
+# Subtest: unverified protected storage cannot produce success but still permits a cancellation request
+ok 60 - unverified protected storage cannot produce success but still permits a cancellation request
+  ---
+  duration_ms: 16.849958
+  type: 'test'
+  ...
+# Subtest: a bare elevated token cannot dispatch a repair through an unprotected spool
+ok 61 - a bare elevated token cannot dispatch a repair through an unprotected spool
+  ---
+  duration_ms: 2.375209
+  type: 'test'
+  ...
+# Subtest: portable repair completion must contain the original backup and exact readback
+ok 62 - portable repair completion must contain the original backup and exact readback
+  ---
+  duration_ms: 18.605708
+  type: 'test'
+  ...
+# Subtest: image repair cannot silently obtain network access through the maintenance tool
+ok 63 - image repair cannot silently obtain network access through the maintenance tool
+  ---
+  duration_ms: 2.115708
+  type: 'test'
+  ...
+# Subtest: one enrolled broker accepts new pinned signed-driver requests without a source update
+ok 64 - one enrolled broker accepts new pinned signed-driver requests without a source update
+  ---
+  duration_ms: 18.842833
+  type: 'test'
+  ...
+# Subtest: signed driver request freezes the exact archive, INF, hardware ID and target before dispatch
+ok 65 - signed driver request freezes the exact archive, INF, hardware ID and target before dispatch
+  ---
+  duration_ms: 19.482875
+  type: 'test'
+  ...
+# Subtest: signed driver plan refuses ambiguous target, traversal and network archive paths before dispatch
+ok 66 - signed driver plan refuses ambiguous target, traversal and network archive paths before dispatch
+  ---
+  duration_ms: 2.75225
+  type: 'test'
+  ...
+# Subtest: a signed driver plan never uses an elevated token without the protected broker
+ok 67 - a signed driver plan never uses an elevated token without the protected broker
+  ---
+  duration_ms: 2.582542
+  type: 'test'
+  ...
+# Subtest: signed driver completion requires archived source, trusted catalog and exact target readback
+ok 68 - signed driver completion requires archived source, trusted catalog and exact target readback
+  ---
+  duration_ms: 29.094125
+  type: 'test'
+  ...
+# Subtest: signed driver interruption retains an attempted, unconfirmed effect without a blind retry
+ok 69 - signed driver interruption retains an attempted, unconfirmed effect without a blind retry
+  ---
+  duration_ms: 23.951875
+  type: 'test'
+  ...
+# Subtest: native parser, bounded file reads and ACL construction qualify without installing an executor
+ok 70 - native parser, bounded file reads and ACL construction qualify without installing an executor # SKIP
+  ---
+  duration_ms: 0.077541
+  type: 'test'
+  ...
+# Subtest: a verified stopped enrollment restarts its existing task once without another approval
+ok 71 - a verified stopped enrollment restarts its existing task once without another approval
+  ---
+  duration_ms: 19.096333
+  type: 'test'
+  ...
+# Subtest: unverified enrollment cannot invoke task restart or dispatch
+ok 72 - unverified enrollment cannot invoke task restart or dispatch
+  ---
+  duration_ms: 3.400083
+  type: 'test'
+  ...
+# Subtest: a failed restart never creates a maintenance dispatch
+ok 73 - a failed restart never creates a maintenance dispatch
+  ---
+  duration_ms: 2.656208
+  type: 'test'
+  ...
+# Subtest: revoked task authority stops automatic restart before touching the registered task
+ok 74 - revoked task authority stops automatic restart before touching the registered task
+  ---
+  duration_ms: 2.741792
+  type: 'test'
+  ...
+# Subtest: revocation after request creation retains a not-dispatched failure receipt
+ok 75 - revocation after request creation retains a not-dispatched failure receipt
+  ---
+  duration_ms: 26.581333
+  type: 'test'
+  ...
+1..75
+# tests 75
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 6
+# todo 0
+# duration_ms 761.067666

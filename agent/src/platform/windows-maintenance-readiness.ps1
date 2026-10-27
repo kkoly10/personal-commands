@@ -53,7 +53,8 @@ function Get-MaintenanceBrokerReadiness([string]$StateDirectory) {
     $core=@('windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1')
     $supportsSignedDriver=$manifest.hashes.'windows-signed-driver.ps1' -match '^[a-f0-9]{64}$' -and $manifest.hashes.'windows-driver-update.ps1' -match '^[a-f0-9]{64}$'
     $supportsUpgradeDiagnostics=$manifest.hashes.'windows-upgrade-evidence.ps1' -match '^[a-f0-9]{64}$'
-    $names=@($core);if($supportsSignedDriver){$names+=@('windows-signed-driver.ps1','windows-driver-update.ps1')};if($supportsUpgradeDiagnostics){$names+=@('windows-upgrade-evidence.ps1')}
+    $adminProperty=$manifest.hashes.PSObject.Properties['windows-admin-operations.ps1'];$supportsAdminOperations=($null -ne $adminProperty -and $adminProperty.Value -match '^[a-f0-9]{64}$')
+    $names=@($core);if($supportsSignedDriver){$names+=@('windows-signed-driver.ps1','windows-driver-update.ps1')};if($supportsUpgradeDiagnostics){$names+=@('windows-upgrade-evidence.ps1')};if($supportsAdminOperations){$names+=@('windows-admin-operations.ps1')}
     foreach($name in $names){
       $file=Join-Path $expectedRoot ('src\platform\'+$name)
       if(-not (Test-AdministratorOwnedPath $file) -or (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() -cne $manifest.hashes.$name){throw 'BROKER_SOURCE_CHANGED'}
@@ -71,7 +72,8 @@ function Get-MaintenanceBrokerReadiness([string]$StateDirectory) {
     $driverSha=if($supportsSignedDriver){$manifest.hashes.'windows-signed-driver.ps1'}else{$null}
     $driverUpdateSha=if($supportsSignedDriver){$manifest.hashes.'windows-driver-update.ps1'}else{$null}
     $upgradeSha=if($supportsUpgradeDiagnostics){$manifest.hashes.'windows-upgrade-evidence.ps1'}else{$null}
-    return [ordered]@{ready=$true;storageVerified=$true;installRoot=$expectedRoot;reasonCode='VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR';pid=$process.Id;sourceSha256=$manifest.hashes.'windows-maintenance.ps1';portableLibrarySha256=$manifest.hashes.'windows-portable-os.ps1';processHostSha256=$manifest.processHostSha256;supportsSignedDriver=[bool]$supportsSignedDriver;driverLibrarySha256=$driverSha;driverUpdateSha256=$driverUpdateSha;supportsUpgradeDiagnostics=[bool]$supportsUpgradeDiagnostics;upgradeLibrarySha256=$upgradeSha}
+    $adminSha=if($supportsAdminOperations){$manifest.hashes.'windows-admin-operations.ps1'}else{$null}
+    return [ordered]@{ready=$true;storageVerified=$true;installRoot=$expectedRoot;reasonCode='VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR';pid=$process.Id;sourceSha256=$manifest.hashes.'windows-maintenance.ps1';portableLibrarySha256=$manifest.hashes.'windows-portable-os.ps1';processHostSha256=$manifest.processHostSha256;supportsSignedDriver=[bool]$supportsSignedDriver;driverLibrarySha256=$driverSha;driverUpdateSha256=$driverUpdateSha;supportsUpgradeDiagnostics=[bool]$supportsUpgradeDiagnostics;upgradeLibrarySha256=$upgradeSha;supportsAdminOperations=[bool]$supportsAdminOperations;adminOperationsSha256=$adminSha}
   } catch {
     if($null -ne $storage){return [ordered]@{ready=$false;storageVerified=$true;installRoot=$storage;reasonCode='WINDOWS_ADMINISTRATOR_EXECUTOR_NOT_RUNNING'}}
     return [ordered]@{ready=$false;storageVerified=$false;reasonCode='WINDOWS_ADMINISTRATOR_EXECUTOR_UNVERIFIED'}

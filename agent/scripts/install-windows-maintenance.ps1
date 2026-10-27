@@ -19,7 +19,7 @@ $service.Connect()
 $folder=$service.GetFolder('\')
 $existingTask=$null;try{$existingTask=$folder.GetTask($taskName)}catch{}
 if((Test-Path -LiteralPath $root) -or (Test-Path -LiteralPath (Join-Path $state 'maintenance-executor.json')) -or $null -ne $existingTask){throw 'MAINTENANCE_ALREADY_ENROLLED_REVIEW_REQUIRED'}
-$files=@('windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1','windows-signed-driver.ps1','windows-driver-update.ps1','windows-upgrade-evidence.ps1')
+$files=@('windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1','windows-signed-driver.ps1','windows-driver-update.ps1','windows-upgrade-evidence.ps1','windows-admin-operations.ps1')
 $source=@{}
 foreach($name in $files){$source[$name]=Read-MaintenanceBytes (Join-Path $agentRoot ('src\platform\'+$name)) 131072}
 $source['ProcessHost.exe']=Read-MaintenanceBytes (Join-Path $agentRoot 'bin\windows\ProcessHost.exe') 8388608

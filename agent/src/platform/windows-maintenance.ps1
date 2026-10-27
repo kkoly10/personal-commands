@@ -18,7 +18,7 @@ if($Mode -eq 'Inspect') {
  [ordered]@{version=1;elevated=[bool](Get-ProcessElevation $subject.Id);subjectPid=$subject.Id;subjectStartTicks=$subject.StartTime.ToUniversalTime().Ticks.ToString();observation='OS_PROCESS_TOKEN';broker=$broker} | ConvertTo-Json -Depth 4 -Compress
  exit 0
 }
-$allowed=@('probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset','signed_driver_install','upgrade_diagnostics')
+$allowed=@('probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset','signed_driver_install','upgrade_diagnostics','admin_operation')
 Assert-MaintenanceCanonicalPath $TaskRoot
 $bytes=Read-MaintenanceBytes (Join-Path $TaskRoot 'request.json')
 if((Get-MaintenanceBytesHash $bytes) -cne $RequestSha256){throw 'MAINTENANCE_REQUEST_CHANGED'}
@@ -31,7 +31,12 @@ if($request.plan -eq 'signed_driver_install'){
  if((Get-FileHash -LiteralPath $driverUpdate -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.driverUpdateSha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
  . $driverLibrary
  Assert-SignedDriverRequest $request
-}elseif($request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes($request.plan)))){throw 'MAINTENANCE_REQUEST_INVALID'}
+}elseif($request.plan -eq 'admin_operation'){
+ $adminLibrary=Join-Path $PSScriptRoot 'windows-admin-operations.ps1'
+ if(-not (Test-AdministratorOwnedPath $adminLibrary) -or (Get-FileHash -LiteralPath $adminLibrary -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.adminOperationsSha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
+ . $adminLibrary
+ $null=Assert-AdminOperation $request
+}else{if($request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes($request.plan)))){throw 'MAINTENANCE_REQUEST_INVALID'}}
 if((Split-Path $TaskRoot -Leaf) -cne $request.id){throw 'MAINTENANCE_TARGET_CHANGED'}
 if((Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.helperSha256){throw 'MAINTENANCE_HELPER_CHANGED'}
 $protected=$request.executorBasis -eq 'existing_enrolled_executor'
@@ -60,6 +65,10 @@ function Save-Result([string]$State,[string]$Reason='') {
   if($script:stepsCompleted.Count -gt 0){$value.effectOutcome=if($State -eq 'completed'){'verified'}else{'unconfirmed'}}
  }
  if($request.plan -eq 'upgrade_diagnostics'){$value.completionScope='WINDOWS_UPGRADE_DIAGNOSTIC_SNAPSHOT'}
+ if($request.plan -eq 'admin_operation'){
+  $value.completionScope='EXACT_ADMIN_TARGET_READBACK'
+  $value.effectOutcome=if($State -eq 'completed'){'verified'}elseif($script:stepsCompleted.Count -gt 0){'unconfirmed'}else{'not_dispatched'}
+ }
  $target=Join-Path $TaskRoot 'result.json'
  if($protected){Write-MaintenanceProtectedJson -Path $target -Value $value -ReaderSid $ownerSid -Replace;return}
  $temporary=Join-Path $TaskRoot ('result-'+[Guid]::NewGuid().ToString('N')+'.tmp')
@@ -93,6 +102,13 @@ try {
  if(@('image_repair','system_repair') -contains $request.plan -and $request.networkAllowed -ne $true){Save-Result 'failed' 'NETWORK_COMMANDS_DISABLED';exit 0}
  Save-Result 'running'
  if($request.plan -eq 'probe'){Save-Result 'completed';exit 0}
+ if($request.plan -eq 'admin_operation'){
+  $assertActive={ $why=Stop-Reason; if($why){throw $why} }
+  $recordAttempt={param($record) $script:stepsCompleted=@($record);Save-Result 'running'}
+  $adminStep=Invoke-AdminOperation -Request $request -TaskRoot $TaskRoot -ReaderSid $ownerSid -AssertActive $assertActive -RecordAttempt $recordAttempt
+  $script:stepsCompleted=@($adminStep)
+  Save-Result 'completed';exit 0
+ }
  if($request.plan -eq 'portable_os_reset'){
   $library=Join-Path $PSScriptRoot 'windows-portable-os.ps1'
   if((Get-FileHash -LiteralPath $library -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.portableLibrarySha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
