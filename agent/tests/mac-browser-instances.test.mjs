@@ -196,6 +196,8 @@ test('Mac process selectors are declared without claiming PID support on ordinar
  for(const name of ['browser.list_tabs','browser.front_url','browser.navigate','browser.open_url','ui.focus_app']){
   const result=refineDescriptor(descriptor(name),{platform:'darwin'});assert(result.inputSchema.properties.expectedPid);assert(result.inputSchema.properties.expectedProcessStart);
  }
- for(const name of ['ui.key','ui.click_element'])assert.equal(refineDescriptor(descriptor(name),{platform:'darwin'}).inputSchema.properties.expectedPid,undefined);
+ for(const name of ['ui.key','ui.click_element','browser.session.open','browser.session.status','browser.session.act','browser.session.recover']){
+  const result=refineDescriptor(descriptor(name),{platform:'darwin'});assert.equal(result.inputSchema.properties.expectedPid,undefined);assert.equal(result.inputSchema.properties.expectedProcessStart,undefined);assert.equal(result.description.includes('Mutations with explicit expectedPid'),false);
+ }
  assert.equal(refineDescriptor(descriptor('browser.list_tabs'),{platform:'win32'}).inputSchema.properties.expectedPid,undefined);
 });

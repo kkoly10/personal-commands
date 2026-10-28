@@ -64,7 +64,14 @@ export class BrowserSessions{
       s.browser=await launchChromium({directory,headless:this.config.headless===true,executable:this.config.executable,width:bound(args.width,320,3840,1200),height:bound(args.height,240,2160,800)});
       await this.bind(s,c,{fresh:true,width:bound(args.width,320,3840,1200),height:bound(args.height,240,2160,800)});
       await this.navigate(s,args.url,c);await this.window(s);s.state='ready';await this.save(s);return this.summary(s);
-    }catch(error){await s.browser?.close().catch(()=>{});s.state='closed';this.profiles.delete(profileKey);throw error;}
+    }catch(error){
+      // A graceful preserving shutdown can interrupt an in-flight open at a
+      // fence. Its browser may already contain a live authentication session.
+      // Let shutdown journal and detach it; never turn that fence into close.
+      if(this.preserveBrowsersOnShutdown)s.state='recovery_required';
+      else{await s.browser?.close().catch(()=>{});s.state='closed';this.profiles.delete(profileKey);}
+      throw error;
+    }
   }
   async bind(s,c,{pageId,fresh=false,width=1200,height=800,requireExisting=false}={}){
     await this.fence(c);s.connection=s.browser.connection;
@@ -318,5 +325,36 @@ export class BrowserSessions{
   async viewerDisconnected(sessionId){const s=this.sessions.get(sessionId);if(!s||s.state!=='ready'||s.controller!=='human'&&!(s.controller==='transitioning'&&s.transitionHumanOwner))return;s.controller='human';s.humanOwner=s.transitionHumanOwner??s.humanOwner;delete s.transitionHumanOwner;s.epoch++;s.inputSequence=0;s.observations.clear();await this.save(s);await s.tail;await this.releaseInputs(s);}
   suspend({includeHuman=false}={}){for(const s of this.sessions.values()){if(s.state!=='ready'||s.controller==='paused'||s.controller==='human'&&!includeHuman)continue;s.barrierController=s.controller;s.controller='paused';s.epoch++;s.observations.clear();this.save(s).catch(()=>{});this.releaseInputs(s).catch(()=>{});}}
   resumeAfterBarrier(){for(const s of this.sessions.values())if(s.state==='ready'&&s.controller==='paused'&&s.barrierController){s.controller=s.barrierController;s.barrierController=null;s.epoch++;s.observations.clear();this.save(s).catch(()=>{});}}
-  shutdown(){return this.shutdownPromise??=(async()=>{this.closing=true;await this.initPromise?.catch(()=>{});await Promise.allSettled([...this.opens.values()].map(x=>x.promise));await Promise.allSettled([...this.sessions.values()].map(s=>s.tail));const results=await Promise.allSettled([...this.sessions.values()].filter(s=>!['closed','recovery_required'].includes(s.state)).map(s=>this.close({sessionId:s.id},{ownerClientId:s.owner,actorKind:'human',cleanup:true})));this.closed=true;const failures=results.filter(x=>x.status==='rejected');if(failures.length)throw new AggregateError(failures.map(x=>x.reason),'Browser cleanup incomplete');await this.authority?.release();})();}
+  shutdown({preserveBrowsers=false}={}){return this.shutdownPromise??=(async()=>{
+    this.closing=true;this.preserveBrowsersOnShutdown=preserveBrowsers;
+    await this.initPromise?.catch(()=>{});
+    await Promise.allSettled([...this.opens.values()].map(x=>x.promise));
+    await Promise.allSettled([...this.sessions.values()].map(s=>s.tail));
+    if(!preserveBrowsers){
+      const results=await Promise.allSettled([...this.sessions.values()].filter(s=>!['closed','recovery_required'].includes(s.state)).map(s=>this.close({sessionId:s.id},{ownerClientId:s.owner,actorKind:'human',cleanup:true})));
+      this.closed=true;const failures=results.filter(x=>x.status==='rejected');if(failures.length)throw new AggregateError(failures.map(x=>x.reason),'Browser cleanup incomplete');await this.authority?.release();return;
+    }
+    const failures=[],attempt=async fn=>{try{await fn();}catch(error){failures.push(error);}};
+    try{
+      const sessions=[...this.sessions.values()].filter(s=>s.state!=='closed');
+      // Invalidate all leases before closing media: viewer-disconnect callbacks
+      // must not transfer ownership or revive a session during agent teardown.
+      for(const s of sessions){
+        s.state='recovery_required';s.epoch++;s.inputSequence=0;s.documentGeneration++;s.viewportGeneration++;s.observations.clear();s.connection=undefined;
+        for(const operation of s.operations.values())if(operation.state==='dispatched')operation.state='unknown';
+        for(const download of s.downloads?.values()??[])if(download.state==='inProgress')download.state='unknown';
+      }
+      for(const s of sessions){for(const remove of s.bindingListeners??[])await attempt(remove);s.bindingListeners=[];}
+      await attempt(()=>this.media?.close());
+      await Promise.all(sessions.map(async s=>{
+        await attempt(()=>this.releaseInputs(s,{strict:true}));
+        // Persist even if a key release failed, retaining its uncertain held
+        // state. Neither persistence nor transport failure authorizes close.
+        await attempt(()=>this.save(s));
+        s.send=undefined;
+        await attempt(()=>s.browser?.detach());this.profiles.delete(s.profileKey);
+      }));
+    }finally{this.closed=true;await attempt(()=>this.authority?.release());}
+    if(failures.length)throw new AggregateError(failures,'Browser preservation incomplete');
+  })();}
 }

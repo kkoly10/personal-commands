@@ -1353,10 +1353,10 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_FULL_MAC_QUALIFICATION_AND_INSTALL_OPEN",
+      "status": "INSTALLED_CORE_DISCOVERY_AND_AUTHENTICATED_BROWSER_VERIFIED_FOLLOWUP_PRESERVATION_OPEN",
       "acceptance": "Discover all running matching Mac browser instances with explicit completeness; bind actions and readback to the observed process lifetime, native window/tab and URL; refuse stale targets without cross-profile fallback or uncertain-action replay; qualify local regressions and actual installed discovery/navigation.",
       "report": "docs/MAC-CHROME-INSTANCE-ROUTING-2026-10-28.md",
-      "installedOnOwnerComputers": false
+      "installedOnOwnerComputers": true
     },
     {
       "id": "SCOPE-072",
@@ -1369,6 +1369,18 @@
       "acceptance": "Retain the private runtime token inside a narrow authenticated client closure, preserve exact hub principal, signed job and argument binding, revocation and generation fences, Full/Stop/privacy controls, and existing protected broker. Qualify original red and repaired regression, independent review, installed source and one real read-only signed administrator receipt without new elevation or authority rotation.",
       "report": "docs/SIGNED-ADMIN-CLIENT-BINDING-2026-10-28.md",
       "installedOnOwnerComputers": true
+    },
+    {
+      "id": "SCOPE-073",
+      "title": "Preserve adopted managed Mac browsers across agent shutdown and updates",
+      "origin": "October 28 owner request to repair authenticated Chrome discovery/navigation; successful recovery exposed a shutdown that could close the signed-in window during the final update.",
+      "reason": "The old runtime treats service shutdown as an explicit browser close for every ready session. Safe continuation requires a Mac GUI detach/persist lifecycle and a separately qualified legacy handoff.",
+      "workstreams": ["CONN-01", "FS-7", "QA-02"],
+      "displaces": [],
+      "status": "IMPLEMENTATION_AND_DISPOSABLE_LEGACY_HANDOFF_QUALIFICATION_IN_PROGRESS",
+      "acceptance": "Actual Mac GUI runtime shutdown preserves browser process/profile/authentication, input and human ownership state, marks uncertain operations without replay, and detaches rather than closing. Default explicit/headless/cloud/Windows cleanup remains unchanged. Qualify failures, source review, a disposable launchd handoff and fresh installed/browser readback before claiming update continuity.",
+      "report": "docs/MAC-BROWSER-UPDATE-PRESERVATION-2026-10-28.md",
+      "installedOnOwnerComputers": false
     }
   ]
 }

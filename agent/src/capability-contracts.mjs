@@ -20,7 +20,7 @@ export function policyReadiness(config,meta,availability={supported:true}){
 
 export function refineDescriptor(descriptor,config){
  const d=descriptor;
- if((config.platform??process.platform)==='darwin'&&(d.name.startsWith('browser.')||d.name==='ui.focus_app')){
+ if((config.platform??process.platform)==='darwin'&&['browser.open_url','browser.front_url','browser.front_title','browser.list_tabs','browser.navigate','browser.switch_tab','browser.verification_status','ui.focus_app'].includes(d.name)){
   d.inputSchema={...d.inputSchema,properties:{...d.inputSchema.properties,expectedPid:{type:'integer',minimum:2,description:'Exact processId returned by browser.list_tabs.'},expectedProcessStart:{type:'string',pattern:'^[0-9]{1,12}\\.[0-9]{6}$',description:'Exact processStart lifetime returned with that process. Required with an explicit PID for mutations.'}}};
   d.description+=' Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile.';
   if(d.name==='browser.list_tabs')d.description+=' Missing processStart permits observation only. Safari has window/index/URL identity, without stable tab IDs. When snapshotContinuityVerified=false, expectedSnapshot pagination cannot verify continuity; offset-only listing remains observational. An unavailable instance is not signed out. For visible inspection, focus a known PID/lifetime with ui.focus_app, reconcile an uncertain focus using ui.frontmost, then use a frontmost ui.snapshot without an application-name selector and verify the same PID. This does not complete tab discovery.';

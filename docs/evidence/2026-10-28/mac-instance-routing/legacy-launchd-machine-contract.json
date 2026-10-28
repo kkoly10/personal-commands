@@ -1,0 +1,80 @@
+{
+  "requestId": "bf288886-ef8a-4a3e-963f-772fa760ba2a",
+  "readRequestId": "f6e05fca-7420-4563-9b95-9ef7626481e4",
+  "sessionId": "f83499ef-5be4-4f5e-8942-cfaa803c5a61",
+  "readOnly": true,
+  "extracts": [
+    {
+      "kind": "launchctl-help-kill",
+      "status": 0,
+      "text": "Usage: launchctl kill <signal-number|signal-name> <service-target>\n"
+    },
+    {
+      "kind": "machine-man",
+      "path": "/usr/share/man/man1/launchctl.1",
+      "extracts": [
+        "man page.",
+        ".El",
+        ".It Xo Ar kill Ar signal-name | signal-number Ar service-target",
+        ".Xc",
+        "Sends the specified signal to the specified service if it is running. The signal",
+        "number or name (SIGTERM, SIGKILL, etc.) may be specified.",
+        ".It Xo Ar blame Ar service-target",
+        ".Xc",
+        "If the service is running, prints a human-readable string describing why",
+        ".Nm launchd",
+        "launched the service. Note that services may run for many reasons; this"
+      ]
+    },
+    {
+      "kind": "machine-man",
+      "path": "/usr/share/man/man5/launchd.plist.5",
+      "extracts": [
+        "The amount of time",
+        ".Nm launchd",
+        "waits between sending the SIGTERM signal and before sending a SIGKILL signal",
+        "when the job is to be stopped. The default value is system-defined. The value",
+        "zero is interpreted as infinity and should not be used, as it can stall system",
+        "shutdown forever.",
+        ".It Sy ThrottleInterval <integer>",
+        "This key lets one override the default throttling policy imposed on jobs by",
+        ".Nm launchd .",
+        "The value is in seconds, and by default, jobs will not be spawned more than once",
+        "every 10 seconds. The principle behind this is that jobs should linger around",
+        "on it, and cannot be made Adaptive.",
+        ".El",
+        ".It Sy AbandonProcessGroup <boolean>",
+        "When a job dies,",
+        ".Nm launchd",
+        "kills any remaining processes with the same process group ID as the job. Setting",
+        "this key to true disables that behavior.",
+        ".It Sy LowPriorityIO <boolean>",
+        "This optional key specifies whether the kernel should consider this daemon to be",
+        "low priority when doing filesystem I/O.",
+        ".It Sy LowPriorityBackgroundIO <boolean>",
+        "When a job dies,",
+        ".Nm launchd",
+        "kills any remaining processes with the same process group ID as the job. Setting",
+        "this key to true disables that behavior.",
+        ".It Sy LowPriorityIO <boolean>",
+        "This optional key specifies whether the kernel should consider this daemon to be",
+        "low priority when doing filesystem I/O.",
+        ".It Sy LowPriorityBackgroundIO <boolean>",
+        "This optional key specifies whether the kernel should consider this daemon to be",
+        "low priority when doing filesystem I/O when the process is throttled with the",
+        "Darwin-background classification."
+      ]
+    },
+    {
+      "kind": "read-only-process-groups",
+      "status": 0,
+      "text": "13057     1 13057 Mon Oct 26 01:53:23 2026     /Applications/Google Chrome.app/Contents/MacOS/Google Chrome\n16762     1 16762 Tue Oct 27 08:21:57 2026     /Applications/Google Chrome.app/Contents/MacOS/Google Chrome\n16763     1 16763 Tue Oct 27 08:21:57 2026     /Applications/Google Chrome.app/Contents/MacOS/Google Chrome\n54015     1 54015 Wed Oct 28 12:34:57 2026     /opt/homebrew/Cellar/node/26.7.0/bin/node\n87320     1 87320 Sat Oct 24 02:31:49 2026     /Applications/Google Chrome.app/Contents/MacOS/Google Chrome\n98841     1 98841 Wed Oct 28 06:24:33 2026     /Applications/Google Chrome.app/Contents/MacOS/Google Chrome\n"
+    }
+  ],
+  "primarySources": [
+    "https://raw.githubusercontent.com/apple-oss-distributions/launchd/main/man/launchd.plist.5",
+    "https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html",
+    "https://nodejs.org/api/child_process.html#optionsdetached"
+  ],
+  "interpretation": "Exact launchctl kill supports named SIGKILL. Independent launchd process-group cleanup remains active. All five observed Chrome roots had self process groups different from the current service group; this is a historical read, not a permanent topology guarantee."
+}
