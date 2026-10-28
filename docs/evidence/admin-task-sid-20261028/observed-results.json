@@ -1,0 +1,50 @@
+{
+  "baseCommit": "9b29bbfe5305ba4ed83e920e6f34b5fc8f3f7729",
+  "originalFailure": "TASK_NORMALIZATION_NOT_VERIFIED",
+  "approvedProcessWasElevated": true,
+  "blockedLiveTaskInspectionRequest": "555cf822-7220-4961-b4ce-a3a0358c0e6d",
+  "blockMessage": "This tool call was blocked by OpenAI's safety checks.",
+  "blockedActionRetriedElsewhere": false,
+  "nativeTestRequest": "8727257c-37b1-4f3b-9d18-dfcde3aac2b0",
+  "nativeTestSession": "fd9857fe-ae19-4fab-b73e-3419b2009953",
+  "nativeTestAt": "2026-10-28T00:13:04.9866511-04:00",
+  "nativeTestsPassed": 16,
+  "nativeTestsFailed": 0,
+  "nativeLiveTaskAccess": false,
+  "nativeFixture": "C:\\Users\\Komlan\\Documents\\PC-OwnerFullAdmin-20261027\\Test-TaskIdentity-ReadOnly-20261028.ps1",
+  "nativeFixtureSha256": "79e08b95ad7d8e68a461ff92dbcf141f46ed63c896ce663c2cdcba29d1768aee",
+  "testedFunctionsMatchSource": true,
+  "functionSha256": [
+    "096e6ad85ef0a9106a44ae4c2b11d86c86adecd2efe9d9e11cc17c14df3707c7",
+    "1cc3721938e97d68ca3f636caaa7a69cceb14b7ed79d123a80a1eb54a5a5ed20"
+  ],
+  "targetedLocalTests": {
+    "pass": 90,
+    "fail": 0,
+    "skip": 13
+  },
+  "fullSuite": {
+    "tests": 1289,
+    "pass": 1080,
+    "fail": 0,
+    "skip": 209,
+    "exitCode": 0,
+    "sessionId": "7f1b814f-8ac9-41f4-8f80-c5aef316d5eb",
+    "completedAt": "2026-10-28T04:18:33.810Z",
+    "durationMs": 123317.446417,
+    "evidence": "Observed final process.read lines 1318-1325; not a fabricated raw log"
+  },
+  "livePrivilegedHelperUpdated": false,
+  "systemConfigurationChangedThisRun": false,
+  "latestHelperObservation": {
+    "request": "6993b00a-8274-47ca-8c6a-08b3d21cd540",
+    "ready": false,
+    "reason": "WINDOWS_ADMINISTRATOR_EXECUTOR_NOT_RUNNING"
+  },
+  "latestOrdinaryAgentObservation": {
+    "request": "dbbe08a4-4a76-4f1c-b3dc-b0c89f2d407d",
+    "sourceCommit": "9b29bbfe5305ba4ed83e920e6f34b5fc8f3f7729",
+    "connected": true,
+    "currentConnectionFailures": 0
+  }
+}

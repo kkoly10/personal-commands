@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: task identity verifier uses OS SID resolution, not account-display equality
+ok 1 - task identity verifier uses OS SID resolution, not account-display equality
+  ---
+  duration_ms: 0.465083
+  type: 'test'
+  ...
+# Subtest: normal and interrupted update paths share identity verifier
+ok 2 - normal and interrupted update paths share identity verifier
+  ---
+  duration_ms: 0.103375
+  type: 'test'
+  ...
+# Subtest: verifier retains owner, elevated interactive task and exact action verification
+ok 3 - verifier retains owner, elevated interactive task and exact action verification
+  ---
+  duration_ms: 0.103
+  type: 'test'
+  ...
+# Subtest: native current account name, canonical name and SID identify the same owner
+ok 4 - native current account name, canonical name and SID identify the same owner # SKIP
+  ---
+  duration_ms: 0.0515
+  type: 'test'
+  ...
+# Subtest: native identity resolution refuses empty, malformed and unknown identifiers
+ok 5 - native identity resolution refuses empty, malformed and unknown identifiers # SKIP
+  ---
+  duration_ms: 0.045375
+  type: 'test'
+  ...
+# Subtest: native same-owner name and SID accept canonical or historical exact broker action
+ok 6 - native same-owner name and SID accept canonical or historical exact broker action # SKIP
+  ---
+  duration_ms: 0.11975
+  type: 'test'
+  ...
+# Subtest: native verifier refuses another owner, extra actions, privilege drift and changed command
+ok 7 - native verifier refuses another owner, extra actions, privilege drift and changed command # SKIP
+  ---
+  duration_ms: 0.040708
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 4
+# todo 0
+# duration_ms 53.551666

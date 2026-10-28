@@ -1,0 +1,16 @@
+
+> komlan-computer-agent-personal@0.4.0 check
+> node scripts/check.mjs
+
+file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Task-SID-20261028/agent/src/native-build-state.mjs:4
+export async function assertNativeBuild(root){try{const expected=JSON.parse(await fs.readFile(path.join(root,'bin/native-build.json'),'utf8')),actual=await digests(root);if(expected.sourceSha256!==actual.sourceSha256||expected.binarySha256!==actual.binarySha256)throw Error();}catch{throw new AgentError('Native helper build is missing or stale. Run npm run build:native before installation or UI validation.','NATIVE_BUILD_STALE');}}
+                                                                                                                                                                                                                                                                                                 ^
+
+AgentError: Native helper build is missing or stale. Run npm run build:native before installation or UI validation.
+    at assertNativeBuild (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Task-SID-20261028/agent/src/native-build-state.mjs:4:290)
+    at async file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Task-SID-20261028/agent/scripts/check.mjs:35:32 {
+  code: 'NATIVE_BUILD_STALE',
+  details: undefined
+}
+
+Node.js v26.7.0

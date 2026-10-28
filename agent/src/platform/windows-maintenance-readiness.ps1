@@ -1,3 +1,33 @@
+# Scheduled-task principal names may be returned as account names rather than
+# the SID used during registration. Resolve identity; never weaken owner checks.
+function Resolve-MaintenanceAccountSid([string]$UserId) {
+  if([string]::IsNullOrWhiteSpace($UserId) -or $UserId.Length -gt 512 -or $UserId -cne $UserId.Trim() -or $UserId -match '[\x00-\x1f\x7f]'){
+    throw 'MAINTENANCE_TASK_PRINCIPAL_UNRESOLVED'
+  }
+  try {
+    if($UserId -match '^S-[0-9]+-'){
+      return ([Security.Principal.SecurityIdentifier]$UserId).Value
+    }
+    return ([Security.Principal.NTAccount]$UserId).Translate([Security.Principal.SecurityIdentifier]).Value
+  } catch {throw 'MAINTENANCE_TASK_PRINCIPAL_UNRESOLVED'}
+}
+function Assert-MaintenanceTaskDefinition($Definition,[string]$ExpectedSid,[string]$InstallRoot) {
+  $resolved=Resolve-MaintenanceAccountSid ([string]$Definition.Principal.UserId)
+  if($resolved -cne $ExpectedSid){throw 'MAINTENANCE_TASK_OWNER_CHANGED'}
+  if($Definition.Principal.RunLevel -ne 1 -or $Definition.Principal.LogonType -ne 3){throw 'MAINTENANCE_TASK_PRIVILEGES_CHANGED'}
+  if($Definition.Actions.Count -ne 1){throw 'MAINTENANCE_TASK_ACTION_CHANGED'}
+  $action=$Definition.Actions.Item(1)
+  $systemPowerShell=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::System)) 'WindowsPowerShell\v1.0\powershell.exe'
+  $broker=Join-Path $InstallRoot 'src\platform\windows-maintenance-broker.ps1'
+  # The historical action differs only in console visibility. Both refer to
+  # the same protected broker; a display-name rewrite is neither needed nor safe.
+  $legacy='-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'+$broker+'" -InstallRoot "'+$InstallRoot+'"'
+  $canonical='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$broker+'" -InstallRoot "'+$InstallRoot+'"'
+  if([string]$action.Path -ine $systemPowerShell -or [string]$action.Arguments -cnotin @($legacy,$canonical)){
+    throw 'MAINTENANCE_TASK_ACTION_CHANGED'
+  }
+}
+
 # Independent OS observations, never caller-supplied administrator assertions.
 function Get-ProcessElevation([int]$ProcessId) {
   if(-not ('PCMaintenance.TokenQuery' -as [type])) {
