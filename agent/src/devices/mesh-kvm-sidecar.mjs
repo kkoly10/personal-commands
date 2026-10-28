@@ -214,13 +214,22 @@ export function createMeshKvmSidecar({runtime,config,connectionDir,deviceId,port
    const candidate=createListener({runtime:scoped,deviceId,credential:latest.credential,stateDir:connectionDir,port});
    try{await candidate.start();listener=candidate;record=latest;await publish(scoped.cleanupPendingCount()?'CAPTURE_CLEANUP_PENDING':'LISTENING');}
    catch(error){await candidate.close().catch(()=>{});record=null;await publish(error.code==='EADDRINUSE'?'PORT_IN_USE':'LISTEN_FAILED');}
-  })().finally(()=>{pending=null;});
+  })().catch(async()=>{
+   // A changed or unreadable capture directory is a local-state fault. Close
+   // the listener instead of leaving a live endpoint after a timer rejection.
+   record=null;
+   if(listener){await listener.close().catch(()=>{});listener=null;}
+   await scoped.clearCaptures().catch(()=>{});
+   await publish('LOCAL_STATE_UNAVAILABLE');
+  }).finally(()=>{pending=null;});
   return pending;
  };
  return {
   async start(){if(closed)fail('MESH_KVM_CLOSED');if(timer)return;await scoped.clearOrphans();await refresh();timer=schedule(()=>{void refresh();},retryMs);},
   refresh,
-  async close(){if(closed)return;closed=true;if(timer)cancel(timer);timer=null;await pending;if(listener)await listener.close();listener=null;record=null;await scoped.clearCaptures();await publish('STOPPED');},
+  async close(){if(closed)return;closed=true;if(timer)cancel(timer);timer=null;await pending;if(listener)await listener.close();listener=null;record=null;
+   let cleanupFailed=false;try{await scoped.clearCaptures();}catch{cleanupFailed=true;}
+   await publish(cleanupFailed||scoped.cleanupPendingCount()?'STOPPED_CAPTURE_CLEANUP_PENDING':'STOPPED');},
   status:()=>({listening:!!listener,code:lastCode,port:listener?.address()?.port??null})
  };
 }

@@ -237,6 +237,17 @@ test('periodic orphan scan does not delete an in-flight screenshot',async()=>{
  }finally{await f.close();}
 });
 
+test('invalid capture directory closes the listener on periodic cleanup',async()=>{
+ const f=await fixture();try{
+  const port=f.sidecar.status().port;
+  await fs.writeFile(f.config.meshKvmCaptureDir,'invalid directory');
+  await f.sidecar.refresh();
+  assert.equal(f.sidecar.status().code,'LOCAL_STATE_UNAVAILABLE');
+  assert.equal(f.sidecar.status().listening,false);
+  await assert.rejects(call(port,signed(f.credential,'ui.snapshot')),{code:'ECONNREFUSED'});
+ }finally{await f.close();}
+});
+
 test('Stop and Private transitions delete recent screenshot files',async()=>{
  const f=await fixture();try{
   const capture=async()=>{
