@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "ad8f062636c375961a27bed37a5bfe88f659fc55",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "files": [
+    {
+      "path": "agent/native/windows/DesktopAgent.cs",
+      "sha256": "45c1033e0df51a067c5fb216f30641cad49422e84b3e14902d6b1cfd8dda25ca"
+    },
+    {
+      "path": "agent/src/platform/windows.mjs",
+      "sha256": "cd73b4f0f73e4fae47586a33532ed1a0861525a5414a8e71a613b540aaccdc82"
+    },
+    {
+      "path": "agent/scripts/stage-windows-password-input.mjs",
+      "sha256": "4bda141524f85da086ce285df052ed74a420117789aaf6c7ddebf0a90144b051"
+    },
+    {
+      "path": "agent/scripts/activate-windows-password-input.ps1",
+      "sha256": "207e49e4733a6a1b1b8e274282bb40c2cb91e9dfbbd99680f52cd76903db085d"
+    },
+    {
+      "path": "agent/scripts/run-tests.mjs",
+      "sha256": "cd995218b0c5b2ded0544fbaa0128ff4e099a1be13dd041e0947e638bc49d298"
+    },
+    {
+      "path": "agent/scripts/validate-windows-desktop.mjs",
+      "sha256": "b83e768676532357e83fa7d13ad60aedeb1c58ca49fd5e4203b222450545398b"
+    },
+    {
+      "path": "agent/tests/fixtures/acceptance-ui.ps1",
+      "sha256": "8b2939e29c5b3b6b2bf401c1c5b28aa5f1eaf68bf6ce0d0d0c566d43e1eb9433"
+    },
+    {
+      "path": "agent/tests/windows-authorized-password-policy.test.mjs",
+      "sha256": "ff5a9ff92c07aee50f02d17ba4cd08ecc5bdc7b02b0f8bcd0b47f6c4156dc1d0"
+    },
+    {
+      "path": "agent/tests/windows-password-input.test.mjs",
+      "sha256": "6844616066805b75d9971132b63a316f30198819f0d9f962292f857f2c05a094"
+    },
+    {
+      "path": "agent/tests/windows-password-acknowledgement.test.mjs",
+      "sha256": "0ab738325bd4a78a2d54b023216904cf1023b39d766d00e52971321415aff4d9"
+    },
+    {
+      "path": "agent/tests/windows-snapshot-recovery.test.mjs",
+      "sha256": "c62977dfc5d2944817c40c1ecde3191d89ebb715d13f5b299d29e18a4a4135fd"
+    },
+    {
+      "path": "agent/native/windows/device-lifecycle.ps1",
+      "sha256": "bb749a50bd842d349c437041c0fa414ad5e2542d5c78dbddd82edc7e1683afbb"
+    }
+  ],
+  "nativeBinarySha256": "46995608db0931354cb02d28da04fb49d01d96224083a5060ed4dcaaab7db4a5",
+  "preservedExecutors": {
+    "ProcessHost.exe": "c6f8c3fd8c5b9e9fd18eebb46d7d9db7213b72267fe5ca9572ce29c9ad84e259",
+    "UtilityAgent.exe": "99f66d283041006362ab80efa9f6b08f5b2af1bf9f03d7bfc2b657c503aa39b8"
+  },
+  "verification": "candidate code and fixtures hashed before final qualification; real account credentials excluded",
+  "at": "2026-10-28T21:57:39.947Z"
+}

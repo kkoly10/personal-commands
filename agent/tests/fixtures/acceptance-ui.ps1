@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$EffectPath,[ValidateSet('plain','credential','unlabelled_password')][string]$Mode='plain')
+param([Parameter(Mandatory=$true)][string]$EffectPath,[ValidateSet('plain','credential','credential_echo_title','unlabelled_password')][string]$Mode='plain')
 $ErrorActionPreference='Stop'
 # Use Microsoft's installed WinForms assemblies. This fixture does not compile
 # or load unsigned native code, alter App Control, or replace a product binary.
@@ -13,10 +13,20 @@ if($Mode -eq 'unlabelled_password'){$recipientField.Text='owned public value'}
 $password=New-Object Windows.Forms.TextBox
 if($Mode -ne 'unlabelled_password'){$password.AccessibleName='Protected fixture'}
 $password.UseSystemPasswordChar=$true;$password.Text='fixture-secret-never-return';$password.Left=30;$password.Top=200
+if($Mode -eq 'credential_echo_title'){
+ # Register after the initial value so fixture discovery keeps its fixed title.
+ # Only disposable test text is reflected; the sidecar records a count, not text.
+ $script:fixturePasswordChanges=0
+ $password.Add_TextChanged({
+  $script:fixturePasswordChanges++
+  $form.Text='Personal Commands Password Echo: '+$password.Text
+  [IO.File]::WriteAllText($EffectPath+'.password-changes',[string]$script:fixturePasswordChanges)
+ })
+}
 $button=New-Object Windows.Forms.Button
 $button.AccessibleName='Record fixture';$button.Text='Record fixture';$button.Left=30;$button.Top=90;$button.Width=180
 $button.Add_Click({
- if($Mode -eq 'credential'){
+ if($Mode -in @('credential','credential_echo_title')){
   $h=[Security.Cryptography.SHA256]::Create()
   try{$text=[BitConverter]::ToString($h.ComputeHash([Text.Encoding]::UTF8.GetBytes($password.Text))).Replace('-','').ToLowerInvariant()}finally{$h.Dispose()}
  }else{$text=$recipientField.Text}
