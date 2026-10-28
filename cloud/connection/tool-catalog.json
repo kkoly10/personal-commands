@@ -4253,7 +4253,7 @@
   },
   {
     "name": "ui.focus_app",
-    "description": "Bring a named macOS application to the foreground.",
+    "description": "Bring a named macOS application to the foreground. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. This targets the application process. Other Mac AX input tools retain their existing frontmost-window contract; do not infer PID enforcement for them.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4275,6 +4275,21 @@
           "minLength": 8,
           "maxLength": 128,
           "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
+        "windowId": {
+          "type": "string",
+          "description": "Optional native browser windowId from browser.list_tabs; verifies scripting window ordering, separately from actual process foreground."
         }
       },
       "required": [
@@ -4669,7 +4684,7 @@
   },
   {
     "name": "browser.open_url",
-    "description": "Open an http/https URL in the default or named macOS browser.",
+    "description": "Open an http/https URL in the default or named macOS browser. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4692,6 +4707,20 @@
           "minLength": 8,
           "maxLength": 128,
           "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
+        "windowId": {
+          "type": "string"
         }
       },
       "required": [
@@ -4702,7 +4731,7 @@
   },
   {
     "name": "browser.front_url",
-    "description": "Read the URL of the active browser tab using Apple Events.",
+    "description": "Read the URL of the active browser tab using Apple Events. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -4723,6 +4752,32 @@
             "Microsoft Edge"
           ],
           "description": "Exact native application name; for example Google Chrome, not chrome."
+        },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
+        "windowId": {
+          "type": "string"
+        },
+        "tabId": {
+          "type": "string"
+        },
+        "tabIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "expectedUrl": {
+          "type": "string",
+          "format": "uri"
         }
       },
       "additionalProperties": false
@@ -4730,7 +4785,7 @@
   },
   {
     "name": "browser.front_title",
-    "description": "Read the title of the active browser tab using Apple Events.",
+    "description": "Read the title of the active browser tab using Apple Events. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -4751,6 +4806,32 @@
             "Microsoft Edge"
           ],
           "description": "Exact native application name; for example Google Chrome, not chrome."
+        },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
+        "windowId": {
+          "type": "string"
+        },
+        "tabId": {
+          "type": "string"
+        },
+        "tabIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "expectedUrl": {
+          "type": "string",
+          "format": "uri"
         }
       },
       "additionalProperties": false
@@ -4758,7 +4839,7 @@
   },
   {
     "name": "browser.list_tabs",
-    "description": "List browser tab titles and URLs using Apple Events.",
+    "description": "List browser tab titles and URLs using Apple Events. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. Missing processStart permits observation only. Safari has window/index/URL identity, without stable tab IDs. When snapshotContinuityVerified=false, expectedSnapshot pagination cannot verify continuity; offset-only listing remains observational. Returns each matching process even when empty/unavailable. complete=false and per-instance errors mean totalTabs covers observed instances only. Pagination and snapshot include process lifetimes.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -4785,6 +4866,17 @@
           "minimum": 1,
           "maximum": 200
         },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
         "offset": {
           "type": "integer",
           "minimum": 0,
@@ -4800,7 +4892,7 @@
   },
   {
     "name": "browser.navigate",
-    "description": "Navigate the active tab to HTTP(S) without executing page scripts. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately.",
+    "description": "Navigate the active tab to HTTP(S) without executing page scripts. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4832,6 +4924,17 @@
           "maxLength": 128,
           "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
         },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
         "windowId": {
           "type": "string"
         },
@@ -4856,7 +4959,7 @@
   },
   {
     "name": "browser.switch_tab",
-    "description": "Switch browser tabs by current one-based window/tab indices and independently verify the exact selected tab. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately.",
+    "description": "Switch browser tabs by current one-based window/tab indices and independently verify the exact selected tab. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4894,6 +4997,17 @@
           "maxLength": 128,
           "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
         },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
         "windowId": {
           "type": "string"
         },
@@ -4910,7 +5024,7 @@
   },
   {
     "name": "browser.verification_status",
-    "description": "Detect CAPTCHA/hCaptcha/reCAPTCHA/Turnstile or similar human-verification UI. If detected, browser automation is paused and the challenge is handed to the human; this tool never solves or bypasses it.",
+    "description": "Detect CAPTCHA/hCaptcha/reCAPTCHA/Turnstile or similar human-verification UI. If detected, browser automation is paused and the challenge is handed to the human; this tool never solves or bypasses it. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4936,6 +5050,32 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 700
+        },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
+        "windowId": {
+          "type": "string"
+        },
+        "tabId": {
+          "type": "string"
+        },
+        "tabIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "expectedUrl": {
+          "type": "string",
+          "format": "uri"
         }
       },
       "additionalProperties": false

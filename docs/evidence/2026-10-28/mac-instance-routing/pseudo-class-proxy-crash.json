@@ -1,0 +1,43 @@
+{
+  "sourcePath": "/Users/komlankouhikocrecyolympe/Library/Logs/DiagnosticReports/osascript-2026-10-28-110850.ips",
+  "sourceSha256": "81c055915d731e66d0126cef6cc46768d02c0b069b54ac037c51d412841d3d69",
+  "readRequestId": "caca6b8c-6dcc-446c-a77d-05b3e1a86f28",
+  "incident": "352111BD-80B8-44BE-933A-9B6483FDE492",
+  "pid": 23185,
+  "parentPid": 23043,
+  "captureTime": "2026-10-28 11:08:30.3589 -0400",
+  "procLaunch": "2026-10-28 11:08:30.0437 -0400",
+  "exception": {
+    "codes": "0x0000000000000001, 0x0000000194e2195c",
+    "rawCodes": [
+      1,
+      6792812892
+    ],
+    "type": "EXC_BREAKPOINT",
+    "signal": "SIGTRAP"
+  },
+  "termination": {
+    "flags": 0,
+    "code": 5,
+    "namespace": "SIGNAL",
+    "indicator": "Trace/BPT trap: 5",
+    "byProc": "exc handler",
+    "byPid": 23185
+  },
+  "frames": [
+    "___forwarding___.cold.5",
+    "___forwarding___",
+    "_CF_forwarding_prep_0",
+    "-[NSProxy isKindOfClass:]",
+    "-[JSValuePrivateProperties setObject:forKeyedSubscript:]",
+    "JSOCWrap",
+    "JSOCInvoke",
+    "JSOCInvokeMethod",
+    "__JSOCObjectGetPropertyBlock_block_invoke_2",
+    "__invoking___",
+    "-[NSInvocation invoke]",
+    "JSC::ObjCCallbackFunctionImpl::call(JSContext*, OpaqueJSValue*, unsigned long, OpaqueJSValue const* const*, OpaqueJSValue const**)"
+  ],
+  "codeSigningID": "com.apple.osascript",
+  "sip": "enabled"
+}

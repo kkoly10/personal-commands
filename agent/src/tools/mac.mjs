@@ -8,6 +8,8 @@ import {CONTROL_APP_NAME,isPersonalControlAppName,installedControlBundle,exactCo
 import {diagnoseApplication,assertRecoverableApplication} from '../app-process-diagnostics.mjs';
 import {captureImageResult} from './screen-preview.mjs';
 import {setVerifiedText} from './verified-text.mjs';
+import {MAC_BROWSER_IDENTITIES} from './mac-app-instances.mjs';
+import {focusMacAppInstance} from './mac-browser-routing.mjs';
 
 function appleQuote(value) {
   return String(value ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
@@ -66,11 +68,15 @@ export function createMacTools(config) {
   async function focusApp(args) {
     requireMac();
     if(isPersonalControlAppName(args.app)) {
+      if(args.expectedPid!==undefined||args.expectedProcessStart!==undefined||args.windowId!==undefined)throw new PolicyError('Installed Control launch does not accept browser-instance selectors.','CONTROL_INSTANCE_TARGET_UNSUPPORTED');
       const bundle=await installedControlBundle(config);
       if(!bundle) throw new PolicyError('Installed Personal Commands control app could not be verified.','CONTROL_APP_UNAVAILABLE');
       await execFile('/usr/bin/open',['-a',bundle]);
       return frontmost();
     }
+    // Opening or activating an application by name can select another Chrome
+    // root. This path never sends a name-based event or calls native first().
+    if(Object.hasOwn(MAC_BROWSER_IDENTITIES,args.app)||args.expectedPid!==undefined||args.expectedProcessStart!==undefined||args.windowId!==undefined)return focusMacAppInstance(args,{commandRunner:execFile});
     await execFile('/usr/bin/open',['-a',String(args.app)]);
     const app = appleQuote(args.app);
     await osascript(`tell application "${app}" to activate`);

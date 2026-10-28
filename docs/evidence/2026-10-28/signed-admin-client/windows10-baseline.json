@@ -1,0 +1,330 @@
+{
+  "scope": "SCOPE-072",
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "readOnlyRemote": true,
+  "observedAt": "2026-10-28T14:41:31.015Z",
+  "health": {
+    "requestId": "7985c7a5-b77c-493b-ab46-ad89b45d962d",
+    "processId": 7656,
+    "mode": "full",
+    "release": null,
+    "ownerTrustActive": true,
+    "runtimeProvenance": {
+      "state": "verified",
+      "createdAt": "2026-10-28T10:06:03.437Z",
+      "composition": "source-overlay-with-preserved-native",
+      "sourceCommit": "4378634978d021aa387295e06b4d93807640e7eb",
+      "integrityBasis": "local_install_record",
+      "nativeVerified": true,
+      "sourceVerified": true,
+      "nativeFileCount": 17,
+      "sourceFileCount": 303,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "connectionStatus": {
+      "state": "connected",
+      "failures": 0,
+      "processId": 7656,
+      "telemetry": {
+        "failedWrites": 0
+      },
+      "updatedAt": "2026-10-28T14:41:30.994Z",
+      "ageSeconds": 0,
+      "activeCommands": 0,
+      "matchesCurrentProcess": true
+    }
+  },
+  "taskAndInstalledInventory": {
+    "requestId": "fd0f8f92-72a8-4ebc-8f81-a939f79d38cb",
+    "exitCode": 0,
+    "outputComplete": true,
+    "task": {
+      "name": "Personal Commands Device",
+      "state": "Running",
+      "enabled": true,
+      "actions": [
+        {
+          "Execute": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "Arguments": "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\Komlan\\PersonalCommands\\releases\\4378634978d0-private\\agent\\native\\windows\\launch-device.ps1\" -NodePath \"C:\\Users\\Komlan\\PersonalCommands\\releases\\fbffe4c246f8967c0945a75e1625995fadf3f78b\\agent\\runtime\\node.exe\" -WorkerPath \"C:\\Users\\Komlan\\PersonalCommands\\releases\\4378634978d0-private\\agent\\scripts\\start-device.mjs\" -StateDir \"C:\\Users\\Komlan\\.personal-commands-device\"",
+          "WorkingDirectory": null
+        }
+      ]
+    },
+    "provenance": {
+      "schemaVersion": 2,
+      "sourceCommit": "4378634978d021aa387295e06b4d93807640e7eb",
+      "nativeBase": "C:\\Users\\Komlan\\PersonalCommands\\releases\\fbffe4c246f8967c0945a75e1625995fadf3f78b\\agent",
+      "composition": "source-overlay-with-preserved-native",
+      "createdAt": "2026-10-28T10:06:03.437Z",
+      "sourceFileCount": 303,
+      "nativeFileCount": 17,
+      "nativeFiles": [
+        {
+          "path": "bin/windows/DesktopAgent.exe",
+          "size": 61440,
+          "sha256": "7ad2d98de7e6c35477d5d4ca5fdf1ba48a44ad9472b1eb86fea44396cf25c450"
+        },
+        {
+          "path": "bin/windows/NATIVE-FEATURES.json",
+          "size": 413,
+          "sha256": "d19966bf055449b81edfb3988f36d681550496d35415955da72fe26d57f72465"
+        },
+        {
+          "path": "bin/windows/ProcessHost.exe",
+          "size": 9728,
+          "sha256": "ae5112ea767094ab89ce95374db90d11179f58a160c8f859747cb8c4f5a4185d"
+        },
+        {
+          "path": "bin/windows/UtilityAgent.exe",
+          "size": 25600,
+          "sha256": "288ddfa5487164547c983fd6e2e6fd6e64671602038ea12e06895b49a67d07ef"
+        },
+        {
+          "path": "native/windows/capture.ps1",
+          "size": 1717,
+          "sha256": "dd94edad3213c000bc41054876a89901b0bcf4587cbec4c6ff16760e65b255ee"
+        },
+        {
+          "path": "native/windows/DesktopAgent.cs",
+          "size": 29851,
+          "sha256": "fd843484739f3acae11fa4c3b89dcc80387196f8449bc5f4bf9e40ea78170188"
+        },
+        {
+          "path": "native/windows/device-lifecycle.ps1",
+          "size": 16225,
+          "sha256": "bb749a50bd842d349c437041c0fa414ad5e2542d5c78dbddd82edc7e1683afbb"
+        },
+        {
+          "path": "native/windows/installer-handoff.ps1",
+          "size": 17728,
+          "sha256": "7dcdaa35235b299dc52ef0c27bf8abdbe7ee6d030e6c5272d89c6286411146af"
+        },
+        {
+          "path": "native/windows/launch-device.ps1",
+          "size": 5074,
+          "sha256": "cb787c0fd35a005f346b4de9e743e92b786d0c26bf426b6b47830f2d118ba0d5"
+        },
+        {
+          "path": "native/windows/local-control.ps1",
+          "size": 5680,
+          "sha256": "88379a4d6cb9499ec42cfd8371fb896813aa610b16799fb2f078c6fa70430d68"
+        },
+        {
+          "path": "native/windows/maintenance-setup.ps1",
+          "size": 6091,
+          "sha256": "d4ecebe46c0d9ba9a0e3941ea5fa5d9ae03beb7c599c4aafa11864ee3a77c5ea"
+        },
+        {
+          "path": "native/windows/open-device-control.ps1",
+          "size": 4352,
+          "sha256": "1ca0941115f2041113ae7f01778dd7e728e2a0c7b2023b921a9e193306dc6f87"
+        },
+        {
+          "path": "native/windows/process-job.ps1",
+          "size": 5285,
+          "sha256": "40b35ca7bb63a335ae56d2f48756b4e94f72f2ba758439e85fccf1ee3802edf0"
+        },
+        {
+          "path": "native/windows/ProcessHost.cs",
+          "size": 7780,
+          "sha256": "5dc6080916574b071e200436823856df33ab8df4832654c3fe5fe0b0199bddf3"
+        },
+        {
+          "path": "native/windows/secret.ps1",
+          "size": 756,
+          "sha256": "feaa663e0f5fcb78d121f72937d95606af8c05f1a6e18b3e279bce29b1a0248e"
+        },
+        {
+          "path": "native/windows/system.ps1",
+          "size": 7704,
+          "sha256": "6157c0d1a1764d7f8433ff07d32fba184b2d19bb26abd0545361832644c33bbf"
+        },
+        {
+          "path": "native/windows/UtilityAgent.cs",
+          "size": 10558,
+          "sha256": "ca7be2fa1e412dcf50930de15537b0565113e2a9585bbf4891ca200e7e5e9f2f"
+        }
+      ]
+    },
+    "nativeHashes": [
+      {
+        "name": "DesktopAgent.exe",
+        "sha256": "7ad2d98de7e6c35477d5d4ca5fdf1ba48a44ad9472b1eb86fea44396cf25c450"
+      },
+      {
+        "name": "ProcessHost.exe",
+        "sha256": "ae5112ea767094ab89ce95374db90d11179f58a160c8f859747cb8c4f5a4185d"
+      },
+      {
+        "name": "UtilityAgent.exe",
+        "sha256": "288ddfa5487164547c983fd6e2e6fd6e64671602038ea12e06895b49a67d07ef"
+      }
+    ],
+    "processes": [
+      {
+        "processId": 7656,
+        "name": "node.exe",
+        "executablePath": "C:\\Users\\Komlan\\PersonalCommands\\releases\\fbffe4c246f8967c0945a75e1625995fadf3f78b\\agent\\runtime\\node.exe",
+        "commandLine": "\"C:\\Users\\Komlan\\PersonalCommands\\releases\\fbffe4c246f8967c0945a75e1625995fadf3f78b\\agent\\runtime\\node.exe\" \"C:\\Users\\Komlan\\PersonalCommands\\releases\\4378634978d0-private\\agent\\scripts\\start-device.mjs\""
+      },
+      {
+        "processId": 1320,
+        "name": "powershell.exe",
+        "executablePath": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "commandLine": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\Komlan\\PersonalCommands\\releases\\4378634978d0-private\\agent\\native\\windows\\launch-device.ps1\" -NodePath \"C:\\Users\\Komlan\\PersonalCommands\\releases\\fbffe4c246f8967c0945a75e1625995fadf3f78b\\agent\\runtime\\node.exe\" -WorkerPath \"C:\\Users\\Komlan\\PersonalCommands\\releases\\4378634978d0-private\\agent\\scripts\\start-device.mjs\" -StateDir \"C:\\Users\\Komlan\\.personal-commands-device\""
+      },
+      {
+        "processId": 12208,
+        "name": "powershell.exe",
+        "executablePath": null,
+        "commandLine": null
+      }
+    ]
+  },
+  "sourceRepository": {
+    "requestId": "1bc729be-781b-4588-9995-86685215a566",
+    "exitCode": 0,
+    "outputComplete": true,
+    "repo": "C:\\Users\\Komlan\\Documents\\PC-Mesh-4378634-20261028\\src",
+    "git": "C:\\Program Files\\Git\\cmd\\git.exe",
+    "head": "4378634978d021aa387295e06b4d93807640e7eb",
+    "branch": "feat/mesh-bridge-current-installed-20261028",
+    "status": [],
+    "history": [
+      "4378634978d021aa387295e06b4d93807640e7eb Merge remote-tracking branch 'origin/main' into feat/mesh-bridge-current-installed-20261028"
+    ],
+    "selectedFiles": [
+      {
+        "relative": "src\\runtime.mjs",
+        "sourceSha256": "ce032d0e9614ddb9ec048b6d2ae6176de600ae215c6ae63b507b12625216c1e6",
+        "installedSha256": "ce032d0e9614ddb9ec048b6d2ae6176de600ae215c6ae63b507b12625216c1e6"
+      },
+      {
+        "relative": "src\\devices\\windows-cloud-runtime.mjs",
+        "sourceSha256": "4be56b2d695ccb2cc50106fdbaeabb84253ab4cf8e51b0ac1627ec0f8e695cdc",
+        "installedSha256": "4be56b2d695ccb2cc50106fdbaeabb84253ab4cf8e51b0ac1627ec0f8e695cdc"
+      },
+      {
+        "relative": "scripts\\launch-windows-runtime-update.ps1",
+        "sourceSha256": "79a2808d5a0066d305bcef11c0ae7883ff6a6d4c5bf8d479972194b9973d8f48",
+        "installedSha256": "79a2808d5a0066d305bcef11c0ae7883ff6a6d4c5bf8d479972194b9973d8f48"
+      },
+      {
+        "relative": "scripts\\install-windows-runtime-overlay.ps1",
+        "sourceSha256": "75aa0b3ea8124f217a0c5ee8858e70d1783f6c8ff99a5cc3d32bc06e477384ed",
+        "installedSha256": "75aa0b3ea8124f217a0c5ee8858e70d1783f6c8ff99a5cc3d32bc06e477384ed"
+      },
+      {
+        "relative": "package-lock.json",
+        "sourceSha256": "0bfdd23595d7967d023ab7825a192d81fa1a1b2ff4b43a33cae059927d8afadc",
+        "installedSha256": "0bfdd23595d7967d023ab7825a192d81fa1a1b2ff4b43a33cae059927d8afadc"
+      }
+    ],
+    "trackedFiles": [
+      "agent/native/windows/AcceptanceFixture.cs",
+      "agent/native/windows/CredentialFixture.cs",
+      "agent/native/windows/DesktopAgent.cs",
+      "agent/native/windows/ProcessHost.cs",
+      "agent/native/windows/UtilityAgent.cs",
+      "agent/native/windows/WindowTargetFixture.cs",
+      "agent/native/windows/capture.ps1",
+      "agent/native/windows/device-lifecycle.ps1",
+      "agent/native/windows/installer-handoff.ps1",
+      "agent/native/windows/launch-device.ps1",
+      "agent/native/windows/local-control.ps1",
+      "agent/native/windows/maintenance-setup.ps1",
+      "agent/native/windows/open-device-control.ps1",
+      "agent/native/windows/process-job.ps1",
+      "agent/native/windows/secret.ps1",
+      "agent/native/windows/system.ps1",
+      "agent/scripts/launch-windows-runtime-update.ps1",
+      "agent/src/devices/windows-cloud-runtime.mjs",
+      "agent/src/runtime.mjs"
+    ],
+    "originSanitized": {
+      "scheme": "file",
+      "host": "",
+      "path": "/tmp/pc-mesh-agent-4378634-20261028.git",
+      "userinfoPresent": false,
+      "queryPresent": false
+    }
+  },
+  "boundedGit": {
+    "requestId": "9c72281e-e0b8-47c4-8514-b617f22ac690",
+    "exitCode": 0,
+    "outputComplete": true,
+    "head": "4378634978d021aa387295e06b4d93807640e7eb",
+    "tree": "f54af11f43753c3df07329a53b78330f7a2190e2",
+    "visibleParents": "",
+    "branches": [
+      "refs/heads/feat/mesh-bridge-current-installed-20261028 4378634978d021aa387295e06b4d93807640e7eb",
+      "refs/remotes/origin/feat/mesh-bridge-current-installed-20261028 4378634978d021aa387295e06b4d93807640e7eb"
+    ],
+    "shallow": true,
+    "shallowBoundaries": "4378634978d021aa387295e06b4d93807640e7eb",
+    "status": []
+  },
+  "protectedBroker": {
+    "broker": {
+      "pid": 12208,
+      "ready": true,
+      "reasonCode": "VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR",
+      "installRoot": "C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-4243150031-2098890406-1660630528-1002",
+      "sourceSha256": "0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d",
+      "adminDeviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+      "storageVerified": true,
+      "adminHelperSha256": "41b25b0981f1762bacdadf5d535b2ab920bea3693226bd081e410a051df0376c",
+      "processHostSha256": "ae5112ea767094ab89ce95374db90d11179f58a160c8f859747cb8c4f5a4185d",
+      "adminTicketEnabled": true,
+      "driverUpdateSha256": "68217ca6556924dc65b82aa8dbe72093ecf9a63446e459f64c1f6089e4b9620d",
+      "driverLibrarySha256": "1bddea12f0b32e2c0b313e48361993285a17dccfed62c2302cf098b93e83efc6",
+      "supportsSignedDriver": true,
+      "upgradeLibrarySha256": "b991c86849ef7140617c26009a29960e7bff38d6b16f4bd268ebde0004e7025c",
+      "adminOperationsSha256": "5fb96636a5f8c683a5741d265b10fdfdbdb802653a311b3f4803803eb483a14a",
+      "portableLibrarySha256": "c20eb8ecf09a7955a200c151e9095a41352382a42d49bf14d87453b936196f97",
+      "supportsAdminOperations": true,
+      "supportsUpgradeDiagnostics": true
+    },
+    "version": 1,
+    "elevated": false,
+    "platform": "win32",
+    "subjectPid": 7656,
+    "observation": "OS_PROCESS_TOKEN",
+    "subjectStartTicks": "639287787648851843",
+    "fixedMaintenanceReady": true,
+    "administratorExecution": "ready",
+    "administrativeOperations": {
+      "installed": [
+        "network_adapter",
+        "service_control",
+        "driver_package_remove"
+      ],
+      "sourceSupported": [
+        "network_adapter",
+        "service_control",
+        "driver_package_remove"
+      ],
+      "perTaskElevationPrompt": false,
+      "oneTimeExecutorUpdateMayBeRequired": false
+    },
+    "connectionLoginGrantsAdministrator": false,
+    "requestId": "4faeb865-7fbe-4d18-9847-87d1376c7688",
+    "requestState": "completed"
+  },
+  "comparison": {
+    "localBase": "abd6d4d",
+    "runtimeBaseSha256": "ce032d0e9614ddb9ec048b6d2ae6176de600ae215c6ae63b507b12625216c1e6",
+    "adapterBaseSha256": "4be56b2d695ccb2cc50106fdbaeabb84253ab4cf8e51b0ac1627ec0f8e695cdc",
+    "runtimePatchedSha256": "0294da9fdc2b74be97138bdacfdd8770f0316e56e08cadc5cb24edbf4e5f8d13",
+    "adapterPatchedSha256": "116795e4c3f00b879523efe161568fa37ffdb7c878d2a651d8bff3567f77d557",
+    "installedBothFilesExactlyMatchLocalBase": true,
+    "lockUnchanged": true,
+    "launcherAndInstallerMatchLocalBaseGitLF": true
+  },
+  "limitations": [
+    "Current checkout is shallow at 4378634; visible empty parents are not evidence the original merge had no parents.",
+    "No production source or task was changed, and no worker or protected broker was stopped or restarted.",
+    "Read-only reconciliation does not establish that the new signed administrator call executes successfully. Root owns final rollout and live read-only signed canary."
+  ]
+}

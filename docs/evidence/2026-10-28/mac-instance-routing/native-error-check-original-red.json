@@ -1,0 +1,76 @@
+{
+  "readOnly": true,
+  "frontmostPid": 13057,
+  "instances": [
+    {
+      "app": "Google Chrome",
+      "processId": 13057,
+      "processStart": "1792994003.719605",
+      "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+      "bundleId": "com.google.Chrome",
+      "bundlePath": "/Applications/Google Chrome.app",
+      "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "active": true,
+      "hidden": false,
+      "terminated": false,
+      "status": "unavailable",
+      "code": "BROWSER_COMMAND_FAILED"
+    },
+    {
+      "app": "Google Chrome",
+      "processId": 16762,
+      "processStart": "1793103717.680394",
+      "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE",
+      "bundleId": "com.google.Chrome",
+      "bundlePath": "/Applications/Google Chrome.app",
+      "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "active": false,
+      "hidden": false,
+      "terminated": false,
+      "status": "unavailable",
+      "code": "BROWSER_COMMAND_FAILED"
+    },
+    {
+      "app": "Google Chrome",
+      "processId": 16763,
+      "processStart": "1793103717.710631",
+      "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE",
+      "bundleId": "com.google.Chrome",
+      "bundlePath": "/Applications/Google Chrome.app",
+      "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "active": false,
+      "hidden": false,
+      "terminated": false,
+      "status": "unavailable",
+      "code": "BROWSER_COMMAND_FAILED"
+    },
+    {
+      "app": "Google Chrome",
+      "processId": 87320,
+      "processStart": "1792823509.659600",
+      "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+      "bundleId": "com.google.Chrome",
+      "bundlePath": "/Applications/Google Chrome.app",
+      "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "active": false,
+      "hidden": false,
+      "terminated": false,
+      "status": "unavailable",
+      "code": "BROWSER_COMMAND_FAILED"
+    },
+    {
+      "app": "Google Chrome",
+      "processId": 98841,
+      "processStart": "1793183073.167390",
+      "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+      "bundleId": "com.google.Chrome",
+      "bundlePath": "/Applications/Google Chrome.app",
+      "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "active": false,
+      "hidden": false,
+      "terminated": false,
+      "status": "unavailable",
+      "code": "BROWSER_COMMAND_FAILED"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "requestId": "229c0834-cf3c-4b52-99c9-3c9fa2d3c938",
+  "readRequestId": "6101bc56-c374-4b5b-9349-79e37e777950",
+  "sessionId": "db01d5d5-0416-42ab-b8b7-cce00d2efde2",
+  "current": {
+    "at": "2026-10-28T16:02:56.027Z",
+    "instance": {
+      "app": "Google Chrome",
+      "processId": 87320,
+      "processStart": "1792823509.659600",
+      "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+      "bundleId": "com.google.Chrome",
+      "bundlePath": "/Applications/Google Chrome.app",
+      "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "active": true,
+      "hidden": false,
+      "terminated": false
+    },
+    "tabs": [
+      {
+        "windowId": "1859342437",
+        "tabId": "1859342441",
+        "origin": "https://supabase.com",
+        "path": "/dashboard/org/qottqglmougilbzlzqle",
+        "queryNames": [],
+        "urlSha256": "68a9222417bf6230dd9cbd183470bafaa18650a1221f52037af50994d19191ce"
+      },
+      {
+        "windowId": "1859342437",
+        "tabId": "1859342439",
+        "origin": "https://vercel.com",
+        "path": "/login",
+        "queryNames": [
+          "next"
+        ],
+        "urlSha256": "5c5e8fe531f9e2682efe2a503ccfbe5882c6cd0e59d5efe4d2e05a62231ec794"
+      },
+      {
+        "windowId": "1859342437",
+        "tabId": "1859342440",
+        "origin": "https://chatgpt.com",
+        "path": "/share/6ae21b0b-7df0-83ea-9631-4b1eb5ade93f",
+        "queryNames": [],
+        "urlSha256": "bb9abc7b8d338d6b7dc9563167b61bf0414db52a94b23d539e75362c98a8db4c"
+      }
+    ]
+  },
+  "initialKnownTabs": [
+    {
+      "windowId": "1859342437",
+      "tabId": "1859342438",
+      "origin": "https://supabase.com"
+    },
+    {
+      "windowId": "1859342437",
+      "tabId": "1859342439",
+      "origin": "https://vercel.com"
+    }
+  ],
+  "conclusion": "Another preexisting browser changed outside the fixture-owned mutation targets. Full owner-preservation assertion remains failed, while exact owned-profile effects and independent HTTP counts passed. No user tab was changed or removed by reconciliation."
+}
