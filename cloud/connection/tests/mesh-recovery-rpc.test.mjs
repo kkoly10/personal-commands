@@ -34,7 +34,7 @@ test('proof bytes match an independent canonical HMAC oracle',()=>{
  assert.equal(meshLocateProof(credential,locate,true),createHmac('sha256',credential).update('pc-mesh-locate-response-v1:'+encoded).digest('base64url'));
 });
 
-function dynamicSetup({matchedNodes=[1],online=[true,true,true],forged=false}={}){
+function dynamicSetup({matchedNodes=[1],online=[true,true,true],forged=false,port=48790}={}){
  const nodes=['A','C','D'].map(letter=>'node//'+letter.repeat(64)),calls=[];
  const dynamicConfig=parseMeshRecoveryConfig(JSON.stringify({provider:'meshcentral',origin:'https://remote.example',groupId,devices:{}}));
  const credential=deriveMeshRecoveryKey(master,deviceId);
@@ -47,6 +47,7 @@ function dynamicSetup({matchedNodes=[1],online=[true,true,true],forged=false}={}
     queueMicrotask(()=>ws.emit('message',Buffer.from(JSON.stringify({action:'nodes',responseid:request.responseid,nodes:{[groupId]:nodes.map((id,i)=>({_id:id,conn:online[i]?1:0}))}})),false));
     return;
    }
+   assert.equal(new URL(url).searchParams.get('tcpport'),String(port));
    const index=nodes.indexOf(new URL(url).searchParams.get('nodeid')),request=JSON.parse(value.toString());
    if(request.kind==='locate'){
     calls.push({kind:'locate',index,request});
@@ -62,7 +63,7 @@ function dynamicSetup({matchedNodes=[1],online=[true,true,true],forged=false}={}
   else queueMicrotask(()=>ws.emit('message',Buffer.from('c'),false));
   assert.equal(options.rejectUnauthorized,true);return ws;
  };
- const transport=new MeshRpcTransport({origin:dynamicConfig.origin,username:'operator',password:'private',webSocketFactory:factory,timeoutMs:1000,listTimeoutMs:1000});
+ const transport=new MeshRpcTransport({origin:dynamicConfig.origin,username:'operator',password:'private',port,webSocketFactory:factory,timeoutMs:1000,listTimeoutMs:1000});
  return {service:createMeshRpcService({config:dynamicConfig,transport,master}),calls,nodes};
 }
 
@@ -94,7 +95,7 @@ test('independent disabled-device list revokes dynamic recovery before Mesh disc
  }
 });
 
-function setup({online=true,reply=true,replyOverride=null,ready=true,extraNodes=[]}={}){
+function setup({online=true,reply=true,replyOverride=null,ready=true,extraNodes=[],port=48790}={}){
  const calls=[],sockets=[];
  const factory=(url,options)=>{
   const ws=new EventEmitter();ws.terminate=()=>{};ws.send=(value,sendOptions,callback)=>{
@@ -111,12 +112,12 @@ function setup({online=true,reply=true,replyOverride=null,ready=true,extraNodes=
    }
   };
   if(url.endsWith('/control.ashx'))queueMicrotask(()=>ws.emit('open'));
-  else {const parsed=new URL(url);assert.equal(parsed.pathname,'/meshrelay.ashx');assert.equal(parsed.searchParams.get('nodeid'),nodeId);assert.equal(parsed.searchParams.get('tcpport'),'48790');assert.equal(parsed.searchParams.get('tcpaddr'),'127.0.0.1');assert.equal(parsed.searchParams.get('p'),'14');if(ready)queueMicrotask(()=>ws.emit('message',Buffer.from('c'),false));}
+  else {const parsed=new URL(url);assert.equal(parsed.pathname,'/meshrelay.ashx');assert.equal(parsed.searchParams.get('nodeid'),nodeId);assert.equal(parsed.searchParams.get('tcpport'),String(port));assert.equal(parsed.searchParams.get('tcpaddr'),'127.0.0.1');assert.equal(parsed.searchParams.get('p'),'14');if(ready)queueMicrotask(()=>ws.emit('message',Buffer.from('c'),false));}
   assert.equal(options.rejectUnauthorized,true);
   assert.equal(options.headers['x-meshauth'],Buffer.from('operator').toString('base64')+','+Buffer.from('private').toString('base64'));
   sockets.push(ws);return ws;
  };
- const transport=new MeshRpcTransport({origin:config.origin,username:'operator',password:'private',webSocketFactory:factory,timeoutMs:1000,listTimeoutMs:1000});
+ const transport=new MeshRpcTransport({origin:config.origin,username:'operator',password:'private',port,webSocketFactory:factory,timeoutMs:1000,listTimeoutMs:1000});
  return {service:createMeshRpcService({config,transport,master}),calls,sockets};
 }
 
@@ -127,6 +128,16 @@ test('Mesh relay invokes exact target once and treats only native result as a re
  const sent=calls[1].request;assert.deepEqual(Object.keys(sent).sort(),['args','deviceId','principal','proof','requestId','tool','version']);
  assert.equal(sent.deviceId,deviceId);assert.equal(sent.principal,principal);assert.equal(sent.proof,meshRpcProof(deriveMeshRecoveryKey(master,deviceId),sent));
  assert.equal(JSON.stringify(result).includes(master),false);assert.equal(JSON.stringify(result).includes(sent.proof),false);
+});
+
+test('ordinary recovery stays on 48790 and explicit KVM routes both discovery and effects to 48791',async()=>{
+ const ordinary=setup();await ordinary.service.call(base);
+ const kvm=setup({port:48791});await kvm.service.call({...base,tool:'ui.snapshot'});
+ const dynamic=dynamicSetup({port:48791});await dynamic.service.call({...base,tool:'ui.snapshot'});
+ assert.equal(ordinary.calls.filter(row=>row.kind==='rpc').length,1);
+ assert.equal(kvm.calls.filter(row=>row.kind==='rpc').length,1);
+ assert.equal(dynamic.calls.filter(row=>row.kind==='effect').length,1);
+ assert.throws(()=>new MeshRpcTransport({origin:config.origin,username:'operator',password:'private',port:48792}),{code:'MESH_RPC_CONFIG_INVALID'});
 });
 
 test('a malformed unrelated Mesh inventory row does not break an existing exact static binding',async()=>{

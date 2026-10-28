@@ -10,7 +10,7 @@ const requestIdPattern=/^[A-Za-z0-9_-]{8,128}$/;
 const principalPattern=/^[a-f0-9]{64}$/;
 const toolPattern=/^[a-z][a-z0-9_.]{1,79}$/;
 const errorCode=/^[A-Z][A-Z0-9_]{1,79}$/;
-const PORT=48790,REQUEST_LIMIT=64*1024,RESPONSE_LIMIT=2*1024*1024;
+const RECOVERY_PORT=48790,KVM_PORT=48791,REQUEST_LIMIT=64*1024,RESPONSE_LIMIT=2*1024*1024;
 const IMAGE_ASSEMBLY_LIMIT=2*1024*1024,IMAGE_PAGE_BYTES=65536;
 const meshNode=/^node\/\/[A-Za-z0-9@$]{64}$/;
 
@@ -57,7 +57,7 @@ function validInlineImage(result){
 // for that generated artifact shape; a legacy caller-supplied path must still
 // match byte-for-byte. The target additionally limits readback to its live,
 // digest-bound capture records.
-function sidecarCapturePath(value){
+export function sidecarCapturePath(value){
  if(typeof value!=='string'||value.length>1024||value.includes('/')||!path.win32.isAbsolute(value)||
   !/^[A-Za-z]:\\$/.test(path.win32.parse(value).root)||path.win32.normalize(value)!==value)return false;
  const parts=value.slice(3).split('\\');
@@ -79,12 +79,12 @@ function validateArgs(args){
 }
 
 export class MeshRpcTransport {
- constructor({origin,username,password,webSocketFactory=(url,options)=>new WebSocket(url,options),timeoutMs=90000,listTimeoutMs=15000}){
+ constructor({origin,username,password,port=RECOVERY_PORT,webSocketFactory=(url,options)=>new WebSocket(url,options),timeoutMs=90000,listTimeoutMs=15000}){
   let url;try{url=new URL(origin);}catch{throw fail('MESH_RPC_CONFIG_INVALID');}
   if(url.protocol!=='https:'||url.origin!==origin||url.pathname!=='/'||url.search||url.hash||url.username||url.password||
    typeof username!=='string'||!username||typeof password!=='string'||!password||
-   !Number.isInteger(timeoutMs)||timeoutMs<1000||timeoutMs>105000||!Number.isInteger(listTimeoutMs)||listTimeoutMs<1000||listTimeoutMs>30000)throw fail('MESH_RPC_CONFIG_INVALID');
-  this.origin=url.origin;this.username=username;this.password=password;this.webSocketFactory=webSocketFactory;this.timeoutMs=timeoutMs;this.listTimeoutMs=listTimeoutMs;this.activeTargets=new Set();
+   ![RECOVERY_PORT,KVM_PORT].includes(port)||!Number.isInteger(timeoutMs)||timeoutMs<1000||timeoutMs>105000||!Number.isInteger(listTimeoutMs)||listTimeoutMs<1000||listTimeoutMs>30000)throw fail('MESH_RPC_CONFIG_INVALID');
+  this.origin=url.origin;this.username=username;this.password=password;this.port=port;this.webSocketFactory=webSocketFactory;this.timeoutMs=timeoutMs;this.listTimeoutMs=listTimeoutMs;this.activeTargets=new Set();
  }
  options(timeoutMs){return {headers:meshHeaders(this.username,this.password),rejectUnauthorized:true,maxPayload:RESPONSE_LIMIT+4096,handshakeTimeout:timeoutMs};}
  async listNodes(groupId,{strict=true}={}){
@@ -132,7 +132,7 @@ export class MeshRpcTransport {
  async probeNode(nodeId,deviceId,credential){
   const nonce=randomUUID(),request={version:1,kind:'locate',deviceId,nonce};request.proof=meshLocateProof(credential,request);
   const url=new URL(this.origin.replace(/^https:/,'wss:')+'/meshrelay.ashx');
-  url.searchParams.set('nodeid',nodeId);url.searchParams.set('tcpport',String(PORT));url.searchParams.set('tcpaddr','127.0.0.1');url.searchParams.set('p','14');
+  url.searchParams.set('nodeid',nodeId);url.searchParams.set('tcpport',String(this.port));url.searchParams.set('tcpaddr','127.0.0.1');url.searchParams.set('p','14');
   const probeMs=Math.min(this.listTimeoutMs,6000),ws=this.webSocketFactory(url.toString(),this.options(probeMs));
   try{return await new Promise((resolve,reject)=>{
    let settled=false,ready=false,bytes=0,chunks=[];
@@ -163,7 +163,7 @@ export class MeshRpcTransport {
   try{
    await this.verifyNode(groupId,nodeId);
    const url=new URL(this.origin.replace(/^https:/,'wss:')+'/meshrelay.ashx');
-   url.searchParams.set('nodeid',nodeId);url.searchParams.set('tcpport',String(PORT));url.searchParams.set('tcpaddr','127.0.0.1');url.searchParams.set('p','14');
+   url.searchParams.set('nodeid',nodeId);url.searchParams.set('tcpport',String(this.port));url.searchParams.set('tcpaddr','127.0.0.1');url.searchParams.set('p','14');
    const payload=Buffer.from(JSON.stringify(request)+'\n','utf8');if(payload.length>REQUEST_LIMIT)throw fail('MESH_RPC_REQUEST_TOO_LARGE');
    const ws=this.webSocketFactory(url.toString(),this.options(this.timeoutMs));let sent=false;
    try{return await new Promise((resolve,reject)=>{
