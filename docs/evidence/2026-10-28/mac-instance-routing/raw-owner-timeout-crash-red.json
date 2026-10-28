@@ -1,0 +1,27 @@
+{
+  "requestId": "de0bde85-3de1-4b8b-bce9-6d491d3be4bd",
+  "readRequestId": "7cc41070-647a-4d6d-9b0a-bb764f9ff3a5",
+  "sessionId": "ff9e6ce9-7e53-433e-b6e9-fbb693aa66ed",
+  "processId": 48077,
+  "readOnlyNativeTarget": {
+    "processId": 13057,
+    "processStart": "1792994003.719605",
+    "windowId": "863307955",
+    "eventClass": "core",
+    "eventId": "getd",
+    "address": "NSAppleEventDescriptor.descriptorWithProcessIdentifier"
+  },
+  "result": {
+    "elapsedMs": 1624,
+    "error": {
+      "code": "MAC_COMMAND_FAILED",
+      "details": {
+        "executable": "/usr/bin/osascript",
+        "code": null,
+        "signal": "SIGSEGV"
+      }
+    },
+    "mutations": 0
+  },
+  "conclusion": "The one fixed read failed via signed osascript SIGSEGV at the native timeout boundary; no create/navigation/focus was sent and no retry was attempted. This does not qualify raw reads against an unresponsive Apple Event target."
+}

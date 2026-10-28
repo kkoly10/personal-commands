@@ -1,0 +1,14 @@
+{
+  "publishedAt": "2026-10-28T16:12:14Z",
+  "repository": "kkoly10/personal-commands",
+  "branch": "fix/windows-signed-admin-client-20261028",
+  "commit": "95cfa312b356ecfb0e63ee7430e86c9b637a1da5",
+  "parent": "4378634978d021aa387295e06b4d93807640e7eb",
+  "commitUrl": "https://github.com/kkoly10/personal-commands/commit/95cfa312b356ecfb0e63ee7430e86c9b637a1da5",
+  "incrementalBundleBytes": 6308,
+  "incrementalBundleSha256": "9ecfc575b84406db16f2b1b29bb77dfd5558ebd2aebe60f77cd1ca2e2d9e422a",
+  "changes": 6,
+  "existingMeshBranchChanged": false,
+  "runtimeChangedByPublication": false,
+  "note": "The live acceptance snapshot's pushed:false describes its earlier capture. This later event publishes the exact installed candidate without merging unrelated Mesh source into main."
+}

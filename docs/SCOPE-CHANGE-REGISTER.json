@@ -1353,7 +1353,7 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "IMPLEMENTATION_AND_LOCAL_INTEGRATION_IN_PROGRESS",
+      "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_FULL_MAC_QUALIFICATION_AND_INSTALL_OPEN",
       "acceptance": "Discover all running matching Mac browser instances with explicit completeness; bind actions and readback to the observed process lifetime, native window/tab and URL; refuse stale targets without cross-profile fallback or uncertain-action replay; qualify local regressions and actual installed discovery/navigation.",
       "report": "docs/MAC-CHROME-INSTANCE-ROUTING-2026-10-28.md",
       "installedOnOwnerComputers": false
@@ -1365,10 +1365,10 @@
       "reason": "After saving the existing matching signer and activating production, a real read-only signed whoami request was rejected because the Windows cloud adapter passed a transport proof where the runtime requires its own private authenticated client token.",
       "workstreams": ["FS-3", "SEC-02", "QA-02"],
       "displaces": [],
-      "status": "LOCAL_REGRESSION_VERIFIED_INSTALLATION_AND_LIVE_SIGNED_RECEIPT_OPEN",
+      "status": "LOCAL_FULL_WINDOWS_QUALIFIED_INSTALLED_AND_LIVE_SIGNED_CANARY_VERIFIED",
       "acceptance": "Retain the private runtime token inside a narrow authenticated client closure, preserve exact hub principal, signed job and argument binding, revocation and generation fences, Full/Stop/privacy controls, and existing protected broker. Qualify original red and repaired regression, independent review, installed source and one real read-only signed administrator receipt without new elevation or authority rotation.",
       "report": "docs/SIGNED-ADMIN-CLIENT-BINDING-2026-10-28.md",
-      "installedOnOwnerComputers": false
+      "installedOnOwnerComputers": true
     }
   ]
 }

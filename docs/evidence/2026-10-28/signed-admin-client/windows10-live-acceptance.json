@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-072",
+  "date": "2026-10-28",
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "scopeDescription": "Windows authenticated signed-administrator client routing repair; private Mesh source preserved",
+  "publicSourceBaseline": "abd6d4d3b1593fc219932fbbc3697e43739f4ede",
+  "privateSource": {
+    "baseCommit": "4378634978d021aa387295e06b4d93807640e7eb",
+    "commit": "95cfa312b356ecfb0e63ee7430e86c9b637a1da5",
+    "tree": "82fc45874c824aa990cd414c3ec9820a31791827",
+    "branch": "fix/windows-signed-admin-client-20261028",
+    "pushed": false,
+    "originalMeshWorktreeUnchanged": true,
+    "changes": [
+      "agent/src/runtime.mjs",
+      "agent/src/devices/windows-cloud-runtime.mjs",
+      "agent/tests/windows-cloud-admin-principal.test.mjs",
+      "agent/tests/windows-control-update-binding.test.mjs",
+      "agent/tests/windows-maintenance-identity.test.mjs",
+      "PRIVATE-SIGNED-ADMIN-COMPOSITION-2026-10-28.md"
+    ]
+  },
+  "qualifiedSourceHashes": {
+    "agent/src/runtime.mjs": "0294da9fdc2b74be97138bdacfdd8770f0316e56e08cadc5cb24edbf4e5f8d13",
+    "agent/src/devices/windows-cloud-runtime.mjs": "116795e4c3f00b879523efe161568fa37ffdb7c878d2a651d8bff3567f77d557"
+  },
+  "qualification": {
+    "publicContextArchiveSha256": "1f9bcc9e3b9c1245b270f88de68ac40ecac5fc193ebf30f5f3e4c48b192761ef",
+    "contextQualification": "Genuine required-context files from public Git baseline, not complete binary distribution; actual private candidate agent tree composed and byte-bound",
+    "trackedPrivateAgentFiles": 624,
+    "inventorySha256": "10ca7501aeccfb24ae07ec8a26febf172a7494f9e6402898423c5fae8301e0aa",
+    "sourceBeforeAndAfterIdentical": true,
+    "originalRegression": {
+      "passed": 1,
+      "failed": 6,
+      "skipped": 0
+    },
+    "regressionAfter": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "targetedWindows": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "af252de0fdc320a29aeed38b8de0f9c2d7de7947a0ec373c93bb84b24c9159a6"
+    },
+    "firstFullFailure": {
+      "tests": 1298,
+      "passed": 1131,
+      "failed": 4,
+      "skipped": 163,
+      "cancelled": 0,
+      "retained": true,
+      "logSha256": "2deeceebe482c0bd113654252271f19aec33599383e2b16c79f7ba084ec2aba7",
+      "causes": [
+        "Incomplete first test-context composition omitted genuine fixtures",
+        "Control fixture omitted required maintenance-setup.ps1",
+        "PowerShell expression fixture generated eight invalid-case entries including two valid account names; corrected six intended cases retain strict refusals"
+      ]
+    },
+    "finalWindowsFull": {
+      "tests": 1301,
+      "suites": 0,
+      "pass": 1138,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 163,
+      "todo": 0,
+      "duration_ms": 664883.6357,
+      "exitCode": 0,
+      "logBytes": 153479,
+      "logSha256": "eeeaac6220b6a1ec84825bd420cb6b5a4c03263dfb68581aa5bdbbfa5acd1406",
+      "nodeVersion": "v24.22.1",
+      "nodeSha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
+      "sessionId": "d3c312b2-9dbd-4f5e-9afc-0528572a5a56",
+      "startedAt": "2026-10-28T15:31:05.647Z",
+      "endedAt": "2026-10-28T15:42:10.767Z"
+    },
+    "roadmap": {
+      "passed": true,
+      "requestId": "486630c9-6b10-4faa-9b5f-94e8ef592ad8",
+      "context": "Genuine full required public context with exact private agent bytes; standalone private archive lacks docs and its literal prerequisite failure is retained"
+    }
+  },
+  "rollout": {
+    "requestId": "a1313828-9ed4-4878-9d22-93d70845fd30",
+    "operationId": "scope072-normal-agent-update-95cfa312-20261028",
+    "mechanism": "existing first-party launch-windows-runtime-update.ps1",
+    "nativeComponent": "preserve",
+    "installDependencies": false,
+    "status": "verified",
+    "verifiedAt": "2026-10-28T15:53:34.1083320Z",
+    "statusRequestId": "20fb7e76-a9e7-4dcf-99a4-5de388f681c7",
+    "workerBefore": 7656,
+    "workerAfter": 22076,
+    "postHealthRequestId": "d8353521-ae4a-46e2-bd8b-3986b1aeb96c",
+    "postHealthProvenance": {
+      "state": "verified",
+      "createdAt": "2026-10-28T15:53:27.508Z",
+      "composition": "source-overlay-with-preserved-native",
+      "sourceCommit": "95cfa312b356ecfb0e63ee7430e86c9b637a1da5",
+      "integrityBasis": "local_install_record",
+      "nativeVerified": true,
+      "sourceVerified": true,
+      "nativeFileCount": 17,
+      "sourceFileCount": 303,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "mode": "full",
+    "ownerTrustActive": true,
+    "stopActive": false,
+    "connectionState": "connected",
+    "connectionFailures": 0,
+    "protectedBrokerPidBeforeAndAfter": 12208,
+    "brokerPrivilegeCheckRequestId": "92582ae7-7d41-43fb-a5bf-72286f2265fc",
+    "nativeFilesBaseline": [
+      {
+        "path": "bin/windows/DesktopAgent.exe",
+        "size": 61440,
+        "sha256": "7ad2d98de7e6c35477d5d4ca5fdf1ba48a44ad9472b1eb86fea44396cf25c450"
+      },
+      {
+        "path": "bin/windows/NATIVE-FEATURES.json",
+        "size": 413,
+        "sha256": "d19966bf055449b81edfb3988f36d681550496d35415955da72fe26d57f72465"
+      },
+      {
+        "path": "bin/windows/ProcessHost.exe",
+        "size": 9728,
+        "sha256": "ae5112ea767094ab89ce95374db90d11179f58a160c8f859747cb8c4f5a4185d"
+      },
+      {
+        "path": "bin/windows/UtilityAgent.exe",
+        "size": 25600,
+        "sha256": "288ddfa5487164547c983fd6e2e6fd6e64671602038ea12e06895b49a67d07ef"
+      },
+      {
+        "path": "native/windows/capture.ps1",
+        "size": 1717,
+        "sha256": "dd94edad3213c000bc41054876a89901b0bcf4587cbec4c6ff16760e65b255ee"
+      },
+      {
+        "path": "native/windows/DesktopAgent.cs",
+        "size": 29851,
+        "sha256": "fd843484739f3acae11fa4c3b89dcc80387196f8449bc5f4bf9e40ea78170188"
+      },
+      {
+        "path": "native/windows/device-lifecycle.ps1",
+        "size": 16225,
+        "sha256": "bb749a50bd842d349c437041c0fa414ad5e2542d5c78dbddd82edc7e1683afbb"
+      },
+      {
+        "path": "native/windows/installer-handoff.ps1",
+        "size": 17728,
+        "sha256": "7dcdaa35235b299dc52ef0c27bf8abdbe7ee6d030e6c5272d89c6286411146af"
+      },
+      {
+        "path": "native/windows/launch-device.ps1",
+        "size": 5074,
+        "sha256": "cb787c0fd35a005f346b4de9e743e92b786d0c26bf426b6b47830f2d118ba0d5"
+      },
+      {
+        "path": "native/windows/local-control.ps1",
+        "size": 5680,
+        "sha256": "88379a4d6cb9499ec42cfd8371fb896813aa610b16799fb2f078c6fa70430d68"
+      },
+      {
+        "path": "native/windows/maintenance-setup.ps1",
+        "size": 6091,
+        "sha256": "d4ecebe46c0d9ba9a0e3941ea5fa5d9ae03beb7c599c4aafa11864ee3a77c5ea"
+      },
+      {
+        "path": "native/windows/open-device-control.ps1",
+        "size": 4352,
+        "sha256": "1ca0941115f2041113ae7f01778dd7e728e2a0c7b2023b921a9e193306dc6f87"
+      },
+      {
+        "path": "native/windows/process-job.ps1",
+        "size": 5285,
+        "sha256": "40b35ca7bb63a335ae56d2f48756b4e94f72f2ba758439e85fccf1ee3802edf0"
+      },
+      {
+        "path": "native/windows/ProcessHost.cs",
+        "size": 7780,
+        "sha256": "5dc6080916574b071e200436823856df33ab8df4832654c3fe5fe0b0199bddf3"
+      },
+      {
+        "path": "native/windows/secret.ps1",
+        "size": 756,
+        "sha256": "feaa663e0f5fcb78d121f72937d95606af8c05f1a6e18b3e279bce29b1a0248e"
+      },
+      {
+        "path": "native/windows/system.ps1",
+        "size": 7704,
+        "sha256": "6157c0d1a1764d7f8433ff07d32fba184b2d19bb26abd0545361832644c33bbf"
+      },
+      {
+        "path": "native/windows/UtilityAgent.cs",
+        "size": 10558,
+        "sha256": "ca7be2fa1e412dcf50930de15537b0565113e2a9585bbf4891ca200e7e5e9f2f"
+      }
+    ],
+    "nativeChanges": false,
+    "brokerChanges": false,
+    "signingAuthorityRotation": false,
+    "newElevationPrompts": false,
+    "windowsSecurityChanges": false,
+    "finalHealth": {
+      "requestId": "3cb49554-1306-477c-b140-59bfb9424207",
+      "at": "2026-10-28T16:08:05.096Z",
+      "ok": true,
+      "processId": 22076,
+      "sourceCommit": "95cfa312b356ecfb0e63ee7430e86c9b637a1da5",
+      "runtimeProvenance": {
+        "state": "verified",
+        "createdAt": "2026-10-28T15:53:27.508Z",
+        "composition": "source-overlay-with-preserved-native",
+        "sourceCommit": "95cfa312b356ecfb0e63ee7430e86c9b637a1da5",
+        "integrityBasis": "local_install_record",
+        "nativeVerified": true,
+        "sourceVerified": true,
+        "nativeFileCount": 17,
+        "sourceFileCount": 303,
+        "immutableRelease": false,
+        "publisherAuthenticated": false
+      },
+      "mode": "full",
+      "ownerTrustActive": true,
+      "stopActive": false,
+      "connectionState": "connected",
+      "connectionFailures": 0,
+      "activeCommands": 0
+    },
+    "finalPrivileges": {
+      "requestId": "e96e7c95-c85d-4919-955d-56fd04be8021",
+      "normalWorkerElevated": false,
+      "normalWorkerPid": 22076,
+      "brokerPid": 12208,
+      "ready": true,
+      "storageVerified": true,
+      "adminTicketEnabled": true,
+      "adminDeviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+      "hashes": {
+        "sourceSha256": "0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d",
+        "adminHelperSha256": "41b25b0981f1762bacdadf5d535b2ab920bea3693226bd081e410a051df0376c",
+        "processHostSha256": "ae5112ea767094ab89ce95374db90d11179f58a160c8f859747cb8c4f5a4185d",
+        "driverUpdateSha256": "68217ca6556924dc65b82aa8dbe72093ecf9a63446e459f64c1f6089e4b9620d",
+        "driverLibrarySha256": "1bddea12f0b32e2c0b313e48361993285a17dccfed62c2302cf098b93e83efc6",
+        "upgradeLibrarySha256": "b991c86849ef7140617c26009a29960e7bff38d6b16f4bd268ebde0004e7025c",
+        "adminOperationsSha256": "5fb96636a5f8c683a5741d265b10fdfdbdb802653a311b3f4803803eb483a14a",
+        "portableLibrarySha256": "c20eb8ecf09a7955a200c151e9095a41352382a42d49bf14d87453b936196f97"
+      },
+      "brokerPidAndAllHashFieldsPreserved": true
+    },
+    "additionalReadback": {
+      "independentInstalledHashScript": {
+        "requestId": "3c92f1ee-6b25-499b-a57f-bb54edfa7be2",
+        "state": "not_started",
+        "reasonCode": "ACTION_RESOURCE_BUSY"
+      },
+      "installedFilesystemMetadata": {
+        "requestId": "59a997e4-06c7-4186-b1f8-30a3723d5211",
+        "state": "refused",
+        "reasonCode": "PATH_PROTECTED",
+        "rerouted": false
+      },
+      "provenanceBasis": "Fresh first-party health verifies the current local installation source and native inventories; no claim of independent separate filesystem hash or current scheduled-task/old-release readback"
+    }
+  },
+  "originalFailedRequest": {
+    "requestId": "ac4a967a-f801-4f40-92fb-7717a3cb9f83",
+    "operationId": "verify-cloud-signed-whoami-once-20261028",
+    "receiptState": "completed",
+    "errorCode": "CLIENT_AUTHENTICATION_REQUIRED",
+    "errorMessage": "Unrecognized client authority.",
+    "replayed": false
+  },
+  "canary": {
+    "requestId": "5b6907cb-48db-4123-bd0e-66f08ca96ba6",
+    "statusRequestId": "9b0e81d4-928a-47df-9347-61f67e941ed1",
+    "operationId": "verify-cloud-signed-whoami-groups-once-20261028-f4d38885-0b33-42f0-b2dd-763a8ebbd7ec",
+    "state": "completed",
+    "exitCode": 0,
+    "pending": false,
+    "effectOutcome": "process_completed",
+    "completionScope": "ADMIN_PROCESS_EXIT",
+    "toolRequestedOutcomeVerified": false,
+    "reasonCode": "",
+    "stdoutSha256": "8e50a0eaac75881d979ebbf508b7cb7b5a74846c2d6022cb337f0e07df6c6551",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdoutBytes": 2240,
+    "outputTruncated": false,
+    "stderrEmpty": true,
+    "highMandatoryLabelObserved": true,
+    "highMandatoryLabelSid": "S-1-16-12288",
+    "administratorsSidObserved": true,
+    "administratorsSid": "S-1-5-32-544",
+    "administratorsEnabled": true,
+    "administratorsDenyOnly": false,
+    "executionInvocations": 1,
+    "executionReplayed": false,
+    "executable": "C:\\Windows\\System32\\whoami.exe",
+    "arguments": [
+      "/groups"
+    ],
+    "expectedExecutableSha256": "a8a4c4719113b071bb50d67f6e12c188b92c70eeafdfcd6f5da69b6aaa99a7fd",
+    "independentlyVerifiedPurpose": "Elevated command output contains HighMandatoryLabel SID and enabled Administrators SID",
+    "independentOutputPurposeVerified": true,
+    "cloudReceiptState": "completed",
+    "cloudResultState": "submitted",
+    "protectedReceiptState": "completed",
+    "protectedStatusReadOnly": true,
+    "noKeyOrTicketInEvidence": true
+  },
+  "limitations": [
+    "Runtime provenance is a mutable local installation record, not immutable publisher-authenticated release attestation",
+    "Explicit full-suite platform/prerequisite skips remain reported; full-suite green does not qualify skipped features",
+    "A successful process exit alone does not prove arbitrary administrator work; this read-only canary separately inspects its actual whoami output.",
+    "Current scheduled-task/old-release metadata was not independently reread after rollout; saved first-party updater status and fresh live runtime provenance are reported separately."
+  ],
+  "secretHandling": "No private key, token, ticket, signature, raw job secret or complete administrator receipt is present in this evidence",
+  "completedAt": "2026-10-28T16:08:05.096Z"
+}

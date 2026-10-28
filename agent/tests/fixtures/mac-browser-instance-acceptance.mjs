@@ -15,7 +15,19 @@ import {macExecFile} from '../../src/tools/mac-exec.mjs';
 
 if(process.platform!=='darwin')throw Error('MACOS_REQUIRED');
 const browser='Google Chrome',chrome='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const query=createMacInstanceBridge(macExecFile),single=process.env.PC_MAC_INSTANCE_SINGLE==='1',diagnostics=process.env.PC_MAC_INSTANCE_DIAGNOSTICS==='1';
+const timeoutTest=process.env.PC_MAC_INSTANCE_TIMEOUT==='1';let timeoutInjectionCount=0;
+const query=createMacInstanceBridge(async(executable,args,options)=>{
+ if(timeoutTest&&args[3]?.includes('"action":"open"')){
+  assert.equal(executable,'/usr/bin/osascript');assert.equal(timeoutInjectionCount++,0);
+  assert(args[3].includes('"processId":'+owned[0].instance.processId));assert(args[3].includes(owned[0].instance.processStart));
+  const marker="operationStage='process_address_read';";assert.equal(args[3].split(marker).length,2);
+  // Test-only instrumentation stops only the lifetime-checked owned target,
+  // after real SB preflight and immediately before the unchanged raw send.
+  const stopSignal=os.constants.signals.SIGSTOP;assert(Number.isSafeInteger(stopSignal)&&stopSignal>0);
+  args=[...args];args[3]=args[3].replace(marker,marker+"ObjC.bindFunction('kill',['int',['int','int']]);check();if(Number($.kill(q.processId,"+stopSignal+"))!==0)throw Error('OWNED_FIXTURE_PAUSE_FAILED');");
+ }
+ return macExecFile(executable,args,options);
+}),single=timeoutTest||process.env.PC_MAC_INSTANCE_SINGLE==='1',diagnostics=timeoutTest||process.env.PC_MAC_INSTANCE_DIAGNOSTICS==='1';
 const dispatches=[];
 const tools=createBrowserTools({}, {commandRunner:macExecFile,instanceQuery:request=>{if(['open','navigate','switch'].includes(request.action))dispatches.push({action:request.action,processId:request.processId,processStart:request.processStart});return query({...request,...(diagnostics&&request.action==='open'?{probe:true}:{})});}}),mac=createMacTools({});
 const directory=await fs.mkdtemp(path.join(os.tmpdir(),'pc-browser-instance-acceptance-'));
@@ -101,6 +113,11 @@ try{
  assert.deepEqual(counts,beforeNegative);effects.push({negativeControls:'STALE_LIFETIME_AND_WRONG_NATIVE_TAB',noHTTPRequests:true});
  const navigated=await tools.navigate({...tabSelectors(a.instance,a.tab),url:url('A','/changed')});assert.equal(navigated.verified,true);effects.push({navigate:navigated});
  const openTarget={app:browser,expectedPid:a.instance.processId,expectedProcessStart:a.instance.processStart,windowId:a.tab.windowId};
+ if(timeoutTest){
+  try{await assert.rejects(tools.openUrl({...openTarget,url:url('A','/must-not-create')}),error=>{effects.push({ownedPausedRawReadFailure:code(error)});return error.code==='BROWSER_COMMAND_FAILED'&&error.details?.effectOutcome==='not_started'&&error.details?.nativeProbe?.operationStage==='process_address_read';});}
+  finally{a.child.kill('SIGCONT');}
+  assert.equal(timeoutInjectionCount,1);assert.deepEqual(counts,{'A:/initial':1,'A:/changed':1});effects.push({ownedTargetResumed:true,rawCreateNotSent:true,stopSignal:os.constants.signals.SIGSTOP});
+ }else{
  const first=await tools.openUrl({...openTarget,url:url('A','/duplicate')});assert.equal(first.verified,true);effects.push({firstOpen:first});
  if(!single){
  const second=await tools.openUrl({...openTarget,url:url('A','/duplicate')});assert.equal(second.verified,true);assert.notEqual(first.tabId,second.tabId);effects.push({secondOpen:second});
@@ -109,6 +126,7 @@ try{
  const unaffected=await tools.frontUrl(tabSelectors(b.instance,b.tab));assert.equal(unaffected.url,url('B','/initial'));effects.push({otherProfile:unaffected});
  assert.deepEqual(counts,{'A:/initial':1,'B:/initial':1,'A:/changed':1,'A:/duplicate':2});
  }else assert.deepEqual(counts,{'A:/initial':1,'A:/changed':1,'A:/duplicate':1});
+ }
  const final=await inventory({serialFor:original.instances});report.preexistingAfter=preserved(final,original);report.preexistingPreservation=preservation(report.preexisting,report.preexistingAfter);
  assert(dispatches.every(request=>request.processId===a.instance.processId&&request.processStart===a.instance.processStart),'A mutation was dispatched outside the owned selected root');
  report.owned=owned.map(entry=>({owner:entry.owner,processId:entry.instance.processId,processStart:entry.instance.processStart}));
@@ -128,7 +146,10 @@ finally{
    if(entry.child.exitCode===null&&entry.child.signalCode===null)report.passed=false;
   }catch(error){report.cleanup.push({owner:entry.owner,status:'CLEANUP_ERROR_RETAINED',...code(error)});report.passed=false;}
  }
- if(owned.every(entry=>entry.child.exitCode!==null||entry.child.signalCode!==null))await fs.rm(directory,{recursive:true,force:true});else report.retainedOwnedDirectory=directory;
+ if(owned.every(entry=>entry.child.exitCode!==null||entry.child.signalCode!==null)){
+  try{await fs.rm(directory,{recursive:true,force:true,maxRetries:5,retryDelay:100});}
+  catch(error){report.retainedOwnedDirectory=directory;report.directoryCleanup={status:'RETAINED',...code(error)};}
+ }else report.retainedOwnedDirectory=directory;
  if(original){try{report.preexistingAfterCleanup=preserved(await inventory(),original);report.preexistingCleanupPreservation=preservation(report.preexisting,report.preexistingAfterCleanup);}catch(error){report.cleanupFailure=code(error);report.passed=false;}}
  report.dispatchedBrowserMutations=dispatches;
  await new Promise(resolve=>server.close(resolve));report.finishedAt=new Date().toISOString();console.log(JSON.stringify(report,null,2));

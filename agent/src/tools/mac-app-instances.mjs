@@ -126,9 +126,12 @@ export function macInstanceQuery(q){
    function sendFixed(eventId,parameters,mutating){
     var event=Descriptor.appleEventWithEventClassEventIDTargetDescriptorReturnIDTransactionID(four('core'),four(eventId),address,-1,0);
     for(var i=0;i<parameters.length;i++)event.setParamDescriptorForKeyword(parameters[i][1],four(parameters[i][0]));
-    check();var nativeError=Ref();if(mutating)started=true;
-    var reply=event.sendEventWithOptionsTimeoutError($.NSAppleEventSendWaitForReply|$.NSAppleEventSendNeverInteract,1.5,nativeError);
-    var sendError=ObjC.unwrap(nativeError[0]);if(sendError!==null&&typeof sendError!=='undefined'||!nonnil(reply))throw Error('BROWSER_COMMAND_FAILED');
+    check();if(mutating)started=true;
+    // A failed native send returns nil. Do not dereference JXA's NSError out
+    // wrapper: actual timeout qualification crashed in JSOCRef's object getter.
+    // The documented boxed-nil placeholder is deliberately never inspected.
+    var reply=event.sendEventWithOptionsTimeoutError($.NSAppleEventSendWaitForReply|$.NSAppleEventSendNeverInteract,1.5,$());
+    if(!nonnil(reply))throw Error('BROWSER_COMMAND_FAILED');
     var replyError=reply.paramDescriptorForKeyword(four('errn'));
     if(nonnil(replyError)){if(!kind(replyError,'long'))throw Error('BROWSER_RESPONSE_INVALID');if(Number(replyError.int32Value)!==0)throw Error('BROWSER_COMMAND_FAILED');}
     check();var result=reply.paramDescriptorForKeyword(four('----'));if(!nonnil(result))throw Error('BROWSER_RESPONSE_INVALID');return result;

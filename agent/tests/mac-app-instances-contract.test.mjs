@@ -6,7 +6,7 @@ import {macInstanceQuery,createMacInstanceBridge} from '../src/tools/mac-app-ins
 // Executes the actual serialized JXA function against live-specifier and Apple
 // Event descriptor doubles. This cannot qualify macOS bridge interoperability.
 function harness(options={}){
- const effects=[],forbiddenCalls=[],nativeIds=new Map(),native=id=>{const text=String(id);if(!nativeIds.has(text))nativeIds.set(text,{nativeId:text});return nativeIds.get(text);};
+ const effects=[],forbiddenCalls=[],nativeIds=new Map(),errorPlaceholders=new WeakSet(),native=id=>{const text=String(id);if(!nativeIds.has(text))nativeIds.set(text,{nativeId:text});return nativeIds.get(text);};
  const state={start:1700000000,frontmost:42,sends:[],coercions:[],windows:options.windows??[{id:101,tabs:[{id:11,url:'https://example.test/same',title:'First'},{id:12,url:'https://example.test/same',title:'Second'}],active:1}]};
  let target;
  function element(resolve,kind,indexed=false){
@@ -43,6 +43,13 @@ function harness(options={}){
  // Scalar accessors deliberately allow coercion, as Foundation does, so tests
  // detect an unsafe accessor call before a descriptor-type check.
  const nil=()=>({nativeNil:true,isNil(){return true;}});
+ // This opaque marker represents the documented boxed-nil argument, not a
+ // claim about a C NULL pointer. Never inspect an NSError bridge wrapper: the
+ // actual Ref[0] access crashed the native host after an unresponsive send.
+ function errorPlaceholder(){
+  const fail=()=>{forbiddenCalls.push('NSError wrapper inspection');throw Error('NSError bridge wrappers must not be read');};
+  const value=new Proxy(Object.create(null),{get:fail,set:fail});errorPlaceholders.add(value);state.errorArguments=(state.errorArguments??0)+1;return value;
+ }
  const code=value=>{assert.equal(typeof value,'string');assert.equal(value.length,4);return Buffer.from(value,'ascii').readUInt32BE();};
  const label=value=>{const bytes=Buffer.alloc(4);bytes.writeUInt32BE(value);return bytes.toString('ascii');};
  function descriptor(type,value,members=new Map()){
@@ -69,14 +76,13 @@ function harness(options={}){
   appleEventWithEventClassEventIDTargetDescriptorReturnIDTransactionID(eventClass,eventCode,address,returnId,transactionId){
    assert.equal(label(eventClass),'core');assert.ok(['getd','crel'].includes(label(eventCode)));assert.equal(address.type,'kpid');assert.equal(address.value,42);assert.equal(returnId,-1);assert.equal(transactionId,0);
    const eventId=label(eventCode),params=new Map();
-   return {setParamDescriptorForKeyword(value,key){assert.ok(value?.type);assert.equal(params.has(label(key)),false);params.set(label(key),value);},sendEventWithOptionsTimeoutError(flags,timeout,errorRef){
-    assert.equal(flags,3|16,'wait for reply and never interact, without layer switching');assert.equal(timeout,1.5,'Foundation timeout is seconds');assert.equal(errorRef.explicitOutRef,true,'NSError must use the documented explicit Ref');
+   return {setParamDescriptorForKeyword(value,key){assert.ok(value?.type);assert.equal(params.has(label(key)),false);params.set(label(key),value);},sendEventWithOptionsTimeoutError(flags,timeout,errorArgument){
+    assert.equal(flags,3|16,'wait for reply and never interact, without layer switching');assert.equal(timeout,1.5,'Foundation timeout is seconds');assert.equal(errorPlaceholders.has(errorArgument),true,'send uses the boxed-nil placeholder without an explicit Ref');
     state.sends.push({eventId,pid:address.value});
     if(eventId==='getd'){
      assert.deepEqual([...params.keys()],['----']);const property=params.get('----');assert.equal(property.type,'obj ');assert.equal(property.members.get('want').value,'prop');assert.equal(property.members.get('form').value,'prop');assert.equal(property.members.get('seld').type,'type');assert.equal(property.members.get('seld').value,'ID  ');
      const windowDescriptor=property.members.get('from'),id=objectId(windowDescriptor,'cwin');assert.equal(windowDescriptor.members.get('from').type,'null');const selected=state.windows.find(window=>String(window.id)===id);assert.ok(selected,'property read must address an existing exact window');
      if(options.failAddressRead)throw Error('synthetic exact PID read failure');
-     if(options.nativeErrorOnRead!==undefined)errorRef[0]={code:options.nativeErrorOnRead};
      const result=options.numericReadResult?descriptor('long',selected.id):text(options.readWindowId??selected.id);options.afterAddressRead?.(state);
      return options.nilReadReply?nil():reply(result,eventId);
     }
@@ -88,7 +94,6 @@ function harness(options={}){
     if(options.failCreate)throw Error(typeof options.failCreate==='string'?options.failCreate:'synthetic create send failure');
     const created={id:options.createdId??99,url:properties.members.get('URL ').value,title:'Created'};selected.tabs.push(created);options.afterInsert?.(state,{inserted:created});
     if(options.failAfterInsert)throw Error('synthetic lost acknowledgement');
-    if(options.nativeErrorOnCreate!==undefined)errorRef[0]={code:options.nativeErrorOnCreate};
     let container=object('cwin',descriptor(options.ackRootType??'null'),options.ackContainerId??id);
     let acknowledgement=object(options.ackClass??'CrTb',container,options.acknowledgedId??created.id,options.ackForm??'ID  ');
     if(options.numericAcknowledgement)acknowledgement.members.set('seld',descriptor('long',created.id));
@@ -103,8 +108,8 @@ function harness(options={}){
  };
  const app={processIdentifier:options.actualProcessId??42,get launchDate(){return {timeIntervalSince1970:state.start};},executableURL:{path:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'},bundleURL:{path:'/Applications/Google Chrome.app'},localizedName:'Google Chrome',bundleIdentifier:'com.google.Chrome',active:true,hidden:false,terminated:false,isEqual(other){return other===this;},activateWithOptions(){effects.push({kind:'activate',pid:42});state.frontmost=42;}};
  const workspace={get frontmostApplication(){return {processIdentifier:state.frontmost};},runningApplications:{count:1,objectAtIndex(){return app;}}};
- const $=Object.assign(function(value){return value===undefined?nil():{boxed:value};},{NSAppleEventDescriptor:Descriptor,NSAppleEventSendWaitForReply:3,NSAppleEventSendNeverInteract:16,SBObject:{get alloc(){forbiddenCalls.push('SBObject.alloc');throw Error('Concrete SBObject construction is forbidden after its native crash');}},NSWorkspace:{sharedWorkspace:workspace},NSRunningApplication:{runningApplicationWithProcessIdentifier(pid){assert.equal(pid,42);return app;}},SBApplication:{applicationWithProcessIdentifier(pid){assert.equal(pid,42);return target;}},NSThread:{sleepForTimeInterval(){}}});
- const context={ObjC:{import(){},unwrap(value){return value?.nativeNil?undefined:value?.nativeId??value?.boxed??value;}},$,Application,Ref(){return {explicitOutRef:true,0:nil()};}};
+ const $=Object.assign(function(value){return value===undefined?errorPlaceholder():{boxed:value};},{NSAppleEventDescriptor:Descriptor,NSAppleEventSendWaitForReply:3,NSAppleEventSendNeverInteract:16,SBObject:{get alloc(){forbiddenCalls.push('SBObject.alloc');throw Error('Concrete SBObject construction is forbidden after its native crash');}},NSWorkspace:{sharedWorkspace:workspace},NSRunningApplication:{runningApplicationWithProcessIdentifier(pid){assert.equal(pid,42);return app;}},SBApplication:{applicationWithProcessIdentifier(pid){assert.equal(pid,42);return target;}},NSThread:{sleepForTimeInterval(){}}});
+ const context={ObjC:{import(){},unwrap(value){return value?.nativeNil?undefined:value?.nativeId??value?.boxed??value;}},$,Application,Ref(){forbiddenCalls.push('Ref');throw Error('Explicit NSError Ref construction is forbidden after its native timeout crash');}};
  const run=query=>JSON.parse(vm.runInNewContext('('+macInstanceQuery.toString()+')(q)',{...context,q:{browser:'Google Chrome',processId:42,processStart:'1700000000.000000',windowId:'101',...query}}));
  return {run,state,effects,forbiddenCalls};
 }
@@ -218,6 +223,7 @@ test('open inserts once into the exact window and returns the created native ID'
  assert.deepEqual(h.forbiddenCalls,[]);
  assert.deepEqual(h.state.sends,[{eventId:'getd',pid:42},{eventId:'crel',pid:42}]);
  assert.equal(h.state.addresses,1);
+ assert.equal(h.state.errorArguments,2);
 });
 
 test('a wrong native PID stops open before addressing or sending Apple events',()=>{
@@ -287,21 +293,13 @@ test('a numeric process address result is rejected before stringValue can coerce
  assert.equal(h.effects.length,0);
 });
 
-test('native NSError output on the read fails even with zero code or a valid reply',()=>{
- for(const nativeErrorOnRead of [0,-1743]){
-  const h=harness({nativeErrorOnRead}),result=h.run({action:'open',url:'https://example.test/new'});
-  assert.equal(result.error,'BROWSER_COMMAND_FAILED');
-  assert.equal(result.effectOutcome,'not_started');
-  assert.equal(h.effects.length,0);
-  assert.equal(h.state.sends.length,1);
- }
-});
-
 test('a nil reply to the address read fails before creation',()=>{
  const h=harness({nilReadReply:true}),result=h.run({action:'open',url:'https://example.test/new'});
  assert.equal(result.error,'BROWSER_COMMAND_FAILED');
  assert.equal(result.effectOutcome,'not_started');
  assert.equal(h.effects.length,0);
+ assert.equal(h.state.errorArguments,1);
+ assert.deepEqual(h.forbiddenCalls,[]);
 });
 
 test('reply errors are checked with their native integer descriptor type before coercion',()=>{
@@ -352,21 +350,13 @@ test('a created ID already present before insertion cannot verify a new tab',()=
  assert.deepEqual(h.effects,[{kind:'create',windowId:101}]);
 });
 
-test('NSError output from create is uncertain even with code zero and a valid acknowledgement',()=>{
- for(const nativeErrorOnCreate of [0,-1712]){
-  const h=harness({nativeErrorOnCreate}),result=h.run({action:'open',url:'https://example.test/new'});
-  assert.equal(result.error,'BROWSER_COMMAND_FAILED');
-  assert.equal(result.effectOutcome,'unknown');
-  assert.equal(h.state.windows[0].tabs.filter(tab=>tab.id===99).length,1);
-  assert.equal(h.state.sends.filter(item=>item.eventId==='crel').length,1);
- }
-});
-
 test('a nil create reply is uncertain and is never retried',()=>{
  const h=harness({nilCreateReply:true}),result=h.run({action:'open',url:'https://example.test/new'});
  assert.equal(result.error,'BROWSER_COMMAND_FAILED');assert.equal(result.effectOutcome,'unknown');
  assert.equal(h.state.sends.filter(item=>item.eventId==='crel').length,1);
  assert.equal(h.state.windows[0].tabs.filter(tab=>tab.id===99).length,1);
+ assert.equal(h.state.errorArguments,2);
+ assert.deepEqual(h.forbiddenCalls,[]);
 });
 
 test('a numeric acknowledgement is rejected because the native ID property is TEXT',()=>{

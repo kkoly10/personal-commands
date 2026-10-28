@@ -1,0 +1,103 @@
+{
+  "requestId": "af98b286-05f3-4bdd-b098-c58aba765428",
+  "readRequestId": "9425918a-5bfb-4b66-bba4-7a41d1bcb99e",
+  "sessionId": "ca05c915-f2b1-4aa9-bbbb-d810806fb78f",
+  "report": {
+    "path": "/Users/komlankouhikocrecyolympe/Library/Logs/DiagnosticReports/osascript-2026-10-28-120801.ips",
+    "pid": 48078,
+    "parentPid": 48077,
+    "captureTime": "2026-10-28 12:07:46.4287 -0400",
+    "exception": {
+      "codes": "0x0000000000000001, 0x000021765ccbbc48",
+      "rawCodes": [
+        1,
+        36792246713416
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0x000021765ccbbc48"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler",
+      "byPid": 48078
+    },
+    "faultingThread": 0,
+    "frames": [
+      {
+        "symbol": "objc_retain",
+        "symbolLocation": 16,
+        "imageIndex": 7
+      },
+      {
+        "symbol": "-[JSValuePrivateProperties setObject:forKeyedSubscript:]",
+        "symbolLocation": 44,
+        "imageIndex": 8
+      },
+      {
+        "symbol": "JSOCWrap",
+        "symbolLocation": 136,
+        "imageIndex": 8
+      },
+      {
+        "symbol": "__JSOCRefPrototypeCreate_block_invoke",
+        "symbolLocation": 364,
+        "imageIndex": 8
+      },
+      {
+        "symbol": "__invoking___",
+        "symbolLocation": 148,
+        "imageIndex": 9
+      },
+      {
+        "symbol": "-[NSInvocation invoke]",
+        "symbolLocation": 424,
+        "imageIndex": 9
+      },
+      {
+        "symbol": "JSC::ObjCCallbackFunctionImpl::call(JSContext*, OpaqueJSValue*, unsigned long, OpaqueJSValue const* const*, OpaqueJSValue const**)",
+        "symbolLocation": 264,
+        "imageIndex": 10
+      },
+      {
+        "symbol": "JSC::objCCallbackFunctionCallAsFunction(OpaqueJSContext const*, OpaqueJSValue*, OpaqueJSValue*, unsigned long, OpaqueJSValue const* const*, OpaqueJSValue const**)",
+        "symbolLocation": 168,
+        "imageIndex": 10
+      },
+      {
+        "symbol": "JSC::callObjCCallbackFunction(JSC::JSGlobalObject*, JSC::CallFrame*)",
+        "symbolLocation": 268,
+        "imageIndex": 10
+      },
+      {
+        "symbol": "jsc_llint_886_doVMEntry__copyArgsDone_LowLevelInterpreter64_asm_177",
+        "symbolLocation": 32,
+        "imageIndex": 10
+      },
+      {
+        "symbol": "JSC::Interpreter::executeCall(JSC::JSObject*, JSC::CallData const&, JSC::JSValue, JSC::JSCell*, JSC::ArgList const&)",
+        "symbolLocation": 592,
+        "imageIndex": 10
+      },
+      {
+        "symbol": "JSObjectCallAsFunction",
+        "symbolLocation": 428,
+        "imageIndex": 10
+      },
+      {
+        "symbol": "JSAEObjectGetProperty",
+        "symbolLocation": 316,
+        "imageIndex": 8
+      },
+      {
+        "symbol": "JSC::JSCallbackObject<JSC::JSNonFinalObject>::getOwnPropertySlot(JSC::JSObject*, JSC::JSGlobalObject*, JSC::PropertyName, JSC::PropertySlot&)",
+        "symbolLocation": 2072,
+        "imageIndex": 10
+      }
+    ]
+  },
+  "interpretation": "The top JSOCRefPrototypeCreate object-wrapping frames locate the invalid reference dereference before the diagnostic-specific NSError.code read. Production shared the Ref[0] dereference; it is removed by the narrow follow-up. This is a native JXA crash, not an OS signing/policy denial."
+}
