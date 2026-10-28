@@ -1341,6 +1341,26 @@
       "acceptance": "Exact signed general admin job without a command-category allowlist, byte-bound execution, live policy and replay checks; locally qualified source, installed readback and truthful helper availability.",
       "report": "docs/OWNER-FULL-ADMIN-2026-10-27.md",
       "installedOnOwnerComputers": false
+    },
+    {
+      "id": "SCOPE-071",
+      "title": "Explicit Mesh KVM observation and exact-window input through the owner relay",
+      "origin": "October 28 owner request for AI screen observation and control when the ordinary Personal Commands worker is unavailable.",
+      "reason": "A generic Mesh RPC name is difficult to discover and does not itself establish an independently running KVM listener or a model-visible, verified screen image.",
+      "workstreams": [
+        "REMOTE-03",
+        "REMOTE-04",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "CLOUD_SOURCE_VERIFIED_DEPLOYMENT_AND_OWNER_DEVICE_ACCEPTANCE_OPEN",
+      "acceptance": "Expose dedicated exact-device Mesh KVM observe and allowlisted UI input tools; preserve the target's Full, Stop, Private, Disconnect and exact-window policy. Accept only sidecar-generated capture paths when no path was supplied, verify the original PNG through digest-bound pages, and never treat a lost or oversized image or native input receipt as completed visual control. Verify a live owner screen and input readback through a refreshed host binding, then worker-dead, reconnect and owner-control transitions. Host safety refusals are never rerouted.",
+      "report": "docs/MESH-KVM-CLOUD-TOOLS-2026-10-28.md",
+      "cloudSourceVerified": true,
+      "cloudDeployed": false,
+      "ownerDeviceInstalled": false,
+      "hostBindingRefreshed": false,
+      "workerDeadAiKvmQualified": false
     }
   ]
 }

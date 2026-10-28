@@ -6474,5 +6474,23 @@
       "pass": 16,
       "fail": 0
     }
+  },
+  "meshKvmCloudTools20261028": {
+    "scopeId": "SCOPE-071",
+    "status": "CLOUD_SOURCE_VERIFIED_DEPLOYMENT_AND_OWNER_DEVICE_ACCEPTANCE_OPEN",
+    "report": "docs/MESH-KVM-CLOUD-TOOLS-2026-10-28.md",
+    "explicitMcpTools": [
+      "mesh.kvm.observe",
+      "mesh.kvm.act"
+    ],
+    "normalDeviceDispatchFallback": false,
+    "generatedCapturePathAndDigestReadbackRequired": true,
+    "fullStopPrivateDisconnectEnforcementAtTarget": true,
+    "hostSafetyRejectionReroute": false,
+    "cloudSourceVerified": true,
+    "cloudDeployed": false,
+    "ownerDeviceInstalled": false,
+    "hostBindingRefreshed": false,
+    "workerDeadAiKvmQualified": false
   }
 }

@@ -198,6 +198,41 @@ test('large capture uses one saved PNG and digest-bound read pages to emit an ac
  assert(seen.length>2);
 });
 
+test('sidecar-generated capture path is accepted only when omitted by caller and its pages match the digest',async()=>{
+ const bytes=Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000b49444154789c636000020000050001a5f645400000000049454e44ae426082','hex');
+ const sha256=createHash('sha256').update(bytes).digest('hex');
+ const path='C:\\Users\\Komlan\\PersonalCommands\\mesh-kvm-captures\\mesh-kvm-6daee87e-5596-4229-b4ed-937c74b21a8e.png';
+ const seen=[];
+ const replyForRequest=request=>{
+  seen.push(request);
+  if(request.tool==='screen.capture')return {version:1,deviceId,requestId:request.requestId,result:{path,bytes:bytes.length,sha256,mimeType:'image/png',inlineAvailable:false},effectOutcome:'completed'};
+  const offset=request.args.byteOffset,chunk=bytes.subarray(offset,offset+31),next=offset+chunk.length;
+  return {version:1,deviceId,requestId:request.requestId,result:{path,encoding:'base64',size:bytes.length,sourceSha256:sha256,byteOffset:offset,
+   bytesReturned:chunk.length,nextByteOffset:next<bytes.length?next:null,truncated:next<bytes.length,data:chunk.toString('base64')},effectOutcome:'completed'};
+ };
+ const result=await setup({replyOverride:replyForRequest}).service.call({...base,tool:'screen.capture',args:{returnBase64:true}});
+ assert.equal(result.result.imageDelivered,true);assert.equal(result.result.visualObservationVerified,true);
+ assert.equal(result.result.data,bytes.toString('base64'));
+ assert.deepEqual(seen[0].args,{returnBase64:false});
+ assert(seen.slice(1).every(row=>row.tool==='filesystem.read'&&row.args.path===path&&row.args.expectedSha256===sha256));
+});
+
+test('omitted capture path never expands Mesh readback to an arbitrary or malformed file',async()=>{
+ const badPaths=[
+  'C:\\Users\\Komlan\\Desktop\\owned.png',
+  'C:\\Users\\Komlan\\PersonalCommands\\mesh-kvm-captures\\other.png',
+  'C:\\Users\\Komlan\\PersonalCommands\\mesh-kvm-captures\\..\\mesh-kvm-6daee87e-5596-4229-b4ed-937c74b21a8e.png',
+  '\\\\server\\share\\PersonalCommands\\mesh-kvm-captures\\mesh-kvm-6daee87e-5596-4229-b4ed-937c74b21a8e.png'
+ ];
+ for(const path of badPaths){
+  const f=setup({replyOverride:request=>({version:1,deviceId,requestId:request.requestId,result:{path,bytes:68,sha256:'a'.repeat(64),mimeType:'image/png',inlineAvailable:false},effectOutcome:'completed'})});
+  const result=await f.service.call({...base,tool:'screen.capture',args:{returnBase64:true}});
+  assert.equal(result.error.code,'MESH_IMAGE_RESULT_INVALID');assert.equal(result.effectOutcome,'completed_result_unavailable');
+  assert.equal(result.capture,undefined);
+  assert.equal(f.calls.filter(row=>row.kind==='rpc').length,1);
+ }
+});
+
 test('oversize and contradictory pages never claim visual observation or recapture',async()=>{
  const path='C:\\Users\\Komlan\\Desktop\\owned.png',sha256='a'.repeat(64);
  const large=setup({replyOverride:request=>({version:1,deviceId,requestId:request.requestId,result:{path,bytes:2*1024*1024+1,sha256,mimeType:'image/png',inlineAvailable:false},effectOutcome:'completed'})});
