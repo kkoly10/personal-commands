@@ -13,6 +13,9 @@ if(git -C $pcRepoRoot status --porcelain){throw 'Commit the source checkpoint be
 $pcCommit=(git -C $pcRepoRoot rev-parse HEAD).Trim()
 $pcTask=Get-ScheduledTask -TaskName 'Personal Commands Device'
 $pcPreviousXml=Export-ScheduledTask -TaskName $pcTask.TaskName
+$pcMeshTask=Get-ScheduledTask -TaskName 'Personal Commands Mesh KVM' -ErrorAction SilentlyContinue
+$pcMeshPreviousXml=if($pcMeshTask){Export-ScheduledTask -TaskName $pcMeshTask.TaskName}else{$null}
+$pcMeshPreviouslyEnabled=$pcMeshTask -and $pcMeshTask.Settings.Enabled
 $pcKeepDisconnected=(Test-Path -LiteralPath (Join-Path (Get-PcDeviceStateDir) 'CONNECTION_PAUSED')) -or -not $pcTask.Settings.Enabled
 $pcArguments=$pcTask.Actions[0].Arguments
 $pcWorkerMatch=[regex]::Match($pcArguments,'-WorkerPath "([^"]+\\scripts\\start-device\.mjs)"')
@@ -21,6 +24,19 @@ if(-not $pcWorkerMatch.Success -or -not $pcNodeMatch.Success){throw 'The existin
 $pcPreviousRoot=[IO.Path]::GetFullPath((Split-Path (Split-Path $pcWorkerMatch.Groups[1].Value -Parent) -Parent))
 $pcNode=$pcNodeMatch.Groups[1].Value
 $pcReleasePrefix=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'PersonalCommands\releases')).TrimEnd('\')+'\'
+if($pcMeshTask){
+ if($pcMeshTask.Actions.Count -ne 1){throw 'The existing Mesh KVM task was not recognized; the installed tasks were preserved.'}
+ $pcMeshArgs=$pcMeshTask.Actions[0].Arguments
+ $pcMeshLaunch=[regex]::Match($pcMeshArgs,'-File "([^"]+\\native\\windows\\launch-mesh-kvm-sidecar\.ps1)"').Groups[1].Value
+ $pcMeshState=[regex]::Match($pcMeshArgs,'-StateDir "([^"]+)"').Groups[1].Value
+ $pcExpectedState=[IO.Path]::GetFullPath((Get-PcDeviceStateDir))
+ $pcExpectedExe="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+ if($pcMeshTask.Actions[0].Execute -ine $pcExpectedExe -or
+  $pcMeshTask.Principal.UserId -ine ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value) -or
+  $pcMeshTask.Principal.RunLevel -ne 'Limited' -or -not $pcMeshLaunch -or -not $pcMeshState -or
+  ([IO.Path]::GetFullPath($pcMeshState) -ine $pcExpectedState) -or
+  -not ([IO.Path]::GetFullPath($pcMeshLaunch)).StartsWith($pcReleasePrefix,[StringComparison]::OrdinalIgnoreCase)){throw 'The existing Mesh KVM task was not recognized; the installed tasks were preserved.'}
+}
 if(-not $InstallRoot){$InstallRoot=Join-Path $pcReleasePrefix ($pcCommit.Substring(0,12)+'-runtime-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')+'\agent')}
 $pcCandidate=[IO.Path]::GetFullPath($InstallRoot)
 foreach($pcPath in @($pcPreviousRoot,$pcCandidate)){if(-not $pcPath.StartsWith($pcReleasePrefix,[StringComparison]::OrdinalIgnoreCase)){throw 'Runtime update target was outside the managed release folder.'}}
@@ -35,6 +51,7 @@ foreach($pcPart in @('native','bin')){Copy-Item -LiteralPath (Join-Path $pcPrevi
 foreach($pcPart in @('src','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot $pcPart) -Destination $pcCandidate -Recurse -Force}
 Set-PcRuntimeDependencies -PreviousRoot $pcPreviousRoot -CandidateRoot $pcCandidate -NodePath $pcNode -InstallDependencies:$InstallDependencies
 foreach($pcPart in @('launch-device.ps1','device-lifecycle.ps1','process-job.ps1','installer-handoff.ps1','local-control.ps1','system.ps1')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcPart)) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
+Copy-Item -LiteralPath (Join-Path $pcSourceRoot 'native\windows\launch-mesh-kvm-sidecar.ps1') -Destination (Join-Path $pcCandidate 'native\windows') -Force
 foreach($pcComponent in $pcNativeComponents){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcComponent+'.cs')) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
 if($pcRebuildNative){
  & (Join-Path $pcCandidate 'scripts\build-windows-native.ps1') -Components $pcNativeComponents
@@ -51,10 +68,16 @@ if($LASTEXITCODE -ne 0){throw 'The candidate native executor failed launch quali
 if($LASTEXITCODE -ne 0){throw 'Runtime composition could not be verified. The existing installation is still active.'}
 $pcBackup=Join-Path $pcCandidate 'previous-task.xml'
 [IO.File]::WriteAllText($pcBackup,$pcPreviousXml)
+if($pcMeshPreviousXml){[IO.File]::WriteAllText((Join-Path $pcCandidate 'previous-mesh-kvm-task.xml'),$pcMeshPreviousXml)}
 $pcCandidateXml=New-PcDeviceTaskXml -InstallRoot $pcCandidate -NodePath $pcNode
 if($pcKeepDisconnected){$pcTaskDocument=[xml]$pcCandidateXml;$pcTaskDocument.Task.Settings.Enabled='false';$pcCandidateXml=$pcTaskDocument.OuterXml}
+$pcMeshCandidateXml=if($pcMeshTask){New-PcMeshKvmTaskXml -InstallRoot $pcCandidate -NodePath $pcNode}else{$null}
+if($pcMeshTask -and -not $pcMeshPreviouslyEnabled){$pcMeshDocument=[xml]$pcMeshCandidateXml;$pcMeshDocument.Task.Settings.Enabled='false';$pcMeshCandidateXml=$pcMeshDocument.OuterXml}
 $pcStatusPath=Join-Path $env:USERPROFILE '.personal-commands-device\connection-status.json'
+$pcMeshStatusPath=Join-Path $env:USERPROFILE '.personal-commands-device\mesh-kvm-sidecar-status.json'
+$pcMeshTouched=$false
 try {
+ if($pcMeshTask){$pcMeshTouched=$true;Disable-ScheduledTask -TaskName $pcMeshTask.TaskName|Out-Null;Stop-PcDeviceTaskAndWait -TaskName $pcMeshTask.TaskName}
  Disable-ScheduledTask -TaskName $pcTask.TaskName | Out-Null
  Stop-PcDeviceTaskAndWait -TaskName $pcTask.TaskName
  Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcCandidateXml -Force | Out-Null
@@ -69,12 +92,36 @@ try {
  }while(-not $pcReady -and [DateTime]::UtcNow -lt $pcDeadline)
  }
  if(-not $pcReady){throw 'The runtime candidate did not reconnect before the deadline.'}
+ if($pcMeshTask){
+  Register-ScheduledTask -TaskName $pcMeshTask.TaskName -Xml $pcMeshCandidateXml -Force|Out-Null
+  if($pcMeshPreviouslyEnabled -and -not $pcKeepDisconnected){
+   $pcMeshStarted=[DateTime]::UtcNow;Start-ScheduledTask -TaskName $pcMeshTask.TaskName
+   $pcMeshReady=$false;$pcMeshDeadline=[DateTime]::UtcNow.AddSeconds(30)
+   do{
+    Start-Sleep -Milliseconds 250
+    try{
+     $pcMeshStatus=Get-Content -LiteralPath $pcMeshStatusPath -Raw|ConvertFrom-Json
+     if($pcMeshStatus.code -in @('LISTENING','WAITING_FOR_WORKER_PORT') -and $pcMeshStatus.installRoot -ieq $pcCandidate -and
+      ([DateTime]$pcMeshStatus.at).ToUniversalTime() -gt $pcMeshStarted -and $pcMeshStatus.processId -gt 0){
+      $pcMeshProcess=Get-CimInstance Win32_Process -Filter "ProcessId=$($pcMeshStatus.processId)"
+      $pcMeshReady=$pcMeshProcess.CommandLine -and $pcMeshProcess.CommandLine.IndexOf((Join-Path $pcCandidate 'scripts\start-mesh-kvm-sidecar.mjs'),[StringComparison]::OrdinalIgnoreCase) -ge 0
+     }
+    }catch{}
+   }while(-not $pcMeshReady -and [DateTime]::UtcNow -lt $pcMeshDeadline)
+   if(-not $pcMeshReady){throw 'The Mesh KVM sidecar did not start from the candidate release.'}
+  }
+ }
 }catch{
  $pcFailure=$_.Exception.Message
+ if($pcMeshTouched){
+  try{Stop-PcDeviceTaskAndWait -TaskName $pcMeshTask.TaskName}
+  catch{throw ('UPDATE_RECOVERY_REQUIRED: Mesh KVM task did not stop before rollback. Both task definitions are saved. '+$pcFailure)}
+ }
  try{Stop-PcDeviceTaskAndWait -TaskName $pcTask.TaskName}
  catch{throw ('UPDATE_RECOVERY_REQUIRED: Task did not stop before rollback. The saved previous-task.xml and both releases are retained. '+$pcFailure)}
  Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcPreviousXml -Force | Out-Null
  if(-not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcTask.TaskName}
+ if($pcMeshTouched){Register-ScheduledTask -TaskName $pcMeshTask.TaskName -Xml $pcMeshPreviousXml -Force|Out-Null;if($pcMeshPreviouslyEnabled -and -not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcMeshTask.TaskName}}
  if(-not $pcKeepDisconnected){
   $pcRollbackReady=$false;$pcRollbackDeadline=[DateTime]::UtcNow.AddSeconds(45)
   do{
