@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "at": "2026-10-28T21:57:39.945Z",
-  "status": "PASSWORD_CHECKS_PASSED_NARROW_COMPOSITION_STAGING_PENDING",
+  "at": "2026-10-28T22:01:22.015Z",
+  "status": "SOURCE_PASSWORD_CHECKS_PASSED_INSTALL_BLOCKED_BY_CODE_SIGNING",
   "sourceInput": "source-input.json",
   "baseCommit": "ad8f062636c375961a27bed37a5bfe88f659fc55",
   "originalInstalledSource": "f30ca0a04aa87ab9fa418666611f168329e8df38",
@@ -32,13 +32,15 @@
     "existingSnapshotCheck": "passed",
     "failureScope": [
       "six newer ProcessHost contract tests against retained installed executor",
-      "remote-privacy installer fixture refused at launch WINDOWS_NATIVE_POLICY_BLOCK; termination not reached"
-    ]
+      "remote-privacy installer fixture launch denied by exact-path Code Integrity 3077; privacy termination not reached"
+    ],
+    "installerEvidence": "windows-installer-handoff-policy-event.json"
   },
   "independentReview": {
     "firstFinding": "secure acknowledgements must exclude password-reflecting window titles",
     "correction": "pre-write fixed app/PID/HWND identity; no post-write title",
-    "finalSourceReview": "no remaining blocker identified; fault/title/focus tests reviewed"
+    "finalSourceReview": "no remaining blocker identified; fault/title/focus tests reviewed",
+    "stagingAndActivation": "independent reviews completed; concurrent Disconnect, evidence paths and shortcut failure claims corrected"
   },
   "installed": false,
   "realAccountSignIn": false,
@@ -56,13 +58,20 @@
     "reason": "Fresh exact-path Code Integrity event 3077 denied rebuilt current ProcessHost. No security setting changed. Checkout preserved executor restored and actual preflight passed."
   },
   "narrowInstalledComposition": {
-    "status": "staging_pending",
+    "status": "native_preflight_blocked",
     "baselineDigest": "333dac567f2e270416c07fcec149b1c12732ebd0541149f32e0e376e5a996433",
     "changeScope": [
       "Windows UI provider password hunks",
       "DesktopAgent password hunks and rebuilt binary",
       "native feature hashes and diagnostic runtime composition"
     ],
-    "otherRuntimeBytesPreserved": true
-  }
+    "otherRuntimeBytesPreserved": true,
+    "sourceCheckpoint": "e560c8e",
+    "evidence": "narrow-staging-blocked.json",
+    "exactBaselineHarness": "prepared externally; not executed because staged native launch denied",
+    "activationInvoked": false
+  },
+  "installedReadback": "installed-runtime-unchanged.json",
+  "codeSyntaxCheck": "passed:492 JavaScript modules, pinned dependencies",
+  "roadmapCheck": "passed"
 }

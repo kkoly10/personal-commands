@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-28T22:00:03.948Z",
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "healthy": true,
+  "mode": "full",
+  "processId": 1948,
+  "runtimeProvenance": {
+    "state": "verified",
+    "createdAt": "2026-10-25T20:36:34.561Z",
+    "composition": "source-overlay-with-preserved-native",
+    "sourceCommit": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+    "integrityBasis": "local_install_record",
+    "nativeVerified": true,
+    "sourceVerified": true,
+    "nativeFileCount": 26,
+    "sourceFileCount": 280,
+    "immutableRelease": false,
+    "publisherAuthenticated": false
+  },
+  "killSwitchActive": false,
+  "safetyHoldActive": false,
+  "connectionStatus": "connected",
+  "source": "fresh Personal Commands system.health",
+  "requestId": "cf3e7a81-2249-46cf-bc14-e41f418722bb"
+}

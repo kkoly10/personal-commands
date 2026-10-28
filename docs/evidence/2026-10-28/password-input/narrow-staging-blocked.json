@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-28T22:00:46.5557504Z",
+  "stagingRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\password-input-20261028\\agent",
+  "stageOutcome": "PASSWORD_STAGE_NATIVE_PREFLIGHT_FAILED",
+  "nativePreflight": {
+    "component": "DesktopAgent.exe",
+    "code": "WINDOWS_NATIVE_LAUNCH_DENIED",
+    "osCode": "UNKNOWN",
+    "ok": false,
+    "osError": -4094
+  },
+  "binarySha256": "08ed1ef6f8e0096ad5fc56e84c2a82d19781c733c9de8b713c0d39b64bed65c8",
+  "signatureStatus": "NotSigned",
+  "codeIntegrityEvents": [
+    {
+      "id": 3077,
+      "at": "2026-10-28T21:59:10.0788134Z",
+      "Message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Program Files\\nodejs\\node.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\PersonalCommands\\releases\\password-input-20261028\\agent\\bin\\windows\\DesktopAgent.exe that did not meet the Enterprise signing level requirements or violated code integrity policy (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6})."
+    },
+    {
+      "id": 3077,
+      "at": "2026-10-28T21:59:01.9413867Z",
+      "Message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Program Files\\nodejs\\node.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\PersonalCommands\\releases\\password-input-20261028\\agent\\bin\\windows\\DesktopAgent.exe that did not meet the Enterprise signing level requirements or violated code integrity policy (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6})."
+    }
+  ],
+  "currentUserCodeSigningCertificates": 0,
+  "machineCodeSigningCertificates": 0,
+  "stagedPasswordAcceptanceRun": false,
+  "activationPerformed": false,
+  "installedRuntimeChanged": false,
+  "securitySettingsChanged": false
+}

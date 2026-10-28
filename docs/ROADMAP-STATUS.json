@@ -6486,7 +6486,7 @@
   },
   "windowsAuthorizedPasswordInput20261028": {
     "scope": "SCOPE-075",
-    "status": "PASSWORD_CHECKS_PASSED_NARROW_COMPOSITION_STAGING_PENDING",
+    "status": "SOURCE_PASSWORD_CHECKS_PASSED_INSTALL_BLOCKED_BY_CODE_SIGNING",
     "report": "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md",
     "evidence": "docs/evidence/2026-10-28/password-input/qualification.json",
     "installed": false,
