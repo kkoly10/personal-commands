@@ -176,6 +176,67 @@ test('expired capture files are pruned while idle and orphans are removed on res
  }finally{await f.close();}
 });
 
+test('failed capture deletion blocks more frames and retries without restarting',async()=>{
+ let clock=Date.now(),blocked=true;
+ const f=await fixture({now:()=>clock,removeCapture:async file=>{
+  if(blocked)throw Object.assign(Error('locked'),{code:'EPERM'});
+  await fs.rm(file,{force:true});
+ }});
+ try{
+  const port=f.sidecar.status().port;
+  const first=await call(port,signed(f.credential,'screen.capture',{returnBase64:false}));
+  assert.equal(first.effectOutcome,'completed');
+  const file=first.result.path;
+  clock+=5*60*1000+1;await f.sidecar.refresh();
+  assert.equal(f.sidecar.status().code,'CAPTURE_CLEANUP_PENDING');
+  assert.ok((await fs.stat(file)).isFile());
+  const page={path:file,encoding:'base64',byteOffset:0,byteLength:65536,expectedSha256:first.result.sha256};
+  assert.equal((await call(port,signed(f.credential,'filesystem.read',page))).error.code,'MESH_KVM_TOOL_DENIED');
+  assert.equal((await call(port,signed(f.credential,'screen.capture',{returnBase64:false}))).error.code,'MESH_KVM_CAPTURE_CLEANUP_PENDING');
+  assert.equal((await fs.readdir(f.config.meshKvmCaptureDir)).length,1);
+  blocked=false;await f.sidecar.refresh();
+  assert.equal(f.sidecar.status().code,'LISTENING');
+  await assert.rejects(fs.stat(file),{code:'ENOENT'});
+  assert.equal((await call(port,signed(f.credential,'screen.capture',{returnBase64:false}))).effectOutcome,'completed');
+ }finally{blocked=false;await f.close();}
+});
+
+test('a failed capture never becomes readable and its file is retried for deletion',async()=>{
+ let blocked=true,target;
+ const f=await fixture({removeCapture:async file=>{
+  if(blocked)throw Object.assign(Error('locked'),{code:'EPERM'});
+  await fs.rm(file,{force:true});
+ }});
+ try{
+  f.runtime.call=async(tool,args)=>{
+   if(tool==='screen.capture'){target=args.path;await fs.writeFile(target,f.png);throw Error('fixture capture failure');}
+   return {app:'fixture.exe',elements:[]};
+  };
+  const port=f.sidecar.status().port;
+  assert.equal((await call(port,signed(f.credential,'screen.capture',{returnBase64:false}))).error.code,'MESH_RECOVERY_EXECUTION_FAILED');
+  assert.ok((await fs.stat(target)).isFile());
+  assert.equal((await call(port,signed(f.credential,'screen.capture',{returnBase64:false}))).error.code,'MESH_KVM_CAPTURE_CLEANUP_PENDING');
+  blocked=false;await f.sidecar.refresh();await assert.rejects(fs.stat(target),{code:'ENOENT'});
+ }finally{blocked=false;await f.close();}
+});
+
+test('periodic orphan scan does not delete an in-flight screenshot',async()=>{
+ const f=await fixture();try{
+  let entered,release,target;
+  const seen=new Promise(resolve=>entered=resolve),gate=new Promise(resolve=>release=resolve);
+  f.runtime.call=async(tool,args)=>{
+   if(tool==='screen.capture'){
+    target=args.path;await fs.writeFile(target,f.png);entered();await gate;
+    return {path:target,mimeType:'image/png',bytes:f.png.length,sha256:createHash('sha256').update(f.png).digest('hex')};
+   }
+   return {app:'fixture.exe',elements:[]};
+  };
+  const pending=call(f.sidecar.status().port,signed(f.credential,'screen.capture',{returnBase64:false}));
+  await seen;await f.sidecar.refresh();assert.ok((await fs.stat(target)).isFile());
+  release();assert.equal((await pending).effectOutcome,'completed');
+ }finally{await f.close();}
+});
+
 test('Stop and Private transitions delete recent screenshot files',async()=>{
  const f=await fixture();try{
   const capture=async()=>{
