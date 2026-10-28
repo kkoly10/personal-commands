@@ -47,6 +47,27 @@ export function parseMeshRecoveryConfig(raw){
  return Object.freeze({origin:url.origin,groupId:value.groupId,devices:Object.freeze(devices),disabledDevices:Object.freeze((value.disabledDevices??[]).map(id=>id.toLowerCase()))});
 }
 
+// Controlled migration of ONE previously pinned owner device when MeshCentral
+// has re-enrolled its agent. Kept separate from the sensitive original config:
+// all other node pins, disabled UUIDs, owner state and group are preserved.
+// A bad override is never silently ignored.
+export function overrideMeshRecoveryNode(config,raw){
+ if(!raw)return config;
+ if(!config||typeof raw!=='string'||raw.length>2048)throw fail('MESH_CONFIG_INVALID');
+ let change;try{change=JSON.parse(raw);}catch{throw fail('MESH_CONFIG_INVALID');}
+ const fields=['deviceId','groupId','nodeId','version'];
+ if(!change||Array.isArray(change)||typeof change!=='object'||
+  Object.keys(change).sort().join(',')!==fields.join(',')||change.version!==1||
+  change.groupId!==config.groupId||typeof change.deviceId!=='string'||
+  !uuid.test(change.deviceId)||change.deviceId!==change.deviceId.toLowerCase()||
+  !Object.hasOwn(config.devices,change.deviceId)||config.disabledDevices.includes(change.deviceId)||
+  !nodeBytes(change.nodeId))throw fail('MESH_CONFIG_INVALID');
+ const devices={...config.devices,[change.deviceId]:{...config.devices[change.deviceId],nodeId:change.nodeId}};
+ // Revalidate all canonical node identities and cross-device uniqueness.
+ return parseMeshRecoveryConfig(JSON.stringify({provider:'meshcentral',origin:config.origin,groupId:config.groupId,
+  devices,disabledDevices:config.disabledDevices}));
+}
+
 // The target script has no model-supplied PowerShell. A fresh owner-control
 // read is made on the target for every probe; missing/unreadable state denies.
 export function meshDiagnosticScript({deviceId,requestId,entry,diagnostic}){
