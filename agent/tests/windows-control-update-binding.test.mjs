@@ -46,7 +46,7 @@ test('actual selected-task readback and desktop-owned control window survive lau
  try {
   for(const base of [old,current])await fs.mkdir(path.join(base,'scripts'),{recursive:true});
   await fs.mkdir(path.join(current,'native/windows'),{recursive:true});await fs.mkdir(path.join(state,'runtime'),{recursive:true});await fs.mkdir(foreign);
-  for(const name of ['device-lifecycle.ps1','local-control.ps1','launch-device.ps1','process-job.ps1','open-device-control.ps1'])await fs.copyFile(path.join(root,'native/windows',name),path.join(current,'native/windows',name));
+  for(const name of ['device-lifecycle.ps1','local-control.ps1','maintenance-setup.ps1','launch-device.ps1','process-job.ps1','open-device-control.ps1'])await fs.copyFile(path.join(root,'native/windows',name),path.join(current,'native/windows',name));
   await fs.copyFile(path.join(root,'scripts/device-control.ps1'),path.join(current,'scripts/device-control.ps1'));
   const oldPanel=path.join(old,'scripts/device-control.ps1');await fs.writeFile(oldPanel,"param([string]$StateDir,[string]$TaskName)\nAdd-Type -AssemblyName System.Windows.Forms\n$f=New-Object Windows.Forms.Form;$f.Text='Personal Commands - Control - This Windows PC';[void]$f.ShowDialog();$f.Dispose()\n");
   const controls={'runtime/full-control.json':JSON.stringify({version:1,mode:'full',noticeVersion:1,confirmedOnDevice:true,updatedAt:new Date().toISOString()}),'runtime/KILL_SWITCH':'owned preserved stop','runtime/PRIVATE_HUMAN':'owned preserved privacy'};
