@@ -45,7 +45,7 @@ foreach($name in @($identity.Name,$sid,([Security.Principal.SecurityIdentifier]$
 }
 `));
 test('native identity resolution refuses empty, malformed and unknown identifiers',native,async t=>run(t,String.raw`
-foreach($name in @('', ' ', 'S-1-invalid', ' '+$identity.Name, ($identity.Name+[char]0), 'NO_SUCH_PC_ACCOUNT_7D81BC')){
+foreach($name in @('', ' ', 'S-1-invalid', (' '+$identity.Name), ($identity.Name+[char]0), 'NO_SUCH_PC_ACCOUNT_7D81BC')){
  Refuses {Resolve-MaintenanceAccountSid $name} 'MAINTENANCE_TASK_PRINCIPAL_UNRESOLVED'
 }
 `));
