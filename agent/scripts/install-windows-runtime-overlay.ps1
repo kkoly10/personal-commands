@@ -16,6 +16,8 @@ $pcPreviousXml=Export-ScheduledTask -TaskName $pcTask.TaskName
 $pcMeshTask=Get-ScheduledTask -TaskName 'Personal Commands Mesh KVM' -ErrorAction SilentlyContinue
 $pcMeshPreviousXml=if($pcMeshTask){Export-ScheduledTask -TaskName $pcMeshTask.TaskName}else{$null}
 $pcMeshPreviouslyEnabled=$pcMeshTask -and $pcMeshTask.Settings.Enabled
+$pcMeshSuspendedBefore=Get-PcMeshKvmSuspended (Get-PcDeviceStateDir)
+$pcMeshShouldRun=$pcMeshTask -and ($pcMeshPreviouslyEnabled -or $pcMeshSuspendedBefore)
 $pcKeepDisconnected=(Test-Path -LiteralPath (Join-Path (Get-PcDeviceStateDir) 'CONNECTION_PAUSED')) -or -not $pcTask.Settings.Enabled
 $pcArguments=$pcTask.Actions[0].Arguments
 $pcWorkerMatch=[regex]::Match($pcArguments,'-WorkerPath "([^"]+\\scripts\\start-device\.mjs)"')
@@ -34,7 +36,7 @@ if($pcMeshTask){
  $pcExpectedState=[IO.Path]::GetFullPath((Get-PcDeviceStateDir))
  $pcExpectedExe="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
  if($pcMeshTask.Actions[0].Execute -ine $pcExpectedExe -or
-  $pcMeshTask.Principal.UserId -ine ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value) -or
+  -not (Test-PcTaskOwnedByCurrentUser $pcMeshTask.Principal.UserId) -or
   $pcMeshTask.Principal.RunLevel -ne 'Limited' -or -not $pcMeshLaunch -or -not $pcMeshState -or
   ([IO.Path]::GetFullPath($pcMeshState) -ine $pcExpectedState) -or
   (-not $pcMeshRoot.StartsWith($pcReleasePrefix,[StringComparison]::OrdinalIgnoreCase) -and $pcMeshRoot.TrimEnd('\') -ine $pcInitialRoot)){throw 'The existing Mesh KVM task was not recognized; the installed tasks were preserved.'}
@@ -75,11 +77,12 @@ if($pcMeshPreviousXml){[IO.File]::WriteAllText((Join-Path $pcCandidate 'previous
 $pcCandidateXml=New-PcDeviceTaskXml -InstallRoot $pcCandidate -NodePath $pcNode
 if($pcKeepDisconnected){$pcTaskDocument=[xml]$pcCandidateXml;$pcTaskDocument.Task.Settings.Enabled='false';$pcCandidateXml=$pcTaskDocument.OuterXml}
 $pcMeshCandidateXml=if($pcMeshTask){New-PcMeshKvmTaskXml -InstallRoot $pcCandidate -NodePath $pcNode}else{$null}
-if($pcMeshTask -and -not $pcMeshPreviouslyEnabled){$pcMeshDocument=[xml]$pcMeshCandidateXml;$pcMeshDocument.Task.Settings.Enabled='false';$pcMeshCandidateXml=$pcMeshDocument.OuterXml}
+if($pcMeshTask -and ($pcKeepDisconnected -or -not $pcMeshShouldRun)){$pcMeshDocument=[xml]$pcMeshCandidateXml;$pcMeshDocument.Task.Settings.Enabled='false';$pcMeshCandidateXml=$pcMeshDocument.OuterXml}
 $pcStatusPath=Join-Path $env:USERPROFILE '.personal-commands-device\connection-status.json'
 $pcMeshStatusPath=Join-Path $env:USERPROFILE '.personal-commands-device\mesh-kvm-sidecar-status.json'
 $pcMeshTouched=$false
 try {
+ if($pcMeshTask -and $pcKeepDisconnected -and $pcMeshShouldRun){Set-PcMeshKvmSuspended (Get-PcDeviceStateDir)}
  if($pcMeshTask){$pcMeshTouched=$true;Disable-ScheduledTask -TaskName $pcMeshTask.TaskName|Out-Null;Stop-PcDeviceTaskAndWait -TaskName $pcMeshTask.TaskName}
  Disable-ScheduledTask -TaskName $pcTask.TaskName | Out-Null
  Stop-PcDeviceTaskAndWait -TaskName $pcTask.TaskName
@@ -97,17 +100,19 @@ try {
  if(-not $pcReady){throw 'The runtime candidate did not reconnect before the deadline.'}
  if($pcMeshTask){
   Register-ScheduledTask -TaskName $pcMeshTask.TaskName -Xml $pcMeshCandidateXml -Force|Out-Null
-  if($pcMeshPreviouslyEnabled -and -not $pcKeepDisconnected){
+  if($pcMeshShouldRun -and -not $pcKeepDisconnected){
+   if($pcMeshSuspendedBefore){Clear-PcMeshKvmSuspended (Get-PcDeviceStateDir)}
    $pcMeshStarted=[DateTime]::UtcNow;Start-ScheduledTask -TaskName $pcMeshTask.TaskName
    $pcMeshReady=$false;$pcMeshDeadline=[DateTime]::UtcNow.AddSeconds(30)
    do{
     Start-Sleep -Milliseconds 250
     try{
      $pcMeshStatus=Get-Content -LiteralPath $pcMeshStatusPath -Raw|ConvertFrom-Json
-     if($pcMeshStatus.code -in @('LISTENING','WAITING_FOR_WORKER_PORT') -and $pcMeshStatus.installRoot -ieq $pcCandidate -and
+     if($pcMeshStatus.code -eq 'LISTENING' -and $pcMeshStatus.installRoot -ieq $pcCandidate -and
       ([DateTime]$pcMeshStatus.at).ToUniversalTime() -gt $pcMeshStarted -and $pcMeshStatus.processId -gt 0){
       $pcMeshProcess=Get-CimInstance Win32_Process -Filter "ProcessId=$($pcMeshStatus.processId)"
-      $pcMeshReady=$pcMeshProcess.CommandLine -and $pcMeshProcess.CommandLine.IndexOf((Join-Path $pcCandidate 'scripts\start-mesh-kvm-sidecar.mjs'),[StringComparison]::OrdinalIgnoreCase) -ge 0
+      $pcMeshReady=$pcMeshProcess.CommandLine -and $pcMeshProcess.CommandLine.IndexOf((Join-Path $pcCandidate 'scripts\start-mesh-kvm-sidecar.mjs'),[StringComparison]::OrdinalIgnoreCase) -ge 0 -and
+       (Test-PcMeshKvmListenerOwnedByProcess $pcMeshStatus.processId)
      }
     }catch{}
    }while(-not $pcMeshReady -and [DateTime]::UtcNow -lt $pcMeshDeadline)
@@ -122,9 +127,15 @@ try {
  }
  try{Stop-PcDeviceTaskAndWait -TaskName $pcTask.TaskName}
  catch{throw ('UPDATE_RECOVERY_REQUIRED: Task did not stop before rollback. The saved previous-task.xml and both releases are retained. '+$pcFailure)}
+ if($pcMeshTask){if($pcMeshSuspendedBefore -or ($pcKeepDisconnected -and $pcMeshShouldRun)){Set-PcMeshKvmSuspended (Get-PcDeviceStateDir)}else{Clear-PcMeshKvmSuspended (Get-PcDeviceStateDir)}}
  Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcPreviousXml -Force | Out-Null
  if(-not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcTask.TaskName}
- if($pcMeshTouched){Register-ScheduledTask -TaskName $pcMeshTask.TaskName -Xml $pcMeshPreviousXml -Force|Out-Null;if($pcMeshPreviouslyEnabled -and -not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcMeshTask.TaskName}}
+ if($pcMeshTouched){
+  $pcMeshRestoreXml=$pcMeshPreviousXml
+  if($pcKeepDisconnected -and $pcMeshPreviouslyEnabled){$pcMeshRestoreDocument=[xml]$pcMeshRestoreXml;$pcMeshRestoreDocument.Task.Settings.Enabled='false';$pcMeshRestoreXml=$pcMeshRestoreDocument.OuterXml}
+  Register-ScheduledTask -TaskName $pcMeshTask.TaskName -Xml $pcMeshRestoreXml -Force|Out-Null
+  if($pcMeshPreviouslyEnabled -and -not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcMeshTask.TaskName}
+ }
  if(-not $pcKeepDisconnected){
   $pcRollbackReady=$false;$pcRollbackDeadline=[DateTime]::UtcNow.AddSeconds(45)
   do{

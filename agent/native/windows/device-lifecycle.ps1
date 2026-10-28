@@ -162,6 +162,10 @@ function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$
     Enable-ScheduledTask -TaskName $TaskName -ErrorAction Stop | Out-Null
     $startAttempted=$true
     Start-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+    # A sidecar disabled by an installer while the primary task was paused
+    # resumes only when the owner explicitly reconnects this same task.
+    try{Resume-PcMeshKvmAfterReconnect -StateDir $StateDir -PrimaryTaskName $TaskName}
+    catch{Write-Warning ('Primary reconnect started; Mesh screen control remains suspended: '+$_.Exception.Message)}
    }
   } catch {
    $originalError=$_;$restorationFailure=$null
@@ -220,4 +224,61 @@ function New-PcMeshKvmTaskXml([string]$InstallRoot,[string]$NodePath,[string]$St
  $action.InnerText='-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$launcher+'" -NodePath "'+$NodePath+'" -WorkerPath "'+$worker+'" -StateDir "'+$StateDir+'"'
  $description.InnerText='Personal Commands: user-session screen and UI backup over authenticated Mesh. Local Full, Private, Stop and Disconnect remain authoritative.'
  return $document.OuterXml
+}
+function Test-PcTaskOwnedByCurrentUser([string]$UserId) {
+ if(-not $UserId){return $false}
+ $current=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+ if($UserId -match '^S-\d-\d+(?:-\d+)+$'){return $UserId -ieq $current}
+ try{if(([Security.Principal.NTAccount]::new($UserId)).Translate([Security.Principal.SecurityIdentifier]).Value -ieq $current){return $true}}
+ catch{}
+ # Task Scheduler on local accounts may return the short account name even
+ # when an identically named domain account also resolves.
+ if($UserId.Contains('\')){return $false}
+ try{return ([Security.Principal.NTAccount]::new("$env:COMPUTERNAME\$UserId")).Translate([Security.Principal.SecurityIdentifier]).Value -ieq $current}
+ catch{return $false}
+}
+function Get-PcMeshKvmSuspended([string]$StateDir) {
+ $file=Join-Path $StateDir 'MESH_KVM_SUSPENDED'
+ if(-not (Test-Path -LiteralPath $file)){return $false}
+ $item=Get-Item -LiteralPath $file -Force -ErrorAction Stop
+ if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+  (Get-Content -LiteralPath $file -Raw -ErrorAction Stop) -ne 'primary-task-disabled'){throw 'MESH_KVM_SUSPEND_MARKER_INVALID'}
+ return $true
+}
+function Set-PcMeshKvmSuspended([string]$StateDir) {
+ if(Get-PcMeshKvmSuspended $StateDir){return}
+ $file=Join-Path $StateDir 'MESH_KVM_SUSPENDED'
+ $stream=[IO.File]::Open($file,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+ try{$bytes=[Text.Encoding]::UTF8.GetBytes('primary-task-disabled');$stream.Write($bytes,0,$bytes.Length)}finally{$stream.Dispose()}
+}
+function Clear-PcMeshKvmSuspended([string]$StateDir) {
+ if(Get-PcMeshKvmSuspended $StateDir){Remove-Item -LiteralPath (Join-Path $StateDir 'MESH_KVM_SUSPENDED') -Force -ErrorAction Stop}
+}
+function Resume-PcMeshKvmAfterReconnect([string]$StateDir,[string]$PrimaryTaskName='Personal Commands Device') {
+ if(-not (Get-PcMeshKvmSuspended $StateDir)){return}
+ $primary=Get-ScheduledTask -TaskName $PrimaryTaskName -ErrorAction Stop
+ $mesh=Get-ScheduledTask -TaskName 'Personal Commands Mesh KVM' -ErrorAction Stop
+ $worker=Get-PcControlWorkerPath -StateDir $StateDir -TaskName $PrimaryTaskName
+ if(-not $worker -or -not $primary.Settings.Enabled -or
+  -not (Test-PcTaskOwnedByCurrentUser $primary.Principal.UserId) -or
+  -not (Test-PcTaskOwnedByCurrentUser $mesh.Principal.UserId) -or $mesh.Principal.RunLevel -ne 'Limited' -or
+  $mesh.Actions.Count -ne 1 -or $mesh.Actions[0].Execute -ine "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"){
+  throw 'MESH_KVM_RESUME_TASK_UNRECOGNIZED'
+ }
+ $root=[IO.Path]::GetFullPath((Split-Path (Split-Path $worker -Parent) -Parent))
+ $expected='-File "'+(Join-Path $root 'native\windows\launch-mesh-kvm-sidecar.ps1')+'"'
+ $expectedState='-StateDir "'+([IO.Path]::GetFullPath($StateDir))+'"'
+ if(-not $mesh.Actions[0].Arguments.Contains($expected) -or -not $mesh.Actions[0].Arguments.Contains($expectedState)){
+  throw 'MESH_KVM_RESUME_TASK_UNRECOGNIZED'
+ }
+ Clear-PcMeshKvmSuspended $StateDir
+ try{Enable-ScheduledTask -TaskName 'Personal Commands Mesh KVM' -ErrorAction Stop|Out-Null;Start-ScheduledTask -TaskName 'Personal Commands Mesh KVM' -ErrorAction Stop}
+ catch{Set-PcMeshKvmSuspended $StateDir;Disable-ScheduledTask -TaskName 'Personal Commands Mesh KVM' -ErrorAction SilentlyContinue|Out-Null;throw}
+}
+function Test-PcMeshKvmListenerOwnedByProcess([int]$ProcessId) {
+ try{
+  if($ProcessId -le 0){return $false}
+  $listeners=@(Get-NetTCPConnection -LocalAddress '127.0.0.1' -LocalPort 48791 -State Listen -ErrorAction Stop)
+  return @($listeners|Where-Object {$_.OwningProcess -eq $ProcessId}).Count -gt 0
+ }catch{return $false}
 }

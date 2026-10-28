@@ -4,11 +4,12 @@ import {createHash,randomUUID} from 'node:crypto';
 import {readLocalControl,controlFile} from '../authorization/local-consent.mjs';
 import {killSwitchActive} from '../policy.mjs';
 import {createMeshRecoveryLoopback} from './mesh-recovery-loopback.mjs';
-import {readMeshRecoveryKey,MESH_RECOVERY_PORT} from './mesh-recovery-key.mjs';
+import {readMeshRecoveryKey} from './mesh-recovery-key.mjs';
 
-// The normal device worker and this user-session process may take turns owning
-// the same Mesh p=14 loopback. The sidecar cannot run a shell, administrator
+// Dedicated loopback keeps this screen/UI-only channel independent from the
+// normal worker's broader Mesh listener on 48790. It cannot run a shell, administrator
 // command, general filesystem operation, or another device's tool.
+export const MESH_KVM_PORT=48791;
 export const MESH_KVM_TOOLS=Object.freeze([
  'screen.capture','ui.frontmost','ui.snapshot','ui.focus_app',
  'ui.click_element','ui.focus_element','ui.set_text','ui.type','ui.key',
@@ -16,6 +17,7 @@ export const MESH_KVM_TOOLS=Object.freeze([
 ]);
 const allowedTools=new Set(MESH_KVM_TOOLS);
 const CAPTURE_TTL_MS=5*60*1000,MAX_CAPTURE_PAGES=64*1024,MAX_CAPTURE_RECORDS=8,MAX_CAPTURE_BYTES=32*1024*1024;
+const ownedCaptureName=/^mesh-kvm-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.png$/;
 const fail=code=>{throw Object.assign(Error(code),{code});};
 const sha=value=>createHash('sha256').update(value).digest('hex');
 
@@ -59,6 +61,8 @@ async function controlSnapshot(config,connectionDir,privacy,tool){
  // an intentional offline selection into an alternate command channel.
  try{await fs.lstat(path.join(connectionDir,'CONNECTION_PAUSED'));fail('MESH_KVM_DISCONNECTED');}
  catch(error){if(error.code!=='ENOENT')throw error;}
+ try{await fs.lstat(path.join(connectionDir,'MESH_KVM_SUSPENDED'));fail('MESH_KVM_SUSPENDED');}
+ catch(error){if(error.code!=='ENOENT')throw error;}
  if(await terminalConnection(connectionDir))fail('MESH_KVM_CONNECTION_TERMINAL');
  if(await killSwitchActive(config))fail('KILL_SWITCH_ACTIVE');
  const privacyEpoch=privacy.begin(tool);
@@ -79,9 +83,26 @@ export function createMeshKvmRuntime({runtime,config,connectionDir,credentialRec
  if(!runtime?.agent?.registry||typeof runtime.call!=='function'||typeof config?.stateDir!=='string'||typeof connectionDir!=='string'||typeof credentialRecord!=='function')fail('MESH_KVM_CONFIG_INVALID');
  const captureDir=path.resolve(config.meshKvmCaptureDir??path.join(path.dirname(connectionDir),'PersonalCommands','mesh-kvm-captures'));
  const captures=new Map();
+ const captureDirectory=async create=>{
+  const root=path.dirname(captureDir),rootStat=await fs.lstat(root),rootReal=await fs.realpath(root);
+  if(!rootStat.isDirectory()||rootStat.isSymbolicLink()||path.normalize(rootReal).toLowerCase()!==path.normalize(root).toLowerCase())fail('MESH_KVM_CAPTURE_PATH_INVALID');
+  if(create)try{await fs.mkdir(captureDir,{mode:0o700});}catch(error){if(error.code!=='EEXIST')throw error;}
+  let parent;try{parent=await fs.lstat(captureDir);}catch(error){if(error.code==='ENOENT'&&!create)return false;throw error;}
+  const real=await fs.realpath(captureDir);
+  if(!parent.isDirectory()||parent.isSymbolicLink()||path.normalize(real).toLowerCase()!==path.normalize(captureDir).toLowerCase())fail('MESH_KVM_CAPTURE_PATH_INVALID');
+  return true;
+ };
  const prune=async()=>{
   for(const [file,entry] of captures)if(now()-entry.at>CAPTURE_TTL_MS){captures.delete(file);await fs.rm(file,{force:true}).catch(()=>{});}
   while(captures.size>MAX_CAPTURE_RECORDS){const file=captures.keys().next().value;captures.delete(file);await fs.rm(file,{force:true}).catch(()=>{});}
+ };
+ const clearOrphans=async()=>{
+  try{if(!await captureDirectory(false))return;}catch(error){if(error.code==='ENOENT')return;throw error;}
+  const directory=await fs.opendir(captureDir);
+  for await(const entry of directory){
+   if(entry.isFile()&&ownedCaptureName.test(entry.name)&&!captures.has(path.join(captureDir,entry.name)))
+    await fs.rm(path.join(captureDir,entry.name),{force:true}).catch(()=>{});
+  }
  };
  const validCaptureRead=async(args,begin,seal)=>{
   await prune();
@@ -95,11 +116,7 @@ export function createMeshKvmRuntime({runtime,config,connectionDir,credentialRec
  const captureTarget=async args=>{
   if(!args||typeof args!=='object'||Array.isArray(args)||Object.keys(args).some(key=>key!=='returnBase64'&&key!=='operationId')||
    args.returnBase64!==undefined&&typeof args.returnBase64!=='boolean')fail('MESH_KVM_CAPTURE_PATH_REQUIRED');
-  const root=path.dirname(captureDir),rootStat=await fs.lstat(root),rootReal=await fs.realpath(root);
-  if(!rootStat.isDirectory()||rootStat.isSymbolicLink()||path.normalize(rootReal).toLowerCase()!==path.normalize(root).toLowerCase())fail('MESH_KVM_CAPTURE_PATH_INVALID');
-  try{await fs.mkdir(captureDir,{mode:0o700});}catch(error){if(error.code!=='EEXIST')throw error;}
-  const parent=await fs.lstat(captureDir),real=await fs.realpath(captureDir);
-  if(!parent.isDirectory()||parent.isSymbolicLink()||path.normalize(real).toLowerCase()!==path.normalize(captureDir).toLowerCase())fail('MESH_KVM_CAPTURE_PATH_INVALID');
+  await captureDirectory(true);
   for(let attempt=0;attempt<3;attempt++){
    const target=path.join(captureDir,`mesh-kvm-${randomUUID()}.png`);
    try{await fs.lstat(target);}catch(error){if(error.code==='ENOENT')return target;throw error;}
@@ -136,24 +153,29 @@ export function createMeshKvmRuntime({runtime,config,connectionDir,credentialRec
    }
    return result;
   }catch(error){if(target)await fs.rm(target,{force:true}).catch(()=>{});throw error;}
- },async clearCaptures(){const files=[...captures.keys()];captures.clear();for(const file of files)await fs.rm(file,{force:true}).catch(()=>{});}};
+ },pruneCaptures:prune,clearOrphans,async clearCaptures(){const files=[...captures.keys()];captures.clear();for(const file of files)await fs.rm(file,{force:true}).catch(()=>{});}};
 }
 
-export function createMeshKvmSidecar({runtime,config,connectionDir,deviceId,port=MESH_RECOVERY_PORT,readCredential=readMeshKvmCredential,
- readSeal=meshKvmCredentialSeal,createListener=createMeshRecoveryLoopback,report=async()=>{},retryMs=2000,schedule=setInterval,cancel=clearInterval}={}){
+export function createMeshKvmSidecar({runtime,config,connectionDir,deviceId,port=MESH_KVM_PORT,readCredential=readMeshKvmCredential,
+ readSeal=meshKvmCredentialSeal,createListener=createMeshRecoveryLoopback,report=async()=>{},retryMs=2000,schedule=setInterval,cancel=clearInterval,now=Date.now}={}){
  if(!runtime?.agent||typeof config?.stateDir!=='string'||typeof connectionDir!=='string'||typeof deviceId!=='string'||
   typeof readCredential!=='function'||typeof createListener!=='function'||typeof report!=='function'||
   !Number.isInteger(retryMs)||retryMs<100||retryMs>60000)fail('MESH_KVM_CONFIG_INVALID');
  let listener=null,record=null,timer=null,pending=null,closed=false,lastCode=null;
- const scoped=createMeshKvmRuntime({runtime,config,connectionDir,credentialRecord:()=>record,readSeal});
+ const scoped=createMeshKvmRuntime({runtime,config,connectionDir,credentialRecord:()=>record,readSeal,now});
  const publish=async code=>{if(code===lastCode)return;lastCode=code;try{await report({at:new Date().toISOString(),code,listening:!!listener,providerConnectivity:'not_verified'});}catch{}};
  const refresh=()=>{
   if(closed)return Promise.resolve();
   if(pending)return pending;
   pending=(async()=>{
+   await scoped.pruneCaptures();
+   try{await controlSnapshot(config,connectionDir,runtime.agent.privacy,'screen.capture');}
+   catch{await scoped.clearCaptures();}
    // Disconnect is a local choice. Drop the loopback as well as rejecting
    // every request so another process never revives a paused connection.
    try{await fs.lstat(path.join(connectionDir,'CONNECTION_PAUSED'));record=null;if(listener){await listener.close();listener=null;}await scoped.clearCaptures();await publish('DISCONNECTED');return;}
+   catch(error){if(error.code!=='ENOENT'){record=null;if(listener){await listener.close();listener=null;}await scoped.clearCaptures();await publish('LOCAL_STATE_UNAVAILABLE');return;}}
+   try{await fs.lstat(path.join(connectionDir,'MESH_KVM_SUSPENDED'));record=null;if(listener){await listener.close();listener=null;}await scoped.clearCaptures();await publish('SUSPENDED');return;}
    catch(error){if(error.code!=='ENOENT'){record=null;if(listener){await listener.close();listener=null;}await scoped.clearCaptures();await publish('LOCAL_STATE_UNAVAILABLE');return;}}
    try{if(await terminalConnection(connectionDir)){record=null;if(listener){await listener.close();listener=null;}await scoped.clearCaptures();await publish('CONNECTION_TERMINAL');return;}}
    catch{record=null;if(listener){await listener.close();listener=null;}await scoped.clearCaptures();await publish('LOCAL_STATE_UNAVAILABLE');return;}
@@ -168,12 +190,12 @@ export function createMeshKvmSidecar({runtime,config,connectionDir,deviceId,port
    if(listener){if(latest.seal!==record?.seal||latest.credential!==record?.credential){listener.rotateCredential(latest.credential);record=latest;await scoped.clearCaptures();}await publish('LISTENING');return;}
    const candidate=createListener({runtime:scoped,deviceId,credential:latest.credential,stateDir:connectionDir,port});
    try{await candidate.start();listener=candidate;record=latest;await publish('LISTENING');}
-   catch(error){await candidate.close().catch(()=>{});record=null;await publish(error.code==='EADDRINUSE'?'WAITING_FOR_WORKER_PORT':'LISTEN_FAILED');}
+   catch(error){await candidate.close().catch(()=>{});record=null;await publish(error.code==='EADDRINUSE'?'PORT_IN_USE':'LISTEN_FAILED');}
   })().finally(()=>{pending=null;});
   return pending;
  };
  return {
-  async start(){if(closed)fail('MESH_KVM_CLOSED');if(timer)return;await refresh();timer=schedule(()=>{void refresh();},retryMs);},
+  async start(){if(closed)fail('MESH_KVM_CLOSED');if(timer)return;await scoped.clearOrphans();await refresh();timer=schedule(()=>{void refresh();},retryMs);},
   refresh,
   async close(){if(closed)return;closed=true;if(timer)cancel(timer);timer=null;await pending;if(listener)await listener.close();listener=null;record=null;await scoped.clearCaptures();await publish('STOPPED');},
   status:()=>({listening:!!listener,code:lastCode,port:listener?.address()?.port??null})
