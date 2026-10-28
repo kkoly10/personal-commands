@@ -31,6 +31,14 @@ test('installer launches only its first-party controls through the desktop shell
  const bundle=await fs.readFile(path.join(root,'src/companion/package.mjs'),'utf8');assert.match(bundle,/open-device-control\.ps1/);
 });
 
+test('runtime overlay includes the maintenance helper required by the Control window',async()=>{
+ const control=await fs.readFile(path.join(root,'scripts/device-control.ps1'),'utf8');
+ const overlay=await fs.readFile(path.join(root,'scripts/install-windows-runtime-overlay.ps1'),'utf8');
+ const copyLine=overlay.split(/\r?\n/).find(line=>line.startsWith("foreach($pcPart in @('launch-device.ps1'"));
+ assert.match(control,/native\\windows\\maintenance-setup\.ps1/);
+ assert(copyLine?.includes("'maintenance-setup.ps1'"),'overlay must copy the new helper into an older native release');
+});
+
 test('native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets',{skip:!windows},async t=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-selected-control-owned-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));
  const library=path.join(root,'native/windows/device-lifecycle.ps1'),install=path.join(dir,'new café release'),state=path.join(dir,'owned state'),worker=path.join(install,'scripts/start-device.mjs');
