@@ -74,10 +74,17 @@ export function alignRemoteControlNode(remote, originalMesh, updatedMesh) {
 
 export function reconciledRemoteControlConfig(remote, mesh, override) {
   if (!remote || !mesh || !override) return remote;
-  const original = parseMeshRecoveryConfig(mesh), updated = overrideMeshRecoveryNode(original, override);
-  const parsed = parseRemoteControlConfig(remote), aligned = alignRemoteControlNode(parsed, original, updated);
-  if (aligned === parsed) return remote;
-  return JSON.stringify({provider: 'meshcentral', origin: aligned.origin, devices: aligned.devices, embed: aligned.embed});
+  try {
+    const original = parseMeshRecoveryConfig(mesh), updated = overrideMeshRecoveryNode(original, override);
+    const parsed = parseRemoteControlConfig(remote), aligned = alignRemoteControlNode(parsed, original, updated);
+    if (aligned === parsed) return remote;
+    return JSON.stringify({provider: 'meshcentral', origin: aligned.origin, devices: aligned.devices, embed: aligned.embed});
+  } catch {
+    // This optional cross-service alignment must not break unrelated PWA
+    // account, device or command routes. The AI Mesh route validates its own
+    // config separately and still fails closed on an invalid override.
+    return remote;
+  }
 }
 
 export function remoteControlStatus(device, config, frameProviderConfigured = false) {

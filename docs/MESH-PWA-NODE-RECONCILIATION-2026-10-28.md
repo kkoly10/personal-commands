@@ -8,8 +8,9 @@ have a corrected AI relay pin while the PWA opened an outdated Mesh desktop.
 The web server now projects the validated one-device recovery override into
 the PWA handoff only when the two configured origins and that device's old
 node identity match exactly. It retains every other device mapping and the
-existing embed setting. Different origins, missing or conflicting pins, and
-new-node collisions leave the previous human handoff untouched. The adjusted
+existing embed setting. Different origins, missing or conflicting pins,
+new-node collisions, and an invalid optional Mesh override leave the previous
+human handoff untouched without breaking other workspace routes. The adjusted
 node is checked by the existing portal and frame URL validators; no Mesh
 credential or provider session is exposed to the PWA.
 

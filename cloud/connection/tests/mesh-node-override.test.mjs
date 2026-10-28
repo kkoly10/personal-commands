@@ -54,5 +54,7 @@ test('PWA mapping keeps its original handoff on different origin, old node, abse
  const original=changed('https://remote.example',{[a]:nodeA});
  assert.equal(reconciledRemoteControlConfig(original,mesh,undefined),original);
  assert.equal(reconciledRemoteControlConfig(original,undefined,moved),original);
- assert.throws(()=>reconciledRemoteControlConfig(original,mesh,JSON.stringify({...override,deviceId:'00000000-0000-0000-0000-000000000000'})),{code:'MESH_CONFIG_INVALID'});
+ assert.equal(reconciledRemoteControlConfig(original,mesh,JSON.stringify({...override,deviceId:'00000000-0000-0000-0000-000000000000'})),original);
+ assert.equal(reconciledRemoteControlConfig(original,'{broken',moved),original);
+ assert.equal(reconciledRemoteControlConfig(original,mesh,'{broken'),original);
 });
