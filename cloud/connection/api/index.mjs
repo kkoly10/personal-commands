@@ -20,8 +20,13 @@ function meshRecoveryForMcp(){
  const diagnostic=process.env.PC_MESH_RECOVERY_USER&&process.env.PC_MESH_RECOVERY_PASSWORD;
  const relay=process.env.PC_MESH_RECOVERY_RELAY_USER&&process.env.PC_MESH_RECOVERY_RELAY_PASSWORD&&process.env.PC_MESH_RECOVERY_SECRET;
  if(!diagnostic&&!relay)return null;
- meshRecovery??={...(diagnostic?createMeshRecoveryService({config,transport:new MeshControlTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_USER,password:process.env.PC_MESH_RECOVERY_PASSWORD})}):{}),
-  ...(relay?createMeshRpcService({config,master:process.env.PC_MESH_RECOVERY_SECRET,transport:new MeshRpcTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_RELAY_USER,password:process.env.PC_MESH_RECOVERY_RELAY_PASSWORD})}):{})};
+ if(!meshRecovery){
+  const transport=port=>new MeshRpcTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_RELAY_USER,password:process.env.PC_MESH_RECOVERY_RELAY_PASSWORD,port});
+  const ordinary=relay?createMeshRpcService({config,master:process.env.PC_MESH_RECOVERY_SECRET,transport:transport(48790)}):null;
+  const kvm=relay?createMeshRpcService({config,master:process.env.PC_MESH_RECOVERY_SECRET,transport:transport(48791)}):null;
+  meshRecovery={...(diagnostic?createMeshRecoveryService({config,transport:new MeshControlTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_USER,password:process.env.PC_MESH_RECOVERY_PASSWORD})}):{}),
+   ...(ordinary?{call:ordinary.call,kvmCall:kvm.call}:{})};
+ }
  return meshRecovery;
 }
 function remoteControlConfigForWeb(){

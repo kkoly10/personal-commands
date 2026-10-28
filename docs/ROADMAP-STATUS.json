@@ -6481,7 +6481,8 @@
     "report": "docs/MESH-KVM-CLOUD-TOOLS-2026-10-28.md",
     "explicitMcpTools": [
       "mesh.kvm.observe",
-      "mesh.kvm.act"
+      "mesh.kvm.act",
+      "mesh.kvm.read_capture"
     ],
     "normalDeviceDispatchFallback": false,
     "generatedCapturePathAndDigestReadbackRequired": true,
