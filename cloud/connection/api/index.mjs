@@ -9,7 +9,7 @@ import {browserMcpHandler} from '../src/browser-mcp.mjs';
 import {serveBrowserEntry} from '../src/browser-entry.mjs';
 import {WorkspaceAuth} from '../src/workspace-auth.mjs';
 import {MeshControlTransport,createMeshRecoveryService,parseMeshRecoveryConfig} from '../src/mesh-recovery.mjs';
-import {issueMeshRecoveryKey} from '../src/mesh-recovery-key.mjs';
+import {issueMeshRecoveryKey,meshRecoveryBootstrapSession} from '../src/mesh-recovery-key.mjs';
 import {MeshRpcTransport,createMeshRpcService} from '../src/mesh-recovery-rpc.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
 let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth,meshRecovery;
@@ -63,10 +63,10 @@ export default async function handler(req,res){
    if(action==='result'&&req.method==='POST')return send(200,await store.complete(id,token,await json(req)));
    if(action==='announce'&&req.method==='POST')return send(200,await store.announce(id,token,await json(req,600000)));
    if(action==='heartbeat'&&req.method==='POST')return send(200,await store.heartbeat(id,token,(await json(req,1024)).session));
-   if(action==='recovery-key'&&req.method==='GET'){
-    const query=new URL(req.url,'https://connection.invalid').searchParams;
-    if([...query.keys()].some(key=>key!=='session')||query.getAll('session').length!==1)throw Object.assign(Error('Invalid recovery key request'),{code:'MESH_RECOVERY_KEY_REQUEST_INVALID'});
-    return send(200,await issueMeshRecoveryKey({store,master:process.env.PC_MESH_RECOVERY_SECRET,deviceId:id,token,session:query.get('session')}));
+   if(action==='recovery-key'&&(req.method==='GET'||req.method==='POST')){
+    const body=req.method==='POST'?await json(req,1024):undefined;
+    const session=meshRecoveryBootstrapSession({url:req.url,method:req.method,deviceId:id,body});
+    return send(200,await issueMeshRecoveryKey({store,master:process.env.PC_MESH_RECOVERY_SECRET,deviceId:id,token,session}));
    }
   }
   if(!owner)return send(401,{error:{code:'CONNECTION_OWNER_REQUIRED'}});

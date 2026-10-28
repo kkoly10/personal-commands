@@ -1,0 +1,9 @@
+
+> komlan-computer-agent-personal@0.4.0 build:native
+> node scripts/build-native.mjs
+
+/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Task-SID-20261028/agent/bin/komlan-ax.build-64301: replacing existing signature
+Built and recorded local Accessibility helper.
+/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Task-SID-20261028/agent/bin/komlan-dialogs.build-64301: replacing existing signature
+Built the separate system-dialog helper; existing desktop helper preserved.
+/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Task-SID-20261028/agent/bin/pc-document-ocr.build-64301: replacing existing signature
