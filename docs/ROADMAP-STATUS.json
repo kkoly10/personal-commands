@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-26",
+  "asOf": "2026-10-28",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -947,7 +947,8 @@
         "docs/evidence/2026-10-15/foundation-probes.json",
         "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "docs/MAC-CHROME-INSTANCE-ROUTING-2026-10-28.md",
-        "docs/SIGNED-ADMIN-CLIENT-BINDING-2026-10-28.md"
+        "docs/SIGNED-ADMIN-CLIENT-BINDING-2026-10-28.md",
+        "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1547,7 +1548,8 @@
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
         "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md",
-        "docs/MAC-CHROME-INSTANCE-ROUTING-2026-10-28.md"
+        "docs/MAC-CHROME-INSTANCE-ROUTING-2026-10-28.md",
+        "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -3640,7 +3642,8 @@
         "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
         "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md",
         "docs/MAC-CHROME-INSTANCE-ROUTING-2026-10-28.md",
-        "docs/SIGNED-ADMIN-CLIENT-BINDING-2026-10-28.md"
+        "docs/SIGNED-ADMIN-CLIENT-BINDING-2026-10-28.md",
+        "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -6480,5 +6483,13 @@
       "pass": 16,
       "fail": 0
     }
+  },
+  "windowsAuthorizedPasswordInput20261028": {
+    "scope": "SCOPE-075",
+    "status": "SOURCE_PASSWORD_CHECKS_PASSED_INSTALL_BLOCKED_BY_CODE_SIGNING",
+    "report": "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md",
+    "evidence": "docs/evidence/2026-10-28/password-input/qualification.json",
+    "installed": false,
+    "cloudChangeRequired": false
   }
 }

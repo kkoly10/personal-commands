@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-27",
+  "asOf": "2026-10-28",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -1363,7 +1363,11 @@
       "title": "Signed Windows administrator dispatch uses authenticated runtime client",
       "origin": "October 28 owner: finish the existing Vercel administrator-signing configuration and verify the working result.",
       "reason": "After saving the existing matching signer and activating production, a real read-only signed whoami request was rejected because the Windows cloud adapter passed a transport proof where the runtime requires its own private authenticated client token.",
-      "workstreams": ["FS-3", "SEC-02", "QA-02"],
+      "workstreams": [
+        "FS-3",
+        "SEC-02",
+        "QA-02"
+      ],
       "displaces": [],
       "status": "LOCAL_FULL_WINDOWS_QUALIFIED_INSTALLED_AND_LIVE_SIGNED_CANARY_VERIFIED",
       "acceptance": "Retain the private runtime token inside a narrow authenticated client closure, preserve exact hub principal, signed job and argument binding, revocation and generation fences, Full/Stop/privacy controls, and existing protected broker. Qualify original red and repaired regression, independent review, installed source and one real read-only signed administrator receipt without new elevation or authority rotation.",
@@ -1375,7 +1379,11 @@
       "title": "Preserve adopted managed Mac browsers across agent shutdown and updates",
       "origin": "October 28 owner request to repair authenticated Chrome discovery/navigation; successful recovery exposed a shutdown that could close the signed-in window during the final update.",
       "reason": "The old runtime treats service shutdown as an explicit browser close for every ready session. Safe continuation requires a Mac GUI detach/persist lifecycle and a separately qualified legacy handoff.",
-      "workstreams": ["CONN-01", "FS-7", "QA-02"],
+      "workstreams": [
+        "CONN-01",
+        "FS-7",
+        "QA-02"
+      ],
       "displaces": [],
       "status": "INSTALLED_NORMAL_UPDATE_PERSISTENCE_AND_AUTHENTICATED_RECOVERY_VERIFIED",
       "acceptance": "Actual Mac GUI runtime shutdown preserves browser process/profile/authentication, input and human ownership state, marks uncertain operations without replay, and detaches rather than closing. Default explicit/headless/cloud/Windows cleanup remains unchanged. Qualify failures, source review, a disposable launchd handoff and fresh installed/browser readback before claiming update continuity.",
@@ -1387,12 +1395,31 @@
       "title": "Bounded browser actionability tolerates successful guard and protocol latency",
       "origin": "October 28 owner request to repair agent discovery/navigation; an optional installed authenticated-page click failed during final acceptance.",
       "reason": "A disposable stable real Chromium button reproduces false unstable-element failures: successful 220 ms authorization guards, then successful 600 ms protocol replies, consume the sampling budget before enough identical geometry probes occur. These reproductions do not establish the cause of each separate Vercel click failure.",
-      "workstreams": ["FS-7", "QA-02"],
+      "workstreams": [
+        "FS-7",
+        "QA-02"
+      ],
       "displaces": [],
       "status": "FINAL_MAC_FULL_QUALIFIED_INSTALLED_AUTHENTICATED_CLICK_NAVIGATION_VERIFIED",
       "acceptance": "Allow bounded stable-target sampling under successful guard and protocol latency, retain an absolute ceiling and sample limit, preserve fresh hit testing, final post-journal checks, cancellation and no pressed-click replay. Qualify slow valid, cancelled and covered targets and separately verify actual installed authenticated navigation.",
       "report": "docs/BROWSER-ACTIONABILITY-GUARD-LATENCY-2026-10-28.md",
       "installedOnOwnerComputers": true
+    },
+    {
+      "id": "SCOPE-075",
+      "title": "Authorized Windows password entry without protected-value readback",
+      "origin": "October 28 owner: investigate and correct Personal Commands refusing explicitly requested password entry in Full Control.",
+      "reason": "Initial Windows native implementation unconditionally rejects password controls in set_text and type, retaining the block through current main and recent browser/admin repairs.",
+      "workstreams": [
+        "FS-7",
+        "SEC-02",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_PASSWORD_CHECKS_PASSED_INSTALL_BLOCKED_BY_CODE_SIGNING",
+      "acceptance": "Actual Full-authorized exact-control replacement and focused Unicode password typing succeed without reading or echoing protected values, submitting, or retrying uncertain input; private Full permission cannot be supplied through public arguments; existing Stop/privacy/revocation and target checks hold. Qualify synthetic native hash receipts, reflected titles, post-write failure and focus replacement before installed rollout.",
+      "report": "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md",
+      "installedOnOwnerComputers": false
     }
   ]
 }

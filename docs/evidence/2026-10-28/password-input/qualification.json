@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-28T22:01:22.015Z",
+  "status": "SOURCE_PASSWORD_CHECKS_PASSED_INSTALL_BLOCKED_BY_CODE_SIGNING",
+  "sourceInput": "source-input.json",
+  "baseCommit": "ad8f062636c375961a27bed37a5bfe88f659fc55",
+  "originalInstalledSource": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+  "nativeBuild": {
+    "DesktopAgent": "compiled and actual preflight passed",
+    "otherExecutors": "ProcessHost and UtilityAgent SHA-256 unchanged from installed baseline"
+  },
+  "initialFocusedRun": {
+    "tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "before final reflected-title and injected-fault additions; not final candidate acceptance"
+  },
+  "fullWindowsSuite": {
+    "status": "completed_with_failures",
+    "tests": 1395,
+    "passed": 1232,
+    "failed": 7,
+    "skipped": 156,
+    "cancelled": 0,
+    "log": "windows-agent-suite.log",
+    "passwordChecks": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "existingSnapshotCheck": "passed",
+    "failureScope": [
+      "six newer ProcessHost contract tests against retained installed executor",
+      "remote-privacy installer fixture launch denied by exact-path Code Integrity 3077; privacy termination not reached"
+    ],
+    "installerEvidence": "windows-installer-handoff-policy-event.json"
+  },
+  "independentReview": {
+    "firstFinding": "secure acknowledgements must exclude password-reflecting window titles",
+    "correction": "pre-write fixed app/PID/HWND identity; no post-write title",
+    "finalSourceReview": "no remaining blocker identified; fault/title/focus tests reviewed",
+    "stagingAndActivation": "independent reviews completed; concurrent Disconnect, evidence paths and shortcut failure claims corrected"
+  },
+  "installed": false,
+  "realAccountSignIn": false,
+  "MacNativeAcceptance": "not run; Windows-only native change and Mac connection last observed offline",
+  "hostedCI": "not used for qualification",
+  "actualAccountCredentialsInEvidence": false,
+  "currentNativeRerun": {
+    "tests": 16,
+    "passed": 6,
+    "failed": 10,
+    "skipped": 0,
+    "log": "windows-current-native-rerun.log",
+    "preflight": "windows-current-native-rerun-preflight.json",
+    "qualified": false,
+    "reason": "Fresh exact-path Code Integrity event 3077 denied rebuilt current ProcessHost. No security setting changed. Checkout preserved executor restored and actual preflight passed."
+  },
+  "narrowInstalledComposition": {
+    "status": "native_preflight_blocked",
+    "baselineDigest": "333dac567f2e270416c07fcec149b1c12732ebd0541149f32e0e376e5a996433",
+    "changeScope": [
+      "Windows UI provider password hunks",
+      "DesktopAgent password hunks and rebuilt binary",
+      "native feature hashes and diagnostic runtime composition"
+    ],
+    "otherRuntimeBytesPreserved": true,
+    "sourceCheckpoint": "e560c8e",
+    "evidence": "narrow-staging-blocked.json",
+    "exactBaselineHarness": "prepared externally; not executed because staged native launch denied",
+    "activationInvoked": false
+  },
+  "installedReadback": "installed-runtime-unchanged.json",
+  "codeSyntaxCheck": "passed:492 JavaScript modules, pinned dependencies",
+  "roadmapCheck": "passed"
+}

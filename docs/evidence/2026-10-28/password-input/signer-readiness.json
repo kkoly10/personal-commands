@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-28T22:03:51.611Z",
+  "currentHost": "Windows",
+  "azureCli": "unavailable in PATH and documented local locations",
+  "authenticatedSignerQueryPerformed": false,
+  "historicalBuildHost": "Mac; separately connected device last observed offline",
+  "currentAzureValidationOrProfileState": "unverified",
+  "currentUserCodeSigningCertificates": 0,
+  "machineCodeSigningCertificates": 0,
+  "newSignInAttempted": false,
+  "signingAttempted": false,
+  "trustSettingsChanged": false
+}
