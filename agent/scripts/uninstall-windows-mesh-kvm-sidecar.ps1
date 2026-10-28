@@ -11,17 +11,13 @@ try{
  if(-not $owned){throw 'INSTALL_BUSY'}
  $task=Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
  if(-not $task){Clear-PcMeshKvmSuspended $StateDir;@{ok=$true;state='absent'}|ConvertTo-Json -Compress;return}
- $powershell="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
- if($task.Actions.Count -ne 1 -or $task.Actions[0].Execute -ine $powershell -or
-  -not (Test-PcTaskOwnedByCurrentUser $task.Principal.UserId) -or $task.Principal.RunLevel -ne 'Limited'){throw 'MESH_KVM_FOREIGN_TASK'}
- $arguments=$task.Actions[0].Arguments
- $launcher=[regex]::Match($arguments,'-File "([^"]+\\native\\windows\\launch-mesh-kvm-sidecar\.ps1)"').Groups[1].Value
- $state=[regex]::Match($arguments,'-StateDir "([^"]+)"').Groups[1].Value
+ $info=Get-PcMeshKvmTaskActionInfo $task
+ if(-not $info -or -not (Test-PcTaskOwnedByCurrentUser $task.Principal.UserId) -or
+  $task.Principal.RunLevel -ne 'Limited'){throw 'MESH_KVM_FOREIGN_TASK'}
  $prefix=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'PersonalCommands\releases')).TrimEnd('\')+'\'
  $initial=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'PersonalCommands\agent')).TrimEnd('\')
- $root=if($launcher){[IO.Path]::GetFullPath((Split-Path (Split-Path (Split-Path $launcher -Parent) -Parent) -Parent))}else{''}
- if(-not $launcher -or -not $state -or ([IO.Path]::GetFullPath($state) -ine $StateDir) -or
-  (-not $root.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase) -and $root.TrimEnd('\') -ine $initial)){throw 'MESH_KVM_FOREIGN_TASK'}
+ if($info.state -ine $StateDir -or
+  (-not $info.root.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase) -and $info.root.TrimEnd('\') -ine $initial)){throw 'MESH_KVM_FOREIGN_TASK'}
  $before=Export-ScheduledTask -TaskName $taskName
  $suspendedBefore=Get-PcMeshKvmSuspended $StateDir
  [IO.File]::WriteAllText((Join-Path $StateDir 'mesh-kvm-task-before-uninstall.xml'),$before)

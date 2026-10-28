@@ -11,7 +11,7 @@ test('extended native providers require every qualified binary to match the reco
  try{
   assert.equal(nativeBundleReady(root),false);
   const sha256={};
-  for(const name of ['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe']){
+  for(const name of ['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','MeshKvmHost.exe']){
    const content=Buffer.from('synthetic non-executable '+name);
    await fs.writeFile(path.join(root,name),content);
    sha256[name]=createHash('sha256').update(content).digest('hex');

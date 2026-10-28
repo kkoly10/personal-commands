@@ -40,7 +40,7 @@ export async function verifyCompanion(root){
  if(await fs.lstat(path.join(root,'.env')).then(()=>true,e=>{if(e.code==='ENOENT')return false;throw e;}))fail('COMPANION_UNEXPECTED_CONFIG');
  const verified=await verifyRelease(root),meta=JSON.parse(await fs.readFile(path.join(root,'COMPANION.json'),'utf8'));
  if(meta.schemaVersion!==1||meta.sourceCommit!==verified.sourceCommit||meta.platform!==process.platform||meta.arch!==process.arch||meta.distribution!=='development'||!/^v24\./.test(meta.nodeVersion))fail('COMPANION_METADATA_INVALID');
- for(const name of process.platform==='win32'?['personal-commands.cmd','runtime/node.exe','bin/windows/DesktopAgent.exe','bin/windows/ProcessHost.exe','bin/windows/UtilityAgent.exe']:['personal-commands','runtime/node','bin/komlan-ax','bin/komlan-dialogs','bin/pc-document-ocr']){
+ for(const name of process.platform==='win32'?['personal-commands.cmd','runtime/node.exe','bin/windows/DesktopAgent.exe','bin/windows/ProcessHost.exe','bin/windows/UtilityAgent.exe','bin/windows/MeshKvmHost.exe']:['personal-commands','runtime/node','bin/komlan-ax','bin/komlan-dialogs','bin/pc-document-ocr']){
   const s=await fs.lstat(path.join(root,name));if(!s.isFile()||s.isSymbolicLink()||process.platform!=='win32'&&!(s.mode&0o111))fail('COMPANION_EXECUTABLE_INVALID');
  }
  if(process.platform==='win32'){if(!nativeBundleReady(path.join(root,'bin/windows')))fail('COMPANION_NATIVE_BUILD_REQUIRED');}
@@ -70,7 +70,7 @@ export async function buildCompanion({root=agentRoot,output,node=process.execPat
   // No checkout, tests, state, .env, owner keys, old enrollment scripts, QA
   // evidence or build tools are distributed. Native source is retained only
   // for the existing source/binary consistency checks, never recipient builds.
-  const windowsFiles=[...['DesktopAgent.cs','ProcessHost.cs','UtilityAgent.cs','system.ps1','secret.ps1','capture.ps1','device-lifecycle.ps1','process-job.ps1','launch-device.ps1','launch-mesh-kvm-sidecar.ps1','local-control.ps1','maintenance-setup.ps1','installer-handoff.ps1','open-device-control.ps1'].map(n=>'native/windows/'+n),...['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','NATIVE-FEATURES.json'].map(n=>'bin/windows/'+n)];
+  const windowsFiles=[...['DesktopAgent.cs','ProcessHost.cs','UtilityAgent.cs','system.ps1','secret.ps1','capture.ps1','device-lifecycle.ps1','process-job.ps1','launch-device.ps1','launch-mesh-kvm-sidecar.ps1','local-control.ps1','maintenance-setup.ps1','installer-handoff.ps1','open-device-control.ps1'].map(n=>'native/windows/'+n),...['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','MeshKvmHost.exe','NATIVE-FEATURES.json'].map(n=>'bin/windows/'+n)];
   const names=['src','cli','protocol','node_modules','package.json','package-lock.json',...(process.platform==='win32'?windowsFiles:['native/Accessibility.swift','native/SystemDialogs.swift','native/DocumentOCR.swift','bin/pc-document-ocr','bin/document-ocr-build.json','bin/komlan-ax','bin/native-build.json','bin/komlan-dialogs','bin/system-dialog-build.json'])];
   const include=source=>isShippingSource(path.relative(root,source))&&!/(^|\/)(tests?|__tests__|coverage|\.github|\.DS_Store)(\/|$)/.test(path.relative(root,source).split(path.sep).join('/'));
   for(const name of names){await fs.mkdir(path.dirname(path.join(stage,name)),{recursive:true});await fs.cp(path.join(root,name),path.join(stage,name),{recursive:true,verbatimSymlinks:true,errorOnExist:true,force:false,filter:include});}

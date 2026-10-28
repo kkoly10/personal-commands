@@ -214,16 +214,55 @@ function New-PcDeviceTaskXml([string]$InstallRoot,[string]$NodePath,[string]$Sta
 }
 function New-PcMeshKvmTaskXml([string]$InstallRoot,[string]$NodePath,[string]$StateDir=(Get-PcDeviceStateDir),[string]$TaskName='Personal Commands Mesh KVM') {
  # Reuse the primary task's logon, unlock, minute recovery and least-privilege
- # interactive principal, but keep its action in a separate owned task.
+ # interactive principal. A GUI-subsystem host starts the PowerShell supervisor
+ # with CREATE_NO_WINDOW and owns its process tree on task stop.
  $document=[xml](New-PcDeviceTaskXml -InstallRoot $InstallRoot -NodePath $NodePath -StateDir $StateDir -TaskName $TaskName)
  $action=$document.SelectSingleNode("//*[local-name()='Actions']/*[local-name()='Exec']/*[local-name()='Arguments']")
+ $command=$document.SelectSingleNode("//*[local-name()='Actions']/*[local-name()='Exec']/*[local-name()='Command']")
  $description=$document.SelectSingleNode("//*[local-name()='RegistrationInfo']/*[local-name()='Description']")
- if(-not $action -or -not $description){throw 'MESH_KVM_TASK_TEMPLATE_INVALID'}
+ if(-not $action -or -not $command -or -not $description){throw 'MESH_KVM_TASK_TEMPLATE_INVALID'}
  $launcher=Join-Path $InstallRoot 'native\windows\launch-mesh-kvm-sidecar.ps1'
  $worker=Join-Path $InstallRoot 'scripts\start-mesh-kvm-sidecar.mjs'
- $action.InnerText='-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$launcher+'" -NodePath "'+$NodePath+'" -WorkerPath "'+$worker+'" -StateDir "'+$StateDir+'"'
+ $command.InnerText=Join-Path $InstallRoot 'bin\windows\MeshKvmHost.exe'
+ $action.InnerText='--mesh-kvm-task "'+$launcher+'" "'+$NodePath+'" "'+$worker+'" "'+$StateDir+'"'
  $description.InnerText='Personal Commands: user-session screen and UI backup over authenticated Mesh. Local Full, Private, Stop and Disconnect remain authoritative.'
  return $document.OuterXml
+}
+function Get-PcMeshKvmTaskActionInfo($Task) {
+ if(-not $Task -or $Task.Actions.Count -ne 1){return $null}
+ $action=$Task.Actions[0]
+ $powershell="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+ $legacy=$action.Execute -ieq $powershell
+ $pattern=if($legacy){
+  '^-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "([^"\r\n]+\\native\\windows\\launch-mesh-kvm-sidecar\.ps1)" -NodePath "([^"\r\n]+)" -WorkerPath "([^"\r\n]+\\scripts\\start-mesh-kvm-sidecar\.mjs)" -StateDir "([^"\r\n]+)"$'
+ }else{
+  '^--mesh-kvm-task "([^"\r\n]+\\native\\windows\\launch-mesh-kvm-sidecar\.ps1)" "([^"\r\n]+)" "([^"\r\n]+\\scripts\\start-mesh-kvm-sidecar\.mjs)" "([^"\r\n]+)"$'
+ }
+ $match=[regex]::Match([string]$action.Arguments,$pattern,[Text.RegularExpressions.RegexOptions]::IgnoreCase)
+ if(-not $match.Success){return $null}
+ try{
+  $launcher=[IO.Path]::GetFullPath($match.Groups[1].Value)
+  $node=[IO.Path]::GetFullPath($match.Groups[2].Value)
+  $worker=[IO.Path]::GetFullPath($match.Groups[3].Value)
+  $state=[IO.Path]::GetFullPath($match.Groups[4].Value)
+  $root=[IO.Path]::GetFullPath((Split-Path (Split-Path (Split-Path $launcher -Parent) -Parent) -Parent))
+  if(-not [IO.Path]::IsPathRooted($match.Groups[2].Value) -or
+   $worker -ine (Join-Path $root 'scripts\start-mesh-kvm-sidecar.mjs')){return $null}
+  if($legacy){$kind='legacy_powershell'}
+  else{
+   if($action.Execute -ine (Join-Path $root 'bin\windows\MeshKvmHost.exe')){return $null}
+   $kind='windowless_host'
+  }
+  return [pscustomobject]@{kind=$kind;root=$root;launcher=$launcher;node=$node;worker=$worker;state=$state}
+ }catch{return $null}
+}
+function Get-PcMeshKvmRollbackPlan([string]$PreviousXml,[string]$PreviousKind,[bool]$PreviouslyEnabled,[bool]$KeepDisconnected) {
+ if($PreviousKind -notin @('legacy_powershell','windowless_host')){throw 'MESH_KVM_ROLLBACK_TASK_UNRECOGNIZED'}
+ $legacyDisabled=$PreviousKind -eq 'legacy_powershell'
+ $restart=$PreviouslyEnabled -and -not $KeepDisconnected -and -not $legacyDisabled
+ $document=[xml]$PreviousXml
+ if(-not $restart){$document.Task.Settings.Enabled='false'}
+ return [pscustomobject]@{xml=$document.OuterXml;restart=$restart;legacyDisabled=$legacyDisabled}
 }
 function Test-PcTaskOwnedByCurrentUser([string]$UserId) {
  if(-not $UserId){return $false}
@@ -259,16 +298,17 @@ function Resume-PcMeshKvmAfterReconnect([string]$StateDir,[string]$PrimaryTaskNa
  $primary=Get-ScheduledTask -TaskName $PrimaryTaskName -ErrorAction Stop
  $mesh=Get-ScheduledTask -TaskName 'Personal Commands Mesh KVM' -ErrorAction Stop
  $worker=Get-PcControlWorkerPath -StateDir $StateDir -TaskName $PrimaryTaskName
+ $meshInfo=Get-PcMeshKvmTaskActionInfo $mesh
+ $primaryNode=[regex]::Match([string]$primary.Actions[0].Arguments,'-NodePath "([^"]+)"').Groups[1].Value
  if(-not $worker -or -not $primary.Settings.Enabled -or
   -not (Test-PcTaskOwnedByCurrentUser $primary.Principal.UserId) -or
   -not (Test-PcTaskOwnedByCurrentUser $mesh.Principal.UserId) -or $mesh.Principal.RunLevel -ne 'Limited' -or
-  $mesh.Actions.Count -ne 1 -or $mesh.Actions[0].Execute -ine "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"){
+  -not $meshInfo -or $meshInfo.kind -ne 'windowless_host'){
   throw 'MESH_KVM_RESUME_TASK_UNRECOGNIZED'
  }
  $root=[IO.Path]::GetFullPath((Split-Path (Split-Path $worker -Parent) -Parent))
- $expected='-File "'+(Join-Path $root 'native\windows\launch-mesh-kvm-sidecar.ps1')+'"'
- $expectedState='-StateDir "'+([IO.Path]::GetFullPath($StateDir))+'"'
- if(-not $mesh.Actions[0].Arguments.Contains($expected) -or -not $mesh.Actions[0].Arguments.Contains($expectedState)){
+ if($meshInfo.root -ine $root -or $meshInfo.state -ine ([IO.Path]::GetFullPath($StateDir)) -or
+  -not $primaryNode -or $meshInfo.node -ine ([IO.Path]::GetFullPath($primaryNode))){
   throw 'MESH_KVM_RESUME_TASK_UNRECOGNIZED'
  }
  Clear-PcMeshKvmSuspended $StateDir

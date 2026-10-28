@@ -310,6 +310,12 @@ test('Windows lifecycle keeps Mesh task disabled with primary and removes it on 
  const uninstall=await fs.readFile(new URL('../scripts/uninstall-windows-device.ps1',import.meta.url),'utf8');
  assert.match(lifecycle,/Resume-PcMeshKvmAfterReconnect/);
  assert.match(lifecycle,/Test-PcTaskOwnedByCurrentUser/);
+ assert.match(lifecycle,/Get-PcMeshKvmTaskActionInfo/);
+ assert.match(lifecycle,/Get-PcMeshKvmRollbackPlan/);
+ assert.match(lifecycle,/\$meshInfo\.kind -ne 'windowless_host'/);
+ assert.match(lifecycle,/bin\\windows\\MeshKvmHost\.exe/);
+ assert.match(lifecycle,/--mesh-kvm-task/);
+ assert.doesNotMatch(lifecycle.slice(lifecycle.indexOf('function New-PcMeshKvmTaskXml'),lifecycle.indexOf('function Get-PcMeshKvmTaskActionInfo')),/\$action\.InnerText='-NoProfile/);
  assert.match(install,/\$paused=.*-not \$primary\.Settings\.Enabled/);
  assert.match(install,/Set-PcMeshKvmSuspended/);
  assert.match(overlay,/\$pcKeepDisconnected=.*-not \$pcTask\.Settings\.Enabled/);
@@ -318,6 +324,12 @@ test('Windows lifecycle keeps Mesh task disabled with primary and removes it on 
  assert.ok(uninstall.indexOf('Stop-PcDeviceTaskAndWait -TaskName $meshName')<uninstall.indexOf('Stop-PcDeviceTaskAndWait -TaskName $TaskName'));
  assert.match(install,/\$status\.code -eq 'LISTENING'/);
  assert.match(overlay,/\$pcMeshStatus\.code -eq 'LISTENING'/);
+ for(const source of [install,overlay]){
+  assert.match(source,/Get-PcMeshKvmRollbackPlan/);
+  assert.match(source,/Disable-ScheduledTask -TaskName \$(?:taskName|pcMeshTask\.TaskName)\|Out-Null;Stop-PcDeviceTaskAndWait/);
+ }
+ assert.match(overlay,/legacy hidden PowerShell Mesh task remains disabled/);
+ assert.match(install,/MESH_KVM_LEGACY_TASK_LEFT_DISABLED/);
  assert.doesNotMatch(install+overlay,/WAITING_FOR_WORKER_PORT/);
 });
 
@@ -341,11 +353,13 @@ test('Mesh stop failure before primary mutation preserves the online primary tas
   "$script:calls=New-Object 'System.Collections.Generic.List[string]'",
   '$script:meshStops=0',
   "$pcMeshTask=@{TaskName='mesh'};$pcTask=@{TaskName='primary'}",
+  "$pcMeshInfo=@{kind='windowless_host'}",
   '$pcKeepDisconnected=$false;$pcMeshShouldRun=$true;$pcMeshSuspendedBefore=$false;$pcMeshPreviouslyEnabled=$true',
   "$pcMeshPreviousXml='<Task />';$pcPreviousXml='<Task />'",
   "function Get-PcDeviceStateDir {'C:\\fixture'}",
   'function Set-PcMeshKvmSuspended {}',
   'function Clear-PcMeshKvmSuspended {}',
+  'function Get-PcMeshKvmRollbackPlan {return @{xml="<Task />";restart=$true;legacyDisabled=$false}}',
   'function Disable-ScheduledTask {param($TaskName);[void]$script:calls.Add("disable:$TaskName")}',
   'function Stop-PcDeviceTaskAndWait {param($TaskName);[void]$script:calls.Add("stop:$TaskName");if($TaskName -eq "mesh"){$script:meshStops++;if($script:meshStops -eq 1){throw "fixture Mesh stop failure"}}}',
   'function Register-ScheduledTask {param($TaskName,$Xml,[switch]$Force);[void]$script:calls.Add("register:$TaskName")}',
@@ -357,7 +371,7 @@ test('Mesh stop failure before primary mutation preserves the online primary tas
  const result=spawnSync(exe,['-NoProfile','-NonInteractive','-Command',command],{encoding:'utf8',timeout:10000});
  assert.equal(result.status,0,result.stderr||result.stdout);
  const observed=JSON.parse(result.stdout.trim());
- assert.deepEqual(observed.calls,['disable:mesh','stop:mesh','stop:mesh','register:mesh','start:mesh']);
+ assert.deepEqual(observed.calls,['disable:mesh','stop:mesh','disable:mesh','stop:mesh','register:mesh','start:mesh']);
  assert.match(observed.failure,/previous installation has been restored/);
 });
 

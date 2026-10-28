@@ -1,4 +1,4 @@
-param([string]$InstallRoot,[ValidateSet('DesktopAgent','ProcessHost','UtilityAgent')][string[]]$NativeComponents=@(),[switch]$InstallDependencies)
+param([string]$InstallRoot,[ValidateSet('DesktopAgent','ProcessHost','UtilityAgent','MeshKvmHost')][string[]]$NativeComponents=@(),[switch]$InstallDependencies)
 $ErrorActionPreference='Stop'
 $pcInstallMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
 $pcMutexOwned=$false
@@ -28,18 +28,11 @@ $pcNode=$pcNodeMatch.Groups[1].Value
 $pcReleasePrefix=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'PersonalCommands\releases')).TrimEnd('\')+'\'
 $pcInitialRoot=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'PersonalCommands\agent')).TrimEnd('\')
 if($pcMeshTask){
- if($pcMeshTask.Actions.Count -ne 1){throw 'The existing Mesh KVM task was not recognized; the installed tasks were preserved.'}
- $pcMeshArgs=$pcMeshTask.Actions[0].Arguments
- $pcMeshLaunch=[regex]::Match($pcMeshArgs,'-File "([^"]+\\native\\windows\\launch-mesh-kvm-sidecar\.ps1)"').Groups[1].Value
- $pcMeshState=[regex]::Match($pcMeshArgs,'-StateDir "([^"]+)"').Groups[1].Value
- $pcMeshRoot=if($pcMeshLaunch){[IO.Path]::GetFullPath((Split-Path (Split-Path (Split-Path $pcMeshLaunch -Parent) -Parent) -Parent))}else{''}
+ $pcMeshInfo=Get-PcMeshKvmTaskActionInfo $pcMeshTask
  $pcExpectedState=[IO.Path]::GetFullPath((Get-PcDeviceStateDir))
- $pcExpectedExe="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
- if($pcMeshTask.Actions[0].Execute -ine $pcExpectedExe -or
-  -not (Test-PcTaskOwnedByCurrentUser $pcMeshTask.Principal.UserId) -or
-  $pcMeshTask.Principal.RunLevel -ne 'Limited' -or -not $pcMeshLaunch -or -not $pcMeshState -or
-  ([IO.Path]::GetFullPath($pcMeshState) -ine $pcExpectedState) -or
-  (-not $pcMeshRoot.StartsWith($pcReleasePrefix,[StringComparison]::OrdinalIgnoreCase) -and $pcMeshRoot.TrimEnd('\') -ine $pcInitialRoot)){throw 'The existing Mesh KVM task was not recognized; the installed tasks were preserved.'}
+ if(-not $pcMeshInfo -or -not (Test-PcTaskOwnedByCurrentUser $pcMeshTask.Principal.UserId) -or
+  $pcMeshTask.Principal.RunLevel -ne 'Limited' -or $pcMeshInfo.state -ine $pcExpectedState -or $pcMeshInfo.node -ine ([IO.Path]::GetFullPath($pcNode)) -or
+  (-not $pcMeshInfo.root.StartsWith($pcReleasePrefix,[StringComparison]::OrdinalIgnoreCase) -and $pcMeshInfo.root.TrimEnd('\') -ine $pcInitialRoot)){throw 'The existing Mesh KVM task was not recognized; the installed tasks were preserved.'}
 }
 if(-not $InstallRoot){$InstallRoot=Join-Path $pcReleasePrefix ($pcCommit.Substring(0,12)+'-runtime-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')+'\agent')}
 $pcCandidate=[IO.Path]::GetFullPath($InstallRoot)
@@ -48,8 +41,11 @@ if(-not $pcCandidate.StartsWith($pcReleasePrefix,[StringComparison]::OrdinalIgno
 if(Test-Path -LiteralPath $pcCandidate){throw 'The candidate release folder already exists.'}
 if(-not $InstallDependencies -and (Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot 'package-lock.json')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $pcSourceRoot 'package-lock.json')).Hash){throw 'Runtime dependencies changed. Stage the locked dependencies with -InstallDependencies before activation.'}
 $pcNativeHashes=@{}
-foreach($pcName in @('DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe')){if(Test-Path -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName))){$pcNativeHashes[$pcName]=(Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash}}
+foreach($pcName in @('DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','MeshKvmHost.exe')){if(Test-Path -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName))){$pcNativeHashes[$pcName]=(Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot ('bin\windows\'+$pcName)) -Algorithm SHA256).Hash}}
 $pcNativeComponents=@($NativeComponents | Select-Object -Unique)
+# The independent screen task must never retain the old console host. Build
+# the GUI-subsystem host from this exact source in every candidate release.
+if($pcNativeComponents -notcontains 'MeshKvmHost'){$pcNativeComponents+= 'MeshKvmHost'}
 $pcRebuildNative=$pcNativeComponents.Count -gt 0
 New-Item -ItemType Directory -Path $pcCandidate -Force | Out-Null
 foreach($pcPart in @('native','bin')){Copy-Item -LiteralPath (Join-Path $pcPreviousRoot $pcPart) -Destination $pcCandidate -Recurse}
@@ -57,7 +53,7 @@ foreach($pcPart in @('src','scripts','protocol','package.json','package-lock.jso
 Set-PcRuntimeDependencies -PreviousRoot $pcPreviousRoot -CandidateRoot $pcCandidate -NodePath $pcNode -InstallDependencies:$InstallDependencies
 foreach($pcPart in @('launch-device.ps1','device-lifecycle.ps1','process-job.ps1','installer-handoff.ps1','local-control.ps1','maintenance-setup.ps1','system.ps1')){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcPart)) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
 Copy-Item -LiteralPath (Join-Path $pcSourceRoot 'native\windows\launch-mesh-kvm-sidecar.ps1') -Destination (Join-Path $pcCandidate 'native\windows') -Force
-foreach($pcComponent in $pcNativeComponents){Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcComponent+'.cs')) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
+foreach($pcComponent in $pcNativeComponents){$pcSourceName=if($pcComponent -eq 'MeshKvmHost'){'ProcessHost'}else{$pcComponent};Copy-Item -LiteralPath (Join-Path $pcSourceRoot ('native\windows\'+$pcSourceName+'.cs')) -Destination (Join-Path $pcCandidate 'native\windows') -Force}
 if($pcRebuildNative){
  & (Join-Path $pcCandidate 'scripts\build-windows-native.ps1') -Components $pcNativeComponents
 }
@@ -124,23 +120,26 @@ try {
 }catch{
  $pcFailure=$_.Exception.Message
  if($pcMeshTouched){
-  try{Stop-PcDeviceTaskAndWait -TaskName $pcMeshTask.TaskName}
+  try{Disable-ScheduledTask -TaskName $pcMeshTask.TaskName|Out-Null;Stop-PcDeviceTaskAndWait -TaskName $pcMeshTask.TaskName}
   catch{throw ('UPDATE_RECOVERY_REQUIRED: Mesh KVM task did not stop before rollback. Both task definitions are saved. '+$pcFailure)}
  }
  if($pcPrimaryTouched){
   try{Stop-PcDeviceTaskAndWait -TaskName $pcTask.TaskName}
   catch{throw ('UPDATE_RECOVERY_REQUIRED: Task did not stop before rollback. The saved previous-task.xml and both releases are retained. '+$pcFailure)}
  }
- if($pcMeshTask){if($pcMeshSuspendedBefore -or ($pcKeepDisconnected -and $pcMeshShouldRun)){Set-PcMeshKvmSuspended (Get-PcDeviceStateDir)}else{Clear-PcMeshKvmSuspended (Get-PcDeviceStateDir)}}
+ if($pcMeshTask){
+  if($pcMeshInfo.kind -eq 'legacy_powershell'){Clear-PcMeshKvmSuspended (Get-PcDeviceStateDir)}
+  elseif($pcMeshSuspendedBefore -or ($pcKeepDisconnected -and $pcMeshShouldRun)){Set-PcMeshKvmSuspended (Get-PcDeviceStateDir)}
+  else{Clear-PcMeshKvmSuspended (Get-PcDeviceStateDir)}
+ }
  if($pcPrimaryTouched){
   Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcPreviousXml -Force | Out-Null
   if(-not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcTask.TaskName}
  }
  if($pcMeshTouched){
-  $pcMeshRestoreXml=$pcMeshPreviousXml
-  if($pcKeepDisconnected -and $pcMeshPreviouslyEnabled){$pcMeshRestoreDocument=[xml]$pcMeshRestoreXml;$pcMeshRestoreDocument.Task.Settings.Enabled='false';$pcMeshRestoreXml=$pcMeshRestoreDocument.OuterXml}
-  Register-ScheduledTask -TaskName $pcMeshTask.TaskName -Xml $pcMeshRestoreXml -Force|Out-Null
-  if($pcMeshPreviouslyEnabled -and -not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcMeshTask.TaskName}
+  $pcMeshRollback=Get-PcMeshKvmRollbackPlan -PreviousXml $pcMeshPreviousXml -PreviousKind $pcMeshInfo.kind -PreviouslyEnabled ([bool]$pcMeshPreviouslyEnabled) -KeepDisconnected ([bool]$pcKeepDisconnected)
+  Register-ScheduledTask -TaskName $pcMeshTask.TaskName -Xml $pcMeshRollback.xml -Force|Out-Null
+  if($pcMeshRollback.restart){Start-ScheduledTask -TaskName $pcMeshTask.TaskName}
  }
  if($pcPrimaryTouched -and -not $pcKeepDisconnected){
   $pcRollbackReady=$false;$pcRollbackDeadline=[DateTime]::UtcNow.AddSeconds(45)
@@ -156,6 +155,7 @@ try {
   }while(-not $pcRollbackReady -and [DateTime]::UtcNow -lt $pcRollbackDeadline)
   if(-not $pcRollbackReady){throw ('UPDATE_RECOVERY_REQUIRED: Previous task registration was restored but connection recovery was not verified. '+$pcFailure)}
  }
+ if($pcMeshRollback.legacyDisabled){throw ('The previous primary installation has been restored; the legacy hidden PowerShell Mesh task remains disabled to protect foreground control. '+$pcFailure)}
  throw ('The previous installation has been restored. '+$pcFailure)
 }
 # Keep the Desktop control panel on the same release as its scheduled worker.

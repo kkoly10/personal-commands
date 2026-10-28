@@ -5,7 +5,7 @@ import {verifyCompanion} from '../src/companion/package.mjs';
 import {readRuntimeProvenance} from '../src/installation/runtime-provenance.mjs';
 
 const root=path.resolve(process.argv[2]??fileURLToPath(new URL('../',import.meta.url)));
-const required=['scripts/start-mesh-kvm-sidecar.mjs','native/windows/launch-mesh-kvm-sidecar.ps1',
+const required=['scripts/start-mesh-kvm-sidecar.mjs','native/windows/launch-mesh-kvm-sidecar.ps1','bin/windows/MeshKvmHost.exe',
  'src/devices/mesh-kvm-sidecar.mjs','src/devices/optional-mesh-listener.mjs'];
 try{
  if(process.platform!=='win32')throw Error('WINDOWS_REQUIRED');

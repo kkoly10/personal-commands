@@ -44,7 +44,7 @@ if($bundled){
  $nodePath=(Get-Command node.exe).Source
  Push-Location $InstallRoot
  try{& npm.cmd ci --ignore-scripts;if($LASTEXITCODE -ne 0){throw 'Dependency installation failed'}}finally{Pop-Location}
- if(Test-Path -LiteralPath (Join-Path $sourceRoot 'bin\windows\UtilityAgent.exe')){Copy-Item -LiteralPath (Join-Path $sourceRoot 'bin') -Destination $InstallRoot -Recurse}else{& (Join-Path $InstallRoot 'scripts\build-windows-native.ps1')}
+ if((Test-Path -LiteralPath (Join-Path $sourceRoot 'bin\windows\UtilityAgent.exe')) -and (Test-Path -LiteralPath (Join-Path $sourceRoot 'bin\windows\MeshKvmHost.exe'))){Copy-Item -LiteralPath (Join-Path $sourceRoot 'bin') -Destination $InstallRoot -Recurse}else{& (Join-Path $InstallRoot 'scripts\build-windows-native.ps1')}
  & $nodePath (Join-Path $InstallRoot 'scripts\preflight-windows-native.mjs') --record-manifest
  if($LASTEXITCODE -ne 0){throw 'Native startup failed. The previous installed task remains active.'}
 }

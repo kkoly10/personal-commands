@@ -27,12 +27,10 @@ try{
   $primaryXml=Export-ScheduledTask -TaskName $TaskName
  }
  if($meshTask){
-  $expectedMesh='-File "'+(Join-Path $InstallRoot 'native\windows\launch-mesh-kvm-sidecar.ps1')+'"'
-  $stateMatch='-StateDir "'+$stateDir+'"'
-  if($meshTask.Actions.Count -ne 1 -or $meshTask.Actions[0].Execute -ine $powershell -or
+  $meshInfo=Get-PcMeshKvmTaskActionInfo $meshTask
+  if(-not $meshInfo -or
    -not (Test-PcTaskOwnedByCurrentUser $meshTask.Principal.UserId) -or $meshTask.Principal.RunLevel -ne 'Limited' -or
-   -not $meshTask.Actions[0].Arguments.Contains($expectedMesh) -or
-   -not $meshTask.Actions[0].Arguments.Contains($stateMatch)){
+   $meshInfo.root -ine $InstallRoot -or $meshInfo.state -ine $stateDir){
    throw 'MESH_KVM_FOREIGN_TASK: This version cannot remove the separate Mesh screen task. Both tasks were preserved.'
   }
   $meshXml=Export-ScheduledTask -TaskName $meshName

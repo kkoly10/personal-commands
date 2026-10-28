@@ -23,19 +23,20 @@ try{
  $initial=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'PersonalCommands\agent')).TrimEnd('\')
  if(-not $root.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase) -and $root.TrimEnd('\') -ine $initial){throw 'MESH_KVM_RELEASE_OUTSIDE_MANAGED_ROOT'}
  $sidecar=Join-Path $root 'scripts\start-mesh-kvm-sidecar.mjs'
- $launcher=Join-Path $root 'native\windows\launch-mesh-kvm-sidecar.ps1'
  & $node (Join-Path $root 'scripts\verify-mesh-kvm-release.mjs') $root
  if($LASTEXITCODE -ne 0){throw 'MESH_KVM_RELEASE_UNVERIFIED'}
+ $hostExe=Join-Path $root 'bin\windows\MeshKvmHost.exe'
+ $probeStart=New-Object Diagnostics.ProcessStartInfo
+ $probeStart.FileName=$hostExe;$probeStart.Arguments='--self-check';$probeStart.UseShellExecute=$false;$probeStart.CreateNoWindow=$true
+ $probe=[Diagnostics.Process]::Start($probeStart)
+ if(-not $probe){throw 'MESH_KVM_WINDOWLESS_HOST_UNAVAILABLE'}
+ try{if(-not $probe.WaitForExit(10000)){try{$probe.Kill();[void]$probe.WaitForExit(5000)}catch{};throw 'MESH_KVM_WINDOWLESS_HOST_UNAVAILABLE'};if($probe.ExitCode -ne 0){throw 'MESH_KVM_WINDOWLESS_HOST_UNAVAILABLE'}}finally{$probe.Dispose()}
  $previous=Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
  if($previous){
-  if($previous.Actions.Count -ne 1 -or $previous.Actions[0].Execute -ine $powershell -or
-   -not (Test-PcTaskOwnedByCurrentUser $previous.Principal.UserId) -or $previous.Principal.RunLevel -ne 'Limited'){throw 'MESH_KVM_FOREIGN_TASK'}
-  $oldArg=$previous.Actions[0].Arguments
-  $oldLauncher=[regex]::Match($oldArg,'-File "([^"]+\\native\\windows\\launch-mesh-kvm-sidecar\.ps1)"').Groups[1].Value
-  $oldState=[regex]::Match($oldArg,'-StateDir "([^"]+)"').Groups[1].Value
-  $oldRoot=if($oldLauncher){[IO.Path]::GetFullPath((Split-Path (Split-Path (Split-Path $oldLauncher -Parent) -Parent) -Parent))}else{''}
-  if(-not $oldLauncher -or -not $oldState -or ([IO.Path]::GetFullPath($oldState) -ine $StateDir) -or
-   (-not $oldRoot.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase) -and $oldRoot.TrimEnd('\') -ine $initial)){throw 'MESH_KVM_FOREIGN_TASK'}
+  $oldInfo=Get-PcMeshKvmTaskActionInfo $previous
+  if(-not $oldInfo -or -not (Test-PcTaskOwnedByCurrentUser $previous.Principal.UserId) -or
+   $previous.Principal.RunLevel -ne 'Limited' -or $oldInfo.state -ine $StateDir -or $oldInfo.node -ine ([IO.Path]::GetFullPath($node)) -or
+   (-not $oldInfo.root.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase) -and $oldInfo.root.TrimEnd('\') -ine $initial)){throw 'MESH_KVM_FOREIGN_TASK'}
  }
  $previousXml=if($previous){Export-ScheduledTask -TaskName $taskName}else{$null}
  if($previousXml){[IO.File]::WriteAllText((Join-Path $StateDir 'mesh-kvm-task-before-install.xml'),$previousXml)}
@@ -70,16 +71,17 @@ try{
   }
  }catch{
   $failure=$_.Exception.Message
-  try{if(Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue){Stop-PcDeviceTaskAndWait -TaskName $taskName}}
+  try{if(Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue){Disable-ScheduledTask -TaskName $taskName|Out-Null;Stop-PcDeviceTaskAndWait -TaskName $taskName}}
   catch{throw ('MESH_KVM_ROLLBACK_NEEDS_ATTENTION: '+$failure)}
-  if($suspendedBefore){Set-PcMeshKvmSuspended $StateDir}elseif(-not $paused){Clear-PcMeshKvmSuspended $StateDir}
+  if($previous -and $oldInfo.kind -eq 'legacy_powershell'){Clear-PcMeshKvmSuspended $StateDir}
+  elseif($suspendedBefore){Set-PcMeshKvmSuspended $StateDir}elseif(-not $paused){Clear-PcMeshKvmSuspended $StateDir}
   if($previousXml){
-   $restoreXml=$previousXml
-   if($paused -and $previous.Settings.Enabled){$restoreDocument=[xml]$restoreXml;$restoreDocument.Task.Settings.Enabled='false';$restoreXml=$restoreDocument.OuterXml}
-   Register-ScheduledTask -TaskName $taskName -Xml $restoreXml -Force|Out-Null
-   if($previous.Settings.Enabled -and -not $paused){Start-ScheduledTask -TaskName $taskName}
+   $rollback=Get-PcMeshKvmRollbackPlan -PreviousXml $previousXml -PreviousKind $oldInfo.kind -PreviouslyEnabled ([bool]$previous.Settings.Enabled) -KeepDisconnected ([bool]$paused)
+   Register-ScheduledTask -TaskName $taskName -Xml $rollback.xml -Force|Out-Null
+   if($rollback.restart){Start-ScheduledTask -TaskName $taskName}
   }
   else{Unregister-ScheduledTask -TaskName $taskName -Confirm:$false -ErrorAction SilentlyContinue}
+  if($rollback.legacyDisabled){throw ('MESH_KVM_LEGACY_TASK_LEFT_DISABLED: Previous task XML was retained, but the hidden PowerShell task was not restarted. '+$failure)}
   throw ('MESH_KVM_PREVIOUS_TASK_RESTORED: '+$failure)
  }
  $finalState=if($paused){'paused'}elseif(-not $start){'disabled'}else{$status.code}
