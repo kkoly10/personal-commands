@@ -21,7 +21,8 @@ try{
  if(-not $worker -or -not $node -or -not $state -or ([IO.Path]::GetFullPath($state) -ine $StateDir)){throw 'MESH_KVM_PRIMARY_TASK_UNRECOGNIZED'}
  $root=[IO.Path]::GetFullPath((Split-Path (Split-Path $worker -Parent) -Parent))
  $prefix=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'PersonalCommands\releases')).TrimEnd('\')+'\'
- if(-not $root.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase)){throw 'MESH_KVM_RELEASE_OUTSIDE_MANAGED_ROOT'}
+ $initial=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'PersonalCommands\agent')).TrimEnd('\')
+ if(-not $root.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase) -and $root.TrimEnd('\') -ine $initial){throw 'MESH_KVM_RELEASE_OUTSIDE_MANAGED_ROOT'}
  $sidecar=Join-Path $root 'scripts\start-mesh-kvm-sidecar.mjs'
  $launcher=Join-Path $root 'native\windows\launch-mesh-kvm-sidecar.ps1'
  & $node (Join-Path $root 'scripts\verify-mesh-kvm-release.mjs') $root
@@ -33,8 +34,9 @@ try{
   $oldArg=$previous.Actions[0].Arguments
   $oldLauncher=[regex]::Match($oldArg,'-File "([^"]+\\native\\windows\\launch-mesh-kvm-sidecar\.ps1)"').Groups[1].Value
   $oldState=[regex]::Match($oldArg,'-StateDir "([^"]+)"').Groups[1].Value
+  $oldRoot=if($oldLauncher){[IO.Path]::GetFullPath((Split-Path (Split-Path (Split-Path $oldLauncher -Parent) -Parent) -Parent))}else{''}
   if(-not $oldLauncher -or -not $oldState -or ([IO.Path]::GetFullPath($oldState) -ine $StateDir) -or
-   -not ([IO.Path]::GetFullPath($oldLauncher)).StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase)){throw 'MESH_KVM_FOREIGN_TASK'}
+   (-not $oldRoot.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase) -and $oldRoot.TrimEnd('\') -ine $initial)){throw 'MESH_KVM_FOREIGN_TASK'}
  }
  $previousXml=if($previous){Export-ScheduledTask -TaskName $taskName}else{$null}
  if($previousXml){[IO.File]::WriteAllText((Join-Path $StateDir 'mesh-kvm-task-before-install.xml'),$previousXml)}

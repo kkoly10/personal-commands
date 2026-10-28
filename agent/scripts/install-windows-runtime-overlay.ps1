@@ -24,22 +24,25 @@ if(-not $pcWorkerMatch.Success -or -not $pcNodeMatch.Success){throw 'The existin
 $pcPreviousRoot=[IO.Path]::GetFullPath((Split-Path (Split-Path $pcWorkerMatch.Groups[1].Value -Parent) -Parent))
 $pcNode=$pcNodeMatch.Groups[1].Value
 $pcReleasePrefix=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'PersonalCommands\releases')).TrimEnd('\')+'\'
+$pcInitialRoot=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'PersonalCommands\agent')).TrimEnd('\')
 if($pcMeshTask){
  if($pcMeshTask.Actions.Count -ne 1){throw 'The existing Mesh KVM task was not recognized; the installed tasks were preserved.'}
  $pcMeshArgs=$pcMeshTask.Actions[0].Arguments
  $pcMeshLaunch=[regex]::Match($pcMeshArgs,'-File "([^"]+\\native\\windows\\launch-mesh-kvm-sidecar\.ps1)"').Groups[1].Value
  $pcMeshState=[regex]::Match($pcMeshArgs,'-StateDir "([^"]+)"').Groups[1].Value
+ $pcMeshRoot=if($pcMeshLaunch){[IO.Path]::GetFullPath((Split-Path (Split-Path (Split-Path $pcMeshLaunch -Parent) -Parent) -Parent))}else{''}
  $pcExpectedState=[IO.Path]::GetFullPath((Get-PcDeviceStateDir))
  $pcExpectedExe="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
  if($pcMeshTask.Actions[0].Execute -ine $pcExpectedExe -or
   $pcMeshTask.Principal.UserId -ine ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value) -or
   $pcMeshTask.Principal.RunLevel -ne 'Limited' -or -not $pcMeshLaunch -or -not $pcMeshState -or
   ([IO.Path]::GetFullPath($pcMeshState) -ine $pcExpectedState) -or
-  -not ([IO.Path]::GetFullPath($pcMeshLaunch)).StartsWith($pcReleasePrefix,[StringComparison]::OrdinalIgnoreCase)){throw 'The existing Mesh KVM task was not recognized; the installed tasks were preserved.'}
+  (-not $pcMeshRoot.StartsWith($pcReleasePrefix,[StringComparison]::OrdinalIgnoreCase) -and $pcMeshRoot.TrimEnd('\') -ine $pcInitialRoot)){throw 'The existing Mesh KVM task was not recognized; the installed tasks were preserved.'}
 }
 if(-not $InstallRoot){$InstallRoot=Join-Path $pcReleasePrefix ($pcCommit.Substring(0,12)+'-runtime-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')+'\agent')}
 $pcCandidate=[IO.Path]::GetFullPath($InstallRoot)
-foreach($pcPath in @($pcPreviousRoot,$pcCandidate)){if(-not $pcPath.StartsWith($pcReleasePrefix,[StringComparison]::OrdinalIgnoreCase)){throw 'Runtime update target was outside the managed release folder.'}}
+if(-not $pcPreviousRoot.StartsWith($pcReleasePrefix,[StringComparison]::OrdinalIgnoreCase) -and $pcPreviousRoot.TrimEnd('\') -ine $pcInitialRoot){throw 'Installed runtime was outside the managed folders.'}
+if(-not $pcCandidate.StartsWith($pcReleasePrefix,[StringComparison]::OrdinalIgnoreCase)){throw 'Runtime update target was outside the managed release folder.'}
 if(Test-Path -LiteralPath $pcCandidate){throw 'The candidate release folder already exists.'}
 if(-not $InstallDependencies -and (Get-FileHash -LiteralPath (Join-Path $pcPreviousRoot 'package-lock.json')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $pcSourceRoot 'package-lock.json')).Hash){throw 'Runtime dependencies changed. Stage the locked dependencies with -InstallDependencies before activation.'}
 $pcNativeHashes=@{}
