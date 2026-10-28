@@ -187,3 +187,12 @@ test('Windows companion includes the independent sidecar launcher and first-inst
  assert.ok(overlay.includes("'native\\windows\\launch-mesh-kvm-sidecar.ps1'"));
  assert.ok(overlay.includes('New-PcMeshKvmTaskXml'));
 });
+
+test('sidecar install and update accept only the initial owned root or versioned releases',async()=>{
+ for(const name of ['install-windows-mesh-kvm-sidecar.ps1','uninstall-windows-mesh-kvm-sidecar.ps1',
+  'install-windows-runtime-overlay.ps1']){
+  const source=await fs.readFile(new URL(`../scripts/${name}`,import.meta.url),'utf8');
+  assert.ok(source.includes('PersonalCommands\\agent'),name);
+  assert.ok(source.includes('PersonalCommands\\releases'),name);
+ }
+});
