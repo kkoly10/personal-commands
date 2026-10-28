@@ -8,14 +8,14 @@ import {WebHubStore} from '../src/web-hub-store.mjs';
 import {browserMcpHandler} from '../src/browser-mcp.mjs';
 import {serveBrowserEntry} from '../src/browser-entry.mjs';
 import {WorkspaceAuth} from '../src/workspace-auth.mjs';
-import {MeshControlTransport,createMeshRecoveryService,parseMeshRecoveryConfig} from '../src/mesh-recovery.mjs';
+import {MeshControlTransport,createMeshRecoveryService,parseMeshRecoveryConfig,overrideMeshRecoveryNode} from '../src/mesh-recovery.mjs';
 import {issueMeshRecoveryKey,meshRecoveryBootstrapSession} from '../src/mesh-recovery-key.mjs';
 import {MeshRpcTransport,createMeshRpcService} from '../src/mesh-recovery-rpc.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
 let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth,meshRecovery;
 function meshRecoveryForMcp(){
  if(!process.env.PC_MESH_RECOVERY_CONFIG)return null;
- const config=parseMeshRecoveryConfig(process.env.PC_MESH_RECOVERY_CONFIG);
+ const config=overrideMeshRecoveryNode(parseMeshRecoveryConfig(process.env.PC_MESH_RECOVERY_CONFIG),process.env.PC_MESH_RECOVERY_NODE_OVERRIDE);
  const diagnostic=process.env.PC_MESH_RECOVERY_USER&&process.env.PC_MESH_RECOVERY_PASSWORD;
  const relay=process.env.PC_MESH_RECOVERY_RELAY_USER&&process.env.PC_MESH_RECOVERY_RELAY_PASSWORD&&process.env.PC_MESH_RECOVERY_SECRET;
  if(!diagnostic&&!relay)return null;
