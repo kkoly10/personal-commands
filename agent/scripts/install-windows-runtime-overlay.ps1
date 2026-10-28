@@ -81,9 +81,11 @@ if($pcMeshTask -and ($pcKeepDisconnected -or -not $pcMeshShouldRun)){$pcMeshDocu
 $pcStatusPath=Join-Path $env:USERPROFILE '.personal-commands-device\connection-status.json'
 $pcMeshStatusPath=Join-Path $env:USERPROFILE '.personal-commands-device\mesh-kvm-sidecar-status.json'
 $pcMeshTouched=$false
+$pcPrimaryTouched=$false
 try {
  if($pcMeshTask -and $pcKeepDisconnected -and $pcMeshShouldRun){Set-PcMeshKvmSuspended (Get-PcDeviceStateDir)}
  if($pcMeshTask){$pcMeshTouched=$true;Disable-ScheduledTask -TaskName $pcMeshTask.TaskName|Out-Null;Stop-PcDeviceTaskAndWait -TaskName $pcMeshTask.TaskName}
+ $pcPrimaryTouched=$true
  Disable-ScheduledTask -TaskName $pcTask.TaskName | Out-Null
  Stop-PcDeviceTaskAndWait -TaskName $pcTask.TaskName
  Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcCandidateXml -Force | Out-Null
@@ -125,18 +127,22 @@ try {
   try{Stop-PcDeviceTaskAndWait -TaskName $pcMeshTask.TaskName}
   catch{throw ('UPDATE_RECOVERY_REQUIRED: Mesh KVM task did not stop before rollback. Both task definitions are saved. '+$pcFailure)}
  }
- try{Stop-PcDeviceTaskAndWait -TaskName $pcTask.TaskName}
- catch{throw ('UPDATE_RECOVERY_REQUIRED: Task did not stop before rollback. The saved previous-task.xml and both releases are retained. '+$pcFailure)}
+ if($pcPrimaryTouched){
+  try{Stop-PcDeviceTaskAndWait -TaskName $pcTask.TaskName}
+  catch{throw ('UPDATE_RECOVERY_REQUIRED: Task did not stop before rollback. The saved previous-task.xml and both releases are retained. '+$pcFailure)}
+ }
  if($pcMeshTask){if($pcMeshSuspendedBefore -or ($pcKeepDisconnected -and $pcMeshShouldRun)){Set-PcMeshKvmSuspended (Get-PcDeviceStateDir)}else{Clear-PcMeshKvmSuspended (Get-PcDeviceStateDir)}}
- Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcPreviousXml -Force | Out-Null
- if(-not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcTask.TaskName}
+ if($pcPrimaryTouched){
+  Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcPreviousXml -Force | Out-Null
+  if(-not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcTask.TaskName}
+ }
  if($pcMeshTouched){
   $pcMeshRestoreXml=$pcMeshPreviousXml
   if($pcKeepDisconnected -and $pcMeshPreviouslyEnabled){$pcMeshRestoreDocument=[xml]$pcMeshRestoreXml;$pcMeshRestoreDocument.Task.Settings.Enabled='false';$pcMeshRestoreXml=$pcMeshRestoreDocument.OuterXml}
   Register-ScheduledTask -TaskName $pcMeshTask.TaskName -Xml $pcMeshRestoreXml -Force|Out-Null
   if($pcMeshPreviouslyEnabled -and -not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcMeshTask.TaskName}
  }
- if(-not $pcKeepDisconnected){
+ if($pcPrimaryTouched -and -not $pcKeepDisconnected){
   $pcRollbackReady=$false;$pcRollbackDeadline=[DateTime]::UtcNow.AddSeconds(45)
   do{
    Start-Sleep -Milliseconds 250

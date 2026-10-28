@@ -321,6 +321,46 @@ test('Windows lifecycle keeps Mesh task disabled with primary and removes it on 
  assert.doesNotMatch(install+overlay,/WAITING_FOR_WORKER_PORT/);
 });
 
+test('Mesh stop failure before primary mutation preserves the online primary task',async()=>{
+ const source=await fs.readFile(new URL('../scripts/install-windows-runtime-overlay.ps1',import.meta.url),'utf8');
+ const begin=source.indexOf('$pcMeshTouched=$false'),end=source.indexOf('# Keep the Desktop control panel',begin);
+ assert(begin>=0&&end>begin);
+ const transaction=source.slice(begin,end);
+ assert.match(transaction,/\$pcMeshTouched=\$false\s+\$pcPrimaryTouched=\$false/);
+ assert(transaction.indexOf('Stop-PcDeviceTaskAndWait -TaskName $pcMeshTask.TaskName')<
+  transaction.indexOf('$pcPrimaryTouched=$true'));
+ const rollback=transaction.slice(transaction.indexOf('\n}catch{\n $pcFailure='));
+ assert.match(rollback,/if\(\$pcPrimaryTouched\)\{\s+try\{Stop-PcDeviceTaskAndWait -TaskName \$pcTask.TaskName\}/);
+ assert.match(rollback,/if\(\$pcPrimaryTouched\)\{\s+Register-ScheduledTask -TaskName \$pcTask.TaskName/);
+ assert.match(rollback,/if\(\$pcPrimaryTouched -and -not \$pcKeepDisconnected\)\{/);
+ if(process.platform!=='win32')return;
+ // Run the exact transaction with mock task operations. The first Mesh stop
+ // fails, then rollback restores Mesh; primary must never receive a command.
+ const setup=[
+  "$ErrorActionPreference='Stop'",
+  "$script:calls=New-Object 'System.Collections.Generic.List[string]'",
+  '$script:meshStops=0',
+  "$pcMeshTask=@{TaskName='mesh'};$pcTask=@{TaskName='primary'}",
+  '$pcKeepDisconnected=$false;$pcMeshShouldRun=$true;$pcMeshSuspendedBefore=$false;$pcMeshPreviouslyEnabled=$true',
+  "$pcMeshPreviousXml='<Task />';$pcPreviousXml='<Task />'",
+  "function Get-PcDeviceStateDir {'C:\\fixture'}",
+  'function Set-PcMeshKvmSuspended {}',
+  'function Clear-PcMeshKvmSuspended {}',
+  'function Disable-ScheduledTask {param($TaskName);[void]$script:calls.Add("disable:$TaskName")}',
+  'function Stop-PcDeviceTaskAndWait {param($TaskName);[void]$script:calls.Add("stop:$TaskName");if($TaskName -eq "mesh"){$script:meshStops++;if($script:meshStops -eq 1){throw "fixture Mesh stop failure"}}}',
+  'function Register-ScheduledTask {param($TaskName,$Xml,[switch]$Force);[void]$script:calls.Add("register:$TaskName")}',
+  'function Start-ScheduledTask {param($TaskName);[void]$script:calls.Add("start:$TaskName")}'
+ ].join('\n');
+ const command=setup+'\ntry{\n'+transaction+'\n}catch{$script:failure=$_.Exception.Message}\n'+
+  '@{calls=@($script:calls.ToArray());failure=$script:failure}|ConvertTo-Json -Compress';
+ const exe=path.join(process.env.SystemRoot,'System32','WindowsPowerShell','v1.0','powershell.exe');
+ const result=spawnSync(exe,['-NoProfile','-NonInteractive','-Command',command],{encoding:'utf8',timeout:10000});
+ assert.equal(result.status,0,result.stderr||result.stdout);
+ const observed=JSON.parse(result.stdout.trim());
+ assert.deepEqual(observed.calls,['disable:mesh','stop:mesh','stop:mesh','register:mesh','start:mesh']);
+ assert.match(observed.failure,/previous installation has been restored/);
+});
+
 test('Windows short account name resolves to current SID for task owner verification', {skip:process.platform!=='win32'}, async()=>{
  const file=fileURLToPath(new URL('../native/windows/device-lifecycle.ps1',import.meta.url));
  const command=`. '${file.replaceAll("'","''")}'; if(-not (Test-PcTaskOwnedByCurrentUser $env:USERNAME)){exit 42}; if(-not (Test-PcTaskOwnedByCurrentUser ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value))){exit 43}`;
