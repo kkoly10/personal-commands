@@ -1353,7 +1353,7 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "INSTALLED_CORE_DISCOVERY_AND_AUTHENTICATED_BROWSER_VERIFIED_FOLLOWUP_PRESERVATION_OPEN",
+      "status": "INSTALLED_PROCESS_DISCOVERY_AND_SAME_PROFILE_AUTHENTICATED_NAVIGATION_VERIFIED",
       "acceptance": "Discover all running matching Mac browser instances with explicit completeness; bind actions and readback to the observed process lifetime, native window/tab and URL; refuse stale targets without cross-profile fallback or uncertain-action replay; qualify local regressions and actual installed discovery/navigation.",
       "report": "docs/MAC-CHROME-INSTANCE-ROUTING-2026-10-28.md",
       "installedOnOwnerComputers": true
@@ -1377,7 +1377,7 @@
       "reason": "The old runtime treats service shutdown as an explicit browser close for every ready session. Safe continuation requires a Mac GUI detach/persist lifecycle and a separately qualified legacy handoff.",
       "workstreams": ["CONN-01", "FS-7", "QA-02"],
       "displaces": [],
-      "status": "INSTALLED_NORMAL_SHUTDOWN_JOURNAL_AND_AUTHENTICATED_RECOVERY_INDEPENDENTLY_VERIFIED_RAW_DRIVER_RED_RETAINED",
+      "status": "INSTALLED_NORMAL_UPDATE_PERSISTENCE_AND_AUTHENTICATED_RECOVERY_VERIFIED",
       "acceptance": "Actual Mac GUI runtime shutdown preserves browser process/profile/authentication, input and human ownership state, marks uncertain operations without replay, and detaches rather than closing. Default explicit/headless/cloud/Windows cleanup remains unchanged. Qualify failures, source review, a disposable launchd handoff and fresh installed/browser readback before claiming update continuity.",
       "report": "docs/MAC-BROWSER-UPDATE-PRESERVATION-2026-10-28.md",
       "installedOnOwnerComputers": true
@@ -1386,13 +1386,13 @@
       "id": "SCOPE-074",
       "title": "Bounded browser actionability tolerates successful guard and protocol latency",
       "origin": "October 28 owner request to repair agent discovery/navigation; an optional installed authenticated-page click failed during final acceptance.",
-      "reason": "A disposable stable real Chromium button reproduces a false unstable-element failure: successful 220 ms authorization guards consume the wall-clock sampling budget before enough identical geometry probes occur. This reproduction does not establish the cause of the separate Vercel click failure.",
+      "reason": "A disposable stable real Chromium button reproduces false unstable-element failures: successful 220 ms authorization guards, then successful 600 ms protocol replies, consume the sampling budget before enough identical geometry probes occur. These reproductions do not establish the cause of each separate Vercel click failure.",
       "workstreams": ["FS-7", "QA-02"],
       "displaces": [],
-      "status": "OWNED_GUARD_AND_PROTOCOL_LATENCY_RED_GREEN_VERIFIED_FINAL_NATIVE_INSTALL_PENDING",
-      "acceptance": "Allow bounded stable-target sampling under successful guard latency, retain an absolute ceiling and sample limit, preserve fresh hit testing, final post-journal checks, cancellation and no pressed-click replay. Qualify slow valid, cancelled and covered targets without claiming the unrelated live failure resolved until retested.",
+      "status": "FINAL_MAC_FULL_QUALIFIED_INSTALLED_AUTHENTICATED_CLICK_NAVIGATION_VERIFIED",
+      "acceptance": "Allow bounded stable-target sampling under successful guard and protocol latency, retain an absolute ceiling and sample limit, preserve fresh hit testing, final post-journal checks, cancellation and no pressed-click replay. Qualify slow valid, cancelled and covered targets and separately verify actual installed authenticated navigation.",
       "report": "docs/BROWSER-ACTIONABILITY-GUARD-LATENCY-2026-10-28.md",
-      "installedOnOwnerComputers": false
+      "installedOnOwnerComputers": true
     }
   ]
 }

@@ -1,0 +1,395 @@
+{
+  "sourceCommit": "72479b0ece43cf2a8a63e100e8862df1315aa0f2",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "recovery": {
+    "pid": 13057,
+    "url": "https://vercel.com/komlan-kouhikos-projects",
+    "pages": [
+      {
+        "url": "https://vercel.com/komlan-kouhikos-projects",
+        "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A"
+      }
+    ],
+    "runId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "state": "ready",
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "recovery": {
+      "reconnected": true,
+      "inputRelease": "No website outcome inferred",
+      "targetReplaced": false,
+      "needsNavigation": false,
+      "navigationReplayed": false,
+      "websiteOperationsReplayed": false
+    },
+    "windowId": 863307955,
+    "artifacts": [],
+    "execution": "local",
+    "profileId": "pc-supabase-crecy-audit-20261026",
+    "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "controller": "agent",
+    "leaseEpoch": 16,
+    "operationId": "mac724-final-auth-reconnect-20261028",
+    "capabilities": {
+      "uploads": true,
+      "semantic": true,
+      "downloads": true,
+      "navigation": true,
+      "localViewer": true,
+      "wholeDesktop": false,
+      "cloudRecovery": false,
+      "localRecovery": true,
+      "mainFrameOnly": true,
+      "viewportCapture": true
+    },
+    "windowBounds": {
+      "top": 30,
+      "left": 22,
+      "width": 1280,
+      "height": 800,
+      "windowState": "normal"
+    },
+    "documentGeneration": 23,
+    "viewportGeneration": 16,
+    "requestId": "704f476a-26cf-430b-a60c-812c3f227fa9",
+    "requestState": "completed"
+  },
+  "beforeClick": {
+    "requestId": "5e7184fe-46ec-497b-9d03-ad7d317891b3",
+    "pid": 13057,
+    "windowId": 863307955,
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "url": "https://vercel.com/komlan-kouhikos-projects",
+    "title": "Vercel",
+    "observationId": "dd48edde-7e5d-4979-a8b7-00c526a946a4",
+    "documentGeneration": 23,
+    "truncated": true,
+    "signals": [
+      {
+        "ref": "e11",
+        "name": "komlan kouhiko's projects Pro",
+        "role": "link"
+      },
+      {
+        "ref": "e14",
+        "name": "Avatar for kkoly10 kkoly10",
+        "role": "button"
+      },
+      {
+        "ref": "e58",
+        "name": "personal-commands-connection",
+        "role": "link"
+      },
+      {
+        "ref": "e205",
+        "name": "personal-commands-connection",
+        "role": "StaticText"
+      }
+    ]
+  },
+  "singlePointerClick": {
+    "delivery": "completed",
+    "artifacts": [],
+    "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "operationId": "mac724-project-overview-click-20261028",
+    "effectOutcome": "unknown",
+    "verificationScope": "INPUT_DELIVERY_ONLY",
+    "documentGeneration": 23,
+    "viewportGeneration": 16,
+    "requestId": "61f27538-e2c9-49c5-8bd3-f8a850b85e51",
+    "requestState": "completed"
+  },
+  "immediateIndependentReadback": {
+    "requestId": "b0d233f7-8c44-4d8f-9aeb-d018e4da74ab",
+    "pid": 13057,
+    "windowId": 863307955,
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "url": "https://vercel.com/komlan-kouhikos-projects/personal-commands-connection",
+    "title": "",
+    "observationId": "d6450ad9-634b-43ea-a57c-fd796b9a9b6b",
+    "documentGeneration": 24,
+    "truncated": true,
+    "signals": [
+      {
+        "ref": "e6",
+        "name": "personal-commands-connection",
+        "role": "link"
+      },
+      {
+        "ref": "e11",
+        "name": "komlan kouhiko's projects Pro",
+        "role": "link"
+      },
+      {
+        "ref": "e14",
+        "name": "Avatar for kkoly10 kkoly10",
+        "role": "button"
+      },
+      {
+        "ref": "e16",
+        "name": "personal-commands-connection",
+        "role": "StaticText"
+      },
+      {
+        "ref": "e41",
+        "name": "Production Deployment",
+        "role": "heading"
+      },
+      {
+        "ref": "e80",
+        "name": "Production Deployment",
+        "role": "StaticText"
+      }
+    ]
+  },
+  "settledIndependentReadback": {
+    "requestId": "6ab2dd81-e33f-40d6-92ab-e59fe5972872",
+    "pid": 13057,
+    "windowId": 863307955,
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "url": "https://vercel.com/komlan-kouhikos-projects/personal-commands-connection",
+    "title": "personal-commands-connection - Overview – Vercel",
+    "observationId": "66760d70-e424-470e-b7ea-08c31942ee8f",
+    "documentGeneration": 24,
+    "truncated": true,
+    "signals": [
+      {
+        "ref": "e7",
+        "name": "personal-commands-connection",
+        "role": "link"
+      },
+      {
+        "ref": "e13",
+        "name": "komlan kouhiko's projects Pro",
+        "role": "link"
+      },
+      {
+        "ref": "e16",
+        "name": "Avatar for kkoly10 kkoly10",
+        "role": "button"
+      },
+      {
+        "ref": "e18",
+        "name": "personal-commands-connection",
+        "role": "StaticText"
+      },
+      {
+        "ref": "e138",
+        "name": "Production Deployment",
+        "role": "heading"
+      },
+      {
+        "ref": "e198",
+        "name": "Production Deployment",
+        "role": "StaticText"
+      }
+    ]
+  },
+  "explicitRestore": {
+    "delivery": "completed",
+    "artifacts": [],
+    "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "operationId": "mac724-restore-original-dashboard-20261028",
+    "effectOutcome": "observed",
+    "verificationScope": "BROWSER_STATE_READBACK",
+    "documentGeneration": 28,
+    "viewportGeneration": 16,
+    "requestId": "63a73a08-237c-4ced-9619-4f0f7edfa821",
+    "requestState": "completed"
+  },
+  "finalOriginalDashboard": {
+    "requestId": "86b01a57-49ab-45a1-a22a-0a76d9d9bb0c",
+    "pid": 13057,
+    "windowId": 863307955,
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "url": "https://vercel.com/komlan-kouhikos-projects",
+    "title": "Vercel",
+    "observationId": "92b2d717-4a6f-487a-a02c-7cafd0f041db",
+    "documentGeneration": 28,
+    "truncated": true,
+    "signals": [
+      {
+        "ref": "e11",
+        "name": "komlan kouhiko's projects Pro",
+        "role": "link"
+      },
+      {
+        "ref": "e14",
+        "name": "Avatar for kkoly10 kkoly10",
+        "role": "button"
+      },
+      {
+        "ref": "e58",
+        "name": "personal-commands-connection",
+        "role": "link"
+      },
+      {
+        "ref": "e203",
+        "name": "personal-commands-connection",
+        "role": "StaticText"
+      }
+    ]
+  },
+  "finalAllFiveProcessLifetimes": {
+    "readRequestId": "6f46cc73-e465-4357-9223-ff3437802f44",
+    "instances": [
+      {
+        "app": "Google Chrome",
+        "processId": 13057,
+        "processStart": "1792994003.719605",
+        "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": true,
+        "hidden": false,
+        "terminated": false
+      },
+      {
+        "app": "Google Chrome",
+        "processId": 16762,
+        "processStart": "1793103717.680394",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": false,
+        "hidden": false,
+        "terminated": false
+      },
+      {
+        "app": "Google Chrome",
+        "processId": 16763,
+        "processStart": "1793103717.710631",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": false,
+        "hidden": false,
+        "terminated": false
+      },
+      {
+        "app": "Google Chrome",
+        "processId": 87320,
+        "processStart": "1792823509.659600",
+        "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": false,
+        "hidden": false,
+        "terminated": false
+      },
+      {
+        "app": "Google Chrome",
+        "processId": 98841,
+        "processStart": "1793183073.167390",
+        "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": false,
+        "hidden": false,
+        "terminated": false
+      }
+    ],
+    "frontmostPid": 13057
+  },
+  "finalHealth": {
+    "ok": true,
+    "mode": "full",
+    "release": {
+      "createdAt": "2026-10-28T17:49:39.798Z",
+      "treeDigest": "5b3ac0cfd49b68f40aaab75fca6a752437bc4e641b8d75080bab9061d80eb15a",
+      "sourceCommit": "72479b0ece43cf2a8a63e100e8862df1315aa0f2"
+    },
+    "processId": 68070,
+    "timestamp": "2026-10-28T17:52:34.386Z",
+    "killSwitch": {
+      "active": false,
+      "reason": "MARKER_ABSENT",
+      "safetyHoldActive": false,
+      "ownerEmergencyStopActive": false
+    },
+    "controlLimits": {
+      "keyboard": {
+        "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+      },
+      "mouseFallback": {
+        "enabled": false,
+        "reasonCode": "COORDINATE_CLICK_DISABLED"
+      },
+      "screenCapture": {
+        "enabled": true,
+        "osPermission": "NOT_PROBED_BY_HEALTH",
+        "maximumInlineBytes": 2097152
+      },
+      "systemDialogs": {
+        "cancelTool": "ui.cancel_system_dialog",
+        "osPermission": "CHECK_WITH_DISCOVERY_TOOL",
+        "discoveryTool": "ui.system_dialogs",
+        "authentication": "HUMAN_REQUIRED",
+        "allSystemScreensSupported": false
+      }
+    },
+    "policyProfile": "personal_trusted_owner",
+    "configuredMode": "developer",
+    "processSessions": 1,
+    "killSwitchActive": false,
+    "ownerTrustActive": true,
+    "safetyHoldActive": false,
+    "runtimeProvenance": {
+      "state": "unrecorded",
+      "nativeVerified": false,
+      "sourceVerified": false,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "authorizationBasis": "local_user_consent",
+    "localConsentStatus": "LOCAL_USER_FULL_CONTROL",
+    "processUptimeSeconds": 122,
+    "connectionDiagnostics": {
+      "state": "observed",
+      "source": "fixed_first_party_lifecycle_fields",
+      "status": {
+        "state": "connected",
+        "failures": 0,
+        "processId": 68070,
+        "telemetry": {
+          "failedWrites": 0
+        },
+        "updatedAt": "2026-10-28T17:52:34.376Z",
+        "ageSeconds": 0,
+        "activeCommands": 0,
+        "matchesCurrentProcess": true
+      },
+      "supervisor": {
+        "state": "absent",
+        "events": [],
+        "malformedRows": 0,
+        "historyLimited": false
+      },
+      "interpretation": "Historical records are evidence, not proof of the current process cause. A stale or unreadable telemetry file alone does not establish that the connected agent is offline.",
+      "lastWorkerFailure": {
+        "state": "absent"
+      }
+    },
+    "ownerEmergencyStopActive": false,
+    "requestId": "9af28865-0358-45c5-95ec-548bb8384b7a",
+    "requestState": "completed"
+  },
+  "verification": {
+    "onePointerInvocation": true,
+    "pointerReplayAttempted": false,
+    "toolReceiptPreservesInputDeliveryOnlyUnknown": true,
+    "projectUrlAuthAndHeadingIndependentlyObserved": true,
+    "originalDashboardRestored": true,
+    "settingsWrites": 0,
+    "browserProcessReplacement": false,
+    "allFiveOriginalLifetimesPreserved": true
+  },
+  "limits": [
+    "The click tool's historical receipt reports input delivery only and unknown website outcome. The separate fresh URL/title/authenticated semantic observations qualify this navigation.",
+    "Semantic snapshots are bounded and truncated. No claim of complete dashboard contents or general website persistence."
+  ]
+}

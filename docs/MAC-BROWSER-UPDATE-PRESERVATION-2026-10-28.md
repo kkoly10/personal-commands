@@ -57,3 +57,11 @@ The ordinary update installed `5c2019c` with Full Control, owner trust and the c
 The [raw restart driver remains failed](evidence/2026-10-28/mac-instance-routing/mac-normal-preservation-5c2019-reconciled.json): its overly strict process-command check treated a transitional post-bootout identity as replacement about four milliseconds after acknowledgement. Independent later readbacks qualify the intended preservation outcome; they do not establish the exact before-start write timestamp or HTTP exit code. The original failure is retained, and no second stop was issued to force a green driver report.
 
 The separate live project-link click still failed its stability check. [SCOPE-074](BROWSER-ACTIONABILITY-GUARD-LATENCY-2026-10-28.md) retains that result and its next concrete latency reproduction. Browser preservation and successful website navigation remain distinct claims.
+
+## Final ordinary READY-session update accepted
+
+The final normal update installed source `72479b0ece43cf2a8a63e100e8862df1315aa0f2`, release tree `5b3ac0cfd49b68f40aaab75fca6a752437bc4e641b8d75080bab9061d80eb15a` (1,956 files), after all eight first-party preflight checks passed. Its reviewed observer allowed the exact known ready authentication session, required other nonclosed sessions to remain recovery-required, and checked aggregate idle/source/process identity before one ordinary rollout. No hard-stop or additional same-release restart was needed.
+
+This final observer completed successfully. After old worker 64710 exited and new worker 68070 was healthy, and **before any recovery call**, the on-disk authentication receipt advanced from `ready`, epoch 13/document generation 20 to `recovery_required`, epoch 14/document generation 21 on the same original page. All five original Chrome lifetimes survived; Full Control, owner trust and the cloud connection were verified. This closes the final ordinary-update persistence gate without reclassifying the earlier strict-driver failures.
+
+Recovery retained the same authenticated browser/page, and a single agent click independently reached the actual Vercel Personal Commands project overview. The raw click receipt and subsequent verified URL/account/page content are kept distinct in [the navigation report](BROWSER-ACTIONABILITY-GUARD-LATENCY-2026-10-28.md).
