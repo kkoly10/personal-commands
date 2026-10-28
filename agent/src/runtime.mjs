@@ -93,6 +93,13 @@ export class AgentRuntime {
     return Object.freeze({
       identity:Object.freeze({clientId:p.clientId,kind:p.kind,generation:p.generation??1}),
       call:(name,args)=>{if(revoked)return Promise.reject(new PolicyError('Client has been revoked.','CLIENT_REVOKED'));return this.call(name,args,{principalToken:token});},
+      // Signed-job metadata belongs to the authenticated transport, not tool
+      // arguments. Retain this client's opaque runtime authority in the closure.
+      callSignedAdmin:(args,adminJob)=>{
+        if(revoked)return Promise.reject(new PolicyError('Client has been revoked.','CLIENT_REVOKED'));
+        if(typeof adminJob?.principal!=='string'||!/^[a-f0-9]{64}$/.test(adminJob.principal)||p.clientId!=='hub-'+adminJob.principal)return Promise.reject(new PolicyError('Signed administrator job required.','ADMIN_JOB_TRANSPORT_INVALID'));
+        return this.call('system.admin.exec',args,{principalToken:token,adminJob});
+      },
       runTask:request=>{if(revoked)return Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED'));return this.runTask(request,{principalToken:token});},
       resumeTask:request=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.runTask(request,{principalToken:token,resume:true}),
       taskStatus:operationId=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.taskStatus(operationId,{principalToken:token}),
