@@ -15,6 +15,17 @@ async function until(predicate,timeoutMs=10000){
  while(Date.now()<deadline){const value=await predicate();if(value)return value;await pause(100);}
  return null;
 }
+async function stopSpawned(child){
+ if(!child)return;
+ if(child.exitCode===null&&child.signalCode===null)child.kill();
+ await until(()=>child.exitCode!==null||child.signalCode!==null,5000);
+}
+async function removeFixture(root){
+ for(let attempt=0;attempt<40;attempt++){
+  try{await fs.rm(root,{recursive:true,force:true});return;}
+  catch(error){if(!['EPERM','EBUSY','ENOTEMPTY'].includes(error?.code)||attempt===39)throw error;await pause(250);}
+ }
+}
 
 test('Mesh KVM task uses a GUI-subsystem host with no console and kill-on-close job',async()=>{
  const build=await fs.readFile(new URL('../scripts/build-windows-native.ps1',import.meta.url),'utf8');
@@ -27,7 +38,7 @@ test('Mesh KVM task uses a GUI-subsystem host with no console and kill-on-close 
  assert.match(lifecycle,/\$command\.InnerText=Join-Path \$InstallRoot 'bin\\windows\\MeshKvmHost\.exe'/);
 });
 
-test('Windows Mesh task host does not own invisible foreground and dies with its supervisor', {skip:process.platform!=='win32'}, async t=>{
+test('Windows Mesh task host preserves visible foreground and stops its supervisor and nested worker', {skip:process.platform!=='win32'}, async t=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-mesh-task-host-'));
  const bin=path.join(root,'bin','windows'),nativeDir=path.join(root,'native','windows'),scripts=path.join(root,'scripts'),state=path.join(root,'state');
  await Promise.all([bin,nativeDir,scripts,state].map(dir=>fs.mkdir(dir,{recursive:true})));
@@ -35,7 +46,7 @@ test('Windows Mesh task host does not own invisible foreground and dies with its
  const source=fileURLToPath(new URL('ProcessHost.cs',native));
  const exe=path.join(bin,'MeshKvmHost.exe'),normalExe=path.join(bin,'ProcessHost.exe'),probeExe=path.join(bin,'ForegroundProbe.exe'),fixtureExe=path.join(bin,'VisibleForegroundFixture.exe');
  const launcher=path.join(nativeDir,'launch-mesh-kvm-sidecar.ps1'),worker=path.join(scripts,'start-mesh-kvm-sidecar.mjs'),ready=path.join(state,'ready.txt');
- let host=null,foregroundFixture=null,supervisorPid=0;
+ let host=null,foregroundFixture=null,supervisorPid=0,nestedWorkerPid=0;
  try{
   const normalBuild=spawnSync(csc,['/nologo','/target:exe','/platform:x64','/out:'+normalExe,'/reference:System.dll','/reference:System.Core.dll','/reference:System.Web.Extensions.dll',source],{encoding:'utf8',timeout:20000});
   assert.equal(normalBuild.status,0,normalBuild.stderr||normalBuild.stdout);
@@ -56,25 +67,46 @@ test('Windows Mesh task host does not own invisible foreground and dies with its
   const probe=async()=>{const report=path.join(root,'foreground.txt');const result=spawnSync(probeExe,[report],{encoding:'utf8',timeout:10000,windowsHide:false});assert.equal(result.status,0,result.stderr||result.stdout);const [hwnd,pid,visible]=(await fs.readFile(report,'utf8')).split('|');return {hwnd:Number(hwnd),pid:Number(pid),visible:visible==='True'};};
   const fixtureReady=path.join(root,'fixture-ready.txt');
   foregroundFixture=spawn(fixtureExe,[fixtureReady],{windowsHide:false,stdio:'ignore'});
-  assert(await until(async()=>{try{return Number(await fs.readFile(fixtureReady,'utf8'))===foregroundFixture.pid;}catch{return false;}}),'Disposable foreground fixture did not start');
-  const before=await until(async()=>{const current=await probe();return current.pid===foregroundFixture.pid&&current.visible?current:null;},5000);
-  if(!before){t.skip('No controllable visible foreground in this Windows session; repeat in an interactive disposable Windows session.');return;}
+  const fixtureStarted=await until(async()=>{try{return Number(await fs.readFile(fixtureReady,'utf8'))===foregroundFixture.pid;}catch{return false;}},5000);
+  const acquired=fixtureStarted?await until(async()=>{const current=await probe();return current.pid===foregroundFixture.pid&&current.visible?current:null;},5000):null;
+  const before=acquired??await probe();
+  if(!acquired)t.diagnostic('Disposable fixture could not acquire foreground; using the existing visible foreground window when available.');
   host=spawn(exe,['--mesh-kvm-task',launcher,process.execPath,worker,state],{windowsHide:false,stdio:'ignore'});
   const observed=await until(async()=>{try{return Number(await fs.readFile(ready,'utf8'))||null;}catch{return null;}});
   assert(observed>0,'Windowless host failed to launch its supervisor');supervisorPid=observed;
   const during=await probe();
-  assert.equal(during.pid,foregroundFixture.pid,'Starting the Mesh host replaced the visible foreground window');
-  assert.equal(during.hwnd,before.hwnd,'Starting the Mesh host replaced the visible foreground handle');
   host.kill();
   assert(await until(()=>!alive(host.pid),10000),'Stopping the task host left its GUI process running');
   assert(await until(()=>!alive(supervisorPid),10000),'Stopping the task host left its PowerShell supervisor running');
+  // Exercise the actual shipped supervisor too. It creates a second job for
+  // Node under the GUI host's job; a dummy PowerShell loop cannot detect a
+  // nested-job launch failure or a child that survives Task Scheduler stop.
+  await Promise.all(['launch-mesh-kvm-sidecar.ps1','device-lifecycle.ps1','process-job.ps1'].map(async name=>{
+   await fs.copyFile(fileURLToPath(new URL(name,native)),path.join(nativeDir,name));
+  }));
+  const nestedReady=path.join(state,'nested-ready.json');
+  await fs.writeFile(worker,'import fs from "node:fs";import path from "node:path";import net from "node:net";const server=net.createServer(s=>s.end("ok"));server.listen(0,"127.0.0.1",()=>fs.writeFileSync(path.join(process.env.PC_DEVICE_STATE,"nested-ready.json"),JSON.stringify({pid:process.pid,port:server.address().port})));\n');
+  host=spawn(exe,['--mesh-kvm-task',launcher,process.execPath,worker,state],{windowsHide:false,stdio:'ignore'});
+  const nested=await until(async()=>{try{return JSON.parse(await fs.readFile(nestedReady,'utf8'));}catch{return null;}},15000);
+  assert(nested?.pid>0&&nested?.port>0,'The real sidecar supervisor did not launch its nested Node job');
+  nestedWorkerPid=nested.pid;
+  const nestedForeground=await probe();
+  await t.test('GUI host and real supervisor retain a visible foreground window',
+   {skip:before.hwnd===0||!before.visible?'No visible foreground was available to this test process.':false},()=>{
+    assert.equal(during.pid,before.pid,'The GUI host replaced the visible foreground process');
+    assert.equal(during.hwnd,before.hwnd,'The GUI host replaced the visible foreground handle');
+    assert.equal(nestedForeground.pid,before.pid,'The real supervisor replaced the visible foreground process');
+    assert.equal(nestedForeground.hwnd,before.hwnd,'The real supervisor replaced the visible foreground handle');
+   });
+  host.kill();
+  assert(await until(()=>!alive(host.pid),10000),'Stopping the real supervisor host left the GUI process running');
+  assert(await until(()=>!alive(nestedWorkerPid),10000),'Stopping the real supervisor host left its Node listener running');
  }finally{
-  if(host&&alive(host.pid))host.kill();
+  await stopSpawned(host);
   if(supervisorPid&&alive(supervisorPid))process.kill(supervisorPid);
-  if(foregroundFixture&&alive(foregroundFixture.pid))foregroundFixture.kill();
-  await until(()=>!host||!alive(host.pid),3000);
-  await until(()=>!foregroundFixture||!alive(foregroundFixture.pid),3000);
-  await fs.rm(root,{recursive:true,force:true});
+  if(nestedWorkerPid&&alive(nestedWorkerPid))process.kill(nestedWorkerPid);
+  await stopSpawned(foregroundFixture);
+  await removeFixture(root);
  }
 });
 
