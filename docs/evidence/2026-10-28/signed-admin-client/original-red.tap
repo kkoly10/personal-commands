@@ -1,0 +1,143 @@
+TAP version 13
+# Subtest: real Windows cloud adapter carries a signed job through its authenticated client closure
+not ok 1 - real Windows cloud adapter carries a signed job through its authenticated client closure
+  ---
+  duration_ms: 120.4343
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\agent\\tests\\windows-cloud-admin-principal.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: 'Unrecognized client authority.'
+  code: 'CLIENT_AUTHENTICATION_REQUIRED'
+  name: 'PolicyError'
+  stack: |-
+    AgentRuntime._context (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:110:75)
+    AgentRuntime.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:167:24)
+    Object.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/devices/windows-cloud-runtime.mjs:23:17)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-cloud-admin-principal.test.mjs:45:19)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: signed administrator transport refuses missing/wrong principals and missing jobs before any provider
+ok 2 - signed administrator transport refuses missing/wrong principals and missing jobs before any provider
+  ---
+  duration_ms: 73.9753
+  type: 'test'
+  ...
+# Subtest: authenticated signed-admin closure is fixed to its own principal and obeys explicit revocation
+not ok 3 - authenticated signed-admin closure is fixed to its own principal and obeys explicit revocation
+  ---
+  duration_ms: 76.6648
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\agent\\tests\\windows-cloud-admin-principal.test.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: 'Unrecognized client authority.'
+  code: 'CLIENT_AUTHENTICATION_REQUIRED'
+  name: 'PolicyError'
+  stack: |-
+    AgentRuntime._context (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:110:75)
+    AgentRuntime.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:167:24)
+    Object.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/devices/windows-cloud-runtime.mjs:23:17)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-cloud-admin-principal.test.mjs:67:2)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: durable registry revocation never reenrolls a signed administrator principal
+not ok 4 - durable registry revocation never reenrolls a signed administrator principal
+  ---
+  duration_ms: 61.8259
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\agent\\tests\\windows-cloud-admin-principal.test.mjs:77:1'
+  failureType: 'testCodeFailure'
+  error: 'Unrecognized client authority.'
+  code: 'CLIENT_AUTHENTICATION_REQUIRED'
+  name: 'PolicyError'
+  stack: |-
+    AgentRuntime._context (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:110:75)
+    AgentRuntime.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:167:24)
+    Object.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/devices/windows-cloud-runtime.mjs:23:17)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-cloud-admin-principal.test.mjs:79:2)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: new authenticated generation replaces the cached client while its old closure stays invalid
+not ok 5 - new authenticated generation replaces the cached client while its old closure stays invalid
+  ---
+  duration_ms: 86.9027
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\agent\\tests\\windows-cloud-admin-principal.test.mjs:86:1'
+  failureType: 'testCodeFailure'
+  error: 'Unrecognized client authority.'
+  code: 'CLIENT_AUTHENTICATION_REQUIRED'
+  name: 'PolicyError'
+  stack: |-
+    AgentRuntime._context (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:110:75)
+    AgentRuntime.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:167:24)
+    Object.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/devices/windows-cloud-runtime.mjs:23:17)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-cloud-admin-principal.test.mjs:88:2)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: revocation during a signed administrator provider suppresses its pending result
+not ok 6 - revocation during a signed administrator provider suppresses its pending result
+  ---
+  duration_ms: 67.7839
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\agent\\tests\\windows-cloud-admin-principal.test.mjs:100:1'
+  failureType: 'testCodeFailure'
+  error: 'Unrecognized client authority.'
+  code: 'CLIENT_AUTHENTICATION_REQUIRED'
+  name: 'PolicyError'
+  stack: |-
+    AgentRuntime._context (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:110:75)
+    AgentRuntime.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:167:24)
+    Object.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/devices/windows-cloud-runtime.mjs:23:17)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-cloud-admin-principal.test.mjs:105:3)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: signed-admin closure retains Full, host-shell, Stop and privacy checks
+not ok 7 - signed-admin closure retains Full, host-shell, Stop and privacy checks
+  ---
+  duration_ms: 67.2412
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-agent-acceptance\\agent\\tests\\windows-cloud-admin-principal.test.mjs:111:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'CLIENT_AUTHENTICATION_REQUIRED'
+    -   code: 'FULL_MODE_REQUIRED'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'FULL_MODE_REQUIRED'
+  actual:
+  error: 'Unrecognized client authority.'
+  stack: |-
+    AgentRuntime._context (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:110:75)
+    AgentRuntime.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/runtime.mjs:167:24)
+    Object.call (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/src/devices/windows-cloud-runtime.mjs:23:17)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-cloud-admin-principal.test.mjs:114:2)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/windows-cloud-admin-principal.test.mjs:114:2)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 1
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1059.4075

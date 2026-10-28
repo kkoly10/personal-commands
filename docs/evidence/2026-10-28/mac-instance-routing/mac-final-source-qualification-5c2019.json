@@ -1,0 +1,67 @@
+{
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "sessionId": "f463dfb4-4054-4f00-b097-602eb2223708",
+  "readRequestId": "df577504-548f-44ca-828a-843584d56efa",
+  "exitCode": 0,
+  "report": {
+    "sourceCommit": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+    "baseCommit": "3148dc0b27325534505b8f885c9f59f6b7e0a20c",
+    "workspace": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028",
+    "startedAt": "2026-10-28T17:28:22.780Z",
+    "checks": [
+      {
+        "name": "roadmap",
+        "exitCode": 0,
+        "signal": null,
+        "errorCode": null,
+        "durationMs": 86,
+        "stdout": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-final-qualification-5c2019c0394f/roadmap.stdout.log",
+        "stdoutSha256": "ad465b6a9bdaf8c8ac941634ebbdb6072bc0ea23bbca65f951d038f6ec52155e",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 518,
+        "stderrBytes": 0,
+        "summary": []
+      },
+      {
+        "name": "agent-check",
+        "exitCode": 0,
+        "signal": null,
+        "errorCode": null,
+        "durationMs": 18823,
+        "stdout": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-final-qualification-5c2019c0394f/agent-check.stdout.log",
+        "stdoutSha256": "95d3c0c20db85690204376382cba940fb82379a11bdc7fe6e5629b7c98a70837",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 62,
+        "stderrBytes": 0,
+        "summary": []
+      },
+      {
+        "name": "agent-full",
+        "exitCode": 0,
+        "signal": null,
+        "errorCode": null,
+        "durationMs": 161708,
+        "stdout": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-final-qualification-5c2019c0394f/agent-full.stdout.log",
+        "stdoutSha256": "a906de5f73b72cf5895291073e628bf8c3c39dd4ada1e9054324f9ffc08f24a4",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 141045,
+        "stderrBytes": 0,
+        "summary": [
+          "ℹ tests 1387",
+          "ℹ suites 0",
+          "ℹ pass 1178",
+          "ℹ fail 0",
+          "ℹ cancelled 0",
+          "ℹ skipped 209",
+          "ℹ duration_ms 161570.895917"
+        ]
+      }
+    ],
+    "ok": true,
+    "initialGitStatus": "",
+    "availableBytesBeforeSuite": 1679441920,
+    "nativeCompositionVerified": true,
+    "finalGitStatus": "",
+    "finishedAt": "2026-10-28T17:31:24.010Z"
+  }
+}

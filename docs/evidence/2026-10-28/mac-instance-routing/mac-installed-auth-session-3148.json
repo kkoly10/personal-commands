@@ -1,0 +1,238 @@
+{
+  "sourceCommit": "3148dc0b27325534505b8f885c9f59f6b7e0a20c",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "health": {
+    "ok": true,
+    "mode": "full",
+    "release": {
+      "createdAt": "2026-10-28T17:06:05.739Z",
+      "treeDigest": "2065bd54a01e49d01dad14a5a14676113690f15570c537cd43cc840f89711ebb",
+      "sourceCommit": "3148dc0b27325534505b8f885c9f59f6b7e0a20c"
+    },
+    "processId": 59371,
+    "timestamp": "2026-10-28T17:12:14.344Z",
+    "killSwitch": {
+      "active": false,
+      "reason": "MARKER_ABSENT",
+      "safetyHoldActive": false,
+      "ownerEmergencyStopActive": false
+    },
+    "controlLimits": {
+      "keyboard": {
+        "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+      },
+      "mouseFallback": {
+        "enabled": false,
+        "reasonCode": "COORDINATE_CLICK_DISABLED"
+      },
+      "screenCapture": {
+        "enabled": true,
+        "osPermission": "NOT_PROBED_BY_HEALTH",
+        "maximumInlineBytes": 2097152
+      },
+      "systemDialogs": {
+        "cancelTool": "ui.cancel_system_dialog",
+        "osPermission": "CHECK_WITH_DISCOVERY_TOOL",
+        "discoveryTool": "ui.system_dialogs",
+        "authentication": "HUMAN_REQUIRED",
+        "allSystemScreensSupported": false
+      }
+    },
+    "policyProfile": "personal_trusted_owner",
+    "configuredMode": "developer",
+    "processSessions": 0,
+    "killSwitchActive": false,
+    "ownerTrustActive": true,
+    "safetyHoldActive": false,
+    "runtimeProvenance": {
+      "state": "unrecorded",
+      "nativeVerified": false,
+      "sourceVerified": false,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "authorizationBasis": "local_user_consent",
+    "localConsentStatus": "LOCAL_USER_FULL_CONTROL",
+    "processUptimeSeconds": 40,
+    "connectionDiagnostics": {
+      "state": "observed",
+      "source": "fixed_first_party_lifecycle_fields",
+      "status": {
+        "state": "connected",
+        "failures": 0,
+        "processId": 59371,
+        "telemetry": {
+          "failedWrites": 0
+        },
+        "updatedAt": "2026-10-28T17:12:14.333Z",
+        "ageSeconds": 0,
+        "activeCommands": 0,
+        "matchesCurrentProcess": true
+      },
+      "supervisor": {
+        "state": "absent",
+        "events": [],
+        "malformedRows": 0,
+        "historyLimited": false
+      },
+      "interpretation": "Historical records are evidence, not proof of the current process cause. A stale or unreadable telemetry file alone does not establish that the connected agent is offline.",
+      "lastWorkerFailure": {
+        "state": "absent"
+      }
+    },
+    "ownerEmergencyStopActive": false,
+    "requestId": "9471206d-8942-4845-b581-5cd4bba662d4",
+    "requestState": "completed"
+  },
+  "catalog": {
+    "source": "DEVICE_ANNOUNCEMENT",
+    "sha256": "179bb0e3ba9f98d151d3618edc343852edf73a4c0a86d6035255115d790edb2b",
+    "nativeBindings": [
+      {
+        "name": "ui.focus_app",
+        "expectedPidAdvertised": true,
+        "expectedProcessStartAdvertised": true
+      },
+      {
+        "name": "browser.open_url",
+        "expectedPidAdvertised": true,
+        "expectedProcessStartAdvertised": true
+      },
+      {
+        "name": "browser.front_url",
+        "expectedPidAdvertised": true,
+        "expectedProcessStartAdvertised": true
+      },
+      {
+        "name": "browser.front_title",
+        "expectedPidAdvertised": true,
+        "expectedProcessStartAdvertised": true
+      },
+      {
+        "name": "browser.list_tabs",
+        "expectedPidAdvertised": true,
+        "expectedProcessStartAdvertised": true
+      },
+      {
+        "name": "browser.navigate",
+        "expectedPidAdvertised": true,
+        "expectedProcessStartAdvertised": true
+      },
+      {
+        "name": "browser.switch_tab",
+        "expectedPidAdvertised": true,
+        "expectedProcessStartAdvertised": true
+      },
+      {
+        "name": "browser.verification_status",
+        "expectedPidAdvertised": true,
+        "expectedProcessStartAdvertised": true
+      }
+    ],
+    "managedSessionToolsDoNotAdvertiseNativePidFields": true
+  },
+  "recovery": {
+    "pid": 13057,
+    "url": "https://vercel.com/komlan-kouhikos-projects",
+    "pages": [
+      {
+        "url": "https://vercel.com/komlan-kouhikos-projects",
+        "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A"
+      }
+    ],
+    "runId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "state": "ready",
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "recovery": {
+      "reconnected": true,
+      "inputRelease": "No website outcome inferred",
+      "targetReplaced": false,
+      "needsNavigation": false,
+      "navigationReplayed": false,
+      "websiteOperationsReplayed": false
+    },
+    "windowId": 863307955,
+    "artifacts": [],
+    "execution": "local",
+    "profileId": "pc-supabase-crecy-audit-20261026",
+    "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "controller": "agent",
+    "leaseEpoch": 8,
+    "operationId": "mac3148-auth-reconnect-20261028",
+    "capabilities": {
+      "uploads": true,
+      "semantic": true,
+      "downloads": true,
+      "navigation": true,
+      "localViewer": true,
+      "wholeDesktop": false,
+      "cloudRecovery": false,
+      "localRecovery": true,
+      "mainFrameOnly": true,
+      "viewportCapture": true
+    },
+    "windowBounds": {
+      "top": 30,
+      "left": 22,
+      "width": 1280,
+      "height": 800,
+      "windowState": "normal"
+    },
+    "documentGeneration": 15,
+    "viewportGeneration": 8,
+    "requestId": "e8e29418-e359-41ae-8240-b8ae01637a42",
+    "requestState": "completed"
+  },
+  "authObservation": {
+    "requestId": "b78acbd1-1535-42df-b9bc-7c9cfd2f2222",
+    "pid": 13057,
+    "windowId": 863307955,
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "url": "https://vercel.com/komlan-kouhikos-projects",
+    "observationId": "bb7faa08-825c-4928-b735-4afcd6375533",
+    "documentGeneration": 15,
+    "truncated": true,
+    "signals": [
+      {
+        "ref": "e11",
+        "name": "komlan kouhiko's projects Pro",
+        "role": "link"
+      },
+      {
+        "ref": "e14",
+        "name": "Avatar for kkoly10 kkoly10",
+        "role": "button"
+      },
+      {
+        "ref": "e58",
+        "name": "personal-commands-connection",
+        "role": "link"
+      },
+      {
+        "ref": "e205",
+        "name": "personal-commands-connection",
+        "role": "StaticText"
+      }
+    ]
+  },
+  "optionalProjectClick": {
+    "error": {
+      "code": "BROWSER_ELEMENT_UNSTABLE",
+      "message": "BROWSER ELEMENT UNSTABLE."
+    },
+    "requestId": "3f2b6df0-6b3a-4469-85e5-fd20fa56dcce",
+    "requestState": "completed"
+  },
+  "readbackAfterRefusal": {
+    "requestId": "3d44ddec-8e44-47d3-8c3c-a92ffebd5735",
+    "url": "https://vercel.com/komlan-kouhikos-projects",
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "documentGeneration": 15,
+    "sameDocumentObserved": true,
+    "blindReplayAttempted": false
+  },
+  "limits": [
+    "The single optional project-link click was refused as BROWSER_ELEMENT_UNSTABLE; this is retained as a failed optional navigation qualification. No repeated click was issued.",
+    "Semantic snapshot is bounded and truncated; authenticated signals prove only the observed page, not every dashboard row."
+  ]
+}

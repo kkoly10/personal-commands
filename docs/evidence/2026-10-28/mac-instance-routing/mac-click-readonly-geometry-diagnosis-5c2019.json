@@ -1,0 +1,227 @@
+{
+  "authorization": "Root-approved read-only same-process/profile/page diagnosis using first-party BrowserConnection and production clickTargetInspectionSource. No input events, browser close, profile adoption, cookies, headers or credential text.",
+  "firstDepthLimitedAttempt": {
+    "sessionId": "5dee6670-57a8-48c4-8442-f6a3552a2e0c",
+    "readRequestId": "573d75d5-97de-43ed-8e59-56a6f0b104c9",
+    "exitCode": 1,
+    "report": {
+      "sourceCommit": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+      "pid": 13057,
+      "processStart": "1792994003.719605",
+      "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+      "url": "https://vercel.com/komlan-kouhikos-projects",
+      "startedAt": "2026-10-28T17:40:15.933Z",
+      "readOnly": true,
+      "inputEventsSent": 0,
+      "browserCloseSent": false,
+      "profileAdoption": false,
+      "roundtrips": [
+        {
+          "method": "Browser.getBrowserCommandLine",
+          "elapsedMs": 2.1691659999999047
+        },
+        {
+          "method": "SystemInfo.getProcessInfo",
+          "elapsedMs": 1.7586249999999382
+        },
+        {
+          "method": "Target.getTargetInfo",
+          "elapsedMs": 1.2854589999999462
+        },
+        {
+          "method": "Target.attachToTarget",
+          "elapsedMs": 9.77258299999994
+        },
+        {
+          "method": "Accessibility.getFullAXTree",
+          "elapsedMs": 148.75933299999997
+        }
+      ],
+      "samples": [],
+      "ok": false,
+      "runtimeBindingBefore": {
+        "leaseEpoch": 13,
+        "documentGeneration": 20,
+        "viewportGeneration": 13
+      },
+      "error": {
+        "code": null,
+        "message": "EXACT_LINK_NODE_AMBIGUOUS"
+      },
+      "finishedAt": "2026-10-28T17:40:16.569Z"
+    }
+  },
+  "fullAxAttempt": {
+    "sessionId": "56c6cff7-4fa3-472f-a438-b0cfed3b6b15",
+    "readRequestId": "18501281-f44a-408e-8498-a9ce888841a9",
+    "exitCode": 0,
+    "report": {
+      "sourceCommit": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+      "pid": 13057,
+      "processStart": "1792994003.719605",
+      "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+      "url": "https://vercel.com/komlan-kouhikos-projects",
+      "startedAt": "2026-10-28T17:40:59.149Z",
+      "readOnly": true,
+      "inputEventsSent": 0,
+      "browserCloseSent": false,
+      "profileAdoption": false,
+      "roundtrips": [
+        {
+          "method": "Browser.getBrowserCommandLine",
+          "elapsedMs": 1.8066670000000045
+        },
+        {
+          "method": "SystemInfo.getProcessInfo",
+          "elapsedMs": 0.9223329999999805
+        },
+        {
+          "method": "Target.getTargetInfo",
+          "elapsedMs": 0.5613749999999982
+        },
+        {
+          "method": "Target.attachToTarget",
+          "elapsedMs": 1.8440420000000017
+        },
+        {
+          "method": "Accessibility.getFullAXTree",
+          "elapsedMs": 143.92179099999998
+        },
+        {
+          "method": "DOM.resolveNode",
+          "elapsedMs": 9.679374999999993
+        },
+        {
+          "method": "Runtime.callFunctionOn",
+          "elapsedMs": 31.907583000000045
+        },
+        {
+          "method": "Runtime.callFunctionOn",
+          "elapsedMs": 2.6178750000000264
+        },
+        {
+          "method": "Runtime.callFunctionOn",
+          "elapsedMs": 2.7123340000000553
+        },
+        {
+          "method": "Runtime.callFunctionOn",
+          "elapsedMs": 2.611083000000008
+        },
+        {
+          "method": "Runtime.callFunctionOn",
+          "elapsedMs": 1.4585000000001855
+        },
+        {
+          "method": "Target.getTargetInfo",
+          "elapsedMs": 0.9126249999999345
+        }
+      ],
+      "samples": [
+        {
+          "index": 0,
+          "guardMs": 49.57650000000001,
+          "probeElapsedMs": 31.938875000000053,
+          "state": "ready",
+          "point": {
+            "x": 874.52734375,
+            "y": 498
+          },
+          "geometry": [
+            768,
+            488,
+            981.0546875,
+            508
+          ]
+        },
+        {
+          "index": 1,
+          "guardMs": 104.59104200000002,
+          "probeElapsedMs": 2.6268340000000308,
+          "state": "ready",
+          "point": {
+            "x": 874.52734375,
+            "y": 498
+          },
+          "geometry": [
+            768,
+            488,
+            981.0546875,
+            508
+          ]
+        },
+        {
+          "index": 2,
+          "guardMs": 457.918958,
+          "probeElapsedMs": 2.729041000000052,
+          "state": "ready",
+          "point": {
+            "x": 874.52734375,
+            "y": 498
+          },
+          "geometry": [
+            768,
+            488,
+            981.0546875,
+            508
+          ]
+        },
+        {
+          "index": 3,
+          "guardMs": 481.1220840000001,
+          "probeElapsedMs": 2.623291999999992,
+          "state": "ready",
+          "point": {
+            "x": 874.52734375,
+            "y": 498
+          },
+          "geometry": [
+            768,
+            488,
+            981.0546875,
+            508
+          ]
+        },
+        {
+          "index": 4,
+          "guardMs": 466.2193340000001,
+          "probeElapsedMs": 1.4678329999997004,
+          "state": "ready",
+          "point": {
+            "x": 874.52734375,
+            "y": 498
+          },
+          "geometry": [
+            768,
+            488,
+            981.0546875,
+            508
+          ]
+        }
+      ],
+      "ok": true,
+      "runtimeBindingBefore": {
+        "leaseEpoch": 13,
+        "documentGeneration": 20,
+        "viewportGeneration": 13
+      },
+      "exactMatchCount": 1,
+      "target": {
+        "role": "link",
+        "name": "personal-commands-connection",
+        "backendNodeId": 30033
+      },
+      "inspectionSourceSha256": "6fa4c17917c9069c66f35a310b50e94df55d36dbeb6fca3dbc86d5a90a0dcff2",
+      "runtimeBindingAfter": {
+        "leaseEpoch": 13,
+        "documentGeneration": 20,
+        "viewportGeneration": 13
+      },
+      "identicalReadySamples": true,
+      "finishedAt": "2026-10-28T17:41:01.567Z"
+    }
+  },
+  "limits": [
+    "Separate diagnostic transport does not measure manager connection queueing or mouseMove/hover transition timing.",
+    "Read-only probes show the target stable during this observation window; they do not prove the rejected click would have succeeded."
+  ]
+}

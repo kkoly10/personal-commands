@@ -1,0 +1,279 @@
+{
+  "driverSha256": "1f1316610de09bf17c0d26a79b1593a8c39f44eca4c131e6cff1229f320091fd",
+  "readRequestId": "5c8f0bae-5125-4ca3-b7d9-12aafae66cad",
+  "remoteReportSha256": "a04f80f366b58d51e5ac222f073c1c30b8b55d9b964b7dec36f56b33372cb99c",
+  "report": {
+    "oldSource": "3148dc0b27325534505b8f885c9f59f6b7e0a20c",
+    "newSource": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+    "execute": true,
+    "startedAt": "2026-10-28T17:32:51.121Z",
+    "steps": [
+      {
+        "at": "2026-10-28T17:32:52.069Z",
+        "phase": "guards_verified",
+        "service": {
+          "pid": 59951,
+          "ppid": 1,
+          "pgid": 59951,
+          "started": "Wed Oct 28 13:19:15 2026",
+          "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/3148dc0b27325534505b8f885c9f59f6b7e0a20c/apps/mcp-http/src/index.mjs"
+        },
+        "observer": {
+          "pid": 64545,
+          "ppid": 1,
+          "pgid": 64545,
+          "started": "Wed Oct 28 13:32:51 2026",
+          "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-final-ordinary-install.mjs --execute"
+        },
+        "browsers": [
+          {
+            "pid": 13057,
+            "start": "1792994003.719605",
+            "pgid": 13057,
+            "started": "Mon Oct 26 01:53:23 2026"
+          },
+          {
+            "pid": 16762,
+            "start": "1793103717.680394",
+            "pgid": 16762,
+            "started": "Tue Oct 27 08:21:57 2026"
+          },
+          {
+            "pid": 16763,
+            "start": "1793103717.710631",
+            "pgid": 16763,
+            "started": "Tue Oct 27 08:21:57 2026"
+          },
+          {
+            "pid": 87320,
+            "start": "1792823509.659600",
+            "pgid": 87320,
+            "started": "Sat Oct 24 02:31:49 2026"
+          },
+          {
+            "pid": 98841,
+            "start": "1793183073.167390",
+            "pgid": 98841,
+            "started": "Wed Oct 28 06:24:33 2026"
+          }
+        ],
+        "profiles": [
+          {
+            "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+            "profileId": "cost-chat-20261024",
+            "state": "recovery_required",
+            "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+            "controller": "human"
+          },
+          {
+            "sessionId": "62f1b852-a8c6-4c40-be4c-666c679c867f",
+            "profileId": "vercel-admin-chat-20261028",
+            "state": "recovery_required",
+            "pageId": "19C05FDEADB13B036A7A1D8DD79F457A",
+            "controller": "agent"
+          },
+          {
+            "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+            "profileId": "workspace",
+            "state": "recovery_required",
+            "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+            "controller": "agent"
+          },
+          {
+            "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+            "profileId": "pc-supabase-crecy-audit-20261026",
+            "state": "recovery_required",
+            "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+            "controller": "agent"
+          }
+        ],
+        "jobs": {
+          "activeOthers": 0,
+          "allOwnerSessionCount": 10,
+          "aggregateInventoryMatched": true,
+          "serviceDescendantsVerified": true,
+          "ownPid": 64545
+        },
+        "candidateTreeDigest": "8a31db96b7d7b72d0d998b068f7991f459fda444c11c4d505e88c2ac2ab14fa1"
+      },
+      {
+        "at": "2026-10-28T17:32:52.286Z",
+        "phase": "ordinary_rollout_about_to_dispatch",
+        "profiles": [
+          {
+            "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+            "profileId": "cost-chat-20261024",
+            "state": "recovery_required",
+            "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+            "controller": "human"
+          },
+          {
+            "sessionId": "62f1b852-a8c6-4c40-be4c-666c679c867f",
+            "profileId": "vercel-admin-chat-20261028",
+            "state": "recovery_required",
+            "pageId": "19C05FDEADB13B036A7A1D8DD79F457A",
+            "controller": "agent"
+          },
+          {
+            "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+            "profileId": "workspace",
+            "state": "recovery_required",
+            "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+            "controller": "agent"
+          },
+          {
+            "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+            "profileId": "pc-supabase-crecy-audit-20261026",
+            "state": "recovery_required",
+            "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+            "controller": "agent"
+          }
+        ]
+      },
+      {
+        "at": "2026-10-28T17:32:52.526Z",
+        "phase": "ordinary_rollout_launched",
+        "acknowledgement": {
+          "ok": true,
+          "phase": "launched",
+          "workerPid": 64569,
+          "sourceCommit": "5c2019c0394f8ea09fa06864ede029cea1aed2d4"
+        }
+      },
+      {
+        "at": "2026-10-28T17:32:57.542Z",
+        "phase": "new_release_verified",
+        "health": {
+          "ok": true,
+          "mode": "full",
+          "processId": 64576,
+          "release": {
+            "sourceCommit": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+            "treeDigest": "8a31db96b7d7b72d0d998b068f7991f459fda444c11c4d505e88c2ac2ab14fa1",
+            "createdAt": "2026-10-28T17:31:39.206Z"
+          },
+          "ownerTrustActive": true
+        },
+        "browsers": [
+          {
+            "pid": 13057,
+            "start": "1792994003.719605",
+            "pgid": 13057,
+            "started": "Mon Oct 26 01:53:23 2026"
+          },
+          {
+            "pid": 16762,
+            "start": "1793103717.680394",
+            "pgid": 16762,
+            "started": "Tue Oct 27 08:21:57 2026"
+          },
+          {
+            "pid": 16763,
+            "start": "1793103717.710631",
+            "pgid": 16763,
+            "started": "Tue Oct 27 08:21:57 2026"
+          },
+          {
+            "pid": 87320,
+            "start": "1792823509.659600",
+            "pgid": 87320,
+            "started": "Sat Oct 24 02:31:49 2026"
+          },
+          {
+            "pid": 98841,
+            "start": "1793183073.167390",
+            "pgid": 98841,
+            "started": "Wed Oct 28 06:24:33 2026"
+          }
+        ],
+        "rollout": {
+          "sourceCommit": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+          "at": "2026-10-28T17:32:57.530Z",
+          "phase": "verified",
+          "result": {
+            "ok": true,
+            "mode": "full",
+            "sourceCommit": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+            "ownerTrustActive": true,
+            "cloudConnection": {
+              "configured": true,
+              "verified": true,
+              "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+            },
+            "desktopShortcut": "updated",
+            "legacyShortcut": "already_absent"
+          },
+          "history": [
+            {
+              "at": "2026-10-28T17:32:52.835Z",
+              "phase": "applying"
+            },
+            {
+              "at": "2026-10-28T17:32:57.530Z",
+              "phase": "verified",
+              "result": {
+                "ok": true,
+                "mode": "full",
+                "sourceCommit": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+                "ownerTrustActive": true,
+                "cloudConnection": {
+                  "configured": true,
+                  "verified": true,
+                  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+                },
+                "desktopShortcut": "updated",
+                "legacyShortcut": "already_absent"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "rolloutAttempted": true,
+    "ok": true,
+    "limitations": [
+      "The final recovery_required check and ordinary rollout are not atomic against a concurrent explicit owner recovery call. This sole-executor handoff checks all owners and launches immediately."
+    ],
+    "aggregateSessionVisibility": {
+      "allNonclosedCount": 4,
+      "principalCatalogCount": 4,
+      "archiveMembershipAndOwnerMatched": true
+    },
+    "phase": "new_release_verified",
+    "finishedAt": "2026-10-28T17:32:57.542Z"
+  },
+  "stage": {
+    "ok": true,
+    "phase": "staged",
+    "releaseRoot": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+    "sourceCommit": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+    "treeDigest": "8a31db96b7d7b72d0d998b068f7991f459fda444c11c4d505e88c2ac2ab14fa1",
+    "createdAt": "2026-10-28T17:31:39.206Z",
+    "fileCount": 1956,
+    "serviceChanged": false,
+    "ownerEnabled": false
+  },
+  "preflight": {
+    "schemaVersion": 1,
+    "at": "2026-10-28T17:32:03.277Z",
+    "ok": true,
+    "sourceCommit": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+    "checks": {
+      "releaseIntegrity": true,
+      "existingJournalCompatible": true,
+      "isolatedRuntimeHealthy": true,
+      "disposableFilesystem": true,
+      "nodeExecution": true,
+      "unenrolledShellDenied": true,
+      "localControlBuilt": true,
+      "restrictedByDefault": true
+    },
+    "localControlStatus": {
+      "enabled": false,
+      "mode": "restricted",
+      "reasonCode": "LOCAL_CONTROL_NOT_SELECTED"
+    },
+    "liveServiceChanged": false,
+    "realCloudOperations": 0
+  }
+}

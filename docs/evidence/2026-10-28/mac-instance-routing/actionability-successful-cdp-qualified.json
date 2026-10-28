@@ -1,0 +1,302 @@
+{
+  "kind": "disposable-local-production-click-slow-CDP-reproduction",
+  "scope": "Injected CDP response latency on an owned stable page; not a measurement or diagnosis of the owner Mac/Vercel page",
+  "cases": [
+    {
+      "cdpDelayMs": 0,
+      "durationMs": 330.7781,
+      "result": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      },
+      "hitProbeCount": 4,
+      "allProbesReady": true,
+      "allProbeGeometryIdentical": true,
+      "mousePresses": 1,
+      "mouseReleases": 1,
+      "effectsBefore": 0,
+      "effectsAfter": 1,
+      "trace": [
+        {
+          "atMs": 34.02350000000001,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 69.6422,
+          "kind": "input",
+          "type": "mouseMoved",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 128.83830000000012,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 193.6331,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 200.38580000000002,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 203.20299999999997,
+          "kind": "input",
+          "type": "mousePressed",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 207.33310000000006,
+          "kind": "input",
+          "type": "mouseReleased",
+          "x": 220,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "cdpDelayMs": 300,
+      "durationMs": 1843.4462000000003,
+      "result": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      },
+      "hitProbeCount": 4,
+      "allProbesReady": true,
+      "allProbeGeometryIdentical": true,
+      "mousePresses": 1,
+      "mouseReleases": 1,
+      "effectsBefore": 1,
+      "effectsAfter": 2,
+      "trace": [
+        {
+          "atMs": 320.78150000000005,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 632.1717000000001,
+          "kind": "input",
+          "type": "mouseMoved",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 1006.9751000000001,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 1377.2989000000002,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 1688.5568000000003,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 1701.6075,
+          "kind": "input",
+          "type": "mousePressed",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 1716.4129000000003,
+          "kind": "input",
+          "type": "mouseReleased",
+          "x": 220,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "cdpDelayMs": 600,
+      "durationMs": 3317.6566000000003,
+      "result": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      },
+      "hitProbeCount": 4,
+      "allProbesReady": true,
+      "allProbeGeometryIdentical": true,
+      "mousePresses": 1,
+      "mouseReleases": 1,
+      "effectsBefore": 2,
+      "effectsAfter": 3,
+      "trace": [
+        {
+          "atMs": 636.3636999999999,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 1246.2429000000002,
+          "kind": "input",
+          "type": "mouseMoved",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 1914.0608000000002,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 2583.273,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 3194.2444000000005,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 3195.8649000000005,
+          "kind": "input",
+          "type": "mousePressed",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 3200.3811000000005,
+          "kind": "input",
+          "type": "mouseReleased",
+          "x": 220,
+          "y": 130
+        }
+      ]
+    }
+  ],
+  "confirmed": "Slow successful CDP now completes stable samples and exactly one HTTP effect within the unchanged absolute ceiling. Live Mac cause remains unproven.",
+  "actionabilitySha256": "094464c3dca03e7abb5f976a33c94f5cc1b83d931f2602658a40584751d0e51f"
+}

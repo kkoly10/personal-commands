@@ -1,0 +1,9 @@
+{
+  "requestId": "de67d74c-e470-4858-85ee-c671f628b6bf",
+  "sessionId": "5d190f9d-b394-4599-89f7-b3d3fb89d4e1",
+  "failure": {
+    "code": "ENOTEMPTY",
+    "path": "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-browser-instance-acceptance-AyXsqm/profile-A/Default"
+  },
+  "qualification": "Fixture directory cleanup threw before its report could be printed; no functional pass is claimed. Follow-up app.diagnose request16bd46a9-6bc2-49c5-a303-93a0a3f7f88b observed exactly the five original Chrome roots. The fixture now uses bounded cleanup retries and records retained directories without suppressing the functional report."
+}
