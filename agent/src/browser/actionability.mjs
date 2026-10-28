@@ -34,9 +34,9 @@ const samePoint=(a,b)=>a&&b&&Math.abs(a.x-b.x)<=.25&&Math.abs(a.y-b.y)<=.25;
 
 /** Wait only before dispatch. A pressed click is never retried. */
 export async function verifiedBrowserClick(session,element,assertActive,save) {
-  const overallDeadline=performance.now()+12000;let successfulGuardMs=0;
-  // Authorization can legitimately take longer than DOM sampling. It remains
-  // mandatory and bounded; only fulfilled guard time is excluded below.
+  const overallDeadline=performance.now()+12000;
+  // Valid authorization and CDP latency do not imply unstable geometry. Bound
+  // actual samples and total time separately, retaining every fresh check.
   const bounded=async work=>{
     const remaining=overallDeadline-performance.now();
     if(remaining<=0)throw browserError('BROWSER_ACTIONABILITY_TIMEOUT');
@@ -46,7 +46,7 @@ export async function verifiedBrowserClick(session,element,assertActive,save) {
   };
   const binding={pageId:session.pageId,documentGeneration:session.documentGeneration,viewportGeneration:session.viewportGeneration};
   const guard=async()=>{
-    const started=performance.now();await bounded(assertActive);successfulGuardMs+=performance.now()-started;
+    await bounded(assertActive);
     if(session.pageId!==binding.pageId||session.documentGeneration!==binding.documentGeneration||session.viewportGeneration!==binding.viewportGeneration)throw browserError('BROWSER_OBSERVATION_STALE');
   };
   await guard();const {object}=await bounded(()=>session.send('DOM.resolveNode',element));
@@ -65,9 +65,8 @@ export async function verifiedBrowserClick(session,element,assertActive,save) {
   };
   try{
     await guard();
-    const samplingStarted=performance.now(),guardBaseline=successfulGuardMs;let previous,hovered,last='obscured';
-    const samplingElapsed=()=>performance.now()-samplingStarted-(successfulGuardMs-guardBaseline);
-    for(let sample=0;sample<32&&samplingElapsed()<1500;sample++){
+    let previous,hovered,last='obscured';
+    for(let sample=0;sample<32;sample++){
       const result=await probe(hovered);last=result.state;
       if(result.state==='ready'){
         const {point}=result;

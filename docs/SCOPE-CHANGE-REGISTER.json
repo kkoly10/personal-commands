@@ -1377,19 +1377,19 @@
       "reason": "The old runtime treats service shutdown as an explicit browser close for every ready session. Safe continuation requires a Mac GUI detach/persist lifecycle and a separately qualified legacy handoff.",
       "workstreams": ["CONN-01", "FS-7", "QA-02"],
       "displaces": [],
-      "status": "IMPLEMENTATION_AND_DISPOSABLE_LEGACY_HANDOFF_QUALIFICATION_IN_PROGRESS",
+      "status": "INSTALLED_NORMAL_SHUTDOWN_JOURNAL_AND_AUTHENTICATED_RECOVERY_INDEPENDENTLY_VERIFIED_RAW_DRIVER_RED_RETAINED",
       "acceptance": "Actual Mac GUI runtime shutdown preserves browser process/profile/authentication, input and human ownership state, marks uncertain operations without replay, and detaches rather than closing. Default explicit/headless/cloud/Windows cleanup remains unchanged. Qualify failures, source review, a disposable launchd handoff and fresh installed/browser readback before claiming update continuity.",
       "report": "docs/MAC-BROWSER-UPDATE-PRESERVATION-2026-10-28.md",
-      "installedOnOwnerComputers": false
+      "installedOnOwnerComputers": true
     },
     {
       "id": "SCOPE-074",
-      "title": "Bounded browser actionability tolerates successful authorization latency",
+      "title": "Bounded browser actionability tolerates successful guard and protocol latency",
       "origin": "October 28 owner request to repair agent discovery/navigation; an optional installed authenticated-page click failed during final acceptance.",
       "reason": "A disposable stable real Chromium button reproduces a false unstable-element failure: successful 220 ms authorization guards consume the wall-clock sampling budget before enough identical geometry probes occur. This reproduction does not establish the cause of the separate Vercel click failure.",
       "workstreams": ["FS-7", "QA-02"],
       "displaces": [],
-      "status": "ORIGINAL_RED_REPRODUCED_SCOPED_REPAIR_IN_PROGRESS",
+      "status": "OWNED_GUARD_AND_PROTOCOL_LATENCY_RED_GREEN_VERIFIED_FINAL_NATIVE_INSTALL_PENDING",
       "acceptance": "Allow bounded stable-target sampling under successful guard latency, retain an absolute ceiling and sample limit, preserve fresh hit testing, final post-journal checks, cancellation and no pressed-click replay. Qualify slow valid, cancelled and covered targets without claiming the unrelated live failure resolved until retested.",
       "report": "docs/BROWSER-ACTIONABILITY-GUARD-LATENCY-2026-10-28.md",
       "installedOnOwnerComputers": false

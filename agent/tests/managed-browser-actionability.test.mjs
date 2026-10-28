@@ -33,6 +33,16 @@ async function harness(t){
  return {m,s,owner,binding,act,navigate,count,observe,events};
 }
 
+async function withSlowClickCdp(session,run,onProbe=()=>{}){
+ const original=session.send;
+ session.send=async(method,args)=>{
+  const probe=method==='Runtime.callFunctionOn'&&args.functionDeclaration===clickTargetInspectionSource;
+  if(probe||method==='Input.dispatchMouseEvent'&&args.type==='mouseMoved'){if(probe)onProbe();await delay(600);}
+  return original(method,args);
+ };
+ try{return await run();}finally{session.send=original;}
+}
+
 test('verified browser clicks handle visible edges, hover and transient layout without forcing overlays',{timeout:60000},async t=>{
  const h=await harness(t);
  await t.test('an uncovered part remains usable when the center is obscured',async()=>{await h.act();const events=await h.count('partial','target');assert.equal(events.length,1);assert.equal(events[0].trusted,true);assert.equal((await h.count('partial','cover')).length,0);});
@@ -45,6 +55,22 @@ test('verified browser clicks handle visible edges, hover and transient layout w
   await h.navigate('slow-guard');let guards=0;
   await h.act('Schema public','button',{...h.owner,assertActive:async()=>{guards++;await delay(220);}});
   const events=await h.count('slow-guard','target');assert.equal(events.length,1);assert.equal(events[0].trusted,true);assert(guards>3);
+ });
+ await t.test('successful slow CDP responses still produce one click after stable fresh samples',async()=>{
+  await h.navigate('slow-cdp');let probes=0;
+  await withSlowClickCdp(h.s,()=>h.act(),()=>{probes++;});
+  const events=await h.count('slow-cdp','target');assert.equal(events.length,1);assert.equal(events[0].trusted,true);assert.equal(probes,4);
+ });
+ await t.test('cancellation during a slow CDP read is rechecked before any click',async()=>{
+  await h.navigate('slow-cdp-cancel');let cancelled=false,timer,probes=0;
+  try{await withSlowClickCdp(h.s,()=>assert.rejects(h.act('Schema public','button',{...h.owner,assertActive:async()=>{if(cancelled)throw Object.assign(Error('Owned slow CDP cancellation'),{code:'TASK_CANCELLED'});}}),{code:'TASK_CANCELLED'}),()=>{probes++;timer=setTimeout(()=>{cancelled=true;},150);});}finally{clearTimeout(timer);}
+  assert.equal(probes,1);assert.equal((await h.count('slow-cdp-cancel','target')).length,0);
+ });
+ await t.test('slow CDP still checks a new overlay after the durable journal save',async()=>{
+  await h.navigate('slow-cdp-overlay');const original=h.m.save.bind(h.m);let armed=true;
+  h.m.save=async session=>{await original(session);if(armed&&session.held.has('left')){armed=false;await h.m.evaluate(session,"const c=document.createElement('div');c.id='cover';document.body.append(c);true");}};
+  try{await withSlowClickCdp(h.s,()=>assert.rejects(h.act(),{code:'BROWSER_ELEMENT_OBSCURED'}));}finally{h.m.save=original;}
+  assert.equal(armed,false);assert.equal((await h.count('slow-cdp-overlay','target')).length,0);assert.equal((await h.count('slow-cdp-overlay','cover')).length,0);
  });
  await t.test('a slow guard still cancels after the fresh hit probe and before input',async()=>{
   await h.navigate('slow-cancel');const original=h.s.send;let cancelled=false,probes=0,presses=0;
