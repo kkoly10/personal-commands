@@ -1,0 +1,206 @@
+{
+  "kind": "disposable-local-production-click-slow-successful-guard-reproduction",
+  "scope": "Algorithm diagnosis only; guard delay is injected, not a measurement of the owner Mac",
+  "cases": [
+    {
+      "guardDelayMs": 0,
+      "durationMs": 325.7594,
+      "guardCalls": 25,
+      "result": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      },
+      "hitProbeCount": 4,
+      "allProbesReady": true,
+      "allProbeGeometryIdentical": true,
+      "mousePresses": 1,
+      "mouseReleases": 1,
+      "effectsBefore": 0,
+      "effectsAfter": 1,
+      "trace": [
+        {
+          "atMs": 41.51560000000006,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 62.97529999999995,
+          "kind": "input",
+          "type": "mouseMoved",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 124.54450000000008,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 188.03550000000007,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 194.24560000000008,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 197.3162000000001,
+          "kind": "input",
+          "type": "mousePressed",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 204.44259999999997,
+          "kind": "input",
+          "type": "mouseReleased",
+          "x": 220,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "guardDelayMs": 220,
+      "durationMs": 6072.2137,
+      "guardCalls": 25,
+      "result": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      },
+      "hitProbeCount": 4,
+      "allProbesReady": true,
+      "allProbeGeometryIdentical": true,
+      "mousePresses": 1,
+      "mouseReleases": 1,
+      "effectsBefore": 1,
+      "effectsAfter": 2,
+      "trace": [
+        {
+          "atMs": 2564.1859999999997,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 3031.1961,
+          "kind": "input",
+          "type": "mouseMoved",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 3792.8414000000002,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 4554.3606,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 5251.086499999999,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 5716.9034,
+          "kind": "input",
+          "type": "mousePressed",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 5952.7267999999995,
+          "kind": "input",
+          "type": "mouseReleased",
+          "x": 220,
+          "y": 130
+        }
+      ]
+    }
+  ],
+  "confirmed": "Frozen patch allows exactly one stable authorized click with220ms guards; this independently verifies the disposable scenario, not the live Mac cause.",
+  "actionabilitySha256": "68258c1da7687448e836e77dc645923c5b2c75ac22e38c526077c53efa5c51a5"
+}
