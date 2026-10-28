@@ -51,7 +51,7 @@ if(Test-Path -LiteralPath $updates){
   $brokerPath=Join-Path $root 'src\platform\windows-maintenance-broker.ps1'
   $expectedArguments='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$brokerPath+'" -InstallRoot "'+$root+'"'
   $taskAction=$task.Definition.Actions.Item(1)
-  if($task.Definition.Principal.UserId -cne $sid -or $task.Definition.Principal.RunLevel -ne 1 -or $task.Definition.Actions.Count -ne 1 -or $taskAction.Arguments -cne $expectedArguments){throw 'MAINTENANCE_TASK_CHANGED'}
+  Assert-MaintenanceTaskDefinition -Definition $task.Definition -ExpectedSid $sid -InstallRoot $root
   foreach($job in @(Get-ChildItem -LiteralPath (Join-Path $root 'runs') -Directory -Force)){if(-not (Test-Path -LiteralPath (Join-Path $job.FullName 'result.json')) -or (Read-MaintenanceJson (Join-Path $job.FullName 'result.json')).state -notin @('completed','failed','cancelled')){throw 'MAINTENANCE_JOB_UNCONFIRMED'}}
   $effectLock=New-Object Threading.Mutex($false,'Global\PersonalCommands.WindowsMaintenance');$effectHeld=$false
   try{$effectHeld=$effectLock.WaitOne(0)}catch [Threading.AbandonedMutexException]{$effectHeld=$true}
@@ -117,7 +117,7 @@ $action=$definition.Actions.Item(1)
 $expectedBroker=Join-Path $root 'src\platform\windows-maintenance-broker.ps1'
 $expectedArguments='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$expectedBroker+'" -InstallRoot "'+$root+'"'
 $systemPowerShell=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::System)) 'WindowsPowerShell\v1.0\powershell.exe'
-if($definition.Principal.UserId -cne $sid -or $definition.Principal.RunLevel -ne 1 -or $definition.Principal.LogonType -ne 3 -or $definition.Actions.Count -ne 1 -or $action.Path -ine $systemPowerShell -or $action.Arguments -cne $expectedArguments){throw 'MAINTENANCE_TASK_CHANGED'}
+Assert-MaintenanceTaskDefinition -Definition $definition -ExpectedSid $sid -InstallRoot $root
 $adminEnabled=$false;$adminKey=$null;$adminDevice=''
 if($oldManifest.PSObject.Properties['adminTicketVersion'] -and $oldManifest.adminTicketVersion -eq 1){$adminEnabled=$true;$adminKey=$oldManifest.adminPublicKey;$adminDevice=$oldManifest.adminDeviceId}
 if(([string]::IsNullOrWhiteSpace($AdminPublicKeyJwk)) -ne ([string]::IsNullOrWhiteSpace($AdminDeviceId))){throw 'ADMIN_ENROLLMENT_INCOMPLETE'}
