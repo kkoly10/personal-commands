@@ -17,6 +17,7 @@ try{
  $delay=1
  while($true){
   if(Test-Path -LiteralPath (Join-Path $StateDir 'CONNECTION_PAUSED')){exit 0}
+  if(Test-Path -LiteralPath (Join-Path $StateDir 'MESH_KVM_SUSPENDED')){exit 0}
   if((Read-PcConnectionStatus $StateDir).status -in @('revoked_or_invalid','replaced')){exit 0}
   $job=[IntPtr]::Zero;$child=$null
   try{

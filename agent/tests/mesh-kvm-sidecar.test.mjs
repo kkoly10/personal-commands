@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import net from 'node:net';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {tempConfig} from './helpers.mjs';
 import {PrivacyState} from '../src/privacy-state.mjs';
 import {createMeshRecoveryLoopback,meshRecoveryProof} from '../src/devices/mesh-recovery-loopback.mjs';
-import {createMeshKvmSidecar,meshKvmCredentialSeal} from '../src/devices/mesh-kvm-sidecar.mjs';
-import {startOptionalMeshListener} from '../src/devices/optional-mesh-listener.mjs';
+import {createMeshKvmSidecar,meshKvmCredentialSeal,MESH_KVM_PORT} from '../src/devices/mesh-kvm-sidecar.mjs';
 
 const deviceId='168acccf-016e-492c-8543-26b8b33c7049',principal='a'.repeat(64);
 const token=()=>randomBytes(32).toString('base64url');
@@ -25,7 +26,7 @@ function call(port,request,{abort=false}={}){
  });
 }
 
-async function fixture(){
+async function fixture(options={}){
  const config=await tempConfig({mode:'full',enableScreenCapture:true,enableUiAutomation:true}),connectionDir=config.__root;
  config.meshKvmCaptureDir=path.join(config.__root,'mesh-kvm-captures');
  const full=path.join(config.stateDir,'full-control.json');
@@ -47,7 +48,7 @@ async function fixture(){
   if(tool==='ui.click_element')return {acted:true};
   return {app:'fixture.exe',elements:[]};
  }};
- const sidecar=createMeshKvmSidecar({runtime,config,connectionDir,deviceId,port:0,readCredential:async()=>({credential,seal}),retryMs:60000});
+ const sidecar=createMeshKvmSidecar({runtime,config,connectionDir,deviceId,port:0,readCredential:async()=>({credential,seal}),retryMs:60000,...options});
  await sidecar.start();
  return {config,connectionDir,credential,seal,png,calls,sidecar,select,runtime,
   async close(){await sidecar.close();privacy.close();await fs.rm(config.__root,{recursive:true,force:true});}};
@@ -109,23 +110,24 @@ test('durable request tombstone prevents repeating a UI input after a lost reply
  }finally{await f.close();}
 });
 
-test('sidecar takes existing Mesh loopback port after a worker process stops',async()=>{
+test('dedicated KVM listener coexists with the ordinary worker listener',async()=>{
  const f=await fixture();let worker;
  try{
-  const port=f.sidecar.status().port;await f.sidecar.close();
-  worker=createMeshRecoveryLoopback({runtime:f.runtime,deviceId,credential:f.credential,stateDir:f.connectionDir,port});await worker.start();
-  const replacement=createMeshKvmSidecar({runtime:f.runtime,config:f.config,connectionDir:f.connectionDir,deviceId,port,
+  assert.equal(MESH_KVM_PORT,48791);
+  const kvmPort=f.sidecar.status().port;
+  worker=createMeshRecoveryLoopback({runtime:f.runtime,deviceId,credential:f.credential,stateDir:f.connectionDir,port:0});await worker.start();
+  const workerPort=worker.address().port;
+  const replacement=createMeshKvmSidecar({runtime:f.runtime,config:f.config,connectionDir:f.connectionDir,deviceId,port:0,
    readCredential:async()=>({credential:f.credential,seal:f.seal}),retryMs:60000});
   try{
-   await replacement.start();assert.equal(replacement.status().code,'WAITING_FOR_WORKER_PORT');
-   assert.equal((await call(port,signed(f.credential,'ui.snapshot'))).effectOutcome,'completed');
+   await replacement.start();assert.equal(replacement.status().code,'LISTENING');
+   assert.notEqual(replacement.status().port,workerPort);
+   assert.equal((await call(workerPort,signed(f.credential,'ui.snapshot'))).effectOutcome,'completed');
+   assert.equal((await call(replacement.status().port,signed(f.credential,'ui.snapshot'))).effectOutcome,'completed');
+   assert.equal((await call(replacement.status().port,signed(f.credential,'shell.exec',{command:'echo no'}))).error.code,'MESH_KVM_TOOL_DENIED');
    await worker.close();worker=null;
-   await replacement.refresh();assert.equal(replacement.status().code,'LISTENING');
-   assert.equal((await call(port,signed(f.credential,'ui.snapshot'))).effectOutcome,'completed');
-   const statuses=[];
-   const optional=await startOptionalMeshListener({createListener:()=>createMeshRecoveryLoopback({runtime:f.runtime,deviceId,credential:f.credential,stateDir:f.connectionDir,port}),report:code=>{statuses.push(code);}});
-   assert.equal(optional,null);assert.deepEqual(statuses,['EADDRINUSE']);
-   assert.equal((await call(port,signed(f.credential,'ui.snapshot'))).effectOutcome,'completed');
+   assert.equal((await call(replacement.status().port,signed(f.credential,'ui.snapshot'))).effectOutcome,'completed');
+   assert.equal((await call(kvmPort,signed(f.credential,'ui.snapshot'))).effectOutcome,'completed');
   }finally{await replacement.close();}
  }finally{await worker?.close();await f.close();}
 });
@@ -153,6 +155,38 @@ test('capture continuation map stays bounded to the eight most recent frames',as
   const page=file=>({path:file,encoding:'base64',byteOffset:0,byteLength:65536,expectedSha256:sha});
   assert.equal((await call(port,signed(f.credential,'filesystem.read',page(files[0])))).error.code,'MESH_KVM_TOOL_DENIED');
   assert.equal((await call(port,signed(f.credential,'filesystem.read',page(files[9])))).effectOutcome,'completed');
+ }finally{await f.close();}
+});
+
+test('expired capture files are pruned while idle and orphans are removed on restart',async()=>{
+ let clock=Date.now();const f=await fixture({now:()=>clock});
+ try{
+  const capture=await call(f.sidecar.status().port,signed(f.credential,'screen.capture',{returnBase64:false}));
+  const file=capture.result.path;assert.ok((await fs.stat(file)).isFile());
+  clock+=5*60*1000+1;await f.sidecar.refresh();
+  await assert.rejects(fs.stat(file),{code:'ENOENT'});
+  await f.sidecar.close();
+  const orphan=path.join(f.config.meshKvmCaptureDir,`mesh-kvm-${randomUUID()}.png`);
+  const unrelated=path.join(f.config.meshKvmCaptureDir,'keep.txt');
+  await fs.writeFile(orphan,f.png);await fs.writeFile(unrelated,'keep');
+  const next=createMeshKvmSidecar({runtime:f.runtime,config:f.config,connectionDir:f.connectionDir,deviceId,port:0,
+   readCredential:async()=>({credential:f.credential,seal:f.seal}),now:()=>clock,retryMs:60000});
+  try{await next.start();await assert.rejects(fs.stat(orphan),{code:'ENOENT'});assert.equal(await fs.readFile(unrelated,'utf8'),'keep');}
+  finally{await next.close();}
+ }finally{await f.close();}
+});
+
+test('Stop and Private transitions delete recent screenshot files',async()=>{
+ const f=await fixture();try{
+  const capture=async()=>{
+   const response=await call(f.sidecar.status().port,signed(f.credential,'screen.capture',{returnBase64:false}));
+   assert.equal(response.effectOutcome,'completed');return response.result.path;
+  };
+  const first=await capture();await fs.writeFile(path.join(f.config.stateDir,'PRIVATE_HUMAN'),'private');
+  await f.sidecar.refresh();await assert.rejects(fs.stat(first),{code:'ENOENT'});
+  await fs.rm(path.join(f.config.stateDir,'PRIVATE_HUMAN'));
+  const second=await capture();await fs.writeFile(f.config.killSwitchFile,'stop');
+  await f.sidecar.refresh();await assert.rejects(fs.stat(second),{code:'ENOENT'});
  }finally{await f.close();}
 });
 
@@ -195,4 +229,29 @@ test('sidecar install and update accept only the initial owned root or versioned
   assert.ok(source.includes('PersonalCommands\\agent'),name);
   assert.ok(source.includes('PersonalCommands\\releases'),name);
  }
+});
+
+test('Windows lifecycle keeps Mesh task disabled with primary and removes it on ordinary uninstall',async()=>{
+ const lifecycle=await fs.readFile(new URL('../native/windows/device-lifecycle.ps1',import.meta.url),'utf8');
+ const install=await fs.readFile(new URL('../scripts/install-windows-mesh-kvm-sidecar.ps1',import.meta.url),'utf8');
+ const overlay=await fs.readFile(new URL('../scripts/install-windows-runtime-overlay.ps1',import.meta.url),'utf8');
+ const uninstall=await fs.readFile(new URL('../scripts/uninstall-windows-device.ps1',import.meta.url),'utf8');
+ assert.match(lifecycle,/Resume-PcMeshKvmAfterReconnect/);
+ assert.match(lifecycle,/Test-PcTaskOwnedByCurrentUser/);
+ assert.match(install,/\$paused=.*-not \$primary\.Settings\.Enabled/);
+ assert.match(install,/Set-PcMeshKvmSuspended/);
+ assert.match(overlay,/\$pcKeepDisconnected=.*-not \$pcTask\.Settings\.Enabled/);
+ assert.match(overlay,/Set-PcMeshKvmSuspended/);
+ assert.match(uninstall,/Stop-PcDeviceTaskAndWait -TaskName \$meshName/);
+ assert.ok(uninstall.indexOf('Stop-PcDeviceTaskAndWait -TaskName $meshName')<uninstall.indexOf('Stop-PcDeviceTaskAndWait -TaskName $TaskName'));
+ assert.match(install,/\$status\.code -eq 'LISTENING'/);
+ assert.match(overlay,/\$pcMeshStatus\.code -eq 'LISTENING'/);
+ assert.doesNotMatch(install+overlay,/WAITING_FOR_WORKER_PORT/);
+});
+
+test('Windows short account name resolves to current SID for task owner verification', {skip:process.platform!=='win32'}, async()=>{
+ const file=fileURLToPath(new URL('../native/windows/device-lifecycle.ps1',import.meta.url));
+ const command=`. '${file.replaceAll("'","''")}'; if(-not (Test-PcTaskOwnedByCurrentUser $env:USERNAME)){exit 42}; if(-not (Test-PcTaskOwnedByCurrentUser ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value))){exit 43}`;
+ const result=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',command],{encoding:'utf8',timeout:10000});
+ assert.equal(result.status,0,result.stderr||result.stdout);
 });
