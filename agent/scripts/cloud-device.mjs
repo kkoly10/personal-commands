@@ -16,6 +16,7 @@ import {effectiveAuthorizationConfig} from '../src/authorization/effective-confi
 import {readLocalControl} from '../src/authorization/local-consent.mjs';
 import {readMeshRecoveryKey,provisionMeshRecoveryKey} from '../src/devices/mesh-recovery-key.mjs';
 import {createMeshRecoveryLoopback} from '../src/devices/mesh-recovery-loopback.mjs';
+import {startOptionalMeshListener} from '../src/devices/optional-mesh-listener.mjs';
 import {runAnnouncedWorker} from '../src/devices/announced-worker.mjs';
 const mac=process.platform==='darwin';
 const dir=process.env.PC_DEVICE_STATE??path.join(os.homedir(),mac?'.komlan-agent/devices/cloud':'.personal-commands-device');
@@ -59,8 +60,10 @@ if(action==='enroll'){
  const activateRecovery=async credential=>{
   if(mac||!credential)return;
   if(recovery){recovery.rotateCredential(credential);return;}
-  const service=createMeshRecoveryLoopback({runtime,deviceId:connection.deviceId,credential,stateDir:dir});
-  try{await service.start();recovery=service;await recoveryStatus('LISTENING');}catch(error){await recoveryStatus(error.code??'MESH_RECOVERY_LISTEN_FAILED');}
+  recovery=await startOptionalMeshListener({
+   createListener:()=>createMeshRecoveryLoopback({runtime,deviceId:connection.deviceId,credential,stateDir:dir}),
+   report:recoveryStatus
+  });
  };
  if(!mac){
   try{await activateRecovery(await readMeshRecoveryKey({stateDir:dir,deviceId:connection.deviceId}));}

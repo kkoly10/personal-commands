@@ -208,3 +208,16 @@ function New-PcDeviceTaskXml([string]$InstallRoot,[string]$NodePath,[string]$Sta
 </Task>
 "@
 }
+function New-PcMeshKvmTaskXml([string]$InstallRoot,[string]$NodePath,[string]$StateDir=(Get-PcDeviceStateDir),[string]$TaskName='Personal Commands Mesh KVM') {
+ # Reuse the primary task's logon, unlock, minute recovery and least-privilege
+ # interactive principal, but keep its action in a separate owned task.
+ $document=[xml](New-PcDeviceTaskXml -InstallRoot $InstallRoot -NodePath $NodePath -StateDir $StateDir -TaskName $TaskName)
+ $action=$document.SelectSingleNode("//*[local-name()='Actions']/*[local-name()='Exec']/*[local-name()='Arguments']")
+ $description=$document.SelectSingleNode("//*[local-name()='RegistrationInfo']/*[local-name()='Description']")
+ if(-not $action -or -not $description){throw 'MESH_KVM_TASK_TEMPLATE_INVALID'}
+ $launcher=Join-Path $InstallRoot 'native\windows\launch-mesh-kvm-sidecar.ps1'
+ $worker=Join-Path $InstallRoot 'scripts\start-mesh-kvm-sidecar.mjs'
+ $action.InnerText='-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$launcher+'" -NodePath "'+$NodePath+'" -WorkerPath "'+$worker+'" -StateDir "'+$StateDir+'"'
+ $description.InnerText='Personal Commands: user-session screen and UI backup over authenticated Mesh. Local Full, Private, Stop and Disconnect remain authoritative.'
+ return $document.OuterXml
+}
