@@ -1,4 +1,5 @@
 import {createHash,createHmac,randomUUID,timingSafeEqual} from 'node:crypto';
+import path from 'node:path';
 import WebSocket from 'ws';
 import {deriveMeshRecoveryKey} from './mesh-recovery-key.mjs';
 import {assertNoUnmanagedMeshInstall} from './windows-installer-guard.mjs';
@@ -50,6 +51,19 @@ function validInlineImage(result){
  if(result.mimeType==='image/gif')return ['GIF87a','GIF89a'].includes(bytes.subarray(0,6).toString('ascii'));
  if(result.mimeType==='image/webp')return bytes.subarray(0,4).toString('ascii')==='RIFF'&&bytes.subarray(8,12).toString('ascii')==='WEBP';
  return false;
+}
+// The independent KVM sidecar creates captures beneath the Windows owner's
+// PersonalCommands directory. A path omitted by the caller is acceptable only
+// for that generated artifact shape; a legacy caller-supplied path must still
+// match byte-for-byte. The target additionally limits readback to its live,
+// digest-bound capture records.
+function sidecarCapturePath(value){
+ if(typeof value!=='string'||value.length>1024||value.includes('/')||!path.win32.isAbsolute(value)||
+  !/^[A-Za-z]:\\$/.test(path.win32.parse(value).root)||path.win32.normalize(value)!==value)return false;
+ const parts=value.slice(3).split('\\');
+ if(parts.length<4||parts.some(part=>!part||part==='.'||part==='..'||/[<>:"|?*\u0000]/.test(part)||/[. ]$/.test(part)))return false;
+ return parts.at(-3)==='PersonalCommands'&&parts.at(-2)==='mesh-kvm-captures'&&
+  /^mesh-kvm-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.png$/.test(parts.at(-1));
 }
 function validateArgs(args){
  let count=0;const seen=new Set(),stack=[[args,0]];
@@ -208,9 +222,10 @@ export function createMeshRpcService({config,transport,master}){
   if(response.result?.error)return {deviceId:id,requestId,tool,error:response.result.error,effectOutcome:response.result.effectOutcome??'completed_result_unavailable',retrySafe:false,targetReplyVerified:true};
   if(capturePages){
    const capture=response.result;
-   if(!capture||capture.path!==args.path||capture.mimeType!=='image/png'||capture.inlineAvailable!==false||capture.data!==undefined||
+   if(!capture||(args.path===undefined?!sidecarCapturePath(capture.path):capture.path!==args.path)||
+    capture.mimeType!=='image/png'||capture.inlineAvailable!==false||capture.data!==undefined||
     !Number.isSafeInteger(capture.bytes)||capture.bytes<1||!/^[a-f0-9]{64}$/.test(capture.sha256??''))
-    return {deviceId:id,requestId,tool,error:{code:'MESH_IMAGE_RESULT_INVALID'},effectOutcome:'completed_result_unavailable',retrySafe:false,capture};
+    return {deviceId:id,requestId,tool,error:{code:'MESH_IMAGE_RESULT_INVALID'},effectOutcome:'completed_result_unavailable',retrySafe:false};
    const continuation={tool:'filesystem.read',args:{path:capture.path,encoding:'base64',byteOffset:0,byteLength:IMAGE_PAGE_BYTES,expectedSha256:capture.sha256}};
    if(capture.bytes>IMAGE_ASSEMBLY_LIMIT)return {deviceId:id,requestId,tool,result:{...capture,continuation,imageDelivered:false,imageDelivery:'DIGEST_BOUND_CONTINUATION',visualObservationVerified:false},effectOutcome:'completed',transport:'meshcentral_loopback',targetReplyVerified:true};
    const chunks=[];let offset=0;

@@ -6,6 +6,7 @@ import {connectionFailure} from './errors.mjs';
 import catalog from '../tool-catalog.json' with {type:'json'};
 import {registerBrowserApp} from './browser-mcp.mjs';
 import {registerRemoteDesktopTools} from './remote-desktop-mcp.mjs';
+import {registerMeshKvmTools} from './mesh-kvm-mcp.mjs';
 
 const deviceInstructions='Personal Commands is a multi-computer cloud hub. Discover with devices.list; inspect devices.capabilities; execute devices.call with an explicit deviceId. Original tools target the Mac. If a requested feature or argument is missing from a directly bound schema, inspect the current device catalog and call its native tool via devices.call; do not abandon the supported narrow route or ask the owner to teach tool names. To refresh hub status and capability metadata, call agent.capabilities with {refreshConnections:true}; this read-only action does not reload ChatGPT tool definitions. Missing devices.* bindings require ChatGPT connection Refresh. Never infer that a missing binding means Windows is disconnected.';
 async function connectionDiscovery(store,defaultDeviceId){
@@ -41,7 +42,7 @@ async function refreshConnectionMetadata(store,defaultDeviceId,args){
 }
 
 export function content(value,tool){
- if((tool==='mesh.recovery.call'||tool===value?.tool)&&['screen.capture','remote.desktop.observe'].includes(value?.tool)&&typeof value?.result?.data==='string'){
+ if((tool==='mesh.recovery.call'||tool==='mesh.kvm.observe'||tool===value?.tool)&&['screen.capture','remote.desktop.observe'].includes(value?.tool)&&typeof value?.result?.data==='string'){
   const {data,...resultMetadata}=value.result;
   return [{type:'text',text:JSON.stringify({...value,result:{...resultMetadata,imageDataReturnedSeparately:true}})},
    {type:'image',data,mimeType:value.result.mimeType}];
@@ -68,6 +69,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
    return store.call({...args,args:args.args??{},principal});
   };
   registerRemoteDesktopTools(server,store,{ownerToken,wrap});
+  registerMeshKvmTools(server,meshRecovery,{ownerToken,wrap});
   const id=z.string().uuid(),read={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
   server.registerTool('devices.list',{description:'List your Personal Commands computers and their current online/offline status. Revoked devices are hidden unless requested.',inputSchema:z.strictObject({includeRevoked:z.boolean().optional()}),annotations:read},wrap(async a=>({devices:(await store.list()).filter(d=>a.includeRevoked||d.status!=='revoked'),hub:'cloud',protocolVersion:1})));
   server.registerTool('devices.select',{description:'Return this computer’s explicit deviceId and fixed native MCP URL. The native connection exposes its ordinary tool schemas directly; devices.call also remains available. Never changes another chat or redirects original tools.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>{

@@ -8,6 +8,8 @@ The newer `mesh.recovery.call` route is documented in [the Mesh RPC checkpoint](
 
 SCOPE-068 adds automatic Mesh recovery discovery for **new owner-paired computers**. Keep the existing `PC_MESH_RECOVERY_CONFIG` origin, group ID, and two exact `devices` entries; no production value change is needed to add a newly paired Personal Commands computer whose current native worker and Mesh agent both joined that same owner group. The new listener answers a read-only device-derived HMAC locator, and the cloud requires one unique matching node before dispatch. `devices:{}` is valid for a future setup with only locator-capable workers. An optional `disabledDevices:["<device UUID>"]` list denies even a dynamically discovered target before any Mesh request. Supabase-only revocation does not disable this independent outage path; remove the node from the Mesh group or add its UUID to `disabledDevices` and redeploy. See [the dynamic enrollment checkpoint](../../docs/MESH-DYNAMIC-ENROLLMENT-2026-10-26.md) for installed and commercial limits.
 
+SCOPE-071 adds explicit `mesh.kvm.observe` and `mesh.kvm.act` MCP tools for an independently enrolled Windows Mesh listener. The observe tool returns a native UI snapshot and an original PNG only after digest-bound readback of a sidecar-generated capture. Act permits exact-window UI input only. Both use the existing Mesh authentication and current target owner controls; neither falls back through ordinary device dispatch or broadens to shell, administrator, or general file access. Source qualification and live installation are tracked in [the Mesh KVM cloud report](../../docs/MESH-KVM-CLOUD-TOOLS-2026-10-28.md). Host connection metadata refresh is separate from cloud deployment.
+
 ## Development
 
 From the repository root:
