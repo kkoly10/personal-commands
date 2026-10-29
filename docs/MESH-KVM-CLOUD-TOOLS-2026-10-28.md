@@ -22,3 +22,13 @@ The owner Windows 10 device was observed online with Full Control and its indepe
 ## Open acceptance
 
 The canonical alias must expose all three Mesh tools from the integrated source and pass a new live owner screen image/input readback. Ordinary worker death/reconnect, reboot, and owner Stop/Private transitions remain separate live qualification. The cloud image assembly limit remains 2 MiB; larger original captures return a digest-bound continuation. The explicit read tool can page that same capture, but the client must verify the whole image before visual use.
+
+## October 29 live acceptance
+
+PR #71 merged into main at `15933f5db2fa7f7ddf56be496e6b8b75324a1b6d`. Production deployment `dpl_HfW1HJzJZzN69q5cdmv5Bzs9Et7Y` is READY, and the canonical alias resolves to it. Authenticated live `tools/list` returned 170 tools on `/mcp` and 18 on `/mcp/hub`; both routes include all three dedicated Mesh KVM tools. The earlier catalog/server mismatch is repaired.
+
+From this ChatGPT chat, the owner Windows 10 device returned a digest-verified 1920×1080 PNG and a fresh accessibility snapshot through `mesh.kvm.observe`. `mesh.kvm.act` focused the exact Chrome window, then focused its visible search field; a new `mesh.kvm.observe` independently confirmed the search field was focused and returned a new verified image. A fresh `mesh.kvm.read_capture` returned a verified 64 KiB page of its generated PNG. The first read attempt against an older image returned `MESH_KVM_TOOL_DENIED`; a subsequent immediate read of a fresh image succeeded, consistent with the sidecar's five-minute capture lifetime. The Windows process list showed `MeshKvmHost` separate from the ordinary agent process. No raw screen image or field content is stored in this repository.
+
+After a later supervised primary-worker restart and source handoff, a fresh independent Mesh observation still returned a verified 1920×1080 image while the primary reported Full and connected. This confirms recovery after that restart, but no image was taken during the worker's offline interval.
+
+The owner device has not yet been deliberately tested with its ordinary worker stopped, across a reboot, or through live Stop/Private transitions. Those remain explicit acceptance items; the working live route alone does not prove every outage state. The prior paragraph under Open acceptance describes the state before this live checkpoint.

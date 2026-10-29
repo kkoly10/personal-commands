@@ -6486,7 +6486,7 @@
   },
   "meshKvmCloudTools20261028": {
     "scopeId": "SCOPE-076",
-    "status": "OWNER_SIDECAR_INSTALLED_HOST_REFRESHED_CANONICAL_ALIAS_DRIFT_OPEN",
+    "status": "LIVE_OWNER_OBSERVE_AND_INPUT_VERIFIED_WORKER_DEAD_AND_REBOOT_OPEN",
     "report": "docs/MESH-KVM-CLOUD-TOOLS-2026-10-28.md",
     "explicitMcpTools": [
       "mesh.kvm.observe",
@@ -6498,9 +6498,11 @@
     "fullStopPrivateDisconnectEnforcementAtTarget": true,
     "hostSafetyRejectionReroute": false,
     "cloudSourceVerified": true,
-    "cloudDeployed": false,
+    "cloudDeployed": true,
     "ownerDeviceInstalled": true,
     "hostBindingRefreshed": true,
+    "liveOwnerImageVerified": true,
+    "liveExactWindowInputReadbackVerified": true,
     "workerDeadAiKvmQualified": false
   },
   "windowsAuthorizedPasswordInput20261028": {

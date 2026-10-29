@@ -1432,13 +1432,15 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "OWNER_SIDECAR_INSTALLED_HOST_REFRESHED_CANONICAL_ALIAS_DRIFT_OPEN",
+      "status": "LIVE_OWNER_OBSERVE_AND_INPUT_VERIFIED_WORKER_DEAD_AND_REBOOT_OPEN",
       "acceptance": "Expose dedicated exact-device Mesh KVM observe, allowlisted UI input and existing-capture page tools through a separate 48791 listener; preserve the target's Full, Stop, Private, Disconnect and exact-window policy. Accept only sidecar-generated capture paths when no path was supplied, verify the original PNG through digest-bound pages, and never treat a lost or oversized image or native input receipt as completed visual control. Verify a live owner screen and input readback through a refreshed host binding, then worker-dead, reconnect and owner-control transitions. Host safety refusals are never rerouted.",
       "report": "docs/MESH-KVM-CLOUD-TOOLS-2026-10-28.md",
       "cloudSourceVerified": true,
-      "cloudDeployed": false,
+      "cloudDeployed": true,
       "ownerDeviceInstalled": true,
       "hostBindingRefreshed": true,
+      "liveOwnerImageVerified": true,
+      "liveExactWindowInputReadbackVerified": true,
       "workerDeadAiKvmQualified": false
     }
   ]
