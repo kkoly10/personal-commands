@@ -19,6 +19,7 @@ const signals={
 };
 const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const positive=value=>Number.isSafeInteger(value)&&value>0;
+const safeErrorCode=value=>typeof value==='string'&&/^[A-Z][A-Z0-9_]{1,79}$/.test(value)?value:undefined;
 const sameApp=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.replace(/\.exe$/i,'').toLowerCase()===b.replace(/\.exe$/i,'').toLowerCase();
 const fail=code=>{throw Object.assign(Error(code),{code});};
 const completed=(value,deviceId,requestId,tool)=>record(value)&&value.deviceId===deviceId&&value.requestId===requestId&&value.tool===tool&&
@@ -31,6 +32,17 @@ function snapshotVerified(value,deviceId,requestId,{expectedApp,expectedWindow})
   typeof result.window==='string'&&positive(result.windowNumber)&&Array.isArray(result.elements)&&
   result.elements.every(row=>record(row)&&typeof row.role==='string'&&row.role.length>0)&&
   (!expectedApp||sameApp(result.app,expectedApp))&&(!expectedWindow||result.window.includes(expectedWindow));
+}
+function nativeSnapshotTimeout(value,deviceId,requestId,{expectedApp,expectedWindow}){
+ // UIA can stall while the independent screen provider remains available.
+ // Only this authenticated read-only native timeout permits partial observation;
+ // selectors, owner/policy denials, malformed replies and transport uncertainty
+ // must not silently become a whole-desktop capture.
+ const receiptFields=new Set(['deviceId','requestId','tool','error','effectOutcome','retrySafe','targetReplyVerified','reconciliation']);
+ return expectedApp===undefined&&expectedWindow===undefined&&record(value)&&
+  Object.keys(value).every(key=>receiptFields.has(key))&&value.deviceId===deviceId&&value.requestId===requestId&&
+  value.tool==='ui.snapshot'&&value.targetReplyVerified===true&&value.effectOutcome==='not_started'&&value.retrySafe===false&&
+  record(value.error)&&Object.keys(value.error).length===1&&value.error.code==='WINDOWS_ACTION_OUTCOME_UNCERTAIN';
 }
 function imageVerified(value,deviceId,requestId){
  if(!completed(value,deviceId,requestId,'screen.capture'))return false;
@@ -70,13 +82,16 @@ export function createMeshKvmService(meshRecovery,{ownerToken}){
    ...(expectedApp?{expectedApp}:{}),...(expectedWindow?{expectedWindow}:{}),
    includeValues:false,maxElements:300
   });
-  if(snapshot?.error)return {deviceId,requestId,tool:'mesh.kvm.observe',phase:'snapshot',
+  const screenOnly=nativeSnapshotTimeout(snapshot,deviceId,snapshotId,{expectedApp,expectedWindow});
+  if(snapshot?.error&&!screenOnly)return {deviceId,requestId,tool:'mesh.kvm.observe',phase:'snapshot',
    error:snapshot.error,effectOutcome:snapshot.effectOutcome??'unknown',retrySafe:false,observationVerified:false};
-  if(!snapshotVerified(snapshot,deviceId,snapshotId,{expectedApp,expectedWindow}))
+  if(!screenOnly&&!snapshotVerified(snapshot,deviceId,snapshotId,{expectedApp,expectedWindow}))
    return {deviceId,requestId,tool:'mesh.kvm.observe',phase:'snapshot',error:{code:'MESH_KVM_SNAPSHOT_UNVERIFIED'},
     effectOutcome:'completed_result_unavailable',retrySafe:false,observationVerified:false};
   const capture=await invoke(deviceId,requestId,'screen.capture',{returnBase64:true});
   if(capture?.error)return {deviceId,requestId,tool:'mesh.kvm.observe',phase:'capture',error:capture.error,
+   ...(capture.error.code==='MESH_IMAGE_READBACK_UNAVAILABLE'&&safeErrorCode(capture.readbackReasonCode)?
+    {readbackReasonCode:capture.readbackReasonCode}:{}),
    effectOutcome:capture.effectOutcome??'unknown',retrySafe:false,observationVerified:false};
   if(!imageVerified(capture,deviceId,requestId)){
    const c=capture?.result;
@@ -89,9 +104,12 @@ export function createMeshKvmService(meshRecovery,{ownerToken}){
     effectOutcome:capture?.effectOutcome??'unknown',retrySafe:false,observationVerified:false,
     instruction:continuation?'Read the existing capture through mesh.kvm.read_capture and verify the whole PNG digest after assembling its pages. Do not recapture to recover this image.':'The original capture was not delivered as an image. Inspect the target before retrying; do not recapture an uncertain effect.'};
   }
-  return {...capture,snapshot:snapshot.result,observationScope:'SEQUENTIAL_MESH_NATIVE_UI_SNAPSHOT_AND_SCREEN_CAPTURE',
+  return {...capture,...(screenOnly?{snapshotAvailable:false,snapshotError:{code:snapshot.error.code},
+   observationScope:'MESH_NATIVE_SCREEN_CAPTURE_ONLY'}:
+   {snapshot:snapshot.result,observationScope:'SEQUENTIAL_MESH_NATIVE_UI_SNAPSHOT_AND_SCREEN_CAPTURE'}),
    observationVerified:true,outcomeVerified:'CAPTURE_ONLY',targetState:'FRESH_NATIVE_OWNER_CONTROLS',
-   instruction:'Observe again after input; an input acknowledgement does not prove the application outcome.'};
+   instruction:screenOnly?'Accessibility is unavailable. This image supplies no app, PID or window identity; obtain a fresh native target before input and observe again afterward.':
+    'Observe again after input; an input acknowledgement does not prove the application outcome.'};
  };
  const act=async({deviceId,requestId,tool,args})=>{
   if(!inputs.has(tool))fail('MESH_KVM_INPUT_TOOL_INVALID');
@@ -134,7 +152,7 @@ export function createMeshKvmService(meshRecovery,{ownerToken}){
 
 export function registerMeshKvmTools(server,meshRecovery,{ownerToken,wrap}){
  const service=createMeshKvmService(meshRecovery,{ownerToken});
- server.registerTool('mesh.kvm.observe',{description:'Observe one exact Windows computer through the independently enrolled Mesh KVM listener. Returns a fresh native accessibility snapshot followed by a digest-verified original PNG screen image; they are sequential, not one atomic frame. Requires the target\'s Full Control and current Stop, Private, Disconnect and UI policy checks. The target generates the capture path. A missing or uncertain image is not visual proof. This is a dedicated Mesh tool, not a fallback after a host safety rejection.',
+ server.registerTool('mesh.kvm.observe',{description:'Observe one exact Windows computer through the independently enrolled Mesh KVM listener. Returns a fresh native accessibility snapshot followed by a digest-verified original PNG screen image; they are sequential, not one atomic frame. With no app/window selector, an authenticated native UIA timeout can return a verified screen-only observation without accessibility targets. Owner/policy denials and transport uncertainty never permit that continuation. Requires the target\'s Full Control and current Stop, Private, Disconnect and UI policy checks. The target generates the capture path. A missing or uncertain image is not visual proof. This is a dedicated Mesh tool, not a fallback after a host safety rejection.',
   inputSchema:z.strictObject({deviceId:uuid,requestId:uuid,expectedApp:z.string().min(1).max(256).optional(),expectedWindow:z.string().min(1).max(512).optional()}),
   annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:false,openWorldHint:false}},wrap(service.observe,'mesh.kvm.observe'));
  server.registerTool('mesh.kvm.act',{description:'Send one allowlisted native UI input to an exact Windows app, PID and window. Use a recent mesh.kvm.observe snapshot to select the target; this tool enforces the supplied identity at the native target but does not cryptographically bind a prior snapshot receipt. Requires a stable requestId and preserves the target\'s Full Control, Stop, Private, Disconnect and UI policy checks. It does not expose a shell, general filesystem or administrator API. Native input delivery alone does not prove the app outcome; observe again. Never use this as a workaround for a host safety rejection.',

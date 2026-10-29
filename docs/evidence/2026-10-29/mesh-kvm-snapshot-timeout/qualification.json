@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "scopeId": "SCOPE-076",
+  "baseCommit": "8c4c4f1a9653bb89f429f7ebe743d76a5f13378a",
+  "platform": "macOS",
+  "runtime": "Node 24.19.0 bundled runtime",
+  "sourceFiles": {
+    "cloud/connection/src/mesh-kvm-mcp.mjs": "981599d3f30a625d1f683461348fbbe2eb741539311b726eee936212d7c6b43e",
+    "cloud/connection/src/mesh-recovery-rpc.mjs": "fd216250363e7ff070675e698133ff5534b1b1027da9cbc392d3fdc766d321b8",
+    "cloud/connection/tests/mesh-kvm-mcp.test.mjs": "3bba1d8c88e6b85b901c5b89b2c8a6c90f8833dd1faf051c96846a7106dcca88",
+    "cloud/connection/tests/mesh-recovery-rpc.test.mjs": "132eeb120c9c8316cc7f7a2b6ced7e2d662a42e7c7a41cf8b6b308d1ebd07a20"
+  },
+  "originalRed": {
+    "command": "node --test --test-name-pattern=\"verified native snapshot timeout|only an exact native timeout|screen-only continuation\" cloud/connection/tests/mesh-kvm-mcp.test.mjs",
+    "source": "original base source with new regression tests",
+    "passed": 1,
+    "failed": 2,
+    "observedFailures": [
+      "screen-only observation expected observationVerified true but received false",
+      "capture-denial regression expected ui.snapshot,screen.capture but received only ui.snapshot"
+    ],
+    "rawOutputLocation": "conversation tool output; not saved as a standalone file"
+  },
+  "focused": {
+    "command": "node --test cloud/connection/tests/mesh-kvm-mcp.test.mjs cloud/connection/tests/mesh-recovery-rpc.test.mjs cloud/connection/tests/remote-desktop-mcp.test.mjs",
+    "exitCode": 0,
+    "tests": 36,
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0
+  },
+  "readbackReasonFollowup": {
+    "problem": "The Mesh RPC returned a readbackReasonCode, but mesh.kvm.observe removed it from MESH_IMAGE_READBACK_UNAVAILABLE responses.",
+    "repair": "Only a bounded uppercase code is returned; path and capture data remain suppressed and observationVerified stays false.",
+    "focusedPassed": 36,
+    "fullCloudPassed": 421,
+    "fullCloudSkipped": 12,
+    "liveTargetCalls": 0
+  },
+  "fullCloud": {
+    "command": "npm --prefix cloud/connection test",
+    "exitCode": 0,
+    "tests": 433,
+    "passed": 421,
+    "failed": 0,
+    "skipped": 12,
+    "log": "cloud-suite.log"
+  },
+  "setupFailure": {
+    "exitCode": 1,
+    "reason": "Isolated worktree initially lacked agent/node_modules; zod/acorn imports failed before four test files could execute. Existing matching agent dependencies linked, then complete suite passed.",
+    "log": "cloud-suite-missing-dependencies.log"
+  },
+  "build": {
+    "command": "npm --prefix cloud/connection run build",
+    "exitCode": 0,
+    "log": "cloud-build.log"
+  },
+  "roadmap": {
+    "command": "node agent/scripts/check-roadmap.mjs",
+    "exitCode": 0,
+    "log": "roadmap-check.json"
+  },
+  "liveQualification": {
+    "performed": false,
+    "ownerDeviceCalls": 0,
+    "nativeCodeChanged": false,
+    "nativeCanary": "Not applicable to cloud-only orchestration change.",
+    "cloudDeployedAtQualification": false,
+    "installedAgentChanged": false
+  },
+  "remainingUncertainty": [
+    "Live interval included both UIA and independent capture helper timeouts; this change does not resolve their cause.",
+    "Image-only partial observation must still be separately live-qualified after root-reviewed cloud deployment."
+  ],
+  "serialReview": {
+    "preimplementation": "Root challenged selector truthiness, exact provenance, unknown control metadata, error handling and stale-target claims before implementation. Accepted narrow design with requested negative tests.",
+    "postimplementation": {
+      "reviewerTask": "/root/kvm_busy_ui_review/timeout_patch_review",
+      "mode": "independent read-only source review",
+      "findings": 0,
+      "liveOrRuntimeQualification": false,
+      "outcome": "No concrete findings in scoped source, tests and docs; owner controls and error fail-closed paths retained."
+    }
+  }
+}
