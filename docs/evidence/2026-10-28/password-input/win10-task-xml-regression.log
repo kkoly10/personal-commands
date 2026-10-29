@@ -1,0 +1,10 @@
+{"taskXmlQualification":{"ok":true,"scheduledTaskStarted":false,"productionTaskModified":false,"checks":["missing Enabled is the task default true","setter inserts absent Enabled in task namespace","inserted Enabled namespace is exact","disabled is distinct from omitted default","only Enabled position may differ","setter restores true without changing other fields","command drift","argument drift","compact trigger drift","principal drift","other setting drift","malformed Enabled rejected: <Enabled>invalid</Enabled>","malformed Enabled rejected: <Enabled>1</Enabled>","malformed Enabled rejected: <Enabled>true</Enabled><Enabled>false</Enabled>","malformed Enabled rejected: <Enabled xmlns=\"urn:foreign\">true</Enabled>","malformed Enabled rejected: <Enabled extra=\"hide\">true</Enabled>","malformed Enabled rejected: <Enabled><value>true</value></Enabled>","malformed Enabled rejected: <Enabled><![CDATA[true]]></Enabled>","reproduces original missing-property failure before mutation","actual Disable export matches only-Enabled comparison","actual Enable export matches omitted true default","registering inserted Enabled false stays disconnected","registered disabled DOM preserves all other task XML","restore enabled DOM roundtrip","owned disposable task removed"],"ownedTaskRemoved":true}}
+✔ password activator handles actual Task Scheduler Enabled defaults while rejecting other definition drift (2942.8253ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3014.0255
