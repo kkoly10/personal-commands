@@ -36,7 +36,12 @@ whole earlier failure to this one defect.
 - The fixture covers the TP-Link `.NT` spelling, generic fallback, x64 and NT
   precedence, and rejection of x86-only, comment-only, duplicate and
   out-of-section directives. It does not assert actual driver installation.
-- Complete Mac suite: pending final result when this report was drafted.
+- Complete Mac suite after installing the pinned `agent` and `cloud/connection`
+  dependencies and building native/control helpers: `npm test` passed 1,232,
+  failed zero, skipped 218 (1,450 total). The initial run had two fixture
+  setup failures caused by the fresh worktree's missing cloud dependencies and
+  local control build; both targeted reruns passed after setup, and the full
+  rerun passed. Log: `/tmp/pc-signed-driver-catalog-fix-mac-20261029.log`.
 
 ## Protected helper delivery
 
