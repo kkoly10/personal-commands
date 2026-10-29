@@ -105,10 +105,19 @@ function Expand-ProtectedDriverZip([byte[]]$Bytes,[string]$TaskRoot,[string]$Rea
  return $root
 }
 function Get-DriverCatalogName([string]$InfText) {
- $version=[regex]::Match($InfText,'(?im)^\s*\[Version\]\s*$')
- if(-not $version.Success){throw 'MAINTENANCE_DRIVER_CATALOG_MISSING'}
- $next=[regex]::Match($InfText.Substring($version.Index+$version.Length),'(?m)^\s*\[')
- $section=if($next.Success){$InfText.Substring($version.Index+$version.Length,$next.Index)}else{$InfText.Substring($version.Index+$version.Length)}
+ # Windows merges entries from repeated sections with the same name. Keep
+ # section boundaries so a later [Version] contributes its catalog directives
+ # without admitting similarly named directives from unrelated sections.
+ $headers=[regex]::Matches($InfText,'(?m)^[ \t]*\[(?<name>[^\r\n\]]+)\][ \t]*(?:;[^\r\n]*)?\r?$')
+ $versions=New-Object 'Collections.Generic.List[string]'
+ for($index=0;$index -lt $headers.Count;$index++){
+  if($headers[$index].Groups['name'].Value -ine 'Version'){continue}
+  $start=$headers[$index].Index+$headers[$index].Length
+  $end=if($index+1 -lt $headers.Count){$headers[$index+1].Index}else{$InfText.Length}
+  $versions.Add($InfText.Substring($start,$end-$start))
+ }
+ if($versions.Count -eq 0){throw 'MAINTENANCE_DRIVER_CATALOG_MISSING'}
+ $section=$versions -join "`n"
  # On x64 Windows, an architecture-specific catalog takes precedence over
  # the all-NT catalog and the undecorated fallback. Ignore other architectures.
  $catalogs=[regex]::Matches($section,'(?im)^\s*CatalogFile(?<platform>\.NT(?:amd64)?)?\s*=\s*"?(?<filename>[A-Za-z0-9_. -]+\.cat)"?\s*(?:;.*)?$')

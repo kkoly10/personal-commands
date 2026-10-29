@@ -17,6 +17,15 @@ directives at the selected precedence and retains the existing protected-path,
 catalog signature, exact hardware ID and association checks. It does not run a
 vendor executable or modify driver signing.
 
+Microsoft's [general INF syntax rules](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/general-syntax-rules-for-inf-files)
+also say that Windows merges entries and directives when an INF repeats a
+section name. The first version of this repair inspected only the first
+`[Version]` section. The parser now collects directives from every
+case-insensitive `[Version]` section, applies the same platform precedence to
+the merged directives, and rejects duplicate directives at the selected
+precedence even when they occur in separate sections. It still excludes
+directives in unrelated sections.
+
 The earlier live maintenance receipt contained zero steps and a generic
 `MAINTENANCE_EXECUTION_FAILED`; that receipt alone does not prove this was its
 only cause. The source parser defect is independently reproducible. Confirm the
@@ -31,12 +40,18 @@ whole earlier failure to this one defect.
   to `C:\Users\Komlan\Documents\PC-Signed-Driver-Catalog-Fixture-20261029`.
   `Get-FileHash` matched the Mac SHA-256 values before execution. The first
   native fixture run caught incorrect .NET capture group indexing in the initial
-  patch; after correction all eight selection/rejection assertions passed.
-  `driverInstalled:false` and `installedBrokerChanged:false` were explicit.
+  patch; after correction all eight initial selection/rejection assertions
+  passed. A later red run against that source reproduced three failures for
+  repeated `[Version]` sections. The amended source passes all 11 assertions,
+  with `driverInstalled:false` and `installedBrokerChanged:false` explicit.
 - The fixture covers the TP-Link `.NT` spelling, generic fallback, x64 and NT
   precedence, and rejection of x86-only, comment-only, duplicate and
-  out-of-section directives. It does not assert actual driver installation.
-- Complete Mac suite after installing the pinned `agent` and `cloud/connection`
+  out-of-section directives. It also covers a catalog in a second
+  case-insensitive `[Version]` section, x64 precedence across sections, and
+  duplicate rejection across sections. It does not assert actual driver
+  installation.
+- Complete Mac suite before the repeated-section amendment, after installing
+  the pinned `agent` and `cloud/connection`
   dependencies and building native/control helpers: `npm test` passed 1,232,
   failed zero, skipped 218 (1,450 total). The initial run had two fixture
   setup failures caused by the fresh worktree's missing cloud dependencies and
