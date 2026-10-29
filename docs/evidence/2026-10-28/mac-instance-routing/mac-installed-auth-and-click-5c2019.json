@@ -1,0 +1,218 @@
+{
+  "sourceCommit": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+  "firstRecovery": {
+    "pid": 13057,
+    "url": "https://vercel.com/komlan-kouhikos-projects",
+    "pages": [
+      {
+        "url": "https://vercel.com/komlan-kouhikos-projects",
+        "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A"
+      }
+    ],
+    "runId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "state": "ready",
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "recovery": {
+      "reconnected": true,
+      "inputRelease": "No website outcome inferred",
+      "targetReplaced": false,
+      "needsNavigation": false,
+      "navigationReplayed": false,
+      "websiteOperationsReplayed": false
+    },
+    "windowId": 863307955,
+    "artifacts": [],
+    "execution": "local",
+    "profileId": "pc-supabase-crecy-audit-20261026",
+    "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "controller": "agent",
+    "leaseEpoch": 10,
+    "operationId": "mac5c-final-auth-reconnect-20261028",
+    "capabilities": {
+      "uploads": true,
+      "semantic": true,
+      "downloads": true,
+      "navigation": true,
+      "localViewer": true,
+      "wholeDesktop": false,
+      "cloudRecovery": false,
+      "localRecovery": true,
+      "mainFrameOnly": true,
+      "viewportCapture": true
+    },
+    "windowBounds": {
+      "top": 30,
+      "left": 22,
+      "width": 1280,
+      "height": 800,
+      "windowState": "normal"
+    },
+    "documentGeneration": 17,
+    "viewportGeneration": 10,
+    "requestId": "1be853c5-e423-4cf5-a6c6-d04fbfc8b8ac",
+    "requestState": "completed"
+  },
+  "beforeClick": {
+    "requestId": "349b5d70-7289-4b81-bf8d-d36e6b7e0831",
+    "pid": 13057,
+    "windowId": 863307955,
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "url": "https://vercel.com/komlan-kouhikos-projects",
+    "observationId": "20ceef84-94b9-487a-bac3-e0597fdef0dd",
+    "documentGeneration": 17,
+    "truncated": true,
+    "signals": [
+      {
+        "ref": "e11",
+        "name": "komlan kouhiko's projects Pro",
+        "role": "link"
+      },
+      {
+        "ref": "e14",
+        "name": "Avatar for kkoly10 kkoly10",
+        "role": "button"
+      },
+      {
+        "ref": "e58",
+        "name": "personal-commands-connection",
+        "role": "link"
+      },
+      {
+        "ref": "e205",
+        "name": "personal-commands-connection",
+        "role": "StaticText"
+      }
+    ]
+  },
+  "singleProjectClick": {
+    "error": {
+      "code": "BROWSER_ELEMENT_UNSTABLE",
+      "message": "BROWSER ELEMENT UNSTABLE."
+    },
+    "requestId": "92d07107-cfd4-4917-9b54-68302728051d",
+    "requestState": "completed"
+  },
+  "afterRefusal": {
+    "requestId": "422c1c58-bf99-4f28-90c9-e9fdf4e02240",
+    "pid": 13057,
+    "windowId": 863307955,
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "url": "https://vercel.com/komlan-kouhikos-projects",
+    "observationId": "45ad9dc4-9539-4223-b35a-ed054856d56b",
+    "documentGeneration": 17,
+    "truncated": true,
+    "signals": [
+      {
+        "ref": "e11",
+        "name": "komlan kouhiko's projects Pro",
+        "role": "link"
+      },
+      {
+        "ref": "e14",
+        "name": "Avatar for kkoly10 kkoly10",
+        "role": "button"
+      },
+      {
+        "ref": "e58",
+        "name": "personal-commands-connection",
+        "role": "link"
+      },
+      {
+        "ref": "e205",
+        "name": "personal-commands-connection",
+        "role": "StaticText"
+      }
+    ]
+  },
+  "navigationPassed": false,
+  "blindClickReplayAttempted": false,
+  "postOrdinaryRestartRecovery": {
+    "pid": 13057,
+    "url": "https://vercel.com/komlan-kouhikos-projects",
+    "pages": [
+      {
+        "url": "https://vercel.com/komlan-kouhikos-projects",
+        "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A"
+      }
+    ],
+    "runId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "state": "ready",
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "recovery": {
+      "reconnected": true,
+      "inputRelease": "No website outcome inferred",
+      "targetReplaced": false,
+      "needsNavigation": false,
+      "navigationReplayed": false,
+      "websiteOperationsReplayed": false
+    },
+    "windowId": 863307955,
+    "artifacts": [],
+    "execution": "local",
+    "profileId": "pc-supabase-crecy-audit-20261026",
+    "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "controller": "agent",
+    "leaseEpoch": 13,
+    "operationId": "mac5c-post-restart-auth-reconnect-20261028",
+    "capabilities": {
+      "uploads": true,
+      "semantic": true,
+      "downloads": true,
+      "navigation": true,
+      "localViewer": true,
+      "wholeDesktop": false,
+      "cloudRecovery": false,
+      "localRecovery": true,
+      "mainFrameOnly": true,
+      "viewportCapture": true
+    },
+    "windowBounds": {
+      "top": 30,
+      "left": 22,
+      "width": 1280,
+      "height": 800,
+      "windowState": "normal"
+    },
+    "documentGeneration": 20,
+    "viewportGeneration": 13,
+    "requestId": "c77d0126-a0db-4994-8c13-ae8576123831",
+    "requestState": "completed"
+  },
+  "postOrdinaryRestartAuth": {
+    "requestId": "54a78c83-c42c-41fe-9fb4-a5e92ed3bf89",
+    "pid": 13057,
+    "windowId": 863307955,
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "url": "https://vercel.com/komlan-kouhikos-projects",
+    "observationId": "6226d5be-f2f7-4515-906a-e95680ed92a4",
+    "documentGeneration": 20,
+    "truncated": true,
+    "signals": [
+      {
+        "ref": "e11",
+        "name": "komlan kouhiko's projects Pro",
+        "role": "link"
+      },
+      {
+        "ref": "e14",
+        "name": "Avatar for kkoly10 kkoly10",
+        "role": "button"
+      },
+      {
+        "ref": "e58",
+        "name": "personal-commands-connection",
+        "role": "link"
+      },
+      {
+        "ref": "e205",
+        "name": "personal-commands-connection",
+        "role": "StaticText"
+      }
+    ]
+  },
+  "allFiveLifetimesPreserved": true,
+  "limits": [
+    "Project link action was refused BROWSER_ELEMENT_UNSTABLE on the final source. No second click or alternative input route was attempted.",
+    "Bounded semantic observations are truncated; signals qualify the observed authenticated page only."
+  ]
+}

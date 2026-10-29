@@ -7,7 +7,7 @@ export function orderedTestFiles(platform,files){
  // Run native foreground fixtures while the owner-provided desktop is
  // available. Long background/Git/recovery checks may outlast idle lock.
  // This changes no lock policy, injects no keep-awake input and drops no test.
- const foreground=new Set(['windows-owner-control-native.test.mjs','windows-utilities.test.mjs','windows-credential.test.mjs','windows-snapshot-recovery.test.mjs','windows-control-errors.test.mjs','windows-native-preflight.test.mjs','windows-browser.test.mjs','windows-capture-result.test.mjs','windows-recovery-identity.test.mjs','windows-control-update-binding.test.mjs']);
+ const foreground=new Set(['windows-owner-control-native.test.mjs','windows-utilities.test.mjs','windows-credential.test.mjs','windows-password-input.test.mjs','windows-password-acknowledgement.test.mjs','windows-snapshot-recovery.test.mjs','windows-control-errors.test.mjs','windows-native-preflight.test.mjs','windows-browser.test.mjs','windows-capture-result.test.mjs','windows-recovery-identity.test.mjs','windows-control-update-binding.test.mjs']);
  const needsDesktop=file=>foreground.has(path.basename(file));
  return [...files.filter(needsDesktop),...files.filter(file=>!needsDesktop(file))];
 }

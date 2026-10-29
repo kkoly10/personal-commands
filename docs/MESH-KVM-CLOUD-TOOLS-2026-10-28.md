@@ -1,6 +1,6 @@
 # Mesh KVM cloud tools — October 28, 2026
 
-Scope: SCOPE-071. This branch adds three explicit MCP tools for the owner's independently enrolled Windows Mesh relay. It does not call the ordinary Personal Commands device dispatch or turn a host safety rejection into another route.
+Scope: SCOPE-076. This branch adds three explicit MCP tools for the owner's independently enrolled Windows Mesh relay. It does not call the ordinary Personal Commands device dispatch or turn a host safety rejection into another route.
 
 ## Contract
 
@@ -15,6 +15,10 @@ Scope: SCOPE-071. This branch adds three explicit MCP tools for the owner's inde
 
 Using bundled Node 24.19.0 in this isolated worktree, focused MCP/RPC/binding tests passed 34/34. The full cloud suite passed 415, skipped 12, failed 0. The cloud asset build passed. The tests include exact-device discovery without the device database, image MCP blocks, owner refusal propagation with snapshot suppression, input allowlisting and target binding, normal/KVM port segregation, generated-path positive/negative cases, read-only digest pages, and digest-page mismatch rejection. The 12 cloud skips remain the suite's existing environment-dependent skips.
 
+## October 29 integration checkpoint
+
+The owner Windows 10 device was observed online with Full Control and its independent 48791 KVM sidecar installed on the `6be8e21` agent release. ChatGPT now imports all three dedicated Mesh tool definitions. A fresh `mesh.kvm.observe` invocation failed before device dispatch with `Tool mesh.kvm.observe not found`: the production alias had moved from the immutable `6be8e21` cloud deployment to a later main deployment without the tools. This is a cloud publication mismatch, not evidence that the Windows listener or target policy rejected the call. The exact current main branch is being integrated into this source branch before canonical deployment; the immutable Mesh deployment must not simply replace newer main changes.
+
 ## Open acceptance
 
-Cloud deployment, ChatGPT connection metadata refresh, installed Windows sidecar, actual owner screen image/input readback, ordinary worker death/reconnect, reboot, and owner Stop/Private transitions require separate live qualification. The cloud image assembly limit remains 2 MiB; larger original captures return a digest-bound continuation. The explicit read tool can page that same capture, but the client must verify the whole image before visual use. No live Mesh call was made from this source branch after the earlier host safety rejection of the generic Mesh RPC binding.
+The canonical alias must expose all three Mesh tools from the integrated source and pass a new live owner screen image/input readback. Ordinary worker death/reconnect, reboot, and owner Stop/Private transitions remain separate live qualification. The cloud image assembly limit remains 2 MiB; larger original captures return a digest-bound continuation. The explicit read tool can page that same capture, but the client must verify the whole image before visual use.

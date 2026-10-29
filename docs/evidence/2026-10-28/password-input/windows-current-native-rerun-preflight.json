@@ -1,0 +1,19 @@
+{
+  "stage": "checkout-current-ProcessHost-rebuilt",
+  "nativePreflight": {
+    "ok": false,
+    "code": "WINDOWS_NATIVE_LAUNCH_DENIED",
+    "component": "ProcessHost.exe",
+    "osCode": "UNKNOWN",
+    "osError": -4094
+  },
+  "processHostSha256": "c3b2c0703c558d8afb3a6fa29696d3cf34db87d62c8640eb93fa64de58e74a09",
+  "desktopAgentSha256": "46995608db0931354cb02d28da04fb49d01d96224083a5060ed4dcaaab7db4a5",
+  "codeIntegrityEvents": [
+    {
+      "id": 3077,
+      "at": "2026-10-28T21:53:27.9372952Z",
+      "message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Program Files\\nodejs\\node.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\Documents\\New project\\personal-commands-password-input\\agent\\bin\\windows\\ProcessHost.exe that did not meet the Enterprise signing level requirements or violated code integrity policy (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6})."
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "requestId": "405bfc77-a7b1-43e9-9571-904b74865d2d",
+  "readRequestId": "18e7bf2a-273e-433b-9306-eac1e060ea7e",
+  "sessionId": "2b5e41d1-dcf9-4c40-9919-a23d08c8186c",
+  "exitCode": 1,
+  "outputComplete": true,
+  "report": {
+    "fixture": "MAC_DUAL_CHROME_PUBLIC_TOOL_ACCEPTANCE",
+    "startedAt": "2026-10-28T15:23:58.968Z",
+    "source": {
+      "src/tools/browser.mjs": "e5863202ca2fc3bbed3cf24312f4ace6546daaa827d4f692e752f633f0f3eaa2",
+      "src/tools/mac-app-instances.mjs": "a5db6f79aedc836134b3295e25f4a305ef3c43d5d4b39c2e87715f55476aed6b",
+      "src/tools/mac-browser-routing.mjs": "be025ee2cb6490770505eb662970a37f09f783ee91f1123bd0c392b75101a452",
+      "src/tools/mac-exec.mjs": "e043581954abc69be3833c5e505bc369a8c10d31b90325adab7325a6552f675e",
+      "src/tools/mac.mjs": "fdaa4567468c7bbc44656850b3463e4d4c7bc6e5f3fdcb149fe687194d4639c2"
+    },
+    "passed": false,
+    "cleanup": [
+      {
+        "owner": "A",
+        "status": "OWNED_PROCESS_EXITED"
+      },
+      {
+        "owner": "B",
+        "status": "OWNED_PROCESS_EXITED"
+      }
+    ],
+    "preexisting": [
+      {
+        "processId": 13057,
+        "processStart": "1792994003.719605",
+        "tabMetadataStatus": "unavailable",
+        "tabMetadataError": "BROWSER_COMMAND_FAILED",
+        "totalTabs": null,
+        "sha256": null
+      },
+      {
+        "processId": 16762,
+        "processStart": "1793103717.680394",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "processId": 16763,
+        "processStart": "1793103717.710631",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "processId": 87320,
+        "processStart": "1792823509.659600",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 2,
+        "sha256": "88d433c8046642000f9e9e43328d12da3a05d3c6641c18e5885a659d886a8d04"
+      },
+      {
+        "processId": 98841,
+        "processStart": "1793183073.167390",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 1,
+        "sha256": "2b479882d52ba80c82d53c75742c2850dcaaf084e449c2b8521ed0e963dc615c"
+      }
+    ],
+    "failure": {
+      "code": "BROWSER_CONSTRUCTION_PROBE",
+      "message": "The selected application instance could not be verified.",
+      "details": {
+        "effectOutcome": "not_started",
+        "processId": 35400,
+        "nativeProbe": {
+          "operationStage": "construct_probe",
+          "route": "JXA_NUMERIC_PID",
+          "processId": 35400,
+          "expectedWindowId": {
+            "type": "string",
+            "value": "182569473",
+            "text": "182569473"
+          },
+          "candidateConstructorAvailable": true,
+          "constructorInvoked": false,
+          "insertionAttempted": false,
+          "pageUrlsRead": false,
+          "applicationBundleId": "com.google.Chrome",
+          "windowIdsType": "array",
+          "windowIdCount": 1,
+          "windowIdsComplete": true,
+          "windowIds": [
+            "1859342437"
+          ],
+          "byIdNoModifierError": {
+            "name": "Error",
+            "message": "Can't get object."
+          },
+          "byIdTimedError": {
+            "name": "Error",
+            "message": "Can't get object."
+          },
+          "byIdNoModifierWindowId": null,
+          "byIdTimedWindowId": null,
+          "routeWindowId": null,
+          "windowBindingVerified": false
+        }
+      }
+    },
+    "effects": [
+      {
+        "negativeControls": "STALE_LIFETIME_AND_WRONG_NATIVE_TAB",
+        "noHTTPRequests": true
+      },
+      {
+        "navigate": {
+          "instance": {
+            "app": "Google Chrome",
+            "processId": 35400,
+            "processStart": "1793201042.245492",
+            "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+            "bundleId": "com.google.Chrome",
+            "bundlePath": "/Applications/Google Chrome.app",
+            "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            "active": false,
+            "hidden": false,
+            "terminated": false
+          },
+          "windowId": "182569473",
+          "windowIndex": 1,
+          "tabId": "182569474",
+          "tabIndex": 1,
+          "url": "http://127.0.0.1:50824/changed?owner=A",
+          "title": "Personal Commands A /changed",
+          "activeUrl": "http://127.0.0.1:50824/changed?owner=A",
+          "activeTabId": "182569474",
+          "effectOutcome": "observed",
+          "browser": "Google Chrome",
+          "processId": 35400,
+          "processStart": "1793201042.245492",
+          "navigated": true,
+          "verified": true,
+          "targetIdentityBound": true,
+          "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+          "pageReadiness": "NOT_PROBED"
+        }
+      }
+    ],
+    "httpRequests": {
+      "A:/initial": 1,
+      "B:/initial": 1,
+      "A:/changed": 1
+    },
+    "preexistingAfterCleanup": [
+      {
+        "processId": 13057,
+        "processStart": "1792994003.719605",
+        "tabMetadataStatus": "unavailable",
+        "tabMetadataError": "BROWSER_COMMAND_FAILED",
+        "totalTabs": null,
+        "sha256": null
+      },
+      {
+        "processId": 16762,
+        "processStart": "1793103717.680394",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "processId": 16763,
+        "processStart": "1793103717.710631",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "processId": 87320,
+        "processStart": "1792823509.659600",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 2,
+        "sha256": "88d433c8046642000f9e9e43328d12da3a05d3c6641c18e5885a659d886a8d04"
+      },
+      {
+        "processId": 98841,
+        "processStart": "1793183073.167390",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 1,
+        "sha256": "2b479882d52ba80c82d53c75742c2850dcaaf084e449c2b8521ed0e963dc615c"
+      }
+    ],
+    "preexistingCleanupPreservation": {
+      "allProcessLifetimesVerified": true,
+      "comparedTabInstances": [
+        16762,
+        16763,
+        87320,
+        98841
+      ],
+      "unverifiedTabInstances": [
+        13057
+      ],
+      "allTabMetadataVerified": false
+    },
+    "dispatchedBrowserMutations": [
+      {
+        "action": "navigate",
+        "processId": 35400,
+        "processStart": "1793201042.245492"
+      },
+      {
+        "action": "navigate",
+        "processId": 35400,
+        "processStart": "1793201042.245492"
+      },
+      {
+        "action": "open",
+        "processId": 35400,
+        "processStart": "1793201042.245492"
+      }
+    ],
+    "finishedAt": "2026-10-28T15:24:16.560Z"
+  }
+}

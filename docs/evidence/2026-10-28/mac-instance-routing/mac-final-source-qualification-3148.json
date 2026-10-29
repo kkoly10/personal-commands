@@ -1,0 +1,67 @@
+{
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "remotePath": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-preservation-qualification-3148dc0b2732/qualification.json",
+  "receiptSha256": "760cc13dee8f4186e360ab0e1bc890adceed9bc1813c01cc0c4db0d537290a41",
+  "readRequestId": "51cecbf8-cf1e-49eb-a097-20c55848577f",
+  "report": {
+    "sourceCommit": "3148dc0b27325534505b8f885c9f59f6b7e0a20c",
+    "baseCommit": "d035e80a2219b547292ad54b2c1a00b93be92db5",
+    "workspace": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028",
+    "startedAt": "2026-10-28T16:59:21.790Z",
+    "checks": [
+      {
+        "name": "roadmap",
+        "exitCode": 0,
+        "signal": null,
+        "errorCode": null,
+        "durationMs": 75,
+        "stdout": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-preservation-qualification-3148dc0b2732/roadmap.stdout.log",
+        "stdoutSha256": "9816cff6c22e993d524fa2f282c57c003cc255ead484127c14fbddd3bf7da831",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 518,
+        "stderrBytes": 0,
+        "summary": []
+      },
+      {
+        "name": "agent-check",
+        "exitCode": 0,
+        "signal": null,
+        "errorCode": null,
+        "durationMs": 16413,
+        "stdout": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-preservation-qualification-3148dc0b2732/agent-check.stdout.log",
+        "stdoutSha256": "3cae2c9bf56ba0b2bf5c750e201ad6a3a4c52f0bf98751c0ec5b801e612801ff",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 62,
+        "stderrBytes": 0,
+        "summary": []
+      },
+      {
+        "name": "agent-full",
+        "exitCode": 0,
+        "signal": null,
+        "errorCode": null,
+        "durationMs": 132841,
+        "stdout": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-preservation-qualification-3148dc0b2732/agent-full.stdout.log",
+        "stdoutSha256": "b578dc102aef696be3954af998ed5102650c2fddd34157f063de906bde3104f6",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 139391,
+        "stderrBytes": 0,
+        "summary": [
+          "ℹ tests 1367",
+          "ℹ suites 0",
+          "ℹ pass 1158",
+          "ℹ fail 0",
+          "ℹ cancelled 0",
+          "ℹ skipped 209",
+          "ℹ duration_ms 132764.893167"
+        ]
+      }
+    ],
+    "ok": true,
+    "initialGitStatus": "",
+    "availableBytesBeforeSuite": 809291776,
+    "nativeCompositionVerified": true,
+    "finalGitStatus": "",
+    "finishedAt": "2026-10-28T17:01:51.655Z"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "requestId": "8c5317f8-4c52-42ae-8a51-dd7e92d42484",
+  "readRequestId": "651533fc-5d2a-4b45-bba6-34ada761daef",
+  "sessionId": "921eb117-c1af-405e-a490-54241082b82b",
+  "driverSha256": "165cc971d3974f8ebead523d6929df4edc08d45e51c04986b59d175aec1069a5",
+  "report": {
+    "fixture": "OWNED_LAUNCHD_SIGKILL_DETACHED_CHILD",
+    "startedAt": "2026-10-28T16:53:27.416Z",
+    "label": "com.komlan.pc-legacy-qual-67c9a06b-6753-48ff-8fb4-c99f441e17b4",
+    "target": "gui/501/com.komlan.pc-legacy-qual-67c9a06b-6753-48ff-8fb4-c99f441e17b4",
+    "root": "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP",
+    "abandonProcessGroupOverride": false,
+    "signals": [
+      {
+        "signal": "SIGTERM",
+        "target": "gui/501/com.komlan.pc-legacy-qual-67c9a06b-6753-48ff-8fb4-c99f441e17b4",
+        "pid": 54875
+      },
+      {
+        "signal": "SIGKILL",
+        "target": "gui/501/com.komlan.pc-legacy-qual-67c9a06b-6753-48ff-8fb4-c99f441e17b4",
+        "pid": 54991
+      }
+    ],
+    "passed": true,
+    "cleanup": [
+      {
+        "kind": "own-job",
+        "label": "com.komlan.pc-legacy-qual-67c9a06b-6753-48ff-8fb4-c99f441e17b4",
+        "status": "BOOTOUT_SENT"
+      },
+      {
+        "kind": "own-child",
+        "pid": 54877,
+        "status": "ALREADY_EXITED"
+      },
+      {
+        "kind": "own-child",
+        "pid": 54994,
+        "status": "ALREADY_EXITED"
+      }
+    ],
+    "source": {
+      "workerSha256": "80b48b87669bf4534c8b3a94d09071065bd2702ec54e945fcca32fc118fcdccf",
+      "childSha256": "9de8fa1c026a77d29835df5ad1afbbee1c7610dd2244de8abfdded03993df676",
+      "plistSha256": "1556325a75286b222cd55338fc3b440ffbf8dd0855ed7cbbb9aa9a1e22384f1f"
+    },
+    "controlGeneration": {
+      "worker": {
+        "pid": 54875,
+        "ppid": 1,
+        "pgid": 54875,
+        "started": "Wed Oct 28 12:53:27 2026",
+        "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP/worker.mjs /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP 67c9a06b-6753-48ff-8fb4-c99f441e17b4"
+      },
+      "child": {
+        "pid": 54877,
+        "ppid": 54875,
+        "pgid": 54877,
+        "started": "Wed Oct 28 12:53:27 2026",
+        "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP/child.mjs /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP 67c9a06b-6753-48ff-8fb4-c99f441e17b4"
+      },
+      "record": {
+        "pid": 54875,
+        "childPid": 54877,
+        "nonce": "67c9a06b-6753-48ff-8fb4-c99f441e17b4",
+        "at": 1793206407516
+      }
+    },
+    "killGeneration": {
+      "worker": {
+        "pid": 54991,
+        "ppid": 1,
+        "pgid": 54991,
+        "started": "Wed Oct 28 12:53:37 2026",
+        "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP/worker.mjs /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP 67c9a06b-6753-48ff-8fb4-c99f441e17b4"
+      },
+      "child": {
+        "pid": 54994,
+        "ppid": 54991,
+        "pgid": 54994,
+        "started": "Wed Oct 28 12:53:37 2026",
+        "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP/child.mjs /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP 67c9a06b-6753-48ff-8fb4-c99f441e17b4"
+      },
+      "record": {
+        "pid": 54991,
+        "childPid": 54994,
+        "nonce": "67c9a06b-6753-48ff-8fb4-c99f441e17b4",
+        "at": 1793206417876
+      }
+    },
+    "replacementGeneration": {
+      "worker": {
+        "pid": 55109,
+        "ppid": 1,
+        "pgid": 55109,
+        "started": "Wed Oct 28 12:53:47 2026",
+        "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP/worker.mjs /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP 67c9a06b-6753-48ff-8fb4-c99f441e17b4"
+      },
+      "child": {
+        "pid": 54994,
+        "ppid": 1,
+        "pgid": 54994,
+        "started": "Wed Oct 28 12:53:37 2026",
+        "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP/child.mjs /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP 67c9a06b-6753-48ff-8fb4-c99f441e17b4"
+      },
+      "record": {
+        "pid": 55109,
+        "childPid": 54994,
+        "nonce": "67c9a06b-6753-48ff-8fb4-c99f441e17b4",
+        "at": 1793206428070
+      }
+    },
+    "checks": {
+      "termPositiveControl": true,
+      "exactServiceTarget": true,
+      "oneSigkill": true,
+      "termMarkerAbsentForKilledGeneration": true,
+      "keepAliveRestarted": true,
+      "sameProgramAfterRestart": true,
+      "originalDetachedChildLifetimePreserved": true,
+      "heartbeatAdvanced": true,
+      "delayedPreservation": true
+    },
+    "workerGenerations": [
+      "worker-54875.json",
+      "worker-54991.json",
+      "worker-55109.json"
+    ],
+    "remainingJob": false,
+    "finishedAt": "2026-10-28T16:53:49.994Z",
+    "fixtureFilesRetained": "/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-launchd-preserve-69proP"
+  },
+  "limits": [
+    "Uses only a disposable unique LaunchAgent and detached Node stand-in, not a real browser or production service.",
+    "Survival observation is bounded to replacement READY plus 1.5 seconds of advancing heartbeat.",
+    "Production requires fresh PID/lifetime/source/path/idle/PGID guards and prevention of managed-session adoption during the legacy restart-to-update interval.",
+    "No production restart is authorized by this receipt alone; parent review precedes any real service action."
+  ]
+}

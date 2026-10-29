@@ -1,0 +1,34 @@
+✖ actual HTTP launcher awaits slow runtime persistence before exiting after fast listener close (457.5697ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 579.06
+
+✖ failing tests:
+
+test at tests\mcp-http-shutdown.test.mjs:9:1
+✖ actual HTTP launcher awaits slow runtime persistence before exiting after fast listener close (457.5697ms)
+  AssertionError [ERR_ASSERTION]: one slow runtime teardown must finish before production launcher exits
+  + actual - expected
+  
+    [
+      'start',
+  +   'start',
+  +   'start'
+  -   'persisted-and-detached'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-agent-acceptance/agent/tests/mcp-http-shutdown.test.mjs:19:76)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'start', 'start', 'start' ],
+    expected: [ 'start', 'persisted-and-detached' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

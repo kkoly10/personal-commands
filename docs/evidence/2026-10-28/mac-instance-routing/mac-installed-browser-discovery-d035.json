@@ -1,0 +1,405 @@
+{
+  "sourceCommit": "d035e80a2219b547292ad54b2c1a00b93be92db5",
+  "catalog": {
+    "source": "DEVICE_ANNOUNCEMENT",
+    "sha256": "179bb0e3ba9f98d151d3618edc343852edf73a4c0a86d6035255115d790edb2b",
+    "nativeTools": [
+      {
+        "name": "ui.focus_app",
+        "properties": [
+          "app",
+          "windowId",
+          "expectedApp",
+          "expectedPid",
+          "operationId",
+          "expectedProcessStart"
+        ]
+      },
+      {
+        "name": "browser.list_tabs",
+        "properties": [
+          "limit",
+          "offset",
+          "browser",
+          "expectedPid",
+          "expectedSnapshot",
+          "expectedProcessStart"
+        ]
+      },
+      {
+        "name": "browser.navigate",
+        "properties": [
+          "url",
+          "tabId",
+          "browser",
+          "tabIndex",
+          "windowId",
+          "expectedPid",
+          "expectedUrl",
+          "operationId",
+          "expectedProcessStart"
+        ]
+      }
+    ]
+  },
+  "list": {
+    "requestId": "70c0b231-c374-4919-98b9-8e3b7de63ca1",
+    "complete": false,
+    "totalTabs": 3,
+    "totalBasis": "OBSERVED_INSTANCES_ONLY",
+    "instances": [
+      {
+        "app": "Google Chrome",
+        "error": "BROWSER_COMMAND_FAILED",
+        "active": true,
+        "hidden": false,
+        "status": "unavailable",
+        "bundleId": "com.google.Chrome",
+        "complete": false,
+        "processId": 13057,
+        "totalTabs": null,
+        "bundlePath": "/Applications/Google Chrome.app",
+        "terminated": false,
+        "processStart": "1792994003.719605",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME"
+      },
+      {
+        "app": "Google Chrome",
+        "active": false,
+        "hidden": false,
+        "status": "observed",
+        "bundleId": "com.google.Chrome",
+        "complete": true,
+        "processId": 16762,
+        "totalTabs": 0,
+        "bundlePath": "/Applications/Google Chrome.app",
+        "terminated": false,
+        "processStart": "1793103717.680394",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+      },
+      {
+        "app": "Google Chrome",
+        "active": false,
+        "hidden": false,
+        "status": "observed",
+        "bundleId": "com.google.Chrome",
+        "complete": true,
+        "processId": 16763,
+        "totalTabs": 0,
+        "bundlePath": "/Applications/Google Chrome.app",
+        "terminated": false,
+        "processStart": "1793103717.710631",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+      },
+      {
+        "app": "Google Chrome",
+        "active": false,
+        "hidden": false,
+        "status": "observed",
+        "bundleId": "com.google.Chrome",
+        "complete": true,
+        "processId": 87320,
+        "totalTabs": 2,
+        "bundlePath": "/Applications/Google Chrome.app",
+        "terminated": false,
+        "processStart": "1792823509.659600",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME"
+      },
+      {
+        "app": "Google Chrome",
+        "active": false,
+        "hidden": false,
+        "status": "observed",
+        "bundleId": "com.google.Chrome",
+        "complete": true,
+        "processId": 98841,
+        "totalTabs": 1,
+        "bundlePath": "/Applications/Google Chrome.app",
+        "terminated": false,
+        "processStart": "1793183073.167390",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME"
+      }
+    ],
+    "tabs": [
+      {
+        "processId": 87320,
+        "processStart": "1792823509.659600",
+        "windowId": "1859342437",
+        "tabId": "1859342441"
+      },
+      {
+        "processId": 87320,
+        "processStart": "1792823509.659600",
+        "windowId": "1859342437",
+        "tabId": "1859342442"
+      },
+      {
+        "processId": 98841,
+        "processStart": "1793183073.167390",
+        "windowId": "1089389950",
+        "tabId": "1089389951"
+      }
+    ]
+  },
+  "focus": {
+    "app": "Google Chrome",
+    "pid": 13057,
+    "windowId": null,
+    "processStart": "1792994003.719605",
+    "foregroundVerified": true,
+    "targetIdentityBound": true,
+    "windowOrderVerified": null,
+    "windowFocusVerification": "NOT_REQUESTED",
+    "requestId": "569b17b5-9a74-4e04-99ae-a063c3d64f77",
+    "requestState": "completed"
+  },
+  "frontmost": {
+    "app": "Google Chrome",
+    "pid": 13057,
+    "window": "Vercel - Google Chrome",
+    "windowNumber": 49889,
+    "requestId": "0a314bdb-174d-457b-a605-b1f72d347db7",
+    "requestState": "completed"
+  },
+  "visibleOwner": {
+    "requestId": "4be7d427-0ec9-4f4a-a5de-b1db753a3529",
+    "pid": 13057,
+    "app": "Google Chrome",
+    "window": "Vercel - Google Chrome",
+    "document": "https://vercel.com/komlan-kouhikos-projects",
+    "count": 220,
+    "truncated": true,
+    "selectedEvidence": [
+      {
+        "name": "All Projects",
+        "role": "AXButton",
+        "index": 57
+      },
+      {
+        "name": "personal-commands-connection",
+        "role": "AXLink",
+        "index": 151
+      },
+      {
+        "name": "github   kkoly10/personal-commands",
+        "role": "AXLink",
+        "index": 156
+      }
+    ],
+    "valuesRequested": false
+  },
+  "managedSession": {
+    "profileMatchBasis": "SHA256 of public caller identity legacy-mcp, null separator, and public profileId equals the already observed process user-data-dir profile key. No profile bytes/cookies were read.",
+    "profileId": "pc-supabase-crecy-audit-20261026",
+    "profileKey": "119910893fecf6158091c8b09e65a4b38cf40002fd389e891d29a43aeaeb8971",
+    "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "before": {
+      "pages": [],
+      "runId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "state": "recovery_required",
+      "pageId": "225281BB86B4D6FB48C7473A5E2D491F",
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "pc-supabase-crecy-audit-20261026",
+      "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "controller": "agent",
+      "leaseEpoch": 5,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "navigation": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "pagesTruncated": false,
+      "documentGeneration": 11,
+      "viewportGeneration": 4,
+      "requestId": "38f9c358-2038-4398-9336-bd23553c3fd7",
+      "requestState": "completed"
+    },
+    "recovery": {
+      "pid": 13057,
+      "url": "about:blank",
+      "pages": [
+        {
+          "url": "about:blank",
+          "pageId": "9D20FEFEB19096F849FFC55DA20CDAD3"
+        }
+      ],
+      "runId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "state": "ready",
+      "pageId": "9D20FEFEB19096F849FFC55DA20CDAD3",
+      "recovery": {
+        "reconnected": true,
+        "inputRelease": "No website outcome inferred",
+        "targetReplaced": true,
+        "needsNavigation": true,
+        "navigationReplayed": false,
+        "websiteOperationsReplayed": false
+      },
+      "windowId": 863307955,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "pc-supabase-crecy-audit-20261026",
+      "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "controller": "agent",
+      "leaseEpoch": 6,
+      "operationId": "recover-existing-owner-chrome-d035-20261028",
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "navigation": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "windowBounds": {
+        "top": 30,
+        "left": 22,
+        "width": 1280,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "documentGeneration": 12,
+      "viewportGeneration": 5,
+      "requestId": "e6bd3347-54b2-4aa5-a940-33cc9c015079",
+      "requestState": "completed"
+    },
+    "freshCatalog": {
+      "pid": 13057,
+      "url": "about:blank",
+      "pages": [
+        {
+          "url": "https://vercel.com/komlan-kouhikos-projects",
+          "title": "Vercel",
+          "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+          "selected": false
+        },
+        {
+          "url": "about:blank",
+          "title": "about:blank",
+          "pageId": "9D20FEFEB19096F849FFC55DA20CDAD3",
+          "selected": true
+        }
+      ],
+      "runId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "state": "ready",
+      "pageId": "9D20FEFEB19096F849FFC55DA20CDAD3",
+      "windowId": 863307955,
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "pc-supabase-crecy-audit-20261026",
+      "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "controller": "agent",
+      "leaseEpoch": 6,
+      "navigation": {
+        "canGoBack": false,
+        "backEntryId": null,
+        "canGoForward": false,
+        "currentEntryId": 105,
+        "forwardEntryId": null
+      },
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "navigation": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "windowBounds": {
+        "top": 30,
+        "left": 22,
+        "width": 1280,
+        "height": 800,
+        "windowState": "normal"
+      },
+      "pagesTruncated": false,
+      "documentGeneration": 12,
+      "viewportGeneration": 5,
+      "requestId": "9403dc2a-f82d-40ed-8d42-80f6c517f8bb",
+      "requestState": "completed"
+    },
+    "selection": {
+      "delivery": "completed",
+      "artifacts": [],
+      "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "operationId": "select-existing-vercel-auth-d035-20261028",
+      "effectOutcome": "observed",
+      "verificationScope": "BROWSER_STATE_READBACK",
+      "documentGeneration": 13,
+      "viewportGeneration": 6,
+      "requestId": "efff956f-8263-4097-9762-d941597b2ccc",
+      "requestState": "completed"
+    },
+    "observed": {
+      "requestId": "ab3d3b50-69d3-4ff1-8ec2-93f27ef9c2dd",
+      "pid": 13057,
+      "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+      "url": "https://vercel.com/komlan-kouhikos-projects",
+      "state": "ready",
+      "count": 300,
+      "truncated": true,
+      "nodes": [
+        {
+          "ref": "e4",
+          "name": "All Projects",
+          "role": "button"
+        },
+        {
+          "ref": "e8",
+          "name": "All Projects",
+          "role": "StaticText"
+        },
+        {
+          "ref": "e11",
+          "name": "komlan kouhiko's projects Pro",
+          "role": "link"
+        },
+        {
+          "ref": "e14",
+          "name": "Avatar for kkoly10 kkoly10",
+          "role": "button"
+        },
+        {
+          "ref": "e58",
+          "name": "personal-commands-connection",
+          "role": "link"
+        },
+        {
+          "ref": "e63",
+          "name": "github   kkoly10/personal-commands",
+          "role": "link"
+        },
+        {
+          "ref": "e205",
+          "name": "personal-commands-connection",
+          "role": "StaticText"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "PID13057 still cannot enumerate tabs through Apple Events; complete=false is retained.",
+    "Managed recovery found its recorded page missing and created one about:blank tab in the same existing browser before the exact already-open Vercel page was selected. It did not replay navigation or close an authenticated page.",
+    "The recovered managed session is now ready. Existing shutdown behavior closes ready managed browsers; this must be accounted for before another service update."
+  ]
+}
