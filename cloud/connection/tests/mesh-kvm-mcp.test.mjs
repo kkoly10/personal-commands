@@ -12,6 +12,62 @@ const image={path:'C:\\Users\\Komlan\\PersonalCommands\\mesh-kvm-captures\\mesh-
  sha256:createHash('sha256').update(png).digest('hex'),inlineAvailable:true,data:png.toString('base64'),imageDelivered:true,visualObservationVerified:true};
 const window={app:'Notepad.exe',pid:101,window:'Owner document',windowNumber:2,elements:[{role:'Edit',elementId:'native-id'}]};
 const reply=(call,result)=>({deviceId:call.deviceId,requestId:call.requestId,tool:call.tool,result,effectOutcome:'completed',targetReplyVerified:true});
+const snapshotTimeout=call=>({deviceId:call.deviceId,requestId:call.requestId,tool:call.tool,
+ error:{code:'WINDOWS_ACTION_OUTCOME_UNCERTAIN'},effectOutcome:'not_started',retrySafe:false,targetReplyVerified:true});
+
+test('verified native snapshot timeout permits one digest-verified screen-only observation',async()=>{
+ const calls=[],service=createMeshKvmService({async kvmCall(call){calls.push(call);return call.tool==='ui.snapshot'?snapshotTimeout(call):reply(call,image);}},{ownerToken});
+ const value=await service.observe({deviceId,requestId:randomUUID()});
+ assert.equal(value.observationVerified,true);assert.equal(value.result.data,image.data);
+ assert.equal(value.observationScope,'MESH_NATIVE_SCREEN_CAPTURE_ONLY');assert.equal(value.snapshotAvailable,false);
+ assert.deepEqual(value.snapshotError,{code:'WINDOWS_ACTION_OUTCOME_UNCERTAIN'});assert.equal(value.snapshot,undefined);
+ assert.equal(value.outcomeVerified,'CAPTURE_ONLY');assert.deepEqual(calls.map(call=>call.tool),['ui.snapshot','screen.capture']);
+ assert.match(value.instruction,/fresh.*target/i);
+});
+
+test('only an exact native timeout without selectors can permit screen-only observation',async()=>{
+ const refusedCodes=['KILL_SWITCH_ACTIVE','PRIVATE_HUMAN_ACTIVE','MESH_KVM_DISCONNECTED','MESH_KVM_CREDENTIAL_CHANGED',
+  'MESH_FULL_CONTROL_REQUIRED','WINDOWS_DESKTOP_UNAVAILABLE','WINDOWS_HELPER_TIMEOUT','MESH_RPC_TIMEOUT','POLICY_DENIED'];
+ const cases=[
+  ...refusedCodes.map(code=>({change:value=>({...value,error:{code}})})),
+  {change:value=>({...value,targetReplyVerified:false})},
+  {change:value=>({...value,targetReplyVerified:undefined})},
+  {change:value=>({...value,targetReplyVerified:'true'})},
+  {change:value=>({...value,deviceId:randomUUID()})},
+  {change:value=>({...value,requestId:randomUUID()})},
+  {change:value=>({...value,tool:'ui.key'})},
+  {change:value=>({...value,effectOutcome:'unknown'})},
+  {change:value=>({...value,retrySafe:true})},
+  {change:value=>({...value,result:window})},
+  {change:value=>({...value,error:{...value.error,policyDenied:true}})},
+  {change:value=>({...value,safetyHoldActive:true})},
+  ...[{expectedApp:'Notepad'},{expectedWindow:'Owner'},{expectedApp:''},{expectedWindow:''},
+   {expectedApp:null},{expectedWindow:null}].map(selectors=>({selectors,change:value=>value}))
+ ];
+ for(const {change,selectors={}} of cases){
+  const calls=[],service=createMeshKvmService({async kvmCall(call){calls.push(call);return change(snapshotTimeout(call));}},{ownerToken});
+  const value=await service.observe({deviceId,requestId:randomUUID(),...selectors});
+  assert.equal(value.observationVerified,false);assert.equal(value.result,undefined);assert.equal(value.snapshot,undefined);
+  assert.deepEqual(calls.map(call=>call.tool),['ui.snapshot']);
+ }
+ const calls=[],transport=createMeshKvmService({async kvmCall(call){calls.push(call);throw Object.assign(Error('timeout'),{code:'WINDOWS_ACTION_OUTCOME_UNCERTAIN'});}},{ownerToken});
+ await assert.rejects(transport.observe({deviceId,requestId:randomUUID()}),{code:'WINDOWS_ACTION_OUTCOME_UNCERTAIN'});
+ assert.deepEqual(calls.map(call=>call.tool),['ui.snapshot']);
+});
+
+test('screen-only continuation preserves capture and readback denials and digest validation',async()=>{
+ for(const capture of [
+  call=>({...reply(call,{}),result:undefined,error:{code:'PRIVATE_HUMAN_ACTIVE'},effectOutcome:'not_started'}),
+  call=>({...reply(call,{}),result:undefined,error:{code:'MESH_IMAGE_READBACK_UNAVAILABLE'},effectOutcome:'completed_result_unavailable'}),
+  call=>reply(call,{...image,sha256:'a'.repeat(64)})
+ ]){
+  const calls=[],service=createMeshKvmService({async kvmCall(call){calls.push(call);return call.tool==='ui.snapshot'?snapshotTimeout(call):capture(call);}},{ownerToken});
+  const value=await service.observe({deviceId,requestId:randomUUID()});
+  assert.equal(value.observationVerified,false);assert(value.error);assert.equal(value.result,undefined);
+  assert.equal(value.snapshot,undefined);assert.equal(value.snapshotError,undefined);
+  assert.deepEqual(calls.map(call=>call.tool),['ui.snapshot','screen.capture']);
+ }
+});
 
 test('dedicated observation uses only exact-device Mesh snapshot and digest-verified capture',async()=>{
  const calls=[],service=createMeshKvmService({async call(){throw Error('WRONG_PORT');},async kvmCall(call){calls.push(call);return reply(call,call.tool==='ui.snapshot'?window:image);}},{ownerToken});
@@ -99,7 +155,10 @@ test('oversize KVM image uses only generated-path digest continuation and read-o
 });
 
 test('MCP exposes explicit Mesh KVM bindings independently of the offline device database',async t=>{
- const calls=[],meshRecovery={async call(){throw Error('WRONG_PORT');},async kvmCall(call){calls.push(call);return reply(call,call.tool==='ui.snapshot'?window:call.tool==='screen.capture'?image:{sent:true,target:{app:'Notepad',pid:101,windowNumber:2}});}};
+ let snapshotTimesOut=false;
+ const calls=[],meshRecovery={async call(){throw Error('WRONG_PORT');},async kvmCall(call){calls.push(call);
+  if(call.tool==='ui.snapshot'&&snapshotTimesOut)return snapshotTimeout(call);
+  return reply(call,call.tool==='ui.snapshot'?window:call.tool==='screen.capture'?image:{sent:true,target:{app:'Notepad',pid:101,windowNumber:2}});}};
  const store={list:async()=>{throw Error('DEVICE_DATABASE_OFFLINE');},call:async()=>{throw Error('MUST_NOT_USE_DEVICE_DISPATCH');}};
  const handler=connectionMcpHandler(store,{defaultDeviceId:randomUUID(),ownerToken,meshRecovery});
  const server=http.createServer((req,res)=>handler(req,res));await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -115,5 +174,13 @@ test('MCP exposes explicit Mesh KVM bindings independently of the offline device
  assert.equal(text.observationVerified,true);assert.equal(text.result.imageDataReturnedSeparately,true);assert.equal(text.result.data,undefined);
  const action=await rpc('tools/call',{name:'mesh.kvm.act',arguments:{deviceId,requestId:randomUUID(),tool:'ui.key',args:{expectedApp:'Notepad',expectedPid:101,expectedWindowNumber:2,key:'Escape'}}});
  assert.equal(JSON.parse(action.result.content[0].text).verificationScope,'NATIVE_TOOL_RESULT_ONLY');
- assert.deepEqual(calls.map(call=>call.tool),['ui.snapshot','screen.capture','ui.key']);
+ snapshotTimesOut=true;
+ const partial=await rpc('tools/call',{name:'mesh.kvm.observe',arguments:{deviceId,requestId:randomUUID()}});
+ assert.equal(partial.result.content.filter(row=>row.type==='image').length,1);
+ const metadata=JSON.parse(partial.result.content.find(row=>row.type==='text').text);
+ assert.equal(metadata.observationVerified,true);assert.equal(metadata.observationScope,'MESH_NATIVE_SCREEN_CAPTURE_ONLY');
+ assert.equal(metadata.snapshotAvailable,false);assert.equal(metadata.snapshot,undefined);
+ assert.deepEqual(metadata.snapshotError,{code:'WINDOWS_ACTION_OUTCOME_UNCERTAIN'});
+ assert.equal(metadata.result.imageDataReturnedSeparately,true);assert.equal(metadata.result.data,undefined);
+ assert.deepEqual(calls.map(call=>call.tool),['ui.snapshot','screen.capture','ui.key','ui.snapshot','screen.capture']);
 });

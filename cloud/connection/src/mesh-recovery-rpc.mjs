@@ -218,7 +218,7 @@ export function createMeshRpcService({config,transport,master}){
   const capturePages=tool==='screen.capture'&&args.returnBase64===true;
   const nativeArgs=capturePages?{...args,returnBase64:false}:args;
   const response=await invoke(tool,nativeArgs,requestId);
-  if(response.error)return {deviceId:id,requestId,tool,error:response.error,effectOutcome:response.effectOutcome,retrySafe:false,reconciliation:'Inspect the exact target and its existing operation receipt; do not submit a new effect from a lost reply.'};
+  if(response.error)return {deviceId:id,requestId,tool,error:response.error,effectOutcome:response.effectOutcome,retrySafe:false,targetReplyVerified:true,reconciliation:'Inspect the exact target and its existing operation receipt; do not submit a new effect from a lost reply.'};
   if(response.result?.error)return {deviceId:id,requestId,tool,error:response.result.error,effectOutcome:response.result.effectOutcome??'completed_result_unavailable',retrySafe:false,targetReplyVerified:true};
   if(capturePages){
    const capture=response.result;

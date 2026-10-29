@@ -1443,7 +1443,14 @@
       "hostBindingRefreshed": true,
       "liveOwnerImageVerified": true,
       "liveExactWindowInputReadbackVerified": true,
-      "workerDeadAiKvmQualified": false
+      "workerDeadAiKvmQualified": false,
+      "snapshotTimeoutFollowup20261029": {
+        "status": "SOURCE_CORRECTED_CONTROLLED_FIXTURE_VERIFIED_NOT_DEPLOYED",
+        "report": "docs/MESH-KVM-SNAPSHOT-TIMEOUT-2026-10-29.md",
+        "acceptance": "Only an exact verified read-only native UIA timeout without app/window selectors can continue to an independently authorized digest-verified screenshot. Return explicit screen-only scope without accessibility targets; denials, malformed identities, transport uncertainty and image/readback failures remain terminal. The separately observed simultaneous UIA and capture timeouts are not resolved by this orchestration correction.",
+        "cloudDeployed": false,
+        "nativeCodeChanged": false
+      }
     }
   ]
 }

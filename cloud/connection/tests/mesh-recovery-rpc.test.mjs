@@ -164,9 +164,9 @@ test('timeout after relay send is unknown and never triggers a second dispatch',
  const before=setup({ready:false});await assert.rejects(before.service.call(base),{code:'MESH_RPC_TIMEOUT',effectOutcome:'not_started'});assert.equal(before.calls.filter(x=>x.kind==='rpc').length,0);
 });
 
-test('native error is preserved as an unverified effect, and bad inputs never reach Mesh',async()=>{
+test('native error receipt is identity-verified without claiming an effect, and bad inputs never reach Mesh',async()=>{
  const denied=setup({replyOverride:{version:1,deviceId,requestId,error:{code:'KILL_SWITCH_ACTIVE'},effectOutcome:'not_started'}});
- const value=await denied.service.call(base);assert.deepEqual(value.error,{code:'KILL_SWITCH_ACTIVE'});assert.equal(value.effectOutcome,'not_started');assert.equal(value.retrySafe,false);
+ const value=await denied.service.call(base);assert.deepEqual(value.error,{code:'KILL_SWITCH_ACTIVE'});assert.equal(value.effectOutcome,'not_started');assert.equal(value.retrySafe,false);assert.equal(value.targetReplyVerified,true);
  const candidate=setup();await assert.rejects(candidate.service.call({...base,tool:'PowerShell.exe'}),{code:'MESH_RPC_INPUT_INVALID'});assert.equal(candidate.calls.length,0);
  await assert.rejects(candidate.service.call({...base,deviceId:'cdd440c8-12f0-4ef0-9dfe-f021f012c8cf'}),{code:'MESH_DISCOVERY_UNAVAILABLE'});
  assert.equal(candidate.calls.filter(row=>row.kind==='rpc'&&row.request.kind!=='locate').length,0);

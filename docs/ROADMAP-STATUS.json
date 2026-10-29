@@ -6503,7 +6503,16 @@
     "hostBindingRefreshed": true,
     "liveOwnerImageVerified": true,
     "liveExactWindowInputReadbackVerified": true,
-    "workerDeadAiKvmQualified": false
+    "workerDeadAiKvmQualified": false,
+    "snapshotTimeoutFollowup20261029": {
+      "status": "SOURCE_CORRECTED_CONTROLLED_FIXTURE_VERIFIED_NOT_DEPLOYED",
+      "report": "docs/MESH-KVM-SNAPSHOT-TIMEOUT-2026-10-29.md",
+      "verifiedImageOnlyAfterExactNativeTimeout": true,
+      "targetSelectorsCannotBroadenToDesktop": true,
+      "nativeCodeChanged": false,
+      "liveBothHelperTimeoutCauseResolved": false,
+      "cloudDeployed": false
+    }
   },
   "windowsAuthorizedPasswordInput20261028": {
     "scope": "SCOPE-075",
