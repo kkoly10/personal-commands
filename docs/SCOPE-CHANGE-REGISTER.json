@@ -1465,11 +1465,13 @@
         "QA-01"
       ],
       "displaces": [],
-      "status": "SOURCE_QUALIFIED_MAC_COMPLETE_AND_WINDOWS_SHARED_LOGIC_NOT_YET_INSTALLED",
+      "status": "MAC_INSTALLED_AND_LIVE_SUPABASE_VERIFIED_WINDOWS_SOURCE_QUALIFIED",
       "acceptance": "Verified local Full permits ordinary personal-agent actions and installed executables without duplicate approval. No public argument may grant authority. Explicit owner scopes/standing restrictions, Git and protected targets, destructive/large-batch actions, secret/authentication boundaries, Stop/privacy and revocation retain precedence. Verify actual runtime dispatch/revocation, code and test operands, matching declared environment, native/managed value-free login metadata, exact browser instance, full Mac tests, Windows shared/native process qualification and installed Supabase CLI/page inspection separately.",
       "report": "docs/FULL-CONTROL-STANDING-DELEGATION-2026-10-29.md",
       "evidence": "docs/evidence/2026-10-29/owner-full-delegation/qualification.json",
-      "installedOnOwnerComputers": false
+      "installedMacSource": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+      "windowsRuntimeUpdated": false,
+      "installedEvidence": "docs/evidence/2026-10-29/owner-full-delegation/installed-acceptance.json"
     }
   ]
 }

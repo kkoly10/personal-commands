@@ -524,7 +524,7 @@
     {
       "id": "AUTH-01",
       "ownerFullDelegation20261029": {
-        "status": "SOURCE_QUALIFIED_NOT_YET_INSTALLED",
+        "status": "MAC_INSTALLED_AND_LIVE_SUPABASE_VERIFIED_WINDOWS_SOURCE_QUALIFIED",
         "report": "docs/FULL-CONTROL-STANDING-DELEGATION-2026-10-29.md",
         "evidence": "docs/evidence/2026-10-29/owner-full-delegation/qualification.json",
         "mac": {
@@ -541,11 +541,14 @@
           "nativeProcessHostBuilt": true
         },
         "ownerSettingsChanged": false,
-        "liveAcceptancePending": true,
+        "liveAcceptancePending": false,
         "parentGateClosed": false,
         "sourceFileCount": 26,
         "sourceSha256Match": true,
-        "moduleCheck": 515
+        "moduleCheck": 515,
+        "installedMacSource": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+        "windowsRuntimeUpdated": false,
+        "installedEvidence": "docs/evidence/2026-10-29/owner-full-delegation/installed-acceptance.json"
       },
       "title": "Persistent low-friction Trusted Owner",
       "gate": "G1",
