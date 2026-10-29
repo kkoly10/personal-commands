@@ -4,6 +4,35 @@ param(
  [Parameter(Mandatory=$true)][string]$ReceiptDirectory
 )
 $ErrorActionPreference='Stop'
+function Set-PcPasswordTaskEnabled([xml]$Document,[bool]$Enabled) {
+ $pcSettings=$Document.SelectSingleNode('/*[local-name()="Task"]/*[local-name()="Settings"]')
+ if(-not $pcSettings -or $pcSettings.NamespaceURI -cne 'http://schemas.microsoft.com/windows/2004/02/mit/task'){throw 'Task settings XML is invalid.'}
+ $pcEnabledNodes=$pcSettings.SelectNodes('*[local-name()="Enabled"]')
+ if($pcEnabledNodes.Count -gt 1){throw 'Task Enabled XML is invalid.'}
+ if($pcEnabledNodes.Count -eq 1){$pcEnabledNode=$pcEnabledNodes[0];if($pcEnabledNode.NamespaceURI -cne $pcSettings.NamespaceURI -or $pcEnabledNode.HasAttributes -or $pcEnabledNode.ChildNodes.Count -ne 1 -or $pcEnabledNode.FirstChild.NodeType -ne [Xml.XmlNodeType]::Text -or $pcEnabledNode.InnerText -cnotin @('true','false')){throw 'Task Enabled XML is invalid.'}}
+ else{$pcEnabledNode=$Document.CreateElement('Enabled',$pcSettings.NamespaceURI);[void]$pcSettings.AppendChild($pcEnabledNode)}
+ $pcEnabledNode.InnerText=if($Enabled){'true'}else{'false'}
+}
+function Get-PcPasswordTaskIdentity([xml]$Document) {
+ # Task Scheduler may omit its default Enabled=true, or move that one element
+ # when disabling a task. Compare its explicit meaning separately; every other
+ # XML element, attribute, value and order still participates in exact equality.
+ $pcCopy=[xml]$Document.OuterXml
+ $pcSettings=$pcCopy.SelectSingleNode('/*[local-name()="Task"]/*[local-name()="Settings"]')
+ if(-not $pcSettings -or $pcSettings.NamespaceURI -cne 'http://schemas.microsoft.com/windows/2004/02/mit/task'){throw 'Task settings XML is invalid.'}
+ $pcEnabledNodes=$pcSettings.SelectNodes('*[local-name()="Enabled"]');$pcEnabled=$true
+ if($pcEnabledNodes.Count -gt 1){throw 'Task Enabled XML is invalid.'}
+ if($pcEnabledNodes.Count -eq 1){
+  $pcEnabledNode=$pcEnabledNodes[0]
+  if($pcEnabledNode.NamespaceURI -cne $pcSettings.NamespaceURI -or $pcEnabledNode.HasAttributes -or $pcEnabledNode.ChildNodes.Count -ne 1 -or $pcEnabledNode.FirstChild.NodeType -ne [Xml.XmlNodeType]::Text -or $pcEnabledNode.InnerText -cnotin @('true','false')){throw 'Task Enabled XML is invalid.'}
+  $pcEnabled=$pcEnabledNode.InnerText -ceq 'true';[void]$pcSettings.RemoveChild($pcEnabledNode)
+ }
+ return @{xml=$pcCopy.OuterXml;enabled=$pcEnabled}
+}
+function Test-PcPasswordTaskXmlEqual([string]$ExpectedXml,[string]$ActualXml) {
+ $pcExpectedIdentity=Get-PcPasswordTaskIdentity ([xml]$ExpectedXml);$pcActualIdentity=Get-PcPasswordTaskIdentity ([xml]$ActualXml)
+ return $pcExpectedIdentity.xml -ceq $pcActualIdentity.xml -and $pcExpectedIdentity.enabled -eq $pcActualIdentity.enabled
+}
 $pcSourceRoot=Split-Path $PSScriptRoot -Parent
 . (Join-Path $pcSourceRoot 'native\windows\device-lifecycle.ps1')
 $pcInstallMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
@@ -33,17 +62,16 @@ try {
   if($LASTEXITCODE -ne 0){throw 'Password-input staging verification failed.'}
  }
  function Test-PcTaskDefinition([string]$ExpectedXml) {
-  $pcExpected=[xml]$ExpectedXml;$pcActual=[xml](Export-ScheduledTask -TaskName $pcTask.TaskName)
-  return $pcExpected.OuterXml -ceq $pcActual.OuterXml
+  return Test-PcPasswordTaskXmlEqual $ExpectedXml (Export-ScheduledTask -TaskName $pcTask.TaskName)
  }
  function Assert-PcSameTask {if(-not (Test-PcTaskDefinition $pcPreviousXml)){throw 'The selected task changed concurrently.'}}
  Confirm-PcPasswordStage
  $pcStateDir=Get-PcDeviceStateDir
  $pcKeepDisconnected=(Test-Path -LiteralPath (Join-Path $pcStateDir 'CONNECTION_PAUSED')) -or -not $pcTask.Settings.Enabled
  $pcDocument=[xml]$pcPreviousXml
- $pcDisabledDocument=[xml]$pcPreviousXml;$pcDisabledDocument.Task.Settings.Enabled='false'
+ $pcDisabledDocument=[xml]$pcPreviousXml;Set-PcPasswordTaskEnabled $pcDisabledDocument $false
  $pcDocument.Task.Actions.Exec.Arguments=$pcArguments.Replace($pcLaunchMatch.Groups[1].Value,(Join-Path $CandidateRoot 'native\windows\launch-device.ps1')).Replace($pcWorkerMatch.Groups[1].Value,(Join-Path $CandidateRoot 'scripts\start-device.mjs'))
- if($pcKeepDisconnected){$pcDocument.Task.Settings.Enabled='false'}
+ if($pcKeepDisconnected){Set-PcPasswordTaskEnabled $pcDocument $false}
  New-Item -ItemType Directory -Path $ReceiptDirectory -Force | Out-Null
  $pcBackup=Join-Path $ReceiptDirectory 'previous-task.xml'
  if(Test-Path -LiteralPath $pcBackup){throw 'The activation evidence directory has already been used.'}
@@ -63,17 +91,17 @@ try {
   Stop-PcDeviceTaskAndWait -TaskName $pcTask.TaskName
   if(-not (Test-PcTaskDefinition $pcDisabledDocument.OuterXml)){throw 'The selected task changed concurrently after retirement.'}
   Confirm-PcPasswordStage
-  if(Test-Path -LiteralPath (Join-Path $pcStateDir 'CONNECTION_PAUSED')){$pcKeepDisconnected=$true;$pcDocument.Task.Settings.Enabled='false'}
+  if(Test-Path -LiteralPath (Join-Path $pcStateDir 'CONNECTION_PAUSED')){$pcKeepDisconnected=$true;Set-PcPasswordTaskEnabled $pcDocument $false}
   Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcDocument.OuterXml -Force | Out-Null
   if(-not (Test-PcTaskDefinition $pcDocument.OuterXml)){throw 'The selected task changed concurrently during replacement.'}
-  if(Test-Path -LiteralPath (Join-Path $pcStateDir 'CONNECTION_PAUSED')){$pcKeepDisconnected=$true;Disable-ScheduledTask -TaskName $pcTask.TaskName | Out-Null;$pcDocument.Task.Settings.Enabled='false'}
+  if(Test-Path -LiteralPath (Join-Path $pcStateDir 'CONNECTION_PAUSED')){$pcKeepDisconnected=$true;Disable-ScheduledTask -TaskName $pcTask.TaskName | Out-Null;Set-PcPasswordTaskEnabled $pcDocument $false}
   if(-not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcTask.TaskName;$pcView=Wait-PcRuntime $CandidateRoot}else{$pcView=@{status='disconnected'}}
  }catch {
   $pcFailure=$_.Exception.Message
   if(-not (Test-PcTaskDefinition $pcPreviousXml) -and -not (Test-PcTaskDefinition $pcDisabledDocument.OuterXml) -and -not (Test-PcTaskDefinition $pcDocument.OuterXml)){throw ('UPDATE_RECOVERY_REQUIRED: Task changed concurrently; it was not stopped or overwritten during rollback. Both releases and previous-task.xml are retained. '+$pcFailure)}
   try{Stop-PcDeviceTaskAndWait -TaskName $pcTask.TaskName}catch{throw ('UPDATE_RECOVERY_REQUIRED: Could not stop before rollback. Both releases and previous-task.xml are retained. '+$pcFailure)}
   $pcRestoreDocument=[xml]$pcPreviousXml
-  if(Test-Path -LiteralPath (Join-Path $pcStateDir 'CONNECTION_PAUSED')){$pcKeepDisconnected=$true;$pcRestoreDocument.Task.Settings.Enabled='false'}
+  if(Test-Path -LiteralPath (Join-Path $pcStateDir 'CONNECTION_PAUSED')){$pcKeepDisconnected=$true;Set-PcPasswordTaskEnabled $pcRestoreDocument $false}
   Register-ScheduledTask -TaskName $pcTask.TaskName -Xml $pcRestoreDocument.OuterXml -Force | Out-Null
   if(-not $pcKeepDisconnected){Start-ScheduledTask -TaskName $pcTask.TaskName;$null=Wait-PcRuntime $PreviousRoot}
   throw ('The previous runtime was restored. '+$pcFailure)
