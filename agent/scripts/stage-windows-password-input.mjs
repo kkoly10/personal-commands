@@ -73,6 +73,17 @@ async function checkpoint(){
  }
  return {commit,files:files.sort(order)};
 }
+export function composePasswordProviderActions(installedActions,candidateActions){
+ let composed=replaceOnce(installedActions,',execute:async args=>{',',execute:async (args,context={})=>{','PASSWORD_STAGE_PROVIDER_CONTEXT_CHANGED');
+ composed=replaceOnce(composed,'${targeting} Snapshot',"${targeting} ${['ui.set_text','ui.type'].includes(tool)?passwordInput:''} Snapshot",'PASSWORD_STAGE_PROVIDER_DESCRIPTION_CHANGED');
+ // The verified Windows 10 baseline adds this exact semantic-click note.
+ // Preserve it; accept only either complete known line, including its schema
+ // and execute signature. Unknown description or behavior changes still fail.
+ const clickNote="${tool==='ui.click_element'?'This semantically invokes/selects/toggles/expands a control; use ui.focus_element for an Edit field such as a browser address bar. ':''}";
+ const withClickNote=replaceOnce(candidateActions,'${targeting}',clickNote+'${targeting}','PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED');
+ if(composed!==candidateActions&&composed!==withClickNote)fail('PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED');
+ return composed;
+}
 export function composePasswordOverlay({installedDesktop,installedWindows,candidateDesktop,candidateWindows}){
  let native=normalize(installedDesktop),windows=normalize(installedWindows);const freshNative=normalize(candidateDesktop),freshWindows=normalize(candidateWindows);
  if(native.includes('authorized-password-input-v1')||native.includes('PasswordInputAllowed')||windows.includes('allowPasswordInput'))fail('PASSWORD_STAGE_ALREADY_PATCHED');
@@ -94,9 +105,7 @@ export function composePasswordOverlay({installedDesktop,installedWindows,candid
  const passwordDescription=line(freshWindows,'  const passwordInput=','PASSWORD_STAGE_PROVIDER_DESCRIPTION_CHANGED');
  windows=replaceOnce(windows,'  const legacyCompatible=',passwordDescription+'\n  const legacyCompatible=','PASSWORD_STAGE_PROVIDER_DESCRIPTION_CHANGED');
  const oldActions=line(windows,'  }})),...Object.entries(actions)','PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED');
- let newActions=replaceOnce(oldActions,',execute:async args=>{',',execute:async (args,context={})=>{','PASSWORD_STAGE_PROVIDER_CONTEXT_CHANGED');
- newActions=replaceOnce(newActions,'${targeting} Snapshot',"${targeting} ${['ui.set_text','ui.type'].includes(tool)?passwordInput:''} Snapshot",'PASSWORD_STAGE_PROVIDER_DESCRIPTION_CHANGED');
- if(newActions!==line(freshWindows,'  }})),...Object.entries(actions)','PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED'))fail('PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED');
+ const newActions=composePasswordProviderActions(oldActions,line(freshWindows,'  }})),...Object.entries(actions)','PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED'));
  windows=replaceOnce(windows,oldActions,newActions,'PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED');
  const oldReturn='    return windowsDesktop({...args,action});';
  const newReturn="    return desktop({...args,action,...(['set_text','type'].includes(action)?{allowPasswordInput:context.effectiveConfig?.mode==='full'}:{})});";
