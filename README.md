@@ -1,5 +1,7 @@
 # Personal Commands
 
+> **Primary technical vision:** [AI-Native MSP Primary Technical Vision](docs/AI-NATIVE-MSP-PRIMARY-VISION.md). This supersedes older product-direction assumptions when they conflict, while preserving their evidence and verified requirements.
+
 A personal-first workspace for **Mac and Windows, direct human control, optional AI clients and deterministic automation**.
 
 
@@ -7,11 +9,11 @@ A personal-first workspace for **Mac and Windows, direct human control, optional
 
 Personal Commands is no longer only a phone-to-computer productivity tool. Its long-term technical role is to become the **Kocre IT control plane for a human-supervised, AI-native MSP**.
 
-The commercial goal is not “AI replaces the technician.” The goal is a supervised operating loop:
+The commercial goal is not “AI replaces the technician.” Personal Commands is being built for **one full closed-loop operating mode from the beginning**:
 
-> **Customer request or telemetry → AI triage → inspect the exact client environment → propose or execute an approved runbook → verify the result → update the ticket → escalate to a human when confidence, scope or policy requires it.**
+> **Customer request or telemetry → verified tenant/device context → AI diagnosis → runbook/tool selection → action → independent verification → ticket/activity writeback → human supervision or escalation when required.**
 
-The end state is that routine MSP work is performed by AI through Personal Commands while a human technician supervises exceptions, customer communication and consequential decisions. The customer should experience faster support and proactive remediation; the technician should manage outcomes instead of manually driving every endpoint.
+There are no separate long-term “advice-only,” “one-click,” and “autonomous” architecture stages. Components may be tested independently, but every interface must support the final mode. The end state is that routine MSP work is initiated and performed by AI through Personal Commands without the owner manually starting a ChatGPT conversation, while a human technician supervises exceptions, customer communication and consequential decisions.
 
 ### Build vs partner
 
