@@ -1,8 +1,8 @@
 # Windows Wi-Fi driver repair and chat Mesh acceptance — 2026-10-29
 
-Evidence checkpoint: 2026-10-29 03:31 UTC. Documentation base: main
-`a14c7c1` (includes the catalog parser repair from PR #76 and the Windows 10
-password-input compatibility repair from PR #74). This report records the
+Evidence checkpoint: 2026-10-29 03:40 UTC. Documentation base: main
+`bb42e10` (includes the parser repair from PR #76, its installer publication
+from PR #77 and Windows 10 password-input compatibility from PR #74). This report records the
 owner-authorized repair on `DESKTOP-MROET3A` and the observations returned to the
 active chat. Credentials, raw logs and screen images are excluded.
 
@@ -63,6 +63,13 @@ already-enrolled administrator PnPUtil operation. A source merge alone does not
 prove that the protected maintenance helper has been replaced; that delivery
 needs its own installed hash and readiness evidence.
 
+The repaired development installer is now published through merged
+[PR #77](https://github.com/kkoly10/personal-commands/pull/77). Its canonical
+download and cloud deployment were independently verified; the
+[publication report](WINDOWS-DRIVER-PARSER-PUBLICATION-2026-10-29.md) records
+the exact bytes and deployed source. The Windows 10 protected maintenance
+helper remains unupdated at this checkpoint.
+
 ## Current chat and fresh project chat
 
 The active chat directly invoked the dedicated Mesh KVM tools against the
@@ -80,6 +87,10 @@ was also opened and its visible response reported Mesh tool availability and
 screen access. That visible response is a separate chat report. Its underlying
 tool calls were not captured in this repository and do not replace the direct
 verified PNG evidence from the active chat.
+
+A further current-chat Mesh observation at approximately 03:39 UTC still
+showed **Installing 30%**. The successful canonical cloud publication at
+03:40:20 UTC preserved discovery of all three Mesh KVM tools.
 
 ## Remaining verification
 
