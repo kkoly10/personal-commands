@@ -104,6 +104,30 @@ function Expand-ProtectedDriverZip([byte[]]$Bytes,[string]$TaskRoot,[string]$Rea
  } finally {if($null -ne $archive){$archive.Dispose()}else{$stream.Dispose()}}
  return $root
 }
+function Get-DriverCatalogName([string]$InfText) {
+ # Windows merges entries from repeated sections with the same name. Keep
+ # section boundaries so a later [Version] contributes its catalog directives
+ # without admitting similarly named directives from unrelated sections.
+ $headers=[regex]::Matches($InfText,'(?m)^[ \t]*\[(?<name>[^\r\n\]]+)\][ \t]*(?:;[^\r\n]*)?\r?$')
+ $versions=New-Object 'Collections.Generic.List[string]'
+ for($index=0;$index -lt $headers.Count;$index++){
+  if($headers[$index].Groups['name'].Value -ine 'Version'){continue}
+  $start=$headers[$index].Index+$headers[$index].Length
+  $end=if($index+1 -lt $headers.Count){$headers[$index+1].Index}else{$InfText.Length}
+  $versions.Add($InfText.Substring($start,$end-$start))
+ }
+ if($versions.Count -eq 0){throw 'MAINTENANCE_DRIVER_CATALOG_MISSING'}
+ $section=$versions -join "`n"
+ # On x64 Windows, an architecture-specific catalog takes precedence over
+ # the all-NT catalog and the undecorated fallback. Ignore other architectures.
+ $catalogs=[regex]::Matches($section,'(?im)^\s*CatalogFile(?<platform>\.NT(?:amd64)?)?\s*=\s*"?(?<filename>[A-Za-z0-9_. -]+\.cat)"?\s*(?:;.*)?$')
+ foreach($platform in @('.NTamd64','.NT','')){
+  $selected=@($catalogs | Where-Object {$_.Groups['platform'].Value -ieq $platform})
+  if($selected.Count -gt 1){throw 'MAINTENANCE_DRIVER_CATALOG_AMBIGUOUS'}
+  if($selected.Count -eq 1){return $selected[0].Groups['filename'].Value}
+ }
+ throw 'MAINTENANCE_DRIVER_CATALOG_MISSING'
+}
 function Prepare-SignedDriver([object]$Request,[string]$TaskRoot,[string]$ReaderSid,[scriptblock]$AssertActive) {
  Assert-SignedDriverRequest $Request
  $before=Get-TargetDriverDevice -HardwareId $Request.deviceHardwareId
@@ -115,13 +139,8 @@ function Prepare-SignedDriver([object]$Request,[string]$TaskRoot,[string]$Reader
  if(-not (Test-AdministratorOwnedPath $inf) -or ([IO.Path]::GetExtension($inf)) -ine '.inf'){throw 'MAINTENANCE_DRIVER_INF_MISSING'}
  $text=Get-Content -LiteralPath $inf -Raw
  if($text.IndexOf($Request.deviceHardwareId,[StringComparison]::OrdinalIgnoreCase) -lt 0){throw 'MAINTENANCE_DRIVER_INF_MISMATCH'}
- $version=[regex]::Match($text,'(?im)^\s*\[Version\]\s*$')
- if(-not $version.Success){throw 'MAINTENANCE_DRIVER_CATALOG_MISSING'}
- $next=[regex]::Match($text.Substring($version.Index+$version.Length),'(?m)^\s*\[')
- $section=if($next.Success){$text.Substring($version.Index+$version.Length,$next.Index)}else{$text.Substring($version.Index+$version.Length)}
- $catalog=[regex]::Match($section,'(?im)^\s*CatalogFile(?:\.NTamd64)?\s*=\s*"?([A-Za-z0-9_. -]+\.cat)"?\s*(?:;.*)?$')
- if(-not $catalog.Success){throw 'MAINTENANCE_DRIVER_CATALOG_MISSING'}
- $cat=Join-Path (Split-Path $inf -Parent) $catalog.Groups[1].Value
+ $catalog=Get-DriverCatalogName $text
+ $cat=Join-Path (Split-Path $inf -Parent) $catalog
  if(-not (Test-AdministratorOwnedPath $cat)){throw 'MAINTENANCE_DRIVER_CATALOG_UNTRUSTED'}
  $signature=Get-AuthenticodeSignature -LiteralPath $cat
  $catalogHash=(Get-FileHash -LiteralPath $cat -Algorithm SHA256).Hash.ToLowerInvariant()

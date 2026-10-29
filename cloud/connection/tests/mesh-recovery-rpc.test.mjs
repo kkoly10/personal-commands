@@ -34,7 +34,7 @@ test('proof bytes match an independent canonical HMAC oracle',()=>{
  assert.equal(meshLocateProof(credential,locate,true),createHmac('sha256',credential).update('pc-mesh-locate-response-v1:'+encoded).digest('base64url'));
 });
 
-function dynamicSetup({matchedNodes=[1],online=[true,true,true],forged=false}={}){
+function dynamicSetup({matchedNodes=[1],online=[true,true,true],forged=false,port=48790}={}){
  const nodes=['A','C','D'].map(letter=>'node//'+letter.repeat(64)),calls=[];
  const dynamicConfig=parseMeshRecoveryConfig(JSON.stringify({provider:'meshcentral',origin:'https://remote.example',groupId,devices:{}}));
  const credential=deriveMeshRecoveryKey(master,deviceId);
@@ -47,6 +47,7 @@ function dynamicSetup({matchedNodes=[1],online=[true,true,true],forged=false}={}
     queueMicrotask(()=>ws.emit('message',Buffer.from(JSON.stringify({action:'nodes',responseid:request.responseid,nodes:{[groupId]:nodes.map((id,i)=>({_id:id,conn:online[i]?1:0}))}})),false));
     return;
    }
+   assert.equal(new URL(url).searchParams.get('tcpport'),String(port));
    const index=nodes.indexOf(new URL(url).searchParams.get('nodeid')),request=JSON.parse(value.toString());
    if(request.kind==='locate'){
     calls.push({kind:'locate',index,request});
@@ -62,7 +63,7 @@ function dynamicSetup({matchedNodes=[1],online=[true,true,true],forged=false}={}
   else queueMicrotask(()=>ws.emit('message',Buffer.from('c'),false));
   assert.equal(options.rejectUnauthorized,true);return ws;
  };
- const transport=new MeshRpcTransport({origin:dynamicConfig.origin,username:'operator',password:'private',webSocketFactory:factory,timeoutMs:1000,listTimeoutMs:1000});
+ const transport=new MeshRpcTransport({origin:dynamicConfig.origin,username:'operator',password:'private',port,webSocketFactory:factory,timeoutMs:1000,listTimeoutMs:1000});
  return {service:createMeshRpcService({config:dynamicConfig,transport,master}),calls,nodes};
 }
 
@@ -94,7 +95,7 @@ test('independent disabled-device list revokes dynamic recovery before Mesh disc
  }
 });
 
-function setup({online=true,reply=true,replyOverride=null,ready=true,extraNodes=[]}={}){
+function setup({online=true,reply=true,replyOverride=null,ready=true,extraNodes=[],port=48790}={}){
  const calls=[],sockets=[];
  const factory=(url,options)=>{
   const ws=new EventEmitter();ws.terminate=()=>{};ws.send=(value,sendOptions,callback)=>{
@@ -111,12 +112,12 @@ function setup({online=true,reply=true,replyOverride=null,ready=true,extraNodes=
    }
   };
   if(url.endsWith('/control.ashx'))queueMicrotask(()=>ws.emit('open'));
-  else {const parsed=new URL(url);assert.equal(parsed.pathname,'/meshrelay.ashx');assert.equal(parsed.searchParams.get('nodeid'),nodeId);assert.equal(parsed.searchParams.get('tcpport'),'48790');assert.equal(parsed.searchParams.get('tcpaddr'),'127.0.0.1');assert.equal(parsed.searchParams.get('p'),'14');if(ready)queueMicrotask(()=>ws.emit('message',Buffer.from('c'),false));}
+  else {const parsed=new URL(url);assert.equal(parsed.pathname,'/meshrelay.ashx');assert.equal(parsed.searchParams.get('nodeid'),nodeId);assert.equal(parsed.searchParams.get('tcpport'),String(port));assert.equal(parsed.searchParams.get('tcpaddr'),'127.0.0.1');assert.equal(parsed.searchParams.get('p'),'14');if(ready)queueMicrotask(()=>ws.emit('message',Buffer.from('c'),false));}
   assert.equal(options.rejectUnauthorized,true);
   assert.equal(options.headers['x-meshauth'],Buffer.from('operator').toString('base64')+','+Buffer.from('private').toString('base64'));
   sockets.push(ws);return ws;
  };
- const transport=new MeshRpcTransport({origin:config.origin,username:'operator',password:'private',webSocketFactory:factory,timeoutMs:1000,listTimeoutMs:1000});
+ const transport=new MeshRpcTransport({origin:config.origin,username:'operator',password:'private',port,webSocketFactory:factory,timeoutMs:1000,listTimeoutMs:1000});
  return {service:createMeshRpcService({config,transport,master}),calls,sockets};
 }
 
@@ -127,6 +128,16 @@ test('Mesh relay invokes exact target once and treats only native result as a re
  const sent=calls[1].request;assert.deepEqual(Object.keys(sent).sort(),['args','deviceId','principal','proof','requestId','tool','version']);
  assert.equal(sent.deviceId,deviceId);assert.equal(sent.principal,principal);assert.equal(sent.proof,meshRpcProof(deriveMeshRecoveryKey(master,deviceId),sent));
  assert.equal(JSON.stringify(result).includes(master),false);assert.equal(JSON.stringify(result).includes(sent.proof),false);
+});
+
+test('ordinary recovery stays on 48790 and explicit KVM routes both discovery and effects to 48791',async()=>{
+ const ordinary=setup();await ordinary.service.call(base);
+ const kvm=setup({port:48791});await kvm.service.call({...base,tool:'ui.snapshot'});
+ const dynamic=dynamicSetup({port:48791});await dynamic.service.call({...base,tool:'ui.snapshot'});
+ assert.equal(ordinary.calls.filter(row=>row.kind==='rpc').length,1);
+ assert.equal(kvm.calls.filter(row=>row.kind==='rpc').length,1);
+ assert.equal(dynamic.calls.filter(row=>row.kind==='effect').length,1);
+ assert.throws(()=>new MeshRpcTransport({origin:config.origin,username:'operator',password:'private',port:48792}),{code:'MESH_RPC_CONFIG_INVALID'});
 });
 
 test('a malformed unrelated Mesh inventory row does not break an existing exact static binding',async()=>{
@@ -196,6 +207,41 @@ test('large capture uses one saved PNG and digest-bound read pages to emit an ac
  assert.equal(content(value,'mesh.recovery.call')[1].type,'image');
  assert.equal(seen[0].args.returnBase64,false);assert(seen.slice(1).every(row=>row.tool==='filesystem.read'&&row.args.expectedSha256===sha256));
  assert(seen.length>2);
+});
+
+test('sidecar-generated capture path is accepted only when omitted by caller and its pages match the digest',async()=>{
+ const bytes=Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000b49444154789c636000020000050001a5f645400000000049454e44ae426082','hex');
+ const sha256=createHash('sha256').update(bytes).digest('hex');
+ const path='C:\\Users\\Komlan\\PersonalCommands\\mesh-kvm-captures\\mesh-kvm-6daee87e-5596-4229-b4ed-937c74b21a8e.png';
+ const seen=[];
+ const replyForRequest=request=>{
+  seen.push(request);
+  if(request.tool==='screen.capture')return {version:1,deviceId,requestId:request.requestId,result:{path,bytes:bytes.length,sha256,mimeType:'image/png',inlineAvailable:false},effectOutcome:'completed'};
+  const offset=request.args.byteOffset,chunk=bytes.subarray(offset,offset+31),next=offset+chunk.length;
+  return {version:1,deviceId,requestId:request.requestId,result:{path,encoding:'base64',size:bytes.length,sourceSha256:sha256,byteOffset:offset,
+   bytesReturned:chunk.length,nextByteOffset:next<bytes.length?next:null,truncated:next<bytes.length,data:chunk.toString('base64')},effectOutcome:'completed'};
+ };
+ const result=await setup({replyOverride:replyForRequest}).service.call({...base,tool:'screen.capture',args:{returnBase64:true}});
+ assert.equal(result.result.imageDelivered,true);assert.equal(result.result.visualObservationVerified,true);
+ assert.equal(result.result.data,bytes.toString('base64'));
+ assert.deepEqual(seen[0].args,{returnBase64:false});
+ assert(seen.slice(1).every(row=>row.tool==='filesystem.read'&&row.args.path===path&&row.args.expectedSha256===sha256));
+});
+
+test('omitted capture path never expands Mesh readback to an arbitrary or malformed file',async()=>{
+ const badPaths=[
+  'C:\\Users\\Komlan\\Desktop\\owned.png',
+  'C:\\Users\\Komlan\\PersonalCommands\\mesh-kvm-captures\\other.png',
+  'C:\\Users\\Komlan\\PersonalCommands\\mesh-kvm-captures\\..\\mesh-kvm-6daee87e-5596-4229-b4ed-937c74b21a8e.png',
+  '\\\\server\\share\\PersonalCommands\\mesh-kvm-captures\\mesh-kvm-6daee87e-5596-4229-b4ed-937c74b21a8e.png'
+ ];
+ for(const path of badPaths){
+  const f=setup({replyOverride:request=>({version:1,deviceId,requestId:request.requestId,result:{path,bytes:68,sha256:'a'.repeat(64),mimeType:'image/png',inlineAvailable:false},effectOutcome:'completed'})});
+  const result=await f.service.call({...base,tool:'screen.capture',args:{returnBase64:true}});
+  assert.equal(result.error.code,'MESH_IMAGE_RESULT_INVALID');assert.equal(result.effectOutcome,'completed_result_unavailable');
+  assert.equal(result.capture,undefined);
+  assert.equal(f.calls.filter(row=>row.kind==='rpc').length,1);
+ }
 });
 
 test('oversize and contradictory pages never claim visual observation or recapture',async()=>{

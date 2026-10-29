@@ -6484,6 +6484,27 @@
       "fail": 0
     }
   },
+  "meshKvmCloudTools20261028": {
+    "scopeId": "SCOPE-076",
+    "status": "LIVE_OWNER_OBSERVE_AND_INPUT_VERIFIED_WORKER_DEAD_AND_REBOOT_OPEN",
+    "report": "docs/MESH-KVM-CLOUD-TOOLS-2026-10-28.md",
+    "explicitMcpTools": [
+      "mesh.kvm.observe",
+      "mesh.kvm.act",
+      "mesh.kvm.read_capture"
+    ],
+    "normalDeviceDispatchFallback": false,
+    "generatedCapturePathAndDigestReadbackRequired": true,
+    "fullStopPrivateDisconnectEnforcementAtTarget": true,
+    "hostSafetyRejectionReroute": false,
+    "cloudSourceVerified": true,
+    "cloudDeployed": true,
+    "ownerDeviceInstalled": true,
+    "hostBindingRefreshed": true,
+    "liveOwnerImageVerified": true,
+    "liveExactWindowInputReadbackVerified": true,
+    "workerDeadAiKvmQualified": false
+  },
   "windowsAuthorizedPasswordInput20261028": {
     "scope": "SCOPE-075",
     "status": "WINDOWS_10_INSTALLED_VERIFIED_WINDOWS_11_SIGNING_BLOCKED",

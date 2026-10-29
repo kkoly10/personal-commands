@@ -89,8 +89,12 @@ export function composePasswordProviderActions(installedActions,candidateActions
  // Preserve it; accept only either complete known line, including its schema
  // and execute signature. Unknown description or behavior changes still fail.
  const clickNote="${tool==='ui.click_element'?'This semantically invokes/selects/toggles/expands a control; use ui.focus_element for an Edit field such as a browser address bar. ':''}";
- const withClickNote=replaceOnce(candidateActions,'${targeting}',clickNote+'${targeting}','PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED');
- if(composed!==candidateActions&&composed!==withClickNote)fail('PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED');
+ const noteCount=candidateActions.split(clickNote).length-1;
+ if(noteCount>1)fail('PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED');
+ const canonical=noteCount?replaceOnce(candidateActions,clickNote,'','PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED'):candidateActions;
+ const withClickNote=replaceOnce(canonical,'${targeting}',clickNote+'${targeting}','PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED');
+ if(candidateActions!==canonical&&candidateActions!==withClickNote)fail('PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED');
+ if(composed!==canonical&&composed!==withClickNote)fail('PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED');
  return composed;
 }
 export function composePasswordOverlay({installedDesktop,installedWindows,candidateDesktop,candidateWindows}){

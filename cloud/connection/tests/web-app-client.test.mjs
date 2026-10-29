@@ -117,6 +117,10 @@ test('remote-control page offers a mapped offline computer but never claims Mesh
  assert.match(context.page(),/src="\/app\/api\/remote-frame\?deviceId=11111111-1111-4111-8111-111111111111"/);
  assert(!context.page().includes('login='));
  assert.match(context.page(),/MeshCentral agent status is unverified/);
+ assert.match(context.page(),/When available, a connected AI assistant can use separate Mesh KVM tools/);
+ assert.match(context.page(),/does not verify the sidecar, Mesh relay, or assistant tool connection for the selected device/);
+ assert.match(context.page(),/The human MeshCentral viewer has its own access controls/);
+ assert.doesNotMatch(context.page(),/does not yet let an AI agent drive this MeshCentral session/);
  hubOnline=false;
  assert.match(context.page(),/previously loaded device mapping/);
  assert.match(context.page(),/href="https:\/\/remote\.example\.test/);

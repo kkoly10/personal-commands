@@ -11,6 +11,7 @@ import {WorkspaceAuth} from '../src/workspace-auth.mjs';
 import {MeshControlTransport,createMeshRecoveryService,parseMeshRecoveryConfig,overrideMeshRecoveryNode} from '../src/mesh-recovery.mjs';
 import {issueMeshRecoveryKey,meshRecoveryBootstrapSession} from '../src/mesh-recovery-key.mjs';
 import {MeshRpcTransport,createMeshRpcService} from '../src/mesh-recovery-rpc.mjs';
+import {reconciledRemoteControlConfig} from '../src/remote-control.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
 let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth,meshRecovery;
 function meshRecoveryForMcp(){
@@ -19,9 +20,17 @@ function meshRecoveryForMcp(){
  const diagnostic=process.env.PC_MESH_RECOVERY_USER&&process.env.PC_MESH_RECOVERY_PASSWORD;
  const relay=process.env.PC_MESH_RECOVERY_RELAY_USER&&process.env.PC_MESH_RECOVERY_RELAY_PASSWORD&&process.env.PC_MESH_RECOVERY_SECRET;
  if(!diagnostic&&!relay)return null;
- meshRecovery??={...(diagnostic?createMeshRecoveryService({config,transport:new MeshControlTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_USER,password:process.env.PC_MESH_RECOVERY_PASSWORD})}):{}),
-  ...(relay?createMeshRpcService({config,master:process.env.PC_MESH_RECOVERY_SECRET,transport:new MeshRpcTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_RELAY_USER,password:process.env.PC_MESH_RECOVERY_RELAY_PASSWORD})}):{})};
+ if(!meshRecovery){
+  const transport=port=>new MeshRpcTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_RELAY_USER,password:process.env.PC_MESH_RECOVERY_RELAY_PASSWORD,port});
+  const ordinary=relay?createMeshRpcService({config,master:process.env.PC_MESH_RECOVERY_SECRET,transport:transport(48790)}):null;
+  const kvm=relay?createMeshRpcService({config,master:process.env.PC_MESH_RECOVERY_SECRET,transport:transport(48791)}):null;
+  meshRecovery={...(diagnostic?createMeshRecoveryService({config,transport:new MeshControlTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_USER,password:process.env.PC_MESH_RECOVERY_PASSWORD})}):{}),
+   ...(ordinary?{call:ordinary.call,kvmCall:kvm.call}:{})};
+ }
  return meshRecovery;
+}
+function remoteControlConfigForWeb(){
+ return reconciledRemoteControlConfig(process.env.PC_REMOTE_CONTROL_CONFIG,process.env.PC_MESH_RECOVERY_CONFIG,process.env.PC_MESH_RECOVERY_NODE_OVERRIDE);
 }
 function authForWeb(){
  if(!process.env.PC_AUTH_SUPABASE_URL&&!process.env.PC_AUTH_SUPABASE_KEY)return undefined;
@@ -44,11 +53,11 @@ export default async function handler(req,res){
   if(pathname.startsWith('/app/api/')&&process.env.PC_WEB_UPSTREAM_URL){
    if(!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
    webHubStore??=new WebHubStore({url:process.env.PC_WEB_UPSTREAM_URL,ownerToken:process.env.PC_OWNER_TOKEN});
-   return await handleWebApp(req,res,{store:webHubStore,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??process.env.PC_WEB_UPSTREAM_URL,webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb(),remoteControlConfig:process.env.PC_REMOTE_CONTROL_CONFIG});
+   return await handleWebApp(req,res,{store:webHubStore,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??process.env.PC_WEB_UPSTREAM_URL,webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb(),remoteControlConfig:remoteControlConfigForWeb()});
   }
   if(!process.env.PC_DB_TRANSPORT||!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
   store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT,adminTicketPrivateKey:process.env.PC_ADMIN_TICKET_PRIVATE_KEY??null});
-  if(pathname.startsWith('/app/api/'))return await handleWebApp(req,res,{store,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb(),remoteControlConfig:process.env.PC_REMOTE_CONTROL_CONFIG});
+  if(pathname.startsWith('/app/api/'))return await handleWebApp(req,res,{store,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb(),remoteControlConfig:remoteControlConfigForWeb()});
   const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
   const owner=!!token&&timingSafeEqual(hash(token),hash(process.env.PC_OWNER_TOKEN));
   if(pathname==='/enroll'&&req.method==='POST')return send(200,await store.enroll(await json(req,600000)));
