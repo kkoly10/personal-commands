@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "windows-password-installation-attempt",
+  "attempt": 1,
+  "sourceCommit": "15cc7c3a8a232ad017a77758cde9e492fa05e3e9",
+  "previousSourceCommit": "6be8e21d10a70d796b2112d242a9e17e1b30b734",
+  "candidateDigest": "da4a143d82f63ff8fb62b34cd2ae603ba1b1fc259b1bdf72e355499555809d22",
+  "installed": false,
+  "taskReplacementPerformed": false,
+  "activationReceiptCreated": false,
+  "failedBeforeTaskDisableAndBackup": true,
+  "reasonCode": "TASK_XML_DEFAULT_ENABLED_PROPERTY_ABSENT",
+  "failure": "The selected task omits default Enabled=true. The activator's direct XML property assignment failed before any task disable, stop, backup or replacement.",
+  "dispatchRequestId": "15cc7c30-0000-4000-8000-000000000038",
+  "automaticRetry": false,
+  "observed": {
+    "at": "2026-10-29T01:29:36.2507094Z",
+    "childResult": {
+      "schemaVersion": 1,
+      "planSha256": "b7c1f7c24651b84a2012e44f2b424e04c080c67e760a5ebabb2204d8d63c566c",
+      "normalCompletion": true,
+      "exitCode": 1,
+      "at": "2026-10-29T01:29:21.243Z"
+    },
+    "taskState": "Ready",
+    "activation": null,
+    "taskLastResult": 0,
+    "operationStatus": {
+      "schemaVersion": 1,
+      "kind": "external-password-activation",
+      "operationId": "15cc7c3a8a232ad017a77758cde9e492b319af3088fb4aa1bfe07bc8fd95cc4a",
+      "sourceCommit": "15cc7c3a8a232ad017a77758cde9e492fa05e3e9",
+      "phase": "uncertain",
+      "reason": "ACTIVATOR_FAILED_NO_AUTOMATIC_RETRY",
+      "childProcessId": 1704,
+      "exitCode": 1,
+      "installationVerified": false,
+      "automaticRetry": false,
+      "stateMarkersModified": false,
+      "previousRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\6be8e21d10a7-private\\agent",
+      "candidateRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\password-input-win10-15cc7c3-20261029\\agent",
+      "receiptDirectory": "C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-15cc7c3-20261029\\activation-receipt",
+      "at": "2026-10-29T01:29:21.2637218Z"
+    }
+  },
+  "cleanup": {
+    "ok": true,
+    "removedTask": "PersonalCommands.PasswordActivation.15cc7c3a8a232ad017a77758cde9e492b319af3088fb4aa1bfe07bc8fd95cc4a",
+    "evidenceRetained": true,
+    "deviceTaskModified": false
+  },
+  "logs": [
+    {
+      "name": "activation.stdout.log",
+      "content": "{\"ok\":true,\"verified\":true,\"phase\":\"staged\",\"sourceCommit\":\"15cc7c3a8a232ad017a77758cde9e492fa05e3e9\",\"baselineDigest\":\"e288811d88fdccfa81795093a9037f2eb9052033cb3265afc66132cb48aa63b9\",\"candidateDigest\":\"da4a143d82f63ff8fb62b34cd2ae603ba1b1fc259b1bdf72e355499555809d22\",\"unchangedFilesVerified\":1746,\"activationPerformed\":false}\n"
+    },
+    {
+      "name": "activation.stderr.log",
+      "content": "C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-source-ea19ef1-qualified\\agent\\scripts\\activate-windows-password-inp\r\nut.ps1 : Exception setting \"Enabled\": \"The property 'Enabled' cannot be found on this object. Verify that the property \r\nexists and can be set.\"\r\n    + CategoryInfo          : NotSpecified: (:) [activate-windows-password-input.ps1], SetValueInvocationException\r\n    + FullyQualifiedErrorId : ExceptionWhenSetting,activate-windows-password-input.ps1\r\n \r\n"
+    }
+  ],
+  "correction": "Namespaced Enabled DOM insertion and Enabled-only normalization with strict equality for all other task XML. Requires a fresh committed checkpoint, candidate, qualification and independently reviewed new operation."
+}

@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "kind": "windows-authorized-password-input-installation",
+  "installed": true,
+  "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "osTarget": "Windows10-existing-local-installation",
+  "publisherAuthenticated": false,
+  "securityPolicyChanged": false,
+  "sourceMergeAndOtherDeviceRolloutSeparate": true,
+  "candidateDigest": "87292e5022c23ead926a724a3b5bbee8d185ebd08eba48d433de35c0aefe880e",
+  "baselineDigest": "e288811d88fdccfa81795093a9037f2eb9052033cb3265afc66132cb48aa63b9",
+  "activation": {
+    "processId": 9044,
+    "controlShortcut": {
+      "legacyNativeUpdated": false,
+      "created": true,
+      "path": "C:\\Users\\Komlan\\Desktop\\Personal Commands Control c53e77dfc2024d9b9016e9b06e8a65d4.lnk"
+    },
+    "kind": "windows-authorized-password-input",
+    "previousRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\6be8e21d10a7-private\\agent",
+    "previousTaskBackup": "C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-2d858d2-20261029\\activation-receipt\\previous-task.xml",
+    "candidateRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\password-input-win10-2d858d2-20261029\\agent",
+    "ok": true,
+    "connection": "connected",
+    "taskDefinitionPreservedExceptRuntimePaths": true,
+    "activatedAt": "2026-10-29T01:55:46.1438478Z"
+  },
+  "prestart": {
+    "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+    "paused": false,
+    "candidateDigest": "87292e5022c23ead926a724a3b5bbee8d185ebd08eba48d433de35c0aefe880e",
+    "humanPrivacy": false,
+    "planSha256": "1a7c905fe608266f3511abd384002d5a7a7d9722b17d052ed8f8a8b656470c08",
+    "fullConfirmed": true,
+    "baselineDigest": "e288811d88fdccfa81795093a9037f2eb9052033cb3265afc66132cb48aa63b9",
+    "at": "2026-10-29T01:55:33.6821555Z",
+    "taskXmlSha256": "13dc075cf5720910d5eaf722e7774aa8f7dcd5973b86d946c83b6a5ff04f1954",
+    "remotePrivacy": false,
+    "stop": false,
+    "sourceAndCandidateVerified": true,
+    "startDispatchedOnce": true
+  },
+  "monitor": {
+    "schemaVersion": 1,
+    "kind": "external-password-activation",
+    "operationId": "2d858d29e9f5806919707fea464c4c09f002a191fca14710a199831584aba600",
+    "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+    "phase": "exited",
+    "reason": "ACTIVATOR_EXITED_REQUIRES_INDEPENDENT_VERIFICATION",
+    "childProcessId": 23684,
+    "exitCode": 0,
+    "installationVerified": false,
+    "automaticRetry": false,
+    "stateMarkersModified": false,
+    "previousRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\6be8e21d10a7-private\\agent",
+    "candidateRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\password-input-win10-2d858d2-20261029\\agent",
+    "receiptDirectory": "C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-2d858d2-20261029\\activation-receipt",
+    "at": "2026-10-29T01:55:46.1777346Z"
+  },
+  "child": {
+    "schemaVersion": 1,
+    "planSha256": "1a7c905fe608266f3511abd384002d5a7a7d9722b17d052ed8f8a8b656470c08",
+    "normalCompletion": true,
+    "exitCode": 0,
+    "at": "2026-10-29T01:55:46.159Z"
+  },
+  "independentLive": {
+    "ok": true,
+    "timestamp": "2026-10-29T01:56:19.376Z",
+    "processId": 9044,
+    "mode": "full",
+    "ownerTrustActive": true,
+    "killSwitch": {
+      "active": false,
+      "reason": "MARKER_ABSENT",
+      "safetyHoldActive": false,
+      "ownerEmergencyStopActive": false
+    },
+    "runtimeProvenance": {
+      "state": "verified",
+      "createdAt": "2026-10-29T01:44:36.720Z",
+      "composition": "source-overlay-with-rebuilt-native",
+      "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+      "integrityBasis": "local_install_record",
+      "nativeVerified": true,
+      "sourceVerified": true,
+      "nativeFileCount": 19,
+      "sourceFileCount": 310,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "connection": {
+      "state": "connected",
+      "failures": 0,
+      "processId": 9044,
+      "telemetry": {
+        "failedWrites": 0
+      },
+      "updatedAt": "2026-10-29T01:56:19.356Z",
+      "ageSeconds": 0,
+      "activeCommands": 0,
+      "matchesCurrentProcess": true
+    }
+  },
+  "postactivationVerification": {
+    "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+    "selectedTaskEnabled": true,
+    "cleanup": {
+      "ok": true,
+      "removedTask": "PersonalCommands.PasswordActivation.2d858d29e9f5806919707fea464c4c09f002a191fca14710a199831584aba600",
+      "evidenceRetained": true,
+      "deviceTaskModified": false
+    },
+    "previousRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\6be8e21d10a7-private\\agent",
+    "selectedTaskXmlSha256": "1f144ef09e504398768ad2ea573dbda7398b16f2c5ae66d1aba34c6376eee5b6",
+    "ok": true,
+    "selectedTaskXmlBytes": 2758,
+    "candidateRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\password-input-win10-2d858d2-20261029\\agent",
+    "selectedTaskState": "Running",
+    "previousTaskBackupBytes": 2724,
+    "at": "2026-10-29T01:58:00.7925336Z",
+    "taskDefinitionPreservedExceptTwoRuntimePaths": true,
+    "inventory": {
+      "ok": true,
+      "verified": true,
+      "phase": "staged",
+      "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+      "baselineDigest": "e288811d88fdccfa81795093a9037f2eb9052033cb3265afc66132cb48aa63b9",
+      "candidateDigest": "87292e5022c23ead926a724a3b5bbee8d185ebd08eba48d433de35c0aefe880e",
+      "unchangedFilesVerified": 1746,
+      "activationPerformed": false
+    },
+    "previousTaskBackupSha256": "b2523e0b5e5a0da4b3a24b0a299345f6202ebec77e0bc1291943e1e597c5d728"
+  },
+  "dispatchRecovery": {
+    "requestId": "2d858d20-0000-4000-8000-000000000038",
+    "initialTransportOutcome": "MCP_REQUEST_TIMEOUT",
+    "firstReceiptReconciliation": "DEVICE_REQUEST_UNKNOWN",
+    "noExecutionObservedAt": "2026-10-29T01:53:24.3787245Z",
+    "noExecutionProof": {
+      "prestart": null,
+      "claimed": false,
+      "status": null,
+      "child": null,
+      "activation": null,
+      "taskState": "Ready",
+      "taskLastRunTime": "1999-11-30T05:00:00.0000000Z"
+    },
+    "reconciledIdenticalRequestResubmittedOnce": true,
+    "exclusivePrestartAndOperationClaim": true,
+    "actualStartAt": "2026-10-29T01:55:33.7216022Z",
+    "automaticRetry": false
+  },
+  "previousAttempt": "win10-attempt-1-activation.json",
+  "nativeQualification": "win10-native-acceptance.json",
+  "rootIndependentToolAcceptance": "win10-root-live-verification.json"
+}

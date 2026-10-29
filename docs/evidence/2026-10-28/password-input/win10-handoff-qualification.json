@@ -1,0 +1,47 @@
+{
+  "candidateDigest": "87292e5022c23ead926a724a3b5bbee8d185ebd08eba48d433de35c0aefe880e",
+  "finalInstalledEvidence": "win10-activation.json",
+  "kind": "windows-password-activation-handoff-qualification",
+  "cleanup": {
+    "ok": true,
+    "removedTask": "PersonalCommands.PasswordActivation.2d858d29e9f5806919707fea464c4c09f002a191fca14710a199831584aba600",
+    "evidenceRetained": true,
+    "deviceTaskModified": false
+  },
+  "registration": {
+    "xmlBytes": 1877,
+    "logonType": "Interactive",
+    "executionTimeLimit": "PT10M",
+    "workingDirectory": "C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-2d858d2-20261029\\activation-operation-2d858d2",
+    "multipleInstances": "IgnoreNew",
+    "stateAtRegistration": "Ready",
+    "triggerCount": 0,
+    "runLevel": "Limited",
+    "currentOwnerSidVerified": true,
+    "execute": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "taskName": "PersonalCommands.PasswordActivation.2d858d29e9f5806919707fea464c4c09f002a191fca14710a199831584aba600",
+    "xmlSha256": "13dc075cf5720910d5eaf722e7774aa8f7dcd5973b86d946c83b6a5ff04f1954",
+    "arguments": "-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -File \"C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-2d858d2-20261029\\activation-operation-2d858d2\\activation-runner.ps1\" -PlanFile \"C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-2d858d2-20261029\\activation-operation-2d858d2\\operation-plan.json\" -ExpectedPlanSha256 1a7c905fe608266f3511abd384002d5a7a7d9722b17d052ed8f8a8b656470c08 -ExpectedRunnerSha256 36f7ce55dc81195bc0beff62d19ce9e87de34704d1233cb0a935aecdefa0bc72"
+  },
+  "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+  "monitorQualification": {
+    "tests": 20,
+    "failed": 0,
+    "actualDisposableChildAndDescendantTermination": true,
+    "passed": 20,
+    "realControlsModified": false
+  },
+  "schemaVersion": 1,
+  "bindings": {
+    "cleanupSha256": "46b5f86fcc1221d1f2d188740229d74bf7834425d4cdbd97f2b8671cad070d16",
+    "powershellSha256": "908b64b1971a979c7e3e8ce4621945cba84854cb98d76367b791a6e22b5f6d53",
+    "monitorSha256": "07bcf9334524b605a54cdb7c8b92c629d99c69cd3ea43bc4761d492ad727b811",
+    "bridgeSha256": "b0d386e01ea27d1a54633ffc259dd5a6bbdefbb7fca391c6cdbc2d4c01acfa69",
+    "nodeSha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
+    "activatorSha256": "aa005e27ea0a5789d57eadd0a2bdb4a55bd51350abf4c5121cabb2101a48d818",
+    "runnerSha256": "36f7ce55dc81195bc0beff62d19ce9e87de34704d1233cb0a935aecdefa0bc72",
+    "jobSha256": "40b35ca7bb63a335ae56d2f48756b4e94f72f2ba758439e85fccf1ee3802edf0"
+  },
+  "phase": "executed-and-owned-task-removed",
+  "planSha256": "1a7c905fe608266f3511abd384002d5a7a7d9722b17d052ed8f8a8b656470c08"
+}

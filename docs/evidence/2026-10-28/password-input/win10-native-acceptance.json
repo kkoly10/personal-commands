@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+  "candidateDigest": "87292e5022c23ead926a724a3b5bbee8d185ebd08eba48d433de35c0aefe880e",
+  "exitCode": 0,
+  "signal": null,
+  "errorCode": null,
+  "selectedTests": [
+    "windows-authorized-password-policy.test.mjs",
+    "windows-password-input.test.mjs",
+    "windows-password-acknowledgement.test.mjs",
+    "windows-snapshot-recovery.test.mjs",
+    "windows-owner-control-native.test.mjs"
+  ],
+  "harnessDigest": "34f12ed317a03fe7786a8c699a0d47f39890dcf8b0bf1ffa01dfc06b7ec24279",
+  "candidateUnchanged": true,
+  "baselineUnchanged": true,
+  "activationPerformed": false,
+  "completedAt": "2026-10-29T01:46:08.071Z",
+  "testCounts": {
+    "tests": 19,
+    "skipped": 0,
+    "failed": 0,
+    "passed": 19
+  },
+  "sourceRegressionCounts": {
+    "tests": 8,
+    "skipped": 0,
+    "failed": 0,
+    "passed": 8
+  },
+  "phase": "qualified-before-activation",
+  "finalInstalledEvidence": "win10-activation.json",
+  "evidence": {
+    "stageReceipt": "win10-stage-receipt.json",
+    "sourceLog": "win10-source-regressions.log",
+    "preflightLog": "win10-native-preflight.log",
+    "nativeLog": "win10-native-acceptance.log"
+  }
+}

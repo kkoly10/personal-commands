@@ -1416,10 +1416,12 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SOURCE_PASSWORD_CHECKS_PASSED_INSTALL_BLOCKED_BY_CODE_SIGNING",
+      "status": "WINDOWS_10_INSTALLED_VERIFIED_WINDOWS_11_SIGNING_BLOCKED",
       "acceptance": "Actual Full-authorized exact-control replacement and focused Unicode password typing succeed without reading or echoing protected values, submitting, or retrying uncertain input; private Full permission cannot be supplied through public arguments; existing Stop/privacy/revocation and target checks hold. Qualify synthetic native hash receipts, reflected titles, post-write failure and focus replacement before installed rollout.",
       "report": "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md",
-      "installedOnOwnerComputers": false
+      "installedOnOwnerComputers": true,
+      "installationScope": "Windows 10 DESKTOP-MROET3A only; Windows 11 signing remains open",
+      "installedOwnerDeviceIds": ["168acccf-016e-492c-8543-26b8b33c7049"]
     },
     {
       "id": "SCOPE-076",

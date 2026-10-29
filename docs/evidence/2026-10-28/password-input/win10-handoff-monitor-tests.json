@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "testOnly": true,
+  "runRoot": "C:\\Users\\Komlan\\Documents\\New project\\pc-transfer-probe\\activation-operation\\disposable-1793236626672",
+  "monitorSha256": "07bcf9334524b605a54cdb7c8b92c629d99c69cd3ea43bc4761d492ad727b811",
+  "bridgeSha256": "b0d386e01ea27d1a54633ffc259dd5a6bbdefbb7fca391c6cdbc2d4c01acfa69",
+  "signedPowerShell": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "tests": [
+    {
+      "name": "allowed completion",
+      "phase": "exited",
+      "reason": "ACTIVATOR_EXITED_REQUIRES_INDEPENDENT_VERIFICATION",
+      "childStarted": true,
+      "childCompleted": true,
+      "ownedPidsStopped": null,
+      "duplicateRejected": true
+    },
+    {
+      "name": "prelaunch custom-kill",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_HOLD_ACTIVE",
+      "childStarted": false,
+      "childCompleted": false,
+      "ownedPidsStopped": null,
+      "duplicateRejected": true
+    },
+    {
+      "name": "prelaunch human",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_HOLD_ACTIVE",
+      "childStarted": false,
+      "childCompleted": false,
+      "ownedPidsStopped": null,
+      "duplicateRejected": true
+    },
+    {
+      "name": "prelaunch paused",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_HOLD_ACTIVE",
+      "childStarted": false,
+      "childCompleted": false,
+      "ownedPidsStopped": null,
+      "duplicateRejected": true
+    },
+    {
+      "name": "prelaunch restricted",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_HOLD_ACTIVE",
+      "childStarted": false,
+      "childCompleted": false,
+      "ownedPidsStopped": null,
+      "duplicateRejected": true
+    },
+    {
+      "name": "prelaunch remote-active",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_HOLD_ACTIVE",
+      "childStarted": false,
+      "childCompleted": false,
+      "ownedPidsStopped": null,
+      "duplicateRejected": true
+    },
+    {
+      "name": "prelaunch remote-malformed",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_HOLD_ACTIVE",
+      "childStarted": false,
+      "childCompleted": false,
+      "ownedPidsStopped": null,
+      "duplicateRejected": true
+    },
+    {
+      "name": "prelaunch full-malformed",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_HOLD_ACTIVE",
+      "childStarted": false,
+      "childCompleted": false,
+      "ownedPidsStopped": null,
+      "duplicateRejected": true
+    },
+    {
+      "name": "prelaunch full-missing",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_HOLD_ACTIVE",
+      "childStarted": false,
+      "childCompleted": false,
+      "ownedPidsStopped": null,
+      "duplicateRejected": true
+    },
+    {
+      "name": "midrun custom-kill",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_CHANGED_OUTCOME_UNCERTAIN",
+      "childStarted": true,
+      "childCompleted": false,
+      "ownedPidsStopped": true,
+      "duplicateRejected": true
+    },
+    {
+      "name": "midrun human",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_CHANGED_OUTCOME_UNCERTAIN",
+      "childStarted": true,
+      "childCompleted": false,
+      "ownedPidsStopped": true,
+      "duplicateRejected": true
+    },
+    {
+      "name": "midrun paused",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_CHANGED_OUTCOME_UNCERTAIN",
+      "childStarted": true,
+      "childCompleted": false,
+      "ownedPidsStopped": true,
+      "duplicateRejected": true
+    },
+    {
+      "name": "midrun restricted",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_CHANGED_OUTCOME_UNCERTAIN",
+      "childStarted": true,
+      "childCompleted": false,
+      "ownedPidsStopped": true,
+      "duplicateRejected": true
+    },
+    {
+      "name": "midrun remote-active",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_CHANGED_OUTCOME_UNCERTAIN",
+      "childStarted": true,
+      "childCompleted": false,
+      "ownedPidsStopped": true,
+      "duplicateRejected": true
+    },
+    {
+      "name": "midrun remote-malformed",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_CHANGED_OUTCOME_UNCERTAIN",
+      "childStarted": true,
+      "childCompleted": false,
+      "ownedPidsStopped": true,
+      "duplicateRejected": true
+    },
+    {
+      "name": "midrun remote-delete",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_CHANGED_OUTCOME_UNCERTAIN",
+      "childStarted": true,
+      "childCompleted": false,
+      "ownedPidsStopped": true,
+      "duplicateRejected": true
+    },
+    {
+      "name": "midrun full-malformed",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_CHANGED_OUTCOME_UNCERTAIN",
+      "childStarted": true,
+      "childCompleted": false,
+      "ownedPidsStopped": true,
+      "duplicateRejected": true
+    },
+    {
+      "name": "midrun full-delete",
+      "phase": "blocked",
+      "reason": "CONTROL_STATE_CHANGED_OUTCOME_UNCERTAIN",
+      "childStarted": true,
+      "childCompleted": false,
+      "ownedPidsStopped": true,
+      "duplicateRejected": true
+    },
+    {
+      "name": "child nonzero completion",
+      "phase": "uncertain",
+      "reason": "ACTIVATOR_FAILED_NO_AUTOMATIC_RETRY",
+      "childStarted": true,
+      "childCompleted": true,
+      "ownedPidsStopped": null,
+      "duplicateRejected": true
+    },
+    {
+      "name": "deadline stops owned child",
+      "phase": "uncertain",
+      "reason": "ACTIVATION_DEADLINE_EXCEEDED",
+      "childStarted": true,
+      "childCompleted": false,
+      "ownedPidsStopped": true,
+      "duplicateRejected": true
+    }
+  ],
+  "passed": 20,
+  "realActivatorInvoked": false,
+  "taskMutations": false,
+  "stateRootTouchedOnly": "C:\\Users\\Komlan\\Documents\\New project\\pc-transfer-probe\\activation-operation\\disposable-1793236626672"
+}
