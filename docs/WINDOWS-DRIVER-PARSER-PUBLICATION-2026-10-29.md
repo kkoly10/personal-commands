@@ -36,6 +36,12 @@ independent stage, inventory, parser, and registration readbacks establish that
 stage-only installation succeeded. The wrapper's null code is not reported as
 a successful exit-code observation.
 
+That wrapper was an ephemeral acceptance harness and was not shipped. The
+shipped recovery script, `agent/scripts/repair-windows-connection.ps1`, already
+uses `Start-Process -Wait -PassThru` and reads the returned process object's
+`ExitCode` for NSIS staging. Future native NSIS probes should use that same
+process-object check instead of assuming `$LASTEXITCODE` was populated.
+
 The exact EXE was uploaded to the [versioned GitHub development prerelease](https://github.com/kkoly10/personal-commands/releases/tag/windows-development-a53ae0e-20261029).
 GitHub independently reported the same asset size and SHA-256 digest; a separate
 Mac download returned the same bytes. The old 6b29614 installer and a versioned
@@ -53,3 +59,23 @@ Windows 10 installed acceptance, protected broker update, actual driver
 installation, reboot recovery, publisher signing and independent clean-machine
 qualification remain separate. Publishing a website does not update either
 computer's installed agent or its administrator-owned maintenance helper.
+
+## Canonical publication verified
+
+[PR #77](https://github.com/kkoly10/personal-commands/pull/77) merged at
+`bb42e10c370b4f0546cc5f53fe2efe7aa453736d`. Canonical Vercel deployment
+`dpl_3ySVtquofic7hcFcR8Gj4AH9k2sC` is READY and reports server source
+`bb42e10`. At 2026-10-29 03:40:20 UTC, the canonical download page, current and
+versioned release manifests, and exact EXE returned HTTP 200. The downloaded
+EXE was 24,657,551 bytes with SHA-256
+`be9531485010af759883fe1c4b92973ab243ae5fcb1ce3abcb8898a146b05c1c`,
+matching the qualified artifact above.
+
+The authenticated readiness endpoint returned HTTP 200 with the database
+available. Authenticated `/mcp/hub` discovery returned 18 tools, including all
+three Mesh KVM tools. This is actual canonical publication evidence. The
+Windows 10 protected maintenance helper remains unupdated. The
+[live driver and Mesh report](WINDOWS-RTWL-REPAIR-AND-CHAT-MESH-2026-10-29.md)
+records the separately completed driver installation and the ongoing 22H2
+upgrade, whose latest screen observation at 03:39 UTC still showed
+**Installing 30%**.
