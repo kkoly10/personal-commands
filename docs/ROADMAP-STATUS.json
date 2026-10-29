@@ -6486,10 +6486,16 @@
   },
   "windowsAuthorizedPasswordInput20261028": {
     "scope": "SCOPE-075",
-    "status": "SOURCE_PASSWORD_CHECKS_PASSED_INSTALL_BLOCKED_BY_CODE_SIGNING",
+    "status": "WINDOWS_10_INSTALLED_VERIFIED_WINDOWS_11_SIGNING_BLOCKED",
     "report": "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md",
     "evidence": "docs/evidence/2026-10-28/password-input/qualification.json",
-    "installed": false,
+    "installed": true,
+    "installationScope": "Windows 10 DESKTOP-MROET3A only",
+    "installedDeviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+    "installedSourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+    "installedEvidence": "docs/evidence/2026-10-28/password-input/win10-activation.json",
+    "liveInputEvidence": "docs/evidence/2026-10-28/password-input/win10-root-live-verification.json",
+    "windows11Installed": false,
     "cloudChangeRequired": false
   }
 }

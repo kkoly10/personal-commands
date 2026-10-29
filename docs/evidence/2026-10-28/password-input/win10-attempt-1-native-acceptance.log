@@ -1,0 +1,27 @@
+✔ authenticated Windows password writes use existing local Full selection and redact actual runtime audits (135.7984ms)
+✔ Windows providers derive private password permission only from effective Full context (1.5492ms)
+✔ the authenticated Windows tool schemas reject caller-supplied password permission flags (43.9955ms)
+✔ Windows password dispatch still redacts a structured secret mistakenly returned by a provider (78.5138ms)
+✔ switching local Full to Restricted blocks the next password write before provider dispatch (72.4406ms)
+✔ Windows password writes respect observe before provider dispatch (47.652ms)
+✔ Windows password writes respect disabled-ui before provider dispatch (46.0287ms)
+✔ Windows password writes respect stop before provider dispatch (43.8875ms)
+✔ Windows password writes respect private before provider dispatch (49.0234ms)
+✔ revoked authenticated Windows clients cannot dispatch either password write (78.0607ms)
+✔ native authorized local-control contract permits input with exact target verification (545.6612ms)
+✔ native Reconnect semantic, keyboard, coordinates and text work while wrong targets have no effect (7337.493ms)
+✔ native modal owned by local Control accepts semantic and keyboard confirmation with exact binding (6884.4948ms)
+✔ actual Windows panel renders its two mode choices with no selection on mere launch (2481.1228ms)
+✔ secure Windows write acknowledgements exclude password-reflecting window titles (8796.6124ms)
+✔ a password provider throwing after SetValue reports only a fixed uncertain code without retry (6165.7648ms)
+✔ same-window focus replacement immediately before type recheck prevents password input (7743.8258ms)
+✔ native Full password replacement and Unicode typing preserve redaction and exact targets (17752.5215ms)
+✔ native snapshot retains controls after optional geometry failure, excludes passwords, and rejects changed targets (5678.3871ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72596.0971

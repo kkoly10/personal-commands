@@ -1,0 +1,17 @@
+{"taskXmlQualification":{"ok":true,"scheduledTaskStarted":false,"productionTaskModified":false,"checks":["missing Enabled is the task default true","setter inserts absent Enabled in task namespace","inserted Enabled namespace is exact","disabled is distinct from omitted default","only Enabled position may differ","setter restores true without changing other fields","command drift","argument drift","compact trigger drift","principal drift","other setting drift","malformed Enabled rejected: <Enabled>invalid</Enabled>","malformed Enabled rejected: <Enabled>1</Enabled>","malformed Enabled rejected: <Enabled>true</Enabled><Enabled>false</Enabled>","malformed Enabled rejected: <Enabled xmlns=\"urn:foreign\">true</Enabled>","malformed Enabled rejected: <Enabled extra=\"hide\">true</Enabled>","malformed Enabled rejected: <Enabled><value>true</value></Enabled>","malformed Enabled rejected: <Enabled><![CDATA[true]]></Enabled>","reproduces original missing-property failure before mutation","actual Disable export matches only-Enabled comparison","actual Enable export matches omitted true default","registering inserted Enabled false stays disconnected","registered disabled DOM preserves all other task XML","restore enabled DOM roundtrip","owned disposable task removed"],"ownedTaskRemoved":true}}
+✔ password activator handles actual Task Scheduler Enabled defaults while rejecting other definition drift (2982.435ms)
+✔ the original exact provider line still composes to the committed password implementation (0.8952ms)
+✔ the verified newer semantic-click note is preserved byte-for-byte (0.1539ms)
+✔ unknown or duplicated descriptions cannot pass the two exact accepted lines (0.6929ms)
+✔ changed execute signatures and schemas remain rejected with the known description (0.1866ms)
+✔ only the two known baseline backups are accepted and excluded from runtime inventory (26.6148ms)
+✔ unknown baseline root files remain rejected before any content read (5.0368ms)
+✔ candidate layouts reject either backup, so baseline metadata cannot be copied into a candidate (6.3719ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3166.1885

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "hostname": "DESKTOP-MROET3A",
+  "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+  "phase": "installed-and-live-input-verified",
+  "installationPerformed": true,
+  "before": {
+    "timestamp": "2026-10-29T00:53:55.623Z",
+    "processId": 17348,
+    "mode": "full",
+    "configuredMode": "full",
+    "ownerTrustActive": true,
+    "killSwitchActive": false,
+    "ownerEmergencyStopActive": false,
+    "safetyHoldActive": false,
+    "authorizationBasis": "owner_selected_windows_install",
+    "localConsentStatus": "LOCAL_USER_FULL_CONTROL",
+    "runtimeProvenance": {
+      "state": "verified",
+      "createdAt": "2026-10-28T17:20:37.502Z",
+      "composition": "source-overlay-with-rebuilt-native",
+      "sourceCommit": "6be8e21d10a70d796b2112d242a9e17e1b30b734",
+      "integrityBasis": "local_install_record",
+      "nativeVerified": true,
+      "sourceVerified": true,
+      "nativeFileCount": 19,
+      "sourceFileCount": 310,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "connection": {
+      "state": "connected",
+      "failures": 0,
+      "matchesCurrentProcess": true
+    },
+    "settings": {
+      "allowedRoots": [
+        "C:\\",
+        "D:\\Win11-Upgrade-Backup-20261025-1309"
+      ],
+      "allowUnsignedApps": false,
+      "allowCatastrophic": false,
+      "enableUiAutomation": true,
+      "allowMailSend": true,
+      "controlLimits": {
+        "keyboard": {
+          "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+        },
+        "mouseFallback": {
+          "enabled": true,
+          "reasonCode": "ENABLED"
+        },
+        "screenCapture": {
+          "enabled": true,
+          "osPermission": "NOT_PROBED_BY_HEALTH",
+          "maximumInlineBytes": 2097152
+        },
+        "systemDialogs": {
+          "cancelTool": null,
+          "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+          "discoveryTool": null,
+          "authentication": "HUMAN_REQUIRED",
+          "allSystemScreensSupported": false
+        }
+      }
+    }
+  },
+  "after": {
+    "timestamp": "2026-10-29T03:14:55.865Z",
+    "processId": 9044,
+    "mode": "full",
+    "configuredMode": "full",
+    "ownerTrustActive": true,
+    "killSwitchActive": false,
+    "ownerEmergencyStopActive": false,
+    "safetyHoldActive": false,
+    "authorizationBasis": "owner_selected_windows_install",
+    "localConsentStatus": "LOCAL_USER_FULL_CONTROL",
+    "runtimeProvenance": {
+      "state": "verified",
+      "createdAt": "2026-10-29T01:44:36.720Z",
+      "composition": "source-overlay-with-rebuilt-native",
+      "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+      "integrityBasis": "local_install_record",
+      "nativeVerified": true,
+      "sourceVerified": true,
+      "nativeFileCount": 19,
+      "sourceFileCount": 310,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "connection": {
+      "state": "connected",
+      "failures": 0,
+      "processId": 9044,
+      "telemetry": {
+        "failedWrites": 0
+      },
+      "updatedAt": "2026-10-29T03:14:55.839Z",
+      "ageSeconds": 0,
+      "activeCommands": 0,
+      "matchesCurrentProcess": true
+    },
+    "settings": {
+      "allowedRoots": [
+        "C:\\",
+        "D:\\Win11-Upgrade-Backup-20261025-1309"
+      ],
+      "allowUnsignedApps": false,
+      "allowCatastrophic": false,
+      "enableUiAutomation": true,
+      "allowMailSend": true,
+      "controlLimits": {
+        "keyboard": {
+          "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+        },
+        "mouseFallback": {
+          "enabled": true,
+          "reasonCode": "ENABLED"
+        },
+        "screenCapture": {
+          "enabled": true,
+          "osPermission": "NOT_PROBED_BY_HEALTH",
+          "maximumInlineBytes": 2097152
+        },
+        "systemDialogs": {
+          "cancelTool": null,
+          "osPermission": "WINDOWS_PROTECTED_SURFACES_REQUIRE_HUMAN",
+          "discoveryTool": null,
+          "authentication": "HUMAN_REQUIRED",
+          "allSystemScreensSupported": false
+        }
+      }
+    }
+  },
+  "sourceVerification": {
+    "windows": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "taskSchedulerSubchecks": 25
+    },
+    "mac": {
+      "pass": 7,
+      "fail": 0,
+      "skip": 1,
+      "skipReason": "Windows Task Scheduler only"
+    },
+    "independentReview": "win10-compatibility-review.json",
+    "roadmapCheckPassed": true
+  },
+  "livePasswordAcceptance": {
+    "onlySyntheticCredentials": true,
+    "target": {
+      "expectedApp": "powershell",
+      "expectedPid": 7896,
+      "expectedWindowNumber": 4458078
+    },
+    "setText": {
+      "acknowledgement": {
+        "target": {
+          "app": "powershell.exe",
+          "pid": 7896,
+          "provider": "windows-uia",
+          "windowNumber": 4458078
+        },
+        "written": true,
+        "verified": false,
+        "secureInput": true,
+        "secretReturned": false,
+        "verificationScope": "WRITE_ACKNOWLEDGEMENT_ONLY",
+        "submissionRequested": false,
+        "requestId": "2949d37d-0895-48cd-a7a3-19f032b1cfc5",
+        "requestState": "completed"
+      },
+      "expectedSha256": "d4dc9ee5de3a104f2002de1eeaa2ca68dbbddf53b0d351f6fb068654e60e68fd",
+      "observedSha256": "d4dc9ee5de3a104f2002de1eeaa2ca68dbbddf53b0d351f6fb068654e60e68fd",
+      "noAutomaticSubmission": true
+    },
+    "type": {
+      "typed": {
+        "typed": true,
+        "target": {
+          "app": "powershell.exe",
+          "pid": 7896,
+          "provider": "windows-uia",
+          "windowNumber": 4458078
+        },
+        "secureInput": true,
+        "secretReturned": false,
+        "executionVerified": false,
+        "verificationScope": "INPUT_DELIVERY_ONLY",
+        "submissionRequested": false,
+        "requestId": "635d4e19-54b4-4a73-bdf5-0ab62ba9d3e6",
+        "requestState": "completed"
+      },
+      "safeAcknowledgement": true,
+      "notSubmittedByType": true,
+      "actualHashMatches": true,
+      "snapshotRedacted": true,
+      "expectedSha256": "48c5c646b248c7aa2b66d1c8592bab89514db4d5eb3793c1267bcf4682e5bdcf",
+      "observedSha256": "48c5c646b248c7aa2b66d1c8592bab89514db4d5eb3793c1267bcf4682e5bdcf"
+    },
+    "audit": {
+      "resultShape": [
+        "count",
+        "entries",
+        "requestId",
+        "requestState"
+      ],
+      "rows": [
+        {
+          "ok": true,
+          "ts": "2026-10-29T03:12:38.785Z",
+          "args": {
+            "name": "[password control]",
+            "role": "Edit",
+            "text": {
+              "chars": 32,
+              "sha256": "d4dc9ee5de3a104f2002de1eeaa2ca68dbbddf53b0d351f6fb068654e60e68fd",
+              "redacted": true
+            },
+            "elementId": "42.8390158",
+            "expectedApp": "powershell",
+            "expectedPid": 7896,
+            "operationId": "2949d37d-0895-48cd-a7a3-19f032b1cfc5",
+            "expectedWindowNumber": 4458078
+          },
+          "tool": "ui.set_text",
+          "clientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+          "actorKind": "ai",
+          "durationMs": 961
+        },
+        {
+          "ok": true,
+          "ts": "2026-10-29T03:13:23.511Z",
+          "args": {
+            "text": {
+              "chars": 8,
+              "sha256": "5fa2f0eab95e4a8881a964b5d0b6926e63f3ccfa622da40f04fcc076ca420e82",
+              "redacted": true
+            },
+            "expectedApp": "powershell",
+            "expectedPid": 7896,
+            "operationId": "635d4e19-54b4-4a73-bdf5-0ab62ba9d3e6",
+            "expectedWindowNumber": 4458078
+          },
+          "tool": "ui.type",
+          "clientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+          "actorKind": "ai",
+          "durationMs": 613
+        }
+      ],
+      "syntheticTextAbsent": true
+    }
+  },
+  "settingsUnchanged": true,
+  "catalog": {
+    "source": "DEVICE_ANNOUNCEMENT",
+    "sha256": "97521a544b46a3374c232358a57af21e4b83ca0a155b680b6961180596144784",
+    "bothInputToolsDescribeFullPasswordEntry": true,
+    "publicPasswordFlag": false
+  }
+}
