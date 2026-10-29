@@ -8,6 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
 export const receiptName='PASSWORD-INPUT-STAGING.json';
+export const baselineMetadata=['previous-task.xml','previous-mesh-kvm-task.xml'];
 const sourceRoot=fileURLToPath(new URL('../',import.meta.url)),repoRoot=path.dirname(sourceRoot);
 const sourcePaths=['scripts/stage-windows-password-input.mjs','scripts/activate-windows-password-input.ps1','native/windows/device-lifecycle.ps1','native/windows/DesktopAgent.cs','src/platform/windows.mjs'];
 const runtimeParts=['native','bin','src','scripts','protocol','node_modules','package.json','package-lock.json','RUNTIME-OVERLAY.json'];
@@ -42,11 +43,19 @@ export async function inventoryRuntime(root,{exclude=[]}={}){
  for(const name of (await fs.readdir(root)).sort())await walk(name);
  return files.sort(order);
 }
-async function validateRuntimeRoots(root,{candidate=false}={}){
- const expected=new Set([...runtimeParts,...(candidate?[receiptName]:['previous-task.xml'])]);
+export async function validateRuntimeRoots(root,{candidate=false}={}){
+ const expected=new Set([...runtimeParts,...(candidate?[receiptName]:baselineMetadata)]);
  const names=await fs.readdir(root);
  // Refuse unknown root contents before reading/copying any configuration.
  if(names.some(name=>!expected.has(name))||runtimeParts.some(name=>!names.includes(name)))fail('PASSWORD_STAGE_RUNTIME_LAYOUT_CHANGED');
+}
+export async function baselineMetadataInventory(root){
+ const files=[];
+ for(const relative of baselineMetadata){
+  const file=path.join(root,relative),present=await fs.lstat(file).catch(error=>{if(error.code==='ENOENT')return null;throw error;});
+  if(present){const bytes=await regular(file);files.push({path:relative,size:bytes.length,sha256:sha(bytes)});}
+ }
+ return files.sort(order);
 }
 async function managedRoot(value,{existing=true}={}){
  if(typeof value!=='string'||!path.isAbsolute(value))fail('PASSWORD_STAGE_ABSOLUTE_ROOT_REQUIRED');
@@ -115,7 +124,7 @@ export function composePasswordOverlay({installedDesktop,installedWindows,candid
 }
 async function expectedOverlay(installedRoot){return composePasswordOverlay({installedDesktop:(await regular(path.join(installedRoot,'native/windows/DesktopAgent.cs'))).toString('utf8'),installedWindows:(await regular(path.join(installedRoot,'src/platform/windows.mjs'))).toString('utf8'),candidateDesktop:(await regular(path.join(sourceRoot,'native/windows/DesktopAgent.cs'))).toString('utf8'),candidateWindows:(await regular(path.join(sourceRoot,'src/platform/windows.mjs'))).toString('utf8')});}
 async function verifyProvenance(root){
- const m=await json(path.join(root,'RUNTIME-OVERLAY.json'),6*1024*1024),files=await inventoryRuntime(root,{exclude:['previous-task.xml',receiptName]});
+ const m=await json(path.join(root,'RUNTIME-OVERLAY.json'),6*1024*1024),files=await inventoryRuntime(root,{exclude:[...baselineMetadata,receiptName]});
  if(m.schemaVersion!==2||!commitPattern.test(m.sourceCommit)||!['source-overlay-with-preserved-native','source-overlay-with-rebuilt-native'].includes(m.composition))fail('PASSWORD_STAGE_BASE_PROVENANCE_INVALID');
  const source=files.filter(f=>['src/','scripts/','protocol/'].some(prefix=>f.path.startsWith(prefix))||['package.json','package-lock.json'].includes(f.path));
  const native=files.filter(f=>f.path.startsWith('native/')||f.path.startsWith('bin/windows/'));
@@ -132,7 +141,8 @@ export async function verifyStaged({installedRoot,candidateRoot}){
  const r=await json(path.join(candidate,receiptName));
  if(r.schemaVersion!==1||r.kind!=='windows-authorized-password-input'||r.phase!=='staged'||r.previousRoot!==previousRoot||r.candidateRoot!==candidate||r.activationPerformed!==false||r.inventoryAlgorithm!=='sha256-json-path-size-sha256-v1')fail('PASSWORD_STAGE_RECEIPT_INVALID');
  const source=await checkpoint();if(r.sourceCommit!==source.commit)fail('PASSWORD_STAGE_SOURCE_CHECKPOINT_CHANGED');same(r.sourceFiles,source.files,'PASSWORD_STAGE_SOURCE_CHANGED');
- const before=await inventoryRuntime(previousRoot,{exclude:['previous-task.xml']}),after=await inventoryRuntime(candidate,{exclude:[receiptName]});
+ const before=await inventoryRuntime(previousRoot,{exclude:baselineMetadata}),after=await inventoryRuntime(candidate,{exclude:[receiptName]});
+ if(JSON.stringify(r.excludedBaselineMetadata)!==JSON.stringify(baselineMetadata)||JSON.stringify(r.baselineMetadataFiles)!==JSON.stringify(await baselineMetadataInventory(previousRoot)))fail('PASSWORD_STAGE_BASE_METADATA_CHANGED');
  if(inventoryDigest(before)!==r.baselineDigest||inventoryDigest(after)!==r.candidateDigest)fail('PASSWORD_STAGE_DIGEST_CHANGED');
  same(r.baselineFiles,before,'PASSWORD_STAGE_BASE_CHANGED');same(r.candidateFiles,after,'PASSWORD_STAGE_CANDIDATE_CHANGED');
  if(JSON.stringify(verifyChanges(before,after))!==JSON.stringify(r.changes))fail('PASSWORD_STAGE_CHANGES_INVALID');
@@ -151,7 +161,7 @@ export async function stage({installedRoot,candidateRoot,expectedBaselineDigest}
  if(previousRoot.toLowerCase()===candidate.toLowerCase())fail('PASSWORD_STAGE_SAME_ROOT');
  if(await fs.lstat(candidate).catch(e=>{if(e.code==='ENOENT')return null;throw e;}))fail('PASSWORD_STAGE_CANDIDATE_EXISTS');
  await validateRuntimeRoots(previousRoot);const source=await checkpoint(),baselineProvenance=await verifyProvenance(previousRoot),baseManifest=await manifest(previousRoot);
- const before=await inventoryRuntime(previousRoot,{exclude:['previous-task.xml']}),baselineDigest=inventoryDigest(before);
+ const before=await inventoryRuntime(previousRoot,{exclude:baselineMetadata}),baselineDigest=inventoryDigest(before),metadataBefore=await baselineMetadataInventory(previousRoot);
  if(baselineDigest!==expectedBaselineDigest)fail('PASSWORD_STAGE_BASELINE_CHANGED');
  const overlay=await expectedOverlay(previousRoot);
  await fs.mkdir(path.dirname(candidate),{recursive:true});await fs.mkdir(candidate);
@@ -168,9 +178,10 @@ export async function stage({installedRoot,candidateRoot,expectedBaselineDigest}
  await fs.unlink(path.join(candidate,'RUNTIME-OVERLAY.json'));
  run(process.execPath,[path.join(candidate,'scripts/write-runtime-provenance.mjs'),candidate,source.commit,previousRoot,'--rebuilt-native'],'PASSWORD_STAGE_PROVENANCE_FAILED');
  const after=await inventoryRuntime(candidate),changed=verifyChanges(before,after);
- same(before,await inventoryRuntime(previousRoot,{exclude:['previous-task.xml']}),'PASSWORD_STAGE_BASE_CHANGED_DURING_STAGING');
+ same(before,await inventoryRuntime(previousRoot,{exclude:baselineMetadata}),'PASSWORD_STAGE_BASE_CHANGED_DURING_STAGING');
+ if(JSON.stringify(metadataBefore)!==JSON.stringify(await baselineMetadataInventory(previousRoot)))fail('PASSWORD_STAGE_BASE_METADATA_CHANGED');
  const current=await checkpoint();if(current.commit!==source.commit)fail('PASSWORD_STAGE_SOURCE_CHECKPOINT_CHANGED');same(source.files,current.files,'PASSWORD_STAGE_SOURCE_CHANGED');
- const receipt={schemaVersion:1,kind:'windows-authorized-password-input',phase:'staged',previousRoot,candidateRoot:candidate,sourceCommit:source.commit,baselineSourceCommit:baselineProvenance.sourceCommit,baselineDigest,candidateDigest:inventoryDigest(after),inventoryAlgorithm:'sha256-json-path-size-sha256-v1',baselineFiles:before,candidateFiles:after,changes:changed,unchangedFilesVerified:after.length-changed.length,baselineUnchangedVerified:true,preservedNative:Object.fromEntries(['ProcessHost.exe','UtilityAgent.exe'].map(name=>[name,baseManifest.sha256[name]])),nativeRebuilt:['DesktopAgent'],sourceFiles:source.files,excludedBaselineMetadata:['previous-task.xml'],activationPerformed:false,configurationRead:false,immutableRelease:false,publisherAuthenticated:false,createdAt:new Date().toISOString()};
+ const receipt={schemaVersion:1,kind:'windows-authorized-password-input',phase:'staged',previousRoot,candidateRoot:candidate,sourceCommit:source.commit,baselineSourceCommit:baselineProvenance.sourceCommit,baselineDigest,candidateDigest:inventoryDigest(after),inventoryAlgorithm:'sha256-json-path-size-sha256-v1',baselineFiles:before,candidateFiles:after,changes:changed,unchangedFilesVerified:after.length-changed.length,baselineUnchangedVerified:true,preservedNative:Object.fromEntries(['ProcessHost.exe','UtilityAgent.exe'].map(name=>[name,baseManifest.sha256[name]])),nativeRebuilt:['DesktopAgent'],sourceFiles:source.files,excludedBaselineMetadata:baselineMetadata,baselineMetadataFiles:metadataBefore,activationPerformed:false,configurationRead:false,immutableRelease:false,publisherAuthenticated:false,createdAt:new Date().toISOString()};
  await fs.writeFile(path.join(candidate,receiptName),JSON.stringify(receipt,null,2)+'\n',{flag:'wx',mode:0o600});
  return verifyStaged({installedRoot:previousRoot,candidateRoot:candidate});
 }

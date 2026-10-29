@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {composePasswordProviderActions} from '../scripts/stage-windows-password-input.mjs';
+import path from 'node:path';
+import os from 'node:os';
+import {composePasswordProviderActions,baselineMetadata,baselineMetadataInventory,inventoryRuntime,validateRuntimeRoots} from '../scripts/stage-windows-password-input.mjs';
 
 const source=await fs.readFile(new URL('../src/platform/windows.mjs',import.meta.url),'utf8');
 const candidate=source.replace(/\r\n/g,'\n').split('\n').find(line=>line.startsWith('  }})),...Object.entries(actions)'));
@@ -31,4 +33,42 @@ test('unknown or duplicated descriptions cannot pass the two exact accepted line
 test('changed execute signatures and schemas remain rejected with the known description',()=>{
  assert.throws(()=>composePasswordProviderActions(withNote(original).replace(',execute:async args=>{',',execute:async other=>{'),candidate),{code:'PASSWORD_STAGE_PROVIDER_CONTEXT_CHANGED'});
  assert.throws(()=>composePasswordProviderActions(withNote(original).replace("expectedPid:{type:'integer',minimum:1}","expectedPid:{type:'integer',minimum:0}"),candidate),{code:'PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED'});
+});
+
+async function runtimeFixture(t){
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-password-stage-layout-'));
+ t.after(()=>fs.rm(root,{recursive:true,force:true,maxRetries:5,retryDelay:100}));
+ for(const name of ['native','bin','src','scripts','protocol','node_modules'])await fs.mkdir(path.join(root,name));
+ for(const name of ['package.json','package-lock.json','RUNTIME-OVERLAY.json'])await fs.writeFile(path.join(root,name),'owned runtime fixture');
+ return root;
+}
+
+test('only the two known baseline backups are accepted and excluded from runtime inventory',async t=>{
+ const root=await runtimeFixture(t);
+ await validateRuntimeRoots(root);
+ for(const name of baselineMetadata)await fs.writeFile(path.join(root,name),'owned backup fixture '+name);
+ await validateRuntimeRoots(root);
+ const backups=await baselineMetadataInventory(root),runtime=await inventoryRuntime(root,{exclude:baselineMetadata});
+ assert.deepEqual(baselineMetadata,['previous-task.xml','previous-mesh-kvm-task.xml']);
+ assert.deepEqual(backups.map(file=>file.path).sort(),[...baselineMetadata].sort());
+ assert(backups.every(file=>file.size>0&&/^[a-f0-9]{64}$/.test(file.sha256)));
+ assert(runtime.every(file=>!baselineMetadata.includes(file.path)));
+ assert.deepEqual(await baselineMetadataInventory(root),backups);
+ for(const name of baselineMetadata)assert.equal(await fs.readFile(path.join(root,name),'utf8'),'owned backup fixture '+name);
+});
+
+test('unknown baseline root files remain rejected before any content read',async t=>{
+ const root=await runtimeFixture(t);
+ await fs.writeFile(path.join(root,'connection.json'),'owned unrelated fixture');
+ await assert.rejects(validateRuntimeRoots(root),{code:'PASSWORD_STAGE_RUNTIME_LAYOUT_CHANGED'});
+});
+
+test('candidate layouts reject either backup, so baseline metadata cannot be copied into a candidate',async t=>{
+ const root=await runtimeFixture(t);
+ await validateRuntimeRoots(root,{candidate:true});
+ for(const name of baselineMetadata){
+  await fs.writeFile(path.join(root,name),'owned backup fixture');
+  await assert.rejects(validateRuntimeRoots(root,{candidate:true}),{code:'PASSWORD_STAGE_RUNTIME_LAYOUT_CHANGED'});
+  await fs.unlink(path.join(root,name));
+ }
 });
