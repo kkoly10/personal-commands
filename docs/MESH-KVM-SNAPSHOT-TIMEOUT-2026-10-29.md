@@ -1,6 +1,6 @@
 # Mesh KVM snapshot timeout — October 29, 2026
 
-Scope: SCOPE-076 correctness follow-up. Source base: `8c4c4f1a9653bb89f429f7ebe743d76a5f13378a`. This change is source-qualified only until separately reviewed and deployed. It changes cloud orchestration; it does not replace an installed agent or native helper.
+Scope: SCOPE-076 correctness follow-up. Source base: `8c4c4f1a9653bb89f429f7ebe743d76a5f13378a`. At PR qualification, this change had been reviewed and source-tested but had not been deployed. That is a historical checkpoint; check the current Vercel deployment for live release status. It changes cloud orchestration; it does not replace an installed agent or native helper.
 
 ## Observed defect and current live limit
 
@@ -17,7 +17,7 @@ The live Windows 10 interval also had a direct `screen.capture` failure with `WI
 - A valid image after the narrow UIA timeout has `observationScope:MESH_NATIVE_SCREEN_CAPTURE_ONLY`, `snapshotAvailable:false` and a code-only `snapshotError`. It contains no accessibility snapshot or app/PID/window target. Its instruction requires obtaining a fresh native target before input. It establishes only the verified image.
 - Validated Mesh native error replies now explicitly carry `targetReplyVerified:true`. This attests the exact reply identity; it does not assert that an effect completed or grant authorization after a refusal.
 
-The preimplementation review challenged selector truthiness, receipt provenance, unknown metadata and denied capture/readback. Tests include those cases, native/transport failures, wrong identities, corrupt PNG digests and actual MCP image delivery. No live Windows device was called for this correction. Native code is unchanged, so a native executable canary is not applicable to this cloud-only diff.
+The preimplementation review challenged selector truthiness, receipt provenance, unknown metadata and denied capture/readback. Tests include those cases, native/transport failures, wrong identities, corrupt PNG digests and actual MCP image delivery. No live Windows device was called during source qualification. Native code is unchanged, so a native executable canary is not applicable to this cloud-only diff.
 
 ## Local qualification
 
@@ -25,4 +25,4 @@ Using bundled Node 24.19.0 on macOS, focused Mesh KVM/RPC/remote-desktop tests p
 
 The full cloud suite passed **421/433**, with **12 existing environment skips** and **zero failures**. The asset build and documentary integrity check passed. An initial isolated-worktree run lacked `agent/node_modules`, causing four test-file import failures; that environment failure is retained, and the complete suite passed after linking the existing matching dependencies. No product change was made for the missing dependency setup.
 
-An independent agent reviewed the final source, tests, owner-control paths and documentation after implementation and reported no concrete findings. This was a read-only source review, with no additional runtime or live qualification. [Qualification evidence](evidence/2026-10-29/mesh-kvm-snapshot-timeout/qualification.json) binds the tested source/test hashes, commands, counts, exclusions and logs. Publication and installation remain separate root-owned delivery steps.
+An independent agent reviewed the final source, tests, owner-control paths and documentation after implementation and reported no concrete findings. This was a read-only source review, with no additional runtime or live qualification. [Qualification evidence](evidence/2026-10-29/mesh-kvm-snapshot-timeout/qualification.json) binds the tested source/test hashes, commands, counts, exclusions and logs. At that checkpoint, publication and installation remained separate delivery steps.

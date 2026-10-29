@@ -58,7 +58,7 @@
     "ownerDeviceCalls": 0,
     "nativeCodeChanged": false,
     "nativeCanary": "Not applicable to cloud-only orchestration change.",
-    "cloudDeployed": false,
+    "cloudDeployedAtQualification": false,
     "installedAgentChanged": false
   },
   "remainingUncertainty": [

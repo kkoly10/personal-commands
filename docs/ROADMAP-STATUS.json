@@ -6505,13 +6505,13 @@
     "liveExactWindowInputReadbackVerified": true,
     "workerDeadAiKvmQualified": false,
     "snapshotTimeoutFollowup20261029": {
-      "status": "SOURCE_CORRECTED_CONTROLLED_FIXTURE_VERIFIED_NOT_DEPLOYED",
+      "statusAtQualification": "SOURCE_CORRECTED_CONTROLLED_FIXTURE_VERIFIED_NOT_DEPLOYED",
       "report": "docs/MESH-KVM-SNAPSHOT-TIMEOUT-2026-10-29.md",
       "verifiedImageOnlyAfterExactNativeTimeout": true,
       "targetSelectorsCannotBroadenToDesktop": true,
       "nativeCodeChanged": false,
       "liveBothHelperTimeoutCauseResolved": false,
-      "cloudDeployed": false
+      "cloudDeployedAtQualification": false
     }
   },
   "windowsAuthorizedPasswordInput20261028": {
