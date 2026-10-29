@@ -6484,6 +6484,25 @@
       "fail": 0
     }
   },
+  "meshKvmCloudTools20261028": {
+    "scopeId": "SCOPE-076",
+    "status": "OWNER_SIDECAR_INSTALLED_HOST_REFRESHED_CANONICAL_ALIAS_DRIFT_OPEN",
+    "report": "docs/MESH-KVM-CLOUD-TOOLS-2026-10-28.md",
+    "explicitMcpTools": [
+      "mesh.kvm.observe",
+      "mesh.kvm.act",
+      "mesh.kvm.read_capture"
+    ],
+    "normalDeviceDispatchFallback": false,
+    "generatedCapturePathAndDigestReadbackRequired": true,
+    "fullStopPrivateDisconnectEnforcementAtTarget": true,
+    "hostSafetyRejectionReroute": false,
+    "cloudSourceVerified": true,
+    "cloudDeployed": false,
+    "ownerDeviceInstalled": true,
+    "hostBindingRefreshed": true,
+    "workerDeadAiKvmQualified": false
+  },
   "windowsAuthorizedPasswordInput20261028": {
     "scope": "SCOPE-075",
     "status": "SOURCE_PASSWORD_CHECKS_PASSED_INSTALL_BLOCKED_BY_CODE_SIGNING",
