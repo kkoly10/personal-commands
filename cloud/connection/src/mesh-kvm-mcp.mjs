@@ -19,6 +19,7 @@ const signals={
 };
 const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const positive=value=>Number.isSafeInteger(value)&&value>0;
+const safeErrorCode=value=>typeof value==='string'&&/^[A-Z][A-Z0-9_]{1,79}$/.test(value)?value:undefined;
 const sameApp=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.replace(/\.exe$/i,'').toLowerCase()===b.replace(/\.exe$/i,'').toLowerCase();
 const fail=code=>{throw Object.assign(Error(code),{code});};
 const completed=(value,deviceId,requestId,tool)=>record(value)&&value.deviceId===deviceId&&value.requestId===requestId&&value.tool===tool&&
@@ -89,6 +90,8 @@ export function createMeshKvmService(meshRecovery,{ownerToken}){
     effectOutcome:'completed_result_unavailable',retrySafe:false,observationVerified:false};
   const capture=await invoke(deviceId,requestId,'screen.capture',{returnBase64:true});
   if(capture?.error)return {deviceId,requestId,tool:'mesh.kvm.observe',phase:'capture',error:capture.error,
+   ...(capture.error.code==='MESH_IMAGE_READBACK_UNAVAILABLE'&&safeErrorCode(capture.readbackReasonCode)?
+    {readbackReasonCode:capture.readbackReasonCode}:{}),
    effectOutcome:capture.effectOutcome??'unknown',retrySafe:false,observationVerified:false};
   if(!imageVerified(capture,deviceId,requestId)){
    const c=capture?.result;

@@ -58,15 +58,21 @@ test('only an exact native timeout without selectors can permit screen-only obse
 test('screen-only continuation preserves capture and readback denials and digest validation',async()=>{
  for(const capture of [
   call=>({...reply(call,{}),result:undefined,error:{code:'PRIVATE_HUMAN_ACTIVE'},effectOutcome:'not_started'}),
-  call=>({...reply(call,{}),result:undefined,error:{code:'MESH_IMAGE_READBACK_UNAVAILABLE'},effectOutcome:'completed_result_unavailable'}),
+  call=>({...reply(call,{}),result:undefined,error:{code:'MESH_IMAGE_READBACK_UNAVAILABLE'},effectOutcome:'completed_result_unavailable',readbackReasonCode:'MESH_RPC_TIMEOUT'}),
   call=>reply(call,{...image,sha256:'a'.repeat(64)})
  ]){
   const calls=[],service=createMeshKvmService({async kvmCall(call){calls.push(call);return call.tool==='ui.snapshot'?snapshotTimeout(call):capture(call);}},{ownerToken});
   const value=await service.observe({deviceId,requestId:randomUUID()});
   assert.equal(value.observationVerified,false);assert(value.error);assert.equal(value.result,undefined);
   assert.equal(value.snapshot,undefined);assert.equal(value.snapshotError,undefined);
+  if(value.error.code==='MESH_IMAGE_READBACK_UNAVAILABLE')assert.equal(value.readbackReasonCode,'MESH_RPC_TIMEOUT');
   assert.deepEqual(calls.map(call=>call.tool),['ui.snapshot','screen.capture']);
  }
+ const unsafe=createMeshKvmService({async kvmCall(call){return call.tool==='ui.snapshot'?snapshotTimeout(call):
+  {...reply(call,{}),result:undefined,error:{code:'MESH_IMAGE_READBACK_UNAVAILABLE'},
+   effectOutcome:'completed_result_unavailable',readbackReasonCode:'path C:\\secrets\\token'};}},{ownerToken});
+ const denied=await unsafe.observe({deviceId,requestId:randomUUID()});
+ assert.equal(denied.observationVerified,false);assert.equal(denied.readbackReasonCode,undefined);
 });
 
 test('dedicated observation uses only exact-device Mesh snapshot and digest-verified capture',async()=>{

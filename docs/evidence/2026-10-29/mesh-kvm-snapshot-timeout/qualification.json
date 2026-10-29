@@ -5,9 +5,9 @@
   "platform": "macOS",
   "runtime": "Node 24.19.0 bundled runtime",
   "sourceFiles": {
-    "cloud/connection/src/mesh-kvm-mcp.mjs": "a3e638bfcd8049785a8f0fe48e2d020f91dc454b5e0556d766392127b2537214",
+    "cloud/connection/src/mesh-kvm-mcp.mjs": "981599d3f30a625d1f683461348fbbe2eb741539311b726eee936212d7c6b43e",
     "cloud/connection/src/mesh-recovery-rpc.mjs": "fd216250363e7ff070675e698133ff5534b1b1027da9cbc392d3fdc766d321b8",
-    "cloud/connection/tests/mesh-kvm-mcp.test.mjs": "604d51f8e23d57f8e4bf7f2b919e1e540149838ce8bf4a53e76f347e55fcba2e",
+    "cloud/connection/tests/mesh-kvm-mcp.test.mjs": "3bba1d8c88e6b85b901c5b89b2c8a6c90f8833dd1faf051c96846a7106dcca88",
     "cloud/connection/tests/mesh-recovery-rpc.test.mjs": "132eeb120c9c8316cc7f7a2b6ced7e2d662a42e7c7a41cf8b6b308d1ebd07a20"
   },
   "originalRed": {
@@ -28,6 +28,14 @@
     "passed": 36,
     "failed": 0,
     "skipped": 0
+  },
+  "readbackReasonFollowup": {
+    "problem": "The Mesh RPC returned a readbackReasonCode, but mesh.kvm.observe removed it from MESH_IMAGE_READBACK_UNAVAILABLE responses.",
+    "repair": "Only a bounded uppercase code is returned; path and capture data remain suppressed and observationVerified stays false.",
+    "focusedPassed": 36,
+    "fullCloudPassed": 421,
+    "fullCloudSkipped": 12,
+    "liveTargetCalls": 0
   },
   "fullCloud": {
     "command": "npm --prefix cloud/connection test",
