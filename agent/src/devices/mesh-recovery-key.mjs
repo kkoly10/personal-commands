@@ -25,7 +25,7 @@ export async function readMeshRecoveryKey({stateDir,deviceId,unprotect=sealed=>w
 
 export async function provisionMeshRecoveryKey({stateDir,connection,session,request=hubRequest,protect=value=>windowsHelper('secret',value,['-Action','protect'])}){
  if(typeof session!=='string'||session.length<10)fail('MESH_RECOVERY_SESSION_INVALID');
- const received=await request(connection,`/devices/${connection.deviceId}/recovery-key?session=${encodeURIComponent(session)}`,{timeoutMs:10000});
+ const received=await request(connection,`/devices/${connection.deviceId}/recovery-key`,{body:{session},timeoutMs:10000});
  const credential=validate(received,connection.deviceId),file=path.join(stateDir,'mesh-recovery.dpapi'),temp=file+'.'+randomUUID()+'.tmp';
  const sealed=await protect(JSON.stringify({version:1,deviceId:connection.deviceId,port:MESH_RECOVERY_PORT,credential}));
  if(typeof sealed!=='string'||sealed.length<16||sealed.length>8192)fail('MESH_RECOVERY_CREDENTIAL_INVALID');

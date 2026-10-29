@@ -176,7 +176,7 @@ test('reply timeout marks the outcome unknown and never replays an in-flight eff
 test('recovery credential is device-bound, sealed locally, and refreshed through device-authenticated route',async()=>{
  const c=await tempConfig(),credential=token(),connection={deviceId,url:'https://example.test',token:token()};try{
   assert.equal(await readMeshRecoveryKey({stateDir:c.stateDir,deviceId,unprotect:async s=>Buffer.from(s,'base64').toString()}),null);
-  const saved=await provisionMeshRecoveryKey({stateDir:c.stateDir,connection,session:'fixture-session-01',request:async(_connection,route)=>{assert.match(route,/recovery-key\?session=fixture-session-01/);return {version:1,deviceId,port:MESH_RECOVERY_PORT,credential};},protect:async s=>Buffer.from(s).toString('base64')});
+  const saved=await provisionMeshRecoveryKey({stateDir:c.stateDir,connection,session:'fixture-session-01',request:async(_connection,route,options)=>{assert.equal(route,`/devices/${deviceId}/recovery-key`);assert.deepEqual(options.body,{session:'fixture-session-01'});assert.equal(options.timeoutMs,10000);return {version:1,deviceId,port:MESH_RECOVERY_PORT,credential};},protect:async s=>Buffer.from(s).toString('base64')});
   assert.equal(saved,credential);assert.ok(!(await fs.readFile(path.join(c.stateDir,'mesh-recovery.dpapi'),'utf8')).includes(credential));
   assert.equal(await readMeshRecoveryKey({stateDir:c.stateDir,deviceId,unprotect:async s=>Buffer.from(s,'base64').toString()}),credential);
   await assert.rejects(readMeshRecoveryKey({stateDir:c.stateDir,deviceId:randomUUID(),unprotect:async s=>Buffer.from(s,'base64').toString()}),{code:'MESH_RECOVERY_CREDENTIAL_INVALID'});
