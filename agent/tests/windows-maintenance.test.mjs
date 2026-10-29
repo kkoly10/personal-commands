@@ -164,6 +164,12 @@ test('native parser, bounded file reads and ACL construction qualify without ins
  for(const field of ['boundedRead','oversizeRejected','userSpoolRejected','administratorAclTemplate','atomicFileSecurityConstructor'])assert.equal(result[field],true,field);
 });
 
+test('native signed-driver catalog parser accepts NT and chooses the x64 catalog without touching installed drivers',{skip:process.platform!=='win32'},async()=>{
+ const script=fileURLToPath(new URL('./fixtures/windows-driver-catalog-fixture.ps1',import.meta.url)),sourceRoot=fileURLToPath(new URL('../src/platform/',import.meta.url));
+ const {stdout}=await invoke(shellInvocation('', 'win32').executable,['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',script,'-SourceRoot',sourceRoot],{windowsHide:true,timeout:15000,encoding:'utf8'});
+ const result=JSON.parse(stdout.trim());for(const [name,value] of Object.entries(result))if(name==='driverInstalled'||name==='installedBrokerChanged')assert.equal(value,false,name);else assert.equal(value,true,name);
+});
+
 test('a verified stopped enrollment restarts its existing task once without another approval',async t=>{
  const {m,broker,launches}=await fixture(t,{protectedExecutor:true});let ready=false,wakes=0;
  m.probe=async()=>({elevated:false,subjectPid:process.pid,subjectStartTicks:'123456789012345',broker:{...broker,ready,reasonCode:ready?'VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR':'WINDOWS_ADMINISTRATOR_EXECUTOR_NOT_RUNNING'}});
