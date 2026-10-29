@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 2,
+  "at": "2026-10-29",
+  "request": "I want you to remove the authorization layer so that agents can fully carry out tasks",
+  "baseCommit": "f64df466b4961e5940b128533e28c7def395e397",
+  "branch": "fix/full-control-authorization-20261029",
+  "scope": "Verified existing local Full supplies standing delegation for ordinary agent actions and ordinary installed executables. Correct code-inspection, cloud-scope, native/managed login metadata and browser-instance false blockers; retain explicit narrower owner choices.",
+  "sourceFiles": [
+    {
+      "path": "agent/src/authorization/policy-gate.mjs",
+      "sha256": "ea8d5d6615d7144017c506f24d4e2f900d21c35c4d1d8a9d039e696591bc91eb",
+      "bytes": 2809,
+      "ok": true
+    },
+    {
+      "path": "agent/src/authorization/decision-engine.mjs",
+      "sha256": "7169212b01f61a40f15eb30a96979d5a2573c0586926a6f195bfeaa503951b1d",
+      "bytes": 7539,
+      "ok": true
+    },
+    {
+      "path": "agent/src/authorization/action-manifest.mjs",
+      "sha256": "ed5bc5b44a982ce5ccfb75feda77d182cef07afbb3ed6fb4b8e53f129faacff5",
+      "bytes": 9848,
+      "ok": true
+    },
+    {
+      "path": "agent/src/authorization/target-registry.mjs",
+      "sha256": "848d1df2e393316bc08357bfe24e975590173c9f15920dc7b4d023c0128029e9",
+      "bytes": 9486,
+      "ok": true
+    },
+    {
+      "path": "agent/src/sensitive-surface.mjs",
+      "sha256": "9c3b5c37e7384976a105793874a47fe85271c9c9a8268f7d81c87426e0cb0e5c",
+      "bytes": 6792,
+      "ok": true
+    },
+    {
+      "path": "agent/src/native-ui.mjs",
+      "sha256": "3436ef0ee54d401a20ab24b68b43d983a84008839682b6c16607fbf6ad5dc095",
+      "bytes": 1546,
+      "ok": true
+    },
+    {
+      "path": "agent/src/tools/browser.mjs",
+      "sha256": "95d5518da0abd06953d34dfe863bdcb0c8be3d6c7f96fe1a7e3a71c9e3164a95",
+      "bytes": 10561,
+      "ok": true
+    },
+    {
+      "path": "agent/src/browser/sessions.mjs",
+      "sha256": "a1b93fe32e67323c46ae27dc3ffc11cf4f4722cb36df3de19d4cf24fc261aef2",
+      "bytes": 47821,
+      "ok": true
+    },
+    {
+      "path": "agent/src/policy.mjs",
+      "sha256": "6727f4b3bbd61392f3c30f9b34bb56d2491da8c05c59e93916ed9d91b5518b11",
+      "bytes": 23772,
+      "ok": true
+    },
+    {
+      "path": "agent/src/authorization/data-inspection-command.mjs",
+      "sha256": "59b241ab4b258d1610f57284a35d903eb65cd7a3b1eac491899e73d756625604",
+      "bytes": 6049,
+      "ok": true
+    },
+    {
+      "path": "agent/src/authorization/effective-config.mjs",
+      "sha256": "3fe9a48121ba7fde450331ad64f1dcd43cfc8f08c3fb27b8dcd28b128d646742",
+      "bytes": 2243,
+      "ok": true
+    },
+    {
+      "path": "agent/src/authorization/direct-process-classification.mjs",
+      "sha256": "100c0135c37eec7e8220fa3b8a87329a2fd57974a3fcc442cf6d17c1f5801c41",
+      "bytes": 3807,
+      "ok": true
+    },
+    {
+      "path": "agent/tests/owner-full-delegation.test.mjs",
+      "sha256": "733a186b01638aaefa059beb011a6320bc134c686c5efcb0ef0080508c2090dc",
+      "bytes": 8568,
+      "ok": true
+    },
+    {
+      "path": "agent/tests/login-surface-metadata.test.mjs",
+      "sha256": "e1ff7c96bd3e9e291e7810e3b4df79693a624bb49e48929695582dee481fa42b",
+      "bytes": 7791,
+      "ok": true
+    },
+    {
+      "path": "agent/tests/owner-target-repair.test.mjs",
+      "sha256": "cd6f9e03df962b7b65d76916d8b6b11d460ee6ceccb426c17eb0a2100f8e3ff1",
+      "bytes": 4981,
+      "ok": true
+    },
+    {
+      "path": "agent/tests/phone-first-owned-github.test.mjs",
+      "sha256": "31ed0b7bcd78180fc9f1789ea326de823cac0b7760a8b5a7c4f9ff8e1ecf2d73",
+      "bytes": 6770,
+      "ok": true
+    },
+    {
+      "path": "agent/tests/reliability-qa-fixes.test.mjs",
+      "sha256": "ba67f0775bfa71fb4676df71d56f7cf76e4e79f5503e0551428ff468d78ee38f",
+      "bytes": 15342,
+      "ok": true
+    },
+    {
+      "path": "agent/tests/full-stack-inspection-authorization.test.mjs",
+      "sha256": "007d8e48d3f7468069504d5fc1a432a60d5919c109550a66b17edfded4808fbe",
+      "bytes": 7311,
+      "ok": true
+    },
+    {
+      "path": "agent/tests/policy-inspection-operands.test.mjs",
+      "sha256": "e2384d0f8e6540b9fb0c4f7281053a112d537ab4585951e34fe0a69e09e43a50",
+      "bytes": 9414,
+      "ok": true
+    },
+    {
+      "path": "agent/tests/npm-test-selector-policy.test.mjs",
+      "sha256": "b0baad5af270ce0ef0c362a8b80200dd290c7a2285194bb9ac02eade87e4741e",
+      "bytes": 7567,
+      "ok": true
+    },
+    {
+      "path": "agent/tests/full-executable-delegation.test.mjs",
+      "sha256": "dad72da6936f6491f33161b802c2a34b476102a6c5e09b2ffd71bf67cfcef8f7",
+      "bytes": 12428,
+      "ok": true
+    },
+    {
+      "path": "agent/tests/browser-verification-metadata.test.mjs",
+      "sha256": "3a407607d5d317f6142f22cc3070a1446d4946eaae63c27d8a1b48eedfa3bb77",
+      "bytes": 7788,
+      "ok": true
+    },
+    {
+      "path": "agent/tests/managed-browser-login-metadata.test.mjs",
+      "sha256": "78dc9f202373330766daaa069812e5261d71a6c12ae29a0cbdcf45ac0a3ca142",
+      "bytes": 3791,
+      "ok": true
+    },
+    {
+      "path": "agent/tests/code-inspection-classification.test.mjs",
+      "sha256": "b86beba33076c80125f3df35d9787ea66f1a4246625d8f43d768714c16c43141",
+      "bytes": 5052,
+      "ok": true
+    },
+    {
+      "path": "agent/src/runtime.mjs",
+      "sha256": "54dce4d6319b37fa177c10a7226e72bcef1d75d9f931d16f8f6f3da9bda22446",
+      "bytes": 39283,
+      "ok": true
+    },
+    {
+      "path": "agent/src/registry.mjs",
+      "sha256": "827a7d12e0b0c3475fe6d63168609ad65330368513e3890b2fc5fec93ec398ef",
+      "bytes": 63654,
+      "ok": true
+    }
+  ],
+  "windowsExactSourceMatch": true,
+  "baseline": {
+    "ownerDelegation": {
+      "tests": 6,
+      "pass": 3,
+      "fail": 3,
+      "evidence": "original-regressions.json"
+    },
+    "loginMetadata": {
+      "tests": 4,
+      "pass": 3,
+      "fail": 1,
+      "reason": "ordinary Show password metadata was classified as secret extraction"
+    }
+  },
+  "mac": {
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "node": "26.7.0",
+    "command": [
+      "node",
+      "scripts/run-tests.mjs"
+    ],
+    "cwd": "agent",
+    "sessionId": "ca9d5078-867c-481c-b71e-d4636be27ff2",
+    "exitCode": 0,
+    "tests": 1504,
+    "pass": 1285,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 219,
+    "durationMs": 164614.439084,
+    "log": "mac-final-suite.txt",
+    "logCapture": {
+      "sha256": "c9a62214808e099a8d6cf9c4657b43ac009d40731cb5128cc6929b7a12ea92f0",
+      "bytes": 152771,
+      "captureTruncated": false,
+      "outputComplete": true
+    },
+    "moduleCheck": {
+      "exitCode": 0,
+      "modules": 515,
+      "dependencies": "exactly pinned"
+    },
+    "nativeBuild": "PASS",
+    "localControlBuild": "PASS"
+  },
+  "windows": {
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "node": "24.15.0",
+    "command": [
+      "node",
+      "--import",
+      "./tests/isolate-state-env.mjs",
+      "--test",
+      "--test-concurrency=1",
+      "tests/owner-full-delegation.test.mjs",
+      "tests/authorization-profiles.test.mjs",
+      "tests/authorization-runtime.test.mjs",
+      "tests/cloud-target-policy.test.mjs",
+      "tests/trusted-cli-read-policy.test.mjs",
+      "tests/sensitive-surfaces.test.mjs",
+      "tests/login-surface-metadata.test.mjs",
+      "tests/owner-target-repair.test.mjs",
+      "tests/phone-first-owned-github.test.mjs",
+      "tests/full-stack-inspection-authorization.test.mjs",
+      "tests/policy-inspection-operands.test.mjs",
+      "tests/npm-test-selector-policy.test.mjs",
+      "tests/full-executable-delegation.test.mjs",
+      "tests/browser-verification-metadata.test.mjs",
+      "tests/code-inspection-classification.test.mjs",
+      "tests/owner-trust.test.mjs"
+    ],
+    "cwd": "agent",
+    "sessionId": "6dedc26e-e692-4c62-a228-4787a71dc153",
+    "exitCode": 0,
+    "tests": 122,
+    "pass": 122,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 30343.3649,
+    "scope": "Shared authorization, runtime and native classifier logic in isolated Windows 11 checkout, with actual PowerShell parsing, actual harmless npm selector execution and built native ProcessHost; no installed Windows update",
+    "log": "windows-focused-suite.txt",
+    "logCapture": {
+      "sha256": "dcf9d0a52b4ba93a8611e3a62d6dacfd247de010610003e8904215dbcb61697d",
+      "bytes": 11892,
+      "captureTruncated": false,
+      "outputComplete": true
+    },
+    "nativeProcessHostBuild": "PASS; isolated checkout only"
+  },
+  "correctionsDuringReview": [
+    "Keep Git repositories outside the new Full delegation path.",
+    "Preserve explicit target and workspace restrictions on failed resolution, exact IDs, and cwd/workdir overrides.",
+    "Evaluate trusted catastrophic, secret and authentication context before CLI heuristics.",
+    "Require explicit no-value inspection and no exposed values for ordinary password visibility metadata; a masked confirmation field must not permit a revealed sibling password.",
+    "Update three legacy empty-object assertions to expect restriction metadata without verification.",
+    "Install the pinned cloud/connection test dependency needed by the existing Mesh KVM integration fixture.",
+    "Preserve explicitly satisfied declared cloud environment without repeat approval; mismatches remain constrained.",
+    "Permit ordinary installed executables only from private verified local Full state; direct argv-aware hazardous primitive checks remain.",
+    "Handle Git search and canonical npm selector operands as data; preserve real Git pushes and executable helper restrictions.",
+    "Native and managed login inspection now returns value-free metadata; real Chromium identified AX descendants requiring removal; AI screenshots remain refused before dispatch.",
+    "Verification excludes narrow static provider footers/documentation, keeps actual challenges and uses verified foreground PID instead of app-name selection.",
+    "Actual Windows process helper built in isolated checkout before command execution qualification."
+  ],
+  "independentReview": {
+    "authorization": "No remaining concrete blocker after Git/target/scope/private-executable and stale-grant review.",
+    "loginMetadata": "Mixed forms, AX descendant contents and AI screenshot path corrected and tested; actual exact browser-instance identity remains verified.",
+    "inspection": "Quoted operators and literal Windows reader paths supported; evaluation/helpers/compound syntax retain restrictions."
+  },
+  "installedAtQualification": {
+    "mac": "72479b0ece43cf2a8a63e100e8862df1315aa0f2",
+    "candidateInstalled": false,
+    "windowsChanged": false,
+    "ownerSettingsChanged": false
+  },
+  "limits": [
+    "No real cloud deployment or destructive action performed as a test.",
+    "Live Supabase inspection and installed acceptance pending separately.",
+    "Windows 11 qualification is not a runtime installation; Windows 10 under separate repair untouched.",
+    "Explicit owner standing ask/block, protected Git and targets, destructive/large-batch actions, secrets, authentication ceremonies, untrusted content, Stop, Private Human and revoked consent retain precedence.",
+    "Mac Node 26.7.0; Windows Node 24.15.0. Cloud declares Node 24 and emitted engine warning; no dependency or cloud service changes."
+  ],
+  "expandedPreviousFullRun": {
+    "tests": 1502,
+    "pass": 1280,
+    "fail": 3,
+    "skipped": 219,
+    "sessionId": "6fda8329-ff2f-4196-a62a-45e3ac57a6ff",
+    "corrections": [
+      "Restore literal Windows path separators for exact PowerShell readers.",
+      "Correct obsolete filename-as-shutdown expectation and retain real compound-command negative case.",
+      "Preserve inactive configuration object identity while clearing a stale true private grant."
+    ]
+  }
+}

@@ -24,6 +24,11 @@ export class ProfilePolicyGate {
     const result = evaluateAction(manifest, {
       profile,
       ownerAuthenticated,
+      // The existing local Full selection is standing task authorization.
+      // Neither a profile label nor an MCP argument can create this consent.
+      ownerFullControl: ownerAuthenticated &&
+        this.config.controlBasis === 'local_user_consent' &&
+        this.config.mode !== 'observe',
       privateHuman,
       killSwitch,
       standingPermission: context.standingPermission ?? this.config.standingPermissions?.[tool] ?? null,

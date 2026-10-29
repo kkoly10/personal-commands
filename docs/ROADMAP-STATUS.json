@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-28",
+  "asOf": "2026-10-29",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -523,6 +523,30 @@
     },
     {
       "id": "AUTH-01",
+      "ownerFullDelegation20261029": {
+        "status": "SOURCE_QUALIFIED_NOT_YET_INSTALLED",
+        "report": "docs/FULL-CONTROL-STANDING-DELEGATION-2026-10-29.md",
+        "evidence": "docs/evidence/2026-10-29/owner-full-delegation/qualification.json",
+        "mac": {
+          "tests": 1504,
+          "pass": 1285,
+          "fail": 0,
+          "skipped": 219
+        },
+        "windowsSharedLogic": {
+          "tests": 122,
+          "pass": 122,
+          "fail": 0,
+          "skipped": 0,
+          "nativeProcessHostBuilt": true
+        },
+        "ownerSettingsChanged": false,
+        "liveAcceptancePending": true,
+        "parentGateClosed": false,
+        "sourceFileCount": 26,
+        "sourceSha256Match": true,
+        "moduleCheck": 515
+      },
       "title": "Persistent low-friction Trusted Owner",
       "gate": "G1",
       "implementation": "PARTIAL",

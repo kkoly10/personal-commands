@@ -3,10 +3,11 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {assertNativeBuild} from './native-build-state.mjs';
 import {AgentError} from './errors.mjs';
-import { assertNativeSnapshotSafe } from './sensitive-surface.mjs';
+import { assertNativeSnapshotSafe,normalizeNativeSnapshotRequest } from './sensitive-surface.mjs';
 export { assertNativeSnapshotSafe } from './sensitive-surface.mjs';
 const helper=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../bin/komlan-ax');
 export async function nativeUI(request) {
+ request=normalizeNativeSnapshotRequest(request);
  assertNativeSnapshotSafe(request,{});
  await assertNativeBuild(path.resolve(path.dirname(helper),'..'));
  return await new Promise((resolve,reject)=>{

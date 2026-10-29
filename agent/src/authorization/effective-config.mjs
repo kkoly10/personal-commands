@@ -3,25 +3,32 @@
 // The configured Developer mode stays intact until the Mac-local signed record
 // is verified. No code path here enables or signs that record.
 export async function effectiveAuthorizationConfig(config, ownerAuthority) {
+  // This private grant is derived on every call. A cached effective config or
+  // a profile label must never retain it after local Full is no longer verified.
+  // Preserve the legacy no-op identity when no grant exists. Only literal true
+  // grants execution, so an inactive configuration without it needs no rewrite.
+  const base = config.allowUnlistedExecutables === true
+    ? {...config, allowUnlistedExecutables: false} : config;
   if (config.authorizationPolicyEnforced !== true ||
-      config.policyProfile !== 'personal_trusted_owner') return config;
-  if (config.mode === 'observe') return config;
+      config.policyProfile !== 'personal_trusted_owner') return base;
+  if (config.mode === 'observe') return base;
 
   const verified = ownerAuthority?.verifiedOwnerTrust
     ? await ownerAuthority.verifiedOwnerTrust() === true : false;
   if (!verified) {
     return {
-      ...config, mode: 'developer', allowGitPush: false, allowMailSend: false,
+      ...base, allowUnlistedExecutables: false, mode: 'developer', allowGitPush: false, allowMailSend: false,
       allowAppUpdates: false, allowAppInstalls: false
     };
   }
 
   const executables = new Set(config.allowedExecutables ?? []);
-  // Every executable is still checked by the action policy and original
-  // process allowlist. These are explicitly authorized development CLIs.
+  // Legacy trusted-owner configurations retain their executable list. Existing
+  // verified local Full additionally delegates ordinary installed executables;
+  // capability, invocation and profile checks still run before dispatch.
   for (const cli of ['vercel', 'supabase', 'gh', 'stripe']) executables.add(cli);
   return {
-    ...config,
+    ...base,
     mode: 'full',
     enableHostShell: true,
     enableTerminalApp: true,
@@ -31,6 +38,7 @@ export async function effectiveAuthorizationConfig(config, ownerAuthority) {
     allowAppInstalls: true,
     allowMailSend: true,
     allowedExecutables: executables,
+    allowUnlistedExecutables: config.controlBasis === 'local_user_consent',
     // Not raised by trusted-owner profile: human auth, catastrophic actions,
     // unsigned installers, AppleScript, bypassed CAPTCHA or secret exposure.
     allowCatastrophic: false,

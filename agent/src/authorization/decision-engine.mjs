@@ -6,7 +6,7 @@ export const AUTHORIZATION_DECISIONS = Object.freeze(['ALLOW', 'ASK', 'BLOCK', '
 export const AUTHORIZATION_PROFILES = Object.freeze([
   'observe', 'developer', 'personal_trusted_owner', 'commercial_guarded'
 ]);
-export const POLICY_ENGINE_VERSION = 1;
+export const POLICY_ENGINE_VERSION = 2;
 
 function outcome(decision, reasonCode, extra = {}) {
   return Object.freeze({ decision, reasonCode, policyVersion: POLICY_ENGINE_VERSION, ...extra });
@@ -19,6 +19,7 @@ export function evaluateAction(manifest, options = {}) {
   const {
     profile = 'developer',
     ownerAuthenticated = false,
+    ownerFullControl = false,
     privateHuman = false,
     killSwitch = false,
     standingPermission = null,
@@ -72,6 +73,28 @@ export function evaluateAction(manifest, options = {}) {
   }
   if (manifest.impact === 'destructive' && (production || resource.protectedTarget)) {
     return outcome('ASK', 'DESTRUCTIVE_PROTECTED_TARGET');
+  }
+
+  const localOwnerFull = profile === 'personal_trusted_owner' && ownerAuthenticated && ownerFullControl === true;
+  const declaredScopeSatisfied = !resource.ownerScopeRestricted ||
+    (resource.ownerScopeSatisfied === true && resource.targetVerified === true && manifest.verifiedExternalTarget === true);
+  if (localOwnerFull && resource.kind === 'cloud_resource' &&
+      resource.ownerScopeRestricted && resource.targetVerified && !resource.protectedTarget && !declaredScopeSatisfied) {
+    return outcome('ASK', 'OWNER_TARGET_SCOPE_MISMATCH');
+  }
+
+  // Local Full already records the owner's standing delegation for ordinary
+  // tasks. A missing cloud-registration entry, unknown environment or opaque
+  // command is not a second request for that same consent. Keep real owner
+  // restrictions and exceptional-action checks; do not invent target proof.
+  if (localOwnerFull && manifest.impact !== 'destructive' &&
+      resource.kind !== 'git_repository' &&
+      !resource.protectedTarget && declaredScopeSatisfied &&
+      manifest.operation.batchSize <= 100 &&
+      !(resource.kind === 'communication' && manifest.operation.recipients > 10)) {
+    return outcome('ALLOW', 'LOCAL_OWNER_FULL_CONTROL', {
+      ...(manifest.opaqueHostExecution ? { containment: 'TRUSTED_HOST_NOT_SANDBOXED' } : {})
+    });
   }
   if (production && external) return outcome('ASK', 'PRODUCTION_EXTERNAL_CHANGE');
   if (unknownCloudTarget) return outcome('ASK', 'CLOUD_TARGET_UNVERIFIED');

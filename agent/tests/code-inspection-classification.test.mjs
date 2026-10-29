@@ -47,8 +47,9 @@ test('data-reader patterns and source filenames are not live human-verification 
 
 test('reader exceptions never classify code, reader helpers or compound scripts as data',()=>{
  for(const command of automation)assert.equal(classifyCommand(command).level,'human_verification',command);
- // This scope does not remove other conservative host risk classification.
- assert.equal(classifyCommand('cat docs/shutdown-playwright-captcha.md').level,'catastrophic');
+ // A risk word in a reader filename is data; an actual command remains risky.
+ assert.equal(classifyCommand('cat docs/shutdown-playwright-captcha.md').level,'normal');
+ assert.equal(classifyCommand('cat docs/shutdown.md; shutdown').level,'catastrophic');
 });
 
 test('actual Windows syntax analysis preserves data-reader and real-automation distinctions',{skip:process.platform!=='win32',timeout:45000},async()=>{

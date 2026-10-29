@@ -1451,6 +1451,25 @@
         "cloudDeployedAtQualification": false,
         "nativeCodeChanged": false
       }
+    },
+    {
+      "id": "SCOPE-077",
+      "title": "Local Full standing delegation and full-stack inspection blocker repair",
+      "origin": "October 29 owner: I want you to remove the authorization layer so that agents can fully carry out tasks.",
+      "reason": "Verified local Full still met a second profile gate, a short executable allowlist, command-data false positives, repeated declared-scope approval, login metadata filtering and browser-instance selection errors.",
+      "workstreams": [
+        "AUTH-01",
+        "AUTH-03",
+        "SEC-01",
+        "FS-5",
+        "QA-01"
+      ],
+      "displaces": [],
+      "status": "SOURCE_QUALIFIED_MAC_COMPLETE_AND_WINDOWS_SHARED_LOGIC_NOT_YET_INSTALLED",
+      "acceptance": "Verified local Full permits ordinary personal-agent actions and installed executables without duplicate approval. No public argument may grant authority. Explicit owner scopes/standing restrictions, Git and protected targets, destructive/large-batch actions, secret/authentication boundaries, Stop/privacy and revocation retain precedence. Verify actual runtime dispatch/revocation, code and test operands, matching declared environment, native/managed value-free login metadata, exact browser instance, full Mac tests, Windows shared/native process qualification and installed Supabase CLI/page inspection separately.",
+      "report": "docs/FULL-CONTROL-STANDING-DELEGATION-2026-10-29.md",
+      "evidence": "docs/evidence/2026-10-29/owner-full-delegation/qualification.json",
+      "installedOnOwnerComputers": false
     }
   ]
 }
