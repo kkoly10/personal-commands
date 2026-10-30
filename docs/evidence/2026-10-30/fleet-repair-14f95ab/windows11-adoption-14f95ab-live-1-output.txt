@@ -1,0 +1,9 @@
+{
+    "error":  {
+                  "code":  "ADOPTION_HEALTH_NOT_IDLE"
+              },
+    "phase":  "refused_before_old_task_mutation",
+    "newWorkerMayHaveStarted":  false,
+    "evidenceDirectory":  "C:\\Users\\Komlan\\Documents\\New project\\outputs\\fleet-updater-20261030\\windows11-adoption-14f95ab-1e2ceca3c13540de91492fee6eebf33d",
+    "noBlindRetry":  true
+}

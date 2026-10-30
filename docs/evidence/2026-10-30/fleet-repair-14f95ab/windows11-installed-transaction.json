@@ -1,0 +1,29 @@
+{
+    "bootstrapSha256":  "8eb398aa188ee88e62555d5ec23c137f3b2df452cacf205c94fd878d5e5d9696",
+    "oldRoot":  "C:\\Users\\Komlan\\PersonalCommands\\releases\\1e73dad2bcf4611f4ab1659b68e2923d9b397adf\\agent",
+    "schemaVersion":  1,
+    "phase":  "local_verified_cloud_readback_pending",
+    "newWorkerMayHaveStarted":  true,
+    "at":  "2026-10-30T15:35:33.0410837Z",
+    "legacyIdleObservationOnly":  true,
+    "adoptionExitCode":  0,
+    "meshDpapiWorkerRefreshObserved":  true,
+    "newRoot":  "C:\\Users\\Komlan\\PersonalCommands\\releases\\14f95ab880e44c37c0513ad767d16d2220e2d550\\agent",
+    "previousTaskEnabled":  true,
+    "releaseDigest":  "652dc2fd0867431508ec3f4e371736ede378512d9263217be852f95085b021f2",
+    "residualRace":  "No atomic all-ingress fence exists in legacy1e73; initial observations do not promise uninterrupted work arriving after sampling.",
+    "cloudVerification":  "pending",
+    "localVerified":  true,
+    "updatedAt":  "2026-10-30T15:36:03.7755129Z",
+    "bootstrapOwned":  true,
+    "deviceId":  "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "previousWorker":  {
+                           "startTicks":  639289397820422840,
+                           "processId":  15256
+                       },
+    "threePairingOwnerDpapiAndControlsAdminUnchanged":  true,
+    "previousLauncher":  {
+                             "startTicks":  639289397644617850,
+                             "processId":  5632
+                         }
+}

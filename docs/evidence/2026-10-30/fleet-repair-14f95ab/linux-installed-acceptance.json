@@ -1,0 +1,192 @@
+{
+  "at": "2026-10-30T15:33:05.666Z",
+  "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+  "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+  "repairId": "143438dd-0243-4f67-8591-0c43e5908f37",
+  "actualSameUnitDefaultProcCgroupRepairAccepted": true,
+  "maintenanceReceipt": {
+    "operation": "existing-linux-offline-repair",
+    "repaired": true,
+    "alreadyRepaired": false,
+    "repairId": "143438dd-0243-4f67-8591-0c43e5908f37",
+    "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+    "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+    "releaseDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c",
+    "highestSequence": 2,
+    "oldCustodyPreserved": true,
+    "operationHistoryPreserved": true,
+    "cleanRuntimeCustodyClaimed": false,
+    "serviceStarted": false,
+    "requestSha256": "c36e5ae4c8c2cb734208410c344aaf0627f26ee33d4cd1b814ac86cbc0119009",
+    "environmentExported": false,
+    "credentialExported": false
+  },
+  "operatorRepairAuthorizationConsumed": true,
+  "freshCustodyId": "7275e8ab-e733-435c-acab-12ecf4d249ac",
+  "preserved": {
+    "sixBrowserReceipts": true,
+    "originalWorkerFiles": true,
+    "relayFiles": true,
+    "sameRelayPid": true,
+    "controls": true,
+    "credentialMetadata": true,
+    "idempotency": true,
+    "routines": true,
+    "unsupportedInventories": true,
+    "allOldRpcReceipts": true,
+    "oldCustody": true
+  },
+  "oldFourProcessGenerationsGone": true,
+  "currentProcesses": [
+    {
+      "pid": 161760,
+      "ppid": 1,
+      "uid": 999,
+      "startTicks": "57692989",
+      "executable": "/opt/personal-commands-browser-fleet/releases/14f95ab880e44c37c0513ad767d16d2220e2d550/ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117/runtime/node",
+      "publicEntryPath": "/opt/personal-commands-browser-fleet/releases/14f95ab880e44c37c0513ad767d16d2220e2d550/ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117/scripts/start-browser-device.mjs"
+    },
+    {
+      "pid": 161776,
+      "ppid": 161760,
+      "uid": 999,
+      "startTicks": "57693157",
+      "executable": "/opt/personal-commands-browser-fleet/releases/14f95ab880e44c37c0513ad767d16d2220e2d550/ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117/runtime/node",
+      "publicEntryPath": "/opt/personal-commands-browser-fleet/releases/14f95ab880e44c37c0513ad767d16d2220e2d550/ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117/src/companion/supervisor-entry.mjs"
+    },
+    {
+      "pid": 161793,
+      "ppid": 161776,
+      "uid": 999,
+      "startTicks": "57693453",
+      "executable": "/opt/personal-commands-browser-fleet/releases/14f95ab880e44c37c0513ad767d16d2220e2d550/ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117/runtime/node",
+      "publicEntryPath": "/opt/personal-commands-browser-fleet/releases/14f95ab880e44c37c0513ad767d16d2220e2d550/ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117/src/devices/runtime-child.mjs"
+    }
+  ],
+  "allSixBrowserLifecyclesClosed": true,
+  "historicalUnknownTombstonesPreserved": true,
+  "liveChromeCount": 0,
+  "globalRpcCompleted": 6,
+  "globalRpcUnknown": 0,
+  "channel": {
+    "file": "/var/lib/personal-commands-browser/device/release-channel.json",
+    "uid": 999,
+    "gid": 988,
+    "mode": 384,
+    "ino": 552438,
+    "dev": 64769,
+    "bytes": 2969,
+    "mtimeMs": 1793374195261.3254,
+    "sha256": "19ae53331e11ac90443095859a438ed01df9890c67cd24e23acf7dcfa77489dc",
+    "highestSequence": 2,
+    "highestDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c",
+    "selectedDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c",
+    "selectedRoot": "/opt/personal-commands-browser-fleet/releases/14f95ab880e44c37c0513ad767d16d2220e2d550/ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117",
+    "selectedCustodyPresent": true,
+    "transitionIsNull": true
+  },
+  "health": {
+    "requestId": "6a34b29f-25af-449e-8dc6-3b553b35ec2d",
+    "requestState": "completed",
+    "role": "browser-only-worker",
+    "release": {
+      "treeDigest": "ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117",
+      "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "releaseDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c"
+    },
+    "supervisor": {
+      "processId": 161776,
+      "treeDigest": "ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117",
+      "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "releaseDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c"
+    },
+    "readiness": {
+      "at": "2026-10-30T15:29:53.352Z",
+      "node": "v24.22.2",
+      "chromium": "Chrome/156.0.8078.47",
+      "platform": "linux",
+      "frameRecorded": false,
+      "semanticInput": true,
+      "viewportCapture": true,
+      "cloudMediaQualified": false
+    },
+    "updateCounts": {
+      "admin": 0,
+      "queued": 0,
+      "browsers": 0,
+      "inflight": 0,
+      "routines": 0,
+      "searches": 0,
+      "documents": 0,
+      "downloads": 0,
+      "processes": 0,
+      "taskWrites": 0,
+      "activeTasks": 0,
+      "idempotency": 0,
+      "maintenance": 0,
+      "taskJournal": 0,
+      "humanBrowsers": 0,
+      "humanPairings": 0,
+      "humanSessions": 0,
+      "browserEffects": 0,
+      "browserJournal": 0,
+      "resourceLeases": 0,
+      "documentJournal": 0,
+      "downloadJournal": 0,
+      "browserDownloads": 0,
+      "idempotencyJournal": 0,
+      "maintenanceJournal": 0,
+      "terminalUnconfirmed": 0
+    },
+    "controls": {
+      "stop": false,
+      "safetyHold": false,
+      "privateHuman": false,
+      "connectionPaused": false
+    },
+    "shadowReadinessReasons": [
+      "STABLE_TRANSPORT_NOT_INTEGRATED"
+    ]
+  },
+  "strictToolCount": 13,
+  "catalogSha256": "d249d4bfcb749a2967f8321f100e3ce7265c160763f2a3b53bb035ca1565226d",
+  "poller": {
+    "sha256": "49fb57baf61304311838d52d52710e205da95cf3c03fdc56cf9e3464376b454a",
+    "phase": "active",
+    "desiredDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c",
+    "reasonCode": null,
+    "pendingReportIsNull": true
+  },
+  "cloudObservation": {
+    "file": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\fleet-updater-20261030\\fleet-status-D14-linux-active.json",
+    "observedAt": "2026-10-30T15:30:23.025Z",
+    "deviceReports": "observations_not_attestations",
+    "device": {
+      "label": "Browser cloud development · NYC1",
+      "phase": "active",
+      "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "lastSeen": "2026-10-30T15:30:15.450489+00:00",
+      "platform": "linux",
+      "reasonCode": null,
+      "reportedAt": "2026-10-30T15:29:55.623542+00:00",
+      "connectivity": "online",
+      "compatibility": "compatible",
+      "desiredDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c",
+      "reportedPhase": "active",
+      "desiredSequence": 2,
+      "desiredReleaseId": "fleet-14f95ab880e4-20261030",
+      "actualSourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "supervisorObserved": true,
+      "actualReleaseDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c",
+      "desiredSourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "supervisorConverged": true,
+      "currentSessionReport": true,
+      "supervisorTreeDigest": "ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117",
+      "supervisorSourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "supervisorReleaseDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c"
+    }
+  },
+  "initialRepairWasObservedColdBoundaryNotCleanRetirement": true,
+  "automaticRenewalBusyOfflinePropagationNotYetQualified": true,
+  "noNewBrowserFixtureOrRenewalPublication": true
+}
