@@ -2,6 +2,18 @@
 
 A personal-first workspace for **Mac and Windows, direct human control, optional AI clients and deterministic automation**.
 
+## Core operating contract: Full Control means full task authority
+
+**Product invariant — no invented software blockers.** When the owner has deliberately enabled and the device has verified **Full Control**, Personal Commands treats that as standing authorization for the owner's delegated work, including ordinary desktop commands and administrator-level operations. The agent must be able to complete real work, not just receive a tool success response. A task must not be refused merely because it is labeled `admin`, `privileged`, `destructive`, `production`, `network`, `driver`, `application removal`, `system configuration`, or uses a previously unlisted executable. No new per-command, per-category, per-device, cloud-side, or ChatGPT-invented approval layer may be inserted on top of verified Full Control. Enforce this in the **shared core**, not through a growing list of one-off exceptions.
+
+**Mac and Windows are executors; the cloud is only a relay.** Cloud connection services authenticate and route requests to the explicitly selected computer, carry results and preserve exact-device identity and replay protection. They do not create a second task-authorization policy and do not grant operating-system privileges. The selected device applies the same central Full/Restricted semantics to process, shell, files, applications, Git, browser/UI, maintenance, and administrator operations. New device implementations and tools must obey this invariant from day one.
+
+**Administrator work is a first-class supported capability.** On Windows, this includes legitimate driver install/remove, service and software management, Windows updates, network-adapter/IP/DNS changes, and other administrator tasks. Enroll and verify the native elevated administrator executor once through Windows' legitimate owner-approved setup, then reuse it for later authorized work without arbitrary Personal Commands approval prompts. Missing elevation, an uninstalled executor, an unsupported tool or a genuine OS error is a **capability problem to implement or repair**, never an excuse to manufacture a new software authorization blocker. Full Control itself cannot forge a Windows administrator token or silently approve UAC. macOS follows the same principle with its own native permissions.
+
+**Non-negotiable separate boundaries:** do not forge owner consent or client identity; honor Restricted/Observe, owner revocation, Private Human and emergency Stop; do not bypass operating-system UAC/sudo, provider MFA/CAPTCHA, or expose credentials. Preserve exact target selection, audit trails, idempotency, outcome verification and recovery. These protect ownership and execution integrity; they must not be repurposed as redundant general-purpose approval layers.
+
+**Required implementation and review test:** for every newly introduced restriction or refusal, identify whether it is a real OS/provider/owner boundary or a Personal Commands software gate. If it is merely an internal permission gate duplicating verified Full Control, remove or redesign it in the central engine and update Mac, Windows and cloud-relay tests. Verify actual administrator and ordinary effects on each installed device before claiming the work is released. Never label a locally passing source test as a deployed device capability.
+
 ## Web interface
 
 Personal Commands includes a responsive web app/PWA. Open the public page, then **Open workspace** to select a computer, browse folders, preview files, run commands or use its current native tools without an AI chat.
