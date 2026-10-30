@@ -1,4 +1,6 @@
-# Personal Commands — Commercialization Plan
+# Personal Commands — Standalone Product Commercialization Plan
+
+> **Scope correction — October 30, 2026:** This is for Personal Commands Personal, not Kocre IT's managed-service business. See [the shared core/two-path product architecture](docs/PRODUCT-ARCHITECTURE-TWO-PATHS.md). Existing G5/G6 validation gates and historical evidence remain preserved.
 
 > **Roadmap authority — 2026-10-15:** Commercial hypotheses remain deferred until G5 personal utility and G6 review gates. No feature in this document is a current billing/admin build instruction. See [current gates](docs/ROADMAP-REALIGNMENT-2026-10-15.md) and [status](docs/ROADMAP-STATUS.json).
 
@@ -8,7 +10,7 @@ The commercial opportunity is not "another remote desktop" and not "another MCP 
 
 The differentiated product is:
 
-> A remote computer that can be controlled privately by the human, autonomously by AI, or collaboratively by both — with AI optional.
+> Your computer, controllable by you, a built-in local AI or an optional external model, with no mandatory ChatGPT/Claude subscription. Manual and deterministic work remains possible without inference.
 
 ## Competitive frame
 
@@ -39,8 +41,8 @@ These users tolerate an advanced product and can explain missing workflows quick
 ### 1. Private remote access without AI
 "Use your own computer from anywhere even when you do not want an AI model involved."
 
-### 2. Optional AI control
-"Connect the AI you already use when you want help."
+### 2. Built-in local AI on supported hardware
+"Use natural-language computer commands through a downloadable open-weight model without a required paid AI account." Hardware requirements, inference quality and manual fallback must be explicit.
 
 ### 3. Human takeover / AI takeover
 "Watch the AI work, take over instantly, then hand the task back."
@@ -48,33 +50,36 @@ These users tolerate an advanced product and can explain missing workflows quick
 ### 4. One computer state
 No separate cloud VM. AI and human operate the user's actual machine and applications.
 
-### 5. Bring your own AI
-Avoid mandatory model subscription bundling initially.
+### 5. Optional connected AI
+Users may connect their preferred external models or clients, with provider-specific fees and context-sharing choices. A paid API is **not** required for supported local inference.
 
 ### 6. Local-first privacy
 Private Human mode has technical enforcement at the device.
 
 ## Packaging hypothesis
 
-### Free / Personal Local
+### Free / Personal Local (packaging hypothesis)
 - local/LAN viewer
-- local files/terminal
+- local files/terminal and supported deterministic routines
+- optional built-in local open-weight inference on qualifying hardware without an external AI account
 - no cloud relay
 - one device
 
-### Personal
+### Personal (packaging hypothesis)
 - cloud connection
 - multiple personal devices
 - remote viewer
 - remote files/terminal
 - private human sessions
+- built-in local inference remains available on supported owned machines; remote relay and bandwidth still have operating costs
 
-### AI Pro
+### AI Pro (packaging hypothesis)
 - everything in Personal
-- MCP/AI connectors
-- human/AI takeover
+- advanced external AI/MCP connectors (optional)
+- human/AI takeover and richer workflows
 - automation engine
 - advanced app integrations
+- no requirement to buy an external model subscription to use qualifying local AI
 
 ### Self-Hosted / Business
 Later:
@@ -94,8 +99,8 @@ Founder uses the product repeatedly for real tasks.
 ### Gate B — Remote reliability
 Remote screen/input is reliable enough to replace a normal remote desktop for the founder.
 
-### Gate C — AI collaboration
-Human takeover / AI takeover works predictably.
+### Gate C — AI collaboration and locally available inference
+Human takeover / AI takeover works predictably. On supported hardware, downloaded local inference completes representative tool-driven tasks without a compulsory external AI account; measure quality, wrong-target rate, latency and manual fallback. No unverified frontier-model parity claims.
 
 ### Gate D — Installer quality
 A non-developer can install/update/recover without terminal knowledge.
