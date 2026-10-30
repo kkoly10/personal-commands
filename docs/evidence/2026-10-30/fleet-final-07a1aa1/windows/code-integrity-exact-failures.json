@@ -1,0 +1,32 @@
+[
+  {
+    "at": "2026-10-30T12:47:50.1450796Z",
+    "id": 3077,
+    "message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\AppData\\Local\\Temp\\pc-snapshot-recovery-fnnMPQ\\DesktopAgent.exe that did not meet the Enterprise signing level requirements or violated code integrity policy (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6})."
+  },
+  {
+    "at": "2026-10-30T12:47:50.1437879Z",
+    "id": 3033,
+    "message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\AppData\\Local\\Temp\\pc-snapshot-recovery-fnnMPQ\\DesktopAgent.exe that did not meet the Enterprise signing level requirements."
+  },
+  {
+    "at": "2026-10-30T12:44:55.7534888Z",
+    "id": 3077,
+    "message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\AppData\\Local\\Temp\\pc-mesh-task-host-WbQmxP\\bin\\windows\\MeshKvmHost.exe that did not meet the Enterprise signing level requirements or violated code integrity policy (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6})."
+  },
+  {
+    "at": "2026-10-30T12:44:55.7530816Z",
+    "id": 3033,
+    "message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\AppData\\Local\\Temp\\pc-mesh-task-host-WbQmxP\\bin\\windows\\MeshKvmHost.exe that did not meet the Enterprise signing level requirements."
+  },
+  {
+    "at": "2026-10-30T12:42:36.2711123Z",
+    "id": 3077,
+    "message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-b1ZKs6\\.state\\installer-handoffs\\0036a50616ebdca0a78abc39c3e42563519171c0146766ff36b923d3b892c966\\installer.exe that did not meet the Enterprise signing level requirements or violated code integrity policy (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6})."
+  },
+  {
+    "at": "2026-10-30T12:42:36.2707292Z",
+    "id": 3033,
+    "message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-b1ZKs6\\.state\\installer-handoffs\\0036a50616ebdca0a78abc39c3e42563519171c0146766ff36b923d3b892c966\\installer.exe that did not meet the Enterprise signing level requirements."
+  }
+]

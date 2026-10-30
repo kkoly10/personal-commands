@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-30T11:45:54.794Z",
+  "phase": "official_node_prepared",
+  "archive": {
+    "file": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/node-24.22.2/node-v24.22.2-linux-x64.tar.xz",
+    "sha256": "48cc0e21e048790e54c0cf5749c2725005313d652651c40b7a21feb9697aaf75",
+    "bytes": 32039312,
+    "verifiedBeforeExtraction": true
+  },
+  "node": {
+    "path": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/node-24.22.2/node-v24.22.2-linux-x64/bin/node",
+    "sha256": "904a6d3484241d466989f9df9ba3aab822b1496191bdb28230eb491a55c32a52",
+    "bytes": 126881248,
+    "version": "v24.22.2",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "license": {
+    "path": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/node-24.22.2/node-v24.22.2-linux-x64/LICENSE",
+    "sha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace",
+    "bytes": 157609
+  },
+  "uid": 999,
+  "liveServiceModified": false
+}

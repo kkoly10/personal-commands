@@ -158,11 +158,24 @@ test('stale generation and wrong-nonce IPC replies cannot complete an actual run
 test('original cloud deadline cancels a queued real filesystem effect before its retained workspace becomes free',async t=>{
   const {config,bridge,stage}=await fixture(t);await bridge.activateVerifiedRelease(await stage());
   const finished=path.join(config.__root,'blocking-process-finished.txt'),late=path.join(config.__root,'must-not-dispatch-late.txt');
-  await bridge.call('process.start',{executable:'node',cwd:config.__root,args:['-e',"setTimeout(()=>require('node:fs').writeFileSync(process.argv[1],'finished'),1200)",finished],operationId:'deadline-retained-process'},metadata());
-  await assert.rejects(bridge.call('filesystem.write',{path:late,content:'must never run',operationId:'expired-queued-effect'},metadata('queued-original-job',Date.now()+250)),error=>['RUNTIME_CHILD_OUTCOME_UNKNOWN','ACTION_CANCELLED'].includes(error.code));
-  const deadline=Date.now()+10000;while(Date.now()<deadline){if(await fs.readFile(finished,'utf8').catch(()=>null)==='finished')break;await pause(20);}
-  assert.equal(await fs.readFile(finished,'utf8'),'finished');await pause(100);
-  await assert.rejects(fs.stat(late),{code:'ENOENT'});assert.equal(bridge.unknownJobs.size,1);assert.equal((await bridge.retire()).decision,'defer');
+  const blocker=await bridge.call('process.start',{executable:'node',cwd:config.__root,args:['-e',"setTimeout(()=>require('node:fs').writeFileSync(process.argv[1],'finished'),1200)",finished],operationId:'deadline-retained-process'},metadata());
+  let cancellation;
+  await assert.rejects(bridge.call('filesystem.write',{path:late,content:'must never run',operationId:'expired-queued-effect'},metadata('queued-original-job',Date.now()+250)),error=>{cancellation=error;return ['RUNTIME_CHILD_OUTCOME_UNKNOWN','ACTION_CANCELLED'].includes(error.code);});
+  // The authenticated cancellation reply and the parent RPC deadline can each
+  // settle this call. A confirmed pre-execution cancellation is completed;
+  // losing its reply must retain the distinct durable unknown-outcome hold.
+  const confirmed=cancellation.runtimeResponseConfirmed===true;
+  assert.equal(cancellation.code,confirmed?'ACTION_CANCELLED':'RUNTIME_CHILD_OUTCOME_UNKNOWN');
+  const receiptPath=path.join(bridge.stateDir,digest('queued-original-job')+'.json'),receipt=await fs.readFile(receiptPath,'utf8');
+  assert.equal(JSON.parse(receipt).state,confirmed?'completed':'unknown');assert.equal(bridge.unknownJobs.size,confirmed?0:1);
+  await assert.rejects(bridge.call('filesystem.write',{path:late,content:'REPLAY',operationId:'expired-queued-effect'},metadata('queued-original-job')),{code:'RUNTIME_JOB_ALREADY_DISPATCHED'});
+  assert.equal(await fs.readFile(receiptPath,'utf8'),receipt);
+  let processStatus;const deadline=Date.now()+10000;
+  while(Date.now()<deadline){processStatus=await bridge.call('process.read',{sessionId:blocker.sessionId},metadata());if(processStatus.rootExited&&processStatus.status==='exited')break;await pause(20);}
+  assert.equal(processStatus.rootExited,true);assert.equal(processStatus.status,'exited');assert.equal(processStatus.exitCode,0);
+  assert.equal(await fs.readFile(finished,'utf8'),'finished');await assert.rejects(fs.stat(late),{code:'ENOENT'});
+  const retirement=await bridge.retire();assert.equal(retirement.decision,confirmed?'retired':'defer');
+  t.diagnostic(JSON.stringify({deadlineCancellation:{code:cancellation.code,responseConfirmed:confirmed,receiptState:JSON.parse(receipt).state,unknownJobs:bridge.unknownJobs.size,blockerRootExited:processStatus.rootExited,lateEffectAbsent:true,duplicateRejected:true,retirement:retirement.decision}}));
 });
 
 test('failed actual candidate init cleans up and exits before old verified code returns in the same DeviceWorker session',async t=>{

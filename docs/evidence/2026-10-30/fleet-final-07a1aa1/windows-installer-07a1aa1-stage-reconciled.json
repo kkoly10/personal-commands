@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "originalReceipt": "windows-installer-07a1aa1-stage-receipt.json",
+  "requestedDestination": "C:/Users/Komlan/PersonalCommands/qa/fleet-installer-07a1aa1-stage-20261030",
+  "actualDestination": "C:/Users/Komlan/PersonalCommands/releases/07a1aa112e822bdd1e599314246e841522ea9aea",
+  "actualRootCreatedDuringAttempt": true,
+  "embeddedPreparedTreeVerified": true,
+  "verified": {
+    "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+    "treeDigest": "8f6a9a61ba6fceed425493a4c031b3c8d31eddfa49f8caf5aaf7849df45cde8e",
+    "createdAt": "2026-10-30T12:34:31.892Z",
+    "fileCount": 2013,
+    "runtimeRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\07a1aa112e822bdd1e599314246e841522ea9aea\\agent",
+    "executableProfile": "personal-commands-executable-v1",
+    "nativePins": null
+  },
+  "ownerIdentityControlsProtectedComponentsAndTaskUnchanged": true,
+  "installerRerun": false,
+  "stageOnly": true,
+  "liveActivationPerformed": false,
+  "notes": "The silent invocation used the standard full-source release directory instead of its requested QA override. Exact observed code location was reconciled without repeating setup. The override parsing cause is not assigned."
+}

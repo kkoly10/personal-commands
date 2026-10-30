@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "kind": "locked-build-dependency-binding-v1",
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "packageLockSha256": "cc0bdd7030bd8b4e3eaa96df1476e82b55ff5bcb01288e70e215fe4df3ae0341",
+  "installScriptsEnabled": false,
+  "allInstalledVersionsMatchLock": true,
+  "packages": [
+    {
+      "path": "node_modules/@hono/node-server",
+      "version": "1.19.17",
+      "installed": true,
+      "integrity": "sha512-dSneS5qhiauZWGDCeK4o695Xd9nUNjviSZCMQrj10eetr8Uln1ucn6bbphOM6UynAMMtNIzZNSpL9vnASJwrPQ==",
+      "packageJsonSha256": "f0121ca4b53d5df63e76f164188cfd1878a345ebcb6369ab19fc1596a12cc49d"
+    },
+    {
+      "path": "node_modules/@isaacs/fs-minipass",
+      "version": "4.0.1",
+      "installed": true,
+      "integrity": "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==",
+      "packageJsonSha256": "ab8c1c2bce664e4c76b1937fa1a28f00ca5231a70cf0c1f78dd473101a9d2a88"
+    },
+    {
+      "path": "node_modules/@modelcontextprotocol/core",
+      "version": "2.3.1",
+      "installed": true,
+      "integrity": "sha512-laVmIhPGpWi7rG9q+0UigblRN0Hws/Yjlb6qLFtVqryXVLkc4h+yN8z731POD2LnAGQlFe7/tXhUm7Bi0YB91g==",
+      "packageJsonSha256": "2d367771e2f50a8bda7d7d30bfe2e912739e0e0b9b89329fcb83d53b9848fc4b"
+    },
+    {
+      "path": "node_modules/@modelcontextprotocol/node",
+      "version": "2.1.1",
+      "installed": true,
+      "integrity": "sha512-EY92OAXN2xYL7tNS/MVsWJW1v8VHAPwl9B4Ca3pCrjmvqyC+S1C/6UHsMxF2GoFPraS5Yyg56vFz9brVpFojMA==",
+      "packageJsonSha256": "77d3bb915339db72e8926a829045739ca67c5f2fca86661be2ab9e334f85cdf9"
+    },
+    {
+      "path": "node_modules/@modelcontextprotocol/server",
+      "version": "2.3.1",
+      "installed": true,
+      "integrity": "sha512-e59MfWuSssj6DoQ96JCTqdW1AXT5/XtnTl0WWd6MU1Ka434fFUGGosCLJbGNySDhHGvxQWoRWK137FXYFkYNWw==",
+      "packageJsonSha256": "66d43886157bb694672d5e24a590dc543ff44a482e0ec86fd78d437a2d5e0451"
+    },
+    {
+      "path": "node_modules/acorn",
+      "version": "8.19.0",
+      "installed": true,
+      "integrity": "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==",
+      "packageJsonSha256": "04d6fecaafb5e3d20a38fc3b64fed84bb3830a7759a8c00400ebcb87331fec00"
+    },
+    {
+      "path": "node_modules/chownr",
+      "version": "3.0.0",
+      "installed": true,
+      "integrity": "sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==",
+      "packageJsonSha256": "4300e90fdd91ec7035047473c60f880251a9801bd786302729d4277751d3b948"
+    },
+    {
+      "path": "node_modules/hono",
+      "version": "4.13.13",
+      "installed": true,
+      "integrity": "sha512-CQ46U0ZkAGmbT/4UxdzzGJpacP2IeKgY4a5/tOI9AABbpOMfK739wfDXmv1usCk+3RkKj1hQy4/fjhiwa2xlrA==",
+      "packageJsonSha256": "169a02072e32d85aacb089ad14b62b027d975479d811f741771fbd0f559fb5c9"
+    },
+    {
+      "path": "node_modules/minipass",
+      "version": "7.1.3",
+      "installed": true,
+      "integrity": "sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==",
+      "packageJsonSha256": "b8ab116187d5e9375d494f17437eb862cbee4b329c21f15412c6a5170ec2f55c"
+    },
+    {
+      "path": "node_modules/minizlib",
+      "version": "3.1.0",
+      "installed": true,
+      "integrity": "sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==",
+      "packageJsonSha256": "3e3b206f94f3bd444f18fed847d8caeacb84925c628ae3d87805bc1dd6c4c470"
+    },
+    {
+      "path": "node_modules/tar",
+      "version": "7.5.22",
+      "installed": true,
+      "integrity": "sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==",
+      "packageJsonSha256": "31b18f4fb83ba7183f54fa9e2cdca610897108c37ba80570c2c6fa7ccf112d97"
+    },
+    {
+      "path": "node_modules/ws",
+      "version": "8.22.0",
+      "installed": true,
+      "integrity": "sha512-Ydggc987+RO0AnWtZ/7Wq9FtNvcrL1b/RO0ud9mWjUPgDrsAAwQSF51sm2hm1XofbU/4jkpGEsLFsZZxU+1DOg==",
+      "packageJsonSha256": "c1ef91ca04eb4754c011c5f0e7638b5078ff71104fada400c44ac761cf93e0b1"
+    },
+    {
+      "path": "node_modules/yallist",
+      "version": "5.0.0",
+      "installed": true,
+      "integrity": "sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==",
+      "packageJsonSha256": "1b9d47057ce39814531ff93f668823b4fa03e7d23945449c274a1ff6d4cc297f"
+    },
+    {
+      "path": "node_modules/zod",
+      "version": "4.6.7",
+      "installed": true,
+      "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==",
+      "packageJsonSha256": "c2d190d9ee4e0bdb60332aaa2130a6a98d65ddb903fe1d29248b15de57832c45"
+    }
+  ]
+}

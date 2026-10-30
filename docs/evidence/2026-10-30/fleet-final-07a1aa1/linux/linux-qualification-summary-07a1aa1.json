@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 2,
+  "at": "2026-10-30T12:39:24.203Z",
+  "stage": "final_candidate_qualified_not_installed",
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "supersedesCandidate": "0174bb0c839b899ba10c7fc0976390ca9b5475a7",
+  "sourceArchive": {
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-updater-20261030\\linux-qualification\\source-07a1aa1.tar.gz",
+    "sha256": "aae6e234d5ac498e85343d6ef72b2e2aa6a57c286f7bffd0986a1f8a6ed5a5c5"
+  },
+  "installedBaseline": {
+    "sourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+    "ancestorOfCandidate": true,
+    "verifiedPublicFiles": 151,
+    "drift": []
+  },
+  "artifact": {
+    "localArchive": "C:/Users/Komlan/Documents/New project/outputs/shared-fleet-updater-20261030/linux-qualification/linux-runtime-07a1aa1-node24.22.2.tar.gz",
+    "remoteArchive": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/linux-runtime-07a1aa1-node24.22.2.tar.gz",
+    "preparedRoot": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/builds-07a1aa112e82-node24-22-2/pc-executable-build-VAydfk",
+    "stagedRoot": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/releases-07a1aa112e82-node24-22-2/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696-0ba5d13d-b647-45c5-aa42-a6c7b20efd1e",
+    "sha256": "20b48b3f505ac701dbedf3a48ca15ab6ecf2cdfb3a37abe69fac9d88fc0e93f1",
+    "bytes": 50112190,
+    "treeDigest": "cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696",
+    "fileCount": 1974,
+    "shippingFilesComparedToFrozenGitArchive": 228,
+    "shippingMismatch": [],
+    "dependencyVersions": [
+      {
+        "name": "@modelcontextprotocol/node",
+        "expected": "2.1.1",
+        "installed": "2.1.1",
+        "exact": true
+      },
+      {
+        "name": "@modelcontextprotocol/server",
+        "expected": "2.3.1",
+        "installed": "2.3.1",
+        "exact": true
+      },
+      {
+        "name": "acorn",
+        "expected": "8.19.0",
+        "installed": "8.19.0",
+        "exact": true
+      },
+      {
+        "name": "tar",
+        "expected": "7.5.22",
+        "installed": "7.5.22",
+        "exact": true
+      },
+      {
+        "name": "ws",
+        "expected": "8.22.0",
+        "installed": "8.22.0",
+        "exact": true
+      },
+      {
+        "name": "zod",
+        "expected": "4.6.7",
+        "installed": "4.6.7",
+        "exact": true
+      }
+    ],
+    "native": [],
+    "executablePaths": [
+      "node_modules/.bin/acorn",
+      "node_modules/acorn/bin/acorn",
+      "personal-commands",
+      "runtime/node"
+    ],
+    "forbiddenPackagePaths": [],
+    "entryHashes": [
+      {
+        "path": "personal-commands",
+        "kind": "file",
+        "sha256": "7ae9b935e65a09f9d49f0e6db81bcc9d7e9ecd39e488277d573dc5f0501f329b",
+        "size": 142
+      },
+      {
+        "path": "scripts/adopt-existing-fleet.mjs",
+        "kind": "file",
+        "sha256": "3b5f748118e52be4e80c84e256fd3de85e74693ab8eb3b1e968fef7d8a9069da",
+        "size": 4051
+      },
+      {
+        "path": "scripts/start-browser-device.mjs",
+        "kind": "file",
+        "sha256": "e64b3218e1e9f4612fac8dfb45f63b56c352d41401eb8784ea3564369d0f9e25",
+        "size": 359
+      },
+      {
+        "path": "src/companion/browser-installed-entry.mjs",
+        "kind": "file",
+        "sha256": "6ee7a3361c9f1e5301859b173fa48eaa3e01d0d1e0e9f4a94a8afbf86550bf50",
+        "size": 2230
+      },
+      {
+        "path": "src/companion/supervisor-entry.mjs",
+        "kind": "file",
+        "sha256": "351d5c4af74c2c0ed557f1360e09187b4a952009065bd84eb3817341f2611f6e",
+        "size": 1236
+      }
+    ],
+    "entrySmoke": {
+      "cliHelpImported": true,
+      "browserEntryGuard": "BROWSER_WORKER_CONNECTION_REQUIRED",
+      "adoptionEntryGuard": "FLEET_EXISTING_USAGE",
+      "realCredentialRead": false
+    },
+    "syntheticFixtureDataIncluded": false
+  },
+  "node": {
+    "at": "2026-10-30T11:45:54.794Z",
+    "phase": "official_node_prepared",
+    "archive": {
+      "file": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/node-24.22.2/node-v24.22.2-linux-x64.tar.xz",
+      "sha256": "48cc0e21e048790e54c0cf5749c2725005313d652651c40b7a21feb9697aaf75",
+      "bytes": 32039312,
+      "verifiedBeforeExtraction": true
+    },
+    "node": {
+      "path": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/node-24.22.2/node-v24.22.2-linux-x64/bin/node",
+      "sha256": "904a6d3484241d466989f9df9ba3aab822b1496191bdb28230eb491a55c32a52",
+      "bytes": 126881248,
+      "version": "v24.22.2",
+      "platform": "linux",
+      "arch": "x64"
+    },
+    "license": {
+      "path": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/node-24.22.2/node-v24.22.2-linux-x64/LICENSE",
+      "sha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace",
+      "bytes": 157609
+    },
+    "uid": 999,
+    "liveServiceModified": false
+  },
+  "runner": {
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-updater-20261030\\linux-qualification\\qualify-linux-host.mjs",
+    "sha256": "9e611f7138ee24b25063896c7c2e879159ae71054cb25e7a53f1713e681e167c",
+    "node": {
+      "version": "v24.22.2",
+      "path": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/node-24.22.2/node-v24.22.2-linux-x64/bin/node"
+    }
+  },
+  "tests": {
+    "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+    "nodeVersion": "v24.22.2",
+    "suites": [
+      "tests/browser-hosted-runtime.test.mjs",
+      "tests/browser-update-readiness.test.mjs",
+      "tests/executable-release.test.mjs",
+      "tests/supervisor-handoff.test.mjs",
+      "tests/supervisor-entry-package.test.mjs",
+      "tests/installed-host.test.mjs",
+      "tests/runtime-bridge.test.mjs",
+      "tests/runtime-bridge-journal.test.mjs",
+      "tests/fleet-updater.test.mjs",
+      "tests/fleet-updater-adversarial.test.mjs",
+      "tests/managed-browser-adversarial.test.mjs",
+      "tests/existing-fleet-bootstrap.test.mjs",
+      "tests/fresh-fleet-bootstrap.test.mjs",
+      "tests/fleet-bootstrap.test.mjs",
+      "tests/release-offer.test.mjs",
+      "tests/release-archive.test.mjs",
+      "tests/release-publisher.test.mjs"
+    ],
+    "tests": 157,
+    "passed": 154,
+    "failed": 0,
+    "skipped": 3,
+    "skips": [
+      "Mac/Windows-only actual desktop role configuration guard",
+      "Mac/Windows-only actual companion builder tar command",
+      "Mac/Windows-only cloud desktop supervisor entry routing"
+    ],
+    "durationMs": 77039.012213,
+    "rawOutput": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-updater-20261030\\linux-qualification\\focused-tests-07a1aa112e82-node24-22-2.tap",
+    "rawOutputSha256": "7cef6d6a340f1ebe922a8cd1bed2788c15c7c2900b7f5e6ff09eb24bf7ada890",
+    "posixAdoptionMainAndPermissiveModeCasesPassed": true
+  },
+  "realQualification": {
+    "scope": "actual UID999 Linux Node24.22.2 and Chrome processes; synthetic publisher/audience/device/transport; signed same-source offers plus explicit canary-failure IPC fault",
+    "assertions": {
+      "exactThirteenToolCatalog": true,
+      "realOsAuthority": true,
+      "actualNonRootChromeStartup": true,
+      "desktopAndTaskIngressDenied": true,
+      "realChromeSandbox": true,
+      "busySessionPreventsReplacement": true,
+      "activationExactlyOnceAndClientSurvives": true,
+      "realCandidateFailureRestoresVerifiedRuntime": true,
+      "cleanRetainedRestart": true,
+      "noHumanFullPreferenceWritten": true,
+      "allAnnouncementsStrictBrowserOnly": true
+    },
+    "startup": {
+      "at": "2026-10-30T12:33:13.463Z",
+      "platform": "linux",
+      "node": "v24.22.2",
+      "chromium": "Chrome/156.0.8078.47",
+      "semanticInput": true,
+      "viewportCapture": true,
+      "frameRecorded": false,
+      "cloudMediaQualified": false
+    },
+    "sandbox": {
+      "profileAndPidVerified": true,
+      "noSandboxFlag": false,
+      "chrome": [
+        {
+          "pid": 150674,
+          "role": "browser",
+          "uid": 999,
+          "seccomp": 0,
+          "noNewPrivileges": 0
+        },
+        {
+          "pid": 150799,
+          "role": "renderer",
+          "uid": 999,
+          "seccomp": 2,
+          "noNewPrivileges": 1
+        },
+        {
+          "pid": 150798,
+          "role": "renderer",
+          "uid": 999,
+          "seccomp": 2,
+          "noNewPrivileges": 1
+        },
+        {
+          "pid": 150776,
+          "role": "renderer",
+          "uid": 999,
+          "seccomp": 2,
+          "noNewPrivileges": 1
+        },
+        {
+          "pid": 150825,
+          "role": "renderer",
+          "uid": 999,
+          "seccomp": 2,
+          "noNewPrivileges": 1
+        },
+        {
+          "pid": 150764,
+          "role": "renderer",
+          "uid": 999,
+          "seccomp": 2,
+          "noNewPrivileges": 1
+        },
+        {
+          "pid": 150716,
+          "role": "GPU",
+          "uid": 999,
+          "seccomp": 0,
+          "noNewPrivileges": 1
+        },
+        {
+          "pid": 150717,
+          "role": "network.mojom.NetworkService",
+          "uid": 999,
+          "seccomp": 0,
+          "noNewPrivileges": 1
+        },
+        {
+          "pid": 150731,
+          "role": "storage.mojom.StorageService",
+          "uid": 999,
+          "seccomp": 2,
+          "noNewPrivileges": 1
+        }
+      ]
+    },
+    "busyDeferral": {
+      "decision": "defer",
+      "reason": "RUNTIME_RESOURCES_BUSY",
+      "counts": {
+        "processes": 0,
+        "inflight": 0,
+        "documents": 0,
+        "queued": 0,
+        "resourceLeases": 0,
+        "activeTasks": 0,
+        "taskWrites": 0,
+        "idempotency": 0,
+        "terminalUnconfirmed": 0,
+        "downloads": 0,
+        "searches": 0,
+        "maintenance": 0,
+        "admin": 0,
+        "browsers": 1,
+        "humanBrowsers": 0,
+        "browserEffects": 0,
+        "browserDownloads": 0,
+        "humanSessions": 0,
+        "humanPairings": 0,
+        "routines": 0,
+        "taskJournal": 0,
+        "idempotencyJournal": 0,
+        "downloadJournal": 0,
+        "browserJournal": 0,
+        "documentJournal": 0,
+        "maintenanceJournal": 0
+      }
+    },
+    "activation": {
+      "decision": "activated",
+      "previousPid": 150489,
+      "workerPid": 150846,
+      "stableSession": true
+    },
+    "rollback": {
+      "decision": "rolled_back",
+      "failureCode": "BROWSER_NOT_INSTALLED",
+      "syntheticFault": "next child activation config only: missing owned Chrome executable",
+      "retainedDigest": "d976678ddef19be443e4441783f587e84fe64cc140821bf9afa603754b7a309e",
+      "watermark": 3,
+      "workerPid": 151153,
+      "stableSession": true
+    }
+  },
+  "postQualification": {
+    "at": "2026-10-30T12:36:51.268Z",
+    "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+    "worker": {
+      "MainPID": "127454",
+      "WorkingDirectory": "/opt/personal-commands-browser-abf91f4/agent",
+      "User": "pc-browser",
+      "ActiveState": "active",
+      "SubState": "running"
+    },
+    "relay": {
+      "MainPID": "31927",
+      "WorkingDirectory": "/opt/personal-commands-relay-6f4820d",
+      "User": "pc-relay",
+      "ActiveState": "active",
+      "SubState": "running"
+    },
+    "liveSource": {
+      "sourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+      "treeDigest": "5fe07e4bb7996f09050f7c6feca415046c14a2010d169a52e03e8148ca3bf72f",
+      "verifiedPublicFiles": 151,
+      "drift": []
+    },
+    "chromeCount": 0,
+    "chrome": [],
+    "isolations": {
+      "browserCannotReadRelaySecret": true,
+      "relayCannotReadDeviceCredential": true,
+      "browserCannotWriteLiveCode": true
+    },
+    "prepared": {
+      "root": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/builds-07a1aa112e82-node24-22-2/pc-executable-build-VAydfk",
+      "archive": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/linux-runtime-07a1aa1-node24.22.2.tar.gz",
+      "sha256": "20b48b3f505ac701dbedf3a48ca15ab6ecf2cdfb3a37abe69fac9d88fc0e93f1",
+      "bytes": 50112190
+    },
+    "noHumanFullMarker": true,
+    "installedOrRestarted": false
+  },
+  "operatorPlan": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-updater-20261030\\linux-qualification\\linux-adoption-plan.md",
+  "limitations": [
+    "No live service/code/profile/connection/relay activation or restart occurred.",
+    "No real device credential was read, exported or included in the package.",
+    "No production release or exact-device initial offer was published by this workstream.",
+    "Same-source synthetic offers and explicit fault injection qualify activation/rollback mechanics; actual cloud fleet propagation requires the later approved rollout.",
+    "Linux role is browser-only. Desktop generic CLI distribution functionality is not claimed."
+  ],
+  "nextStep": "Wait for root-approved published exact-device signed initial offer, then execute the reviewed same-unit oneshot adoption transaction only when the actual existing browser worker is freshly idle."
+}

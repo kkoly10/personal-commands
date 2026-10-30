@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "commit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "node": "v24.22.2",
+  "platform": "darwin",
+  "arch": "arm64",
+  "startedAt": "2026-10-30T12:32:37.597Z",
+  "finishedAt": "2026-10-30T12:34:23.144Z",
+  "before": {
+    "files": 3117,
+    "bytes": 762570,
+    "sha256": "27585bcffb5e595a29027a41dcbb1757f9478bff58f4aca1c5c60d540ba7b0fe"
+  },
+  "after": {
+    "files": 3117,
+    "bytes": 762570,
+    "sha256": "27585bcffb5e595a29027a41dcbb1757f9478bff58f4aca1c5c60d540ba7b0fe"
+  },
+  "sourceUnchanged": true,
+  "tests": [
+    "tests/executable-release.test.mjs",
+    "tests/release-archive.test.mjs",
+    "tests/release-offer.test.mjs",
+    "tests/fleet-bootstrap.test.mjs",
+    "tests/fleet-updater.test.mjs",
+    "tests/fleet-updater-adversarial.test.mjs",
+    "tests/fleet-release-publication.test.mjs",
+    "tests/fresh-fleet-bootstrap.test.mjs",
+    "tests/existing-fleet-bootstrap.test.mjs",
+    "tests/installed-host.test.mjs",
+    "tests/hosted-custody-failure.test.mjs",
+    "tests/supervisor-handoff.test.mjs",
+    "tests/supervisor-status.test.mjs",
+    "tests/supervisor-entry-package.test.mjs",
+    "tests/windows-supervisor-status.test.mjs",
+    "tests/updating-companion.test.mjs",
+    "tests/updating-companion-tree.test.mjs",
+    "tests/runtime-bridge.test.mjs",
+    "tests/runtime-bridge-journal.test.mjs",
+    "tests/runtime-update-readiness.test.mjs",
+    "tests/runtime-readiness-history.test.mjs",
+    "tests/browser-update-readiness.test.mjs",
+    "tests/browser-hosted-runtime.test.mjs",
+    "tests/retained-native-paths.test.mjs",
+    "tests/mcp-live-catalog.test.mjs",
+    "tests/mcp-http-live-catalog.test.mjs",
+    "tests/mcp-presentation-contract.test.mjs",
+    "tests/device-worker-drain.test.mjs",
+    "tests/device-worker-concurrency.test.mjs",
+    "tests/mesh-recovery-loopback.test.mjs",
+    "tests/companion-package.test.mjs"
+  ],
+  "receipts": [
+    {
+      "label": "npm-ci-agent",
+      "code": 0,
+      "signal": null,
+      "elapsedMs": 758,
+      "log": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-07a1aa1-Qualification-20261030/logs/npm-ci-agent.txt"
+    },
+    {
+      "label": "mac-nonauth-affected",
+      "code": 0,
+      "signal": null,
+      "elapsedMs": 103249,
+      "log": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-07a1aa1-Qualification-20261030/logs/mac-nonauth-affected.txt"
+    }
+  ],
+  "limits": {
+    "broaderAuthBrowserNotRun": true,
+    "installedNativeAcceptancePending": true,
+    "liveMacUnchanged": true
+  }
+}

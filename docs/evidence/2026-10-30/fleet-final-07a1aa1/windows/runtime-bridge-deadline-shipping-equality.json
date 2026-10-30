@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "candidateCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "comparedTrackedFiles": 3117,
+  "differences": [
+    {
+      "path": "agent/native/windows/capture.ps1",
+      "workingSha256": "3cac4e093ebef69978bfb0b81c36dfcd2d4d4fbb16acb9d9a4b9085b3d910898",
+      "frozenSha256": "dd94edad3213c000bc41054876a89901b0bcf4587cbec4c6ff16760e65b255ee"
+    },
+    {
+      "path": "agent/native/windows/launch-device.ps1",
+      "workingSha256": "66ebff2913ef8f03b568d88595f1d6c5e1494c3b7079952ca06df7d39cdf7ed6",
+      "frozenSha256": "cb787c0fd35a005f346b4de9e743e92b786d0c26bf426b6b47830f2d118ba0d5"
+    },
+    {
+      "path": "agent/native/windows/local-control.ps1",
+      "workingSha256": "f14e362a2b5c4c73619ea2e5d9464d1ed4dfb9707697b96a1dcddbff88e674df",
+      "frozenSha256": "88379a4d6cb9499ec42cfd8371fb896813aa610b16799fb2f078c6fa70430d68"
+    },
+    {
+      "path": "agent/native/windows/maintenance-setup.ps1",
+      "workingSha256": "25f0d010794a7eaaf2394b896971a56f4ba9643f584102e92b3a9699ed89a213",
+      "frozenSha256": "1d4b10277b986ecfc77daadf7ea60f688859e55211a184e7336108dfe114413b"
+    },
+    {
+      "path": "agent/native/windows/secret.ps1",
+      "workingSha256": "c1f92264e8cb29dd3ee164867d037c19a64f578833807eb50def6eb2173d30fc",
+      "frozenSha256": "feaa663e0f5fcb78d121f72937d95606af8c05f1a6e18b3e279bce29b1a0248e"
+    },
+    {
+      "path": "agent/native/windows/system.ps1",
+      "workingSha256": "7a3ab3edfc9706c6b041bf4761ce99ad6f29171e93d2bc1548a4ad5af2d6b85a",
+      "frozenSha256": "6157c0d1a1764d7f8433ff07d32fba184b2d19bb26abd0545361832644c33bbf"
+    },
+    {
+      "path": "agent/scripts/launch-windows-runtime-update.ps1",
+      "workingSha256": "92c8f2c6a7e1090b3597db614e6212f03c40c64b5605d4994f5abc39a7cd99f2",
+      "frozenSha256": "79a2808d5a0066d305bcef11c0ae7883ff6a6d4c5bf8d479972194b9973d8f48"
+    },
+    {
+      "path": "agent/scripts/repair-windows-connection.ps1",
+      "workingSha256": "cc335f6dca027b57f817b7cd4748931037d2665876b5b4f8d7e47ce1b36faf35",
+      "frozenSha256": "7238a8757301fd157145883dc7f3c7b04628cd0589c4173f091c735e895e3eb6"
+    },
+    {
+      "path": "agent/scripts/setup-windows-documents.ps1",
+      "workingSha256": "fbd31e202c5749313dd6e427f0ec6ec80fe9d799c2c11f40a738b3e4e5cf5b7e",
+      "frozenSha256": "8ba109f7f9c8ee4b1066d8e256561d17c46147e5d8b26b2f02955e712d5f16ea"
+    },
+    {
+      "path": "agent/scripts/setup-windows-maintenance.ps1",
+      "workingSha256": "7b669289ed0d56b4378a53f8bc89b0aa9bca3a23c9e540c06a49d18af0055277",
+      "frozenSha256": "086c689443b85fd319a8584a4c3042d2b0e36ad07a759a0ef83656f06b352746"
+    },
+    {
+      "path": "agent/scripts/sign-windows-artifact.ps1",
+      "workingSha256": "5844d02a0040d26aee300f33a53a7609c7b0d2766b624148930a34113fcc1b4c",
+      "frozenSha256": "cf28f4c41b9239e9419f5494aa7307611ca7a4134db66ab3944cc353a65fb382"
+    },
+    {
+      "path": "agent/scripts/stage-windows-runtime-dependencies.ps1",
+      "workingSha256": "f1effe96c7a642c9d4c2d84bf84ac31f9e6aa14ac5d3a164db987445e52feabc",
+      "frozenSha256": "dbf886c1c363e0cc9134a320a884c2e002296cc1d8b1dde992055dbedb8b1813"
+    },
+    {
+      "path": "agent/scripts/validate-windows-office.ps1",
+      "workingSha256": "8ce7ab0ca18c490e26f6c348074f13cf72a6790acaf7f8dd47a21f16f7ab0e48",
+      "frozenSha256": "e4665c6bf6a72d0f94f136890407cffee1cb079819c0e02d4ed433bf0659bf64"
+    },
+    {
+      "path": "agent/src/documents/codecs/native-office.ps1",
+      "workingSha256": "21efe640d9a51198395d03ab94353f7297bba1c61cead7c5178e8b26d3101878",
+      "frozenSha256": "8201dac5cdf5f38f91f33362b51b192f1eb6fd9154b8094673b000402905618d"
+    },
+    {
+      "path": "agent/src/documents/ocr-windows.ps1",
+      "workingSha256": "f8c27f033eee8e47c9ac58aaa5560294c4b5d166e922ac8bb56d374c6f40ea5a",
+      "frozenSha256": "17c1a159e20f58553e40f66ce4db811206b16eb484708c2e79f973483a10c337"
+    },
+    {
+      "path": "agent/src/platform/windows-command-analysis.ps1",
+      "workingSha256": "52c7a0946711e3e0634d6b6c19c245b6a32a01e7859c405fdd415ba825117011",
+      "frozenSha256": "ce473e6dbaae3c7d2ca75af36098ee1ac968da778bfd0d16e6e01bba32f090f1"
+    },
+    {
+      "path": "agent/tests/fixtures/windows-authorized-local-control.ps1",
+      "workingSha256": "5cc1f9edc672bf779c76f66ae072a06b5af5bfd920c653fac060196337f8417f",
+      "frozenSha256": "d819e3c8de793d0a10912ead749c55115f48878939e883b643498e050702542b"
+    },
+    {
+      "path": "agent/tests/fixtures/windows-installer-status.ps1",
+      "workingSha256": "cd5efb2c4a5666e4966689456497f8406eb66f115b2cc99e683a44ff336406fb",
+      "frozenSha256": "c8787fb41a83103e868456e8b0e5ed670b7241de16d822f16c1787abec136c98"
+    },
+    {
+      "path": "agent/tests/fixtures/windows-maintenance-orphan-fixture.ps1",
+      "workingSha256": "a13b291ecd42dfca471c6214fd3667c5b831dad01a48d8594b63afa7114e6543",
+      "frozenSha256": "c68f0236682e1fda85c773c777ac32aedfc5bc25e99b470f67e47761d65f1982"
+    },
+    {
+      "path": "agent/tests/fixtures/windows-portable-os-fixture.ps1",
+      "workingSha256": "cec6f7f9f17c40c769e99a01148a8dc1f2ee60546a50ea72b12a9300c8aa501f",
+      "frozenSha256": "4af5a27f728b6893277e987d77967d0cf384e79268d67628dc37abc6f2993389"
+    },
+    {
+      "path": "agent/tests/runtime-bridge.test.mjs",
+      "workingSha256": "8882b7397ab123136447ade0b6322e248213ed0d443bde2ed4001043e675a717",
+      "frozenSha256": "18fee47aea29de9fe4b90bcc3fb12554124c2bec91589fd7634ff9cf9ba406db"
+    },
+    {
+      "path": "docs/evidence/2026-10-25/recovery-missing-payload/original-repair-windows-connection.ps1",
+      "workingSha256": "93b41329a10be997169dd7a4ffe70c8fc906d94053f598344d5721dc5f03a2f6",
+      "frozenSha256": "10a5726005d047bd87d42c6a8bf2ffd5f5e560c17e9cb958b9740ed6256b7eca"
+    },
+    {
+      "path": "docs/evidence/2026-10-26/authorized-local-control/rollout/Invoke-Update-Resume.ps1",
+      "workingSha256": "24bbb3d365d3438b30a2536c88051ed49dfd4ac2f2a51d203c6a3bb83ebc4ffc",
+      "frozenSha256": "81edc9824bb7de154c18a422fca6fcca6a80797af114f66e3debf28101c39844"
+    },
+    {
+      "path": "docs/evidence/2026-10-26/authorized-local-control/rollout/Invoke-Update-Retirement.ps1",
+      "workingSha256": "46b1fdf2902391c2913702252caef55e5ece6369569fdac7e3a4367642766bb6",
+      "frozenSha256": "352da5ea279058a44fb57f12a4cc48650c92fba6c49dd95f978d3ffc71db6c49"
+    },
+    {
+      "path": "docs/evidence/2026-10-26/authorized-local-control/rollout/Invoke-Update.ps1",
+      "workingSha256": "15cfc93aabafe0a874ef67fb451b49453023ec031a1450b1f79f52d9d1034737",
+      "frozenSha256": "73ae08e94fe199c1ee26b565fa4cf1a43ab5d25f0ea109d479c2f89aeb0b6a86"
+    },
+    {
+      "path": "docs/evidence/2026-10-29/owner-full-delegation/mac-final-suite.txt",
+      "workingSha256": "c9a62214808e099a8d6cf9c4657b43ac009d40731cb5128cc6929b7a12ea92f0",
+      "frozenSha256": "26986d329eea6ad42201247dbb3b2c435324c85dfaa3572b6c56bb7493b7b660"
+    },
+    {
+      "path": "docs/evidence/2026-10-29/owner-full-delegation/windows-focused-suite.txt",
+      "workingSha256": "dcf9d0a52b4ba93a8611e3a62d6dacfd247de010610003e8904215dbcb61697d",
+      "frozenSha256": "14b0ec8418d4809174f6ba6bdd837a391eaf394c5f8b450cb9a4dd2db0578456"
+    }
+  ],
+  "untrackedNonEvidence": [],
+  "shippingBytesUnchanged": false,
+  "installedDevicesChanged": false
+}

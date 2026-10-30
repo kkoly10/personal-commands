@@ -1,0 +1,39 @@
+{
+  "at": "2026-10-30T12:36:51.268Z",
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "worker": {
+    "MainPID": "127454",
+    "WorkingDirectory": "/opt/personal-commands-browser-abf91f4/agent",
+    "User": "pc-browser",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "relay": {
+    "MainPID": "31927",
+    "WorkingDirectory": "/opt/personal-commands-relay-6f4820d",
+    "User": "pc-relay",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "liveSource": {
+    "sourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+    "treeDigest": "5fe07e4bb7996f09050f7c6feca415046c14a2010d169a52e03e8148ca3bf72f",
+    "verifiedPublicFiles": 151,
+    "drift": []
+  },
+  "chromeCount": 0,
+  "chrome": [],
+  "isolations": {
+    "browserCannotReadRelaySecret": true,
+    "relayCannotReadDeviceCredential": true,
+    "browserCannotWriteLiveCode": true
+  },
+  "prepared": {
+    "root": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/builds-07a1aa112e82-node24-22-2/pc-executable-build-VAydfk",
+    "archive": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/linux-runtime-07a1aa1-node24.22.2.tar.gz",
+    "sha256": "20b48b3f505ac701dbedf3a48ca15ab6ecf2cdfb3a37abe69fac9d88fc0e93f1",
+    "bytes": 50112190
+  },
+  "noHumanFullMarker": true,
+  "installedOrRestarted": false
+}

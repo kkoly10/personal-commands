@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "nodeVersion": "v24.22.2",
+  "qa": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\fleet-final-07a1aa1",
+  "agent": {
+    "exitCode": 1,
+    "errorCode": null,
+    "signal": null
+  },
+  "cloud": {
+    "exitCode": 0,
+    "errorCode": null,
+    "signal": null
+  },
+  "sourceUnchanged": true,
+  "sourceFiles": 999,
+  "explicitSkippedNativeCase": "^a password provider throwing after SetValue reports only a fixed uncertain code without retry$",
+  "skipReason": "Exact same disposable helper was refused by Windows Code Integrity3077 in the0174 baseline; no policy change, retry, or claim of qualification.",
+  "liveInstallationChanged": false
+}

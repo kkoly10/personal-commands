@@ -1,0 +1,1367 @@
+{
+  "schemaVersion": 1,
+  "candidateCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "comparedTrackedFiles": 3117,
+  "frozenSourceDifferencesFromExactGitBlobs": [
+    ".github/workflows/agent-ci.yml",
+    ".github/workflows/browser-core.yml",
+    ".github/workflows/clean-companion.yml",
+    ".github/workflows/windows-core.yml",
+    ".gitignore",
+    "agent/.env.example",
+    "agent/.gitignore",
+    "agent/BUILD-MANIFEST.txt",
+    "agent/benchmarks/g2-flagship/.gitignore",
+    "agent/benchmarks/g2-flagship/certs/prod-ca-2021.crt",
+    "agent/native/windows/AcceptanceFixture.cs",
+    "agent/native/windows/CredentialFixture.cs",
+    "agent/native/windows/DesktopAgent.cs",
+    "agent/native/windows/ProcessHost.cs",
+    "agent/native/windows/UtilityAgent.cs",
+    "agent/native/windows/WindowTargetFixture.cs",
+    "agent/scripts/documents-requirements.txt",
+    "agent/tests/fixtures/device-tls/test.crt",
+    "agent/tests/fixtures/device-tls/test.key",
+    "agent/tests/fixtures/device-tls/untrusted-root.crt",
+    "agent/tests/fixtures/device-tls/untrusted-server.crt",
+    "agent/tests/fixtures/device-tls/untrusted-server.key",
+    "brand/assets/svg/pc-app-icon-dark.svg",
+    "brand/assets/svg/pc-app-icon-light.svg",
+    "brand/assets/svg/pc-favicon.svg",
+    "brand/assets/svg/pc-horizontal-inverse.svg",
+    "brand/assets/svg/pc-horizontal.svg",
+    "brand/assets/svg/pc-mark-inverse.svg",
+    "brand/assets/svg/pc-mark-monochrome.svg",
+    "brand/assets/svg/pc-mark-white.svg",
+    "brand/assets/svg/pc-mark.svg",
+    "brand/assets/svg/pc-stacked-inverse.svg",
+    "brand/assets/svg/pc-stacked.svg",
+    "brand/tokens/brand.ts",
+    "cloud/connection/auth/supabase/migrations/20261023205840_personal_commands_workspace_accounts.sql",
+    "cloud/connection/installer/windows/PersonalCommands.nsi",
+    "cloud/connection/installer/windows/RecoverConnection.nsi",
+    "cloud/connection/migrations/20261027-owner-admin-ticket-forward.sql",
+    "cloud/connection/migrations/20261027-owner-admin-ticket-rollback.sql",
+    "cloud/connection/public/setup/Recover Mac.command",
+    "cloud/connection/relay/Dockerfile",
+    "cloud/connection/schema.sql",
+    "cloud/connection/supabase/migrations/20261019162558_personal_commands_skip_empty_presence_writes.sql",
+    "cloud/connection/supabase/migrations/20261025202643_personal_commands_isolate_request_cleanup.sql",
+    "cloud/connection/supabase/migrations/20261026161522_dispatch_load_shedding.sql",
+    "cloud/connection/supabase/rollback-dispatch-load-shedding.sql",
+    "cloud/connection/supabase/rollback-isolate-request-cleanup.sql",
+    "cloud/connection/supabase/rollback-skip-empty-presence-writes.sql",
+    "cloud/connection/tests/fixtures/dispatch-isolated-cleanup.sql",
+    "cloud/connection/tests/fixtures/schema-before-admin-ticket.sql",
+    "cloud/connection/tests/fixtures/schema-before-owner-admin.sql",
+    "docs/evidence/2026-10-22/chat-scope-repair/14-final-source-check.log",
+    "docs/evidence/2026-10-22/chat-scope-repair/15-final-roadmap-check.log",
+    "docs/evidence/2026-10-22/chat-scope-repair/18-final-source-check.log",
+    "docs/evidence/2026-10-22/chat-scope-repair/21-final-documentary-check.log",
+    "docs/evidence/2026-10-22/original-api-environment-red.log",
+    "docs/evidence/2026-10-23/ui-merge/agent-check.txt",
+    "docs/evidence/2026-10-24/windows-local-control/final-windows-agent-complete.log",
+    "docs/evidence/2026-10-24/windows-local-control/final-windows-cloud-complete.log",
+    "docs/evidence/2026-10-24/windows-local-control/final-windows-startup-focused.log",
+    "docs/evidence/2026-10-24/windows-local-control/mac-0622-agent-check.log",
+    "docs/evidence/2026-10-24/windows-local-control/mac-agent-check.log",
+    "docs/evidence/2026-10-24/windows-local-control/preserved-installer-build.log",
+    "docs/evidence/2026-10-24/windows-local-control/preserved-native-preflight.log",
+    "docs/evidence/2026-10-24/windows-local-control/preserved-payload-native-preflight.log",
+    "docs/evidence/2026-10-24/windows-local-control/preserved-windows-focused-fixed.log",
+    "docs/evidence/2026-10-24/windows-local-control/windows-0622-complete-original.log",
+    "docs/evidence/2026-10-24/windows-publication/promote-combined.log",
+    "docs/evidence/2026-10-24/windows-publication/promote.log",
+    "docs/evidence/2026-10-24/windows-unsigned/mac-agent-check.log",
+    "docs/evidence/2026-10-24/windows-unsigned/mac-cloud-build.log",
+    "docs/evidence/2026-10-24/workspace-live/agent-check-with-dev-entry.log",
+    "docs/evidence/2026-10-24/workspace-live/agent-check.log",
+    "docs/evidence/2026-10-24/workspace-live/build-final-merged.log",
+    "docs/evidence/2026-10-24/workspace-live/build-versioned-client.log",
+    "docs/evidence/2026-10-24/workspace-live/mac-control-build.log",
+    "docs/evidence/2026-10-24/workspace-live/mac-native-build.log",
+    "docs/evidence/2026-10-24/workspace-live/vercel-promote-mobile-merged.log",
+    "docs/evidence/2026-10-24/workspace-live/vercel-promote-online-entry.log",
+    "docs/evidence/2026-10-24/workspace-live/vercel-promote.log",
+    "docs/evidence/2026-10-25/maintenance-heartbeat/handoff-corrected/581c4511-5d1f-40c6-b9f4-52b9b9149d63/supervisor-events.jsonl",
+    "docs/evidence/2026-10-25/maintenance-heartbeat/handoff-corrected/65123bea-61cb-4e0e-8e1b-0f2c5ed1455a/supervisor-events.jsonl",
+    "docs/evidence/2026-10-25/maintenance-heartbeat/handoff-corrected/d116777c-69d9-421d-b5ab-5416d1c32d8f/supervisor-events.jsonl",
+    "docs/evidence/2026-10-25/maintenance-heartbeat/handoff-isolated/38609d6c-652e-4439-8cef-a94fac7debca/supervisor-events.jsonl",
+    "docs/evidence/2026-10-25/reconciled-release/mac-cloud-full.txt",
+    "docs/evidence/2026-10-25/reconciled-release/mac-final-source-full.txt",
+    "docs/evidence/2026-10-25/reconciled-release/mac-full.txt",
+    "docs/evidence/2026-10-25/reconnect-rollback/mac-check.log",
+    "docs/evidence/2026-10-25/reconnect-rollback/mac-full.log",
+    "docs/evidence/2026-10-25/reconnect-rollback/native-original-independent.log",
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v2.log",
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v3.log",
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v4.log",
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v5.log",
+    "docs/evidence/2026-10-25/reconnect-rollback/native-v6.log",
+    "docs/evidence/2026-10-25/reconnect-rollback/original-red.log",
+    "docs/evidence/2026-10-25/reconnect-rollback/win10-final.log",
+    "docs/evidence/2026-10-25/reconnect-rollback/win11-final.log",
+    "docs/evidence/2026-10-25/recovery-missing-payload/original-RecoverConnection.nsi",
+    "docs/evidence/2026-10-25/restored-full-control/shortcut-original-red.tap.sha256",
+    "docs/evidence/2026-10-25/restored-full-control/windows-2b56fad-full-green.tap.sha256",
+    "docs/evidence/2026-10-25/task-request-consent/mac-agent-final.txt",
+    "docs/evidence/2026-10-25/windows-execution-repairs/mac-cloud-full.txt",
+    "docs/evidence/2026-10-25/windows-execution-repairs/mac-final-cloud.txt",
+    "docs/evidence/2026-10-25/windows-execution-repairs/mac-final-full.txt",
+    "docs/evidence/2026-10-25/windows-execution-repairs/mac-full-01.txt",
+    "docs/evidence/2026-10-25/windows-reconnect/mac-control-build.log",
+    "docs/evidence/2026-10-25/windows-reconnect/mac-native-build.log",
+    "docs/evidence/2026-10-25/windows-reconnect/source-check-unbuilt-red.log",
+    "docs/evidence/2026-10-25/windows-reconnect/source-check.log",
+    "docs/evidence/2026-10-26/account-updates/mac-full-final.log",
+    "docs/evidence/2026-10-26/account-updates/mac-full.log",
+    "docs/evidence/2026-10-26/account-updates/mac-reconciled-full.log",
+    "docs/evidence/2026-10-26/account-updates/mac-reconciled-source-check.txt",
+    "docs/evidence/2026-10-26/account-updates/mac-source-check.txt",
+    "docs/evidence/2026-10-26/account-updates/mac-source-final-recheck.txt",
+    "docs/evidence/2026-10-26/authorized-local-control/integration-macos-full.log",
+    "docs/evidence/2026-10-26/authorized-local-control/main-macos-full.log",
+    "docs/evidence/2026-10-26/authorized-local-control/main-windows-full.log",
+    "docs/evidence/2026-10-26/dispatch-load/adversarial-red.txt",
+    "docs/evidence/2026-10-26/dispatch-load/agent-test.log",
+    "docs/evidence/2026-10-26/dispatch-load/cloud-test.log",
+    "docs/evidence/2026-10-26/mesh-dynamic-enrollment/cloud-build.log",
+    "docs/evidence/2026-10-26/mesh-dynamic-enrollment/cloud-full.log",
+    "docs/evidence/2026-10-26/mesh-dynamic-enrollment/cloud-node24-full.log",
+    "docs/evidence/2026-10-26/mesh-dynamic-enrollment/mac-agent-full.log",
+    "docs/evidence/2026-10-26/mesh-dynamic-enrollment/mac-check.log",
+    "docs/evidence/2026-10-26/mesh-dynamic-enrollment/mac-control-build.log",
+    "docs/evidence/2026-10-26/mesh-dynamic-enrollment/mac-native-build.log",
+    "docs/evidence/2026-10-26/mesh-recovery/cloud-rpc-suite.log",
+    "docs/evidence/2026-10-26/mesh-recovery/cloud-test.log",
+    "docs/evidence/2026-10-26/mesh-recovery/focused-cloud-suite.log",
+    "docs/evidence/2026-10-26/mesh-recovery/integrated-agent-suite-green.log",
+    "docs/evidence/2026-10-26/mesh-recovery/integrated-agent-suite-parallel-red.log",
+    "docs/evidence/2026-10-26/mesh-recovery/integrated-agent-suite.log",
+    "docs/evidence/2026-10-26/mesh-recovery/mac-local-control-build.log",
+    "docs/evidence/2026-10-26/mesh-recovery/mac-native-build.log",
+    "docs/evidence/2026-10-26/mesh-recovery/mesh-rpc-interop.log",
+    "docs/evidence/2026-10-26/mesh-recovery/roadmap-check-final.log",
+    "docs/evidence/2026-10-26/mesh-recovery/win11-staging-results.log",
+    "docs/evidence/2026-10-26/reconnect-startup/actual-bootstrap-original-red.log",
+    "docs/evidence/2026-10-26/reconnect-startup/archive-hash-green.log",
+    "docs/evidence/2026-10-26/reconnect-startup/archive-hash-original-red.log",
+    "docs/evidence/2026-10-26/reconnect-startup/compiled-acceptance-df6fc76.log",
+    "docs/evidence/2026-10-26/reconnect-startup/control-update-mac-green.log",
+    "docs/evidence/2026-10-26/reconnect-startup/control-update-native-first-pass.log",
+    "docs/evidence/2026-10-26/reconnect-startup/control-update-native-fourth-pass.log",
+    "docs/evidence/2026-10-26/reconnect-startup/control-update-native-green.log",
+    "docs/evidence/2026-10-26/reconnect-startup/control-update-native-original-red.log",
+    "docs/evidence/2026-10-26/reconnect-startup/control-update-native-second-pass.log",
+    "docs/evidence/2026-10-26/reconnect-startup/control-update-native-third-pass.log",
+    "docs/evidence/2026-10-26/reconnect-startup/control-update-original-red.log",
+    "docs/evidence/2026-10-26/reconnect-startup/control-update-task-replacement-green.log",
+    "docs/evidence/2026-10-26/reconnect-startup/diagnostic-green.log",
+    "docs/evidence/2026-10-26/reconnect-startup/mac-check-08bbecb.log",
+    "docs/evidence/2026-10-26/reconnect-startup/mac-check-69dee98.log",
+    "docs/evidence/2026-10-26/reconnect-startup/mac-check-df6fc76.log",
+    "docs/evidence/2026-10-26/reconnect-startup/mac-check.log",
+    "docs/evidence/2026-10-26/reconnect-startup/mac-full-08bbecb.log",
+    "docs/evidence/2026-10-26/reconnect-startup/mac-full-69dee98.log",
+    "docs/evidence/2026-10-26/reconnect-startup/mac-full-df6fc76.log",
+    "docs/evidence/2026-10-26/reconnect-startup/mac-full-e3f4b1c.log",
+    "docs/evidence/2026-10-26/reconnect-startup/mac-full.log",
+    "docs/evidence/2026-10-26/reconnect-startup/original-red.log",
+    "docs/evidence/2026-10-26/reconnect-startup/package-acceptance-df6fc76.log",
+    "docs/evidence/2026-10-26/reconnect-startup/panel-original-red.log",
+    "docs/evidence/2026-10-26/reconnect-startup/tls-startup-green.log",
+    "docs/evidence/2026-10-26/reconnect-startup/tls-startup-original-red.log",
+    "docs/evidence/2026-10-26/reconnect-startup/windows-full-08bbecb-serial.log",
+    "docs/evidence/2026-10-26/reconnect-startup/windows-full-69dee98.log",
+    "docs/evidence/2026-10-26/reconnect-startup/windows-full-df6fc76.log",
+    "docs/evidence/2026-10-26/remote-desktop-ai-bridge/cloud-test.log",
+    "docs/evidence/2026-10-26/remote-desktop-ai-bridge/roadmap-check.log",
+    "docs/evidence/2026-10-26/remote-desktop-ai-bridge/roadmap-tests.log",
+    "docs/evidence/2026-10-27/mesh-integration/pc-mesh-discovery-green-final-20261027.log",
+    "docs/evidence/2026-10-27/mesh-integration/pc-mesh-discovery-red-20261027.log",
+    "docs/evidence/2026-10-28/password-input/win10-attempt-1-native-acceptance.log",
+    "docs/evidence/2026-10-28/password-input/win10-attempt-1-native-preflight.log",
+    "docs/evidence/2026-10-28/password-input/win10-native-acceptance.log",
+    "docs/evidence/2026-10-28/password-input/win10-native-preflight.log",
+    "docs/evidence/2026-10-28/password-input/win10-source-regressions.log",
+    "docs/evidence/2026-10-28/password-input/win10-task-xml-regression.log",
+    "docs/evidence/2026-10-28/password-input/windows-agent-suite.log",
+    "docs/evidence/2026-10-28/password-input/windows-current-native-rerun.log",
+    "docs/evidence/2026-10-29/mesh-kvm-snapshot-timeout/cloud-build.log",
+    "docs/evidence/2026-10-29/mesh-kvm-snapshot-timeout/cloud-suite-missing-dependencies.log",
+    "docs/evidence/2026-10-29/mesh-kvm-snapshot-timeout/cloud-suite.log",
+    "docs/evidence/2026-10-29/owner-full-delegation/mac-final-suite.txt",
+    "docs/evidence/2026-10-29/owner-full-delegation/windows-focused-suite.txt",
+    "docs/evidence/admin-operations-20261027/build-control.log",
+    "docs/evidence/admin-operations-20261027/build-native.log",
+    "docs/evidence/admin-operations-20261027/full-agent-corrected.log",
+    "docs/evidence/admin-operations-20261027/full-agent-final.log",
+    "docs/evidence/admin-operations-20261027/full-agent-release-review.log",
+    "docs/evidence/admin-operations-20261027/independent-review-prompt.txt",
+    "docs/evidence/admin-operations-20261027/roadmap-before-native.txt",
+    "docs/evidence/admin-task-sid-20261028/control-build.log",
+    "docs/evidence/admin-task-sid-20261028/lint-corrected.log",
+    "docs/evidence/admin-task-sid-20261028/lint.log",
+    "docs/evidence/admin-task-sid-20261028/native-build.log",
+    "docs/evidence/owner-full-admin-20261027/agent-check-test-first.log",
+    "docs/evidence/owner-full-admin-20261027/agent-ci-final.log",
+    "docs/evidence/owner-full-admin-20261027/catalog-build.log",
+    "docs/evidence/owner-full-admin-20261027/catalog-final.log",
+    "docs/evidence/owner-full-admin-20261027/cloud-ci-corrected.log",
+    "docs/evidence/owner-full-admin-20261027/cloud-ci-final.log"
+  ],
+  "canonicalWorkingChanges": [
+    {
+      "path": "agent/tests/runtime-bridge.test.mjs",
+      "expectedGitBlob": "c1140208c59ab5b159cd95845f3560d1f4ba78bb",
+      "actualCanonicalGitBlob": "c4e75319d43334b5259f06ae48c1ad2a813cc2e8"
+    }
+  ],
+  "existingGitCleanFilterOnlyRawDifferences": [
+    {
+      "path": ".github/workflows/agent-ci.yml",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": ".github/workflows/browser-core.yml",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": ".github/workflows/clean-companion.yml",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": ".github/workflows/windows-core.yml",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": ".gitignore",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/.env.example",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/.gitignore",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/BUILD-MANIFEST.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/benchmarks/g2-flagship/.gitignore",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/benchmarks/g2-flagship/certs/prod-ca-2021.crt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/native/windows/AcceptanceFixture.cs",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/native/windows/CredentialFixture.cs",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/native/windows/DesktopAgent.cs",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/native/windows/ProcessHost.cs",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/native/windows/UtilityAgent.cs",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/native/windows/WindowTargetFixture.cs",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/native/windows/capture.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/native/windows/launch-device.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/native/windows/local-control.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/native/windows/maintenance-setup.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/native/windows/secret.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/native/windows/system.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/scripts/documents-requirements.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/scripts/launch-windows-runtime-update.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/scripts/repair-windows-connection.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/scripts/setup-windows-documents.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/scripts/setup-windows-maintenance.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/scripts/sign-windows-artifact.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/scripts/stage-windows-runtime-dependencies.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/scripts/validate-windows-office.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/src/documents/codecs/native-office.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/src/documents/ocr-windows.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/src/platform/windows-command-analysis.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/tests/fixtures/device-tls/test.crt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/tests/fixtures/device-tls/test.key",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/tests/fixtures/device-tls/untrusted-root.crt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/tests/fixtures/device-tls/untrusted-server.crt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/tests/fixtures/device-tls/untrusted-server.key",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/tests/fixtures/windows-authorized-local-control.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/tests/fixtures/windows-installer-status.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/tests/fixtures/windows-maintenance-orphan-fixture.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "agent/tests/fixtures/windows-portable-os-fixture.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "brand/assets/svg/pc-app-icon-dark.svg",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "brand/assets/svg/pc-app-icon-light.svg",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "brand/assets/svg/pc-favicon.svg",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "brand/assets/svg/pc-horizontal-inverse.svg",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "brand/assets/svg/pc-horizontal.svg",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "brand/assets/svg/pc-mark-inverse.svg",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "brand/assets/svg/pc-mark-monochrome.svg",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "brand/assets/svg/pc-mark-white.svg",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "brand/assets/svg/pc-mark.svg",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "brand/assets/svg/pc-stacked-inverse.svg",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "brand/assets/svg/pc-stacked.svg",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "brand/tokens/brand.ts",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/auth/supabase/migrations/20261023205840_personal_commands_workspace_accounts.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/installer/windows/PersonalCommands.nsi",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/installer/windows/RecoverConnection.nsi",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/migrations/20261027-owner-admin-ticket-forward.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/migrations/20261027-owner-admin-ticket-rollback.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/public/setup/Recover Mac.command",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/relay/Dockerfile",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/schema.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/supabase/migrations/20261019162558_personal_commands_skip_empty_presence_writes.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/supabase/migrations/20261025202643_personal_commands_isolate_request_cleanup.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/supabase/migrations/20261026161522_dispatch_load_shedding.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/supabase/rollback-dispatch-load-shedding.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/supabase/rollback-isolate-request-cleanup.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/supabase/rollback-skip-empty-presence-writes.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/tests/fixtures/dispatch-isolated-cleanup.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/tests/fixtures/schema-before-admin-ticket.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "cloud/connection/tests/fixtures/schema-before-owner-admin.sql",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-22/chat-scope-repair/14-final-source-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-22/chat-scope-repair/15-final-roadmap-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-22/chat-scope-repair/18-final-source-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-22/chat-scope-repair/21-final-documentary-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-22/original-api-environment-red.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-23/ui-merge/agent-check.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-local-control/final-windows-agent-complete.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-local-control/final-windows-cloud-complete.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-local-control/final-windows-startup-focused.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-local-control/mac-0622-agent-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-local-control/mac-agent-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-local-control/preserved-installer-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-local-control/preserved-native-preflight.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-local-control/preserved-payload-native-preflight.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-local-control/preserved-windows-focused-fixed.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-local-control/windows-0622-complete-original.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-publication/promote-combined.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-publication/promote.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-unsigned/mac-agent-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/windows-unsigned/mac-cloud-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/workspace-live/agent-check-with-dev-entry.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/workspace-live/agent-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/workspace-live/build-final-merged.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/workspace-live/build-versioned-client.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/workspace-live/mac-control-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/workspace-live/mac-native-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/workspace-live/vercel-promote-mobile-merged.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/workspace-live/vercel-promote-online-entry.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-24/workspace-live/vercel-promote.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/maintenance-heartbeat/handoff-corrected/581c4511-5d1f-40c6-b9f4-52b9b9149d63/supervisor-events.jsonl",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/maintenance-heartbeat/handoff-corrected/65123bea-61cb-4e0e-8e1b-0f2c5ed1455a/supervisor-events.jsonl",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/maintenance-heartbeat/handoff-corrected/d116777c-69d9-421d-b5ab-5416d1c32d8f/supervisor-events.jsonl",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/maintenance-heartbeat/handoff-isolated/38609d6c-652e-4439-8cef-a94fac7debca/supervisor-events.jsonl",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconciled-release/mac-cloud-full.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconciled-release/mac-final-source-full.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconciled-release/mac-full.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconnect-rollback/mac-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconnect-rollback/mac-full.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconnect-rollback/native-original-independent.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconnect-rollback/native-v2.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconnect-rollback/native-v3.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconnect-rollback/native-v4.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconnect-rollback/native-v5.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconnect-rollback/native-v6.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconnect-rollback/original-red.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconnect-rollback/win10-final.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/reconnect-rollback/win11-final.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/recovery-missing-payload/original-RecoverConnection.nsi",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/recovery-missing-payload/original-repair-windows-connection.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/restored-full-control/shortcut-original-red.tap.sha256",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/restored-full-control/windows-2b56fad-full-green.tap.sha256",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/task-request-consent/mac-agent-final.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/windows-execution-repairs/mac-cloud-full.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/windows-execution-repairs/mac-final-cloud.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/windows-execution-repairs/mac-final-full.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/windows-execution-repairs/mac-full-01.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/windows-reconnect/mac-control-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/windows-reconnect/mac-native-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/windows-reconnect/source-check-unbuilt-red.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-25/windows-reconnect/source-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/account-updates/mac-full-final.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/account-updates/mac-full.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/account-updates/mac-reconciled-full.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/account-updates/mac-reconciled-source-check.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/account-updates/mac-source-check.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/account-updates/mac-source-final-recheck.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/authorized-local-control/integration-macos-full.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/authorized-local-control/main-macos-full.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/authorized-local-control/main-windows-full.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/authorized-local-control/rollout/Invoke-Update-Resume.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/authorized-local-control/rollout/Invoke-Update-Retirement.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/authorized-local-control/rollout/Invoke-Update.ps1",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/dispatch-load/adversarial-red.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/dispatch-load/agent-test.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/dispatch-load/cloud-test.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-dynamic-enrollment/cloud-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-dynamic-enrollment/cloud-full.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-dynamic-enrollment/cloud-node24-full.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-dynamic-enrollment/mac-agent-full.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-dynamic-enrollment/mac-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-dynamic-enrollment/mac-control-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-dynamic-enrollment/mac-native-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-recovery/cloud-rpc-suite.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-recovery/cloud-test.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-recovery/focused-cloud-suite.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-recovery/integrated-agent-suite-green.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-recovery/integrated-agent-suite-parallel-red.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-recovery/integrated-agent-suite.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-recovery/mac-local-control-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-recovery/mac-native-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-recovery/mesh-rpc-interop.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-recovery/roadmap-check-final.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/mesh-recovery/win11-staging-results.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/actual-bootstrap-original-red.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/archive-hash-green.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/archive-hash-original-red.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/compiled-acceptance-df6fc76.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/control-update-mac-green.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/control-update-native-first-pass.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/control-update-native-fourth-pass.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/control-update-native-green.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/control-update-native-original-red.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/control-update-native-second-pass.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/control-update-native-third-pass.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/control-update-original-red.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/control-update-task-replacement-green.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/diagnostic-green.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/mac-check-08bbecb.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/mac-check-69dee98.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/mac-check-df6fc76.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/mac-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/mac-full-08bbecb.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/mac-full-69dee98.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/mac-full-df6fc76.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/mac-full-e3f4b1c.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/mac-full.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/original-red.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/package-acceptance-df6fc76.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/panel-original-red.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/tls-startup-green.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/tls-startup-original-red.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/windows-full-08bbecb-serial.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/windows-full-69dee98.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/reconnect-startup/windows-full-df6fc76.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/remote-desktop-ai-bridge/cloud-test.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/remote-desktop-ai-bridge/roadmap-check.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-26/remote-desktop-ai-bridge/roadmap-tests.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-27/mesh-integration/pc-mesh-discovery-green-final-20261027.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-27/mesh-integration/pc-mesh-discovery-red-20261027.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-28/password-input/win10-attempt-1-native-acceptance.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-28/password-input/win10-attempt-1-native-preflight.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-28/password-input/win10-native-acceptance.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-28/password-input/win10-native-preflight.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-28/password-input/win10-source-regressions.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-28/password-input/win10-task-xml-regression.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-28/password-input/windows-agent-suite.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-28/password-input/windows-current-native-rerun.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-29/mesh-kvm-snapshot-timeout/cloud-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-29/mesh-kvm-snapshot-timeout/cloud-suite-missing-dependencies.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/2026-10-29/mesh-kvm-snapshot-timeout/cloud-suite.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/admin-operations-20261027/build-control.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/admin-operations-20261027/build-native.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/admin-operations-20261027/full-agent-corrected.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/admin-operations-20261027/full-agent-final.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/admin-operations-20261027/full-agent-release-review.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/admin-operations-20261027/independent-review-prompt.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/admin-operations-20261027/roadmap-before-native.txt",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/admin-task-sid-20261028/control-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/admin-task-sid-20261028/lint-corrected.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/admin-task-sid-20261028/lint.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/admin-task-sid-20261028/native-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/owner-full-admin-20261027/agent-check-test-first.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/owner-full-admin-20261027/agent-ci-final.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/owner-full-admin-20261027/catalog-build.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/owner-full-admin-20261027/catalog-final.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/owner-full-admin-20261027/cloud-ci-corrected.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    },
+    {
+      "path": "docs/evidence/owner-full-admin-20261027/cloud-ci-final.log",
+      "rawBytesDiffer": true,
+      "gitCleanFilterMatches": true
+    }
+  ],
+  "untrackedNonEvidence": [],
+  "shippingCanonicalContentUnchanged": false,
+  "rawCheckoutBytesIdentical": false,
+  "rawDifferenceExplanation": "The original working checkout and git-archive QA use different configured checkout line endings. No files were normalized or rewritten. Each existing difference was verified through the actual Git clean filter against its exact candidate blob.",
+  "installedDevicesChanged": false
+}

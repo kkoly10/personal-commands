@@ -1,0 +1,952 @@
+TAP version 13
+# Subtest: the trusted Linux role exposes exactly browser tools and health without host or administrator capability creep
+ok 1 - the trusted Linux role exposes exactly browser tools and health without host or administrator capability creep
+  ---
+  duration_ms: 15.912793
+  type: 'test'
+  ...
+# Subtest: an offered role string, desktop platform, non-headless browser or disabled browser cannot select the Linux service registry
+ok 2 - an offered role string, desktop platform, non-headless browser or disabled browser cannot select the Linux service registry
+  ---
+  duration_ms: 1.921612
+  type: 'test'
+  ...
+# Subtest: idle browser-only role observes absent desktop managers as unsupported and retains durable-state checks
+ok 3 - idle browser-only role observes absent desktop managers as unsupported and retains durable-state checks
+  ---
+  duration_ms: 104.404932
+  type: 'test'
+  ...
+# Subtest: the Linux service role cannot change the actual Mac or Windows desktop configuration
+ok 4 - the Linux service role cannot change the actual Mac or Windows desktop configuration # SKIP This guard is exercised on actual desktop operating systems
+  ---
+  duration_ms: 0.51308
+  type: 'test'
+  ...
+# Subtest: verified archive remains non-executable until complete authenticated mode restoration and atomic publication
+ok 5 - verified archive remains non-executable until complete authenticated mode restoration and atomic publication
+  ---
+  duration_ms: 270.173942
+  type: 'test'
+  ...
+# Subtest: fabricated accepted metadata cannot allocate or inspect a stage
+ok 6 - fabricated accepted metadata cannot allocate or inspect a stage
+  ---
+  duration_ms: 18.196413
+  type: 'test'
+  ...
+# Subtest: producer verifies executable metadata before signing without minting an activation capability
+ok 7 - producer verifies executable metadata before signing without minting an activation capability
+  ---
+  duration_ms: 129.268241
+  type: 'test'
+  ...
+# Subtest: publisher rejects stale native bundle hashes and never leaves a partial package
+ok 8 - publisher rejects stale native bundle hashes and never leaves a partial package
+  ---
+  duration_ms: 78.567426
+  type: 'test'
+  ...
+# Subtest: Linux browser host producer has no native helpers or external pins and authenticates its full supervisor entry set
+ok 9 - Linux browser host producer has no native helpers or external pins and authenticates its full supervisor entry set
+  ---
+  duration_ms: 212.823904
+  type: 'test'
+  ...
+# Subtest: signed Linux x64 archive stages only its authenticated browser-host profile without desktop native identity
+ok 10 - signed Linux x64 archive stages only its authenticated browser-host profile without desktop native identity
+  ---
+  duration_ms: 216.329116
+  type: 'test'
+  ...
+# Subtest: publisher never includes .env or untracked mode metadata
+ok 11 - publisher never includes .env or untracked mode metadata
+  ---
+  duration_ms: 49.052096
+  type: 'test'
+  ...
+# Subtest: authenticated but malformed mode tables cannot enable unlisted or broad permissions
+ok 12 - authenticated but malformed mode tables cannot enable unlisted or broad permissions
+  ---
+  duration_ms: 349.089923
+  type: 'test'
+  ...
+# Subtest: Mac package requires external matching native identity pins, preserves the pinned tree and denies substituted binaries
+ok 13 - Mac package requires external matching native identity pins, preserves the pinned tree and denies substituted binaries
+  ---
+  duration_ms: 286.011193
+  type: 'test'
+  ...
+# Subtest: a failed atomic publication retains no runnable partial root and a later retry succeeds
+ok 14 - a failed atomic publication retains no runnable partial root and a later retry succeeds
+  ---
+  duration_ms: 183.845579
+  type: 'test'
+  ...
+# Subtest: an abandoned private extraction tree is never treated as a runnable retained release
+ok 15 - an abandoned private extraction tree is never treated as a runnable retained release
+  ---
+  duration_ms: 140.459409
+  type: 'test'
+  ...
+# Subtest: a corrupt retained candidate cannot mask a verified copy and is preserved for diagnosis
+ok 16 - a corrupt retained candidate cannot mask a verified copy and is preserved for diagnosis
+  ---
+  duration_ms: 149.846844
+  type: 'test'
+  ...
+# Subtest: mode drift on a retained executable is rejected rather than silently repaired
+ok 17 - mode drift on a retained executable is rejected rather than silently repaired
+  ---
+  duration_ms: 156.734872
+  type: 'test'
+  ...
+# Subtest: only inventoried internal node_modules file links are materialized
+ok 18 - only inventoried internal node_modules file links are materialized
+  ---
+  duration_ms: 122.354759
+  type: 'test'
+  ...
+# Subtest: existing identity adopts an exact signed prepared tree while retaining legacy observation, permissions and receipts
+ok 19 - existing identity adopts an exact signed prepared tree while retaining legacy observation, permissions and receipts
+  ---
+  duration_ms: 251.662138
+  type: 'test'
+  ...
+# Subtest: a running old worker holding real device authority prevents adoption and any bootstrap write
+ok 20 - a running old worker holding real device authority prevents adoption and any bootstrap write
+  ---
+  duration_ms: 64.812444
+  type: 'test'
+  ...
+# Subtest: prior update selection, custody, dispatch and fresh-enrollment intent remain intact and block adoption
+ok 21 - prior update selection, custody, dispatch and fresh-enrollment intent remain intact and block adoption
+  ---
+  duration_ms: 363.543441
+  type: 'test'
+  ...
+# Subtest: Stop, Private Human, paused connection and malformed or active remote privacy are preserved and block admission
+ok 22 - Stop, Private Human, paused connection and malformed or active remote privacy are preserved and block admission
+  ---
+  duration_ms: 273.020994
+  type: 'test'
+  ...
+# Subtest: untrusted signer, account, audience, service and expired offer cannot adopt an existing identity
+ok 23 - untrusted signer, account, audience, service and expired offer cannot adopt an existing identity
+  ---
+  duration_ms: 88.563631
+  type: 'test'
+  ...
+# Subtest: source/tree mismatch, drift and an uninventoried executable package cannot be bootstrapped
+ok 24 - source/tree mismatch, drift and an uninventoried executable package cannot be bootstrapped
+  ---
+  duration_ms: 84.141171
+  type: 'test'
+  ...
+# Subtest: Mac adoption requires the exact retained trusted native tree, and Linux requires browser-only role
+ok 25 - Mac adoption requires the exact retained trusted native tree, and Linux requires browser-only role
+  ---
+  duration_ms: 246.125821
+  type: 'test'
+  ...
+# Subtest: connection identity or owner controls changing during verification prevent publication
+ok 26 - connection identity or owner controls changing during verification prevent publication
+  ---
+  duration_ms: 100.857066
+  type: 'test'
+  ...
+# Subtest: an interrupted publication reconciles its existing bytes without replacing a different bootstrap
+ok 27 - an interrupted publication reconciles its existing bytes without replacing a different bootstrap
+  ---
+  duration_ms: 178.29088
+  type: 'test'
+  ...
+# Subtest: adoption CLI requires explicit absolute state/offer paths and platform-specific role and pin inputs
+ok 28 - adoption CLI requires explicit absolute state/offer paths and platform-specific role and pin inputs
+  ---
+  duration_ms: 2.165798
+  type: 'test'
+  ...
+# Subtest: adoption main reads the real bounded offer and configures the verified package without exposing credentials
+ok 29 - adoption main reads the real bounded offer and configures the verified package without exposing credentials
+  ---
+  duration_ms: 103.856206
+  type: 'test'
+  ...
+# Subtest: adoption main rejects aliased or overlapping state before its configuration loader can normalize anything
+ok 30 - adoption main rejects aliased or overlapping state before its configuration loader can normalize anything
+  ---
+  duration_ms: 57.345024
+  type: 'test'
+  ...
+# Subtest: adoption main does not repair permissive state directory modes before refusal
+ok 31 - adoption main does not repair permissive state directory modes before refusal
+  ---
+  duration_ms: 72.622769
+  type: 'test'
+  ...
+# Subtest: unprovisioned startup stays legacy without reading credentials
+ok 32 - unprovisioned startup stays legacy without reading credentials
+  ---
+  duration_ms: 19.756701
+  type: 'test'
+  ...
+# Subtest: valid local trust loads existing exact-device credentials without exporting them into bootstrap
+ok 33 - valid local trust loads existing exact-device credentials without exporting them into bootstrap
+  ---
+  duration_ms: 22.041619
+  type: 'test'
+  ...
+# Subtest: configured corrupt trust refuses startup rather than falling back to old execution
+ok 34 - configured corrupt trust refuses startup rather than falling back to old execution
+  ---
+  duration_ms: 11.709953
+  type: 'test'
+  ...
+# Subtest: different device connection and untrusted artifact origins cannot inherit provisioning
+ok 35 - different device connection and untrusted artifact origins cannot inherit provisioning
+  ---
+  duration_ms: 14.989624
+  type: 'test'
+  ...
+# Subtest: private or non-Ed25519 keys cannot be imported as endpoint release trust
+ok 36 - private or non-Ed25519 keys cannot be imported as endpoint release trust
+  ---
+  duration_ms: 10.682369
+  type: 'test'
+  ...
+# Subtest: new head with no device offer clears obsolete desired digest before the next observation
+ok 37 - new head with no device offer clears obsolete desired digest before the next observation
+  ---
+  duration_ms: 47.516276
+  type: 'test'
+  ...
+# Subtest: definitive obsolete-report refusal reconciles that receipt before a fresh feed and report
+ok 38 - definitive obsolete-report refusal reconciles that receipt before a fresh feed and report
+  ---
+  duration_ms: 51.65209
+  type: 'test'
+  ...
+# Subtest: a cached archive directory junction cannot redirect trusted storage outside its owned root
+ok 39 - a cached archive directory junction cannot redirect trusted storage outside its owned root
+  ---
+  duration_ms: 18.879172
+  type: 'test'
+  ...
+# Subtest: an existing content-addressed archive is rehashed rather than trusted by filename
+ok 40 - an existing content-addressed archive is rehashed rather than trusted by filename
+  ---
+  duration_ms: 19.411585
+  type: 'test'
+  ...
+# Subtest: restart restores only the independently recorded selected digest, even when bootstrap metadata expired
+ok 41 - restart restores only the independently recorded selected digest, even when bootstrap metadata expired
+  ---
+  duration_ms: 20.052189
+  type: 'test'
+  ...
+# Subtest: fresh provisioning cannot reuse expired bootstrap metadata and damaged selection cannot grant retention
+ok 42 - fresh provisioning cannot reuse expired bootstrap metadata and damaged selection cannot grant retention
+  ---
+  duration_ms: 19.47678
+  type: 'test'
+  ...
+# Subtest: persisted acceptance precedes download; idle activation and actual provenance are reported
+ok 43 - persisted acceptance precedes download; idle activation and actual provenance are reported
+  ---
+  duration_ms: 99.561137
+  type: 'test'
+  ...
+# Subtest: busy device stages once, keeps actual old version, and activates same staged handle when idle
+ok 44 - busy device stages once, keeps actual old version, and activates same staged handle when idle
+  ---
+  duration_ms: 90.261163
+  type: 'test'
+  ...
+# Subtest: uncertain report is reconciled with the identical UUID/counter/body after restart
+ok 45 - uncertain report is reconciled with the identical UUID/counter/body after restart
+  ---
+  duration_ms: 61.933402
+  type: 'test'
+  ...
+# Subtest: invalid signed offer never downloads or stages executable bytes
+ok 46 - invalid signed offer never downloads or stages executable bytes
+  ---
+  duration_ms: 15.593435
+  type: 'test'
+  ...
+# Subtest: tampered local poller journal fails closed before a feed request
+ok 47 - tampered local poller journal fails closed before a feed request
+  ---
+  duration_ms: 9.990854
+  type: 'test'
+  ...
+# Subtest: new enrollment provisions verified account/device-bound updater trust with no permissions or code-root changes
+ok 48 - new enrollment provisions verified account/device-bound updater trust with no permissions or code-root changes
+  ---
+  duration_ms: 218.68885
+  type: 'test'
+  ...
+# Subtest: existing enrollment, existing bootstrap or prior watermark are never rewritten or announced
+ok 49 - existing enrollment, existing bootstrap or prior watermark are never rewritten or announced
+  ---
+  duration_ms: 71.889478
+  type: 'test'
+  ...
+# Subtest: an already running executor, observed worker or active owner stop prevents session supersession
+ok 50 - an already running executor, observed worker or active owner stop prevents session supersession
+  ---
+  duration_ms: 80.978874
+  type: 'test'
+  ...
+# Subtest: a globally untrusted signer, other device audience or stale installed tree cannot configure initial selection
+ok 51 - a globally untrusted signer, other device audience or stale installed tree cannot configure initial selection
+  ---
+  duration_ms: 280.346574
+  type: 'test'
+  ...
+# Subtest: a lost fresh announce resumes the same durable device/root/session without repeating enrollment
+ok 52 - a lost fresh announce resumes the same durable device/root/session without repeating enrollment
+  ---
+  duration_ms: 143.319995
+  type: 'test'
+  ...
+# Subtest: fresh resume is bound to its original package, trust, connection and absence of a running worker
+ok 53 - fresh resume is bound to its original package, trust, connection and absence of a running worker
+  ---
+  duration_ms: 120.484233
+  type: 'test'
+  ...
+# Subtest: a committed bootstrap with a lost final local receipt reconciles without another announce or release selection
+ok 54 - a committed bootstrap with a lost final local receipt reconciles without another announce or release selection
+  ---
+  duration_ms: 166.551645
+  type: 'test'
+  ...
+# Subtest: bundled updater trust rejects private keys, changed service origins and accidental owner credentials
+ok 55 - bundled updater trust rejects private keys, changed service origins and accidental owner credentials
+  ---
+  duration_ms: 2.151536
+  type: 'test'
+  ...
+# Subtest: installed host holds one real OS authority and preserves authenticated local clients across child updates
+ok 56 - installed host holds one real OS authority and preserves authenticated local clients across child updates
+  ---
+  duration_ms: 1528.085286
+  type: 'test'
+  ...
+# Subtest: hosted human identity stays human, AI cannot select privacy, revocation survives replacement
+ok 57 - hosted human identity stays human, AI cannot select privacy, revocation survives replacement
+  ---
+  duration_ms: 715.077165
+  type: 'test'
+  ...
+# Subtest: clean child retirement receipts permit exact retained restart; missing receipt fails before effects
+ok 58 - clean child retirement receipts permit exact retained restart; missing receipt fails before effects
+  ---
+  duration_ms: 1315.977836
+  type: 'test'
+  ...
+# Subtest: parent disconnection retains child OS custody until real process work drains; restart never overlaps the orphan
+ok 59 - parent disconnection retains child OS custody until real process work drains; restart never overlaps the orphan
+  ---
+  duration_ms: 3313.777257
+  type: 'test'
+  ...
+# Subtest: pre-aborted host RPC cannot dispatch a filesystem effect
+ok 60 - pre-aborted host RPC cannot dispatch a filesystem effect
+  ---
+  duration_ms: 648.021712
+  type: 'test'
+  ...
+# Subtest: authenticated Mesh preserves separate tombstones and invokes hosted wrappers without fabricating cloud result ACKs
+ok 61 - authenticated Mesh preserves separate tombstones and invokes hosted wrappers without fabricating cloud result ACKs
+  ---
+  duration_ms: 852.304967
+  type: 'test'
+  ...
+# Subtest: a busy host close keeps the updater and transport alive until an ordinary process finishes
+ok 62 - a busy host close keeps the updater and transport alive until an ordinary process finishes
+  ---
+  duration_ms: 1715.546524
+  type: 'test'
+  ...
+# Subtest: an orphaned supervisor permanently stops new claims and local ingress while existing child work drains
+ok 63 - an orphaned supervisor permanently stops new claims and local ingress while existing child work drains
+  ---
+  duration_ms: 1747.708109
+  type: 'test'
+  ...
+# Subtest: native Control telemetry freshly observes actual child authorization and health separates parent from execution source
+ok 64 - native Control telemetry freshly observes actual child authorization and health separates parent from execution source
+  ---
+  duration_ms: 650.686174
+  type: 'test'
+  ...
+# Subtest: normal installed shutdown drains a job claimed by an already-issued cloud poll without rejecting or replaying it
+ok 65 - normal installed shutdown drains a job claimed by an already-issued cloud poll without rejecting or replaying it
+  ---
+  duration_ms: 1657.238633
+  type: 'test'
+  ...
+# Subtest: CDP notifications are delivered and disconnect fences pending work
+ok 66 - CDP notifications are delivered and disconnect fences pending work
+  ---
+  duration_ms: 4.455149
+  type: 'test'
+  ...
+# Subtest: headed browser effects retain foreground protection; isolated headless actions use exact session locks
+ok 67 - headed browser effects retain foreground protection; isolated headless actions use exact session locks
+  ---
+  duration_ms: 1.872572
+  type: 'test'
+  ...
+# Subtest: two exact windows, takeover during press, durable receipts and second-writer exclusion
+ok 68 - two exact windows, takeover during press, durable receipts and second-writer exclusion
+  ---
+  duration_ms: 3276.649675
+  type: 'test'
+  ...
+# Subtest: real single-root companion-layout tar.gz binds extracted files to the signed tree and scopes callback lifetime
+ok 69 - real single-root companion-layout tar.gz binds extracted files to the signed tree and scopes callback lifetime
+  ---
+  duration_ms: 109.040884
+  type: 'test'
+  ...
+# Subtest: the actual companion builder tar command produces a compatible regular-file archive
+ok 70 - the actual companion builder tar command produces a compatible regular-file archive # SKIP
+  ---
+  duration_ms: 0.433839
+  type: 'test'
+  ...
+# Subtest: a caller-fabricated accepted value cannot allocate an archive stage or inspect an unbounded file
+ok 71 - a caller-fabricated accepted value cannot allocate an archive stage or inspect an unbounded file
+  ---
+  duration_ms: 15.89444
+  type: 'test'
+  ...
+# Subtest: archive copying attempts both handle closes when the input close reports a failure
+ok 72 - archive copying attempts both handle closes when the input close reports a failure
+  ---
+  duration_ms: 31.528446
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/../escape" type File
+ok 73 - archive refuses unsafe entry "package/../escape" type File
+  ---
+  duration_ms: 21.337889
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "/absolute" type File
+ok 74 - archive refuses unsafe entry "/absolute" type File
+  ---
+  duration_ms: 20.537931
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "C:/drive" type File
+ok 75 - archive refuses unsafe entry "C:/drive" type File
+  ---
+  duration_ms: 14.980646
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package\\\\windows" type File
+ok 76 - archive refuses unsafe entry "package\\\\windows" type File
+  ---
+  duration_ms: 12.039981
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/a:stream" type File
+ok 77 - archive refuses unsafe entry "package/a:stream" type File
+  ---
+  duration_ms: 21.353888
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/con.txt" type File
+ok 78 - archive refuses unsafe entry "package/con.txt" type File
+  ---
+  duration_ms: 26.685823
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/trailing." type File
+ok 79 - archive refuses unsafe entry "package/trailing." type File
+  ---
+  duration_ms: 21.118575
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/trailing " type File
+ok 80 - archive refuses unsafe entry "package/trailing " type File
+  ---
+  duration_ms: 26.613507
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package//empty" type File
+ok 81 - archive refuses unsafe entry "package//empty" type File
+  ---
+  duration_ms: 19.510019
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/./dot" type File
+ok 82 - archive refuses unsafe entry "package/./dot" type File
+  ---
+  duration_ms: 17.067573
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/symbolic" type SymbolicLink
+ok 83 - archive refuses unsafe entry "package/symbolic" type SymbolicLink
+  ---
+  duration_ms: 39.766562
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/hard" type Link
+ok 84 - archive refuses unsafe entry "package/hard" type Link
+  ---
+  duration_ms: 19.325944
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/fifo" type FIFO
+ok 85 - archive refuses unsafe entry "package/fifo" type FIFO
+  ---
+  duration_ms: 14.565585
+  type: 'test'
+  ...
+# Subtest: archive refuses duplicate, case, ancestor or multiple-root collision package/a,package/a
+ok 86 - archive refuses duplicate, case, ancestor or multiple-root collision package/a,package/a
+  ---
+  duration_ms: 15.455438
+  type: 'test'
+  ...
+# Subtest: archive refuses duplicate, case, ancestor or multiple-root collision package/A,package/a
+ok 87 - archive refuses duplicate, case, ancestor or multiple-root collision package/A,package/a
+  ---
+  duration_ms: 19.216941
+  type: 'test'
+  ...
+# Subtest: archive refuses duplicate, case, ancestor or multiple-root collision package/Dir/a,package/dir/b
+ok 88 - archive refuses duplicate, case, ancestor or multiple-root collision package/Dir/a,package/dir/b
+  ---
+  duration_ms: 21.850195
+  type: 'test'
+  ...
+# Subtest: archive refuses duplicate, case, ancestor or multiple-root collision package/a,package/a/b
+ok 89 - archive refuses duplicate, case, ancestor or multiple-root collision package/a,package/a/b
+  ---
+  duration_ms: 20.133591
+  type: 'test'
+  ...
+# Subtest: archive refuses duplicate, case, ancestor or multiple-root collision other/
+ok 90 - archive refuses duplicate, case, ancestor or multiple-root collision other/
+  ---
+  duration_ms: 12.962615
+  type: 'test'
+  ...
+# Subtest: entry count, per-file size and actual decompressed byte budgets abort extraction
+ok 91 - entry count, per-file size and actual decompressed byte budgets abort extraction
+  ---
+  duration_ms: 34.410382
+  type: 'test'
+  ...
+# Subtest: truncation and compressed-byte substitution fail closed
+ok 92 - truncation and compressed-byte substitution fail closed
+  ---
+  duration_ms: 25.88815
+  type: 'test'
+  ...
+# Subtest: unrecognized PAX sparse/link/type metadata is rejected before entry creation
+ok 93 - unrecognized PAX sparse/link/type metadata is rejected before entry creation
+  ---
+  duration_ms: 18.388355
+  type: 'test'
+  ...
+# Subtest: COMPANION platform metadata, when present, must match the artifact target
+ok 94 - COMPANION platform metadata, when present, must match the artifact target
+  ---
+  duration_ms: 24.102623
+  type: 'test'
+  ...
+# Subtest: a second archive hidden after the first tar end marker cannot bypass the single-root profile
+ok 95 - a second archive hidden after the first tar end marker cannot bypass the single-root profile
+  ---
+  duration_ms: 28.564268
+  type: 'test'
+  ...
+# Subtest: one signed release selects its exact Mac or Windows package and retains immutable metadata
+ok 96 - one signed release selects its exact Mac or Windows package and retains immutable metadata
+  ---
+  duration_ms: 7.639945
+  type: 'test'
+  ...
+# Subtest: unknown signer, signature corruption and unsigned instructions are rejected
+ok 97 - unknown signer, signature corruption and unsigned instructions are rejected
+  ---
+  duration_ms: 2.609988
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible accountId
+ok 98 - release context rejects incompatible accountId
+  ---
+  duration_ms: 1.176064
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible deviceIds
+ok 99 - release context rejects incompatible deviceIds
+  ---
+  duration_ms: 0.860868
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible channel
+ok 100 - release context rejects incompatible channel
+  ---
+  duration_ms: 0.919995
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible protocolVersion
+ok 101 - release context rejects incompatible protocolVersion
+  ---
+  duration_ms: 0.814692
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible stateVersion
+ok 102 - release context rejects incompatible stateVersion
+  ---
+  duration_ms: 0.940133
+  type: 'test'
+  ...
+# Subtest: expiration, future issue time, rollback and equal-sequence equivocation are rejected
+ok 103 - expiration, future issue time, rollback and equal-sequence equivocation are rejected
+  ---
+  duration_ms: 3.863935
+  type: 'test'
+  ...
+# Subtest: remote artifacts require exact trusted HTTPS origins, strings, unique targets and a supported architecture
+ok 104 - remote artifacts require exact trusted HTTPS origins, strings, unique targets and a supported architecture
+  ---
+  duration_ms: 5.951254
+  type: 'test'
+  ...
+# Subtest: verified artifact bytes stage without execution, redirect following or replacement
+ok 105 - verified artifact bytes stage without execution, redirect following or replacement
+  ---
+  duration_ms: 67.755514
+  type: 'test'
+  ...
+# Subtest: artifact oversize leaves no staged or partial files
+ok 106 - artifact oversize leaves no staged or partial files
+  ---
+  duration_ms: 8.331201
+  type: 'test'
+  ...
+# Subtest: artifact corrupt leaves no staged or partial files
+ok 107 - artifact corrupt leaves no staged or partial files
+  ---
+  duration_ms: 4.055296
+  type: 'test'
+  ...
+# Subtest: artifact unavailable leaves no staged or partial files
+ok 108 - artifact unavailable leaves no staged or partial files
+  ---
+  duration_ms: 4.461896
+  type: 'test'
+  ...
+# Subtest: a caller-fabricated frozen accepted value cannot stage or verify an executable tree
+ok 109 - a caller-fabricated frozen accepted value cannot stage or verify an executable tree
+  ---
+  duration_ms: 3.766938
+  type: 'test'
+  ...
+# Subtest: expiry during download refuses publication and cleans the partial file
+ok 110 - expiry during download refuses publication and cleans the partial file
+  ---
+  duration_ms: 9.848145
+  type: 'test'
+  ...
+# Subtest: interrupted streaming download cleans partial state and a verified retry can stage normally
+ok 111 - interrupted streaming download cleans partial state and a verified retry can stage normally
+  ---
+  duration_ms: 9.053061
+  type: 'test'
+  ...
+# Subtest: staged tree source and inventory must match the signed package before child selection
+ok 112 - staged tree source and inventory must match the signed package before child selection
+  ---
+  duration_ms: 28.957044
+  type: 'test'
+  ...
+# Subtest: retained rollback permits only the exact previously qualified offer without lowering a watermark
+ok 113 - retained rollback permits only the exact previously qualified offer without lowering a watermark
+  ---
+  duration_ms: 6.632352
+  type: 'test'
+  ...
+# Subtest: publisher produces one audience-bound signed release for both actual inspected platform trees
+ok 114 - publisher produces one audience-bound signed release for both actual inspected platform trees
+  ---
+  duration_ms: 121.693646
+  type: 'test'
+  ...
+# Subtest: publisher refuses a missing platform or drifted source without publishing
+ok 115 - publisher refuses a missing platform or drifted source without publishing
+  ---
+  duration_ms: 18.037204
+  type: 'test'
+  ...
+# Subtest: publisher rejects local configuration and changed runtime bytes even when archive bytes exist
+ok 116 - publisher rejects local configuration and changed runtime bytes even when archive bytes exist
+  ---
+  duration_ms: 30.958676
+  type: 'test'
+  ...
+# Subtest: publisher inputs are bounded private regular files read through one identity-bound handle
+ok 117 - publisher inputs are bounded private regular files read through one identity-bound handle
+  ---
+  duration_ms: 25.961706
+  type: 'test'
+  ...
+# Subtest: publisher rejects substituted and non-archive bytes instead of signing unrelated tree assertions
+ok 118 - publisher rejects substituted and non-archive bytes instead of signing unrelated tree assertions
+  ---
+  duration_ms: 65.11102
+  type: 'test'
+  ...
+# Subtest: publisher explicitly refuses zip until a qualified zip profile exists
+ok 119 - publisher explicitly refuses zip until a qualified zip profile exists
+  ---
+  duration_ms: 16.004143
+  type: 'test'
+  ...
+# Subtest: publisher rechecks expiry after the final archive readback
+ok 120 - publisher rechecks expiry after the final archive readback
+  ---
+  duration_ms: 72.203776
+  type: 'test'
+  ...
+# Subtest: streaming dispatch recovery preserves more than 10000 completed tombstones without a lifetime startup cliff
+ok 121 - streaming dispatch recovery preserves more than 10000 completed tombstones without a lifetime startup cliff
+  ---
+  duration_ms: 5303.710829
+  type: 'test'
+  ...
+# Subtest: preflight environment carries only OS/runtime values and excludes provider, signer, database and Node injection variables
+ok 122 - preflight environment carries only OS/runtime values and excludes provider, signer, database and Node injection variables
+  ---
+  duration_ms: 4.22035
+  type: 'test'
+  ...
+# Subtest: candidate preflight touches no runtime profile; real DeviceWorker keeps one session across an idle child replacement
+ok 123 - candidate preflight touches no runtime profile; real DeviceWorker keeps one session across an idle child replacement
+  ---
+  duration_ms: 1456.68813
+  type: 'test'
+  ...
+# Subtest: actual retained process defers replacement after its dispatch returned; ordinary process exits normally with the same runtime PID
+ok 124 - actual retained process defers replacement after its dispatch returned; ordinary process exits normally with the same runtime PID
+  ---
+  duration_ms: 2029.164125
+  type: 'test'
+  ...
+# Subtest: DeviceWorker heartbeat and result upload stay in the original parent session during actual long-running work and busy deferral
+ok 125 - DeviceWorker heartbeat and result upload stay in the original parent session during actual long-running work and busy deferral
+  ---
+  duration_ms: 11749.879482
+  type: 'test'
+  ...
+# Subtest: lost dispatch ACK and result stay unknown durably; duplicate job, restart and replacement never replay the file effect
+ok 126 - lost dispatch ACK and result stay unknown durably; duplicate job, restart and replacement never replay the file effect
+  ---
+  duration_ms: 1700.827666
+  type: 'test'
+  ...
+# Subtest: expired jobs and model-selected principal/actor overrides cannot cross the bridge
+ok 127 - expired jobs and model-selected principal/actor overrides cannot cross the bridge
+  ---
+  duration_ms: 702.647785
+  type: 'test'
+  ...
+# Subtest: parent cloud result delivery remains busy through ACK; lost upload ACK is durable unknown with no automatic replay
+ok 128 - parent cloud result delivery remains busy through ACK; lost upload ACK is durable unknown with no automatic replay
+  ---
+  duration_ms: 1122.777844
+  type: 'test'
+  ...
+# Subtest: stale generation and wrong-nonce IPC replies cannot complete an actual runtime job
+ok 129 - stale generation and wrong-nonce IPC replies cannot complete an actual runtime job
+  ---
+  duration_ms: 649.427436
+  type: 'test'
+  ...
+# Subtest: original cloud deadline cancels a queued real filesystem effect before its retained workspace becomes free
+ok 130 - original cloud deadline cancels a queued real filesystem effect before its retained workspace becomes free
+  ---
+  duration_ms: 2072.683674
+  type: 'test'
+  ...
+# Subtest: failed actual candidate init cleans up and exits before old verified code returns in the same DeviceWorker session
+ok 131 - failed actual candidate init cleans up and exits before old verified code returns in the same DeviceWorker session
+  ---
+  duration_ms: 2348.824833
+  type: 'test'
+  ...
+# Subtest: staged release verification runs again at activation; changed tree leaves original child PID and work intact
+ok 132 - staged release verification runs again at activation; changed tree leaves original child PID and work intact
+  ---
+  duration_ms: 1256.660255
+  type: 'test'
+  ...
+# Subtest: confirmed child read-only error and uploaded ACK complete its dispatch receipt without permanently blocking updates
+ok 133 - confirmed child read-only error and uploaded ACK complete its dispatch receipt without permanently blocking updates
+  ---
+  duration_ms: 1265.458446
+  type: 'test'
+  ...
+# Subtest: confirmed side-effect error still defers on the actual runtime uncertainty journal instead of inventing IPC uncertainty
+ok 134 - confirmed side-effect error still defers on the actual runtime uncertainty journal instead of inventing IPC uncertainty
+  ---
+  duration_ms: 1095.362971
+  type: 'test'
+  ...
+# Subtest: actual AgentRuntime admission covers pre-lease task journal work and does not fail that ordinary task
+ok 135 - actual AgentRuntime admission covers pre-lease task journal work and does not fail that ordinary task
+  ---
+  duration_ms: 186.441252
+  type: 'test'
+  ...
+# Subtest: idle permit holds call/task/workflow/routine/human-session admission; polling pauses without claiming or failing ordinary work
+ok 136 - idle permit holds call/task/workflow/routine/human-session admission; polling pauses without claiming or failing ordinary work
+  ---
+  duration_ms: 85.670809
+  type: 'test'
+  ...
+# Subtest: unredeemed real human pairing token defers retirement and remains redeemable
+ok 137 - unredeemed real human pairing token defers retirement and remains redeemable
+  ---
+  duration_ms: 80.589753
+  type: 'test'
+  ...
+# Subtest: transient privacy and Stop changes during sampling or after permit issuance invalidate teardown even after clearing
+ok 138 - transient privacy and Stop changes during sampling or after permit issuance invalidate teardown even after clearing
+  ---
+  duration_ms: 171.158888
+  type: 'test'
+  ...
+# Subtest: host authority lost during verifier await prevents candidate fork and preserves active child
+ok 139 - host authority lost during verifier await prevents candidate fork and preserves active child
+  ---
+  duration_ms: 562.305995
+  type: 'test'
+  ...
+# Subtest: host authority loss after durable intent prevents dispatch and retains an unknown nonreplayable receipt
+ok 140 - host authority loss after durable intent prevents dispatch and retains an unknown nonreplayable receipt
+  ---
+  duration_ms: 546.073525
+  type: 'test'
+  ...
+# Subtest: prepared candidate waits for trusted durable selection hook before enabling runtime and admitting jobs
+ok 141 - prepared candidate waits for trusted durable selection hook before enabling runtime and admitting jobs
+  ---
+  duration_ms: 677.706126
+  type: 'test'
+  ...
+# Subtest: failed pre-enable selection hook closes dormant candidate before exact old-source rollback hook
+ok 142 - failed pre-enable selection hook closes dormant candidate before exact old-source rollback hook
+  ---
+  duration_ms: 1846.539069
+  type: 'test'
+  ...
+# Subtest: unconfirmed dormant preflight cleanup retains the actual child and blocks replacement until confirmed exit
+ok 143 - unconfirmed dormant preflight cleanup retains the actual child and blocks replacement until confirmed exit
+  ---
+  duration_ms: 2644.591247
+  type: 'test'
+  ...
+# Subtest: failed rollback preflight keeps exact prior descriptor and child ownership instead of claiming retired
+ok 144 - failed rollback preflight keeps exact prior descriptor and child ownership instead of claiming retired
+  ---
+  duration_ms: 4211.580565
+  type: 'test'
+  ...
+# Subtest: three verified source activations keep every retained runtime root protected
+ok 145 - three verified source activations keep every retained runtime root protected
+  ---
+  duration_ms: 1913.116056
+  type: 'test'
+  ...
+# Subtest: the packaged supervisor uses its platform entry and strips private binding arguments from the application command line
+ok 146 - the packaged supervisor uses its platform entry and strips private binding arguments from the application command line # SKIP
+  ---
+  duration_ms: 1.638543
+  type: 'test'
+  ...
+# Subtest: full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit
+ok 147 - full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit
+  ---
+  duration_ms: 41.8345
+  type: 'test'
+  ...
+# Subtest: busy and unknown outcomes never close ingress, emit clean proof or exit; a busy gate resumes
+ok 148 - busy and unknown outcomes never close ingress, emit clean proof or exit; a busy gate resumes
+  ---
+  duration_ms: 17.994517
+  type: 'test'
+  ...
+# Subtest: same-tree metadata renewal preserves the full host but a changed bundled tree at the same source updates it
+ok 149 - same-tree metadata renewal preserves the full host but a changed bundled tree at the same source updates it
+  ---
+  duration_ms: 12.649884
+  type: 'test'
+  ...
+# Subtest: stdio and live HTTP/SSE streams defer the supervisor before any host or protocol interruption
+ok 150 - stdio and live HTTP/SSE streams defer the supervisor before any host or protocol interruption
+  ---
+  duration_ms: 4.199823
+  type: 'test'
+  ...
+# Subtest: loss of the monitor is detected before retiring a working full host
+ok 151 - loss of the monitor is detected before retiring a working full host
+  ---
+  duration_ms: 2.90264
+  type: 'test'
+  ...
+# Subtest: actual OS child exits before a new selected supervisor is verified and launched
+ok 152 - actual OS child exits before a new selected supervisor is verified and launched
+  ---
+  duration_ms: 197.630016
+  type: 'test'
+  ...
+# Subtest: a signalled or failed child cannot authorize a replacement even after sending a handoff request
+ok 153 - a signalled or failed child cannot authorize a replacement even after sending a handoff request
+  ---
+  duration_ms: 1.547345
+  type: 'test'
+  ...
+# Subtest: forged child nonce is ignored and ordinary stop never restarts a new supervisor
+ok 154 - forged child nonce is ignored and ordinary stop never restarts a new supervisor
+  ---
+  duration_ms: 1.254633
+  type: 'test'
+  ...
+# Subtest: selected supervisor is bound to durable account/device/HWM and an independently retained digest
+ok 155 - selected supervisor is bound to durable account/device/HWM and an independently retained digest
+  ---
+  duration_ms: 13.676594
+  type: 'test'
+  ...
+# Subtest: a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark
+ok 156 - a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark
+  ---
+  duration_ms: 159.139159
+  type: 'test'
+  ...
+# Subtest: actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains
+ok 157 - actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains
+  ---
+  duration_ms: 2849.295874
+  type: 'test'
+  ...
+1..157
+# tests 157
+# suites 0
+# pass 154
+# fail 0
+# cancelled 0
+# skipped 3
+# todo 0
+# duration_ms 77039.012213

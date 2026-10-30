@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "node": "v24.22.2",
+  "platform": "darwin",
+  "arch": "arm64",
+  "sourceDirty": false,
+  "artifact": {
+    "path": "cloud/connection/public/releases/personal-commands-07a1aa112e82-macos-arm64.tar.gz",
+    "file": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-07a1aa1-Qualification-20261030/source/cloud/connection/public/releases/personal-commands-07a1aa112e82-macos-arm64.tar.gz",
+    "filename": "personal-commands-07a1aa112e82-macos-arm64.tar.gz",
+    "bytes": 43928060,
+    "sha256": "c969c88275c29939f0090462dc3d42314491350ae6744d6fd5c5a21d4b4a5a5c",
+    "treeDigest": "7762d647377035f0063a5b865c0b8b5b2fa060f90e802f5627dbc0bb50b049f6"
+  },
+  "profile": {
+    "path": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-07a1aa1-Qualification-20261030/producer/prepared/pc-executable-build-GOyFzL/EXECUTABLE.json",
+    "sha256": "16a56c1f4c743c394c46cad9ece2a2567777ddbcc54362017e08874cdfdd9ba3",
+    "kind": "personal-commands-executable-v1",
+    "files": 1984,
+    "native": [
+      {
+        "path": "bin/komlan-ax",
+        "sha256": "d462ad5a03741962d3a20237965ecc35c5ff8f55a798b8f1d974e99d95fe2236",
+        "size": 203792
+      },
+      {
+        "path": "bin/native-build.json",
+        "sha256": "d5b316b5dea74b86631ad097987dffb5757778b742733c3f45d2cb5cf275607e",
+        "size": 165
+      },
+      {
+        "path": "native/Accessibility.swift",
+        "sha256": "1dc5fb0be395bbe9b76b24726a9ffb07db6479eefd67816190f4d5e6feead245",
+        "size": 28974
+      },
+      {
+        "path": "bin/komlan-dialogs",
+        "sha256": "813938806d23961291ea9d00a92ee1d701424711a9ccf95c6793cc91e2eb2177",
+        "size": 144368
+      },
+      {
+        "path": "bin/system-dialog-build.json",
+        "sha256": "5d1d275c1ea529d1ecae7441e61d442f303aa7b8200ad7dfba269dd57cebbf02",
+        "size": 166
+      },
+      {
+        "path": "native/SystemDialogs.swift",
+        "sha256": "08330a226c4da9f45a2088615a2ddef5aa6df5088c132246ec35210e21955fd2",
+        "size": 9421
+      },
+      {
+        "path": "bin/pc-document-ocr",
+        "sha256": "9166761fb783ed92c5377098b33f15bbe1f56a1281f9ab0a73454a6e3ded7a87",
+        "size": 110912
+      },
+      {
+        "path": "bin/document-ocr-build.json",
+        "sha256": "5130af9dae0cd35d23c8a00421c0fc1cf35fe34ab4e5de34ac6349c83e7cf300",
+        "size": 177
+      },
+      {
+        "path": "native/DocumentOCR.swift",
+        "sha256": "bdf05a07ec990bc3909adebea2aebd15e705d5cc9927033670439125e02415c1",
+        "size": 3554
+      }
+    ]
+  },
+  "releaseInventory": {
+    "path": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-07a1aa1-Qualification-20261030/producer/prepared/pc-executable-build-GOyFzL/RELEASE.json",
+    "sha256": "b61259b9f3ea0afb3fbaac3f12c21e3212ce2d37f39dfe71d71c78b808e65b6f"
+  },
+  "preparedRoot": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-07a1aa1-Qualification-20261030/producer/prepared/pc-executable-build-GOyFzL",
+  "publicNativeReference": {
+    "root": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-07a1aa1-Qualification-20261030/producer/public-native-reference",
+    "files": [
+      {
+        "path": "bin/komlan-ax",
+        "sha256": "d462ad5a03741962d3a20237965ecc35c5ff8f55a798b8f1d974e99d95fe2236",
+        "size": 203792
+      },
+      {
+        "path": "bin/native-build.json",
+        "sha256": "d5b316b5dea74b86631ad097987dffb5757778b742733c3f45d2cb5cf275607e",
+        "size": 165
+      },
+      {
+        "path": "native/Accessibility.swift",
+        "sha256": "1dc5fb0be395bbe9b76b24726a9ffb07db6479eefd67816190f4d5e6feead245",
+        "size": 28974
+      },
+      {
+        "path": "bin/komlan-dialogs",
+        "sha256": "813938806d23961291ea9d00a92ee1d701424711a9ccf95c6793cc91e2eb2177",
+        "size": 144368
+      },
+      {
+        "path": "bin/system-dialog-build.json",
+        "sha256": "5d1d275c1ea529d1ecae7441e61d442f303aa7b8200ad7dfba269dd57cebbf02",
+        "size": 166
+      },
+      {
+        "path": "native/SystemDialogs.swift",
+        "sha256": "08330a226c4da9f45a2088615a2ddef5aa6df5088c132246ec35210e21955fd2",
+        "size": 9421
+      },
+      {
+        "path": "bin/pc-document-ocr",
+        "sha256": "9166761fb783ed92c5377098b33f15bbe1f56a1281f9ab0a73454a6e3ded7a87",
+        "size": 110912
+      },
+      {
+        "path": "bin/document-ocr-build.json",
+        "sha256": "5130af9dae0cd35d23c8a00421c0fc1cf35fe34ab4e5de34ac6349c83e7cf300",
+        "size": 177
+      },
+      {
+        "path": "native/DocumentOCR.swift",
+        "sha256": "bdf05a07ec990bc3909adebea2aebd15e705d5cc9927033670439125e02415c1",
+        "size": 3554
+      }
+    ]
+  },
+  "nativeReferenceAcceptance": "Public Git/build bytes verified only; actual installed Mac native path/TCC acceptance pending reviewed adoption maintenance.",
+  "qualification": {
+    "result": "qualification-result.json",
+    "tests": [
+      "tests/executable-release.test.mjs",
+      "tests/release-archive.test.mjs",
+      "tests/release-offer.test.mjs",
+      "tests/fleet-bootstrap.test.mjs",
+      "tests/fleet-updater.test.mjs",
+      "tests/fleet-updater-adversarial.test.mjs",
+      "tests/fleet-release-publication.test.mjs",
+      "tests/fresh-fleet-bootstrap.test.mjs",
+      "tests/existing-fleet-bootstrap.test.mjs",
+      "tests/installed-host.test.mjs",
+      "tests/hosted-custody-failure.test.mjs",
+      "tests/supervisor-handoff.test.mjs",
+      "tests/supervisor-status.test.mjs",
+      "tests/supervisor-entry-package.test.mjs",
+      "tests/windows-supervisor-status.test.mjs",
+      "tests/updating-companion.test.mjs",
+      "tests/updating-companion-tree.test.mjs",
+      "tests/runtime-bridge.test.mjs",
+      "tests/runtime-bridge-journal.test.mjs",
+      "tests/runtime-update-readiness.test.mjs",
+      "tests/runtime-readiness-history.test.mjs",
+      "tests/browser-update-readiness.test.mjs",
+      "tests/browser-hosted-runtime.test.mjs",
+      "tests/retained-native-paths.test.mjs",
+      "tests/mcp-live-catalog.test.mjs",
+      "tests/mcp-http-live-catalog.test.mjs",
+      "tests/mcp-presentation-contract.test.mjs",
+      "tests/device-worker-drain.test.mjs",
+      "tests/device-worker-concurrency.test.mjs",
+      "tests/mesh-recovery-loopback.test.mjs",
+      "tests/companion-package.test.mjs"
+    ],
+    "sourceSha256": "27585bcffb5e595a29027a41dcbb1757f9478bff58f4aca1c5c60d540ba7b0fe",
+    "broaderAuthBrowserNotRun": true,
+    "macActivated": false
+  },
+  "verifiedTreeDigest": "7762d647377035f0063a5b865c0b8b5b2fa060f90e802f5627dbc0bb50b049f6",
+  "builtTreeDigest": "4c87536e8ddb15af8af33330a7dcdf095f71234e8acbf8c813589c61a361a6f5",
+  "normalizedDependencyLinks": 1
+}

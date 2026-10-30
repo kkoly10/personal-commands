@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-30T12:35:58.951Z",
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "installedSourceCommit": "abf91f451f57bf6e1ecd89cb0893a3f66049d6e3",
+  "ancestor": true,
+  "localArchive": "C:/Users/Komlan/Documents/New project/outputs/shared-fleet-updater-20261030/linux-qualification/linux-runtime-07a1aa1-node24.22.2.tar.gz",
+  "sha256": "20b48b3f505ac701dbedf3a48ca15ab6ecf2cdfb3a37abe69fac9d88fc0e93f1",
+  "bytes": 50112190,
+  "treeDigest": "cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696"
+}

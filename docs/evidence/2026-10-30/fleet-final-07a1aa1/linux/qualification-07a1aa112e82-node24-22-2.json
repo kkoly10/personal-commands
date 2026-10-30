@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "qualificationOnly": true,
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "treeDigest": "cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696",
+  "artifact": {
+    "archiveSha256": "20b48b3f505ac701dbedf3a48ca15ab6ecf2cdfb3a37abe69fac9d88fc0e93f1",
+    "bytes": 50112190
+  },
+  "syntheticAudience": true,
+  "liveServiceModified": false,
+  "assertions": {
+    "exactThirteenToolCatalog": true,
+    "realOsAuthority": true,
+    "actualNonRootChromeStartup": true,
+    "desktopAndTaskIngressDenied": true,
+    "realChromeSandbox": true,
+    "busySessionPreventsReplacement": true,
+    "activationExactlyOnceAndClientSurvives": true,
+    "realCandidateFailureRestoresVerifiedRuntime": true,
+    "cleanRetainedRestart": true,
+    "noHumanFullPreferenceWritten": true,
+    "allAnnouncementsStrictBrowserOnly": true
+  },
+  "startupReadiness": {
+    "at": "2026-10-30T12:33:13.463Z",
+    "platform": "linux",
+    "node": "v24.22.2",
+    "chromium": "Chrome/156.0.8078.47",
+    "semanticInput": true,
+    "viewportCapture": true,
+    "frameRecorded": false,
+    "cloudMediaQualified": false
+  },
+  "sandbox": {
+    "profileAndPidVerified": true,
+    "noSandboxFlag": false,
+    "chrome": [
+      {
+        "pid": 150674,
+        "role": "browser",
+        "uid": 999,
+        "seccomp": 0,
+        "noNewPrivileges": 0
+      },
+      {
+        "pid": 150799,
+        "role": "renderer",
+        "uid": 999,
+        "seccomp": 2,
+        "noNewPrivileges": 1
+      },
+      {
+        "pid": 150798,
+        "role": "renderer",
+        "uid": 999,
+        "seccomp": 2,
+        "noNewPrivileges": 1
+      },
+      {
+        "pid": 150776,
+        "role": "renderer",
+        "uid": 999,
+        "seccomp": 2,
+        "noNewPrivileges": 1
+      },
+      {
+        "pid": 150825,
+        "role": "renderer",
+        "uid": 999,
+        "seccomp": 2,
+        "noNewPrivileges": 1
+      },
+      {
+        "pid": 150764,
+        "role": "renderer",
+        "uid": 999,
+        "seccomp": 2,
+        "noNewPrivileges": 1
+      },
+      {
+        "pid": 150716,
+        "role": "GPU",
+        "uid": 999,
+        "seccomp": 0,
+        "noNewPrivileges": 1
+      },
+      {
+        "pid": 150717,
+        "role": "network.mojom.NetworkService",
+        "uid": 999,
+        "seccomp": 0,
+        "noNewPrivileges": 1
+      },
+      {
+        "pid": 150731,
+        "role": "storage.mojom.StorageService",
+        "uid": 999,
+        "seccomp": 2,
+        "noNewPrivileges": 1
+      }
+    ]
+  },
+  "busyDeferral": {
+    "decision": "defer",
+    "reason": "RUNTIME_RESOURCES_BUSY",
+    "counts": {
+      "processes": 0,
+      "inflight": 0,
+      "documents": 0,
+      "queued": 0,
+      "resourceLeases": 0,
+      "activeTasks": 0,
+      "taskWrites": 0,
+      "idempotency": 0,
+      "terminalUnconfirmed": 0,
+      "downloads": 0,
+      "searches": 0,
+      "maintenance": 0,
+      "admin": 0,
+      "browsers": 1,
+      "humanBrowsers": 0,
+      "browserEffects": 0,
+      "browserDownloads": 0,
+      "humanSessions": 0,
+      "humanPairings": 0,
+      "routines": 0,
+      "taskJournal": 0,
+      "idempotencyJournal": 0,
+      "downloadJournal": 0,
+      "browserJournal": 0,
+      "documentJournal": 0,
+      "maintenanceJournal": 0
+    }
+  },
+  "activation": {
+    "decision": "activated",
+    "previousPid": 150489,
+    "workerPid": 150846,
+    "stableSession": true
+  },
+  "rollback": {
+    "decision": "rolled_back",
+    "failureCode": "BROWSER_NOT_INSTALLED",
+    "syntheticFault": "next child activation config only: missing owned Chrome executable",
+    "retainedDigest": "d976678ddef19be443e4441783f587e84fe64cc140821bf9afa603754b7a309e",
+    "watermark": 3,
+    "workerPid": 151153,
+    "stableSession": true
+  },
+  "qualified": true,
+  "finishedAt": "2026-10-30T12:33:42.508Z",
+  "preparedRoot": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/builds-07a1aa112e82-node24-22-2/pc-executable-build-VAydfk",
+  "stagedRoot": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/releases-07a1aa112e82-node24-22-2/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696-0ba5d13d-b647-45c5-aa42-a6c7b20efd1e",
+  "archive": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/linux-runtime-07a1aa1-node24.22.2.tar.gz",
+  "runnerNode": {
+    "version": "v24.22.2",
+    "path": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/node-24.22.2/node-v24.22.2-linux-x64/bin/node"
+  }
+}
