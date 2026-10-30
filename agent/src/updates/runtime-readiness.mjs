@@ -105,8 +105,12 @@ export async function runtimeUpdateReadiness(runtime){
    if(!browserStates.has(s.state)||!['agent','human','paused','transitioning'].includes(s.controller))throw Error();
    if(s.state!=='closed')browsers++;
    if(s.state!=='closed'&&(s.controller==='human'||s.controller==='transitioning'||s.barrierController==='human'))human++;
-   effects+=states(s.operations,'state',new Set(['not_started','dispatched','observed','unknown']),new Set(['dispatched','unknown']));
-   downloads+=states(s.downloads,'state',new Set(['inProgress','unknown','completed','canceled','size_limit']),new Set(['inProgress','unknown']));
+   // Closing ends the resource lifetime, not the historical outcome of every
+   // operation. Validate retained history even when closed, without turning its
+   // replay-fenced uncertainty into permanently active work.
+   const pendingEffects=states(s.operations,'state',new Set(['not_started','dispatched','observed','unknown']),new Set(['dispatched','unknown']));
+   const pendingDownloads=states(s.downloads,'state',new Set(['inProgress','unknown','completed','canceled','size_limit']),new Set(['inProgress','unknown']));
+   if(s.state!=='closed'){effects+=pendingEffects;downloads+=pendingDownloads;}
   }
   count('browsers',browsers);count('humanBrowsers',human);count('browserEffects',effects);count('browserDownloads',downloads);
  });
@@ -136,7 +140,9 @@ export async function runtimeUpdateReadiness(runtime){
    if(!/^[a-f0-9-]{36}\.json$/.test(name))throw Error();const live=runtime.registry.browserSessions.sessions.get(name.slice(0,-5));if(live&&live.state!=='closed'){unsampled.add('browserJournal');continue;}const r=await json(path.join(d.dir,name),BYTE_LIMIT);
    if(r.sessionId+'.json'!==name||!browserStates.has(r.state)||!Array.isArray(r.operations)||!Array.isArray(r.downloads)||r.operations.length>2000||r.downloads.length>2000)throw Error();
    if(r.operations.some(o=>!['not_started','dispatched','observed','unknown'].includes(o?.state))||r.downloads.some(o=>!['inProgress','unknown','completed','canceled','size_limit'].includes(o?.state)))throw Error();
-   if(!runtime.registry.browserSessions.sessions.has(r.sessionId)&&(r.state!=='closed'||r.operations.some(o=>['dispatched','unknown'].includes(o.state))||r.downloads.some(o=>['inProgress','unknown'].includes(o.state))))n++;
+   // Durable nonclosed state still wins over a contradictory live.closed
+   // entry; a failed close must not hide an unfinished persisted resource.
+   if(r.state!=='closed')n++;
   }count('browserJournal',n);
  });
  await disk('documentJournal',async()=>{

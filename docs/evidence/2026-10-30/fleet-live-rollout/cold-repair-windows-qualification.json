@@ -1,0 +1,73 @@
+{
+  "focused": {
+    "readiness": {
+      "skip": 0,
+      "fail": 0,
+      "pass": 17
+    },
+    "offlineRepair": {
+      "skip": 0,
+      "fail": 0,
+      "pass": 15
+    },
+    "controller": {
+      "skip": 0,
+      "fail": 0,
+      "pass": 11
+    },
+    "installedHostAndSupervisor": {
+      "skip": 3,
+      "fail": 0,
+      "pass": 77
+    }
+  },
+  "nodeVersion": "24.22.2",
+  "independentPeerReview": "clear",
+  "kind": "source-bound-local-cold-repair-qualification",
+  "ownerControlsChanged": false,
+  "baseCommit": "20de11dab844eabab63a26fe5928dc3c71d54056",
+  "files": [
+    {
+      "sha256": "31ded1143a9fd8d899987626f691c25cbc171a0852c14b35f7d1034bcfd1c6fc",
+      "path": "agent/src/updates/runtime-readiness.mjs"
+    },
+    {
+      "sha256": "f621c57016292777c91cb826af3d29e083e3c752a79eee216cb1ca71d6073ab2",
+      "path": "agent/src/companion/offline-fleet-repair.mjs"
+    },
+    {
+      "sha256": "ebd08b448db83ed27c4acf4736393822eab2fc9d5271b8520d1dec109f0e9f31",
+      "path": "agent/scripts/repair-offline-fleet.mjs"
+    },
+    {
+      "sha256": "2b4f55d8f74c833e10b2b7f611762bc971a914cc07951112d801d10a89e3f49e",
+      "path": "agent/src/companion/updating-connection.mjs"
+    },
+    {
+      "sha256": "3b54c21d11bfe549a9a3c8b066c7eb71a3ae4d1c14868502c86f1cd295e95bf6",
+      "path": "agent/src/companion/package.mjs"
+    },
+    {
+      "sha256": "3e14b5e1288224efa7d4c86366df59c72a172bddd3612067f3acc48ac860c159",
+      "path": "agent/tests/runtime-update-readiness.test.mjs"
+    },
+    {
+      "sha256": "c7dfa1c377d7c5c6b562c414a4f1623f3aee8b3a6e314b1c096c2fda85645b0f",
+      "path": "agent/tests/offline-fleet-repair.test.mjs"
+    },
+    {
+      "sha256": "7c6b3c3fd4f2e1bfd85610493663739bc6793f7ea1bd5cfc699c50809b1f833f",
+      "path": "agent/tests/companion-package.test.mjs"
+    }
+  ],
+  "historicalUnknownOperationsCleared": false,
+  "nativeLinuxColdBoundary": "NOT_YET_EXECUTED",
+  "liveWindows11StillLegacy": true,
+  "total": {
+    "skip": 3,
+    "fail": 0,
+    "pass": 120
+  },
+  "schemaVersion": 1,
+  "installedRepair": false
+}

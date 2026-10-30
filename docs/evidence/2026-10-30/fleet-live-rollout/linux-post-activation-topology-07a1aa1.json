@@ -1,0 +1,114 @@
+{
+  "at": "2026-10-30T13:44:57.919Z",
+  "operationId": "f6c1f49c-a890-491c-923a-f80e3ef3e35f",
+  "phase": "final_worker_started_verification_pending",
+  "worker": {
+    "Type": "simple",
+    "Restart": "on-failure",
+    "MainPID": "154467",
+    "WorkingDirectory": "/opt/personal-commands-browser-fleet/releases/07a1aa112e822bdd1e599314246e841522ea9aea/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696",
+    "User": "pc-browser",
+    "Group": "pc-browser",
+    "ActiveState": "active",
+    "SubState": "running",
+    "DropInPaths": "/etc/systemd/system/pc-browser-worker.service.d/zz-native-additions-20261025.conf /etc/systemd/system/pc-browser-worker.service.d/zzz-browser-toolbar-20261025.conf /etc/systemd/system/pc-browser-worker.service.d/zzzz-browser-toolbar-final-20261025.conf /etc/systemd/system/pc-browser-worker.service.d/zzzzz-browser-toolbar-reconciled-20261025.conf /etc/systemd/system/pc-browser-worker.service.d/zzzzzz-personal-commands-fleet-20261030.conf"
+  },
+  "relay": {
+    "Type": "simple",
+    "Restart": "on-failure",
+    "MainPID": "31927",
+    "WorkingDirectory": "/opt/personal-commands-relay-6f4820d",
+    "User": "pc-relay",
+    "Group": "pc-relay",
+    "ActiveState": "active",
+    "SubState": "running",
+    "DropInPaths": "/etc/systemd/system/pc-browser-relay.service.d/chatgpt-source.conf"
+  },
+  "topology": [
+    {
+      "pid": 154467,
+      "ppid": 1,
+      "uid": 999,
+      "comm": "MainThread",
+      "exe": "/opt/personal-commands-browser-fleet/releases/07a1aa112e822bdd1e599314246e841522ea9aea/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696/runtime/node"
+    },
+    {
+      "pid": 154875,
+      "ppid": 154467,
+      "uid": 999,
+      "comm": "MainThread",
+      "exe": "/opt/personal-commands-browser-fleet/releases/07a1aa112e822bdd1e599314246e841522ea9aea/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696/runtime/node"
+    },
+    {
+      "pid": 154914,
+      "ppid": 154875,
+      "uid": 999,
+      "comm": "MainThread",
+      "exe": "/opt/personal-commands-browser-fleet/releases/07a1aa112e822bdd1e599314246e841522ea9aea/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696/runtime/node"
+    }
+  ],
+  "originalFiles": [
+    {
+      "file": "/etc/systemd/system/pc-browser-worker.service",
+      "sha256": "6a9901523ceadc8996521eb28707b5393a6b71609fa960182ce0a8c68107c2dc",
+      "unchanged": true
+    },
+    {
+      "file": "/etc/systemd/system/pc-browser-worker.service.d/zz-native-additions-20261025.conf",
+      "sha256": "a414991ef9a0c9cf726ada34c222d3e166ed57745b92715a33a27d47fb8f98dd",
+      "unchanged": true
+    },
+    {
+      "file": "/etc/systemd/system/pc-browser-worker.service.d/zzz-browser-toolbar-20261025.conf",
+      "sha256": "fbebd6ba1214a56611c72e5c46d92efaa7a9960d8875c77b9c3909cfd70e5e5b",
+      "unchanged": true
+    },
+    {
+      "file": "/etc/systemd/system/pc-browser-worker.service.d/zzzz-browser-toolbar-final-20261025.conf",
+      "sha256": "b14180fc2c9a803d2487b5b4493c4f219613ae1a8dacebd0324567b20b33d56d",
+      "unchanged": true
+    },
+    {
+      "file": "/etc/systemd/system/pc-browser-worker.service.d/zzzzz-browser-toolbar-reconciled-20261025.conf",
+      "sha256": "0ae5eb602b6a0f95f99191360d3173079899d99570ba35d09bfe46d1c55d6129",
+      "unchanged": true
+    },
+    {
+      "file": "/etc/systemd/system/pc-browser-relay.service",
+      "sha256": "3e5c19ff7279c8f790bac32a328aa37ea321d6b953efb8eb3373104feb5f80c9",
+      "unchanged": true
+    },
+    {
+      "file": "/etc/systemd/system/pc-browser-relay.service.d/chatgpt-source.conf",
+      "sha256": "2e917a9af257cc6a7a5fa16478d3baac28e5071eb7e35ab818bbcdfa89740d7a",
+      "unchanged": true
+    }
+  ],
+  "adoption": {
+    "operation": "existing-linux-fleet-adoption",
+    "configured": true,
+    "alreadyConfigured": false,
+    "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+    "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+    "releaseDigest": "ebf3e409a949baea064b08d3a1ad0aff5d1ad77c641b54c46b168f8185389d85",
+    "channel": "owner-development",
+    "runtimeRole": "browser-only-worker",
+    "fullControlChanged": false,
+    "administratorEnrollmentChanged": false,
+    "codeRootReplaced": false,
+    "serviceStarted": false,
+    "environmentExported": false,
+    "credentialExported": false
+  },
+  "dropin": {
+    "dropin": "/etc/systemd/system/pc-browser-worker.service.d/zzzzzz-personal-commands-fleet-20261030.conf",
+    "oneshotSha256": "66a3ac448de4593f233281b1287f39c5281d6ec68c7786e414e6f4715d9f2f6e",
+    "finalSha256": "0d0ee89479ec9e50c20e2dda25cfdf29ab02f21380c6a892769e739ce2732f29",
+    "offerSha256": "09d500375f2f45f4567ada86b179809f4357d6e566d0ea08c02b8bcf093436ca",
+    "wrapperSha256": "fc10ea3106a479a5e2c28246ec0358c141a1f8a61d2995e63a69e9a00e7296b3",
+    "codeRoot": "/opt/personal-commands-browser-fleet/releases/07a1aa112e822bdd1e599314246e841522ea9aea/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696"
+  },
+  "noEnvironmentValuesRead": true,
+  "noCredentialContentsRead": true,
+  "noNativeOrBrowserCalls": true
+}

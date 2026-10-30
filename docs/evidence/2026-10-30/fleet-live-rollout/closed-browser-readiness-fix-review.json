@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "20de11dab844eabab63a26fe5928dc3c71d54056",
+  "state": "implemented_focused_verified_independent_review_clear_not_committed",
+  "files": {
+    "agent/src/updates/runtime-readiness.mjs": "31ded1143a9fd8d899987626f691c25cbc171a0852c14b35f7d1034bcfd1c6fc",
+    "agent/tests/runtime-update-readiness.test.mjs": "3e14b5e1288224efa7d4c86366df59c72a172bddd3612067f3acc48ac860c159"
+  },
+  "behavior": {
+    "closedHistory": "Validate all existing operation/download state schemas but count no active resource or pending effects/downloads for a closed session. Preserve all bytes and replay fences.",
+    "durableContradiction": "A nonclosed durable receipt remains busy even when an in-memory entry says closed.",
+    "nonclosed": "Opening, ready, recovering, recovery_required, disconnected and human sessions continue to defer updates.",
+    "corruptClosed": "Invalid closed map or durable record schemas remain unavailable and defer updates."
+  },
+  "verification": {
+    "nodeVersion": "v24.22.2",
+    "nodeExeSha256": "1c331340fa6cac5e4294725959070a143fa0507195a78ad77eed7943f719aac9",
+    "baselineRegressionRun": {
+      "raw": "closed-browser-readiness-red-node24.tap",
+      "sha256": "d21b462a9602cd4f652042f057c5f130fe74584991c378a14f5dafd5ec21ac66",
+      "tests": 5,
+      "passed": 1,
+      "failed": 4,
+      "actualChildReplacement": "Deferred on the original closed-history classification."
+    },
+    "correctedFocus": {
+      "files": ["runtime-update-readiness.test.mjs", "runtime-readiness-history.test.mjs", "browser-update-readiness.test.mjs"],
+      "raw": "closed-browser-readiness-green-node24.tap",
+      "sha256": "2599fa165997a80a4178555b8abcc843408fc2bad724eca9cc905c06a741924b",
+      "tests": 17,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 5396.115
+    },
+    "actualProcessFixture": "Real forked RuntimeBridge/AgentRuntime children were replaced with one DeviceWorker session. Lazy browser metadata loaded closed unknown history. The same operation ID returned its retained unknown result without execution; changed arguments were refused with BROWSER_OPERATION_CONFLICT after replacement. All receipt bytes remained exact. Release inventory verification alone was fixture-injected; this is not a published-release qualification.",
+    "noUiOrNativeBrowserLaunched": true,
+    "diffCheck": "passed"
+  },
+  "independentReview": {
+    "agent": "/root/dependency_review",
+    "disposition": "clear_no_blocker_at_exact_frozen_hashes",
+    "scope": "read_only_source_and_test_review_no_edits_or_test_rerun"
+  },
+  "installedDevicesChanged": false,
+  "ownerBrowserReceiptsChanged": false,
+  "ownerStopPrivacyFullAdministratorChanged": false,
+  "adoptionAHoldPreserved": true,
+  "sourceFrozen": true,
+  "committed": false
+}

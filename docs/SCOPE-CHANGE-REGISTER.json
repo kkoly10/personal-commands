@@ -1476,10 +1476,12 @@
       "reason": "The repaired prototype lacks authenticated release delivery, installed host composition and a supervisor update path; source pushes do not update running devices.",
       "workstreams": ["FS-3", "QA-02"],
       "displaces": [],
-      "status": "RELEASE_PUBLISHED_INITIAL_ADOPTION_PENDING",
+      "status": "LINUX_FIRST_RELEASE_ACTIVE_READINESS_REPAIR_REQUIRED_OTHER_ADOPTIONS_HELD",
       "acceptance": "One approved immutable source is assigned to all compatible enrolled devices, including later enrollment and offline catch-up. Verify signed exact-audience offers, durable watermarks before download, executable/native identity, safe busy deferral, actual installed versions, updater-supervisor self-update and closed-loop fleet status without changing owner controls or interrupting active work.",
       "report": "docs/SHARED-FLEET-UPDATER-2026-10-30.md",
-      "installedOnOwnerComputers": false
+      "installedOnOwnerComputers": false,
+      "installedOnLinuxBrowserWorker": true,
+      "automaticNextReleaseDeliveryQualified": false
     },
     {
       "id": "SCOPE-079",

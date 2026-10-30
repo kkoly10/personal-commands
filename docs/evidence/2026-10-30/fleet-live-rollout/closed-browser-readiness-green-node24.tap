@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: idle browser-only role observes absent desktop managers as unsupported and retains durable-state checks
+ok 1 - idle browser-only role observes absent desktop managers as unsupported and retains durable-state checks
+  ---
+  duration_ms: 97.793
+  type: 'test'
+  ...
+# Subtest: the Linux service role cannot change the actual Mac or Windows desktop configuration
+ok 2 - the Linux service role cannot change the actual Mac or Windows desktop configuration
+  ---
+  duration_ms: 1.8757
+  type: 'test'
+  ...
+# Subtest: 257 completed tasks/downloads/browsers/documents and over 10000 effect identities remain idle without deleting history
+ok 3 - 257 completed tasks/downloads/browsers/documents and over 10000 effect identities remain idle without deleting history
+  ---
+  duration_ms: 4892.9896
+  type: 'test'
+  ...
+# Subtest: real health exposes bounded shadow readiness without counting its own observation or acquiring browser authority
+ok 4 - real health exposes bounded shadow readiness without counting its own observation or acquiring browser authority
+  ---
+  duration_ms: 135.6989
+  type: 'test'
+  ...
+# Subtest: live handler lifetime and queued conflicting work are observed; the snapshot never waits for or cancels them
+ok 5 - live handler lifetime and queued conflicting work are observed; the snapshot never waits for or cancels them
+  ---
+  duration_ms: 173.2947
+  type: 'test'
+  ...
+# Subtest: real background download remains busy after its dispatch returns with no inflight request
+ok 6 - real background download remains busy after its dispatch returns with no inflight request
+  ---
+  duration_ms: 199.0238
+  type: 'test'
+  ...
+# Subtest: retained process/terminal, human browser, browser uncertainty, maintenance, and routines block even with no inflight requests
+ok 7 - retained process/terminal, human browser, browser uncertainty, maintenance, and routines block even with no inflight requests
+  ---
+  duration_ms: 51.6982
+  type: 'test'
+  ...
+# Subtest: durable task/effect/document/browser/download records defer after active maps are empty; observation changes no bytes
+ok 8 - durable task/effect/document/browser/download records defer after active maps are empty; observation changes no bytes
+  ---
+  duration_ms: 149.0548
+  type: 'test'
+  ...
+# Subtest: hash-bound confirmed documents, closed browsers and terminal downloads do not become permanent busy blockers
+ok 9 - hash-bound confirmed documents, closed browsers and terminal downloads do not become permanent busy blockers
+  ---
+  duration_ms: 113.2239
+  type: 'test'
+  ...
+# Subtest: closed browser unknown history is idle cold and after actual manager loading without changing any receipt bytes
+ok 10 - closed browser unknown history is idle cold and after actual manager loading without changing any receipt bytes
+  ---
+  duration_ms: 68.6713
+  type: 'test'
+  ...
+# Subtest: nonclosed browser resources and durable drift remain busy even when the other observation says closed
+ok 11 - nonclosed browser resources and durable drift remain busy even when the other observation says closed
+  ---
+  duration_ms: 135.3289
+  type: 'test'
+  ...
+# Subtest: corrupt closed browser operation and download schemas still defer both cold and loaded observations
+ok 12 - corrupt closed browser operation and download schemas still defer both cold and loaded observations
+  ---
+  duration_ms: 151.7638
+  type: 'test'
+  ...
+# Subtest: real runtime child replacement preserves closed unknown browser replay fences in one DeviceWorker session
+ok 13 - real runtime child replacement preserves closed unknown browser replay fences in one DeviceWorker session
+  ---
+  duration_ms: 1533.7457
+  type: 'test'
+  ...
+# Subtest: persisted maintenance requires a bound terminal receipt; unconfirmed protected work and malformed receipts defer
+ok 14 - persisted maintenance requires a bound terminal receipt; unconfirmed protected work and malformed receipts defer
+  ---
+  duration_ms: 113.8531
+  type: 'test'
+  ...
+# Subtest: corrupt, unknown, oversized, or symlinked state never becomes idle and never leaks diagnostic content
+ok 15 - corrupt, unknown, oversized, or symlinked state never becomes idle and never leaks diagnostic content
+  ---
+  duration_ms: 74.5446
+  type: 'test'
+  ...
+# Subtest: Stop, safety hold, Private Human and connection pause defer without clearing owner markers
+ok 16 - Stop, safety hold, Private Human and connection pause defer without clearing owner markers
+  ---
+  duration_ms: 98.2034
+  type: 'test'
+  ...
+# Subtest: bounded journal scans and a concurrent invocation during sampling fail closed
+ok 17 - bounded journal scans and a concurrent invocation during sampling fail closed
+  ---
+  duration_ms: 1090.7745
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5396.115

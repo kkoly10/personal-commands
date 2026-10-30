@@ -3,8 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
+import {fork} from 'node:child_process';
 import {randomUUID,createHash} from 'node:crypto';
 import {AgentRuntime} from '../src/runtime.mjs';
+import {RuntimeBridge,currentRuntimeChild} from '../src/devices/runtime-bridge.mjs';
+import {DeviceWorker} from '../src/devices/worker.mjs';
+import {jsonStable} from '../src/utils.mjs';
 import {tempConfig,directoryAlias} from './helpers.mjs';
 
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return {promise,resolve};};
@@ -15,6 +19,13 @@ async function fixture(t,overrides={}){
 }
 const snapshot=r=>r.updateReadinessSnapshot();
 const assertShadow=r=>{assert.equal(r.shadowOnly,true);assert.equal(r.activationAllowed,false);assert.equal(r.decision,'defer');assert.ok(r.reasons.includes('STABLE_TRANSPORT_NOT_INTEGRATED'));};
+const sha=value=>createHash('sha256').update(value).digest('hex');
+function closedBrowserHistory(sessionId,{owner='legacy-mcp',actionArgs}={}){
+ return {sessionId,owner,profileId:'closed-readiness-history',openOperationId:'retained-browser-open',openFingerprint:sha('retained-open'),state:'closed',controller:'agent',epoch:1,pageId:'retained-page',documentGeneration:1,viewportGeneration:1,held:[],
+  operations:[{operationId:actionArgs?.operationId??'retained-unknown-operation',fingerprint:sha(actionArgs?jsonStable(actionArgs):'unknown-action'),state:'unknown',result:{effectOutcome:'unknown'}},{operationId:'retained-dispatched-operation',fingerprint:sha('dispatched-action'),state:'dispatched'}],
+  downloads:[{artifactId:randomUUID(),state:'unknown'},{artifactId:randomUUID(),state:'inProgress'}]};
+}
+async function browserReceipt(config,record){const file=path.join(config.stateDir,'managed-browser','receipts',record.sessionId+'.json');await fs.mkdir(path.dirname(file),{recursive:true,mode:0o700});const bytes=JSON.stringify(record);await fs.writeFile(file,bytes,{mode:0o600});return {file,bytes};}
 
 test('real health exposes bounded shadow readiness without counting its own observation or acquiring browser authority',async t=>{
  const {config,runtime}=await fixture(t);
@@ -99,8 +110,62 @@ test('hash-bound confirmed documents, closed browsers and terminal downloads do 
  const browser=randomUUID(),browserFile=path.join(runtime.registry.browserSessions.archive,browser+'.json');await fs.mkdir(runtime.registry.browserSessions.archive,{recursive:true,mode:0o700});await fs.writeFile(browserFile,JSON.stringify({sessionId:browser,state:'closed',operations:[{state:'observed'}],downloads:[{state:'completed'}]}),{mode:0o600});
  await fs.mkdir(runtime.registry.downloadManager.downloadStateDir,{recursive:true,mode:0o700});for(const status of ['completed','cancelled','failed']){const id=randomUUID();await fs.writeFile(path.join(runtime.registry.downloadManager.downloadStateDir,id+'.json'),JSON.stringify({id,status}),{mode:0o600});}
  let r=await snapshot(runtime);assertShadow(r);assert.equal(r.resourceState,'observed_idle');assert.equal(r.counts.documentJournal,0);assert.equal(r.counts.browserJournal,0);assert.equal(r.counts.downloadJournal,0);assert.ok(!JSON.stringify(r).includes('private-'));
- await fs.writeFile(browserFile,JSON.stringify({sessionId:browser,state:'closed',operations:[{state:'unknown'}],downloads:[]}),{mode:0o600});r=await snapshot(runtime);assert.equal(r.counts.browserJournal,1);assert.equal(r.resourceState,'busy');
+ await fs.writeFile(browserFile,JSON.stringify({sessionId:browser,state:'closed',operations:[{state:'unknown'}],downloads:[]}),{mode:0o600});r=await snapshot(runtime);assert.equal(r.counts.browserJournal,0);assert.equal(r.resourceState,'observed_idle');
  await fs.writeFile(path.join(job,'command.json'),'changed-private-input',{mode:0o600});r=await snapshot(runtime);assert.equal(r.resourceState,'unknown');assert.ok(r.unavailable.includes('documentJournal'));
+});
+
+test('closed browser unknown history is idle cold and after actual manager loading without changing any receipt bytes',async t=>{
+ const {config,runtime}=await fixture(t),record=closedBrowserHistory(randomUUID()),saved=await browserReceipt(config,record);
+ const assertIdle=async()=>{const r=await snapshot(runtime);assert.equal(r.resourceState,'observed_idle');assert.deepEqual(r.unavailable,[]);for(const key of ['browsers','humanBrowsers','browserEffects','browserDownloads','browserJournal'])assert.equal(r.counts[key],0,key);assert.equal(await fs.readFile(saved.file,'utf8'),saved.bytes);const permit=await runtime.tryQuiesceForUpdate();assert.equal(permit.decision,'quiesced');runtime.resumeAfterUpdateDeferral();};
+ await assertIdle();assert.equal(runtime.registry.browserSessions.initPromise,undefined);
+ await runtime.registry.browserSessions.init();const loaded=runtime.registry.browserSessions.sessions.get(record.sessionId);
+ assert.equal(loaded.state,'closed');assert.equal(loaded.operations.get('retained-dispatched-operation').state,'unknown');assert.equal(loaded.downloads.size,2);
+ await assertIdle();assert.equal(JSON.parse(await fs.readFile(saved.file,'utf8')).operations[1].state,'dispatched','readiness and manager loading must not rewrite history');
+});
+
+test('nonclosed browser resources and durable drift remain busy even when the other observation says closed',async t=>{
+ const {config,runtime}=await fixture(t),id=randomUUID(),manager=runtime.registry.browserSessions;
+ const closed={state:'closed',controller:'agent',operations:new Map([['op',{state:'unknown'}]]),downloads:new Map([['download',{state:'unknown'}]])};
+ for(const state of ['opening','ready','recovering','recovery_required','disconnected']){
+  const saved=await browserReceipt(config,{sessionId:id,state,operations:[{state:'unknown'}],downloads:[{state:'unknown'}]});manager.sessions.set(id,closed);
+  const r=await snapshot(runtime);assert.equal(r.resourceState,'busy',state);assert.equal(r.counts.browsers,0,state);assert.equal(r.counts.browserEffects,0,state);assert.equal(r.counts.browserDownloads,0,state);assert.equal(r.counts.browserJournal,1,'durable '+state+' cannot be hidden by live.closed');assert.equal((await runtime.tryQuiesceForUpdate()).decision,'defer');assert.equal(await fs.readFile(saved.file,'utf8'),saved.bytes);
+ }
+ await browserReceipt(config,{sessionId:id,state:'closed',operations:[{state:'unknown'}],downloads:[]});
+ for(const state of ['ready','disconnected','recovery_required']){
+  manager.sessions.set(id,{...closed,state,controller:'human'});const r=await snapshot(runtime);assert.equal(r.resourceState,'busy');assert.equal(r.counts.browsers,1);assert.equal(r.counts.humanBrowsers,1);assert.equal(r.counts.browserEffects,1);assert.equal(r.counts.browserDownloads,1);assert.ok(r.unsampled.includes('browserJournal'));assert.equal((await runtime.tryQuiesceForUpdate()).decision,'defer');
+ }
+ manager.sessions.delete(id);
+});
+
+test('corrupt closed browser operation and download schemas still defer both cold and loaded observations',async t=>{
+ const {config,runtime}=await fixture(t),id=randomUUID(),manager=runtime.registry.browserSessions;
+ const base={sessionId:id,state:'closed',operations:[],downloads:[]};
+ for(const invalid of [{...base,operations:[{state:'future'}]},{...base,downloads:[{state:'future'}]},{...base,operations:null},{...base,downloads:null},{...base,operations:Array.from({length:2001},()=>({state:'unknown'}))},{...base,sessionId:randomUUID()}]){
+  const saved=await browserReceipt(config,{...invalid,sessionId:id});await fs.writeFile(saved.file,JSON.stringify(invalid),{mode:0o600});const bytes=await fs.readFile(saved.file,'utf8');
+  manager.sessions.set(id,{state:'closed',controller:'agent',operations:new Map(),downloads:new Map()});const r=await snapshot(runtime);assert.equal(r.resourceState,'unknown');assert.ok(r.unavailable.includes('browserJournal'));assert.equal((await runtime.tryQuiesceForUpdate()).decision,'defer');assert.equal(await fs.readFile(saved.file,'utf8'),bytes);manager.sessions.delete(id);
+ }
+ await browserReceipt(config,base);
+ for(const invalid of [{controller:'future',operations:new Map(),downloads:new Map()},{controller:'agent',operations:new Map([['op',{state:'future'}]]),downloads:new Map()},{controller:'agent',operations:new Map(),downloads:new Map([['download',{state:'future'}]])}]){
+  manager.sessions.set(id,{state:'closed',...invalid});const r=await snapshot(runtime);assert.equal(r.resourceState,'unknown');assert.ok(r.unavailable.includes('browsers'));assert.equal((await runtime.tryQuiesceForUpdate()).decision,'defer');manager.sessions.delete(id);
+ }
+});
+
+test('real runtime child replacement preserves closed unknown browser replay fences in one DeviceWorker session',{timeout:30000},async t=>{
+ const config=await tempConfig({mode:'full',enableBrowserControl:true}),children=[],principal='a'.repeat(64),sessionId=randomUUID();
+ const actionArgs={sessionId,operationId:'retained-unknown-browser-action',observationId:randomUUID(),action:{kind:'click',ref:'retained-opaque-ref'}},saved=await browserReceipt(config,closedBrowserHistory(sessionId,{owner:'hub-'+principal,actionArgs}));
+ const bridge=await new RuntimeBridge({config,deviceToken:'owned-runtime-fixture-device-token-12345',stateDir:path.join(config.__root,'dispatch-intents'),spawnChild:(...args)=>{const child=fork(...args);children.push(child);return child;},verifyRelease:async version=>({childPath:currentRuntimeChild,runtimeRoot:path.resolve('src'),releaseDigest:sha('fixture-'+version),sourceCommit:String(version).repeat(40),treeDigest:sha('fixture-tree-'+version)})}).init();
+ t.after(async()=>{bridge.controlWatcher?.close();for(const child of children)if(child.exitCode===null&&child.signalCode===null)child.kill();await Promise.all(children.map(child=>child.exitCode!==null||child.signalCode!==null?Promise.resolve():new Promise(resolve=>child.once('exit',resolve))));await fs.rm(config.__root,{recursive:true,force:true});});
+ // Only release inventory verification is injected. Child processes, runtime,
+ // lazy browser metadata loading, receipt replay and the update fence are real.
+ assert.equal((await bridge.activateVerifiedRelease(await bridge.stageVerifiedRelease(1))).decision,'activated');const firstPid=bridge.childPid,receipts=[];
+ const worker=new DeviceWorker({config:{deviceId:randomUUID()},runtime:bridge,stateDir:config.__root,request:async(_config,_url,options)=>{receipts.push(options.body);return {};}}),workerSession=worker.session;
+ const run=async(id,tool,args)=>worker.execute({id,principal,deadline:Date.now()+10000,tool,args});
+ await run('load-closed-browser-before','browser.profiles',{});assert.equal(receipts.at(-1).result.profiles[0].state,'closed');
+ await run('unknown-browser-before','browser.session.act',actionArgs);assert.equal(receipts.at(-1).result.replayed,true);assert.equal(receipts.at(-1).result.effectOutcome,'unknown');
+ assert.equal((await bridge.activateVerifiedRelease(await bridge.stageVerifiedRelease(2))).decision,'activated');assert.notEqual(bridge.childPid,firstPid);assert.equal(worker.session,workerSession);
+ await run('unknown-browser-after','browser.session.act',actionArgs);assert.equal(receipts.at(-1).result.replayed,true);assert.equal(receipts.at(-1).result.effectOutcome,'unknown');
+ await run('conflicting-browser-after','browser.session.act',{...actionArgs,action:{kind:'key',key:'Enter'}});assert.equal(receipts.at(-1).result.error.code,'BROWSER_OPERATION_CONFLICT');
+ assert.equal(await fs.readFile(saved.file,'utf8'),saved.bytes);assert.equal(JSON.parse(await fs.readFile(saved.file,'utf8')).operations[0].state,'unknown');assert.ok(receipts.every(row=>row.session===workerSession));assert.equal((await bridge.retire()).decision,'retired');
 });
 
 test('persisted maintenance requires a bound terminal receipt; unconfirmed protected work and malformed receipts defer',async t=>{

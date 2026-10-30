@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "state": "held_by_root_pending_corrected_frozen_D_no_A_activation",
+  "liveMutationPerformed": false,
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "computer": "DESKTOP-GK1O0VJ",
+  "expectedOldWorkerPid": 15256,
+  "oldRoot": "C:/Users/Komlan/PersonalCommands/releases/1e73dad2bcf4611f4ab1659b68e2923d9b397adf/agent",
+  "newRoot": "C:/Users/Komlan/PersonalCommands/releases/07a1aa112e822bdd1e599314246e841522ea9aea/agent",
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "expectedPreparedTreeDigest": "8f6a9a61ba6fceed425493a4c031b3c8d31eddfa49f8caf5aaf7849df45cde8e",
+  "transaction": {
+    "file": "activate-windows11-fleet-07a1aa1.ps1",
+    "sha256": "2878d9c4a19b0b667d450027a95ae63e3c26f50d892ca355e508db1ec40ccf5d"
+  },
+  "helper": {
+    "file": "windows11-adoption-07a1aa1-helper.mjs",
+    "sha256": "39cb8f6f384cf016fdd81391305bc7e09e1708fc9de5f738a92176fd2e207761"
+  },
+  "checks": {
+    "bundledNodeSyntax": "passed",
+    "powerShellParser": "passed",
+    "defaultPreparedOnlyExecution": "passed_no_live_mutations",
+    "actualOldTaskActionMatchesShippedLifecycleContract": true,
+    "actualOldPrincipal": {
+      "logonType": "Interactive",
+      "runLevel": "Limited",
+      "enabled": true,
+      "state": "Running"
+    },
+    "signedOfferAndPreparedTreeReadOnlyVerification": "passed_before_idle_gate",
+    "fourDpapiFullOwnerControlsAndProtected11Preflight": "passed_before_idle_gate",
+    "firstReadOnlyIdlePreflight": "refused_historical_browser_records_preserved",
+    "boundedBrowserReconciliation": "exact_two_pinned_ready_receipts_actual_recovery_required_pages_empty",
+    "latestReadOnlyPreflight": "refused_expired_historical_status_observation_without_weakening_120_second_limit"
+  },
+  "independentReview": {
+    "agent": "/root/dependency_review",
+    "disposition": "Original bounded-browser snapshot PS18a8e745/helper39cb8f6f cleared. Subsequent35second actual-native-zero observation wait PS2878d9c4 is prepared and syntaxchecked, narrow final peerreview pending; root paused A adoption for a corrected product release.",
+    "scope": "read_only_source_review_no_live_calls_tests_or_edits"
+  },
+  "preservation": {
+    "allBrowserReceiptBytesAndUnknownOperationHistory": "inventory_sha256_before_after_and_rollback_no_rewrite_close_recover_or_replay",
+    "allFourDpapiBeforeStart": "exact_hashes",
+    "threePairingAndOwnerDpapiAfterStart": "exact_hashes",
+    "meshRecoveryDpapiAfterStart": "normal_shipped_worker_owned_refresh_recorded_separately",
+    "fullStopPrivacyPauseOwnerSettingsAndAdministrator11": "exact_hashes_unchanged",
+    "oldRootAndExactTaskXml": "retained"
+  },
+  "rollback": "Only before any possible new-worker start, with exact owned task/bootstrap hash, unchanged controls/browser history, no new process, real device authority and no release/dispatch/custody/staging advance. Otherwise retain state for reconciliation and never retry an unknown effect.",
+  "legacyIdleObservationOnly": true,
+  "residualRace": "The installed legacy runtime has no atomic all-ingress drain. The root explicitly accepted one-time owner-development adoption based on fresh actual idle observations while it is the only operator. A later cloud, Mesh or local request can race the initial observation. No admission hold is fabricated and no owner controls are changed.",
+  "postActivation": "Not activated. Windows remains on legacy1e73. Root will independently verify any future final-release activation; current A installer was stage-only.",
+  "knownLaunches": [
+    {
+      "attempt": 1,
+      "transactionDirectory": "windows11-adoption-07a1aa1-322c13e88b7e4db1ae128283a503e9ca",
+      "outcome": "ADOPTION_FRESH_IDLE_OBSERVATION_REQUIRED",
+      "phase": "refused_before_old_task_mutation",
+      "newWorkerMayHaveStarted": false
+    },
+    {
+      "attempt": 2,
+      "transactionDirectory": "windows11-adoption-07a1aa1-077deabb6ee244cba9b9040bcf340f57",
+      "outcome": "ADOPTION_NATIVE_WORKER_NOT_IDLE_OR_CHANGED",
+      "phase": "refused_before_old_task_mutation",
+      "newWorkerMayHaveStarted": false
+    }
+  ],
+  "hold": {
+    "rootExplicitlyRevokedAActivation": true,
+    "noFurtherPcCallsOrLaunches": true,
+    "reason": "Root is qualifying corrected shared readiness behavior for closed historical browser journals; initial Windows adoption will target the final frozen release."
+  }
+}

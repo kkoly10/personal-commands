@@ -1,0 +1,85 @@
+{
+  "at": "2026-10-30T13:48:10.834Z",
+  "directory": "/var/lib/personal-commands-browser/runtime/managed-browser/receipts",
+  "receiptCount": 6,
+  "receipts": [
+    {
+      "id": "1fa63609-64a8-4a56-859a-5c589ace7bc5",
+      "state": "closed",
+      "controller": "transitioning",
+      "operations": {
+        "observed": 1,
+        "unknown": 1
+      },
+      "downloads": {},
+      "bytes": 1399,
+      "sha256": "c41379c1cb8aac90f441b4afc30c265b19cb5bcb0fa3dffc2850869f7f2a3beb",
+      "preserved": true
+    },
+    {
+      "id": "24ec770f-9ba3-40be-b36c-19258d55a3bd",
+      "state": "closed",
+      "controller": "transitioning",
+      "operations": {
+        "unknown": 1,
+        "observed": 1
+      },
+      "downloads": {},
+      "bytes": 1366,
+      "sha256": "3a4892ccba23e6b25da388c92f04ef066812ab08c07cd70be0156019f99e40e6",
+      "preserved": true
+    },
+    {
+      "id": "37339a48-4563-4d7f-92e0-460d6d18acb7",
+      "state": "disconnected",
+      "controller": "transitioning",
+      "operations": {
+        "observed": 4
+      },
+      "downloads": {},
+      "bytes": 5345,
+      "sha256": "db72f8a96932bebdbbed05d7eef4b0545dc55bfa2345bf7b805e9bdcc4318b03",
+      "preserved": true
+    },
+    {
+      "id": "3bdb16b2-7f8a-40c8-b2ab-47bbfbc1a976",
+      "state": "closed",
+      "controller": "transitioning",
+      "operations": {},
+      "downloads": {},
+      "bytes": 478,
+      "sha256": "3a6f4457d8702be43e6420c2fe5fd9be2494837c6dcb94a2614103cdd0d0b351",
+      "preserved": true
+    },
+    {
+      "id": "4a0437a1-c980-43f8-81ff-6a2c52e2e108",
+      "state": "closed",
+      "controller": "transitioning",
+      "operations": {
+        "unknown": 1,
+        "observed": 1
+      },
+      "downloads": {},
+      "bytes": 2073,
+      "sha256": "a0e1bf97253893cb3c48d44dae008bbb6edcc328ce6bcf83f1df9209fbdcf5d7",
+      "preserved": true
+    },
+    {
+      "id": "91a635d6-1835-4034-a7f5-83853740d950",
+      "state": "closed",
+      "controller": "transitioning",
+      "operations": {
+        "not_started": 1,
+        "unknown": 1
+      },
+      "downloads": {},
+      "bytes": 1281,
+      "sha256": "a1ecf6141b1b3976810449bcf54a09047c741013e283715847464984906d0191",
+      "preserved": true
+    }
+  ],
+  "liveChromeCount": 0,
+  "chrome": [],
+  "noUrlsOrOwnerValuesEmitted": true,
+  "noReceiptMutations": true
+}

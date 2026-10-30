@@ -6696,14 +6696,14 @@
         "securityPolicyChanged": false,
         "evidence": "docs/evidence/2026-10-29/account-updates/windows-maintenance-state-fix/qualification.json"
       },
-      "installedBootstrapEnabled": false,
+      "installedBootstrapEnabled": true,
       "installedBootstrapGapEvidence": "docs/evidence/2026-10-29/account-updates/installed-bootstrap-gap-assessment-aa1686bb.json",
       "productionReleasePublished": true,
       "actualCloudContinuityQualified": false,
       "publicInstallersUpdated": false,
       "sharedFleetRollout20261030": {
         "scopeId": "SCOPE-078",
-        "status": "RELEASE_PUBLISHED_INITIAL_ADOPTION_PENDING",
+        "status": "LINUX_FIRST_RELEASE_ACTIVE_READINESS_REPAIR_REQUIRED_OTHER_ADOPTIONS_HELD",
         "report": "docs/SHARED-FLEET-UPDATER-2026-10-30.md",
         "macFocused": {"pass": 65, "fail": 0, "skip": 0},
         "actualDisposablePostgresQualified": true,
@@ -6722,7 +6722,12 @@
         "automaticOfferRenewalEnabled": true,
         "fleetActivated": false,
         "windows10InstallDeferredForSeparateUpgrade": true,
-        "linuxBrowserWorkerAdapterDelivered": false,
+        "linuxBrowserWorkerAdapterDelivered": true,
+        "installedUpdaterDeviceIds": ["b4ff2339-14ae-46a1-a4c7-e4de031bba66"],
+        "automaticNextReleaseDeliveryQualified": false,
+        "closedHistoryReadinessFixFocused": {"pass": 17, "fail": 0, "skip": 0},
+        "linuxOldDisconnectedBrowserSupportedRecoveryClosed": true,
+        "linuxHistoricalUnknownOperationsPreserved": true,
         "evidence": "docs/evidence/2026-10-30/fleet-live-rollout/"
       },
       "evidence": "docs/evidence/2026-10-29/account-updates/"
