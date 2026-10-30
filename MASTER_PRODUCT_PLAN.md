@@ -2,6 +2,8 @@
 
 ## Current authority
 
+**October 30 product scope:** [One core, two independent paths](docs/PRODUCT-ARCHITECTURE-TWO-PATHS.md): Personal Commands Personal and Kocre IT. The personal-first acceptance gates below do not defer the independent Kocre service/AI Technician architecture. Historical evidence and all existing execution requirements remain preserved.
+
 **Personal-first; evidence-gated; AI optional.** Follow [current execution gates](docs/ROADMAP-REALIGNMENT-2026-10-15.md) and the [status ledger](docs/ROADMAP-STATUS.json), not chronological version headings as a to-do queue. Original requirements are retained in [traceability](docs/ROADMAP-TRACEABILITY.json) and the [complete prior master plan](docs/roadmap-history/2026-10-15/MASTER_PRODUCT_PLAN.md).
 
 ## North star

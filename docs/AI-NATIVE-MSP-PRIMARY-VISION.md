@@ -1,14 +1,14 @@
-# Personal Commands — AI-Native MSP Primary Technical Vision
+# Personal Commands — Kocre IT MSP Path Technical Vision
 
-This is the **primary technical direction** for Personal Commands.
+**Scope correction — October 30, 2026:** This is the primary technical direction **for the Kocre MSP product path**, not for the independent Personal Commands Personal product or the whole shared core. The [two-path product architecture](PRODUCT-ARCHITECTURE-TWO-PATHS.md) governs that distinction.
 
-Personal Commands is the endpoint and control-plane substrate for Kocre IT's human-supervised, AI-native MSP. Its original personal remote-computing purpose remains valuable and must keep working, but new architecture should converge on the Kocre AI Technician rather than treating ChatGPT or any other chat client as the permanent brain.
+Personal Commands remains the endpoint and control-plane substrate for Kocre IT's human-supervised, AI-native MSP. The independent standalone personal/commercial remote-computing assistant is a first-class product with a built-in local open-weight reasoning ambition and optional external AI clients. **MSP-specific work** should converge on Kocre's centrally operated AI Technician; Kocre endpoints do not need a local model or a customer ChatGPT subscription.
 
-The commercial/system architecture is defined in Kocre IT's `docs/AI-NATIVE-MSP-PRIMARY-VISION.md`.
+The controlling Kocre service architecture remains [Kocre IT's primary vision](https://github.com/kkoly10/IT-Support-E-commerce/blob/main/docs/AI-NATIVE-MSP-PRIMARY-VISION.md).
 
 ## Single target mode
 
-There is one target runtime:
+For the Kocre MSP product path, there is one target closed-loop operating mode:
 
 > **Event/ticket → Kocre AI Technician → exact tenant/device context → Personal Commands tools/runbook → action → independent verification → ticket/activity writeback → human supervision/escalation.**
 
@@ -32,9 +32,9 @@ Managed client computers should install a branded Kocre endpoint package based o
 
 The endpoint must eventually support secure organization/device enrollment, persistent connectivity, telemetry, exact-device execution, verification, Mesh integration and lifecycle/update/recovery suitable for many independent customer environments.
 
-## Core engineering priority
+## Core engineering priority — Kocre MSP path
 
-New work should preferentially close these gaps:
+Kocre-specific work should preferentially close these gaps. This list must not override Personal Commands Personal's own remote-computing, local-AI and installer requirements:
 
 1. Multi-tenant organization/site/user/device/workload identity.
 2. Secure commercial endpoint enrollment and lifecycle.
@@ -76,4 +76,4 @@ A command returning successfully is not proof of remediation. The final state mu
 
 ## Success condition
 
-Personal Commands reaches its MSP purpose when Kocre's AI Technician can receive a routine ticket or monitoring event, investigate and remediate the exact managed environment, independently verify the outcome, write back useful evidence, and involve a human only when the work actually requires supervision or escalation.
+The Kocre MSP integration reaches its purpose when Kocre's AI Technician can receive a routine ticket or monitoring event, investigate and remediate the exact managed environment, independently verify the outcome, write back useful evidence, and involve a human only when the work actually requires supervision or escalation.

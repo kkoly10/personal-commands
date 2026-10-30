@@ -1,19 +1,28 @@
 # Personal Commands
 
-> **Primary technical vision:** [AI-Native MSP Primary Technical Vision](docs/AI-NATIVE-MSP-PRIMARY-VISION.md). This supersedes older product-direction assumptions when they conflict, while preserving their evidence and verified requirements.
+> **Product architecture — October 30, 2026:** [One shared core, two independent product paths](docs/PRODUCT-ARCHITECTURE-TWO-PATHS.md) defines Personal Commands product identity. The [Kocre MSP technical vision](docs/AI-NATIVE-MSP-PRIMARY-VISION.md) governs **Kocre-specific** decisions, not the separate standalone product. Existing execution gates, current owner controls, acceptance evidence and active workstreams remain preserved.
 
-A personal-first workspace for **Mac and Windows, direct human control, optional AI clients and deterministic automation**.
+Personal Commands is a model-independent Mac/Windows remote-computing and computer-execution foundation. A human can use its controls directly; deterministic workflows and optional AI clients share the supported native capabilities.
 
+## One shared core, two independent product paths
 
-## North Star: the AI-native MSP control plane
+### Path A — Personal Commands Personal
 
-Personal Commands is no longer only a phone-to-computer productivity tool. Its long-term technical role is to become the **Kocre IT control plane for a human-supervised, AI-native MSP**.
+A standalone, downloadable remote-computing assistant for individuals, developers and operators. It supports direct screen, file, terminal and workflow controls **without any AI subscription**. On supported hardware, a built-in, locally downloaded open-weight model can interpret natural-language requests and propose tool actions **without requiring ChatGPT, Claude or a paid inference API**. External AI remains optional, and manual/explicit deterministic operation must remain useful without a model. Model intelligence, compatibility, installation and observed success are not guaranteed until measured.
 
-The commercial goal is not “AI replaces the technician.” Personal Commands is being built for **one full closed-loop operating mode from the beginning**:
+### Path B — Kocre IT AI-native MSP
+
+A separately operated managed IT business uses the same endpoint/control-plane technology. Kocre's centrally hosted AI Technician receives an alert or support ticket, binds exact tenant/device and service-entitlement context, investigates, selects runbooks, acts through Personal Commands, independently verifies outcomes, updates the customer record and escalates as needed. Kocre-managed endpoints do not require a local LLM or a customer's ChatGPT subscription.
+
+**The products share core execution technology, not customers, entitlements, billing, model deployment, private data or authority.** Personal Full Control is not an MSP tenant grant. See [the product boundary and ownership contract](docs/PRODUCT-ARCHITECTURE-TWO-PATHS.md) before making cross-product changes.
+
+## Kocre IT path — technical direction and maturity
+
+The following Kocre-focused architecture and capability-maturity sections apply to **the MSP path only**. For Kocre, one full closed-loop operating mode is the target:
 
 > **Customer request or telemetry → verified tenant/device context → AI diagnosis → runbook/tool selection → action → independent verification → ticket/activity writeback → human supervision or escalation when required.**
 
-There are no separate long-term “advice-only,” “one-click,” and “autonomous” architecture stages. Components may be tested independently, but every interface must support the final mode. The end state is that routine MSP work is initiated and performed by AI through Personal Commands without the owner manually starting a ChatGPT conversation, while a human technician supervises exceptions, customer communication and consequential decisions.
+Components may be tested incrementally; no separate long-term advice-only and autonomous MSP architectures are implied. This is not a claim that the complete MSP loop is currently deployed. The standalone product's distribution and monetization live in [its commercialization plan](COMMERCIALIZATION_PLAN.md).
 
 ### Build vs partner
 

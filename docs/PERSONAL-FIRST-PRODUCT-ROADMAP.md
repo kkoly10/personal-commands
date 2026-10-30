@@ -1,5 +1,7 @@
 # Personal Commands — Personal-First Product Roadmap
 
+> **October 30 path scope:** This roadmap governs personal-owner utility and the standalone Personal Commands Personal product, not Kocre IT's independent first-customer activation or the centralized AI Technician. See [the shared-core/two-path product architecture](PRODUCT-ARCHITECTURE-TWO-PATHS.md). Here, “commercial work deferred” refers to broad standalone Personal Commands commercialization, **not** Kocre's separately authorized MSP service.
+
 > **Roadmap authority — 2026-10-15:** The ten original pillars below remain committed. New coordination/workflow slices do not complete or replace them. See [current gates](ROADMAP-REALIGNMENT-2026-10-15.md) and [status](ROADMAP-STATUS.json).
 
 Date: 2026-10-16 (priority refreshed; all original ten capability pillars retained)
