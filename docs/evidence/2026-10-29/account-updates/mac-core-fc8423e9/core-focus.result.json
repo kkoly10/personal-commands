@@ -1,0 +1,28 @@
+{
+  "checkpoint": "fc8423e9c7e29e8276f977c49a7f646b810f0409",
+  "startedAt": "2026-10-30T01:36:09.257Z",
+  "endedAt": "2026-10-30T01:37:15.106Z",
+  "exitCode": 0,
+  "signal": null,
+  "files": [
+    "tests/account-updates-boundaries.test.mjs",
+    "tests/account-updates-prototype.test.mjs",
+    "tests/account-updates-recovery.test.mjs",
+    "tests/account-updates-lifecycle.test.mjs",
+    "tests/account-updates-demo-manifest.test.mjs",
+    "tests/release-offer.test.mjs"
+  ],
+  "args": [
+    "--import",
+    "./tests/isolate-state-env.mjs",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "tests/account-updates-boundaries.test.mjs",
+    "tests/account-updates-prototype.test.mjs",
+    "tests/account-updates-recovery.test.mjs",
+    "tests/account-updates-lifecycle.test.mjs",
+    "tests/account-updates-demo-manifest.test.mjs",
+    "tests/release-offer.test.mjs"
+  ]
+}

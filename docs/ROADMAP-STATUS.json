@@ -6503,7 +6503,16 @@
     "hostBindingRefreshed": true,
     "liveOwnerImageVerified": true,
     "liveExactWindowInputReadbackVerified": true,
-    "workerDeadAiKvmQualified": false
+    "workerDeadAiKvmQualified": false,
+    "snapshotTimeoutFollowup20261029": {
+      "statusAtQualification": "SOURCE_CORRECTED_CONTROLLED_FIXTURE_VERIFIED_NOT_DEPLOYED",
+      "report": "docs/MESH-KVM-SNAPSHOT-TIMEOUT-2026-10-29.md",
+      "verifiedImageOnlyAfterExactNativeTimeout": true,
+      "targetSelectorsCannotBroadenToDesktop": true,
+      "nativeCodeChanged": false,
+      "liveBothHelperTimeoutCauseResolved": false,
+      "cloudDeployedAtQualification": false
+    }
   },
   "windowsAuthorizedPasswordInput20261028": {
     "scope": "SCOPE-075",
@@ -6521,6 +6530,8 @@
   },
   "accountUpdatePrototype20261026": {
     "status": "ADVERSARIAL_REPAIRS_AND_REAL_RUNTIME_INTEGRATION_IN_PROGRESS",
+    "prototypeMeasurementsAreHistorical": true,
+    "prototypeMeasurementDate": "2026-10-26",
     "customerCount": 0,
     "scope": "OWNER_ACCOUNT_FIRST",
     "sourceBase": "1047e70e2f6db66cfa79eed2d32ef5af5bfab7c6",
@@ -6557,6 +6568,19 @@
     "reconciledMain": "e84afcbd021df7e8ed17fc5ad403aba2bcfd5756",
     "finalCombinedEvidence": "docs/evidence/2026-10-26/account-updates/reconciled-verification.json",
     "pullRequest": 49,
-    "repairReport": "docs/ACCOUNT-UPDATES-REPAIR-AND-INTEGRATION-2026-10-29.md"
+    "repairReport": "docs/ACCOUNT-UPDATES-REPAIR-AND-INTEGRATION-2026-10-29.md",
+    "repairQualification20261029": {
+      "reconciledMain": "85497a07be8ee59942a53434963fde54f2b6e80a",
+      "coreCheckpoint": "fc8423e9c7e29e8276f977c49a7f646b810f0409",
+      "macCore": {"pass": 78, "fail": 0, "skip": 0},
+      "actualResourceGateSourceIntegrated": true,
+      "actualDeviceWorkerComposition": "EXPLICIT_OPT_IN_SOURCE",
+      "combinedImmutableQualification": "PENDING",
+      "installedBootstrapEnabled": false,
+      "productionReleasePublished": false,
+      "actualCloudContinuityQualified": false,
+      "publicInstallersUpdated": false,
+      "evidence": "docs/evidence/2026-10-29/account-updates/"
+    }
   }
 }

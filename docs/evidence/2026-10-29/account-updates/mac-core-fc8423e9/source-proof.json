@@ -1,0 +1,36 @@
+{
+  "checkpoint": "fc8423e9c7e29e8276f977c49a7f646b810f0409",
+  "tree": "91feac66c9f65aba7fe503cf359f413bb78ff43f",
+  "root": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Account-Update-Mac-20261029-fc8423e9",
+  "evidence": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Account-Update-Mac-Evidence-20261029-fc8423e9",
+  "donor": "/Users/komlankouhikocrecyolympe/Documents/PC-Full-Control-Authorization-20261029/agent",
+  "node": "v26.7.0",
+  "arch": "arm64",
+  "lockSha256": "0bfdd23595d7967d023ab7825a192d81fa1a1b2ff4b43a33cae059927d8afadc",
+  "dependencyPackages": 8,
+  "dependencyFileCount": 1617,
+  "dependencyInventorySha256": "eca1cfd5a27b8f8b0a54af0242668764c4f5f5afabe6eba20a8a9749eb204877",
+  "sourceFileCount": 2746,
+  "sourceInventorySha256": "f8b6cbbaa845cc9833d4a2a5b5dfc0bb4e4b751450ad5f6f9a5539944a7038fd",
+  "native": [
+    {
+      "source": "Accessibility.swift",
+      "sourceSha256": "1dc5fb0be395bbe9b76b24726a9ffb07db6479eefd67816190f4d5e6feead245",
+      "binary": "komlan-ax",
+      "binarySha256": "d462ad5a03741962d3a20237965ecc35c5ff8f55a798b8f1d974e99d95fe2236"
+    },
+    {
+      "source": "SystemDialogs.swift",
+      "sourceSha256": "08330a226c4da9f45a2088615a2ddef5aa6df5088c132246ec35210e21955fd2",
+      "binary": "komlan-dialogs",
+      "binarySha256": "813938806d23961291ea9d00a92ee1d701424711a9ccf95c6793cc91e2eb2177"
+    },
+    {
+      "source": "DocumentOCR.swift",
+      "sourceSha256": "bdf05a07ec990bc3909adebea2aebd15e705d5cc9927033670439125e02415c1",
+      "binary": "pc-document-ocr",
+      "binarySha256": "9166761fb783ed92c5377098b33f15bbe1f56a1281f9ab0a73454a6e3ded7a87"
+    }
+  ],
+  "gitStatus": ""
+}

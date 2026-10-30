@@ -1,0 +1,45 @@
+{
+  "verdict": "PASS for implemented publisher/archive verification and retained-offer contract",
+  "validation": {
+    "selection": "release-archive.test.mjs + release-publisher.test.mjs + release-offer.test.mjs",
+    "actualNativeWindowsTarCompatibility": "Passed actual System32/tar.exe companion command using regular files and a PAX long path.",
+    "remainingArchiveInspectionDirectories": 0,
+    "failed": 0,
+    "staticCheck": "536 JavaScript modules; dependencies exactly pinned",
+    "passed": 51,
+    "skipped": 0
+  },
+  "fixedFindings": [
+    "CLI reads plan/private key through bounded identity-bound no-follow handles; path replacement/growth rejects before output.",
+    "Publisher extracts exact hash-bound compressed snapshot into private owned inspection root and verifies that extracted source/inventory matches the signed artifact.",
+    "Final expiry is rechecked after all archive/tree readbacks.",
+    "Forged caller metadata is rejected by the release-offer private WeakSet before archive I/O or temporary allocation.",
+    "Archive digesting uses nonblocking no-follow descriptor identity checks, including ctime and current pathname regularity."
+  ],
+  "archiveProfile": {
+    "filesystem": "Regular files and directories only; no links, devices, FIFO, sparse/unknown metadata, traversal or aliases",
+    "cleanup": "Await file-writer completion, validate exact newly owned temporary target, recursively remove only that target",
+    "layout": "Exactly one initial explicit directory and all members under it, stripped once",
+    "format": "tar.gz only; publisher explicitly rejects zip",
+    "callback": "withVerifiedReleaseArchive exposes verified inspection bytes only within callback lifetime; all files mode0600, not runnable/preserved executable permissions",
+    "associations": "Archive source and inventory digest verified; COMPANION platform/arch/source binding required when metadata exists",
+    "bounds": "512 MiB compressed, 2 GiB actual decompressed bytes including headers, 512 MiB per regular entry, 50000 entries+metadata, path/depth/component bounds"
+  },
+  "limitations": [
+    "Native OS build, code signing and executable-mode qualification remain separate; summary nativePlatformVerified=false.",
+    "Existing link-containing companion packages require an explicitly qualified regular-file builder profile; links are refused, never silently dropped.",
+    "High-water comparisons require caller-supplied durable context; these helpers do not persist channel watermarks.",
+    "No upload, publication, installed runtime, configured publisher key or trust root changed. Signing keys used by tests were disposable fixture keys."
+  ],
+  "sourceHashes": {
+    "agent/package.json": "258B1569E9A5BE4CFA03C3AC73B531391118B857C9FED0626A122590A41704AB",
+    "agent/package-lock.json": "CC0BDD7030BD8B4E3EAA96DF1476E82B55FF5BCB01288E70E215FE4DF3AE0341",
+    "agent/src/updates/release-archive.mjs": "B638006D6D12A04CA645F77F608CCA0BF97809739971552F56C7D894396F4D70",
+    "agent/src/updates/release-publisher.mjs": "FC6FADFE2A9D75949846390A7C2824B11E7A98DEEDF550BE9BA85E7E24F57818",
+    "agent/src/updates/release-offer.mjs": "AACA5F89FF8B1790D3AF3380968FAAE41981BD94705754FB736ABD7996433A93",
+    "agent/scripts/create-release-offer.mjs": "16EA464962D4BE2A5CFD6473107DFAD40862BFF75777C79A23DE9795BC575981",
+    "agent/tests/release-archive.test.mjs": "958BE00D2D08A5D8DFA148440EF70FF652E2470DB040312D5BF5966D57B2F3C5",
+    "agent/tests/release-publisher.test.mjs": "3CC3ECB1F74209C41D96BB58C888D274B79F2CA159302C5F5D01171962D469A2",
+    "agent/tests/release-offer.test.mjs": "90C08733D1F5491C81955E9839578E91844103A37F7CB761DED524B90D0C340E"
+  }
+}

@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {generateKeyPairSync} from 'node:crypto';
-import {signReleaseOffer,verifyReleaseOffer,stageReleaseArtifact,verifyReleaseTree} from '../src/updates/release-offer.mjs';
+import {signReleaseOffer,verifyReleaseOffer,verifyRetainedReleaseOffer,createReleaseTreeVerifier,stageReleaseArtifact,verifyReleaseTree} from '../src/updates/release-offer.mjs';
 import {inventory,sha256} from '../src/installation/release-kit.mjs';
 
 function fixture(){
@@ -79,5 +79,17 @@ test('staged tree source and inventory must match the signed package before chil
  const files=await inventory(root),treeDigest=sha256(JSON.stringify(files));await fs.writeFile(path.join(root,'RELEASE.json'),JSON.stringify({schemaVersion:1,sourceCommit:f.manifest.sourceCommit,treeDigest,files}));
  f.manifest.artifacts[1].treeDigest=treeDigest;const accepted=verifyReleaseOffer(f.envelope(f.manifest),f.context),verified=await verifyReleaseTree(root,accepted);
  assert.equal(verified.releaseDigest,accepted.digest);assert.equal(verified.childPath,path.join(root,'src/devices/runtime-child.mjs'));
+ const verifySelection=createReleaseTreeVerifier({...f.context,highestSequence:2,highestDigest:'c'.repeat(64)}),input={root,envelope:f.envelope(f.manifest),purpose:'rollback'};
+ await assert.rejects(verifySelection(input),{code:'RELEASE_DOWNGRADE_REJECTED'});
+ const rollback=await verifySelection(input,{purpose:'rollback',expectedReleaseDigest:accepted.digest});assert.equal(rollback.releaseDigest,accepted.digest);assert.equal(rollback.runtimeRoot,root);
  await fs.appendFile(verified.childPath,'// changed');await assert.rejects(verifyReleaseTree(root,accepted),{code:'RELEASE_CONTENT_DRIFT'});
+});
+test('retained rollback permits only the exact previously qualified offer without lowering a watermark',async t=>{
+ const root=await temp(t),f=fixture(),envelope=f.envelope(f.manifest),accepted=verifyReleaseOffer(envelope,f.context),context={...f.context,now:f.manifest.expiresAt+1,highestSequence:2,highestDigest:'c'.repeat(64)};
+ assert.throws(()=>verifyReleaseOffer(envelope,context),{code:'RELEASE_EXPIRED'});
+ assert.throws(()=>verifyRetainedReleaseOffer(envelope,context,'d'.repeat(64)),{code:'RELEASE_RETAINED_DIGEST_MISMATCH'});
+ assert.throws(()=>verifyRetainedReleaseOffer(envelope,f.context),{code:'RELEASE_RETAINED_DIGEST_MISMATCH'});
+ const retained=verifyRetainedReleaseOffer(envelope,context,accepted.digest);assert.equal(retained.digest,accepted.digest);assert.equal(context.highestSequence,2);
+ await assert.rejects(stageReleaseArtifact(retained,{directory:root,fetchImpl:async()=>{throw Error('must not fetch');}}),{code:'RELEASE_RETAINED_NOT_STAGABLE'});
+ assert.throws(()=>verifyRetainedReleaseOffer(envelope,{...context,accountId:'other'},accepted.digest),{code:'RELEASE_ACCOUNT_MISMATCH'});
 });

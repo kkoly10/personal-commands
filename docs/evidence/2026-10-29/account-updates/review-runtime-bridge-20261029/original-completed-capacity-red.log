@@ -1,0 +1,1 @@
+{"probe":"completed_task_history_capacity","at256":"quiesced","at257":"defer","activeTasks":0,"resourceState":"unknown","taskJournalCount":null,"unavailable":["taskJournal"],"reasons":["STABLE_TRANSPORT_NOT_INTEGRATED","STATE_UNAVAILABLE"]}

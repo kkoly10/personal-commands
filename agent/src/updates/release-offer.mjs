@@ -13,24 +13,26 @@ const id=value=>typeof value==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$/.tes
 const hex=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 const freeze=value=>{if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
 const verifiedOffers=new WeakSet();
+const retainedOffers=new WeakSet();
 function decode(value,max){if(typeof value!=='string'||value.length>max||value.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(value))fail('RELEASE_ENVELOPE_INVALID');const bytes=Buffer.from(value,'base64');if(bytes.toString('base64')!==value)fail('RELEASE_ENVELOPE_INVALID');return bytes;}
 export function signReleaseOffer(manifest,{keyId,privateKey}){
  if(!id(keyId)||privateKey?.asymmetricKeyType!=='ed25519')fail('RELEASE_SIGNER_INVALID');
  const payload=Buffer.from(canonical(manifest));if(payload.length>65536)fail('RELEASE_METADATA_INVALID');
  return {keyId,payload:payload.toString('base64'),signature:sign(null,payload,privateKey).toString('base64')};
 }
-export function verifyReleaseOffer(envelope,context){
+function verifyOffer(envelope,context,retainedDigest=null){
  if(!exact(envelope,['keyId','payload','signature'])||!id(envelope.keyId))fail('RELEASE_ENVELOPE_INVALID');
  const key=context.keys?.get(envelope.keyId);if(key?.asymmetricKeyType!=='ed25519')fail('RELEASE_SIGNER_UNTRUSTED');
  const bytes=decode(envelope.payload,88000),signature=decode(envelope.signature,88);
  if(bytes.length>65536||signature.length!==64||!verify(null,bytes,key,signature))fail('RELEASE_SIGNATURE_INVALID');
+ const digest=sha256(bytes);if(retainedDigest!==null&&(!hex(retainedDigest)||digest!==retainedDigest))fail('RELEASE_RETAINED_DIGEST_MISMATCH');
  let manifest;try{const text=bytes.toString('utf8');manifest=JSON.parse(text);if(!Buffer.from(text).equals(bytes)||canonical(manifest)!==text)fail('RELEASE_METADATA_INVALID');}catch{fail('RELEASE_METADATA_INVALID');}
  if(!exact(manifest,['schemaVersion','kind','releaseId','sourceCommit','sequence','channel','accountId','deviceIds','issuedAt','expiresAt','protocolVersion','stateVersion','artifacts'])||manifest.schemaVersion!==1||manifest.kind!=='personal-commands-runtime-v1'||!id(manifest.releaseId)||typeof manifest.sourceCommit!=='string'||!/^[a-f0-9]{40}$/.test(manifest.sourceCommit)||!Number.isSafeInteger(manifest.sequence)||manifest.sequence<1)fail('RELEASE_METADATA_INVALID');
  if(!id(manifest.channel)||manifest.channel!==context.channel)fail('RELEASE_CHANNEL_MISMATCH');
  if(!id(manifest.accountId)||manifest.accountId!==context.accountId)fail('RELEASE_ACCOUNT_MISMATCH');
  if(!Array.isArray(manifest.deviceIds)||!manifest.deviceIds.length||manifest.deviceIds.length>128||!manifest.deviceIds.every(id)||new Set(manifest.deviceIds).size!==manifest.deviceIds.length||!manifest.deviceIds.includes(context.deviceId))fail('RELEASE_DEVICE_MISMATCH');
  const now=context.now??Date.now();
- if(!Number.isSafeInteger(now)||!Number.isSafeInteger(manifest.issuedAt)||!Number.isSafeInteger(manifest.expiresAt)||manifest.issuedAt<0||manifest.expiresAt<=manifest.issuedAt||manifest.expiresAt-manifest.issuedAt>604800000||manifest.issuedAt>now+60000||manifest.expiresAt<=now)fail('RELEASE_EXPIRED');
+ if(!Number.isSafeInteger(now)||!Number.isSafeInteger(manifest.issuedAt)||!Number.isSafeInteger(manifest.expiresAt)||manifest.issuedAt<0||manifest.expiresAt<=manifest.issuedAt||manifest.expiresAt-manifest.issuedAt>604800000||retainedDigest===null&&(manifest.issuedAt>now+60000||manifest.expiresAt<=now))fail('RELEASE_EXPIRED');
  if(manifest.protocolVersion!==(context.protocolVersion??1)||manifest.stateVersion!==(context.stateVersion??1))fail('RELEASE_COMPATIBILITY_BLOCKED');
  if(!Array.isArray(manifest.artifacts)||!manifest.artifacts.length||manifest.artifacts.length>4)fail('RELEASE_METADATA_INVALID');
  const origins=context.artifactOrigins;if(!Array.isArray(origins)||!origins.length||origins.some(origin=>{try{const url=new URL(origin);return url.protocol!=='https:'||url.origin!==origin;}catch{return true;}}))fail('RELEASE_TRUST_CONFIG_INVALID');
@@ -42,27 +44,47 @@ export function verifyReleaseOffer(envelope,context){
   const target=artifact.platform+'/'+artifact.arch;if(targets.has(target))fail('RELEASE_ARTIFACT_AMBIGUOUS');targets.add(target);
  }
  const artifact=manifest.artifacts.find(a=>a.platform===(context.platform??process.platform)&&a.arch===(context.arch??process.arch));if(!artifact)fail('RELEASE_PLATFORM_UNSUPPORTED');
- const digest=sha256(bytes);
- if(context.highestSequence!==undefined){if(!Number.isSafeInteger(context.highestSequence)||context.highestSequence<0)fail('RELEASE_TRUST_CONFIG_INVALID');if(manifest.sequence<context.highestSequence)fail('RELEASE_DOWNGRADE_REJECTED');if(manifest.sequence===context.highestSequence&&digest!==context.highestDigest)fail('RELEASE_EQUIVOCATION_REJECTED');}
- const accepted=freeze({manifest,artifact,digest,envelope:{...envelope}});verifiedOffers.add(accepted);return accepted;
+ if(context.highestSequence!==undefined){if(!Number.isSafeInteger(context.highestSequence)||context.highestSequence<0)fail('RELEASE_TRUST_CONFIG_INVALID');if(retainedDigest===null&&manifest.sequence<context.highestSequence)fail('RELEASE_DOWNGRADE_REJECTED');if(retainedDigest===null&&manifest.sequence===context.highestSequence&&digest!==context.highestDigest)fail('RELEASE_EQUIVOCATION_REJECTED');}
+ const accepted=freeze({manifest,artifact,digest,envelope:{...envelope}});verifiedOffers.add(accepted);if(retainedDigest!==null)retainedOffers.add(accepted);return accepted;
 }
+export const verifyReleaseOffer=(envelope,context)=>verifyOffer(envelope,context);
+// Check an existing module-private verification capability before a helper
+// allocates state or reads offered bytes. This never brands caller metadata.
+export function assertVerifiedReleaseOffer(accepted){
+ if(!verifiedOffers.has(accepted))fail('RELEASE_VERIFICATION_REQUIRED');
+ if(!retainedOffers.has(accepted)&&accepted.manifest.expiresAt<=Date.now())fail('RELEASE_EXPIRED');
+ return accepted;
+}
+// This digest must come from the bridge's private previously active descriptor,
+// never from manifest instructions. It does not lower the channel watermark.
+export const verifyRetainedReleaseOffer=(envelope,context,expectedDigest)=>{if(!hex(expectedDigest))fail('RELEASE_RETAINED_DIGEST_MISMATCH');return verifyOffer(envelope,context,expectedDigest);};
 
 export async function verifyReleaseTree(root,accepted){
  if(!verifiedOffers.has(accepted))fail('RELEASE_VERIFICATION_REQUIRED');
- if(accepted.manifest.expiresAt<=Date.now())fail('RELEASE_EXPIRED');
+ if(!retainedOffers.has(accepted)&&accepted.manifest.expiresAt<=Date.now())fail('RELEASE_EXPIRED');
  const verified=await verifyRelease(root),artifact=accepted.artifact;
  if(verified.sourceCommit!==accepted.manifest.sourceCommit||verified.treeDigest!==artifact.treeDigest)fail('RELEASE_CONTENT_MISMATCH');
  if(await fs.lstat(path.join(root,'.env')).then(()=>true,error=>{if(error.code==='ENOENT')return false;throw error;}))fail('RELEASE_UNEXPECTED_CONFIG');
  const childPath=path.join(await fs.realpath(root),artifact.entrypoint),stat=await fs.lstat(childPath);
  if(!stat.isFile()||stat.isSymbolicLink()||!stat.size)fail('RELEASE_ENTRYPOINT_INVALID');
- if(accepted.manifest.expiresAt<=Date.now())fail('RELEASE_EXPIRED');
- return {childPath,releaseDigest:accepted.digest,sourceCommit:verified.sourceCommit,treeDigest:verified.treeDigest};
+ if(!retainedOffers.has(accepted)&&accepted.manifest.expiresAt<=Date.now())fail('RELEASE_EXPIRED');
+ return {childPath,runtimeRoot:await fs.realpath(root),releaseDigest:accepted.digest,sourceCommit:verified.sourceCommit,treeDigest:verified.treeDigest};
+}
+export function createReleaseTreeVerifier(contextOrRead){
+ return async(input,{purpose='stage',expectedReleaseDigest}={})=>{
+  if(!input||typeof input.root!=='string'||!path.isAbsolute(input.root)||!['stage','activation','rollback'].includes(purpose))fail('RELEASE_SELECTION_INVALID');
+  const context=typeof contextOrRead==='function'?await contextOrRead():contextOrRead;
+  const accepted=purpose==='rollback'?verifyRetainedReleaseOffer(input.envelope,context,expectedReleaseDigest):verifyReleaseOffer(input.envelope,context);
+  if(expectedReleaseDigest!==undefined&&accepted.digest!==expectedReleaseDigest)fail('RELEASE_RETAINED_DIGEST_MISMATCH');
+  return verifyReleaseTree(input.root,accepted);
+ };
 }
 
 export async function stageReleaseArtifact(accepted,{directory,fetchImpl=fetch,signal}={}){
  // Reparse the digest-bound immutable accepted value rather than accepting a
  // separate caller-selected URL/hash. This function only downloads bytes.
  if(!verifiedOffers.has(accepted))fail('RELEASE_VERIFICATION_REQUIRED');
+ if(retainedOffers.has(accepted))fail('RELEASE_RETAINED_NOT_STAGABLE');
  if(accepted.manifest.expiresAt<=Date.now())fail('RELEASE_EXPIRED');
  const root=await fs.realpath(directory),stat=await fs.lstat(directory);if(!stat.isDirectory()||stat.isSymbolicLink())fail('RELEASE_STAGE_DIRECTORY_INVALID');
  const artifact=accepted.artifact,file=path.join(root,artifact.sha256+'.'+artifact.format),temporary=file+'.partial-'+randomUUID();

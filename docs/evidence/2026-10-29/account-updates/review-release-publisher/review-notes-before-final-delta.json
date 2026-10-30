@@ -1,0 +1,16 @@
+{
+  "status": "Review in progress pending final readback expiry correction",
+  "originalCliSha256": "EE96FFCA57EE9AC70ECF5130D8B8D0CDBEE6A529197EA351992E948E91DB2E2C",
+  "originalPublisherSha256": "9F3FC407F810D613152A084DC05CE86CD0EC86DDF9598A2BCB214FCFFECBE0CF",
+  "correctedCliSha256": "16EA464962D4BE2A5CFD6473107DFAD40862BFF75777C79A23DE9795BC575981",
+  "inputHelperAndExpiryRedPublisherSha256": "6CCACCA44936E7CB118680C8B4B36E2AFF6674A30A0A8C7098C4D413D6804507",
+  "releaseOfferSha256": "ED2D0EECF39B773BC604707B023757795CA4DC166FA8EDA6040692BED6955CF5",
+  "cliCorrection": "Plan/key read through bounded no-follow single handles with identity, content-length, change and private-mode checks. Both controlled replacement probes now reject before output.",
+  "expiryRed": "Moving time to expiresAt during final Windows archive readback returned an expired envelope.",
+  "pipelineLimits": [
+    "Archive hashing and separate root verification do not establish that the archive contains the inspected tree. Plain text archive fixture is currently accepted; safe extraction/tree association must qualify before actual publication.",
+    "High-water comparisons use caller-supplied context; these helpers do not persist channel high-water state.",
+    "No upload, installed runtime, configured owner key or trust root changed. All signing keys in probes were disposable fixture keys generated only for local tests."
+  ],
+  "retainedReview": "Exact expected previous digest is required in trusted callback context; account/device/channel/protocol/origin checks remain; retained accepted offers cannot stage new bytes; no bypass established."
+}

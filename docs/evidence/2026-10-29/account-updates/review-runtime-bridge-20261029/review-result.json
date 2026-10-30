@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS for reviewed opt-in bridge and final capacity/observer delta",
+  "finalReadinessSha256": "5B0B068907D0746971C5963329694BE5E8786ABB9A1201668D5916CBC8DDA943",
+  "finalTaskJournalSha256": "4A49D5DE311A31EF4AA2ECA758B41681F70DB764966C37464FA9B09D8085A425",
+  "capacity": "Original probe now quiesces with both 256 and 257 valid completed task records; no history deleted.",
+  "observer": {
+    "baselineTasks": 16,
+    "observedTasks": 16,
+    "observations": 71,
+    "taskFailures": 0,
+    "independentFileChecks": 32,
+    "bothFinalQuiesced": true
+  },
+  "sourceReview": "Streaming directory iteration; settled-history count/aggregate-byte cliffs removed; per-record bounds and original TaskJournal validator retained; metadata read handles closed synchronously before yielding; live mutable journals explicitly unsampled and busy; idempotency chunks bind file identity and close before yielding.",
+  "earlierSixTestCheckpoint": "A9B06B0A6D7AF23E5C462013EC58062F9929CC03F513F6E246982944CA17B8DE bridge/F37843256BD437301EAC13D43EB51D365716DCD488D54902EDD12BA9D8B35F30 test; six passed; separately bound from later metadata/history changes.",
+  "metadataCheckpoint": "31C247EE2C154EBF5E0076DAFD226880E95625CE3E6CB6B29D2AA6ABC869A411 bridge/A19AAA4ADD2A7B200D13803EF8F29B0C1D992C77C008CA2B5AC243C0C5DB5097 child",
+  "limits": [
+    "Native-free metadata checks inspected Windows provider registration; they did not execute native UI helpers.",
+    "No installation, actual cloud upload, account change or public release occurred.",
+    "Paired observer check is bounded evidence, not proof against every OS scheduling or external-file race.",
+    "Publisher and retained-offer review is a separate ongoing task; this PASS does not qualify publication."
+  ]
+}

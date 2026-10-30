@@ -52,3 +52,6 @@ docs/evidence/2026-10-26/developer-blocker-repairs/*.log -text
 docs/evidence/2026-10-26/npm-test-selectors/*.tap -text
 docs/evidence/2026-10-26/powershell-module-environment/*.log -text
 docs/evidence/2026-10-26/developer-blocker-repairs/rollout-qualified/* -text
+
+# Preserve updater qualification captures and recorded byte hashes exactly.
+docs/evidence/2026-10-29/account-updates/** -text

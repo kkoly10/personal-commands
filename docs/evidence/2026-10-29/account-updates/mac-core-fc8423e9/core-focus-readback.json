@@ -1,0 +1,59 @@
+{
+  "checkpoint": "fc8423e9c7e29e8276f977c49a7f646b810f0409",
+  "gitStatus": "",
+  "trackedSourceChanged": [],
+  "summary": [
+    "# tests 78",
+    "# pass 78",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0",
+    "# todo 0",
+    "# duration_ms 65798.669666"
+  ],
+  "logs": [
+    {
+      "name": "core-focus.stdout.tap",
+      "bytes": 17264,
+      "sha256": "ee4298fb5175b361c7987d8a29d93efbc5aef29f49c9f625541c5304d30e7876"
+    },
+    {
+      "name": "core-focus.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "core-focus.result.json",
+      "bytes": 896,
+      "sha256": "84698fec5ef2a9462106838b31600b38abd0cbdddba7f2afbaa363cd1270d1a5"
+    }
+  ],
+  "result": {
+    "checkpoint": "fc8423e9c7e29e8276f977c49a7f646b810f0409",
+    "startedAt": "2026-10-30T01:36:09.257Z",
+    "endedAt": "2026-10-30T01:37:15.106Z",
+    "exitCode": 0,
+    "signal": null,
+    "files": [
+      "tests/account-updates-boundaries.test.mjs",
+      "tests/account-updates-prototype.test.mjs",
+      "tests/account-updates-recovery.test.mjs",
+      "tests/account-updates-lifecycle.test.mjs",
+      "tests/account-updates-demo-manifest.test.mjs",
+      "tests/release-offer.test.mjs"
+    ],
+    "args": [
+      "--import",
+      "./tests/isolate-state-env.mjs",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "tests/account-updates-boundaries.test.mjs",
+      "tests/account-updates-prototype.test.mjs",
+      "tests/account-updates-recovery.test.mjs",
+      "tests/account-updates-lifecycle.test.mjs",
+      "tests/account-updates-demo-manifest.test.mjs",
+      "tests/release-offer.test.mjs"
+    ]
+  }
+}

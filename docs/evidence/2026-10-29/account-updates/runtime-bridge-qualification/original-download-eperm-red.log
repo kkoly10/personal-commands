@@ -1,0 +1,24 @@
+Actual failure excerpt from the pre-streaming/interference-correction serial focused execution.
+Working directory: agent
+Command: node --test --test-concurrency=1 tests/runtime-bridge.test.mjs tests/runtime-bridge-journal.test.mjs tests/runtime-update-readiness.test.mjs tests/device-worker-concurrency.test.mjs tests/windows-cloud-runtime.test.mjs tests/windows-cloud-admin-principal.test.mjs tests/routines.test.mjs
+Exit code: 1
+Earlier implementation state was uncommitted; its exact readiness-file hash was not captured. Do not bind this red to the final frozen-hashes.json manifest.
+
+✖ real background download remains busy after its dispatch returns with no inflight request (164.059ms)
+ℹ tests 66
+ℹ suites 0
+ℹ pass 63
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 49447.6417
+
+test at tests\runtime-update-readiness.test.mjs:48:1
+✖ real background download remains busy after its dispatch returns with no inflight request (164.059ms)
+  AssertionError [ERR_ASSERTION]: EPERM destinationPublished=false
+  + actual - expected
+  + 'failed'
+  - 'completed'
+
+The precise failing Windows filesystem syscall and any antivirus involvement were not established. No antivirus, OS security policy, installed runtime, or DownloadManager source was changed to obtain green evidence.

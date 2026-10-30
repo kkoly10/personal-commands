@@ -1,0 +1,14 @@
+✔ opt-in companion uses one real DeviceWorker session across signed release activation and actual child effects (1443.6331ms)
+✔ same signed release is idempotent and foreign audience/downgrade never replace the active child (1033.5101ms)
+✔ catalog publication retries only metadata in the same session and does not discard a healthy active child (527.2238ms)
+✔ parent authority prevents duplicate controllers and initialization cannot race a new release (526.081ms)
+✔ restart restores only the pinned installed release while preserving a newer accepted watermark (1400.4257ms)
+✔ an interrupted activation journal requires recovery before any child starts (512.8183ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5702.5322

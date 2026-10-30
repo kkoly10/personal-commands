@@ -1,0 +1,48 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {fork} from 'node:child_process';
+import {generateKeyPairSync,randomUUID} from 'node:crypto';
+import {UpdatingCloudCompanion} from '../src/companion/updating-connection.mjs';
+import {currentRuntimeChild} from '../src/devices/runtime-bridge.mjs';
+import {signReleaseOffer} from '../src/updates/release-offer.mjs';
+import {sha256} from '../src/updates/prototype-manifest.mjs';
+import {tempConfig} from './helpers.mjs';
+
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms)),principal='e'.repeat(64);
+async function ownedFixture({firstChild=currentRuntimeChild,secondChild=currentRuntimeChild,onAnnounce=async()=>{}}={}){
+ const config=await tempConfig(),connection={deviceId:randomUUID(),token:'disposable-review-device-token-123456789'},stateDir=path.join(config.__root,'stable');
+ const {publicKey,privateKey}=generateKeyPairSync('ed25519'),releaseTrust={keys:new Map([['disposable-review',publicKey]]),accountId:'disposable-owner',channel:'owner-development',artifactOrigins:['https://fixture.example.test']},children=[];
+ let announces=0;const request=async(_config,url)=>{if(url.endsWith('/announce'))await onAnnounce(++announces);return {};};
+ const offer=version=>{const now=Date.now(),manifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'disposable-'+version,sourceCommit:String(version).repeat(40),sequence:version,channel:releaseTrust.channel,accountId:releaseTrust.accountId,deviceIds:[connection.deviceId],issuedAt:now-1000,expiresAt:now+3600000,protocolVersion:1,stateVersion:1,artifacts:[{platform:process.platform,arch:process.arch,format:'tar.gz',url:'https://fixture.example.test/'+version+'.tar.gz',bytes:1,sha256:sha256('fixture'),treeDigest:sha256('tree'+version),entrypoint:'src/devices/runtime-child.mjs'}]};return {root:path.resolve('.'),envelope:signReleaseOffer(manifest,{keyId:'disposable-review',privateKey})};};
+ const verifyTree=async input=>{const m=JSON.parse(Buffer.from(input.envelope.payload,'base64'));return {childPath:m.sequence===2?secondChild:firstChild,releaseDigest:sha256(Buffer.from(input.envelope.payload,'base64')),sourceCommit:m.sourceCommit,treeDigest:m.artifacts[0].treeDigest,runtimeRoot:input.root};};
+ const c=new UpdatingCloudCompanion({config,connection,stateDir,releaseTrust,verifyTree,request});c.bridge.spawnChild=(...args)=>{const child=fork(...args);children.push(child);return child;};
+ const cleanup=async()=>{for(const child of children)if(child.exitCode===null&&child.signalCode===null&&!child.killed)child.kill();await Promise.all(children.map(child=>child.exitCode!==null||child.signalCode!==null?Promise.resolve():new Promise(resolve=>child.once('exit',resolve))));c.bridge.controlWatcher?.close();await c.authority.release();await fs.rm(config.__root,{recursive:true,force:true});};
+ return {c,config,offer,cleanup};
+}
+
+const sourceBefore=sha256(await fs.readFile(new URL('../src/companion/updating-connection.mjs',import.meta.url)));
+{
+ const f=await ownedFixture();try{
+  await f.c.init(f.offer(1));await f.c.authority.release();let authorityCode;try{f.c.authority.assertHeld();}catch(error){authorityCode=error.code;}
+  const target=path.join(f.config.__root,'effect-after-parent-lock-loss.txt');let executionError;try{await f.c.worker.execute({id:randomUUID(),principal,deadline:Date.now()+10000,tool:'filesystem.write',args:{path:target,content:'owned isolated effect',operationId:'review-parent-lock-loss'}});}catch(error){executionError=error.code;}
+  let swapped,activationError;try{swapped=await f.c.applyRelease(f.offer(2));}catch(error){activationError=error.code;}process.stdout.write(JSON.stringify({probe:'lost-parent-authority',authorityCode,executionError:executionError??null,effectPublished:await fs.stat(target).then(()=>true,()=>false),activationDecision:swapped?.decision??null,activationError:activationError??null,sourceCommit:f.c.status().sourceCommit})+'\n');
+ }finally{await f.cleanup();}
+}
+{
+ const wrapperRoot=await tempConfig(),wrapper=path.join(wrapperRoot.__root,'disposable-child-fetch-fixture.mjs');
+ await fs.writeFile(wrapper,`globalThis.fetch=async()=>new Response('owned deterministic routine bytes',{status:200});await import(${JSON.stringify(pathToFileURL(currentRuntimeChild).href)});`);
+ let entered,release;const atAnnounce=new Promise(resolve=>{entered=resolve;}),blocked=new Promise(resolve=>{release=resolve;});
+ const f=await ownedFixture({firstChild:wrapper,secondChild:wrapper,onAnnounce:async n=>{if(n===2){entered();await blocked;}}});
+ try{
+  await f.c.init(f.offer(1));const target=path.join(f.config.__root,'routine-before-selection-commit.txt');
+  await f.c.worker.execute({id:randomUUID(),principal,deadline:Date.now()+10000,tool:'routine.save',args:{operationId:'review-owned-scheduled-routine',name:'disposable review',workflow:'download.https',input:{url:'https://fixture.example.test/owned',destination:target},trigger:{type:'once',at:new Date(Date.now()+3000).toISOString()}}});
+  const persist=f.c.persist.bind(f.c);f.c.persist=async(next=f.c.state)=>{if(f.c.bridge.activeRuntimeMetadata()?.release?.sourceCommit==='2'.repeat(40)&&next.selected?.input?.envelope&&JSON.parse(Buffer.from(next.selected.input.envelope.payload,'base64')).sequence===2&&next.transition===null)throw Object.assign(Error('disposable final commit failure'),{code:'ENOSPC'});return persist(next);};
+  const activation=f.c.applyRelease(f.offer(2)).catch(error=>error.code);await atAnnounce;
+  const deadline=Date.now()+6500;while(Date.now()<deadline&&!await fs.stat(target).then(()=>true,()=>false))await pause(50);
+  const durable=JSON.parse(await fs.readFile(f.c.stateFile,'utf8'));
+  const beforeCommit={effectPublished:await fs.stat(target).then(()=>true,()=>false),activationFenceHeld:Boolean(f.c.activationFence),selectedSource:JSON.parse(Buffer.from(f.c.state.selected.input.envelope.payload,'base64')).sourceCommit,durableSelectedSource:JSON.parse(Buffer.from(durable.selected.input.envelope.payload,'base64')).sourceCommit,actualSource:f.c.status().sourceCommit};
+  release();const errorCode=await activation;process.stdout.write(JSON.stringify({probe:'routine-selection-commit-failure',beforeCommit,errorCode,stateFault:f.c.stateFault,effectContents:await fs.readFile(target,'utf8').catch(()=>null)})+'\n');
+ }finally{release();await f.cleanup();await fs.rm(wrapperRoot.__root,{recursive:true,force:true});}
+}
+process.stdout.write(JSON.stringify({sourceBefore,sourceAfter:sha256(await fs.readFile(new URL('../src/companion/updating-connection.mjs',import.meta.url)))})+'\n');

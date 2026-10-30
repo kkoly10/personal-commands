@@ -1,0 +1,80 @@
+Captured actual Node spec-reporter output; concatenated initial and completion chunks from one execution.
+Working directory: agent
+Command: node --test --test-concurrency=1 tests/runtime-bridge.test.mjs tests/runtime-bridge-journal.test.mjs tests/runtime-update-readiness.test.mjs tests/runtime-readiness-history.test.mjs tests/device-worker-concurrency.test.mjs tests/windows-cloud-runtime.test.mjs tests/windows-cloud-admin-principal.test.mjs tests/routines.test.mjs
+Exit code: 0
+
+✔ a real managed process does not prevent independent cloud health from completing (915.006ms)
+✔ dispatch concurrency is bounded and every completion is uploaded once (114.3713ms)
+✔ a stop arriving during a poll prevents new runtime execution (7.9218ms)
+✔ a lost result ACK is retained as uncertain, never repeats an effect, and does not starve another command (28.9999ms)
+✔ prototype property names are invalid triggers with a stable input error (2.662ms)
+✔ MCP task read results preserve text presentation without mutating runtime data (1.44ms)
+✔ routine definitions reject executable templates, short intervals and owner spoofing (0.6778ms)
+✔ save replay, client ownership and metadata omit saved private inputs (50.3412ms)
+✔ manual run is durable and same operation ID never repeats an effect (38.0527ms)
+✔ one-time and missed interval triggers coalesce without catchup storms (55.1852ms)
+✔ file-change trigger and file-exists condition run only after actual matching changes (45.2242ms)
+✔ authenticated events isolate clients and duplicate event IDs do not repeat effects (49.7137ms)
+✔ paused routine does not schedule; removing it cancels its queued occurrence (25.3636ms)
+✔ pending routine survives restart without model inference (31.3503ms)
+✔ crashed running effect becomes uncertain and never automatically retries (28.0167ms)
+✔ unknown execution errors pause future sends without persisting private error text (25.6205ms)
+✔ queue capacity and retained occurrence receipts prevent replay eviction (44.5478ms)
+✔ corrupt saved state stops only the routine runner (13.0331ms)
+﹣ POSIX unsafe saved state stops only the routine runner (0.2116ms) # Windows does not implement POSIX group/owner mode bits
+﹣ state symlinks cannot redirect routine reads or replace another file (0.1231ms) # This unprivileged Windows runner cannot create file symlinks
+✔ pause cancels pending work and removal during awaited preflight cannot resurrect it (39.2696ms)
+✔ closing while preflight waits prevents an effect from starting afterward (18.6388ms)
+✔ downloads remain submitted until actual completion and do not overlap the next run (45.2443ms)
+✔ file-exists conditions exclude directories (15.3944ms)
+✔ a missing submitted download receipt becomes uncertain without blind retry or permanent submitted status (32.6011ms)
+✔ installed-style runtime refuses owner spoofing and restores only exact credential generations (217.2071ms)
+✔ Private Human blocks AI scheduled work while authenticated human routine still executes (387.0357ms)
+✔ emergency stop blocks all scheduled effects and never changes Full selection or marker (341.2222ms)
+✔ HTTP personal routines reject AI credentials and forged owner fields (195.8389ms)
+✔ streaming dispatch recovery preserves more than 10000 completed tombstones without a lifetime startup cliff (11638.9525ms)
+✔ preflight environment carries only OS/runtime values and excludes provider, signer, database and Node injection variables (2.1465ms)
+✔ candidate preflight touches no runtime profile; real DeviceWorker keeps one session across an idle child replacement (1467.127ms)
+✔ actual retained process defers replacement after its dispatch returned; ordinary process exits normally with the same runtime PID (2390.2445ms)
+✔ DeviceWorker heartbeat and result upload stay in the original parent session during actual long-running work and busy deferral (12113.1673ms)
+✔ lost dispatch ACK and result stay unknown durably; duplicate job, restart and replacement never replay the file effect (1603.6991ms)
+✔ expired jobs and model-selected principal/actor overrides cannot cross the bridge (668.7529ms)
+✔ parent cloud result delivery remains busy through ACK; lost upload ACK is durable unknown with no automatic replay (1144.7742ms)
+✔ stale generation and wrong-nonce IPC replies cannot complete an actual runtime job (659.8457ms)
+✔ original cloud deadline cancels a queued real filesystem effect before its retained workspace becomes free (2298.5243ms)
+✔ failed actual candidate init cleans up and exits before old verified code returns in the same DeviceWorker session (1905.8754ms)
+✔ staged release verification runs again at activation; changed tree leaves original child PID and work intact (1084.4667ms)
+✔ confirmed child read-only error and uploaded ACK complete its dispatch receipt without permanently blocking updates (1238.0319ms)
+✔ confirmed side-effect error still defers on the actual runtime uncertainty journal instead of inventing IPC uncertainty (1158.1151ms)
+✔ actual AgentRuntime admission covers pre-lease task journal work and does not fail that ordinary task (204.0455ms)
+✔ idle permit holds call/task/workflow/routine/human-session admission; polling pauses without claiming or failing ordinary work (88.6314ms)
+✔ unredeemed real human pairing token defers retirement and remains redeemable (69.9242ms)
+✔ transient privacy and Stop changes during sampling or after permit issuance invalidate teardown even after clearing (237.161ms)
+✔ 257 completed tasks/downloads/browsers/documents and over 10000 effect identities remain idle without deleting history (4694.6483ms)
+✔ real health exposes bounded shadow readiness without counting its own observation or acquiring browser authority (120.9255ms)
+✔ live handler lifetime and queued conflicting work are observed; the snapshot never waits for or cancels them (164.9295ms)
+✔ real background download remains busy after its dispatch returns with no inflight request (162.6907ms)
+✔ retained process/terminal, human browser, browser uncertainty, maintenance, and routines block even with no inflight requests (48.9917ms)
+✔ durable task/effect/document/browser/download records defer after active maps are empty; observation changes no bytes (155.1375ms)
+✔ hash-bound confirmed documents, closed browsers and terminal downloads do not become permanent busy blockers (92.5309ms)
+✔ persisted maintenance requires a bound terminal receipt; unconfirmed protected work and malformed receipts defer (71.8054ms)
+✔ corrupt, unknown, oversized, or symlinked state never becomes idle and never leaks diagnostic content (56.9242ms)
+✔ Stop, safety hold, Private Human and connection pause defer without clearing owner markers (84.4521ms)
+✔ bounded journal scans and a concurrent invocation during sampling fail closed (875.0394ms)
+✔ real Windows cloud adapter carries a signed job through its authenticated client closure (139.0456ms)
+✔ signed administrator transport refuses missing/wrong principals and missing jobs before any provider (60.1663ms)
+✔ authenticated signed-admin closure is fixed to its own principal and obeys explicit revocation (76.9125ms)
+✔ durable registry revocation never reenrolls a signed administrator principal (86.8324ms)
+✔ new authenticated generation replaces the cached client while its old closure stays invalid (113.778ms)
+✔ revocation during a signed administrator provider suppresses its pending result (82.8911ms)
+✔ signed-admin closure retains Full, host-shell, Stop and privacy checks (113.2506ms)
+✔ Windows cloud principal supports persistent task receipts and owner-isolated replay after restart (377.6496ms)
+✔ Windows cloud routines recover their actual owner after restart and never reenroll a revoked principal (274.4105ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 65
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 54006.3464

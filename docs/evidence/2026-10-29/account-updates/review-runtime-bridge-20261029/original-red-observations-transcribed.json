@@ -1,0 +1,32 @@
+{
+  "provenance": "Transcribed from this review tool outputs; initial red cases occurred during evolving implementation and were not immutable-checkpoint qualification.",
+  "privacyEpoch": {
+    "generationBefore": 0,
+    "generationAfter": 4,
+    "quiesceDecision": "quiesced",
+    "retireDecision": "retired",
+    "runtimeClosed": true
+  },
+  "candidateActivation": {
+    "oldExitCode": 0,
+    "candidateStillLive": true,
+    "activePid": null,
+    "unavailable": true,
+    "callCode": "RUNTIME_BRIDGE_UNAVAILABLE",
+    "discardCode": "RUNTIME_STAGE_INVALID",
+    "hostRetire": "retired"
+  },
+  "knownReadOnlyError": {
+    "errorCode": "PATH_NOT_FOUND",
+    "cloudAck": "ok",
+    "unknownJobs": 1,
+    "intentState": "unknown",
+    "replacementDecision": "defer",
+    "reason": "RUNTIME_OUTCOME_UNKNOWN"
+  },
+  "metadataOrdering": {
+    "activeGeneration": 2,
+    "catalogAfterActivation": 2,
+    "catalogAfterOldRefresh": 1
+  }
+}

@@ -1,0 +1,1 @@
+{"probe":"fresh_metadata_observes_real_retained_process","initialProcesses":0,"busyProcesses":1,"finalProcesses":0,"sameChildPid":true,"observedAtChanged":true,"retirementWhileBusy":"defer","retirementAfterExit":"retired"}

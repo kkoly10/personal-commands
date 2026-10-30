@@ -1,0 +1,2 @@
+{"probe":"paired_real_task_observer_interference","observerEnabled":false,"tasks":16,"completed":16,"independentFileChecks":16,"observations":0,"taskFailures":0,"finalQuiesce":"quiesced"}
+{"probe":"paired_real_task_observer_interference","observerEnabled":true,"tasks":16,"completed":16,"independentFileChecks":16,"observations":71,"taskFailures":0,"finalQuiesce":"quiesced"}
