@@ -95,10 +95,12 @@ function Verify-SilentResult($Request,$ExitCode,$ProcessId){
   $at=[DateTimeOffset]::Parse([string]$record.at,[Globalization.CultureInfo]::InvariantCulture)
   $started=[DateTimeOffset]::Parse([string]$Request.at,[Globalization.CultureInfo]::InvariantCulture)
   if($at -lt $started){throw 'INSTALLER_JOURNAL_STALE'}
-  $expectedPrefix=[string]$Request.releasePrefix
+  # NSIS receives the complete source commit as RELEASE. The abbreviated
+  # filename prefix binds the artifact, but is not its default install root.
+  $expectedRelease=[string]$Request.expectedSourceCommit
   if($record.schemaVersion -ne 1 -or [string]$record.taskName -ne 'Personal Commands Device' -or
      ([string]$record.sourceCommit) -cne ([string]$Request.expectedSourceCommit)){throw 'INSTALLER_JOURNAL_CONTRADICTORY'}
-  $expectedRoot=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE ('PersonalCommands\releases\'+$expectedPrefix+'\agent')))
+  $expectedRoot=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE ('PersonalCommands\releases\'+$expectedRelease+'\agent')))
   if([IO.Path]::GetFullPath([string]$record.installRoot) -ine $expectedRoot){throw 'INSTALLER_TARGET_MISMATCH'}
   $task=Get-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction Stop
   $worker=WorkerPath $task

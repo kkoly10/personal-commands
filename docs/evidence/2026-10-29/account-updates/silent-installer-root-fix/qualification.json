@@ -1,0 +1,40 @@
+{
+  "green": {
+    "nativeScenarios": 16,
+    "failed": 0,
+    "passed": 1,
+    "path": "green.tap"
+  },
+  "focused": {
+    "skipped": 0,
+    "failed": 0,
+    "passed": 2,
+    "selection": "portable receipt validation plus native actual verifier root regression only",
+    "path": "focused.tap"
+  },
+  "installerExecuted": false,
+  "baseCommit": "f7a036e1170193e86e04ac6bcbcef25ad297953e",
+  "schemaVersion": 1,
+  "consentChanged": false,
+  "reviewStatus": "Ready for independent root review; not committed by child",
+  "at": "2026-10-30T05:20:51.2412728Z",
+  "foregroundUiOpened": false,
+  "red": {
+    "path": "red.tap",
+    "observed": "Native actual verifier rejected the correct NSIS full-commit default install root with INSTALLER_TARGET_MISMATCH"
+  },
+  "scope": "Updater source only; stable854 package and live installed files unchanged",
+  "securityPolicyChanged": false,
+  "sourceFiles": [
+    {
+      "bytes": 17887,
+      "sha256": "a093efcf5aedf606f56b5ee44de9d1374c5db19a63177ab007deefbc8d7bf893",
+      "path": "agent/native/windows/installer-handoff.ps1"
+    },
+    {
+      "bytes": 7561,
+      "sha256": "ed503cd49b47d45d49f801462150ecd82ee6152dff741684f265bfe05b6691f0",
+      "path": "agent/tests/windows-installer-release-root.test.mjs"
+    }
+  ]
+}
