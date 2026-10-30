@@ -1,0 +1,224 @@
+{
+  "windows": {
+    "node": "v24.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "files": [
+      {
+        "file": "agent/src/updates/executable-release.mjs",
+        "bytes": 18945,
+        "sha256": "5935e60e5b763a32bb4508c8c7417a4fc3f8686c72bd8361a69ebe5bd7db8488",
+        "lfTextSha256": "5935e60e5b763a32bb4508c8c7417a4fc3f8686c72bd8361a69ebe5bd7db8488"
+      },
+      {
+        "file": "agent/tests/executable-release.test.mjs",
+        "bytes": 13237,
+        "sha256": "b8a7f03d87941141786a3d41bbdddd446607a2c6a59cc520495ec6a636d33113",
+        "lfTextSha256": "b8a7f03d87941141786a3d41bbdddd446607a2c6a59cc520495ec6a636d33113"
+      },
+      {
+        "file": "agent/src/updates/release-archive.mjs",
+        "bytes": 12495,
+        "sha256": "aad5db2e790584dbfbbe9389b588de90ac69b7fcb9f1e310c5d9f2c47fbd9266",
+        "lfTextSha256": "aad5db2e790584dbfbbe9389b588de90ac69b7fcb9f1e310c5d9f2c47fbd9266"
+      },
+      {
+        "file": "agent/src/updates/release-offer.mjs",
+        "bytes": 10762,
+        "sha256": "aaca5f89ff8b1790d3af3380968faae41981bd94705754fb736abd7996433a93",
+        "lfTextSha256": "aaca5f89ff8b1790d3af3380968faae41981bd94705754fb736abd7996433a93"
+      },
+      {
+        "file": "agent/src/updates/release-publisher.mjs",
+        "bytes": 6250,
+        "sha256": "fc6fadfe2a9d75949846390a7c2824b11e7a98deedf550be9ba85e7e24f57818",
+        "lfTextSha256": "fc6fadfe2a9d75949846390a7c2824b11e7a98deedf550be9ba85e7e24f57818"
+      },
+      {
+        "file": "agent/src/installation/release-kit.mjs",
+        "bytes": 8133,
+        "sha256": "2d81cb213eca1e6979dd1a75e97de861a7718b25b910fe3138f30c66839482b9",
+        "lfTextSha256": "2d81cb213eca1e6979dd1a75e97de861a7718b25b910fe3138f30c66839482b9"
+      },
+      {
+        "file": "agent/src/state-file-platform.mjs",
+        "bytes": 873,
+        "sha256": "3d029089e4a82f721aaa777256af25a9971f74ecfaec989846139a766e0c5f00",
+        "lfTextSha256": "3d029089e4a82f721aaa777256af25a9971f74ecfaec989846139a766e0c5f00"
+      },
+      {
+        "file": "cloud/connection/src/fleet-releases.mjs",
+        "bytes": 11504,
+        "sha256": "f3176733681e310a705d6059a7082e7edcb90f544455c46f414a9367ac3d3fba",
+        "lfTextSha256": "f3176733681e310a705d6059a7082e7edcb90f544455c46f414a9367ac3d3fba"
+      },
+      {
+        "file": "cloud/connection/src/store.mjs",
+        "bytes": 7063,
+        "sha256": "8cb66d85effa0f1bc3553a2ec573b1a052f2cb0810cd9ba6fe926a0a910d0ec8",
+        "lfTextSha256": "8cb66d85effa0f1bc3553a2ec573b1a052f2cb0810cd9ba6fe926a0a910d0ec8"
+      },
+      {
+        "file": "cloud/connection/api/index.mjs",
+        "bytes": 12132,
+        "sha256": "6f3b470c0681728784c7886f8213d2ef26f8a29bb0c88083214d4e58040f7075",
+        "lfTextSha256": "6f3b470c0681728784c7886f8213d2ef26f8a29bb0c88083214d4e58040f7075"
+      },
+      {
+        "file": "cloud/connection/tests/fleet-releases.test.mjs",
+        "bytes": 8605,
+        "sha256": "f86d6151047ce9900b7bb69c8528f791997f6e769fca615bf16ff26d185f5087",
+        "lfTextSha256": "f86d6151047ce9900b7bb69c8528f791997f6e769fca615bf16ff26d185f5087"
+      },
+      {
+        "file": "cloud/connection/tests/fleet-releases-postgres.test.mjs",
+        "bytes": 11463,
+        "sha256": "75888e18552086b19c5532f59d330a4d5c428557335981d984b1a72fbeaee239",
+        "lfTextSha256": "75888e18552086b19c5532f59d330a4d5c428557335981d984b1a72fbeaee239"
+      },
+      {
+        "file": "cloud/connection/tests/fleet-releases-http.test.mjs",
+        "bytes": 6675,
+        "sha256": "3d4577613a496dfc7f427868849a03ce67e6ea8c2d955c4456e30a50799e0828",
+        "lfTextSha256": "3d4577613a496dfc7f427868849a03ce67e6ea8c2d955c4456e30a50799e0828"
+      },
+      {
+        "file": "cloud/connection/supabase/migrations/20261030100219_shared_fleet_release_control.sql",
+        "bytes": 16022,
+        "sha256": "01c0669bba6bc20596c9c9663d2731545a4b38f95bce9a378903983c5f6371af",
+        "lfTextSha256": "01c0669bba6bc20596c9c9663d2731545a4b38f95bce9a378903983c5f6371af"
+      },
+      {
+        "file": "cloud/connection/schema.sql",
+        "bytes": 16278,
+        "sha256": "049948d4a6e7e5c96c563559e4be334b2d6454865f359f36043bac9706d57f58",
+        "lfTextSha256": "fa80ad5b9a1653370baa3e6e122c6d081828c640a61bcda7a4f4a319aaf14e43"
+      },
+      {
+        "file": "cloud/connection/package-lock.json",
+        "bytes": 28437,
+        "sha256": "22e9601c89489eb52352111f70c2b47d9030cda1c57c528627de7bc4643bf000",
+        "lfTextSha256": "22e9601c89489eb52352111f70c2b47d9030cda1c57c528627de7bc4643bf000"
+      },
+      {
+        "file": "agent/package-lock.json",
+        "bytes": 6435,
+        "sha256": "cc0bdd7030bd8b4e3eaa96df1476e82b55ff5bcb01288e70e215fe4df3ae0341",
+        "lfTextSha256": "cc0bdd7030bd8b4e3eaa96df1476e82b55ff5bcb01288e70e215fe4df3ae0341"
+      }
+    ]
+  },
+  "mac": {
+    "node": "v26.7.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "files": [
+      {
+        "file": "agent/src/updates/executable-release.mjs",
+        "bytes": 18945,
+        "sha256": "5935e60e5b763a32bb4508c8c7417a4fc3f8686c72bd8361a69ebe5bd7db8488",
+        "lfTextSha256": "5935e60e5b763a32bb4508c8c7417a4fc3f8686c72bd8361a69ebe5bd7db8488"
+      },
+      {
+        "file": "agent/tests/executable-release.test.mjs",
+        "bytes": 13237,
+        "sha256": "b8a7f03d87941141786a3d41bbdddd446607a2c6a59cc520495ec6a636d33113",
+        "lfTextSha256": "b8a7f03d87941141786a3d41bbdddd446607a2c6a59cc520495ec6a636d33113"
+      },
+      {
+        "file": "agent/src/updates/release-archive.mjs",
+        "bytes": 12495,
+        "sha256": "aad5db2e790584dbfbbe9389b588de90ac69b7fcb9f1e310c5d9f2c47fbd9266",
+        "lfTextSha256": "aad5db2e790584dbfbbe9389b588de90ac69b7fcb9f1e310c5d9f2c47fbd9266"
+      },
+      {
+        "file": "agent/src/updates/release-offer.mjs",
+        "bytes": 10762,
+        "sha256": "aaca5f89ff8b1790d3af3380968faae41981bd94705754fb736abd7996433a93",
+        "lfTextSha256": "aaca5f89ff8b1790d3af3380968faae41981bd94705754fb736abd7996433a93"
+      },
+      {
+        "file": "agent/src/updates/release-publisher.mjs",
+        "bytes": 6250,
+        "sha256": "fc6fadfe2a9d75949846390a7c2824b11e7a98deedf550be9ba85e7e24f57818",
+        "lfTextSha256": "fc6fadfe2a9d75949846390a7c2824b11e7a98deedf550be9ba85e7e24f57818"
+      },
+      {
+        "file": "agent/src/installation/release-kit.mjs",
+        "bytes": 8133,
+        "sha256": "2d81cb213eca1e6979dd1a75e97de861a7718b25b910fe3138f30c66839482b9",
+        "lfTextSha256": "2d81cb213eca1e6979dd1a75e97de861a7718b25b910fe3138f30c66839482b9"
+      },
+      {
+        "file": "agent/src/state-file-platform.mjs",
+        "bytes": 873,
+        "sha256": "3d029089e4a82f721aaa777256af25a9971f74ecfaec989846139a766e0c5f00",
+        "lfTextSha256": "3d029089e4a82f721aaa777256af25a9971f74ecfaec989846139a766e0c5f00"
+      },
+      {
+        "file": "cloud/connection/src/fleet-releases.mjs",
+        "bytes": 11504,
+        "sha256": "f3176733681e310a705d6059a7082e7edcb90f544455c46f414a9367ac3d3fba",
+        "lfTextSha256": "f3176733681e310a705d6059a7082e7edcb90f544455c46f414a9367ac3d3fba"
+      },
+      {
+        "file": "cloud/connection/src/store.mjs",
+        "bytes": 7063,
+        "sha256": "8cb66d85effa0f1bc3553a2ec573b1a052f2cb0810cd9ba6fe926a0a910d0ec8",
+        "lfTextSha256": "8cb66d85effa0f1bc3553a2ec573b1a052f2cb0810cd9ba6fe926a0a910d0ec8"
+      },
+      {
+        "file": "cloud/connection/api/index.mjs",
+        "bytes": 12132,
+        "sha256": "6f3b470c0681728784c7886f8213d2ef26f8a29bb0c88083214d4e58040f7075",
+        "lfTextSha256": "6f3b470c0681728784c7886f8213d2ef26f8a29bb0c88083214d4e58040f7075"
+      },
+      {
+        "file": "cloud/connection/tests/fleet-releases.test.mjs",
+        "bytes": 8605,
+        "sha256": "f86d6151047ce9900b7bb69c8528f791997f6e769fca615bf16ff26d185f5087",
+        "lfTextSha256": "f86d6151047ce9900b7bb69c8528f791997f6e769fca615bf16ff26d185f5087"
+      },
+      {
+        "file": "cloud/connection/tests/fleet-releases-postgres.test.mjs",
+        "bytes": 11463,
+        "sha256": "75888e18552086b19c5532f59d330a4d5c428557335981d984b1a72fbeaee239",
+        "lfTextSha256": "75888e18552086b19c5532f59d330a4d5c428557335981d984b1a72fbeaee239"
+      },
+      {
+        "file": "cloud/connection/tests/fleet-releases-http.test.mjs",
+        "bytes": 6675,
+        "sha256": "3d4577613a496dfc7f427868849a03ce67e6ea8c2d955c4456e30a50799e0828",
+        "lfTextSha256": "3d4577613a496dfc7f427868849a03ce67e6ea8c2d955c4456e30a50799e0828"
+      },
+      {
+        "file": "cloud/connection/supabase/migrations/20261030100219_shared_fleet_release_control.sql",
+        "bytes": 16022,
+        "sha256": "01c0669bba6bc20596c9c9663d2731545a4b38f95bce9a378903983c5f6371af",
+        "lfTextSha256": "01c0669bba6bc20596c9c9663d2731545a4b38f95bce9a378903983c5f6371af"
+      },
+      {
+        "file": "cloud/connection/schema.sql",
+        "bytes": 16090,
+        "sha256": "fa80ad5b9a1653370baa3e6e122c6d081828c640a61bcda7a4f4a319aaf14e43",
+        "lfTextSha256": "fa80ad5b9a1653370baa3e6e122c6d081828c640a61bcda7a4f4a319aaf14e43"
+      },
+      {
+        "file": "cloud/connection/package-lock.json",
+        "bytes": 28437,
+        "sha256": "22e9601c89489eb52352111f70c2b47d9030cda1c57c528627de7bc4643bf000",
+        "lfTextSha256": "22e9601c89489eb52352111f70c2b47d9030cda1c57c528627de7bc4643bf000"
+      },
+      {
+        "file": "agent/package-lock.json",
+        "bytes": 6435,
+        "sha256": "cc0bdd7030bd8b4e3eaa96df1476e82b55ff5bcb01288e70e215fe4df3ae0341",
+        "lfTextSha256": "cc0bdd7030bd8b4e3eaa96df1476e82b55ff5bcb01288e70e215fe4df3ae0341"
+      }
+    ]
+  },
+  "comparison": {
+    "sameRawBytesExcept": "cloud/connection/schema.sql",
+    "schemaSqlDifference": "CRLF vs LF only; normalized LF digest equals fa80ad5b9a1653370baa3e6e122c6d081828c640a61bcda7a4f4a319aaf14e43"
+  }
+}

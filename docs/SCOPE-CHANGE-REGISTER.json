@@ -1468,6 +1468,18 @@
       "acceptance": "Signed account/device-bound offers, busy-resource deferral, atomic admission, real worker replacement with same fixture connection, failure/receipt recovery, native Mac and Windows tests before installed integration.",
       "report": "docs/ACCOUNT-UPDATES-PROTOTYPE-2026-10-26.md",
       "historicalPrototypeScope": "SCOPE-065 on original unmerged PR49; reconciled to077 to preserve current main."
+    },
+    {
+      "id": "SCOPE-078",
+      "title": "Automatic shared fleet release delivery and installed capability parity",
+      "origin": "October30 owner explicitly authorized rolling out the shared fleet updater so fixes and releases reach every enrolled agent.",
+      "reason": "The repaired prototype lacks authenticated release delivery, installed host composition and a supervisor update path; source pushes do not update running devices.",
+      "workstreams": ["FS-3", "QA-02"],
+      "displaces": [],
+      "status": "IMPLEMENTATION_AND_LOCAL_QUALIFICATION_IN_PROGRESS_NOT_ACTIVATED",
+      "acceptance": "One approved immutable source is assigned to all compatible enrolled devices, including later enrollment and offline catch-up. Verify signed exact-audience offers, durable watermarks before download, executable/native identity, safe busy deferral, actual installed versions, updater-supervisor self-update and closed-loop fleet status without changing owner controls or interrupting active work.",
+      "report": "docs/SHARED-FLEET-UPDATER-2026-10-30.md",
+      "installedOnOwnerComputers": false
     }
   ]
 }

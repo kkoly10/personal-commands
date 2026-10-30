@@ -6691,6 +6691,19 @@
       "productionReleasePublished": false,
       "actualCloudContinuityQualified": false,
       "publicInstallersUpdated": false,
+      "sharedFleetRollout20261030": {
+        "scopeId": "SCOPE-078",
+        "status": "IMPLEMENTATION_AND_LOCAL_QUALIFICATION_IN_PROGRESS_NOT_ACTIVATED",
+        "report": "docs/SHARED-FLEET-UPDATER-2026-10-30.md",
+        "macFocused": {"pass": 65, "fail": 0, "skip": 0},
+        "actualDisposablePostgresQualified": true,
+        "productionMigrationApplied": false,
+        "cloudReleaseServiceDeployed": false,
+        "fleetActivated": false,
+        "windows10InstallDeferredForSeparateUpgrade": true,
+        "linuxBrowserWorkerAdapterDelivered": false,
+        "evidence": "docs/evidence/2026-10-30/fleet-updater-release-profile/"
+      },
       "evidence": "docs/evidence/2026-10-29/account-updates/"
     }
   }

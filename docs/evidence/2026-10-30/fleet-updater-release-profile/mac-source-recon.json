@@ -1,0 +1,128 @@
+{
+  "installed": {
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "processId": 80162,
+    "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+    "treeDigest": "8908809b12a6ed9a19c4fa7a68a6c99bf80ed6ddb12f3709c843571e4d64f867",
+    "nativePins": "not obtained; filesystem read of installed RELEASE.json was refused PATH_PROTECTED; no process/shell bypass attempted"
+  },
+  "legitimateRepository": "/Users/komlankouhikocrecyolympe/Documents/PC-Full-Control-Authorization-20261029",
+  "changed": [
+    {
+      "path": "agent/native/windows/installer-handoff.ps1",
+      "macBlob": "996d93ffce0078dafbe61f1c3337219343aa60a1",
+      "globalBlob": "bb1246343b8d8a80020bd4d70f06dac4e1b0a44c"
+    },
+    {
+      "path": "agent/native/windows/maintenance-setup.ps1",
+      "macBlob": "520320522535a70af4435f4abb62d187eb8ebfde",
+      "globalBlob": "9334adfbe2b4e7e3f700908ff39b9239496e9747"
+    },
+    {
+      "path": "agent/scripts/device-control.ps1",
+      "macBlob": "fafa472b180eb209613efc3186f9c8bcbef49180",
+      "globalBlob": "bc4ffcd3edf596b9e7c9bd1055ac7c8015182c07"
+    },
+    {
+      "path": "agent/src/authorization/action-manifest.mjs",
+      "macBlob": "844e46df0bd6c6e81c577d5ad773e2ed23e06765",
+      "globalBlob": "984f071e277a51e33e0904b2f2addb7d72b2ed30"
+    },
+    {
+      "path": "agent/src/authorization/data-inspection-command.mjs",
+      "macBlob": "0a5ec336852c76a4031af72d39dd0351c44bbb9f",
+      "globalBlob": "7c17eb6f02a3a616f52e701ec78c9ad07c46b8bc"
+    },
+    {
+      "path": "agent/src/authorization/decision-engine.mjs",
+      "macBlob": "42cda116ad17f599974f3db64053849d9c25c1c3",
+      "globalBlob": "8553d023f2532bf1cb32f28dd520e61cd937a419"
+    },
+    {
+      "path": "agent/src/authorization/effective-config.mjs",
+      "macBlob": "4456372336ce2ac28eb0ca6469d36240bf2a9c61",
+      "globalBlob": "21c828341fd24f51699a44dc884e289772f539c6"
+    },
+    {
+      "path": "agent/src/authorization/policy-gate.mjs",
+      "macBlob": "b32cb4553303fc15c34a261cdcdf66019b1dc25d",
+      "globalBlob": "ff32452b16b128783e574b105cbbd629a7a6ed64"
+    },
+    {
+      "path": "agent/src/authorization/target-registry.mjs",
+      "macBlob": "952ed2d66b46caaed767729be5be1c2d20393e7a",
+      "globalBlob": "3911f1b18d7d85af8c5f4d066ee95c2f8c38c5c1"
+    },
+    {
+      "path": "agent/src/browser/cloud-worker.mjs",
+      "macBlob": "f501fafe0ee02119e3ece1a6aec422f8fe01cd0b",
+      "globalBlob": "ac087e1a02f0162167c006b9eb6de88ed1378930"
+    },
+    {
+      "path": "agent/src/browser/sessions.mjs",
+      "macBlob": "7516181ce2fcc6b3e500d4fb935d00505f31caa9",
+      "globalBlob": "4f0b0a802ef014b6594e8c23b1f801e657a8da7c"
+    },
+    {
+      "path": "agent/src/companion/package.mjs",
+      "macBlob": "5a6bba495443b3dbd7ba9c355a18a001ecad7ac5",
+      "globalBlob": "523415f99f476eeeb1d87f610506d71d38f2a696"
+    },
+    {
+      "path": "agent/src/devices/windows-cloud-runtime.mjs",
+      "macBlob": "98bf94ede5ce8b1be634f391c6f3e0e5ce2fe574",
+      "globalBlob": "12f2663e43c246206c7836393fcc1d601b74f8ac"
+    },
+    {
+      "path": "agent/src/devices/worker.mjs",
+      "macBlob": "122c9ad400a4dad907a8d70a3ac10e24d4c3c998",
+      "globalBlob": "2eff138e4e83fb2ea5838c6cfe8c2d678fb94070"
+    },
+    {
+      "path": "agent/src/native-ui.mjs",
+      "macBlob": "5a2a0a6fc8920d8acb0871ed1665339a41131843",
+      "globalBlob": "3e3620fc22bd914a0febd5d419d04d37a7e78f34"
+    },
+    {
+      "path": "agent/src/policy.mjs",
+      "macBlob": "8fdaf792662c43a4d0211849443ed8065ec2343e",
+      "globalBlob": "42eb9a8eaaf995595cc29e0d3bf53eddd5538fab"
+    },
+    {
+      "path": "agent/src/registry.mjs",
+      "macBlob": "135381dc3099d46957fa9f59c96ddd3b0f450829",
+      "globalBlob": "86ab6a8c52875e8a53c2e005a7105bf23f5c7855"
+    },
+    {
+      "path": "agent/src/runtime.mjs",
+      "macBlob": "59554e92c82ce5e8116f80d2c739f5d808e96168",
+      "globalBlob": "5e24fb8181e5e659c775036183c106011424e324"
+    },
+    {
+      "path": "agent/src/sensitive-surface.mjs",
+      "macBlob": "80a20787e3310ecba1564b04b9a6a1b022f081c6",
+      "globalBlob": "dc4ce3cde2acbf9a7a6bfa51e0d777c7bb24ff9e"
+    },
+    {
+      "path": "agent/src/tasks/task-journal.mjs",
+      "macBlob": "cee66e19d6fcbab1073d27b45e02f289efabcd0a",
+      "globalBlob": "ec511193b5558c49c79b7ea48d975952d8970312"
+    },
+    {
+      "path": "agent/src/tools/browser.mjs",
+      "macBlob": "749e54c5103f026f7da90e93c2a08628415a24d1",
+      "globalBlob": "bcbe1e21be3b467a0fb97dec4d6d786de3e47661"
+    },
+    {
+      "path": "agent/src/workflows/routine-store.mjs",
+      "macBlob": "6b6557876a712d304572365cad140a9faad83f35",
+      "globalBlob": "73f1e71bae2783e97650eede2fc53f5d90ba651c"
+    }
+  ],
+  "macOnly": [
+    {
+      "path": "agent/src/authorization/direct-process-classification.mjs",
+      "macBlob": "2711f1e65a872c3c4917a1f14480b17d6a5c70b0"
+    }
+  ]
+}
