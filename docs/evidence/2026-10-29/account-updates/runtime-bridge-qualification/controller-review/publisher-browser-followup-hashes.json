@@ -1,0 +1,34 @@
+[
+  {
+    "path": "agent/src/browser/cloud-worker.mjs",
+    "sha256": "c187ed4be26179f4e3311855ad5b3f1d3bbbd239859cacfc2311cf762ef2d09a"
+  },
+  {
+    "path": "agent/tests/browser-cloud-worker.test.mjs",
+    "sha256": "74460c523789f956b0a43a7ffbfdd8346d54f0bd6ebee71be95ca738a1d3b2ff"
+  },
+  {
+    "path": "agent/src/updates/release-archive.mjs",
+    "sha256": "aad5db2e790584dbfbbe9389b588de90ac69b7fcb9f1e310c5d9f2c47fbd9266"
+  },
+  {
+    "path": "agent/src/updates/release-publisher.mjs",
+    "sha256": "fc6fadfe2a9d75949846390a7c2824b11e7a98deedf550be9ba85e7e24f57818"
+  },
+  {
+    "path": "agent/src/updates/release-offer.mjs",
+    "sha256": "aaca5f89ff8b1790d3af3380968faae41981bd94705754fb736abd7996433a93"
+  },
+  {
+    "path": "agent/scripts/create-release-offer.mjs",
+    "sha256": "16ea464962d4be2a5cfd6473107dfad40862bff75777c79a23de9795bc575981"
+  },
+  {
+    "path": "agent/package.json",
+    "sha256": "258b1569e9a5be4cfa03c3ac73b531391118b857c9fed0626a122590a41704ab"
+  },
+  {
+    "path": "agent/package-lock.json",
+    "sha256": "cc0bdd7030bd8b4e3eaa96df1476e82b55ff5bcb01288e70e215fe4df3ae0341"
+  }
+]

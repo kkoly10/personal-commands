@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-10-30T02:52:45.816Z",
+  "endedAt": "2026-10-30T02:52:46.535Z",
+  "exitCode": 0,
+  "signal": null,
+  "args": [
+    "ci",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund"
+  ],
+  "checkpoint": "15828725861ae1af94b84c05983e7cf812a6d49e",
+  "dependencyPackages": 14,
+  "installedLockSha256": "8f09eebc1dc7d185396fd965e412f04d628dfc0a7a7ba0cba625bf2eeb91e4c1"
+}

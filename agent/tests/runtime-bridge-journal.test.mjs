@@ -7,7 +7,7 @@ import {RuntimeBridge,currentRuntimeChild} from '../src/devices/runtime-bridge.m
 import {tempConfig} from './helpers.mjs';
 
 test('streaming dispatch recovery preserves more than 10000 completed tombstones without a lifetime startup cliff',async t=>{
-  const config=await tempConfig(),stateDir=path.join(config.__root,'dispatch');await fs.mkdir(stateDir);
+  const config=await tempConfig(),stateDir=path.join(config.__root,'dispatch');await fs.mkdir(stateDir,{mode:0o700});
   let bridge;t.after(async()=>{bridge?.controlWatcher?.close();await fs.rm(config.__root,{recursive:true,force:true});});
   for(let start=0;start<10001;start+=128)await Promise.all(Array.from({length:Math.min(128,10001-start)},async(_,offset)=>{
     const jobSha256=createHash('sha256').update(String(start+offset)).digest('hex');

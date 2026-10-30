@@ -19,7 +19,7 @@ const identity=s=>[s.dev,s.ino,s.size,s.mtimeMs,s.ctimeMs].join(':');
 // Verify the exact compressed bytes that will be parsed, rather than opening
 // a caller-selected path again after hashing it. The copy stays owner-private.
 async function copyArchive(file,target,artifact){
- let input,output;
+ let input,output,primaryError;
  try{
   const before=await fs.lstat(file);
   if(!before.isFile()||before.isSymbolicLink()||before.size!==artifact.bytes)fail('RELEASE_ARCHIVE_CHANGED');
@@ -30,7 +30,11 @@ async function copyArchive(file,target,artifact){
   const after=await input.stat(),current=await fs.lstat(file);
   if(bytes!==artifact.bytes||hash.digest('hex')!==artifact.sha256||identity(after)!==identity(opened)||identity(current)!==identity(opened)||current.isSymbolicLink())fail('RELEASE_ARCHIVE_CHANGED');
   await output.sync();
- }finally{await input?.close();await output?.close();}
+ }catch(error){primaryError=error;throw error;}
+ finally{
+  const closed=await Promise.allSettled([input,output].map(handle=>Promise.resolve().then(()=>handle?.close())));
+  if(!primaryError){const failed=closed.find(result=>result.status==='rejected');if(failed)throw failed.reason;}
+ }
 }
 
 function paths(limits){

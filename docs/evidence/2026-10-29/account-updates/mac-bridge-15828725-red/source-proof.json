@@ -1,0 +1,43 @@
+{
+  "checkpoint": "15828725861ae1af94b84c05983e7cf812a6d49e",
+  "tree": "df0ef971a2a67ba176ce869d2bc7af26ba6b2ff0",
+  "root": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Account-Update-Mac-20261029-15828725",
+  "evidence": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Account-Update-Mac-Evidence-20261029-15828725",
+  "donor": "/Users/komlankouhikocrecyolympe/Documents/PC-Full-Control-Authorization-20261029/agent",
+  "node": "v26.7.0",
+  "nodeExecutable": "/opt/homebrew/Cellar/node/26.7.0/bin/node",
+  "arch": "arm64",
+  "lockSha256": "cc0bdd7030bd8b4e3eaa96df1476e82b55ff5bcb01288e70e215fe4df3ae0341",
+  "sourceFileCount": 2834,
+  "sourceInventorySha256": "e0b11c9ef3e7d1ecaa5bee7dd583b279c1d39b2a7f97fcee1015e70e995bc316",
+  "native": [
+    {
+      "source": "Accessibility.swift",
+      "sourceSha256": "1dc5fb0be395bbe9b76b24726a9ffb07db6479eefd67816190f4d5e6feead245",
+      "binary": "komlan-ax",
+      "binarySha256": "d462ad5a03741962d3a20237965ecc35c5ff8f55a798b8f1d974e99d95fe2236"
+    },
+    {
+      "source": "SystemDialogs.swift",
+      "sourceSha256": "08330a226c4da9f45a2088615a2ddef5aa6df5088c132246ec35210e21955fd2",
+      "binary": "komlan-dialogs",
+      "binarySha256": "813938806d23961291ea9d00a92ee1d701424711a9ccf95c6793cc91e2eb2177"
+    },
+    {
+      "source": "DocumentOCR.swift",
+      "sourceSha256": "bdf05a07ec990bc3909adebea2aebd15e705d5cc9927033670439125e02415c1",
+      "binary": "pc-document-ocr",
+      "binarySha256": "9166761fb783ed92c5377098b33f15bbe1f56a1281f9ab0a73454a6e3ded7a87"
+    }
+  ],
+  "controlBuild": {
+    "version": 1,
+    "sourceSha256": "cce77621cb2458b93e443a1d5a47cb7966fdd80cfb951b6cf2cd9ce5686935d2",
+    "binarySha256": "e14e30e1625c4d8b5465b351cbb45acb9c2faa67e97bc25171b81d4bdec1b223",
+    "plistSha256": "3238d7c187ea37a104b8cf478921d01c91a0ec405960da7459d02c5fa99feaf7",
+    "runtimeSha256": "964c90a84e03dd14eb799f3365761693f5829a7e89c948fce74be391f0de7f47",
+    "appIconSha256": "5dfc63e357caa93ff836c3a5c16105840f22cd97f0e949ad88cf3cf7c5204f35",
+    "brandMarkSha256": "658b054d804bc46f612468880fe41ef8d983d17bb39d791c59d65b26d3b89c82"
+  },
+  "gitStatus": ""
+}

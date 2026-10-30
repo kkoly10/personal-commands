@@ -29,6 +29,14 @@ The publisher consumes both platform builders' trees and archives and creates a 
 
 Independent review includes real child processes, real file/process effects and controlled network/IO faults. Synthetic signing keys and in-memory hub request adapters are explicitly test fixtures, not a production publisher or deployed-cloud continuity proof. Raw red/green logs and source hashes are retained under the evidence directory.
 
+## Native qualification follow-up
+
+Frozen checkpoint `15828725861ae1af94b84c05983e7cf812a6d49e` passed Windows focused checks but exposed two Mac failures: its actual libarchive producer included opaque provenance PAX attributes, and the completed-intent fixture created a0755 directory instead of the required0700. The verifier remains strict. The Mac producer now uses `--no-xattrs` as well as `COPYFILE_DISABLE=1`, changing archive construction only; the unchanged verifier accepts the corrected native Mac archive, and source/Gatekeeper attributes are untouched. The journal fixture now creates private storage. Raw Mac159-test focus results (157 passed, two failed) and hashes remain under `mac-bridge-15828725-red/`; the full Mac suite did not start on that failed checkpoint.
+
+Independent review also fault-injected an archive input close failure: output close was skipped. Both closes are now attempted and the primary verification error is preserved. The corrected release selection passes52 Windows tests with zero skips, including the actual Windows archive command.
+
+The first whole Windows attempt hit an unreproduced browser canary failure. Its test registered teardown only after startup succeeded, leaving an owned localhost server that prevented progress. Exact PID/ancestry, listener and fixture body were verified before terminating only that file-test child; the parent continued for exploratory regression discovery. That interrupted/mutable-source run is not final acceptance. Fixture teardown is now registered before startup, and the canary attempts all of its owned cleanup steps while preserving the original error. The isolated browser selection passes3/3; the original canary failure's cause remains unknown, not attributed to timing or security software. Final clean frozen-source Windows/Mac qualification is still required.
+
 ## Delivery status
 
 No installed agent, pairing, owner control or public download changed at this source checkpoint. Stable-supervisor bootstrap, authenticated release publication, installed busy/offline rollout, platform signing/public installers and customer distribution remain open. Their own source-bound qualification/readback is required; a source merge or fixture pass is not installed delivery.

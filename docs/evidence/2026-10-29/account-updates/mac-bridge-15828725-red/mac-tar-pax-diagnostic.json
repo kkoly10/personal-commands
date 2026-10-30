@@ -1,0 +1,168 @@
+{
+  "checkpoint": "15828725861ae1af94b84c05983e7cf812a6d49e",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v26.7.0",
+  "tarVersion": "bsdtar 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8",
+  "keys": [
+    "mtime",
+    "LIBARCHIVE.xattr.com.apple.provenance",
+    "SCHILY.xattr.com.apple.provenance",
+    "path"
+  ],
+  "metadata": [
+    {
+      "raw": "29 mtime=1793329056.07359023\n57 LIBARCHIVE.xattr.com.apple.provenance=AQIAh63EAnobiTE\n49 SCHILY.xattr.com.apple.provenance=\u0001\u0002\u0000���\u0002z\u001b�1\n",
+      "records": [
+        {
+          "length": 29,
+          "key": "mtime",
+          "value": "1793329056.07359023"
+        },
+        {
+          "length": 57,
+          "key": "LIBARCHIVE.xattr.com.apple.provenance",
+          "value": "AQIAh63EAnobiTE"
+        },
+        {
+          "length": 49,
+          "key": "SCHILY.xattr.com.apple.provenance",
+          "value": "\u0001\u0002\u0000���\u0002z\u001b�1"
+        }
+      ]
+    },
+    {
+      "raw": "137 path=package/long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt\n30 mtime=1793329056.073656312\n57 LIBARCHIVE.xattr.com.apple.provenance=AQIAh63EAnobiTE\n49 SCHILY.xattr.com.apple.provenance=\u0001\u0002\u0000���\u0002z\u001b�1\n",
+      "records": [
+        {
+          "length": 137,
+          "key": "path",
+          "value": "package/long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt"
+        },
+        {
+          "length": 30,
+          "key": "mtime",
+          "value": "1793329056.073656312"
+        },
+        {
+          "length": 57,
+          "key": "LIBARCHIVE.xattr.com.apple.provenance",
+          "value": "AQIAh63EAnobiTE"
+        },
+        {
+          "length": 49,
+          "key": "SCHILY.xattr.com.apple.provenance",
+          "value": "\u0001\u0002\u0000���\u0002z\u001b�1"
+        }
+      ]
+    },
+    {
+      "raw": "30 mtime=1793329056.072962285\n57 LIBARCHIVE.xattr.com.apple.provenance=AQIAh63EAnobiTE\n49 SCHILY.xattr.com.apple.provenance=\u0001\u0002\u0000���\u0002z\u001b�1\n",
+      "records": [
+        {
+          "length": 30,
+          "key": "mtime",
+          "value": "1793329056.072962285"
+        },
+        {
+          "length": 57,
+          "key": "LIBARCHIVE.xattr.com.apple.provenance",
+          "value": "AQIAh63EAnobiTE"
+        },
+        {
+          "length": 49,
+          "key": "SCHILY.xattr.com.apple.provenance",
+          "value": "\u0001\u0002\u0000���\u0002z\u001b�1"
+        }
+      ]
+    },
+    {
+      "raw": "30 mtime=1793329056.073158531\n57 LIBARCHIVE.xattr.com.apple.provenance=AQIAh63EAnobiTE\n49 SCHILY.xattr.com.apple.provenance=\u0001\u0002\u0000���\u0002z\u001b�1\n",
+      "records": [
+        {
+          "length": 30,
+          "key": "mtime",
+          "value": "1793329056.073158531"
+        },
+        {
+          "length": 57,
+          "key": "LIBARCHIVE.xattr.com.apple.provenance",
+          "value": "AQIAh63EAnobiTE"
+        },
+        {
+          "length": 49,
+          "key": "SCHILY.xattr.com.apple.provenance",
+          "value": "\u0001\u0002\u0000���\u0002z\u001b�1"
+        }
+      ]
+    },
+    {
+      "raw": "30 mtime=1793329056.073437358\n57 LIBARCHIVE.xattr.com.apple.provenance=AQIAh63EAnobiTE\n49 SCHILY.xattr.com.apple.provenance=\u0001\u0002\u0000���\u0002z\u001b�1\n",
+      "records": [
+        {
+          "length": 30,
+          "key": "mtime",
+          "value": "1793329056.073437358"
+        },
+        {
+          "length": 57,
+          "key": "LIBARCHIVE.xattr.com.apple.provenance",
+          "value": "AQIAh63EAnobiTE"
+        },
+        {
+          "length": 49,
+          "key": "SCHILY.xattr.com.apple.provenance",
+          "value": "\u0001\u0002\u0000���\u0002z\u001b�1"
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "path": "package/",
+      "type": "Directory",
+      "extended": {
+        "mtime": "2026-10-30T02:57:36.073Z",
+        "global": false
+      },
+      "globalExtended": null
+    },
+    {
+      "path": "package/long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt",
+      "type": "File",
+      "extended": {
+        "mtime": "2026-10-30T02:57:36.073Z",
+        "path": "package/long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt",
+        "global": false
+      },
+      "globalExtended": null
+    },
+    {
+      "path": "package/src/",
+      "type": "Directory",
+      "extended": {
+        "mtime": "2026-10-30T02:57:36.072Z",
+        "global": false
+      },
+      "globalExtended": null
+    },
+    {
+      "path": "package/src/devices/",
+      "type": "Directory",
+      "extended": {
+        "mtime": "2026-10-30T02:57:36.073Z",
+        "global": false
+      },
+      "globalExtended": null
+    },
+    {
+      "path": "package/src/devices/runtime-child.mjs",
+      "type": "File",
+      "extended": {
+        "mtime": "2026-10-30T02:57:36.073Z",
+        "global": false
+      },
+      "globalExtended": null
+    }
+  ]
+}

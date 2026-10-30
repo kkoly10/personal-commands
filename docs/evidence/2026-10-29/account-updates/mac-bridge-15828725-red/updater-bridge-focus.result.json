@@ -1,0 +1,51 @@
+{
+  "name": "updater-bridge-focus",
+  "checkpoint": "15828725861ae1af94b84c05983e7cf812a6d49e",
+  "startedAt": "2026-10-30T02:54:11.309Z",
+  "endedAt": "2026-10-30T02:55:58.138Z",
+  "exitCode": 1,
+  "signal": null,
+  "args": [
+    "--import",
+    "./tests/isolate-state-env.mjs",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "tests/account-updates-boundaries.test.mjs",
+    "tests/account-updates-demo-manifest.test.mjs",
+    "tests/account-updates-lifecycle.test.mjs",
+    "tests/account-updates-prototype.test.mjs",
+    "tests/account-updates-recovery.test.mjs",
+    "tests/release-offer.test.mjs",
+    "tests/release-publisher.test.mjs",
+    "tests/release-archive.test.mjs",
+    "tests/runtime-bridge.test.mjs",
+    "tests/runtime-bridge-journal.test.mjs",
+    "tests/runtime-update-readiness.test.mjs",
+    "tests/runtime-readiness-history.test.mjs",
+    "tests/updating-companion.test.mjs",
+    "tests/updating-companion-tree.test.mjs"
+  ],
+  "summary": [
+    "# tests 159",
+    "# suites 0",
+    "# pass 157",
+    "# fail 2",
+    "# cancelled 0",
+    "# skipped 0",
+    "# todo 0",
+    "# duration_ms 106787.299292"
+  ],
+  "logs": [
+    {
+      "name": "updater-bridge-focus.stdout.log",
+      "bytes": 40979,
+      "sha256": "92bcf83b5691f07c57c4709d287a4984d4424eac40733d4be4844b51e8df5742"
+    },
+    {
+      "name": "updater-bridge-focus.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

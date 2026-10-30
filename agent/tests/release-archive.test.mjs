@@ -10,6 +10,7 @@ import {Header,create as createTar} from 'tar';
 import {inventory,sha256} from '../src/installation/release-kit.mjs';
 import {signReleaseOffer,verifyReleaseOffer} from '../src/updates/release-offer.mjs';
 import {verifyReleaseArchive,withVerifiedReleaseArchive} from '../src/updates/release-archive.mjs';
+import {companionTarArguments} from '../src/companion/package.mjs';
 
 async function fixture(t){
  const parent=await fs.realpath(os.tmpdir()),root=await fs.mkdtemp(path.join(parent,'pc-archive-test-'));
@@ -37,7 +38,7 @@ test('real single-root companion-layout tar.gz binds extracted files to the sign
 
 test('the actual companion builder tar command produces a compatible regular-file archive',{skip:!['win32','darwin'].includes(process.platform)},async t=>{
  const f=await fixture(t),executable=process.platform==='win32'?path.join(process.env.SystemRoot??'C:\\Windows','System32','tar.exe'):'/usr/bin/tar';
- execFileSync(executable,['-czf',f.file,'-C',f.root,'--','package'],{env:{...process.env,COPYFILE_DISABLE:'1'},windowsHide:true,timeout:30000,stdio:'pipe'});
+ execFileSync(executable,companionTarArguments({file:f.file,temporary:f.root,name:'package'}),{env:{...process.env,COPYFILE_DISABLE:'1'},windowsHide:true,timeout:30000,stdio:'pipe'});
  assert.equal((await verifyReleaseArchive(f.file,await f.accepted())).archiveTreeVerified,true);
 });
 
@@ -46,6 +47,18 @@ test('a caller-fabricated accepted value cannot allocate an archive stage or ins
  fs.mkdtemp=async()=>{throw Object.assign(Error('must not allocate'),{code:'UNEXPECTED_STAGE_ALLOCATION'});};
  try{await assert.rejects(verifyReleaseArchive(f.file,forged),{code:'RELEASE_VERIFICATION_REQUIRED'});}
  finally{fs.mkdtemp=mkdir;}
+});
+
+test('archive copying attempts both handle closes when the input close reports a failure',async t=>{
+ const f=await fixture(t);await createTar({file:f.file,cwd:f.root,gzip:true,portable:true},['package']);const accepted=await f.accepted(),open=fs.open.bind(fs),mkdtemp=fs.mkdtemp.bind(fs);let outputCloseAttempts=0,stage,outputClose;
+ fs.mkdtemp=async prefix=>{const directory=await mkdtemp(prefix);if(path.basename(prefix).startsWith('pc-release-archive-'))stage=directory;return directory;};
+ fs.open=async(file,...args)=>{const handle=await open(file,...args),close=handle.close.bind(handle);if(file===f.file)handle.close=async()=>{await close();throw Object.assign(Error('owned input close fault'),{code:'OWNED_INPUT_CLOSE_FAILURE'});};else if(path.basename(file)==='archive.tar.gz'){outputClose=close;handle.close=async()=>{outputCloseAttempts++;await close();};}return handle;};
+ try{
+  await assert.rejects(verifyReleaseArchive(f.file,accepted),{code:'OWNED_INPUT_CLOSE_FAILURE'});assert.equal(outputCloseAttempts,1);await assert.rejects(fs.stat(stage),{code:'ENOENT'});
+  const changed=await fs.readFile(f.file);changed[changed.length-1]^=1;await fs.writeFile(f.file,changed);
+  await assert.rejects(verifyReleaseArchive(f.file,accepted),{code:'RELEASE_ARCHIVE_CHANGED'});assert.equal(outputCloseAttempts,2);await assert.rejects(fs.stat(stage),{code:'ENOENT'});
+ }
+ finally{fs.open=open;fs.mkdtemp=mkdtemp;if(outputCloseAttempts===0)await outputClose?.();}
 });
 
 for(const [name,type='File',linkpath=''] of [

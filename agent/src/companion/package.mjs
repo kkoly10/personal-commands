@@ -12,6 +12,7 @@ import {nativeBundleReady} from '../platform/windows-native-bundle.mjs';
 
 const fail=code=>{throw Object.assign(Error(code),{code});};
 const agentRoot=fileURLToPath(new URL('../../',import.meta.url));
+export const companionTarArguments=({file,temporary,name,platform=process.platform})=>[...(platform==='darwin'?['--no-xattrs']:[]),'-czf',file,'-C',temporary,'--',name];
 export async function archiveCompanion({root,output}){
  const input=await fs.realpath(root),verified=await verifyCompanion(input);
  if(!path.isAbsolute(output)||/[\x00-\x1f]/.test(output)||!output.endsWith('.tar.gz'))fail('COMPANION_ARCHIVE_PATH_INVALID');
@@ -25,10 +26,10 @@ export async function archiveCompanion({root,output}){
   const copied=await verifyCompanion(snapshot);
   if(copied.sourceCommit!==verified.sourceCommit||copied.treeDigest!==verified.treeDigest)fail('COMPANION_ARCHIVE_COPY_CHANGED');
   const file=path.join(temporary,'companion.tar.gz');
-  // macOS tar otherwise emits unlisted AppleDouble files for extended
-  // attributes. A cross-platform extractor would retain those as code drift.
-  // This changes archive construction, never Gatekeeper or source attributes.
-  execFileSync(process.platform==='win32'?path.join(process.env.SystemRoot??'C:\\Windows','System32/tar.exe'):'/usr/bin/tar',['-czf',file,'-C',temporary,'--',path.basename(input)],{env:{...process.env,COPYFILE_DISABLE:'1'},timeout:120000,stdio:'pipe'});
+  // COPYFILE_DISABLE prevents AppleDouble files; --no-xattrs additionally
+  // prevents opaque provenance PAX attributes in macOS libarchive output.
+  // These affect archive construction, never Gatekeeper or source attributes.
+  execFileSync(process.platform==='win32'?path.join(process.env.SystemRoot??'C:\\Windows','System32/tar.exe'):'/usr/bin/tar',companionTarArguments({file,temporary,name:path.basename(input)}),{env:{...process.env,COPYFILE_DISABLE:'1'},timeout:120000,stdio:'pipe'});
   const data=await fs.readFile(file);
   await fs.link(file,target); // publish without replacing a concurrent file
   return {archive:target,bytes:data.length,sha256:sha256(data),sourceCommit:verified.sourceCommit,treeDigest:verified.treeDigest,publisherAuthenticated:false};

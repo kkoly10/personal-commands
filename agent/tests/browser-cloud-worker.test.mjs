@@ -6,15 +6,19 @@ import path from 'node:path';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {tempConfig} from './helpers.mjs';
 import {createBrowserCloudWorker,probeBrowserWorker} from '../src/browser/cloud-worker.mjs';
+import {BrowserSessions} from '../src/browser/sessions.mjs';
 
 test('browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch',{timeout:60000},async t=>{
   const config=await tempConfig({mode:'full',enableBrowserControl:true,managedBrowserHeadless:true});
   const connection={url:'https://connection.invalid',deviceId:randomUUID(),token:randomBytes(32).toString('base64url')},principal=createHash('sha256').update('synthetic-owner').digest('hex');
   let announced,completed;
-  const fixture=http.createServer((_req,res)=>res.end('<title>Owned cloud worker fixture</title><input aria-label="Cloud note">'));await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
+  let cloud;const fixture=http.createServer((_req,res)=>res.end('<title>Owned cloud worker fixture</title><input aria-label="Cloud note">'));
+  // Install teardown before startup can reject. Every owned resource still
+  // receives cleanup if browser startup or another cleanup step fails.
+  t.after(async()=>{const failures=[];for(const cleanup of [()=>cloud?.close(),async()=>{fixture.closeAllConnections();if(fixture.listening)await new Promise((resolve,reject)=>fixture.close(error=>error?reject(error):resolve()));},()=>fs.rm(config.__root,{recursive:true,force:true})])try{await cleanup();}catch(error){failures.push(error);}if(failures.length)throw new AggregateError(failures,'Owned cloud worker test cleanup incomplete');});
+  await new Promise((resolve,reject)=>{fixture.once('error',reject);fixture.listen(0,'127.0.0.1',resolve);});
   const request=async(_c,route,{body}={})=>{if(route.endsWith('/announce'))announced=body;else if(route.endsWith('/result'))completed=body;return {ok:true};};
-  const cloud=await createBrowserCloudWorker({config,connection,stateDir:path.join(config.__root,'device'),request});
-  t.after(async()=>{await cloud.close();fixture.closeAllConnections();await new Promise(r=>fixture.close(r));await fs.rm(config.__root,{recursive:true,force:true});});
+  cloud=await createBrowserCloudWorker({config,connection,stateDir:path.join(config.__root,'device'),request});
   assert.equal(cloud.readiness.semanticInput,true);assert.equal(cloud.readiness.frameRecorded,false);
   await cloud.announce();assert.equal(announced.tools.length,13);assert(announced.capabilities.every(n=>n==='system.health'||/^browser\./.test(n)));for(const name of ['browser.session.select_page','browser.session.diagnostics'])assert(announced.capabilities.includes(name));
   assert(!JSON.stringify(announced).includes(connection.token));
@@ -35,4 +39,13 @@ test('failed actual browser startup does not announce ready or leave the runtime
     assert.equal(requests,0);
     const retry=await createBrowserCloudWorker({config,connection,stateDir:path.join(config.__root,'device'),request:async()=>({})});await retry.close();
   }finally{await fs.rm(config.__root,{recursive:true,force:true});}
+});
+
+test('canary cleanup attempts its owned server and root after shutdown rejection while preserving the actual startup error',async t=>{
+ const config=await tempConfig(),shutdown=BrowserSessions.prototype.shutdown,createServer=http.createServer;let app,stateDir;
+ t.after(async()=>{BrowserSessions.prototype.shutdown=shutdown;http.createServer=createServer;app?.closeAllConnections();if(app?.listening)await new Promise(resolve=>app.close(resolve));if(stateDir)await fs.rm(stateDir,{recursive:true,force:true});await fs.rm(config.__root,{recursive:true,force:true});});
+ http.createServer=(...args)=>{app=createServer(...args);return app;};
+ BrowserSessions.prototype.shutdown=async function(...args){stateDir=this.config.stateDir;await shutdown.apply(this,args);throw Object.assign(Error('owned post-shutdown failure'),{code:'OWNED_SHUTDOWN_FAILURE'});};
+ await assert.rejects(probeBrowserWorker({executable:path.join(config.__root,'missing-owned-browser')}),error=>error.code==='BROWSER_NOT_INSTALLED'&&error.cleanupErrors?.includes('OWNED_SHUTDOWN_FAILURE'));
+ assert.equal(app.listening,false);await assert.rejects(fs.stat(stateDir),{code:'ENOENT'});
 });
