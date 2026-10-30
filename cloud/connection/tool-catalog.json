@@ -2212,7 +2212,7 @@
   },
   {
     "name": "app.install_file",
-    "description": "Install/update a local .app, ZIP, or DMG into ~/Applications or /Applications after Gatekeeper/code-signature assessment. PKG files are opened visibly in Installer for macOS authentication.",
+    "description": "Install/update a local .app, ZIP, or DMG into ~/Applications or /Applications after Gatekeeper/code-signature assessment. PKG files are opened visibly in Installer for macOS authentication. On Windows, silent=true is reserved for verified Personal Commands self-updates and requires expectedSha256 and expectedSourceCommit from the published artifact.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -2241,6 +2241,17 @@
           "minLength": 8,
           "maxLength": 128,
           "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        },
+        "silent": {
+          "type": "boolean"
+        },
+        "expectedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "expectedSourceCommit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
         }
       },
       "required": [
@@ -4242,7 +4253,7 @@
   },
   {
     "name": "ui.focus_app",
-    "description": "Bring a named macOS application to the foreground.",
+    "description": "Bring a named macOS application to the foreground. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. This targets the application process. Other Mac AX input tools retain their existing frontmost-window contract; do not infer PID enforcement for them.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4264,6 +4275,21 @@
           "minLength": 8,
           "maxLength": 128,
           "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
+        "windowId": {
+          "type": "string",
+          "description": "Optional native browser windowId from browser.list_tabs; verifies scripting window ordering, separately from actual process foreground."
         }
       },
       "required": [
@@ -4658,7 +4684,7 @@
   },
   {
     "name": "browser.open_url",
-    "description": "Open an http/https URL in the default or named macOS browser.",
+    "description": "Open an http/https URL in the default or named macOS browser. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4681,6 +4707,20 @@
           "minLength": 8,
           "maxLength": 128,
           "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
+        },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
+        "windowId": {
+          "type": "string"
         }
       },
       "required": [
@@ -4691,7 +4731,7 @@
   },
   {
     "name": "browser.front_url",
-    "description": "Read the URL of the active browser tab using Apple Events.",
+    "description": "Read the URL of the active browser tab using Apple Events. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -4712,6 +4752,32 @@
             "Microsoft Edge"
           ],
           "description": "Exact native application name; for example Google Chrome, not chrome."
+        },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
+        "windowId": {
+          "type": "string"
+        },
+        "tabId": {
+          "type": "string"
+        },
+        "tabIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "expectedUrl": {
+          "type": "string",
+          "format": "uri"
         }
       },
       "additionalProperties": false
@@ -4719,7 +4785,7 @@
   },
   {
     "name": "browser.front_title",
-    "description": "Read the title of the active browser tab using Apple Events.",
+    "description": "Read the title of the active browser tab using Apple Events. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -4740,6 +4806,32 @@
             "Microsoft Edge"
           ],
           "description": "Exact native application name; for example Google Chrome, not chrome."
+        },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
+        "windowId": {
+          "type": "string"
+        },
+        "tabId": {
+          "type": "string"
+        },
+        "tabIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "expectedUrl": {
+          "type": "string",
+          "format": "uri"
         }
       },
       "additionalProperties": false
@@ -4747,7 +4839,7 @@
   },
   {
     "name": "browser.list_tabs",
-    "description": "List browser tab titles and URLs using Apple Events.",
+    "description": "List browser tab titles and URLs using Apple Events. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. Missing processStart permits observation only. Safari has window/index/URL identity, without stable tab IDs. When snapshotContinuityVerified=false, expectedSnapshot pagination cannot verify continuity; offset-only listing remains observational. An unavailable instance is not signed out. For visible inspection, focus a known PID/lifetime with ui.focus_app, reconcile an uncertain focus using ui.frontmost, then use a frontmost ui.snapshot without an application-name selector and verify the same PID. This does not complete tab discovery. Returns each matching process even when empty/unavailable. complete=false and per-instance errors mean totalTabs covers observed instances only. Pagination and snapshot include process lifetimes.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -4774,6 +4866,17 @@
           "minimum": 1,
           "maximum": 200
         },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
         "offset": {
           "type": "integer",
           "minimum": 0,
@@ -4789,7 +4892,7 @@
   },
   {
     "name": "browser.navigate",
-    "description": "Navigate the active tab to HTTP(S) without executing page scripts. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately.",
+    "description": "Navigate the active tab to HTTP(S) without executing page scripts. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4821,6 +4924,17 @@
           "maxLength": 128,
           "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
         },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
         "windowId": {
           "type": "string"
         },
@@ -4845,7 +4959,7 @@
   },
   {
     "name": "browser.switch_tab",
-    "description": "Switch browser tabs by current one-based window/tab indices and independently verify the exact selected tab. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately.",
+    "description": "Switch browser tabs by current one-based window/tab indices and independently verify the exact selected tab. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4883,6 +4997,17 @@
           "maxLength": 128,
           "description": "Optional caller-generated idempotency key. Reusing it with identical arguments returns the cached result; reusing it for a different action is rejected."
         },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
         "windowId": {
           "type": "string"
         },
@@ -4899,7 +5024,7 @@
   },
   {
     "name": "browser.verification_status",
-    "description": "Detect CAPTCHA/hCaptcha/reCAPTCHA/Turnstile or similar human-verification UI. If detected, browser automation is paused and the challenge is handed to the human; this tool never solves or bypasses it.",
+    "description": "Detect CAPTCHA/hCaptcha/reCAPTCHA/Turnstile or similar human-verification UI. If detected, browser automation is paused and the challenge is handed to the human; this tool never solves or bypasses it. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4925,6 +5050,32 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 700
+        },
+        "expectedPid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9007199254740991,
+          "description": "Exact processId returned by browser.list_tabs."
+        },
+        "expectedProcessStart": {
+          "type": "string",
+          "pattern": "^[0-9]{1,12}\\.[0-9]{6}$",
+          "description": "Exact processStart lifetime returned with that process. Required with an explicit PID for mutations."
+        },
+        "windowId": {
+          "type": "string"
+        },
+        "tabId": {
+          "type": "string"
+        },
+        "tabIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "expectedUrl": {
+          "type": "string",
+          "format": "uri"
         }
       },
       "additionalProperties": false
@@ -5878,7 +6029,7 @@
   },
   {
     "name": "system.maintenance.run",
-    "description": "Run one fixed Windows DISM/SFC diagnostic batch, exact PortableOperatingSystem repair, or a signed INF from a SHA-256-pinned ZIP under the already enrolled administrator executor. Driver installation requires the target hostname, archive path/hash, exact INF path and hardware ID; it never runs an OEM executable or reboots. Reuse the original task instruction. Repair plans require a separately owner-enrolled, OS-verified fixed executor and administrator-owned receipts. The read-only probe may use an existing elevated token. Never requests a per-task login, UAC prompt or desktop approval. Missing or outdated administrator capability is reported without dispatch. No arbitrary elevated commands. The fixed executor is provisioned or updated by an OS-authorized setup process, not by a task. Stable operationId; inspect status after uncertain replies. Completion proves the scoped OS command and readback, not the entire user goal.",
+    "description": "Run a typed admin_operation (exact network-device enable or inactive-device disable, hash-bound noncritical service maintenance, or unused driver-package removal with backup), one fixed Windows DISM/SFC diagnostic batch, read-only upgrade diagnostics (TPM, firmware, Secure Boot, BitLocker status without keys, bounded rollback logs and driver models), exact PortableOperatingSystem repair, or a signed INF from a SHA-256-pinned ZIP under the already enrolled administrator executor. Driver installation requires the target hostname, archive path/hash, exact INF path and hardware ID; it never runs an OEM executable or reboots. Reuse the original task instruction. Repair plans require a separately owner-enrolled, OS-verified fixed executor and administrator-owned receipts. The read-only probe may use an existing elevated token. Never requests a per-task login, UAC prompt or desktop approval. Missing or outdated administrator capability is reported without dispatch. No arbitrary elevated commands. Admin operations protect active network links, critical/security/remote services and in-use drivers; operation readback is not proof of end-to-end connection continuity. The fixed executor is provisioned or updated by an OS-authorized setup process, not by a task. Stable operationId; inspect status after uncertain replies. Completion proves the scoped OS command or diagnostic snapshot, not upgrade readiness or the entire user goal.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -5905,7 +6056,116 @@
             "system_verify",
             "system_repair",
             "portable_os_reset",
-            "signed_driver_install"
+            "signed_driver_install",
+            "upgrade_diagnostics",
+            "admin_operation"
+          ]
+        },
+        "adminOperation": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "network_adapter"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "enable",
+                    "disable"
+                  ]
+                },
+                "instanceId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "expectedName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "expectedDriverVersion": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "kind",
+                "action",
+                "instanceId",
+                "expectedName",
+                "expectedDriverVersion"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "service_control"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "start",
+                    "stop",
+                    "automatic",
+                    "manual",
+                    "disabled"
+                  ]
+                },
+                "serviceName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "expectedName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "expectedBinarySha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "kind",
+                "action",
+                "serviceName",
+                "expectedName",
+                "expectedBinarySha256"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "driver_package_remove"
+                },
+                "publishedName": {
+                  "type": "string",
+                  "pattern": "^oem[0-9]{1,5}\\.inf$"
+                },
+                "expectedInfSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "kind",
+                "publishedName",
+                "expectedInfSha256"
+              ],
+              "additionalProperties": false
+            }
           ]
         },
         "expectedHostname": {

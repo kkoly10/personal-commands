@@ -1,0 +1,217 @@
+TAP version 13
+# Subtest: general administrator commands require the exact executable bytes
+not ok 1 - general administrator commands require the exact executable bytes
+  ---
+  duration_ms: 5.491375
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:8:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ADMIN_ARGUMENTS_INVALID'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:8:138)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: refuses ambiguous command binding: badHash
+not ok 2 - refuses ambiguous command binding: badHash
+  ---
+  duration_ms: 1.763375
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:365'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ADMIN_ARGUMENTS_INVALID'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:424)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: refuses ambiguous command binding: relativeExecutable
+not ok 3 - refuses ambiguous command binding: relativeExecutable
+  ---
+  duration_ms: 1.689833
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:365'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ADMIN_ARGUMENTS_INVALID'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:424)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: refuses ambiguous command binding: nullArgument
+not ok 4 - refuses ambiguous command binding: nullArgument
+  ---
+  duration_ms: 2.466959
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:365'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ADMIN_ARGUMENTS_INVALID'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:424)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: refuses ambiguous command binding: unknownField
+not ok 5 - refuses ambiguous command binding: unknownField
+  ---
+  duration_ms: 1.71875
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:365'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ADMIN_ARGUMENTS_INVALID'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:424)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: refuses ambiguous command binding: fractionalTimeout
+not ok 6 - refuses ambiguous command binding: fractionalTimeout
+  ---
+  duration_ms: 0.853917
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:365'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'ADMIN_JOB_INVALID'
+    -   code: 'ADMIN_ARGUMENTS_INVALID'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ADMIN_ARGUMENTS_INVALID'
+  actual:
+  error: 'ADMIN_JOB_INVALID'
+  stack: |-
+    fail (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/src/admin-job-ticket.mjs:9:32)
+    stable (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/src/admin-job-ticket.mjs:22:8)
+    file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/src/admin-job-ticket.mjs:20:48
+    Array.map (<anonymous>)
+    stable (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/src/admin-job-ticket.mjs:20:19)
+    validJob (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/src/admin-job-ticket.mjs:28:22)
+    claimsFor (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/src/admin-job-ticket.mjs:44:33)
+    issueAdminJobTicket (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/src/admin-job-ticket.mjs:51:15)
+    assert.throws.code (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:435)
+    getActual (node:assert:580:5)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:424)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: refuses ambiguous command binding: relativeInput
+not ok 7 - refuses ambiguous command binding: relativeInput
+  ---
+  duration_ms: 1.673125
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:365'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ADMIN_ARGUMENTS_INVALID'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:424)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: refuses ambiguous command binding: incompleteInput
+not ok 8 - refuses ambiguous command binding: incompleteInput
+  ---
+  duration_ms: 1.665042
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:365'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ADMIN_ARGUMENTS_INVALID'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-command-integrity.test.mjs:9:424)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: full admin lane accepts shell, networking, service, installer and driver commands without a category allowlist
+ok 9 - full admin lane accepts shell, networking, service, installer and driver commands without a category allowlist
+  ---
+  duration_ms: 9.727792
+  type: 'test'
+  ...
+# Subtest: signed executable and input-file hashes cannot change after authorization
+ok 10 - signed executable and input-file hashes cannot change after authorization
+  ---
+  duration_ms: 2.172208
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 2
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 159.185292

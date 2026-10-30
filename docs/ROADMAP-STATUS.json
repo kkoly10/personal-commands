@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-26",
+  "asOf": "2026-10-28",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -945,7 +945,10 @@
       "newIntegratedDeployment": "NOT_INSTALLED",
       "evidence": [
         "docs/evidence/2026-10-15/foundation-probes.json",
-        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json"
+        "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
+        "docs/MAC-CHROME-INSTANCE-ROUTING-2026-10-28.md",
+        "docs/SIGNED-ADMIN-CLIENT-BINDING-2026-10-28.md",
+        "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md"
       ],
       "existingLiveEvidence": "No live completion claim.",
       "architectureContracts": [
@@ -1259,7 +1262,8 @@
         "docs/CAPABILITY-QUALITY-AUDIT-2026-10-14.md",
         "docs/evidence/2026-10-15/foundation-probes.json",
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
-        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json"
+        "docs/evidence/2026-10-17/g2-preview-acceptance-c1.json",
+        "docs/SIGNED-ADMIN-CLIENT-BINDING-2026-10-28.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -1543,7 +1547,9 @@
         "docs/evidence/2026-10-16/ai-open-control-app-final-source-tests.json",
         "docs/evidence/2026-10-17/fs9-flagship-end-to-end-verified.json",
         "docs/evidence/2026-10-17/g2-hosted-native-acceptance-b2.json",
-        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md",
+        "docs/MAC-CHROME-INSTANCE-ROUTING-2026-10-28.md",
+        "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md"
       ],
       "existingLiveEvidence": "Partially verified live on installed Mac source fd76e9da; formal workstream remains OPEN. See latestLiveCommandEvidence and command matrix.",
       "architectureContracts": [
@@ -3634,7 +3640,10 @@
         "docs/COMMERCIAL-FOUNDATION-2026-10-19.md",
         "docs/CHAT-SCOPE-REPAIR-2026-10-22.md",
         "docs/WINDOWS-STARTUP-RECOVERY-2026-10-19.md",
-        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md"
+        "docs/BROWSER-SESSIONS-AND-TINYFISH-2026-10-20.md",
+        "docs/MAC-CHROME-INSTANCE-ROUTING-2026-10-28.md",
+        "docs/SIGNED-ADMIN-CLIENT-BINDING-2026-10-28.md",
+        "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md"
       ],
       "existingLiveEvidence": "Partial connected-tool evidence only; not a completed workstream.",
       "architectureContracts": [
@@ -5912,7 +5921,35 @@
     "remaining": "No mutating Windows system repair was performed; protected upgrades and original commercial/product gates remain separate.",
     "pullRequest": "https://github.com/kkoly10/personal-commands/pull/30",
     "mainMergeCommit": "ed95e527a6e417342fdadd58f4a51ea5ef57e955",
-    "publication": "MERGED_INSTALLED_APPLICATION_CODE_MATCHES_MAIN"
+    "publication": "MERGED_INSTALLED_APPLICATION_CODE_MATCHES_MAIN",
+    "leaseFollowup": {
+      "status": "RESTORED_OLDER_RELEASE_RECONNECT_SOURCE_QUALIFIED_NOT_INSTALLED",
+      "report": "docs/WINDOWS-MAINTENANCE-LEASE-2026-10-25.md",
+      "incident": "win11-20261025-1830-system-verify",
+      "nativeOriginalRedReproduced": true,
+      "originalHistoricalLockerProven": false,
+      "ownerFolderGrantPending": false,
+      "ownerFolderGrantAppliedAt": "2026-10-25T20:32:53.026Z",
+      "fullWindowsFrozenAcceptance": "ORIGINAL_FOUR_FAILURES_RETAINED_AFFECTED_GREEN_FOREGROUND_PENDING",
+      "additionalAdversarialEvidence": "docs/evidence/2026-10-25/maintenance-lease/additional-adversarial-review.json",
+      "installedSourceCommit": "6b29614f481574f1095214d87040e1bfca54da8f",
+      "publicationSourceCommit": "aff22a4c24d5d62deea3d39c5b1cbcc313d40f98",
+      "installedEvidence": "docs/evidence/2026-10-25/maintenance-lease/installed-delivery-checkpoint.json",
+      "newSfcOperation": "win11-20261025-2127-repaired-system-verify",
+      "newSfcCommandExitCode": 0,
+      "newSfcCompletionScope": "OS_COMMAND_EXIT",
+      "newSfcWholeRequestedOutcomeVerified": false,
+      "lastWindows10CheckIn": "2026-10-25T21:41:22.609856Z",
+      "currentDisconnectCause": "HISTORICAL_CAUSE_UNRESOLVED; currently online in recovered older release",
+      "canonicalInstallerPromoted": false,
+      "protectedProcessHostUpgradePending": true,
+      "backupCopyOutcome": "NO_ACTIVE_ROBOCOPY_NO_CONTINUATION_STATUS_SOURCE_SCRIPT_ABSENT_DO_NOT_CLAIM_COMPLETION",
+      "backupHashVerificationComplete": false,
+      "currentRunningSourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+      "currentRestorationEvidence": "docs/evidence/2026-10-25/reconnect-rollback/acceptance.json",
+      "reconnectFollowupReport": "docs/WINDOWS-RECONNECT-ROLLBACK-2026-10-25.md",
+      "reconnectCorrectionInstalled": false
+    }
   },
   "windowsExecutionRepair20261025": {
     "scope": "SCOPE-046",
@@ -6007,6 +6044,39 @@
     "publicNativeInstallerQualified": false,
     "remainingNativeDistributionGate": "WINDOWS_APPLICATION_CONTROL_SIGNING",
     "evidence": "docs/evidence/2026-10-25/reconciled-release/final-acceptance.json"
+  },
+  "windowsTlsReconnect20261026": {
+    "scopeId": "SCOPE-052",
+    "status": "TLS_AND_CONTROL_WINDOW_INSTALLED_CANONICAL_DOWNLOAD_PUBLISHED_LIVE_BUTTON_OWNER_CHECK_PENDING",
+    "report": "docs/WINDOWS-TLS-RECONNECT-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/reconnect-startup/live-before-correction.json",
+    "retainedFailureCode": "SELF_SIGNED_CERT_IN_CHAIN",
+    "historicalIssuerKnown": false,
+    "allEarlierOutagesExplained": false,
+    "tlsVerificationDisabled": false,
+    "permissionChanges": false,
+    "candidateInstalled": true,
+    "installedSourceCommit": "df6fc7630cb7878acc7ee91dde120a46ec36b2e2",
+    "installedTreeDigest": "a66e9d90447b98ad34412d5e8c1e32a630a57ccd717a3a11e6becb8f989e1675",
+    "controlWindowCorrectionInstalled": true,
+    "installedControlWindowVerified": true,
+    "canonicalInstallerPublishedSha256": "85e432f555985f99dfe900339cb6acd6db70ff6f3a97df853e7863178fe8f3ad",
+    "canonicalDeploymentId": "dpl_AxU4ZaJusQTEXCxyrEHGnATqs56z",
+    "liveReconnectButton": "LOCAL_OWNER_CONSENT_REQUIRED",
+    "latestNativeControlCasesPassed": 4,
+    "macFull": {
+      "passed": 977,
+      "skipped": 178,
+      "failed": 0
+    },
+    "windowsFull": {
+      "passed": 983,
+      "skipped": 162,
+      "failed": 1,
+      "failure": "SIGNED_POLICY_BLOCKED_DISPOSABLE_SNAPSHOT_HELPER"
+    },
+    "historicalCheckpoint": true,
+    "supersededBy": "authorizedLocalControl20261026"
   },
   "authorizedLocalControl20261026": {
     "scopeId": "SCOPE-053",
@@ -6309,12 +6379,152 @@
     "windows11OwnerBrokerInstalled": false,
     "windows11UpgradeCompleted": false
   },
+  "meshAiRecovery20261026": {
+    "scopeId": "SCOPE-065",
+    "status": "LIVE_DISPOSABLE_MESH_AI_CONTROL_VERIFIED_INSTALL_OPEN",
+    "report": "docs/MESH-AI-RPC-2026-10-26.md",
+    "directMeshTransportIndependentOfSupabaseDispatch": true,
+    "targetLocalStopPrivateFullGuardInDiagnosticScript": true,
+    "nativeLoopbackRuntimeSourceAvailable": true,
+    "cloudRpcSourceAvailable": true,
+    "syntheticCloudNativeInteropVerified": true,
+    "liveWindows11DisposableSystemAndFileReadbackVerified": true,
+    "liveWindows11DisposableImageMcpBlockVerified": true,
+    "liveWindows11DisposableOwnedNotepadInputAndReadbackVerified": true,
+    "productionServerSecretsStagedNotDeployed": true,
+    "installedOwnerComputerAcceptanceQualified": false,
+    "liveCommandReceiptQualified": false,
+    "offlineAiDesktopControlQualified": false,
+    "privilegedMaintenanceThroughMeshQualified": false,
+    "installed": false,
+    "deployed": false
+  },
+  "meshDynamicEnrollment20261026": {
+    "scopeId": "SCOPE-068",
+    "status": "SOURCE_VERIFIED_OWNER_INSTALLATION_OPEN",
+    "report": "docs/MESH-DYNAMIC-ENROLLMENT-2026-10-26.md",
+    "newOwnerPairedDeviceNeedsStaticRecoveryMapping": false,
+    "nativeHmacLocateSourceAvailable": true,
+    "cloudInventoryProbeSourceAvailable": true,
+    "initialPersonalCommandsAndMeshPairingStillRequired": true,
+    "supabaseIndependentRevocationNeedsSeparateMeshGroupRemovalOrDisableEntry": true,
+    "humanMeshViewerCanOperateWithoutPersonalCommandsWorker": true,
+    "aiMeshLoopbackCanOperateWithoutPersonalCommandsWorker": false,
+    "continuousMeshVideoAutomaticallyModelVisible": false,
+    "installedOwnerDeviceAcceptanceQualified": false,
+    "deployed": false
+  },
+  "windowsDetachedSelfUpdate20261026": {
+    "scopeId": "SCOPE-067",
+    "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_INSTALL_OPEN",
+    "report": "docs/WINDOWS-DETACHED-SELF-UPDATE-2026-10-26.md",
+    "explicitPublishedShaRequired": true,
+    "sameUserDetachedInstallerFixtureVerified": true,
+    "restrictedSelectionRefusalVerified": true,
+    "missingJournalDoesNotClaimInstall": true,
+    "installedOwnerComputerAcceptanceQualified": false
+  },
+  "windowsGenericSignedDriver20261026": {
+    "scopeId": "SCOPE-070",
+    "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_OWNER_INSTALLATION_OPEN",
+    "report": "docs/WINDOWS-GENERIC-SIGNED-DRIVER-2026-10-26.md",
+    "oneTimeProtectedBrokerUpdateStillRequired": true,
+    "futurePackageSpecificBrokerUpdateRequired": false,
+    "driverEffectsScopedToOnePresentHardwareId": true,
+    "windowsSigningAndCatalogMembershipEnforcedByOs": true,
+    "noForcedRankOrAutomaticReboot": true,
+    "liveDriverEffectVerified": false,
+    "windows10Installed": false,
+    "unresolvedHistoricalDriverEffectsBlockNewDriverEffects": true
+  },
+  "windowsAdminOperationsContinuity20261027": {
+    "scopeId": "SCOPE-069",
+    "status": "SOURCE_TESTED_NATIVE_FIXTURES_PASSED_NOT_DEPLOYED",
+    "report": "docs/ADMIN-OPERATIONS-CONTINUITY-2026-10-27.md",
+    "installedOnOwnerComputers": false,
+    "productionChanges": false,
+    "evidence": "docs/evidence/admin-operations-20261027/native-observed-results.json",
+    "fullRegression": {
+      "passed": 1075,
+      "skipped": 199,
+      "failed": 0
+    },
+    "nativeAdminTests": {
+      "passed": 11,
+      "failed": 0
+    },
+    "nativeInstallerHandoffTests": {
+      "passed": 5,
+      "failed": 0
+    },
+    "livePrivilegedQualification": false,
+    "actualReleaseUpgradeRollbackQualified": false
+  },
+  "ownerFullAdmin20261027": {
+    "scopeId": "SCOPE-070",
+    "status": "LOCAL_CI_NATIVE_VALIDATED_DATABASE_MIGRATED_PENDING_ACTIVATION",
+    "report": "docs/OWNER-FULL-ADMIN-2026-10-27.md",
+    "installedOnOwnerComputers": false,
+    "databaseMigrationApplied": true,
+    "cloudSignerProvisioned": false,
+    "protectedExecutorUpdated": false
+  },
+  "adminTaskIdentity20261028": {
+    "status": "SOURCE_CORRECTED_NATIVE_FUNCTION_TESTS_PASSED_NOT_INSTALLED",
+    "scopeId": "SCOPE-070",
+    "report": "docs/ADMIN-TASK-IDENTITY-2026-10-28.md",
+    "installedOnOwnerComputers": false,
+    "localRegression": {
+      "pass": 1080,
+      "fail": 0,
+      "skip": 209
+    },
+    "nativeReadOnlyCases": {
+      "pass": 16,
+      "fail": 0
+    }
+  },
+  "meshKvmCloudTools20261028": {
+    "scopeId": "SCOPE-076",
+    "status": "LIVE_OWNER_OBSERVE_AND_INPUT_VERIFIED_WORKER_DEAD_AND_REBOOT_OPEN",
+    "report": "docs/MESH-KVM-CLOUD-TOOLS-2026-10-28.md",
+    "explicitMcpTools": [
+      "mesh.kvm.observe",
+      "mesh.kvm.act",
+      "mesh.kvm.read_capture"
+    ],
+    "normalDeviceDispatchFallback": false,
+    "generatedCapturePathAndDigestReadbackRequired": true,
+    "fullStopPrivateDisconnectEnforcementAtTarget": true,
+    "hostSafetyRejectionReroute": false,
+    "cloudSourceVerified": true,
+    "cloudDeployed": true,
+    "ownerDeviceInstalled": true,
+    "hostBindingRefreshed": true,
+    "liveOwnerImageVerified": true,
+    "liveExactWindowInputReadbackVerified": true,
+    "workerDeadAiKvmQualified": false
+  },
+  "windowsAuthorizedPasswordInput20261028": {
+    "scope": "SCOPE-075",
+    "status": "WINDOWS_10_INSTALLED_VERIFIED_WINDOWS_11_SIGNING_BLOCKED",
+    "report": "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md",
+    "evidence": "docs/evidence/2026-10-28/password-input/qualification.json",
+    "installed": true,
+    "installationScope": "Windows 10 DESKTOP-MROET3A only",
+    "installedDeviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+    "installedSourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+    "installedEvidence": "docs/evidence/2026-10-28/password-input/win10-activation.json",
+    "liveInputEvidence": "docs/evidence/2026-10-28/password-input/win10-root-live-verification.json",
+    "windows11Installed": false,
+    "cloudChangeRequired": false
+  },
   "accountUpdatePrototype20261026": {
-    "status": "PROTOTYPE_NATIVE_ACCEPTANCE_COMPLETE_LIVE_INTEGRATION_NOT_ENABLED",
+    "status": "ADVERSARIAL_REPAIRS_AND_REAL_RUNTIME_INTEGRATION_IN_PROGRESS",
     "customerCount": 0,
     "scope": "OWNER_ACCOUNT_FIRST",
     "sourceBase": "1047e70e2f6db66cfa79eed2d32ef5af5bfab7c6",
-    "scopeChange": "SCOPE-065",
+    "scopeChange": "SCOPE-077",
     "installed": false,
     "cloudDeployed": false,
     "macPrototype": {
@@ -6346,6 +6556,7 @@
     "actualResourceGateIntegrated": false,
     "reconciledMain": "e84afcbd021df7e8ed17fc5ad403aba2bcfd5756",
     "finalCombinedEvidence": "docs/evidence/2026-10-26/account-updates/reconciled-verification.json",
-    "pullRequest": 49
+    "pullRequest": 49,
+    "repairReport": "docs/ACCOUNT-UPDATES-REPAIR-AND-INTEGRATION-2026-10-29.md"
   }
 }

@@ -8,8 +8,30 @@ import {WebHubStore} from '../src/web-hub-store.mjs';
 import {browserMcpHandler} from '../src/browser-mcp.mjs';
 import {serveBrowserEntry} from '../src/browser-entry.mjs';
 import {WorkspaceAuth} from '../src/workspace-auth.mjs';
+import {MeshControlTransport,createMeshRecoveryService,parseMeshRecoveryConfig,overrideMeshRecoveryNode} from '../src/mesh-recovery.mjs';
+import {issueMeshRecoveryKey,meshRecoveryBootstrapSession} from '../src/mesh-recovery-key.mjs';
+import {MeshRpcTransport,createMeshRpcService} from '../src/mesh-recovery-rpc.mjs';
+import {reconciledRemoteControlConfig} from '../src/remote-control.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
-let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth;
+let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth,meshRecovery;
+function meshRecoveryForMcp(){
+ if(!process.env.PC_MESH_RECOVERY_CONFIG)return null;
+ const config=overrideMeshRecoveryNode(parseMeshRecoveryConfig(process.env.PC_MESH_RECOVERY_CONFIG),process.env.PC_MESH_RECOVERY_NODE_OVERRIDE);
+ const diagnostic=process.env.PC_MESH_RECOVERY_USER&&process.env.PC_MESH_RECOVERY_PASSWORD;
+ const relay=process.env.PC_MESH_RECOVERY_RELAY_USER&&process.env.PC_MESH_RECOVERY_RELAY_PASSWORD&&process.env.PC_MESH_RECOVERY_SECRET;
+ if(!diagnostic&&!relay)return null;
+ if(!meshRecovery){
+  const transport=port=>new MeshRpcTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_RELAY_USER,password:process.env.PC_MESH_RECOVERY_RELAY_PASSWORD,port});
+  const ordinary=relay?createMeshRpcService({config,master:process.env.PC_MESH_RECOVERY_SECRET,transport:transport(48790)}):null;
+  const kvm=relay?createMeshRpcService({config,master:process.env.PC_MESH_RECOVERY_SECRET,transport:transport(48791)}):null;
+  meshRecovery={...(diagnostic?createMeshRecoveryService({config,transport:new MeshControlTransport({origin:config.origin,username:process.env.PC_MESH_RECOVERY_USER,password:process.env.PC_MESH_RECOVERY_PASSWORD})}):{}),
+   ...(ordinary?{call:ordinary.call,kvmCall:kvm.call}:{})};
+ }
+ return meshRecovery;
+}
+function remoteControlConfigForWeb(){
+ return reconciledRemoteControlConfig(process.env.PC_REMOTE_CONTROL_CONFIG,process.env.PC_MESH_RECOVERY_CONFIG,process.env.PC_MESH_RECOVERY_NODE_OVERRIDE);
+}
 function authForWeb(){
  if(!process.env.PC_AUTH_SUPABASE_URL&&!process.env.PC_AUTH_SUPABASE_KEY)return undefined;
  workspaceAuth??=new WorkspaceAuth({url:process.env.PC_AUTH_SUPABASE_URL,key:process.env.PC_AUTH_SUPABASE_KEY,ownerToken:process.env.PC_OWNER_TOKEN,hubUrl:new URL(process.env.PC_PUBLIC_URL??process.env.PC_WEB_UPSTREAM_URL??'https://personal-commands-connection.vercel.app').origin});
@@ -31,15 +53,15 @@ export default async function handler(req,res){
   if(pathname.startsWith('/app/api/')&&process.env.PC_WEB_UPSTREAM_URL){
    if(!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
    webHubStore??=new WebHubStore({url:process.env.PC_WEB_UPSTREAM_URL,ownerToken:process.env.PC_OWNER_TOKEN});
-   return await handleWebApp(req,res,{store:webHubStore,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??process.env.PC_WEB_UPSTREAM_URL,webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb(),remoteControlConfig:process.env.PC_REMOTE_CONTROL_CONFIG});
+   return await handleWebApp(req,res,{store:webHubStore,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??process.env.PC_WEB_UPSTREAM_URL,webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb(),remoteControlConfig:remoteControlConfigForWeb()});
   }
   if(!process.env.PC_DB_TRANSPORT||!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
-  store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT});
-  if(pathname.startsWith('/app/api/'))return await handleWebApp(req,res,{store,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb(),remoteControlConfig:process.env.PC_REMOTE_CONTROL_CONFIG});
+  store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT,adminTicketPrivateKey:process.env.PC_ADMIN_TICKET_PRIVATE_KEY??null});
+  if(pathname.startsWith('/app/api/'))return await handleWebApp(req,res,{store,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb(),remoteControlConfig:remoteControlConfigForWeb()});
   const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
   const owner=!!token&&timingSafeEqual(hash(token),hash(process.env.PC_OWNER_TOKEN));
   if(pathname==='/enroll'&&req.method==='POST')return send(200,await store.enroll(await json(req,600000)));
-  const match=pathname.match(/^\/devices\/([a-f0-9-]{36})\/(poll|result|announce|heartbeat)$/);
+  const match=pathname.match(/^\/devices\/([a-f0-9-]{36})\/(poll|result|announce|heartbeat|recovery-key)$/);
   if(match){
    const [,id,action]=match;if(!token)return send(401,{error:{code:'DEVICE_AUTHENTICATION_REQUIRED'}});
    if(action==='poll'&&req.method==='GET'){
@@ -50,6 +72,11 @@ export default async function handler(req,res){
    if(action==='result'&&req.method==='POST')return send(200,await store.complete(id,token,await json(req)));
    if(action==='announce'&&req.method==='POST')return send(200,await store.announce(id,token,await json(req,600000)));
    if(action==='heartbeat'&&req.method==='POST')return send(200,await store.heartbeat(id,token,(await json(req,1024)).session));
+   if(action==='recovery-key'&&(req.method==='GET'||req.method==='POST')){
+    const body=req.method==='POST'?await json(req,1024):undefined;
+    const session=meshRecoveryBootstrapSession({url:req.url,method:req.method,deviceId:id,body});
+    return send(200,await issueMeshRecoveryKey({store,master:process.env.PC_MESH_RECOVERY_SECRET,deviceId:id,token,session}));
+   }
   }
   if(!owner)return send(401,{error:{code:'CONNECTION_OWNER_REQUIRED'}});
   if(pathname==='/ready'&&req.method==='GET'){
@@ -62,10 +89,10 @@ export default async function handler(req,res){
    }
   }
   if(pathname==='/mcp'){
-   mcp??=connectionMcpHandler(store,{defaultDeviceId:process.env.PC_DEFAULT_DEVICE_ID,ownerToken:process.env.PC_OWNER_TOKEN});return await mcp(req,res);
+   mcp??=connectionMcpHandler(store,{defaultDeviceId:process.env.PC_DEFAULT_DEVICE_ID,ownerToken:process.env.PC_OWNER_TOKEN,meshRecovery:meshRecoveryForMcp()});return await mcp(req,res);
   }
   if(pathname==='/mcp/hub'){
-   hubMcp??=connectionMcpHandler(store,{ownerToken:process.env.PC_OWNER_TOKEN,surface:'hub'});return await hubMcp(req,res);
+   hubMcp??=connectionMcpHandler(store,{ownerToken:process.env.PC_OWNER_TOKEN,surface:'hub',meshRecovery:meshRecoveryForMcp()});return await hubMcp(req,res);
   }
   if(pathname==='/mcp/browser'){
    browserMcp??=browserMcpHandler(store,{ownerToken:process.env.PC_OWNER_TOKEN});return await browserMcp(req,res);
@@ -85,7 +112,11 @@ export default async function handler(req,res){
   if(pathname==='/admin/receipt'&&req.method==='POST'){const a=await json(req,65536);return send(200,await store.receipt(a.deviceId,a.requestId,createHash('sha256').update(process.env.PC_OWNER_TOKEN).digest('hex')));}
   if(pathname==='/admin/invite'&&req.method==='POST')return send(200,await store.invite(await json(req,65536)));
   if(pathname==='/admin/revoke'&&req.method==='POST')return send(200,await store.revoke((await json(req,65536)).deviceId));
-  if(pathname==='/admin/call'&&req.method==='POST')return send(200,await store.call(await json(req,65536)));
+  if(pathname==='/admin/call'&&req.method==='POST'){
+   const call=await json(req,65536);
+   if(call?.tool==='system.admin.exec')call.principal=createHash('sha256').update(process.env.PC_OWNER_TOKEN).digest('hex');
+   return send(200,await store.call(call));
+  }
   send(404,{error:{code:'NOT_FOUND'}});
  }catch(error){const failure=connectionFailure(error);console.error(JSON.stringify({event:'connection_error',code:failure.error.code,route:pathname.replace(/[a-f0-9-]{36}/g,':device')}));send(400,failure);}
 }

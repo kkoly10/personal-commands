@@ -1,0 +1,112 @@
+✔ Windows hub trust includes existing system roots and default roots without modifying explicit CA pins (1.8942ms)
+✔ actual TLS accepts an approved root and rejects an untrusted root or wrong hostname (62.9057ms)
+✔ a failed initial announcement retries in the same worker before polling or executing any command (1448.8736ms)
+✔ lost announcement ACK reuses one session and does not repeat a later owned effect (1462.4784ms)
+✔ terminal enrollment failure never polls or silently reenrolls (11.4475ms)
+✔ a stopped worker does not announce or perform connection work (4.3056ms)
+✔ control panel resolves the selected task on every refresh instead of retaining its launch release (5.6667ms)
+✔ installer launches only its first-party controls through the desktop shell, with no breakaway or elevation (3.4759ms)
+✔ native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets (3153.1926ms)
+✔ actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls (12928.8005ms)
+ℹ Prior native fixture windows: [{"handle":39782268,"pid":19400,"window":"Personal Commands - Control - This Windows PC"},{"handle":34605022,"pid":15308,"window":"Personal Commands - Control - This Windows PC"}]
+ℹ Observed native owner UI launch: {"windowNumber":91817656,"processId":19540,"previousPanelState":"PREVIOUS_CLOSE_REQUESTED","connectionVerified":false,"opened":true,"previousCloseRequested":[19400]}
+ℹ {"view":{"currentView":{"control":{"effectiveMode":"full","configuredMode":"full","selectionReason":"LOCAL_USER_FULL_CONTROL"},"processId":19548,"deviceId":"owned-control-fixture","reason":null,"status":"connected","updatedAt":"2026-10-26T12:35:30.588Z"},"oldView":{"updatedAt":"2026-10-26T12:35:30.086Z","status":"offline","reason":"No current worker heartbeat","deviceId":"owned-control-fixture"},"selected":"C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-control-update-owned-WCn6tm\\new café release\\scripts\\start-device.mjs"},"ownerPanelPid":19540,"launcherRootExited":true,"ownerPanelSurvived":true,"priorClosed":true,"foreignPreserved":true,"duplicatePrevented":true,"controlsPreserved":true}
+✔ self-installer selection and receipt verification reject contradictory acknowledgements (6.0106ms)
+Stop-ScheduledTask : The system cannot find the file specified.
+At line:1 char:299
++ ... Y_CHANGED'};Stop-ScheduledTask -TaskName 'PersonalCommands.Installer. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (PS_ScheduledTask:Root/Microsoft/...S_ScheduledTask) [Stop-ScheduledTask 
+   ], CimException
+    + FullyQualifiedErrorId : HRESULT 0x80070002,Stop-ScheduledTask
+ 
+Unregister-ScheduledTask : No MSFT_ScheduledTask objects found with property 'TaskName' equal to 
+'PersonalCommands.Installer.2af1f995e38c181fcd006df35422d12e09c6a2c57d5c83ccb799dfd8bfaa63d5'.  Verify the value of 
+the property and retry.
+At line:1 char:422
++ ... d8bfaa63d5';Unregister-ScheduledTask -TaskName 'PersonalCommands.Inst ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (PersonalCommand...799dfd8bfaa63d5:String) [Unregister-ScheduledTask], C 
+   imJobException
+    + FullyQualifiedErrorId : CmdletizationQuery_NotFound_TaskName,Unregister-ScheduledTask
+ 
+✖ a companion installer survives agent retirement and reconciles its descendants for custom-stop (8942.8137ms)
+✔ a companion installer survives agent retirement and reconciles its descendants for remote-privacy (14406.3099ms)
+ℹ {"nonce":"f4d7a966-ea26-456c-a21f-9fa703ed43d6","control":"remote-privacy","fixturePid":12944,"childPid":18052,"launcherPid":6020,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-PNzYPc\\PersonalCommands-Setup-f4d7a966ea26-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.4178218c693a10ba8ba6a35c74ed5b06bb5c89c6138723010facbe57190c6a2f","operationKey":"4178218c693a10ba8ba6a35c74ed5b06bb5c89c6138723010facbe57190c6a2f","installationVerified":false,"at":"2026-10-26T12:35:54.8687087Z","phase":"running","processId":12944,"exitCode":null,"reason":"","schemaVersion":1}}}
+ℹ {"nonce":"f4d7a966-ea26-456c-a21f-9fa703ed43d6","control":"remote-privacy","fixturePid":12944,"childPid":18052,"launcherPid":6020,"aliveAfterRetirement":true,"childAliveAfterRetirement":true,"heartbeatAdvanced":true,"launched":{"path":"C:\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-PNzYPc\\PersonalCommands-Setup-f4d7a966ea26-x64.exe","installerOpened":true,"launchPending":false,"installationVerified":false,"agentRestartIndependent":true,"handoff":{"taskName":"PersonalCommands.Installer.4178218c693a10ba8ba6a35c74ed5b06bb5c89c6138723010facbe57190c6a2f","operationKey":"4178218c693a10ba8ba6a35c74ed5b06bb5c89c6138723010facbe57190c6a2f","installationVerified":false,"at":"2026-10-26T12:35:54.8687087Z","phase":"running","processId":12944,"exitCode":null,"reason":"","schemaVersion":1}},"installerStopped":true,"descendantStopped":true,"controlBytesPreserved":true,"changedRetryPreservedReceipt":true,"duplicateLaunchPrevented":true}
+Stop-ScheduledTask : The system cannot find the file specified.
+At line:1 char:299
++ ... Y_CHANGED'};Stop-ScheduledTask -TaskName 'PersonalCommands.Installer. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (PS_ScheduledTask:Root/Microsoft/...S_ScheduledTask) [Stop-ScheduledTask 
+   ], CimException
+    + FullyQualifiedErrorId : HRESULT 0x80070002,Stop-ScheduledTask
+ 
+Unregister-ScheduledTask : No MSFT_ScheduledTask objects found with property 'TaskName' equal to 
+'PersonalCommands.Installer.dcc1b9044286b45ca24448daa9bc89a1d3ab9e311bdc6b2f8c91bcd86a33ae43'.  Verify the value of 
+the property and retry.
+At line:1 char:422
++ ... d86a33ae43';Unregister-ScheduledTask -TaskName 'PersonalCommands.Inst ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (PersonalCommand...c91bcd86a33ae43:String) [Unregister-ScheduledTask], C 
+   imJobException
+    + FullyQualifiedErrorId : CmdletizationQuery_NotFound_TaskName,Unregister-ScheduledTask
+ 
+✖ a companion installer survives agent retirement and reconciles its descendants for normal-exit (8767.6408ms)
+✔ native launch preserves active, malformed and incorrectly typed privacy records (2272.4842ms)
+✔ packaged installer verifies before switching; StageOnly cannot pair or change a task (9.0221ms)
+✔ single executable is per-user, Unicode and has nonactivating owned staging (1.9475ms)
+✔ installed enrollment reuses durable one-use pairing instead of a second enrollment implementation (1.6604ms)
+✔ uninstall is version-bound and preserves other task and shared state (1.3054ms)
+✔ controls use selected task and state; supervisor has bundled Node on PATH (2.1867ms)
+✔ Windows parses installer and lifecycle scripts without executing them (1307.9076ms)
+✔ actual uninstall preserves a different task and refuses wrong source before task access (925.7796ms)
+﹣ actual service bundle stages without developer PATH, preserves fixture controls and refuses target collision (0.4089ms) # SKIP
+﹣ actual isolated task install and uninstall preserve encrypted connection and all local controls (0.1958ms) # SKIP
+﹣ actual failed candidate activation restores the previous isolated task without clearing shared state (0.1819ms) # SKIP
+✔ actual uninstall removes only its own local shortcut and preserves a newer target (3482.6597ms)
+✔ native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields (3776.4561ms)
+✔ real owned Reconnect panel reports pending without claiming unverified completion (5110.8458ms)
+ℹ {"attempts":1,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect requested; waiting for a verified worker heartbeat.\r\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":165,"after":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect requested; waiting for a verified worker heartbeat.\r\nStop marker is present: tools remain held. This window does not clear it."}
+✔ real owned Reconnect panel reports startup-failure without claiming unverified completion (5735.4906ms)
+ℹ {"attempts":1,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect worker failed to start: SELF_SIGNED_CERT_IN_CHAIN. Automatic recovery remains enabled.\r\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":165,"after":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect worker failed to start: SELF_SIGNED_CERT_IN_CHAIN. Automatic recovery remains enabled.\r\nStop marker is present: tools remain held. This window does not clear it."}
+✔ real owned Reconnect panel reports recovered without claiming unverified completion (5191.0066ms)
+ℹ {"attempts":1,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect requested; waiting for a verified worker heartbeat.\r\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":165,"after":"Connection: connected\r\nRestricted mode is active.\r\nLast update: 2026-10-26T12:36:39.6178596Z\r\nDevice: owned\r\nThe selected Personal Commands task could not be verified.\r\nReconnect verified by a fresh running-worker heartbeat.\r\nStop marker is present: tools remain held. This window does not clear it."}
+ℹ tests 30
+ℹ suites 0
+ℹ pass 25
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 3
+ℹ todo 0
+ℹ duration_ms 79597.8918
+
+✖ failing tests:
+
+test at tests\windows-installer-handoff.test.mjs:29:69
+✖ a companion installer survives agent retirement and reconciles its descendants for custom-stop (8942.8137ms)
+  AssertionError [ERR_ASSERTION]: owned UI failed to open:  {"error":{"code":"WINDOWS_NATIVE_POLICY_BLOCK","message":"Installer handoff failed."}}
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-installer-handoff.test.mjs:45:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\windows-installer-handoff.test.mjs:29:69
+✖ a companion installer survives agent retirement and reconciles its descendants for normal-exit (8767.6408ms)
+  AssertionError [ERR_ASSERTION]: owned UI failed to open:  {"error":{"code":"WINDOWS_NATIVE_POLICY_BLOCK","message":"Installer handoff failed."}}
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-installer-handoff.test.mjs:45:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

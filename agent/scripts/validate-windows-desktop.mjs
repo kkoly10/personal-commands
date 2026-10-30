@@ -22,7 +22,7 @@ try{
  const duplicate=snap.elements.find(e=>e.automationId==='duplicateSecond');assert(duplicate?.elementId);
  await desktop({action:'press',...target,name:'Duplicate',role:'Button',elementId:duplicate.elementId});assert.equal(await fs.readFile(saved,'utf8'),'duplicate-second');
  await assert.rejects(desktop({action:'set_text',...target,expectedWindow:'wrong-window',name:'Acceptance text',text:'wrong'}),{code:'TARGET_MISMATCH'});
- await assert.rejects(desktop({action:'set_text',...target,name:'Protected fixture',text:'wrong'}),{code:'PASSWORD_CONTROL_UNAVAILABLE'});
+ const protectedField=snap.elements.find(e=>e.password===true||e.secureInput===true);assert(protectedField);assert.equal(protectedField.name,'[password control]');assert.equal(protectedField.value,undefined);
  const value='Windows native acceptance — café 🧪';const written=await desktop({action:'set_text',...target,name:'Acceptance text',text:value});assert.equal(written.verified,true);
  await desktop({action:'press',...target,name:'Record fixture'});assert.equal(await fs.readFile(saved,'utf8'),value);
  await desktop({action:'focus',...target,name:'Acceptance text'});await desktop({action:'key',...target,key:'End'});await desktop({action:'type',...target,text:' + keyboard ✓'});await desktop({action:'press',...target,name:'Record fixture'});assert.equal(await fs.readFile(saved,'utf8'),value+' + keyboard ✓');

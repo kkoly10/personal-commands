@@ -1,0 +1,990 @@
+{
+  "schemaVersion": 1,
+  "kind": "windows-password-input-compatibility-independent-review",
+  "recordedAt": "2026-10-29T03:17:37Z",
+  "reviewer": "/root/native_test_review",
+  "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+  "baseCommit": "ea19ef1fbc92bdccc2ab9726267d37bc49f0598d",
+  "reviewOutcome": "PASS_CORRECTED_SOURCE_CANDIDATE_NATIVE_HANDOFF_INSTALLED_WINDOWS10_AND_ROOT_LIVE_ACCEPTANCE",
+  "candidateNativeAcceptance": "FRESH_2D858_CANDIDATE_19_PASS_0_FAIL_0_SKIP_AND_UNCHANGED_POST_HARNESS_VERIFY",
+  "reviewedFiles": [
+    {
+      "path": "agent/scripts/stage-windows-password-input.mjs",
+      "bytes": 22130,
+      "sha256": "206496e697d61f2ea1c550ffff81584ce8a264b15b052a810420481fd49a3b9a",
+      "worktreeExactlyMatchesCommittedSource": true
+    },
+    {
+      "path": "agent/scripts/activate-windows-password-input.ps1",
+      "bytes": 9789,
+      "sha256": "aa005e27ea0a5789d57eadd0a2bdb4a55bd51350abf4c5121cabb2101a48d818",
+      "worktreeExactlyMatchesCommittedSource": true
+    },
+    {
+      "path": "agent/tests/windows-password-staging-compat.test.mjs",
+      "bytes": 4875,
+      "sha256": "3fe65e1ac8c33ba4fd8d691f5503c5db0011ca3ea768012f58b9c632cc466a2c",
+      "worktreeExactlyMatchesCommittedSource": true
+    },
+    {
+      "path": "agent/tests/windows-password-activation-xml.test.mjs",
+      "bytes": 8084,
+      "sha256": "33b9e6ffcd02f7f45813acacf288c05ba5a7d744684140c7e61f4354bb915b96",
+      "worktreeExactlyMatchesCommittedSource": true
+    },
+    {
+      "path": "agent/src/platform/windows.mjs",
+      "bytes": 8544,
+      "sha256": "4515a301b1804b0a31aa617a73d0cb77e50be60b11300168e4f2b2b71e9ef85a",
+      "worktreeExactlyMatchesCommittedSource": true
+    }
+  ],
+  "originalArchiveReview": {
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\pc-transfer-probe\\ea19ef1-agent-source-checkpoint.zip",
+    "bytes": 1496571,
+    "sha256": "dad9efb390e5d2c1815b5f7e46053b5d9147bb2b50e83b04778177a7cbf5ab22",
+    "sourceCommit": "ea19ef1fbc92bdccc2ab9726267d37bc49f0598d",
+    "archiveAgentFiles": 636,
+    "originalCommittedAgentFiles": 636,
+    "recomputedGitBlobMismatches": 0,
+    "missingOrExtraAgentFiles": 0,
+    "unsafePaths": 0,
+    "caseInsensitiveDuplicatePaths": 0,
+    "allFiveManifestSourceSha256AndBlobIdsMatched": true,
+    "noUncommittedSigningPreparationInAgentFiles": true,
+    "regeneratedOriginalGitArchive": {
+      "bytes": 1452949,
+      "sha256": "bd0d4d06b38c1732ae91e83dfc55add89a500f28f6027816e8f4c9c4caf0ecaf",
+      "matchesCheckpointManifest": true
+    },
+    "embeddedPack": {
+      "bytes": 36978,
+      "sha256": "97b2673c38e6236755b560f9f99b22341e74fa5cb1172a814e8901321f04831c",
+      "objects": 13,
+      "commits": 1,
+      "trees": 7,
+      "blobs": 5,
+      "packAndIndexChecksumsVerified": true,
+      "everyObjectRawContentMatchesOriginalRepository": true
+    },
+    "detachedHeadShallowBoundaryAndRefMatch": true,
+    "gitIndexChecksumVerified": true,
+    "gitIndexHasExactlyFiveIntendedSourcePaths": true,
+    "scope": "Read in memory; no extraction. Deliberately partial/promisor checkpoint, not a complete clone. This archive review binds original ea19; final compatibility delivery must bind committed 15cc7c3a8a232ad017a77758cde9e492fa05e3e9 separately.",
+    "materialBlockerFound": false
+  },
+  "independentWindowsPortableRun": {
+    "observedByReviewer": true,
+    "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+    "platform": "Windows11 local workspace",
+    "cwd": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-password-win10-compat",
+    "command": [
+      "node",
+      "--test",
+      "agent/tests/windows-password-staging-compat.test.mjs",
+      "agent/tests/windows-password-activation-xml.test.mjs"
+    ],
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "exitCode": 0,
+    "durationMs": 4744.7852,
+    "taskSchedulerChecks": 25,
+    "productionHelpersExtractedByAst": true,
+    "originalMissingEnabledFailureReproduced": true,
+    "actualDisposableTaskSchedulerRoundtrip": true,
+    "disposableTaskStarted": false,
+    "productionTaskModified": false,
+    "ownedDisposableTaskRemoved": true,
+    "diffCheckClean": true
+  },
+  "parentReportedWindowsChecks": {
+    "observedByReviewer": false,
+    "reportedBy": "/root",
+    "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+    "combinedTests": {
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0
+    },
+    "roadmap": "PASS"
+  },
+  "independentMacPortableRun": {
+    "kind": "portable-windows-password-activation-enabled-source-freeze",
+    "sourceRepository": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-password-win10-compat",
+    "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+    "previousSourceCommit": "15cc7c3a8a232ad017a77758cde9e492fa05e3e9",
+    "files": [
+      {
+        "path": "agent/scripts/stage-windows-password-input.mjs",
+        "bytes": 22130,
+        "sha256": "206496e697d61f2ea1c550ffff81584ce8a264b15b052a810420481fd49a3b9a"
+      },
+      {
+        "path": "agent/scripts/activate-windows-password-input.ps1",
+        "bytes": 9789,
+        "sha256": "aa005e27ea0a5789d57eadd0a2bdb4a55bd51350abf4c5121cabb2101a48d818"
+      },
+      {
+        "path": "agent/tests/windows-password-staging-compat.test.mjs",
+        "bytes": 4875,
+        "sha256": "3fe65e1ac8c33ba4fd8d691f5503c5db0011ca3ea768012f58b9c632cc466a2c"
+      },
+      {
+        "path": "agent/tests/windows-password-activation-xml.test.mjs",
+        "bytes": 8084,
+        "sha256": "33b9e6ffcd02f7f45813acacf288c05ba5a7d744684140c7e61f4354bb915b96"
+      },
+      {
+        "path": "agent/src/platform/windows.mjs",
+        "bytes": 8544,
+        "sha256": "4515a301b1804b0a31aa617a73d0cb77e50be60b11300168e4f2b2b71e9ef85a"
+      }
+    ],
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "qualificationRoot": "/Users/komlankouhikocrecyolympe/Documents/PC-Password-Win10-Enabled-2d858d2-20261029-f739505a",
+    "uiUsed": false,
+    "installedRuntimeChanged": false,
+    "command": [
+      "node",
+      "--test",
+      "agent/tests/windows-password-staging-compat.test.mjs",
+      "agent/tests/windows-password-activation-xml.test.mjs"
+    ],
+    "result": {
+      "tests": 8,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 1,
+      "skipReason": "Windows Task Scheduler case is intentionally skipped when process.platform is not win32.",
+      "exitCode": 0,
+      "sessionId": "70b7be8f-10a7-4746-96ed-c8b3d6d1d17c",
+      "pid": 11619,
+      "startedAt": "2026-10-29T01:40:18.839Z",
+      "endedAt": "2026-10-29T01:40:18.961Z",
+      "durationMs": 134,
+      "testDurationMs": 66.163375,
+      "outputComplete": true,
+      "truncated": false,
+      "sourceUnchangedBeforeAndAfter": true
+    },
+    "output": [
+      "﹣ password activator handles actual Task Scheduler Enabled defaults while rejecting other definition drift (0.423208ms) # SKIP",
+      "✔ the original exact provider line still composes to the committed password implementation (0.520083ms)",
+      "✔ the verified newer semantic-click note is preserved byte-for-byte (0.088333ms)",
+      "✔ unknown or duplicated descriptions cannot pass the two exact accepted lines (0.485291ms)",
+      "✔ changed execute signatures and schemas remain rejected with the known description (0.102833ms)",
+      "✔ only the two known baseline backups are accepted and excluded from runtime inventory (7.235083ms)",
+      "✔ unknown baseline root files remain rejected before any content read (1.832041ms)",
+      "✔ candidate layouts reject either backup, so baseline metadata cannot be copied into a candidate (2.543958ms)",
+      "ℹ tests 8",
+      "ℹ suites 0",
+      "ℹ pass 7",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 1",
+      "ℹ todo 0",
+      "ℹ duration_ms 66.163375"
+    ],
+    "sourceCommitReconciliation": {
+      "commit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+      "testedExactBytesMatchCommit": true,
+      "verifiedAfterSourceCommit": true
+    },
+    "qualificationType": "Standalone five-file exact source snapshot; seven portable cases pass and actual WindowsTaskScheduler case is explicitly skipped on darwin. No dependencies installed.",
+    "evidenceRecord": "/Users/komlankouhikocrecyolympe/Documents/PC-Password-Win10-Enabled-2d858d2-20261029-f739505a/RESULT.json"
+  },
+  "safetyAndScope": {
+    "noDeviceUiCalls": true,
+    "noMailOrClipboardCalls": true,
+    "noInstalledRuntimeOrPermissionChanges": true,
+    "noExistingMacRepositoryOrWipChanges": true,
+    "deviceNativeTestsPerformedByReviewer": true,
+    "windows10SigningBoundary": "Evaluate actual Windows 10 preflight/launch evidence. No Windows 11 signing prerequisite inferred.",
+    "activationDesignReviewed": true,
+    "activationConcreteEvidenceReviewed": true,
+    "activationPerformed": false,
+    "reviewerNativeTestScope": "LocalWindows11 disposable TaskScheduler regression only; no candidate DesktopAgent/UI execution by reviewer.",
+    "candidateNativeTestsPerformedByReviewer": false,
+    "onlyRepoMutationByReviewer": "docs/evidence/2026-10-28/password-input/win10-compatibility-review.json",
+    "installedActivationObservedViaControlledEvidence": true
+  },
+  "compatibilityFindings": [
+    {
+      "reportedBy": "/root/cloud_and_pr_review",
+      "observedOn": "owner Windows 10 baseline 6be8 (prefix)",
+      "baselineDigest": "f3f8174be698b58d005ca1356f5c309b3387a174f49f1ef597202cb6bd11e120",
+      "baselineFiles": 1752,
+      "originalRed": "PASSWORD_STAGE_PROVIDER_ACTIONS_CHANGED",
+      "originalRedBeforeCandidateCreated": true,
+      "cause": "Installed actions description has the exact known semantic-click note preceding ${targeting}.",
+      "acceptedLiteral": "${tool==='ui.click_element'?'This semantically invokes/selects/toggles/expands a control; use ui.focus_element for an Edit field such as a browser address bar. ':''}",
+      "implementationReview": "The complete transformed actions line must equal exactly the committed candidate line or that complete line with the one exact known note. The note is returned unchanged. Unknown, altered, or duplicated notes, changed execute signatures, and changed schemas remain rejected. Other overlay composition and exact five runtime inventory delta checks are unchanged.",
+      "independentMaterialBlockerFound": false,
+      "baselineDigestMeaning": "Historical digest before the second exact metadata exclusion correction."
+    },
+    {
+      "reportedBy": "/root/cloud_and_pr_review",
+      "observedOn": "owner Windows 10 baseline 6be8 (prefix)",
+      "originalRed": "PASSWORD_STAGE_RUNTIME_LAYOUT_CHANGED",
+      "originalRedBeforeCandidateCreated": true,
+      "cause": "The baseline root contains the exact known previous-mesh-kvm-task.xml backup alongside previous-task.xml.",
+      "allowedBaselineMetadata": [
+        "previous-task.xml",
+        "previous-mesh-kvm-task.xml"
+      ],
+      "implementationReview": "Only these two exact metadata names are accepted for the previous root. They are consistently excluded from runtime/provenance inventories and never copied. Candidate roots still reject either name, unknown baseline names remain rejected, and baselineMetadataFiles binds every present backup size and SHA256 before/after staging and during verifyStaged.",
+      "independentMaterialBlockerFound": false,
+      "correctedBaselineInventory": {
+        "reportedBy": "/root/cloud_and_pr_review",
+        "independentlyReadByReviewer": true,
+        "digest": "e288811d88fdccfa81795093a9037f2eb9052033cb3265afc66132cb48aa63b9",
+        "files": 1751,
+        "sourceProvenanceEntries": 310,
+        "nativeProvenanceEntries": 19,
+        "provenanceDifferences": 0,
+        "observationScope": "Controlled external QA mirror; no protected runtime path reads by reviewer."
+      }
+    },
+    {
+      "reportedBy": "/root and /root/cloud_and_pr_review",
+      "observedOn": "owner Windows10 selected device task XML",
+      "sourceCommitWithOriginalFailure": "15cc7c3a8a232ad017a77758cde9e492fa05e3e9",
+      "originalRed": "Direct Task.Settings.Enabled assignment fails when default Enabled is omitted.",
+      "originalRedBeforeSelectedTaskDisabledStoppedOrBackedUp": true,
+      "sourceCorrectionCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+      "implementationReview": "All five setters use a DOM helper that inserts exactly Task-namespace Enabled when absent. Identity compares enabled/default-true separately and only removes that exact validated Enabled node; all remaining parsed OuterXml is compared exactly. Duplicate/malformed/foreign/attributed/nested/CDATA Enabled nodes reject.",
+      "independentMaterialBlockerFound": false,
+      "installedAcceptance": "PENDING_NEW_OPERATION_AFTER_FRESH_SOURCE_CHECKPOINT_AND_CANDIDATE_QUALIFICATION"
+    }
+  ],
+  "historicalQualification": {
+    "sourceCommit": "be23326869b65f2fefff7b866968912d8f1e3c1a",
+    "freezeSupersededBy": "15cc7c3a8a232ad017a77758cde9e492fa05e3e9",
+    "independentWindowsPortableRun": {
+      "observedByReviewer": true,
+      "platform": "Windows 11 local workspace",
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-password-win10-compat",
+      "command": [
+        "node",
+        "--test",
+        "agent/tests/windows-password-staging-compat.test.mjs"
+      ],
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "durationMs": 143.2479,
+      "diffCheckClean": true
+    },
+    "parentReportedWindowsChecks": {
+      "observedByReviewer": false,
+      "reportedBy": "/root",
+      "portableTests": {
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "syntax": "PASS",
+      "roadmap": "PASS"
+    },
+    "independentMacPortableRun": {
+      "kind": "portable-password-staging-compatibility-source-freeze",
+      "sourceRepository": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-password-win10-compat",
+      "baseCommit": "ea19ef1fbc92bdccc2ab9726267d37bc49f0598d",
+      "commitState": "reviewed exact content snapshot before source commit",
+      "files": [
+        {
+          "path": "agent/scripts/stage-windows-password-input.mjs",
+          "bytes": 21198,
+          "sha256": "a700c1579c5d0aba44d99e13ba4bc5da130b3d14e4da3edbf96d79d8c3ebb4c9"
+        },
+        {
+          "path": "agent/tests/windows-password-staging-compat.test.mjs",
+          "bytes": 2527,
+          "sha256": "de2e08698cf70cbc9c009055c1b08ccdfefbd825cc3a46ac37664b7484707603"
+        },
+        {
+          "path": "agent/src/platform/windows.mjs",
+          "bytes": 8544,
+          "sha256": "4515a301b1804b0a31aa617a73d0cb77e50be60b11300168e4f2b2b71e9ef85a"
+        }
+      ],
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "qualificationRoot": "/Users/komlankouhikocrecyolympe/Documents/PC-Password-Win10-Compat-20261028-a700c157-ef69423c",
+      "uiUsed": false,
+      "installedRuntimeChanged": false,
+      "command": [
+        "node",
+        "--test",
+        "agent/tests/windows-password-staging-compat.test.mjs"
+      ],
+      "result": {
+        "pass": 4,
+        "fail": 0,
+        "skip": 0,
+        "exitCode": 0,
+        "sessionId": "8479a62e-4b86-4b19-a2f6-4b9ebb165731",
+        "pid": 8793,
+        "startedAt": "2026-10-29T01:02:23.894Z",
+        "endedAt": "2026-10-29T01:02:24.109Z",
+        "durationMs": 241,
+        "outputComplete": true,
+        "truncated": false,
+        "sourceUnchangedBeforeAndAfter": true
+      },
+      "output": [
+        "✔ the original exact provider line still composes to the committed password implementation (0.634125ms)",
+        "✔ the verified newer semantic-click note is preserved byte-for-byte (0.086792ms)",
+        "✔ unknown or duplicated descriptions cannot pass the two exact accepted lines (1.036375ms)",
+        "✔ changed execute signatures and schemas remain rejected with the known description (0.120334ms)",
+        "ℹ tests 4",
+        "ℹ suites 0",
+        "ℹ pass 4",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 65.059292"
+      ],
+      "sourceCommitReconciliation": {
+        "commit": "be23326869b65f2fefff7b866968912d8f1e3c1a",
+        "testedExactBytesMatchCommit": true,
+        "verifiedAfterSourceCommit": true
+      },
+      "qualificationType": "Standalone three-file exact source snapshot; no dependencies required or installed.",
+      "evidenceRecord": "/Users/komlankouhikocrecyolympe/Documents/PC-Password-Win10-Compat-20261028-a700c157-ef69423c/RESULT.json"
+    }
+  },
+  "independentHandoffReview": {
+    "status": "PASS_FOR_ALREADY_AUTHORIZED_SINGLE_START_AFTER_FRESH_OWNER_CHECKS",
+    "reviewedAt": "2026-10-29T01:50:40Z",
+    "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+    "activatorSha256": "aa005e27ea0a5789d57eadd0a2bdb4a55bd51350abf4c5121cabb2101a48d818",
+    "operationId": "2d858d29e9f5806919707fea464c4c09f002a191fca14710a199831584aba600",
+    "planSha256": "1a7c905fe608266f3511abd384002d5a7a7d9722b17d052ed8f8a8b656470c08",
+    "taskXmlSha256": "13dc075cf5720910d5eaf722e7774aa8f7dcd5973b86d946c83b6a5ff04f1954",
+    "registeredTask": {
+      "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+      "logonType": "Interactive",
+      "multipleInstances": "IgnoreNew",
+      "arguments": "-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -File \"C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-2d858d2-20261029\\activation-operation-2d858d2\\activation-runner.ps1\" -PlanFile \"C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-2d858d2-20261029\\activation-operation-2d858d2\\operation-plan.json\" -ExpectedPlanSha256 1a7c905fe608266f3511abd384002d5a7a7d9722b17d052ed8f8a8b656470c08 -ExpectedRunnerSha256 36f7ce55dc81195bc0beff62d19ce9e87de34704d1233cb0a935aecdefa0bc72",
+      "registeredAt": "2026-10-29T01:45:56.1146398Z",
+      "registered": true,
+      "xmlSha256": "13dc075cf5720910d5eaf722e7774aa8f7dcd5973b86d946c83b6a5ff04f1954",
+      "execute": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "taskName": "PersonalCommands.PasswordActivation.2d858d29e9f5806919707fea464c4c09f002a191fca14710a199831584aba600",
+      "candidateDigest": "87292e5022c23ead926a724a3b5bbee8d185ebd08eba48d433de35c0aefe880e",
+      "runLevel": "Limited",
+      "started": false,
+      "state": "Ready",
+      "planSha256": "1a7c905fe608266f3511abd384002d5a7a7d9722b17d052ed8f8a8b656470c08",
+      "triggerCount": 0,
+      "userSid": "S-1-5-21-4243150031-2098890406-1660630528-1002",
+      "xmlBytes": 1877,
+      "workingDirectory": "C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-2d858d2-20261029\\activation-operation-2d858d2",
+      "executionTimeLimit": "PT10M"
+    },
+    "externalPackagePinReview": {
+      "pinOnlyDiffVerified": true,
+      "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+      "files": [
+        {
+          "name": "activation-bridge.mjs",
+          "bytes": 1776,
+          "sha256": "b0d386e01ea27d1a54633ffc259dd5a6bbdefbb7fca391c6cdbc2d4c01acfa69"
+        },
+        {
+          "name": "activation-monitor.ps1",
+          "bytes": 7121,
+          "sha256": "07bcf9334524b605a54cdb7c8b92c629d99c69cd3ea43bc4761d492ad727b811"
+        },
+        {
+          "name": "activation-runner.ps1",
+          "bytes": 3501,
+          "sha256": "36f7ce55dc81195bc0beff62d19ce9e87de34704d1233cb0a935aecdefa0bc72"
+        },
+        {
+          "name": "cleanup-owned-task.ps1",
+          "bytes": 2893,
+          "sha256": "46b5f86fcc1221d1f2d188740229d74bf7834425d4cdbd97f2b8671cad070d16"
+        },
+        {
+          "name": "PIN-UPDATE-MANIFEST.json",
+          "bytes": 1738,
+          "sha256": "23facca7869f9fd042c945f9bca27d047bc71626ca8544a331b161080cb6440a"
+        },
+        {
+          "name": "prepare-operation-plan.ps1",
+          "bytes": 4452,
+          "sha256": "e4d2251fefcd858bce48f6c40f7729433f349ede0ae6e01d818914a0764653e3"
+        }
+      ],
+      "archive": {
+        "bytes": 9687,
+        "sha256": "0d4c94d41b673257f2f04ed00353af9916baffc7f08e66ce849741a64f8ecf4c"
+      }
+    },
+    "monitorAndBridge20CaseProofRetainedByExactUnchangedBytes": {
+      "monitor": "07bcf9334524b605a54cdb7c8b92c629d99c69cd3ea43bc4761d492ad727b811",
+      "bridge": "b0d386e01ea27d1a54633ffc259dd5a6bbdefbb7fca391c6cdbc2d4c01acfa69",
+      "disposableTestEvidenceSha256": "ddb44d9ddefcced70ae9da3dc8c8b80abe3cf43a9cfff819d91638adc305f417",
+      "pass": 20,
+      "fail": 0
+    },
+    "cleanup": {
+      "sha256": "46b5f86fcc1221d1f2d188740229d74bf7834425d4cdbd97f2b8671cad070d16",
+      "exactOwnedTaskAndXmlHashRequired": true,
+      "terminalOperationStatusAndReadyOrDisabledRequired": true,
+      "explicitOrOmittedLeastPrivilegeAcceptedOnlyWithActualCimLimited": true,
+      "zeroXmlAndFilteredCimTriggersRequired": true,
+      "ownerSidMustEqualCurrentIdentity": true,
+      "noForcedOverwrite": true
+    },
+    "requiredFreshChecksBeforeOwnerStart": [
+      "Source/checkpoint and candidate/baseline remain exact.",
+      "Full control remains effective and Stop, Private and Connection Paused are absent, with fail-closed controls monitored during handoff.",
+      "Actual registered task XML and plan/runner hashes remain exact."
+    ],
+    "old15ccOperationClosedAndNotToBeReplayed": true,
+    "priorOwnedTaskCleanedReportedByParent": true,
+    "activationPerformedByReviewer": false,
+    "installedRuntimeAcceptance": "PASS_CONTROLLED_RAW_ACTIVATION_PROOF_AND_ROOT_AUTHENTICATED_SYNTHETIC_INPUT_EVIDENCE_REVIEWED"
+  },
+  "independentCandidateReview": {
+    "status": "PASS",
+    "reviewedAt": "2026-10-29T01:50:40Z",
+    "controlledEvidenceDirectory": "C:\\Users\\Komlan\\Documents\\New project\\pc-transfer-probe\\win10-2d858-stage-evidence",
+    "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+    "receiptSha256": "8668e71bd55723de64eca93b4f8a1ff9a1a6c49ea18ccc553b5680495ebe2de1",
+    "baselineDigest": "e288811d88fdccfa81795093a9037f2eb9052033cb3265afc66132cb48aa63b9",
+    "candidateDigest": "87292e5022c23ead926a724a3b5bbee8d185ebd08eba48d433de35c0aefe880e",
+    "candidateFiles": 1751,
+    "unchanged": 1746,
+    "deltas": [
+      "RUNTIME-OVERLAY.json",
+      "bin/windows/DesktopAgent.exe",
+      "bin/windows/NATIVE-FEATURES.json",
+      "native/windows/DesktopAgent.cs",
+      "src/platform/windows.mjs"
+    ],
+    "nativeManifest": {
+      "schemaVersion": 1,
+      "profile": "extended",
+      "sha256": {
+        "DesktopAgent.exe": "9fdec013db8ad3478b28041569f358834b1eb365da1ce7684aa31019802af1de",
+        "ProcessHost.exe": "ae5112ea767094ab89ce95374db90d11179f58a160c8f859747cb8c4f5a4185d",
+        "UtilityAgent.exe": "288ddfa5487164547c983fd6e2e6fd6e64671602038ea12e06895b49a67d07ef",
+        "MeshKvmHost.exe": "8cd01a31d7e6dba1dcd28878bec409d9e9f45b9aab31e667dfcda1daeb0823b5"
+      },
+      "desktopFeatures": [
+        "menu",
+        "recover",
+        "credential",
+        "exact-window-v2",
+        "authorized-local-control-input-v1",
+        "authorized-password-input-v1"
+      ]
+    },
+    "provenanceCounts": {
+      "source": 310,
+      "native": 19
+    },
+    "harness": {
+      "digest": "34f12ed317a03fe7786a8c699a0d47f39890dcf8b0bf1ffa01dfc06b7ec24279",
+      "files": 2000,
+      "runtimeFiles": 1751,
+      "committedRawTestFiles": 249,
+      "pass": 19,
+      "fail": 0,
+      "skip": 0,
+      "completedAt": "2026-10-29T01:46:08.071Z"
+    },
+    "preflight": {
+      "ok": true,
+      "nativeComponents": 4,
+      "processLaunchVerified": true,
+      "profile": "extended"
+    },
+    "planSha256": "1a7c905fe608266f3511abd384002d5a7a7d9722b17d052ed8f8a8b656470c08",
+    "operationId": "2d858d29e9f5806919707fea464c4c09f002a191fca14710a199831584aba600",
+    "taskXmlSha256": "13dc075cf5720910d5eaf722e7774aa8f7dcd5973b86d946c83b6a5ff04f1954",
+    "task": {
+      "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+      "logonType": "Interactive",
+      "multipleInstances": "IgnoreNew",
+      "arguments": "-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -File \"C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-2d858d2-20261029\\activation-operation-2d858d2\\activation-runner.ps1\" -PlanFile \"C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-2d858d2-20261029\\activation-operation-2d858d2\\operation-plan.json\" -ExpectedPlanSha256 1a7c905fe608266f3511abd384002d5a7a7d9722b17d052ed8f8a8b656470c08 -ExpectedRunnerSha256 36f7ce55dc81195bc0beff62d19ce9e87de34704d1233cb0a935aecdefa0bc72",
+      "registeredAt": "2026-10-29T01:45:56.1146398Z",
+      "registered": true,
+      "xmlSha256": "13dc075cf5720910d5eaf722e7774aa8f7dcd5973b86d946c83b6a5ff04f1954",
+      "execute": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "taskName": "PersonalCommands.PasswordActivation.2d858d29e9f5806919707fea464c4c09f002a191fca14710a199831584aba600",
+      "candidateDigest": "87292e5022c23ead926a724a3b5bbee8d185ebd08eba48d433de35c0aefe880e",
+      "runLevel": "Limited",
+      "started": false,
+      "state": "Ready",
+      "planSha256": "1a7c905fe608266f3511abd384002d5a7a7d9722b17d052ed8f8a8b656470c08",
+      "triggerCount": 0,
+      "userSid": "S-1-5-21-4243150031-2098890406-1660630528-1002",
+      "xmlBytes": 1877,
+      "workingDirectory": "C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-2d858d2-20261029\\activation-operation-2d858d2",
+      "executionTimeLimit": "PT10M"
+    },
+    "sourceCheckpointKeys": [
+      "ok",
+      "sourceCommit",
+      "sourceFiles",
+      "testFiles",
+      "fullSourceFilesVerified",
+      "verifiedAt"
+    ],
+    "independentChecks": [
+      "Recomputed exact baseline and candidate inventory digests; only five permitted runtime files differ and 1746 remain byte-identical.",
+      "Matched receipt source checkpoint files against actual committed raw Git blobs for source 2d858d29e9f5806919707fea464c4c099c3affc4.",
+      "Matched provenance entries and native manifest to candidate inventory; existing ProcessHost, UtilityAgent and MeshKvmHost bytes preserved.",
+      "Matched all 1751 runtime files in the isolated harness to exact candidate inventory and all 249 added test files to committed raw Git blobs.",
+      "Read raw native test/preflight results and post-harness staging verification; native 19/19 passed with zero skips and baseline/candidate inventories unchanged."
+    ],
+    "rawEvidenceFiles": [
+      {
+        "name": "candidate-native-preflight.log",
+        "bytes": 83,
+        "sha256": "41e6ad7d69026ecebec1131b01552c54a681ada9b777e5bd2430abcde3fdf1f0"
+      },
+      {
+        "name": "candidate-native-result.json",
+        "bytes": 684,
+        "sha256": "03768f99fb15c46f30435dff11f75ff03dedcb7321d8962ae588478f401cb652"
+      },
+      {
+        "name": "candidate-native-tests.log",
+        "bytes": 2066,
+        "sha256": "8e0157ec602cc34ed906c272cd3fdbbafd87f5db846fd350a85a07e289757872"
+      },
+      {
+        "name": "harness-freeze.json",
+        "bytes": 351135,
+        "sha256": "c1de86454b8a20262f960abe67a464c9a27f0b7262db402f19c7bf8e9043ea8c"
+      },
+      {
+        "name": "NATIVE-FEATURES.json",
+        "bytes": 529,
+        "sha256": "80c1ba1b6123055b9f30394ef764a0848f4322a794ff786779ce38eaf871a944"
+      },
+      {
+        "name": "operation-plan.json",
+        "bytes": 2345,
+        "sha256": "1a7c905fe608266f3511abd384002d5a7a7d9722b17d052ed8f8a8b656470c08"
+      },
+      {
+        "name": "PASSWORD-INPUT-STAGING.json",
+        "bytes": 619054,
+        "sha256": "8668e71bd55723de64eca93b4f8a1ff9a1a6c49ea18ccc553b5680495ebe2de1"
+      },
+      {
+        "name": "post-harness-verification.json",
+        "bytes": 363,
+        "sha256": "0c699766724a4698c360142b8c0b8fdf15c71088d3a6eb455c87aba5faa28362"
+      },
+      {
+        "name": "registered-task-summary.json",
+        "bytes": 1599,
+        "sha256": "3e71f745941b4b037d9e0bcfe5601d565be3f72e3de1e2432c83ae67b4d4f174"
+      },
+      {
+        "name": "registered-task.xml",
+        "bytes": 1877,
+        "sha256": "13dc075cf5720910d5eaf722e7774aa8f7dcd5973b86d946c83b6a5ff04f1954"
+      },
+      {
+        "name": "RUNTIME-OVERLAY.json",
+        "bytes": 54522,
+        "sha256": "7c04e1cfed0e729d47f0c2af6b56c260e1af418ce63e31096a19ac0ddb34fa12"
+      },
+      {
+        "name": "source-checkpoint.json",
+        "bytes": 1903,
+        "sha256": "4ddd0fcac6efee688b6f150bacb2b85a8d1d23c7670f206546e40b44531354da"
+      },
+      {
+        "name": "source-regression-tests.log",
+        "bytes": 2207,
+        "sha256": "dcc77bf793a10c24299c51439555260172dcff5142544b9aaddf912b7e8bca2c"
+      },
+      {
+        "name": "staging-verification.json",
+        "bytes": 363,
+        "sha256": "0c699766724a4698c360142b8c0b8fdf15c71088d3a6eb455c87aba5faa28362"
+      }
+    ],
+    "nativeTestsExecutedByReviewer": false,
+    "activationPerformedByReviewer": false
+  },
+  "historical15ccQualificationAndFailedHandoff": {
+    "sourceCommit": "15cc7c3a8a232ad017a77758cde9e492fa05e3e9",
+    "reviewOutcome": "PASS_PRE_ACTIVATION_SOURCE_PORTABLE_NATIVE_STAGING_AND_MONITORED_HANDOFF",
+    "reviewedFiles": [
+      {
+        "path": "agent/scripts/stage-windows-password-input.mjs",
+        "bytes": 22130,
+        "sha256": "206496e697d61f2ea1c550ffff81584ce8a264b15b052a810420481fd49a3b9a",
+        "worktreeExactlyMatchesCommittedSource": true
+      },
+      {
+        "path": "agent/tests/windows-password-staging-compat.test.mjs",
+        "bytes": 4875,
+        "sha256": "3fe65e1ac8c33ba4fd8d691f5503c5db0011ca3ea768012f58b9c632cc466a2c",
+        "worktreeExactlyMatchesCommittedSource": true
+      },
+      {
+        "path": "agent/src/platform/windows.mjs",
+        "bytes": 8544,
+        "sha256": "4515a301b1804b0a31aa617a73d0cb77e50be60b11300168e4f2b2b71e9ef85a",
+        "worktreeExactlyMatchesCommittedSource": true
+      }
+    ],
+    "independentWindowsPortableRun": {
+      "observedByReviewer": true,
+      "platform": "Windows 11 local workspace",
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-password-win10-compat",
+      "command": [
+        "node",
+        "--test",
+        "agent/tests/windows-password-staging-compat.test.mjs"
+      ],
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "durationMs": 191.1777,
+      "diffCheckClean": true,
+      "sourceCommit": "15cc7c3a8a232ad017a77758cde9e492fa05e3e9"
+    },
+    "independentMacPortableRun": {
+      "kind": "portable-password-staging-compatibility-source-freeze",
+      "sourceRepository": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-password-win10-compat",
+      "sourceCommit": "15cc7c3a8a232ad017a77758cde9e492fa05e3e9",
+      "baseCommit": "ea19ef1fbc92bdccc2ab9726267d37bc49f0598d",
+      "commitState": "final committed compatibility correction",
+      "files": [
+        {
+          "path": "agent/scripts/stage-windows-password-input.mjs",
+          "bytes": 22130,
+          "sha256": "206496e697d61f2ea1c550ffff81584ce8a264b15b052a810420481fd49a3b9a"
+        },
+        {
+          "path": "agent/tests/windows-password-staging-compat.test.mjs",
+          "bytes": 4875,
+          "sha256": "3fe65e1ac8c33ba4fd8d691f5503c5db0011ca3ea768012f58b9c632cc466a2c"
+        },
+        {
+          "path": "agent/src/platform/windows.mjs",
+          "bytes": 8544,
+          "sha256": "4515a301b1804b0a31aa617a73d0cb77e50be60b11300168e4f2b2b71e9ef85a"
+        }
+      ],
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "qualificationRoot": "/Users/komlankouhikocrecyolympe/Documents/PC-Password-Win10-Compat-20261028-206496e6-49520244",
+      "uiUsed": false,
+      "installedRuntimeChanged": false,
+      "command": [
+        "node",
+        "--test",
+        "agent/tests/windows-password-staging-compat.test.mjs"
+      ],
+      "result": {
+        "pass": 7,
+        "fail": 0,
+        "skip": 0,
+        "exitCode": 0,
+        "sessionId": "a0b5e9b7-2b47-4aca-a675-274327f09c5d",
+        "pid": 8875,
+        "startedAt": "2026-10-29T01:12:16.889Z",
+        "endedAt": "2026-10-29T01:12:17.106Z",
+        "durationMs": 241,
+        "testDurationMs": 71.720917,
+        "outputComplete": true,
+        "truncated": false,
+        "sourceUnchangedBeforeAndAfter": true
+      },
+      "output": [
+        "✔ the original exact provider line still composes to the committed password implementation (0.673166ms)",
+        "✔ the verified newer semantic-click note is preserved byte-for-byte (0.085459ms)",
+        "✔ unknown or duplicated descriptions cannot pass the two exact accepted lines (0.422417ms)",
+        "✔ changed execute signatures and schemas remain rejected with the known description (0.087833ms)",
+        "✔ only the two known baseline backups are accepted and excluded from runtime inventory (7.353333ms)",
+        "✔ unknown baseline root files remain rejected before any content read (2.081042ms)",
+        "✔ candidate layouts reject either backup, so baseline metadata cannot be copied into a candidate (2.790625ms)",
+        "ℹ tests 7",
+        "ℹ suites 0",
+        "ℹ pass 7",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 71.720917"
+      ],
+      "sourceCommitReconciliation": {
+        "commit": "15cc7c3a8a232ad017a77758cde9e492fa05e3e9",
+        "testedExactBytesMatchCommit": true,
+        "verifiedAfterSourceCommit": true
+      },
+      "qualificationType": "Standalone three-file exact source snapshot; no dependencies required or installed.",
+      "evidenceRecord": "/Users/komlankouhikocrecyolympe/Documents/PC-Password-Win10-Compat-20261028-206496e6-49520244/RESULT.json"
+    },
+    "independentCandidateReview": {
+      "evidenceDirectory": "C:\\Users\\Komlan\\Documents\\New project\\pc-transfer-probe\\win10-15cc-stage-evidence",
+      "receiptSha256": "154cade3fe4d6e76323f7edfbeb4a03e7b9ae8fe845584ee149a2035d6928a67",
+      "sourceCommit": "15cc7c3a8a232ad017a77758cde9e492fa05e3e9",
+      "baselineSourceCommit": "6be8e21d10a70d796b2112d242a9e17e1b30b734",
+      "previousRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\6be8e21d10a7-private\\agent",
+      "candidateRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\password-input-win10-15cc7c3-20261029\\agent",
+      "baselineDigest": "e288811d88fdccfa81795093a9037f2eb9052033cb3265afc66132cb48aa63b9",
+      "candidateDigest": "da4a143d82f63ff8fb62b34cd2ae603ba1b1fc259b1bdf72e355499555809d22",
+      "independentlyRecomputedInventoryDigests": true,
+      "baselineFiles": 1751,
+      "candidateFiles": 1751,
+      "unchangedFiles": 1746,
+      "exactChanges": [
+        "RUNTIME-OVERLAY.json",
+        "bin/windows/DesktopAgent.exe",
+        "bin/windows/NATIVE-FEATURES.json",
+        "native/windows/DesktopAgent.cs",
+        "src/platform/windows.mjs"
+      ],
+      "sourceProvenanceEntries": 310,
+      "nativeProvenanceEntries": 19,
+      "provenanceMatchesFullCandidateInventory": true,
+      "allFiveCheckpointFilesMatchCommittedSource": true,
+      "nativeSha256": {
+        "DesktopAgent.exe": "c53c2971f9ad77894c79370da7a7a2f34aad44deded98606e7480c95bacfa555",
+        "ProcessHost.exe": "ae5112ea767094ab89ce95374db90d11179f58a160c8f859747cb8c4f5a4185d",
+        "UtilityAgent.exe": "288ddfa5487164547c983fd6e2e6fd6e64671602038ea12e06895b49a67d07ef",
+        "MeshKvmHost.exe": "8cd01a31d7e6dba1dcd28878bec409d9e9f45b9aab31e667dfcda1daeb0823b5"
+      },
+      "otherNativeBinariesPreserved": true,
+      "baselineBackupsUnchangedAndNotCopied": [
+        {
+          "path": "previous-mesh-kvm-task.xml",
+          "size": 2801,
+          "sha256": "498660eaee7709b9c6b63e68e138fee012e33c5ef76a3b8a57f4306415e18b61"
+        },
+        {
+          "path": "previous-task.xml",
+          "size": 2724,
+          "sha256": "bf1944b703de17075cbe3c4e301c5913e08e4eab996c7765d9740229b5ca0713"
+        }
+      ],
+      "nativeQualification": {
+        "sourceCommit": "15cc7c3a8a232ad017a77758cde9e492fa05e3e9",
+        "candidateDigest": "da4a143d82f63ff8fb62b34cd2ae603ba1b1fc259b1bdf72e355499555809d22",
+        "harnessDigest": "ea6ed2f1f02e36d90fec8f1aee686d825086d4fce07f6b02208f120ce3afe3ae",
+        "harnessFiles": 1999,
+        "exactCandidateRuntimeFiles": 1751,
+        "additionalCommittedTestFiles": 248,
+        "allCandidateFilesByteExact": true,
+        "allExtraTestsMatchCommittedRawGitBlobs": true,
+        "selectedTests": [
+          "windows-authorized-password-policy.test.mjs",
+          "windows-password-input.test.mjs",
+          "windows-password-acknowledgement.test.mjs",
+          "windows-snapshot-recovery.test.mjs",
+          "windows-owner-control-native.test.mjs"
+        ],
+        "pass": 19,
+        "fail": 0,
+        "skipped": 0,
+        "completedAt": "2026-10-29T01:21:09.553Z",
+        "preflight": {
+          "ok": true,
+          "nativeComponents": 4,
+          "processLaunchVerified": true,
+          "profile": "extended"
+        },
+        "sourceFreezeSha256": "e399f64648771568f0afd4d37fc64c86fb1eb752873ea3aba35d7862a7578483",
+        "resultSha256": "1c1b2adce443373be50de1097c5910a0e42eaf0cd05ddb255a83430b6654c56b",
+        "logSha256": "01b5a75c94be5c368cf68ff860841222ad2177494af7e0ab18ef02390f234cdc",
+        "firstHarnessFailurePreserved": true,
+        "candidateAndBaselineUnchangedAfterTests": true,
+        "activationPerformed": false,
+        "executedBy": "/root/cloud_and_pr_review",
+        "reviewedBy": "/root/native_test_review",
+        "executedByReviewer": false
+      },
+      "firstHarnessFailure": {
+        "retained": true,
+        "error": "ERR_MODULE_NOT_FOUND: newer installed windows-inventory.mjs absent from main-based harness",
+        "exitCode": 1,
+        "nativeTestWorkStarted": false,
+        "scope": "Test harness composition only; rebuilt harness2 contains the complete exact candidate runtime."
+      },
+      "materialBlockerFound": false
+    },
+    "independentHandoffReview": {
+      "status": "PASS_FROZEN_MONITOR_TESTS_AND_CONCRETE_PLAN_XML_CLEANUP",
+      "originalFinding": "Bare independent scheduled task lacked later Stop/Private/Restricted monitoring; closed by external creation-time job monitor before/during/after activation child.",
+      "operationId": "15cc7c3a8a232ad017a77758cde9e492b319af3088fb4aa1bfe07bc8fd95cc4a",
+      "planSha256": "b7c1f7c24651b84a2012e44f2b424e04c080c67e760a5ebabb2204d8d63c566c",
+      "taskXmlSha256": "6ce39e67b48db0ba1d4590da7cc63a260b02674703da6d408b9e8294f0bee488",
+      "taskXmlBytes": 1853,
+      "taskName": "PersonalCommands.PasswordActivation.15cc7c3a8a232ad017a77758cde9e492b319af3088fb4aa1bfe07bc8fd95cc4a",
+      "currentOwnerSid": "S-1-5-21-4243150031-2098890406-1660630528-1002",
+      "registeredNotStartedEvidence": {
+        "state": "Ready",
+        "started": false,
+        "xmlTriggers": 0,
+        "logonType": "InteractiveToken",
+        "actualCimRunLevel": "Limited",
+        "xmlRunLevel": "omitted default LeastPrivilege",
+        "executionTimeLimit": "PT10M",
+        "multipleInstances": "IgnoreNew",
+        "singleAction": true,
+        "hiddenSystemWindowsPowerShell": true,
+        "argumentsExactlyBindReviewedRunnerAndPlan": true
+      },
+      "sourceAndRuntimePathsMatchReviewedCandidate": true,
+      "operationCodeSha256": {
+        "runner": "8c13396d8a5692a12548fe5df61302fcca7c144441ecdcd640f9dcf4c3cd93e7",
+        "monitor": "07bcf9334524b605a54cdb7c8b92c629d99c69cd3ea43bc4761d492ad727b811",
+        "bridge": "b0d386e01ea27d1a54633ffc259dd5a6bbdefbb7fca391c6cdbc2d4c01acfa69",
+        "preparer": "ff8a52daefcb7df020acff29a05f3e520ff52c3c2f22d368e462489b3e583117",
+        "correctedCleanup": "46b5f86fcc1221d1f2d188740229d74bf7834425d4cdbd97f2b8671cad070d16"
+      },
+      "disposableMonitorTests": {
+        "executedBy": "/root/cloud_and_pr_review/identity_status_read_path",
+        "executedByReviewer": false,
+        "reviewerReadCodeAndRawEvidence": true,
+        "pass": 20,
+        "evidenceSha256": "ddb44d9ddefcced70ae9da3dc8c8b80abe3cf43a9cfff819d91638adc305f417",
+        "productionMonitorAndBridgeUnchanged": true,
+        "productionRunnerOrActivatorInvoked": false,
+        "actualTaskMutations": false,
+        "covered": [
+          "initial and mid-run custom Stop",
+          "initial and mid-run Private Human",
+          "initial and mid-run connection paused",
+          "initial and mid-run Restricted",
+          "active/malformed/deleted remote privacy",
+          "malformed/missing/deleted Full selection",
+          "actual child exit23",
+          "deadline",
+          "single-use duplicate rejection"
+        ],
+        "actualOwnedChildAndDescendantPidDeathVerified": true,
+        "noCompletionMarkerAfterHoldOrTimeout": true,
+        "initialFailureRetained": "PowerShell7 inherited PSModulePath mismatch; test subprocess environment removes only PSModulePath for native Windows PowerShell initialization."
+      },
+      "cleanupCorrection": {
+        "originalFalseReject": "Actual XML omitted default RunLevel; null CIM triggers could be counted as one.",
+        "exactXmlHashGuardRetained": true,
+        "requiresActualCimLimited": true,
+        "xmlRunLevelOnlyAbsentOrLeastPrivilege": true,
+        "cimNullAndXmlElementTriggerCountsChecked": true,
+        "requiresCurrentUserSid": true,
+        "requiresTerminalStatusAndReadyOrDisabled": true,
+        "reviewerLocalScopePredicateTests": {
+          "actualXmlDefaultAndNullAccepted": true,
+          "highestCimRejected": true,
+          "addedXmlTriggerRejected": true,
+          "taskApisInvoked": false
+        }
+      },
+      "preActivationApproval": "Reviewer approved the already-authorized single start only after final fresh candidate/source/control/task XML rechecks. No new user approval required.",
+      "activationPerformedByReviewer": false,
+      "postActivationInstalledLiveVerificationStillRequired": true,
+      "ownedTaskCleanupStillRequired": true
+    },
+    "actualAttempt": {
+      "reportedBy": "/root and /root/cloud_and_pr_review",
+      "operationId": "15cc7c3a8a232ad017a77758cde9e492b319af3088fb4aa1bfe07bc8fd95cc4a",
+      "result": "FAILED_BEFORE_SELECTED_DEVICE_TASK_MUTATION",
+      "childExitCode": 1,
+      "monitorPhase": "uncertain",
+      "reason": "Direct assignment to absent Task/Settings/Enabled throws on actual Windows10 task XML.",
+      "selectedTaskDisabledOrStopped": false,
+      "previousTaskBackupWritten": false,
+      "activationReceiptWritten": false,
+      "oldSource": "6be8e21d10a70d796b2112d242a9e17e1b30b734",
+      "oldPidHealthy": 17348,
+      "failedOperationRetained": true,
+      "ownedOperationTaskCleaned": true,
+      "noReplayAuthorizedOrAttempted": true
+    }
+  },
+  "additionalReportedWindows10XmlChecks": {
+    "observedByReviewer": false,
+    "reportedBy": "/root/cloud_and_pr_review",
+    "completedAt": "2026-10-29T01:36:10Z",
+    "sourceBytesReconciledToCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+    "activatorSha256": "aa005e27ea0a5789d57eadd0a2bdb4a55bd51350abf4c5121cabb2101a48d818",
+    "testSha256": "33b9e6ffcd02f7f45813acacf288c05ba5a7d744684140c7e61f4354bb915b96",
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "skipped": 0,
+    "taskSchedulerChecks": 25,
+    "uniqueOwnedTaskNeverStartedAndRemoved": true,
+    "productionTaskModified": false
+  },
+  "finalDocsAndInstalledEvidenceReview": {
+    "status": "PASS_NO_MATERIAL_FINDING",
+    "reviewedAt": "2026-10-29T03:17:37Z",
+    "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+    "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+    "hostname": "DESKTOP-MROET3A",
+    "installedProcessId": 9044,
+    "installationScope": "Windows 10 only; Windows 11 signing block remains open",
+    "reviewedFiles": [
+      {
+        "path": "docs\\WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md",
+        "bytes": 10716,
+        "sha256": "578b3eec24c25a7cc067fc1b2d1e34e18a692ff744d210b0c59702177c255a36"
+      },
+      {
+        "path": "docs\\ROADMAP-STATUS.json",
+        "bytes": 284130,
+        "sha256": "277b8af03d0c3afc545e251f17a757612bc30afcfea6a2494bec208231a0a6f8"
+      },
+      {
+        "path": "docs\\SCOPE-CHANGE-REGISTER.json",
+        "bytes": 84850,
+        "sha256": "40eaa999640588d4467f26216b387ad124d2e4574cde06d77e36700a6d6f8749"
+      },
+      {
+        "path": "docs\\evidence\\2026-10-28\\password-input\\win10-root-live-verification.json",
+        "bytes": 8244,
+        "sha256": "47de8c6d3b44d475e79c1163d66ceffcea85fa911135b703386b412a651369a2"
+      },
+      {
+        "path": "docs\\evidence\\2026-10-28\\password-input\\win10-activation.json",
+        "bytes": 6491,
+        "sha256": "8599e03a8a99457171b23a7b571fbeb444d92d0afa95041b0e0d5f280f89d605"
+      }
+    ],
+    "checks": {
+      "roadmapAndScopeRegisterChangesLimitedToScope075": true,
+      "newReportClaimsSupported": true,
+      "activationPrestartMonitorChildAndPostactivationObjectsExactlyMatchControlledRawProof": true,
+      "selectedDeviceTaskEnabledAndRunning": true,
+      "ownedTemporaryTaskRemoved": true,
+      "previousReleaseAndTaskBackupRetained": true,
+      "sourceAndNativeVerifiedInFreshHealth": true,
+      "connectedWorkerPidMatches": true,
+      "settingsBeforeAndAfterDeepEqual": true,
+      "ownerTrustActiveAndNoStopOrSafetyHold": true,
+      "syntheticSetTextExpectedAndObservedSha256Equal": true,
+      "syntheticTypeExpectedAndObservedSha256Equal": true,
+      "noAutomaticSubmissionReportedForEitherWrite": true,
+      "snapshotMaskedReported": true,
+      "twoActualSuccessfulAuditRowsBoundToLiveRequestIds": true,
+      "auditTextRedactedAndSyntheticPlaintextAbsent": true
+    },
+    "evidenceObservationBasis": "Read-only comparison of controlled installation artifacts and root-authenticated tool acceptance evidence; no UI, installed runtime mutation, or live input performed by this reviewer.",
+    "fixtureCleanup": "Owned synthetic fixture cleanup remains with root and is outside this final read-only document consistency review.",
+    "otherDeviceRollout": false
+  }
+}

@@ -22,7 +22,7 @@ export function pathIsWithin(candidate,root,platform=process.platform){
 }
 const portable=new Set(['system.info','system.health','policy.status','audit.tail','download.start','download.status','download.list','download.cancel','download.verify','shell.exec','dev.http_probe','documents.status','documents.read','documents.generate','documents.verify']);
 export function capabilityAvailability(tool,platform=process.platform){
- if(tool.startsWith('system.maintenance.'))return platform==='win32'?{supported:true,provider:'shared',verification:'REQUIRES_NATIVE_PLATFORM_ACCEPTANCE'}:{supported:false,provider:platform,reasonCode:'WINDOWS_REQUIRED'};
+ if(tool.startsWith('system.maintenance.')||tool.startsWith('system.admin.'))return platform==='win32'?{supported:true,provider:'shared',verification:'REQUIRES_NATIVE_PLATFORM_ACCEPTANCE'}:{supported:false,provider:platform,reasonCode:'WINDOWS_REQUIRED'};
  if(tool==='system.privileges')return {supported:true,provider:'shared',verification:'REQUIRES_NATIVE_PLATFORM_ACCEPTANCE'};
  if(platform==='darwin')return {supported:true,provider:'macos',verification:'EXISTING_MAC_IMPLEMENTATION'};
  const portableTool=portable.has(tool)||tool.startsWith('browser.session.')||['browser.executors','browser.profiles','browser.artifact.read','browser.viewer.connect'].includes(tool)||tool.startsWith('git.')||tool.startsWith('process.')||tool.startsWith('terminal.')&&tool!=='terminal.app_run'||tool.startsWith('filesystem.')&&tool!=='filesystem.trash';

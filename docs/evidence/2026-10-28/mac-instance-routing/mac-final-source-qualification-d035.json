@@ -1,0 +1,77 @@
+{
+  "requestId": "ac7d697f-de31-48c7-807e-371443aa8d39",
+  "qualificationFileSha256": "f181f08a986e11251c399877720b1a827ad3e908866e8821571910586d25a5b8",
+  "sessionId": "f399b506-d0db-4244-b1f3-5cfd76818cab",
+  "report": {
+    "sourceCommit": "d035e80a2219b547292ad54b2c1a00b93be92db5",
+    "workspace": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028",
+    "startedAt": "2026-10-28T16:30:46.884Z",
+    "checks": [
+      {
+        "name": "roadmap",
+        "exitCode": 0,
+        "signal": null,
+        "errorCode": null,
+        "durationMs": 114,
+        "stdout": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-final-qualification/roadmap.stdout.log",
+        "stdoutBytes": 518,
+        "stdoutSha256": "9816cff6c22e993d524fa2f282c57c003cc255ead484127c14fbddd3bf7da831",
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "summary": []
+      },
+      {
+        "name": "agent-check",
+        "exitCode": 0,
+        "signal": null,
+        "errorCode": null,
+        "durationMs": 16646,
+        "stdout": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-final-qualification/agent-check.stdout.log",
+        "stdoutBytes": 62,
+        "stdoutSha256": "83ca4d58f9698f5c6193f344ff0dc145eee584f3a3d90e14201a6b6f397b92f0",
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "summary": []
+      },
+      {
+        "name": "agent-full",
+        "exitCode": 0,
+        "signal": null,
+        "errorCode": null,
+        "durationMs": 136473,
+        "stdout": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-final-qualification/agent-full.stdout.log",
+        "stdoutBytes": 138079,
+        "stdoutSha256": "4832b1fcca19e9ae7e8356c59e79978fc1827b55cfdfcbc2e72ea401249621f8",
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "summary": []
+      }
+    ],
+    "ok": true,
+    "preservedQaArchive": {
+      "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-final-qualification/owned-pre-checkpoint-source.json",
+      "sha256": "898d0e5e26fc93c2d4488b08c5706c1b482193136af439678f0c3e7b46862490",
+      "files": 6
+    },
+    "sparseExclusions": [
+      "cloud/connection/public/setup/*.exe",
+      "cloud/connection/public/setup/*.zip",
+      "cloud/connection/public/setup/*.dmg"
+    ],
+    "availableBytesBeforeSuite": 429645824,
+    "nativeCompositionVerified": true,
+    "initialGitStatus": "",
+    "finalGitStatus": "",
+    "finishedAt": "2026-10-28T16:33:21.420Z"
+  },
+  "rawLogCounts": {
+    "requestId": "062e11bc-031f-4387-8d73-434de8b3b8ef",
+    "tests": 1350,
+    "pass": 1141,
+    "fail": 0,
+    "skipped": 209,
+    "cancelled": 0,
+    "durationMs": 136389.832917
+  },
+  "qualificationSummaryParser": "Wrapper summary arrays were empty; counts above came from the separately read raw log tail. Full process exit status and source/hash checks passed."
+}

@@ -1,0 +1,17 @@
+{
+  "dateUtc": "2026-10-26",
+  "purpose": "One fresh read-only identity diagnostic after separate response IDs and UserOnly execution were added",
+  "target": "enrolled Windows 11 Personal Commands and Mesh node",
+  "meshServerVersion": "1.3.1",
+  "commandClass": "fixed identity diagnostic",
+  "effectRequested": "read_only",
+  "timeoutMs": 25000,
+  "result": {
+    "code": "MESH_RESPONSE_TIMEOUT",
+    "effectOutcome": "unknown"
+  },
+  "completedTargetReadback": false,
+  "automaticallyRetried": false,
+  "localOwnerControlsChanged": false,
+  "note": "A connected Mesh node and an earlier successful simple MeshCtrl read-only probe do not establish this diagnostic succeeded. The timeout does not prove whether the target rejected, executed, or silently dropped the command."
+}

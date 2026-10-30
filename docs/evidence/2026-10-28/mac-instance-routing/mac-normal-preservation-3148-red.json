@@ -1,0 +1,261 @@
+{
+  "sourceCommit": "3148dc0b27325534505b8f885c9f59f6b7e0a20c",
+  "driverSha256": "e38668ea7dfff693975ad4ebcbc06eadfcc6c6a3bfaf235653dd355a9edf673b",
+  "driver": {
+    "path": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-normal-preservation-3148dc0b2732.execute.json",
+    "sha256": "0b914e3bc6d900f8453a82caeb75e67a635f47848f8073f690858745268ad2a7",
+    "report": {
+      "oldSource": "3148dc0b27325534505b8f885c9f59f6b7e0a20c",
+      "newSource": "3148dc0b27325534505b8f885c9f59f6b7e0a20c",
+      "execute": true,
+      "startedAt": "2026-10-28T17:19:14.120Z",
+      "steps": [
+        {
+          "at": "2026-10-28T17:19:14.792Z",
+          "phase": "guards_verified",
+          "service": {
+            "pid": 59371,
+            "ppid": 1,
+            "pgid": 59371,
+            "started": "Wed Oct 28 13:11:33 2026",
+            "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/3148dc0b27325534505b8f885c9f59f6b7e0a20c/apps/mcp-http/src/index.mjs"
+          },
+          "observer": {
+            "pid": 59924,
+            "ppid": 1,
+            "pgid": 59924,
+            "started": "Wed Oct 28 13:19:14 2026",
+            "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-normal-browser-preservation-check.mjs --execute"
+          },
+          "browsers": [
+            {
+              "pid": 13057,
+              "start": "1792994003.719605",
+              "pgid": 13057,
+              "started": "Mon Oct 26 01:53:23 2026"
+            },
+            {
+              "pid": 16762,
+              "start": "1793103717.680394",
+              "pgid": 16762,
+              "started": "Tue Oct 27 08:21:57 2026"
+            },
+            {
+              "pid": 16763,
+              "start": "1793103717.710631",
+              "pgid": 16763,
+              "started": "Tue Oct 27 08:21:57 2026"
+            },
+            {
+              "pid": 87320,
+              "start": "1792823509.659600",
+              "pgid": 87320,
+              "started": "Sat Oct 24 02:31:49 2026"
+            },
+            {
+              "pid": 98841,
+              "start": "1793183073.167390",
+              "pgid": 98841,
+              "started": "Wed Oct 28 06:24:33 2026"
+            }
+          ],
+          "profiles": [
+            {
+              "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+              "profileId": "cost-chat-20261024",
+              "state": "recovery_required",
+              "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+              "controller": "human"
+            },
+            {
+              "sessionId": "62f1b852-a8c6-4c40-be4c-666c679c867f",
+              "profileId": "vercel-admin-chat-20261028",
+              "state": "recovery_required",
+              "pageId": "19C05FDEADB13B036A7A1D8DD79F457A",
+              "controller": "agent"
+            },
+            {
+              "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+              "profileId": "workspace",
+              "state": "recovery_required",
+              "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+              "controller": "agent"
+            },
+            {
+              "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+              "profileId": "pc-supabase-crecy-audit-20261026",
+              "state": "ready",
+              "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+              "controller": "agent"
+            }
+          ],
+          "receiptBefore": {
+            "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+            "profileId": "pc-supabase-crecy-audit-20261026",
+            "state": "ready",
+            "epoch": 8,
+            "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+            "documentGeneration": 15,
+            "viewportGeneration": 8
+          },
+          "jobs": {
+            "activeOthers": 0,
+            "allOwnerSessionCount": 3,
+            "aggregateInventoryMatched": true,
+            "serviceDescendantsVerified": true,
+            "ownPid": 59924
+          }
+        },
+        {
+          "at": "2026-10-28T17:19:15.024Z",
+          "phase": "ordinary_stop_about_to_dispatch",
+          "target": "gui/501/com.komlan.computer-agent"
+        },
+        {
+          "at": "2026-10-28T17:19:15.028Z",
+          "phase": "ordinary_stop_acknowledged"
+        },
+        {
+          "at": "2026-10-28T17:19:15.030Z",
+          "phase": "failed"
+        },
+        {
+          "at": "2026-10-28T17:19:15.559Z",
+          "phase": "same_release_start_after_oracle_failure"
+        }
+      ],
+      "stopAttempted": true,
+      "ok": false,
+      "limitations": [
+        "Idle checks and a concurrent explicit owner request are not atomic. This qualification uses the sole-executor maintenance interval and fails on observed competing work."
+      ],
+      "aggregateSessionVisibility": {
+        "allNonclosedCount": 4,
+        "principalCatalogCount": 4,
+        "archiveMembershipAndOwnerMatched": true
+      },
+      "phase": "same_release_start_after_oracle_failure",
+      "error": {
+        "message": "OLD_PROCESS_STILL_RUNNING",
+        "code": null
+      },
+      "finishedAt": "2026-10-28T17:19:15.560Z"
+    }
+  },
+  "reconciliation": {
+    "requestId": "8b199005-fc5e-48c4-86c4-771031844c6a",
+    "at": "2026-10-28T17:20:08.713Z",
+    "oldProcess": {
+      "exitCode": 1,
+      "text": ""
+    },
+    "receipt": {
+      "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "state": "ready",
+      "epoch": 8,
+      "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+      "documentGeneration": 15,
+      "viewportGeneration": 8
+    },
+    "readOnly": true,
+    "browserRecoveredSinceRestart": false,
+    "interpretation": "The initial observer sampled immediately after bootout acknowledgement, before old process exit. Later independent read before any recover confirms the READY receipt generations were not persisted by shutdown. New runtime's recovery_required state is an init-time memory transformation and cannot qualify persisted shutdown."
+  },
+  "allFiveBrowserLifetimesAfter": {
+    "requestId": "b6432a1b-eb07-48b3-aab4-8c7138476ab8",
+    "instances": [
+      {
+        "app": "Google Chrome",
+        "processId": 13057,
+        "processStart": "1792994003.719605",
+        "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": true,
+        "hidden": false,
+        "terminated": false
+      },
+      {
+        "app": "Google Chrome",
+        "processId": 16762,
+        "processStart": "1793103717.680394",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": false,
+        "hidden": false,
+        "terminated": false
+      },
+      {
+        "app": "Google Chrome",
+        "processId": 16763,
+        "processStart": "1793103717.710631",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": false,
+        "hidden": false,
+        "terminated": false
+      },
+      {
+        "app": "Google Chrome",
+        "processId": 87320,
+        "processStart": "1792823509.659600",
+        "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": false,
+        "hidden": false,
+        "terminated": false
+      },
+      {
+        "app": "Google Chrome",
+        "processId": 98841,
+        "processStart": "1793183073.167390",
+        "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": false,
+        "hidden": false,
+        "terminated": false
+      }
+    ],
+    "frontmostPid": 13057
+  },
+  "managedStatusBeforeRecovery": {
+    "pages": [],
+    "runId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "state": "recovery_required",
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "artifacts": [],
+    "execution": "local",
+    "profileId": "pc-supabase-crecy-audit-20261026",
+    "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "controller": "agent",
+    "leaseEpoch": 9,
+    "capabilities": {
+      "uploads": true,
+      "semantic": true,
+      "downloads": true,
+      "navigation": true,
+      "localViewer": true,
+      "wholeDesktop": false,
+      "cloudRecovery": false,
+      "localRecovery": true,
+      "mainFrameOnly": true,
+      "viewportCapture": true
+    },
+    "pagesTruncated": false,
+    "documentGeneration": 16,
+    "viewportGeneration": 9,
+    "requestId": "68543894-bda7-41a4-a6ac-6b1c0a29f810",
+    "requestState": "completed"
+  },
+  "additionalStopsAttempted": false,
+  "claim": "FAILURE_RETAINED_HTTP_TEARDOWN_COMPLETION_GAP"
+}

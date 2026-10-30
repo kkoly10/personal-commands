@@ -1,0 +1,79 @@
+✖ real owned Reconnect panel reports pending without claiming unverified completion (3859.5702ms)
+ℹ {"attempts":1,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":125,"after":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nStop marker is present: tools remain held. This window does not clear it."}
+✖ real owned Reconnect panel reports startup-failure without claiming unverified completion (3165.32ms)
+ℹ {"attempts":1,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":125,"after":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nStop marker is present: tools remain held. This window does not clear it."}
+✖ real owned Reconnect panel reports recovered without claiming unverified completion (3182.0566ms)
+ℹ {"attempts":1,"before":"Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nStop marker is present: tools remain held. This window does not clear it.","labelHeight":125,"after":"Connection: connected\r\nRestricted mode is active.\r\nLast update: 2026-10-26T05:30:02.3683072Z\r\nDevice: owned\r\nStop marker is present: tools remain held. This window does not clear it."}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10390.6291
+
+✖ failing tests:
+
+test at tests\windows-reconnect-feedback.test.mjs:27:61
+✖ real owned Reconnect panel reports pending without claiming unverified completion (3859.5702ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Reconnect requested; waiting for a verified worker heartbeat/. Input:
+  
+  'Connection: offline\r\n' +
+    'Restricted selected; running-agent verification is pending.\r\n' +
+    'Last update: \r\n' +
+    'Device: owned\r\n' +
+    'Stop marker is present: tools remain held. This window does not clear it.'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-reconnect-feedback.test.mjs:56:14)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nStop marker is present: tools remain held. This window does not clear it.',
+    expected: /Reconnect requested; waiting for a verified worker heartbeat/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\windows-reconnect-feedback.test.mjs:27:61
+✖ real owned Reconnect panel reports startup-failure without claiming unverified completion (3165.32ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Reconnect worker failed to start: SELF_SIGNED_CERT_IN_CHAIN/. Input:
+  
+  'Connection: offline\r\n' +
+    'Restricted selected; running-agent verification is pending.\r\n' +
+    'Last update: \r\n' +
+    'Device: owned\r\n' +
+    'Stop marker is present: tools remain held. This window does not clear it.'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-reconnect-feedback.test.mjs:55:38)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nStop marker is present: tools remain held. This window does not clear it.',
+    expected: /Reconnect worker failed to start: SELF_SIGNED_CERT_IN_CHAIN/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\windows-reconnect-feedback.test.mjs:27:61
+✖ real owned Reconnect panel reports recovered without claiming unverified completion (3182.0566ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Reconnect requested; waiting for a verified worker heartbeat/. Input:
+  
+  'Connection: offline\r\n' +
+    'Restricted selected; running-agent verification is pending.\r\n' +
+    'Last update: \r\n' +
+    'Device: owned\r\n' +
+    'Stop marker is present: tools remain held. This window does not clear it.'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-reconnect-feedback.test.mjs:56:14)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Connection: offline\r\nRestricted selected; running-agent verification is pending.\r\nLast update: \r\nDevice: owned\r\nStop marker is present: tools remain held. This window does not clear it.',
+    expected: /Reconnect requested; waiting for a verified worker heartbeat/,
+    operator: 'match',
+    diff: 'simple'
+  }

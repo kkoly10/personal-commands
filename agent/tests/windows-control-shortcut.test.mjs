@@ -39,7 +39,8 @@ test('actual Windows control shortcut preserves the PWA and unrelated shortcuts 
  const legacy=JSON.parse(await invoke(second,desktop));assert.equal(legacy.legacyNativeUpdated,true);
  const legacyTarget=JSON.parse(run(`$s=(New-Object -ComObject WScript.Shell).CreateShortcut(${q(pwa)});@{arguments=$s.Arguments}|ConvertTo-Json -Compress`));assert(legacyTarget.arguments.includes(path.join(second,'scripts/device-control.ps1')));
 });
-test('all native setup surfaces use the dedicated Control shortcut and Finish opens its own release directly',async()=>{
- const setup=await fs.readFile(path.join(agent,'scripts/install-windows-device.ps1'),'utf8'),overlay=await fs.readFile(path.join(agent,'scripts/install-windows-runtime-overlay.ps1'),'utf8'),nsis=await fs.readFile(path.join(agent,'../cloud/connection/installer/windows/PersonalCommands.nsi'),'utf8');
- assert.match(setup,/New-PcControlShortcut/);assert.match(overlay,/New-PcControlShortcut/);assert(!nsis.includes('$DESKTOP\\Personal Commands.lnk'));assert(nsis.includes('$INSTDIR\\agent\\scripts\\device-control.ps1'));
+test('all native setup surfaces preserve the dedicated Control shortcut and Finish opens its release through the persistent owner-UI launcher',async()=>{
+ const setup=await fs.readFile(path.join(agent,'scripts/install-windows-device.ps1'),'utf8'),overlay=await fs.readFile(path.join(agent,'scripts/install-windows-runtime-overlay.ps1'),'utf8'),nsis=await fs.readFile(path.join(agent,'../cloud/connection/installer/windows/PersonalCommands.nsi'),'utf8'),opener=await fs.readFile(path.join(agent,'native/windows/open-device-control.ps1'),'utf8');
+ assert.match(setup,/New-PcControlShortcut/);assert.match(overlay,/New-PcControlShortcut/);assert(!nsis.includes('$DESKTOP\\Personal Commands.lnk'));assert(nsis.includes('$INSTDIR\\agent\\native\\windows\\open-device-control.ps1'));
+ assert.match(opener,/Join-Path \$InstallRoot 'scripts\\device-control\.ps1'/);assert.doesNotMatch(nsis,/ExecShell[^\n]*device-control\.ps1/);
 });

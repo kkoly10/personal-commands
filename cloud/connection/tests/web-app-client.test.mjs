@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WorkspaceModel, readArguments, pendingRecords, responseState, escapeHtml, groups, safeRemoteControlUrl} from '../public/app/model.mjs';
+import {WorkspaceModel, readArguments, pendingRecords, responseState, escapeHtml, groups, safeRemoteControlUrl, safeMeshPortalUrl} from '../public/app/model.mjs';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 
@@ -37,7 +37,7 @@ test('a late remote setup reply cannot open a link for a different computer or a
  const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
  const request=source.slice(source.indexOf('function priorRemoteHandoff('),source.indexOf('async function selectDevice('));
  const state={remote:null,remoteGeneration:0},model={selectedId:win,sessionGeneration:1,acceptsSession(n){return n===this.sessionGeneration;}};
- const pending=[];const context={state,model,online:()=>true,render:()=>{},encodeURIComponent,safeRemoteControlUrl,api:()=>new Promise(resolve=>pending.push(resolve))};
+ const pending=[];const context={state,model,online:()=>true,render:()=>{},encodeURIComponent,safeRemoteControlUrl,safeMeshPortalUrl,api:()=>new Promise(resolve=>pending.push(resolve))};
  vm.runInNewContext(request+';globalThis.load=loadRemoteControl;',context);
  const first=context.load(win);model.selectedId=mac;const second=context.load(mac);
  pending[0]({deviceId:win,launchable:true,url:'https://wrong.example'});await first;
@@ -54,7 +54,7 @@ test('a transient remote setup failure preserves only a prior same-device handof
  const state={remote:prior,remoteGeneration:0,remoteFrameDeviceId:null};
  const model={selectedId:win,sessionGeneration:1,acceptsSession(n){return n===this.sessionGeneration;}};
  let failure=Object.assign(Error('CONNECTION_DATABASE_UNAVAILABLE'),{status:503});
- const context={state,model,online:()=>true,render:()=>{},encodeURIComponent,safeRemoteControlUrl,api:async()=>{throw failure;}};
+ const context={state,model,online:()=>true,render:()=>{},encodeURIComponent,safeRemoteControlUrl,safeMeshPortalUrl,api:async()=>{throw failure;}};
  vm.runInNewContext(request+';globalThis.load=loadRemoteControl;',context);
  await context.load(win);
  assert.equal(state.remote.url,prior.url);
@@ -81,7 +81,7 @@ test('selecting the same device retains a prior handoff, while changing target c
  const prior={deviceId:win,state:'provider_signin_required',launchable:true,url:`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`};
  const state={remote:prior,remoteGeneration:0,remoteFrameDeviceId:null,fileReadGeneration:0,result:null};
  const files={deviceId:win,select(id){this.deviceId=id;}};
- const context={state,model,files,route:()=> 'remote',savePref:()=>{},render:()=>{},online:()=>true,safeRemoteControlUrl,encodeURIComponent,loadRemoteControl:()=>{},notice:()=>{},api:async()=>({device:{id:model.selectedId},tools:[]})};
+ const context={state,model,files,route:()=> 'remote',savePref:()=>{},render:()=>{},online:()=>true,safeRemoteControlUrl,safeMeshPortalUrl,encodeURIComponent,loadRemoteControl:()=>{},notice:()=>{},api:async()=>({device:{id:model.selectedId},tools:[]})};
  vm.runInNewContext(selection+';globalThis.select=selectDevice;',context);
  await context.select(win);
  assert.equal(state.remote?.url,prior.url);
@@ -107,7 +107,7 @@ test('remote-control page offers a mapped offline computer but never claims Mesh
  const state={remote:{deviceId:win,state:'provider_signin_required',launchable:true,embeddable:true,url:`https://remote.example.test/?gotonode=${meshNodeId}&viewmode=11&hide=31`},remoteFrameDeviceId:null};
  const model={selectedId:win,device:{id:win,label:'Fixture PC',status:'online'}};
  let hubOnline=true;
- const context={state,model,online:()=>hubOnline,safeRemoteControlUrl,heading:()=>'',devicePicker:()=>'',icon:()=>'',e:escapeHtml};
+ const context={state,model,online:()=>hubOnline,safeRemoteControlUrl,safeMeshPortalUrl,heading:()=>'',devicePicker:()=>'',icon:()=>'',e:escapeHtml};
  vm.runInNewContext(page+';globalThis.page=remoteControlPage;',context);
  assert.match(context.page(),/href="https:\/\/remote\.example\.test/);
  assert.match(context.page(),/data-embed-remote/);
@@ -117,6 +117,10 @@ test('remote-control page offers a mapped offline computer but never claims Mesh
  assert.match(context.page(),/src="\/app\/api\/remote-frame\?deviceId=11111111-1111-4111-8111-111111111111"/);
  assert(!context.page().includes('login='));
  assert.match(context.page(),/MeshCentral agent status is unverified/);
+ assert.match(context.page(),/When available, a connected AI assistant can use separate Mesh KVM tools/);
+ assert.match(context.page(),/does not verify the sidecar, Mesh relay, or assistant tool connection for the selected device/);
+ assert.match(context.page(),/The human MeshCentral viewer has its own access controls/);
+ assert.doesNotMatch(context.page(),/does not yet let an AI agent drive this MeshCentral session/);
  hubOnline=false;
  assert.match(context.page(),/previously loaded device mapping/);
  assert.match(context.page(),/href="https:\/\/remote\.example\.test/);
@@ -134,6 +138,37 @@ test('remote-control page offers a mapped offline computer but never claims Mesh
  model.device.status='online';state.remote.url='javascript:alert(1)';assert(!context.page().includes('href="javascript:'));
  assert(!context.page().includes('<iframe'));
  state.remote={deviceId:win,state:'not_configured',launchable:false};assert(!context.page().includes('href="https://remote.example.test'));
+ state.remote={deviceId:win,state:'not_enrolled',launchable:false,providerPortalUrl:'https://remote.example.test/'};
+ assert.match(context.page(),/Browse computers in MeshCentral/);
+ assert.match(context.page(),/link is not bound to the selected Personal Commands device/);
+ assert.match(context.page(),/Personal Commands Stop and Private do not govern this separate human session/);
+ assert.match(context.page(),/href="https:\/\/remote\.example\.test\/"/);
+ assert.doesNotMatch(context.page(),/Check this device in MeshCentral/);
+ hubOnline=false;
+ assert.match(context.page(),/previously loaded MeshCentral portal remains available/);
+ state.remote.providerPortalUrl='https://remote.example.test/?login=secret';
+ assert.doesNotMatch(context.page(),/Browse computers in MeshCentral/);
+ model.selectedId=mac;
+ state.remote.providerPortalUrl='https://remote.example.test/';
+ assert.doesNotMatch(context.page(),/Browse computers in MeshCentral/);
+});
+
+test('manual Mesh portal survives only a transient same-device refresh',async()=>{
+ const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');
+ const request=source.slice(source.indexOf('function priorRemoteHandoff('),source.indexOf('async function selectDevice('));
+ const prior={deviceId:win,state:'not_enrolled',launchable:false,providerPortalUrl:'https://remote.example.test/'};
+ const state={remote:prior,remoteGeneration:0,remoteFrameDeviceId:null};
+ const model={selectedId:win,sessionGeneration:1,acceptsSession(n){return n===this.sessionGeneration;}};
+ let failure=Object.assign(Error('CONNECTION_DATABASE_UNAVAILABLE'),{status:503});
+ const context={state,model,online:()=>true,render:()=>{},encodeURIComponent,safeRemoteControlUrl,safeMeshPortalUrl,api:async()=>{throw failure;}};
+ vm.runInNewContext(request+';globalThis.load=loadRemoteControl;',context);
+ await context.load(win);
+ assert.equal(state.remote.providerPortalUrl,prior.providerPortalUrl);
+ assert.equal(state.remote.refreshState,'unavailable');
+ failure=Object.assign(Error('DEVICE_UNKNOWN'),{status:400});
+ await context.load(win);
+ assert.equal(state.remote.state,'unavailable');
+ assert.equal(state.remote.providerPortalUrl,undefined);
 });
 test('an active embedded provider view is not discarded by an unrelated status render',async()=>{
  const source=await fs.readFile(new URL('../public/app/app.mjs',import.meta.url),'utf8');

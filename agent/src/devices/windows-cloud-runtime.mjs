@@ -18,6 +18,10 @@ export function windowsCloudRuntime(config,{deviceToken,capabilityProviders=[],r
   // Revocation is durable: never auto-reenroll a known/revoked owner.
   const current=registry.restoreSavedOwner(record);let entry=clients.get(id);
   if(!entry||entry.generation!==current.generation){const proof=Object.freeze({});proofs.set(proof,{clientId:id,kind:'ai',generation:current.generation});const client=await agent.connectClient(proof);entry={generation:current.generation,runtime:{...client,listTools:()=>agent.listTools(),describeTools:()=>agent.describeTools(),assertAiMetadataAccess:()=>agent.assertAiMetadataAccess()}};clients.set(id,entry);}
+  if(tool==='system.admin.exec'){
+   if(!invocation?.adminJob||invocation.adminJob.principal!==id.slice(4))throw new AgentError('Signed administrator job required.','ADMIN_JOB_TRANSPORT_INVALID');
+   return entry.runtime.callSignedAdmin(args,invocation.adminJob);
+  }
   return dispatchRuntime(entry.runtime,tool,args);
  };
  return {agent,registry,call,close:()=>agent.close()};

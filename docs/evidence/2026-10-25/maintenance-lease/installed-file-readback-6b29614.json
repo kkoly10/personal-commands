@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"168acccf-016e-492c-8543-26b8b33c7049\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"path\":\"C:\\\\Users\\\\Komlan\\\\Win11-Upgrade-20261025\\\\acceptance-6b29614\\\\nonce.txt\",\"offset\":0,\"encoding\":\"utf8\",\"lineCount\":1,\"truncated\":false,\"nextOffset\":null,\"sourceSize\":29,\"totalLines\":1,\"partialLine\":false,\"sourceSha256\":\"bdfd751c7d20a99ea3f929934ce7113c9cd8808825195cad06a736b7e6813d7d\",\"decodingLossy\":false,\"sourceEncoding\":\"utf8\",\"characterOffset\":0,\"outputTransformed\":false,\"returnedTextSha256\":\"bdfd751c7d20a99ea3f929934ce7113c9cd8808825195cad06a736b7e6813d7d\",\"nextCharacterOffset\":null,\"returnedTextEncoding\":\"utf8\",\"outputTransformations\":[],\"lineEndingNormalization\":\"CRLF_TO_LF\",\"requestId\":\"ae85d036-c6db-4381-a603-3289fa5dfdff\",\"requestState\":\"completed\",\"text\":\"maintenance-live-6b29614-2129\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

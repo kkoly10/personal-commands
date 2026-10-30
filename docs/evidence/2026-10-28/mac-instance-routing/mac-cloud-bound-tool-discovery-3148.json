@@ -1,0 +1,147 @@
+{
+  "processSessionId": "f7bd089c-bf0c-4874-9795-c45ac4bdbcc5",
+  "processReadRequestId": "8446fbfd-6fb4-4e1d-819c-6e5527fa45e2",
+  "processExitCode": 0,
+  "at": "2026-10-28T17:22:26.511Z",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "endpoint": "https://personal-commands-connection.vercel.app/mcp/device/944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "httpStatus": 200,
+  "toolCount": 150,
+  "selected": [
+    {
+      "name": "ui.focus_app",
+      "argNames": [
+        "app",
+        "expectedApp",
+        "expectedPid",
+        "expectedProcessStart",
+        "operationId",
+        "windowId"
+      ],
+      "description": "Bring a named macOS application to the foreground. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. This targets the application process. Other Mac AX input tools retain their existing frontmost-window contract; do not infer PID enforcement for them."
+    },
+    {
+      "name": "browser.open_url",
+      "argNames": [
+        "app",
+        "expectedPid",
+        "expectedProcessStart",
+        "operationId",
+        "url",
+        "windowId"
+      ],
+      "description": "Open an http/https URL in the default or named macOS browser. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile."
+    },
+    {
+      "name": "browser.front_url",
+      "argNames": [
+        "browser",
+        "expectedPid",
+        "expectedProcessStart",
+        "expectedUrl",
+        "tabId",
+        "tabIndex",
+        "windowId"
+      ],
+      "description": "Read the URL of the active browser tab using Apple Events. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile."
+    },
+    {
+      "name": "browser.front_title",
+      "argNames": [
+        "browser",
+        "expectedPid",
+        "expectedProcessStart",
+        "expectedUrl",
+        "tabId",
+        "tabIndex",
+        "windowId"
+      ],
+      "description": "Read the title of the active browser tab using Apple Events. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile."
+    },
+    {
+      "name": "browser.list_tabs",
+      "argNames": [
+        "browser",
+        "expectedPid",
+        "expectedProcessStart",
+        "expectedSnapshot",
+        "limit",
+        "offset"
+      ],
+      "description": "List browser tab titles and URLs using Apple Events. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. Missing processStart permits observation only. Safari has window/index/URL identity, without stable tab IDs. When snapshotContinuityVerified=false, expectedSnapshot pagination cannot verify continuity; offset-only listing remains observational. An unavailable instance is not signed out. For visible inspection, focus a known PID/lifetime with ui.focus_app, reconcile an uncertain focus using ui.frontmost, then use a frontmost ui.snapshot without an application-name selector and verify the same PID. This does not complete tab discovery. Returns each matching process even when empty/unavailable. complete=false and per-instance errors mean totalTabs covers observed instances only. Pagination and snapshot include process lifetimes."
+    },
+    {
+      "name": "browser.navigate",
+      "argNames": [
+        "browser",
+        "expectedPid",
+        "expectedProcessStart",
+        "expectedUrl",
+        "operationId",
+        "tabId",
+        "tabIndex",
+        "url",
+        "windowId"
+      ],
+      "description": "Navigate the active tab to HTTP(S) without executing page scripts. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately."
+    },
+    {
+      "name": "browser.switch_tab",
+      "argNames": [
+        "browser",
+        "expectedPid",
+        "expectedProcessStart",
+        "expectedUrl",
+        "operationId",
+        "tabId",
+        "tabIndex",
+        "windowId",
+        "windowIndex"
+      ],
+      "description": "Switch browser tabs by current one-based window/tab indices and independently verify the exact selected tab. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. Prefer windowId and tabId from browser.list_tabs. Safari uses windowId, tabIndex and expectedUrl; it has no stable native tab ID. Verify the observed URL and inspect page readiness separately."
+    },
+    {
+      "name": "browser.verification_status",
+      "argNames": [
+        "browser",
+        "expectedPid",
+        "expectedProcessStart",
+        "expectedUrl",
+        "maxElements",
+        "tabId",
+        "tabIndex",
+        "windowId"
+      ],
+      "description": "Detect CAPTCHA/hCaptcha/reCAPTCHA/Turnstile or similar human-verification UI. If detected, browser automation is paused and the challenge is handed to the human; this tool never solves or bypasses it. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile."
+    },
+    {
+      "name": "browser.session.status",
+      "argNames": [
+        "sessionId"
+      ],
+      "description": "Read the exact owned browser session state and target generations. Historical receipts are not fresh website verification."
+    },
+    {
+      "name": "browser.session.recover",
+      "argNames": [
+        "operationId",
+        "sessionId"
+      ],
+      "description": "Explicitly reconnect to this owned local browser after interruption, verifying its process/profile identity. Preserve human ownership and uncertain operations; invalidate old targets. If the browser is gone, open blank and report needsNavigation. Never replays a website operation or migrates to cloud."
+    },
+    {
+      "name": "browser.session.act",
+      "argNames": [
+        "action",
+        "expect",
+        "observationId",
+        "operationId",
+        "sessionId"
+      ],
+      "description": "Perform one typed action on a freshly observed exact page. Stable operationId prevents blind replay; input delivery alone is not website success. Optional expect.text verifies page text only, not remote persistence."
+    }
+  ],
+  "readOnly": true,
+  "credentialsDisclosed": false,
+  "productionChanged": false
+}

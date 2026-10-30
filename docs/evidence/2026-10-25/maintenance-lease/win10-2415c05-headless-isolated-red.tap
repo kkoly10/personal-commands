@@ -1,0 +1,23 @@
+✖ real PowerShell stages locked dependencies without changing the old release and stops failed installs before activation (7640.3902ms)
+✔ Windows task has independent indefinite recovery plus owner session triggers (498.7023ms)
+✔ Windows supervisor recovers both clean and failed worker exits, avoids duplicates, and preserves privacy (6875.3387ms)
+✔ Windows persistent disconnect blocks timer/manual starts until explicit resume (3836.1945ms)
+✔ Windows connection view rejects cached, malformed, future and reused-process status (5989.9754ms)
+✔ Windows revoked or superseded worker stops automatic retry without erasing enrollment (2115.571ms)
+✔ Windows supervisor recovers an unresponsive worker and caps its local event log (17879.6287ms)
+✔ Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly (76414.7047ms)
+ℹ Independent timer recovery after launcher kill: 59967ms
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121654.7388
+
+✖ failing tests:
+
+test at tests\windows-overlay-dependencies.test.mjs:2:1
+✖ real PowerShell stages locked dependencies without changing the old release and stops failed installs before activation (7640.3902ms)
+  [Error: EBUSY: resource busy or locked, unlink 'C:\Users\Komlan\AppData\Local\Temp\pc-overlay-deps-CE2xHg\node\node.exe'] { errno: -4082, code: 'EBUSY', syscall: 'unlink', path: 'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-overlay-deps-CE2xHg\\node\\node.exe' }

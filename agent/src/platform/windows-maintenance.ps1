@@ -18,7 +18,7 @@ if($Mode -eq 'Inspect') {
  [ordered]@{version=1;elevated=[bool](Get-ProcessElevation $subject.Id);subjectPid=$subject.Id;subjectStartTicks=$subject.StartTime.ToUniversalTime().Ticks.ToString();observation='OS_PROCESS_TOKEN';broker=$broker} | ConvertTo-Json -Depth 4 -Compress
  exit 0
 }
-$allowed=@('probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset','signed_driver_install')
+$allowed=@('probe','image_check','image_scan','image_repair','system_verify','system_repair','portable_os_reset','signed_driver_install','upgrade_diagnostics','admin_operation')
 Assert-MaintenanceCanonicalPath $TaskRoot
 $bytes=Read-MaintenanceBytes (Join-Path $TaskRoot 'request.json')
 if((Get-MaintenanceBytesHash $bytes) -cne $RequestSha256){throw 'MAINTENANCE_REQUEST_CHANGED'}
@@ -27,9 +27,16 @@ if($request.version -ne 1 -or $request.id -notmatch '^[a-f0-9]{64}$' -or $allowe
 if($request.plan -eq 'signed_driver_install'){
  $driverLibrary=Join-Path $PSScriptRoot 'windows-signed-driver.ps1'
  if((Get-FileHash -LiteralPath $driverLibrary -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.driverLibrarySha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
+ $driverUpdate=Join-Path $PSScriptRoot 'windows-driver-update.ps1'
+ if((Get-FileHash -LiteralPath $driverUpdate -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.driverUpdateSha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
  . $driverLibrary
  Assert-SignedDriverRequest $request
-}elseif($request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes($request.plan)))){throw 'MAINTENANCE_REQUEST_INVALID'}
+}elseif($request.plan -eq 'admin_operation'){
+ $adminLibrary=Join-Path $PSScriptRoot 'windows-admin-operations.ps1'
+ if(-not (Test-AdministratorOwnedPath $adminLibrary) -or (Get-FileHash -LiteralPath $adminLibrary -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.adminOperationsSha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
+ . $adminLibrary
+ $null=Assert-AdminOperation $request
+}else{if($request.fingerprint -cne (Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes($request.plan)))){throw 'MAINTENANCE_REQUEST_INVALID'}}
 if((Split-Path $TaskRoot -Leaf) -cne $request.id){throw 'MAINTENANCE_TARGET_CHANGED'}
 if((Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.helperSha256){throw 'MAINTENANCE_HELPER_CHANGED'}
 $protected=$request.executorBasis -eq 'existing_enrolled_executor'
@@ -56,6 +63,11 @@ function Save-Result([string]$State,[string]$Reason='') {
  if($request.plan -eq 'signed_driver_install'){
   $value.completionScope='DEVICE_AND_DRIVER_ASSOCIATION_READBACK'
   if($script:stepsCompleted.Count -gt 0){$value.effectOutcome=if($State -eq 'completed'){'verified'}else{'unconfirmed'}}
+ }
+ if($request.plan -eq 'upgrade_diagnostics'){$value.completionScope='WINDOWS_UPGRADE_DIAGNOSTIC_SNAPSHOT'}
+ if($request.plan -eq 'admin_operation'){
+  $value.completionScope='EXACT_ADMIN_TARGET_READBACK'
+  $value.effectOutcome=if($State -eq 'completed'){'verified'}elseif($script:stepsCompleted.Count -gt 0){'unconfirmed'}else{'not_dispatched'}
  }
  $target=Join-Path $TaskRoot 'result.json'
  if($protected){Write-MaintenanceProtectedJson -Path $target -Value $value -ReaderSid $ownerSid -Replace;return}
@@ -90,6 +102,13 @@ try {
  if(@('image_repair','system_repair') -contains $request.plan -and $request.networkAllowed -ne $true){Save-Result 'failed' 'NETWORK_COMMANDS_DISABLED';exit 0}
  Save-Result 'running'
  if($request.plan -eq 'probe'){Save-Result 'completed';exit 0}
+ if($request.plan -eq 'admin_operation'){
+  $assertActive={ $why=Stop-Reason; if($why){throw $why} }
+  $recordAttempt={param($record) $script:stepsCompleted=@($record);Save-Result 'running'}
+  $adminStep=Invoke-AdminOperation -Request $request -TaskRoot $TaskRoot -ReaderSid $ownerSid -AssertActive $assertActive -RecordAttempt $recordAttempt
+  $script:stepsCompleted=@($adminStep)
+  Save-Result 'completed';exit 0
+ }
  if($request.plan -eq 'portable_os_reset'){
   $library=Join-Path $PSScriptRoot 'windows-portable-os.ps1'
   if((Get-FileHash -LiteralPath $library -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.portableLibrarySha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
@@ -97,6 +116,16 @@ try {
   $assert={ $reason=Stop-Reason;if($reason){throw $reason} }
   $value=Invoke-FixedPortableOsReset -ExpectedHostname $request.expectedHostname -TaskRoot $TaskRoot -AssertActive $assert -ProtectedReaderSid $ownerSid
   $script:stepsCompleted=@([ordered]@{index=0;command='registry.portable_os_reset';exitCode=0;restartRequired=$value.changed;registryValueVerified=$value.registryValueVerified;changed=$value.changed;before=$value.before;after=$value.after;backupCreated=$value.backupCreated;backupSha256=$value.backupSha256})
+  Save-Result 'completed';exit 0
+ }
+ if($request.plan -eq 'upgrade_diagnostics'){
+  $library=Join-Path $PSScriptRoot 'windows-upgrade-evidence.ps1'
+  if((Get-FileHash -LiteralPath $library -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.upgradeLibrarySha256){throw 'MAINTENANCE_LIBRARY_CHANGED'}
+  . $library
+  $assert={ $reason=Stop-Reason;if($reason){throw $reason} }
+  $evidence=Get-WindowsUpgradeEvidence -AssertActive $assert
+  $reason=Stop-Reason;if($reason){Save-Result 'cancelled' $reason;exit 0}
+  $script:stepsCompleted=@([ordered]@{index=0;command='windows.upgrade_diagnostics';exitCode=0;restartRequired=$false;evidence=$evidence})
   Save-Result 'completed';exit 0
  }
  $driver=$null
@@ -112,7 +141,7 @@ try {
   system_verify=@(@{exe='sfc.exe';args=@('/verifyonly')})
   system_repair=@(@{exe='dism.exe';args=@('/Online','/Cleanup-Image','/RestoreHealth','/NoRestart')},@{exe='sfc.exe';args=@('/scannow')})
  }
- if($null -ne $driver){$plans.signed_driver_install=@(@{exe='pnputil.exe';args=@('/add-driver',$driver.inf,'/install')})}
+ if($null -ne $driver){$plans.signed_driver_install=@(@{exe='WindowsPowerShell\v1.0\powershell.exe';args=@('-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',$driverUpdate,'-Inf',$driver.inf,'-HardwareId',$request.deviceHardwareId,'-InstanceId',$driver.scope[0].instanceId,'-TaskRoot',$TaskRoot)})}
  $processHost=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\bin\windows\ProcessHost.exe'))
  if(-not (Test-AdministratorOwnedPath $processHost) -or (Get-FileHash -LiteralPath $processHost -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.processHostSha256){throw 'MAINTENANCE_PROCESS_HOST_CHANGED'}
  $index=0
@@ -129,7 +158,7 @@ try {
    # An installer can change devices before ProcessHost returns. Record the
    # attempted effect before launch so Stop, a crash, or an ACK loss cannot
    # masquerade as a clean pre-dispatch cancellation.
-   $record=[ordered]@{index=$index;command=$step.exe;exitCode=-1;attempted=$true;restartRequired=$false;pnputilAccepted=$false;deviceHardwareId=$request.deviceHardwareId;driverInfPath=$request.driverInfPath;affectedDevices=@($driver.scope);sourceInfSha256=$driver.sourceInfSha256;sourceArchiveVerified=$driver.sourceArchiveVerified;sourceArchiveSha256=$driver.sourceArchiveSha256;catalogVerified=$driver.catalogVerified;deviceVerified=$false;readbackState='unconfirmed'}
+   $record=[ordered]@{index=$index;command='windows.driver_update';exitCode=-1;attempted=$true;restartRequired=$false;driverUpdateAccepted=$false;deviceHardwareId=$request.deviceHardwareId;driverInfPath=$request.driverInfPath;affectedDevices=@($driver.scope);sourceInfSha256=$driver.sourceInfSha256;sourceArchiveVerified=$driver.sourceArchiveVerified;sourceArchiveSha256=$driver.sourceArchiveSha256;catalogVerified=$driver.catalogVerified;deviceVerified=$false;readbackState='unconfirmed'}
    $script:stepsCompleted+=@($record);Save-Result 'running'
   }
   $child=Start-Process -FilePath $processHost -ArgumentList ('--request-file '+(Quote-Path $launch)) -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru -WindowStyle Hidden
@@ -144,7 +173,7 @@ try {
   if($request.plan -eq 'signed_driver_install'){
    # Record the committed command outcome before any potentially lagging PnP
    # readback. A Stop or crash after this point must retain an unknown effect.
-   $record.exitCode=$code;$record.restartRequired=($code -eq 3010);$record.pnputilAccepted=($code -eq 0 -or $code -eq 3010);$record.readbackState='pending'
+   $record.exitCode=$code;$record.restartRequired=($code -eq 3010);$record.driverUpdateAccepted=($code -eq 0 -or $code -eq 3010);$record.readbackState='pending'
    Save-Result 'running'
    $attempts=if($code -in @(0,3010)){15}else{1}
    for($retry=0;$retry -lt $attempts;$retry++){

@@ -1,0 +1,50 @@
+{
+  "base": "408f0d852882bb36fddfc193bc9a3fd100768c8c",
+  "files": [
+    {
+      "path": "agent/native/windows/ProcessHost.cs",
+      "bytes": 7709,
+      "sha256": "624b2e5215df3b627d8e72fc5d5fe280a6a53b19f1b4c77e6514463bd4baff4f"
+    },
+    {
+      "path": "agent/src/platform/windows-maintenance.mjs",
+      "bytes": 20720,
+      "sha256": "08fb01b5360543e1baaf5c4fa494a552625ab868839bc31f3b62727b685545b6"
+    },
+    {
+      "path": "agent/tests/windows-process-creation-job.test.mjs",
+      "bytes": 4738,
+      "sha256": "dfdef96b1b5a87e9d77bf3ea103b1cc30ac1f3bd53f5792ed019f4a7139749d5"
+    },
+    {
+      "path": "agent/tests/windows-process-owner-lifetime.test.mjs",
+      "bytes": 4040,
+      "sha256": "cd77c521a2e30aed081f860066b94c279c869761a8ab922cd0c6b90650d2d58f"
+    },
+    {
+      "path": "cloud/connection/schema.sql",
+      "bytes": 11990,
+      "sha256": "2dcc51b1097efd3d76b4f4ea738779487a9d60001fa878bebc3adbe0c326da67"
+    },
+    {
+      "path": "cloud/connection/tests/postgres-cleanup-isolation.test.mjs",
+      "bytes": 8592,
+      "sha256": "d849e1c95f98d0f6188309458fc69df115d5ab7b8bf97e3e132dd0faecaced10"
+    },
+    {
+      "path": "cloud/connection/tests/postgres-poll-writes.test.mjs",
+      "bytes": 8137,
+      "sha256": "2dcc16005bb38a98a98e4a270481723044d9c00c85bff39d33d4315514a2726c"
+    },
+    {
+      "path": "cloud/connection/supabase/migrations/20261025202643_personal_commands_isolate_request_cleanup.sql",
+      "bytes": 10408,
+      "sha256": "121e110f710871137e9f305143049d542e0194651048732c2fe4e6816c5bb026"
+    },
+    {
+      "path": "cloud/connection/supabase/rollback-isolate-request-cleanup.sql",
+      "bytes": 9111,
+      "sha256": "6e4d37d8e513b893ce58a6cab64c198e60ad4f95d1169d4e9ee277f7686e926a"
+    }
+  ]
+}

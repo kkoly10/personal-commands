@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-25T22:03:12Z",
+  "status": "INSTALLED_SFC_EXIT_VERIFIED_SUBSEQUENT_DEVICE_DISCONNECT_UNRESOLVED",
+  "branch": "fix/windows-maintenance-lease-20261025",
+  "applicationSource": "6b29614f481574f1095214d87040e1bfca54da8f",
+  "publicationSource": "aff22a4c24d5d62deea3d39c5b1cbcc313d40f98",
+  "reconciledMain": "60592e39880bf3ac5d94685c872411d4f26bd8d8",
+  "installed": {
+    "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+    "hostname": "DESKTOP-MROET3A",
+    "verifiedAt": "2026-10-25T21:26:39.4797186Z",
+    "releaseTreeDigest": "3b0539b59487c393c824811a7955d14318e015d34166153c138ce833e9f7b838",
+    "fileCount": 1620,
+    "sourceOracleCount": 559,
+    "mode": "full",
+    "permissionsUnchanged": true,
+    "publisherAuthenticated": false,
+    "healthRuntimeProvenance": "unrecorded",
+    "basis": "first-party installer source and staged-copy integrity readback plus actual source-bound health and command outcomes",
+    "rollbackRelease": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2"
+  },
+  "maintenance": {
+    "originalOperation": "win11-20261025-1830-system-verify",
+    "originalState": "cancelled",
+    "newOperation": "win11-20261025-2127-repaired-system-verify",
+    "newState": "completed",
+    "sfcExitCode": 0,
+    "elevatedObserved": true,
+    "completionScope": "OS_COMMAND_EXIT",
+    "requestedOutcomeVerified": false,
+    "fullConsoleConclusionRead": false,
+    "cbsFilteredVerifyComplete": 167,
+    "cbsFilteredCannotRepair": 0,
+    "cbsFilteredLineCount": 334,
+    "protectedProcessHostUpgraded": false,
+    "protectedProcessHostSha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59"
+  },
+  "publication": {
+    "installerBytes": 24604627,
+    "installerSha256": "58c9993878e8858bfa55f91e96a5ef728c1ff0b69f391df41615c8e6132ce1de",
+    "stagedDeployment": "dpl_2W1Lr5nRgC1swChUsVqwNrqcuVhS",
+    "stagedUrl": "https://personal-commands-connection-k0iggn8r3-komlan-kouhikos-projects.vercel.app",
+    "actualDownloadVerifiedOn": [
+      "Mac",
+      "DESKTOP-MROET3A",
+      "DESKTOP-GK1O0VJ"
+    ],
+    "canonicalDeployment": "dpl_6GgmDjNaVyznNGi1R9dzYWVtYxM5",
+    "canonicalPromotion": false,
+    "canonicalApplicationSource": "60592e39880bf3ac5d94685c872411d4f26bd8d8",
+    "compiledStageAcceptance": "NOT_RUN: Windows 10 unavailable; Windows 11 executable denied before dispatch",
+    "cleanMachineQualified": false,
+    "unsignedDevelopment": true
+  },
+  "currentDisconnect": {
+    "lastSeen": "2026-10-25T21:41:22.609856Z",
+    "session": "cc9350b4-1b13-48f3-8237-17d539c66ea5",
+    "revoked": false,
+    "ownerReportsPcAwake": true,
+    "ownerReportsWifeUsingDifferentSession": true,
+    "cause": "UNKNOWN; local supervisor, process and Windows event evidence inaccessible while agent offline",
+    "databaseQueryHealthy": true,
+    "otherDevicesOnline": true,
+    "activeDatabaseLocksObserved": 0,
+    "replacedSessionObserved": false,
+    "latestCommandCompletedAt": "2026-10-25T21:41:01.808Z",
+    "latestCommandRequestId": "13ed660c-8090-4ce5-87fc-7267592c30e8",
+    "followingMkdirRequest": "d3ede50d-06a7-40eb-8425-f71f2a710a04",
+    "followingMkdirOutcome": "not_started",
+    "alternativeManagement": "Windows 11 PowerShell EXECUTABLE_DENIED; no network/RPC commands executed",
+    "alternativeCommander": "Discovery returned only an offline Mac; no Windows 10 device enrolled"
+  },
+  "backgroundExecution": {
+    "observedAfterSessionSwitch": true,
+    "verifiedOperations": [
+      "process.exec Node file write and independent filesystem read",
+      "PowerShell command",
+      "Git init and native Git status",
+      "elevated SFC command completion"
+    ],
+    "foregroundWindowsUiAcceptance": false,
+    "taskSettings": {
+      "interactiveToken": true,
+      "independentTimer": "PT1M",
+      "executionTimeLimit": "PT0S",
+      "runOnlyIfIdle": false,
+      "stopIfGoingOnBatteries": false,
+      "stopOnIdleEnd": false
+    },
+    "switchingAloneDoesNotExplainDisconnect": true,
+    "requiresSignedInOwnerSession": true,
+    "requiresOwnerActiveConsoleForVisibleDesktop": true,
+    "reference": "https://devblogs.microsoft.com/oldnewthing/20201202-00/?p=104504"
+  },
+  "backup": {
+    "root": "D:\\Win11-Upgrade-Backup-20261025-1309",
+    "folderAccessGranted": true,
+    "copySessionId": "b22c64a5-76ac-437e-9b9d-9d714fe71df9",
+    "copyRequestId": "cf36adfd-c32b-4eba-98b0-8e526de6e3a7",
+    "newReceiptDirectory": "C:\\Users\\Komlan\\Win11-Upgrade-20261025\\backup-resume-20261025-2140",
+    "phase": "STARTED_THEN_CONNECTION_LOST; current copy outcome unknown",
+    "originalReceiptsPreserved": true,
+    "existingFilesOverwritten": false,
+    "newCopyRetried": false,
+    "independentHashVerification": false,
+    "systemImage": false
+  },
+  "cleanup": {
+    "win11EmptyStageTrashed": true,
+    "win10OwnedFileAndGitFixture": "PENDING_OFFLINE",
+    "win10TemporaryUpdateTask": "reconcile when connection returns",
+    "backupAndOriginalEvidence": "preserved"
+  },
+  "tests": {
+    "macComplete": {
+      "tests": 1123,
+      "passed": 966,
+      "failed": 0,
+      "skipped": 157
+    },
+    "windowsReconciledAffected": {
+      "tests": 106,
+      "passed": 105,
+      "failed": 0,
+      "skipped": 1
+    },
+    "windowsSharedLauncher": {
+      "tests": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    },
+    "windowsOriginalComplete": {
+      "tests": 1083,
+      "passed": 918,
+      "failed": 4,
+      "skipped": 161
+    },
+    "cloudProductionNode24": {
+      "tests": 307,
+      "passed": 295,
+      "failed": 0,
+      "skipped": 12
+    },
+    "finalCompleteForegroundWindows": "PENDING",
+    "hostedGithubCiUsed": false
+  },
+  "remaining": [
+    "Diagnose actual Windows 10 disconnect and reconcile unknown backup before new effects",
+    "Independent file-by-file backup hashes and supported in-place Windows upgrade readiness",
+    "Protected maintenance ProcessHost copy repair with existing administrator setup boundary",
+    "Native foreground and compiled stage/clean-machine acceptance",
+    "Canonical repaired installer promotion after qualification",
+    "Original G2/FS-9/commercial gates remain separate"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"root\":\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\qa\\\\nsis-stage-6b29614\\\\state\",\"count\":0,\"depth\":1,\"offset\":0,\"entries\":[],\"skipped\":{\"protected\":0,\"unavailable\":0},\"truncated\":false,\"nextOffset\":null,\"scanLimited\":false,\"totalEntries\":0,\"moreAvailable\":false,\"snapshotSha256\":\"1fa9992422e681cddced2df632b8f077c9bc8bd46214680b860b8e6d326cf3b7\",\"requestId\":\"fd5900c2-f2ff-4d3f-8c04-082d394eecb7\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

@@ -1,0 +1,89 @@
+{
+  "requestId": "568f5040-9a37-4b01-bcee-14327098e968",
+  "sessionId": "59b72ea9-8174-4b86-a688-fb0d55ce24e2",
+  "read": {
+    "cwd": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/agent",
+    "pid": 47138,
+    "args": [
+      "tests/fixtures/mac-browser-instance-acceptance.mjs"
+    ],
+    "lines": [],
+    "stdin": {
+      "closed": false,
+      "available": false,
+      "errorCode": null,
+      "eofRequested": false,
+      "writableEnded": false,
+      "writableFinished": false
+    },
+    "offset": 0,
+    "signal": "SIGTERM",
+    "status": "exited",
+    "taskId": null,
+    "endedAt": "2026-10-28T15:58:53.466Z",
+    "activity": {
+      "state": "finished",
+      "confidence": "observed_exit",
+      "lastInputAt": null,
+      "lastOutputAt": null,
+      "partialOutput": [],
+      "waitingForInput": "not_observed"
+    },
+    "exitCode": null,
+    "nextLine": 0,
+    "rendered": "",
+    "sessionId": "59b72ea9-8174-4b86-a688-fb0d55ce24e2",
+    "startedAt": "2026-10-28T15:58:38.272Z",
+    "truncated": false,
+    "executable": "node",
+    "nextOffset": 0,
+    "rootExited": true,
+    "interactive": false,
+    "moreAvailable": false,
+    "outputCapture": {
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 0
+        },
+        "stdout": {
+          "bytes": 0,
+          "truncated": false,
+          "unavailable": false,
+          "observedBytes": 0
+        }
+      },
+      "available": true,
+      "maximumBytesPerStream": 8388608
+    },
+    "ownerClientId": "legacy-mcp",
+    "outputComplete": true,
+    "resourcePolicy": {
+      "nodeHeapLimitMb": 1024
+    },
+    "sourceTruncated": false,
+    "availableFromLine": 0,
+    "droppedBeforeOffset": false,
+    "resourceLimitExceeded": {
+      "type": "MANAGED_PROCESS_RSS",
+      "limitMiB": 2457,
+      "processes": 26,
+      "observedMiB": 2483
+    },
+    "requestId": "26b505c6-e069-459f-9007-5550c44c9c43",
+    "requestState": "completed"
+  },
+  "cleanupObservation": {
+    "requestId": "f2460ef4-e0e9-48dc-91c5-de9b42d9ab75",
+    "rootPids": [
+      13057,
+      16762,
+      16763,
+      87320,
+      98841
+    ],
+    "ownedRootCount": 0
+  }
+}

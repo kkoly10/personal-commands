@@ -1,4 +1,5 @@
 import {setTimeout as delay} from 'node:timers/promises';
+import {performance} from 'node:perf_hooks';
 import {browserError} from './chromium.mjs';
 
 // Fixed, read-only code evaluated against the exact observed DOM node. Never
@@ -33,16 +34,26 @@ const samePoint=(a,b)=>a&&b&&Math.abs(a.x-b.x)<=.25&&Math.abs(a.y-b.y)<=.25;
 
 /** Wait only before dispatch. A pressed click is never retried. */
 export async function verifiedBrowserClick(session,element,assertActive,save) {
+  const overallDeadline=performance.now()+12000;
+  // Valid authorization and CDP latency do not imply unstable geometry. Bound
+  // actual samples and total time separately, retaining every fresh check.
+  const bounded=async work=>{
+    const remaining=overallDeadline-performance.now();
+    if(remaining<=0)throw browserError('BROWSER_ACTIONABILITY_TIMEOUT');
+    let timer;
+    try{return await Promise.race([Promise.resolve().then(()=>{if(performance.now()>=overallDeadline)throw browserError('BROWSER_ACTIONABILITY_TIMEOUT');return work();}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(browserError('BROWSER_ACTIONABILITY_TIMEOUT')),remaining);})]);}
+    finally{clearTimeout(timer);}
+  };
   const binding={pageId:session.pageId,documentGeneration:session.documentGeneration,viewportGeneration:session.viewportGeneration};
   const guard=async()=>{
-    await assertActive();
+    await bounded(assertActive);
     if(session.pageId!==binding.pageId||session.documentGeneration!==binding.documentGeneration||session.viewportGeneration!==binding.viewportGeneration)throw browserError('BROWSER_OBSERVATION_STALE');
   };
-  await guard();const {object}=await session.send('DOM.resolveNode',element);
+  await guard();const {object}=await bounded(()=>session.send('DOM.resolveNode',element));
   if(!object?.objectId)throw browserError('BROWSER_ELEMENT_STALE');
   const probe=async point=>{
     await guard();let value;
-    try{value=await session.send('Runtime.callFunctionOn',{objectId:object.objectId,functionDeclaration:clickTargetInspectionSource,arguments:[{value:point??null}],returnByValue:true});}
+    try{value=await bounded(()=>session.send('Runtime.callFunctionOn',{objectId:object.objectId,functionDeclaration:clickTargetInspectionSource,arguments:[{value:point??null}],returnByValue:true}));}
     catch(error){await guard();throw error;}
     await guard();
     if(value.exceptionDetails)throw browserError('BROWSER_ELEMENT_STALE');
@@ -54,28 +65,32 @@ export async function verifiedBrowserClick(session,element,assertActive,save) {
   };
   try{
     await guard();
-    const deadline=Date.now()+1500;let previous,hovered,last='obscured';
-    for(let sample=0;sample<32&&Date.now()<deadline;sample++){
+    let previous,hovered,last='obscured';
+    for(let sample=0;sample<32;sample++){
       const result=await probe(hovered);last=result.state;
       if(result.state==='ready'){
         const {point}=result;
         if(!Number.isFinite(point?.x)||!Number.isFinite(point?.y)||!Array.isArray(result.geometry)||result.geometry.length>64||!result.geometry.every(Number.isFinite))throw browserError('BROWSER_ACTIONABILITY_INVALID');
         if(!samePoint(hovered,point)){
-          await guard();await session.send('Input.dispatchMouseEvent',{type:'mouseMoved',x:point.x,y:point.y,button:'none',buttons:0});await guard();
+          await guard();await bounded(()=>session.send('Input.dispatchMouseEvent',{type:'mouseMoved',x:point.x,y:point.y,button:'none',buttons:0}));await guard();
           hovered=point;previous=undefined;
         }else if(previous&&stable(previous.geometry,result.geometry)&&samePoint(previous.point,point)){
           // The durable held-input record can yield to page layout. Recheck
           // the actual hit target immediately afterwards and before pressing.
-          session.held.add('left');await save();await guard();const final=await probe(point);
+          session.held.add('left');await bounded(save);await guard();const final=await probe(point);
           if(final.state!=='ready'||!samePoint(final.point,point)||!stable(final.geometry,result.geometry)){
             session.held.delete('left');throw browserError(final.state==='obscured'?'BROWSER_ELEMENT_OBSCURED':'BROWSER_ELEMENT_UNSTABLE');
           }
-          await guard();await session.send('Input.dispatchMouseEvent',{type:'mousePressed',x:point.x,y:point.y,button:'left',clickCount:1});
-          await guard();await session.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:point.x,y:point.y,button:'left',clickCount:1});session.held.delete('left');return;
+          await guard();await bounded(()=>session.send('Input.dispatchMouseEvent',{type:'mousePressed',x:point.x,y:point.y,button:'left',clickCount:1}));
+          await guard();await bounded(()=>session.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:point.x,y:point.y,button:'left',clickCount:1}));session.held.delete('left');return;
         }else previous=result;
       }else previous=undefined;
-      await delay(50);await guard();
+      await bounded(()=>delay(50));await guard();
     }
     throw browserError(last==='ready'?'BROWSER_ELEMENT_UNSTABLE':last==='hidden'?'BROWSER_ELEMENT_NOT_VISIBLE':'BROWSER_ELEMENT_OBSCURED');
-  }finally{await session.send('Runtime.releaseObject',{objectId:object.objectId}).catch(()=>{});}
+  }finally{
+    // Release the remote handle once without letting cleanup defeat the
+    // actionability ceiling. Late completion cannot dispatch another click.
+    let timer;try{await Promise.race([Promise.resolve().then(()=>session.send('Runtime.releaseObject',{objectId:object.objectId})).catch(()=>{}),new Promise(resolve=>{timer=setTimeout(resolve,1000);})]);}finally{clearTimeout(timer);}
+  }
 }

@@ -53,8 +53,18 @@ Run applicable builds, tests and native acceptance **locally on Windows and Mac*
 - [Foundational quality and open defects](docs/FOUNDATIONAL-QUALITY-REVIEW-2026-10-15.md)
 - [Scope-change records](docs/SCOPE-CHANGE-REGISTER.json)
 - [Serial adversarial review](docs/SERIAL-ADVERSARIAL-REVIEW-PROTOCOL.md)
+- [October 28: authenticated Mac Chrome discovery and navigation](docs/MAC-CHROME-INSTANCE-ROUTING-2026-10-28.md)
+- [October 28: installed Windows signed-administrator verification](docs/SIGNED-ADMIN-CLIENT-BINDING-2026-10-28.md)
+- [October 28: Mac browser-preserving updates and HTTP shutdown](docs/MAC-BROWSER-UPDATE-PRESERVATION-2026-10-28.md)
+- [October 28: browser actionability under slow authorization](docs/BROWSER-ACTIONABILITY-GUARD-LATENCY-2026-10-28.md)
 
-## Current private engineering — October 21
+## Latest private engineering — October 28
+
+Mac release `72479b0` is installed and qualified locally: all five Chrome roots were preserved, the authenticated profile recovered after an ordinary update, and an agent click opened the actual Vercel project with independent account/URL verification. The full Mac suite passed 1,181 tests with 209 declared prerequisite skips and zero failures. See the October 28 reports above for native Apple Event, Safari, Accessibility and broader acceptance limits.
+
+Windows 10 runs the separately published `95cfa312` repair over its existing Mesh source. Its 1,138 passing tests / 163 explicit skips and real cloud-signed High-integrity read-only command verify the signed-client repair; they do not claim the later Mac/browser additions were installed on Windows. The existing matching signer is saved as a Sensitive Production Vercel variable.
+
+## Historical private engineering — October 21
 
 The [parity closure plan](docs/PARITY-CLOSURE-PLAN-2026-10-21.md) and
 [execution report](docs/PARITY-CLOSURE-EXECUTION-2026-10-21.md) distinguish source

@@ -34,7 +34,7 @@ export function verifyOffer(envelope,{keys,accountId,deviceId,platform,arch,orig
  if(!Array.isArray(manifest.artifacts)||!manifest.artifacts.length||manifest.artifacts.length>6)fail('UPDATE_METADATA_INVALID');
  const seen=new Set();
  for(const artifact of manifest.artifacts){
-  if(!exact(artifact,['platform','arch','sha256','bytes','url'])||!['darwin','win32','linux'].includes(artifact.platform)||!['arm64','x64'].includes(artifact.arch)||!/^([a-f0-9]{64})$/.test(artifact.sha256)||!Number.isSafeInteger(artifact.bytes)||artifact.bytes<1||artifact.bytes>131072)fail('UPDATE_ARTIFACT_INVALID');
+  if(!exact(artifact,['platform','arch','sha256','bytes','url'])||!['darwin','win32','linux'].includes(artifact.platform)||!['arm64','x64'].includes(artifact.arch)||typeof artifact.sha256!=='string'||!/^([a-f0-9]{64})$/.test(artifact.sha256)||typeof artifact.url!=='string'||!Number.isSafeInteger(artifact.bytes)||artifact.bytes<1||artifact.bytes>131072)fail('UPDATE_ARTIFACT_INVALID');
   const target=artifact.platform+'/'+artifact.arch;if(seen.has(target))fail('UPDATE_ARTIFACT_AMBIGUOUS');seen.add(target);
   let url;try{url=new URL(artifact.url);}catch{fail('UPDATE_ARTIFACT_INVALID');}
   // This deliberately accepts only the explicitly supplied loopback fixture

@@ -1,13 +1,14 @@
-param([ValidateSet('launch','run')][string]$Action='launch',[Parameter(Mandatory=$true)][string]$StateDir,[string]$KillSwitchFile,[string]$Target,[Parameter(Mandatory=$true)][ValidatePattern('^[a-f0-9]{64}$')][string]$OperationKey)
+param([ValidateSet('launch','run')][string]$Action='launch',[Parameter(Mandatory=$true)][string]$StateDir,[string]$KillSwitchFile,[string]$Target,[string]$DeviceStateDir,[switch]$SilentUpdate,[string]$ExpectedSha256,[string]$ExpectedSourceCommit,[Parameter(Mandatory=$true)][ValidatePattern('^[a-f0-9]{64}$')][string]$OperationKey)
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=New-Object Text.UTF8Encoding($false)
 $StateDir=[IO.Path]::GetFullPath($StateDir)
+if($DeviceStateDir){$DeviceStateDir=[IO.Path]::GetFullPath($DeviceStateDir)}
 if(-not $KillSwitchFile){$KillSwitchFile=Join-Path $StateDir 'KILL_SWITCH'}
 $KillSwitchFile=[IO.Path]::GetFullPath($KillSwitchFile)
 $directory=Join-Path (Join-Path $StateDir 'installer-handoffs') $OperationKey
 $recordPath=Join-Path $directory 'request.json';$statusPath=Join-Path $directory 'status.json'
 $runner=Join-Path $directory 'runner.ps1';$staged=Join-Path $directory 'installer.exe'
-$jobScript=Join-Path $directory 'process-job.ps1';$jobHandle=[IntPtr]::Zero
+$jobScript=Join-Path $directory 'process-job.ps1';$lifecycle=Join-Path $directory 'device-lifecycle.ps1';$jobHandle=[IntPtr]::Zero
 $taskName='PersonalCommands.Installer.'+$OperationKey
 $stageOwned=$false;$launchLock=$null;$lockOwned=$false;$script:remoteSeen=$false;$launchDispatched=$false
 function Held {
@@ -23,8 +24,26 @@ function Held {
   return $privacy.active
  }catch{return $true}
 }
-function Save([string]$Phase,[string]$Reason='', $ProcessId=$null, $ExitCode=$null){
- $v=@{schemaVersion=1;operationKey=$OperationKey;phase=$Phase;reason=$Reason;processId=$ProcessId;exitCode=$ExitCode;taskName=$taskName;at=[DateTime]::UtcNow.ToString('o');installationVerified=$false}
+function SilentModeAllowed {
+ # The initial app.install_file call already required Full. A later explicit
+ # local Restricted selection must still stop an unattended installation.
+ $file=Join-Path $StateDir 'full-control.json'
+ try{
+  if(-not (Test-Path -LiteralPath $file)){return $false}
+  $item=Get-Item -LiteralPath $file -Force
+  if($item.PSIsContainer -or $item.Length -gt 2048 -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){return $false}
+  $value=Get-Content -LiteralPath $file -Raw -Encoding UTF8|ConvertFrom-Json
+  $keys=@($value.PSObject.Properties.Name)
+  if($keys.Count -ne 5 -or @($keys|Where-Object {$_ -notin @('version','mode','noticeVersion','confirmedOnDevice','updatedAt')}).Count){return $false}
+  if($value.version -isnot [int] -and $value.version -isnot [long] -and $value.version -isnot [double]){return $false}
+  if($value.noticeVersion -isnot [int] -and $value.noticeVersion -isnot [long] -and $value.noticeVersion -isnot [double]){return $false}
+  if($value.updatedAt -isnot [string] -or $value.updatedAt -notmatch '^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$'){return $false}
+  [void][DateTimeOffset]::Parse($value.updatedAt,[Globalization.CultureInfo]::InvariantCulture)
+  return ($value.version -eq 1 -and $value.noticeVersion -eq 1 -and $value.confirmedOnDevice -is [bool] -and $value.confirmedOnDevice -eq $true -and $value.mode -ceq 'full')
+ }catch{return $false}
+}
+function Save([string]$Phase,[string]$Reason='', $ProcessId=$null, $ExitCode=$null, $Verified=$false, $SourceCommit=$null, $InstallRoot=$null, $Connection=$null, $RollbackVerified=$false){
+ $v=@{schemaVersion=1;operationKey=$OperationKey;phase=$Phase;reason=$Reason;processId=$ProcessId;exitCode=$ExitCode;taskName=$taskName;at=[DateTime]::UtcNow.ToString('o');installationVerified=[bool]$Verified;sourceCommit=$SourceCommit;installRoot=$InstallRoot;connection=$Connection;rollbackVerified=[bool]$RollbackVerified}
  $temp=$statusPath+'.'+[Guid]::NewGuid().ToString()+'.tmp'
  [IO.File]::WriteAllText($temp,($v|ConvertTo-Json -Compress),(New-Object Text.UTF8Encoding($false)))
  for($attempt=0;$attempt -lt 30;$attempt++){
@@ -60,6 +79,45 @@ function OwnedTask {
  if($t -and ($t.Actions.Count -ne 1 -or -not $t.Actions[0].Arguments.Contains('"'+$runner+'"'))){throw 'INSTALLER_TASK_CHANGED'}
  return $t
 }
+function WorkerPath($Task){
+ if(-not $Task -or $Task.Actions.Count -ne 1){return $null}
+ return [regex]::Match([string]$Task.Actions[0].Arguments,'-WorkerPath "([^"]+\\scripts\\start-device\.mjs)"').Groups[1].Value
+}
+function Verify-SilentResult($Request,$ExitCode,$ProcessId){
+ if(-not $Request.silentUpdate){Save 'exited' '' $ProcessId $ExitCode;return}
+ if((Held) -or -not (SilentModeAllowed)){Save 'unverified' 'CONTROL_STATE_CHANGED_AFTER_LAUNCH' $ProcessId $ExitCode;return}
+ if(-not $DeviceStateDir){Save 'unverified' 'DEVICE_STATE_MISSING' $ProcessId $ExitCode;return}
+ $journal=Join-Path $DeviceStateDir 'installation.json'
+ try{
+  $file=Get-Item -LiteralPath $journal -Force -ErrorAction Stop
+  if($file.PSIsContainer -or $file.Length -gt 8192 -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'INSTALLER_JOURNAL_INVALID'}
+  $record=Get-Content -LiteralPath $journal -Raw -Encoding UTF8|ConvertFrom-Json -ErrorAction Stop
+  $at=[DateTimeOffset]::Parse([string]$record.at,[Globalization.CultureInfo]::InvariantCulture)
+  $started=[DateTimeOffset]::Parse([string]$Request.at,[Globalization.CultureInfo]::InvariantCulture)
+  if($at -lt $started){throw 'INSTALLER_JOURNAL_STALE'}
+  $expectedPrefix=[string]$Request.releasePrefix
+  if($record.schemaVersion -ne 1 -or [string]$record.taskName -ne 'Personal Commands Device' -or
+     ([string]$record.sourceCommit) -cne ([string]$Request.expectedSourceCommit)){throw 'INSTALLER_JOURNAL_CONTRADICTORY'}
+  $expectedRoot=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE ('PersonalCommands\releases\'+$expectedPrefix+'\agent')))
+  if([IO.Path]::GetFullPath([string]$record.installRoot) -ine $expectedRoot){throw 'INSTALLER_TARGET_MISMATCH'}
+  $task=Get-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction Stop
+  $worker=WorkerPath $task
+  if($record.phase -eq 'rolled_back'){
+   if($Request.previousWorkerPath -and $worker -ieq [string]$Request.previousWorkerPath){
+    $old=Get-PcConnectionView -StateDir $DeviceStateDir -WorkerPath $worker
+    Save 'rolled_back' 'INSTALLER_ROLLBACK_OBSERVED' $ProcessId $ExitCode $false $null $null $old.status ($old.status -eq 'connected')
+   }else{Save 'unverified' 'INSTALLER_ROLLBACK_UNVERIFIED' $ProcessId $ExitCode}
+   return
+  }
+  if($ExitCode -ne 0 -or $record.phase -ne 'verified' -or $worker -ine (Join-Path $expectedRoot 'scripts\start-device.mjs')){throw 'INSTALLER_RESULT_UNVERIFIED'}
+  $view=Get-PcConnectionView -StateDir $DeviceStateDir -WorkerPath $worker
+  if($view.status -ne 'connected' -or -not $view.processId){throw 'INSTALLER_CONNECTION_UNVERIFIED'}
+  Save 'verified' '' $ProcessId $ExitCode $true ([string]$record.sourceCommit) $expectedRoot $view.status
+ }catch{
+  $reason=if([string]$_.Exception.Message -match '^INSTALLER_[A-Z_]+$'){$_.Exception.Message}else{'INSTALLER_RESULT_UNVERIFIED'}
+  Save 'unverified' $reason $ProcessId $ExitCode
+ }
+}
 try{
  if($Action -eq 'launch'){
   $launchLock=New-Object Threading.Mutex($false,('Local\PersonalCommands.Installer.'+$OperationKey))
@@ -68,11 +126,21 @@ try{
   if(-not $Target -or [IO.Path]::GetFileName($Target) -notmatch '^PersonalCommands-Setup-[a-f0-9]{12}-x64\.exe$'){throw 'INSTALLER_TYPE_INVALID'}
   $Target=[IO.Path]::GetFullPath($Target);$info=Get-Item -LiteralPath $Target
   if($info.PSIsContainer -or ($info.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'INSTALLER_SOURCE_INVALID'}
+  $releasePrefix=[regex]::Match([IO.Path]::GetFileName($Target),'^PersonalCommands-Setup-([a-f0-9]{12})-x64\.exe$','IgnoreCase').Groups[1].Value.ToLowerInvariant()
+  if($SilentUpdate -and -not $DeviceStateDir){throw 'DEVICE_STATE_MISSING'}
+  if($SilentUpdate -and ($ExpectedSha256 -cnotmatch '^[a-f0-9]{64}$' -or $ExpectedSourceCommit -cnotmatch '^[a-f0-9]{40}$' -or -not $ExpectedSourceCommit.StartsWith($releasePrefix))){throw 'INSTALLER_EXPECTATION_INVALID'}
   $hash=(Get-FileHash -LiteralPath $Target -Algorithm SHA256).Hash.ToLowerInvariant()
+  if($SilentUpdate -and $hash -cne $ExpectedSha256){throw 'INSTALLER_SOURCE_CHANGED'}
   if(Test-Path -LiteralPath $recordPath){
    $old=Get-Content -LiteralPath $recordPath -Raw -Encoding UTF8|ConvertFrom-Json
-   if($old.schemaVersion -ne 1 -or $old.operationKey -ne $OperationKey -or $old.originalPath -ne $Target -or $old.sha256 -ne $hash -or $old.killSwitchFile -ne $KillSwitchFile){throw 'INSTALLER_OPERATION_CHANGED'}
+   if($old.schemaVersion -ne 1 -or $old.operationKey -ne $OperationKey -or $old.originalPath -ne $Target -or $old.sha256 -ne $hash -or $old.killSwitchFile -ne $KillSwitchFile -or [bool]$old.silentUpdate -ne [bool]$SilentUpdate -or ($SilentUpdate -and ($old.deviceStateDir -ne $DeviceStateDir -or $old.expectedSourceCommit -ne $ExpectedSourceCommit))){throw 'INSTALLER_OPERATION_CHANGED'}
    Read-Status|ConvertTo-Json -Compress;return
+  }
+  if($SilentUpdate){
+   if((Held) -or -not (SilentModeAllowed)){throw 'CONTROL_STATE_HOLD_ACTIVE'}
+   $deviceTask=Get-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction Stop
+   $previousWorkerPath=WorkerPath $deviceTask
+   if(-not $previousWorkerPath){throw 'INSTALLER_PREVIOUS_TASK_INVALID'}
   }
   if(Held){throw 'CONTROL_STATE_HOLD_ACTIVE'}
   if(Test-Path -LiteralPath $directory){throw 'INSTALLER_STAGING_COLLISION'}
@@ -80,14 +148,16 @@ try{
   $stageOwned=$true
   Copy-Item -LiteralPath $PSCommandPath -Destination $runner
   Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'process-job.ps1') -Destination $jobScript
+  if($SilentUpdate){Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'device-lifecycle.ps1') -Destination $lifecycle}
   Copy-Item -LiteralPath $Target -Destination $staged
   if((Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash.ToLowerInvariant() -ne $hash){throw 'INSTALLER_SOURCE_CHANGED'}
-  $request=@{schemaVersion=1;operationKey=$OperationKey;originalPath=$Target;sha256=$hash;bytes=$info.Length;killSwitchFile=$KillSwitchFile;runnerSha256=(Get-FileHash -LiteralPath $runner -Algorithm SHA256).Hash.ToLowerInvariant();jobSha256=(Get-FileHash -LiteralPath $jobScript -Algorithm SHA256).Hash.ToLowerInvariant()}
+  $request=@{schemaVersion=1;operationKey=$OperationKey;originalPath=$Target;sha256=$hash;bytes=$info.Length;killSwitchFile=$KillSwitchFile;runnerSha256=(Get-FileHash -LiteralPath $runner -Algorithm SHA256).Hash.ToLowerInvariant();jobSha256=(Get-FileHash -LiteralPath $jobScript -Algorithm SHA256).Hash.ToLowerInvariant();silentUpdate=[bool]$SilentUpdate;deviceStateDir=$DeviceStateDir;releasePrefix=$releasePrefix;expectedSourceCommit=$ExpectedSourceCommit;previousWorkerPath=$previousWorkerPath;at=[DateTime]::UtcNow.ToString('o');lifecycleSha256=if($SilentUpdate){(Get-FileHash -LiteralPath $lifecycle -Algorithm SHA256).Hash.ToLowerInvariant()}else{$null}}
   [IO.File]::WriteAllText($recordPath,($request|ConvertTo-Json -Compress),(New-Object Text.UTF8Encoding($false)))
   Save 'prepared'
   if(OwnedTask){throw 'INSTALLER_TASK_ALREADY_EXISTS'}
   $exe=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
   $arguments='-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$runner+'" -Action run -StateDir "'+$StateDir+'" -KillSwitchFile "'+$KillSwitchFile+'" -OperationKey '+$OperationKey
+  if($SilentUpdate){$arguments+=' -DeviceStateDir "'+$DeviceStateDir+'" -SilentUpdate -ExpectedSha256 '+$ExpectedSha256+' -ExpectedSourceCommit '+$ExpectedSourceCommit}
   $principal=New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value) -LogonType Interactive -RunLevel Limited
   $settings=New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
   Register-ScheduledTask -TaskName $taskName -Action (New-ScheduledTaskAction -Execute $exe -Argument $arguments -WorkingDirectory $directory) -Principal $principal -Settings $settings | Out-Null
@@ -96,18 +166,23 @@ try{
   Read-Status|ConvertTo-Json -Compress;return
  }
  $request=Get-Content -LiteralPath $recordPath -Raw -Encoding UTF8|ConvertFrom-Json
- if($request.schemaVersion -ne 1 -or $request.operationKey -ne $OperationKey -or $request.killSwitchFile -ne $KillSwitchFile -or (Get-FileHash -LiteralPath $runner -Algorithm SHA256).Hash.ToLowerInvariant() -ne $request.runnerSha256 -or (Get-FileHash -LiteralPath $jobScript -Algorithm SHA256).Hash.ToLowerInvariant() -ne $request.jobSha256 -or (Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash.ToLowerInvariant() -ne $request.sha256){throw 'INSTALLER_STAGED_BYTES_CHANGED'}
+ if($request.schemaVersion -ne 1 -or $request.operationKey -ne $OperationKey -or $request.killSwitchFile -ne $KillSwitchFile -or [bool]$request.silentUpdate -ne [bool]$SilentUpdate -or ($SilentUpdate -and ($request.deviceStateDir -ne $DeviceStateDir -or $request.expectedSourceCommit -ne $ExpectedSourceCommit)) -or (Get-FileHash -LiteralPath $runner -Algorithm SHA256).Hash.ToLowerInvariant() -ne $request.runnerSha256 -or (Get-FileHash -LiteralPath $jobScript -Algorithm SHA256).Hash.ToLowerInvariant() -ne $request.jobSha256 -or (Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash.ToLowerInvariant() -ne $request.sha256){throw 'INSTALLER_STAGED_BYTES_CHANGED'}
+ if($SilentUpdate){
+  if((Get-FileHash -LiteralPath $lifecycle -Algorithm SHA256).Hash.ToLowerInvariant() -ne $request.lifecycleSha256){throw 'INSTALLER_STAGED_BYTES_CHANGED'}
+  . $lifecycle
+ }
  if(-not (OwnedTask)){throw 'INSTALLER_TASK_MISSING'}
- if(Held){Save 'blocked' 'CONTROL_STATE_HOLD_ACTIVE';return}
+ if((Held) -or ($SilentUpdate -and -not (SilentModeAllowed))){Save 'blocked' 'CONTROL_STATE_HOLD_ACTIVE';return}
  . $jobScript
  $jobHandle=[PcWorkerJob]::CreateJobObject([IntPtr]::Zero,$null)
  if($jobHandle -eq [IntPtr]::Zero){throw 'INSTALLER_HANDOFF_FAILED'}
  $limits=New-Object PcWorkerJob+ExtendedLimits;$basic=New-Object PcWorkerJob+BasicLimits;$basic.Flags=0x2000;$limits.Basic=$basic
  if(-not [PcWorkerJob]::SetInformationJobObject($jobHandle,9,[ref]$limits,[Runtime.InteropServices.Marshal]::SizeOf($limits))){throw 'INSTALLER_HANDOFF_FAILED'}
- $child=[PcWorkerJob]::LaunchInstaller($jobHandle,$staged,[IO.Path]::GetDirectoryName($request.originalPath))
+ if($SilentUpdate){$env:PC_DEVICE_STATE=$DeviceStateDir} # NSIS invokes install-windows-device.ps1 without a -StateDir argument.
+ $child=[PcWorkerJob]::LaunchInstaller($jobHandle,$staged,[IO.Path]::GetDirectoryName($request.originalPath),[bool]$request.silentUpdate)
  Save 'running' '' $child.Id
  while(-not $child.WaitForExit(200)){
-  if(Held){
+  if((Held) -or ($SilentUpdate -and -not (SilentModeAllowed))){
    # This terminates only our independent installation task and its children;
    # it never changes, invents, or clears the owner's stop/privacy selection.
    Save 'blocked' 'CONTROL_STATE_HOLD_ACTIVE' $child.Id
@@ -115,14 +190,16 @@ try{
    return
   }
  }
- Save 'exited' '' $child.Id $child.ExitCode
+ Verify-SilentResult $request $child.ExitCode $child.Id
 }catch{
  $nativeFailure=$_.Exception.GetBaseException()
  $nativeLaunchCode=if($nativeFailure -is [ComponentModel.Win32Exception]){$nativeFailure.NativeErrorCode}else{0}
- $known=@('INSTALLER_TYPE_INVALID','INSTALLER_SOURCE_INVALID','INSTALLER_OPERATION_CHANGED','CONTROL_STATE_HOLD_ACTIVE','INSTALLER_STAGING_COLLISION','INSTALLER_SOURCE_CHANGED','INSTALLER_TASK_ALREADY_EXISTS','INSTALLER_TASK_CHANGED','INSTALLER_STAGED_BYTES_CHANGED','INSTALLER_TASK_MISSING','INSTALLER_OPERATION_BUSY')
+ $known=@('INSTALLER_TYPE_INVALID','INSTALLER_SOURCE_INVALID','INSTALLER_OPERATION_CHANGED','CONTROL_STATE_HOLD_ACTIVE','INSTALLER_STAGING_COLLISION','INSTALLER_SOURCE_CHANGED','INSTALLER_TASK_ALREADY_EXISTS','INSTALLER_TASK_CHANGED','INSTALLER_STAGED_BYTES_CHANGED','INSTALLER_TASK_MISSING','INSTALLER_OPERATION_BUSY','DEVICE_STATE_MISSING','INSTALLER_PREVIOUS_TASK_INVALID','INSTALLER_EXPECTATION_INVALID')
  $code=if($Action -eq 'launch' -and ($launchDispatched -or [string]$_.Exception.Message -eq 'INSTALLER_STATUS_READ_BUSY')){'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'}elseif($nativeLaunchCode -in @(4551,1260,577)){'WINDOWS_NATIVE_POLICY_BLOCK'}elseif($nativeLaunchCode -eq 5){'WINDOWS_NATIVE_LAUNCH_DENIED'}elseif([string]$_.Exception.Message -in $known){[string]$_.Exception.Message}else{'INSTALLER_HANDOFF_FAILED'}
- if($code -ne 'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN' -and ($stageOwned -or $Action -eq 'run') -and (Test-Path -LiteralPath $directory)){try{Save 'failed' $code}catch{}}
- @{error=@{code=$code}}|ConvertTo-Json -Compress;exit 1
+ if($code -ne 'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN' -and ($stageOwned -or $Action -eq 'run') -and (Test-Path -LiteralPath $directory)){
+  try{if($child){Save 'unverified' $code $child.Id $null}else{Save 'failed' $code}}catch{}
+ }
+ @{error=@{code=$code;diagnostic=@{nativeErrorCode=$nativeLaunchCode;hresult=[int]$nativeFailure.HResult;exceptionType=$nativeFailure.GetType().Name;scriptLine=[int]$_.InvocationInfo.ScriptLineNumber;action=$Action}}}|ConvertTo-Json -Compress -Depth 4;exit 1
 }finally{
  if($jobHandle -ne [IntPtr]::Zero){[void][PcWorkerJob]::CloseHandle($jobHandle)}
  if($lockOwned){$launchLock.ReleaseMutex()};if($launchLock){$launchLock.Dispose()}

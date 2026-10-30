@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "device": "DESKTOP-MROET3A",
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "outage": {
+    "lastCloudCheckInUtc": "2026-10-26T02:28:20.615123Z",
+    "ownerReportedAwake": true,
+    "priorSourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+    "newInstallerDispatchedBeforeOutage": false,
+    "windowsBootUnchanged": "2026-10-26T00:43:45.5000000Z",
+    "sleepRebootOrNetworkTransitionObserved": false,
+    "taskSchedulerOperationalHistoryEnabled": false,
+    "cause": "UNPROVEN"
+  },
+  "distribution": {
+    "sourceCommit": "8d2001c2caa6c4d661d97791ff7d01ead3f244c0",
+    "previewDeploymentId": "dpl_9RqriLP4Eyd4jqzcBeoccbR4s7uy",
+    "installerBytes": 24603056,
+    "installerSha256": "30d6d1d5b8ff37c5328e55fd8f606c6b409be5b1fc75d67719b6a9ed6043c870",
+    "downloadVerifiedOnWindows10": true,
+    "handoffSourceSha256": "e609ca964fb17931aa2afde44bf126afaa430834dc876fe1a5c22c3ab6377008",
+    "processJobSourceSha256": "e2f8c14f0615211ad32bdbf1feb4807f0d78677d7d1daabcb424f94f9a3e6aca"
+  },
+  "activation": {
+    "installerProcessId": 19104,
+    "independentInstallerTaskStarted": true,
+    "existingConnectionFieldBlank": true,
+    "expectedNewReleaseDirectoryShown": true,
+    "installClickedOnce": true,
+    "newSupervisorStartedUtc": "2026-10-26T02:48:28.838Z",
+    "newWorkerStartedUtc": "2026-10-26T02:48:29.193Z",
+    "installerProcessRetainedAfterCompletion": false,
+    "temporaryInstallerTaskRetainedAfterCompletion": false,
+    "priorReleaseDirectoryPreserved": true
+  },
+  "installedReadback": {
+    "sourceCommit": "8d2001c2caa6c4d661d97791ff7d01ead3f244c0",
+    "treeDigest": "b6e45dfd9ababc6371dbe6ed52ff0d4b87619820e885d2fc718c7f2150df42a5",
+    "taskEnabled": true,
+    "taskRunning": true,
+    "taskTargetsNewRelease": true,
+    "mode": "full",
+    "ownerTrustActive": true,
+    "emergencyStopActive": false,
+    "priorDBackupFolderStillAuthorized": true,
+    "freshNodeCommandExitCode": 0,
+    "freshNodeCommandResult": "win32/x64",
+    "freshGitStatusExitCode": 0,
+    "nativeWindowsUiFocusAndSnapshot": true
+  },
+  "stabilityObservation": {
+    "atUtc": "2026-10-26T03:06:07.925Z",
+    "sameWorkerPid": 16276,
+    "connectedBeyondFifteenMinutes": true,
+    "heartbeatFailures": 0,
+    "failedStatusWrites": 0
+  },
+  "maintenanceProbe": {
+    "operationId": "win10-8d2001c-installed-maintenance-probe-20261026",
+    "beforeDispatchError": "WINDOWS_ADMINISTRATOR_EXECUTOR_VERSION_MISMATCH",
+    "existingTaskRestarted": true,
+    "brokerReadyAfterRestart": true,
+    "protectedHelperSha256": "85fe5b4467e3abe5e5a391ceb8fb87542cb0aa9cbf581609bab92741c61b4a59",
+    "installedHelperSha256": "c9249f291b214c614a187d4e66f66dc5633ec48e5d5ce57c42c0cad726bd5ab6",
+    "installedHelperSha256EqualsCrLfSource": true,
+    "maintenanceDispatched": false
+  },
+  "newSourceVerification": {
+    "cloudTests": {"passed": 297, "skipped": 12, "failed": 0},
+    "macAgentTests": {"passed": 966, "skipped": 171, "failed": 0},
+    "focusedCloudAndMaintenanceTests": {"passed": 31, "skipped": 4, "failed": 0},
+    "roadmapCheck": "passed",
+    "nativeWindowsAndRepackagedInstaller": "pending"
+  },
+  "limitations": [
+    "The historical awake-PC disconnect cause is unproven.",
+    "A 15-minute connected readback does not establish long-duration reliability.",
+    "The installed 8d2001c maintenance helper has CRLF bytes and cannot dispatch through the existing LF-hashed protected executor until a corrected release is installed and accepted.",
+    "The installer is an unsigned development build and the canonical download was not promoted."
+  ]
+}

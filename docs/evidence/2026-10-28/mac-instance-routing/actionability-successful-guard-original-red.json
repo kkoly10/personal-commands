@@ -1,0 +1,162 @@
+{
+  "kind": "disposable-local-production-click-slow-successful-guard-reproduction",
+  "scope": "Algorithm diagnosis only; guard delay is injected, not a measurement of the owner Mac",
+  "cases": [
+    {
+      "guardDelayMs": 0,
+      "durationMs": 339.0709999999999,
+      "guardCalls": 25,
+      "result": {
+        "delivery": "completed",
+        "effectOutcome": "unknown"
+      },
+      "hitProbeCount": 4,
+      "allProbesReady": true,
+      "allProbeGeometryIdentical": true,
+      "mousePresses": 1,
+      "mouseReleases": 1,
+      "effectsBefore": 0,
+      "effectsAfter": 1,
+      "trace": [
+        {
+          "atMs": 34.05970000000025,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 77.60240000000022,
+          "kind": "input",
+          "type": "mouseMoved",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 139.09529999999995,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 200.79129999999986,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 208.70809999999983,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 212.33550000000014,
+          "kind": "input",
+          "type": "mousePressed",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 217.82799999999997,
+          "kind": "input",
+          "type": "mouseReleased",
+          "x": 220,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "guardDelayMs": 220,
+      "durationMs": 4420.5155,
+      "guardCalls": 18,
+      "error": {
+        "code": "BROWSER_ELEMENT_UNSTABLE",
+        "message": "BROWSER ELEMENT UNSTABLE."
+      },
+      "hitProbeCount": 2,
+      "allProbesReady": true,
+      "allProbeGeometryIdentical": true,
+      "mousePresses": 0,
+      "mouseReleases": 0,
+      "effectsBefore": 1,
+      "effectsAfter": 1,
+      "trace": [
+        {
+          "atMs": 2563.6596,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        },
+        {
+          "atMs": 3029.1823000000004,
+          "kind": "input",
+          "type": "mouseMoved",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "atMs": 3777.0105000000003,
+          "kind": "hitProbe",
+          "state": "ready",
+          "point": {
+            "x": 220,
+            "y": 130
+          },
+          "geometry": [
+            100,
+            100,
+            340,
+            160
+          ]
+        }
+      ]
+    }
+  ],
+  "confirmed": "Successful runtime-guard latency can exhaust the wall-clock loop before three unchanged ready samples; this does not establish the live Mac failure cause.",
+  "actionabilitySha256": "6437332cb70f39ff8ea1c90f1a3102bd0fbcbfb87a807009eeb8c7ba135511d2"
+}

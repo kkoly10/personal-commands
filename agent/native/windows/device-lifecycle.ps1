@@ -56,6 +56,19 @@ function ConvertTo-PcUtcTimestamp($Value) {
  if($Value -is [DateTime]){return $Value.ToUniversalTime()}
  return [DateTimeOffset]::Parse([string]$Value,[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::AssumeUniversal).UtcDateTime
 }
+function Get-PcStartupFailure([string]$StateDir) {
+ # Fixed first-party metadata only; never display helper stderr or enrollment.
+ try {
+  $file=Join-Path $StateDir 'startup-error.json';$item=Get-Item -LiteralPath $file -Force -ErrorAction Stop
+  if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -gt 8192){return $null}
+  $value=Get-Content -LiteralPath $file -Raw -ErrorAction Stop|ConvertFrom-Json -ErrorAction Stop
+  $at=ConvertTo-PcUtcTimestamp $value.at
+  if($value.phase -ne 'startup_or_worker' -or $value.processId -isnot [int] -and $value.processId -isnot [long] -or $value.processId -le 0){return $null}
+  $known=@('DEVICE_STARTUP_FAILED','ERR_MODULE_NOT_FOUND','ERR_DLOPEN_FAILED','DEVICE_AUTHORITY_BUSY','DEVICE_AUTHORITY_UNAVAILABLE','DEVICE_AUTHENTICATION_REQUIRED','DEVICE_SESSION_SUPERSEDED','CONFIG_INVALID','CONFIG_REQUIRED','EACCES','EPERM','ENOENT','ENOTFOUND','EAI_AGAIN','ECONNREFUSED','ECONNRESET','ETIMEDOUT','WINDOWS_HELPER_FAILED','WINDOWS_HELPER_TIMEOUT','WINDOWS_DESKTOP_UNAVAILABLE','SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID')
+  $code=if($value.code -is [string] -and $known -ccontains $value.code){$value.code}else{'UNCLASSIFIED_FAILURE'}
+  return @{at=$at;code=$code;processId=$value.processId}
+ }catch{return $null}
+}
 function Get-PcConnectionView([string]$StateDir,[string]$WorkerPath) {
  if(Test-Path -LiteralPath (Join-Path $StateDir 'CONNECTION_PAUSED')){return @{status='disconnected';reason='Selected locally';updatedAt=$null;deviceId=$null}}
  $state=Read-PcConnectionStatus $StateDir
@@ -70,6 +83,30 @@ function Get-PcConnectionView([string]$StateDir,[string]$WorkerPath) {
   return @{status=$state.status;reason=$state.reasonCode;updatedAt=$state.updatedAt;deviceId=$state.deviceId;processId=$state.processId;control=$state.control}
  }catch{return $offline}
 }
+function Get-PcControlWorkerPath([string]$StateDir,[string]$TaskName='Personal Commands Device') {
+ # An already-open panel can outlive a release selection. Bind observation to
+ # the actual selected first-party task, never to the panel's old script path.
+ try {
+  $task=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+  if(@($task.Actions).Count -ne 1){return $null}
+  $action=$task.Actions[0];$exe=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+  if($action.Execute -ine $exe){return $null}
+  $fields=@{}
+  foreach($name in @('File','WorkerPath','StateDir')){
+   $pcFieldMatches=[regex]::Matches($action.Arguments,('(?:^|\s)-'+$name+' "([^"]+)"(?=\s|$)'),[Text.RegularExpressions.RegexOptions]::IgnoreCase)
+   if($pcFieldMatches.Count -ne 1){return $null}
+   $value=$pcFieldMatches[0].Groups[1].Value
+   if(-not [IO.Path]::IsPathRooted($value)){return $null}
+   $fields[$name]=[IO.Path]::GetFullPath($value)
+  }
+  if($fields.StateDir -ine [IO.Path]::GetFullPath($StateDir) -or [IO.Path]::GetFileName($fields.WorkerPath) -ine 'start-device.mjs'){return $null}
+  $scripts=Split-Path $fields.WorkerPath -Parent
+  if((Split-Path $scripts -Leaf) -ine 'scripts'){return $null}
+  $root=Split-Path $scripts -Parent
+  if($fields.File -ine (Join-Path $root 'native\windows\launch-device.ps1')){return $null}
+  return $fields.WorkerPath
+ }catch{return $null}
+}
 function Stop-PcDeviceTaskAndWait([string]$TaskName,[ValidateRange(1,30000)][int]$TimeoutMs=10000) {
  # Task Scheduler's stop request is asynchronous. IgnoreNew may silently drop
  # an immediate start while the prior supervisor is still stopping.
@@ -82,6 +119,20 @@ function Stop-PcDeviceTaskAndWait([string]$TaskName,[ValidateRange(1,30000)][int
   Start-Sleep -Milliseconds 50
  }while($true)
 }
+function Get-PcDeviceTaskSnapshot([string]$TaskName) {
+ $task=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+ if($task.Settings.Enabled -isnot [bool]){throw 'The task enabled state could not be read. No connection action was performed.'}
+ $document=[xml](Export-ScheduledTask -TaskName $TaskName -ErrorAction Stop)
+ # Compare the actual definition while ignoring only the flag changed by this
+ # transaction. Preserve a concurrently replaced task instead of enabling it.
+ $settings=$document.DocumentElement.SelectSingleNode("*[local-name()='Settings']")
+ if(-not $settings){$settings=$document.CreateElement('Settings',$document.DocumentElement.NamespaceURI);[void]$document.DocumentElement.AppendChild($settings)}
+ # Task Scheduler omits the default true value and can place an explicit flag
+ # elsewhere when disabled. Remove only that flag from the comparison rather
+ # than treating its serializer's child ordering as a replacement task.
+ foreach($enabled in @($settings.SelectNodes("*[local-name()='Enabled']"))){[void]$settings.RemoveChild($enabled)}
+ return @{enabled=$task.Settings.Enabled;definition=$document.OuterXml}
+}
 function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$Action,[string]$StateDir=(Get-PcDeviceStateDir),[string]$TaskName='Personal Commands Device') {
  $controlMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
  $owned=$false
@@ -91,13 +142,48 @@ function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$
   New-Item -ItemType Directory -Path $StateDir -Force | Out-Null
   $marker=Join-Path $StateDir 'CONNECTION_PAUSED'
   if($Action -eq 'Disconnect'){[IO.File]::WriteAllText($marker,'Selected locally by owner')}
-  Disable-ScheduledTask -TaskName $TaskName | Out-Null
-  Stop-PcDeviceTaskAndWait -TaskName $TaskName
-  if($Action -eq 'Reconnect'){
-   Remove-Item -LiteralPath $marker -Force -ErrorAction SilentlyContinue
-   Remove-Item -LiteralPath (Join-Path $StateDir 'connection-status.json') -Force -ErrorAction SilentlyContinue
-   Enable-ScheduledTask -TaskName $TaskName | Out-Null
-   Start-ScheduledTask -TaskName $TaskName
+  $before=if($Action -eq 'Reconnect'){Get-PcDeviceTaskSnapshot $TaskName}else{$null}
+  $disableAttempted=$false;$startAttempted=$false
+  try {
+   $disableAttempted=$true
+   Disable-ScheduledTask -TaskName $TaskName -ErrorAction Stop | Out-Null
+   Stop-PcDeviceTaskAndWait -TaskName $TaskName
+   if($Action -eq 'Reconnect'){
+    # Preserve the old telemetry before resetting terminal connection status.
+    # A failed/lost start acknowledgement must not erase the failure evidence
+    # or overwrite a new worker's status. No encrypted connection is touched.
+    $status=Join-Path $StateDir 'connection-status.json'
+    if(Test-Path -LiteralPath $status){
+     $item=Get-Item -LiteralPath $status -Force -ErrorAction Stop
+     if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Connection status is not a regular file; it was preserved.'}
+     Move-Item -LiteralPath $status -Destination (Join-Path $StateDir ('connection-status.before-reconnect-'+[Guid]::NewGuid().ToString('N')+'.json')) -ErrorAction Stop
+    }
+    if(Test-Path -LiteralPath $marker){Remove-Item -LiteralPath $marker -Force -ErrorAction Stop}
+    Enable-ScheduledTask -TaskName $TaskName -ErrorAction Stop | Out-Null
+    $startAttempted=$true
+    Start-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+    # A sidecar disabled by an installer while the primary task was paused
+    # resumes only when the owner explicitly reconnects this same task.
+    try{Resume-PcMeshKvmAfterReconnect -StateDir $StateDir -PrimaryTaskName $TaskName}
+    catch{Write-Warning ('Primary reconnect started; Mesh screen control remains suspended: '+$_.Exception.Message)}
+   }
+  } catch {
+   $originalError=$_;$restorationFailure=$null
+   # Disconnect remains deliberate. A start attempt may already have run, so
+   # never repeat it or roll a new worker's state back after an uncertain ACK.
+   if($Action -eq 'Reconnect' -and $disableAttempted -and -not $startAttempted){
+    try {
+     $current=Get-PcDeviceTaskSnapshot $TaskName
+     if($current.definition -cne $before.definition){throw 'The task definition changed during reconnect; its new definition was preserved.'}
+     if($current.enabled -ne $before.enabled){
+      if($before.enabled){Enable-ScheduledTask -TaskName $TaskName -ErrorAction Stop|Out-Null}else{Disable-ScheduledTask -TaskName $TaskName -ErrorAction Stop|Out-Null}
+      $restored=Get-PcDeviceTaskSnapshot $TaskName
+      if($restored.definition -cne $before.definition -or $restored.enabled -ne $before.enabled){throw 'The previous task enabled state could not be verified.'}
+     }
+    }catch{$restorationFailure=$_.Exception.Message}
+   }
+   if($restorationFailure){throw ($originalError.Exception.Message+' Recovery also failed: '+$restorationFailure)}
+   throw $originalError
   }
  }finally{if($owned){$controlMutex.ReleaseMutex()};$controlMutex.Dispose()}
 }
@@ -125,4 +211,114 @@ function New-PcDeviceTaskXml([string]$InstallRoot,[string]$NodePath,[string]$Sta
  <Actions Context="Author"><Exec><Command>$exe</Command><Arguments>$argsXml</Arguments></Exec></Actions>
 </Task>
 "@
+}
+function New-PcMeshKvmTaskXml([string]$InstallRoot,[string]$NodePath,[string]$StateDir=(Get-PcDeviceStateDir),[string]$TaskName='Personal Commands Mesh KVM') {
+ # Reuse the primary task's logon, unlock, minute recovery and least-privilege
+ # interactive principal. A GUI-subsystem host starts the PowerShell supervisor
+ # with CREATE_NO_WINDOW and owns its process tree on task stop.
+ $document=[xml](New-PcDeviceTaskXml -InstallRoot $InstallRoot -NodePath $NodePath -StateDir $StateDir -TaskName $TaskName)
+ $action=$document.SelectSingleNode("//*[local-name()='Actions']/*[local-name()='Exec']/*[local-name()='Arguments']")
+ $command=$document.SelectSingleNode("//*[local-name()='Actions']/*[local-name()='Exec']/*[local-name()='Command']")
+ $description=$document.SelectSingleNode("//*[local-name()='RegistrationInfo']/*[local-name()='Description']")
+ if(-not $action -or -not $command -or -not $description){throw 'MESH_KVM_TASK_TEMPLATE_INVALID'}
+ $launcher=Join-Path $InstallRoot 'native\windows\launch-mesh-kvm-sidecar.ps1'
+ $worker=Join-Path $InstallRoot 'scripts\start-mesh-kvm-sidecar.mjs'
+ $command.InnerText=Join-Path $InstallRoot 'bin\windows\MeshKvmHost.exe'
+ $action.InnerText='--mesh-kvm-task "'+$launcher+'" "'+$NodePath+'" "'+$worker+'" "'+$StateDir+'"'
+ $description.InnerText='Personal Commands: user-session screen and UI backup over authenticated Mesh. Local Full, Private, Stop and Disconnect remain authoritative.'
+ return $document.OuterXml
+}
+function Get-PcMeshKvmTaskActionInfo($Task) {
+ if(-not $Task -or $Task.Actions.Count -ne 1){return $null}
+ $action=$Task.Actions[0]
+ $powershell="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+ $legacy=$action.Execute -ieq $powershell
+ $pattern=if($legacy){
+  '^-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "([^"\r\n]+\\native\\windows\\launch-mesh-kvm-sidecar\.ps1)" -NodePath "([^"\r\n]+)" -WorkerPath "([^"\r\n]+\\scripts\\start-mesh-kvm-sidecar\.mjs)" -StateDir "([^"\r\n]+)"$'
+ }else{
+  '^--mesh-kvm-task "([^"\r\n]+\\native\\windows\\launch-mesh-kvm-sidecar\.ps1)" "([^"\r\n]+)" "([^"\r\n]+\\scripts\\start-mesh-kvm-sidecar\.mjs)" "([^"\r\n]+)"$'
+ }
+ $match=[regex]::Match([string]$action.Arguments,$pattern,[Text.RegularExpressions.RegexOptions]::IgnoreCase)
+ if(-not $match.Success){return $null}
+ try{
+  $launcher=[IO.Path]::GetFullPath($match.Groups[1].Value)
+  $node=[IO.Path]::GetFullPath($match.Groups[2].Value)
+  $worker=[IO.Path]::GetFullPath($match.Groups[3].Value)
+  $state=[IO.Path]::GetFullPath($match.Groups[4].Value)
+  $root=[IO.Path]::GetFullPath((Split-Path (Split-Path (Split-Path $launcher -Parent) -Parent) -Parent))
+  if(-not [IO.Path]::IsPathRooted($match.Groups[2].Value) -or
+   $worker -ine (Join-Path $root 'scripts\start-mesh-kvm-sidecar.mjs')){return $null}
+  if($legacy){$kind='legacy_powershell'}
+  else{
+   if($action.Execute -ine (Join-Path $root 'bin\windows\MeshKvmHost.exe')){return $null}
+   $kind='windowless_host'
+  }
+  return [pscustomobject]@{kind=$kind;root=$root;launcher=$launcher;node=$node;worker=$worker;state=$state}
+ }catch{return $null}
+}
+function Get-PcMeshKvmRollbackPlan([string]$PreviousXml,[string]$PreviousKind,[bool]$PreviouslyEnabled,[bool]$KeepDisconnected) {
+ if($PreviousKind -notin @('legacy_powershell','windowless_host')){throw 'MESH_KVM_ROLLBACK_TASK_UNRECOGNIZED'}
+ $legacyDisabled=$PreviousKind -eq 'legacy_powershell'
+ $restart=$PreviouslyEnabled -and -not $KeepDisconnected -and -not $legacyDisabled
+ $document=[xml]$PreviousXml
+ if(-not $restart){$document.Task.Settings.Enabled='false'}
+ return [pscustomobject]@{xml=$document.OuterXml;restart=$restart;legacyDisabled=$legacyDisabled}
+}
+function Test-PcTaskOwnedByCurrentUser([string]$UserId) {
+ if(-not $UserId){return $false}
+ $current=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+ if($UserId -match '^S-\d-\d+(?:-\d+)+$'){return $UserId -ieq $current}
+ try{if(([Security.Principal.NTAccount]::new($UserId)).Translate([Security.Principal.SecurityIdentifier]).Value -ieq $current){return $true}}
+ catch{}
+ # Task Scheduler on local accounts may return the short account name even
+ # when an identically named domain account also resolves.
+ if($UserId.Contains('\')){return $false}
+ try{return ([Security.Principal.NTAccount]::new("$env:COMPUTERNAME\$UserId")).Translate([Security.Principal.SecurityIdentifier]).Value -ieq $current}
+ catch{return $false}
+}
+function Get-PcMeshKvmSuspended([string]$StateDir) {
+ $file=Join-Path $StateDir 'MESH_KVM_SUSPENDED'
+ if(-not (Test-Path -LiteralPath $file)){return $false}
+ $item=Get-Item -LiteralPath $file -Force -ErrorAction Stop
+ if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+  (Get-Content -LiteralPath $file -Raw -ErrorAction Stop) -ne 'primary-task-disabled'){throw 'MESH_KVM_SUSPEND_MARKER_INVALID'}
+ return $true
+}
+function Set-PcMeshKvmSuspended([string]$StateDir) {
+ if(Get-PcMeshKvmSuspended $StateDir){return}
+ $file=Join-Path $StateDir 'MESH_KVM_SUSPENDED'
+ $stream=[IO.File]::Open($file,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+ try{$bytes=[Text.Encoding]::UTF8.GetBytes('primary-task-disabled');$stream.Write($bytes,0,$bytes.Length)}finally{$stream.Dispose()}
+}
+function Clear-PcMeshKvmSuspended([string]$StateDir) {
+ if(Get-PcMeshKvmSuspended $StateDir){Remove-Item -LiteralPath (Join-Path $StateDir 'MESH_KVM_SUSPENDED') -Force -ErrorAction Stop}
+}
+function Resume-PcMeshKvmAfterReconnect([string]$StateDir,[string]$PrimaryTaskName='Personal Commands Device') {
+ if(-not (Get-PcMeshKvmSuspended $StateDir)){return}
+ $primary=Get-ScheduledTask -TaskName $PrimaryTaskName -ErrorAction Stop
+ $mesh=Get-ScheduledTask -TaskName 'Personal Commands Mesh KVM' -ErrorAction Stop
+ $worker=Get-PcControlWorkerPath -StateDir $StateDir -TaskName $PrimaryTaskName
+ $meshInfo=Get-PcMeshKvmTaskActionInfo $mesh
+ $primaryNode=[regex]::Match([string]$primary.Actions[0].Arguments,'-NodePath "([^"]+)"').Groups[1].Value
+ if(-not $worker -or -not $primary.Settings.Enabled -or
+  -not (Test-PcTaskOwnedByCurrentUser $primary.Principal.UserId) -or
+  -not (Test-PcTaskOwnedByCurrentUser $mesh.Principal.UserId) -or $mesh.Principal.RunLevel -ne 'Limited' -or
+  -not $meshInfo -or $meshInfo.kind -ne 'windowless_host'){
+  throw 'MESH_KVM_RESUME_TASK_UNRECOGNIZED'
+ }
+ $root=[IO.Path]::GetFullPath((Split-Path (Split-Path $worker -Parent) -Parent))
+ if($meshInfo.root -ine $root -or $meshInfo.state -ine ([IO.Path]::GetFullPath($StateDir)) -or
+  -not $primaryNode -or $meshInfo.node -ine ([IO.Path]::GetFullPath($primaryNode))){
+  throw 'MESH_KVM_RESUME_TASK_UNRECOGNIZED'
+ }
+ Clear-PcMeshKvmSuspended $StateDir
+ try{Enable-ScheduledTask -TaskName 'Personal Commands Mesh KVM' -ErrorAction Stop|Out-Null;Start-ScheduledTask -TaskName 'Personal Commands Mesh KVM' -ErrorAction Stop}
+ catch{Set-PcMeshKvmSuspended $StateDir;Disable-ScheduledTask -TaskName 'Personal Commands Mesh KVM' -ErrorAction SilentlyContinue|Out-Null;throw}
+}
+function Test-PcMeshKvmListenerOwnedByProcess([int]$ProcessId) {
+ try{
+  if($ProcessId -le 0){return $false}
+  $listeners=@(Get-NetTCPConnection -LocalAddress '127.0.0.1' -LocalPort 48791 -State Listen -ErrorAction Stop)
+  return @($listeners|Where-Object {$_.OwningProcess -eq $ProcessId}).Count -gt 0
+ }catch{return $false}
 }

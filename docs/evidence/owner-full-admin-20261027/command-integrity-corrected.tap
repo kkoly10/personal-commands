@@ -1,0 +1,204 @@
+TAP version 13
+# Subtest: old fixed-plan enrollment refuses signed administrator job before queue dispatch
+ok 1 - old fixed-plan enrollment refuses signed administrator job before queue dispatch
+  ---
+  duration_ms: 6.2955
+  type: 'test'
+  ...
+# Subtest: native Windows parser accepts protected ticket, broker, helper, and enrollment scripts
+ok 2 - native Windows parser accepts protected ticket, broker, helper, and enrollment scripts # SKIP
+  ---
+  duration_ms: 0.123875
+  type: 'test'
+  ...
+# Subtest: native ticket binds exact command and protected owner controls ignore forged stopPaths
+ok 3 - native ticket binds exact command and protected owner controls ignore forged stopPaths # SKIP
+  ---
+  duration_ms: 0.073167
+  type: 'test'
+  ...
+# Subtest: general administrator commands require the exact executable bytes
+ok 4 - general administrator commands require the exact executable bytes
+  ---
+  duration_ms: 1.316583
+  type: 'test'
+  ...
+# Subtest: refuses ambiguous command binding: badHash
+ok 5 - refuses ambiguous command binding: badHash
+  ---
+  duration_ms: 0.152625
+  type: 'test'
+  ...
+# Subtest: refuses ambiguous command binding: relativeExecutable
+ok 6 - refuses ambiguous command binding: relativeExecutable
+  ---
+  duration_ms: 0.073375
+  type: 'test'
+  ...
+# Subtest: refuses ambiguous command binding: nullArgument
+ok 7 - refuses ambiguous command binding: nullArgument
+  ---
+  duration_ms: 0.441083
+  type: 'test'
+  ...
+# Subtest: refuses ambiguous command binding: unknownField
+ok 8 - refuses ambiguous command binding: unknownField
+  ---
+  duration_ms: 0.070666
+  type: 'test'
+  ...
+# Subtest: refuses ambiguous command binding: fractionalTimeout
+ok 9 - refuses ambiguous command binding: fractionalTimeout
+  ---
+  duration_ms: 0.06325
+  type: 'test'
+  ...
+# Subtest: refuses ambiguous command binding: relativeInput
+ok 10 - refuses ambiguous command binding: relativeInput
+  ---
+  duration_ms: 0.072333
+  type: 'test'
+  ...
+# Subtest: refuses ambiguous command binding: incompleteInput
+ok 11 - refuses ambiguous command binding: incompleteInput
+  ---
+  duration_ms: 0.06725
+  type: 'test'
+  ...
+# Subtest: full admin lane accepts shell, networking, service, installer and driver commands without a category allowlist
+ok 12 - full admin lane accepts shell, networking, service, installer and driver commands without a category allowlist
+  ---
+  duration_ms: 11.951
+  type: 'test'
+  ...
+# Subtest: signed executable and input-file hashes cannot change after authorization
+ok 13 - signed executable and input-file hashes cannot change after authorization
+  ---
+  duration_ms: 2.496958
+  type: 'test'
+  ...
+# Subtest: exact signed owner job verifies once and exposes only bound identity
+ok 14 - exact signed owner job verifies once and exposes only bound identity
+  ---
+  duration_ms: 5.468917
+  type: 'test'
+  ...
+# Subtest: local queue edits cannot turn a ticket into another target, actor or command
+ok 15 - local queue edits cannot turn a ticket into another target, actor or command
+  ---
+  duration_ms: 3.108458
+  type: 'test'
+  ...
+# Subtest: signature, expiry, claimed structure and nonce ledger fail closed
+ok 16 - signature, expiry, claimed structure and nonce ledger fail closed
+  ---
+  duration_ms: 80.013041
+  type: 'test'
+  ...
+# Subtest: signer rejects weak key, invalid job and stale dispatch before a database call
+not ok 17 - signer rejects weak key, invalid job and stale dispatch before a database call
+  ---
+  duration_ms: 70.390542
+  type: 'test'
+  location: '/Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-job-ticket.test.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'ADMIN_ARGUMENTS_INVALID'
+    -   code: 'ADMIN_JOB_INVALID'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ADMIN_JOB_INVALID'
+  actual:
+  error: 'ADMIN_ARGUMENTS_INVALID'
+  stack: |-
+    fail (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/src/admin-command-contract.mjs:3:37)
+    validateAdminCommand (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/src/admin-command-contract.mjs:12:167)
+    validJob (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/src/admin-job-ticket.mjs:29:2)
+    claimsFor (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/src/admin-job-ticket.mjs:46:33)
+    issueAdminJobTicket (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/src/admin-job-ticket.mjs:53:15)
+    assert.throws.code (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-job-ticket.test.mjs:55:20)
+    getActual (node:assert:580:5)
+    strict.throws (node:assert:728:24)
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-job-ticket.test.mjs:55:9)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Admin-Operations-20261027/cloud/connection/tests/admin-job-ticket.test.mjs:55:9)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: issuer binds the ticket to a durable submit ack and never returns the bearer ticket
+ok 18 - issuer binds the ticket to a durable submit ack and never returns the bearer ticket
+  ---
+  duration_ms: 2.937875
+  type: 'test'
+  ...
+# Subtest: an idempotent replay reports the previously stored ticket identity
+ok 19 - an idempotent replay reports the previously stored ticket identity
+  ---
+  duration_ms: 2.434041
+  type: 'test'
+  ...
+# Subtest: old dispatcher, wrong durable identity and unknown submit do not claim authorization
+ok 20 - old dispatcher, wrong durable identity and unknown submit do not claim authorization
+  ---
+  duration_ms: 9.601291
+  type: 'test'
+  ...
+# Subtest: old dispatcher fails before enqueue because admin_submit is a new action
+ok 21 - old dispatcher fails before enqueue because admin_submit is a new action
+  ---
+  duration_ms: 2.45125
+  type: 'test'
+  ...
+# Subtest: cloud call requires a configured signer and submits the exact signed durable job
+ok 22 - cloud call requires a configured signer and submits the exact signed durable job
+  ---
+  duration_ms: 2.815417
+  type: 'test'
+  ...
+# Subtest: owned PostgreSQL stores an exact signed admin job once and exposes the ticket only to its device poll
+    # Subtest: legacy dispatch and malformed privileged tickets cannot queue work
+    ok 1 - legacy dispatch and malformed privileged tickets cannot queue work
+      ---
+      duration_ms: 46.4915
+      type: 'test'
+      ...
+    # Subtest: signed submit is atomic, device-bound, and has one durable identity
+    ok 2 - signed submit is atomic, device-bound, and has one durable identity
+      ---
+      duration_ms: 75.765209
+      type: 'test'
+      ...
+    # Subtest: completion erases bearer bytes and replay reports the original hash without rerunning
+    ok 3 - completion erases bearer bytes and replay reports the original hash without rerunning
+      ---
+      duration_ms: 66.679375
+      type: 'test'
+      ...
+    1..3
+ok 23 - owned PostgreSQL stores an exact signed admin job once and exposes the ticket only to its device poll
+  ---
+  duration_ms: 1234.471833
+  type: 'test'
+  ...
+1..23
+# tests 26
+# suites 0
+# pass 23
+# fail 1
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 1293.683584

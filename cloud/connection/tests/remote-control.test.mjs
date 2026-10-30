@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {parseRemoteControlConfig, remoteControlStatus, verifiedRemoteFrameUrl} from '../src/remote-control.mjs';
-import {safeRemoteControlUrl} from '../public/app/model.mjs';
+import {safeRemoteControlUrl, safeMeshPortalUrl} from '../public/app/model.mjs';
 
 const id='11111111-1111-4111-8111-111111111111';
 const rawId='a'.repeat(96),wrongId='b'.repeat(96);
@@ -83,15 +83,31 @@ test('remote desktop mapping is exact and carries no login credential',()=>{
  assert.equal(result.sessionVerified,false);
  assert.equal(result.launchable,true);
  assert.equal(result.url,`https://remote.example.test/?gotonode=${rawId}&viewmode=11&hide=31`);
+ assert.equal(result.providerPortalUrl,'https://remote.example.test/');
  assert(!result.url.includes('login='));
- assert.equal(remoteControlStatus({id:'22222222-2222-4222-8222-222222222222',status:'online'},parsed).state,'not_enrolled');
+ const unbound=remoteControlStatus({id:'22222222-2222-4222-8222-222222222222',status:'online'},parsed);
+ assert.equal(unbound.state,'not_enrolled');
+ assert.equal(unbound.launchable,false);
+ assert.equal(unbound.url,undefined);
+ assert.equal(unbound.providerPortalUrl,'https://remote.example.test/');
+ assert.equal(safeMeshPortalUrl(unbound.providerPortalUrl),unbound.providerPortalUrl);
  const offline=remoteControlStatus({id,status:'offline'},parsed);
  assert.equal(offline.state,'provider_signin_required');
  assert.equal(offline.pcDeviceStatus,'offline');
  assert.equal(offline.meshStatus,'unverified');
  assert.equal(offline.sessionVerified,false);
  assert.equal(offline.url,result.url);
- assert.equal(remoteControlStatus({id,status:'online'},null).state,'not_configured');
+ const absent=remoteControlStatus({id,status:'online'},null);
+ assert.equal(absent.state,'not_configured');
+ assert.equal(absent.providerPortalUrl,undefined);
+});
+
+test('manual provider portal never accepts scripts, credentials, node hints or login tokens',()=>{
+ assert.equal(safeMeshPortalUrl('https://remote.example.test/'),'https://remote.example.test/');
+ for(const value of ['javascript:alert(1)','http://remote.example.test/','https://user:secret@remote.example.test/',
+  'https://remote.example.test/?gotonode='+rawId,'https://remote.example.test/?login=secret',
+  'https://remote.example.test/path','https://remote.example.test/#token','https://remote.example.test/%2F'])
+  assert.equal(safeMeshPortalUrl(value),null,value);
 });
 
 test('embedded viewer is opt-in and does not turn mapping into provider readiness',()=>{

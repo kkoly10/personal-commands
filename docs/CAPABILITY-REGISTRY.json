@@ -879,6 +879,16 @@
       "availability": "Source-qualified cloud MCP route to an explicitly online installed agent; native owner controls and durable receipt remain in force."
     },
     {
+      "name": "mesh.recovery.inspect",
+      "workstreams": ["REMOTE-03", "REMOTE-04", "QA-02"],
+      "availability": "Isolated read-only source route; requires independent Mesh enrollment and fresh target owner-control gate. Live Mesh command replies and AI control remain unqualified."
+    },
+    {
+      "name": "mesh.recovery.call",
+      "workstreams": ["REMOTE-03", "REMOTE-04", "QA-02"],
+      "availability": "Cloud-to-native source and synthetic TCP interop qualified; actual deployed relay, installed Windows listener and owner-control acceptance remain open."
+    },
+    {
       "name": "documents.read",
       "workstreams": [
         "PERSONAL-05",

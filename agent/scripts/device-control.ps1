@@ -7,14 +7,13 @@ Add-Type -AssemblyName System.Windows.Forms
 $deviceState = if($StateDir){[IO.Path]::GetFullPath($StateDir)}else{Get-PcDeviceStateDir}
 $agentRoot=Split-Path $PSScriptRoot -Parent
 New-Item -ItemType Directory -Path (Join-Path $deviceState 'runtime') -Force | Out-Null
-$workerPath=Join-Path $PSScriptRoot 'start-device.mjs'
 $form = New-Object Windows.Forms.Form
 $form.Text = 'Personal Commands - Control - This Windows PC'
 $form.Size = New-Object Drawing.Size(620,500)
 $form.StartPosition = 'CenterScreen'
 $label = New-Object Windows.Forms.Label
 $label.Location = New-Object Drawing.Point(20,20)
-$label.Size = New-Object Drawing.Size(570,125)
+$label.Size = New-Object Drawing.Size(570,165)
 $form.Controls.Add($label)
 $notice = New-Object Windows.Forms.Label
 $notice.Text = 'Choose Full Control to run computer commands through your connected AI. Restricted limits commands. Stop and Private mode stay independent. Disconnect stays disconnected until Reconnect. Desktop control needs an awake, signed-in, unlocked Windows session.'
@@ -23,10 +22,27 @@ $notice.Size = New-Object Drawing.Size(570,95)
 $form.Controls.Add($notice)
 $privateMarker = Join-Path $deviceState 'runtime\PRIVATE_HUMAN'
 $script:pcControlError=$null
+$script:pcReconnectRequestedAt=$null
 $refresh = {
+  $workerPath=Get-PcControlWorkerPath -StateDir $deviceState -TaskName $TaskName
   $state = Get-PcConnectionView -StateDir $deviceState -WorkerPath $workerPath
   $control=Get-PcControlView -StateDir $deviceState -Connection $state
   $lines=@(("Connection: "+$state.status),$control.message,("Last update: "+$state.updatedAt),("Device: "+$state.deviceId))
+  if(-not $workerPath){$lines+='The selected Personal Commands task could not be verified.'}
+  if($state.status -in @('connecting','reconnecting')){
+   $tlsFailures=@('SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID')
+   $lines+=if($tlsFailures -ccontains $state.reason){'Encrypted connection rejected: '+$state.reason+'. Retrying; certificate verification remains enabled.'}else{'Waiting for an encrypted connection. Automatic recovery is enabled.'}
+  }
+  if($script:pcReconnectRequestedAt){
+   if($state.status -in @('connected','working') -and (ConvertTo-PcUtcTimestamp $state.updatedAt) -ge $script:pcReconnectRequestedAt){$lines+='Reconnect verified by a fresh running-worker heartbeat.';$script:pcReconnectRequestedAt=$null}
+   else{
+    $failure=Get-PcStartupFailure $deviceState
+    $lines+=if($failure -and $failure.at -ge $script:pcReconnectRequestedAt){'Reconnect worker failed to start: '+$failure.code+'. Automatic recovery remains enabled.'}else{'Reconnect requested; waiting for a verified worker heartbeat.'}
+   }
+  }elseif($state.status -eq 'offline'){
+   $failure=Get-PcStartupFailure $deviceState
+   if($failure){$lines+='Last recorded startup failure: '+$failure.code+' at '+$failure.at.ToString('o')}
+  }
   if(Test-Path -LiteralPath (Join-Path $deviceState 'runtime\KILL_SWITCH')){$lines+='Stop marker is present: tools remain held. This window does not clear it.'}
   if($script:pcControlError){$lines+=('Control error: '+$script:pcControlError)}
   try{
@@ -49,7 +65,7 @@ $selectControl={
 }
 $fullButton=New-Object Windows.Forms.Button
 $fullButton.Text='Enable Full Control'
-$fullButton.Location=New-Object Drawing.Point(20,155)
+$fullButton.Location=New-Object Drawing.Point(20,190)
 $fullButton.Size=New-Object Drawing.Size(270,34)
 $fullButton.Add_Click({
  $answer=[Windows.Forms.MessageBox]::Show($form,'Full Control lets your connected AI read and change files, run commands and use apps with your Windows account permissions. It is not a sandbox. Stop and Private mode still apply. Enable it on this computer?','Enable Full Control',[Windows.Forms.MessageBoxButtons]::YesNo,[Windows.Forms.MessageBoxIcon]::Warning,[Windows.Forms.MessageBoxDefaultButton]::Button2)
@@ -58,12 +74,12 @@ $fullButton.Add_Click({
 $form.Controls.Add($fullButton)
 $restrictedButton=New-Object Windows.Forms.Button
 $restrictedButton.Text='Use Restricted Mode'
-$restrictedButton.Location=New-Object Drawing.Point(310,155)
+$restrictedButton.Location=New-Object Drawing.Point(310,190)
 $restrictedButton.Size=New-Object Drawing.Size(270,34)
 $restrictedButton.Add_Click({& $selectControl 'restricted'})
 $form.Controls.Add($restrictedButton)
 $privacyButton = New-Object Windows.Forms.Button
-$privacyButton.Location = New-Object Drawing.Point(20,215)
+$privacyButton.Location = New-Object Drawing.Point(20,250)
 $privacyButton.Size = New-Object Drawing.Size(170,32)
 $privacyButton.Add_Click({
   if (Test-Path -LiteralPath $privateMarker) { Remove-Item -LiteralPath $privateMarker } else { [IO.File]::WriteAllText($privateMarker,'Selected locally by owner') }
@@ -72,22 +88,28 @@ $privacyButton.Add_Click({
 $form.Controls.Add($privacyButton)
 $restartButton = New-Object Windows.Forms.Button
 $restartButton.Text = 'Reconnect'
-$restartButton.Location = New-Object Drawing.Point(230,215)
+$restartButton.Location = New-Object Drawing.Point(230,250)
 $restartButton.Size = New-Object Drawing.Size(130,32)
 $restartButton.Add_Click({
  $script:pcControlError=$null
+ $script:pcReconnectRequestedAt=[DateTime]::UtcNow
+ $restartButton.Enabled=$false
+ $label.Text='Reconnect requested; restarting the worker and preserving your existing controls.'
+ $form.Refresh()
  try {
   Set-PcConnectionAction -Action Reconnect -StateDir $deviceState -TaskName $TaskName
   & $refresh
- }catch{$script:pcControlError='Could not reconnect. '+$_.Exception.Message;& $refresh}
+ }catch{$script:pcReconnectRequestedAt=$null;$script:pcControlError='Could not reconnect. '+$_.Exception.Message;& $refresh}
+ finally{$restartButton.Enabled=$true}
 })
 $form.Controls.Add($restartButton)
 $disconnectButton=New-Object Windows.Forms.Button
 $disconnectButton.Text='Disconnect'
-$disconnectButton.Location=New-Object Drawing.Point(420,215)
+$disconnectButton.Location=New-Object Drawing.Point(420,250)
 $disconnectButton.Size=New-Object Drawing.Size(130,32)
 $disconnectButton.Add_Click({
  $script:pcControlError=$null
+ $script:pcReconnectRequestedAt=$null
  try {
   Set-PcConnectionAction -Action Disconnect -StateDir $deviceState -TaskName $TaskName
   & $refresh

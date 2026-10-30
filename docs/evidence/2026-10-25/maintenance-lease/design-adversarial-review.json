@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "baseline": "5e69cba4d5b628078ea714ebc42837a912fba7b0",
+  "observedOriginalFailure": {
+    "test": "native transient Windows lease sharing does not cancel an authorized renewal",
+    "exitCode": 1,
+    "code": "EPERM",
+    "nativeWindows": true,
+    "liveHistoricalLockerIdentified": false
+  },
+  "design": {
+    "fix": "Keep atomic lease replacement; retry only EPERM/EACCES/EBUSY at most eight rename attempts with 50 ms waits. Preserve existing five-second lease expiry and existing protected worker.",
+    "authority": "Recheck the same active context on retry and refuse renewal after close, revocation or expiry.",
+    "preservation": "Never delete/truncate the previous lease. Remove only the new owned temporary file. Never replay the cancelled SFC operation."
+  },
+  "adversarialReview": [
+    {
+      "risk": "Permanent ACL denial mistaken for a harmless sharing window",
+      "correction": "Strictly bounded retries then original failure/cancellation; no ACL or owner-control changes."
+    },
+    {
+      "risk": "Stop or revoked authority during a retry",
+      "correction": "Active authority guard before publishing every attempt; test cancellation/close while retrying."
+    },
+    {
+      "risk": "A delayed stale lease is finally published",
+      "correction": "Check its original expiration before commit; do not extend it when retrying."
+    },
+    {
+      "risk": "Partial temporary creation leaves artifacts",
+      "correction": "Enclose temporary creation and rename in the same cleanup finally; test partial write/sync failure."
+    },
+    {
+      "risk": "A successful low-level renewal is called an SFC pass",
+      "correction": "Require fresh installed MCP system_verify completion and OS readback separately."
+    },
+    {
+      "risk": "Backup denial bypassed through another executor",
+      "correction": "Preserve D: restriction until an owner-local scope grant; C: engineering and maintenance can proceed independently."
+    }
+  ],
+  "sources": [
+    "https://learn.microsoft.com/en-us/dotnet/api/system.io.fileshare?view=net-9.0",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw",
+    "https://github.com/libuv/libuv/blob/v1.x/src/win/fs.c"
+  ]
+}

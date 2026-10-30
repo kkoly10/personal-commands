@@ -1,0 +1,138 @@
+{
+  "fixture": "MAC_DUAL_CHROME_PUBLIC_TOOL_ACCEPTANCE",
+  "startedAt": "2026-10-28T14:47:00.532Z",
+  "source": {
+    "src/tools/browser.mjs": "e5863202ca2fc3bbed3cf24312f4ace6546daaa827d4f692e752f633f0f3eaa2",
+    "src/tools/mac-app-instances.mjs": "4399499cae28f0d83b9a599fb902e6fe1f94d90f3978e358f809aa22d06e7006",
+    "src/tools/mac-browser-routing.mjs": "be025ee2cb6490770505eb662970a37f09f783ee91f1123bd0c392b75101a452",
+    "src/tools/mac-exec.mjs": "e043581954abc69be3833c5e505bc369a8c10d31b90325adab7325a6552f675e"
+  },
+  "passed": false,
+  "cleanup": [
+    {
+      "owner": "A",
+      "status": "OWNED_PROCESS_EXITED"
+    },
+    {
+      "owner": "B",
+      "status": "OWNED_PROCESS_EXITED"
+    }
+  ],
+  "preexisting": [
+    {
+      "processId": 13057,
+      "processStart": "1792994003.719605",
+      "totalTabs": 1,
+      "sha256": "0dae1824fff32244a7487872c9b996424948e207fd0b8dcd76ba50b593f23293"
+    },
+    {
+      "processId": 16762,
+      "processStart": "1793103717.680394",
+      "totalTabs": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "processId": 16763,
+      "processStart": "1793103717.710631",
+      "totalTabs": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "processId": 87320,
+      "processStart": "1792823509.659600",
+      "totalTabs": 2,
+      "sha256": "88d433c8046642000f9e9e43328d12da3a05d3c6641c18e5885a659d886a8d04"
+    },
+    {
+      "processId": 98841,
+      "processStart": "1793183073.167390",
+      "totalTabs": 1,
+      "sha256": "2b479882d52ba80c82d53c75742c2850dcaaf084e449c2b8521ed0e963dc615c"
+    }
+  ],
+  "failure": {
+    "code": "BROWSER_COMMAND_FAILED",
+    "message": "The selected application instance could not be verified.",
+    "details": {
+      "effectOutcome": "not_started",
+      "processId": 13776
+    }
+  },
+  "effects": [
+    {
+      "negativeControls": "STALE_LIFETIME_AND_WRONG_NATIVE_TAB",
+      "noHTTPRequests": true
+    },
+    {
+      "navigate": {
+        "instance": {
+          "app": "Google Chrome",
+          "processId": 13776,
+          "processStart": "1793198821.170080",
+          "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+          "bundleId": "com.google.Chrome",
+          "bundlePath": "/Applications/Google Chrome.app",
+          "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+          "active": false,
+          "hidden": false,
+          "terminated": false
+        },
+        "windowId": "404626522",
+        "windowIndex": 1,
+        "tabId": "404626523",
+        "tabIndex": 1,
+        "url": "http://127.0.0.1:60816/changed?owner=A",
+        "title": "Personal Commands A /changed",
+        "activeUrl": "http://127.0.0.1:60816/changed?owner=A",
+        "activeTabId": "404626523",
+        "effectOutcome": "observed",
+        "browser": "Google Chrome",
+        "processId": 13776,
+        "processStart": "1793198821.170080",
+        "navigated": true,
+        "verified": true,
+        "targetIdentityBound": true,
+        "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+        "pageReadiness": "NOT_PROBED"
+      }
+    }
+  ],
+  "httpRequests": {
+    "A:/initial": 1,
+    "B:/initial": 1,
+    "A:/changed": 1
+  },
+  "preexistingAfterCleanup": [
+    {
+      "processId": 13057,
+      "processStart": "1792994003.719605",
+      "totalTabs": 1,
+      "sha256": "0dae1824fff32244a7487872c9b996424948e207fd0b8dcd76ba50b593f23293"
+    },
+    {
+      "processId": 16762,
+      "processStart": "1793103717.680394",
+      "totalTabs": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "processId": 16763,
+      "processStart": "1793103717.710631",
+      "totalTabs": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "processId": 87320,
+      "processStart": "1792823509.659600",
+      "totalTabs": 2,
+      "sha256": "88d433c8046642000f9e9e43328d12da3a05d3c6641c18e5885a659d886a8d04"
+    },
+    {
+      "processId": 98841,
+      "processStart": "1793183073.167390",
+      "totalTabs": 1,
+      "sha256": "2b479882d52ba80c82d53c75742c2850dcaaf084e449c2b8521ed0e963dc615c"
+    }
+  ],
+  "finishedAt": "2026-10-28T14:47:09.120Z"
+}

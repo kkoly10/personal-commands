@@ -1,0 +1,91 @@
+{
+  "observedAt": "2026-10-26T04:02:00Z",
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "hostname": "DESKTOP-MROET3A",
+  "intent": "Owner-authorized in-place Windows 11 upgrade, retaining personal files and installed applications.",
+  "backupPrerequisite": "Owner explicitly waived further backup work on 2026-10-26. Existing backup is retained but is not a prerequisite.",
+  "agent": {
+    "installedSource": "7c4e5f667a0931149bf35b226b175a013ea8e711",
+    "mode": "full",
+    "ownerEmergencyStopActive": false,
+    "maintenanceProbeCompleted": true,
+    "systemVerifyCompleted": true,
+    "systemVerifyExitCode": 0,
+    "exactApprovedDDirectoryAccessible": true
+  },
+  "hardware": {
+    "source": "Actual Microsoft PC Health Check UI",
+    "result": "This PC meets Windows 11 requirements",
+    "secureBootCapable": true,
+    "tpmVersion": "2.0",
+    "tpmEnabled": true,
+    "cpu": "Intel Core i5-10400 @ 2.90 GHz",
+    "processorSupported": true,
+    "ramGB": 16,
+    "systemStorageGB": 512
+  },
+  "osBefore": {
+    "version": "Windows 10 Pro 1909",
+    "build": "18363",
+    "portableOperatingSystem": 0
+  },
+  "windowsUpdate": {
+    "actualUiStatus": "Feature update to Windows 10, version 22H2 — Pending restart",
+    "restartButtonObserved": true,
+    "installationStartedByThisTurn": "The authorized Check for updates action advanced the previously downloaded feature update to Pending restart.",
+    "policy": {
+      "noAutoUpdate": 1,
+      "changed": false
+    }
+  },
+  "sessions": {
+    "ownerConsole": "Active",
+    "otherSession": "Disconnected",
+    "taskLogonType": "Interactive",
+    "taskEnabled": true
+  },
+  "restartDispatch": {
+    "tool": "ui.click_element",
+    "requestId": "efb085c0-7975-4314-b887-eb0f48ee2bbe",
+    "operationId": "win11-upgrade-22h2-restart-once-20261026",
+    "result": "InvokePattern invoked; this acknowledges the button action, not completion of the Windows update."
+  },
+  "restartConfirmation": {
+    "actualUiWarning": "Someone else is still using this PC. If you restart now, they could lose unsaved work.",
+    "observedOtherSession": "Asia was disconnected; the owner console was active.",
+    "requestId": "a733fbb5-91d9-4713-a8d1-7bf6472bb597",
+    "operationId": "win11-upgrade-confirm-22h2-restart-20261026",
+    "result": "Restart anyway invoked once for the owner-authorized upgrade.",
+    "lastPreRestartHeartbeat": "2026-10-26T04:05:12.937711Z",
+    "offlineObservedAt": "2026-10-26T04:07:00Z"
+  },
+  "afterRestart": {
+    "freshHeartbeatBy": "2026-10-26T04:14:43.738709Z",
+    "healthPid": 13752,
+    "healthMode": "full",
+    "sourceCommit": "7c4e5f667a0931149bf35b226b175a013ea8e711",
+    "actualOS": "Windows 10 Pro 1909, build 18363",
+    "actualBoot": "2026-10-26T04:11:04.500Z",
+    "desktopReadback": "EADesktop.exe / EA window",
+    "windowsUpdateResultCode": 4,
+    "windowsUpdateHResult": "0xC1900101",
+    "setupDiagRollbackCode": "0xC1900101-0x20017",
+    "setupDiagProvenanceLimit": "Generated on October 26, but retains an October 23 upgrade start and target OS 26100.9445; no specific driver is identified.",
+    "nextLastHeartbeat": "2026-10-26T04:16:46.910988Z",
+    "eventLogRequest": "DEVICE_REQUEST_TIMEOUT, outcome not_started; no event-log result was obtained.",
+    "independentNetworkObservationAt": "2026-10-26T04:20:23.4773043Z",
+    "targetPingResponded": true,
+    "portsClosed": [135, 445, 3389, 5985]
+  },
+  "isolatedOutputProbe": {
+    "sourceCommit": "7c4e5f667a0931149bf35b226b175a013ea8e711",
+    "host": "Windows 11, owned isolated AgentRuntime",
+    "actualPowerShellOutputBytes": 363269,
+    "commandExitCode": 0,
+    "subsequentCommandAndHealthSucceeded": true,
+    "maxObservedEventLoopGapMs": 130.9474,
+    "cleanedOwnedState": true,
+    "conclusion": "The large diagnostic output hypothesis was not reproduced as an agent failure."
+  },
+  "nextAction": "Recover an existing authorized control channel, collect actual rollback and agent-lifecycle evidence, correct a demonstrated cause, then continue the in-place upgrade."
+}

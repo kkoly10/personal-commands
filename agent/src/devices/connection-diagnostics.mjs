@@ -10,10 +10,32 @@ const errors=new Set(['EPERM','EACCES','EBUSY','EISDIR','ENOTDIR','ENOENT','ENOS
 // Fixed code categories only: never expose exception messages, paths, commands
 // or arbitrary strings from the protected connection directory.
 for(const code of ['DEVICE_AUTHORITY_BUSY','DEVICE_AUTHORITY_UNAVAILABLE','CLIENT_REVOKED','ERR_MODULE_NOT_FOUND','ERR_DLOPEN_FAILED','ENOTFOUND','EAI_AGAIN','ECONNREFUSED','ECONNRESET','ETIMEDOUT','DEVICE_TLS_REQUIRED','DEVICE_CONCURRENCY_INVALID'])errors.add(code);
+// Bootstrap invokes the native DPAPI helper before the connection exists.
+// Preserve its fixed public categories, never helper stderr or secret input.
+for(const code of ['WINDOWS_HELPER_FAILED','WINDOWS_HELPER_TIMEOUT','WINDOWS_DESKTOP_UNAVAILABLE','CONFIG_INVALID','CONFIG_REQUIRED'])errors.add(code);
+for(const code of ['SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID'])errors.add(code);
 const integer=v=>Number.isSafeInteger(v)&&v>=0?v:undefined;
 const timestamp=v=>typeof v==='string'&&v.length<=40&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,7})?(?:Z|[+-]\d\d:\d\d)$/.test(v)&&Number.isFinite(Date.parse(v))?new Date(v).toISOString():undefined;
 const reason=v=>errors.has(v)?v:undefined;
 const fields=v=>Object.fromEntries(Object.entries(v).filter(([,x])=>x!==undefined));
+
+// Fixed, bounded projection of the native Mesh listener status. Never publish
+// device HMACs, protected DPAPI content, file paths, or arbitrary error text.
+const meshStatusCodes=new Set(['LISTENING','LISTENING_CACHED','LISTENING_CACHED_REFRESH_FAILED','NOT_PROVISIONED',
+ 'PROVISION_RETRY_PENDING','CACHED_RECOVERY_UNAVAILABLE','MESH_RECOVERY_UNAVAILABLE',
+ 'MESH_RECOVERY_PROVISION_FAILED','MESH_RECOVERY_LISTEN_FAILED','MESH_RECOVERY_CREDENTIAL_INVALID',
+ 'REVOKED_OR_SUPERSEDED','STOPPED']);
+function meshStatusSummary(file,now){
+ const status=parseOne(file);
+ if(status.state!=='read')return {state:status.state,...(status.reason?{reason:status.reason}:{})};
+ const value=status.value,at=timestamp(value.at);
+ if(!at)return {state:'unavailable',reason:'INVALID_STATUS'};
+ return fields({state:'observed',at,ageSeconds:Math.max(0,Math.round((now-Date.parse(at))/1000)),
+  code:meshStatusCodes.has(value.code)?value.code:'UNCLASSIFIED',
+  listening:typeof value.listening==='boolean'?value.listening:undefined,
+  providerConnectivity:'not_verified'});
+}
+
 
 async function readFixed(dir,name,{tail=false,maximum=65536}={}){
  let handle;
@@ -52,9 +74,11 @@ export async function connectionDiagnostics(config,{now=Date.now(),pid=process.p
  if(!dir)return {state:'not_configured'};
  try{const stat=await fs.lstat(dir);if(!stat.isDirectory()||stat.isSymbolicLink())return {state:'unavailable',reason:'NONREGULAR_STATE_DIRECTORY'};}
  catch(error){return {state:error.code==='ENOENT'?'absent':'unavailable'};}
- const [statusFile,previousFile,eventFile,failureFile]=await Promise.all([
+ const win=(config.platform??process.platform)==='win32';
+ const [statusFile,previousFile,eventFile,failureFile,meshFile]=await Promise.all([
   readFixed(dir,'connection-status.json',{maximum:16384}),readFixed(dir,'supervisor-events.jsonl.1',{tail:true}),
-  readFixed(dir,'supervisor-events.jsonl',{tail:true}),readFixed(dir,'startup-error.json',{maximum:8192})
+  readFixed(dir,'supervisor-events.jsonl',{tail:true}),readFixed(dir,'startup-error.json',{maximum:8192}),
+  win?readFixed(dir,'mesh-recovery-status.json',{maximum:2048}):Promise.resolve({state:'not_applicable'})
  ]);
  const status=parseOne(statusFile),failure=parseOne(failureFile),rows=[];
  let malformedRows=0;
@@ -70,6 +94,7 @@ export async function connectionDiagnostics(config,{now=Date.now(),pid=process.p
   telemetry:fields({failedWrites:integer(telemetry.failedWrites),lastWriteFailure:lastWriteFailure&&timestamp(lastWriteFailure.at)&&reason(lastWriteFailure.code)?{at:timestamp(lastWriteFailure.at),code:reason(lastWriteFailure.code),outcome:'telemetry_only'}:undefined})}):status;
  const lifecycle=rows.slice(-64);
  return {state:'observed',source:'fixed_first_party_lifecycle_fields',status:snapshot,
+  ...(win?{meshRecovery:meshStatusSummary(meshFile,now)}:{}),
   supervisor:{state:eventFile.state,events:lifecycle,historyLimited:rows.length>64||Boolean(previousFile.limited||eventFile.limited),malformedRows,
    ...(eventFile.reason?{reason:eventFile.reason}:{})},
   lastWorkerFailure:failure.state==='read'?fields({state:'recorded',at:timestamp(failure.value.at),processId:integer(failure.value.processId),code:reason(failure.value.code)??'UNCLASSIFIED_FAILURE',phase:failure.value.phase==='startup_or_worker'?'startup_or_worker':undefined}):failure,

@@ -2,6 +2,7 @@
 // adapter binds a Personal Commands device to an explicitly configured
 // Tactical raw node ID or standalone default-domain MeshCentral node ID.
 // It never fabricates a provider session or token.
+import {parseMeshRecoveryConfig, overrideMeshRecoveryNode} from './mesh-recovery.mjs';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const tacticalNode = /^[A-Fa-f0-9]{96}$/;
 const standaloneNode = /^node\/\/[A-Za-z0-9@$]{64}$/;
@@ -45,10 +46,56 @@ export function parseRemoteControlConfig(value) {
   return {origin: origin.origin, devices: Object.freeze(devices), embed: config.embed === true};
 }
 
+// A Mesh agent re-enrollment can move one previously pinned computer to a new
+// node. The AI relay has its own validated one-device override; apply that
+// same move to the human portal link only when the two independent mappings
+// already agree on the exact old node and origin. A different portal, a
+// missing pin, or conflicting ownership keeps its existing behavior.
+export function alignRemoteControlNode(remote, originalMesh, updatedMesh) {
+  if (!remote || !originalMesh || !updatedMesh || remote.origin !== originalMesh.origin ||
+      updatedMesh.origin !== originalMesh.origin || updatedMesh.groupId !== originalMesh.groupId) return remote;
+  const before = originalMesh.devices ?? {}, after = updatedMesh.devices ?? {};
+  if (Object.keys(before).length !== Object.keys(after).length ||
+      Object.keys(after).some(id => !Object.hasOwn(before, id))) return remote;
+  const changed = Object.keys(before).filter(id => before[id]?.nodeId !== after[id]?.nodeId);
+  if (changed.length !== 1) return remote;
+  const id = changed[0], oldNode = before[id]?.nodeId, newNode = after[id]?.nodeId;
+  if (!Object.hasOwn(remote.devices, id) || canonicalNodeHex(remote.devices[id]) !== canonicalNodeHex(oldNode) ||
+      !canonicalNodeHex(newNode)) return remote;
+  const devices = {...remote.devices, [id]: newNode};
+  try {
+    return parseRemoteControlConfig(JSON.stringify({provider: 'meshcentral', origin: remote.origin, devices, embed: remote.embed}));
+  } catch {
+    // Another human handoff may already own the new node. Never alias two
+    // Personal Commands computers to one remote desktop.
+    return remote;
+  }
+}
+
+export function reconciledRemoteControlConfig(remote, mesh, override) {
+  if (!remote || !mesh || !override) return remote;
+  try {
+    const original = parseMeshRecoveryConfig(mesh), updated = overrideMeshRecoveryNode(original, override);
+    const parsed = parseRemoteControlConfig(remote), aligned = alignRemoteControlNode(parsed, original, updated);
+    if (aligned === parsed) return remote;
+    return JSON.stringify({provider: 'meshcentral', origin: aligned.origin, devices: aligned.devices, embed: aligned.embed});
+  } catch {
+    // This optional cross-service alignment must not break unrelated PWA
+    // account, device or command routes. The AI Mesh route validates its own
+    // config separately and still fails closed on an invalid override.
+    return remote;
+  }
+}
+
 export function remoteControlStatus(device, config, frameProviderConfigured = false) {
   if (!config) return {deviceId: device.id, pcDeviceStatus: device.status, state: 'not_configured', launchable: false, provider: 'meshcentral'};
   const nodeId = config.devices[device.id];
-  if (!nodeId) return {deviceId: device.id, pcDeviceStatus: device.status, state: 'not_enrolled', launchable: false, provider: 'meshcentral'};
+  // An owner may still use MeshCentral's own signed-in device list when this
+  // Personal Commands UUID has no verified one-to-one node mapping. This is a
+  // manual provider handoff, never an assertion that the selected PC is there.
+  const providerPortalUrl = config.origin + '/';
+  if (!nodeId) return {deviceId: device.id, pcDeviceStatus: device.status, state: 'not_enrolled', launchable: false,
+    provider: 'meshcentral', providerPortalUrl, note: 'Sign in to MeshCentral and select the computer there. Personal Commands has not verified a node mapping for this computer.'};
   const url = new URL(config.origin);
   url.searchParams.set('gotonode', handoffNodeId(nodeId));
   url.searchParams.set('viewmode', '11');
@@ -64,6 +111,7 @@ export function remoteControlStatus(device, config, frameProviderConfigured = fa
     embeddable: false,
     frameStatus: !config.embed ? 'disabled' : frameProviderConfigured ? 'provider_session_unverified' : 'provider_session_unavailable',
     provider: 'meshcentral',
+    providerPortalUrl,
     url: url.href,
     sessionVerified: false,
     meshStatus: 'unverified',

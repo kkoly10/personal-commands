@@ -1,0 +1,20 @@
+✔ Windows complete suite preserves isolation and serializes the physical foreground desktop (2.3915ms)
+✔ Windows foreground checks run first without losing, duplicating or changing any selected test (0.2172ms)
+✔ Mac and Linux complete suites retain every file within the managed process-tree budget (0.1526ms)
+✔ real PowerShell stages locked dependencies without changing the old release and stops failed installs before activation (6493.7427ms)
+✔ Windows task has independent indefinite recovery plus owner session triggers (1020.532ms)
+✔ Windows supervisor recovers both clean and failed worker exits, avoids duplicates, and preserves privacy (8003.0667ms)
+✔ Windows persistent disconnect blocks timer/manual starts until explicit resume (3680.5423ms)
+✔ Windows connection view rejects cached, malformed, future and reused-process status (6180.1755ms)
+✔ Windows revoked or superseded worker stops automatic retry without erasing enrollment (2022.1308ms)
+✔ Windows supervisor recovers an unresponsive worker and caps its local event log (18260.5979ms)
+✔ Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly (75374.6708ms)
+ℹ Independent timer recovery after launcher kill: 59756ms
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121438.3202

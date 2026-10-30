@@ -1,0 +1,166 @@
+{
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "stage": {
+    "requestId": "1ecf040a-e8ed-4a60-b582-08670194f1a0",
+    "sessionId": "50804ebf-7f53-4d96-b47c-b978023e97bc",
+    "result": {
+      "ok": true,
+      "phase": "staged",
+      "releaseRoot": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/d035e80a2219b547292ad54b2c1a00b93be92db5",
+      "sourceCommit": "d035e80a2219b547292ad54b2c1a00b93be92db5",
+      "treeDigest": "9ccd312b00d6994b82a32db55109c3aa065d7229ca78c37c9a89a5bfbea5c0a5",
+      "createdAt": "2026-10-28T16:33:44.946Z",
+      "fileCount": 1955,
+      "serviceChanged": false,
+      "ownerEnabled": false
+    }
+  },
+  "preflight": {
+    "requestId": "5acb06f5-329a-475e-b729-201ea7bff5eb",
+    "sessionId": "8521afdf-be49-4106-9cbd-0bc97abef0d5",
+    "at": "2026-10-28T16:34:20.256Z",
+    "ok": true,
+    "sourceCommit": "d035e80a2219b547292ad54b2c1a00b93be92db5",
+    "checks": {
+      "releaseIntegrity": true,
+      "existingJournalCompatible": true,
+      "isolatedRuntimeHealthy": true,
+      "disposableFilesystem": true,
+      "nodeExecution": true,
+      "unenrolledShellDenied": true,
+      "localControlBuilt": true,
+      "restrictedByDefault": true
+    },
+    "liveServiceChanged": false
+  },
+  "rollout": {
+    "requestId": "e8c2d036-91b3-4141-835c-2ce937f76d8f",
+    "workerPid": 54008,
+    "statusRequestId": "28ab1308-047b-4c73-a2c2-36defb8ae2dd",
+    "result": {
+      "sourceCommit": "d035e80a2219b547292ad54b2c1a00b93be92db5",
+      "at": "2026-10-28T16:35:02.266Z",
+      "phase": "verified",
+      "result": {
+        "ok": true,
+        "mode": "full",
+        "sourceCommit": "d035e80a2219b547292ad54b2c1a00b93be92db5",
+        "ownerTrustActive": true,
+        "cloudConnection": {
+          "configured": true,
+          "verified": true,
+          "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+        },
+        "desktopShortcut": "updated",
+        "legacyShortcut": "already_absent"
+      },
+      "history": [
+        {
+          "at": "2026-10-28T16:34:57.371Z",
+          "phase": "applying"
+        },
+        {
+          "at": "2026-10-28T16:35:02.266Z",
+          "phase": "verified",
+          "result": {
+            "ok": true,
+            "mode": "full",
+            "sourceCommit": "d035e80a2219b547292ad54b2c1a00b93be92db5",
+            "ownerTrustActive": true,
+            "cloudConnection": {
+              "configured": true,
+              "verified": true,
+              "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+            },
+            "desktopShortcut": "updated",
+            "legacyShortcut": "already_absent"
+          }
+        }
+      ]
+    }
+  },
+  "healthRequestId": "cdd4b512-df30-41f3-ab48-6f06c2b9afc1",
+  "health": {
+    "ok": true,
+    "mode": "full",
+    "release": {
+      "createdAt": "2026-10-28T16:33:44.946Z",
+      "treeDigest": "9ccd312b00d6994b82a32db55109c3aa065d7229ca78c37c9a89a5bfbea5c0a5",
+      "sourceCommit": "d035e80a2219b547292ad54b2c1a00b93be92db5"
+    },
+    "processId": 54015,
+    "timestamp": "2026-10-28T16:35:22.090Z",
+    "killSwitch": {
+      "active": false,
+      "reason": "MARKER_ABSENT",
+      "safetyHoldActive": false,
+      "ownerEmergencyStopActive": false
+    },
+    "controlLimits": {
+      "keyboard": {
+        "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+      },
+      "mouseFallback": {
+        "enabled": false,
+        "reasonCode": "COORDINATE_CLICK_DISABLED"
+      },
+      "screenCapture": {
+        "enabled": true,
+        "osPermission": "NOT_PROBED_BY_HEALTH",
+        "maximumInlineBytes": 2097152
+      },
+      "systemDialogs": {
+        "cancelTool": "ui.cancel_system_dialog",
+        "osPermission": "CHECK_WITH_DISCOVERY_TOOL",
+        "discoveryTool": "ui.system_dialogs",
+        "authentication": "HUMAN_REQUIRED",
+        "allSystemScreensSupported": false
+      }
+    },
+    "policyProfile": "personal_trusted_owner",
+    "configuredMode": "developer",
+    "processSessions": 0,
+    "killSwitchActive": false,
+    "ownerTrustActive": true,
+    "safetyHoldActive": false,
+    "runtimeProvenance": {
+      "state": "unrecorded",
+      "nativeVerified": false,
+      "sourceVerified": false,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "authorizationBasis": "local_user_consent",
+    "localConsentStatus": "LOCAL_USER_FULL_CONTROL",
+    "processUptimeSeconds": 24,
+    "connectionDiagnostics": {
+      "state": "observed",
+      "source": "fixed_first_party_lifecycle_fields",
+      "status": {
+        "state": "connected",
+        "failures": 0,
+        "processId": 54015,
+        "telemetry": {
+          "failedWrites": 0
+        },
+        "updatedAt": "2026-10-28T16:35:22.079Z",
+        "ageSeconds": 0,
+        "activeCommands": 0,
+        "matchesCurrentProcess": true
+      },
+      "supervisor": {
+        "state": "absent",
+        "events": [],
+        "malformedRows": 0,
+        "historyLimited": false
+      },
+      "interpretation": "Historical records are evidence, not proof of the current process cause. A stale or unreadable telemetry file alone does not establish that the connected agent is offline.",
+      "lastWorkerFailure": {
+        "state": "absent"
+      }
+    },
+    "ownerEmergencyStopActive": false,
+    "requestId": "cdd4b512-df30-41f3-ab48-6f06c2b9afc1",
+    "requestState": "completed"
+  }
+}

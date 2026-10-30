@@ -1,0 +1,5 @@
+
+> komlan-computer-agent-personal@0.4.0 check
+> node scripts/check.mjs
+
+check ok: 440 JavaScript modules; dependencies exactly pinned

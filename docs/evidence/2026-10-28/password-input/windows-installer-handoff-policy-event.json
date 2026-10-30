@@ -1,0 +1,12 @@
+{
+  "kind": "original-full-suite-installer-remote-privacy-launch-block",
+  "operationKey": "3857b777436d2567fd4e507336da935410dcd82f7cdce60b713efb370382cf8e",
+  "failureStage": "before disposable installer UI opened; privacy transition not exercised",
+  "events": [
+    {
+      "id": 3077,
+      "at": "2026-10-28T21:46:31.2397858Z",
+      "message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\AppData\\Local\\Temp\\komlan-agent-test-Flcx8j\\.state\\installer-handoffs\\3857b777436d2567fd4e507336da935410dcd82f7cdce60b713efb370382cf8e\\installer.exe that did not meet the Enterprise signing level requirements or violated code integrity policy (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6})."
+    }
+  ]
+}

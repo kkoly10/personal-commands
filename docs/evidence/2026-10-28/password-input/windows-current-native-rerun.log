@@ -1,0 +1,216 @@
+✔ agent and cloud validate the identical general command contract (6.9176ms)
+✔ native locks retain exact executable/input bytes and release after failure (1003.3591ms)
+✔ native System32 command remains launchable while its approved bytes are locked (842.483ms)
+✔ native full and private state validation rejects string booleans and malformed records (850.4573ms)
+✖ new native process host honors exact working directory and process lifetime contract (1286.6833ms)
+✔ self-installer selection and receipt verification reject contradictory acknowledgements (8.7551ms)
+✖ a companion installer survives agent retirement and reconciles its descendants for custom-stop (3456.1953ms)
+✖ a companion installer survives agent retirement and reconciles its descendants for remote-privacy (3471.6219ms)
+✖ a companion installer survives agent retirement and reconciles its descendants for normal-exit (3388.2366ms)
+✖ native launch preserves active, malformed and incorrectly typed privacy records (84.7444ms)
+✔ shared PowerShell worker/installer host termination at creation leaves no unassigned suspended child (1686.4365ms)
+ℹ Owned shared launch-boundary result: {"childRetired":true,"childPid":14380,"startTicks":639288212562795600,"hostExited":true,"payloadCreated":false}
+✖ host termination immediately after CreateProcess leaves no suspended child outside its job (1055.6461ms)
+ℹ Owned native launch-boundary fixture: C:\Users\Komlan\AppData\Local\Temp\pc-create-job-UW6jyX
+✖ rapid managed cancellation at varied launch stages releases every session and spares unrelated work (128.7468ms)
+✖ the compiled process host advertises parent lifetime enforcement (58.4514ms)
+✖ a dead parent retires only its actual process job including descendants (1010.521ms)
+✖ a substituted parent start identity fails before the command starts (785.7652ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 6
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19630.6293
+
+✖ failing tests:
+
+test at tests\windows-admin-integrity-native.test.mjs:45:1
+✖ new native process host honors exact working directory and process lifetime contract (1286.6833ms)
+  AssertionError [ERR_ASSERTION]: Program 'ProcessHost.exe' failed to run: An Application Control policy has blocked this fileAt 
+  C:\Users\Komlan\AppData\Local\Temp\pc-owner-admin-integrity-QOSX96\test.ps1:7 char:64
+  + ... bin\windows\ProcessHost.exe';$caps=(& $hostExe --capabilities)|Conver ...
+  +                                         ~~~~~~~~~~~~~~~~~~~~~~~~~.
+  At C:\Users\Komlan\AppData\Local\Temp\pc-owner-admin-integrity-QOSX96\test.ps1:7 char:57
+  + ... s\ProcessHost.exe';$caps=(& $hostExe --capabilities)|ConvertFrom-Json
+  +                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      + CategoryInfo          : ResourceUnavailable: (:) [], ParentContainsErrorRecordException
+      + FullyQualifiedErrorId : NativeCommandFailed
+   
+  
+  
+  1 !== 0
+  
+      at run (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-admin-integrity-native.test.mjs:14:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\windows-installer-handoff.test.mjs:44:69
+✖ a companion installer survives agent retirement and reconciles its descendants for custom-stop (3456.1953ms)
+  AssertionError [ERR_ASSERTION]: owned UI failed to open:  {"error":{"code":"UNKNOWN","message":"spawn UNKNOWN"}}
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-installer-handoff.test.mjs:60:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\windows-installer-handoff.test.mjs:44:69
+✖ a companion installer survives agent retirement and reconciles its descendants for remote-privacy (3471.6219ms)
+  AssertionError [ERR_ASSERTION]: owned UI failed to open:  {"error":{"code":"UNKNOWN","message":"spawn UNKNOWN"}}
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-installer-handoff.test.mjs:60:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\windows-installer-handoff.test.mjs:44:69
+✖ a companion installer survives agent retirement and reconciles its descendants for normal-exit (3388.2366ms)
+  AssertionError [ERR_ASSERTION]: owned UI failed to open:  {"error":{"code":"UNKNOWN","message":"spawn UNKNOWN"}}
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-installer-handoff.test.mjs:60:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\windows-installer-handoff.test.mjs:92:1
+✖ native launch preserves active, malformed and incorrectly typed privacy records (84.7444ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   code: 'UNKNOWN'
+  -   code: 'CONTROL_STATE_HOLD_ACTIVE'
+    }
+  
+      at async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-installer-handoff.test.mjs:95:93)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: spawn UNKNOWN
+        at ChildProcess.spawn (node:internal/child_process:441:11)
+        at spawn (node:child_process:796:9)
+        at ProcessManager.start (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/src/process-manager.mjs:199:19)
+        at ProcessManager.exec (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/src/process-manager.mjs:351:26)
+        at launchCompanionInstaller (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/src/platform/windows-installer-handoff.mjs:19:44)
+        at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-installer-handoff.test.mjs:95:114)
+        at async Test.run (node:internal/test_runner/test:1208:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:831:7),
+    expected: { code: 'CONTROL_STATE_HOLD_ACTIVE' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\windows-process-creation-job.test.mjs:39:1
+✖ host termination immediately after CreateProcess leaves no suspended child outside its job (1055.6461ms)
+  Error: spawn UNKNOWN
+      at ChildProcess.spawn (node:internal/child_process:441:11)
+      at spawn (node:child_process:796:9)
+      at execFile (node:child_process:349:17)
+      at execFile (node:child_process:245:21)
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-process-creation-job.test.mjs:61:33)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    errno: -4094,
+    code: 'UNKNOWN',
+    syscall: 'spawn'
+  }
+
+test at tests\windows-process-creation-job.test.mjs:66:1
+✖ rapid managed cancellation at varied launch stages releases every session and spares unrelated work (128.7468ms)
+  Error: spawn UNKNOWN
+      at ChildProcess.spawn (node:internal/child_process:441:11)
+      at spawn (node:child_process:796:9)
+      at ProcessManager.start (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/src/process-manager.mjs:199:19)
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-process-creation-job.test.mjs:70:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    errno: -4094,
+    code: 'UNKNOWN',
+    syscall: 'spawn'
+  }
+
+test at tests\windows-process-owner-lifetime.test.mjs:15:1
+✖ the compiled process host advertises parent lifetime enforcement (58.4514ms)
+  Error: spawn UNKNOWN
+      at ChildProcess.spawn (node:internal/child_process:441:11)
+      at spawn (node:child_process:796:9)
+      at execFile (node:child_process:349:17)
+      at file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-process-owner-lifetime.test.mjs:11:81
+      at new Promise (<anonymous>)
+      at capture (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-process-owner-lifetime.test.mjs:11:42)
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-process-owner-lifetime.test.mjs:15:120)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17) {
+    errno: -4094,
+    code: 'UNKNOWN',
+    syscall: 'spawn'
+  }
+
+test at tests\windows-process-owner-lifetime.test.mjs:16:1
+✖ a dead parent retires only its actual process job including descendants (1010.521ms)
+  Error: spawn UNKNOWN
+      at ChildProcess.spawn (node:internal/child_process:441:11)
+      at spawn (node:child_process:796:9)
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-process-owner-lifetime.test.mjs:22:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    errno: -4094,
+    code: 'UNKNOWN',
+    syscall: 'spawn'
+  }
+
+test at tests\windows-process-owner-lifetime.test.mjs:28:1
+✖ a substituted parent start identity fails before the command starts (785.7652ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   code: 'UNKNOWN'
+  -   code: 125
+    }
+  
+      at async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-process-owner-lifetime.test.mjs:32:2)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: spawn UNKNOWN
+        at ChildProcess.spawn (node:internal/child_process:441:11)
+        at spawn (node:child_process:796:9)
+        at execFile (node:child_process:349:17)
+        at file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-process-owner-lifetime.test.mjs:11:81
+        at new Promise (<anonymous>)
+        at capture (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-process-owner-lifetime.test.mjs:11:42)
+        at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-password-input/agent/tests/windows-process-owner-lifetime.test.mjs:32:23)
+        at async Test.run (node:internal/test_runner/test:1208:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:831:7),
+    expected: { code: 125 },
+    operator: 'rejects',
+    diff: 'simple'
+  }

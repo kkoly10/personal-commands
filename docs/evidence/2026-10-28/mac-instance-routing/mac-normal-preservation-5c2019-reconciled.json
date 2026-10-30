@@ -1,0 +1,285 @@
+{
+  "sourceCommit": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+  "driverSha256": "aee7e97732e51c7bbefc787161302666fd7fa345e35da70bfcc4de64a1dca140",
+  "driverReceipt": {
+    "remotePath": "/Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-normal-preservation-5c2019c0394f.execute.json",
+    "sha256": "b2c8c6bd7a26814d0d447d03c27470d5149e37f38f035e274e83ef016c123fee",
+    "readRequestId": "25b70b29-6b28-4a57-a44e-a579f414ce56",
+    "report": {
+      "oldSource": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+      "newSource": "5c2019c0394f8ea09fa06864ede029cea1aed2d4",
+      "execute": true,
+      "startedAt": "2026-10-28T17:34:24.341Z",
+      "steps": [
+        {
+          "at": "2026-10-28T17:34:24.843Z",
+          "phase": "guards_verified",
+          "service": {
+            "pid": 64576,
+            "ppid": 1,
+            "pgid": 64576,
+            "started": "Wed Oct 28 13:32:53 2026",
+            "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/5c2019c0394f8ea09fa06864ede029cea1aed2d4/apps/mcp-http/src/index.mjs"
+          },
+          "observer": {
+            "pid": 64684,
+            "ppid": 1,
+            "pgid": 64684,
+            "started": "Wed Oct 28 13:34:24 2026",
+            "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /Users/komlankouhikocrecyolympe/Documents/PC-Chrome-Instance-QA-20261028/output/mac-final-normal-preservation-check.mjs --execute"
+          },
+          "browsers": [
+            {
+              "pid": 13057,
+              "start": "1792994003.719605",
+              "pgid": 13057,
+              "started": "Mon Oct 26 01:53:23 2026"
+            },
+            {
+              "pid": 16762,
+              "start": "1793103717.680394",
+              "pgid": 16762,
+              "started": "Tue Oct 27 08:21:57 2026"
+            },
+            {
+              "pid": 16763,
+              "start": "1793103717.710631",
+              "pgid": 16763,
+              "started": "Tue Oct 27 08:21:57 2026"
+            },
+            {
+              "pid": 87320,
+              "start": "1792823509.659600",
+              "pgid": 87320,
+              "started": "Sat Oct 24 02:31:49 2026"
+            },
+            {
+              "pid": 98841,
+              "start": "1793183073.167390",
+              "pgid": 98841,
+              "started": "Wed Oct 28 06:24:33 2026"
+            }
+          ],
+          "profiles": [
+            {
+              "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+              "profileId": "cost-chat-20261024",
+              "state": "recovery_required",
+              "pageId": "A8CADE9ABB1308BEEFC26B785D315068",
+              "controller": "human"
+            },
+            {
+              "sessionId": "62f1b852-a8c6-4c40-be4c-666c679c867f",
+              "profileId": "vercel-admin-chat-20261028",
+              "state": "recovery_required",
+              "pageId": "19C05FDEADB13B036A7A1D8DD79F457A",
+              "controller": "agent"
+            },
+            {
+              "sessionId": "875f0f7a-3f2c-4117-ba5e-a3216d539866",
+              "profileId": "workspace",
+              "state": "recovery_required",
+              "pageId": "A3000DC01B6C5022BAC307C27B5AE297",
+              "controller": "agent"
+            },
+            {
+              "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+              "profileId": "pc-supabase-crecy-audit-20261026",
+              "state": "ready",
+              "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+              "controller": "agent"
+            }
+          ],
+          "receiptBefore": {
+            "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+            "profileId": "pc-supabase-crecy-audit-20261026",
+            "state": "ready",
+            "epoch": 10,
+            "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+            "documentGeneration": 17,
+            "viewportGeneration": 10
+          },
+          "jobs": {
+            "activeOthers": 0,
+            "allOwnerSessionCount": 2,
+            "aggregateInventoryMatched": true,
+            "serviceDescendantsVerified": true,
+            "ownPid": 64684
+          }
+        },
+        {
+          "at": "2026-10-28T17:34:25.069Z",
+          "phase": "ordinary_stop_about_to_dispatch",
+          "target": "gui/501/com.komlan.computer-agent"
+        },
+        {
+          "at": "2026-10-28T17:34:25.075Z",
+          "phase": "ordinary_stop_acknowledged"
+        },
+        {
+          "at": "2026-10-28T17:34:25.079Z",
+          "phase": "failed"
+        },
+        {
+          "at": "2026-10-28T17:34:25.607Z",
+          "phase": "same_release_start_after_oracle_failure"
+        }
+      ],
+      "stopAttempted": true,
+      "ok": false,
+      "limitations": [
+        "Idle checks and a concurrent explicit owner request are not atomic. This qualification uses the sole-executor maintenance interval and fails on observed competing work."
+      ],
+      "aggregateSessionVisibility": {
+        "allNonclosedCount": 4,
+        "principalCatalogCount": 4,
+        "archiveMembershipAndOwnerMatched": true
+      },
+      "phase": "same_release_start_after_oracle_failure",
+      "error": {
+        "message": "OLD_PROCESS_IDENTITY_REPLACED",
+        "code": null
+      },
+      "finishedAt": "2026-10-28T17:34:25.608Z"
+    }
+  },
+  "independentPersistenceReadback": {
+    "requestId": "05fc5aba-bde6-411d-bdfe-95544e22aeae",
+    "at": "2026-10-28T17:35:12.421Z",
+    "oldProcess": {
+      "exitCode": 1,
+      "text": ""
+    },
+    "receipt": {
+      "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "state": "recovery_required",
+      "epoch": 11,
+      "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+      "documentGeneration": 18,
+      "viewportGeneration": 11
+    },
+    "readOnly": true,
+    "browserRecoveredSinceRestart": false,
+    "qualified": "Persisted READY epoch10/document17 became recovery_required epoch11/document18 before any recovery call. BrowserSessions.init changes memory only and does not save this receipt.",
+    "limit": "This read was after normal service restoration, not the planned before-start observation. The driver rejected a transient exiting-process representation and retained its original red result."
+  },
+  "postRestartRecovery": {
+    "pid": 13057,
+    "url": "https://vercel.com/komlan-kouhikos-projects",
+    "pages": [
+      {
+        "url": "https://vercel.com/komlan-kouhikos-projects",
+        "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A"
+      }
+    ],
+    "runId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "state": "ready",
+    "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+    "recovery": {
+      "reconnected": true,
+      "inputRelease": "No website outcome inferred",
+      "targetReplaced": false,
+      "needsNavigation": false,
+      "navigationReplayed": false,
+      "websiteOperationsReplayed": false
+    },
+    "windowId": 863307955,
+    "artifacts": [],
+    "execution": "local",
+    "profileId": "pc-supabase-crecy-audit-20261026",
+    "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+    "controller": "agent",
+    "leaseEpoch": 13,
+    "operationId": "mac5c-post-restart-auth-reconnect-20261028",
+    "capabilities": {
+      "uploads": true,
+      "semantic": true,
+      "downloads": true,
+      "navigation": true,
+      "localViewer": true,
+      "wholeDesktop": false,
+      "cloudRecovery": false,
+      "localRecovery": true,
+      "mainFrameOnly": true,
+      "viewportCapture": true
+    },
+    "windowBounds": {
+      "top": 30,
+      "left": 22,
+      "width": 1280,
+      "height": 800,
+      "windowState": "normal"
+    },
+    "documentGeneration": 20,
+    "viewportGeneration": 13,
+    "requestId": "c77d0126-a0db-4994-8c13-ae8576123831",
+    "requestState": "completed"
+  },
+  "allFiveLifetimes": {
+    "requestId": "12053162-763d-4ea4-b2c2-104504512633",
+    "instances": [
+      {
+        "app": "Google Chrome",
+        "processId": 13057,
+        "processStart": "1792994003.719605",
+        "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": true,
+        "hidden": false,
+        "terminated": false
+      },
+      {
+        "app": "Google Chrome",
+        "processId": 16762,
+        "processStart": "1793103717.680394",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": false,
+        "hidden": false,
+        "terminated": false
+      },
+      {
+        "app": "Google Chrome",
+        "processId": 16763,
+        "processStart": "1793103717.710631",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": false,
+        "hidden": false,
+        "terminated": false
+      },
+      {
+        "app": "Google Chrome",
+        "processId": 87320,
+        "processStart": "1792823509.659600",
+        "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": false,
+        "hidden": false,
+        "terminated": false
+      },
+      {
+        "app": "Google Chrome",
+        "processId": 98841,
+        "processStart": "1793183073.167390",
+        "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+        "bundleId": "com.google.Chrome",
+        "bundlePath": "/Applications/Google Chrome.app",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "active": false,
+        "hidden": false,
+        "terminated": false
+      }
+    ],
+    "frontmostPid": 13057
+  },
+  "additionalStopsAttempted": false
+}

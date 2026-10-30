@@ -1,0 +1,42 @@
+{
+  "registeredAt": "2026-10-29T01:24:08.2989584Z",
+  "phase": "registered-not-started",
+  "task": {
+    "xmlSha256": "6ce39e67b48db0ba1d4590da7cc63a260b02674703da6d408b9e8294f0bee488",
+    "workingDirectory": "C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-15cc7c3-20261029\\activation-operation",
+    "executionTimeLimit": "PT10M",
+    "execute": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "arguments": "-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -File \"C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-15cc7c3-20261029\\activation-operation\\activation-runner.ps1\" -PlanFile \"C:\\Users\\Komlan\\PersonalCommands\\qa\\password-input-win10-15cc7c3-20261029\\activation-operation\\operation-plan.json\" -ExpectedPlanSha256 b7c1f7c24651b84a2012e44f2b424e04c080c67e760a5ebabb2204d8d63c566c -ExpectedRunnerSha256 8c13396d8a5692a12548fe5df61302fcca7c144441ecdcd640f9dcf4c3cd93e7",
+    "logonType": "Interactive",
+    "xmlBytes": 1853,
+    "currentOwnerSidVerified": true,
+    "multipleInstances": "IgnoreNew",
+    "runLevel": "Limited",
+    "triggerCount": 0,
+    "name": "PersonalCommands.PasswordActivation.15cc7c3a8a232ad017a77758cde9e492b319af3088fb4aa1bfe07bc8fd95cc4a",
+    "state": "Ready"
+  },
+  "planSha256": "b7c1f7c24651b84a2012e44f2b424e04c080c67e760a5ebabb2204d8d63c566c",
+  "candidateDigest": "da4a143d82f63ff8fb62b34cd2ae603ba1b1fc259b1bdf72e355499555809d22",
+  "sourceCommit": "15cc7c3a8a232ad017a77758cde9e492fa05e3e9",
+  "monitorQualification": {
+    "actualDisposableChildAndDescendantTermination": true,
+    "tests": 20,
+    "realControlsModified": false,
+    "passed": 20,
+    "failed": 0
+  },
+  "taskStarted": false,
+  "bindings": {
+    "bridgeSha256": "b0d386e01ea27d1a54633ffc259dd5a6bbdefbb7fca391c6cdbc2d4c01acfa69",
+    "monitorSha256": "07bcf9334524b605a54cdb7c8b92c629d99c69cd3ea43bc4761d492ad727b811",
+    "powershellSha256": "908b64b1971a979c7e3e8ce4621945cba84854cb98d76367b791a6e22b5f6d53",
+    "activatorSha256": "207e49e4733a6a1b1b8e274282bb40c2cb91e9dfbbd99680f52cd76903db085d",
+    "jobSha256": "40b35ca7bb63a335ae56d2f48756b4e94f72f2ba758439e85fccf1ee3802edf0",
+    "runnerSha256": "8c13396d8a5692a12548fe5df61302fcca7c144441ecdcd640f9dcf4c3cd93e7",
+    "nodeSha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5"
+  },
+  "activationPerformed": false,
+  "kind": "windows-password-activation-handoff-qualification",
+  "schemaVersion": 1
+}

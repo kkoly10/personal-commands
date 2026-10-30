@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-26",
+  "asOf": "2026-10-28",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -953,7 +953,10 @@
       "reason": "Actual enrolled startup reproduced an invalid File.Replace backup path on the second heartbeat; ordinary requests must reuse the persistent executor.",
       "workstreams": [
         "AUTH-03",
-        "MULTI-03"
+        "MULTI-03",
+        "MULTI-01",
+        "REMOTE-05",
+        "QA-02"
       ],
       "displaces": [],
       "status": "INSTALLED_WINDOWS_10_PROTECTED_WORKER_MCP_ACCEPTANCE_VERIFIED",
@@ -961,7 +964,49 @@
       "report": "docs/WINDOWS-MAINTENANCE-HEARTBEAT-2026-10-25.md",
       "evidence": "docs/evidence/2026-10-25/maintenance-heartbeat/acceptance.json",
       "installedSourceCommit": "6ca84300dbda9947dbca99e1c06bb03628d2c7e2",
-      "remaining": "Actual mutating OS repair, protected-upgrade lifecycle and original product gates remain open."
+      "remaining": "Actual mutating OS repair, protected-upgrade lifecycle and original product gates remain open.",
+      "leaseFollowup": {
+        "status": "RESTORED_OLDER_RELEASE_RECONNECT_SOURCE_QUALIFIED_NOT_INSTALLED",
+        "report": "docs/WINDOWS-MAINTENANCE-LEASE-2026-10-25.md",
+        "originalSfcCancelled": true,
+        "backupScopePending": false,
+        "backupComplete": false,
+        "additionalReproducibleDefects": [
+          "Windows create-then-assign job race",
+          "Cross-device global expiry cleanup blocking",
+          "Failed Reconnect leaves prior enabled schedule disabled",
+          "Reconnect deletes prior telemetry before an uncertain start acknowledgement"
+        ],
+        "review": "docs/evidence/2026-10-25/maintenance-lease/additional-adversarial-review.json",
+        "installedSourceCommit": "6b29614f481574f1095214d87040e1bfca54da8f",
+        "newSfcExitCode": 0,
+        "newSfcWholeOutcomeVerified": false,
+        "protectedProcessHostUpgradePending": true,
+        "backupCopyOutcome": "NO_ACTIVE_ROBOCOPY_NO_CONTINUATION_STATUS_SOURCE_SCRIPT_ABSENT_DO_NOT_CLAIM_COMPLETION",
+        "canonicalPromotion": false,
+        "evidence": "docs/evidence/2026-10-25/maintenance-lease/installed-delivery-checkpoint.json",
+        "currentRunningSourceCommit": "0622e00860d56743f3f0671e741483cec9a8a855",
+        "currentRestorationEvidence": "docs/evidence/2026-10-25/reconnect-rollback/acceptance.json",
+        "reconnectFollowupReport": "docs/WINDOWS-RECONNECT-ROLLBACK-2026-10-25.md",
+        "currentDisconnectCause": "HISTORICAL_CAUSE_UNRESOLVED; currently online in recovered older release",
+        "reconnectCorrectionInstalled": false
+      }
+    },
+    {
+      "id": "SCOPE-052",
+      "title": "Windows TLS startup recovery and honest Reconnect feedback",
+      "origin": "Owner-reproduced Reconnect failure recovered by reboot, October 26, 2026",
+      "reason": "Retained startup error is SELF_SIGNED_CERT_IN_CHAIN, while health hides the code and the panel does not distinguish a requested restart from readiness.",
+      "workstreams": [
+        "CONN-02",
+        "REMOTE-05",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "TLS_INSTALLED_CONTROL_WINDOW_DELIVERY_PENDING",
+      "acceptance": "Existing Windows trust only; explicit CA pins and TLS/hostname validation preserved; same-session announcement retries; native panel and disposable recovery acceptance; source-bound publication and installed readback. Control windows follow the selected task across updates and survive installer retirement; preserve prior and foreign UI identities. Live button acceptance respects the existing local-owner guard.",
+      "report": "docs/WINDOWS-TLS-RECONNECT-2026-10-26.md",
+      "evidence": "docs/evidence/2026-10-26/reconnect-startup/live-before-correction.json"
     },
     {
       "id": "SCOPE-053",
@@ -1198,17 +1243,224 @@
     },
     {
       "id": "SCOPE-065",
+      "title": "Authenticated AI Mesh recovery through the native runtime",
+      "origin": "Owner October 26 request for AI-controlled remote recovery on enrolled Windows computers when the normal Personal Commands device worker or database path is unavailable.",
+      "reason": "The existing online remote desktop bridge depends on the Personal Commands worker. MeshCentral supplies a second transport, but direct Mesh commands and KVM do not automatically enforce the local owner controls.",
+      "workstreams": [
+        "REMOTE-03",
+        "REMOTE-04",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "LIVE_DISPOSABLE_MESH_AI_CONTROL_VERIFIED_INSTALL_OPEN",
+      "acceptance": "Exact authenticated device-to-Mesh node binding, target-native AgentRuntime and fresh local Stop/Private/Full, per-device secret and durable request journal, no blind retry after uncertain dispatch, source and interop tests. Disposable Win11 relay tests verified native system, image, owned file and Notepad input/readback. Server secrets are staged; deployment, owner-device listener installation, ChatGPT tool refresh, database-outage and protected maintenance acceptance remain open.",
+      "report": "docs/MESH-AI-RPC-2026-10-26.md",
+      "liveAiControlQualified": false,
+      "liveDisposableAiControlQualified": true,
+      "installed": false,
+      "deployed": false
+    },
+    {
+      "id": "SCOPE-066",
+      "title": "Read-only Windows 11 upgrade evidence through the fixed maintenance broker",
+      "origin": "Owner requested remote diagnosis of the Windows 10 to Windows 11 upgrade failure without repeated per-task administrator prompts.",
+      "reason": "The existing fixed broker can repair selected components but cannot read the protected firmware, encryption, driver and setup rollback evidence needed to choose the next repair accurately.",
+      "workstreams": [
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_OWNER_BROKER_UPDATE_OPEN",
+      "acceptance": "Only an enrolled same-account broker may run the fixed read-only plan; no arbitrary elevated shell or paths, no recovery keys, bounded sanitized setup logs, protected result and Stop/Private checks, native disposable Windows verification, full regressions, then actual Windows 10 broker update and target readback before any upgrade-readiness claim.",
+      "report": "docs/WINDOWS-UPGRADE-EVIDENCE-2026-10-26.md",
+      "installedOnWindows10": false,
+      "windows11UpgradeCompleted": false
+    },
+    {
+      "id": "SCOPE-068",
+      "title": "Automatic exact-device Mesh recovery discovery for owner-enrolled computers",
+      "origin": "Owner requested that future Personal Commands computers be usable through the dedicated Mesh relay without a separate per-device recovery mapping or approval.",
+      "reason": "The first production Mesh recovery configuration names only two device-to-node pairs, so other already paired owner computers cannot use the AI recovery route without a manual cloud configuration edit.",
+      "workstreams": [
+        "REMOTE-03",
+        "REMOTE-04",
+        "MULTI-01",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_VERIFIED_OWNER_INSTALLATION_OPEN",
+      "acceptance": "Enumerate only the configured owner Mesh group; a new native listener must answer a separate read-only HMAC challenge for the exact Personal Commands device ID before any tool is dispatched. Reject absent, forged and duplicate matches; retain explicit old-agent bindings and independent disable controls. Verify local Stop/Private/Full and installed owner devices. A brand-new machine still requires initial Personal Commands and Mesh agent pairing. Human Mesh viewing and worker-dead AI KVM remain separate.",
+      "report": "docs/MESH-DYNAMIC-ENROLLMENT-2026-10-26.md",
+      "automaticMappingSourceImplemented": true,
+      "ownerDeviceInstalled": false,
+      "aiKvmWhenPcWorkerDeadQualified": false
+    },
+    {
+      "id": "SCOPE-067",
+      "title": "Verified detached Windows companion self-update",
+      "origin": "Owner requested installation repairs that survive retirement of the worker being replaced and preserve the existing connection and Full selection.",
+      "reason": "The detached installer handoff opened a graphical setup but could not complete an unattended same-user update or verify rollback and the replacement worker after the old worker stopped.",
+      "workstreams": [
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_AND_DISPOSABLE_NATIVE_VERIFIED_INSTALL_OPEN",
+      "acceptance": "Only an exact published Personal Commands installer hash and source commit can request silent mode with a stable operation ID. A hash-bound same-user scheduled task runs independently, preserves local Stop/Private/Full, reconciles its fresh installation journal with exact task and live worker PID, and reports uncertain or rolled-back outcomes separately. A disposable Windows 11 fake installer proves the detached launch and refusal paths; actual owner installation, reconnect, rollback, and Windows 10 acceptance remain open.",
+      "report": "docs/WINDOWS-DETACHED-SELF-UPDATE-2026-10-26.md",
+      "installedOnOwnerComputers": false
+    },
+    {
+      "id": "SCOPE-069",
+      "title": "Owner-authorized administrative operations and connection-preserving release",
+      "origin": "Explicit owner request on October 27 for remote admin, network, driver and software capabilities with adversarial development and continuity tests.",
+      "reason": "Installed fixed helper lacks routine admin operations and newer source repairs; repeated local prompts block remote work.",
+      "workstreams": [
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_TESTED_NATIVE_FIXTURES_PASSED_NOT_DEPLOYED",
+      "acceptance": "Reconciled installed source, typed protected operations without per-task UAC, truthful capabilities, preserved owner controls, wrong-target/replay/last-link guards, and native update/reconnect/rollback evidence before installation.",
+      "report": "docs/ADMIN-OPERATIONS-CONTINUITY-2026-10-27.md",
+      "installedOnOwnerComputers": false,
+      "evidence": "docs/evidence/admin-operations-20261027/native-observed-results.json",
+      "remainingGate": "Actual updated privileged broker success paths and complete live release reconnect/rollback qualification"
+    },
+    {
+      "id": "SCOPE-070",
+      "title": "Owner-authorized full administrator commands and locally verified installation",
+      "origin": "October 27 owner: use local CI/lint; continue, merge and install; remove fixed-operation product restrictions in Full Control.",
+      "reason": "Typed maintenance alone does not satisfy the full administrator workflow; an exact authenticated general command lane is required.",
+      "workstreams": [
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "LOCAL_CI_NATIVE_VALIDATED_DATABASE_MIGRATED_PENDING_ACTIVATION",
+      "acceptance": "Exact signed general admin job without a command-category allowlist, byte-bound execution, live policy and replay checks; locally qualified source, installed readback and truthful helper availability.",
+      "report": "docs/OWNER-FULL-ADMIN-2026-10-27.md",
+      "installedOnOwnerComputers": false
+    },
+    {
+      "id": "SCOPE-071",
+      "title": "Mac browser instance discovery and process-bound navigation",
+      "origin": "October 28 owner: finish the existing Vercel key setup and repair agents missing an authenticated Chrome window.",
+      "reason": "Application-name addressing selected one stale Chrome instance and hid the authenticated instance, producing a false signed-out conclusion.",
+      "workstreams": [
+        "FS-7",
+        "SEC-02",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_PROCESS_DISCOVERY_AND_SAME_PROFILE_AUTHENTICATED_NAVIGATION_VERIFIED",
+      "acceptance": "Discover all running matching Mac browser instances with explicit completeness; bind actions and readback to the observed process lifetime, native window/tab and URL; refuse stale targets without cross-profile fallback or uncertain-action replay; qualify local regressions and actual installed discovery/navigation.",
+      "report": "docs/MAC-CHROME-INSTANCE-ROUTING-2026-10-28.md",
+      "installedOnOwnerComputers": true
+    },
+    {
+      "id": "SCOPE-072",
+      "title": "Signed Windows administrator dispatch uses authenticated runtime client",
+      "origin": "October 28 owner: finish the existing Vercel administrator-signing configuration and verify the working result.",
+      "reason": "After saving the existing matching signer and activating production, a real read-only signed whoami request was rejected because the Windows cloud adapter passed a transport proof where the runtime requires its own private authenticated client token.",
+      "workstreams": [
+        "FS-3",
+        "SEC-02",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "LOCAL_FULL_WINDOWS_QUALIFIED_INSTALLED_AND_LIVE_SIGNED_CANARY_VERIFIED",
+      "acceptance": "Retain the private runtime token inside a narrow authenticated client closure, preserve exact hub principal, signed job and argument binding, revocation and generation fences, Full/Stop/privacy controls, and existing protected broker. Qualify original red and repaired regression, independent review, installed source and one real read-only signed administrator receipt without new elevation or authority rotation.",
+      "report": "docs/SIGNED-ADMIN-CLIENT-BINDING-2026-10-28.md",
+      "installedOnOwnerComputers": true
+    },
+    {
+      "id": "SCOPE-073",
+      "title": "Preserve adopted managed Mac browsers across agent shutdown and updates",
+      "origin": "October 28 owner request to repair authenticated Chrome discovery/navigation; successful recovery exposed a shutdown that could close the signed-in window during the final update.",
+      "reason": "The old runtime treats service shutdown as an explicit browser close for every ready session. Safe continuation requires a Mac GUI detach/persist lifecycle and a separately qualified legacy handoff.",
+      "workstreams": [
+        "CONN-01",
+        "FS-7",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "INSTALLED_NORMAL_UPDATE_PERSISTENCE_AND_AUTHENTICATED_RECOVERY_VERIFIED",
+      "acceptance": "Actual Mac GUI runtime shutdown preserves browser process/profile/authentication, input and human ownership state, marks uncertain operations without replay, and detaches rather than closing. Default explicit/headless/cloud/Windows cleanup remains unchanged. Qualify failures, source review, a disposable launchd handoff and fresh installed/browser readback before claiming update continuity.",
+      "report": "docs/MAC-BROWSER-UPDATE-PRESERVATION-2026-10-28.md",
+      "installedOnOwnerComputers": true
+    },
+    {
+      "id": "SCOPE-074",
+      "title": "Bounded browser actionability tolerates successful guard and protocol latency",
+      "origin": "October 28 owner request to repair agent discovery/navigation; an optional installed authenticated-page click failed during final acceptance.",
+      "reason": "A disposable stable real Chromium button reproduces false unstable-element failures: successful 220 ms authorization guards, then successful 600 ms protocol replies, consume the sampling budget before enough identical geometry probes occur. These reproductions do not establish the cause of each separate Vercel click failure.",
+      "workstreams": [
+        "FS-7",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "FINAL_MAC_FULL_QUALIFIED_INSTALLED_AUTHENTICATED_CLICK_NAVIGATION_VERIFIED",
+      "acceptance": "Allow bounded stable-target sampling under successful guard and protocol latency, retain an absolute ceiling and sample limit, preserve fresh hit testing, final post-journal checks, cancellation and no pressed-click replay. Qualify slow valid, cancelled and covered targets and separately verify actual installed authenticated navigation.",
+      "report": "docs/BROWSER-ACTIONABILITY-GUARD-LATENCY-2026-10-28.md",
+      "installedOnOwnerComputers": true
+    },
+    {
+      "id": "SCOPE-075",
+      "title": "Authorized Windows password entry without protected-value readback",
+      "origin": "October 28 owner: investigate and correct Personal Commands refusing explicitly requested password entry in Full Control.",
+      "reason": "Initial Windows native implementation unconditionally rejects password controls in set_text and type, retaining the block through current main and recent browser/admin repairs.",
+      "workstreams": [
+        "FS-7",
+        "SEC-02",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "WINDOWS_10_INSTALLED_VERIFIED_WINDOWS_11_SIGNING_BLOCKED",
+      "acceptance": "Actual Full-authorized exact-control replacement and focused Unicode password typing succeed without reading or echoing protected values, submitting, or retrying uncertain input; private Full permission cannot be supplied through public arguments; existing Stop/privacy/revocation and target checks hold. Qualify synthetic native hash receipts, reflected titles, post-write failure and focus replacement before installed rollout.",
+      "report": "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md",
+      "installedOnOwnerComputers": true,
+      "installationScope": "Windows 10 DESKTOP-MROET3A only; Windows 11 signing remains open",
+      "installedOwnerDeviceIds": [
+        "168acccf-016e-492c-8543-26b8b33c7049"
+      ]
+    },
+    {
+      "id": "SCOPE-076",
+      "title": "Explicit Mesh KVM observation and exact-window input through the owner relay",
+      "origin": "October 28 owner request for AI screen observation and control when the ordinary Personal Commands worker is unavailable.",
+      "reason": "A generic Mesh RPC name is difficult to discover and does not itself establish an independently running KVM listener or a model-visible, verified screen image.",
+      "workstreams": [
+        "REMOTE-03",
+        "REMOTE-04",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "LIVE_OWNER_OBSERVE_AND_INPUT_VERIFIED_WORKER_DEAD_AND_REBOOT_OPEN",
+      "acceptance": "Expose dedicated exact-device Mesh KVM observe, allowlisted UI input and existing-capture page tools through a separate 48791 listener; preserve the target's Full, Stop, Private, Disconnect and exact-window policy. Accept only sidecar-generated capture paths when no path was supplied, verify the original PNG through digest-bound pages, and never treat a lost or oversized image or native input receipt as completed visual control. Verify a live owner screen and input readback through a refreshed host binding, then worker-dead, reconnect and owner-control transitions. Host safety refusals are never rerouted.",
+      "report": "docs/MESH-KVM-CLOUD-TOOLS-2026-10-28.md",
+      "cloudSourceVerified": true,
+      "cloudDeployed": true,
+      "ownerDeviceInstalled": true,
+      "hostBindingRefreshed": true,
+      "liveOwnerImageVerified": true,
+      "liveExactWindowInputReadbackVerified": true,
+      "workerDeadAiKvmQualified": false
+    },
+    {
+      "id": "SCOPE-077",
       "title": "Owner-account non-interrupting agent update prototype",
-      "origin": "Owner request on 2026-10-26: explicitly no customers; prototype and test own-account updates before rollout.",
+      "origin": "October29 owner authorized applying the adversarial updater recommendations and progressing toward real account-wide release delivery.",
       "reason": "Separate offer/staging from safe activation; preserve active work and stable connection; defer cross-account rollout.",
       "workstreams": [
         "FS-3",
         "QA-02"
       ],
       "displaces": [],
-      "status": "PROTOTYPE_NATIVE_ACCEPTANCE_COMPLETE_NOT_DEPLOYED",
+      "status": "ADVERSARIAL_REPAIRS_AND_REAL_RUNTIME_INTEGRATION_IN_PROGRESS",
       "acceptance": "Signed account/device-bound offers, busy-resource deferral, atomic admission, real worker replacement with same fixture connection, failure/receipt recovery, native Mac and Windows tests before installed integration.",
-      "report": "docs/ACCOUNT-UPDATES-PROTOTYPE-2026-10-26.md"
+      "report": "docs/ACCOUNT-UPDATES-PROTOTYPE-2026-10-26.md",
+      "historicalPrototypeScope": "SCOPE-065 on original unmerged PR49; reconciled to077 to preserve current main."
     }
   ]
 }

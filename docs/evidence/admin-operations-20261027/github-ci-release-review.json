@@ -1,0 +1,127 @@
+[
+  {
+    "job": 122365040764,
+    "name": "linux-browser",
+    "conclusion": "failure",
+    "startedAt": "2026-10-27T17:48:13Z",
+    "completedAt": "2026-10-27T17:48:15Z",
+    "steps": 0,
+    "annotations": [
+      {
+        "title": "",
+        "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+        "level": "failure"
+      }
+    ]
+  },
+  {
+    "job": 122365040943,
+    "name": "Windows core (not native desktop certification)",
+    "conclusion": "failure",
+    "startedAt": "2026-10-27T17:48:13Z",
+    "completedAt": "2026-10-27T17:48:15Z",
+    "steps": 0,
+    "annotations": [
+      {
+        "title": "",
+        "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+        "level": "failure"
+      }
+    ]
+  },
+  {
+    "job": 122365040744,
+    "name": "Cloud device discovery and refresh",
+    "conclusion": "failure",
+    "startedAt": "2026-10-27T17:48:13Z",
+    "completedAt": "2026-10-27T17:48:16Z",
+    "steps": 0,
+    "annotations": [
+      {
+        "title": "",
+        "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+        "level": "failure"
+      },
+      {
+        "title": "",
+        "message": "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\"",
+        "level": "notice"
+      }
+    ]
+  },
+  {
+    "job": 122365041778,
+    "name": "clean-recipient / clean-recipient (macos-latest)",
+    "conclusion": "failure",
+    "startedAt": "2026-10-27T17:48:14Z",
+    "completedAt": "2026-10-27T17:48:16Z",
+    "steps": 0,
+    "annotations": [
+      {
+        "title": "",
+        "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+        "level": "failure"
+      },
+      {
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "level": "notice"
+      }
+    ]
+  },
+  {
+    "job": 122365041338,
+    "name": "Portable tests",
+    "conclusion": "failure",
+    "startedAt": "2026-10-27T17:48:14Z",
+    "completedAt": "2026-10-27T17:48:17Z",
+    "steps": 0,
+    "annotations": [
+      {
+        "title": "",
+        "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+        "level": "failure"
+      },
+      {
+        "title": "",
+        "message": "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\"",
+        "level": "notice"
+      }
+    ]
+  },
+  {
+    "job": 122365041726,
+    "name": "clean-recipient / clean-recipient (windows-latest)",
+    "conclusion": "failure",
+    "startedAt": "2026-10-27T17:48:14Z",
+    "completedAt": "2026-10-27T17:48:15Z",
+    "steps": 0,
+    "annotations": [
+      {
+        "title": "",
+        "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+        "level": "failure"
+      }
+    ]
+  },
+  {
+    "job": 122365041651,
+    "name": "macOS native tests",
+    "conclusion": "failure",
+    "startedAt": "2026-10-27T17:48:14Z",
+    "completedAt": "2026-10-27T17:48:16Z",
+    "steps": 0,
+    "annotations": [
+      {
+        "title": "",
+        "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+        "level": "failure"
+      },
+      {
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "level": "notice"
+      }
+    ]
+  }
+]

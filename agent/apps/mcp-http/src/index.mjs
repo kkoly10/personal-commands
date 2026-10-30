@@ -3,6 +3,7 @@ import { localhostHostValidation, localhostOriginValidation } from '@modelcontex
 import { getRuntime } from '../../../src/factory.mjs';
 import {createClientHttpHandler} from '../../../src/client-http.mjs';
 import { rejectUnavailableOAuthMetadata } from '../../../src/http-oauth-discovery.mjs';
+import {createHttpShutdown,httpShutdownTimeoutMs} from './shutdown.mjs';
 
 const runtime = await getRuntime();
 const config = runtime.config;
@@ -28,6 +29,5 @@ server.listen(config.mcpPort, config.mcpHost, () => {
   console.log(`[komlan-agent] mode=${config.mode}; roots=${config.allowedRoots.join(', ')}`);
 });
 
-for (const signal of ['SIGINT', 'SIGTERM']) {
-  process.on(signal, () => { runtime.close(); server.close(() => process.exit(0)); setTimeout(()=>process.exit(0),2000).unref(); });
-}
+const shutdown=createHttpShutdown({runtime,server,timeoutMs:httpShutdownTimeoutMs(config)});
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,shutdown);

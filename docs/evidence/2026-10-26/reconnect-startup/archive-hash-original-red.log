@@ -1,0 +1,54 @@
+✖ archive file sourceSha256 describes the actual captured bytes, separately from the path manifest (41.141542ms)
+✖ directory archive input identifies its tree digest without mislabelling it as a raw-file SHA (25.337333ms)
+✔ CAP-05 failed archive creation leaves existing output byte-for-byte intact (4.577791ms)
+✔ CAP-05 a creation failure before publication never creates a destination (3.437ms)
+✔ CAP-05 archive publication rejects replacing its own input or writing inside the captured source tree (2.670083ms)
+✔ CAP-05 real Mac ZIP generation/extraction verifies Unicode, hidden bytes and preserved unrelated output (236.195542ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 387.548625
+
+✖ failing tests:
+
+test at agent/tests/archive-publication-repair.test.mjs:5:1
+✖ archive file sourceSha256 describes the actual captured bytes, separately from the path manifest (41.141542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'e523c19f8198a2da041318cae521b1404207874e132ba61dfe20242cbc1a47b4'
+  - '7d2c4a0a5425ff9d76d8c232cf052660ad7a3f23031ec498e6bb7b5b58e69f27'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/archive-publication-repair.test.mjs:9:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'e523c19f8198a2da041318cae521b1404207874e132ba61dfe20242cbc1a47b4',
+    expected: '7d2c4a0a5425ff9d76d8c232cf052660ad7a3f23031ec498e6bb7b5b58e69f27',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent/tests/archive-publication-repair.test.mjs:11:1
+✖ directory archive input identifies its tree digest without mislabelling it as a raw-file SHA (25.337333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '9c513c38c74fc3146675f952bb5f34045737a698e9f41a93dc6d6a67fde21870'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/archive-publication-repair.test.mjs:14:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '9c513c38c74fc3146675f952bb5f34045737a698e9f41a93dc6d6a67fde21870',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

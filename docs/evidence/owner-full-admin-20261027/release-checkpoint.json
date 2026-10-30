@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "sourceQualification": {
+    "agent": {
+      "pass": 1077,
+      "fail": 0,
+      "skip": 205
+    },
+    "cloud": {
+      "pass": 398,
+      "fail": 0,
+      "skip": 12
+    },
+    "windowsNative": {
+      "pass": 19,
+      "fail": 0,
+      "skip": 0
+    },
+    "migration": {
+      "pass": 7,
+      "fail": 0
+    }
+  },
+  "ciRequestId": "a3d301a5-69e3-43ec-b8b7-e619cdb53fe8",
+  "windowsRequestId": "f82e8298-38f4-4092-a421-cbbdf94c78a0",
+  "productionDatabase": {
+    "projectId": "gotyqamdmjxadntkvhkk",
+    "migration": "personal_commands_owner_signed_admin_jobs",
+    "applied": true,
+    "dispatcherBodyMd5": "fc9c5d87569f3b60c5cc30d3cc74d18e",
+    "publicTables": 128,
+    "otherFunctionsAggregateMd5": "2abe237961c17cbc1905ea5fd42cfc38",
+    "onlineDevices": 4
+  },
+  "privateKeyProvisioned": false,
+  "actualElevatedExecutionQualified": false
+}

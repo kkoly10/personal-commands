@@ -16,7 +16,7 @@ $request=[pscustomobject]@{id=('a'*64);fingerprint=('b'*64);plan='signed_driver_
 $script:stepsCompleted=@()
 Save-Result 'cancelled' 'OWNER_CONTROL_STOPPED'
 $clean=ConvertFrom-Json ([IO.File]::ReadAllText((Join-Path $TaskRoot 'result.json')))
-$script:stepsCompleted=@([ordered]@{index=0;command='pnputil.exe';exitCode=-1;attempted=$true;readbackState='unconfirmed'})
+$script:stepsCompleted=@([ordered]@{index=0;command='windows.driver_update';exitCode=-1;attempted=$true;driverUpdateAccepted=$false;readbackState='unconfirmed'})
 Save-Result 'cancelled' 'OWNER_CONTROL_STOPPED'
 $attempted=ConvertFrom-Json ([IO.File]::ReadAllText((Join-Path $TaskRoot 'result.json')))
 $source=[IO.File]::ReadAllText($WorkerFile)

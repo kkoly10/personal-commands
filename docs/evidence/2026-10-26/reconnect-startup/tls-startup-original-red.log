@@ -1,0 +1,134 @@
+✔ bootstrap dependency failure creates a code-only first-party startup record (46.286083ms)
+✔ bootstrap preserves terminal exit mapping and omits unsafe failure text (149.510417ms)
+✔ safe health diagnostics retain known startup categories but exclude unknown text and credentials (8.568834ms)
+✖ health preserves fixed Windows bootstrap helper and configuration failures (3.608459ms)
+✖ Windows hub trust includes existing system roots and default roots without modifying explicit CA pins (0.992375ms)
+✖ actual TLS accepts an approved root and rejects an untrusted root or wrong hostname (0.190959ms)
+✖ a failed initial announcement retries in the same worker before polling or executing any command (6.336083ms)
+✖ lost announcement ACK reuses one session and does not repeat a later owned effect (2.133292ms)
+✖ terminal enrollment failure never polls or silently reenrolls (2.243667ms)
+✔ a stopped worker does not announce or perform connection work (1.264666ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 4
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 263.729458
+
+✖ failing tests:
+
+test at agent/tests/device-startup-diagnostics.test.mjs:54:1
+✖ health preserves fixed Windows bootstrap helper and configuration failures (3.608459ms)
+  AssertionError [ERR_ASSERTION]: known bootstrap failure was hidden from the owner
+  + actual - expected
+  
+  + 'UNCLASSIFIED_FAILURE'
+  - 'SELF_SIGNED_CERT_IN_CHAIN'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/device-startup-diagnostics.test.mjs:59:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'UNCLASSIFIED_FAILURE',
+    expected: 'SELF_SIGNED_CERT_IN_CHAIN',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent/tests/device-startup-reconnect.test.mjs:14:1
+✖ Windows hub trust includes existing system roots and default roots without modifying explicit CA pins (0.992375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/device-startup-reconnect.test.mjs:15:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent/tests/device-startup-reconnect.test.mjs:23:1
+✖ actual TLS accepts an approved root and rejects an untrusted root or wrong hostname (0.190959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/device-startup-reconnect.test.mjs:24:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent/tests/device-startup-reconnect.test.mjs:38:1
+✖ a failed initial announcement retries in the same worker before polling or executing any command (6.336083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/device-startup-reconnect.test.mjs:45:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent/tests/device-startup-reconnect.test.mjs:49:1
+✖ lost announcement ACK reuses one session and does not repeat a later owned effect (2.133292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/device-startup-reconnect.test.mjs:54:28)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at agent/tests/device-startup-reconnect.test.mjs:57:1
+✖ terminal enrollment failure never polls or silently reenrolls (2.243667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PC-Windows-Reconnect-20261025/agent/tests/device-startup-reconnect.test.mjs:60:28)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

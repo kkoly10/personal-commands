@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+  "sourceFiles": [
+    {
+      "path": "agent/native/windows/DesktopAgent.cs",
+      "size": 32068,
+      "gitBlobSha1": "2f3272b6d1c53c7ebbe34cb4ca6f3c6030b41d94",
+      "sha256": "bc01bd4db239ac6aeadb629dcd8ac806d72679eb681ba69d44cb80eb00c0b248"
+    },
+    {
+      "path": "agent/native/windows/device-lifecycle.ps1",
+      "size": 16225,
+      "gitBlobSha1": "50193bfaadb3acd2b1287fc82ae8b0a9f8e7c158",
+      "sha256": "bb749a50bd842d349c437041c0fa414ad5e2542d5c78dbddd82edc7e1683afbb"
+    },
+    {
+      "path": "agent/scripts/activate-windows-password-input.ps1",
+      "size": 9789,
+      "gitBlobSha1": "b7027f275581dc003a0c72d99b535f1f453ad436",
+      "sha256": "aa005e27ea0a5789d57eadd0a2bdb4a55bd51350abf4c5121cabb2101a48d818"
+    },
+    {
+      "path": "agent/scripts/stage-windows-password-input.mjs",
+      "size": 22130,
+      "gitBlobSha1": "caf70902455afdb2b3e89985425d495be938155d",
+      "sha256": "206496e697d61f2ea1c550ffff81584ce8a264b15b052a810420481fd49a3b9a"
+    },
+    {
+      "path": "agent/src/platform/windows.mjs",
+      "size": 8544,
+      "gitBlobSha1": "80bc1dbcb7e30cb8d5ac66c6e1601c0bf978b3ce",
+      "sha256": "4515a301b1804b0a31aa617a73d0cb77e50be60b11300168e4f2b2b71e9ef85a"
+    }
+  ],
+  "testFiles": [
+    {
+      "path": "agent/tests/windows-password-activation-xml.test.mjs",
+      "size": 8084,
+      "gitBlobSha1": "d299a0f6311fb492d72682788432bdcebc36f13d",
+      "sha256": "33b9e6ffcd02f7f45813acacf288c05ba5a7d744684140c7e61f4354bb915b96"
+    },
+    {
+      "path": "agent/tests/windows-password-staging-compat.test.mjs",
+      "size": 4875,
+      "gitBlobSha1": "c1ffe30b315b58464d3d3bae91d7a4901743fafa",
+      "sha256": "3fe65e1ac8c33ba4fd8d691f5503c5db0011ca3ea768012f58b9c632cc466a2c"
+    }
+  ],
+  "fullSourceFilesVerified": 638,
+  "verifiedAt": "2026-10-29T01:44:14.611Z"
+}

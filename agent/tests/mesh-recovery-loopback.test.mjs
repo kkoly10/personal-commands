@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import net from 'node:net';
 import path from 'node:path';
-import {createHash,randomBytes,randomUUID} from 'node:crypto';
+import {createHash,createHmac,randomBytes,randomUUID} from 'node:crypto';
 import {tempConfig} from './helpers.mjs';
 import {windowsCloudRuntime} from '../src/devices/windows-cloud-runtime.mjs';
-import {createMeshRecoveryLoopback,meshRecoveryProof} from '../src/devices/mesh-recovery-loopback.mjs';
+import {createMeshRecoveryLoopback,meshRecoveryProof,meshLocateProof} from '../src/devices/mesh-recovery-loopback.mjs';
 import {MESH_RECOVERY_PORT,readMeshRecoveryKey,provisionMeshRecoveryKey} from '../src/devices/mesh-recovery-key.mjs';
 import {runAnnouncedWorker} from '../src/devices/announced-worker.mjs';
 
@@ -42,6 +42,21 @@ test('exact device, HMAC proof and AI identity gate the loopback; listener is no
   assert.equal((await rpc(f.port,wrongIdentity)).error.code,'MESH_RECOVERY_AUTHENTICATION_FAILED');
   const injected=signed(f.credential,'system.info',{}, {kind:'human'});
   assert.equal((await rpc(f.port,injected)).error.code,'MESH_RECOVERY_REQUEST_INVALID');
+ }finally{await f.close();}
+});
+
+test('read-only HMAC locator identifies only the exact paired device without invoking a tool',async()=>{
+ const f=await fixture();try{
+  const request={version:1,kind:'locate',deviceId,nonce:randomUUID()};request.proof=meshLocateProof(f.credential,request);
+  const canonical=`{"deviceId":"${deviceId}","kind":"locate","nonce":"${request.nonce}","version":1}`;
+  assert.equal(request.proof,createHmac('sha256',f.credential).update('pc-mesh-locate-v1:'+canonical).digest('base64url'));
+  const result=await rpc(f.port,request);
+  assert.deepEqual(result,{version:1,kind:'locate',deviceId,nonce:request.nonce,matched:true,proof:meshLocateProof(f.credential,request,true)});
+  assert.equal((await rpc(f.port,{...request,deviceId:randomUUID()})).matched,false);
+  assert.equal((await rpc(f.port,{...request,proof:meshLocateProof(token(),request)})).matched,false);
+  assert.equal((await rpc(f.port,{...request,extra:'ignored'})).matched,false);
+  assert.equal((await rpc(f.port,{...request,nonce:randomUUID()})).matched,false);
+  await assert.rejects(fs.access(path.join(f.c.stateDir,'mesh-recovery-requests')));
  }finally{await f.close();}
 });
 
@@ -161,7 +176,7 @@ test('reply timeout marks the outcome unknown and never replays an in-flight eff
 test('recovery credential is device-bound, sealed locally, and refreshed through device-authenticated route',async()=>{
  const c=await tempConfig(),credential=token(),connection={deviceId,url:'https://example.test',token:token()};try{
   assert.equal(await readMeshRecoveryKey({stateDir:c.stateDir,deviceId,unprotect:async s=>Buffer.from(s,'base64').toString()}),null);
-  const saved=await provisionMeshRecoveryKey({stateDir:c.stateDir,connection,session:'fixture-session-01',request:async(_connection,route)=>{assert.match(route,/recovery-key\?session=fixture-session-01/);return {version:1,deviceId,port:MESH_RECOVERY_PORT,credential};},protect:async s=>Buffer.from(s).toString('base64')});
+  const saved=await provisionMeshRecoveryKey({stateDir:c.stateDir,connection,session:'fixture-session-01',request:async(_connection,route,options)=>{assert.equal(route,`/devices/${deviceId}/recovery-key`);assert.deepEqual(options.body,{session:'fixture-session-01'});assert.equal(options.timeoutMs,10000);return {version:1,deviceId,port:MESH_RECOVERY_PORT,credential};},protect:async s=>Buffer.from(s).toString('base64')});
   assert.equal(saved,credential);assert.ok(!(await fs.readFile(path.join(c.stateDir,'mesh-recovery.dpapi'),'utf8')).includes(credential));
   assert.equal(await readMeshRecoveryKey({stateDir:c.stateDir,deviceId,unprotect:async s=>Buffer.from(s,'base64').toString()}),credential);
   await assert.rejects(readMeshRecoveryKey({stateDir:c.stateDir,deviceId:randomUUID(),unprotect:async s=>Buffer.from(s,'base64').toString()}),{code:'MESH_RECOVERY_CREDENTIAL_INVALID'});

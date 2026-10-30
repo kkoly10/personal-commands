@@ -1,0 +1,18 @@
+✔ signed string artifact fields retain the exact selected artifact (5.3324ms)
+✔ signed sha256 must be a string rather than a coercible array (1.1172ms)
+✔ signed url must be a string rather than a coercible array (0.7373ms)
+✔ demo preflight rejection records failure and reaches all fixture cleanup (4462.8011ms)
+✔ demo bootstrap rejection still closes the channel and removes its fixture root (353.9251ms)
+✔ demo gate-not-reached records a bounded failure and cleans up (4385.1662ms)
+✔ demo gate-timeout records a bounded failure and cleans up (11086.0949ms)
+✔ demo continues remaining cleanup after a transport cleanup error (4639.6449ms)
+✔ demo preserves its claim and records failure when releasing the claim fails (4634.1631ms)
+✔ normal demo still proves continuity, two effects and complete cleanup (4653.9616ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34366.6173

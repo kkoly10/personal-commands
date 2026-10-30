@@ -4,6 +4,7 @@ import path from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {hubRequest} from './transport.mjs';
 import {publicOutput,publicTransportOutput} from '../output-boundary.mjs';
+import {jsonStable} from '../utils.mjs';
 
 const terminalReasons=new Set(['DEVICE_AUTHENTICATION_REQUIRED','DEVICE_UNKNOWN_OR_REVOKED','DEVICE_SESSION_SUPERSEDED']);
 export function terminalWorkerExitCode(reason){return reason==='DEVICE_SESSION_SUPERSEDED'?78:terminalReasons.has(reason)?77:0;}
@@ -21,9 +22,9 @@ export function cloudResult(result){
 }
 
 export class DeviceWorker {
-  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4,statusMetadata=null}){
+  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,announce=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4,statusMetadata=null}){
     if(!Number.isInteger(maxConcurrent)||maxConcurrent<1||maxConcurrent>8)throw Object.assign(Error('DEVICE_CONCURRENCY_INVALID'),{code:'DEVICE_CONCURRENCY_INVALID'});
-    this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;this.statusMetadata=statusMetadata;
+    this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.announce=announce;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;this.statusMetadata=statusMetadata;
   }
   status(status,extra={}){
     // Telemetry is not command execution. A Windows reader/virus scanner can
@@ -67,11 +68,19 @@ export class DeviceWorker {
     if(this.stopped||this.isStopped())result={error:{code:'DEVICE_WORKER_STOPPED',outcome:'not_started'}};
     else if(Date.now()>=job.deadline)result={error:{code:'DEVICE_COMMAND_EXPIRED',outcome:'not_started'}};
     else if(typeof job.principal!=='string'||!/^[a-f0-9]{64}$/.test(job.principal))result={error:{code:'DEVICE_PRINCIPAL_INVALID',outcome:'not_started'}};
+    else if(job.tool==='system.admin.exec'&&(!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(job.adminTicket??'')||
+      typeof job.adminArgsCanonical!=='string'||job.adminArgsCanonical!==jsonStable(job.args)||
+      !/^[a-f0-9]{64}$/.test(job.fingerprint??'')||!Number.isSafeInteger(job.dispatchDeadline)||
+      job.dispatchDeadline<=Date.now()||job.dispatchDeadline>job.deadline))result={error:{code:'ADMIN_JOB_TRANSPORT_INVALID',outcome:'not_started'}};
     else try{
       // Preserve runtime policy, privacy, idempotency and per-client ownership.
       // The hub is a trusted transport, not a source of human authority.
-      result=publicTransportOutput(job.tool,await this.runtime.call(job.tool,job.args,{clientId:this.clientIdForPrincipal(job.principal)}));
-    }catch(e){result={error:{code:e.code??'DEVICE_EXECUTION_FAILED',message:publicOutput(e.message)}};}
+      result=publicTransportOutput(job.tool,await this.runtime.call(job.tool,job.args,{clientId:this.clientIdForPrincipal(job.principal),
+        ...(job.tool==='system.admin.exec'?{adminJob:{requestId:job.id,deviceId:this.config.deviceId,principal:job.principal,
+          fingerprint:job.fingerprint,dispatchDeadline:job.dispatchDeadline,deadline:job.deadline,
+          adminTicket:job.adminTicket,adminArgsCanonical:job.adminArgsCanonical}}:{})}));
+    }catch(e){result={error:{code:e.code??'DEVICE_EXECUTION_FAILED',message:publicOutput(e.message),
+      ...(e.code==='WINDOWS_NATIVE_FAILED'&&typeof e.details?.nativeType==='string'&&/^[A-Za-z][A-Za-z0-9]{0,79}$/.test(e.details.nativeType)?{nativeType:e.details.nativeType}:{})}};}
     // One attempt only. A lost acknowledgement is uncertain, never redelivery.
     await this.request(this.config,`/devices/${this.config.deviceId}/result`,{body:{id:job.id,session:this.session,result:cloudResult(result)}});
     }finally{clearInterval(timer);}
@@ -79,6 +88,11 @@ export class DeviceWorker {
   async run(){
     await this.status(this.announced?'connected':'connecting');
     while(!this.stopped&&!this.isStopped()){try{
+      // Announcement is repeatable metadata for this SAME session, not a
+      // command. A temporary TLS/network failure must not crash bootstrap or
+      // permit polling before identity/catalog publication is acknowledged.
+      if(this.announce&&!this.announced){await this.announce(this.session);this.announced=true;}
+      if(this.stopped||this.isStopped())break;
       if(this.activeJobs.size>=this.maxConcurrent){await Promise.race(this.activeJobs.values());continue;}
       // The existing AgentRuntime arbitrates conflicting resources. Dispatch
       // independent work concurrently instead of making health wait for a shell.

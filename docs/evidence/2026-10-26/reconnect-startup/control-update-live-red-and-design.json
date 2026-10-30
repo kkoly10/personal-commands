@@ -1,0 +1,65 @@
+{
+  "stalePanel": {
+    "snapshot": [
+      "Connection: offline\r\nFull Control selected; running-agent verification is pending.\r\nLast update: 2026-10-26T12:04:46.230Z\r\nDevice: 168acccf-016e-492c-8543-26b8b33c7049",
+      "Choose Full Control to run computer commands through your connected AI. Restricted limits commands. Stop and Private mode stay independent. Disconnect stays disconnected until Reconnect. Desktop control needs an awake, signed-in, unlocked Windows session."
+    ],
+    "processSource": "[stdout] {\n[stdout]     \"ProcessId\":  7156,\n[stdout]     \"CreationDate\":  \"\\/Date(1792990960040)\\/\",\n[stdout]     \"CommandLine\":  \"\\\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \\\"C:\\\\Users\\\\Komlan\\\\PersonalCommands\\\\releases\\\\7c4e5f667a0931149bf35b226b175a013ea8e711\\\\agent\\\\scripts\\\\device-control.ps1\\\" -StateDir \\\"C:\\\\Users\\\\Komlan\\\\.personal-commands-device\\\" -TaskName \\\"Personal Commands Device\\\"\"\n[stdout] }"
+  },
+  "manualCurrentPanel": {
+    "snapshot": [
+      "Connection: connected\r\nFull Control is enabled.\r\nLast update: 2026-10-26T12:27:11.073Z\r\nDevice: 168acccf-016e-492c-8543-26b8b33c7049",
+      "Choose Full Control to run computer commands through your connected AI. Restricted limits commands. Stop and Private mode stay independent. Disconnect stays disconnected until Reconnect. Desktop control needs an awake, signed-in, unlocked Windows session."
+    ],
+    "oldPanelRetirement": {
+      "pid": 7156,
+      "action": "quit",
+      "requested": true,
+      "confirmedExit": true,
+      "requestId": "64a08b52-0bb6-418f-86c2-6fde45952a14",
+      "requestState": "completed"
+    }
+  },
+  "liveReconnectAttempt": {
+    "error": {
+      "code": "LOCAL_OWNER_CONSENT_REQUIRED",
+      "message": "Windows action failed."
+    },
+    "requestId": "0752bd0e-d363-4420-82da-cd575e87a5b5",
+    "requestState": "completed"
+  },
+  "afterDeniedAttempt": {
+    "source": {
+      "createdAt": "2026-10-26T11:38:27.576Z",
+      "treeDigest": "816a8159338a9360a140d495bb97f5e8ca583787ab00bca048ab62558365f399",
+      "sourceCommit": "08bbecbc6259ec194ec417e8369dd1a37952f971"
+    },
+    "pid": 3896,
+    "status": {
+      "state": "connected",
+      "failures": 0,
+      "processId": 3896,
+      "telemetry": {
+        "failedWrites": 0
+      },
+      "updatedAt": "2026-10-26T12:33:48.480Z",
+      "ageSeconds": 0,
+      "activeCommands": 0,
+      "matchesCurrentProcess": true
+    }
+  },
+  "proposal": {
+    "plainShellRequest": {
+      "exit": null,
+      "status": "exited",
+      "signal": "SIGTERM"
+    },
+    "plainShellReadback": "[stdout] {\"pid\":9328,\"ppid\":19372,\"alive\":false,\"tick\":\"1793016645248\",\"now\":1793016666678}",
+    "desktopShellRequest": {
+      "exit": 0,
+      "status": "exited"
+    },
+    "desktopShellReadback": "[stdout] {\"pid\":6260,\"ppid\":8292,\"alive\":true,\"tick\":\"1793016883318\",\"now\":1793016883396}"
+  },
+  "signingPolicyEvent": "[stdout] [\n[stdout]     {\n[stdout]         \"message\":  \"Code Integrity determined that a process (\\\\Device\\\\HarddiskVolume3\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe) attempted to load \\\\Device\\\\HarddiskVolume3\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-Yo9jvI\\\\.state\\\\installer-handoffs\\\\dcc1b9044286b45ca24448daa9bc89a1d3ab9e311bdc6b2f8c91bcd86a33ae43\\\\installer.exe that did not meet the Enterprise signing level requirements or violated code integrity policy (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6}).\",\n[stdout]         \"id\":  3077,\n[stdout]         \"at\":  \"2026-10-26T12:36:08.9232666Z\"\n[stdout]     },\n[stdout]     {\n[stdout]         \"message\":  \"Code Integrity determined that a process (\\\\Device\\\\HarddiskVolume3\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe) attempted to load \\\\Device\\\\HarddiskVolume3\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-Yo9jvI\\\\.state\\\\installer-handoffs\\\\dcc1b9044286b45ca24448daa9bc89a1d3ab9e311bdc6b2f8c91bcd86a33ae43\\\\installer.exe that did not meet the Enterprise signing level requirements.\",\n[stdout]         \"id\":  3033,\n[stdout]         \"at\":  \"2026-10-26T12:36:08.9228237Z\"\n[stdout]     },\n[stdout]     {\n[stdout]         \"message\":  \"Code Integrity determined that a process (\\\\Device\\\\HarddiskVolume3\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe) attempted to load \\\\Device\\\\HarddiskVolume3\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-A7wDbd\\\\.state\\\\installer-handoffs\\\\2af1f995e38c181fcd006df35422d12e09c6a2c57d5c83ccb799dfd8bfaa63d5\\\\installer.exe that did not meet the Enterprise signing level requirements or violated code integrity policy (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6}).\",\n[stdout]         \"id\":  3077,\n[stdout]         \"at\":  \"2026-10-26T12:35:45.6595307Z\"\n[stdout]     },\n[stdout]     {\n[stdout]         \"message\":  \"Code Integrity determined that a process (\\\\Device\\\\HarddiskVolume3\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe) attempted to load \\\\Device\\\\HarddiskVolume3\\\\Users\\\\Komlan\\\\AppData\\\\Local\\\\Temp\\\\komlan-agent-test-A7wDbd\\\\.state\\\\installer-handoffs\\\\2af1f995e38c181fcd006df35422d12e09c6a2c57d5c83ccb799dfd8bfaa63d5\\\\installer.exe that did not meet the Enterprise signing level requirements.\",\n[stdout]         \"id\":  3033,\n[stdout]         \"at\":  \"2026-10-26T12:35:45.6592151Z\"\n[stdout]     }\n[stdout] ]"
+}

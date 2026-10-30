@@ -1,0 +1,180 @@
+{
+  "requestId": "46c789a5-661a-461c-965c-3b51b9eb6e9e",
+  "sessionId": "bd94b93a-258a-4438-9a07-07fd907f23b9",
+  "report": {
+    "fixture": "MAC_DUAL_CHROME_PUBLIC_TOOL_ACCEPTANCE",
+    "startedAt": "2026-10-28T16:15:02.682Z",
+    "ownedRendererProcessLimit": 2,
+    "source": {
+      "src/tools/browser.mjs": "e5863202ca2fc3bbed3cf24312f4ace6546daaa827d4f692e752f633f0f3eaa2",
+      "src/tools/mac-app-instances.mjs": "8da74d4b7b5c10aaac1a3b7638f0ea3675c1fb1b5d43c5ad0f8061f005163b1e",
+      "src/tools/mac-browser-routing.mjs": "141dc918185927345bbf3461c2b263aeb8bc4ddcd04c1d023d38c5851ab1f24d",
+      "src/tools/mac-exec.mjs": "e043581954abc69be3833c5e505bc369a8c10d31b90325adab7325a6552f675e",
+      "src/tools/mac.mjs": "fdaa4567468c7bbc44656850b3463e4d4c7bc6e5f3fdcb149fe687194d4639c2",
+      "tests/fixtures/mac-browser-instance-acceptance.mjs": "670154b6e0b3f449a2ed743fef2ab5a1ffa233425eff263b7d75d52c041958a4"
+    },
+    "passed": false,
+    "cleanup": [
+      {
+        "owner": "A",
+        "status": "OWNED_PROCESS_EXITED"
+      }
+    ],
+    "preexisting": [
+      {
+        "processId": 13057,
+        "processStart": "1792994003.719605",
+        "tabMetadataStatus": "unavailable",
+        "tabMetadataError": "BROWSER_COMMAND_FAILED",
+        "totalTabs": null,
+        "sha256": null
+      },
+      {
+        "processId": 16762,
+        "processStart": "1793103717.680394",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "processId": 16763,
+        "processStart": "1793103717.710631",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "processId": 87320,
+        "processStart": "1792823509.659600",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 3,
+        "sha256": "769d0dcdbe49a145087f3d84f3fc7d7753a11358297b04c54a9908d3622ade8c"
+      },
+      {
+        "processId": 98841,
+        "processStart": "1793183073.167390",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 1,
+        "sha256": "2b479882d52ba80c82d53c75742c2850dcaaf084e449c2b8521ed0e963dc615c"
+      }
+    ],
+    "failure": {
+      "code": "ERR_ASSERTION",
+      "message": "Missing expected rejection."
+    },
+    "effects": [
+      {
+        "negativeControls": "STALE_LIFETIME_AND_WRONG_NATIVE_TAB",
+        "noHTTPRequests": true
+      },
+      {
+        "navigate": {
+          "instance": {
+            "app": "Google Chrome",
+            "processId": 48489,
+            "processStart": "1793204105.954797",
+            "processIdentityBasis": "PROC_PIDTBSDINFO_START_TIME",
+            "bundleId": "com.google.Chrome",
+            "bundlePath": "/Applications/Google Chrome.app",
+            "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            "active": true,
+            "hidden": false,
+            "terminated": false
+          },
+          "windowId": "983752993",
+          "windowIndex": 1,
+          "tabId": "983752994",
+          "tabIndex": 1,
+          "url": "http://127.0.0.1:55774/changed?owner=A",
+          "title": "Personal Commands A /changed",
+          "activeUrl": "http://127.0.0.1:55774/changed?owner=A",
+          "activeTabId": "983752994",
+          "effectOutcome": "observed",
+          "browser": "Google Chrome",
+          "processId": 48489,
+          "processStart": "1793204105.954797",
+          "navigated": true,
+          "verified": true,
+          "targetIdentityBound": true,
+          "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+          "pageReadiness": "NOT_PROBED"
+        }
+      }
+    ],
+    "httpRequests": {
+      "A:/initial": 1,
+      "A:/changed": 1,
+      "A:/must-not-create": 1
+    },
+    "preexistingAfterCleanup": [
+      {
+        "processId": 13057,
+        "processStart": "1792994003.719605",
+        "tabMetadataStatus": "unavailable",
+        "tabMetadataError": "BROWSER_COMMAND_FAILED",
+        "totalTabs": null,
+        "sha256": null
+      },
+      {
+        "processId": 16762,
+        "processStart": "1793103717.680394",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "processId": 16763,
+        "processStart": "1793103717.710631",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "processId": 87320,
+        "processStart": "1792823509.659600",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 3,
+        "sha256": "769d0dcdbe49a145087f3d84f3fc7d7753a11358297b04c54a9908d3622ade8c"
+      },
+      {
+        "processId": 98841,
+        "processStart": "1793183073.167390",
+        "tabMetadataStatus": "observed",
+        "totalTabs": 1,
+        "sha256": "2b479882d52ba80c82d53c75742c2850dcaaf084e449c2b8521ed0e963dc615c"
+      }
+    ],
+    "preexistingCleanupPreservation": {
+      "allProcessLifetimesVerified": true,
+      "comparedTabInstances": [
+        16762,
+        16763,
+        87320,
+        98841
+      ],
+      "unverifiedTabInstances": [
+        13057
+      ],
+      "allTabMetadataVerified": false
+    },
+    "dispatchedBrowserMutations": [
+      {
+        "action": "navigate",
+        "processId": 48489,
+        "processStart": "1793204105.954797"
+      },
+      {
+        "action": "navigate",
+        "processId": 48489,
+        "processStart": "1793204105.954797"
+      },
+      {
+        "action": "open",
+        "processId": 48489,
+        "processStart": "1793204105.954797"
+      }
+    ],
+    "finishedAt": "2026-10-28T16:15:14.121Z"
+  },
+  "qualification": "Invalid timeout instrumentation: hardcoded 19 is Darwin SIGCONT, so the owned browser was not paused. This run proves no timeout behavior. The one created loopback tab was confined to the disposable root and that root exited; original process and readable-tab digests were unchanged. The fixture now uses os.constants.signals.SIGSTOP."
+}

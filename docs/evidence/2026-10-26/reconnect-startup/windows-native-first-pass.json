@@ -1,0 +1,228 @@
+{
+  "cwd": "C:\\Users\\Komlan\\Documents\\PC-Reconnect-TLS-20261026\\agent",
+  "pid": 13116,
+  "args": [
+    "--import",
+    "./tests/isolate-state-env.mjs",
+    "--test",
+    "--test-concurrency=1",
+    "tests/windows-reconnect-feedback.test.mjs",
+    "tests/windows-control-errors.test.mjs",
+    "tests/device-startup-reconnect.test.mjs",
+    "tests/device-startup-diagnostics.test.mjs",
+    "tests/device-tls.test.mjs",
+    "tests/device-worker-concurrency.test.mjs",
+    "tests/windows-reconnect-rollback.test.mjs",
+    "tests/windows-startup-recovery.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 50,
+      "kind": "stdout",
+      "text": "✔ Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly (77457.8847ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 51,
+      "kind": "stdout",
+      "text": "ℹ Independent timer recovery after launcher kill: 61035ms",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 52,
+      "kind": "stdout",
+      "text": "ℹ tests 43",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 53,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 54,
+      "kind": "stdout",
+      "text": "ℹ pass 42",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 55,
+      "kind": "stdout",
+      "text": "ℹ fail 1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 56,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 57,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 58,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 59,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 158063.5918",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 60,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 61,
+      "kind": "stdout",
+      "text": "✖ failing tests:",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 62,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 63,
+      "kind": "stdout",
+      "text": "test at tests\\windows-reconnect-feedback.test.mjs:14:1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 64,
+      "kind": "stdout",
+      "text": "✖ native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields (2363.057ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 65,
+      "kind": "stdout",
+      "text": "  SyntaxError: Unexpected end of JSON input",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 66,
+      "kind": "stdout",
+      "text": "      at JSON.parse (<anonymous>)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 67,
+      "kind": "stdout",
+      "text": "      at read (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-reconnect-feedback.test.mjs:16:326)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 68,
+      "kind": "stdout",
+      "text": "      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-reconnect-feedback.test.mjs:22:272)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 69,
+      "kind": "stdout",
+      "text": "      at async Test.run (node:internal/test_runner/test:1208:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 70,
+      "kind": "stdout",
+      "text": "      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 50,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-26T05:32:54.808Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1792992774784,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 1,
+  "nextLine": 71,
+  "rendered": "[stdout] ✔ Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly (77457.8847ms)\n[stdout] ℹ Independent timer recovery after launcher kill: 61035ms\n[stdout] ℹ tests 43\n[stdout] ℹ suites 0\n[stdout] ℹ pass 42\n[stdout] ℹ fail 1\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 158063.5918\n[stdout] \n[stdout] ✖ failing tests:\n[stdout] \n[stdout] test at tests\\windows-reconnect-feedback.test.mjs:14:1\n[stdout] ✖ native startup diagnostic reads bounded fixed metadata and refuses malformed or private fields (2363.057ms)\n[stdout]   SyntaxError: Unexpected end of JSON input\n[stdout]       at JSON.parse (<anonymous>)\n[stdout]       at read (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-reconnect-feedback.test.mjs:16:326)\n[stdout]       at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/PC-Reconnect-TLS-20261026/agent/tests/windows-reconnect-feedback.test.mjs:22:272)\n[stdout]       at async Test.run (node:internal/test_runner/test:1208:7)\n[stdout]       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)",
+  "sessionId": "9cbce2e5-caaf-4c7f-a432-3d838a59602d",
+  "startedAt": "2026-10-26T05:30:16.470Z",
+  "truncated": false,
+  "executable": "node",
+  "nextOffset": 71,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 16954,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 16954
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "hub-53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "3ed1114e-781d-414f-9a07-4395f0d17dd9",
+  "requestState": "completed"
+}

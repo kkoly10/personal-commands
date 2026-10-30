@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "installerSha256": "85e432f555985f99dfe900339cb6acd6db70ff6f3a97df853e7863178fe8f3ad",
+  "sourceCommit": "df6fc7630cb7878acc7ee91dde120a46ec36b2e2",
+  "treeDigest": "a66e9d90447b98ad34412d5e8c1e32a630a57ccd717a3a11e6becb8f989e1675",
+  "actualCompiledExecutable": true,
+  "nativeInstalledReadback": true,
+  "collisionRefused": true,
+  "syntheticControlsPreserved": true,
+  "liveInstallationChanged": false,
+  "root": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-compiled-nsis-owned-z1EtT3",
+  "logs": [
+    {
+      "step": "compiled-stage",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "step": "independent-installed-readback",
+      "exit": 0,
+      "stdout": "{\"ok\":true,\"sourceCommit\":\"df6fc7630cb7878acc7ee91dde120a46ec36b2e2\",\"treeDigest\":\"a66e9d90447b98ad34412d5e8c1e32a630a57ccd717a3a11e6becb8f989e1675\",\"createdAt\":\"2026-10-26T13:12:51.520Z\",\"fileCount\":1621,\"distribution\":\"development\",\"publisherAuthenticated\":false,\"sourceDirty\":false,\"platform\":\"win32\",\"arch\":\"x64\",\"nodeVersion\":\"v24.15.0\"}\n",
+      "stderr": ""
+    },
+    {
+      "step": "existing-destination-refusal",
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "ownedCleanupVerified": true
+}

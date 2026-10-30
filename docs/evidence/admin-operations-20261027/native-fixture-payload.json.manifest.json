@@ -1,0 +1,15 @@
+{
+  "mode": "fixture source only; no installation",
+  "gzipSha256": "85aaa571cbd604de68b7a7e756d4db9dbefffa454299ba7f6d1467d1dc7d3e70",
+  "gzipBytes": 21969,
+  "files": {
+    "agent/src/platform/windows-admin-operations.ps1": "4d03fac54a623e24b41696c0d0e8e3ac2485ca3404ecd18560ae2db3e8ed9004",
+    "agent/src/platform/windows-maintenance.ps1": "0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d",
+    "agent/src/platform/windows-maintenance-broker.ps1": "24fce9b18a11692a44acdf1e8395a987b5c03a673ef928182a6f8a86f374aa18",
+    "agent/src/platform/windows-maintenance-readiness.ps1": "6910400f8a458b32f4ba11aed55efbc991e16cdf2e139494c773e7a0dca89341",
+    "agent/src/platform/windows-portable-os.ps1": "c20eb8ecf09a7955a200c151e9095a41352382a42d49bf14d87453b936196f97",
+    "agent/scripts/install-windows-maintenance.ps1": "66cbecd6fb9b5c4f0a956e40781cdc83d2312de2f083faf932f46ad66e0260b9",
+    "agent/scripts/update-windows-maintenance.ps1": "d6bb7ad758d8445144898b6a09a17a801a35ca1f3dc02849838eb5a5a0348eef",
+    "agent/tests/windows-admin-operations-native.test.mjs": "63fc0ee05fefec802aa9d400bec3aa367b2101718724ef393b34fb41a94802eb"
+  }
+}

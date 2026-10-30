@@ -1,10 +1,12 @@
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
+import {assertNoUnmanagedMeshInstall} from './windows-installer-guard.mjs';
+import {submitSignedAdminJob} from './admin-job-ticket.mjs';
 const digest=x=>createHash('sha256').update(String(x)).digest('hex');
 const fail=code=>Object.assign(Error(code),{code});
 const stable=v=>Array.isArray(v)?'['+v.map(stable).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}':JSON.stringify(v);
 export class ConnectionStore {
- constructor({url,key,transport,fetchImpl=fetch,wait=delay}){this.url=url;this.key=key;this.transport=transport;this.fetch=fetchImpl;this.wait=wait;}
+ constructor({url,key,transport,fetchImpl=fetch,wait=delay,adminTicketPrivateKey=null}){this.url=url;this.key=key;this.transport=transport;this.fetch=fetchImpl;this.wait=wait;this.adminTicketPrivateKey=adminTicketPrivateKey;}
  async rpc(action,body={}){
   let r,result;
   try{
@@ -55,12 +57,16 @@ export class ConnectionStore {
  complete(deviceId,token,body){return this.rpc('complete',{...body,deviceId,tokenHash:digest(token)});}
  async call({deviceId,tool,args={},principal,requestId}){
   if(typeof principal!=='string'||!/^[a-f0-9]{64}$/.test(principal)||typeof tool!=='string'||tool.length>100||!args||typeof args!=='object'||Array.isArray(args))throw fail('DEVICE_INPUT_INVALID');
+  assertNoUnmanagedMeshInstall(tool,args);
   const argumentsBytes=Buffer.byteLength(JSON.stringify(args));
   if(argumentsBytes>65536)throw Object.assign(fail('DEVICE_INPUT_TOO_LARGE'),{maximumArgumentsBytes:65536,actualArgumentsBytes:argumentsBytes,effectOutcome:'not_started'});
   if(requestId!==undefined&&!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(requestId))throw fail('DEVICE_REQUEST_ID_INVALID');
   const id=requestId??randomUUID(),deadline=Date.now()+55000,executionDeadline=Date.now()+Math.max(55000,Math.min(Number(args.timeoutMs)||120000,1800000)+15000);
   try{
-   await this.rpc('submit',{id,deviceId,tool,args,principal,deadline:executionDeadline,dispatchDeadline:deadline,fingerprint:digest(stable({deviceId,tool,args,principal}))});
+   if(tool==='system.admin.exec'){
+    if(!this.adminTicketPrivateKey)throw fail('ADMIN_TICKET_SIGNER_NOT_CONFIGURED');
+    await submitSignedAdminJob(this,{id,deviceId,tool,args,principal,deadline:executionDeadline,dispatchDeadline:deadline},{privateKey:this.adminTicketPrivateKey});
+   }else await this.rpc('submit',{id,deviceId,tool,args,principal,deadline:executionDeadline,dispatchDeadline:deadline,fingerprint:digest(stable({deviceId,tool,args,principal}))});
    while(Date.now()<deadline+1000){
     const receipt=await this.rpc('result',{id,deviceId});
     if(!['queued','dispatched'].includes(receipt.state)){
@@ -72,7 +78,7 @@ export class ConnectionStore {
    if(['queued','dispatched'].includes(receipt.state))return {requestId:id,requestState:receipt.state,pending:true,instruction:'The computer is still working. Check devices.receipt with this deviceId and requestId. Do not replay the action.'};
    return {...receipt.result,requestId:id,requestState:receipt.state};
   }catch(error){
-   if(['CONNECTION_DATABASE_TIMEOUT','CONNECTION_DATABASE_UNAVAILABLE'].includes(error?.code))Object.assign(error,{requestId:id,deviceId,effectOutcome:'unknown'});
+   if(['CONNECTION_DATABASE_TIMEOUT','CONNECTION_DATABASE_UNAVAILABLE','ADMIN_TICKET_STORAGE_UNCONFIRMED'].includes(error?.code))Object.assign(error,{requestId:id,deviceId,effectOutcome:'unknown'});
    throw error;
   }
  }

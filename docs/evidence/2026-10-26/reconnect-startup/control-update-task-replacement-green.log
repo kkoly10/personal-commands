@@ -1,0 +1,15 @@
+✔ control panel resolves the selected task on every refresh instead of retaining its launch release (5.5276ms)
+✔ installer launches only its first-party controls through the desktop shell, with no breakaway or elevation (3.3453ms)
+✔ native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets (3204.1161ms)
+✔ actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls (16746.4867ms)
+ℹ Prior native fixture windows: [{"handle":65800084,"pid":17628,"window":"Personal Commands - Control - This Windows PC"},{"handle":75105806,"pid":13792,"window":"Personal Commands - Control - This Windows PC"}]
+ℹ Observed native owner UI launch: {"windowNumber":87623636,"processId":11824,"previousPanelState":"PREVIOUS_CLOSE_REQUESTED","connectionVerified":false,"opened":true,"previousCloseRequested":[17628]}
+ℹ {"view":{"currentView":{"control":{"effectiveMode":"full","configuredMode":"full","selectionReason":"LOCAL_USER_FULL_CONTROL"},"processId":14252,"deviceId":"owned-control-fixture","reason":null,"status":"connected","updatedAt":"2026-10-26T12:42:38.442Z"},"oldView":{"updatedAt":"2026-10-26T12:42:37.927Z","status":"offline","reason":"No current worker heartbeat","deviceId":"owned-control-fixture"},"selected":"C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-control-update-owned-W7ds8y\\new café release\\scripts\\start-device.mjs"},"statusText":"Connection: connected\r\nFull Control is enabled.\r\nLast update: 2026-10-26T12:42:48.212Z\r\nDevice: owned-control-updated\r\nStop marker is present: tools remain held. This window does not clear it.","ownerPanelPid":11824,"launcherRootExited":true,"ownerPanelSurvived":true,"priorClosed":true,"foreignPreserved":true,"duplicatePrevented":true,"controlsPreserved":true,"actualTaskReplacementObserved":true}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20084.2901

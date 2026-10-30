@@ -25,6 +25,7 @@ import {effectiveAuthorizationConfig} from './authorization/effective-config.mjs
 import {ProfilePolicyGate} from './authorization/policy-gate.mjs';
 import {VerifiedTargetRegistry} from './authorization/target-registry.mjs';
 import {readRuntimeProvenance} from './installation/runtime-provenance.mjs';
+import {assertNoUnmanagedMeshInstall} from './platform/windows-installer-guard.mjs';
 import {policyReadiness} from './capability-contracts.mjs';
 import {taskSchema,expectationsMatch} from './tasks/task-schema.mjs';
 import {taskRequestReceipt,taskConsentContract} from './tasks/task-request-context.mjs';
@@ -74,8 +75,8 @@ export class AgentRuntime {
       finally{this.checkingKill=false;}
     },100);this.killWatcher.unref();return this;
   }
-  async _stopDownloads({includeHuman=false}={}){this.registry.maintenance?.cancelAll({includeHuman});this.registry.browserSessions?.suspend({includeHuman});this.registry.searches?.stop({includeHuman});const jobs=await this.registry.get('download.list')?.handler({}).catch(()=>null);for(const job of jobs?.downloads??[])if(job.status==='running'&&(includeHuman||this.downloadOwners.get(job.id)?.kind!=='human'))await this.registry.get('download.cancel')?.handler({id:job.id}).catch(()=>{});}
-  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);this.registry.maintenance?.close();const routinesClosed=this.routines.close();const searchesClosed=this.registry.searches?.close();const browsersClosed=Promise.resolve(this.registry.browserSessions?.media?.close()).then(()=>this.registry.browserSessions?.shutdown());this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));return this.closing=Promise.all([this.coordinator.whenIdle(),routinesClosed,processesClosed,searchesClosed,browsersClosed]).then(()=>this.authority.release());}
+  async _stopDownloads({includeHuman=false}={}){this.registry.maintenance?.cancelAll({includeHuman});this.registry.admin?.cancelAll({includeHuman});this.registry.browserSessions?.suspend({includeHuman});this.registry.searches?.stop({includeHuman});const jobs=await this.registry.get('download.list')?.handler({}).catch(()=>null);for(const job of jobs?.downloads??[])if(job.status==='running'&&(includeHuman||this.downloadOwners.get(job.id)?.kind!=='human'))await this.registry.get('download.cancel')?.handler({id:job.id}).catch(()=>{});}
+  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);this.registry.maintenance?.close();this.registry.admin?.close();const routinesClosed=this.routines.close();const searchesClosed=this.registry.searches?.close();const preserveBrowsers=process.platform==='darwin'&&(this.config.platform??process.platform)==='darwin'&&this.config.managedBrowserHeadless!==true;const browsersClosed=preserveBrowsers?Promise.resolve().then(()=>this.registry.browserSessions?.shutdown({preserveBrowsers:true})):Promise.resolve(this.registry.browserSessions?.media?.close()).then(()=>this.registry.browserSessions?.shutdown());this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));const pending=[this.coordinator.whenIdle(),routinesClosed,processesClosed,searchesClosed,browsersClosed];return this.closing=preserveBrowsers?Promise.allSettled(pending).then(async results=>{const failures=results.filter(r=>r.status==='rejected').map(r=>r.reason);try{await this.authority.release();}catch(error){failures.push(error);}if(failures.length)throw new AggregateError(failures,'Agent teardown incomplete');}):Promise.all(pending).then(()=>this.authority.release());}
   async assertAiMetadataAccess(){this.privacy.begin('agent.capabilities');this.remoteSessions.assertAiToolAllowed('agent.capabilities');if(await killSwitchActive(this.config))throw new PolicyError('Kill switch active.','KILL_SWITCH_ACTIVE');}
   listTools(){return [...this.registry.values()].map(({name,description,meta,inputSchema})=>({name,description,annotations:meta.annotations,inputSchema,availability:this.nativeProviders.has(name)?{supported:true,provider:this.config.platform??process.platform,verification:'REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE'}:capabilityAvailability(name,this.config.platform??process.platform)}));}
   async describeTools(){const effective=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);return this.listTools().map(t=>({...t,readiness:policyReadiness(effective,this.registry.get(t.name).meta,t.availability)}));}
@@ -92,6 +93,13 @@ export class AgentRuntime {
     return Object.freeze({
       identity:Object.freeze({clientId:p.clientId,kind:p.kind,generation:p.generation??1}),
       call:(name,args)=>{if(revoked)return Promise.reject(new PolicyError('Client has been revoked.','CLIENT_REVOKED'));return this.call(name,args,{principalToken:token});},
+      // Signed-job metadata belongs to the authenticated transport, not tool
+      // arguments. Retain this client's opaque runtime authority in the closure.
+      callSignedAdmin:(args,adminJob)=>{
+        if(revoked)return Promise.reject(new PolicyError('Client has been revoked.','CLIENT_REVOKED'));
+        if(typeof adminJob?.principal!=='string'||!/^[a-f0-9]{64}$/.test(adminJob.principal)||p.clientId!=='hub-'+adminJob.principal)return Promise.reject(new PolicyError('Signed administrator job required.','ADMIN_JOB_TRANSPORT_INVALID'));
+        return this.call('system.admin.exec',args,{principalToken:token,adminJob});
+      },
       runTask:request=>{if(revoked)return Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED'));return this.runTask(request,{principalToken:token});},
       resumeTask:request=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.runTask(request,{principalToken:token,resume:true}),
       taskStatus:operationId=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.taskStatus(operationId,{principalToken:token}),
@@ -120,7 +128,7 @@ export class AgentRuntime {
   }
   resumeTask(request,invocation={}){return this.runTask(request,{...invocation,resume:true});}
   workflow(request,invocation={}){const {tool,args}=prepareWorkflow(request);return this.call(tool,args,invocation);}
-  revokeClient(clientId){this.registry.maintenance?.cancelOwner(clientId);this.liveClients.delete(clientId);this.registry.searches?.stop({owner:clientId});this.processManager.stopOwner(clientId);for(const task of this.activeTasks.values())if(task.clientId===clientId)task.controller.abort();for(const [id,owner]of this.downloadOwners)if(owner.clientId===clientId)this.registry.get('download.cancel')?.handler({id}).catch(()=>{});}
+  revokeClient(clientId){this.registry.maintenance?.cancelOwner(clientId);this.registry.admin?.cancelOwner(clientId);this.liveClients.delete(clientId);this.registry.searches?.stop({owner:clientId});this.processManager.stopOwner(clientId);for(const task of this.activeTasks.values())if(task.clientId===clientId)task.controller.abort();for(const [id,owner]of this.downloadOwners)if(owner.clientId===clientId)this.registry.get('download.cancel')?.handler({id}).catch(()=>{});}
   _metadataContext(invocation){const c=this._context(invocation);c.assertActive?.();if(c.kind!=='human'){this.privacy.begin('task.status');this.remoteSessions.assertAiToolAllowed('task.status');}return c;}
   async taskStatus(operationId,invocation={}){const c=this._metadataContext(invocation),epoch=c.kind!=='human'?this.privacy.begin('task.status'):null;const record=await this.tasks.status({clientId:c.clientId,operationId});c.assertActive?.();if(epoch)this.privacy.assertCurrent(epoch);if(await killSwitchActive(this.config))throw new PolicyError('Emergency stop active.','KILL_SWITCH_ACTIVE');return {...record,observationScope:'HISTORICAL_EXECUTION_RECORD',currentTargetsReobserved:false};}
   async cancelTask(operationId,invocation={}){const c=this._metadataContext(invocation),record=await this.taskStatus(operationId,invocation);const active=this.activeTasks.get(record.id);if(active){active.controller.abort();return {taskId:record.id,cancellationRequested:true};}if(record.status==='completed')return record;return this.tasks.update(record.id,{status:record.status==='committing'||record.inFlight?.sideEffect?'uncertain':'paused',reasonCode:'TASK_CANCELLED'});}
@@ -163,7 +171,9 @@ export class AgentRuntime {
     const tool=this.registry.get(toolName);if(!tool)throw new AgentError('Unknown capability.','TOOL_NOT_FOUND');
     const parsed=this.schemas.get(toolName).safeParse(args);
     if(!parsed.success)throw new AgentError('Arguments do not match the capability schema.','INVALID_ARGUMENT');
-    const context=this._context(invocation);if(!this.nativeProviders.has(toolName))assertPlatformCapability(toolName,this.config.platform??process.platform);
+    const context=this._context(invocation);
+    if(toolName==='system.admin.exec')context.adminJob=invocation.adminJob;
+    if(!this.nativeProviders.has(toolName))assertPlatformCapability(toolName,this.config.platform??process.platform);
     let began=false;
     try{return await this.coordinator.run({tool:toolName,meta:tool.meta,args:parsed.data,clientId:context.clientId,actorKind:context.kind,signal:invocation.signal},async lease=>{
       began=true;this._context(invocation);
@@ -272,6 +282,7 @@ export class AgentRuntime {
       if(['download.status','download.cancel'].includes(toolName)&&context.kind!=='human'){const job=await this.registry.get('download.status').handler({id:args.id});if((job.ownerClientId??'legacy-mcp')!==context.clientId)throw new PolicyError('Download belongs to another authenticated client.','DOWNLOAD_OWNER_MISMATCH');}
       const effective=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);
       await authorize(effective,{...tool.meta,toolName},args,{actorKind:context.kind});
+      assertNoUnmanagedMeshInstall(toolName,args,this.config.platform??process.platform);
       if(this.config.authorizationPolicyEnforced===true)await this.profilePolicy.enforce({tool:toolName,meta:tool.meta,args,
         privateHuman:isAi&&(this.privacy.refresh().privateHuman||this.remoteSessions.privateHumanActive()),killSwitch:await killSwitchActive(this.config)});
       await fence();
@@ -279,7 +290,9 @@ export class AgentRuntime {
       if(genericReceipt){const reservation=await this.idempotency.reserve(toolName,effectArgs);reserved=reservation.reserved;
         if(reservation.replay!=null){await fence();ok=true;return publicOutput({...reservation.replay,idempotentReplay:true});}}
       await fence();
-      const handlerContext={effectiveConfig:effective,actorKind:context.kind,ownerClientId:context.clientId,taskId:context.taskId,signal:context.signal,assertActive:fence,recheckAuthorization:async()=>{const current=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);await authorize(current,{...tool.meta,toolName},args,{actorKind:context.kind});await fence();},
+      const handlerContext={effectiveConfig:effective,actorKind:context.kind,ownerClientId:context.clientId,taskId:context.taskId,signal:context.signal,assertActive:fence,
+        ...(toolName==='system.admin.exec'?{adminJob:context.adminJob}:{}),
+        recheckAuthorization:async()=>{const current=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);await authorize(current,{...tool.meta,toolName},args,{actorKind:context.kind});await fence();},
         canRunDiagnostics:()=>!this.closed&&!this.privacy.refresh().privateHuman&&!this.remoteSessions.privateHumanActive()};
       let raw=await this.processManager.runWithOwner(handlerContext,()=>tool.handler(args,handlerContext));
       if(context.kind!=='human'&&['process.list','terminal.list'].includes(toolName))raw={...raw,sessions:raw.sessions.filter(s=>(s.ownerClientId??'legacy-mcp')===context.clientId)};

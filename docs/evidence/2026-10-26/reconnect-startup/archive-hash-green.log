@@ -1,0 +1,14 @@
+✔ archive file sourceSha256 describes the actual captured bytes, separately from the path manifest (37.943792ms)
+✔ directory archive input identifies its tree digest without mislabelling it as a raw-file SHA (28.854292ms)
+✔ CAP-05 failed archive creation leaves existing output byte-for-byte intact (4.73575ms)
+✔ CAP-05 a creation failure before publication never creates a destination (3.780083ms)
+✔ CAP-05 archive publication rejects replacing its own input or writing inside the captured source tree (2.014291ms)
+✔ CAP-05 real Mac ZIP generation/extraction verifies Unicode, hidden bytes and preserved unrelated output (192.329583ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 328.481458

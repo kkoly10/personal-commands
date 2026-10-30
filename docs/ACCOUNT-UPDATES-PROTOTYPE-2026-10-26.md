@@ -1,5 +1,7 @@
 # Account-wide updates without interrupting work — development prototype
 
+October29 continuation: [adversarial repairs and real runtime integration](ACCOUNT-UPDATES-REPAIR-AND-INTEGRATION-2026-10-29.md), reconciled SCOPE-077. Original SCOPE-065/source acceptance below is historical. Source qualification, installed delivery and public distribution remain distinct.
+
 ## Owner clarification and scope
 
 **There are no customers.** Komlan confirmed this on October 26, 2026. Personal Commands is being developed and tested on the owner's computers and cloud development resources. First solve consistent updates for this one enrolled account. Cross-account/publisher-wide distribution is a later phase, not an existing deployment audience or a reason to avoid authorized experiments.

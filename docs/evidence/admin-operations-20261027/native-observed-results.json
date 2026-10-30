@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-10-27",
+  "evidenceType": "Summary transcribed from actual Personal Commands process receipts and fresh independent readbacks; not a fabricated raw TAP file",
+  "windowsHost": "DESKTOP-MROET3A",
+  "windowsDeviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "liveRelease": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+  "nativeAdminTests": {
+    "initialReadOnlyCases": {"passed": 8, "failed": 0, "skipped": 0},
+    "originalAdversarialRed": {"requestId": "5d2c3456-fd11-4b07-8b7a-8cd5855ee599", "sessionId": "9430830f-a7f0-4a3b-b511-d1b383b3dca1", "passed": 0, "failed": 3, "exitCode": 1},
+    "correctedCombinedRun": {
+      "requestId": "0ee42cb3-9c13-4ca5-9eaa-4f4da117d547",
+      "sessionId": "aecf9319-c6c4-4ec1-8310-c65ecd34e296",
+      "startedAt": "2026-10-27T17:23:02Z",
+      "passed": 11, "failed": 0, "skipped": 0, "exitCode": 0,
+      "durationMs": 7635.8661,
+      "scope": ["real Windows PowerShell parsing", "exact request fingerprints and Unicode", "active/default/last-link refusal", "service identity and trust boundaries", "standard-token privilege refusal", "live adapter read-only observation", "owner Stop/cancel/lease/parent checks", "production broker watchdog AST block stops an owned blocked disposable process"]
+    },
+    "correctedSourceSha256": {
+      "windows-admin-operations.ps1": "5fb96636a5f8c683a5741d265b10fdfdbdb802653a311b3f4803803eb483a14a",
+      "windows-maintenance-broker.ps1": "7399b78688d5d47cf2080efdbd9ab549720b452ea1a927633c89bcdb49e8cf71",
+      "windows-admin-operations-native.test.mjs": "a7ba41dd647c57c49590116eeeba4dcce418e1762bb9c1c12c34f76c7893ec50"
+    }
+  },
+  "installerHandoffTests": {
+    "initialRun": {"sessionId": "c9fa3b0e-db93-4ed3-a9b1-8f57560f0903", "passed": 2, "failed": 3, "exitCode": 1, "cause": "Test bundle mistakenly retained the installed three-argument LaunchInstaller dependency while candidate calls the four-argument method. This was a fixture mismatch, not proof of candidate runtime failure."},
+    "correctedDependency": {"file": "native/windows/process-job.ps1", "sha256": "40b35ca7bb63a335ae56d2f48756b4e94f72f2ba758439e85fccf1ee3802edf0"},
+    "correctedRun": {
+      "requestId": "6a955a86-f559-4e92-8881-208c90b1e1bb",
+      "sessionId": "bdf30e4b-37a8-4985-8c0a-4cc89365a27a",
+      "startedAt": "2026-10-27T17:36:46.115Z", "endedAt": "2026-10-27T17:37:34.394Z",
+      "passed": 5, "failed": 0, "skipped": 0, "exitCode": 0, "durationMs": 47747.2306,
+      "scenarios": [
+        {"control": "custom-stop", "nonce": "6c25af4a-d58f-4520-93af-412ece132b63", "installerSurvivedLauncherExit": true, "descendantSurvivedLauncherExit": true, "heartbeatAdvanced": true, "bothStoppedOnOwnerControl": true, "controlBytesPreserved": true, "duplicateLaunchPrevented": true, "changedRetryPreservedReceipt": true},
+        {"control": "remote-privacy", "nonce": "e7f2bc13-45f2-46ba-9d5f-8c58a88d0e9e", "installerSurvivedLauncherExit": true, "descendantSurvivedLauncherExit": true, "heartbeatAdvanced": true, "bothStoppedOnOwnerControl": true, "controlBytesPreserved": true, "duplicateLaunchPrevented": true, "changedRetryPreservedReceipt": true},
+        {"control": "normal-exit", "nonce": "3bbdf204-5035-412d-9616-4b38e40b70df", "installerSurvivedLauncherExit": true, "descendantSurvivedLauncherExit": true, "heartbeatAdvanced": true, "installerAndDescendantStopped": true, "controlBytesPreserved": true, "duplicateLaunchPrevented": true, "changedRetryPreservedReceipt": true}
+      ],
+      "scopeLimit": "Disposable installer and descendants, not a real owner-agent upgrade or restored release. installationVerified and rollbackVerified remained false."
+    },
+    "nativeEvidenceDirectory": "C:\\Users\\Komlan\\Documents\\PC-Installer-Handoff-Fixture-20261027\\evidence-corrected"
+  },
+  "fullAgentRegression": {"requestId": "c0ebd170-c0c3-4ba5-a5be-ec3abdb830a7", "sessionId": "60fd4f5b-5b57-476c-9289-097812c494bd", "endedAt": "2026-10-27T17:41:14.370Z", "tests": 1274, "passed": 1075, "failed": 0, "skipped": 199, "exitCode": 0, "log": "full-agent-final.log"},
+  "postTestReadback": {"requestId": "c1dc59c0-d631-4f67-bf6a-47528a3880af", "checkedAt": "2026-10-27T13:41:27.9095352-04:00", "osBuild": "18363", "activeAdapter": "TP-Link Wireless USB Adapter #2", "activeAdapterState": "Up", "intelProblemCode": 22, "remainingOwnedFixtureTasks": 0, "liveProcessJobFileSha256": "e2f8c14f0615211ad32bdbf1feb4807f0d78677d7d1daabcb424f94f9a3e6aca"},
+  "productionAgentReplaced": false,
+  "protectedExecutorUpdated": false,
+  "ownerNetworkChanged": false,
+  "actualPrivilegedAdminEffectQualified": false,
+  "realReleaseUpgradeRollbackQualified": false,
+  "independentExternalReviewerCompleted": false,
+  "externalReviewNote": "Attempted read-only Claude CLI review stopped at expired OAuth authentication. No external review is claimed. The documented adversarial findings and red/green regressions were performed in this run."
+}
