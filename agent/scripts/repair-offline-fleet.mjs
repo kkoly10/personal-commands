@@ -17,18 +17,24 @@ export function parseOfflineRepairArgs(args){
  return options;
 }
 export async function offlineRepairMain(args){
- if(process.platform!=='linux'||process.arch!=='x64'||process.getuid()===0)fail('OFFLINE_REPAIR_SERVICE_USER_REQUIRED');
+ if(!['linux','win32'].includes(process.platform)||process.arch!=='x64'||process.platform==='linux'&&process.getuid()===0)fail('OFFLINE_REPAIR_SERVICE_USER_REQUIRED');
  const options=parseOfflineRepairArgs(args);
  const ownRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
- if(path.resolve(options['--installed-root'])!==ownRoot||await fs.realpath(process.execPath)!==path.join(ownRoot,'runtime/node')||process.execArgv.length||Object.entries(process.env).some(([name,value])=>['node_options','node_path'].includes(name.toLowerCase())&&value))fail('OFFLINE_REPAIR_VERIFIED_PACKAGE_REQUIRED');
+ const same=(a,b)=>process.platform==='win32'?a.toLowerCase()===b.toLowerCase():a===b;
+ if(!same(path.resolve(options['--installed-root']),ownRoot)||!same(await fs.realpath(process.execPath),path.join(ownRoot,'runtime',process.platform==='win32'?'node.exe':'node'))||process.execArgv.length||Object.entries(process.env).some(([name,value])=>['node_options','node_path'].includes(name.toLowerCase())&&value))fail('OFFLINE_REPAIR_VERIFIED_PACKAGE_REQUIRED');
  await assertExistingFleetDirectories({stateDir:options['--state-dir'],connectionStateDir:options['--connection-state-dir'],installedRoot:options['--installed-root']});
  const proof=await readPrivateJson(options['--cold-process-proof'],{maxBytes:16384}),envelope=JSON.parse((await readPublisherInput(options['--offer'],65536)).toString('utf8'));
- if(!proof||Object.keys(proof).sort().join(',')!=='cgroup,retiredProcesses')fail('OFFLINE_REPAIR_COLD_PROOF_REQUIRED');
+ if(process.platform==='linux'&&(!proof||Object.keys(proof).sort().join(',')!=='cgroup,retiredProcesses'))fail('OFFLINE_REPAIR_COLD_PROOF_REQUIRED');
+ if(process.platform==='win32'&&!same(options['--connection-file'],path.join(options['--connection-state-dir'],'cloud-connection.dpapi')))fail('OFFLINE_REPAIR_USAGE');
  const previous={AGENT_STATE_DIR:process.env.AGENT_STATE_DIR,KILL_SWITCH_FILE:process.env.KILL_SWITCH_FILE};
  try{
   process.env.AGENT_STATE_DIR=options['--state-dir'];process.env.KILL_SWITCH_FILE=options['--kill-switch-file'];
-  const config=await loadConfig({runtimeRole:'browser-only-worker'});config.deviceConnectionStateDir=options['--connection-state-dir'];config.arch=process.arch;
+  const config=await loadConfig({runtimeRole:process.platform==='win32'?'desktop':'browser-only-worker'});config.deviceConnectionStateDir=options['--connection-state-dir'];config.arch=process.arch;
   const trust=freshFleetTrust();
+  if(process.platform==='win32'){
+   const {repairWindowsOfflineFleet}=await import('../src/companion/windows-offline-fleet-repair.mjs'),{readConnection}=await import('../src/companion/connection.mjs');
+   return await repairWindowsOfflineFleet({config,stateDir:options['--connection-state-dir'],installedRoot:options['--installed-root'],envelope,releaseTrust:{...trust,accountId:options['--account-id']},readConnection:async()=>{const connection=await readConnection(options['--connection-state-dir']);if(connection.url!==trust.serviceOrigin)fail('OFFLINE_REPAIR_IDENTITY_MISMATCH');return connection;},expectedChannelSha256:options['--expected-channel-sha256'],repairId:options['--repair-id'],proof});
+  }
   return await repairOfflineFleet({config,stateDir:options['--connection-state-dir'],installedRoot:options['--installed-root'],envelope,releaseTrust:{...trust,accountId:options['--account-id']},readConnection:async()=>{const connection=await readPrivateJson(options['--connection-file'],{maxBytes:16384});if(connection?.url!==trust.serviceOrigin)fail('OFFLINE_REPAIR_IDENTITY_MISMATCH');return connection;},expectedChannelSha256:options['--expected-channel-sha256'],repairId:options['--repair-id'],cgroup:proof.cgroup,retiredProcesses:proof.retiredProcesses});
  }finally{for(const [key,value]of Object.entries(previous)){if(value===undefined)delete process.env[key];else process.env[key]=value;}}
 }

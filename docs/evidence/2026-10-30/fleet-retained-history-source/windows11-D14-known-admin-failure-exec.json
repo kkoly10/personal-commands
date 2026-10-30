@@ -1,0 +1,17 @@
+{
+  "observedCompletedAt": "2026-10-30T16:03:08.828Z",
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+      },
+      {
+        "type": "text",
+        "text": "{\"state\":\"submitted\",\"pending\":true,\"requestId\":\"ace11196-8c43-4f68-b290-14fdc7839645\",\"instruction\":\"Inspect this same operation with system.admin.status. Do not submit a new command to retry an unconfirmed effect.\",\"operationId\":\"fleet_D14_admin_closed_failure_20261030\",\"effectOutcome\":\"unconfirmed\",\"requestedOutcomeVerified\":false,\"requestState\":\"completed\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

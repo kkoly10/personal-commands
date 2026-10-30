@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-30T16:04:30.735Z",
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "actualReadOnly": true,
+  "queryCount": 1,
+  "sourceHashes": {
+    "src/updates/runtime-readiness.mjs": "3b1f90936e00af510c87946bd791424b2b9ead8105f1fb9d4fcaab8b71dec35f",
+    "src/platform/windows-maintenance-observer.mjs": "260d049cae2d4988ca6c177f99a6fccc8a4d368bc01f136753e2630ef52f5e29",
+    "src/platform/windows-maintenance-observer.ps1": "bf0437eba45dee9caef5db9f69162b013fe1a00448bf95b967901c264654462e"
+  },
+  "requestId": "ace11196-8c43-4f68-b290-14fdc7839645",
+  "id": "5af856737ee4ece217365794bb4b306f0c733df93269a8b69668a343a074580f",
+  "requestSha256": "19f8d4da5728d7a63315cb7d662c5659f80d47e3ba80b1c5ce7fd62257d35e38",
+  "verified": true,
+  "row": {
+    "id": "5af856737ee4ece217365794bb4b306f0c733df93269a8b69668a343a074580f",
+    "requestSha256": "19f8d4da5728d7a63315cb7d662c5659f80d47e3ba80b1c5ce7fd62257d35e38",
+    "state": "failed",
+    "completed": false,
+    "executionEnded": true
+  },
+  "localRequestBytesUnchanged": true,
+  "nativeFailureTruthPreserved": true,
+  "stdoutOrStderrRead": false,
+  "requestCredentialsExported": false,
+  "statusHandlerCalled": false,
+  "wakeOrDispatchCalled": false,
+  "historyOrControlWrites": false,
+  "protectedFilesChangedByThisOperation": false,
+  "installedAgentUpdated": false,
+  "nativeFixtureOwnedByRoot": true,
+  "nodeVersion": "v24.22.2"
+}
