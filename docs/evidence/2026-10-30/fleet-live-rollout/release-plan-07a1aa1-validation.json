@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "kind": "unsigned-local-fleet-plan-validation-v1",
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "planSha256": "2b63d2b457e47152a7cd0fa419d024e87510a6a5023528285dfdae07d23d962d",
+  "releaseId": "fleet-07a1aa112e82-20261030",
+  "sequence": 1,
+  "accountId": "53e31f249725e073d9aea176bea6d9f50e0d287b13bb002103379fa43fb9da7b",
+  "deviceIds": [
+    "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "168acccf-016e-492c-8543-26b8b33c7049",
+    "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "b4ff2339-14ae-46a1-a4c7-e4de031bba66"
+  ],
+  "issuedAt": 1793366680700,
+  "issuedAtUtc": "2026-10-30T13:24:40.700Z",
+  "expiresAt": 1793971480700,
+  "expiresAtUtc": "2026-11-06T13:24:40.700Z",
+  "schemaExact": true,
+  "localSourceProfileArchiveBindingsVerified": true,
+  "protectedComponentBaselineMatched": 11,
+  "publicKeyId": "owner-fleet-20261030",
+  "publicKeySpkiSha256": "a5b38e42128676a238be5ba07bb343d0ea07b047bc942bc35a56eb236fb7a6b6",
+  "buildWithoutSignerRefused": "FLEET_PUBLICATION_SIGNER_MISMATCH",
+  "signed": false,
+  "published": false,
+  "apiCalled": false,
+  "artifacts": [
+    {
+      "platform": "darwin",
+      "arch": "arm64",
+      "runtimeRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\macos-arm64\\runtime",
+      "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+      "treeDigest": "7762d647377035f0063a5b865c0b8b5b2fa060f90e802f5627dbc0bb50b049f6",
+      "executableProfile": "personal-commands-executable-v1",
+      "fileCount": 1984,
+      "archivePath": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\personal-commands-07a1aa112e82-macos-arm64.tar.gz",
+      "archiveBytes": 43928060,
+      "archiveSha256": "c969c88275c29939f0090462dc3d42314491350ae6744d6fd5c5a21d4b4a5a5c",
+      "nativePinsMatched": 9,
+      "qualificationChecks": 221
+    },
+    {
+      "platform": "win32",
+      "arch": "x64",
+      "runtimeRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\prepared\\pc-executable-build-J4SjEw",
+      "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+      "treeDigest": "8f6a9a61ba6fceed425493a4c031b3c8d31eddfa49f8caf5aaf7849df45cde8e",
+      "executableProfile": "personal-commands-executable-v1",
+      "fileCount": 2013,
+      "archivePath": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\personal-commands-07a1aa112e82-win32-x64.tar.gz",
+      "archiveBytes": 39398415,
+      "archiveSha256": "32eece27fd07272899152f0d8b2eb492594777efcf33de8f7026c4a6366d0853",
+      "nativePinsMatched": null,
+      "qualificationChecks": 1600
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "runtimeRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\linux-x64\\runtime",
+      "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+      "treeDigest": "cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696",
+      "executableProfile": "personal-commands-executable-v1",
+      "fileCount": 1974,
+      "archivePath": "C:/Users/Komlan/Documents/New project/outputs/shared-fleet-updater-20261030/linux-qualification/linux-runtime-07a1aa1-node24.22.2.tar.gz",
+      "archiveBytes": 50112190,
+      "archiveSha256": "20b48b3f505ac701dbedf3a48ca15ab6ecf2cdfb3a37abe69fac9d88fc0e93f1",
+      "nativePinsMatched": null,
+      "qualificationChecks": 154
+    }
+  ],
+  "limitsFile": "release-plan-07a1aa1-limits.json"
+}

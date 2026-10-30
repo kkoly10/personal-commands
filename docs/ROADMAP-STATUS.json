@@ -6698,12 +6698,12 @@
       },
       "installedBootstrapEnabled": false,
       "installedBootstrapGapEvidence": "docs/evidence/2026-10-29/account-updates/installed-bootstrap-gap-assessment-aa1686bb.json",
-      "productionReleasePublished": false,
+      "productionReleasePublished": true,
       "actualCloudContinuityQualified": false,
       "publicInstallersUpdated": false,
       "sharedFleetRollout20261030": {
         "scopeId": "SCOPE-078",
-        "status": "IMPLEMENTATION_AND_LOCAL_QUALIFICATION_IN_PROGRESS_NOT_ACTIVATED",
+        "status": "RELEASE_PUBLISHED_INITIAL_ADOPTION_PENDING",
         "report": "docs/SHARED-FLEET-UPDATER-2026-10-30.md",
         "macFocused": {"pass": 65, "fail": 0, "skip": 0},
         "actualDisposablePostgresQualified": true,
@@ -6711,13 +6711,19 @@
         "productionSupervisorObservationsMigrationApplied": true,
         "releaseSigningConfigured": true,
         "cloudReleaseServiceDeployed": true,
-        "cloudReleaseServiceSource": "ccb945562799d6075a29ba7493f4f37ef477f48c",
-        "cloudReleaseServiceDeployment": "dpl_4PQaaDGnwxUd6RdyHL331EQrWkDd",
-        "laterLinuxApiSourceDeployed": false,
+        "cloudReleaseServiceSource": "1471656b46d4fa4a9c928a293c90a3776b1515c7",
+        "cloudReleaseServiceDeployment": "dpl_59RX641kot1Y83wi7s48SsZNhHGt",
+        "laterLinuxApiSourceDeployed": true,
+        "applicationSource": "07a1aa112e822bdd1e599314246e841522ea9aea",
+        "publishedReleaseId": "fleet-07a1aa112e82-20261030",
+        "publishedSequence": 1,
+        "publishedTemplateDigest": "eb4c7a194183e7cbcf3c816c31f12e404158d73f6a73b3e213f554b7d9b53e57",
+        "allThreeHostedArtifactsVerified": true,
+        "automaticOfferRenewalEnabled": true,
         "fleetActivated": false,
         "windows10InstallDeferredForSeparateUpgrade": true,
         "linuxBrowserWorkerAdapterDelivered": false,
-        "evidence": "docs/evidence/2026-10-30/fleet-updater-release-profile/"
+        "evidence": "docs/evidence/2026-10-30/fleet-live-rollout/"
       },
       "evidence": "docs/evidence/2026-10-29/account-updates/"
     }

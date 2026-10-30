@@ -1,0 +1,16 @@
+✔ installed versioned 7c Windows installer retains the frozen native bytes (112.9293ms)
+✔ previous recovery download stays immutable and is no longer selected (4.3066ms)
+✔ v2 recovery download binds actual missing and partial payload qualification to exact executable bytes (98.3934ms)
+✔ published executable matches the frozen real Windows artifact, manifest and public page (107.5502ms)
+✔ prior 6b development download remains byte-identical and unselected (100.4027ms)
+✔ previous immutable installer stays available unchanged but is not the default (582.9054ms)
+✔ manifest cannot select a different origin, traversal, mismatched source, missing type or falsely signed release (1.0303ms)
+✔ setup uses the declared immutable installer; it neither downloads the old bootstrap nor consumes an invitation (5.8481ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1202.8091

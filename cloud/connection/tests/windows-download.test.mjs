@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {createHash} from 'node:crypto';import vm from 'node:vm';
 import {installerDownload} from '../public/setup/windows-release.mjs';
 const manifest=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release.json',import.meta.url),'utf8'));
-const expected='be9531485010af759883fe1c4b92973ab243ae5fcb1ce3abcb8898a146b05c1c'; // Independently frozen native Windows payload and Windows-compiled NSIS bytes, before web publication.
+const expected='8e86a99acb97520942d8c7d669c72b16b692820eb05d2e252c9008af7bc50d6a'; // Independently frozen native Windows payload and Windows-compiled NSIS bytes, before web publication.
 test('installed versioned 7c Windows installer retains the frozen native bytes',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release-7c4e5f6.json',import.meta.url),'utf8'));
  const release=installerDownload(meta),data=await fs.readFile(new URL('../public'+release.url,import.meta.url));
@@ -16,7 +16,7 @@ test('installed versioned 7c Windows installer retains the frozen native bytes',
 test('previous recovery download stays immutable and is no longer selected',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-recovery-20261025.json',import.meta.url),'utf8')),data=await fs.readFile(new URL('../public/setup/PersonalCommands-Recover-20261025-x64.exe',import.meta.url));
  assert.equal(data.length,80351);assert.equal(meta.bytes,data.length);assert.equal(createHash('sha256').update(data).digest('hex'),'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.sha256,'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.publisherAuthenticated,false);assert.match(meta.qualification,/live Windows 10 recovery pending/);
- const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(!page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/older installed agents must not launch their replacement remotely/);assert.match(page,/Source a53ae0e5e390/);
+ const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(!page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/older installed agents must not launch their replacement remotely/);assert.match(page,/Source 07a1aa112e82/);
 });
 test('v2 recovery download binds actual missing and partial payload qualification to exact executable bytes',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-recovery-20261025-v2.json',import.meta.url),'utf8')),data=await fs.readFile(new URL('../public/setup/PersonalCommands-Recover-20261025-v2-x64.exe',import.meta.url));
@@ -25,7 +25,7 @@ test('v2 recovery download binds actual missing and partial payload qualificatio
 });
 test('published executable matches the frozen real Windows artifact, manifest and public page',async()=>{
  const release=installerDownload(manifest),bytes=await fs.readFile(new URL('../public'+release.url,import.meta.url));
- assert.equal(bytes.length,24657551);assert.equal(bytes.length,manifest.bytes);assert.equal(manifest.sourceCommit,'a53ae0e5e3908fa91288a94591267b543f874961');assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);assert.equal(manifest.sha256,expected);
+ assert.equal(bytes.length,25586688);assert.equal(bytes.length,manifest.bytes);assert.equal(manifest.sourceCommit,'07a1aa112e822bdd1e599314246e841522ea9aea');assert.equal(manifest.payloadTreeDigest,'8f6a9a61ba6fceed425493a4c031b3c8d31eddfa49f8caf5aaf7849df45cde8e');assert.equal(manifest.nodeVersion,'24.22.2');assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);assert.equal(manifest.sha256,expected);
  assert.equal(bytes.subarray(0,2).toString(),'MZ');assert.equal(bytes.subarray(bytes.readUInt32LE(0x3c),bytes.readUInt32LE(0x3c)+4).toString(),'PE\0\0');
  const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="'+release.url+'"'));assert(page.includes(expected));assert.match(page,/unsigned development installer/);assert.match(page,/stage-only installation on Windows 11/i);assert.match(page,/connection\.pcdevice/);assert.match(page,/Enable Full Control/);assert.match(page,/leave the connection-file field blank/);
 });
@@ -39,6 +39,7 @@ test('prior 6b development download remains byte-identical and unselected',async
  assert.notEqual(manifest.file,meta.file);
 });
 test('previous immutable installer stays available unchanged but is not the default',async()=>{
+ const previousSelected=await fs.readFile(new URL('../public/setup/PersonalCommands-Setup-a53ae0e5e390-x64.exe',import.meta.url));assert.equal(previousSelected.length,24657551);assert.equal(createHash('sha256').update(previousSelected).digest('hex'),'be9531485010af759883fe1c4b92973ab243ae5fcb1ce3abcb8898a146b05c1c');assert.notEqual(manifest.file,'PersonalCommands-Setup-a53ae0e5e390-x64.exe');
  const priorBackground=await fs.readFile(new URL('../public/setup/PersonalCommands-Setup-b6785610806f-x64.exe',import.meta.url));assert.equal(priorBackground.length,24578936);assert.equal(createHash('sha256').update(priorBackground).digest('hex'),'71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3');
  const priorFixed=await fs.readFile(new URL('../public/setup/PersonalCommands-Setup-2ef5d4386df4-x64.exe',import.meta.url));assert.equal(priorFixed.length,24576073);assert.equal(createHash('sha256').update(priorFixed).digest('hex'),'30599cfa800508b9aad926a0a6f42b656045f0f3e71db2fff972706a34694b3d');
  const prior=await fs.readFile(new URL('../public/setup/PersonalCommands-Setup-154ac1013530-x64.exe',import.meta.url));assert.equal(prior.length,24568697);assert.equal(createHash('sha256').update(prior).digest('hex'),'7594559b3c961d07c17b1f65aa5e671cda4dd9141e88b405555d1792f5453024');

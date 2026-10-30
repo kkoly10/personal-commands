@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "templateDigest": "eb4c7a194183e7cbcf3c816c31f12e404158d73f6a73b3e213f554b7d9b53e57",
+  "devices": [
+    {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "platform": "win32",
+      "arch": "x64",
+      "digest": "7c7a7f0a3a55cf19c235b367b39ce024d6f02ebc226ba6ace30761dfe7658fda",
+      "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+      "sequence": 1,
+      "treeDigest": "8f6a9a61ba6fceed425493a4c031b3c8d31eddfa49f8caf5aaf7849df45cde8e"
+    },
+    {
+      "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+      "platform": "win32",
+      "arch": "x64",
+      "digest": "fd847bcef52e482a739ef7a91a6a5792bc8ed9ec4662b34b16c8366c61a0dde4",
+      "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+      "sequence": 1,
+      "treeDigest": "8f6a9a61ba6fceed425493a4c031b3c8d31eddfa49f8caf5aaf7849df45cde8e"
+    },
+    {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "platform": "darwin",
+      "arch": "arm64",
+      "digest": "d060a1b6feb3b78c8eb94b9b50d9c078c3e060ddca5e36ea0b1f108c2b82df71",
+      "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+      "sequence": 1,
+      "treeDigest": "7762d647377035f0063a5b865c0b8b5b2fa060f90e802f5627dbc0bb50b049f6"
+    },
+    {
+      "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "platform": "linux",
+      "arch": "x64",
+      "digest": "ebf3e409a949baea064b08d3a1ad0aff5d1ad77c641b54c46b168f8185389d85",
+      "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+      "sequence": 1,
+      "treeDigest": "cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696"
+    }
+  ],
+  "identityCredentialExported": false,
+  "servicesChanged": false
+}
