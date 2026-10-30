@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: failed Windows supervisor spawn is observed before binding a status PID
+ok 1 - failed Windows supervisor spawn is observed before binding a status PID
+  ---
+  duration_ms: 10.6559
+  type: 'test'
+  ...
+# Subtest: actual Windows readiness and watchdog retain the original monitor across A→B and terminal 77/78
+ok 2 - actual Windows readiness and watchdog retain the original monitor across A→B and terminal 77/78
+  ---
+  duration_ms: 22904.1505
+  type: 'test'
+  ...
+# {"ownedWindowsProjection":{"firstReady":"connected","monitorPid":17836,"supervisorA":8792,"supervisorB":13804,"sourceA":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sourceB":"dddddddddddddddddddddddddddddddddddddddd","originalTaskVisibleAfterHandoff":true,"forgedAndStaleStatusesRejected":true,"watchdogSeconds":15,"observedBeyondDeadline":true,"terminal77Preserved":true,"protectedSetupChanged":false}}
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 32862.6649

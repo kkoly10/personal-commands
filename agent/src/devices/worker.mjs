@@ -22,9 +22,10 @@ export function cloudResult(result){
 }
 
 export class DeviceWorker {
-  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,announce=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4,statusMetadata=null}){
+  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,announce=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4,statusMetadata=null,statusPublisher=null}){
     if(!Number.isInteger(maxConcurrent)||maxConcurrent<1||maxConcurrent>8)throw Object.assign(Error('DEVICE_CONCURRENCY_INVALID'),{code:'DEVICE_CONCURRENCY_INVALID'});
-    this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.announce=announce;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;this.statusMetadata=statusMetadata;
+    if(statusPublisher!==null&&typeof statusPublisher!=='function')throw Object.assign(Error('DEVICE_STATUS_PUBLISHER_INVALID'),{code:'DEVICE_STATUS_PUBLISHER_INVALID'});
+    this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.announce=announce;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;this.statusMetadata=statusMetadata;this.statusPublisher=statusPublisher;
     this.pollingPaused=false;this.inFlightPolls=0;this.inFlightAnnouncements=0;this.pollingWaiters=new Set();
   }
   status(status,extra={}){
@@ -38,7 +39,9 @@ export class DeviceWorker {
         try{
           const terminal=this.terminalReason?{status:this.terminalReason==='DEVICE_SESSION_SUPERSEDED'?'replaced':'revoked_or_invalid',reasonCode:this.terminalReason}:{};
           let metadata;try{metadata=await this.statusMetadata?.();}catch{metadata={control:{effectiveMode:'unknown',selectionReason:'LOCAL_CONTROL_STATUS_UNAVAILABLE'}};}
-          await fs.writeFile(temporary,JSON.stringify({...(metadata?.control?{control:metadata.control}:{}),status,deviceId:this.config.deviceId,processId:process.pid,updatedAt:new Date().toISOString(),failures:this.failures,activeCommands:this.activeJobs.size,...(this.lastDeliveryFailure?{lastDeliveryFailure:this.lastDeliveryFailure}:{}),...extra,...terminal,telemetry:{failedWrites:this.failedStatusWrites,...(this.lastStatusWriteFailure?{lastWriteFailure:this.lastStatusWriteFailure}:{})}}),{mode:0o600,flag:'wx'});
+          const body={...(metadata?.control?{control:metadata.control}:{}),status,deviceId:this.config.deviceId,processId:process.pid,updatedAt:new Date().toISOString(),failures:this.failures,activeCommands:this.activeJobs.size,...(this.lastDeliveryFailure?{lastDeliveryFailure:this.lastDeliveryFailure}:{}),...extra,...terminal,telemetry:{failedWrites:this.failedStatusWrites,...(this.lastStatusWriteFailure?{lastWriteFailure:this.lastStatusWriteFailure}:{})}};
+          if(this.statusPublisher){await this.statusPublisher(body);return {written:true};}
+          await fs.writeFile(temporary,JSON.stringify(body),{mode:0o600,flag:'wx'});
           await fs.rename(temporary,target);return {written:true};
         }catch(error){
           if(attempt<3&&['EPERM','EACCES','EBUSY'].includes(error.code)){await delay([20,60,140][attempt]);continue;}

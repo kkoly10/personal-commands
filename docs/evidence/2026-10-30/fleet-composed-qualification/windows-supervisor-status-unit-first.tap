@@ -1,0 +1,24 @@
+✔ pausing job claim drains an issued poll and its result without discarding or replaying the job (17.131ms)
+✔ stopping a paused running worker wakes its loop without changing the session (31.18ms)
+✔ full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit (45.2832ms)
+✔ busy and unknown outcomes never close ingress, emit clean proof or exit; a busy gate resumes (23.3618ms)
+✔ same-tree metadata renewal preserves the full host but a changed bundled tree at the same source updates it (17.3598ms)
+✔ stdio and live HTTP/SSE streams defer the supervisor before any host or protocol interruption (3.3865ms)
+✔ loss of the monitor is detected before retiring a working full host (2.6064ms)
+✔ actual OS child exits before a new selected supervisor is verified and launched (255.0408ms)
+✔ a signalled or failed child cannot authorize a replacement even after sending a handoff request (1.0518ms)
+✔ forged child nonce is ignored and ordinary stop never restarts a new supervisor (0.7134ms)
+✔ selected supervisor is bound to durable account/device/HWM and an independently retained digest (19.8407ms)
+✔ a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark (205.5331ms)
+✔ actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains (3200.3747ms)
+✔ only a current private nonce/PID/device/generation can project a persisted monitor heartbeat (44.3974ms)
+✔ an old queued write and child loss drain before B can publish, retaining the observed timestamp (30.0371ms)
+✔ a lost projection ACK remains bounded telemetry failure and cannot discard an already-claimed job (44.1975ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3961.2938

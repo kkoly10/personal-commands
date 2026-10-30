@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-30T12:20:08Z",
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "operation": "system.privileges",
+  "readOnly": true,
+  "installationOrServiceChanged": false,
+  "osUpgradeResourceHoldPreserved": true,
+  "result": {
+    "broker": {
+      "pid": 11736,
+      "ready": true,
+      "reasonCode": "VERIFIED_EXISTING_ADMINISTRATOR_EXECUTOR",
+      "installRoot": "C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-4243150031-2098890406-1660630528-1002",
+      "sourceSha256": "0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d",
+      "adminDeviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+      "storageVerified": true,
+      "adminHelperSha256": "41b25b0981f1762bacdadf5d535b2ab920bea3693226bd081e410a051df0376c",
+      "processHostSha256": "ae5112ea767094ab89ce95374db90d11179f58a160c8f859747cb8c4f5a4185d",
+      "adminTicketEnabled": true,
+      "driverUpdateSha256": "68217ca6556924dc65b82aa8dbe72093ecf9a63446e459f64c1f6089e4b9620d",
+      "driverLibrarySha256": "1bddea12f0b32e2c0b313e48361993285a17dccfed62c2302cf098b93e83efc6",
+      "supportsSignedDriver": true,
+      "upgradeLibrarySha256": "b991c86849ef7140617c26009a29960e7bff38d6b16f4bd268ebde0004e7025c",
+      "adminOperationsSha256": "5fb96636a5f8c683a5741d265b10fdfdbdb802653a311b3f4803803eb483a14a",
+      "portableLibrarySha256": "c20eb8ecf09a7955a200c151e9095a41352382a42d49bf14d87453b936196f97",
+      "supportsAdminOperations": true,
+      "supportsUpgradeDiagnostics": true
+    },
+    "version": 1,
+    "elevated": false,
+    "platform": "win32",
+    "subjectPid": 14852,
+    "observation": "OS_PROCESS_TOKEN",
+    "subjectStartTicks": "639289495802079044",
+    "fixedMaintenanceReady": true,
+    "administratorExecution": "ready",
+    "administrativeOperations": {
+      "installed": [
+        "network_adapter",
+        "service_control",
+        "driver_package_remove"
+      ],
+      "sourceSupported": [
+        "network_adapter",
+        "service_control",
+        "driver_package_remove"
+      ],
+      "perTaskElevationPrompt": false,
+      "oneTimeExecutorUpdateMayBeRequired": false
+    },
+    "connectionLoginGrantsAdministrator": false,
+    "requestId": "b4294ae3-607f-4b73-9249-9d0dec73c184",
+    "requestState": "completed"
+  }
+}

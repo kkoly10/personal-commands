@@ -9,6 +9,8 @@ import {ownerModeMatches,syncDirectory} from '../state-file-platform.mjs';
 import {canonical,sha256,updateError} from '../updates/prototype-manifest.mjs';
 import {createReleaseTreeVerifier,verifyReleaseOffer,verifyRetainedReleaseOffer} from '../updates/release-offer.mjs';
 import {setTimeout as delay} from 'node:timers/promises';
+import {supervisorChildContext} from './supervisor-handoff.mjs';
+import {createSupervisorStatusPublisher} from './supervisor-status.mjs';
 
 const fail=code=>{throw updateError(code);};
 // Explicit opt-in composition. Enrollment, installed startup and publisher trust
@@ -41,7 +43,8 @@ export class UpdatingCloudCompanion {
    await this.request(this.connection,`/devices/${this.connection.deviceId}/announce`,{body:{hostname:this.config.hostname,capabilities:metadata.tools.map(t=>t.name),tools:metadata.tools,session:this.worker.session}});this.authority.assertHeld();this.worker.announced=true;
   }});
   const runtime={call:async(...args)=>{if(this.activationFence)await this.activationFence;this.authority.assertHeld();if(this.stateFault)fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');return this.bridge.call(...args);},noteDeviceJobDelivery:(...args)=>{this.authority.assertHeld();return this.bridge.noteDeviceJobDelivery(...args);}};
-  this.worker=new DeviceWorker({config:connection,runtime,stateDir,request,isStopped:()=>this.closed,statusMetadata:async()=>{
+  const context=supervisorChildContext();this.statusPublisher=hosted&&this.config.platform==='win32'&&context?.kind==='cloud'?createSupervisorStatusPublisher(context):null;
+  this.worker=new DeviceWorker({config:connection,runtime,stateDir,request,statusPublisher:this.statusPublisher,isStopped:()=>this.closed,statusMetadata:async()=>{
    try{return {control:await this.bridge.controlStatus()};}
    catch{return {control:{configuredMode:'unknown',effectiveMode:'unknown',selectionReason:'LOCAL_CONTROL_STATUS_UNAVAILABLE',sourceCommit:null}};}
   },heartbeat:session=>request(connection,`/devices/${connection.deviceId}/heartbeat`,{body:{session}}),announce:async()=>{
@@ -139,6 +142,6 @@ export class UpdatingCloudCompanion {
   const cleanup=await this.bridge.cleanupDormantCandidates();if(cleanup.cleanupPending)return {closed:false,decision:'defer',reason:'RUNTIME_CANDIDATE_CLEANUP_PENDING',cleanupPending:true};
   for(const [handle] of this.stages){await this.bridge.discardStage(handle);this.stages.delete(handle);}this.byDigest.clear();
   const result=await this.bridge.retire();if(result.decision!=='retired')return {closed:false,...result};
-  this.closed=true;this.worker.stop();await this.worker.statusWrites;await this.authority.release();return {closed:true};
+  this.closed=true;this.worker.stop();await this.worker.statusWrites;this.statusPublisher?.close();await this.authority.release();return {closed:true};
  }finally{this.closing=false;this.closeFence=null;release();if(!this.closed&&resumeOnDefer&&!this.orphaned)this.worker.resumePolling();}});}
 }
