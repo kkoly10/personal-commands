@@ -1,0 +1,17 @@
+{
+  "attempt": "password-canary-cdd440c8-20261030-v2",
+  "verifiedAt": "2026-10-30T06:18:14.793Z",
+  "checks": {
+    "exactFixture": true,
+    "actualRemoteWriteAcknowledged": true,
+    "postSnapshotExactOwnedTarget": true,
+    "snapshotRedacted": true,
+    "noSyntheticInAcknowledgementOrSnapshot": true,
+    "passwordHashMatchesAfterLocalRecord": true,
+    "writeDidNotAutoRecord": true,
+    "clipboardUnchanged": true,
+    "auditRedacted": true
+  },
+  "passed": true,
+  "scope": "actual_authenticated_ui.set_text_then_owned_local_digest_record; no form/network submission"
+}

@@ -1,0 +1,34 @@
+{
+  "focusedStableEvidence": "../release-corrected/focused-result.json",
+  "newCandidateVerification": "../release-corrected/candidate-verification.json",
+  "updaterBaseCommit": "d6f79c731a185ac9456a12ce018de9cc5af3de55",
+  "reviewer": "admin_public_verifier",
+  "uacOpened": false,
+  "liveSetupPerformed": false,
+  "sourceFiles": [
+    {
+      "sha256": "add18491717a152566e095f0a4ecf7ad4bab36e80339f549c0d858b08000f2e8",
+      "path": "agent/scripts/device-control.ps1"
+    },
+    {
+      "sha256": "25f0d010794a7eaaf2394b896971a56f4ba9643f584102e92b3a9699ed89a213",
+      "path": "agent/native/windows/maintenance-setup.ps1"
+    },
+    {
+      "sha256": "4fcd9fbb4a2b118270c7b400d053a11d804237790a321e6d028da33f068a3b91",
+      "path": "agent/tests/windows-control-maintenance-state.test.mjs"
+    },
+    {
+      "sha256": "07efbd426a4ce606cd62a7191df6ad237e1d3b5363ed442e20a8670ffe0e7b5d",
+      "path": "agent/tests/windows-maintenance-setup.test.mjs"
+    }
+  ],
+  "updaterFixCommittedByChild": false,
+  "at": "2026-10-30T05:49:08.3215309Z",
+  "securityPolicyChanged": false,
+  "stableCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+  "schemaVersion": 1,
+  "green": "review-fix-green.tap",
+  "red": "Owned native UI showed parent enrollment; fixed-root presence still offered fresh setup",
+  "review": "Lookup-error finding fixed; re-reviewed with no further concrete blocker"
+}

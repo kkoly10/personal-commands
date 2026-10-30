@@ -1,0 +1,22 @@
+{
+  "code": 0,
+  "summary": {
+    "tests": 60,
+    "pass": 60,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "duration_ms": 23234.3631
+  },
+  "files": [
+    "tests/windows-control-maintenance-state.test.mjs",
+    "tests/windows-maintenance-setup.test.mjs",
+    "tests/windows-maintenance.test.mjs",
+    "tests/windows-maintenance-runtime.test.mjs",
+    "tests/windows-maintenance-identity.test.mjs",
+    "tests/windows-installer-release-root.test.mjs"
+  ],
+  "childEnvironment": "shipped windowsPowerShellChildEnv helper; no machine environment changes",
+  "foregroundUi": false,
+  "actualSetup": false
+}

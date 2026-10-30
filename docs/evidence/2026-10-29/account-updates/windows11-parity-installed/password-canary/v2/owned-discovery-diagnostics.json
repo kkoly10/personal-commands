@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "runnerVersion": 2,
+  "attempt": "password-canary-cdd440c8-20261030-v2",
+  "fixturePid": 18396,
+  "recordedAt": "2026-10-30T06:18:21.181Z",
+  "scope": "owned child process only; other window titles discarded before recording",
+  "launch": {
+    "windowsHide": false,
+    "consoleWindowStyle": "Hidden",
+    "fixtureMode": "credential",
+    "spawnDeadline": 1793341147107,
+    "spawnLifetimeExpired": false
+  },
+  "observations": [
+    {
+      "sample": 0,
+      "observedAt": "2026-10-30T06:17:07.695Z",
+      "childExitCode": null,
+      "ownedWindows": [],
+      "ownedWindowsTruncated": false
+    },
+    {
+      "sample": 1,
+      "observedAt": "2026-10-30T06:17:08.305Z",
+      "childExitCode": null,
+      "ownedWindows": [],
+      "ownedWindowsTruncated": false
+    },
+    {
+      "sample": 2,
+      "observedAt": "2026-10-30T06:17:08.942Z",
+      "childExitCode": null,
+      "ownedWindows": [
+        {
+          "pid": 18396,
+          "app": "powershell.exe",
+          "window": "Personal Commands Acceptance Fixture",
+          "windowNumber": 1245344,
+          "enabled": true,
+          "minimized": false,
+          "maximized": false,
+          "ownerWindowNumber": 0
+        }
+      ],
+      "ownedWindowsTruncated": false
+    },
+    {
+      "sample": 3,
+      "observedAt": "2026-10-30T06:17:09.653Z",
+      "childExitCode": null,
+      "ownedWindows": [
+        {
+          "pid": 18396,
+          "app": "powershell.exe",
+          "window": "Personal Commands Acceptance Fixture",
+          "windowNumber": 1245344,
+          "enabled": true,
+          "minimized": false,
+          "maximized": false,
+          "ownerWindowNumber": 0
+        }
+      ],
+      "ownedWindowsTruncated": false
+    }
+  ],
+  "discoveryFailure": null,
+  "readyWindow": {
+    "pid": 18396,
+    "app": "powershell.exe",
+    "window": "Personal Commands Acceptance Fixture",
+    "windowNumber": 1245344,
+    "enabled": true,
+    "minimized": false,
+    "maximized": false,
+    "ownerWindowNumber": 0
+  },
+  "childStdout": {
+    "bytes": 0,
+    "truncated": false,
+    "tail": ""
+  },
+  "childStderr": {
+    "bytes": 0,
+    "truncated": false,
+    "tail": ""
+  }
+}

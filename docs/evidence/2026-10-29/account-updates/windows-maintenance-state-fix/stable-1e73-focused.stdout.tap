@@ -1,0 +1,370 @@
+TAP version 13
+# Subtest: native Control refresh and setup use the worker runtime state without changing device controls
+ok 1 - native Control refresh and setup use the worker runtime state without changing device controls
+  ---
+  duration_ms: 2087.4906
+  type: 'test'
+  ...
+# Subtest: native maintenance view refuses a second fixed setup while preserving ready wake and update paths
+ok 2 - native maintenance view refuses a second fixed setup while preserving ready wake and update paths
+  ---
+  duration_ms: 2996.7389
+  type: 'test'
+  ...
+# Subtest: native silent result verification uses the exact NSIS release root and rejects contradictory install evidence
+ok 3 - native silent result verification uses the exact NSIS release root and rejects contradictory install evidence
+  ---
+  duration_ms: 2436.7943
+  type: 'test'
+  ...
+# Subtest: task identity verifier uses OS SID resolution, not account-display equality
+ok 4 - task identity verifier uses OS SID resolution, not account-display equality
+  ---
+  duration_ms: 2.5801
+  type: 'test'
+  ...
+# Subtest: normal and interrupted update paths share identity verifier
+ok 5 - normal and interrupted update paths share identity verifier
+  ---
+  duration_ms: 2.2279
+  type: 'test'
+  ...
+# Subtest: verifier retains owner, elevated interactive task and exact action verification
+ok 6 - verifier retains owner, elevated interactive task and exact action verification
+  ---
+  duration_ms: 2.6365
+  type: 'test'
+  ...
+# Subtest: native current account name, canonical name and SID identify the same owner
+ok 7 - native current account name, canonical name and SID identify the same owner
+  ---
+  duration_ms: 1303.7042
+  type: 'test'
+  ...
+# Subtest: native identity resolution refuses empty, malformed and unknown identifiers
+ok 8 - native identity resolution refuses empty, malformed and unknown identifiers
+  ---
+  duration_ms: 1550.293
+  type: 'test'
+  ...
+# Subtest: native same-owner name and SID accept canonical or historical exact broker action
+ok 9 - native same-owner name and SID accept canonical or historical exact broker action
+  ---
+  duration_ms: 1578.9079
+  type: 'test'
+  ...
+# Subtest: native verifier refuses another owner, extra actions, privilege drift and changed command
+ok 10 - native verifier refuses another owner, extra actions, privilege drift and changed command
+  ---
+  duration_ms: 1755.7579
+  type: 'test'
+  ...
+# Subtest: authenticated cloud maintenance cancel targets the existing run without a cross-tool idempotency conflict
+ok 11 - authenticated cloud maintenance cancel targets the existing run without a cross-tool idempotency conflict
+  ---
+  duration_ms: 556.5267
+  type: 'test'
+  ...
+# Subtest: authenticated maintenance replay observes completion rather than returning the first submitted snapshot
+ok 12 - authenticated maintenance replay observes completion rather than returning the first submitted snapshot
+  ---
+  duration_ms: 323.2582
+  type: 'test'
+  ...
+# Subtest: authenticated background authority survives a returned call and still cancels on client revocation
+ok 13 - authenticated background authority survives a returned call and still cancels on client revocation
+  ---
+  duration_ms: 400.9482
+  type: 'test'
+  ...
+# Subtest: maintenance setup ships as a separate local administrator handoff, not an AI elevation tool
+ok 14 - maintenance setup ships as a separate local administrator handoff, not an AI elevation tool
+  ---
+  duration_ms: 26.248
+  type: 'test'
+  ...
+# Subtest: local maintenance view and setup script do not mutate disposable state under a standard Windows token
+ok 15 - local maintenance view and setup script do not mutate disposable state under a standard Windows token
+  ---
+  duration_ms: 6077.9114
+  type: 'test'
+  ...
+# Subtest: an interrupted protected update remains eligible for local recovery only with owner-bound pending evidence
+ok 16 - an interrupted protected update remains eligible for local recovery only with owner-bound pending evidence
+  ---
+  duration_ms: 2586.3713
+  type: 'test'
+  ...
+# Subtest: a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+ok 17 - a maintenance task uses one already-authorized executor dispatch and reuses its durable request
+  ---
+  duration_ms: 198.7545
+  type: 'test'
+  ...
+# Subtest: changed plans and invalid identities fail before another elevation
+ok 18 - changed plans and invalid identities fail before another elevation
+  ---
+  duration_ms: 114.0793
+  type: 'test'
+  ...
+# Subtest: another client cannot read or cancel the original repair receipt
+ok 19 - another client cannot read or cancel the original repair receipt
+  ---
+  duration_ms: 97.0845
+  type: 'test'
+  ...
+# Subtest: request status never replays an unconfirmed operation or elevation
+ok 20 - request status never replays an unconfirmed operation or elevation
+  ---
+  duration_ms: 103.7823
+  type: 'test'
+  ...
+# Subtest: cancellation remains a request until the elevated worker confirms it
+ok 21 - cancellation remains a request until the elevated worker confirms it
+  ---
+  duration_ms: 132.985
+  type: 'test'
+  ...
+# Subtest: revocation and runtime close write only owned task cancellation markers
+ok 22 - revocation and runtime close write only owned task cancellation markers
+  ---
+  duration_ms: 78.3775
+  type: 'test'
+  ...
+# Subtest: a control-state change during preflight prevents any repair launch
+ok 23 - a control-state change during preflight prevents any repair launch
+  ---
+  duration_ms: 25.6169
+  type: 'test'
+  ...
+# Subtest: forged completion data cannot certify a repair
+ok 24 - forged completion data cannot certify a repair
+  ---
+  duration_ms: 95.8985
+  type: 'test'
+  ...
+# Subtest: a valid OS receipt reports command exit scope, not problem resolution
+ok 25 - a valid OS receipt reports command exit scope, not problem resolution
+  ---
+  duration_ms: 113.6624
+  type: 'test'
+  ...
+# Subtest: Restricted mode and forged schema privileges cannot launch the administrative tool
+ok 26 - Restricted mode and forged schema privileges cannot launch the administrative tool
+  ---
+  duration_ms: 251.5572
+  type: 'test'
+  ...
+# Subtest: privilege observation on other platforms never pretends Windows elevation exists
+ok 27 - privilege observation on other platforms never pretends Windows elevation exists
+  ---
+  duration_ms: 0.5168
+  type: 'test'
+  ...
+# Subtest: native Windows token inspection and fixed helper execution preserve actual OS elevation requirements
+ok 28 - native Windows token inspection and fixed helper execution preserve actual OS elevation requirements
+  ---
+  duration_ms: 6526.9397
+  type: 'test'
+  ...
+# Subtest: an unenrolled standard token never launches a repair, UAC, or a second login
+ok 29 - an unenrolled standard token never launches a repair, UAC, or a second login
+  ---
+  duration_ms: 13.0869
+  type: 'test'
+  ...
+# Subtest: an existing verified executor is reused without prompting or forging a process token
+ok 30 - an existing verified executor is reused without prompting or forging a process token
+  ---
+  duration_ms: 42.2932
+  type: 'test'
+  ...
+# Subtest: an enrolled but mismatched executor cannot run a different source version
+ok 31 - an enrolled but mismatched executor cannot run a different source version
+  ---
+  duration_ms: 10.9313
+  type: 'test'
+  ...
+# Subtest: a verified legacy broker keeps old plans and refuses a new driver plan
+ok 32 - a verified legacy broker keeps old plans and refuses a new driver plan
+  ---
+  duration_ms: 35.7574
+  type: 'test'
+  ...
+# Subtest: permission revalidation revokes the live authority lease and requests owned cancellation
+ok 33 - permission revalidation revokes the live authority lease and requests owned cancellation
+  ---
+  duration_ms: 37.1711
+  type: 'test'
+  ...
+# Subtest: already-revoked permission cannot publish an initial lease or dispatch
+ok 34 - already-revoked permission cannot publish an initial lease or dispatch
+  ---
+  duration_ms: 13.6347
+  type: 'test'
+  ...
+# Subtest: portable OS repair requires the exact selected computer, not an arbitrary registry target
+ok 35 - portable OS repair requires the exact selected computer, not an arbitrary registry target
+  ---
+  duration_ms: 39.3484
+  type: 'test'
+  ...
+# Subtest: asynchronous maintenance cannot be hidden inside a synchronous task sequence
+ok 36 - asynchronous maintenance cannot be hidden inside a synchronous task sequence
+  ---
+  duration_ms: 72.035
+  type: 'test'
+  ...
+# Subtest: the runtime and installer contain no task-time RunAs handoff
+ok 37 - the runtime and installer contain no task-time RunAs handoff
+  ---
+  duration_ms: 3.4174
+  type: 'test'
+  ...
+# Subtest: native registry fixture backs up and verifies a single owned value without touching HKLM
+ok 38 - native registry fixture backs up and verifies a single owned value without touching HKLM
+  ---
+  duration_ms: 997.1473
+  type: 'test'
+  ...
+# Subtest: native setup refuses an unprivileged token before changing system enrollment
+ok 39 - native setup refuses an unprivileged token before changing system enrollment
+  ---
+  duration_ms: 1423.8188
+  type: 'test'
+  ...
+# Subtest: forged queue output is ignored when the task uses protected receipt storage
+ok 40 - forged queue output is ignored when the task uses protected receipt storage
+  ---
+  duration_ms: 42.008
+  type: 'test'
+  ...
+# Subtest: a protected orphan receipt preserves unknown effects and does not retry
+ok 41 - a protected orphan receipt preserves unknown effects and does not retry
+  ---
+  duration_ms: 43.4083
+  type: 'test'
+  ...
+# Subtest: a protected incomplete broker claim is explicit and never retried
+ok 42 - a protected incomplete broker claim is explicit and never retried
+  ---
+  duration_ms: 41.9991
+  type: 'test'
+  ...
+# Subtest: a stopped broker can expose verified historical storage without authorizing new repairs
+ok 43 - a stopped broker can expose verified historical storage without authorizing new repairs
+  ---
+  duration_ms: 46.3752
+  type: 'test'
+  ...
+# Subtest: unverified protected storage cannot produce success but still permits a cancellation request
+ok 44 - unverified protected storage cannot produce success but still permits a cancellation request
+  ---
+  duration_ms: 35.1784
+  type: 'test'
+  ...
+# Subtest: a bare elevated token cannot dispatch a repair through an unprotected spool
+ok 45 - a bare elevated token cannot dispatch a repair through an unprotected spool
+  ---
+  duration_ms: 9.934
+  type: 'test'
+  ...
+# Subtest: portable repair completion must contain the original backup and exact readback
+ok 46 - portable repair completion must contain the original backup and exact readback
+  ---
+  duration_ms: 43.5006
+  type: 'test'
+  ...
+# Subtest: image repair cannot silently obtain network access through the maintenance tool
+ok 47 - image repair cannot silently obtain network access through the maintenance tool
+  ---
+  duration_ms: 16.0232
+  type: 'test'
+  ...
+# Subtest: one enrolled broker accepts new pinned signed-driver requests without a source update
+ok 48 - one enrolled broker accepts new pinned signed-driver requests without a source update
+  ---
+  duration_ms: 46.24
+  type: 'test'
+  ...
+# Subtest: signed driver request freezes the exact archive, INF, hardware ID and target before dispatch
+ok 49 - signed driver request freezes the exact archive, INF, hardware ID and target before dispatch
+  ---
+  duration_ms: 43.2051
+  type: 'test'
+  ...
+# Subtest: signed driver plan refuses ambiguous target, traversal and network archive paths before dispatch
+ok 50 - signed driver plan refuses ambiguous target, traversal and network archive paths before dispatch
+  ---
+  duration_ms: 11.0159
+  type: 'test'
+  ...
+# Subtest: a signed driver plan never uses an elevated token without the protected broker
+ok 51 - a signed driver plan never uses an elevated token without the protected broker
+  ---
+  duration_ms: 11.2974
+  type: 'test'
+  ...
+# Subtest: signed driver completion requires archived source, trusted catalog and exact target readback
+ok 52 - signed driver completion requires archived source, trusted catalog and exact target readback
+  ---
+  duration_ms: 84.6962
+  type: 'test'
+  ...
+# Subtest: signed driver interruption retains an attempted, unconfirmed effect without a blind retry
+ok 53 - signed driver interruption retains an attempted, unconfirmed effect without a blind retry
+  ---
+  duration_ms: 51.9338
+  type: 'test'
+  ...
+# Subtest: native parser, bounded file reads and ACL construction qualify without installing an executor
+ok 54 - native parser, bounded file reads and ACL construction qualify without installing an executor
+  ---
+  duration_ms: 1017.229
+  type: 'test'
+  ...
+# Subtest: native signed-driver catalog parser accepts NT and chooses the x64 catalog without touching installed drivers
+ok 55 - native signed-driver catalog parser accepts NT and chooses the x64 catalog without touching installed drivers
+  ---
+  duration_ms: 667.1392
+  type: 'test'
+  ...
+# Subtest: a verified stopped enrollment restarts its existing task once without another approval
+ok 56 - a verified stopped enrollment restarts its existing task once without another approval
+  ---
+  duration_ms: 41.1059
+  type: 'test'
+  ...
+# Subtest: unverified enrollment cannot invoke task restart or dispatch
+ok 57 - unverified enrollment cannot invoke task restart or dispatch
+  ---
+  duration_ms: 9.8322
+  type: 'test'
+  ...
+# Subtest: a failed restart never creates a maintenance dispatch
+ok 58 - a failed restart never creates a maintenance dispatch
+  ---
+  duration_ms: 9.8377
+  type: 'test'
+  ...
+# Subtest: revoked task authority stops automatic restart before touching the registered task
+ok 59 - revoked task authority stops automatic restart before touching the registered task
+  ---
+  duration_ms: 15.8871
+  type: 'test'
+  ...
+# Subtest: revocation after request creation retains a not-dispatched failure receipt
+ok 60 - revocation after request creation retains a not-dispatched failure receipt
+  ---
+  duration_ms: 38.9407
+  type: 'test'
+  ...
+1..60
+# tests 60
+# suites 0
+# pass 60
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23234.3631

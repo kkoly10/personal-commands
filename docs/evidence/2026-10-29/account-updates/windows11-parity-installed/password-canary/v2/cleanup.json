@@ -1,0 +1,11 @@
+{
+  "attempt": "password-canary-cdd440c8-20261030-v2",
+  "fixturePid": 18396,
+  "outcome": {
+    "status": null,
+    "signal": "SIGTERM"
+  },
+  "closed": true,
+  "ownedChildOnly": true,
+  "completedAt": "2026-10-30T06:18:21.183Z"
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "admin_public_verifier",
+  "mode": "independent sequential static review",
+  "initialFinding": "Suppressing all scheduled-task lookup errors could offer fresh setup after an access/CIM failure.",
+  "correction": "Only exact CmdletizationQuery_NotFound_TaskName,Get-ScheduledTask plus ObjectNotFound establishes absence; every other lookup exception blocks setup.",
+  "reReview": "No further concrete blocker found. Runtime-state mapping, preserved controls, ready/wake/update and direct Invoke recheck verified.",
+  "reviewedSourceHashes": [
+    {
+      "path": "agent/scripts/device-control.ps1",
+      "sha256": "add18491717a152566e095f0a4ecf7ad4bab36e80339f549c0d858b08000f2e8"
+    },
+    {
+      "path": "agent/native/windows/maintenance-setup.ps1",
+      "sha256": "25f0d010794a7eaaf2394b896971a56f4ba9643f584102e92b3a9699ed89a213"
+    },
+    {
+      "path": "agent/tests/windows-control-maintenance-state.test.mjs",
+      "sha256": "4fcd9fbb4a2b118270c7b400d053a11d804237790a321e6d028da33f068a3b91"
+    }
+  ],
+  "checks": [
+    "Node syntax",
+    "PowerShell parse",
+    "scoped diff check"
+  ],
+  "uiOrInstallerExecutedByReviewer": false,
+  "actualMissingTaskProbe": {
+    "host": "Windows PowerShell5.1.26100.8457",
+    "fullyQualifiedErrorId": "CmdletizationQuery_NotFound_TaskName,Get-ScheduledTask",
+    "category": "ObjectNotFound",
+    "readOnly": true
+  },
+  "scopeLimits": "Review does not prove actual broker enrollment, installed package behavior, code signing or global fleet delivery."
+}

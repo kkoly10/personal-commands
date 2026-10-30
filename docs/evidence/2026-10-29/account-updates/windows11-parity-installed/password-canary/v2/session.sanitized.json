@@ -1,0 +1,22 @@
+{
+  "runnerVersion": 2,
+  "attempt": "password-canary-cdd440c8-20261030-v2",
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "installedRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\1e73dad2bcf4611f4ab1659b68e2923d9b397adf\\agent",
+  "syntheticOnly": true,
+  "secretSha256": "58fcb20e178c096e5cc5997c040938f39ffa2d89433b8c6fa21cdb0b0375ecc5",
+  "actualWriteTool": "ui.set_text",
+  "requestMustNotContain": "allowPasswordInput",
+  "requiresOwnedPidAndHwnd": true,
+  "requiresFullAndClearPrivacy": true,
+  "noNetworkOrFormSubmission": true,
+  "fixtureLocalRecordButtonOnly": true,
+  "foregroundLaunch": true,
+  "pid": 18396,
+  "windowNumber": 1245344,
+  "windowTitle": "Personal Commands Acceptance Fixture",
+  "expectedApp": "powershell",
+  "startedAt": "2026-10-30T06:17:09.657Z",
+  "deadline": 1793341147107,
+  "syntheticSha256": "58fcb20e178c096e5cc5997c040938f39ffa2d89433b8c6fa21cdb0b0375ecc5"
+}

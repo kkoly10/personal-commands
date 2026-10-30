@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-30T05:57:48.051Z",
+  "updaterSource": {
+    "baseCommit": "d6f79c731a185ac9456a12ce018de9cc5af3de55",
+    "currentHeadAtEvidenceCopy": "d6f79c731a185ac9456a12ce018de9cc5af3de55",
+    "identity": "WORKING_TREE_FILE_HASHES_AFTER_BASE",
+    "hashEvidence": "source-hashes.json",
+    "committedByThisTask": false
+  },
+  "repairs": [
+    "Maintenance UI view/setup target the worker runtime directory, not its parent device state.",
+    "Fixed-owner broker root/task or uncertain lookup prevents another fresh setup proposal; valid ready/wake/update paths remain unchanged."
+  ],
+  "nativeRegression": {
+    "source": "updater working tree",
+    "pass": 2,
+    "fail": 0,
+    "skip": 0,
+    "evidence": "native-reviewed-green.tap",
+    "controlInputModes": [
+      "explicit parent StateDir",
+      "default parent StateDir"
+    ],
+    "distinctParentRuntimeEnrollments": true,
+    "helperScenarios": [
+      "fresh",
+      "fixed-root",
+      "fixed-task",
+      "lookup-error",
+      "unknown-not-found",
+      "ready",
+      "wake",
+      "update"
+    ],
+    "realUiScriptblocksExecuted": true,
+    "formsConstructed": false,
+    "uacRequested": false,
+    "liveSetupPerformed": false,
+    "ownedControlsPreserved": true
+  },
+  "preReviewRecords": {
+    "rawRed": "native-original-red.tap",
+    "initialGreen": "native-pre-review-green.tap",
+    "initialUpdaterFocus": "pre-review-updater-focus.result.json",
+    "finalGuardQualifiedByInitialFocus": false
+  },
+  "stableOnlyCandidate": {
+    "sourceCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+    "baseCommit": "85497a07be8ee59942a53434963fde54f2b6e80a",
+    "branch": "fix/windows11-stable-maintenance-20261030",
+    "distribution": "development",
+    "publisherAuthenticated": false,
+    "updaterIntegrationIncluded": false,
+    "focused": {
+      "pass": 60,
+      "fail": 0,
+      "skip": 0,
+      "evidence": "stable-1e73-focused.result.json"
+    },
+    "staticModules": 509,
+    "nativePreflightComponents": 4,
+    "nativePreflightPassed": true,
+    "companionFileCount": 1657,
+    "payloadTreeDigest": "144219dfa9dc4a4bbd4d84502a55c8106b39e601878842dc3659754599fc7a6e",
+    "installer": {
+      "file": "PersonalCommands-Setup-1e73dad2bcf4-x64.exe",
+      "bytes": 24673577,
+      "sha256": "ada3c95bf674fef53811f02689281e9a86f0b020535be71048787109fadc0a17",
+      "publisherAuthenticated": false
+    },
+    "payloadChangedPaths": [
+      "COMPANION.json",
+      "native/windows/installer-handoff.ps1",
+      "native/windows/maintenance-setup.ps1",
+      "scripts/device-control.ps1"
+    ],
+    "allFourNativeBinariesUnchanged": true,
+    "all12PlatformPowerShellSourcesUnchanged": true,
+    "prepared11HelperBrokerPacketBytesPreserved": true,
+    "buildAndEmbeddedVerification": "stable-1e73-candidate-verification.json",
+    "published": false,
+    "installedReadbackStatus": "UNVERIFIED_PENDING_ROOT_READBACK",
+    "rootOwnsLiveInstallation": true,
+    "installedEvidence": null
+  },
+  "independentReview": "independent-review.json",
+  "globalUpdaterQualification": {
+    "baseAfterSilentRootFix": "d6f79c731a185ac9456a12ce018de9cc5af3de55",
+    "fullSuiteRepeated": false,
+    "newMacQualification": false,
+    "newWindows10Qualification": false,
+    "priorFrozenFailuresRemainOpen": true,
+    "stableCandidateDoesNotDeployGlobalUpdater": true
+  },
+  "safety": {
+    "securityPolicyChanged": false,
+    "consentFabricated": false,
+    "privateKeyExported": false,
+    "installerExecutedByThisEvidenceTask": false
+  }
+}

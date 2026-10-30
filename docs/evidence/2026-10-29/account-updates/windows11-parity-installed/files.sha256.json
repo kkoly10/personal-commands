@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-30T06:29:58.931Z",
+  "scope": "Current saved evidence after verified installed password/identity append; prior inventories and before-password revisions retained; self excluded",
+  "files": [
+    {
+      "path": "credential-controls-preservation.json",
+      "bytes": 3904,
+      "sha256": "2ea4609c556c6523032aeb7b7f9b2258863d29b22cbc8691aaf36372eef0de35"
+    },
+    {
+      "path": "files.before-password.sha256.json",
+      "bytes": 656,
+      "sha256": "36be01c7c75406f39945dba54503474222aed2fcbc565717f19c0436e192a4e5"
+    },
+    {
+      "path": "installed-readback.before-password.json",
+      "bytes": 5608,
+      "sha256": "d8da8d3edb922749c9c460475ca9b8e1bcac4bbea756e8ce3e443c497e13a9c1"
+    },
+    {
+      "path": "installed-readback.json",
+      "bytes": 6057,
+      "sha256": "33ac298400aeae8ab2e8e8e749dda2983addb753853b4a3fc5cfdccd39a57b6c"
+    },
+    {
+      "path": "password-canary/qualification.json",
+      "bytes": 3042,
+      "sha256": "3c5645250643ab4e87e28b9f6aca56a8ef6c3d4cef1876381f6b6a35fe56b7ef"
+    },
+    {
+      "path": "password-canary/v1/cleanup.json",
+      "bytes": 229,
+      "sha256": "4296975c79e3efd9c51b9daba7589d6503f052a31797af6167ee2f61e37a5c89"
+    },
+    {
+      "path": "password-canary/v1/failure.json",
+      "bytes": 888,
+      "sha256": "76b4e73868af63443a3086381253f928cb14d72112decbbae7b7f71176376e5f"
+    },
+    {
+      "path": "password-canary/v2/cleanup.json",
+      "bytes": 232,
+      "sha256": "6febc7da3e4f81848753f01f9e0d3e699617be38c232220dbd2f1654c7c6e924"
+    },
+    {
+      "path": "password-canary/v2/owned-discovery-diagnostics.json",
+      "bytes": 2181,
+      "sha256": "c65f660a8e9f085648a18c85483b823f1cc86f43d455eef56057da73e6196699"
+    },
+    {
+      "path": "password-canary/v2/password-hash.txt",
+      "bytes": 64,
+      "sha256": "e78eca048d0ba827cf5cc5f7c4c23d2207ade59d1d0351749f8472e6e64f60de"
+    },
+    {
+      "path": "password-canary/v2/remote-evidence.json",
+      "bytes": 8484,
+      "sha256": "db01debf3a2a059fe35f983422586750748e1baa565f08b8db8ea3c8b1add1c7"
+    },
+    {
+      "path": "password-canary/v2/session.sanitized.json",
+      "bytes": 916,
+      "sha256": "cc4d1802190e70d3725a7c4b1327815f7297027610d0c5b2cfcf5ed28481dc12"
+    },
+    {
+      "path": "password-canary/v2/verification.json",
+      "bytes": 578,
+      "sha256": "4fc802ca974ca8cb21895461ceb630da94fca00fa7b37b1515855726a5d672c4"
+    },
+    {
+      "path": "password-canary/v2/write-before-record-observation.json",
+      "bytes": 372,
+      "sha256": "3ad774805621a1112515ffffe7944487a41442d9e5f83d81e703db216e56d10f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2292,
+      "sha256": "c3225dbf35f649d61638fe1f54d24a40a42eba23c0bdd836acc26608920747a4"
+    },
+    {
+      "path": "roadmap-check.json",
+      "bytes": 537,
+      "sha256": "bced3a2491b7d0f470ae613c03d3e242bc9d63b8b269d8a2d430f849043a9054"
+    }
+  ]
+}

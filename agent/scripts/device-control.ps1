@@ -5,8 +5,9 @@ Add-Type -AssemblyName System.Windows.Forms
 . (Join-Path (Split-Path $PSScriptRoot -Parent) 'native\windows\local-control.ps1')
 . (Join-Path (Split-Path $PSScriptRoot -Parent) 'native\windows\maintenance-setup.ps1')
 $deviceState = if($StateDir){[IO.Path]::GetFullPath($StateDir)}else{Get-PcDeviceStateDir}
+$runtimeState=Join-Path $deviceState 'runtime'
 $agentRoot=Split-Path $PSScriptRoot -Parent
-New-Item -ItemType Directory -Path (Join-Path $deviceState 'runtime') -Force | Out-Null
+New-Item -ItemType Directory -Path $runtimeState -Force | Out-Null
 $form = New-Object Windows.Forms.Form
 $form.Text = 'Personal Commands - Control - This Windows PC'
 $form.Size = New-Object Drawing.Size(620,500)
@@ -46,7 +47,7 @@ $refresh = {
   if(Test-Path -LiteralPath (Join-Path $deviceState 'runtime\KILL_SWITCH')){$lines+='Stop marker is present: tools remain held. This window does not clear it.'}
   if($script:pcControlError){$lines+=('Control error: '+$script:pcControlError)}
   try{
-   $maintenance=Get-PcMaintenanceSetupView -StateDir $deviceState -AgentRoot $agentRoot
+   $maintenance=Get-PcMaintenanceSetupView -StateDir $runtimeState -AgentRoot $agentRoot
    $lines+=('Maintenance: '+$maintenance.message)
    $maintenanceButton.Enabled=($maintenance.ready -ne $true -and $maintenance.available -eq $true)
    $maintenanceButton.Text=if($maintenance.action -eq 'wake'){'Reconnect administrator maintenance'}else{'Set up administrator maintenance'}
@@ -123,7 +124,7 @@ $maintenanceButton.Size=New-Object Drawing.Size(270,34)
 $maintenanceButton.Add_Click({
  $script:pcControlError=$null
  try{
-  $result=Invoke-PcMaintenanceSetup -StateDir $deviceState -AgentRoot $agentRoot
+  $result=Invoke-PcMaintenanceSetup -StateDir $runtimeState -AgentRoot $agentRoot
   if(-not $result.ready){throw 'MAINTENANCE_SETUP_READBACK_FAILED'}
  }catch{
   $script:pcControlError=$_.Exception.Message
