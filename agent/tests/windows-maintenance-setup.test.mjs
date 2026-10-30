@@ -16,7 +16,7 @@ test('maintenance setup ships as a separate local administrator handoff, not an 
  ]);
  assert.match(ui,/Set up administrator maintenance/);
  assert.match(ui,/different administrator account cannot enroll this device/);
- assert.match(ui,/Invoke-PcMaintenanceSetup -StateDir \$deviceState -AgentRoot \$agentRoot/);
+ assert.match(ui,/Invoke-PcMaintenanceSetup -StateDir \$runtimeState -AgentRoot \$agentRoot/);
  assert.match(helper,/\.Verb='runas'/);
  assert.match(helper,/MAINTENANCE_SETUP_READBACK_FAILED/);
  assert.match(helper,/action='wake'/);
@@ -36,7 +36,7 @@ test('local maintenance view and setup script do not mutate disposable state und
  t.after(()=>fs.rm(state,{recursive:true,force:true,maxRetries:10,retryDelay:100}));
  const ps=path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe');
  const run=source=>spawnSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from("$ErrorActionPreference='Stop';"+source,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:20000});
- const view=run(`. ${quote(path.join(agent,'native/windows/maintenance-setup.ps1'))};Get-PcMaintenanceSetupView -StateDir ${quote(state)} -AgentRoot ${quote(agent)}|ConvertTo-Json -Compress`);
+ const view=run(`. ${quote(path.join(agent,'native/windows/maintenance-setup.ps1'))};function Test-PcExistingMaintenanceSetup {return $false};Get-PcMaintenanceSetupView -StateDir ${quote(state)} -AgentRoot ${quote(agent)}|ConvertTo-Json -Compress`);
  assert.equal(view.status,0,view.stderr||view.stdout);
  const parsed=JSON.parse(view.stdout.trim());assert.equal(parsed.ready,false);assert.equal(parsed.available,true);
  assert.equal(parsed.action,'install');
@@ -48,7 +48,7 @@ test('local maintenance view and setup script do not mutate disposable state und
  assert.match(setup.stderr+setup.stdout,/WINDOWS_ADMINISTRATOR_SETUP_REQUIRED/);
  assert.deepEqual(await fs.readdir(state),[]);
  await fs.writeFile(path.join(state,'maintenance-executor.json'),'{}');
- const oldView=run(`. ${quote(path.join(agent,'native/windows/maintenance-setup.ps1'))};Get-PcMaintenanceSetupView -StateDir ${quote(state)} -AgentRoot ${quote(agent)}|ConvertTo-Json -Compress`);
+ const oldView=run(`. ${quote(path.join(agent,'native/windows/maintenance-setup.ps1'))};function Test-PcExistingMaintenanceSetup {return $false};Get-PcMaintenanceSetupView -StateDir ${quote(state)} -AgentRoot ${quote(agent)}|ConvertTo-Json -Compress`);
  assert.equal(oldView.status,0,oldView.stderr||oldView.stdout);
  assert.equal(JSON.parse(oldView.stdout.trim()).available,false,'an unverified enrollment cannot prompt for an update');
 });
