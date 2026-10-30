@@ -1,0 +1,24 @@
+{
+  "name": "full-agent-suite-qualified",
+  "checkpoint": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+  "startedAt": "2026-10-30T03:15:31.551Z",
+  "endedAt": "2026-10-30T03:20:00.912Z",
+  "exitCode": 0,
+  "signal": null,
+  "args": [
+    "scripts/run-tests.mjs"
+  ],
+  "summary": [],
+  "logs": [
+    {
+      "name": "full-agent-suite-qualified.stdout.log",
+      "bytes": 164421,
+      "sha256": "57affc59982548231826bb54480bd8c9a9b80f307d204f6dc388a88080abb56a"
+    },
+    {
+      "name": "full-agent-suite-qualified.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

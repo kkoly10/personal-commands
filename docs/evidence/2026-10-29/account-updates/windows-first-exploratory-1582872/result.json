@@ -1,0 +1,36 @@
+{
+  "code": 1,
+  "signal": null,
+  "commit": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+  "start": "2026-10-30T02:52:11.276Z",
+  "end": "2026-10-30T03:15:50.122Z",
+  "trackedAgentSourceUnchanged": false,
+  "changed": [
+    {
+      "file": "agent/src/browser/cloud-worker.mjs",
+      "sha256": "c187ed4be26179f4e3311855ad5b3f1d3bbbd239859cacfc2311cf762ef2d09a"
+    },
+    {
+      "file": "agent/src/companion/package.mjs",
+      "sha256": "918813a8c3134688df8b169432957d80c3fff685efcabcf49ee1ed934c031c7d"
+    },
+    {
+      "file": "agent/src/updates/release-archive.mjs",
+      "sha256": "aad5db2e790584dbfbbe9389b588de90ac69b7fcb9f1e310c5d9f2c47fbd9266"
+    },
+    {
+      "file": "agent/tests/browser-cloud-worker.test.mjs",
+      "sha256": "74460c523789f956b0a43a7ffbfdd8346d54f0bd6ebee71be95ca738a1d3b2ff"
+    },
+    {
+      "file": "agent/tests/release-archive.test.mjs",
+      "sha256": "7b0a9d908bd8d35431e8099d291fc702da791175ed4561079a9341ab40b948a3"
+    },
+    {
+      "file": "agent/tests/runtime-bridge-journal.test.mjs",
+      "sha256": "98e0029062da6b6c4f131467a1ea93739864dca456fc811d0ed6e5d7a5a104a7"
+    }
+  ],
+  "stdoutSha256": "acd2e3331c729cdc6fe5e8b4b275833a4d021688ebd4dc2025ef9bd627679299",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

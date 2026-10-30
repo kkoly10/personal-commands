@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: Mesh KVM password writes require Full, keep exact targets, and redact receipts and audit
+ok 1 - Mesh KVM password writes require Full, keep exact targets, and redact receipts and audit
+  ---
+  duration_ms: 166.620667
+  type: 'test'
+  ...
+# Subtest: Mesh KVM password input and captures stop before native dispatch after Restricted or Stop
+ok 2 - Mesh KVM password input and captures stop before native dispatch after Restricted or Stop
+  ---
+  duration_ms: 78.31625
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 435.436208

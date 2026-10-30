@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-30T03:00:33.2344357Z",
+  "checkpoint": "15828725861ae1af94b84c05983e7cf812a6d49e",
+  "testChildPid": 15076,
+  "parentPid": 2760,
+  "runnerPid": 9672,
+  "listener": "127.0.0.1:57359",
+  "ownedFixtureBodyVerified": true,
+  "reason": "Initial browser test failed before registering cleanup; its owned localhost HTTP server remained listening and prevented suite progress.",
+  "action": "Terminate only verified owned file-test subprocess so parent reports failure and continues; this run is exploratory and is not final acceptance."
+}

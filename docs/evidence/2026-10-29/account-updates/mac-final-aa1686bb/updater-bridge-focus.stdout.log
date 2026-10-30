@@ -1,0 +1,970 @@
+TAP version 13
+# Subtest: ordinary operation IDs cannot collide with inherited JavaScript properties
+ok 1 - ordinary operation IDs cannot collide with inherited JavaScript properties
+  ---
+  duration_ms: 178.404709
+  type: 'test'
+  ...
+# Subtest: readiness metadata is not misrepresented as measured connection continuity
+ok 2 - readiness metadata is not misrepresented as measured connection continuity
+  ---
+  duration_ms: 109.383208
+  type: 'test'
+  ...
+# Subtest: demo refuses an existing evidence path before claiming or executing a new run
+ok 3 - demo refuses an existing evidence path before claiming or executing a new run
+  ---
+  duration_ms: 63.622584
+  type: 'test'
+  ...
+# Subtest: signed string artifact fields retain the exact selected artifact
+ok 4 - signed string artifact fields retain the exact selected artifact
+  ---
+  duration_ms: 3.372958
+  type: 'test'
+  ...
+# Subtest: signed sha256 must be a string rather than a coercible array
+ok 5 - signed sha256 must be a string rather than a coercible array
+  ---
+  duration_ms: 0.616583
+  type: 'test'
+  ...
+# Subtest: signed url must be a string rather than a coercible array
+ok 6 - signed url must be a string rather than a coercible array
+  ---
+  duration_ms: 0.375458
+  type: 'test'
+  ...
+# Subtest: demo preflight rejection records failure and reaches all fixture cleanup
+ok 7 - demo preflight rejection records failure and reaches all fixture cleanup
+  ---
+  duration_ms: 4127.413084
+  type: 'test'
+  ...
+# Subtest: demo bootstrap rejection still closes the channel and removes its fixture root
+ok 8 - demo bootstrap rejection still closes the channel and removes its fixture root
+  ---
+  duration_ms: 158.79025
+  type: 'test'
+  ...
+# Subtest: demo gate-not-reached records a bounded failure and cleans up
+ok 9 - demo gate-not-reached records a bounded failure and cleans up
+  ---
+  duration_ms: 4097.082334
+  type: 'test'
+  ...
+# Subtest: demo gate-timeout records a bounded failure and cleans up
+ok 10 - demo gate-timeout records a bounded failure and cleans up
+  ---
+  duration_ms: 10737.535833
+  type: 'test'
+  ...
+# Subtest: demo continues remaining cleanup after a transport cleanup error
+ok 11 - demo continues remaining cleanup after a transport cleanup error
+  ---
+  duration_ms: 4236.769584
+  type: 'test'
+  ...
+# Subtest: demo preserves its claim and records failure when releasing the claim fails
+ok 12 - demo preserves its claim and records failure when releasing the claim fails
+  ---
+  duration_ms: 4256.030375
+  type: 'test'
+  ...
+# Subtest: normal demo still proves continuity, two effects and complete cleanup
+ok 13 - normal demo still proves continuity, two effects and complete cleanup
+  ---
+  duration_ms: 4265.701792
+  type: 'test'
+  ...
+# Subtest: an exited worker rejects new work and explicit recovery never replays an old effect
+ok 14 - an exited worker rejects new work and explicit recovery never replays an old effect
+  ---
+  duration_ms: 213.616583
+  type: 'test'
+  ...
+# Subtest: worker death rejects undispatched queued work and keeps dispatched outcomes unknown
+ok 15 - worker death rejects undispatched queued work and keeps dispatched outcomes unknown
+  ---
+  duration_ms: 195.365209
+  type: 'test'
+  ...
+# Subtest: terminal receipts archive beyond256 while replay and conflicts survive restart
+ok 16 - terminal receipts archive beyond256 while replay and conflicts survive restart
+  ---
+  duration_ms: 5585.071334
+  type: 'test'
+  ...
+# Subtest: receipt archive refuses unknown outcomes, identity conflicts and downgrade of completed receipts
+ok 17 - receipt archive refuses unknown outcomes, identity conflicts and downgrade of completed receipts
+  ---
+  duration_ms: 24.402083
+  type: 'test'
+  ...
+# Subtest: admissions are bounded before asynchronous archive lookup and duplicate IDs coalesce
+ok 18 - admissions are bounded before asynchronous archive lookup and duplicate IDs coalesce
+  ---
+  duration_ms: 836.16425
+  type: 'test'
+  ...
+# Subtest: compaction cannot archive a retry pending admission or exceed the hot receipt bound
+ok 19 - compaction cannot archive a retry pending admission or exceed the hot receipt bound
+  ---
+  duration_ms: 167.722333
+  type: 'test'
+  ...
+# Subtest: worker recovery refuses a changed stop epoch even after it is cleared
+ok 20 - worker recovery refuses a changed stop epoch even after it is cleared
+  ---
+  duration_ms: 240.516333
+  type: 'test'
+  ...
+# Subtest: worker recovery refuses a changed private epoch even after it is cleared
+ok 21 - worker recovery refuses a changed private epoch even after it is cleared
+  ---
+  duration_ms: 238.323084
+  type: 'test'
+  ...
+# Subtest: failed candidate retirement stays owned and defers later activation until reconciled
+ok 22 - failed candidate retirement stays owned and defers later activation until reconciled
+  ---
+  duration_ms: 274.345416
+  type: 'test'
+  ...
+# Subtest: close attempts every owned worker and retains its authority until failed shutdown is reconciled
+ok 23 - close attempts every owned worker and retains its authority until failed shutdown is reconciled
+  ---
+  duration_ms: 116.377167
+  type: 'test'
+  ...
+# Subtest: failed initialization retains a live worker and its authority until exact owned cleanup succeeds
+ok 24 - failed initialization retains a live worker and its authority until exact owned cleanup succeeds
+  ---
+  duration_ms: 183.860584
+  type: 'test'
+  ...
+# Subtest: all lifecycle fixture children are gone
+ok 25 - all lifecycle fixture children are gone
+  ---
+  duration_ms: 0.107584
+  type: 'test'
+  ...
+# Subtest: stage during a running operation, then replace worker without losing the client socket
+ok 26 - stage during a running operation, then replace worker without losing the client socket
+  ---
+  duration_ms: 931.034709
+  type: 'test'
+  ...
+# Subtest: an existing process lease defers activation while connection remains usable
+ok 27 - an existing process lease defers activation while connection remains usable
+  ---
+  duration_ms: 336.357958
+  type: 'test'
+  ...
+# Subtest: an existing browser lease defers activation while connection remains usable
+ok 28 - an existing browser lease defers activation while connection remains usable
+  ---
+  duration_ms: 392.67375
+  type: 'test'
+  ...
+# Subtest: an existing human-browser lease defers activation while connection remains usable
+ok 29 - an existing human-browser lease defers activation while connection remains usable
+  ---
+  duration_ms: 342.344083
+  type: 'test'
+  ...
+# Subtest: an existing download lease defers activation while connection remains usable
+ok 30 - an existing download lease defers activation while connection remains usable
+  ---
+  duration_ms: 340.6955
+  type: 'test'
+  ...
+# Subtest: an existing document lease defers activation while connection remains usable
+ok 31 - an existing document lease defers activation while connection remains usable
+  ---
+  duration_ms: 345.852833
+  type: 'test'
+  ...
+# Subtest: an existing maintenance lease defers activation while connection remains usable
+ok 32 - an existing maintenance lease defers activation while connection remains usable
+  ---
+  duration_ms: 386.622959
+  type: 'test'
+  ...
+# Subtest: an existing effect-unconfirmed lease defers activation while connection remains usable
+ok 33 - an existing effect-unconfirmed lease defers activation while connection remains usable
+  ---
+  duration_ms: 343.283208
+  type: 'test'
+  ...
+# Subtest: a new operation arriving at the activation boundary queues once and runs on the new generation
+ok 34 - a new operation arriving at the activation boundary queues once and runs on the new generation
+  ---
+  duration_ms: 218.19625
+  type: 'test'
+  ...
+# Subtest: activity arriving during candidate preflight defeats the stale idle decision
+ok 35 - activity arriving during candidate preflight defeats the stale idle decision
+  ---
+  duration_ms: 553.4265
+  type: 'test'
+  ...
+# Subtest: candidate health failure after selection rolls back before any new command is dispatched
+ok 36 - candidate health failure after selection rolls back before any new command is dispatched
+  ---
+  duration_ms: 215.878
+  type: 'test'
+  ...
+# Subtest: failed retirement cannot roll back a generation already released to new work
+ok 37 - failed retirement cannot roll back a generation already released to new work
+  ---
+  duration_ms: 226.797
+  type: 'test'
+  ...
+# Subtest: download corrupt retains the running worker and executes nothing
+ok 38 - download corrupt retains the running worker and executes nothing
+  ---
+  duration_ms: 130.429458
+  type: 'test'
+  ...
+# Subtest: download oversize retains the running worker and executes nothing
+ok 39 - download oversize retains the running worker and executes nothing
+  ---
+  duration_ms: 139.686875
+  type: 'test'
+  ...
+# Subtest: download unavailable retains the running worker and executes nothing
+ok 40 - download unavailable retains the running worker and executes nothing
+  ---
+  duration_ms: 124.929083
+  type: 'test'
+  ...
+# Subtest: signature, account, device, architecture, expiration and compatibility are checked before staging
+ok 41 - signature, account, device, architecture, expiration and compatibility are checked before staging
+  ---
+  duration_ms: 115.06475
+  type: 'test'
+  ...
+# Subtest: origin redirects and excess unsigned manifest instructions are not accepted
+ok 42 - origin redirects and excess unsigned manifest instructions are not accepted
+  ---
+  duration_ms: 112.582291
+  type: 'test'
+  ...
+# Subtest: one signed release fans out to all three owned fixture devices; an offline device catches up
+ok 43 - one signed release fans out to all three owned fixture devices; an offline device catches up
+  ---
+  duration_ms: 609.867708
+  type: 'test'
+  ...
+# Subtest: signed downgrade and same-sequence equivocation do not replace the staged offer
+ok 44 - signed downgrade and same-sequence equivocation do not replace the staged offer
+  ---
+  duration_ms: 209.632958
+  type: 'test'
+  ...
+# Subtest: stop during activation cancels the switch without closing current access
+ok 45 - stop during activation cancels the switch without closing current access
+  ---
+  duration_ms: 214.763667
+  type: 'test'
+  ...
+# Subtest: private during activation cancels the switch without closing current access
+ok 46 - private during activation cancels the switch without closing current access
+  ---
+  duration_ms: 219.858084
+  type: 'test'
+  ...
+# Subtest: missing browser-media readiness cannot be reported as a fully ready update
+ok 47 - missing browser-media readiness cannot be reported as a fully ready update
+  ---
+  duration_ms: 208.782
+  type: 'test'
+  ...
+# Subtest: lost operation acknowledgement is retained as unknown and never re-executed on replay
+ok 48 - lost operation acknowledgement is retained as unknown and never re-executed on replay
+  ---
+  duration_ms: 4248.857
+  type: 'test'
+  ...
+# Subtest: completed receipts survive coordinator restart without duplicate file effects
+ok 49 - completed receipts survive coordinator restart without duplicate file effects
+  ---
+  duration_ms: 249.802125
+  type: 'test'
+  ...
+# Subtest: one coordinator owns an isolated state directory; duplicate updater cannot activate
+ok 50 - one coordinator owns an isolated state directory; duplicate updater cannot activate
+  ---
+  duration_ms: 111.502666
+  type: 'test'
+  ...
+# Subtest: expired queued offer is rechecked at activation rather than treated as permanently trusted
+ok 51 - expired queued offer is rechecked at activation rather than treated as permanently trusted
+  ---
+  duration_ms: 367.35575
+  type: 'test'
+  ...
+# Subtest: journal failure before dispatch cannot perform the file operation or acknowledge success
+ok 52 - journal failure before dispatch cannot perform the file operation or acknowledge success
+  ---
+  duration_ms: 151.093292
+  type: 'test'
+  ...
+# Subtest: corrupted staged bytes are refused before executing the candidate
+ok 53 - corrupted staged bytes are refused before executing the candidate
+  ---
+  duration_ms: 148.367542
+  type: 'test'
+  ...
+# Subtest: an arbitrary directory cannot be used as an update target
+ok 54 - an arbitrary directory cannot be used as an update target
+  ---
+  duration_ms: 0.219167
+  type: 'test'
+  ...
+# Subtest: all prior prototype children have exited naturally
+ok 55 - all prior prototype children have exited naturally
+  ---
+  duration_ms: 0.055042
+  type: 'test'
+  ...
+# Subtest: actual isolated coordinator crash: before-selection
+ok 56 - actual isolated coordinator crash: before-selection
+  ---
+  duration_ms: 362.033208
+  type: 'test'
+  ...
+# Subtest: actual isolated coordinator crash: after-selection
+ok 57 - actual isolated coordinator crash: after-selection
+  ---
+  duration_ms: 348.074458
+  type: 'test'
+  ...
+# Subtest: actual isolated coordinator crash: effect-receipt
+ok 58 - actual isolated coordinator crash: effect-receipt
+  ---
+  duration_ms: 256.820292
+  type: 'test'
+  ...
+# Subtest: a newer offer that fails download cannot accidentally activate a superseded older stage
+ok 59 - a newer offer that fails download cannot accidentally activate a superseded older stage
+  ---
+  duration_ms: 154.97125
+  type: 'test'
+  ...
+# Subtest: a corrupt coordinator journal fails closed and releases its isolated mutex
+ok 60 - a corrupt coordinator journal fails closed and releases its isolated mutex
+  ---
+  duration_ms: 190.681917
+  type: 'test'
+  ...
+# Subtest: receiving duplicate concurrent offers does not start competing active workers
+ok 61 - receiving duplicate concurrent offers does not start competing active workers
+  ---
+  duration_ms: 217.661792
+  type: 'test'
+  ...
+# Subtest: real single-root companion-layout tar.gz binds extracted files to the signed tree and scopes callback lifetime
+ok 62 - real single-root companion-layout tar.gz binds extracted files to the signed tree and scopes callback lifetime
+  ---
+  duration_ms: 56.978167
+  type: 'test'
+  ...
+# Subtest: the actual companion builder tar command produces a compatible regular-file archive
+ok 63 - the actual companion builder tar command produces a compatible regular-file archive
+  ---
+  duration_ms: 32.313292
+  type: 'test'
+  ...
+# Subtest: a caller-fabricated accepted value cannot allocate an archive stage or inspect an unbounded file
+ok 64 - a caller-fabricated accepted value cannot allocate an archive stage or inspect an unbounded file
+  ---
+  duration_ms: 4.758708
+  type: 'test'
+  ...
+# Subtest: archive copying attempts both handle closes when the input close reports a failure
+ok 65 - archive copying attempts both handle closes when the input close reports a failure
+  ---
+  duration_ms: 18.405417
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/../escape" type File
+ok 66 - archive refuses unsafe entry "package/../escape" type File
+  ---
+  duration_ms: 10.487125
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "/absolute" type File
+ok 67 - archive refuses unsafe entry "/absolute" type File
+  ---
+  duration_ms: 11.147583
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "C:/drive" type File
+ok 68 - archive refuses unsafe entry "C:/drive" type File
+  ---
+  duration_ms: 9.931292
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package\\\\windows" type File
+ok 69 - archive refuses unsafe entry "package\\\\windows" type File
+  ---
+  duration_ms: 9.735625
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/a:stream" type File
+ok 70 - archive refuses unsafe entry "package/a:stream" type File
+  ---
+  duration_ms: 9.253375
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/con.txt" type File
+ok 71 - archive refuses unsafe entry "package/con.txt" type File
+  ---
+  duration_ms: 10.652375
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/trailing." type File
+ok 72 - archive refuses unsafe entry "package/trailing." type File
+  ---
+  duration_ms: 13.124959
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/trailing " type File
+ok 73 - archive refuses unsafe entry "package/trailing " type File
+  ---
+  duration_ms: 9.974625
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package//empty" type File
+ok 74 - archive refuses unsafe entry "package//empty" type File
+  ---
+  duration_ms: 9.983833
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/./dot" type File
+ok 75 - archive refuses unsafe entry "package/./dot" type File
+  ---
+  duration_ms: 9.875041
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/symbolic" type SymbolicLink
+ok 76 - archive refuses unsafe entry "package/symbolic" type SymbolicLink
+  ---
+  duration_ms: 9.307375
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/hard" type Link
+ok 77 - archive refuses unsafe entry "package/hard" type Link
+  ---
+  duration_ms: 9.803208
+  type: 'test'
+  ...
+# Subtest: archive refuses unsafe entry "package/fifo" type FIFO
+ok 78 - archive refuses unsafe entry "package/fifo" type FIFO
+  ---
+  duration_ms: 10.039584
+  type: 'test'
+  ...
+# Subtest: archive refuses duplicate, case, ancestor or multiple-root collision package/a,package/a
+ok 79 - archive refuses duplicate, case, ancestor or multiple-root collision package/a,package/a
+  ---
+  duration_ms: 10.990375
+  type: 'test'
+  ...
+# Subtest: archive refuses duplicate, case, ancestor or multiple-root collision package/A,package/a
+ok 80 - archive refuses duplicate, case, ancestor or multiple-root collision package/A,package/a
+  ---
+  duration_ms: 9.9545
+  type: 'test'
+  ...
+# Subtest: archive refuses duplicate, case, ancestor or multiple-root collision package/Dir/a,package/dir/b
+ok 81 - archive refuses duplicate, case, ancestor or multiple-root collision package/Dir/a,package/dir/b
+  ---
+  duration_ms: 10.272792
+  type: 'test'
+  ...
+# Subtest: archive refuses duplicate, case, ancestor or multiple-root collision package/a,package/a/b
+ok 82 - archive refuses duplicate, case, ancestor or multiple-root collision package/a,package/a/b
+  ---
+  duration_ms: 9.504833
+  type: 'test'
+  ...
+# Subtest: archive refuses duplicate, case, ancestor or multiple-root collision other/
+ok 83 - archive refuses duplicate, case, ancestor or multiple-root collision other/
+  ---
+  duration_ms: 9.739625
+  type: 'test'
+  ...
+# Subtest: entry count, per-file size and actual decompressed byte budgets abort extraction
+ok 84 - entry count, per-file size and actual decompressed byte budgets abort extraction
+  ---
+  duration_ms: 24.227333
+  type: 'test'
+  ...
+# Subtest: truncation and compressed-byte substitution fail closed
+ok 85 - truncation and compressed-byte substitution fail closed
+  ---
+  duration_ms: 13.251917
+  type: 'test'
+  ...
+# Subtest: unrecognized PAX sparse/link/type metadata is rejected before entry creation
+ok 86 - unrecognized PAX sparse/link/type metadata is rejected before entry creation
+  ---
+  duration_ms: 11.415
+  type: 'test'
+  ...
+# Subtest: COMPANION platform metadata, when present, must match the artifact target
+ok 87 - COMPANION platform metadata, when present, must match the artifact target
+  ---
+  duration_ms: 15.839417
+  type: 'test'
+  ...
+# Subtest: a second archive hidden after the first tar end marker cannot bypass the single-root profile
+ok 88 - a second archive hidden after the first tar end marker cannot bypass the single-root profile
+  ---
+  duration_ms: 12.9995
+  type: 'test'
+  ...
+# Subtest: one signed release selects its exact Mac or Windows package and retains immutable metadata
+ok 89 - one signed release selects its exact Mac or Windows package and retains immutable metadata
+  ---
+  duration_ms: 2.608083
+  type: 'test'
+  ...
+# Subtest: unknown signer, signature corruption and unsigned instructions are rejected
+ok 90 - unknown signer, signature corruption and unsigned instructions are rejected
+  ---
+  duration_ms: 0.705208
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible accountId
+ok 91 - release context rejects incompatible accountId
+  ---
+  duration_ms: 0.350541
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible deviceIds
+ok 92 - release context rejects incompatible deviceIds
+  ---
+  duration_ms: 0.307
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible channel
+ok 93 - release context rejects incompatible channel
+  ---
+  duration_ms: 0.299958
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible protocolVersion
+ok 94 - release context rejects incompatible protocolVersion
+  ---
+  duration_ms: 0.276583
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible stateVersion
+ok 95 - release context rejects incompatible stateVersion
+  ---
+  duration_ms: 0.297542
+  type: 'test'
+  ...
+# Subtest: expiration, future issue time, rollback and equal-sequence equivocation are rejected
+ok 96 - expiration, future issue time, rollback and equal-sequence equivocation are rejected
+  ---
+  duration_ms: 1.160292
+  type: 'test'
+  ...
+# Subtest: remote artifacts require exact trusted HTTPS origins, strings, unique targets and a supported architecture
+ok 97 - remote artifacts require exact trusted HTTPS origins, strings, unique targets and a supported architecture
+  ---
+  duration_ms: 1.913875
+  type: 'test'
+  ...
+# Subtest: verified artifact bytes stage without execution, redirect following or replacement
+ok 98 - verified artifact bytes stage without execution, redirect following or replacement
+  ---
+  duration_ms: 29.306084
+  type: 'test'
+  ...
+# Subtest: artifact oversize leaves no staged or partial files
+ok 99 - artifact oversize leaves no staged or partial files
+  ---
+  duration_ms: 1.545125
+  type: 'test'
+  ...
+# Subtest: artifact corrupt leaves no staged or partial files
+ok 100 - artifact corrupt leaves no staged or partial files
+  ---
+  duration_ms: 1.333417
+  type: 'test'
+  ...
+# Subtest: artifact unavailable leaves no staged or partial files
+ok 101 - artifact unavailable leaves no staged or partial files
+  ---
+  duration_ms: 1.229083
+  type: 'test'
+  ...
+# Subtest: a caller-fabricated frozen accepted value cannot stage or verify an executable tree
+ok 102 - a caller-fabricated frozen accepted value cannot stage or verify an executable tree
+  ---
+  duration_ms: 1.440708
+  type: 'test'
+  ...
+# Subtest: expiry during download refuses publication and cleans the partial file
+ok 103 - expiry during download refuses publication and cleans the partial file
+  ---
+  duration_ms: 6.257583
+  type: 'test'
+  ...
+# Subtest: interrupted streaming download cleans partial state and a verified retry can stage normally
+ok 104 - interrupted streaming download cleans partial state and a verified retry can stage normally
+  ---
+  duration_ms: 6.954167
+  type: 'test'
+  ...
+# Subtest: staged tree source and inventory must match the signed package before child selection
+ok 105 - staged tree source and inventory must match the signed package before child selection
+  ---
+  duration_ms: 14.019542
+  type: 'test'
+  ...
+# Subtest: retained rollback permits only the exact previously qualified offer without lowering a watermark
+ok 106 - retained rollback permits only the exact previously qualified offer without lowering a watermark
+  ---
+  duration_ms: 1.480875
+  type: 'test'
+  ...
+# Subtest: publisher produces one audience-bound signed release for both actual inspected platform trees
+ok 107 - publisher produces one audience-bound signed release for both actual inspected platform trees
+  ---
+  duration_ms: 48.241666
+  type: 'test'
+  ...
+# Subtest: publisher refuses a missing platform or drifted source without publishing
+ok 108 - publisher refuses a missing platform or drifted source without publishing
+  ---
+  duration_ms: 6.198583
+  type: 'test'
+  ...
+# Subtest: publisher rejects local configuration and changed runtime bytes even when archive bytes exist
+ok 109 - publisher rejects local configuration and changed runtime bytes even when archive bytes exist
+  ---
+  duration_ms: 7.421167
+  type: 'test'
+  ...
+# Subtest: publisher inputs are bounded private regular files read through one identity-bound handle
+ok 110 - publisher inputs are bounded private regular files read through one identity-bound handle
+  ---
+  duration_ms: 4.57575
+  type: 'test'
+  ...
+# Subtest: publisher rejects substituted and non-archive bytes instead of signing unrelated tree assertions
+ok 111 - publisher rejects substituted and non-archive bytes instead of signing unrelated tree assertions
+  ---
+  duration_ms: 23.048417
+  type: 'test'
+  ...
+# Subtest: publisher explicitly refuses zip until a qualified zip profile exists
+ok 112 - publisher explicitly refuses zip until a qualified zip profile exists
+  ---
+  duration_ms: 5.088
+  type: 'test'
+  ...
+# Subtest: publisher rechecks expiry after the final archive readback
+ok 113 - publisher rechecks expiry after the final archive readback
+  ---
+  duration_ms: 24.7835
+  type: 'test'
+  ...
+# Subtest: streaming dispatch recovery preserves more than 10000 completed tombstones without a lifetime startup cliff
+ok 114 - streaming dispatch recovery preserves more than 10000 completed tombstones without a lifetime startup cliff
+  ---
+  duration_ms: 2365.583417
+  type: 'test'
+  ...
+# Subtest: preflight environment carries only OS/runtime values and excludes provider, signer, database and Node injection variables
+ok 115 - preflight environment carries only OS/runtime values and excludes provider, signer, database and Node injection variables
+  ---
+  duration_ms: 0.95725
+  type: 'test'
+  ...
+# Subtest: candidate preflight touches no runtime profile; real DeviceWorker keeps one session across an idle child replacement
+ok 116 - candidate preflight touches no runtime profile; real DeviceWorker keeps one session across an idle child replacement
+  ---
+  duration_ms: 545.128458
+  type: 'test'
+  ...
+# Subtest: actual retained process defers replacement after its dispatch returned; ordinary process exits normally with the same runtime PID
+ok 117 - actual retained process defers replacement after its dispatch returned; ordinary process exits normally with the same runtime PID
+  ---
+  duration_ms: 1512.242708
+  type: 'test'
+  ...
+# Subtest: DeviceWorker heartbeat and result upload stay in the original parent session during actual long-running work and busy deferral
+ok 118 - DeviceWorker heartbeat and result upload stay in the original parent session during actual long-running work and busy deferral
+  ---
+  duration_ms: 10967.200459
+  type: 'test'
+  ...
+# Subtest: lost dispatch ACK and result stay unknown durably; duplicate job, restart and replacement never replay the file effect
+ok 119 - lost dispatch ACK and result stay unknown durably; duplicate job, restart and replacement never replay the file effect
+  ---
+  duration_ms: 815.776667
+  type: 'test'
+  ...
+# Subtest: expired jobs and model-selected principal/actor overrides cannot cross the bridge
+ok 120 - expired jobs and model-selected principal/actor overrides cannot cross the bridge
+  ---
+  duration_ms: 200.945375
+  type: 'test'
+  ...
+# Subtest: parent cloud result delivery remains busy through ACK; lost upload ACK is durable unknown with no automatic replay
+ok 121 - parent cloud result delivery remains busy through ACK; lost upload ACK is durable unknown with no automatic replay
+  ---
+  duration_ms: 326.013875
+  type: 'test'
+  ...
+# Subtest: stale generation and wrong-nonce IPC replies cannot complete an actual runtime job
+ok 122 - stale generation and wrong-nonce IPC replies cannot complete an actual runtime job
+  ---
+  duration_ms: 193.736916
+  type: 'test'
+  ...
+# Subtest: original cloud deadline cancels a queued real filesystem effect before its retained workspace becomes free
+ok 123 - original cloud deadline cancels a queued real filesystem effect before its retained workspace becomes free
+  ---
+  duration_ms: 1546.994084
+  type: 'test'
+  ...
+# Subtest: failed actual candidate init cleans up and exits before old verified code returns in the same DeviceWorker session
+ok 124 - failed actual candidate init cleans up and exits before old verified code returns in the same DeviceWorker session
+  ---
+  duration_ms: 521.368
+  type: 'test'
+  ...
+# Subtest: staged release verification runs again at activation; changed tree leaves original child PID and work intact
+ok 125 - staged release verification runs again at activation; changed tree leaves original child PID and work intact
+  ---
+  duration_ms: 269.590125
+  type: 'test'
+  ...
+# Subtest: confirmed child read-only error and uploaded ACK complete its dispatch receipt without permanently blocking updates
+ok 126 - confirmed child read-only error and uploaded ACK complete its dispatch receipt without permanently blocking updates
+  ---
+  duration_ms: 341.451
+  type: 'test'
+  ...
+# Subtest: confirmed side-effect error still defers on the actual runtime uncertainty journal instead of inventing IPC uncertainty
+ok 127 - confirmed side-effect error still defers on the actual runtime uncertainty journal instead of inventing IPC uncertainty
+  ---
+  duration_ms: 324.828875
+  type: 'test'
+  ...
+# Subtest: actual AgentRuntime admission covers pre-lease task journal work and does not fail that ordinary task
+ok 128 - actual AgentRuntime admission covers pre-lease task journal work and does not fail that ordinary task
+  ---
+  duration_ms: 86.094625
+  type: 'test'
+  ...
+# Subtest: idle permit holds call/task/workflow/routine/human-session admission; polling pauses without claiming or failing ordinary work
+ok 129 - idle permit holds call/task/workflow/routine/human-session admission; polling pauses without claiming or failing ordinary work
+  ---
+  duration_ms: 19.2355
+  type: 'test'
+  ...
+# Subtest: unredeemed real human pairing token defers retirement and remains redeemable
+ok 130 - unredeemed real human pairing token defers retirement and remains redeemable
+  ---
+  duration_ms: 18.0995
+  type: 'test'
+  ...
+# Subtest: transient privacy and Stop changes during sampling or after permit issuance invalidate teardown even after clearing
+ok 131 - transient privacy and Stop changes during sampling or after permit issuance invalidate teardown even after clearing
+  ---
+  duration_ms: 83.231417
+  type: 'test'
+  ...
+# Subtest: host authority lost during verifier await prevents candidate fork and preserves active child
+ok 132 - host authority lost during verifier await prevents candidate fork and preserves active child
+  ---
+  duration_ms: 160.480667
+  type: 'test'
+  ...
+# Subtest: host authority loss after durable intent prevents dispatch and retains an unknown nonreplayable receipt
+ok 133 - host authority loss after durable intent prevents dispatch and retains an unknown nonreplayable receipt
+  ---
+  duration_ms: 155.115958
+  type: 'test'
+  ...
+# Subtest: prepared candidate waits for trusted durable selection hook before enabling runtime and admitting jobs
+ok 134 - prepared candidate waits for trusted durable selection hook before enabling runtime and admitting jobs
+  ---
+  duration_ms: 223.415
+  type: 'test'
+  ...
+# Subtest: failed pre-enable selection hook closes dormant candidate before exact old-source rollback hook
+ok 135 - failed pre-enable selection hook closes dormant candidate before exact old-source rollback hook
+  ---
+  duration_ms: 439.688584
+  type: 'test'
+  ...
+# Subtest: unconfirmed dormant preflight cleanup retains the actual child and blocks replacement until confirmed exit
+ok 136 - unconfirmed dormant preflight cleanup retains the actual child and blocks replacement until confirmed exit
+  ---
+  duration_ms: 2177.367958
+  type: 'test'
+  ...
+# Subtest: failed rollback preflight keeps exact prior descriptor and child ownership instead of claiming retired
+ok 137 - failed rollback preflight keeps exact prior descriptor and child ownership instead of claiming retired
+  ---
+  duration_ms: 3331.699083
+  type: 'test'
+  ...
+# Subtest: three verified source activations keep every retained runtime root protected
+ok 138 - three verified source activations keep every retained runtime root protected
+  ---
+  duration_ms: 601.361834
+  type: 'test'
+  ...
+# Subtest: 257 completed tasks/downloads/browsers/documents and over 10000 effect identities remain idle without deleting history
+ok 139 - 257 completed tasks/downloads/browsers/documents and over 10000 effect identities remain idle without deleting history
+  ---
+  duration_ms: 504.916
+  type: 'test'
+  ...
+# Subtest: real health exposes bounded shadow readiness without counting its own observation or acquiring browser authority
+ok 140 - real health exposes bounded shadow readiness without counting its own observation or acquiring browser authority
+  ---
+  duration_ms: 53.035541
+  type: 'test'
+  ...
+# Subtest: live handler lifetime and queued conflicting work are observed; the snapshot never waits for or cancels them
+ok 141 - live handler lifetime and queued conflicting work are observed; the snapshot never waits for or cancels them
+  ---
+  duration_ms: 62.236042
+  type: 'test'
+  ...
+# Subtest: real background download remains busy after its dispatch returns with no inflight request
+ok 142 - real background download remains busy after its dispatch returns with no inflight request
+  ---
+  duration_ms: 83.057333
+  type: 'test'
+  ...
+# Subtest: retained process/terminal, human browser, browser uncertainty, maintenance, and routines block even with no inflight requests
+ok 143 - retained process/terminal, human browser, browser uncertainty, maintenance, and routines block even with no inflight requests
+  ---
+  duration_ms: 18.220334
+  type: 'test'
+  ...
+# Subtest: durable task/effect/document/browser/download records defer after active maps are empty; observation changes no bytes
+ok 144 - durable task/effect/document/browser/download records defer after active maps are empty; observation changes no bytes
+  ---
+  duration_ms: 46.120958
+  type: 'test'
+  ...
+# Subtest: hash-bound confirmed documents, closed browsers and terminal downloads do not become permanent busy blockers
+ok 145 - hash-bound confirmed documents, closed browsers and terminal downloads do not become permanent busy blockers
+  ---
+  duration_ms: 30.608583
+  type: 'test'
+  ...
+# Subtest: persisted maintenance requires a bound terminal receipt; unconfirmed protected work and malformed receipts defer
+ok 146 - persisted maintenance requires a bound terminal receipt; unconfirmed protected work and malformed receipts defer
+  ---
+  duration_ms: 17.005459
+  type: 'test'
+  ...
+# Subtest: corrupt, unknown, oversized, or symlinked state never becomes idle and never leaks diagnostic content
+ok 147 - corrupt, unknown, oversized, or symlinked state never becomes idle and never leaks diagnostic content
+  ---
+  duration_ms: 13.98575
+  type: 'test'
+  ...
+# Subtest: Stop, safety hold, Private Human and connection pause defer without clearing owner markers
+ok 148 - Stop, safety hold, Private Human and connection pause defer without clearing owner markers
+  ---
+  duration_ms: 15.566458
+  type: 'test'
+  ...
+# Subtest: bounded journal scans and a concurrent invocation during sampling fail closed
+ok 149 - bounded journal scans and a concurrent invocation during sampling fail closed
+  ---
+  duration_ms: 65.770542
+  type: 'test'
+  ...
+# Subtest: default signed-tree verifier launches actual copied runtime and refuses drift before retiring current source
+ok 150 - default signed-tree verifier launches actual copied runtime and refuses drift before retiring current source
+  ---
+  duration_ms: 6764.765
+  type: 'test'
+  ...
+# Subtest: opt-in companion uses one real DeviceWorker session across signed release activation and actual child effects
+ok 151 - opt-in companion uses one real DeviceWorker session across signed release activation and actual child effects
+  ---
+  duration_ms: 537.542709
+  type: 'test'
+  ...
+# Subtest: same signed release is idempotent and foreign audience/downgrade never replace the active child
+ok 152 - same signed release is idempotent and foreign audience/downgrade never replace the active child
+  ---
+  duration_ms: 396.846666
+  type: 'test'
+  ...
+# Subtest: catalog publication retries only metadata in the same session and does not discard a healthy active child
+ok 153 - catalog publication retries only metadata in the same session and does not discard a healthy active child
+  ---
+  duration_ms: 223.13325
+  type: 'test'
+  ...
+# Subtest: parent authority prevents duplicate controllers and initialization cannot race a new release
+ok 154 - parent authority prevents duplicate controllers and initialization cannot race a new release
+  ---
+  duration_ms: 213.133375
+  type: 'test'
+  ...
+# Subtest: restart restores only the pinned installed release while preserving a newer accepted watermark
+ok 155 - restart restores only the pinned installed release while preserving a newer accepted watermark
+  ---
+  duration_ms: 518.78925
+  type: 'test'
+  ...
+# Subtest: an interrupted activation journal requires recovery before any child starts
+ok 156 - an interrupted activation journal requires recovery before any child starts
+  ---
+  duration_ms: 223.581125
+  type: 'test'
+  ...
+# Subtest: lost parent controller authority refuses actual effects and release activation without replacing the child
+ok 157 - lost parent controller authority refuses actual effects and release activation without replacing the child
+  ---
+  duration_ms: 203.7315
+  type: 'test'
+  ...
+# Subtest: scheduled actual routine effects follow durable selection even while publication waits and final acknowledgment cleanup fails
+ok 158 - scheduled actual routine effects follow durable selection even while publication waits and final acknowledgment cleanup fails
+  ---
+  duration_ms: 3593.857333
+  type: 'test'
+  ...
+# Subtest: failed prepared selection commit never enables candidate and restores the exact prior source without lowering the watermark
+ok 159 - failed prepared selection commit never enables candidate and restores the exact prior source without lowering the watermark
+  ---
+  duration_ms: 602.490917
+  type: 'test'
+  ...
+# Subtest: close announces its intent synchronously and refuses a racing new initialization before any child starts
+ok 160 - close announces its intent synchronously and refuses a racing new initialization before any child starts
+  ---
+  duration_ms: 1.274916
+  type: 'test'
+  ...
+1..160
+# tests 160
+# suites 0
+# pass 160
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108894.01175

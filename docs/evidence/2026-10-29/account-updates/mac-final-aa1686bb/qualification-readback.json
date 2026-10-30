@@ -1,0 +1,227 @@
+{
+  "checkpoint": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+  "tree": "1f36e40863cf8e4566ee2a2eaa3b83b0547a18f4",
+  "gitStatus": "",
+  "trackedSourceFileCount": 2857,
+  "trackedSourceChanged": [],
+  "sourceInventorySha256": "9f75c95bdf6b8572008c0cc8de7ef8b2150a875277170090196d3b4915383470",
+  "native": [
+    {
+      "source": "Accessibility.swift",
+      "sourceSha256": "1dc5fb0be395bbe9b76b24726a9ffb07db6479eefd67816190f4d5e6feead245",
+      "binary": "komlan-ax",
+      "binarySha256": "d462ad5a03741962d3a20237965ecc35c5ff8f55a798b8f1d974e99d95fe2236",
+      "currentBinarySha256": "d462ad5a03741962d3a20237965ecc35c5ff8f55a798b8f1d974e99d95fe2236",
+      "unchanged": true
+    },
+    {
+      "source": "SystemDialogs.swift",
+      "sourceSha256": "08330a226c4da9f45a2088615a2ddef5aa6df5088c132246ec35210e21955fd2",
+      "binary": "komlan-dialogs",
+      "binarySha256": "813938806d23961291ea9d00a92ee1d701424711a9ccf95c6793cc91e2eb2177",
+      "currentBinarySha256": "813938806d23961291ea9d00a92ee1d701424711a9ccf95c6793cc91e2eb2177",
+      "unchanged": true
+    },
+    {
+      "source": "DocumentOCR.swift",
+      "sourceSha256": "bdf05a07ec990bc3909adebea2aebd15e705d5cc9927033670439125e02415c1",
+      "binary": "pc-document-ocr",
+      "binarySha256": "9166761fb783ed92c5377098b33f15bbe1f56a1281f9ab0a73454a6e3ded7a87",
+      "currentBinarySha256": "9166761fb783ed92c5377098b33f15bbe1f56a1281f9ab0a73454a6e3ded7a87",
+      "unchanged": true
+    }
+  ],
+  "focus": {
+    "name": "updater-bridge-focus",
+    "checkpoint": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+    "startedAt": "2026-10-30T03:07:46.964Z",
+    "endedAt": "2026-10-30T03:09:35.898Z",
+    "exitCode": 0,
+    "signal": null,
+    "args": [
+      "--import",
+      "./tests/isolate-state-env.mjs",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "tests/account-updates-boundaries.test.mjs",
+      "tests/account-updates-demo-manifest.test.mjs",
+      "tests/account-updates-lifecycle.test.mjs",
+      "tests/account-updates-prototype.test.mjs",
+      "tests/account-updates-recovery.test.mjs",
+      "tests/release-offer.test.mjs",
+      "tests/release-publisher.test.mjs",
+      "tests/release-archive.test.mjs",
+      "tests/runtime-bridge.test.mjs",
+      "tests/runtime-bridge-journal.test.mjs",
+      "tests/runtime-update-readiness.test.mjs",
+      "tests/runtime-readiness-history.test.mjs",
+      "tests/updating-companion.test.mjs",
+      "tests/updating-companion-tree.test.mjs"
+    ],
+    "summary": [
+      "# tests 160",
+      "# suites 0",
+      "# pass 160",
+      "# fail 0",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0",
+      "# duration_ms 108894.01175"
+    ],
+    "logs": [
+      {
+        "name": "updater-bridge-focus.stdout.log",
+        "bytes": 38323,
+        "sha256": "d5dcd7cb27dc5a1a4d45b63ab7606098f773502cb114c7671d57b8e0c83d7e2c"
+      },
+      {
+        "name": "updater-bridge-focus.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "qualifiedFullSummary": [
+    "ℹ tests 1619",
+    "ℹ suites 0",
+    "ℹ pass 1400",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 219",
+    "ℹ todo 0",
+    "ℹ duration_ms 269288.833792"
+  ],
+  "initialMissingPrerequisiteFullSummary": [
+    "ℹ tests 1618",
+    "ℹ suites 0",
+    "ℹ pass 1398",
+    "ℹ fail 1",
+    "ℹ cancelled 0",
+    "ℹ skipped 219",
+    "ℹ todo 0",
+    "ℹ duration_ms 273390.169"
+  ],
+  "files": [
+    {
+      "name": "cloud-import-prerequisite-check.result.json",
+      "bytes": 950,
+      "sha256": "c431fd220cd34eeea5163e4864a4f5e6409635105b8efc0a79a02976a6340bab"
+    },
+    {
+      "name": "cloud-import-prerequisite-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cloud-import-prerequisite-check.stdout.log",
+      "bytes": 617,
+      "sha256": "4397c1d1c88a9505da3e61cbf73504277d93151997df87dc47e116e9ddc016cc"
+    },
+    {
+      "name": "cloud-npm-ci.result.json",
+      "bytes": 1621,
+      "sha256": "67b52d104155637ee302d3bea95f05bc3ed86981c1f0de3867774ca29b8448d1"
+    },
+    {
+      "name": "cloud-npm-ci.stderr.log",
+      "bytes": 249,
+      "sha256": "935df339627475c8d6a0bdf3998d3e1e4997f37446c8dd2197ec089cc1c653e0"
+    },
+    {
+      "name": "cloud-npm-ci.stdout.log",
+      "bytes": 28,
+      "sha256": "372825922f9eb6729a4510db103d79f45b6c1c793ceb91a31c846ac49b6ae172"
+    },
+    {
+      "name": "dependency-proof.json",
+      "bytes": 10282,
+      "sha256": "70b244f8d9270414513a846df1e0d9e6343e459b46360b781f00ec043e87a4a7"
+    },
+    {
+      "name": "full-agent-suite-qualified.result.json",
+      "bytes": 642,
+      "sha256": "9c1f338b4f263641778d00e6eba66fe78285c88e46042186aaddd79d1a92b452"
+    },
+    {
+      "name": "full-agent-suite-qualified.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "full-agent-suite-qualified.stdout.log",
+      "bytes": 164421,
+      "sha256": "57affc59982548231826bb54480bd8c9a9b80f307d204f6dc388a88080abb56a"
+    },
+    {
+      "name": "full-agent-suite.result.json",
+      "bytes": 612,
+      "sha256": "4b1559e7f2f46f049a19d54529bd3c49e98961ea7ae45c6d555eb661c013b9c7"
+    },
+    {
+      "name": "full-agent-suite.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "full-agent-suite.stdout.log",
+      "bytes": 165424,
+      "sha256": "21969ed649e14c27230b1abbf58dce22cd94fc4dc0f871542cd61d205846d46d"
+    },
+    {
+      "name": "npm-ci.result.json",
+      "bytes": 387,
+      "sha256": "5b935bdb98b674f330b1b1c58529c45180880925ca88fac46e8689cbaf9e93c4"
+    },
+    {
+      "name": "npm-ci.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "npm-ci.stdout.log",
+      "bytes": 28,
+      "sha256": "dc2ff0540df101e1c1668cd701601bfa6d7432ec63188ce46283ecbf9e78a683"
+    },
+    {
+      "name": "source-files.sha256.json",
+      "bytes": 467504,
+      "sha256": "9f75c95bdf6b8572008c0cc8de7ef8b2150a875277170090196d3b4915383470"
+    },
+    {
+      "name": "source-proof.json",
+      "bytes": 2159,
+      "sha256": "496c4c53d76074b0a5c5f61f473a7963b1f51cb5c6c8bd4f2250613a6b25bcab"
+    },
+    {
+      "name": "static-check.result.json",
+      "bytes": 592,
+      "sha256": "a0293976fb0d78353ce4c1c83c73690f0022bc95ad7165f3d80cd8a200294ce7"
+    },
+    {
+      "name": "static-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "static-check.stdout.log",
+      "bytes": 62,
+      "sha256": "ecc7f553ab38fe38e3a1586c015ff03f3beb228327a645aedc29c66fd5a0094f"
+    },
+    {
+      "name": "updater-bridge-focus.result.json",
+      "bytes": 1501,
+      "sha256": "da2430766e04236b4f7db87fa7b2efcdcd633031d297ed6e8e302b9cc51f0e60"
+    },
+    {
+      "name": "updater-bridge-focus.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "updater-bridge-focus.stdout.log",
+      "bytes": 38323,
+      "sha256": "d5dcd7cb27dc5a1a4d45b63ab7606098f773502cb114c7671d57b8e0c83d7e2c"
+    }
+  ]
+}

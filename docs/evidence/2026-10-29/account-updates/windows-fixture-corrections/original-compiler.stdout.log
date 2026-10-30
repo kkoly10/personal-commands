@@ -1,0 +1,25 @@
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(63,54): error CS1026: ) expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(67,14): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(67,14): error CS1525: Invalid expression term ','
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,45): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,45): error CS1525: Invalid expression term ','
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,46): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,57): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,57): error CS1525: Invalid expression term ','
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,58): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,76): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,76): error CS1525: Invalid expression term ','
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,77): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,77): error CS1525: Invalid expression term 'ref'
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,81): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,88): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,88): error CS1525: Invalid expression term ','
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,89): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,89): error CS1525: Invalid expression term 'out'
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,93): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,98): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,98): error CS1525: Invalid expression term ')'
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,99): error CS1002: ; expected
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,99): error CS1525: Invalid expression term ')'
+c:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs(69,100): error CS1002: ; expected
+

@@ -1,0 +1,5 @@
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'personal-commands-connection@0.1.0',
+npm warn EBADENGINE   required: { node: '24.x' },
+npm warn EBADENGINE   current: { node: 'v26.7.0', npm: '11.19.0' }
+npm warn EBADENGINE }

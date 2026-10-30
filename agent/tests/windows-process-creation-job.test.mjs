@@ -40,10 +40,13 @@ test('host termination immediately after CreateProcess leaves no suspended child
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-create-job-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
  t.diagnostic('Owned native launch-boundary fixture: '+root);
  const original=await fs.readFile(new URL('../native/windows/ProcessHost.cs',import.meta.url),'utf8');
- const line=original.split('\n').filter(s=>s.includes('if(!CreateProcess('));assert.equal(line.length,1,'one real process creation boundary');
+ const boundary=original.match(/^[ \t]*if\(!CreateProcess\([\s\S]*?\)\)throw new Exception\("PROCESS_CREATE_FAILED_"\+Marshal\.GetLastWin32Error\(\)\);/gm);
+ assert.equal(boundary?.length,1,'one complete actual process creation statement');
  // Only the disposable compiled copy contains this deterministic barrier.
  // The real child is still suspended; no command payload can execute here.
- const held=original.replace(line[0],line[0]+'\n  Console.Error.WriteLine("OWNED_CREATED:"+child.pid);Console.Error.Flush();Thread.Sleep(Timeout.Infinite);');
+ const held=original.replace(boundary[0],boundary[0]+'\n  Console.Error.WriteLine("OWNED_CREATED:"+child.pid);Console.Error.Flush();Thread.Sleep(Timeout.Infinite);');
+ assert.ok(held.indexOf('OWNED_CREATED:')>held.indexOf('PROCESS_CREATE_FAILED_'),'barrier follows the completed CreateProcess statement');
+ assert.ok(held.indexOf('OWNED_CREATED:')<held.indexOf('ResumeThread(child.thread)'),'barrier precedes resuming the real child');
  await fs.writeFile(path.join(root,'HeldHost.cs'),held);
  const probe=`using System;using System.Diagnostics;using System.IO;using System.Web.Script.Serialization;
 class Probe {static int Main(string[] args){Process host=null,child=null;try{
@@ -59,6 +62,7 @@ class Probe {static int Main(string[] args){Process host=null,child=null;try{
  for(const [source,output]of [['HeldHost.cs',host],['Probe.cs',probeExe]])await run(csc,['/nologo','/target:exe','/platform:x64','/reference:System.dll','/reference:System.Core.dll','/reference:System.Web.Extensions.dll','/out:'+output,path.join(root,source)],{windowsHide:true,timeout:10000});
  const marker=path.join(root,'must-not-exist'),request=path.join(root,'request.json');await fs.writeFile(request,JSON.stringify({executable:process.execPath,args:['-e',"require('node:fs').writeFileSync(process.argv[1],'unexpected')",marker],memoryLimitMb:128,visible:false}));
  const result=JSON.parse((await run(probeExe,[host,request,marker],{windowsHide:true,timeout:10000})).stdout.trim());
+ t.diagnostic('Owned native launch-boundary result: '+JSON.stringify(result));
  assert.equal(result.hostExited,true);assert.equal(result.payloadCreated,false);assert.equal(await fs.stat(marker).catch(()=>null),null);
  assert.equal(result.childRetired,true,JSON.stringify(result));
 });
