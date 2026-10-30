@@ -1,0 +1,81 @@
+{
+  "at": "2026-10-30T14:38:46.285Z",
+  "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+  "preparedRoot": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/builds-14f95ab880e4-node24-22-2/pc-executable-build-kW7c0M",
+  "archive": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/personal-commands-14f95ab880e4-linux-x64.tar.gz",
+  "bytes": 50119475,
+  "sha256": "e7192ba2db576da9d31e2e30091039febff2bad2cb476b61b8a5c8fed065984d",
+  "treeDigest": "ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117",
+  "files": 1976,
+  "shippingFilesMatchFrozenSource": 228,
+  "allRegularFiles": true,
+  "ownerUid": 999,
+  "modes": {
+    "600": 1972,
+    "700": 4
+  },
+  "native": [],
+  "executablePaths": [
+    "node_modules/.bin/acorn",
+    "node_modules/acorn/bin/acorn",
+    "personal-commands",
+    "runtime/node"
+  ],
+  "nodeVersion": "v24.22.2",
+  "nodeSha256": "904a6d3484241d466989f9df9ba3aab822b1496191bdb28230eb491a55c32a52",
+  "licenseSha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace",
+  "sourceArchiveSha256": "3ee608d7a5ff604a7c05166d066fa41b275f96587e1c2bc0b3cabd45adda43e9",
+  "packageLockSha256": "cc0bdd7030bd8b4e3eaa96df1476e82b55ff5bcb01288e70e215fe4df3ae0341",
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.1",
+    "@modelcontextprotocol/server": "2.3.1",
+    "acorn": "8.19.0",
+    "tar": "7.5.22",
+    "ws": "8.22.0",
+    "zod": "4.6.7"
+  },
+  "entrypoints": {
+    "scripts/repair-offline-fleet.mjs": {
+      "path": "scripts/repair-offline-fleet.mjs",
+      "mode": 384,
+      "sha256": "ebd08b448db83ed27c4acf4736393822eab2fc9d5271b8520d1dec109f0e9f31",
+      "bytes": 4515
+    },
+    "scripts/start-browser-device.mjs": {
+      "path": "scripts/start-browser-device.mjs",
+      "mode": 384,
+      "sha256": "e64b3218e1e9f4612fac8dfb45f63b56c352d41401eb8784ea3564369d0f9e25",
+      "bytes": 359
+    },
+    "src/companion/offline-fleet-repair.mjs": {
+      "path": "src/companion/offline-fleet-repair.mjs",
+      "mode": 384,
+      "sha256": "f621c57016292777c91cb826af3d29e083e3c752a79eee216cb1ca71d6073ab2",
+      "bytes": 22564
+    },
+    "src/updates/runtime-readiness.mjs": {
+      "path": "src/updates/runtime-readiness.mjs",
+      "mode": 384,
+      "sha256": "31ded1143a9fd8d899987626f691c25cbc171a0852c14b35f7d1034bcfd1c6fc",
+      "bytes": 18900
+    },
+    "src/companion/updating-connection.mjs": {
+      "path": "src/companion/updating-connection.mjs",
+      "mode": 384,
+      "sha256": "2b4f55d8f74c833e10b2b7f611762bc971a914cc07951112d801d10a89e3f49e",
+      "bytes": 16922
+    },
+    "src/companion/supervisor-entry.mjs": {
+      "path": "src/companion/supervisor-entry.mjs",
+      "mode": 384,
+      "sha256": "351d5c4af74c2c0ed557f1360e09187b4a952009065bd84eb3817341f2611f6e",
+      "bytes": 1236
+    }
+  },
+  "smoke": {
+    "help": true,
+    "repairNoArguments": "OFFLINE_REPAIR_USAGE"
+  },
+  "sameUnitPositiveRepairNotAttempted": true,
+  "liveServiceUnchanged": true
+}

@@ -1,0 +1,49 @@
+{
+  "at": "2026-10-30T14:39:57.929Z",
+  "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+  "nodeVersion": "v24.22.2",
+  "exitCode": 0,
+  "file": "/var/tmp/pc-fleet-updater-20261030-linux-qa-9260f8bd/focused-tests-14f95ab.log",
+  "pid": 158367,
+  "suites": [
+    "tests/browser-hosted-runtime.test.mjs",
+    "tests/browser-update-readiness.test.mjs",
+    "tests/runtime-update-readiness.test.mjs",
+    "tests/offline-fleet-repair.test.mjs",
+    "tests/executable-release.test.mjs",
+    "tests/supervisor-handoff.test.mjs",
+    "tests/supervisor-entry-package.test.mjs",
+    "tests/supervisor-status.test.mjs",
+    "tests/installed-host.test.mjs",
+    "tests/runtime-bridge.test.mjs",
+    "tests/runtime-bridge-journal.test.mjs",
+    "tests/fleet-updater.test.mjs",
+    "tests/fleet-updater-adversarial.test.mjs",
+    "tests/managed-browser-adversarial.test.mjs",
+    "tests/existing-fleet-bootstrap.test.mjs",
+    "tests/fresh-fleet-bootstrap.test.mjs",
+    "tests/fleet-bootstrap.test.mjs",
+    "tests/release-offer.test.mjs",
+    "tests/release-archive.test.mjs",
+    "tests/release-publisher.test.mjs",
+    "tests/companion-package.test.mjs"
+  ],
+  "totals": {
+    "tests": 193,
+    "pass": 188,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 5,
+    "todo": 0,
+    "duration_ms": 90134.323311
+  },
+  "injectedColdBoundaryTestsAreNotActualSameUnitAcceptance": true,
+  "parsedReporter": "Node24 default spec",
+  "skips": [
+    "﹣ the Linux service role cannot change the actual Mac or Windows desktop configuration (0.659402ms) # This guard is exercised on actual desktop operating systems",
+    "﹣ packaging refuses source-contained output before copying or building (1.643513ms) # SKIP",
+    "﹣ actual relocatable Mac package needs no recipient Node/npm/Git/Swift and preserves its runtime boundary (0.270589ms) # SKIP",
+    "﹣ the actual companion builder tar command produces a compatible regular-file archive (0.656667ms) # SKIP",
+    "﹣ the packaged supervisor uses its platform entry and strips private binding arguments from the application command line (1.752892ms) # SKIP"
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "at": "2026-10-30T14:35:28.205Z",
+  "phase": "before",
+  "worker": {
+    "Type": "simple",
+    "Restart": "on-failure",
+    "MainPID": "154467",
+    "WorkingDirectory": "/opt/personal-commands-browser-fleet/releases/07a1aa112e822bdd1e599314246e841522ea9aea/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696",
+    "User": "pc-browser",
+    "Group": "pc-browser",
+    "ActiveState": "active",
+    "SubState": "running",
+    "FragmentPath": "/etc/systemd/system/pc-browser-worker.service",
+    "DropInPaths": "/etc/systemd/system/pc-browser-worker.service.d/zz-native-additions-20261025.conf /etc/systemd/system/pc-browser-worker.service.d/zzz-browser-toolbar-20261025.conf /etc/systemd/system/pc-browser-worker.service.d/zzzz-browser-toolbar-final-20261025.conf /etc/systemd/system/pc-browser-worker.service.d/zzzzz-browser-toolbar-reconciled-20261025.conf /etc/systemd/system/pc-browser-worker.service.d/zzzzzz-personal-commands-fleet-20261030.conf",
+    "InvocationID": "547ae6e3970542d9ad83dd59d894c97f"
+  },
+  "relay": {
+    "Type": "simple",
+    "Restart": "on-failure",
+    "MainPID": "31927",
+    "WorkingDirectory": "/opt/personal-commands-relay-6f4820d",
+    "User": "pc-relay",
+    "Group": "pc-relay",
+    "ActiveState": "active",
+    "SubState": "running",
+    "FragmentPath": "/etc/systemd/system/pc-browser-relay.service",
+    "DropInPaths": "/etc/systemd/system/pc-browser-relay.service.d/chatgpt-source.conf",
+    "InvocationID": "8b1442a1c99c48d688b745d632df8643"
+  },
+  "workerFiles": [
+    {
+      "file": "/etc/systemd/system/pc-browser-worker.service",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420,
+      "ino": 42561,
+      "dev": 64769,
+      "bytes": 939,
+      "mtimeMs": 1792803487240.4653,
+      "sha256": "6a9901523ceadc8996521eb28707b5393a6b71609fa960182ce0a8c68107c2dc"
+    },
+    {
+      "file": "/etc/systemd/system/pc-browser-worker.service.d/zz-native-additions-20261025.conf",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420,
+      "ino": 864264,
+      "dev": 64769,
+      "bytes": 72,
+      "mtimeMs": 1792896337908.6763,
+      "sha256": "a414991ef9a0c9cf726ada34c222d3e166ed57745b92715a33a27d47fb8f98dd"
+    },
+    {
+      "file": "/etc/systemd/system/pc-browser-worker.service.d/zzz-browser-toolbar-20261025.conf",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420,
+      "ino": 864282,
+      "dev": 64769,
+      "bytes": 72,
+      "mtimeMs": 1792900028806.6458,
+      "sha256": "fbebd6ba1214a56611c72e5c46d92efaa7a9960d8875c77b9c3909cfd70e5e5b"
+    },
+    {
+      "file": "/etc/systemd/system/pc-browser-worker.service.d/zzzz-browser-toolbar-final-20261025.conf",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420,
+      "ino": 864309,
+      "dev": 64769,
+      "bytes": 72,
+      "mtimeMs": 1792900490496.7046,
+      "sha256": "b14180fc2c9a803d2487b5b4493c4f219613ae1a8dacebd0324567b20b33d56d"
+    },
+    {
+      "file": "/etc/systemd/system/pc-browser-worker.service.d/zzzzz-browser-toolbar-reconciled-20261025.conf",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420,
+      "ino": 864316,
+      "dev": 64769,
+      "bytes": 72,
+      "mtimeMs": 1792900866085.6187,
+      "sha256": "0ae5eb602b6a0f95f99191360d3173079899d99570ba35d09bfe46d1c55d6129"
+    },
+    {
+      "file": "/etc/systemd/system/pc-browser-worker.service.d/zzzzzz-personal-commands-fleet-20261030.conf",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420,
+      "ino": 865896,
+      "dev": 64769,
+      "bytes": 581,
+      "mtimeMs": 1793367762064.8025,
+      "sha256": "0d0ee89479ec9e50c20e2dda25cfdf29ab02f21380c6a892769e739ce2732f29"
+    }
+  ],
+  "relayFiles": [
+    {
+      "file": "/etc/systemd/system/pc-browser-relay.service",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420,
+      "ino": 25332,
+      "dev": 64769,
+      "bytes": 465,
+      "mtimeMs": 1792801203808.5085,
+      "sha256": "3e5c19ff7279c8f790bac32a328aa37ea321d6b953efb8eb3373104feb5f80c9"
+    },
+    {
+      "file": "/etc/systemd/system/pc-browser-relay.service.d/chatgpt-source.conf",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420,
+      "ino": 807925,
+      "dev": 64769,
+      "bytes": 133,
+      "mtimeMs": 1792815132366.5999,
+      "sha256": "2e917a9af257cc6a7a5fa16478d3baac28e5071eb7e35ab818bbcdfa89740d7a"
+    }
+  ],
+  "processes": [
+    {
+      "pid": 154467,
+      "ppid": 1,
+      "uid": 999,
+      "startTicks": "57050824",
+      "executable": "/opt/personal-commands-browser-fleet/releases/07a1aa112e822bdd1e599314246e841522ea9aea/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696/runtime/node"
+    },
+    {
+      "pid": 154875,
+      "ppid": 154467,
+      "uid": 999,
+      "startTicks": "57051127",
+      "executable": "/opt/personal-commands-browser-fleet/releases/07a1aa112e822bdd1e599314246e841522ea9aea/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696/runtime/node"
+    },
+    {
+      "pid": 154914,
+      "ppid": 154875,
+      "uid": 999,
+      "startTicks": "57051310",
+      "executable": "/opt/personal-commands-browser-fleet/releases/07a1aa112e822bdd1e599314246e841522ea9aea/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696/runtime/node"
+    }
+  ],
+  "liveChromeCount": 0,
+  "receipts": [
+    {
+      "file": "/var/lib/personal-commands-browser/runtime/managed-browser/receipts/1fa63609-64a8-4a56-859a-5c589ace7bc5.json",
+      "uid": 999,
+      "gid": 988,
+      "mode": 384,
+      "ino": 551519,
+      "dev": 64769,
+      "bytes": 1399,
+      "mtimeMs": 1792824436624.7686,
+      "sha256": "c41379c1cb8aac90f441b4afc30c265b19cb5bcb0fa3dffc2850869f7f2a3beb",
+      "state": "closed",
+      "operations": {
+        "observed": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/runtime/managed-browser/receipts/24ec770f-9ba3-40be-b36c-19258d55a3bd.json",
+      "uid": 999,
+      "gid": 988,
+      "mode": 384,
+      "ino": 551822,
+      "dev": 64769,
+      "bytes": 1366,
+      "mtimeMs": 1792808189910.053,
+      "sha256": "3a4892ccba23e6b25da388c92f04ef066812ab08c07cd70be0156019f99e40e6",
+      "state": "closed",
+      "operations": {
+        "unknown": 1,
+        "observed": 1
+      }
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/runtime/managed-browser/receipts/37339a48-4563-4d7f-92e0-460d6d18acb7.json",
+      "uid": 999,
+      "gid": 988,
+      "mode": 384,
+      "ino": 552455,
+      "dev": 64769,
+      "bytes": 6489,
+      "mtimeMs": 1793369294545.4153,
+      "sha256": "8431e4d30fc1f798f0e1cdb38cd858aac2339c8df7bb1b068f24c59cd461cb41",
+      "state": "closed",
+      "operations": {
+        "observed": 5
+      }
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/runtime/managed-browser/receipts/3bdb16b2-7f8a-40c8-b2ab-47bbfbc1a976.json",
+      "uid": 999,
+      "gid": 988,
+      "mode": 384,
+      "ino": 551772,
+      "dev": 64769,
+      "bytes": 478,
+      "mtimeMs": 1792804518611.2637,
+      "sha256": "3a6f4457d8702be43e6420c2fe5fd9be2494837c6dcb94a2614103cdd0d0b351",
+      "state": "closed",
+      "operations": {}
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/runtime/managed-browser/receipts/4a0437a1-c980-43f8-81ff-6a2c52e2e108.json",
+      "uid": 999,
+      "gid": 988,
+      "mode": 384,
+      "ino": 551533,
+      "dev": 64769,
+      "bytes": 2073,
+      "mtimeMs": 1792803485739.464,
+      "sha256": "a0e1bf97253893cb3c48d44dae008bbb6edcc328ce6bcf83f1df9209fbdcf5d7",
+      "state": "closed",
+      "operations": {
+        "unknown": 1,
+        "observed": 1
+      }
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/runtime/managed-browser/receipts/91a635d6-1835-4034-a7f5-83853740d950.json",
+      "uid": 999,
+      "gid": 988,
+      "mode": 384,
+      "ino": 551773,
+      "dev": 64769,
+      "bytes": 1281,
+      "mtimeMs": 1792803919879.803,
+      "sha256": "a1ecf6141b1b3976810449bcf54a09047c741013e283715847464984906d0191",
+      "state": "closed",
+      "operations": {
+        "not_started": 1,
+        "unknown": 1
+      }
+    }
+  ],
+  "dispatchFiles": [
+    {
+      "file": "/var/lib/personal-commands-browser/device/runtime-dispatch/0cf3504ab21dae1961ed12c37b436bddf38b600d02507c49bc759922e1390bde.json",
+      "uid": 999,
+      "gid": 988,
+      "mode": 384,
+      "ino": 865899,
+      "dev": 64769,
+      "bytes": 293,
+      "mtimeMs": 1793367889374.8594,
+      "sha256": "de8c9d6764af71f44c7a93bd934523efc97ebf1558015b1c338ef9b0e79a9223"
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/device/runtime-dispatch/115497d4b87f28f5d1231a9652eeb9f1b4666c5372041d04f092f313aee476cc.json",
+      "uid": 999,
+      "gid": 988,
+      "mode": 384,
+      "ino": 818431,
+      "dev": 64769,
+      "bytes": 293,
+      "mtimeMs": 1793369283451.4092,
+      "sha256": "acfc12e9d98b9d36c3ad993a20ca6bec94a18d2e2941ed93c78dd751d472bf5b"
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/device/runtime-dispatch/4e77fb08e388e1c9bff3d777c4311ca5b71c4e7655a8f99c8632d5340ab6dc40.json",
+      "uid": 999,
+      "gid": 988,
+      "mode": 384,
+      "ino": 865902,
+      "dev": 64769,
+      "bytes": 293,
+      "mtimeMs": 1793368973765.2456,
+      "sha256": "b53d715c0746660077365e2c4f074b35f2d8ecf14cd3e2bd11c2bfb1c15eaf6f"
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/device/runtime-dispatch/52f2cef5ab54e3ecb351aabc01d1f9994798772fbf4eb9216bc72b3c0d8f743b.json",
+      "uid": 999,
+      "gid": 988,
+      "mode": 384,
+      "ino": 817826,
+      "dev": 64769,
+      "bytes": 293,
+      "mtimeMs": 1793369294642.4153,
+      "sha256": "0dd5c890cb12cf1cfdadc6fb0bf6834d44819429474a53732841252d038c21d5"
+    }
+  ],
+  "dispatchStates": {
+    "completed": 4
+  },
+  "custody": [],
+  "channel": {
+    "file": "/var/lib/personal-commands-browser/device/release-channel.json",
+    "uid": 999,
+    "gid": 988,
+    "mode": 384,
+    "ino": 552524,
+    "dev": 64769,
+    "bytes": 2969,
+    "mtimeMs": 1793367776553.8115,
+    "sha256": "233a3f55511c9392d563eb5fe9edbefddfb5f3970325ce6db8bee88961b57f78",
+    "highestSequence": 1,
+    "highestDigest": "ebf3e409a949baea064b08d3a1ad0aff5d1ad77c641b54c46b168f8185389d85",
+    "selectedDigest": "ebf3e409a949baea064b08d3a1ad0aff5d1ad77c641b54c46b168f8185389d85",
+    "transitionIsNull": true
+  },
+  "controls": [
+    {
+      "file": "/var/lib/personal-commands-browser/runtime/KILL_SWITCH",
+      "absent": true
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/runtime/PRIVATE_HUMAN",
+      "absent": true
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/runtime/CONNECTION_PAUSED",
+      "absent": true
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/runtime/PRIVATE_REMOTE.json",
+      "absent": true
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/runtime/full-control.json",
+      "absent": true
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/runtime/owner-settings.json",
+      "absent": true
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/device/KILL_SWITCH",
+      "absent": true
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/device/PRIVATE_HUMAN",
+      "absent": true
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/device/CONNECTION_PAUSED",
+      "absent": true
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/device/PRIVATE_REMOTE.json",
+      "absent": true
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/device/full-control.json",
+      "absent": true
+    },
+    {
+      "file": "/var/lib/personal-commands-browser/device/owner-settings.json",
+      "absent": true
+    }
+  ],
+  "credentialMetadataOnly": {
+    "file": "/var/lib/personal-commands-browser/device/connection.json",
+    "uid": 999,
+    "gid": 988,
+    "mode": 384,
+    "ino": 551436,
+    "dev": 64769,
+    "bytes": 161,
+    "mtimeMs": 1792798742317.0615
+  },
+  "idempotency": {
+    "file": "/var/lib/personal-commands-browser/runtime/idempotency.jsonl",
+    "absent": true
+  },
+  "routines": {
+    "file": "/var/lib/personal-commands-browser/runtime/routines.json",
+    "absent": true
+  },
+  "unsupported": {
+    "documents": {
+      "absent": true
+    },
+    "downloads": {
+      "absent": true
+    },
+    "searches": {
+      "absent": true
+    },
+    "tasks": {
+      "count": 0
+    },
+    "maintenance": {
+      "absent": true
+    },
+    "admin": {
+      "absent": true
+    }
+  },
+  "noCredentialsOrEnvironmentValuesRead": true,
+  "noProfileContentRead": true
+}

@@ -65,3 +65,4 @@ docs/evidence/2026-10-30/fleet-final-07a1aa1/** -text -whitespace
 docs/evidence/2026-10-30/fleet-live-rollout/** -text -whitespace
 cloud/connection/supabase/migrations/20261030100219_shared_fleet_release_control.sql text eol=lf
 cloud/connection/supabase/migrations/20261030102606_shared_fleet_supervisor_observations.sql text eol=lf
+docs/evidence/2026-10-30/fleet-repair-14f95ab/** -text -whitespace

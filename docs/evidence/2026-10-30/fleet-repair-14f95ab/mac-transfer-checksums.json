@@ -1,0 +1,18 @@
+{
+  "files": {
+    "mac-setup-receipt.json": "021d9b78eedf55eae24432f5741b26d4e94f5e2d7963578c7df49c93db9f4977",
+    "mac-qualification-result.json": "572c7fa37ec32bda08065ae1bc60805cfaba447d24299a9c0d02fc91c9289655",
+    "mac-artifact-metadata.json": "464cb49a415f16b5e2735039f73175254db896492f1230120dae326d370b14f4",
+    "mac-artifact-strict-archive-receipt.json": "dfab0ca0d6e3afc1d22281d4ce9cd83690f43bbf93ff6538e67dca123291ce84",
+    "mac-logs-npm-ci-agent.txt": "6d8863f3186a7577f19b69676ddc27823bed3b7215a0861279011c1f10287e74",
+    "mac-logs-artifact-roadmap.txt": "8b8a2e5db906b2cc58e7dce4b51747bbbd135eb02e0016d823f704ffb3fbf28f",
+    "mac-qualify-final.mjs": "27c5f5a203049abf7a49bd21430863c4fb945ed773f3f68791892a588cc78cfb",
+    "mac-build-final-artifact.mjs": "46bec4a1f752b17c9ef9e8749fede8a8a9a299f3186fa731ccd887520da4c44c",
+    "mac-strict-archive-check.mjs": "5f0a99ddaefffbd7e8e3eef692a8e842c30c04655c668711c25c29ccd5449645",
+    "mac-transfer-artifact-git.mjs": "5ff61669802fe9fdb8823fa99dc7ba06047a3e9936c524dfd638134c3f7a6823",
+    "mac-artifact-git-receipt.json": "5493effbccbff3da494d05a4b7c617b5a7731db43c6c1f9bd2ca6040c43ee5a6",
+    "mac-final-summary.json": "b5dfbddcfa337242773504e97ffb8c2bec061e1223519fdf6b632af60aa0fcd4"
+  },
+  "sourceManifestCompressedSha256": "11da2d4ae7091e022a5284fcc50e2e68273f80f3009fdfd87cbdda4b4c6f690d",
+  "rawTestLogSha256": "0daebfde429bbc9bef454ac0ce4a2d81a29e57a5182744481f53be239f9bb67e"
+}

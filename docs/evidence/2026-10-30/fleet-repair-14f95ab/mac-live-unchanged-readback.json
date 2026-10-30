@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-30T14:43:08.800Z",
+  "mode": "full",
+  "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+  "treeDigest": "8908809b12a6ed9a19c4fa7a68a6c99bf80ed6ddb12f3709c843571e4d64f867",
+  "processId": 80162,
+  "killSwitch": {
+    "active": false,
+    "reason": "MARKER_ABSENT",
+    "safetyHoldActive": false,
+    "ownerEmergencyStopActive": false
+  },
+  "liveSelectionUnchanged": true
+}
